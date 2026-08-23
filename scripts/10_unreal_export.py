@@ -36,9 +36,9 @@ def centroids(v, f):
     return (v[f[:, 0]] + v[f[:, 1]] + v[f[:, 2]]) / 3.0
 
 
-def drop_degenerate(v, f, cols, eps=1e-9):
-    """Marching cubes can emit a few sliver triangles; they become degenerate faces
-    on export and Unreal warns about them."""
+def drop_degenerate(v, f, cols, eps=1e-6):
+    """Marching cubes emits sliver triangles at the voxel scale. Below ~1e-6 m2 they
+    are degenerate for Unreal's importer, so they are dropped before export."""
     a = v[f[:, 0]]; b = v[f[:, 1]]; c = v[f[:, 2]]
     area = 0.5*np.linalg.norm(np.cross(b-a, c-a), axis=1)
     keep = area > eps
