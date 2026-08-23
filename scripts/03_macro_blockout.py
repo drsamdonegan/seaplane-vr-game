@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Phase 4/5/6/7: build the island solid + seabed as .npz for Blender.
+
+Usage:  python3 scripts/03_macro_blockout.py [blockout|working|final]
+"""
+import os, sys, time, json
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+from params import P, SEED
+from island_field import IslandField
+import meshio, seabed
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+OUT = os.path.join(ROOT, "blender/export")
+
+QUALITY = {"blockout": P["voxel_blockout"], "working": P["voxel_working"], "final": P["voxel_final"]}
+
+
+def build_island(voxel):
+    f = IslandField(voxel=voxel, seed=SEED)
+    F = f.build()
+    verts, faces = f.mesh(F)
+    nrm = meshio.vertex_normals(verts, faces)
+    R, _, B, A = f.vertex_masks(verts)
+    G = f.vertex_moss(verts, nrm)
+    return verts, faces, np.stack([R, G, B, A], 1).astype(np.float32)
+
+
+def main(quality="blockout"):
+    voxel = QUALITY[quality]
+    t0 = time.time()
+    print(f"[island] quality={quality} voxel={voxel} m")
+    v, f, col = build_island(voxel)
+    p1 = meshio.save_npz(os.path.join(OUT, f"island_{quality}.npz"), v, f, colors=col)
+    print(f"[island] -> {os.path.relpath(p1, ROOT)}  {len(v)} v / {len(f)} tris")
+
+    print("[seabed] building")
+    sv, sf, dims = seabed.build(cell=1.4 if quality != "final" else 1.0)
+    sR, sG, sB, sA = seabed.masks(sv)
+    p2 = meshio.save_npz(os.path.join(OUT, f"seabed_{quality}.npz"), sv, sf,
+                         colors=np.stack([sR, sG, sB, sA], 1), dims=np.array(dims))
+    print(f"[seabed] -> {os.path.relpath(p2, ROOT)}  {len(sv)} v / {len(sf)} tris")
+
+    meta = dict(quality=quality, voxel=voxel, seed=SEED,
+                island_verts=int(len(v)), island_tris=int(len(f)),
+                seabed_verts=int(len(sv)), seabed_tris=int(len(sf)),
+                island_bbox=[v.min(0).tolist(), v.max(0).tolist()],
+                seconds=round(time.time()-t0, 1))
+    with open(os.path.join(OUT, f"meta_{quality}.json"), "w") as fh:
+        json.dump(meta, fh, indent=2)
+    print(json.dumps(meta, indent=2))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "blockout")

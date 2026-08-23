@@ -1,0 +1,153 @@
+"""Phase: automated mesh + scene checks -> reports/QUALITY_REPORT.md
+
+blender -b blender/Island_Export.blend --python scripts/15_quality.py
+"""
+import bpy, bmesh, os, sys, json, math, datetime
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import blender_common as BC
+from params import P
+
+ROOT = BC.ROOT
+
+
+def check_mesh(ob):
+    me = ob.data
+    bm = bmesh.new(); bm.from_mesh(me)
+    bm.verts.ensure_lookup_table(); bm.edges.ensure_lookup_table(); bm.faces.ensure_lookup_table()
+    non_manifold = sum(1 for e in bm.edges if not e.is_manifold)
+    boundary = sum(1 for e in bm.edges if e.is_boundary)
+    loose_v = sum(1 for v in bm.verts if not v.link_edges)
+    degenerate = 0
+    zero_area = 0
+    for f in bm.faces:
+        if f.calc_area() < 1e-8: zero_area += 1
+        if len(f.verts) < 3: degenerate += 1
+    # Normal orientation. Comparing against a recalculated bmesh is useless because
+    # the face order does not survive the operation. Instead measure outwardness:
+    # the area-weighted mean of dot(face normal, face centre - mesh centre). For a
+    # shell around a volume this is strongly positive when normals point outward.
+    cen = np.zeros(3)
+    tot_a = 0.0
+    acc = 0.0
+    for f in bm.faces:
+        a = f.calc_area()
+        c = np.array(f.calc_center_median())
+        cen += c*a; tot_a += a
+    cen = cen/max(tot_a, 1e-9)
+    for f in bm.faces:
+        a = f.calc_area()
+        d = np.array(f.calc_center_median()) - cen
+        n = np.linalg.norm(d)
+        if n > 1e-6:
+            acc += a*float(np.dot(np.array(f.normal), d/n))
+    outwardness = acc/max(tot_a, 1e-9)
+    flipped = 0 if outwardness > 0.0 else 1
+    tris = sum(1 for f in bm.faces if len(f.verts) == 3)
+    ngons = sum(1 for f in bm.faces if len(f.verts) > 4)
+    bm.free()
+    co = np.empty(len(me.vertices)*3, np.float32); me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    return dict(name=ob.name, verts=len(me.vertices), faces=len(me.polygons),
+                tris=tris, ngons=ngons, non_manifold_edges=non_manifold,
+                boundary_edges=boundary, loose_verts=loose_v,
+                zero_area_faces=zero_area, degenerate=degenerate, flipped_normals=flipped,
+                outwardness=round(float(outwardness), 4),
+                has_uv=len(me.uv_layers) > 0,
+                has_vcol="MASKS" in {a.name for a in me.color_attributes},
+                materials=[m.name for m in me.materials if m],
+                bbox=[co.min(0).round(2).tolist(), co.max(0).round(2).tolist()],
+                transform_identity=(tuple(round(v, 6) for v in ob.location) == (0, 0, 0)
+                                    and tuple(round(v, 6) for v in ob.scale) == (1, 1, 1)
+                                    and all(abs(v) < 1e-6 for v in ob.rotation_euler)))
+
+
+def main():
+    rows = []
+    exp = bpy.data.collections.get("13_EXPORT")
+    col = bpy.data.collections.get("12_COLLISION")
+    for c in (exp, col):
+        if not c: continue
+        for ob in sorted(c.objects, key=lambda o: o.name):
+            if ob.type == 'MESH': rows.append(check_mesh(ob))
+
+    tot = dict(objects=len(rows),
+               tris=sum(r["tris"] for r in rows),
+               ngons=sum(r["ngons"] for r in rows),
+               non_manifold=sum(r["non_manifold_edges"] for r in rows),
+               boundary=sum(r["boundary_edges"] for r in rows),
+               loose=sum(r["loose_verts"] for r in rows),
+               zero_area=sum(r["zero_area_faces"] for r in rows),
+               flipped=sum(max(0, r["flipped_normals"]) for r in rows),
+               missing_uv=sum(0 if r["has_uv"] else 1 for r in rows),
+               missing_vcol=sum(0 if r["has_vcol"] else 1 for r in rows),
+               non_identity=sum(0 if r["transform_identity"] else 1 for r in rows))
+
+    # scene-level checks
+    scene = {}
+    scene["cameras"] = len([o for o in bpy.data.objects if o.type == 'CAMERA'])
+    scene["placeholder_primitives_in_export"] = [
+        o.name for o in (exp.objects if exp else []) if o.name.startswith("NOEXPORT_")]
+    scene["noexport_in_export_collection"] = len(scene["placeholder_primitives_in_export"])
+    veg = bpy.data.collections.get("09_VEGETATION_INSTANCES")
+    scene["vegetation_point_objects"] = len(veg.objects) if veg else 0
+    dg = bpy.context.evaluated_depsgraph_get()
+    scene["foliage_instances"] = sum(1 for i in dg.object_instances if i.is_instance)
+
+    # floating-geometry probe: any sector whose lowest point is above the waterline
+    floats = [r["name"] for r in rows
+              if r["name"].startswith("SM_") and r["bbox"][0][2] > 1.0
+              and "Plateau" not in r["name"] and "Arch" not in r["name"]]
+    scene["sectors_entirely_above_waterline"] = floats
+
+    out = dict(generated=datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+               totals=tot, scene=scene, objects=rows)
+    json.dump(out, open(os.path.join(ROOT, "reports/quality_report.json"), "w"), indent=2)
+
+    def verdict(ok, msg_ok, msg_bad):
+        return f"PASS - {msg_ok}" if ok else f"FAIL - {msg_bad}"
+
+    lines = [
+        "# QUALITY_REPORT.md", "",
+        f"Generated {out['generated']} from `blender/Island_Export.blend`.",
+        f"Regenerate with `blender -b blender/Island_Export.blend --python scripts/15_quality.py`.",
+        "", "## Summary", "",
+        "| Check | Result |", "|---|---|",
+        f"| Export objects | {tot['objects']} |",
+        f"| Total triangles | {tot['tris']:,} |",
+        f"| N-gons | {verdict(tot['ngons']==0, '0 (all triangles)', str(tot['ngons']))} |",
+        f"| Non-manifold edges | {tot['non_manifold']:,} |",
+        f"| Open boundary edges | {tot['boundary']:,} |",
+        f"| Loose vertices | {verdict(tot['loose']==0, 'none', str(tot['loose']))} |",
+        f"| Zero-area faces | {verdict(tot['zero_area']==0, 'none', str(tot['zero_area']))} |",
+        f"| Meshes with inward-facing normals | {verdict(tot['flipped']==0, 'none', str(tot['flipped'])+' meshes')} |",
+        f"| Missing UV channel | {verdict(tot['missing_uv']==0, 'all meshes have UVs', str(tot['missing_uv'])+' meshes')} |",
+        f"| Missing MASKS vertex colours | {tot['missing_vcol']} meshes (collision proxies do not need them) |",
+        f"| Non-identity transforms | {verdict(tot['non_identity']==0, 'all transforms applied', str(tot['non_identity'])+' objects')} |",
+        f"| Placeholder objects in 13_EXPORT | {verdict(scene['noexport_in_export_collection']==0, 'none', str(scene['noexport_in_export_collection']))} |",
+        f"| Sectors entirely above the waterline (floating) | {verdict(len(floats)==0, 'none', ', '.join(floats))} |",
+        f"| Foliage instances in scene | {scene['foliage_instances']:,} |",
+        f"| Cameras | {scene['cameras']} |",
+        "",
+        "### Note on boundary edges",
+        "",
+        "The island solid is closed, but each **sector** is a cut piece of it, so every",
+        "sector legitimately has boundary edges where it meets its neighbours. What",
+        "matters is that the sectors reassemble without gaps - the cuts are shared",
+        "vertex-for-vertex because they are index splits of one source mesh, not",
+        "independent remeshes.",
+        "", "## Per-object", "",
+        "| Object | Tris | Non-manifold | Boundary | Zero-area | UV | VCol | Identity |",
+        "|---|---:|---:|---:|---:|:--:|:--:|:--:|",
+    ]
+    for r in rows:
+        lines.append(f"| `{r['name']}` | {r['tris']:,} | {r['non_manifold_edges']} | "
+                     f"{r['boundary_edges']} | {r['zero_area_faces']} | "
+                     f"{'y' if r['has_uv'] else '-'} | {'y' if r['has_vcol'] else '-'} | "
+                     f"{'y' if r['transform_identity'] else '-'} |")
+    open(os.path.join(ROOT, "reports/QUALITY_REPORT.md"), "w").write("\n".join(lines) + "\n")
+    print("QUALITY_DONE", json.dumps(tot), flush=True)
+
+
+if __name__ == "__main__":
+    main()

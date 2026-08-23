@@ -1,0 +1,687 @@
+{
+  "units": "metres",
+  "up_axis": "Z",
+  "forward": "-Y is the sea entrance",
+  "seed": 74219,
+  "quality": "working",
+  "sectors": {
+    "SM_Island_Arch": {
+      "verts": 8306,
+      "tris": 16204,
+      "bbox": [
+        [
+          -33.926998138427734,
+          -74.05899810791016,
+          11.628000259399414
+        ],
+        [
+          38.27299880981445,
+          -40.35900115966797,
+          43.24599838256836
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_Arch",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 1619
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_Beach": {
+      "verts": 3336,
+      "tris": 6094,
+      "bbox": [
+        [
+          -66.60099792480469,
+          -42.56700134277344,
+          -3.256999969482422
+        ],
+        [
+          66.39900207519531,
+          79.23400115966797,
+          4.76800012588501
+        ]
+      ],
+      "nanite": false,
+      "collision": {
+        "object": "COL_SM_Island_Beach",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 1340
+      },
+      "material": "MAT_Sand_Seabed",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_Cave_L": {
+      "verts": 14977,
+      "tris": 29308,
+      "bbox": [
+        [
+          -45.32699966430664,
+          -83.98100280761719,
+          -41.44599914550781
+        ],
+        [
+          -2.447000026702881,
+          1.8049999475479126,
+          29.67799949645996
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_Cave_L",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 2929
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_Cave_R": {
+      "verts": 14080,
+      "tris": 27614,
+      "bbox": [
+        [
+          6.504000186920166,
+          -74.04299926757812,
+          -41.44599914550781
+        ],
+        [
+          43.02299880981445,
+          1.8049999475479126,
+          28.086999893188477
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_Cave_R",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 2761
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_DeepSeabed": {
+      "verts": 97635,
+      "tris": 193050,
+      "bbox": [
+        [
+          -250.0,
+          -242.76800537109375,
+          -42.29899978637695
+        ],
+        [
+          251.197998046875,
+          258.43499755859375,
+          -10.96500015258789
+        ]
+      ],
+      "nanite": false,
+      "collision": {
+        "object": "UCX_SM_Island_DeepSeabed_00",
+        "type": "UCX convex hull",
+        "tris": 401
+      },
+      "material": "MAT_Sand_Seabed",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_EntranceSeabed": {
+      "verts": 1326,
+      "tris": 2446,
+      "bbox": [
+        [
+          -21.801000595092773,
+          -102.76699829101562,
+          -8.534000396728516
+        ],
+        [
+          21.599000930786133,
+          -39.766998291015625,
+          -1.3329999446868896
+        ]
+      ],
+      "nanite": false,
+      "collision": {
+        "object": "COL_SM_Island_EntranceSeabed",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 243
+      },
+      "material": "MAT_Sand_Seabed",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_InteriorCliff_01": {
+      "verts": 4789,
+      "tris": 9075,
+      "bbox": [
+        [
+          36.645999908447266,
+          -7.695000171661377,
+          -41.44599914550781
+        ],
+        [
+          72.4729995727539,
+          18.308000564575195,
+          38.04800033569336
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_InteriorCliff_01",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 907
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_InteriorCliff_02": {
+      "verts": 15897,
+      "tris": 31122,
+      "bbox": [
+        [
+          -0.5410000085830688,
+          17.954999923706055,
+          -41.44599914550781
+        ],
+        [
+          72.4729995727539,
+          82.68399810791016,
+          48.678001403808594
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_InteriorCliff_02",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 3112
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_InteriorCliff_03": {
+      "verts": 16679,
+      "tris": 32681,
+      "bbox": [
+        [
+          -71.927001953125,
+          17.954999923706055,
+          -41.44599914550781
+        ],
+        [
+          0.27300000190734863,
+          83.50499725341797,
+          41.948001861572266
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_InteriorCliff_03",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 3268
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_InteriorCliff_04": {
+      "verts": 4325,
+      "tris": 8128,
+      "bbox": [
+        [
+          -70.97699737548828,
+          -7.695000171661377,
+          -41.44599914550781
+        ],
+        [
+          -37.8849983215332,
+          18.174999237060547,
+          33.16999816894531
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_InteriorCliff_04",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 811
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_LagoonFloor": {
+      "verts": 3520,
+      "tris": 6776,
+      "bbox": [
+        [
+          -52.60100173950195,
+          -41.16699981689453,
+          -10.145999908447266
+        ],
+        [
+          41.19900131225586,
+          56.83399963378906,
+          -1.6699999570846558
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_LagoonFloor",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 1489
+      },
+      "material": "MAT_Sand_Seabed",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_OuterCliff_F_L": {
+      "verts": 9529,
+      "tris": 18580,
+      "bbox": [
+        [
+          -78.23899841308594,
+          -88.57499694824219,
+          -41.44599914550781
+        ],
+        [
+          -24.427000045776367,
+          -20.9950008392334,
+          25.878000259399414
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_OuterCliff_F_L",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 1857
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_OuterCliff_F_R": {
+      "verts": 6450,
+      "tris": 12433,
+      "bbox": [
+        [
+          27.822999954223633,
+          -70.69000244140625,
+          -41.44599914550781
+        ],
+        [
+          72.62200164794922,
+          -22.895000457763672,
+          22.077999114990234
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_OuterCliff_F_R",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 1242
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_OuterCliff_L": {
+      "verts": 23300,
+      "tris": 45784,
+      "bbox": [
+        [
+          -108.9209976196289,
+          -70.91600036621094,
+          -41.44599914550781
+        ],
+        [
+          -28.226999282836914,
+          43.60499954223633,
+          24.173999786376953
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_OuterCliff_L",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 4578
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_OuterCliff_R": {
+      "verts": 22681,
+      "tris": 44561,
+      "bbox": [
+        [
+          29.722999572753906,
+          -65.6449966430664,
+          -41.44599914550781
+        ],
+        [
+          113.56600189208984,
+          43.108001708984375,
+          24.92799949645996
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_OuterCliff_R",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 4455
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_OuterCliff_Rear_L": {
+      "verts": 24020,
+      "tris": 47287,
+      "bbox": [
+        [
+          -100.16500091552734,
+          33.154998779296875,
+          -41.44599914550781
+        ],
+        [
+          0.27300000190734863,
+          95.51899719238281,
+          29.67799949645996
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_OuterCliff_Rear_L",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 4728
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_OuterCliff_Rear_R": {
+      "verts": 19556,
+      "tris": 38497,
+      "bbox": [
+        [
+          -0.25,
+          33.154998779296875,
+          -41.44599914550781
+        ],
+        [
+          98.12300109863281,
+          102.05000305175781,
+          28.72800064086914
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_OuterCliff_Rear_R",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 3849
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_OuterShelf": {
+      "verts": 24615,
+      "tris": 47962,
+      "bbox": [
+        [
+          -140.8000030517578,
+          -133.56700134277344,
+          -12.255999565124512
+        ],
+        [
+          140.59800720214844,
+          147.8350067138672,
+          -1.218999981880188
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_OuterShelf",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 4796
+      },
+      "material": "MAT_Sand_Seabed",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_Plateau_L": {
+      "verts": 18871,
+      "tris": 36648,
+      "bbox": [
+        [
+          -106.22200012207031,
+          -83.25399780273438,
+          19.22800064086914
+        ],
+        [
+          -15.876999855041504,
+          92.98799896240234,
+          40.78300094604492
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_Plateau_L",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 8062
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_Plateau_R": {
+      "verts": 16727,
+      "tris": 32512,
+      "bbox": [
+        [
+          16.077999114990234,
+          -68.35600280761719,
+          19.22800064086914
+        ],
+        [
+          112.61399841308594,
+          102.76300048828125,
+          43.928001403808594
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_Plateau_R",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 7152
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_Plateau_Rear": {
+      "verts": 1724,
+      "tris": 3106,
+      "bbox": [
+        [
+          -16.82699966430664,
+          -78.94499969482422,
+          23.97800064086914
+        ],
+        [
+          16.42300033569336,
+          102.36499786376953,
+          41.11399841308594
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_Plateau_Rear",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 682
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    },
+    "SM_Island_RearRidge": {
+      "verts": 4519,
+      "tris": 8823,
+      "bbox": [
+        [
+          15.472999572753906,
+          41.70500183105469,
+          40.12799835205078
+        ],
+        [
+          65.1449966430664,
+          80.61599731445312,
+          67.78199768066406
+        ]
+      ],
+      "nanite": true,
+      "collision": {
+        "object": "COL_SM_Island_RearRidge",
+        "type": "COL simplified mesh -> assign as Complex Collision Mesh",
+        "tris": 882
+      },
+      "material": "MAT_Limestone_Layered",
+      "uv": "UVMap (Smart UV Project) - lightmap/bake only; runtime material is triplanar",
+      "vertex_colors": "MASKS: R=geology G=moss B=wetness A=sand"
+    }
+  },
+  "fbx": "exports/fbx/Island_Sectors.fbx",
+  "usd": "exports/usd/Island_Sectors.usdc",
+  "validation_cameras": {
+    "CAM_REF_01_EXTERIOR_WIDE": {
+      "loc": [
+        -4.48,
+        -1028.23,
+        9.27
+      ],
+      "rot_deg": [
+        91.34,
+        0.0,
+        -0.35
+      ],
+      "lens_mm": 153.05,
+      "sensor_mm": 36.0,
+      "res": [
+        1448,
+        1086
+      ],
+      "reference": "REF_01_EXTERIOR_WIDE"
+    },
+    "CAM_REF_02_ARCH_APPROACH": {
+      "loc": [
+        1.9,
+        -109.1,
+        6.0
+      ],
+      "rot_deg": [
+        93.01,
+        0.0,
+        -2.26
+      ],
+      "lens_mm": 30.36,
+      "sensor_mm": 36.0,
+      "res": [
+        1672,
+        941
+      ],
+      "reference": "REF_02_ARCH_APPROACH"
+    },
+    "CAM_REF_03_INTERIOR_UPWARD": {
+      "loc": [
+        6.0,
+        4.0,
+        1.8
+      ],
+      "rot_deg": [
+        116.0,
+        0.0,
+        8.0
+      ],
+      "lens_mm": 14.0,
+      "sensor_mm": 36.0,
+      "res": [
+        640,
+        1064
+      ],
+      "reference": "REF_03_INTERIOR_UPWARD"
+    },
+    "CAM_REF_04_LAGOON_TOPDOWN": {
+      "loc": [
+        2.0,
+        16.0,
+        196.0
+      ],
+      "rot_deg": [
+        9.0,
+        0.0,
+        2.0
+      ],
+      "lens_mm": 28.0,
+      "sensor_mm": 36.0,
+      "res": [
+        1920,
+        1038
+      ],
+      "reference": "REF_04_LAGOON_TOPDOWN"
+    },
+    "CAM_REF_05_CAVE_PASSAGE": {
+      "loc": [
+        2.71,
+        -50.0,
+        1.6
+      ],
+      "rot_deg": [
+        91.5,
+        0.0,
+        0.0
+      ],
+      "lens_mm": 35.0,
+      "sensor_mm": 36.0,
+      "res": [
+        1102,
+        620
+      ],
+      "reference": "REF_05_CAVE_PASSAGE"
+    },
+    "CAM_REF_06_ISLAND_AERIAL": {
+      "loc": [
+        -17.52,
+        -247.0,
+        202.0
+      ],
+      "rot_deg": [
+        51.4,
+        0.0,
+        -3.0
+      ],
+      "lens_mm": 41.04,
+      "sensor_mm": 36.0,
+      "res": [
+        1448,
+        1086
+      ],
+      "reference": "REF_06_ISLAND_AERIAL"
+    }
+  },
+  "scale_check": {
+    "seaplane_wingspan_m": 11.5,
+    "player_capsule_m": 1.8,
+    "unit_cube_m": 1.0,
+    "island_width_m": 222.49,
+    "island_depth_m": 191.34,
+    "island_height_m": 67.78
+  },
+  "degenerate_faces_removed": 3,
+  "seconds": 5.1
+}

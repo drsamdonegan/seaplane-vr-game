@@ -1,0 +1,224 @@
+"""Deterministic, rule-driven foliage scattering on the island surface."""
+import bpy, os, sys, math
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path: sys.path.insert(0, HERE)
+import noise as N
+import island_field as IF
+from params import P
+
+
+def mesh_arrays(ob):
+    me = ob.data
+    nv = len(me.vertices); nl = len(me.loops); npoly = len(me.polygons)
+    co = np.empty(nv*3, np.float32); me.vertices.foreach_get("co", co)
+    co = co.reshape(nv, 3)
+    li = np.empty(nl, np.int32); me.loops.foreach_get("vertex_index", li)
+    ls = np.empty(npoly, np.int32); me.polygons.foreach_get("loop_start", ls)
+    lt = np.empty(npoly, np.int32); me.polygons.foreach_get("loop_total", lt)
+    tri = li[np.stack([ls, ls+1, ls+2], 1)]           # marching-cubes output is triangles
+    att = me.color_attributes.get("MASKS")
+    if att is not None:
+        c = np.empty(nv*4, np.float32); att.data.foreach_get("color", c)
+        cols = c.reshape(nv, 4)
+    else:
+        cols = np.zeros((nv, 4), np.float32)
+    return co, tri, cols
+
+
+def sample_surface(co, tri, cols, n, seed):
+    """Area-weighted barycentric sampling. Returns positions, normals, masks."""
+    r = np.random.RandomState(seed)
+    v0, v1, v2 = co[tri[:, 0]], co[tri[:, 1]], co[tri[:, 2]]
+    cr = np.cross(v1-v0, v2-v0)
+    area = 0.5*np.linalg.norm(cr, axis=1)
+    tot = area.sum()
+    if tot <= 0: return (np.zeros((0, 3)),)*3
+    prob = area/tot
+    idx = r.choice(len(tri), size=n, p=prob)
+    u = r.rand(n); v = r.rand(n)
+    m = u+v > 1.0
+    u[m] = 1-u[m]; v[m] = 1-v[m]
+    w = 1-u-v
+    pos = v0[idx]*w[:, None] + v1[idx]*u[:, None] + v2[idx]*v[:, None]
+    nrm = cr[idx]
+    nrm = nrm/np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
+    c0, c1, c2 = cols[tri[idx, 0]], cols[tri[idx, 1]], cols[tri[idx, 2]]
+    msk = c0*w[:, None] + c1*u[:, None] + c2*v[:, None]
+    return pos, nrm, msk
+
+
+def poisson_thin(pos, radius, seed, cell=None):
+    """Grid-bucket thinning: keeps roughly one point per `radius` cell. O(n)."""
+    if len(pos) == 0: return np.zeros(0, bool)
+    cell = cell or radius
+    r = np.random.RandomState(seed)
+    order = r.permutation(len(pos))
+    key = np.floor(pos[:, :3]/cell).astype(np.int64)
+    seen = set()
+    keep = np.zeros(len(pos), bool)
+    for i in order:
+        k = (int(key[i, 0]), int(key[i, 1]), int(key[i, 2]))
+        if k in seen: continue
+        seen.add(k); keep[i] = True
+    return keep
+
+
+def rules(pos, nrm, msk, seed):
+    """Per-point species weights from height, slope, masks and distance to water/beach.
+
+    Returns (species_index, scale, yaw, keep_mask). Species order must match
+    the order the source collection is built in.
+    """
+    x, y, z = pos[:, 0], pos[:, 1], pos[:, 2]
+    up = np.clip(nrm[:, 2], -1, 1)
+    slope = np.degrees(np.arccos(np.clip(up, -1, 1)))          # 0 = flat, 90 = wall
+    R, G, B, A = msk[:, 0], msk[:, 1], msk[:, 2], msk[:, 3]
+
+    ps = P.get("plan_scale", 1.0); hs = P.get("height_scale", 1.0)
+    bx, by = P["beach_centre"][0]*ps, P["beach_centre"][1]*ps
+    d_beach = np.sqrt((x-bx)**2 + (y-by)**2)
+    lcx, lcy = P["lagoon_centre"][0]*ps, P["lagoon_centre"][1]*ps
+    d_lag = np.sqrt((x-lcx)**2 + (y-lcy)**2)
+
+    # broad exposure/moisture fields so the canopy is patchy, never uniform
+    patch = 0.5 + 0.5*N.fbm2(x, y, 0.016, 4, seed=seed+301)
+    fine = 0.5 + 0.5*N.fbm2(x, y, 0.075, 3, seed=seed+302)
+
+    flat = np.clip((up-0.25)/0.60, 0, 1)          # 1 on plateau, 0 on a wall
+    ledge = np.clip((up-0.02)/0.45, 0, 1)         # 1 on any usable shelf
+    high = N.smoothstep(2.5*hs, 12.0*hs, z)       # nothing in the wash zone
+    dry = N.smoothstep(1.0*hs, 6.0*hs, z)
+
+    # How far below the local cliff top this point sits. Evaluated from the same
+    # height field the geometry uses, so it is exact and costs nothing. Strata
+    # ledges create thousands of small up-facing patches ON the cliff face; without
+    # this gate the canopy bands down the cliffs instead of sitting on the plateau.
+    Htop = IF.top_height(x/ps, y/ps, P, 74219) * hs
+    below = Htop - z
+    plateau = N.smoothstep(20.0, 4.0, below)      # 1 on the plateau, 0 down a wall
+
+    # REF_06: the rear summit is BARE grey-white rock - the only large
+    # un-vegetated upper surface on the island. Keep it clear.
+    pkx, pky = P["peak_centre"][0]*ps, P["peak_centre"][1]*ps
+    d_peak = np.sqrt((x-pkx)**2 + (y-pky)**2)
+    bare_peak = N.smoothstep(P["peak_radius"]*ps*0.95, P["peak_radius"]*ps*0.42, d_peak) \
+                * N.smoothstep(34.0*hs*0.72, 46.0*hs*0.72, z)
+    veg_ok = np.clip(1.0 - bare_peak, 0.0, 1.0)
+
+    # Cliff faces must stay readable as pale layered rock. Strata ledges create
+    # countless small up-facing patches; allow only sparse cliff plants there.
+    face = N.smoothstep(30.0, 62.0, slope)
+    cliff_ok = np.clip(1.0 - 0.86*face, 0.06, 1.0)
+    # ...but the references clearly show greenery cascading over the cliff lip in
+    # patches, so the upper band of the face gets its own allowance.
+    spill = N.smoothstep(26.0, 4.0, below) * np.clip(patch*1.8 - 0.45, 0, 1)
+    cliff_ok = np.clip(cliff_ok + 0.85*spill, 0.06, 1.0)
+
+    w = {}
+    # 0 canopy broadleaf: the dominant mass on the plateau
+    w["broadleaf_a"] = plateau*flat*high*(0.35+1.20*patch)*(0.55+0.75*fine)
+    w["broadleaf_b"] = plateau*flat*high*(0.30+1.05*patch)*(0.50+0.85*(1-fine))
+    # 1 smaller tree: fills edges and thinner soil just below the rim
+    w["small_tree"] = N.smoothstep(26.0, 3.0, below)*ledge*high*(0.30+0.55*(1-patch))*0.75
+    # 2 palms: ridge and beach accents, never the bulk
+    ridge = plateau * N.smoothstep(0.55, 0.95, up) * N.smoothstep(14.0*hs, 30.0*hs, z)
+    beachside = N.smoothstep(56.0, 16.0, d_beach)*dry*N.smoothstep(9.0, 1.0, below)
+    w["palm_tall"] = (ridge*0.55 + beachside*0.9)*(0.35+0.9*fine)
+    w["palm_lean"] = (ridge*0.30 + beachside*0.8)*(0.30+0.8*patch)
+    # 3 shrubs / ferns: ledges, cracks, cliff shelves
+    w["shrub"] = ledge*dry*(0.45+0.8*G)*(0.5+0.7*fine)*(0.18+0.95*plateau+0.9*spill)*cliff_ok
+    w["fern"] = ledge*dry*(0.30+0.9*G)*N.smoothstep(0.0, 0.6, B*0.5+G*0.8)*(0.15+0.95*plateau)*cliff_ok
+    # 4 vines: steep faces and overhangs only
+    # vines hang from the rim and the arch underside, in patches - not everywhere
+    steep = N.smoothstep(58.0, 86.0, slope)
+    w["vine"] = 0.28*steep*N.smoothstep(9.0, 0.0, below)*(0.20+1.0*G)*np.clip(patch*1.6-0.35, 0, 1)
+    # 5 groundcover + moss: flat shelves
+    w["groundcover"] = flat*dry*(0.5+0.8*G)*0.55*plateau*cliff_ok
+    w["moss"] = 0.22*ledge*(0.2+1.2*G)*N.smoothstep(1.0*hs, 5.0*hs, z)*cliff_ok\
+                * np.clip(patch*1.5-0.3, 0, 1)
+    # 6 driftwood: the strand line only
+    w["driftwood"] = N.smoothstep(40.0, 8.0, d_beach)*N.smoothstep(5.0*hs, 0.4*hs, z)*flat*0.8
+
+    keys = list(w.keys())
+    W = np.stack([np.clip(w[k], 0, None) for k in keys], 1)
+    W *= veg_ok[:, None]                          # nothing on the bare summit
+
+    # steep bare cliff faces must stay readable -> no large plants there at all
+    big = np.array([k.startswith(("broadleaf", "small_tree", "palm")) for k in keys])
+    W[:, big] *= (1.0 - N.smoothstep(30.0, 55.0, slope))[:, None]
+    # keep the arch silhouette clear of large trees, per the references
+    ay = P["arch_y"]*ps
+    arch_zone = N.smoothstep(34.0, 12.0, np.abs(y-ay)) * N.smoothstep(30.0*hs, 12.0*hs, z)
+    W[:, big] *= (1.0 - 0.85*arch_zone)[:, None]
+
+    # Species are INDEPENDENT LAYERS, not a single categorical draw. A shrub and a
+    # canopy tree can occupy nearby ground; making them compete for one pick let the
+    # (numerous) understory starve the canopy, which is the mass the references need.
+    return keys, W, dict(slope=slope, up=up, patch=patch, d_beach=d_beach,
+                                below=below, plateau=plateau, R=R, G=G, B=B, A=A)
+
+
+# ---------------------------------------------------------------- plan scatter
+def plan_canopy_points(spacing, seed, jitter=0.42, margin=1.5):
+    """Jittered plan grid projected onto the island's top surface.
+
+    Area-weighted sampling of the mesh is dominated by cliff faces (all those
+    strata ledges carry enormous surface area), so the plateau ends up with too
+    few candidates to build a continuous canopy. Placing canopy trees on a plan
+    grid and projecting them onto the height field gives even, controllable
+    coverage of exactly the surface the references show as solid green.
+
+    Returns world-space positions, plus the analytic masks at those points.
+    """
+    ps = P.get("plan_scale", 1.0); hs = P.get("height_scale", 1.0)
+    rmax = max(P["outer_radii"]) + P["outer_noise_amp"] + P["macro_warp_amp"]
+    cx, cy = P["outer_centre"]
+    r = np.random.RandomState(seed)
+    step = spacing/ps                                   # design units
+    gx = np.arange(cx - rmax, cx + rmax + step, step)
+    gy = np.arange(cy - rmax, cy + rmax + step, step)
+    X, Y = np.meshgrid(gx, gy, indexing="ij")
+    X = X + (r.rand(*X.shape)-0.5)*step*2*jitter
+    Y = Y + (r.rand(*Y.shape)-0.5)*step*2*jitter
+    X = X.ravel(); Y = Y.ravel()
+
+    d_out = IF.outer_plan(X, Y, P, 74219)
+    H = IF.top_height(X, Y, P, 74219)
+    d_void, _ = IF.void_plan(X, Y, P, 74219)
+    expand = N.pwl(P["bowl_expand"], H)                 # the void is widest up here
+    warp = P["macro_warp_amp"] * N.fbm2(X, Y, P["macro_warp_freq"], 3, seed=74219+51)
+    micro = P["micro_amp"] * N.fbm3(X, Y, H*1.3, P["micro_freq"], 2, seed=74219+62)
+    ztop = H + warp*0.25 + micro*0.6                    # the surface the field builds
+
+    keep = (d_out < -margin) & ((d_void - expand) > margin)
+    # the arch roof is walkable rock but must not be forested over the opening
+    ay = P["arch_y"]
+    keep &= ~((np.abs(Y - ay) < P["arch_half_depth"] + 8.0) &
+              (np.abs(X - IF.channel_axis_at(ay, P)) < P["arch_span"]*0.5 + 10.0))
+
+    x = (X[keep]*ps).astype(np.float32)
+    y = (Y[keep]*ps).astype(np.float32)
+    z = (ztop[keep]*hs).astype(np.float32)
+    return np.stack([x, y, z], 1)
+
+
+def plan_rules(pos, seed):
+    """Canopy density / species weights at plan-scattered points."""
+    ps = P.get("plan_scale", 1.0); hs = P.get("height_scale", 1.0)
+    x, y, z = pos[:, 0], pos[:, 1], pos[:, 2]
+    patch = 0.5 + 0.5*N.fbm2(x, y, 0.014, 4, seed=seed+401)
+    fine = 0.5 + 0.5*N.fbm2(x, y, 0.060, 3, seed=seed+402)
+    pkx, pky = P["peak_centre"][0]*ps, P["peak_centre"][1]*ps
+    d_peak = np.sqrt((x-pkx)**2 + (y-pky)**2)
+    bare = N.smoothstep(P["peak_radius"]*ps*0.90, P["peak_radius"]*ps*0.35, d_peak) \
+           * N.smoothstep(44.0, 56.0, z)
+    veg_ok = np.clip(1.0 - bare, 0.0, 1.0)
+    bx, by = P["beach_centre"][0]*ps, P["beach_centre"][1]*ps
+    d_beach = np.sqrt((x-bx)**2 + (y-by)**2)
+    # the canopy thins near the rim and opens up behind the beach
+    density = np.clip(0.55 + 0.85*patch, 0, 1.4) * veg_ok
+    density *= (1.0 - 0.45*N.smoothstep(48.0, 16.0, d_beach))
+    palm_w = veg_ok * (0.16 + 0.55*N.smoothstep(30.0, 52.0, z)
+                       + 0.75*N.smoothstep(52.0, 18.0, d_beach)) * (0.35 + 0.9*fine)
+    return density, palm_w, veg_ok

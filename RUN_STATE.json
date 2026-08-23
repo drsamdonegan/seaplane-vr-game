@@ -1,0 +1,107 @@
+{
+  "status": "IN_PROGRESS",
+  "current_phase": "MATCHING_LOOP",
+  "blender_version": "5.2.0 LTS (fbe6228777e7, 2026-07-14)",
+  "master_file": "blender/Island_Master.blend",
+  "last_checkpoint": "blender/Island_Export.blend",
+  "active_seed": 74219,
+  "completed_phases": [
+    "ENV_LOCK",
+    "REFERENCE_ANALYSIS",
+    "CAMERA_SCALE",
+    "MACRO_BLOCKOUT",
+    "ARCH_AND_CAVE",
+    "GEOLOGY",
+    "BEACH_AND_SEABED",
+    "MATERIALS",
+    "VEGETATION",
+    "SHORELINE",
+    "LIGHTING",
+    "UNREAL_EXPORT",
+    "QUALITY_CHECKS"
+  ],
+  "reference_scores": {
+    "REF_01_EXTERIOR_WIDE": {
+      "silhouette_iou": 0.8478,
+      "d_luminance": 0.012,
+      "d_saturation": -0.039
+    },
+    "REF_02_ARCH_APPROACH": {
+      "silhouette_iou": 0.8973,
+      "d_luminance": -0.017,
+      "d_saturation": -0.146
+    },
+    "REF_03_INTERIOR_UPWARD": {
+      "silhouette_iou": 0.2018,
+      "d_luminance": -0.019,
+      "d_saturation": 0.325
+    },
+    "REF_04_LAGOON_TOPDOWN": {
+      "silhouette_iou": 0.6558,
+      "d_luminance": -0.002,
+      "d_saturation": 0.024
+    },
+    "REF_05_CAVE_PASSAGE": {
+      "silhouette_iou": 0.6082,
+      "d_luminance": 0.09,
+      "d_saturation": -0.285
+    },
+    "REF_06_ISLAND_AERIAL": {
+      "silhouette_iou": 0.7495,
+      "d_luminance": -0.006,
+      "d_saturation": -0.099
+    }
+  },
+  "known_defects": [
+    {
+      "id": "D010",
+      "sev": "high",
+      "desc": "REF_01 silhouette IoU 0.848 and REF_06 0.750 are below the 0.90 target. Remaining error is mostly canopy silhouette shape at the cliff line, not macro form."
+    },
+    {
+      "id": "D011",
+      "sev": "high",
+      "desc": "REF_03 cannot be matched without contradicting REF_04/REF_06 (bowl depth vs lagoon width). Documented in REFERENCE_ANALYSIS.md addendum; the build follows the two agreeing frames."
+    },
+    {
+      "id": "D012",
+      "sev": "med",
+      "desc": "Silhouette IoU is not a valid metric for REF_03/REF_05: their land masks cover 92-96% of frame. A value-ratio / opening-shape metric is needed for those views."
+    },
+    {
+      "id": "D013",
+      "sev": "med",
+      "desc": "Rear peak is 73 m against the brief's 50-65 m band, forced by REF_01's solved peak:cliff screen ratio."
+    },
+    {
+      "id": "D014",
+      "sev": "med",
+      "desc": "REF_05 renders brighter and less saturated than its reference (dSat -0.285). Its dark:light ratio of 0.16 conflicts with REF_06's high-key p10 of 0.51 under one lighting rig."
+    },
+    {
+      "id": "D015",
+      "sev": "low",
+      "desc": "Baked textures are 16 m reference swatches, not tiling maps."
+    },
+    {
+      "id": "D016",
+      "sev": "low",
+      "desc": "4 zero-area faces survive export cleanup at working resolution."
+    },
+    {
+      "id": "D017",
+      "sev": "high",
+      "desc": "Unreal runtime validation not performed - Unreal is not installed here."
+    }
+  ],
+  "next_actions": [
+    "Improve canopy silhouette at the cliff line to close the REF_01/REF_06 IoU gap.",
+    "Replace the silhouette metric for REF_03/REF_05 with a value-ratio + opening-shape score.",
+    "Run the package through Unreal and complete UNREAL_RUNTIME_VALIDATION."
+  ],
+  "blockers": [],
+  "last_successful_render": "renders/final",
+  "iteration": 36,
+  "method": "SDF (numpy) -> marching cubes -> Blender; silhouette-IoU parameter solver; render-compare-correct loop",
+  "updated": "2026-08-23 21:42:41"
+}

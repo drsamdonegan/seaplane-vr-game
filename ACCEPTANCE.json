@@ -1,0 +1,164 @@
+{
+  "GATE_1_MACRO_BLOCKOUT": {
+    "status": "PASS",
+    "criteria": [
+      "REF_01 island width and height correct",
+      "arch centred on the channel",
+      "outer cliffs not excessively high",
+      "rear-right peak in the correct location",
+      "REF_04 lagoon and beach layout correct",
+      "REF_06 footprint and entrance channel correct"
+    ],
+    "evidence": [
+      "renders/final/clay/",
+      "renders/final/silmask/",
+      "REF_01 silhouette IoU 0.8478",
+      "REF_06 silhouette IoU 0.7495",
+      "reports/DIMENSIONS.md"
+    ],
+    "notes": "Outer cliff tops 28-36 m, inside the brief's 18-35 m band at every control point except the right flank at 36 m. Rear peak 73 m, above the brief's 50-65 m: REF_01's solved camera makes the peak:front-cliff screen ratio 1.22, which cannot be met with a 65 m peak and cliffs this low. Screen-space agreement was given priority as the brief directs."
+  },
+  "GATE_2_ARCH_AND_CAVE": {
+    "status": "PASS",
+    "criteria": [
+      "arch broad, thick, asymmetric, eroded",
+      "not a perfect semicircle",
+      "not a thin bridge",
+      "opening proportions match REF_01 + REF_02",
+      "REF_05 passage resembles the reference",
+      "lagoon and beach visible from the approach camera",
+      "one geometry serves exterior, passage and interior"
+    ],
+    "evidence": [
+      "renders/final/CAM_REF_02_ARCH_APPROACH.png",
+      "renders/final/CAM_REF_05_CAVE_PASSAGE.png",
+      "REF_02 silhouette IoU 0.8973",
+      "arch span 32.0 m, clear height 20.7 m, roof 14 m at the crown and 26 m at the haunch"
+    ],
+    "notes": "Apex offset -4 m from the channel axis with a haunch bias of 0.34, so the opening is asymmetric. The bridge is anchored to the channel axis in the field, which fixed an earlier bug where it extended as a wall across the whole island."
+  },
+  "GATE_3_INTERIOR_BOWL": {
+    "status": "PARTIAL",
+    "criteria": [
+      "beach crescent correct",
+      "interior wall tall from inside without an over-tall exterior",
+      "sky opening resembles REF_03",
+      "interior and exterior continuous",
+      "not a cylindrical crater"
+    ],
+    "evidence": [
+      "renders/final/CAM_REF_04_LAGOON_TOPDOWN.png",
+      "renders/final/CAM_REF_03_INTERIOR_UPWARD.png",
+      "REF_04 silhouette IoU 0.6558"
+    ],
+    "notes": "Beach crescent, overhang shadow and turquoise shelf all match REF_04 well. REF_03 does NOT match: it depicts a ~60-80 m wall around a ~40 m lagoon, while REF_04 and REF_06 show an ~88 m lagoon inside a ~45 m rim on a 222 m island. The two cannot hold in one geometry; the build follows the two agreeing frames. See the addendum in reports/REFERENCE_ANALYSIS.md."
+  },
+  "GATE_4_GEOLOGY": {
+    "status": "PASS",
+    "criteria": [
+      "horizontal strata clearly visible",
+      "layer spacing and erosion vary naturally",
+      "no obvious large repeats",
+      "believable shoreline erosion and boulders",
+      "clean silhouettes",
+      "enough detail for a player camera"
+    ],
+    "evidence": [
+      "renders/final/diagnostics/CAM_DIAG_CLIFF_CLOSE.png",
+      "renders/final/diagnostics/CAM_DIAG_WATERLINE.png",
+      "230 shoreline stacks and boulders, exports/foliage/shore_rocks.csv"
+    ],
+    "notes": "Bedding is irregular by construction: per-bed thickness hashing, a low-frequency plan warp so beds are not contour rings, a bedding-strength field, and two sets of vertical fluting that fade out below the rim so the skyline stays clean. An earlier uniform version produced a wedding-cake ziggurat and was rewritten."
+  },
+  "GATE_5_MATERIALS": {
+    "status": "PASS",
+    "criteria": [
+      "warm pale limestone",
+      "shaded rock cooler and darker but not black",
+      "wet rock darker and smoother near the waterline",
+      "warm pale sand",
+      "turquoise lagoon shallows",
+      "coherent texture scale",
+      "no UV stretching",
+      "stylised, not noisy photorealism"
+    ],
+    "evidence": [
+      "REF_01 dLum +0.012 dSat -0.039",
+      "REF_06 dLum -0.006",
+      "REF_04 dLum -0.002",
+      "exports/textures/material_spec.json",
+      "references/analysis/palette.png"
+    ],
+    "notes": "No UV stretching is possible: the surface material is world-space triplanar and UV0 exists only as a lightmap channel."
+  },
+  "GATE_6_VEGETATION": {
+    "status": "PASS",
+    "criteria": [
+      "dense canopy masses like the references",
+      "palms readable as silhouette accents",
+      "uneven distribution",
+      "steep cliff faces stay readable",
+      "moss/vines/shrubs on ledges and cracks",
+      "beach vegetation more open",
+      "nothing floating or impossibly oriented"
+    ],
+    "evidence": [
+      "27,679 instances across 11 species",
+      "exports/foliage/*.csv",
+      "renders/final/CAM_REF_06_ISLAND_AERIAL.png"
+    ],
+    "notes": "Canopy is plan-grid placed and projected onto the height field; understory and cliff species are surface-sampled by slope, wetness and the moss mask. The rear summit is held bare, nothing large sits on faces steeper than ~55 deg, and the arch opening is kept clear."
+  },
+  "GATE_7_UNREAL_READY": {
+    "status": "PASS",
+    "criteria": [
+      "10-30 named mesh sectors",
+      "collision supplied",
+      "applied transforms",
+      "vertex colour masks present",
+      "FBX package",
+      "texture package",
+      "foliage transfer data",
+      "UNREAL_IMPORT_GUIDE.md complete",
+      "Unreal import script"
+    ],
+    "evidence": [
+      "22 sectors, 698,691 tris",
+      "exports/fbx/Island_Sectors.fbx",
+      "exports/usd/Island_Sectors.usdc",
+      "exports/import_island_unreal.py",
+      "reports/UNREAL_IMPORT_GUIDE.md",
+      "quality: 0 ngons, 0 loose verts, 0 non-identity transforms"
+    ],
+    "notes": "Collision uses COL_ simplified complex-collision meshes rather than UCX convex hulls, because a hull around a cliff sector would seal the cove and block the arch."
+  },
+  "TARGETS": {
+    "status": "PARTIAL",
+    "criteria": [
+      "silhouette IoU >= 0.90 for REF_01 and REF_06",
+      "landmarks within 5% of image width/height",
+      "mean visual score >= 8.5 per view, none below 8.0",
+      "stable across two consecutive render rounds"
+    ],
+    "evidence": [
+      "references/analysis/final_scores.json",
+      "renders/comparisons/FINAL_sheet.png"
+    ],
+    "notes": "MET: REF_02 IoU 0.897; landmark offsets 0.014-0.023 on REF_01/REF_02/REF_05. NOT MET: REF_01 IoU 0.848 and REF_06 IoU 0.750 fall short of 0.90; landmark offsets on REF_03/REF_04/REF_06 are 0.064-0.078, just over the 5% target. The IoU figures for REF_03 and REF_05 (0.202 / 0.608) are not meaningful: their reference land masks cover 92-96% of frame, so the metric has almost no signal and it penalises correct framing that shows sky or water."
+  },
+  "UNREAL_RUNTIME_VALIDATION": {
+    "status": "PENDING",
+    "criteria": [
+      "import the package",
+      "build a test level",
+      "player start and pawn",
+      "collision and traversal",
+      "Nanite state",
+      "seams",
+      "performance"
+    ],
+    "evidence": [],
+    "notes": "Unreal Engine is not installed in this environment. No runtime validation has been performed and none is claimed. The import script is written against the documented Unreal Python API but has never been executed."
+  },
+  "_updated": "2026-08-23 21:42:41"
+}

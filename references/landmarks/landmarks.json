@@ -1,0 +1,82 @@
+{
+  "_note": "Normalised image coordinates (0..1, origin top-left) read by the agent from grid overlays in references/landmarks/*_grid.png. These are the screen-space match targets.",
+  "REF_01_EXTERIOR_WIDE": {
+    "role": "front-on exterior, sea level, whole island + arch",
+    "aspect": 1.3333, "est_hfov_deg": 60, "est_cam_height_m": 3.0, "est_distance_m": 200,
+    "horizon_y": 0.633,
+    "island_bbox": {"x0": 0.061, "x1": 0.976, "y_top": 0.315, "y_waterline": 0.685},
+    "silhouette_points": [
+      [0.061, 0.560], [0.105, 0.500], [0.165, 0.440], [0.230, 0.398], [0.300, 0.400],
+      [0.370, 0.415], [0.430, 0.455], [0.470, 0.472], [0.520, 0.470], [0.570, 0.455],
+      [0.615, 0.395], [0.660, 0.318], [0.700, 0.330], [0.760, 0.395], [0.830, 0.410],
+      [0.900, 0.455], [0.950, 0.510], [0.976, 0.560]
+    ],
+    "arch_opening": {"x0": 0.455, "x1": 0.578, "y_apex": 0.505, "y_base": 0.600},
+    "rear_peak": {"x": 0.660, "y": 0.318},
+    "beach_strip": {"x0": 0.360, "x1": 0.600, "y": 0.572},
+    "notes": "Outer cliffs read as moderate (~20-32 m). Rear peak is the single tallest point, rear-centre-RIGHT. Saddle over the arch at y~0.47."
+  },
+  "REF_02_ARCH_APPROACH": {
+    "role": "close sea-level approach looking through the arch",
+    "aspect": 1.7778, "est_hfov_deg": 59, "est_cam_height_m": 2.0, "est_distance_to_arch_m": 70,
+    "arch_opening": {"x0": 0.360, "x1": 0.760, "y_apex": 0.280, "y_base": 0.720,
+                     "derived_span_m": 32.0, "derived_clear_height_m": 19.5},
+    "left_pier": {"x0": 0.285, "x1": 0.400}, "right_pier": {"x0": 0.720, "x1": 0.830},
+    "sky_through_arch": {"x0": 0.440, "x1": 0.720, "y0": 0.300, "y1": 0.520},
+    "interior_far_wall": {"x0": 0.420, "x1": 0.740, "y_top": 0.520, "y_base": 0.665},
+    "beach": {"x0": 0.355, "x1": 0.610, "y": 0.680},
+    "seaplane": {"x0": 0.517, "x1": 0.585, "y": 0.700},
+    "waterline_at_piers_y": 0.760,
+    "notes": "Arch roof is thick and asymmetric; apex offset slightly left of opening centre. Vines hang from the roof. Through the arch: far interior rim + open sky above it."
+  },
+  "REF_03_INTERIOR_UPWARD": {
+    "role": "on the beach looking up at the interior bowl",
+    "aspect": 0.6015, "est_vfov_deg": 78, "est_cam_height_m": 1.7, "est_pitch_deg": 34,
+    "sky_gap": {"x0": 0.180, "x1": 0.700, "y0": 0.020, "y1": 0.230},
+    "bowl_rim": [[0.10,0.34],[0.22,0.245],[0.35,0.225],[0.50,0.235],[0.63,0.275],[0.78,0.360],[0.90,0.470]],
+    "strata_band_count": 14,
+    "beach_line_y": 0.735,
+    "water_y0": 0.780,
+    "seaplane": {"x0": 0.160, "x1": 0.600, "y": 0.760},
+    "dark_side_walls": {"left_x1": 0.150, "right_x0": 0.860},
+    "notes": "The sunlit rear wall is strongly OVERHANGING/concave - a scooped bowl, not a vertical cylinder. 12-16 pale horizontal limestone strata. Dark near-vertical side walls frame left and right. Trees fringe the rim."
+  },
+  "REF_04_LAGOON_TOPDOWN": {
+    "role": "near-vertical aerial of lagoon + crescent beach",
+    "aspect": 1.849, "est_pitch_deg": 82, "est_altitude_m": 120,
+    "lagoon_water": {"x0": 0.280, "x1": 0.730, "y0": 0.330, "y1": 0.800},
+    "beach": {"x0": 0.415, "x1": 0.800, "y0": 0.270, "y1": 0.620,
+              "crescent_inner": [[0.42,0.40],[0.50,0.345],[0.60,0.335],[0.69,0.385],[0.755,0.470],[0.775,0.560]]},
+    "overhang_shadow": {"x0": 0.230, "x1": 0.560, "y0": 0.150, "y1": 0.480},
+    "rear_wall_strata": {"x0": 0.240, "x1": 0.700, "y0": 0.000, "y1": 0.330},
+    "canopy_ring": "vegetation ring occupies all four frame margins",
+    "seaplane": {"x0": 0.478, "x1": 0.585, "y": 0.535},
+    "notes": "Beach is a crescent hugging the NORTH-EAST (rear-right) inner shore. Deep blue water to the rear-left/south-west of the lagoon, pale turquoise shelf next to the beach. Cliff overhang casts a large shadow across the rear-left of the water."
+  },
+  "REF_05_CAVE_PASSAGE": {
+    "role": "inside the entrance passage looking in toward the sunlit interior",
+    "aspect": 1.7774, "est_cam_height_m": 1.5,
+    "passage_walls": {"left_x1": 0.330, "right_x0": 0.690},
+    "sunlit_interior_wall": {"x0": 0.330, "x1": 0.690, "y_top": 0.010, "y_base": 0.700},
+    "beach_band": {"y0": 0.690, "y1": 0.760},
+    "water_y0": 0.760,
+    "tent": {"x": 0.470, "y": 0.700},
+    "value_ratio_dark_to_light": 0.16,
+    "notes": "Passage walls are near-black silhouettes. The sunlit rear interior wall shows the strongest strata banding of all refs - warm cream lit bands with grey-brown shadowed undercuts. Strong value separation is the whole point of this shot."
+  },
+  "REF_06_ISLAND_AERIAL": {
+    "role": "oblique aerial, complete footprint",
+    "aspect": 1.3333, "est_pitch_deg": 42, "est_altitude_m": 210, "est_hfov_deg": 46,
+    "island_bbox": {"x0": 0.086, "x1": 0.963, "y0": 0.059, "y1": 0.900},
+    "rear_peak": {"x": 0.625, "y": 0.062, "bare_rock_extent": {"x0": 0.520, "x1": 0.735, "y0": 0.055, "y1": 0.300}},
+    "lagoon_visible": {"x0": 0.430, "x1": 0.620, "y0": 0.400, "y1": 0.560},
+    "beach": {"x0": 0.430, "x1": 0.600, "y0": 0.395, "y1": 0.480},
+    "interior_rear_wall": {"x0": 0.420, "x1": 0.580, "y0": 0.270, "y1": 0.420},
+    "channel": {"mouth": {"x0": 0.500, "x1": 0.575, "y": 0.880}, "throat": {"x0": 0.505, "x1": 0.560, "y": 0.600}},
+    "left_headland_tip": {"x": 0.300, "y": 0.830},
+    "right_headland_tip": {"x": 0.720, "y": 0.845},
+    "left_extreme": {"x": 0.086, "y": 0.470},
+    "right_extreme": {"x": 0.963, "y": 0.430},
+    "notes": "Horseshoe / C footprint opening toward the viewer (front, -Y). Rear peak is a BARE grey-white rock summit, rear-centre-right, the only large un-vegetated upper surface. Canopy is dense, lumpy, broadleaf, covering everything except the peak and the cliff faces. Shoreline is ringed with small stacks and boulders in white surf."
+  }
+}

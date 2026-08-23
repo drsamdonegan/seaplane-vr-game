@@ -1,0 +1,175 @@
+{
+  "convention": {
+    "vertex_colors": {
+      "R": "geological / alternate rock bed blend",
+      "G": "moss & plant hold",
+      "B": "wetness / waterline influence",
+      "A": "sand & sediment accumulation"
+    },
+    "projection": "TRIPLANAR / world-aligned. The marching-cubes meshes carry a Smart-UV lightmap channel only; do NOT drive the surface material from UV0.",
+    "units": "metres (Blender). Multiply by 100 for Unreal centimetres."
+  },
+  "limestone": {
+    "base_lit_linear": [
+      0.455,
+      0.402,
+      0.298
+    ],
+    "base_bed_linear": [
+      0.25,
+      0.222,
+      0.17
+    ],
+    "base_warm_linear": [
+      0.52,
+      0.452,
+      0.322
+    ],
+    "base_alt_linear": [
+      0.3,
+      0.28,
+      0.228
+    ],
+    "bed_period_m": 6.217,
+    "bed_thickness_jitter": 0.34,
+    "bed_dip": [
+      0.018,
+      -0.011
+    ],
+    "bed_warp_amplitude_m": 5.607,
+    "bed_warp_frequency": 0.0085,
+    "fracture_amplitude_m": 2.893,
+    "fracture_frequency": 0.055,
+    "roughness_dry": 0.8,
+    "roughness_wet": 0.26,
+    "wet_albedo_multiplier": [
+      0.5,
+      0.52,
+      0.55
+    ],
+    "moss_color_linear": [
+      0.03,
+      0.112,
+      0.022
+    ],
+    "macro_variation_frequency": 0.045,
+    "micro_detail_frequency": 26.0,
+    "fracture_voronoi_scale": 3.2
+  },
+  "sand": {
+    "dry_linear": [
+      0.615,
+      0.545,
+      0.392
+    ],
+    "damp_linear": [
+      0.3,
+      0.268,
+      0.205
+    ],
+    "deep_seabed_linear": [
+      0.0035,
+      0.0946,
+      0.1619
+    ],
+    "roughness_dry": 0.86,
+    "roughness_wet": 0.44,
+    "ripple_frequency": 9.0
+  },
+  "foliage": {
+    "canopy_light_linear": [
+      0.095,
+      0.275,
+      0.048
+    ],
+    "canopy_mid_linear": [
+      0.058,
+      0.196,
+      0.034
+    ],
+    "canopy_dark_linear": [
+      0.03,
+      0.112,
+      0.022
+    ],
+    "palm_leaf_linear": [
+      0.086,
+      0.252,
+      0.046
+    ],
+    "bark_linear": [
+      0.052,
+      0.04,
+      0.03
+    ],
+    "translucency_weight": 0.22,
+    "note": "two-sided, subsurface/translucency on; a plain opaque leaf renders the canopy as a dark lump"
+  },
+  "water": {
+    "note": "reconstruct with the Unreal water system or a custom material; the Blender surface is preview only",
+    "shallow_linear": [
+      0.0338,
+      0.2286,
+      0.287
+    ],
+    "lagoon_linear": [
+      0.0032,
+      0.0813,
+      0.1523
+    ],
+    "shelf_linear": [
+      0.0076,
+      0.1453,
+      0.2862
+    ],
+    "deep_linear": [
+      0.0012,
+      0.0723,
+      0.2271
+    ],
+    "foam_linear": [
+      0.9,
+      0.94,
+      0.96
+    ],
+    "depth_ramp_m": [
+      0.0,
+      2.6,
+      6.7,
+      11.2,
+      16.0
+    ],
+    "surf_band_depth_m": 5.5,
+    "specular_share": 0.42,
+    "sea_level_z_m": 0.0
+  },
+  "lighting": {
+    "sun_elevation_deg": 54.0,
+    "sun_azimuth_deg": -34.0,
+    "sun_color": [
+      1.0,
+      0.955,
+      0.885
+    ],
+    "sky_horizon_linear": [
+      0.4376,
+      0.5814,
+      0.7215
+    ],
+    "sky_zenith_linear": [
+      0.0203,
+      0.1483,
+      0.4235
+    ],
+    "note": "the painted references are HIGH KEY - p10 luminance 0.51. Use a strong sky/ambient term, not a hard sun-only key."
+  },
+  "baked_swatches": [
+    "textures/baked/T_Limestone_BaseColor.png",
+    "textures/baked/T_Limestone_Roughness.png",
+    "textures/baked/T_Limestone_Normal.png",
+    "textures/baked/T_SandSeabed_BaseColor.png",
+    "textures/baked/T_SandSeabed_Roughness.png",
+    "textures/baked/T_SandSeabed_Normal.png"
+  ],
+  "swatch_note": "16.0 m square samples of the procedural surface. Reference only - they are NOT tiling. Rebuild the runtime material in Unreal from the parameters above."
+}
