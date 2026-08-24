@@ -131,10 +131,10 @@ P = dict(
     # where blocks have fallen away, and the size of those blocks.
     bed_chip = 0.12,
     bed_chip_cell = 3.2,
-    bed_jog = 0.42,
+    bed_jog = 0.55,
     bed_jog_cell = 11.0,
     strata_period = 2.2,
-    strata_amp = 0.68,
+    strata_amp = 0.42,
     outer_strata_k = 1.7,      # the sea face keeps more relief than the cove
     bed_wobble_a = 0.55,       # bed thickness varies: phase remap, in beds
     bed_wobble_k1 = 6.3,
@@ -142,10 +142,15 @@ P = dict(
     bed_wobble_k2 = 2.7,
     # Measured span of the bedding tone chain on the REF_03 wall strip. Re-measure
     # with scripts/24_debug_fac.py after touching _bed_tone.
-    bed_fac_lo = 0.36,
-    bed_fac_hi = 0.98,
-    strata_line_w = 0.115,      # contact-line half width, in bed fractions
-    strata_line_gain = 0.55,
+    # A bed's tone varies along strike, not just from bed to bed: panel size in
+    # metres, and how much of the tone comes from the panel rather than the course.
+    bed_panel_cell = 13.0,
+    bed_panel_mix = 0.45,
+    bed_fac_lo = 0.128,
+    bed_fac_hi = 0.975,
+    strata_line_w = 0.030,
+    strata_line_w_var = 5.0,   # a few contacts open into thick marl seams      # contact-line half width, in bed fractions
+    strata_line_gain = 0.72,
     strata_line_fine_gain = 0.06,
     # --- high-frequency rock detail (shader only; below the 0.62 m voxel) -----
     # Marching cubes cannot carry anything under ~1.5 m, so the surface character
@@ -157,7 +162,7 @@ P = dict(
     joint_det_scale   = 0.42,
     joint_det_width   = 0.040,
     flute_det_scale   = 0.62,
-    det_joint_gain    = 0.32,
+    det_joint_gain    = 0.14,
     det_flute_gain    = 0.10,
     det_lamina_gain   = 0.30,
     det_rug_gain      = 0.60,
@@ -166,7 +171,7 @@ P = dict(
     bump_coarse_dist  = 0.42,
     bump_fine_str     = 0.75,
     bump_fine_dist    = 0.055,
-    groove_dirt       = 0.30,
+    groove_dirt       = 0.22,
     # Dry limestone scatters almost everything it receives. Anything under ~0.55
     # here reads as wet plastic, which is what the framing buttresses were doing.
     rock_rough_dry    = 0.94,
@@ -179,7 +184,7 @@ P = dict(
     strata_fine_div = 5.0,     # laminae per massive bed
     strata_fine_amp = 0.0,
     strata_master_every = 0.17,
-    strata_master_gain = 0.95,
+    strata_master_gain = 1.30,
     strata_lean = 0.1,
     strata_parting = 0.13,
     strata_parting_w = 0.055,
@@ -245,7 +250,10 @@ CAMERAS = {
     # match. Re-aimed at the rear-north wall under the summit; everything else about
     # the camera set is unchanged.
     "CAM_REF_03_INTERIOR_UPWARD": dict(
-        loc=(2.30, 20.80, 1.40), rot=(126.00, 0.00, -40.00), lens=34.00,
+        # Pitch solved against the reference's frame composition, not by eye: at 126
+        # a quarter of the frame was sky where the reference gives 4%, and the
+        # lagoon foreground it devotes 23% to had shrunk to 5%.
+        loc=(2.30, 20.80, 1.40), rot=(108.00, 0.00, -40.00), lens=34.00,
         res=(640, 1064), ref="REF_03_INTERIOR_UPWARD"),
     # REF_04 is internally inconsistent with the other references on scale: read
     # against the seaplane its lagoon is only ~30 m across, yet it shows no ocean

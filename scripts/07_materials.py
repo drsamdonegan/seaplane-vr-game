@@ -30,10 +30,10 @@ KEY = 1.62
 # The earlier albedos were far too orange for the rock (1.00 : 0.80 : 0.44), which
 # is what made the cliffs read as sandstone rather than limestone.
 ALBEDO = {
-    "limestone_lit":   (0.815, 0.770, 0.566),   # warm ivory, measured off REF_03
+    "limestone_lit":   (0.815, 0.780, 0.645),   # warm ivory, measured off REF_03
     "limestone_bed":   (0.068, 0.069, 0.054),   # recessed darker bed
-    "limestone_band":  (0.205, 0.186, 0.138),   # warm grey-brown course
-    "limestone_warm":  (0.845, 0.778, 0.556),   # warm drift, still not orange
+    "limestone_band":  (0.210, 0.196, 0.166),   # warm grey course
+    "limestone_warm":  (0.845, 0.795, 0.640),   # warm drift, still not orange
     "limestone_alt":   (0.300, 0.296, 0.240),
     # Measured against the reference masks on REF_01/04/06: the canopy was
     # rendering p50 104-118 where the references sit at 81-89, i.e. about 1.8x too
@@ -145,7 +145,7 @@ def _bed_phase_remap(nt, add, period, x=300, y=2100):
     return a2          # bed phase, in beds
 
 
-def _bed_tone(nt, ph, div):
+def _bed_tone(nt, tex, ph, div):
     """Per-bed tone, hashed off the bed INDEX at pixel resolution.
 
     The vertex R mask can only carry bedding as a value interpolated across
@@ -175,8 +175,37 @@ def _bed_tone(nt, ph, div):
     wn3 = _n(nt, "ShaderNodeTexWhiteNoise", 780, 1420, noise_dimensions='1D')
     nt.links.new(ffl.outputs[0], wn3.inputs["W"])
 
+    # Per-bed-per-PANEL tone. Up to here the tone was a pure function of the bed
+    # index, so a bed that is dark is dark for its entire length and the wall reads
+    # as a layer cake of parallel stripes running edge to edge. Real bedding
+    # changes along strike: the same course is grey here, buff fifteen metres on,
+    # and pinches out altogether further round. Hashing the bed index TOGETHER with
+    # a plan cell gives that, and keeps the courses continuous enough to still read
+    # as courses.
+    pxyz = _n(nt, "ShaderNodeSeparateXYZ", 300, 2000)
+    nt.links.new(tex.outputs["Object"], pxyz.inputs["Vector"])
+    def cell(sock, xx, yy):
+        d = _n(nt, "ShaderNodeMath", xx, yy, operation='DIVIDE')
+        _in(d, 1, P["bed_panel_cell"])
+        nt.links.new(sock, d.inputs[0])
+        f = _n(nt, "ShaderNodeMath", xx+160, yy, operation='FLOOR')
+        nt.links.new(d.outputs[0], f.inputs[0])
+        return f
+    cx = cell(pxyz.outputs["X"], 460, 2060)
+    cy = cell(pxyz.outputs["Y"], 460, 1920)
+    pv = _n(nt, "ShaderNodeCombineXYZ", 800, 2000)
+    nt.links.new(flo.outputs[0], pv.inputs["X"])
+    nt.links.new(cx.outputs[0], pv.inputs["Y"])
+    nt.links.new(cy.outputs[0], pv.inputs["Z"])
+    wnp = _n(nt, "ShaderNodeTexWhiteNoise", 960, 2000, noise_dimensions='3D')
+    nt.links.new(pv.outputs["Vector"], wnp.inputs["Vector"])
+    mp = _n(nt, "ShaderNodeMix", 960, 1840, data_type='FLOAT')
+    _in(mp, "Factor", P["bed_panel_mix"])
+    nt.links.new(wn.outputs["Value"], mp.inputs[2])
+    nt.links.new(wnp.outputs["Value"], mp.inputs[3])
+
     m1 = _n(nt, "ShaderNodeMix", 1120, 1700, data_type='FLOAT'); _in(m1, "Factor", 0.58)
-    nt.links.new(wn.outputs["Value"], m1.inputs[2])
+    nt.links.new(mp.outputs[0], m1.inputs[2])
     nt.links.new(wn2.outputs["Value"], m1.inputs[3])
     m2 = _n(nt, "ShaderNodeMix", 1280, 1700, data_type='FLOAT'); _in(m2, "Factor", 0.24)
     nt.links.new(m1.outputs[0], m2.inputs[2])
@@ -207,7 +236,7 @@ def _bed_lines(nt, tex, csep, ramp):
     nt.links.new(csep.outputs["Green"], add.inputs[1])
     ph = _bed_phase_remap(nt, add, P["strata_period"])
 
-    tone = _bed_tone(nt, ph, P["strata_fine_div"])
+    tone = _bed_tone(nt, tex, ph, P["strata_fine_div"])
     # Lateral break-up: a real bed thins and dies out along its length instead of
     # running as a uniform stripe all the way round the cliff.
     lat = _n(nt, "ShaderNodeTexNoise", 1400, 1900, noise_dimensions='3D')
@@ -217,14 +246,14 @@ def _bed_lines(nt, tex, csep, ramp):
     nt.links.new(tone.outputs["Result"], latmix.inputs[2])
     nt.links.new(lat.outputs["Fac"], latmix.inputs[3])
     # bias the tone with the vertex mask so the cliff drifts over tens of metres
-    bias = _n(nt, "ShaderNodeMix", 1440, 1700, data_type='FLOAT'); _in(bias, "Factor", 0.10)
+    bias = _n(nt, "ShaderNodeMix", 1440, 1700, data_type='FLOAT', label="dbg_biasout"); _in(bias, "Factor", 0.10)
     nt.links.new(latmix.outputs[0], bias.inputs[2])
     nt.links.new(csep.outputs["Red"], bias.inputs[3])
     # The tone chain's output spans roughly 0.36..0.98 on the wall, not 0..1, so
     # every colour stop below 0.36 was dead - the same failure that made the first
     # version of this ramp render a uniform mid-grey. Measure it with
     # scripts/24_debug_fac.py and re-expand here rather than moving the stops.
-    fnorm = _n(nt, "ShaderNodeMapRange", 1600, 1700, label="fac normalise")
+    fnorm = _n(nt, "ShaderNodeMapRange", 1600, 1700, label="dbg_fac")
     _in(fnorm, "From Min", P["bed_fac_lo"]); _in(fnorm, "From Max", P["bed_fac_hi"])
     _in(fnorm, "To Min", 0.0); _in(fnorm, "To Max", 1.0)
     fnorm.clamp = True
@@ -237,8 +266,24 @@ def _bed_lines(nt, tex, csep, ramp):
     mn = _n(nt, "ShaderNodeMath", 780, 860, operation='MINIMUM')
     nt.links.new(fr.outputs[0], mn.inputs[0])
     nt.links.new(inv.outputs[0], mn.inputs[1])
+    # Seam width varies contact to contact. A single width for every contact is
+    # the tell that separates ruled paper from rock: on the reference wall a few
+    # partings are thick dark bands and most are hairlines.
+    wfl = _n(nt, "ShaderNodeMath", 780, 700, operation='FLOOR')
+    nt.links.new(ph.outputs[0], wfl.inputs[0])
+    wnw = _n(nt, "ShaderNodeTexWhiteNoise", 940, 700, noise_dimensions='1D')
+    nt.links.new(wfl.outputs[0], wnw.inputs["W"])
+    wpow = _n(nt, "ShaderNodeMath", 1100, 700, operation='POWER'); _in(wpow, 1, 2.6)
+    nt.links.new(wnw.outputs["Value"], wpow.inputs[0])
+    wmul = _n(nt, "ShaderNodeMath", 1260, 700, operation='MULTIPLY')
+    _in(wmul, 1, P["strata_line_w"]*P["strata_line_w_var"])
+    nt.links.new(wpow.outputs[0], wmul.inputs[0])
+    wadd = _n(nt, "ShaderNodeMath", 1420, 700, operation='ADD')
+    _in(wadd, 1, P["strata_line_w"])
+    nt.links.new(wmul.outputs[0], wadd.inputs[0])
     line = _n(nt, "ShaderNodeMapRange", 940, 860)
     _in(line, "From Min", 0.0); _in(line, "From Max", P["strata_line_w"])
+    nt.links.new(wadd.outputs[0], line.inputs["From Max"])
     _in(line, "To Min", 1.0); _in(line, "To Max", 0.0)
     line.clamp = True
     nt.links.new(mn.outputs[0], line.inputs["Value"])
@@ -288,7 +333,7 @@ def _bed_lines(nt, tex, csep, ramp):
     nt.links.new(tot.outputs[0], tot2.inputs[1])
 
     # darken the bedding colour on the contact
-    dark = _n(nt, "ShaderNodeMix", 1100, 860, data_type='RGBA', blend_type='MIX')
+    dark = _n(nt, "ShaderNodeMix", 1100, 860, data_type='RGBA', blend_type='MIX', label="dbg_dark")
     lscale = _n(nt, "ShaderNodeMath", 1100, 1020, operation='MULTIPLY')
     _in(lscale, 1, P["strata_line_gain"])
     nt.links.new(line.outputs["Result"], lscale.inputs[0])
@@ -484,7 +529,7 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     # object space (as this used to) put the dark colour a few metres away from the
     # ledge that casts the shadow, so the rock read as painted stripes rather than
     # as recessed beds.
-    ramp = _n(nt, "ShaderNodeValToRGB", -700, -300, label="bedding")
+    ramp = _n(nt, "ShaderNodeValToRGB", -700, -300, label="dbg_ramp")
     # CONSTANT, not LINEAR. Bedding is a stack of different ROCKS - a marl course
     # and the limestone above it do not blend into one another over half a metre,
     # they meet at a plane. Interpolating between the stops is what produced a
@@ -494,13 +539,13 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     ramp.color_ramp.interpolation = 'CONSTANT'
     e = ramp.color_ramp.elements
     e[0].position = 0.00; e[0].color = (0.028, 0.029, 0.023, 1.0)   # dark grey, barely warm
-    e[1].position = 0.08; e[1].color = AL("limestone_bed", 0.90)
-    for pos, col in ((0.13, AL("limestone_band", 0.70)),
-                     (0.20, AL("limestone_band", 1.35)),
-                     (0.28, AL("limestone_lit", 0.86)),
-                     (0.44, AL("limestone_lit", 0.94)),
-                     (0.62, AL("limestone_lit", 1.00)),
-                     (0.82, AL("limestone_lit", 1.06))):
+    e[1].position = 0.022; e[1].color = AL("limestone_bed", 1.10)
+    for pos, col in ((0.042, AL("limestone_band", 0.85)),
+                     (0.065, AL("limestone_band", 1.40)),
+                     (0.090, AL("limestone_lit", 0.90)),
+                     (0.300, AL("limestone_lit", 1.00)),
+                     (0.560, AL("limestone_lit", 1.05)),
+                     (0.800, AL("limestone_lit", 1.10))):
         el = ramp.color_ramp.elements.new(pos); el.color = col
     # Fac is wired in _bed_lines(), which builds the per-bed tone; the vertex R mask
     # is folded in there as a low-frequency bias so large stretches of the cliff
@@ -550,7 +595,7 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     gmul = _n(nt, "ShaderNodeMath", -250, 620, operation='MULTIPLY')
     nt.links.new(sep.outputs["Green"], gmul.inputs[0])
     nt.links.new(mossn.outputs["Fac"], gmul.inputs[1])
-    gpow = _n(nt, "ShaderNodeMath", -60, 620, operation='POWER'); _in(gpow, 1, 0.55)
+    gpow = _n(nt, "ShaderNodeMath", -60, 620, operation='POWER', label="dbg_moss"); _in(gpow, 1, 1.60)
     nt.links.new(gmul.outputs[0], gpow.inputs[0])
     moss = _n(nt, "ShaderNodeMix", 130, -300, data_type='RGBA', blend_type='MIX')
     nt.links.new(gpow.outputs[0], moss.inputs["Factor"])
@@ -614,7 +659,7 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     radd = _n(nt, "ShaderNodeMath", 740, 300, operation='ADD')
     nt.links.new(rgh.outputs["Result"], radd.inputs[0])
     nt.links.new(rbs.outputs[0], radd.inputs[1])
-    rclamp = _n(nt, "ShaderNodeClamp", 880, 300)
+    rclamp = _n(nt, "ShaderNodeClamp", 880, 300, label="dbg_rough")
     _in(rclamp, "Min", 0.45); _in(rclamp, "Max", 1.0)
     nt.links.new(radd.outputs[0], rclamp.inputs["Value"])
     nt.links.new(rclamp.outputs[0], bsdf.inputs["Roughness"])
@@ -645,7 +690,7 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     gsc = _n(nt, "ShaderNodeMath", 500, 700, operation='MULTIPLY'); _in(gsc, 1, P["groove_dirt"])
     nt.links.new(dgroove, gsc.inputs[0])
     nt.links.new(gsc.outputs[0], ginv.inputs[1])
-    gdirt = _n(nt, "ShaderNodeMath", 800, 560, operation='MULTIPLY')
+    gdirt = _n(nt, "ShaderNodeMath", 800, 560, operation='MULTIPLY', label="dbg_cavity")
     nt.links.new(aop.outputs["Result"], gdirt.inputs[0])
     nt.links.new(ginv.outputs[0], gdirt.inputs[1])
     nt.links.new(gdirt.outputs[0], aomix.inputs["Factor"])

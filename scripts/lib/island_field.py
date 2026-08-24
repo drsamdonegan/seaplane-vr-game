@@ -646,8 +646,13 @@ class IslandField:
         flat = np.clip((up - 0.10)/0.80, 0, 1)
         high = N.smoothstep(1.5, 12.0, z)                 # nothing in the wash zone
         patch = 0.5 + 0.5*N.fbm3(x, y, z*0.6, 0.045, 4, seed=s+81)
-        ledge = np.clip(0.35 + 0.65*flat, 0, 1)
-        g = np.clip(high * ledge * (0.45 + 0.85*patch), 0, 1)
+        # A vertical face gets flat ~= 0, and the old floor of 0.35 handed it a
+        # third of full moss anyway - measured, the moss factor ran at a median of
+        # 0.63 across the entire cliff, which is what gave the limestone its olive
+        # cast and swallowed the bedding. Moss needs somewhere to sit: squaring the
+        # flatness term keeps it on ledges and out of the wall.
+        ledge = np.clip(0.02 + 0.98*flat*flat, 0, 1)
+        g = np.clip(high * ledge * (0.35 + 0.95*patch), 0, 1)
         sw = self.spur_weight(verts)
         g = np.maximum(g, 0.30*sw*(0.30 + 0.70*patch)*N.smoothstep(24.0, 44.0, z))
         return np.clip(g, 0, 1).astype(np.float32)

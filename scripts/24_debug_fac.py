@@ -12,12 +12,14 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out", default="renders/iterations/dbgfac")
 ap.add_argument("--node", default="bedding")     # node LABEL to tap
 ap.add_argument("--socket", default="Fac")
+ap.add_argument("--output", action="store_true",
+                help="tap the node's first OUTPUT instead of an input link")
 A = ap.parse_args(argv)
 
 m = bpy.data.materials["MAT_Limestone_Layered"]
 nt = m.node_tree
 ramp = next(n for n in nt.nodes if n.label == A.node)
-src = ramp.inputs[A.socket].links[0].from_socket
+src = ramp.outputs[0] if A.output else ramp.inputs[A.socket].links[0].from_socket
 em = nt.nodes.new("ShaderNodeEmission"); em.location = (1400, -600)
 out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
 nt.links.new(src, em.inputs["Color"])

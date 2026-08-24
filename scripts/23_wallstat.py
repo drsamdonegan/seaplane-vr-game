@@ -18,9 +18,14 @@ Y0, Y1 = 120, 820
 def rock_mask(a):
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     lum = a.mean(2)
-    foliage = (g > r + 10) & (g > b + 10)          # greens
-    water = (b > r + 25) & (b > g + 8)             # sky and lagoon blues
-    return ~(foliage | water) & (lum > 6)
+    foliage = (g > r + 10) & (g > b + 10)
+    # Sky, cloud and lagoon are all NEUTRAL-to-blue and bright; sunlit limestone is
+    # warm - the reference's ivory measures 207/202/180, a 27-level red bias, and
+    # mine is wider still. Testing only for blue let white cloud through as "rock",
+    # which pinned the 95th percentile at 255 and made every lighting rig look
+    # blown no matter what the cliff was doing.
+    sky = (b > r - 12) & (lum > 120)
+    return ~(foliage | sky) & (lum > 6)
 
 
 def stats(a):
