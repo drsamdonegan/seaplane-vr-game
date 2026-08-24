@@ -17,7 +17,7 @@ argv = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 ap = argparse.ArgumentParser()
 ap.add_argument("--save", action="store_true")
 ap.add_argument("--export", action="store_true")
-ap.add_argument("--count", type=int, default=230)
+ap.add_argument("--count", type=int, default=45)
 A = ap.parse_args(argv)
 
 VARIANTS = 5
@@ -45,7 +45,7 @@ def ring_points(n, seed):
     y = cy + np.sin(th)*rad
     # keep only points where the field says "just outside the rock"
     dd = IF.outer_plan(x, y, P, SEED)
-    keep = (dd > 0.5) & (dd < 20.0)
+    keep = (dd > 0.5) & (dd < 11.0)
     x, y = x[keep], y[keep]
     # and not inside the entrance channel (the passage must stay clear)
     ch, _ = IF.channel_field(x, y, P)
@@ -65,7 +65,9 @@ def main():
     BC.clear_collection("07_ROCK_DEBRIS")
     dst = BC.coll("07_ROCK_DEBRIS")
     src = BC.coll("08_VEGETATION_SOURCE")
-    rock = bpy.data.materials.get("MAT_Limestone_Layered") or BC.clay_material("MAT_Rock_Debris")
+    rock = (bpy.data.materials.get("MAT_Rock_Shore")
+            or bpy.data.materials.get("MAT_Limestone_Layered")
+            or BC.clay_material("MAT_Rock_Debris"))
     variants = []
     for i in range(VARIANTS):
         gen = FO.sea_stack if i < 3 else FO.boulder
@@ -82,7 +84,7 @@ def main():
     # bigger stacks in deeper water, pebbles on the shelf
     # These are shoreline rocks and small stacks, not headlands: the references show
     # them as a broken fringe a few metres high, not a boulder wall around the island.
-    scale = np.clip(0.30 + depth*0.16, 0.28, 1.15) * (0.60 + 0.75*rng.rand(n))
+    scale = np.clip(0.24 + depth*0.10, 0.22, 0.85) * (0.60 + 0.75*rng.rand(n))
     me = bpy.data.meshes.new("GN_ShorePoints")
     me.vertices.add(n)
     me.vertices.foreach_set("co", np.ascontiguousarray(pos, np.float32).ravel())

@@ -40,12 +40,12 @@ ALBEDO = {
     # rendering p50 104-118 where the references sit at 81-89, i.e. about 1.8x too
     # bright in linear. Tropical broadleaf in full sun is a much darker green than
     # an untuned albedo suggests.
-    "canopy_light":    (0.118, 0.240, 0.068),
-    "canopy_mid":      (0.068, 0.155, 0.047),
-    "canopy_dark":     (0.022, 0.062, 0.020),
-    "palm_leaf":       (0.074, 0.152, 0.050),
-    "sand":            (0.292, 0.271, 0.203),
-    "sand_damp":       (0.108, 0.103, 0.094),
+    "canopy_light":    (0.118, 0.173, 0.042),
+    "canopy_mid":      (0.068, 0.112, 0.029),
+    "canopy_dark":     (0.022, 0.045, 0.012),
+    "palm_leaf":       (0.074, 0.109, 0.031),
+    "sand":            (0.370, 0.325, 0.300),
+    "sand_damp":       (0.125, 0.115, 0.115),
 }
 
 def AL(name, mul=1.0):   # "A" collides with the argparse Namespace at module scope
@@ -1053,6 +1053,53 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     shm.clamp = True
     nt.links.new(shell.outputs["Distance"], shm.inputs["Value"])
 
+    # Cobbles. The reference lagoon floor is a rubble field of 20-50 cm limestone
+    # blocks, and it is the crisp light/dark of those - not the metre-scale
+    # patchiness - that says "you are looking through water". Measured on a
+    # water-free render the bed carried 2.2 units of high-pass luminance against
+    # the reference's 5.9: the large patches were there, the cobbles were not.
+    # Each cobble gets its own TONE from the Voronoi's per-cell colour; keying the
+    # colour off the cell EDGE instead renders as dark pepper, because an edge is a
+    # thin line between cells rather than the cell itself.
+    cob = _n(nt, "ShaderNodeTexVoronoi", -820, -200, feature='F1',
+             voronoi_dimensions='3D', label="cobbles")
+    _in(cob, "Scale", 1.7); _in(cob, "Randomness", 1.0)
+    nt.links.new(tex.outputs["Object"], cob.inputs["Vector"])
+    cobc = _n(nt, "ShaderNodeSeparateColor", -660, -140)
+    nt.links.new(cob.outputs["Color"], cobc.inputs["Color"])
+    cobtone = _n(nt, "ShaderNodeMapRange", -520, -140)
+    _in(cobtone, "From Min", 0.10); _in(cobtone, "From Max", 0.90)
+    _in(cobtone, "To Min", 0.0); _in(cobtone, "To Max", 1.0)
+    cobtone.clamp = True
+    nt.links.new(cobc.outputs["Red"], cobtone.inputs["Value"])
+    cob2 = _n(nt, "ShaderNodeTexVoronoi", -820, -360, feature='F1',
+              voronoi_dimensions='3D', label="cobbles fine")
+    _in(cob2, "Scale", 4.6); _in(cob2, "Randomness", 1.0)
+    nt.links.new(tex.outputs["Object"], cob2.inputs["Vector"])
+    cob2c = _n(nt, "ShaderNodeSeparateColor", -660, -320)
+    nt.links.new(cob2.outputs["Color"], cob2c.inputs["Color"])
+    cob2tone = _n(nt, "ShaderNodeMapRange", -520, -320)
+    _in(cob2tone, "From Min", 0.15); _in(cob2tone, "From Max", 0.85)
+    _in(cob2tone, "To Min", 0.0); _in(cob2tone, "To Max", 1.0)
+    cob2tone.clamp = True
+    nt.links.new(cob2c.outputs["Red"], cob2tone.inputs["Value"])
+    cobmix = _n(nt, "ShaderNodeMix", -380, -240, data_type='FLOAT')
+    _in(cobmix, "Factor", 0.42)
+    nt.links.new(cobtone.outputs["Result"], cobmix.inputs[2])
+    nt.links.new(cob2tone.outputs["Result"], cobmix.inputs[3])
+    cobsub = _n(nt, "ShaderNodeMath", -240, -240, operation='MULTIPLY')
+    nt.links.new(cobmix.outputs[0], cobsub.inputs[0])
+    nt.links.new(subm.outputs["Result"], cobsub.inputs[1])
+    # cell EDGES still drive relief, so each block casts its own little shadow
+    cobe = _n(nt, "ShaderNodeMapRange", -520, -460)
+    _in(cobe, "From Min", 0.02); _in(cobe, "From Max", 0.22)
+    _in(cobe, "To Min", 1.0); _in(cobe, "To Max", 0.0)
+    cobe.clamp = True
+    nt.links.new(cob.outputs["Distance"], cobe.inputs["Value"])
+    cobesub = _n(nt, "ShaderNodeMath", -360, -460, operation='MULTIPLY')
+    nt.links.new(cobe.outputs["Result"], cobesub.inputs[0])
+    nt.links.new(subm.outputs["Result"], cobesub.inputs[1])
+
     h1 = _n(nt, "ShaderNodeMath", -460, -760, operation='MULTIPLY')
     _in(h1, 1, P["sand_ripple_amp"])
     nt.links.new(rip.outputs["Result"], h1.inputs[0])
@@ -1072,9 +1119,14 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     hs2 = _n(nt, "ShaderNodeMath", 60, -960, operation='ADD')
     nt.links.new(hs1.outputs[0], hs2.inputs[0])
     nt.links.new(h3.outputs[0], hs2.inputs[1])
+    h4 = _n(nt, "ShaderNodeMath", 60, -1160, operation='MULTIPLY'); _in(h4, 1, 2.60)
+    nt.links.new(cobesub.outputs[0], h4.inputs[0])
+    hs3 = _n(nt, "ShaderNodeMath", 160, -1060, operation='ADD')
+    nt.links.new(hs2.outputs[0], hs3.inputs[0])
+    nt.links.new(h4.outputs[0], hs3.inputs[1])
     bump = _n(nt, "ShaderNodeBump", 240, -960, label="sand relief")
     _in(bump, "Strength", P["sand_bump_str"]); _in(bump, "Distance", P["sand_bump_dist"])
-    nt.links.new(hs2.outputs[0], bump.inputs["Height"])
+    nt.links.new(hs3.outputs[0], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
     # --- colour ---------------------------------------------------------------
@@ -1092,13 +1144,75 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     nt.links.new(gsc.outputs[0], c2.inputs["Factor"])
     nt.links.new(c1.outputs[2], c2.inputs[6])
     nt.links.new(deep.outputs[0], c2.inputs[7])
+    # --- patchy bottom -------------------------------------------------------
+    # A lagoon floor is never one tone: pale carbonate sand between darker rock and
+    # weed, at a scale of a few metres. It is the single strongest cue that you are
+    # looking THROUGH water rather than at a sheet of blue - measured, the reference
+    # lagoon carries 5.9 units of high-pass luminance where a smooth floor gave 1.3.
+    pat0 = _n(nt, "ShaderNodeTexNoise", -820, 120, noise_dimensions='3D',
+              label="bottom patches")
+    _in(pat0, "Scale", 0.19); _in(pat0, "Detail", 4.0); _in(pat0, "Roughness", 0.62)
+    nt.links.new(tex.outputs["Object"], pat0.inputs["Vector"])
+    patm = _n(nt, "ShaderNodeMapRange", -640, 120)
+    _in(patm, "From Min", 0.40); _in(patm, "From Max", 0.60)
+    _in(patm, "To Min", 0.0); _in(patm, "To Max", 1.0)
+    patm.clamp = True
+    nt.links.new(pat0.outputs["Fac"], patm.inputs["Value"])
+    pat1 = _n(nt, "ShaderNodeTexNoise", -820, -40, noise_dimensions='3D',
+              label="bottom pebbles")
+    _in(pat1, "Scale", 1.35); _in(pat1, "Detail", 5.0); _in(pat1, "Roughness", 0.55)
+    nt.links.new(tex.outputs["Object"], pat1.inputs["Vector"])
+    pat1m = _n(nt, "ShaderNodeMapRange", -640, -40)
+    _in(pat1m, "From Min", 0.41); _in(pat1m, "From Max", 0.59)
+    _in(pat1m, "To Min", 0.0); _in(pat1m, "To Max", 1.0)
+    pat1m.clamp = True
+    nt.links.new(pat1.outputs["Fac"], pat1m.inputs["Value"])
+    patsum = _n(nt, "ShaderNodeMix", -500, 120, data_type='FLOAT')
+    _in(patsum, "Factor", 0.62)
+    nt.links.new(patm.outputs["Result"], patsum.inputs[2])
+    nt.links.new(pat1m.outputs["Result"], patsum.inputs[3])
+    patg = _n(nt, "ShaderNodeMath", -360, 120, operation='MULTIPLY')
+    _in(patg, 1, 1.00)
+    nt.links.new(patsum.outputs[0], patg.inputs[0])
+    patw = _n(nt, "ShaderNodeMath", -220, 120, operation='MULTIPLY')
+    nt.links.new(patg.outputs[0], patw.inputs[0])
+    nt.links.new(subm.outputs["Result"], patw.inputs[1])
+    rockc = _n(nt, "ShaderNodeRGB", -360, 280)
+    rockc.outputs[0].default_value = AL("sand", 0.26)
+    patmix = _n(nt, "ShaderNodeMix", -320, -180, data_type='RGBA', blend_type='MIX')
+    nt.links.new(patw.outputs[0], patmix.inputs["Factor"])
+    nt.links.new(c2.outputs[2], patmix.inputs[6])
+    nt.links.new(rockc.outputs[0], patmix.inputs[7])
+
+    # Centre the cobble tone on zero before gating it, so DRY sand multiplies by
+    # exactly 1.0. Offsetting after the gate darkened the whole beach by the
+    # offset - the strand dropped from 214 to 196 with no cobbles anywhere near it.
+    cobcen = _n(nt, "ShaderNodeMath", -500, -420, operation='SUBTRACT')
+    _in(cobcen, 1, 0.5)
+    nt.links.new(cobmix.outputs[0], cobcen.inputs[0])
+    cobgain = _n(nt, "ShaderNodeMath", -360, -420, operation='MULTIPLY')
+    _in(cobgain, 1, 0.95)
+    nt.links.new(cobcen.outputs[0], cobgain.inputs[0])
+    cobgate = _n(nt, "ShaderNodeMath", -290, -520, operation='MULTIPLY')
+    nt.links.new(cobgain.outputs[0], cobgate.inputs[0])
+    nt.links.new(subm.outputs["Result"], cobgate.inputs[1])
+    cobadd = _n(nt, "ShaderNodeMath", -220, -420, operation='ADD'); _in(cobadd, 1, 1.0)
+    nt.links.new(cobgate.outputs[0], cobadd.inputs[0])
+    cobcol = _n(nt, "ShaderNodeCombineColor", -100, -420)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(cobadd.outputs[0], cobcol.inputs[nm])
+    cobmul = _n(nt, "ShaderNodeMix", -320, -60, data_type='RGBA', blend_type='MULTIPLY')
+    _in(cobmul, "Factor", 1.0)
+    nt.links.new(patmix.outputs[2], cobmul.inputs[6])
+    nt.links.new(cobcol.outputs[0], cobmul.inputs[7])
+
     # shell grit and mineral flecks lighten the dry strand
     spk = _n(nt, "ShaderNodeMix", -260, -180, data_type='RGBA', blend_type='MIX')
     spkc = _n(nt, "ShaderNodeRGB", -440, -420); spkc.outputs[0].default_value = AL("sand", 1.55)
     spf = _n(nt, "ShaderNodeMath", -440, -560, operation='MULTIPLY'); _in(spf, 1, 0.60)
     nt.links.new(shm.outputs["Result"], spf.inputs[0])
     nt.links.new(spf.outputs[0], spk.inputs["Factor"])
-    nt.links.new(c2.outputs[2], spk.inputs[6])
+    nt.links.new(cobmul.outputs[2], spk.inputs[6])
     nt.links.new(spkc.outputs[0], spk.inputs[7])
     # ripple crests catch a little more light than the troughs, in colour as well
     rc = _n(nt, "ShaderNodeMath", -260, -700, operation='MULTIPLY'); _in(rc, 1, 0.16)
@@ -1252,6 +1366,12 @@ def build_all():
         "broadleaf_mid": mat_leaf("MAT_Leaf_Broadleaf_Mid", AL("canopy_mid"), AL("canopy_dark", 1.4)),
         "broadleaf_dark": mat_leaf("MAT_Leaf_Broadleaf_Dark", AL("canopy_dark", 1.35), AL("canopy_dark")),
         "debris": mat_simple("MAT_Rock_Debris", C("rock_strata_dark", 1.05), 0.82),
+        # The shoreline rocks were carrying MAT_Limestone_Layered, whose colour is
+        # driven by vertex masks the instanced rocks do not have - every mask read
+        # as zero, so a fringe of pale limestone stacks rendered as dark brown lumps
+        # floating in the shallows. A plain pale limestone with no mask dependence.
+        "shorerock": mat_simple("MAT_Rock_Shore", AL("limestone_lit", 0.24), 0.80,
+                                **{"Specular IOR Level": 0.22}),
     }
     # Blender does not write zero-user datablocks. Only the limestone and seabed
     # materials get assigned here, so without a fake user every leaf, bark, sand

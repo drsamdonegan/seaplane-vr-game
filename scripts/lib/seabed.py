@@ -25,8 +25,14 @@ def height(X, Y, P, seed):
     # shallows tens of metres offshore on the island's narrow axes and right against
     # the rock on its wide ones, which reads as a pale halo instead of a surf line.
     d_coast = IF.outer_plan(X, Y, P, seed)          # negative inside the coastline
-    rise = N.smoothstep(P["surf_reach"], 0.0, d_coast)
-    z = z + (P["surf_shore_z"] - P["shelf_z"]) * rise
+    # Near-shore profile written as a function of distance from the COASTLINE, then
+    # blended into the radial deep field. A single smoothstep from the shelf to the
+    # shore packs a twelve-metre drop into sixteen metres of water, which renders as
+    # a white rim rather than the wide turquoise shelf the photographs show.
+    t = np.clip(np.maximum(d_coast, 0.0) / P["shelf_reach"], 0.0, 1.0)
+    z_near = P["surf_shore_z"] + (P["shelf_z"] - P["surf_shore_z"]) * t**P["shelf_pow"]
+    w = (1.0 - t)**P["shelf_blend"]
+    z = z*(1.0 - w) + z_near*w
 
     # --- lagoon floor: deepens toward the rear-left --------------------------
     # Same combined lagoon+alcove field the island is cut with, so the floor and
@@ -35,8 +41,16 @@ def height(X, Y, P, seed):
     inlag = N.smoothstep(2.0, -6.0, lagf)      # steep rim, not a wide pale shelf
     tx, ty = P["lagoon_floor_tilt"]
     tilt = ((X - lc[0])*tx + (Y - lc[1])*ty) / max(lr)
-    zl = P["lagoon_floor_z"] * np.clip(0.45 + 0.55*N.smoothstep(-1.0, 1.0, tilt), 0, 1)
+    # The basin is a WEDGE, not a dish. In the reference aerial you can read every
+    # boulder on the near half of the lagoon floor and the far half is navy; a floor
+    # that never comes shallower than six metres shows nothing anywhere, which is
+    # what made the water read as a flat blue disc.
+    zl = P["lagoon_floor_z"] * np.clip(0.10 + 0.90*N.smoothstep(-1.0, 1.0, tilt), 0, 1)
     z = z*(1-inlag) + zl*inlag
+    # Rubble on the lagoon floor: limestone blocks fallen off the rim. It is what
+    # gives the shallow half of the basin its texture through the water.
+    rub = 0.95*np.clip(N.ridged2(X, Y, 0.22, 3, seed=seed+99), 0, 1)**1.6
+    z = z + rub * inlag * N.smoothstep(-13.0, -1.0, z)
 
     # --- entrance channel floor ---------------------------------------------
     ch, _ = IF.channel_field(X, Y, P)
@@ -56,12 +70,22 @@ def height(X, Y, P, seed):
     # sand keeps its full height everywhere OUTSIDE the lagoon (u stays 0 there)
     # and floods the whole rear of the island.
     near_rim = N.smoothstep(5.0, -1.0, lagf)
-    cres = arc * near_rim * N.smoothstep(1.25, 0.12, u)
-    # A real beach: dry sand from the cliff foot out to ~0.6 of the band, a damp
-    # slope to the waterline at ~1.0, then shelving into the shallows.
-    zb = P["beach_back_z"]*(1.0 - N.smoothstep(0.60, 1.05, u)) \
-         - 8.5*N.smoothstep(1.02, 2.15, u)
-    z = z*(1-cres) + zb*cres
+    cres = arc * near_rim
+    # A real beach: dry sand from the cliff foot to the waterline, then a long,
+    # even shelving ramp into the basin. Taken as a MAXIMUM against the lagoon
+    # floor rather than blended over it, because a blend that fades out partway
+    # down the ramp leaves the floor to reassert itself and puts a submerged SILL
+    # across the middle of the bay - which is what the profile probe found: sand at
+    # +2.8, down to -3.7 at ten metres, back UP to -0.7 at twenty-two, then the
+    # basin. A beach can only ever make the bed shallower.
+    # The ramp is a POWER curve, not a smoothstep: a smoothstep is steepest in its
+    # middle, which puts the whole 0-3 m band - the bright turquoise the references
+    # live on - into about ten metres of shore. A square law keeps the first twenty
+    # metres inside three metres of water and then falls away.
+    tt = np.clip((u - 0.90) / max(P["beach_ramp_u"] - 0.90, 1e-3), 0.0, 1.0)
+    zb = P["beach_back_z"]*(1.0 - N.smoothstep(0.50, 0.92, u)) \
+         - P["beach_ramp_z"]*tt**P["beach_ramp_pow"]
+    z = z*(1-cres) + np.maximum(z, zb)*cres
 
     # --- natural variation ---------------------------------------------------
     # Reef relief on the shallow shelf. The references show the water around the
@@ -103,10 +127,20 @@ def masks(verts, P=None, seed=SEED):
     # Clean sand belongs to the beach and its immediate shallows. Applying it to
     # every shallow vertex turned the whole lagoon rim into a pale ring that the
     # references do not have - they meet forest and rock directly at the waterline.
-    A = np.clip(N.smoothstep(-6.0, 0.5, z)*N.smoothstep(74.0, 34.0, dbeach)*0.60
-                + N.smoothstep(52.0, 16.0, dbeach)*N.smoothstep(-6.0, 2.0, z)*0.80, 0, 1)
+    A = np.clip(N.smoothstep(-9.0, 0.5, z)*N.smoothstep(88.0, 40.0, dbeach)*0.62
+                + N.smoothstep(60.0, 18.0, dbeach)*N.smoothstep(-9.0, 2.0, z)*0.85, 0, 1)
+    # The shelf outside the island is pale limestone rubble and carbonate sand, not
+    # weed. Gating clean bed on distance from the BEACH left the whole outer shelf
+    # dark, and a dark bed under two metres of water is not turquoise: the reference
+    # aerial's water reaches p90 101/174/216 and the render could only manage
+    # 41/119/194, because the bright end of that distribution is not glitter, it is
+    # sunlight coming back off a pale bottom.
+    shelf = N.smoothstep(-11.0, -1.0, z) * (0.42 + 0.58*np.clip(
+        0.5 + 0.5*N.fbm2(x, y, 0.05, 3, seed=seed+98), 0, 1))
+    A = np.clip(np.maximum(A, 0.80*shelf), 0, 1)
     B = np.clip(N.smoothstep(2.6, -1.2, z), 0, 1)          # 1 = submerged
     R = np.clip(0.5 + 0.5*N.fbm2(x, y, 0.035, 4, seed=seed+94), 0, 1)
     G = np.clip(N.smoothstep(-2.0, -11.0, z)*(0.35+0.65*np.clip(
         0.5+0.5*N.fbm2(x, y, 0.09, 3, seed=seed+95), 0, 1)), 0, 1)
+    G = np.clip(G*(1.0 - 0.55*shelf), 0, 1)
     return R.astype(np.float32), G.astype(np.float32), B.astype(np.float32), A.astype(np.float32)

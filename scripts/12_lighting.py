@@ -67,10 +67,18 @@ def sky_world(strength, cloud_cover=0.52, cloud_gain=1.0, cloud_height=1.0):
     e = ramp.color_ramp.elements
     # REF_03 looks steeply upward, where the reference sky is a pale teal crowded
     # with cumulus - not the deep saturated blue a straight zenith gradient gives.
-    e[0].position = 0.00; e[0].color = L("sky_horizon", 1.35)
-    e[1].position = 1.00; e[1].color = L("sky_zenith", 2.30)
-    b1 = ramp.color_ramp.elements.new(0.10); b1.color = L("sky_zenith", 3.60)
-    b2 = ramp.color_ramp.elements.new(0.40); b2.color = L("sky_zenith", 3.00)
+    # Written as explicit linear radiances solved from the photographic targets, not
+    # from the painted palette. The palette's sky_horizon is a pale TEAL - green
+    # ahead of blue - and a sea seen from the air mirrors the sky a few degrees
+    # above the horizon, so every water surface in the build was reflecting green.
+    # Attributing it took two renders: with the glossy lobe off the ocean measured
+    # 2/98/127 against a target of 16/87/124, and with the scatter off instead it
+    # measured 39/71/94 - the reflection alone, green-dominant and blue-poor.
+    # Measured: T2 zenith 22/144/225, T1 upward 119/176/245, T3 horizon 97/173/217.
+    e[0].position = 0.00; e[0].color = (0.132, 0.479, 0.780, 1.0)   # horizon
+    e[1].position = 1.00; e[1].color = (0.009, 0.310, 0.838, 1.0)   # zenith
+    b1 = ramp.color_ramp.elements.new(0.10); b1.color = (0.115, 0.455, 0.800, 1.0)
+    b2 = ramp.color_ramp.elements.new(0.40); b2.color = (0.060, 0.385, 0.820, 1.0)
     mr = nd("ShaderNodeMapRange", -460, 160)
     sv(mr, 1, -0.02); sv(mr, 2, 0.75)
     nt.links.new(sep.outputs["Z"], mr.inputs[0])
@@ -121,11 +129,19 @@ def sky_world(strength, cloud_cover=0.52, cloud_gain=1.0, cloud_height=1.0):
     hue = nd("ShaderNodeHueSaturation", 900, -560)
     sv(hue, "Saturation", 0.34); sv(hue, "Value", 1.15)
     nt.links.new(mix.outputs[2], hue.inputs["Color"])
+    # ...and what the sea REFLECTS is the camera-visible sky, not the neutral
+    # bounce version. Splitting on "Is Camera Ray" handed every glossy ray the
+    # desaturated sky, so the ocean was mirroring a pale grey dome: that is where
+    # the open water's red pedestal of 38 came from against a reference red of 3.
+    # Split on "Is Diffuse Ray" instead - only the bounce is neutralised.
+    sat = nd("ShaderNodeHueSaturation", 900, 200)
+    sv(sat, "Saturation", 1.00); sv(sat, "Value", 1.00)
+    nt.links.new(mix.outputs[2], sat.inputs["Color"])
     lp = nd("ShaderNodeLightPath", 700, 320)
     pick = nd("ShaderNodeMix", 960, 60); pick.data_type = 'RGBA'
-    nt.links.new(lp.outputs["Is Camera Ray"], pick.inputs["Factor"])
-    nt.links.new(hue.outputs["Color"], pick.inputs[6])
-    nt.links.new(mix.outputs[2], pick.inputs[7])
+    nt.links.new(lp.outputs["Is Diffuse Ray"], pick.inputs["Factor"])
+    nt.links.new(sat.outputs["Color"], pick.inputs[6])
+    nt.links.new(hue.outputs["Color"], pick.inputs[7])
     nt.links.new(pick.outputs[2], bg.inputs["Color"])
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
     return w

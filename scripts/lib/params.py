@@ -83,7 +83,7 @@ P = dict(
     alcove_radii = (20.0, 14.0),
     alcove_rot_deg = 42.0,
     alcove_blend = 10.0,
-    beach_reach = 44.0,
+    beach_reach = 100.0,
     # Placed so the REF_03 camera looks BETWEEN them: each tip sits about 25 m out
     # at 24 deg off the view axis with a 4.5 m radius, which is 9 deg of angular
     # width - enough to hold the frame edge without closing over the wall behind.
@@ -246,32 +246,43 @@ P = dict(
     micro_freq = 0.32,
     undercut_z = 1.4,
     undercut_depth = 2.7,
-    beach_centre = (40.0, 58.0),
+    beach_centre = (44.0, 58.0),
     beach_arc_deg = 52.0,
     beach_radius = 38.0,
-    beach_width = 13.0,
-    beach_back_z = 2.8,
-    lagoon_floor_z = -7.6,
+    beach_width = 12.0,
+    beach_ramp_z = 15.0,      # metres the shelving ramp falls below the waterline
+    beach_ramp_u = 3.20,
+    beach_ramp_pow = 2.0,      # ...over this many beach_widths
+    beach_back_z = 2.2,
+    lagoon_floor_z = -15.0,
     lagoon_floor_tilt = (-0.9, -1.0),
     channel_floor_z = -5.2,
     shelf_radius = 126.0,
     # Depth (m) over which the water stops transmitting. The seabed mesh ends near
     # the island, so past it a transparent lobe shows sky through the sea.
     # Displaced wave geometry on the water mesh (metres).
-    wave_geo_amp     = 0.42,
+    wave_geo_amp     = 0.52,
+    wave_ripple_amp  = 0.130,  # metre-and-a-half wind ripple, everywhere
     wave_geo_freq    = 0.055,
-    wave_geo_shelter = 0.10,   # fraction of the swell that reaches inside the lagoon
-    wave_str_open    = 1.35,
-    wave_str_lagoon  = 0.55,
-    wave_dist_open   = 0.115,
-    wave_dist_lagoon = 0.035,
-    water_opaque_lo = 13.0,
-    water_opaque_hi = 26.0,
-    surf_ring_w = 9.5,        # metres either side of the coastline that surf breaks
-    surf_ring_gain = 1.05,
+    wave_geo_shelter = 0.22,   # fraction of the swell that reaches inside the lagoon
+    wave_str_open    = 2.40,
+    wave_str_lagoon  = 1.80,
+    wave_dist_open   = 0.170,
+    wave_dist_lagoon = 0.100,
+    water_opaque_lo = 18.0,
+    water_opaque_hi = 32.0,
+    surf_ring_w = 4.5,        # metres either side of the coastline that surf breaks
+    surf_ring_gain = 0.95,
     surf_reach = 16.0,        # metres offshore that the shallow apron extends
-    surf_shore_z = -0.9,
-    shelf_z = -13.0,
+    # The turquoise shelf. Photographs of this coast show a bright band 40-80 m
+    # wide hugging the cliff before the drop-off; a 16 m apron falling 12 m puts
+    # the whole gradient inside a couple of pixels, which is why the island had a
+    # white rim instead of a shelf.
+    shelf_reach = 90.0,       # metres offshore that the shelf profile reaches
+    shelf_pow   = 1.55,
+    shelf_blend = 0.60,       # <1 holds the near-shore terrace out further       # >1 keeps the near-shore end shallow for longer
+    surf_shore_z = -1.3,
+    shelf_z = -10.0,
     deep_radius = 190.0,
     deep_z = -34.0,
     voxel_blockout = 1.6,

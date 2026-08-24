@@ -26,12 +26,19 @@ NAME = "NOEXPORT_WaterPreview"
 # so the textbook coefficients land nowhere near. Red attenuates about four times
 # faster than green and eight times faster than blue, which is what makes a lagoon
 # turquoise over sand and navy over the drop-off.
-P_ABSORB = (0.220, 0.058, 0.026)
-P_MID_SCATTER = (0.010, 0.075, 0.135, 1.0)
-P_DEEP_SCATTER = (0.002, 0.036, 0.056, 1.0)
+# v2, re-solved against the PHOTOGRAPHIC targets in references/target_v2. The
+# painted references' lagoon sat at 54/121/129; a photograph of the same water
+# reads 3/98/103 in the basin and 3/81/134 out at sea - essentially NO red at all.
+# Red at 0.22/m leaves 11% of the bed's red showing through seven metres, which is
+# where the render's 60-red pedestal came from. Clear coastal water absorbs red
+# about five times faster than that.
+P_ABSORB = (0.55, 0.125, 0.090)
+# In-scatter is a RAMP over depth (see below); these are its two far ends.
+P_MID_SCATTER = (0.00020, 0.0175, 0.0420, 1.0)
+P_DEEP_SCATTER = (0.00005, 0.0400, 0.1900, 1.0)
 
 
-def build_surface(r_max=7000.0, n_r=200, n_a=480, near_step=4.0, collection=None):
+def build_surface(r_max=7000.0, n_r=300, n_a=720, near_step=0.7, pw=6.0, collection=None):
     """Polar water surface: fine near the island, coarse to the horizon.
 
     A square grid big enough to reach the horizon would be millions of vertices, and a
@@ -43,7 +50,12 @@ def build_surface(r_max=7000.0, n_r=200, n_a=480, near_step=4.0, collection=None
     ps = P.get("plan_scale", 1.0); hs = P.get("height_scale", 1.0)
     cy = P["outer_centre"][1]*ps
     i = np.arange(n_r + 1, dtype=np.float64)
-    r = near_step*i + r_max*(i/n_r)**4.0
+    # A 4th power spends its resolution too early: at 1.5 m near-step the lagoon
+    # was sampled at 1.5 m, and a 3 m ripple on a 1.5 m grid is two samples per
+    # wavelength - exactly the case marching cubes and everything else turns into
+    # a smooth wobble. A 6th power holds sub-metre cells out to about eighty
+    # metres, which covers the lagoon and the shelf, and still reaches 7 km.
+    r = near_step*i + r_max*(i/n_r)**pw
     th = np.linspace(0.0, 2*math.pi, n_a, endpoint=False)
     R, TH = np.meshgrid(r, th, indexing="ij")
     X = (R*np.cos(TH)).astype(np.float32)
@@ -68,11 +80,21 @@ def build_surface(r_max=7000.0, n_r=200, n_a=480, near_step=4.0, collection=None
     chop = (P["wave_geo_amp"]*0.42 *
             N.fbm2(xs*0.55, ys*1.0, P["wave_geo_freq"]*3.7, 3, seed=74219+22))
     wave_z = (swell + chop).astype(np.float32)
+    # A third octave at about a metre and a half. This is the scale that produces
+    # sun glitter and the fine broken texture the photographs are full of, and it
+    # only exists if the mesh can carry it: at the old 4 m polar step a 5 m chop was
+    # already below Nyquist and averaged away, which is why the sea rendered as a
+    # sheet of flat colour whatever the shader did.
+    ripple = (P["wave_ripple_amp"] *
+              N.fbm2(xs*1.0, ys*0.8, P["wave_geo_freq"]*6.5, 3, seed=74219+23))
     # ...and the sheltered lagoon is calm: swell that has crossed the ocean does not
     # get in. Fade the displacement out inside the outer coastline.
     d_out0 = SB.IF.outer_plan(xs, ys, P, 74219)
     exposed = N.smoothstep(-2.0, 26.0, d_out0).astype(np.float32)
     wave_z = wave_z * (P["wave_geo_shelter"] + (1.0 - P["wave_geo_shelter"])*exposed)
+    # Local wind ripple is NOT sheltered: a lagoon is calm in swell, not in wind,
+    # and the reference cove is covered in it.
+    wave_z = wave_z + ripple.astype(np.float32)
 
     verts = np.stack([X.ravel(), Y.ravel(), wave_z.ravel()], 1)
     nr, na = X.shape
@@ -242,16 +264,23 @@ def material(palette):
     # navy. Shallow water over sand scatters bright turquoise; deep water scatters
     # only the blue that is left after everything else has been absorbed.
     scat = nd("ShaderNodeValToRGB", -180, -80, label="in-scatter by depth")
-    scat.color_ramp.interpolation = 'B_SPLINE'
+    # LINEAR, not B-spline: a B-spline does not pass through its control points, so
+    # the value at a given depth is not the value written there and the ramp cannot
+    # be solved against a measurement.
+    scat.color_ramp.interpolation = 'LINEAR'
     se = scat.color_ramp.elements
-    se[0].position = 0.00; se[0].color = L("lagoon_shallow", 1.30, 1.10)
+    se[0].position = 0.00; se[0].color = (0.0008, 0.0300, 0.0300, 1.0)
     # Deep-sea scatter set explicitly rather than by palette lookup: ocean_deep's
     # own ratios are B/G = 3.1, and pushed further by saturation the open sea came
     # out violet. Measured on REF_01 the reference's sea sits at B/G = 1.38 with
     # very little red - navy, not indigo.
     se[1].position = 1.00; se[1].color = P_DEEP_SCATTER
-    s1 = scat.color_ramp.elements.new(0.20); s1.color = L("lagoon_shallow", 1.00, 1.20)
-    s2 = scat.color_ramp.elements.new(0.46); s2.color = P_MID_SCATTER
+    # Fac is depth/40, so these positions are 4.8 m, 14 m and 26 m. Blue has to stay
+    # low through the lagoon's depth band and only climb out at sea: one blue value
+    # that satisfies the 40 m ocean turns the 13 m basin into a swimming pool.
+    s1 = scat.color_ramp.elements.new(0.12); s1.color = (0.0005, 0.0260, 0.0300, 1.0)
+    s2 = scat.color_ramp.elements.new(0.35); s2.color = P_MID_SCATTER
+    s3 = scat.color_ramp.elements.new(0.65); s3.color = (0.00003, 0.0150, 0.0700, 1.0)
     nt.links.new(attr.outputs["Alpha"], scat.inputs["Fac"])
     smul = nd("ShaderNodeMix", 220, -20, data_type='RGBA', blend_type='MULTIPLY')
     sv(smul, "Factor", 1.0)
@@ -283,9 +312,26 @@ def material(palette):
     # feed the wave field back into the effective depth: fake refraction wobble
     wcen = nd("ShaderNodeMath", -440, -560, operation='SUBTRACT'); sv(wcen, 1, 0.5)
     nt.links.new(mixb.outputs[0], wcen.inputs[0])
-    wamp = nd("ShaderNodeMath", -300, -560, operation='MULTIPLY'); sv(wamp, 1, 1.1)
+    # This is the term that actually makes ripples VISIBLE from the air. At a 45
+    # degree view the surface is mostly transmission and in-scatter, neither of
+    # which uses the normal, so the bump only perturbs the four percent of the
+    # signal that is reflection - the sea rendered as a sheet of flat colour no
+    # matter how hard the bump was driven. Modulating the effective DEPTH puts the
+    # wave field into the colour itself, which is what the eye reads as texture on
+    # water seen from above.
+    wamp = nd("ShaderNodeMath", -300, -560, operation='MULTIPLY'); sv(wamp, 1, 3.2)
     nt.links.new(wcen.outputs[0], wamp.inputs[0])
-    nt.links.new(wamp.outputs[0], dm.inputs[1])
+    # ...but not in the shallows, where a 1.6 m wobble would swing the bed through
+    # the surface and strobe the waterline.
+    wgate = nd("ShaderNodeMapRange", -300, -420, label="wobble depth gate")
+    sv(wgate, "From Min", 0.0); sv(wgate, "From Max", 5.0)
+    sv(wgate, "To Min", 0.10); sv(wgate, "To Max", 1.0)
+    wgate.clamp = True
+    nt.links.new(dm0.outputs[0], wgate.inputs["Value"])
+    wgm = nd("ShaderNodeMath", -160, -560, operation='MULTIPLY')
+    nt.links.new(wamp.outputs[0], wgm.inputs[0])
+    nt.links.new(wgate.outputs["Result"], wgm.inputs[1])
+    nt.links.new(wgm.outputs[0], dm.inputs[1])
 
     # Chop scales with exposure. One wave amplitude for the whole disc is wrong in
     # both directions at once: sized for the sheltered lagoon the open sea comes out
@@ -329,7 +375,12 @@ def material(palette):
     nt.links.new(glow.outputs[0], body.inputs[1])
 
     gl = nd("ShaderNodeBsdfGlossy", 620, 440)
-    sv(gl, "Roughness", 0.010); sv(gl, "Color", (0.96, 0.97, 1.0, 1))
+        # Tinted, not white. A white mirror under a 40%-cloud sky lays an even pale
+    # wash over the whole sea - that pedestal is where the open ocean's red 38 came
+    # from, against a reference red of 3. Blue-tinting the reflection keeps the sun
+    # glints (which the references DO have, up to 123 red in the glitter path) and
+    # removes the broad cloud wash.
+    sv(gl, "Roughness", 0.008); sv(gl, "Color", (0.86, 0.92, 1.0, 1))
     nt.links.new(bump.outputs["Normal"], gl.inputs["Normal"])
     fres = nd("ShaderNodeFresnel", 620, 620); sv(fres, "IOR", 1.333)
     nt.links.new(bump.outputs["Normal"], fres.inputs["Normal"])
@@ -341,22 +392,37 @@ def material(palette):
     sv(fo_m, "Scale", (1.0, 0.30, 1.0))
     nt.links.new(tex.outputs["Object"], fo_m.inputs["Vector"])
     fo0 = nd("ShaderNodeTexNoise", -800, -260, noise_dimensions='3D')
-    sv(fo0, "Scale", 46.0); sv(fo0, "Detail", 8.0); sv(fo0, "Roughness", 0.78)
+    sv(fo0, "Scale", 95.0); sv(fo0, "Detail", 9.0); sv(fo0, "Roughness", 0.80)
     nt.links.new(fo_m.outputs["Vector"], fo0.inputs["Vector"])
     fo = nd("ShaderNodeMapRange", -640, -400)
-    sv(fo, "From Min", 0.42); sv(fo, "From Max", 0.60)
+    # A tight window on the noise turns a soft wash into lace. At 0.42-0.60 the
+    # surf rendered as a band of fog lying against the cliff; real surf is white
+    # where it breaks and clear water two metres away.
+    sv(fo, "From Min", 0.47); sv(fo, "From Max", 0.545)
     sv(fo, "To Min", 0.0); sv(fo, "To Max", 1.0)
     fo.clamp = True
     nt.links.new(fo0.outputs["Fac"], fo.inputs["Value"])
+    # ...and it must break ALONG the shore too, or the ring is a continuous collar.
+    fbrk0 = nd("ShaderNodeTexNoise", -800, -520, noise_dimensions='3D')
+    sv(fbrk0, "Scale", 7.0); sv(fbrk0, "Detail", 3.0); sv(fbrk0, "Roughness", 0.6)
+    nt.links.new(tex.outputs["Object"], fbrk0.inputs["Vector"])
+    fbrk = nd("ShaderNodeMapRange", -640, -520)
+    sv(fbrk, "From Min", 0.42); sv(fbrk, "From Max", 0.62)
+    sv(fbrk, "To Min", 0.15); sv(fbrk, "To Max", 1.35)
+    fbrk.clamp = True
+    nt.links.new(fbrk0.outputs["Fac"], fbrk.inputs["Value"])
+    fo_b = nd("ShaderNodeMath", -500, -400, operation='MULTIPLY')
+    nt.links.new(fo.outputs["Result"], fo_b.inputs[0])
+    nt.links.new(fbrk.outputs["Result"], fo_b.inputs[1])
     fmul = nd("ShaderNodeMath", -600, -260, operation='MULTIPLY')
     nt.links.new(sep.outputs["Green"], fmul.inputs[0])
-    nt.links.new(fo.outputs["Result"], fmul.inputs[1])
-    fgain = nd("ShaderNodeMath", -440, -260, operation='MULTIPLY'); sv(fgain, 1, 0.62)
+    nt.links.new(fo_b.outputs[0], fmul.inputs[1])
+    fgain = nd("ShaderNodeMath", -440, -260, operation='MULTIPLY'); sv(fgain, 1, 1.10)
     nt.links.new(fmul.outputs[0], fgain.inputs[0])
     fcl = nd("ShaderNodeClamp", -280, -260)
     nt.links.new(fgain.outputs[0], fcl.inputs["Value"])
     foamsh = nd("ShaderNodeBsdfDiffuse", 620, -160)
-    sv(foamsh, "Color", (0.80, 0.84, 0.86, 1)); sv(foamsh, "Roughness", 0.85)
+    sv(foamsh, "Color", (0.52, 0.56, 0.60, 1)); sv(foamsh, "Roughness", 0.85)
 
     # reflection share falls to nothing under foam - broken water is not a mirror
     finv = nd("ShaderNodeMath", 820, 620, operation='SUBTRACT'); sv(finv, 0, 1.0)
@@ -366,7 +432,7 @@ def material(palette):
     # wash lying across the far half of the lagoon - correct, and it reads as fog.
     # Holding it to 0.55 keeps the cliffs and sky legible in the reflection without
     # the milk.
-    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.24)
+    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.85)
     nt.links.new(fres.outputs[0], fcap.inputs[0])
     fmix = nd("ShaderNodeMath", 980, 620, operation='MULTIPLY')
     nt.links.new(fcap.outputs[0], fmix.inputs[0])
