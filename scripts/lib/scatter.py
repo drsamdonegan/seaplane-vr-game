@@ -124,27 +124,55 @@ def rules(pos, nrm, msk, seed):
     # Cliff faces must stay readable as pale layered rock. Strata ledges create
     # countless small up-facing patches; allow only sparse cliff plants there.
     face = N.smoothstep(30.0, 62.0, slope)
-    cliff_ok = np.clip(1.0 - 0.86*face, 0.06, 1.0)
+    # The floor was 0.06, which is effectively "no plants on the cliff at all". The
+    # reference wall is dotted with small green tufts wherever a ledge or a crack
+    # will hold soil - they are most of what tells you the rock is weathered and
+    # alive rather than freshly quarried. Only the SMALL species get this; big
+    # trees are still cut off the face further down.
+    cliff_ok = np.clip(1.0 - 0.72*face, 0.24, 1.0)
     cliff_ok = np.maximum(cliff_ok, bank*0.88)
     # ...but the references clearly show greenery cascading over the cliff lip in
     # patches, so the upper band of the face gets its own allowance.
     spill = N.smoothstep(15.0, 3.0, below) * np.clip(patch*1.9 - 0.62, 0, 1)
-    cliff_ok = np.clip(cliff_ok + 0.55*spill, 0.05, 1.0)
+    cliff_ok = np.clip(cliff_ok + 0.85*spill, 0.05, 1.0)
 
     w = {}
     # 0 canopy broadleaf: the dominant mass on the plateau
     w["broadleaf_a"] = plateau*flat*high*(0.35+1.20*patch)*(0.55+0.75*fine)
     w["broadleaf_b"] = plateau*flat*high*(0.30+1.05*patch)*(0.50+0.85*(1-fine))
     # 1 smaller tree: fills edges and thinner soil just below the rim
-    w["small_tree"] = N.smoothstep(26.0, 3.0, below)*ledge*high*(0.30+0.55*(1-patch))*0.75
+    # A continuous fringe along the rim: in REF_03 the lip is unbroken green.
+    w["small_tree"] = N.smoothstep(30.0, 3.0, below)*ledge*high*(0.45+0.65*(1-patch))*1.15
     # 2 palms: ridge and beach accents, never the bulk
     ridge = plateau * N.smoothstep(0.55, 0.95, up) * N.smoothstep(14.0*hs, 30.0*hs, z)
     beachside = N.smoothstep(56.0, 16.0, d_beach)*dry*N.smoothstep(9.0, 1.0, below)
     w["palm_tall"] = (ridge*0.55 + beachside*0.9)*(0.35+0.9*fine)
     w["palm_lean"] = (ridge*0.30 + beachside*0.8)*(0.30+0.8*patch)
     # 3 shrubs / ferns: ledges, cracks, cliff shelves
-    w["shrub"] = ledge*dry*(0.45+0.8*G)*(0.5+0.7*fine)*(0.18+0.95*plateau+0.9*spill)*cliff_ok
-    w["fern"] = ledge*dry*(0.30+0.9*G)*N.smoothstep(0.0, 0.6, B*0.5+G*0.8)*(0.15+0.95*plateau)*cliff_ok
+    w["shrub"] = ledge*dry*(0.45+0.8*G)*(0.5+0.7*fine)*(0.42+0.95*plateau+0.9*spill)*cliff_ok
+    w["fern"] = ledge*dry*(0.30+0.9*G)*N.smoothstep(0.0, 0.6, B*0.5+G*0.8)*(0.38+0.95*plateau)*cliff_ok
+    # Crack dwellers. `ledge` is (up - 0.02)/0.45, so on a near-vertical wall it is
+    # ~0 and the two lines above put nothing on the face at all. The reference wall
+    # is dotted with small tufts all the way down, rooted in the partings between
+    # beds rather than on anything you could call a shelf. Give the small species a
+    # face-going term of their own, patchy so it never reads as a lawn.
+    # The weight has to be large in absolute terms, not just non-zero: the sampler
+    # normalises by each species' MAXIMUM weight and then subtracts 0.12 before
+    # accepting, so anything under about 9% of the plateau's value is rejected
+    # outright. A modest face term therefore places literally nothing.
+    crack = face * high * np.clip(patch*2.6 - 1.42, 0, 1)
+    w["shrub"] = np.maximum(w["shrub"], 0.85*crack)
+    w["fern"] = np.maximum(w["fern"], 0.62*crack*N.smoothstep(0.0, 0.7, B*0.6+G*0.9+0.35))
+
+    # The rim fringe. In REF_03 the lip of the bowl is an unbroken green line
+    # against the sky; the render had bare rock showing through it, because `ledge`
+    # falls away exactly where the plateau rolls over into the cliff - which is
+    # where these trees actually grow. Same absolute-weight point as the crack term
+    # above: it has to clear the sampler's 0.12 acceptance floor to place anything.
+    lip = N.smoothstep(16.0, 0.0, below) * N.smoothstep(60.0, 34.0, slope) * high
+    w["small_tree"] = np.maximum(w["small_tree"], 1.35*lip*(0.45 + 0.75*patch))
+    w["shrub"] = np.maximum(w["shrub"], 0.95*lip*(0.35 + 0.85*patch))
+
     # 4 vines: steep faces and overhangs only
     # vines hang from the rim and the arch underside, in patches - not everywhere
     steep = N.smoothstep(58.0, 86.0, slope)

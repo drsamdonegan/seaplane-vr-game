@@ -95,7 +95,7 @@ CANOPY = {
     # because you can see the shadowed gaps BETWEEN its trees.
     "broadleaf_a": (4.1, 0.55),
     "broadleaf_b": (3.5, 0.52),
-    "small_tree":  (4.4, 0.34),
+    "small_tree":  (3.4, 0.34),
 }
 PALMS = {"palm_tall": (15.0, 0.58), "palm_lean": (18.0, 0.42)}
 

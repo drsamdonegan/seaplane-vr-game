@@ -70,10 +70,10 @@
   ],
   "blockers": [],
   "last_successful_render": "renders/final",
-  "iteration": 94,
+  "iteration": 95,
   "method": "SDF (numpy) -> marching cubes -> Blender; silhouette-IoU parameter solver; render-compare-correct loop",
-  "updated": "2026-08-24 14:01:38",
-  "focus": "Cliff realism: matte bedded limestone (user goal), REF_03 first",
+  "updated": "2026-08-24 18:15:56",
+  "focus": "Painted shadow pass; realistic cliffs, vegetation, water and beach",
   "notes": [
     "Cliff pass (iteration 93). Roughness floor raised from 0.26 to 0.68 and specular cut to 0.14: the wetness mask is pinned to 1.0 on the buttresses, so both framing spurs had been rendering as polished chrome.",
     "Final voxel 0.62 -> 0.45 m. A bed step narrower than about two voxels is not sampled, it is aliased, and marching cubes turns it into a smooth wobble whose phase drifts with the grid - that is what made the wall read as melted wax.",
@@ -81,10 +81,13 @@
     "Beds now jog at joints (noise.blocky2) and each bed's edge breaks into blocks independently of its neighbours.",
     "vertex_moss floored its ledge term at 0.35, so vertical faces got a third of full moss anyway - measured median 0.63 across the whole cliff. That was the olive cast.",
     "The bedding ramp's dark stops occupy 9% of its Fac range but were covering 40% of the wall; solved by bisection in scripts/28_fac_solve.py rather than by assumption.",
-    "Surface detail drives base colour as well as normal: under a sky-dominated rig a normal map barely shades, so the rock rendered as moulded plaster with the bump correctly wired.",
-    "REF_03 camera pitch solved against measured frame composition (126 -> 108): at 126 a quarter of the frame was sky where the reference gives 4%.",
-    "New tools: 21_cliff_iter.py (9 s single-frame), 22_bed_probe.py, 23_wallstat.py, 24_debug_fac.py, 25_light_sweep.py, 26_cam_compose.py, 28_fac_solve.py, cliffcmp.py, hero.sh.",
-    "Per-panel bedding DIP (noise.panel_tilt): a jog moves a panel up or down but leaves its courses parallel to the next panel's, so the wall still read as one set of contour lines. Giving each panel its own dip is what finally stopped it looking like a topographic map."
+    "PAINTED SHADOW PASS: IslandField.vertex_sun marches the SDF toward the key light and bakes soft sun visibility into CAVITY.B; the shader lifts and flattens the lit side and deepens the shadow side. It must run BEFORE the cavity and groove detail multiplies in - applied afterwards it flattens away the bedding and the wall renders as a plaster sheet.",
+    "The pass could not do the job alone: the buttresses stood 58 m, level with the rim, and threw a hard diagonal shadow across the whole back wall. The reference's framing masses are foreground silhouette, not shadow casters. At 40 m the wall lights evenly.",
+    "Sun azimuth cannot give both halves of the reference: -70 produces its dark framing masses but loses the bright wall (p75 129), -40 produces the wall but leaves the frames at 70. That is what the painted pass is for.",
+    "Canopy: clumps give a crown mass but never edge - a ball is convex from every angle. Leaf sprays (foliage._leaf_cluster) put spikes and holes back into the silhouette. Crown spacing 2.4-2.9 m to 3.5-4.1 m so the shadowed gaps between trees show.",
+    "Palm fronds are pinnate now, not solid blades: a blade is a bright green paddle and from above a crown of them read as a lime starburst.",
+    "Water: the lagoon blended one flat dark teal in with weight (1 - depth), i.e. most strongly where it is SHALLOWEST - backwards. It is a depth ramp now, the lagoon floor is masked as sand, and the Fresnel share went 0.13 to 0.62 so a grazing view reflects the cliffs.",
+    "Cliff plants: the scatter normalises each species by its own MAXIMUM weight then subtracts 0.12 before accepting, so a modest face term places literally nothing. Crack-dwelling shrubs and ferns needed an absolute weight, not just a non-zero one."
   ],
   "fixed_defects": [
     "07_materials.py built the leaf/bark/sand materials but never assigned them, so Blender dropped them as zero-user datablocks on save and the whole canopy rendered as one flat clay green. Fixed with use_fake_user.",
@@ -92,10 +95,10 @@
     "_bed_lines() rewired the shader graph with `l.from_node is ramp`; bpy returns a fresh wrapper per access so the test never matched and every bedding contact line was computed and then discarded."
   ],
   "open_items": [
-    "REF_03 wall p75 is 137 against the reference's 182. The reference is a painting: half its rock is dark framing cliff and the other half a flat ivory plateau, with almost nothing between. A physically-lit concave bowl always fills that gap with its own shadow gradient. Closing it needs a painted shadow pass, not another lighting solve.",
-    "Bed contacts still run further along strike than the reference's, which break into offset slabs every few metres. bed_jog and bed_chip improve this but do not fully reproduce it.",
-    "The rear peak rises behind the centre of the REF_03 rim as a spike; the reference shows the rim dipping there. REF_01 and REF_06 both want the peak, so this is the D011 reference conflict, not a bug.",
-    "Canopy crowns still read as clumped blobs at close range; the REF_04 palms render as bright starbursts.",
+    "REF_03 wall p95 is 233 against the reference's 196: the sunlit rock clips. The reference's bright plateau is a painted flat; a physical surface with real relief keeps a top decile.",
+    "The rear peak rises behind the centre of the REF_03 rim as a spike where the reference dips. REF_01 and REF_06 both want that peak - this is the D011 reference conflict, not a bug.",
+    "The lagoon reads as a heart in REF_04 because the two REF_03 framing buttresses pinch its waist. The references disagree here: REF_03 needs the buttresses, REF_04 shows a round pool.",
+    "Lagoon short axis is 65 m against the brief's 75-95 m band (long axis 76 m is in band).",
     "Unreal runtime validation still not performed - Unreal is not installed here."
   ],
   "grade": {
@@ -118,11 +121,11 @@
         196
       ],
       "render": [
-        24,
-        53,
-        83,
-        139,
-        198
+        20,
+        52,
+        108,
+        171,
+        233
       ]
     },
     "REF_03_frame_composition": {
@@ -134,17 +137,35 @@
       "render": {
         "sky": 0.063,
         "water": 0.287,
-        "rock": 0.834
+        "rock": 0.857
       }
     },
-    "REF_03_band_period_px": {
+    "REF_04_lagoon_mean_RGB": {
       "reference": [
-        119
+        53.8,
+        121.2,
+        128.7
       ],
       "render": [
-        87,
-        94,
-        112
+        64.0,
+        124.4,
+        134.4
+      ]
+    },
+    "REF_04_sand_frame_cover": {
+      "reference": 0.0598,
+      "render": 0.0647
+    },
+    "REF_06_canopy_p25_p50_p75": {
+      "reference": [
+        65,
+        92,
+        121
+      ],
+      "render": [
+        78,
+        96,
+        121
       ]
     },
     "REF_06_rock_mean_RGB": {
@@ -174,12 +195,12 @@
   },
   "export_stats": {
     "objects": 44,
-    "tris": 736357,
+    "tris": 726507,
     "ngons": 0,
     "zero_area": 0,
     "loose": 0,
     "non_identity": 0,
     "flipped": 4,
-    "boundary": 25365
+    "boundary": 24835
   }
 }
