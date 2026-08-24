@@ -573,11 +573,29 @@ class IslandField:
         # A: sediment / sand - low, flat, near the beach and lagoon floor
         bx, by = p["beach_centre"]
         dbeach = np.sqrt((x-bx)**2 + (y-by)**2)
-        A = np.clip(N.smoothstep(9.0, 1.0, z) * N.smoothstep(70.0, 24.0, dbeach)
+        A = np.clip(N.smoothstep(9.0, 1.0, z) * N.smoothstep(88.0, 30.0, dbeach)
                     + 0.25*N.smoothstep(2.5, -3.0, z), 0, 1)
         # No sand on the buttresses - they are wet mossy rock standing in the water,
         # and letting the sediment mask onto them washed them back to pale limestone.
+        # The lagoon FLOOR is sand, not wet rock. Measured on REF_04 the reference's
+        # water reads RGB 54/121/129 - bright turquoise - because you are looking
+        # through a few metres of clear water at a pale sand bottom. Rendering that
+        # floor as dark wet limestone gave 10/81/100, a navy pool, and no amount of
+        # tinting the water fixes a dark bottom.
+        lagf = lagoon_plan(x, y, p, s)
+        inlag = N.smoothstep(6.0, -12.0, lagf)
+        sub = N.smoothstep(1.0, -4.0, z)
+        A = np.clip(np.maximum(A, 0.95*inlag*sub), 0, 1)
+        # ...and a strand ABOVE the waterline all round the lagoon's inner shore.
+        # The reference's beach is a crescent wrapping the pool, not the single
+        # radial wedge one beach_centre produces; sand covers 6.0% of its frame
+        # against the render's 3.3%.
+        strand = N.smoothstep(9.0, -14.0, lagf) * N.smoothstep(3.4, -0.4, z)
+        A = np.clip(np.maximum(A, 0.90*strand), 0, 1)
         A = A * (1.0 - 0.95*sw)
+        # ...and sand does not read as wet rock, so pull the wetness back where the
+        # sediment has taken over.
+        B = np.clip(B*(1.0 - 0.75*inlag*sub), 0, 1)
         return R, None, B, A     # G is filled in by the caller (needs normals)
 
     def vertex_cavity(self, F, verts, normals, radii=(1.0, 2.2, 4.0, 7.0)):

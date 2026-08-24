@@ -43,7 +43,7 @@ P = dict(
     lagoon_centre = (0.0, 20.0),
     lagoon_radii = (42.0, 36.0),
     lagoon_rot_deg = -8.0,
-    lagoon_noise_amp = 5.0,
+    lagoon_noise_amp = 2.2,
     # Interior wall profile. `bowl_expand` is a HORIZONTAL offset applied to the
     # void with height; the sector weight below decides its sign, so the same table
     # produces both shapes the references show:
@@ -83,7 +83,7 @@ P = dict(
     alcove_radii = (20.0, 14.0),
     alcove_rot_deg = 42.0,
     alcove_blend = 10.0,
-    beach_reach = 26.0,
+    beach_reach = 44.0,
     # Placed so the REF_03 camera looks BETWEEN them: each tip sits about 25 m out
     # at 24 deg off the view axis with a 4.5 m radius, which is 9 deg of angular
     # width - enough to hold the frame edge without closing over the wall behind.
@@ -238,7 +238,7 @@ P = dict(
     beach_centre = (40.0, 58.0),
     beach_arc_deg = 52.0,
     beach_radius = 38.0,
-    beach_width = 9.0,
+    beach_width = 13.0,
     beach_back_z = 2.8,
     lagoon_floor_z = -7.6,
     lagoon_floor_tilt = (-0.9, -1.0),
@@ -292,7 +292,7 @@ CAMERAS = {
     # the compromise - the cove reads at the right proportion and only a little
     # ocean shows at the corners. See reports/REFERENCE_ANALYSIS.md.
     "CAM_REF_04_LAGOON_TOPDOWN": dict(
-        loc=(2.00, 16.00, 196.0), rot=(9.00, 0.00, 2.00), lens=28.00,
+        loc=(2.00, 16.00, 158.0), rot=(9.00, 0.00, 2.00), lens=28.00,
         res=(1920, 1038), ref="REF_04_LAGOON_TOPDOWN"),
     "CAM_REF_05_CAVE_PASSAGE": dict(
         loc=(2.71, -50.0, 1.60), rot=(91.50, 0.00, 0.00), lens=35.00,

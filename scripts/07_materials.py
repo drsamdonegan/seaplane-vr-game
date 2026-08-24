@@ -40,10 +40,10 @@ ALBEDO = {
     # rendering p50 104-118 where the references sit at 81-89, i.e. about 1.8x too
     # bright in linear. Tropical broadleaf in full sun is a much darker green than
     # an untuned albedo suggests.
-    "canopy_light":    (0.118, 0.238, 0.046),
-    "canopy_mid":      (0.070, 0.156, 0.030),
-    "canopy_dark":     (0.030, 0.084, 0.019),
-    "palm_leaf":       (0.106, 0.226, 0.042),
+    "canopy_light":    (0.118, 0.240, 0.068),
+    "canopy_mid":      (0.068, 0.155, 0.047),
+    "canopy_dark":     (0.022, 0.062, 0.020),
+    "palm_leaf":       (0.074, 0.152, 0.050),
     "sand":            (0.620, 0.572, 0.404),
     "sand_damp":       (0.300, 0.282, 0.235),
 }

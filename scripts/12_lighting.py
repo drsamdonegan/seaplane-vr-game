@@ -263,17 +263,19 @@ def _old_water():
     tint = nt.nodes.new("ShaderNodeMix"); tint.location = (280, -60)
     tint.data_type = 'RGBA'
     sh = nt.nodes.new("ShaderNodeRGB"); sh.location = (60, -60)
-    sh.outputs[0].default_value = L("lagoon_shallow", 1.75)
+    sh.outputs[0].default_value = L("lagoon_shallow", 2.90)
     dp = nt.nodes.new("ShaderNodeRGB"); dp.location = (60, -260)
     dp.outputs[0].default_value = L("ocean_deep", 1.85)
     nt.links.new(sh.outputs[0], tint.inputs[6])
     nt.links.new(dp.outputs[0], tint.inputs[7])
-    tint.inputs["Factor"].default_value = 0.16
+    tint.inputs["Factor"].default_value = 0.10
     nt.links.new(tint.outputs[2], refr.inputs["Color"])
     # a light absorbing volume keeps depth reading without crushing to black
     vol = nt.nodes.new("ShaderNodeVolumeAbsorption"); vol.location = (500, -420)
-    vol.inputs["Color"].default_value = L("lagoon_shallow", 3.2)
-    vol.inputs["Density"].default_value = 0.012
+    vol.inputs["Color"].default_value = L("lagoon_shallow", 4.6)
+    # 0.012 over the lagoon's 7.6 m crushed the bottom to navy. The reference's
+    # water is clear enough to read the sand through it.
+    vol.inputs["Density"].default_value = 0.005
     nt.links.new(vol.outputs[0], out.inputs["Volume"])
     # ripple normal
     tex = nt.nodes.new("ShaderNodeTexCoord"); tex.location = (-300, -500)

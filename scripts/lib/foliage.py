@@ -64,18 +64,30 @@ def _taper_trunk(bm, pts, radii, sides=6, mat=1):
     return rings
 
 
-def _frond(bm, base, direction, length, width, droop=0.55, segs=7, mat=0):
-    """A palm frond: a tapering strip that bends over under its own weight."""
+def _frond(bm, base, direction, length, width, droop=0.55, segs=9, mat=0):
+    """A palm frond: a thin rachis carrying pinnate leaflets.
+
+    A single solid tapering blade - which is what this was - is a bright green
+    paddle, and from above a crown of them reads as a lime starburst. Real fronds
+    are pinnate: a slender central rib with dozens of narrow leaflets hanging off
+    it, so most of the frond's outline is GAP. Building the leaflets individually
+    costs a few hundred triangles on an instanced mesh and is the difference
+    between a palm and a child's drawing of one.
+    """
     d = Vector(direction).normalized()
     side = d.cross(Vector((0, 0, 1)))
     if side.length < 1e-4: side = Vector((1, 0, 0))
     side.normalize()
-    left, right = [], []
+    down = Vector((0, 0, -1))
+    spine = []
     for i in range(segs+1):
         t = i/segs
         drop = -droop*length*(t**2.2)
-        p = Vector(base) + d*(length*t) + Vector((0, 0, drop))
-        w = width*math.sin(math.pi*min(1.0, 0.15+t*0.95))*(1.0-0.55*t)
+        spine.append(Vector(base) + d*(length*t) + Vector((0, 0, drop)))
+    # the rib itself, a narrow strip so the frond still reads at a distance
+    left, right = [], []
+    for i, p in enumerate(spine):
+        w = width*0.16*(1.0 - 0.7*(i/segs))
         left.append(bm.verts.new(p + side*w))
         right.append(bm.verts.new(p - side*w))
     bm.verts.ensure_lookup_table()
@@ -85,6 +97,21 @@ def _frond(bm, base, direction, length, width, droop=0.55, segs=7, mat=0):
             f.material_index = mat
         except ValueError:
             pass
+    # leaflets: swept back along the rib and drooping away from it
+    for i in range(1, segs):
+        t = i/segs
+        w = width*math.sin(math.pi*min(1.0, 0.18+t*0.92))*(1.0-0.5*t)
+        step = (spine[i+1] - spine[i])*0.9
+        for sgn in (1.0, -1.0):
+            tipo = side*(sgn*w) + down*(w*0.55) - d*(length*0.045)
+            try:
+                a = bm.verts.new(spine[i])
+                b = bm.verts.new(spine[i] + tipo)
+                c = bm.verts.new(spine[i] + step*0.35 + tipo*0.82)
+                f = bm.faces.new((a, b, c))
+                f.material_index = mat
+            except ValueError:
+                pass
 
 
 def _finish(bm, name, mats, smooth=True):
@@ -97,17 +124,49 @@ def _finish(bm, name, mats, smooth=True):
     return ob
 
 
+
+def _leaf_cluster(bm, centre, normal, radius, seed=0, mat=0, points=7, droop=0.25):
+    """One leafy sprig: a jittered star polygon facing `normal`.
+
+    The clump spheres give a crown its MASS but never its EDGE - a ball is convex
+    from every angle, so a canopy built only from balls reads as broccoli however
+    many balls it has. Real foliage is ragged: the silhouette is full of spikes and
+    holes because it ends in sprays of leaves, not in a surface. Scattering these
+    star polygons over the crown's outside is what puts that edge back, and at a
+    few hundred triangles a tree it costs nothing - the canopy is instanced, not
+    realised.
+    """
+    n = Vector(normal).normalized()
+    up = Vector((0, 0, 1))
+    if abs(n.dot(up)) > 0.95: up = Vector((1, 0, 0))
+    x = n.cross(up).normalized(); y = n.cross(x).normalized()
+    r = _rng(seed)
+    c = bm.verts.new(Vector(centre))
+    ring = []
+    m = points*2
+    for k in range(m):
+        a = 2*math.pi*k/m + 0.18*(r.rand()*2-1)
+        rad = radius*((0.42 + 0.28*r.rand()) if (k % 2) else (0.90 + 0.35*r.rand()))
+        p = Vector(centre) + x*(math.cos(a)*rad) + y*(math.sin(a)*rad)
+        p -= n*(droop*rad*(0.4 + 0.6*r.rand()))      # tips fall away from the face
+        ring.append(bm.verts.new(p))
+    for k in range(m):
+        try:
+            f = bm.faces.new((c, ring[k], ring[(k+1) % m]))
+            f.material_index = mat
+        except ValueError:
+            pass
+
+
 # ------------------------------------------------------------------ generators
-def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=11):
+def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
     """Dense rounded canopy tree - the dominant species in the references.
 
-    Built from many small clumps rather than a few large ones. Seen from the air a
-    reference crown is a ragged cauliflower of 1-2 m lobes with hard dark gaps
-    between neighbours; a handful of big smooth spheres reads as moulded plastic
-    instead, which is exactly what the first canopy pass looked like.
-
-    Clumps alternate between the light and dark leaf materials (slots 0 and 2), so
-    a single tree carries internal tonal break-up before any lighting is applied.
+    Mass from clumps, EDGE from leaf sprays. Clumps alone are convex from every
+    angle, so a crown built only from them reads as broccoli; the sprays put spikes
+    and holes back into the silhouette, which is what actually says "foliage" at
+    twenty-five metres. Clumps alternate between the light and dark leaf materials
+    (slots 0 and 2) so one tree carries internal tonal break-up before any lighting.
     """
     r = _rng(seed); bm = bmesh.new()
     h = height*(0.85 + 0.30*r.rand())
@@ -119,23 +178,49 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=11):
     top = pts[-1]
     cr = h*CROWN
     dark = 2 if len(mats) > 2 else 0
-    _blob(bm, top + Vector((0, 0, cr*0.62)), cr*0.74, squash=0.68, subdiv=2,
-          seed=seed+1, lumpy=0.42, mat=0)
+
+    # a few real branches, so the crown is carried rather than floating
+    nb = 3 + int(r.rand()*3)
+    tipv = []
+    for i in range(nb):
+        a = 2*math.pi*i/nb + r.rand()*0.8
+        d = Vector((math.cos(a), math.sin(a), 0.85 + 0.5*r.rand())).normalized()
+        tip = top + d*cr*(0.55 + 0.35*r.rand())
+        _taper_trunk(bm, [top, top + d*cr*0.30, tip],
+                     [h*0.020, h*0.013, h*0.007], sides=4, mat=1)
+        tipv.append(tip)
+
+    _blob(bm, top + Vector((0, 0, cr*0.62)), cr*0.70, squash=0.68, subdiv=2,
+          seed=seed+1, lumpy=0.46, mat=0)
+    lobes = []
     for i in range(clumps):
         a = 2*math.pi*i/clumps + r.rand()*0.9
-        rad = cr*(0.30 + 0.24*r.rand())
-        spread = cr*(0.52 + 0.42*r.rand())
+        rad = cr*(0.26 + 0.22*r.rand())
+        spread = cr*(0.52 + 0.44*r.rand())
         off = Vector((math.cos(a), math.sin(a), 0))*spread
-        off.z = cr*(0.12 + 1.00*r.rand())
-        _blob(bm, top + off, rad, squash=0.62 + 0.22*r.rand(), subdiv=2,
-              lumpy=0.52, seed=seed+10+i, mat=(dark if r.rand() < 0.42 else 0))
-    # Flat shading: the facets of a low-poly clump each catch the sun differently,
-    # which is what gives the reference canopy its mottled light/dark texture.
+        off.z = cr*(0.10 + 1.02*r.rand())
+        _blob(bm, top + off, rad, squash=0.60 + 0.24*r.rand(), subdiv=2,
+              lumpy=0.56, seed=seed+10+i, mat=(dark if r.rand() < 0.42 else 0))
+        lobes.append((top + off, rad))
+
+    # sprays on the outside of the crown and at every branch tip
+    for j, (c, rad) in enumerate(lobes):
+        for k in range(3):
+            d = Vector((r.rand()*2-1, r.rand()*2-1, r.rand()*1.4-0.35)).normalized()
+            _leaf_cluster(bm, c + d*rad*0.92, d, rad*(0.85 + 0.55*r.rand()),
+                          seed=seed+400+7*j+k, mat=(dark if r.rand() < 0.35 else 0),
+                          points=6 + int(r.rand()*3), droop=0.22 + 0.30*r.rand())
+    for j, t in enumerate(tipv):
+        d = (t - top).normalized()
+        _leaf_cluster(bm, t, d, cr*(0.34 + 0.20*r.rand()), seed=seed+700+j,
+                      mat=0, points=7, droop=0.30)
+    # Flat shading: each facet of a clump catches the sun differently, which is what
+    # gives the reference canopy its mottled light/dark texture.
     return _finish(bm, name, mats, smooth=False)
 
 
 def small_tree(name, seed=0, height=4.4, mats=()):
-    return broadleaf(name, seed=seed, height=height, mats=mats, lean=0.18, clumps=7)
+    return broadleaf(name, seed=seed, height=height, mats=mats, lean=0.18, clumps=8)
 
 
 def palm(name, seed=0, height=13.0, mats=(), lean=0.20, fronds=10):
@@ -157,8 +242,8 @@ def palm(name, seed=0, height=13.0, mats=(), lean=0.20, fronds=10):
         a = 2*math.pi*i/fronds + r.rand()*0.35
         up = 0.18 + 0.42*r.rand()
         d = Vector((math.cos(a), math.sin(a), up)).normalized()
-        _frond(bm, top, d, fl*(0.78+0.42*r.rand()), fl*0.135,
-               droop=0.42+0.35*r.rand(), mat=0)
+        _frond(bm, top, d, fl*(0.80+0.44*r.rand()), fl*0.165,
+               droop=0.55+0.40*r.rand(), mat=0)
     _blob(bm, top + Vector((0, 0, h*0.012)), h*0.045, squash=0.8, subdiv=1, seed=seed+3, mat=1)
     return _finish(bm, name, mats)
 

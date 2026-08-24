@@ -89,11 +89,15 @@ def build_sources():
 # species are sampled on the mesh surface where slope and masks actually matter.
 CANOPY = {
     # name: (plan spacing m, share of the canopy)
-    "broadleaf_a": (2.9, 0.55),
-    "broadleaf_b": (2.4, 0.52),
-    "small_tree":  (3.2, 0.34),
+    # Spaced so crowns touch rather than interpenetrate. At 2.4-2.9 m a 5 m crown
+    # overlaps its neighbours twice over, and the canopy renders as one continuous
+    # green mass; the reference's 25th percentile sits 18 levels darker than that
+    # because you can see the shadowed gaps BETWEEN its trees.
+    "broadleaf_a": (4.1, 0.55),
+    "broadleaf_b": (3.5, 0.52),
+    "small_tree":  (4.4, 0.34),
 }
-PALMS = {"palm_tall": (9.0, 0.58), "palm_lean": (11.0, 0.42)}
+PALMS = {"palm_tall": (15.0, 0.58), "palm_lean": (18.0, 0.42)}
 
 
 def scatter_canopy():
