@@ -25,11 +25,13 @@ def build_island(voxel):
     G = f.vertex_moss(verts, nrm)
     cav = f.vertex_cavity(F, verts, nrm)
     zoff = f.vertex_bed_phase(verts)
+    sun = f.vertex_sun(F, verts, nrm)
     print(f"  cavity: mean {cav.mean():.3f} min {cav.min():.3f} "
           f"({(cav < 0.55).mean()*100:.1f}% of vertices in recess); "
-          f"bed phase {zoff.min():.1f}..{zoff.max():.1f} m")
-    # R = cavity, G = bed-phase offset in metres, B unused
-    cavity = np.stack([cav, zoff, np.zeros_like(cav), np.ones_like(cav)], 1).astype(np.float32)
+          f"bed phase {zoff.min():.1f}..{zoff.max():.1f} m; "
+          f"sun: {(sun > 0.6).mean()*100:.1f}% lit / {(sun < 0.2).mean()*100:.1f}% shadowed")
+    # R = cavity, G = bed-phase offset in metres, B = sun visibility
+    cavity = np.stack([cav, zoff, sun, np.ones_like(cav)], 1).astype(np.float32)
     return verts, faces, np.stack([R, G, B, A], 1).astype(np.float32), cavity
 
 

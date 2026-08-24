@@ -98,8 +98,12 @@ P = dict(
     spur_strata_k   = 1.15,
     spur_flute_k    = 1.35,
 
-    spurs = [   dict(a=(-4.0, 74.0), b=(8.0, 55.0), r=4.6, h=58.0, h_tip=34.0),
-                dict(a=(50.0, 24.0), b=(34.0, 33.5), r=4.6, h=54.0, h_tip=31.0)],
+    # Shorter than the wall behind them. At 58 m they stood level with the rim and
+    # threw a hard diagonal shadow right across the back wall, which is the single
+    # biggest reason the render's third quartile sat 40 levels under the reference's.
+    # The reference's framing masses are foreground silhouette, not shadow casters.
+    spurs = [   dict(a=(-4.0, 74.0), b=(8.0, 55.0), r=4.3, h=40.0, h_tip=25.0),
+                dict(a=(50.0, 24.0), b=(34.0, 33.5), r=4.3, h=38.0, h_tip=23.0)],
     channel_axis_x = -1.0,
     channel_y_inner = -8.0,
     channel_y_mouth = -104.0,
@@ -117,6 +121,11 @@ P = dict(
     arch_roof_apex = 25.04233634126333,
     arch_roof_haunch = 34.88647087776866,
     arch_haunch_bias = 0.33519999999999994,
+    # The key light. Kept here rather than only on 12_lighting's command line so
+    # the baked sun-visibility term (IslandField.vertex_sun) and the render agree;
+    # if they drift, the painted shadow lands somewhere the sun does not.
+    sun_elev = 52.0,
+    sun_azim = -40.0,
     peak_centre = (44.4, 71.44),
     peak_radius = 36.0,
     peak_height = 64.0,
@@ -150,6 +159,20 @@ P = dict(
     # metres, and how much of the tone comes from the panel rather than the course.
     bed_panel_cell = 13.0,
     bed_panel_mix = 0.45,
+    # Painted shadow pass. Multipliers applied to the rock's albedo either side of
+    # the baked sun-visibility divide: the shadow side is pushed down and cooled,
+    # the lit side lifted and warmed, so the histogram separates the way the
+    # reference's does instead of filling in the middle.
+    paint_lo = 0.34,
+    paint_hi = 0.84,
+    paint_lit_gamma    = 0.70,
+    paint_lit_gain     = (1.00, 0.97, 0.90, 1.0),
+    paint_shadow_gamma = 1.35,
+    paint_shadow_gain  = (0.78, 0.82, 0.92, 1.0),
+    paint_lit_col      = (0.860, 0.815, 0.640, 1.0),
+    paint_lit_flat     = 0.26,
+    paint_shadow_col   = (0.030, 0.034, 0.042, 1.0),
+    paint_shadow_flat  = 0.45,
     bed_fac_lo = 0.105,
     bed_fac_hi = 0.975,
     strata_line_w = 0.030,

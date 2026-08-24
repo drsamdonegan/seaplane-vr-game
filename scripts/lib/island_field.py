@@ -605,6 +605,47 @@ class IslandField:
             wsum += w
         return np.clip(acc/wsum, 0.0, 1.0).astype(np.float32)
 
+    def vertex_sun(self, F, verts, normals, elev=None, azim=None,
+                   steps=(1.2, 2.4, 4.0, 6.5, 10.0, 15.0, 22.0, 32.0, 46.0, 64.0)):
+        """Soft sun visibility, marched through the field. 1 = open sky, 0 = shadowed.
+
+        Cycles already casts these shadows, so this is not for lighting - it is the
+        handle for the PAINTED pass. The reference is bimodal: about half its rock is
+        dark framing cliff and the other half a flat ivory plateau, with very little
+        between. A physically-lit concave bowl can never do that, because it fills
+        the gap with its own gradient. Knowing per-vertex which side of the divide a
+        surface is on lets the shader push the two apart deliberately.
+
+        The min-of-(distance / t) form is the standard soft-shadow trick: a ray that
+        passes close to the terrain without hitting it returns a partial value, so
+        the edge carries a penumbra instead of stair-stepping between vertices.
+        """
+        from scipy.ndimage import map_coordinates
+        p = self.P
+        elev = p["sun_elev"] if elev is None else elev
+        azim = p["sun_azim"] if azim is None else azim
+        rx = math.radians(90.0 - float(elev)); rz = math.radians(float(azim))
+        # Blender aims a sun along -Z and rotates by Euler XYZ (rx, 0, rz), so the
+        # light TRAVELS along (-sin rz sin rx, cos rz sin rx, -cos rx). The direction
+        # TO the sun is its negation.
+        d = np.array([math.sin(rz)*math.sin(rx),
+                      -math.cos(rz)*math.sin(rx),
+                      math.cos(rx)], np.float32)
+        d /= np.linalg.norm(d)
+        # step off the surface first, or every vertex shadows itself
+        o = verts + normals*0.7 + d[None, :]*0.7
+        vis = np.ones(len(verts), np.float32)
+        for t in steps:
+            q = o + d[None, :]*float(t)
+            idx = np.stack([(q[:, 0]-self.x0)/self.v,
+                            (q[:, 1]-self.y0)/self.v,
+                            (q[:, 2]-self.z0)/self.v])
+            val = map_coordinates(F, idx, order=1, mode='nearest')
+            vis = np.minimum(vis, np.clip(val/(0.26*float(t)), 0.0, 1.0))
+        # a face turned away from the sun is dark however open the sky above it is
+        lam = np.clip(normals @ d, 0.0, 1.0)
+        return np.clip(vis*(0.15 + 0.85*N.smoothstep(0.0, 0.35, lam)), 0, 1).astype(np.float32)
+
     def vertex_bed_phase(self, verts):
         """Vertical offset (metres) that shifts the bedding at each vertex.
 

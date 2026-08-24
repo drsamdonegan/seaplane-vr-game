@@ -689,7 +689,9 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     dirt.outputs[0].default_value = (0.032, 0.033, 0.026, 1.0)
     nt.links.new(aop.outputs["Result"], aomix.inputs["Factor"])
     nt.links.new(dirt.outputs[0], aomix.inputs[6])
-    nt.links.new(sand.outputs[2], aomix.inputs[7])
+    # inputs[7] is wired to the painted colour further down, after the paint
+    # pass has run - flattening has to happen BEFORE the detail multiplies in,
+    # or it erases the bedding it is sitting on.
     nt.links.new(aomix.outputs[2], bsdf.inputs["Base Color"])
 
     # --- surface detail ------------------------------------------------------
@@ -749,6 +751,81 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     nt.links.new(aop.outputs["Result"], gdirt.inputs[0])
     nt.links.new(ginv.outputs[0], gdirt.inputs[1])
     nt.links.new(gdirt.outputs[0], aomix.inputs["Factor"])
+
+    # --- painted shadow pass -------------------------------------------------
+    # The reference is bimodal: about half its rock is dark framing cliff and the
+    # other half a flat ivory plateau, with very little in between. Measured, its
+    # wall jumps 86 levels from the median to the third quartile; a physically-lit
+    # concave bowl jumps 56, because it fills the gap with its own shadow gradient.
+    # No sun elevation, azimuth, ambient ratio or exposure closes that - they were
+    # all swept. What closes it is doing what the background painter did: deepen
+    # the shadow side and flatten the lit side, deliberately.
+    #
+    # CAVITY.B carries baked sun visibility (IslandField.vertex_sun), so this is
+    # placed by where the light actually falls rather than by hand-painted masks
+    # that would drift the moment the geometry or the sun moved.
+    sunv = _n(nt, "ShaderNodeMapRange", 640, 900, label="dbg_sun")
+    _in(sunv, "From Min", P["paint_lo"]); _in(sunv, "From Max", P["paint_hi"])
+    _in(sunv, "To Min", 0.0); _in(sunv, "To Max", 1.0)
+    sunv.clamp = True
+    nt.links.new(csep.outputs["Blue"], sunv.inputs["Value"])
+    # an S-curve on top: pushes the middle out to the two ends
+    scur = _n(nt, "ShaderNodeFloatCurve", 800, 900)
+    cm = scur.mapping.curves[0]
+    cm.points[0].location = (0.0, 0.0)
+    cm.points[1].location = (1.0, 1.0)
+    cm.points.new(0.35, 0.22)
+    cm.points.new(0.65, 0.80)
+    scur.mapping.update()
+    nt.links.new(sunv.outputs["Result"], scur.inputs["Value"])
+
+    # A LEVELS adjustment per side, not a blend toward a flat colour. Blending
+    # toward one ivory does produce the reference's two tight populations, but it
+    # also erases the bedding it is sitting on - the wall came back as a smooth
+    # plaster sheet. A gamma below 1 lifts the lit side and compresses its top while
+    # keeping every relative difference intact, which is the same move as a
+    # painter's lighter, flatter mixing on the sunlit plane; a gamma above 1 on the
+    # shadow side deepens it the same way.
+    lgam = _n(nt, "ShaderNodeGamma", 800, 1300)
+    _in(lgam, "Gamma", P["paint_lit_gamma"])
+    nt.links.new(sand.outputs[2], lgam.inputs["Color"])
+    litc = _n(nt, "ShaderNodeRGB", 640, 1300)
+    litc.outputs[0].default_value = P["paint_lit_gain"]
+    lmul = _n(nt, "ShaderNodeMix", 980, 1300, data_type='RGBA', blend_type='MULTIPLY')
+    _in(lmul, "Factor", 1.0)
+    nt.links.new(lgam.outputs["Color"], lmul.inputs[6])
+    nt.links.new(litc.outputs[0], lmul.inputs[7])
+
+    dgam = _n(nt, "ShaderNodeGamma", 800, 1140)
+    _in(dgam, "Gamma", P["paint_shadow_gamma"])
+    nt.links.new(sand.outputs[2], dgam.inputs["Color"])
+    shadc = _n(nt, "ShaderNodeRGB", 640, 1140)
+    shadc.outputs[0].default_value = P["paint_shadow_gain"]
+    dmul = _n(nt, "ShaderNodeMix", 980, 1140, data_type='RGBA', blend_type='MULTIPLY')
+    _in(dmul, "Factor", 1.0)
+    nt.links.new(dgam.outputs["Color"], dmul.inputs[6])
+    nt.links.new(shadc.outputs[0], dmul.inputs[7])
+
+    lflat = _n(nt, "ShaderNodeMix", 1120, 1300, data_type='RGBA', blend_type='MIX')
+    _in(lflat, "Factor", P["paint_lit_flat"])
+    lfc = _n(nt, "ShaderNodeRGB", 980, 1460)
+    lfc.outputs[0].default_value = P["paint_lit_col"]
+    nt.links.new(lmul.outputs[2], lflat.inputs[6])
+    nt.links.new(lfc.outputs[0], lflat.inputs[7])
+    dflat = _n(nt, "ShaderNodeMix", 1120, 1140, data_type='RGBA', blend_type='MIX')
+    _in(dflat, "Factor", P["paint_shadow_flat"])
+    dfc = _n(nt, "ShaderNodeRGB", 980, 980)
+    dfc.outputs[0].default_value = P["paint_shadow_col"]
+    nt.links.new(dmul.outputs[2], dflat.inputs[6])
+    nt.links.new(dfc.outputs[0], dflat.inputs[7])
+
+    paint = _n(nt, "ShaderNodeMix", 1320, 1200, data_type='RGBA', blend_type='MIX',
+               label="painted shadow")
+    nt.links.new(scur.outputs["Value"], paint.inputs["Factor"])
+    nt.links.new(dflat.outputs[2], paint.inputs[6])
+    nt.links.new(lflat.outputs[2], paint.inputs[7])
+    nt.links.new(paint.outputs[2], aomix.inputs[7])
+    nt.links.new(aomix.outputs[2], bsdf.inputs["Base Color"])
 
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     return m

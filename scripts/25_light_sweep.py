@@ -11,12 +11,16 @@ B = "/Applications/Blender.app/Contents/MacOS/Blender"
 M = "blender/Island_Master.blend"
 
 RIGS = [
-    dict(elev=52, azim=-40, sun=7.0, world=1.70, exposure=-0.05),
-    dict(elev=52, azim=-40, sun=7.0, world=1.70, exposure=-0.35),
-    dict(elev=52, azim=-40, sun=7.0, world=1.70, exposure=-0.60),
-    dict(elev=52, azim=-40, sun=9.0, world=1.40, exposure=-0.45),
-    dict(elev=52, azim=-40, sun=6.0, world=1.55, exposure=-0.45),
-    dict(elev=46, azim=-40, sun=8.0, world=1.55, exposure=-0.50),
+    # The reference's back wall carries no cast shadow at all - its framing cliffs
+    # are dark because they face away, not because something is shadowing them. A
+    # 52 degree sun throws the buttresses right across the bowl. Try getting above
+    # them. (The baked sun-visibility term is re-baked once a winner is picked.)
+    dict(elev=52, azim=-40, sun=11.0, world=1.15, exposure=-0.40),
+    dict(elev=62, azim=-40, sun=11.0, world=1.15, exposure=-0.40),
+    dict(elev=70, azim=-40, sun=11.0, world=1.15, exposure=-0.40),
+    dict(elev=78, azim=-40, sun=11.0, world=1.15, exposure=-0.40),
+    dict(elev=70, azim=-15, sun=11.0, world=1.15, exposure=-0.40),
+    dict(elev=70, azim=-65, sun=11.0, world=1.15, exposure=-0.40),
 ]
 
 def run(args):
