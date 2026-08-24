@@ -11,16 +11,16 @@ B = "/Applications/Blender.app/Contents/MacOS/Blender"
 M = "blender/Island_Master.blend"
 
 RIGS = [
-    # The reference's back wall carries no cast shadow at all - its framing cliffs
-    # are dark because they face away, not because something is shadowing them. A
-    # 52 degree sun throws the buttresses right across the bowl. Try getting above
-    # them. (The baked sun-visibility term is re-baked once a winner is picked.)
+    # The reference's LEFT framing cliff is near-black because it faces away from
+    # the sun entirely, and that is what its 25th percentile of 49 is made of.
+    # Earlier azimuth sweeps optimised total bright rock and never checked the dark
+    # end. (Winner gets a re-bake: sun_azim drives vertex_sun too.)
     dict(elev=52, azim=-40, sun=11.0, world=1.15, exposure=-0.40),
-    dict(elev=62, azim=-40, sun=11.0, world=1.15, exposure=-0.40),
-    dict(elev=70, azim=-40, sun=11.0, world=1.15, exposure=-0.40),
-    dict(elev=78, azim=-40, sun=11.0, world=1.15, exposure=-0.40),
-    dict(elev=70, azim=-15, sun=11.0, world=1.15, exposure=-0.40),
-    dict(elev=70, azim=-65, sun=11.0, world=1.15, exposure=-0.40),
+    dict(elev=52, azim=-70, sun=11.0, world=1.15, exposure=-0.40),
+    dict(elev=52, azim=-95, sun=11.0, world=1.15, exposure=-0.40),
+    dict(elev=52, azim=-10, sun=11.0, world=1.15, exposure=-0.40),
+    dict(elev=52, azim=20, sun=11.0, world=1.15, exposure=-0.40),
+    dict(elev=44, azim=-70, sun=11.0, world=1.15, exposure=-0.40),
 ]
 
 def run(args):
