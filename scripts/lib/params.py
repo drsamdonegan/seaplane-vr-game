@@ -182,6 +182,17 @@ P = dict(
     # --- high-frequency rock detail (shader only; below the 0.62 m voxel) -----
     # Marching cubes cannot carry anything under ~1.5 m, so the surface character
     # that makes limestone legible at arm's length lives in the normal map.
+    # --- beach sand -----------------------------------------------------------
+    caustic_scale     = 1.45,   # ~0.7 m cells
+    caustic_reach     = 6.0,    # metres of depth over which they fade out
+    caustic_gain      = 0.85,
+    sand_ripple_scale = 3.10,   # ~0.32 m wind ripples
+    sand_ripple_aniso = 0.22,   # squashed on one axis so crests run in lines
+    sand_ripple_amp   = 1.00,
+    sand_wet_lo       = 0.15,   # metres above the waterline: fully damp below
+    sand_wet_hi       = 1.80,   # ...and fully dry above
+    sand_bump_str     = 1.00,
+    sand_bump_dist    = 0.075,
     rug_scale         = 3.20,   # 0.31 m grain: visible at 30 m, not sub-pixel
     mottle_scale      = 1.30,
     mottle_flatten    = 0.42,   # squash z so blotches lie along the bedding
@@ -307,7 +318,17 @@ DIAG_CAMERAS = {
     "CAM_DIAG_FRONT": dict(loc=(0, -360, 40), rot=(90, 0, 0), ortho=290.0, res=(1024, 1024)),
     "CAM_DIAG_SIDE":  dict(loc=(360, 10, 40), rot=(90, 0, 90), ortho=290.0, res=(1024, 1024)),
     "CAM_DIAG_PLAYER_ENTRANCE": dict(loc=(0.0, -110.0, 1.7), rot=(88, 0, 0), lens=24.0, res=(1024, 640)),
-    "CAM_DIAG_PLAYER_BEACH":    dict(loc=(14.5, 39.8, 5.5), rot=(82, 0, 160), lens=24.0, res=(1024, 640)),
+    # Standing on the strand looking along the waterline: the view that decides
+    # whether the water and the sand hold up, which no 200 m aerial can tell you.
+    "CAM_DIAG_PLAYER_BEACH":    dict(loc=(44.9, 56.8, 4.0), rot=(96, 0, 129.4), lens=28.0, res=(1280, 720)),
+    "CAM_DIAG_WATERLINE_CLOSE": dict(loc=(41.0, 52.0, 3.0), rot=(74, 0, 129.4), lens=45.0, res=(1280, 720)),
+    # 45 degrees over the lagoon: the angle where Fresnel is low enough to see the
+    # bottom and high enough to still carry a reflection - i.e. where water either
+    # looks like water or does not.
+    # Nose-down on the strand: 3 m of sand across the frame. Wind ripples and grain
+    # are decided here, not from twenty metres away.
+    "CAM_DIAG_SAND_MACRO":      dict(loc=(34.6, 58.4, 4.0), rot=(48, 0, 152.0), lens=45.0, res=(1280, 720)),
+    "CAM_DIAG_LAGOON_45":       dict(loc=(-6.0, -2.0, 26.0), rot=(50, 0, -22), lens=35.0, res=(1280, 720)),
     "CAM_DIAG_CLIFF_CLOSE":     dict(loc=(0.0, -9.9, 9.0), rot=(80, 0, 178), lens=50.0, res=(1024, 640)),
     "CAM_DIAG_WATERLINE":       dict(loc=(-92, -92, 2.2), rot=(88, 0, -36), lens=35.0, res=(1024, 640)),
 }

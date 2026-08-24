@@ -44,8 +44,8 @@ ALBEDO = {
     "canopy_mid":      (0.068, 0.155, 0.047),
     "canopy_dark":     (0.022, 0.062, 0.020),
     "palm_leaf":       (0.074, 0.152, 0.050),
-    "sand":            (0.620, 0.572, 0.404),
-    "sand_damp":       (0.300, 0.282, 0.235),
+    "sand":            (0.292, 0.271, 0.203),
+    "sand_damp":       (0.108, 0.103, 0.094),
 }
 
 def AL(name, mul=1.0):   # "A" collides with the argparse Namespace at module scope
@@ -664,8 +664,77 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     nt.links.new(attr.outputs["Alpha"], afac.inputs[0])
     nt.links.new(afac.outputs[0], sand.inputs["Factor"])
     nt.links.new(moss.outputs[2], sand.inputs[6])
-    sandc = _n(nt, "ShaderNodeRGB", 130, -1050); sandc.outputs[0].default_value = AL("sand")
-    nt.links.new(sandc.outputs[0], sand.inputs[7])
+    # --- sand -----------------------------------------------------------------
+    # The beach was the rock's sand COLOUR and nothing else: a flat beige surface
+    # with no grain, no ripples and no damp line, which at eye level reads as
+    # cardboard. Sand needs three things - wind ripples at a third of a metre,
+    # grain at a centimetre, and a wet band at the waterline that is both darker
+    # and glossier than the dry strand above it.
+    sxyz = _n(nt, "ShaderNodeSeparateXYZ", -300, -1500)
+    nt.links.new(tex.outputs["Object"], sxyz.inputs["Vector"])
+    # wind ripples: a noise squashed hard on one axis so the crests run in lines
+    rip_m = _n(nt, "ShaderNodeMapping", -300, -1700)
+    _in(rip_m, "Scale", (1.0, P["sand_ripple_aniso"], 1.0))
+    nt.links.new(tex.outputs["Object"], rip_m.inputs["Vector"])
+    rip0 = _n(nt, "ShaderNodeTexNoise", -120, -1700, noise_dimensions='3D', label="sand ripples")
+    _in(rip0, "Scale", P["sand_ripple_scale"]); _in(rip0, "Detail", 4.0)
+    _in(rip0, "Roughness", 0.45)
+    nt.links.new(rip_m.outputs["Vector"], rip0.inputs["Vector"])
+    rip = _n(nt, "ShaderNodeMapRange", 60, -1620)
+    _in(rip, "From Min", 0.38); _in(rip, "From Max", 0.62)
+    _in(rip, "To Min", 0.0); _in(rip, "To Max", 1.0)
+    rip.clamp = True
+    nt.links.new(rip0.outputs["Fac"], rip.inputs["Value"])
+    grain = _n(nt, "ShaderNodeTexNoise", -120, -1900, noise_dimensions='3D', label="sand grain")
+    _in(grain, "Scale", 62.0); _in(grain, "Detail", 4.0); _in(grain, "Roughness", 0.55)
+    nt.links.new(tex.outputs["Object"], grain.inputs["Vector"])
+    shell = _n(nt, "ShaderNodeTexVoronoi", -120, -2100, feature='F1',
+               voronoi_dimensions='3D', label="shell grit")
+    _in(shell, "Scale", 9.0); _in(shell, "Randomness", 1.0)
+    nt.links.new(tex.outputs["Object"], shell.inputs["Vector"])
+    shm = _n(nt, "ShaderNodeMapRange", 60, -2100)
+    _in(shm, "From Min", 0.0); _in(shm, "From Max", 0.10)
+    _in(shm, "To Min", 1.0); _in(shm, "To Max", 0.0)
+    shm.clamp = True
+    nt.links.new(shell.outputs["Distance"], shm.inputs["Value"])
+    # combined sand height
+    sh1 = _n(nt, "ShaderNodeMath", 60, -1700, operation='MULTIPLY')
+    _in(sh1, 1, P["sand_ripple_amp"])
+    nt.links.new(rip.outputs["Result"], sh1.inputs[0])
+    sh2 = _n(nt, "ShaderNodeMath", 60, -1900, operation='MULTIPLY'); _in(sh2, 1, 0.30)
+    nt.links.new(grain.outputs["Fac"], sh2.inputs[0])
+    sh3 = _n(nt, "ShaderNodeMath", 240, -1800, operation='ADD')
+    nt.links.new(sh1.outputs[0], sh3.inputs[0])
+    nt.links.new(sh2.outputs[0], sh3.inputs[1])
+    sh4 = _n(nt, "ShaderNodeMath", 420, -1800, operation='ADD')
+    shg = _n(nt, "ShaderNodeMath", 240, -2100, operation='MULTIPLY'); _in(shg, 1, 0.55)
+    nt.links.new(shm.outputs["Result"], shg.inputs[0])
+    nt.links.new(sh3.outputs[0], sh4.inputs[0])
+    nt.links.new(shg.outputs[0], sh4.inputs[1])
+
+    # wet band: damp sand at the waterline, dry strand above it
+    wet_s = _n(nt, "ShaderNodeMapRange", -120, -2300, label="sand damp")
+    _in(wet_s, "From Min", P["sand_wet_lo"]); _in(wet_s, "From Max", P["sand_wet_hi"])
+    _in(wet_s, "To Min", 1.0); _in(wet_s, "To Max", 0.0)
+    wet_s.clamp = True
+    nt.links.new(sxyz.outputs["Z"], wet_s.inputs["Value"])
+    dryc = _n(nt, "ShaderNodeRGB", 60, -2400); dryc.outputs[0].default_value = AL("sand")
+    dampc = _n(nt, "ShaderNodeRGB", 60, -2560); dampc.outputs[0].default_value = AL("sand_damp")
+    sandmix = _n(nt, "ShaderNodeMix", 240, -2450, data_type='RGBA', blend_type='MIX')
+    nt.links.new(wet_s.outputs["Result"], sandmix.inputs["Factor"])
+    nt.links.new(dryc.outputs[0], sandmix.inputs[6])
+    nt.links.new(dampc.outputs[0], sandmix.inputs[7])
+    # shells and mineral grit lighten the dry sand
+    spk = _n(nt, "ShaderNodeMix", 420, -2450, data_type='RGBA', blend_type='MIX')
+    spkc = _n(nt, "ShaderNodeRGB", 240, -2650)
+    spkc.outputs[0].default_value = AL("sand", 1.45)
+    spf = _n(nt, "ShaderNodeMath", 240, -2250, operation='MULTIPLY'); _in(spf, 1, 0.55)
+    nt.links.new(shm.outputs["Result"], spf.inputs[0])
+    nt.links.new(spf.outputs[0], spk.inputs["Factor"])
+    nt.links.new(sandmix.outputs[2], spk.inputs[6])
+    nt.links.new(spkc.outputs[0], spk.inputs[7])
+    sandc = spk
+    nt.links.new(sandc.outputs[2], sand.inputs[7])
     # --- cavity: dark, dirt-stained recesses --------------------------------
     # The single biggest thing separating a rendered cliff from a real one is what
     # happens INSIDE the geometry - under every ledge, in every flute, in the joints
@@ -719,7 +788,17 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     rclamp = _n(nt, "ShaderNodeClamp", 880, 300, label="dbg_rough")
     _in(rclamp, "Min", 0.45); _in(rclamp, "Max", 1.0)
     nt.links.new(radd.outputs[0], rclamp.inputs["Value"])
-    nt.links.new(rclamp.outputs[0], bsdf.inputs["Roughness"])
+    # Wet sand is markedly smoother than dry: the film of water fills the gaps
+    # between grains, which is why a wave's retreat leaves a mirror-bright band.
+    # Without it the damp colour reads as a stain rather than as water.
+    swet = _n(nt, "ShaderNodeMath", 1020, 420, operation='MULTIPLY')
+    nt.links.new(afac.outputs[0], swet.inputs[0])
+    nt.links.new(wet_s.outputs["Result"], swet.inputs[1])
+    srgh = _n(nt, "ShaderNodeMix", 1180, 300, data_type='FLOAT')
+    nt.links.new(swet.outputs[0], srgh.inputs["Factor"])
+    nt.links.new(rclamp.outputs[0], srgh.inputs[2])
+    _in(srgh, 3, 0.22)
+    nt.links.new(srgh.outputs[0], bsdf.inputs["Roughness"])
     # Limestone's Fresnel is weak and its specular lobe is broad. Dropping the
     # specular level is what actually removes the plastic sheen - roughness alone
     # still leaves a bright rim wherever the surface turns away from camera.
@@ -737,7 +816,15 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     _in(bump_f, "Strength", P["bump_fine_str"]); _in(bump_f, "Distance", P["bump_fine_dist"])
     nt.links.new(dfine, bump_f.inputs["Height"])
     nt.links.new(bump_c.outputs["Normal"], bump_f.inputs["Normal"])
-    nt.links.new(bump_f.outputs["Normal"], bsdf.inputs["Normal"])
+    # sand relief, gated by the sediment mask so it never touches the rock
+    sbh = _n(nt, "ShaderNodeMath", 1180, -1800, operation='MULTIPLY')
+    nt.links.new(sh4.outputs[0], sbh.inputs[0])
+    nt.links.new(afac.outputs[0], sbh.inputs[1])
+    bump_s = _n(nt, "ShaderNodeBump", 1360, -1400, label="sand ripples")
+    _in(bump_s, "Strength", P["sand_bump_str"]); _in(bump_s, "Distance", P["sand_bump_dist"])
+    nt.links.new(sbh.outputs[0], bump_s.inputs["Height"])
+    nt.links.new(bump_f.outputs["Normal"], bump_s.inputs["Normal"])
+    nt.links.new(bump_s.outputs["Normal"], bsdf.inputs["Normal"])
 
     # --- dirt in the grooves -------------------------------------------------
     # Every crack on a real cliff is darker than the face beside it, because that is
@@ -824,7 +911,82 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     nt.links.new(scur.outputs["Value"], paint.inputs["Factor"])
     nt.links.new(dflat.outputs[2], paint.inputs[6])
     nt.links.new(lflat.outputs[2], paint.inputs[7])
-    nt.links.new(paint.outputs[2], aomix.inputs[7])
+    # The painted pass must stop at the waterline. Everything below it is shadowed
+    # by definition - no sun path reaches a lagoon floor through seven metres of
+    # water - so the pass was crushing the sand bottom to near-black, and with a
+    # black bottom the new transmissive water had nothing to show through itself.
+    # Underwater, fall back to the unpainted rock colour.
+    wxyz = _n(nt, "ShaderNodeSeparateXYZ", 1180, 980)
+    nt.links.new(tex.outputs["Object"], wxyz.inputs["Vector"])
+    abovew = _n(nt, "ShaderNodeMapRange", 1340, 980, label="above water")
+    _in(abovew, "From Min", -1.6); _in(abovew, "From Max", 0.8)
+    _in(abovew, "To Min", 0.0); _in(abovew, "To Max", 1.0)
+    abovew.clamp = True
+    nt.links.new(wxyz.outputs["Z"], abovew.inputs["Value"])
+    # Sand is excluded too. The painted pass is a CLIFF device - it lifts the lit
+    # side with a gamma below one - and applied to a 0.62-albedo beach in full sun
+    # it drove the strand clean past white.
+    sminv = _n(nt, "ShaderNodeMath", 1340, 1120, operation='SUBTRACT'); _in(sminv, 0, 1.0)
+    nt.links.new(afac.outputs[0], sminv.inputs[1])
+    pgate = _n(nt, "ShaderNodeMath", 1420, 1060, operation='MULTIPLY')
+    nt.links.new(abovew.outputs["Result"], pgate.inputs[0])
+    nt.links.new(sminv.outputs[0], pgate.inputs[1])
+    wetpaint = _n(nt, "ShaderNodeMix", 1500, 1200, data_type='RGBA', blend_type='MIX')
+    nt.links.new(pgate.outputs[0], wetpaint.inputs["Factor"])
+    # --- caustics -------------------------------------------------------------
+    # The water is a transparent lobe, so light passes through it unbent and cannot
+    # focus: no caustics come for free. They are, though, the single strongest cue
+    # that a surface is UNDERWATER rather than merely blue, so the net is drawn
+    # here and applied to the submerged sand. Two Voronoi layers at different
+    # scales, thresholded to leave bright filaments and dark cells between them.
+    cvec = _n(nt, "ShaderNodeMapping", 1180, 1600)
+    _in(cvec, "Scale", (1.0, 1.0, 0.05))     # flatten: caustics live on the floor
+    nt.links.new(tex.outputs["Object"], cvec.inputs["Vector"])
+    def caus(scale, xx, yy):
+        v = _n(nt, "ShaderNodeTexVoronoi", xx, yy, feature='DISTANCE_TO_EDGE',
+               voronoi_dimensions='3D')
+        _in(v, "Scale", scale); _in(v, "Randomness", 1.0)
+        nt.links.new(cvec.outputs["Vector"], v.inputs["Vector"])
+        mr = _n(nt, "ShaderNodeMapRange", xx+180, yy)
+        _in(mr, "From Min", 0.0); _in(mr, "From Max", 0.16)
+        _in(mr, "To Min", 1.0); _in(mr, "To Max", 0.0)
+        mr.clamp = True
+        nt.links.new(v.outputs["Distance"], mr.inputs["Value"])
+        return mr
+    c1 = caus(P["caustic_scale"], 1360, 1600)
+    c2 = caus(P["caustic_scale"]*2.3, 1360, 1440)
+    cmul2 = _n(nt, "ShaderNodeMath", 1720, 1520, operation='MULTIPLY')
+    nt.links.new(c1.outputs["Result"], cmul2.inputs[0])
+    nt.links.new(c2.outputs["Result"], cmul2.inputs[1])
+    # only just under the surface, and only on sediment
+    cdepth = _n(nt, "ShaderNodeMapRange", 1360, 1300)
+    _in(cdepth, "From Min", -P["caustic_reach"]); _in(cdepth, "From Max", 0.2)
+    _in(cdepth, "To Min", 0.0); _in(cdepth, "To Max", 1.0)
+    cdepth.clamp = True
+    nt.links.new(wxyz.outputs["Z"], cdepth.inputs["Value"])
+    csub = _n(nt, "ShaderNodeMath", 1540, 1300, operation='SUBTRACT'); _in(csub, 0, 1.0)
+    nt.links.new(abovew.outputs["Result"], csub.inputs[1])
+    cg1 = _n(nt, "ShaderNodeMath", 1720, 1300, operation='MULTIPLY')
+    nt.links.new(cdepth.outputs["Result"], cg1.inputs[0])
+    nt.links.new(csub.outputs[0], cg1.inputs[1])
+    cg2 = _n(nt, "ShaderNodeMath", 1880, 1380, operation='MULTIPLY')
+    nt.links.new(cmul2.outputs[0], cg2.inputs[0])
+    nt.links.new(cg1.outputs[0], cg2.inputs[1])
+    cgain = _n(nt, "ShaderNodeMath", 2040, 1380, operation='MULTIPLY')
+    _in(cgain, 1, P["caustic_gain"])
+    nt.links.new(cg2.outputs[0], cgain.inputs[0])
+    caustic = _n(nt, "ShaderNodeMath", 2200, 1380, operation='ADD'); _in(caustic, 1, 1.0)
+    nt.links.new(cgain.outputs[0], caustic.inputs[0])
+    nt.links.new(sand.outputs[2], wetpaint.inputs[6])
+    nt.links.new(paint.outputs[2], wetpaint.inputs[7])
+    cbright = _n(nt, "ShaderNodeMix", 2360, 1200, data_type='RGBA', blend_type='MULTIPLY')
+    _in(cbright, "Factor", 1.0)
+    nt.links.new(wetpaint.outputs[2], cbright.inputs[6])
+    ccol = _n(nt, "ShaderNodeCombineColor", 2200, 1200)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(caustic.outputs[0], ccol.inputs[nm])
+    nt.links.new(ccol.outputs[0], cbright.inputs[7])
+    nt.links.new(cbright.outputs[2], aomix.inputs[7])
     nt.links.new(aomix.outputs[2], bsdf.inputs["Base Color"])
 
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
@@ -832,55 +994,182 @@ def mat_limestone(name="MAT_Limestone_Layered"):
 
 
 def mat_seabed(name="MAT_Sand_Seabed"):
+    """The beach and the lagoon floor.
+
+    This is the material the BEACH actually uses - the strand is part of the seabed
+    mesh, not the island - which is worth stating plainly because an entire pass of
+    sand work went into the limestone shader by mistake and changed nothing.
+
+    Sand needs four things to stop reading as cardboard: wind ripples at about a
+    third of a metre, grain at a centimetre, shell grit, and a damp band at the
+    waterline that is both darker and glossier than the dry strand behind it.
+    """
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     nt = _nt(m)
-    out = _n(nt, "ShaderNodeOutputMaterial", 700, 0)
-    bsdf = _n(nt, "ShaderNodeBsdfPrincipled", 440, 0)
-    attr, sep = mask_nodes(nt, -1200, 300)
-    tex = _n(nt, "ShaderNodeTexCoord", -1200, -200)
+    out = _n(nt, "ShaderNodeOutputMaterial", 1400, 0)
+    bsdf = _n(nt, "ShaderNodeBsdfPrincipled", 1140, 0)
+    attr, sep = mask_nodes(nt, -1400, 300)
+    tex = _n(nt, "ShaderNodeTexCoord", -1400, -200)
+    xyz = _n(nt, "ShaderNodeSeparateXYZ", -1200, -400)
+    nt.links.new(tex.outputs["Object"], xyz.inputs["Vector"])
 
-    dry = _n(nt, "ShaderNodeRGB", -700, -100); dry.outputs[0].default_value = AL("sand")
-    damp = _n(nt, "ShaderNodeRGB", -700, -300); damp.outputs[0].default_value = AL("sand_damp")
-    deep = _n(nt, "ShaderNodeRGB", -700, -500); deep.outputs[0].default_value = C("lagoon_deep", 2.2)
+    # --- height above the waterline ------------------------------------------
+    wet = _n(nt, "ShaderNodeMapRange", -1000, -400, label="damp")
+    _in(wet, "From Min", P["sand_wet_lo"]); _in(wet, "From Max", P["sand_wet_hi"])
+    _in(wet, "To Min", 1.0); _in(wet, "To Max", 0.0)
+    wet.clamp = True
+    nt.links.new(xyz.outputs["Z"], wet.inputs["Value"])
+    subm = _n(nt, "ShaderNodeMapRange", -1000, -560, label="submerged")
+    _in(subm, "From Min", -0.35); _in(subm, "From Max", 0.25)
+    _in(subm, "To Min", 1.0); _in(subm, "To Max", 0.0)
+    subm.clamp = True
+    nt.links.new(xyz.outputs["Z"], subm.inputs["Value"])
 
-    # B mask = submerged -> damp sand, then deeper seabed
-    m1 = _n(nt, "ShaderNodeMix", -450, -200, data_type='RGBA', blend_type='MIX')
-    nt.links.new(sep.outputs["Blue"], m1.inputs["Factor"])
-    nt.links.new(dry.outputs[0], m1.inputs[6])
-    nt.links.new(damp.outputs[0], m1.inputs[7])
-    # G mask = algae / deeper seabed
-    m2 = _n(nt, "ShaderNodeMix", -250, -200, data_type='RGBA', blend_type='MIX')
-    nt.links.new(sep.outputs["Green"], m2.inputs["Factor"])
-    nt.links.new(m1.outputs[2], m2.inputs[6])
-    nt.links.new(deep.outputs[0], m2.inputs[7])
-    # A mask = clean sand wins back near the beach
-    m3 = _n(nt, "ShaderNodeMix", -60, -200, data_type='RGBA', blend_type='MIX')
-    afac = _n(nt, "ShaderNodeMath", -250, 120, operation='MULTIPLY'); _in(afac, 1, 0.9)
-    nt.links.new(attr.outputs["Alpha"], afac.inputs[0])
-    nt.links.new(afac.outputs[0], m3.inputs["Factor"])
-    nt.links.new(m2.outputs[2], m3.inputs[6])
-    nt.links.new(dry.outputs[0], m3.inputs[7])
-    # macro ripple / patchiness
-    npat = _n(nt, "ShaderNodeTexNoise", -450, -700, noise_dimensions='3D')
-    _in(npat, "Scale", 0.35); _in(npat, "Detail", 4.0)
-    nt.links.new(tex.outputs["Object"], npat.inputs["Vector"])
-    pm = _n(nt, "ShaderNodeMix", 140, -200, data_type='RGBA', blend_type='MULTIPLY')
-    _in(pm, "Factor", 0.14)
-    nt.links.new(m3.outputs[2], pm.inputs[6])
-    nt.links.new(npat.outputs["Color"], pm.inputs[7])
-    nt.links.new(pm.outputs[2], bsdf.inputs["Base Color"])
+    # --- relief ---------------------------------------------------------------
+    rip_m = _n(nt, "ShaderNodeMapping", -1000, -760)
+    _in(rip_m, "Scale", (1.0, P["sand_ripple_aniso"], 1.0))
+    nt.links.new(tex.outputs["Object"], rip_m.inputs["Vector"])
+    rip0 = _n(nt, "ShaderNodeTexNoise", -820, -760, noise_dimensions='3D', label="wind ripples")
+    _in(rip0, "Scale", P["sand_ripple_scale"]); _in(rip0, "Detail", 4.0)
+    _in(rip0, "Roughness", 0.45)
+    nt.links.new(rip_m.outputs["Vector"], rip0.inputs["Vector"])
+    # Blender's noise Fac is gaussian about 0.5 and spans barely a third of 0..1
+    # raw; without re-expansion the ripples are a flat wash whatever gain follows.
+    rip = _n(nt, "ShaderNodeMapRange", -640, -760)
+    _in(rip, "From Min", 0.38); _in(rip, "From Max", 0.62)
+    _in(rip, "To Min", 0.0); _in(rip, "To Max", 1.0)
+    rip.clamp = True
+    nt.links.new(rip0.outputs["Fac"], rip.inputs["Value"])
+    grain = _n(nt, "ShaderNodeTexNoise", -820, -960, noise_dimensions='3D', label="grain")
+    _in(grain, "Scale", 85.0); _in(grain, "Detail", 3.0); _in(grain, "Roughness", 0.55)
+    nt.links.new(tex.outputs["Object"], grain.inputs["Vector"])
+    shell = _n(nt, "ShaderNodeTexVoronoi", -820, -1160, feature='F1',
+               voronoi_dimensions='3D', label="shell grit")
+    _in(shell, "Scale", 14.0); _in(shell, "Randomness", 1.0)
+    nt.links.new(tex.outputs["Object"], shell.inputs["Vector"])
+    shm = _n(nt, "ShaderNodeMapRange", -640, -1160)
+    _in(shm, "From Min", 0.0); _in(shm, "From Max", 0.055)
+    _in(shm, "To Min", 1.0); _in(shm, "To Max", 0.0)
+    shm.clamp = True
+    nt.links.new(shell.outputs["Distance"], shm.inputs["Value"])
 
-    rgh = _n(nt, "ShaderNodeMapRange", 140, 240)
-    _in(rgh, "To Min", 0.86); _in(rgh, "To Max", 0.44)
-    nt.links.new(sep.outputs["Blue"], rgh.inputs["Value"])
-    nt.links.new(rgh.outputs["Result"], bsdf.inputs["Roughness"])
-
-    rip = _n(nt, "ShaderNodeTexNoise", 140, -900, noise_dimensions='3D')
-    _in(rip, "Scale", 9.0); _in(rip, "Detail", 4.0)
-    nt.links.new(tex.outputs["Object"], rip.inputs["Vector"])
-    bump = _n(nt, "ShaderNodeBump", 300, -900); _in(bump, "Strength", 0.12); _in(bump, "Distance", 0.05)
-    nt.links.new(rip.outputs["Fac"], bump.inputs["Height"])
+    h1 = _n(nt, "ShaderNodeMath", -460, -760, operation='MULTIPLY')
+    _in(h1, 1, P["sand_ripple_amp"])
+    nt.links.new(rip.outputs["Result"], h1.inputs[0])
+    # ripples are a DRY-beach feature; under water the bed is smoother
+    hdry = _n(nt, "ShaderNodeMath", -300, -760, operation='MULTIPLY')
+    wdry = _n(nt, "ShaderNodeMath", -460, -620, operation='SUBTRACT'); _in(wdry, 0, 1.0)
+    nt.links.new(wet.outputs["Result"], wdry.inputs[1])
+    nt.links.new(h1.outputs[0], hdry.inputs[0])
+    nt.links.new(wdry.outputs[0], hdry.inputs[1])
+    h2 = _n(nt, "ShaderNodeMath", -460, -960, operation='MULTIPLY'); _in(h2, 1, 0.22)
+    nt.links.new(grain.outputs["Fac"], h2.inputs[0])
+    h3 = _n(nt, "ShaderNodeMath", -460, -1160, operation='MULTIPLY'); _in(h3, 1, 0.45)
+    nt.links.new(shm.outputs["Result"], h3.inputs[0])
+    hs1 = _n(nt, "ShaderNodeMath", -120, -860, operation='ADD')
+    nt.links.new(hdry.outputs[0], hs1.inputs[0])
+    nt.links.new(h2.outputs[0], hs1.inputs[1])
+    hs2 = _n(nt, "ShaderNodeMath", 60, -960, operation='ADD')
+    nt.links.new(hs1.outputs[0], hs2.inputs[0])
+    nt.links.new(h3.outputs[0], hs2.inputs[1])
+    bump = _n(nt, "ShaderNodeBump", 240, -960, label="sand relief")
+    _in(bump, "Strength", P["sand_bump_str"]); _in(bump, "Distance", P["sand_bump_dist"])
+    nt.links.new(hs2.outputs[0], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+    # --- colour ---------------------------------------------------------------
+    dry = _n(nt, "ShaderNodeRGB", -900, -100); dry.outputs[0].default_value = AL("sand")
+    damp = _n(nt, "ShaderNodeRGB", -900, -260); damp.outputs[0].default_value = AL("sand_damp")
+    deep = _n(nt, "ShaderNodeRGB", -900, -420); deep.outputs[0].default_value = C("lagoon_deep", 2.2)
+    c1 = _n(nt, "ShaderNodeMix", -620, -180, data_type='RGBA', blend_type='MIX')
+    nt.links.new(wet.outputs["Result"], c1.inputs["Factor"])
+    nt.links.new(dry.outputs[0], c1.inputs[6])
+    nt.links.new(damp.outputs[0], c1.inputs[7])
+    # G mask = algae / weed on the deeper bed
+    c2 = _n(nt, "ShaderNodeMix", -440, -180, data_type='RGBA', blend_type='MIX')
+    gsc = _n(nt, "ShaderNodeMath", -620, 40, operation='MULTIPLY'); _in(gsc, 1, 0.75)
+    nt.links.new(sep.outputs["Green"], gsc.inputs[0])
+    nt.links.new(gsc.outputs[0], c2.inputs["Factor"])
+    nt.links.new(c1.outputs[2], c2.inputs[6])
+    nt.links.new(deep.outputs[0], c2.inputs[7])
+    # shell grit and mineral flecks lighten the dry strand
+    spk = _n(nt, "ShaderNodeMix", -260, -180, data_type='RGBA', blend_type='MIX')
+    spkc = _n(nt, "ShaderNodeRGB", -440, -420); spkc.outputs[0].default_value = AL("sand", 1.55)
+    spf = _n(nt, "ShaderNodeMath", -440, -560, operation='MULTIPLY'); _in(spf, 1, 0.60)
+    nt.links.new(shm.outputs["Result"], spf.inputs[0])
+    nt.links.new(spf.outputs[0], spk.inputs["Factor"])
+    nt.links.new(c2.outputs[2], spk.inputs[6])
+    nt.links.new(spkc.outputs[0], spk.inputs[7])
+    # ripple crests catch a little more light than the troughs, in colour as well
+    rc = _n(nt, "ShaderNodeMath", -260, -700, operation='MULTIPLY'); _in(rc, 1, 0.16)
+    nt.links.new(rip.outputs["Result"], rc.inputs[0])
+    rcadd = _n(nt, "ShaderNodeMath", -100, -700, operation='ADD'); _in(rcadd, 1, 0.92)
+    nt.links.new(rc.outputs[0], rcadd.inputs[0])
+    rcc = _n(nt, "ShaderNodeCombineColor", 60, -700)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(rcadd.outputs[0], rcc.inputs[nm])
+    rcm = _n(nt, "ShaderNodeMix", 240, -180, data_type='RGBA', blend_type='MULTIPLY')
+    _in(rcm, "Factor", 1.0)
+    nt.links.new(spk.outputs[2], rcm.inputs[6])
+    nt.links.new(rcc.outputs[0], rcm.inputs[7])
+
+    # --- caustics on the submerged bed ---------------------------------------
+    # The water is a transparent lobe, so light crosses it unbent and cannot focus:
+    # no caustics come for free. They are the strongest single cue that a surface is
+    # UNDERWATER rather than merely blue-tinted, so the net is drawn here.
+    cvec = _n(nt, "ShaderNodeMapping", 240, -1400)
+    _in(cvec, "Scale", (1.0, 1.0, 0.05))
+    nt.links.new(tex.outputs["Object"], cvec.inputs["Vector"])
+    def caus(scale, yy):
+        v = _n(nt, "ShaderNodeTexVoronoi", 420, yy, feature='DISTANCE_TO_EDGE',
+               voronoi_dimensions='3D')
+        _in(v, "Scale", scale); _in(v, "Randomness", 1.0)
+        nt.links.new(cvec.outputs["Vector"], v.inputs["Vector"])
+        mr = _n(nt, "ShaderNodeMapRange", 600, yy)
+        _in(mr, "From Min", 0.0); _in(mr, "From Max", 0.14)
+        _in(mr, "To Min", 1.0); _in(mr, "To Max", 0.0)
+        mr.clamp = True
+        nt.links.new(v.outputs["Distance"], mr.inputs["Value"])
+        return mr
+    k1 = caus(P["caustic_scale"], -1300)
+    k2 = caus(P["caustic_scale"]*2.4, -1500)
+    kmul = _n(nt, "ShaderNodeMath", 780, -1400, operation='MULTIPLY')
+    nt.links.new(k1.outputs["Result"], kmul.inputs[0])
+    nt.links.new(k2.outputs["Result"], kmul.inputs[1])
+    kfade = _n(nt, "ShaderNodeMapRange", 420, -1700)
+    _in(kfade, "From Min", -P["caustic_reach"]); _in(kfade, "From Max", 0.1)
+    _in(kfade, "To Min", 0.0); _in(kfade, "To Max", 1.0)
+    kfade.clamp = True
+    nt.links.new(xyz.outputs["Z"], kfade.inputs["Value"])
+    kg = _n(nt, "ShaderNodeMath", 780, -1700, operation='MULTIPLY')
+    nt.links.new(kfade.outputs["Result"], kg.inputs[0])
+    nt.links.new(subm.outputs["Result"], kg.inputs[1])
+    kk = _n(nt, "ShaderNodeMath", 940, -1500, operation='MULTIPLY')
+    nt.links.new(kmul.outputs[0], kk.inputs[0])
+    nt.links.new(kg.outputs[0], kk.inputs[1])
+    kgain = _n(nt, "ShaderNodeMath", 1100, -1500, operation='MULTIPLY')
+    _in(kgain, 1, P["caustic_gain"])
+    nt.links.new(kk.outputs[0], kgain.inputs[0])
+    kadd = _n(nt, "ShaderNodeMath", 1260, -1500, operation='ADD'); _in(kadd, 1, 1.0)
+    nt.links.new(kgain.outputs[0], kadd.inputs[0])
+    kcol = _n(nt, "ShaderNodeCombineColor", 780, -1200)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(kadd.outputs[0], kcol.inputs[nm])
+    kmix = _n(nt, "ShaderNodeMix", 940, -180, data_type='RGBA', blend_type='MULTIPLY')
+    _in(kmix, "Factor", 1.0)
+    nt.links.new(rcm.outputs[2], kmix.inputs[6])
+    nt.links.new(kcol.outputs[0], kmix.inputs[7])
+    nt.links.new(kmix.outputs[2], bsdf.inputs["Base Color"])
+
+    # --- roughness ------------------------------------------------------------
+    # Wet sand is markedly smoother than dry: the film of water fills the gaps
+    # between grains, which is why a retreating wave leaves a mirror-bright band.
+    rgh = _n(nt, "ShaderNodeMix", 940, 240, data_type='FLOAT')
+    nt.links.new(wet.outputs["Result"], rgh.inputs["Factor"])
+    _in(rgh, 2, 0.92)
+    _in(rgh, 3, 0.24)
+    nt.links.new(rgh.outputs[0], bsdf.inputs["Roughness"])
+    _in(bsdf, "Specular IOR Level", 0.30)
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     return m
 

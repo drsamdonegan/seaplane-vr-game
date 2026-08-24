@@ -326,7 +326,16 @@ def setup_render(engine="CYCLES", samples=48, gpu=True):
         sc.cycles.diffuse_bounces = 3
         sc.cycles.transmission_bounces = 6
         sc.cycles.caustics_reflective = False
-        sc.cycles.caustics_refractive = False
+        # Refractive caustics ON. This is not a nicety: with it off Cycles culls
+        # every light -> refraction -> diffuse -> camera path, which means sunlight
+        # never reaches the lagoon FLOOR through the water surface. The floor then
+        # renders unlit, and the water above it comes back as an opaque dark teal
+        # sheet no matter how the transmission is tuned. It is also what puts the
+        # dancing light on the sand.
+        sc.cycles.caustics_refractive = True
+        if hasattr(sc.cycles, "blur_caustics"):
+            sc.cycles.blur_caustics = 0.35      # tame the fireflies
+        sc.cycles.transmission_bounces = 8
     sc.render.image_settings.file_format = 'PNG'
     sc.render.film_transparent = False
     # DO NOT touch view_transform / look / exposure here. scripts/12_lighting.py owns
