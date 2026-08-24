@@ -118,9 +118,9 @@ P = dict(
     arch_roof_haunch = 34.88647087776866,
     arch_haunch_bias = 0.33519999999999994,
     peak_centre = (44.4, 71.44),
-    peak_radius = 28.0,
+    peak_radius = 36.0,
     peak_height = 64.0,
-    peak_sharpness = 2.2,
+    peak_sharpness = 1.55,
     # Shoulder width in bed units. At voxel_final 0.45 m and a 2.2 m period, 0.20
     # bed = 0.44 m = one voxel, 0.40 bed = two. Below two the step aliases.
     strata_shoulder_lo = 0.16,
@@ -135,7 +135,7 @@ P = dict(
     bed_jog_cell = 11.0,
     strata_period = 2.2,
     strata_amp = 0.42,
-    outer_strata_k = 1.7,      # the sea face keeps more relief than the cove
+    outer_strata_k = 1.10,      # the sea face keeps more relief than the cove
     bed_wobble_a = 0.55,       # bed thickness varies: phase remap, in beds
     bed_wobble_k1 = 6.3,
     bed_wobble_b = 0.28,

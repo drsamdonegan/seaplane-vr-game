@@ -30,12 +30,12 @@ KEY = 1.62
 # The earlier albedos were far too orange for the rock (1.00 : 0.80 : 0.44), which
 # is what made the cliffs read as sandstone rather than limestone.
 ALBEDO = {
-    "limestone_lit":   (0.815, 0.780, 0.645),   # warm ivory, measured off REF_03
+    "limestone_lit":   (0.828, 0.772, 0.530),   # warm ivory, measured off REF_03/REF_06
     "limestone_bed":   (0.068, 0.069, 0.054),   # recessed darker bed
-    "limestone_band":  (0.210, 0.196, 0.166),   # warm grey course
-    "limestone_warm":  (0.845, 0.795, 0.640),   # warm drift, still not orange
+    "limestone_band":  (0.215, 0.196, 0.150),   # warm grey course
+    "limestone_warm":  (0.860, 0.796, 0.575),   # warm drift, still not orange
     "limestone_alt":   (0.300, 0.296, 0.240),
-    "limestone_mottle":(0.300, 0.302, 0.258),   # grey-green blotching on the pale rock
+    "limestone_mottle":(0.300, 0.298, 0.238),   # grey-green blotching on the pale rock
     # Measured against the reference masks on REF_01/04/06: the canopy was
     # rendering p50 104-118 where the references sit at 81-89, i.e. about 1.8x too
     # bright in linear. Tropical broadleaf in full sun is a much darker green than

@@ -140,7 +140,7 @@ def sun(strength, elev, azim):
     # Tropical midday sun, warmed slightly: the references' limestone reads
     # 1.00 : 0.94 : 0.67 in linear and a neutral key plus a blue sky fill was
     # rendering it 1.00 : 1.00 : 0.95, i.e. grey.
-    sd.color = (1.0, 0.930, 0.822)
+    sd.color = (1.0, 0.912, 0.775)
     ob = bpy.data.objects.get("SUN_Key")
     if ob is None:
         ob = bpy.data.objects.new("SUN_Key", sd); c.objects.link(ob)
@@ -155,7 +155,7 @@ def sun(strength, elev, azim):
     # the canopy toward sage. Keep the sky bounce, but much less saturated.
     # Even at 7.5 % the blue fill was pushing shaded limestone to sRGB B=123 where
     # the reference sits at 86. Keep the sky bounce nearly neutral.
-    fd.color = (0.94, 0.955, 1.0)
+    fd.color = (1.0, 0.968, 0.905)
     fo = bpy.data.objects.get("SUN_Fill")
     if fo is None:
         fo = bpy.data.objects.new("SUN_Fill", fd); c.objects.link(fo)

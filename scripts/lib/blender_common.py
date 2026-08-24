@@ -184,7 +184,13 @@ SEAPLANE_SRC_OBJ = "NOEXPORT_Seaplane_S21"
 # Airborne over the lagoon, matching REF_04 and REF_06: both show the aircraft
 # above the water heading roughly -X with a little nose-toward-camera yaw.
 # The asset's origin is at the float keels and its nose is along -Y.
-SEAPLANE_POSE = dict(loc=(-6.0, 24.0, 3.4), rot=(0.0, -7.0, -104.0))
+# Moored where REF_03 actually looks: the camera sits at (2.3, 20.8) facing bearing
+# 50 degrees, so the old position at (-6, 24) was behind its left shoulder and the
+# hero frame had thirty per cent of its area as empty water. The reference puts the
+# plane on the water just off the beach.
+# z is the bottom of the floats: the asset is built with its origin there, so
+# 2.9 m parked it in mid-air. -0.35 sits it in the water.
+SEAPLANE_POSE = dict(loc=(22.0, 46.0, -0.35), rot=(0.0, 0.0, -118.0))
 
 
 def _seaplane(name):

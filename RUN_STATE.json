@@ -70,16 +70,20 @@
   ],
   "blockers": [],
   "last_successful_render": "renders/final",
-  "iteration": 92,
+  "iteration": 93,
   "method": "SDF (numpy) -> marching cubes -> Blender; silhouette-IoU parameter solver; render-compare-correct loop",
-  "updated": "2026-08-23 21:42:41",
-  "focus": "REF_03 interior cliffs (user priority), then REF_04 / REF_06",
+  "updated": "2026-08-24 14:01:38",
+  "focus": "Cliff realism: matte bedded limestone (user goal), REF_03 first",
   "notes": [
-    "Seaplane: the supplied Savoia S.21 GLB replaces the block proxy (scripts/18_seaplane_asset.py -> assets/Seaplane_S21.blend, 11.5 m span, 260k tris, textures external in textures/seaplane/).",
-    "Lagoon retuned from 105 m to 76 m across; a rear alcove and two rock buttresses were added, which is what REF_03 is framed between.",
-    "Bedding relief cut from 1.4 m to ~0.3 m on a 2.2 m bed: the wall was a 37 degree staircase, not a cliff. The lamination now comes from colour.",
-    "Bed thickness now varies: a shared non-linear phase remap in island_field.strata() and 07_materials._bed_phase_remap() keeps geometry and colour registered.",
-    "Colour is measured, not guessed. REF_03 wall p50 render (168,164,140) vs reference (176,171,147); p95 within ~15 levels. Canopy was 1.8x too bright in linear before the fix; limestone was far too orange."
+    "Cliff pass (iteration 93). Roughness floor raised from 0.26 to 0.68 and specular cut to 0.14: the wetness mask is pinned to 1.0 on the buttresses, so both framing spurs had been rendering as polished chrome.",
+    "Final voxel 0.62 -> 0.45 m. A bed step narrower than about two voxels is not sampled, it is aliased, and marching cubes turns it into a smooth wobble whose phase drifts with the grid - that is what made the wall read as melted wax.",
+    "bed_resistance hashed floor(b * master_every), handing the same boost to every bed in the group: a seven-bed block standing proud rather than one ledge.",
+    "Beds now jog at joints (noise.blocky2) and each bed's edge breaks into blocks independently of its neighbours.",
+    "vertex_moss floored its ledge term at 0.35, so vertical faces got a third of full moss anyway - measured median 0.63 across the whole cliff. That was the olive cast.",
+    "The bedding ramp's dark stops occupy 9% of its Fac range but were covering 40% of the wall; solved by bisection in scripts/28_fac_solve.py rather than by assumption.",
+    "Surface detail drives base colour as well as normal: under a sky-dominated rig a normal map barely shades, so the rock rendered as moulded plaster with the bump correctly wired.",
+    "REF_03 camera pitch solved against measured frame composition (126 -> 108): at 126 a quarter of the frame was sky where the reference gives 4%.",
+    "New tools: 21_cliff_iter.py (9 s single-frame), 22_bed_probe.py, 23_wallstat.py, 24_debug_fac.py, 25_light_sweep.py, 26_cam_compose.py, 28_fac_solve.py, cliffcmp.py, hero.sh."
   ],
   "fixed_defects": [
     "07_materials.py built the leaf/bark/sand materials but never assigned them, so Blender dropped them as zero-user datablocks on save and the whole canopy rendered as one flat clay green. Fixed with use_fake_user.",
@@ -87,85 +91,70 @@
     "_bed_lines() rewired the shader graph with `l.from_node is ramp`; bpy returns a fresh wrapper per access so the test never matched and every bedding contact line was computed and then discarded."
   ],
   "open_items": [
-    "REF_03 wall p25 is 125 against a reference 97: my mid-tones are still too light, the reference has a longer dark tail than the geometry casts.",
-    "The framing buttresses read p50 ~61 against the reference's 20 - closer than the 102 they started at, but not the near-black of the painting.",
-    "Tightening the cove for REF_03 cost REF_06 some of its open bay; the lagoon is 76 x 65 m against the brief's 75-95 m band on the short axis.",
+    "REF_03 wall p75 is 137 against the reference's 182. The reference is a painting: half its rock is dark framing cliff and the other half a flat ivory plateau, with almost nothing between. A physically-lit concave bowl always fills that gap with its own shadow gradient. Closing it needs a painted shadow pass, not another lighting solve.",
+    "Bed contacts still run further along strike than the reference's, which break into offset slabs every few metres. bed_jog and bed_chip improve this but do not fully reproduce it.",
+    "The rear peak rises behind the centre of the REF_03 rim as a spike; the reference shows the rim dipping there. REF_01 and REF_06 both want the peak, so this is the D011 reference conflict, not a bug.",
+    "Canopy crowns still read as clumped blobs at close range; the REF_04 palms render as bright starbursts.",
     "Unreal runtime validation still not performed - Unreal is not installed here."
   ],
   "grade": {
-    "engine": "Cycles",
-    "view_transform": "Standard",
-    "exposure": -0.28,
-    "sun": 12.5,
-    "sun_elev": 62,
-    "sun_azim": -34,
-    "world": 0.32,
-    "cloud_threshold": 0.4,
+    "sun": 11.0,
+    "world": 1.15,
+    "elev": 52,
+    "azim": -40,
+    "exposure": -0.4,
+    "view": "Standard",
+    "cloud_cover": 0.4,
     "cloud_strength": 1.6
   },
   "measured": {
-    "REF_03_wall_p05_p25_p50_p75_p95": {
+    "REF_03_wall_lum_p05_p25_p50_p75_p95": {
       "reference": [
-        43,
-        97,
-        164,
-        191,
-        198
+        23,
+        49,
+        96,
+        182,
+        196
       ],
       "render": [
-        39,
-        125,
-        151,
-        185,
-        221
-      ]
-    },
-    "REF_06_rock_p25_p50_p75": {
-      "reference": [
-        95,
-        118,
-        171
-      ],
-      "render": [
-        68,
-        129,
-        183
-      ]
-    },
-    "REF_06_veg_p25_p50_p75": {
-      "reference": [
-        61,
-        89,
-        122
-      ],
-      "render": [
-        76,
-        107,
-        131
-      ]
-    },
-    "REF_04_rock_p25_p50_p75": {
-      "reference": [
-        71,
-        110,
-        131
-      ],
-      "render": [
-        82,
-        111,
-        139
-      ]
-    },
-    "REF_04_veg_p25_p50_p75": {
-      "reference": [
-        47,
+        24,
+        51,
         81,
-        122
+        137,
+        197
+      ]
+    },
+    "REF_03_frame_composition": {
+      "reference": {
+        "sky": 0.042,
+        "water": 0.23,
+        "rock": 0.577
+      },
+      "render": {
+        "sky": 0.063,
+        "water": 0.287,
+        "rock": 0.834
+      }
+    },
+    "REF_03_band_period_px": {
+      "reference": [
+        119
       ],
       "render": [
-        59,
-        98,
-        135
+        113,
+        127
+      ]
+    },
+    "REF_06_rock_mean_RGB": {
+      "reference": [
+        192.6,
+        186.1,
+        154.7
+      ],
+      "render": [
+        161.0,
+        156.9,
+        131.8
       ]
     }
   },
@@ -180,5 +169,15 @@
     "flipped": 6,
     "boundary_edges": 24752,
     "note": "boundary edges are the sector seams"
+  },
+  "export_stats": {
+    "objects": 44,
+    "tris": 736357,
+    "ngons": 0,
+    "zero_area": 0,
+    "loose": 0,
+    "non_identity": 0,
+    "flipped": 4,
+    "boundary": 25365
   }
 }
