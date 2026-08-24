@@ -155,6 +155,10 @@ P = dict(
     # --- high-frequency rock detail (shader only; below the 0.62 m voxel) -----
     # Marching cubes cannot carry anything under ~1.5 m, so the surface character
     # that makes limestone legible at arm's length lives in the normal map.
+    rug_scale         = 3.20,   # 0.31 m grain: visible at 30 m, not sub-pixel
+    mottle_scale      = 1.30,
+    mottle_flatten    = 0.42,   # squash z so blotches lie along the bedding
+    mottle_gain       = 0.42,
     lamina_period     = 0.145,   # m, fine ruling within each bed
     lamina_width      = 0.085,   # groove half-width as a fraction of the period
     joint_row_h       = 1.10,    # m, height of one masonry course
@@ -164,14 +168,14 @@ P = dict(
     flute_det_scale   = 0.62,
     det_joint_gain    = 0.14,
     det_flute_gain    = 0.10,
-    det_lamina_gain   = 0.30,
-    det_rug_gain      = 0.60,
-    det_pit_gain      = 0.35,
+    det_lamina_gain   = 0.50,
+    det_rug_gain      = 1.00,
+    det_pit_gain      = 0.55,
     bump_coarse_str   = 0.90,
     bump_coarse_dist  = 0.42,
-    bump_fine_str     = 0.75,
-    bump_fine_dist    = 0.055,
-    groove_dirt       = 0.22,
+    bump_fine_str     = 1.00,
+    bump_fine_dist    = 0.10,
+    groove_dirt       = 0.42,
     # Dry limestone scatters almost everything it receives. Anything under ~0.55
     # here reads as wet plastic, which is what the framing buttresses were doing.
     rock_rough_dry    = 0.94,

@@ -35,6 +35,7 @@ ALBEDO = {
     "limestone_band":  (0.210, 0.196, 0.166),   # warm grey course
     "limestone_warm":  (0.845, 0.795, 0.640),   # warm drift, still not orange
     "limestone_alt":   (0.300, 0.296, 0.240),
+    "limestone_mottle":(0.300, 0.302, 0.258),   # grey-green blotching on the pale rock
     # Measured against the reference masks on REF_01/04/06: the canopy was
     # rendering p50 104-118 where the references sit at 81-89, i.e. about 1.8x too
     # bright in linear. Tropical broadleaf in full sun is a much darker green than
@@ -465,15 +466,23 @@ def _rock_detail(nt, tex, x=1900, y=-1400):
     nt.links.new(fabs.outputs[0], fmap.inputs["Value"])
 
     # --- L4 rugosity: pitting and grain --------------------------------------
-    rug = _n(nt, "ShaderNodeTexNoise", x+180, y-1200, noise_dimensions='3D', label="rugosity")
-    _in(rug, "Scale", 7.0); _in(rug, "Detail", 9.0); _in(rug, "Roughness", 0.70)
-    nt.links.new(tex.outputs["Object"], rug.inputs["Vector"])
+    rug0 = _n(nt, "ShaderNodeTexNoise", x, y-1200, noise_dimensions='3D', label="rugosity")
+    _in(rug0, "Scale", P["rug_scale"]); _in(rug0, "Detail", 9.0); _in(rug0, "Roughness", 0.70)
+    nt.links.new(tex.outputs["Object"], rug0.inputs["Vector"])
+    # Blender's noise Fac is roughly gaussian about 0.5: raw, it spans about
+    # 0.36..0.64 and reads as a flat wash rather than as grain. Re-expand it, or the
+    # rock stays smooth however much gain is applied downstream.
+    rug = _n(nt, "ShaderNodeMapRange", x+180, y-1200)
+    _in(rug, "From Min", 0.36); _in(rug, "From Max", 0.64)
+    _in(rug, "To Min", 0.0); _in(rug, "To Max", 1.0)
+    rug.clamp = True
+    nt.links.new(rug0.outputs["Fac"], rug.inputs["Value"])
     pit = _n(nt, "ShaderNodeTexVoronoi", x+180, y-1420, feature='F1',
              voronoi_dimensions='3D', label="pitting")
     _in(pit, "Scale", 24.0); _in(pit, "Randomness", 1.0)
     nt.links.new(tex.outputs["Object"], pit.inputs["Vector"])
     pmap = _n(nt, "ShaderNodeMapRange", x+360, y-1420)
-    _in(pmap, "From Min", 0.0); _in(pmap, "From Max", 0.55)
+    _in(pmap, "From Min", 0.0); _in(pmap, "From Max", 0.30)
     _in(pmap, "To Min", 0.0); _in(pmap, "To Max", 1.0)
     pmap.clamp = True
     nt.links.new(pit.outputs["Distance"], pmap.inputs["Value"])
@@ -497,7 +506,7 @@ def _rock_detail(nt, tex, x=1900, y=-1400):
     nt.links.new(lam.outputs["Result"], fl.inputs[0])
     fr = _n(nt, "ShaderNodeMath", x+360, y-1200, operation='MULTIPLY')
     _in(fr, 1, P["det_rug_gain"])
-    nt.links.new(rug.outputs["Fac"], fr.inputs[0])
+    nt.links.new(rug.outputs["Result"], fr.inputs[0])
     fp = _n(nt, "ShaderNodeMath", x+540, y-1420, operation='MULTIPLY')
     _in(fp, 1, P["det_pit_gain"])
     nt.links.new(pmap.outputs["Result"], fp.inputs[0])
@@ -508,11 +517,30 @@ def _rock_detail(nt, tex, x=1900, y=-1400):
     nt.links.new(f1.outputs[0], fine.inputs[0])
     nt.links.new(fl.outputs[0], fine.inputs[1])
 
-    # groove mask for the base colour: dirt collects in laminae and joints
-    gmax = _n(nt, "ShaderNodeMath", x+1980, y-260, operation='MAXIMUM')
-    nt.links.new(fl.outputs[0], gmax.inputs[0])
-    nt.links.new(cj.outputs[0], gmax.inputs[1])
-    return cneg.outputs[0], fine.outputs[0], rug.outputs["Fac"], gmax.outputs[0]
+    # Darkening mask for the BASE COLOUR, not just the normal. Under a sky-dominated
+    # rig - which is what matching the reference's flat histogram demands - a normal
+    # map barely shades: light arrives from every direction at once, so perturbing
+    # the normal changes almost nothing and the rock renders as smooth plaster. The
+    # texture has to live in the albedo. Every crack, pit and hollow on real rock is
+    # darker than the face beside it anyway, so this is not a cheat.
+    ginv_r = _n(nt, "ShaderNodeMath", x+540, y-1200, operation='SUBTRACT'); _in(ginv_r, 0, 1.0)
+    nt.links.new(rug.outputs["Result"], ginv_r.inputs[1])
+    grs = _n(nt, "ShaderNodeMath", x+720, y-1200, operation='MULTIPLY'); _in(grs, 1, 0.55)
+    nt.links.new(ginv_r.outputs[0], grs.inputs[0])
+    ginv_p = _n(nt, "ShaderNodeMath", x+720, y-1500, operation='SUBTRACT'); _in(ginv_p, 0, 1.0)
+    nt.links.new(pmap.outputs["Result"], ginv_p.inputs[1])
+    gps = _n(nt, "ShaderNodeMath", x+900, y-1500, operation='MULTIPLY'); _in(gps, 1, 0.40)
+    nt.links.new(ginv_p.outputs[0], gps.inputs[0])
+    g1 = _n(nt, "ShaderNodeMath", x+1980, y-200, operation='MAXIMUM')
+    nt.links.new(fl.outputs[0], g1.inputs[0])
+    nt.links.new(cj.outputs[0], g1.inputs[1])
+    g2 = _n(nt, "ShaderNodeMath", x+2160, y-200, operation='MAXIMUM')
+    nt.links.new(grs.outputs[0], g2.inputs[0])
+    nt.links.new(gps.outputs[0], g2.inputs[1])
+    gmax = _n(nt, "ShaderNodeMath", x+2340, y-260, operation='MAXIMUM')
+    nt.links.new(g1.outputs[0], gmax.inputs[0])
+    nt.links.new(g2.outputs[0], gmax.inputs[1])
+    return cneg.outputs[0], fine.outputs[0], rug.outputs["Result"], gmax.outputs[0]
 
 
 def mat_limestone(name="MAT_Limestone_Layered"):
@@ -557,6 +585,30 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     macro = _n(nt, "ShaderNodeTexNoise", -1100, -700, noise_dimensions='3D', label="macro drift")
     _in(macro, "Scale", 0.045); _in(macro, "Detail", 3.0); _in(macro, "Roughness", 0.6)
     nt.links.new(tex.outputs["Object"], macro.inputs["Vector"])
+    # Mottling. At arm's length the reference rock is not one flat ivory - it is
+    # blotched and streaked with grey-green over a centimetre-to-metre range, and
+    # without that the render comes out looking like moulded plaster. Smearing the
+    # lookup along the bedding keeps the blotches lying with the courses rather than
+    # floating over them as spots.
+    mvec = _n(nt, "ShaderNodeMapping", -1100, -1000)
+    _in(mvec, "Scale", (1.0, 1.0, P["mottle_flatten"]))
+    nt.links.new(tex.outputs["Object"], mvec.inputs["Vector"])
+    mott = _n(nt, "ShaderNodeTexNoise", -900, -1000, noise_dimensions='3D', label="mottle")
+    _in(mott, "Scale", P["mottle_scale"]); _in(mott, "Detail", 9.0)
+    _in(mott, "Roughness", 0.62)
+    nt.links.new(mvec.outputs["Vector"], mott.inputs["Vector"])
+    mctr = _n(nt, "ShaderNodeMapRange", -720, -1000)
+    _in(mctr, "From Min", 0.38); _in(mctr, "From Max", 0.72)
+    _in(mctr, "To Min", 0.0); _in(mctr, "To Max", 1.0)
+    mctr.clamp = True
+    nt.links.new(mott.outputs["Fac"], mctr.inputs["Value"])
+    mgain = _n(nt, "ShaderNodeMath", -560, -1000, operation='MULTIPLY')
+    _in(mgain, 1, P["mottle_gain"])
+    nt.links.new(mctr.outputs["Result"], mgain.inputs[0])
+    mothx = _n(nt, "ShaderNodeMix", -620, -480, data_type='RGBA', blend_type='MIX')
+    mottc = _n(nt, "ShaderNodeRGB", -900, -1250)
+    mottc.outputs[0].default_value = AL("limestone_mottle")
+
     mmix = _n(nt, "ShaderNodeMix", -450, -300, data_type='RGBA', blend_type='MIX')
     # Hold the drift back to a third: at full strength it blended half the rock
     # toward one flat warm tone and cancelled the bedding contrast.
@@ -565,7 +617,10 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     mscale = _n(nt, "ShaderNodeMath", -620, -700, operation='MULTIPLY'); _in(mscale, 1, 0.10)
     nt.links.new(macro.outputs["Fac"], mscale.inputs[0])
     nt.links.new(mscale.outputs[0], mmix.inputs["Factor"])
-    nt.links.new(ramp.outputs["Color"], mmix.inputs[6])
+    nt.links.new(ramp.outputs["Color"], mothx.inputs[6])
+    nt.links.new(mottc.outputs[0], mothx.inputs[7])
+    nt.links.new(mgain.outputs[0], mothx.inputs["Factor"])
+    nt.links.new(mothx.outputs[2], mmix.inputs[6])
     warm = _n(nt, "ShaderNodeRGB", -700, -900); warm.outputs[0].default_value = AL("limestone_warm")
     nt.links.new(warm.outputs[0], mmix.inputs[7])
 

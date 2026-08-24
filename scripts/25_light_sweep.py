@@ -11,16 +11,12 @@ B = "/Applications/Blender.app/Contents/MacOS/Blender"
 M = "blender/Island_Master.blend"
 
 RIGS = [
-    # The render's rock is bimodal - fully sunlit surfaces at 240 and ambient-only
-    # ones at 140, with a gap between - where the reference has one broad plateau
-    # at 180-196. Only the sun-to-ambient ratio closes a gap like that; exposure
-    # slides both populations together.
-    dict(elev=52, azim=-40, sun=16.0, world=0.75, exposure=0.05),
-    dict(elev=52, azim=-40, sun=11.0, world=1.30, exposure=0.02),
-    dict(elev=52, azim=-40, sun=8.0,  world=1.75, exposure=-0.02),
-    dict(elev=52, azim=-40, sun=5.5,  world=2.20, exposure=-0.08),
-    dict(elev=52, azim=-40, sun=8.0,  world=1.75, exposure=-0.25),
-    dict(elev=52, azim=-40, sun=5.5,  world=2.20, exposure=-0.30),
+    dict(elev=52, azim=-40, sun=7.0, world=1.70, exposure=-0.05),
+    dict(elev=52, azim=-40, sun=7.0, world=1.70, exposure=-0.35),
+    dict(elev=52, azim=-40, sun=7.0, world=1.70, exposure=-0.60),
+    dict(elev=52, azim=-40, sun=9.0, world=1.40, exposure=-0.45),
+    dict(elev=52, azim=-40, sun=6.0, world=1.55, exposure=-0.45),
+    dict(elev=46, azim=-40, sun=8.0, world=1.55, exposure=-0.50),
 ]
 
 def run(args):
