@@ -167,7 +167,7 @@ P = dict(
     paint_hi = 0.94,
     paint_lit_gamma    = 0.60,
     paint_lit_gain     = (1.00, 0.97, 0.90, 1.0),
-    paint_shadow_gamma = 2.10,
+    paint_shadow_gamma = 1.75,
     paint_shadow_gain  = (0.78, 0.82, 0.92, 1.0),
     paint_lit_col      = (0.860, 0.815, 0.640, 1.0),
     paint_lit_flat     = 0.10,
@@ -177,7 +177,7 @@ P = dict(
     bed_fac_hi = 0.975,
     strata_line_w = 0.030,
     strata_line_w_var = 5.0,   # a few contacts open into thick marl seams      # contact-line half width, in bed fractions
-    strata_line_gain = 0.72,
+    strata_line_gain = 0.42,
     strata_line_fine_gain = 0.06,
     # --- high-frequency rock detail (shader only; below the 0.62 m voxel) -----
     # Marching cubes cannot carry anything under ~1.5 m, so the surface character
@@ -212,13 +212,21 @@ P = dict(
     # True displacement on the limestone. A bump can shade a groove but cannot
     # cast a shadow into it, and the photographs' cliffs are read almost entirely
     # by the hard shadow each bed lip and each flute throws across the face.
-    disp_scale        = 0.75,   # metres of real relief (0 disables displacement)
-    disp_dicing       = 2.0,    # px, Cycles adaptive subdivision
+    disp_scale        = 0.42,   # metres of real relief (0 disables displacement)
+    disp_dicing       = 1.0,    # px, Cycles adaptive subdivision
+    # Stacked plates. The SDF's beds are 2.2 m thick because a 0.45 m voxel cannot
+    # sample anything thinner, but the reference wall is built of 30-50 cm plates
+    # each with a lip that throws a hard shadow line. That band is exactly the gap
+    # between what the geometry can carry and what the laminae (14 cm) draw, so it
+    # has to come from displacement.
+    plate_period      = 0.62,   # m, one bed
+    plate_jitter      = 1.1,    # how much the contact height wanders
+    disp_plate        = 0.11,  # m, how far each lip stands proud
     bump_coarse_str   = 0.90,
     bump_coarse_dist  = 0.42,
     bump_fine_str     = 1.00,
     bump_fine_dist    = 0.10,
-    groove_dirt       = 0.55,
+    groove_dirt       = 0.34,
     # Dry limestone scatters almost everything it receives. Anything under ~0.55
     # here reads as wet plastic, which is what the framing buttresses were doing.
     rock_rough_dry    = 0.94,
@@ -277,7 +285,7 @@ P = dict(
     water_opaque_lo = 18.0,
     water_opaque_hi = 32.0,
     surf_ring_w = 4.5,        # metres either side of the coastline that surf breaks
-    surf_ring_gain = 1.40,
+    surf_ring_gain = 1.70,
     surf_reach = 16.0,        # metres offshore that the shallow apron extends
     # The turquoise shelf. Photographs of this coast show a bright band 40-80 m
     # wide hugging the cliff before the drop-off; a 16 m apron falling 12 m puts
@@ -314,7 +322,7 @@ CAMERAS = {
         res=(1448, 1086), ref="REF_01_EXTERIOR_WIDE"),
     "CAM_REF_02_ARCH_APPROACH": dict(
         loc=(1.90, -109.10, 6.00), rot=(93.01, 0.00, -2.26), lens=30.36,
-        res=(1672, 941), ref="REF_02_ARCH_APPROACH"),
+        res=(1448, 1086), ref="REF_02_ARCH_APPROACH"),
     # REF_03 looks UP the tallest interior wall from the water at the foot of the
     # beach - in the reference the aircraft is drawn up on that beach with the wall
     # towering behind it. The original solve pointed the camera across the middle of
@@ -325,8 +333,10 @@ CAMERAS = {
         # Pitch solved against the reference's frame composition, not by eye: at 126
         # a quarter of the frame was sky where the reference gives 4%, and the
         # lagoon foreground it devotes 23% to had shrunk to 5%.
-        loc=(2.30, 20.80, 1.40), rot=(108.00, 0.00, -40.00), lens=34.00,
-        res=(640, 1064), ref="REF_03_INTERIOR_UPWARD"),
+        # Framing solved against T1's composition by scripts/37_frame_solve.py:
+        # sky 6.1% of frame, water 19.5%, water centroid at 0.875 of frame height.
+        loc=(2.30, 20.80, 1.40), rot=(112.00, 0.00, -40.00), lens=18.00,
+        res=(1448, 1086), ref="REF_03_INTERIOR_UPWARD"),
     # REF_04 is internally inconsistent with the other references on scale: read
     # against the seaplane its lagoon is only ~30 m across, yet it shows no ocean
     # at any frame edge, which is impossible for a 222 m island. 196 m altitude is
@@ -334,7 +344,7 @@ CAMERAS = {
     # ocean shows at the corners. See reports/REFERENCE_ANALYSIS.md.
     "CAM_REF_04_LAGOON_TOPDOWN": dict(
         loc=(2.00, 16.00, 158.0), rot=(9.00, 0.00, 2.00), lens=28.00,
-        res=(1920, 1038), ref="REF_04_LAGOON_TOPDOWN"),
+        res=(1536, 961), ref="REF_04_LAGOON_TOPDOWN"),
     "CAM_REF_05_CAVE_PASSAGE": dict(
         loc=(2.71, -50.0, 1.60), rot=(91.50, 0.00, 0.00), lens=35.00,
         res=(1102, 620), ref="REF_05_CAVE_PASSAGE"),

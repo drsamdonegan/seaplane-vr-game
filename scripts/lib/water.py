@@ -120,8 +120,8 @@ def build_surface(r_max=7000.0, n_r=300, n_a=720, near_step=0.7, pw=6.0, collect
     # The swash line on a beach is a depth thing: the last few centimetres. Keyed on
     # depth alone at any generous threshold it floods the lagoon's broad shallow
     # shelf and renders as a grey veil lying across the middle of the water.
-    surf = np.clip(1.0 - dd/0.22, 0, 1)**1.6
-    edge = np.clip(1.0 - np.abs(dd-0.12)/0.16, 0, 1)
+    surf = np.clip(1.0 - dd/0.55, 0, 1)**1.5
+    edge = np.clip(1.0 - np.abs(dd-0.22)/0.30, 0, 1)
     # Surf breaking on the island's OUTSIDE is a coastline thing: swell arrives from
     # the open sea, trips on the rock and breaks in a ring several metres wide - and
     # it happens against sheer cliff where the water is deep, so no depth threshold
@@ -396,19 +396,23 @@ def material(palette):
     sv(fo_m, "Scale", (1.0, 0.30, 1.0))
     nt.links.new(tex.outputs["Object"], fo_m.inputs["Vector"])
     fo0 = nd("ShaderNodeTexNoise", -800, -260, noise_dimensions='3D')
-    sv(fo0, "Scale", 95.0); sv(fo0, "Detail", 9.0); sv(fo0, "Roughness", 0.80)
+    # Scale is in cycles per METRE of object space. At 95 the foam texture had a
+    # one-centimetre period: far below a pixel at any camera in the build, so it
+    # averaged to a flat grey and the surf rendered as fog. Real surf lace is
+    # half a metre to two metres across.
+    sv(fo0, "Scale", 2.2); sv(fo0, "Detail", 7.0); sv(fo0, "Roughness", 0.72)
     nt.links.new(fo_m.outputs["Vector"], fo0.inputs["Vector"])
     fo = nd("ShaderNodeMapRange", -640, -400)
     # A tight window on the noise turns a soft wash into lace. At 0.42-0.60 the
     # surf rendered as a band of fog lying against the cliff; real surf is white
     # where it breaks and clear water two metres away.
-    sv(fo, "From Min", 0.47); sv(fo, "From Max", 0.545)
+    sv(fo, "From Min", 0.44); sv(fo, "From Max", 0.58)
     sv(fo, "To Min", 0.0); sv(fo, "To Max", 1.0)
     fo.clamp = True
     nt.links.new(fo0.outputs["Fac"], fo.inputs["Value"])
     # ...and it must break ALONG the shore too, or the ring is a continuous collar.
     fbrk0 = nd("ShaderNodeTexNoise", -800, -520, noise_dimensions='3D')
-    sv(fbrk0, "Scale", 7.0); sv(fbrk0, "Detail", 3.0); sv(fbrk0, "Roughness", 0.6)
+    sv(fbrk0, "Scale", 0.30); sv(fbrk0, "Detail", 3.0); sv(fbrk0, "Roughness", 0.6)
     nt.links.new(tex.outputs["Object"], fbrk0.inputs["Vector"])
     fbrk = nd("ShaderNodeMapRange", -640, -520)
     sv(fbrk, "From Min", 0.42); sv(fbrk, "From Max", 0.62)
@@ -421,7 +425,7 @@ def material(palette):
     fmul = nd("ShaderNodeMath", -600, -260, operation='MULTIPLY')
     nt.links.new(sep.outputs["Green"], fmul.inputs[0])
     nt.links.new(fo_b.outputs[0], fmul.inputs[1])
-    fgain = nd("ShaderNodeMath", -440, -260, operation='MULTIPLY'); sv(fgain, 1, 1.10)
+    fgain = nd("ShaderNodeMath", -440, -260, operation='MULTIPLY'); sv(fgain, 1, 1.30)
     nt.links.new(fmul.outputs[0], fgain.inputs[0])
     fcl = nd("ShaderNodeClamp", -280, -260)
     nt.links.new(fgain.outputs[0], fcl.inputs["Value"])
@@ -436,7 +440,7 @@ def material(palette):
     # wash lying across the far half of the lagoon - correct, and it reads as fog.
     # Holding it to 0.55 keeps the cliffs and sky legible in the reflection without
     # the milk.
-    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.85)
+    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.62)
     nt.links.new(fres.outputs[0], fcap.inputs[0])
     fmix = nd("ShaderNodeMath", 980, 620, operation='MULTIPLY')
     nt.links.new(fcap.outputs[0], fmix.inputs[0])

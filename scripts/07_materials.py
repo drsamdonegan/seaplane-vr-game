@@ -30,12 +30,12 @@ KEY = 1.62
 # The earlier albedos were far too orange for the rock (1.00 : 0.80 : 0.44), which
 # is what made the cliffs read as sandstone rather than limestone.
 ALBEDO = {
-    "limestone_lit":   (0.828, 0.772, 0.530),   # warm ivory, measured off REF_03/REF_06
+    "limestone_lit":   (0.720, 0.672, 0.462),   # warm ivory, measured off REF_03/REF_06
     "limestone_bed":   (0.068, 0.069, 0.054),   # recessed darker bed
-    "limestone_band":  (0.215, 0.196, 0.150),   # warm grey course
-    "limestone_warm":  (0.860, 0.796, 0.575),   # warm drift, still not orange
+    "limestone_band":  (0.430, 0.398, 0.312),   # warm grey course
+    "limestone_warm":  (0.742, 0.694, 0.500),   # warm drift, still not orange
     "limestone_alt":   (0.300, 0.296, 0.240),
-    "limestone_mottle":(0.300, 0.298, 0.238),   # grey-green blotching on the pale rock
+    "limestone_mottle":(0.470, 0.452, 0.372),   # grey-green blotching on the pale rock
     # Measured against the reference masks on REF_01/04/06: the canopy was
     # rendering p50 104-118 where the references sit at 81-89, i.e. about 1.8x too
     # bright in linear. Tropical broadleaf in full sun is a much darker green than
@@ -44,7 +44,7 @@ ALBEDO = {
     "canopy_mid":      (0.068, 0.112, 0.029),
     "canopy_dark":     (0.022, 0.045, 0.012),
     "palm_leaf":       (0.074, 0.109, 0.031),
-    "sand":            (0.430, 0.372, 0.352),
+    "sand":            (0.545, 0.470, 0.440),
     "sand_damp":       (0.125, 0.115, 0.115),
 }
 
@@ -465,6 +465,41 @@ def _rock_detail(nt, tex, x=1900, y=-1400):
     fmap.clamp = True
     nt.links.new(fabs.outputs[0], fmap.inputs["Value"])
 
+    # --- L3b stacked plates: the bedding the voxel grid cannot carry ---------
+    # A sawtooth on z, so each bed is a ramp that ends in a hard step. That step is
+    # the lip, and the lip is what casts the shadow line the reference wall is
+    # built out of. Amplitude is hashed per COURSE so some beds stand proud and
+    # others are recessive, which is what stops it reading as corrugated iron.
+    pz = _n(nt, "ShaderNodeMath", x+180, y-1000, operation='DIVIDE')
+    _in(pz, 1, P["plate_period"])
+    nt.links.new(xyz.outputs["Z"], pz.inputs[0])
+    pjn = _n(nt, "ShaderNodeTexNoise", x, y-1060, noise_dimensions='3D')
+    _in(pjn, "Scale", 0.22); _in(pjn, "Detail", 3.0)
+    nt.links.new(tex.outputs["Object"], pjn.inputs["Vector"])
+    pjs = _n(nt, "ShaderNodeMath", x+180, y-1120, operation='MULTIPLY')
+    _in(pjs, 1, P["plate_jitter"])
+    nt.links.new(pjn.outputs["Fac"], pjs.inputs[0])
+    padd = _n(nt, "ShaderNodeMath", x+360, y-1000, operation='ADD')
+    nt.links.new(pz.outputs[0], padd.inputs[0])
+    nt.links.new(pjs.outputs[0], padd.inputs[1])
+    pfr = _n(nt, "ShaderNodeMath", x+540, y-1000, operation='FRACT')
+    nt.links.new(padd.outputs[0], pfr.inputs[0])
+    pcen = _n(nt, "ShaderNodeMath", x+720, y-1000, operation='SUBTRACT')
+    _in(pcen, 1, 0.5)
+    nt.links.new(pfr.outputs[0], pcen.inputs[0])
+    pflo = _n(nt, "ShaderNodeMath", x+540, y-1140, operation='FLOOR')
+    nt.links.new(padd.outputs[0], pflo.inputs[0])
+    pwn = _n(nt, "ShaderNodeTexWhiteNoise", x+720, y-1140, noise_dimensions='1D')
+    nt.links.new(pflo.outputs[0], pwn.inputs["W"])
+    pamp = _n(nt, "ShaderNodeMapRange", x+900, y-1140)
+    _in(pamp, "From Min", 0.0); _in(pamp, "From Max", 1.0)
+    _in(pamp, "To Min", 0.35); _in(pamp, "To Max", 1.45)
+    nt.links.new(pwn.outputs["Value"], pamp.inputs["Value"])
+    plate = _n(nt, "ShaderNodeMath", x+1080, y-1000, operation='MULTIPLY',
+               label="plate step")
+    nt.links.new(pcen.outputs[0], plate.inputs[0])
+    nt.links.new(pamp.outputs["Result"], plate.inputs[1])
+
     # --- L4 rugosity: pitting and grain --------------------------------------
     rug0 = _n(nt, "ShaderNodeTexNoise", x, y-1200, noise_dimensions='3D', label="rugosity")
     _in(rug0, "Scale", P["rug_scale"]); _in(rug0, "Detail", 9.0); _in(rug0, "Roughness", 0.70)
@@ -536,11 +571,20 @@ def _rock_detail(nt, tex, x=1900, y=-1400):
     # horizontal bedding in its albedo and nothing vertical at all, which is why it
     # read as smooth banded plaster where the photographs show a face cut into
     # vertical channels several metres deep.
+    # the recess under each lip is darker, like every other hollow on the rock
+    pdk = _n(nt, "ShaderNodeMapRange", x+1260, y-1000)
+    _in(pdk, "From Min", -0.50); _in(pdk, "From Max", -0.12)
+    _in(pdk, "To Min", 0.18); _in(pdk, "To Max", 0.0)
+    pdk.clamp = True
+    nt.links.new(plate.outputs[0], pdk.inputs["Value"])
     g0 = _n(nt, "ShaderNodeMath", x+1800, y-260, operation='MAXIMUM')
     nt.links.new(fl.outputs[0], g0.inputs[0])
     nt.links.new(cf.outputs[0], g0.inputs[1])
+    g0b = _n(nt, "ShaderNodeMath", x+1800, y-380, operation='MAXIMUM')
+    nt.links.new(g0.outputs[0], g0b.inputs[0])
+    nt.links.new(pdk.outputs["Result"], g0b.inputs[1])
     g1 = _n(nt, "ShaderNodeMath", x+1980, y-200, operation='MAXIMUM')
-    nt.links.new(g0.outputs[0], g1.inputs[0])
+    nt.links.new(g0b.outputs[0], g1.inputs[0])
     nt.links.new(cj.outputs[0], g1.inputs[1])
     g2 = _n(nt, "ShaderNodeMath", x+2160, y-200, operation='MAXIMUM')
     nt.links.new(grs.outputs[0], g2.inputs[0])
@@ -548,7 +592,8 @@ def _rock_detail(nt, tex, x=1900, y=-1400):
     gmax = _n(nt, "ShaderNodeMath", x+2340, y-260, operation='MAXIMUM')
     nt.links.new(g1.outputs[0], gmax.inputs[0])
     nt.links.new(g2.outputs[0], gmax.inputs[1])
-    return cneg.outputs[0], fine.outputs[0], rug.outputs["Result"], gmax.outputs[0]
+    return (cneg.outputs[0], fine.outputs[0], rug.outputs["Result"],
+            gmax.outputs[0], plate.outputs[0])
 
 
 def mat_limestone(name="MAT_Limestone_Layered"):
@@ -772,7 +817,7 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     nt.links.new(aomix.outputs[2], bsdf.inputs["Base Color"])
 
     # --- surface detail ------------------------------------------------------
-    dcoarse, dfine, drug, dgroove = _rock_detail(nt, tex)
+    dcoarse, dfine, drug, dgroove, dplate = _rock_detail(nt, tex)
 
     # --- roughness -----------------------------------------------------------
     # Dry limestone is one of the least reflective natural surfaces there is: it is
@@ -839,7 +884,14 @@ def mat_limestone(name="MAT_Limestone_Layered"):
         nt.links.new(dspf.outputs[0], dsph.inputs[1])
         dsp = _n(nt, "ShaderNodeDisplacement", 1360, -2200)
         _in(dsp, "Midlevel", 0.0); _in(dsp, "Scale", P["disp_scale"])
-        nt.links.new(dsph.outputs[0], dsp.inputs["Height"])
+        # plates carry their own metric depth, independent of disp_scale
+        dplf = _n(nt, "ShaderNodeMath", 1000, -2400, operation='MULTIPLY')
+        _in(dplf, 1, P["disp_plate"] / max(P["disp_scale"], 1e-6))
+        nt.links.new(dplate, dplf.inputs[0])
+        dsph2 = _n(nt, "ShaderNodeMath", 1180, -2400, operation='ADD')
+        nt.links.new(dsph.outputs[0], dsph2.inputs[0])
+        nt.links.new(dplf.outputs[0], dsph2.inputs[1])
+        nt.links.new(dsph2.outputs[0], dsp.inputs["Height"])
         nt.links.new(dsp.outputs["Displacement"], out.inputs["Displacement"])
         m.displacement_method = 'BOTH'
 

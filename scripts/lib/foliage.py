@@ -190,16 +190,19 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
                      [h*0.020, h*0.013, h*0.007], sides=4, mat=1)
         tipv.append(tip)
 
-    _blob(bm, top + Vector((0, 0, cr*0.62)), cr*0.70, squash=0.68, subdiv=2,
+    # Flatter and wider. The references' trees are Mediterranean umbrella crowns -
+    # broader than they are tall, with the mass held in a layer - and a crown built
+    # tall reads as broccoli from the air however good its silhouette is.
+    _blob(bm, top + Vector((0, 0, cr*0.48)), cr*0.82, squash=0.50, subdiv=2,
           seed=seed+1, lumpy=0.46, mat=0)
     lobes = []
     for i in range(clumps):
         a = 2*math.pi*i/clumps + r.rand()*0.9
         rad = cr*(0.26 + 0.22*r.rand())
-        spread = cr*(0.52 + 0.44*r.rand())
+        spread = cr*(0.64 + 0.52*r.rand())
         off = Vector((math.cos(a), math.sin(a), 0))*spread
-        off.z = cr*(0.10 + 1.02*r.rand())
-        _blob(bm, top + off, rad, squash=0.60 + 0.24*r.rand(), subdiv=2,
+        off.z = cr*(0.04 + 0.58*r.rand())
+        _blob(bm, top + off, rad, squash=0.44 + 0.22*r.rand(), subdiv=2,
               lumpy=0.56, seed=seed+10+i, mat=(dark if r.rand() < 0.42 else 0))
         lobes.append((top + off, rad))
 
