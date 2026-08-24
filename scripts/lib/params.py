@@ -255,6 +255,18 @@ P = dict(
     lagoon_floor_tilt = (-0.9, -1.0),
     channel_floor_z = -5.2,
     shelf_radius = 126.0,
+    # Depth (m) over which the water stops transmitting. The seabed mesh ends near
+    # the island, so past it a transparent lobe shows sky through the sea.
+    # Displaced wave geometry on the water mesh (metres).
+    wave_geo_amp     = 0.42,
+    wave_geo_freq    = 0.055,
+    wave_geo_shelter = 0.10,   # fraction of the swell that reaches inside the lagoon
+    wave_str_open    = 1.35,
+    wave_str_lagoon  = 0.55,
+    wave_dist_open   = 0.115,
+    wave_dist_lagoon = 0.035,
+    water_opaque_lo = 13.0,
+    water_opaque_hi = 26.0,
     surf_ring_w = 9.5,        # metres either side of the coastline that surf breaks
     surf_ring_gain = 1.05,
     surf_reach = 16.0,        # metres offshore that the shallow apron extends

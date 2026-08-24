@@ -27,6 +27,8 @@ NAME = "NOEXPORT_WaterPreview"
 # faster than green and eight times faster than blue, which is what makes a lagoon
 # turquoise over sand and navy over the drop-off.
 P_ABSORB = (0.220, 0.058, 0.026)
+P_MID_SCATTER = (0.010, 0.075, 0.135, 1.0)
+P_DEEP_SCATTER = (0.002, 0.036, 0.056, 1.0)
 
 
 def build_surface(r_max=7000.0, n_r=200, n_a=480, near_step=4.0, collection=None):
@@ -53,7 +55,26 @@ def build_surface(r_max=7000.0, n_r=200, n_a=480, near_step=4.0, collection=None
         bed[near] = SB.height(X[near]/ps, Y[near]/ps, P, 74219) * hs
     depth = np.clip(-bed, 0.0, None)
 
-    verts = np.stack([X.ravel(), Y.ravel(), np.zeros(X.size, np.float32)], 1)
+    # Real wave GEOMETRY, not just a shader bump. Blender's Bump node works from
+    # screen-space derivatives of the height field, and on a sea surface seen at a
+    # grazing angle those derivatives are enormous and essentially random inside one
+    # pixel - the perturbation aliases away to nothing. Proving it: raising the bump
+    # distance from 0.035 m to 3.0 m changed the rendered high-pass energy from 0.65
+    # to 0.47, i.e. not at all. Displacing the mesh gives waves that survive
+    # distance because the renderer can anti-alias actual geometry.
+    xs = X/ps; ys = Y/ps
+    swell = (P["wave_geo_amp"] *
+             N.fbm2(xs*1.0, ys*0.45, P["wave_geo_freq"], 4, seed=74219+21))
+    chop = (P["wave_geo_amp"]*0.42 *
+            N.fbm2(xs*0.55, ys*1.0, P["wave_geo_freq"]*3.7, 3, seed=74219+22))
+    wave_z = (swell + chop).astype(np.float32)
+    # ...and the sheltered lagoon is calm: swell that has crossed the ocean does not
+    # get in. Fade the displacement out inside the outer coastline.
+    d_out0 = SB.IF.outer_plan(xs, ys, P, 74219)
+    exposed = N.smoothstep(-2.0, 26.0, d_out0).astype(np.float32)
+    wave_z = wave_z * (P["wave_geo_shelter"] + (1.0 - P["wave_geo_shelter"])*exposed)
+
+    verts = np.stack([X.ravel(), Y.ravel(), wave_z.ravel()], 1)
     nr, na = X.shape
     ii = np.arange(nr-1)[:, None]*na + np.arange(na)[None, :]
     jj = np.arange(nr-1)[:, None]*na + (np.arange(na)[None, :]+1) % na
@@ -185,9 +206,26 @@ def material(palette):
         sv(ex, 0, math.e)
         nt.links.new(mul.outputs[0], ex.inputs[1])
         trans.append(ex)
-    tcol = nd("ShaderNodeCombineColor", -280, 320)
+    tcol0 = nd("ShaderNodeCombineColor", -280, 320)
     for i, nm in enumerate(("Red", "Green", "Blue")):
-        nt.links.new(trans[i].outputs[0], tcol.inputs[nm])
+        nt.links.new(trans[i].outputs[0], tcol0.inputs[nm])
+    # Kill transmission in deep water. The seabed mesh only exists near the island,
+    # so past its edge the transparent lobe hands the camera the SKY seen through
+    # the sea - and blue survives forty metres of Beer-Lambert almost intact, so the
+    # open ocean rendered a bright violet-blue that no amount of tuning the scatter
+    # or the reflection could bring down. Nothing returns from that depth anyway.
+    dfade = nd("ShaderNodeMapRange", -280, 140, label="deep cutoff")
+    sv(dfade, "From Min", P["water_opaque_lo"]); sv(dfade, "From Max", P["water_opaque_hi"])
+    sv(dfade, "To Min", 1.0); sv(dfade, "To Max", 0.0)
+    dfade.clamp = True
+    nt.links.new(dm0.outputs[0], dfade.inputs["Value"])
+    dfc = nd("ShaderNodeCombineColor", -120, 140)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(dfade.outputs["Result"], dfc.inputs[nm])
+    tcol = nd("ShaderNodeMix", -60, 320, data_type='RGBA', blend_type='MULTIPLY')
+    sv(tcol, "Factor", 1.0)
+    nt.links.new(tcol0.outputs["Color"], tcol.inputs[6])
+    nt.links.new(dfc.outputs["Color"], tcol.inputs[7])
 
     # --- in-scatter: the glow, not just the tint ----------------------------
     tavg = nd("ShaderNodeMath", -280, 100, operation='ADD')
@@ -207,9 +245,13 @@ def material(palette):
     scat.color_ramp.interpolation = 'B_SPLINE'
     se = scat.color_ramp.elements
     se[0].position = 0.00; se[0].color = L("lagoon_shallow", 1.30, 1.10)
-    se[1].position = 1.00; se[1].color = L("ocean_deep", 0.80, 2.60)
+    # Deep-sea scatter set explicitly rather than by palette lookup: ocean_deep's
+    # own ratios are B/G = 3.1, and pushed further by saturation the open sea came
+    # out violet. Measured on REF_01 the reference's sea sits at B/G = 1.38 with
+    # very little red - navy, not indigo.
+    se[1].position = 1.00; se[1].color = P_DEEP_SCATTER
     s1 = scat.color_ramp.elements.new(0.20); s1.color = L("lagoon_shallow", 1.00, 1.20)
-    s2 = scat.color_ramp.elements.new(0.46); s2.color = L("lagoon_deep", 1.25, 2.00)
+    s2 = scat.color_ramp.elements.new(0.46); s2.color = P_MID_SCATTER
     nt.links.new(attr.outputs["Alpha"], scat.inputs["Fac"])
     smul = nd("ShaderNodeMix", 220, -20, data_type='RGBA', blend_type='MULTIPLY')
     sv(smul, "Factor", 1.0)
@@ -245,8 +287,19 @@ def material(palette):
     nt.links.new(wcen.outputs[0], wamp.inputs[0])
     nt.links.new(wamp.outputs[0], dm.inputs[1])
 
+    # Chop scales with exposure. One wave amplitude for the whole disc is wrong in
+    # both directions at once: sized for the sheltered lagoon the open sea comes out
+    # a polished mirror, and sized for the open sea the lagoon is covered in white
+    # speckle. B is the inside-the-lagoon mask, so drive it from that.
     bump = nd("ShaderNodeBump", -260, -700)
-    sv(bump, "Strength", 0.55); sv(bump, "Distance", 0.035)
+    bstr = nd("ShaderNodeMix", -440, -900, data_type='FLOAT')
+    nt.links.new(sep.outputs["Blue"], bstr.inputs["Factor"])
+    sv(bstr, 2, P["wave_str_open"]); sv(bstr, 3, P["wave_str_lagoon"])
+    nt.links.new(bstr.outputs[0], bump.inputs["Strength"])
+    bdst = nd("ShaderNodeMix", -440, -1040, data_type='FLOAT')
+    nt.links.new(sep.outputs["Blue"], bdst.inputs["Factor"])
+    sv(bdst, 2, P["wave_dist_open"]); sv(bdst, 3, P["wave_dist_lagoon"])
+    nt.links.new(bdst.outputs[0], bump.inputs["Distance"])
     nt.links.new(mixb.outputs[0], bump.inputs["Height"])
 
     # --- surface lobes -------------------------------------------------------
@@ -260,7 +313,7 @@ def material(palette):
     # visible; the ray does not bend, but the waves are carried by the REFLECTION,
     # which is what the eye reads as a water surface at almost every angle anyway.
     refr = nd("ShaderNodeBsdfTransparent", 620, 220)
-    nt.links.new(tcol.outputs["Color"], refr.inputs["Color"])
+    nt.links.new(tcol.outputs[2], refr.inputs["Color"])
     # In-scatter as a DIFFUSE lobe, not translucent. Translucent transmits light
     # from BEHIND the surface, which for a water plane means from the dark bed
     # below - so the term contributed almost nothing and the lagoon stayed dim
@@ -313,7 +366,7 @@ def material(palette):
     # wash lying across the far half of the lagoon - correct, and it reads as fog.
     # Holding it to 0.55 keeps the cliffs and sky legible in the reflection without
     # the milk.
-    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.35)
+    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.24)
     nt.links.new(fres.outputs[0], fcap.inputs[0])
     fmix = nd("ShaderNodeMath", 980, 620, operation='MULTIPLY')
     nt.links.new(fcap.outputs[0], fmix.inputs[0])
