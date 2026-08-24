@@ -70,7 +70,7 @@
   ],
   "blockers": [],
   "last_successful_render": "renders/final",
-  "iteration": 93,
+  "iteration": 94,
   "method": "SDF (numpy) -> marching cubes -> Blender; silhouette-IoU parameter solver; render-compare-correct loop",
   "updated": "2026-08-24 14:01:38",
   "focus": "Cliff realism: matte bedded limestone (user goal), REF_03 first",
@@ -83,7 +83,8 @@
     "The bedding ramp's dark stops occupy 9% of its Fac range but were covering 40% of the wall; solved by bisection in scripts/28_fac_solve.py rather than by assumption.",
     "Surface detail drives base colour as well as normal: under a sky-dominated rig a normal map barely shades, so the rock rendered as moulded plaster with the bump correctly wired.",
     "REF_03 camera pitch solved against measured frame composition (126 -> 108): at 126 a quarter of the frame was sky where the reference gives 4%.",
-    "New tools: 21_cliff_iter.py (9 s single-frame), 22_bed_probe.py, 23_wallstat.py, 24_debug_fac.py, 25_light_sweep.py, 26_cam_compose.py, 28_fac_solve.py, cliffcmp.py, hero.sh."
+    "New tools: 21_cliff_iter.py (9 s single-frame), 22_bed_probe.py, 23_wallstat.py, 24_debug_fac.py, 25_light_sweep.py, 26_cam_compose.py, 28_fac_solve.py, cliffcmp.py, hero.sh.",
+    "Per-panel bedding DIP (noise.panel_tilt): a jog moves a panel up or down but leaves its courses parallel to the next panel's, so the wall still read as one set of contour lines. Giving each panel its own dip is what finally stopped it looking like a topographic map."
   ],
   "fixed_defects": [
     "07_materials.py built the leaf/bark/sand materials but never assigned them, so Blender dropped them as zero-user datablocks on save and the whole canopy rendered as one flat clay green. Fixed with use_fake_user.",
@@ -118,10 +119,10 @@
       ],
       "render": [
         24,
-        51,
-        81,
-        137,
-        197
+        53,
+        83,
+        139,
+        198
       ]
     },
     "REF_03_frame_composition": {
@@ -141,8 +142,9 @@
         119
       ],
       "render": [
-        113,
-        127
+        87,
+        94,
+        112
       ]
     },
     "REF_06_rock_mean_RGB": {

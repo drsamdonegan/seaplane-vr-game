@@ -228,6 +228,9 @@ def strata(X, Y, Z, P, seed, jitter2d, warp2d=None, amp2d=None, frac2d=None, out
     # panel. The shader gets the same term through vertex_bed_phase, so the colour
     # bands step in exactly the same places the geometry does.
     zz = zz + P["bed_jog"]*per*N.blocky2(X, Y, P["bed_jog_cell"], seed + 58, warp=0.40)
+    # ...and each panel dips its own way, so courses meet the joint at an angle
+    # instead of running parallel across the whole wall like contour lines.
+    zz = zz + N.panel_tilt(X, Y, P["bed_tilt_cell"], seed + 62, P["bed_tilt_amp"])
     ph = zz / per
     # Real bedding is not a constant thickness. A smooth non-linear remap of the
     # phase compresses some courses and stretches others; with two incommensurate
@@ -620,8 +623,9 @@ class IslandField:
         jit = N.fbm2(x, y, 0.021, 3, seed=s+41)
         bw = (p["strata_warp_amp"] * N.fbm2(x, y, p["strata_warp_freq"], 3, seed=s+52)
               + p["strata_warp_amp2"] * N.fbm2(x, y, p["strata_warp_freq2"], 3, seed=s+57))
-        jog = p["bed_jog"]*p["strata_period"]*N.blocky2(x, y, p["bed_jog_cell"],
-                                                        s + 58, warp=0.40)
+        jog = (p["bed_jog"]*p["strata_period"]*N.blocky2(x, y, p["bed_jog_cell"],
+                                                         s + 58, warp=0.40)
+               + N.panel_tilt(x, y, p["bed_tilt_cell"], s + 62, p["bed_tilt_amp"]))
         return (tx*x + ty*y + p["strata_jitter"]*jit*p["strata_period"]
                 + bw + jog).astype(np.float32)
 

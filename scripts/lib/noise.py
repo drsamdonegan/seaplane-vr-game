@@ -93,3 +93,23 @@ def blocky2(x, y, cell, seed=0, warp=0.0):
     ix = np.floor(x).astype(np.int32); iy = np.floor(y).astype(np.int32)
     return (_hash(ix, iy, np.zeros_like(ix), seed)*2.0 - 1.0).astype(np.float32)
 
+
+def panel_tilt(x, y, cell, seed, amp):
+    """Per-panel bedding tilt: a small plane rotation that resets at each cell.
+
+    A jog moves a whole panel of bedding up or down but leaves every course in it
+    parallel to every course next door, so the wall still reads as one set of
+    contour lines. Giving each panel its own dip makes the courses meet the panel
+    boundary at an angle, which is what real jointed bedding does and what finally
+    stops a cliff looking like a topographic map.
+    """
+    x = np.asarray(x, np.float32); y = np.asarray(y, np.float32)
+    c = np.float32(cell)
+    ix = np.floor(x/c); iy = np.floor(y/c)
+    cx = (ix + 0.5)*c; cy = (iy + 0.5)*c
+    tx = (_hash(ix.astype(np.int32), iy.astype(np.int32),
+                np.zeros_like(ix, np.int32), seed)*2.0 - 1.0)
+    ty = (_hash(ix.astype(np.int32), iy.astype(np.int32),
+                np.ones_like(ix, np.int32), seed + 17)*2.0 - 1.0)
+    return (amp*(tx*(x - cx) + ty*(y - cy))).astype(np.float32)
+

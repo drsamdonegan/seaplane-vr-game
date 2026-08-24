@@ -133,6 +133,10 @@ P = dict(
     bed_chip_cell = 3.2,
     bed_jog = 0.55,
     bed_jog_cell = 11.0,
+    # Panel dip. A different cell size from the jog so the two never form a common
+    # visible grid. 0.085 over a 8.3 m panel is about 0.35 m of relative rise.
+    bed_tilt_cell = 8.3,
+    bed_tilt_amp = 0.085,
     strata_period = 2.2,
     strata_amp = 0.42,
     outer_strata_k = 1.10,      # the sea face keeps more relief than the cove
@@ -146,7 +150,7 @@ P = dict(
     # metres, and how much of the tone comes from the panel rather than the course.
     bed_panel_cell = 13.0,
     bed_panel_mix = 0.45,
-    bed_fac_lo = 0.128,
+    bed_fac_lo = 0.105,
     bed_fac_hi = 0.975,
     strata_line_w = 0.030,
     strata_line_w_var = 5.0,   # a few contacts open into thick marl seams      # contact-line half width, in bed fractions
