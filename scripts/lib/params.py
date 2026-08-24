@@ -170,9 +170,9 @@ P = dict(
     paint_shadow_gamma = 2.10,
     paint_shadow_gain  = (0.78, 0.82, 0.92, 1.0),
     paint_lit_col      = (0.860, 0.815, 0.640, 1.0),
-    paint_lit_flat     = 0.26,
+    paint_lit_flat     = 0.10,
     paint_shadow_col   = (0.022, 0.026, 0.034, 1.0),
-    paint_shadow_flat  = 0.72,
+    paint_shadow_flat  = 0.20,
     bed_fac_lo = 0.105,
     bed_fac_hi = 0.975,
     strata_line_w = 0.030,
@@ -203,17 +203,22 @@ P = dict(
     joint_z_squash    = 3.10,    # blocks are wider than they are tall
     joint_det_scale   = 0.42,
     joint_det_width   = 0.040,
-    flute_det_scale   = 0.62,
-    det_joint_gain    = 0.14,
-    det_flute_gain    = 0.10,
+    flute_det_scale   = 0.34,
+    det_joint_gain    = 0.30,
+    det_flute_gain    = 0.60,
     det_lamina_gain   = 0.50,
     det_rug_gain      = 1.00,
     det_pit_gain      = 0.55,
+    # True displacement on the limestone. A bump can shade a groove but cannot
+    # cast a shadow into it, and the photographs' cliffs are read almost entirely
+    # by the hard shadow each bed lip and each flute throws across the face.
+    disp_scale        = 0.75,   # metres of real relief (0 disables displacement)
+    disp_dicing       = 2.0,    # px, Cycles adaptive subdivision
     bump_coarse_str   = 0.90,
     bump_coarse_dist  = 0.42,
     bump_fine_str     = 1.00,
     bump_fine_dist    = 0.10,
-    groove_dirt       = 0.42,
+    groove_dirt       = 0.55,
     # Dry limestone scatters almost everything it receives. Anything under ~0.55
     # here reads as wet plastic, which is what the framing buttresses were doing.
     rock_rough_dry    = 0.94,
@@ -249,7 +254,7 @@ P = dict(
     beach_centre = (44.0, 58.0),
     beach_arc_deg = 52.0,
     beach_radius = 38.0,
-    beach_width = 12.0,
+    beach_width = 9.0,
     beach_ramp_z = 15.0,      # metres the shelving ramp falls below the waterline
     beach_ramp_u = 3.20,
     beach_ramp_pow = 2.0,      # ...over this many beach_widths
@@ -272,17 +277,17 @@ P = dict(
     water_opaque_lo = 18.0,
     water_opaque_hi = 32.0,
     surf_ring_w = 4.5,        # metres either side of the coastline that surf breaks
-    surf_ring_gain = 0.95,
+    surf_ring_gain = 1.40,
     surf_reach = 16.0,        # metres offshore that the shallow apron extends
     # The turquoise shelf. Photographs of this coast show a bright band 40-80 m
     # wide hugging the cliff before the drop-off; a 16 m apron falling 12 m puts
     # the whole gradient inside a couple of pixels, which is why the island had a
     # white rim instead of a shelf.
-    shelf_reach = 90.0,       # metres offshore that the shelf profile reaches
+    shelf_reach = 55.0,       # metres offshore that the shelf profile reaches
     shelf_pow   = 1.55,
     shelf_blend = 0.60,       # <1 holds the near-shore terrace out further       # >1 keeps the near-shore end shallow for longer
     surf_shore_z = -1.3,
-    shelf_z = -10.0,
+    shelf_z = -12.0,
     deep_radius = 190.0,
     deep_z = -34.0,
     voxel_blockout = 1.6,

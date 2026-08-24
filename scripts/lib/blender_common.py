@@ -307,6 +307,10 @@ def assign_material(ob, mat, slot=0):
 
 # ---------------------------------------------------------------------- render
 def setup_render(engine="CYCLES", samples=48, gpu=True):
+    try:
+        bpy.context.scene.cycles.feature_set = 'EXPERIMENTAL'
+    except Exception:
+        pass
     sc = bpy.context.scene
     sc.render.engine = engine
     if engine == "CYCLES":

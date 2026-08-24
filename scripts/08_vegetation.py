@@ -28,9 +28,9 @@ SPECIES = [
     # about 800 px there, so a reference crown of 30-45 px is 8-12 m wide. Trees
     # any larger merge into the "broccoli" mass that an earlier pass produced and
     # swallow the cliff line the references depend on.
-    ("broadleaf_a",  FO.broadleaf,   dict(height=8.0,  clumps=12), 2.8,  (0.78, 1.18)),
-    ("broadleaf_b",  FO.broadleaf,   dict(height=6.4,  clumps=10), 2.4,  (0.75, 1.16)),
-    ("small_tree",   FO.small_tree,  dict(height=4.4),             2.4,  (0.70, 1.25)),
+    ("broadleaf_a",  FO.broadleaf,   dict(height=6.6,  clumps=12), 2.4,  (0.78, 1.18)),
+    ("broadleaf_b",  FO.broadleaf,   dict(height=5.4,  clumps=10), 2.1,  (0.75, 1.16)),
+    ("small_tree",   FO.small_tree,  dict(height=3.8),             2.1,  (0.70, 1.25)),
     ("palm_tall",    FO.palm,        dict(height=13.0, fronds=11), 8.0,  (0.78, 1.25)),
     ("palm_lean",    FO.palm,        dict(height=9.5,  lean=0.34), 7.0,  (0.75, 1.25)),
     ("shrub",        FO.shrub,       dict(height=2.1),             2.6,  (0.65, 1.55)),
@@ -93,9 +93,9 @@ CANOPY = {
     # overlaps its neighbours twice over, and the canopy renders as one continuous
     # green mass; the reference's 25th percentile sits 18 levels darker than that
     # because you can see the shadowed gaps BETWEEN its trees.
-    "broadleaf_a": (4.1, 0.55),
-    "broadleaf_b": (3.5, 0.52),
-    "small_tree":  (3.4, 0.34),
+    "broadleaf_a": (3.4, 0.55),
+    "broadleaf_b": (3.0, 0.52),
+    "small_tree":  (2.9, 0.34),
 }
 PALMS = {"palm_tall": (15.0, 0.58), "palm_lean": (18.0, 0.42)}
 

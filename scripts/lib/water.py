@@ -422,7 +422,7 @@ def material(palette):
     fcl = nd("ShaderNodeClamp", -280, -260)
     nt.links.new(fgain.outputs[0], fcl.inputs["Value"])
     foamsh = nd("ShaderNodeBsdfDiffuse", 620, -160)
-    sv(foamsh, "Color", (0.52, 0.56, 0.60, 1)); sv(foamsh, "Roughness", 0.85)
+    sv(foamsh, "Color", (0.70, 0.74, 0.78, 1)); sv(foamsh, "Roughness", 0.85)
 
     # reflection share falls to nothing under foam - broken water is not a mirror
     finv = nd("ShaderNodeMath", 820, 620, operation='SUBTRACT'); sv(finv, 0, 1.0)

@@ -44,7 +44,7 @@ ALBEDO = {
     "canopy_mid":      (0.068, 0.112, 0.029),
     "canopy_dark":     (0.022, 0.045, 0.012),
     "palm_leaf":       (0.074, 0.109, 0.031),
-    "sand":            (0.370, 0.325, 0.300),
+    "sand":            (0.430, 0.372, 0.352),
     "sand_damp":       (0.125, 0.115, 0.115),
 }
 
@@ -531,8 +531,16 @@ def _rock_detail(nt, tex, x=1900, y=-1400):
     nt.links.new(pmap.outputs["Result"], ginv_p.inputs[1])
     gps = _n(nt, "ShaderNodeMath", x+900, y-1500, operation='MULTIPLY'); _in(gps, 1, 0.40)
     nt.links.new(ginv_p.outputs[0], gps.inputs[0])
+    # The FLUTES have to be in here too. They were feeding the normal only, and a
+    # normal barely shades under a sky-dominated rig - so the cliff carried the
+    # horizontal bedding in its albedo and nothing vertical at all, which is why it
+    # read as smooth banded plaster where the photographs show a face cut into
+    # vertical channels several metres deep.
+    g0 = _n(nt, "ShaderNodeMath", x+1800, y-260, operation='MAXIMUM')
+    nt.links.new(fl.outputs[0], g0.inputs[0])
+    nt.links.new(cf.outputs[0], g0.inputs[1])
     g1 = _n(nt, "ShaderNodeMath", x+1980, y-200, operation='MAXIMUM')
-    nt.links.new(fl.outputs[0], g1.inputs[0])
+    nt.links.new(g0.outputs[0], g1.inputs[0])
     nt.links.new(cj.outputs[0], g1.inputs[1])
     g2 = _n(nt, "ShaderNodeMath", x+2160, y-200, operation='MAXIMUM')
     nt.links.new(grs.outputs[0], g2.inputs[0])
@@ -816,6 +824,25 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     _in(bump_f, "Strength", P["bump_fine_str"]); _in(bump_f, "Distance", P["bump_fine_dist"])
     nt.links.new(dfine, bump_f.inputs["Height"])
     nt.links.new(bump_c.outputs["Normal"], bump_f.inputs["Normal"])
+    # --- true displacement ---------------------------------------------------
+    # The bump nodes above shade the relief; they cannot cast a shadow into it, and
+    # a limestone cliff in sunlight is read almost entirely by the hard shadow each
+    # bed lip and each vertical flute throws. Cycles adaptive subdivision dices only
+    # what the camera can see, so this costs geometry where it shows and nothing
+    # where it does not.
+    if P.get("disp_scale", 0.0) > 0.0:
+        dspf = _n(nt, "ShaderNodeMath", 1000, -2200, operation='MULTIPLY')
+        _in(dspf, 1, 0.18)
+        nt.links.new(dfine, dspf.inputs[0])
+        dsph = _n(nt, "ShaderNodeMath", 1180, -2200, operation='ADD')
+        nt.links.new(dcoarse, dsph.inputs[0])
+        nt.links.new(dspf.outputs[0], dsph.inputs[1])
+        dsp = _n(nt, "ShaderNodeDisplacement", 1360, -2200)
+        _in(dsp, "Midlevel", 0.0); _in(dsp, "Scale", P["disp_scale"])
+        nt.links.new(dsph.outputs[0], dsp.inputs["Height"])
+        nt.links.new(dsp.outputs["Displacement"], out.inputs["Displacement"])
+        m.displacement_method = 'BOTH'
+
     # sand relief, gated by the sediment mask so it never touches the rock
     sbh = _n(nt, "ShaderNodeMath", 1180, -1800, operation='MULTIPLY')
     nt.links.new(sh4.outputs[0], sbh.inputs[0])
@@ -1392,6 +1419,19 @@ def apply_to_scene(mats):
         if ob and ob.type == 'MESH':
             ob.data.materials.clear(); ob.data.materials.append(mat)
             print("applied", mat.name, "->", name)
+    ob = bpy.data.objects.get("SM_Island_Macro")
+    if ob and P.get("disp_scale", 0.0) > 0.0:
+        for md in list(ob.modifiers):
+            if md.type == 'SUBSURF':
+                ob.modifiers.remove(md)
+        md = ob.modifiers.new("Subdivision", 'SUBSURF')
+        md.subdivision_type = 'SIMPLE'
+        try:
+            ob.cycles.use_adaptive_subdivision = True
+            ob.cycles.dicing_rate = P["disp_dicing"]
+        except Exception as e:
+            print("adaptive subdivision unavailable:", e)
+        print("displacement enabled on SM_Island_Macro")
 
 
 if __name__ == "__main__":
