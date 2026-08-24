@@ -491,7 +491,7 @@ class IslandField:
         # they are a different, wetter rock, so they are masked as one.
         sw = self.spur_weight(verts)
         B = np.clip(wet + 0.35*cave + 0.10*N.fbm2(x, y, 0.08, 2, seed=s+72)
-                    + 0.80*sw, 0, 1)
+                    + 1.00*sw, 0, 1)
         # A: sediment / sand - low, flat, near the beach and lagoon floor
         bx, by = p["beach_centre"]
         dbeach = np.sqrt((x-bx)**2 + (y-by)**2)

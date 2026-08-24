@@ -31,8 +31,8 @@ KEY = 1.62
 # is what made the cliffs read as sandstone rather than limestone.
 ALBEDO = {
     "limestone_lit":   (0.815, 0.770, 0.566),   # warm ivory, measured off REF_03
-    "limestone_bed":   (0.105, 0.106, 0.084),   # recessed darker bed
-    "limestone_band":  (0.262, 0.238, 0.180),   # warm grey-brown course
+    "limestone_bed":   (0.068, 0.069, 0.054),   # recessed darker bed
+    "limestone_band":  (0.205, 0.186, 0.138),   # warm grey-brown course
     "limestone_warm":  (0.845, 0.778, 0.556),   # warm drift, still not orange
     "limestone_alt":   (0.300, 0.296, 0.240),
     # Measured against the reference masks on REF_01/04/06: the canopy was
@@ -322,10 +322,13 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     # missing - without a warm mid-tone the face is only white and shadow.
     e[0].position = 0.00; e[0].color = AL("limestone_bed", 0.65)
     e[1].position = 1.00; e[1].color = AL("limestone_lit", 1.12)
-    e2 = ramp.color_ramp.elements.new(0.12); e2.color = AL("limestone_bed", 1.50)
-    e3 = ramp.color_ramp.elements.new(0.24); e3.color = AL("limestone_band")
-    e4 = ramp.color_ramp.elements.new(0.38); e4.color = AL("limestone_lit", 0.86)
-    e5 = ramp.color_ramp.elements.new(0.56); e5.color = AL("limestone_lit", 1.02)
+    # Stop positions are set from the measured wall histogram: the reference sits
+    # at p25 102 / p50 176 / p95 209, so roughly a quarter of the face has to be
+    # dark bed or grey-brown band and the rest ivory.
+    e2 = ramp.color_ramp.elements.new(0.20); e2.color = AL("limestone_bed", 1.50)
+    e3 = ramp.color_ramp.elements.new(0.36); e3.color = AL("limestone_band")
+    e4 = ramp.color_ramp.elements.new(0.52); e4.color = AL("limestone_lit", 0.86)
+    e5 = ramp.color_ramp.elements.new(0.70); e5.color = AL("limestone_lit", 1.02)
     # Fac is wired in _bed_lines(), which builds the per-bed tone; the vertex R mask
     # is folded in there as a low-frequency bias so large stretches of the cliff
     # still drift lighter and darker.
@@ -364,7 +367,7 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     nt.links.new(rmix.outputs[2], wet.inputs[6])
     # Wet limestone is genuinely dark - REF_03's framing buttresses read sRGB ~20/34/29
     # against a wall at 164. A 0.5 multiplier was nowhere near enough.
-    wetc = _n(nt, "ShaderNodeRGB", -250, -1050); wetc.outputs[0].default_value = (0.20, 0.23, 0.22, 1)
+    wetc = _n(nt, "ShaderNodeRGB", -250, -1050); wetc.outputs[0].default_value = (0.11, 0.135, 0.128, 1)
     nt.links.new(wetc.outputs[0], wet.inputs[7])
 
     # --- G mask: moss on ledges ---------------------------------------------

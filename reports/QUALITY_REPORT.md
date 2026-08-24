@@ -1,6 +1,6 @@
 # QUALITY_REPORT.md
 
-Generated 2026-08-23 21:46:26 from `blender/Island_Export.blend`.
+Generated 2026-08-24 11:50:00 from `blender/Island_Export.blend`.
 Regenerate with `blender -b blender/Island_Export.blend --python scripts/15_quality.py`.
 
 ## Summary
@@ -8,20 +8,20 @@ Regenerate with `blender -b blender/Island_Export.blend --python scripts/15_qual
 | Check | Result |
 |---|---|
 | Export objects | 44 |
-| Total triangles | 759,761 |
+| Total triangles | 770,582 |
 | N-gons | PASS - 0 (all triangles) |
-| Non-manifold edges | 23,925 |
-| Open boundary edges | 23,875 |
+| Non-manifold edges | 24,808 |
+| Open boundary edges | 24,752 |
 | Loose vertices | PASS - none |
-| Zero-area faces | FAIL - 1 |
-| Island winding (signed volume) | PASS - OUTWARD, 1,742,631 m3 |
+| Zero-area faces | PASS - none |
+| Island winding (signed volume) | PASS - OUTWARD, 1,623,849 m3 |
 | Concave shells flagged by the per-sector heuristic | 6 (expected: interior bowl sectors are concave, see note) |
 | Missing UV channel | PASS - all meshes have UVs |
 | Missing MASKS vertex colours | 0 meshes (collision proxies do not need them) |
 | Non-identity transforms | PASS - all transforms applied |
 | Placeholder objects in 13_EXPORT | PASS - none |
 | Unsupported (floating) sectors | PASS - none |
-| Foliage instances in scene | 27,909 |
+| Foliage instances in scene | 33,178 |
 | Cameras | 13 |
 
 ### Note on normals
@@ -44,47 +44,47 @@ independent remeshes.
 
 | Object | Tris | Non-manifold | Boundary | Zero-area | UV | VCol | Identity |
 |---|---:|---:|---:|---:|:--:|:--:|:--:|
-| `SM_Island_Arch` | 16,202 | 402 | 402 | 0 | y | y | y |
-| `SM_Island_Beach` | 6,094 | 576 | 576 | 0 | y | y | y |
-| `SM_Island_Cave_L` | 29,301 | 663 | 663 | 0 | y | y | y |
-| `SM_Island_Cave_R` | 27,606 | 576 | 576 | 0 | y | y | y |
-| `SM_Island_DeepSeabed` | 193,050 | 2220 | 2220 | 0 | y | y | y |
-| `SM_Island_EntranceSeabed` | 2,446 | 204 | 204 | 0 | y | y | y |
-| `SM_Island_InteriorCliff_01` | 9,075 | 501 | 501 | 0 | y | y | y |
-| `SM_Island_InteriorCliff_02` | 31,109 | 707 | 707 | 0 | y | y | y |
-| `SM_Island_InteriorCliff_03` | 32,677 | 681 | 681 | 0 | y | y | y |
-| `SM_Island_InteriorCliff_04` | 8,127 | 521 | 521 | 0 | y | y | y |
-| `SM_Island_LagoonFloor` | 6,776 | 262 | 262 | 0 | y | y | y |
-| `SM_Island_OuterCliff_F_L` | 18,579 | 485 | 485 | 0 | y | y | y |
-| `SM_Island_OuterCliff_F_R` | 12,429 | 467 | 467 | 0 | y | y | y |
-| `SM_Island_OuterCliff_L` | 45,776 | 846 | 846 | 0 | y | y | y |
-| `SM_Island_OuterCliff_R` | 44,555 | 821 | 821 | 0 | y | y | y |
-| `SM_Island_OuterCliff_Rear_L` | 47,273 | 765 | 765 | 0 | y | y | y |
-| `SM_Island_OuterCliff_Rear_R` | 38,490 | 648 | 648 | 0 | y | y | y |
-| `SM_Island_OuterShelf` | 47,962 | 1268 | 1268 | 0 | y | y | y |
-| `SM_Island_Plateau_L` | 36,644 | 1112 | 1112 | 1 | y | y | y |
-| `SM_Island_Plateau_R` | 32,510 | 940 | 940 | 0 | y | y | y |
-| `SM_Island_Plateau_Rear` | 3,106 | 342 | 342 | 0 | y | y | y |
-| `SM_Island_RearRidge` | 8,822 | 214 | 214 | 0 | y | y | y |
-| `COL_SM_Island_Arch` | 1,619 | 172 | 171 | 0 | y | y | y |
-| `COL_SM_Island_Beach` | 1,340 | 442 | 442 | 0 | y | y | y |
-| `COL_SM_Island_Cave_L` | 2,930 | 406 | 406 | 0 | y | y | y |
-| `COL_SM_Island_Cave_R` | 2,760 | 349 | 348 | 0 | y | y | y |
-| `COL_SM_Island_EntranceSeabed` | 243 | 133 | 133 | 0 | y | y | y |
-| `COL_SM_Island_InteriorCliff_01` | 907 | 247 | 245 | 0 | y | y | y |
-| `COL_SM_Island_InteriorCliff_02` | 3,110 | 331 | 328 | 0 | y | y | y |
-| `COL_SM_Island_InteriorCliff_03` | 3,267 | 360 | 357 | 0 | y | y | y |
-| `COL_SM_Island_InteriorCliff_04` | 812 | 337 | 332 | 0 | y | y | y |
-| `COL_SM_Island_LagoonFloor` | 1,489 | 221 | 221 | 0 | y | y | y |
-| `COL_SM_Island_OuterCliff_F_L` | 1,856 | 319 | 318 | 0 | y | y | y |
-| `COL_SM_Island_OuterCliff_F_R` | 1,241 | 341 | 339 | 0 | y | y | y |
-| `COL_SM_Island_OuterCliff_L` | 4,576 | 620 | 620 | 0 | y | y | y |
-| `COL_SM_Island_OuterCliff_R` | 4,454 | 610 | 608 | 0 | y | y | y |
-| `COL_SM_Island_OuterCliff_Rear_L` | 4,726 | 479 | 478 | 0 | y | y | y |
-| `COL_SM_Island_OuterCliff_Rear_R` | 3,849 | 375 | 371 | 0 | y | y | y |
-| `COL_SM_Island_OuterShelf` | 4,796 | 946 | 946 | 0 | y | y | y |
-| `COL_SM_Island_Plateau_L` | 8,061 | 904 | 899 | 0 | y | y | y |
-| `COL_SM_Island_Plateau_R` | 7,152 | 727 | 726 | 0 | y | y | y |
-| `COL_SM_Island_Plateau_Rear` | 682 | 256 | 252 | 0 | y | y | y |
-| `COL_SM_Island_RearRidge` | 881 | 111 | 111 | 0 | y | y | y |
-| `UCX_SM_Island_DeepSeabed_00` | 401 | 18 | 3 | 0 | y | y | y |
+| `SM_Island_Arch` | 16,900 | 474 | 474 | 0 | y | y | y |
+| `SM_Island_Beach` | 327 | 121 | 121 | 0 | y | y | y |
+| `SM_Island_Cave_L` | 22,995 | 601 | 601 | 0 | y | y | y |
+| `SM_Island_Cave_R` | 18,651 | 437 | 437 | 0 | y | y | y |
+| `SM_Island_DeepSeabed` | 210,471 | 2117 | 2117 | 0 | y | y | y |
+| `SM_Island_EntranceSeabed` | 3,201 | 225 | 225 | 0 | y | y | y |
+| `SM_Island_InteriorCliff_01` | 9,651 | 417 | 417 | 0 | y | y | y |
+| `SM_Island_InteriorCliff_02` | 45,327 | 1347 | 1347 | 0 | y | y | y |
+| `SM_Island_InteriorCliff_03` | 28,699 | 651 | 651 | 0 | y | y | y |
+| `SM_Island_InteriorCliff_04` | 8,452 | 386 | 386 | 0 | y | y | y |
+| `SM_Island_LagoonFloor` | 7,771 | 279 | 279 | 0 | y | y | y |
+| `SM_Island_OuterCliff_F_L` | 19,689 | 683 | 683 | 0 | y | y | y |
+| `SM_Island_OuterCliff_F_R` | 12,027 | 463 | 463 | 0 | y | y | y |
+| `SM_Island_OuterCliff_L` | 53,183 | 935 | 935 | 0 | y | y | y |
+| `SM_Island_OuterCliff_R` | 51,709 | 955 | 955 | 0 | y | y | y |
+| `SM_Island_OuterCliff_Rear_L` | 51,232 | 746 | 746 | 0 | y | y | y |
+| `SM_Island_OuterCliff_Rear_R` | 33,545 | 1127 | 1127 | 0 | y | y | y |
+| `SM_Island_OuterShelf` | 34,558 | 1138 | 1138 | 0 | y | y | y |
+| `SM_Island_Plateau_L` | 39,458 | 1084 | 1084 | 0 | y | y | y |
+| `SM_Island_Plateau_R` | 30,832 | 1006 | 1006 | 0 | y | y | y |
+| `SM_Island_Plateau_Rear` | 4,098 | 326 | 326 | 0 | y | y | y |
+| `SM_Island_RearRidge` | 7,725 | 207 | 207 | 0 | y | y | y |
+| `COL_SM_Island_Arch` | 1,690 | 291 | 290 | 0 | y | y | y |
+| `COL_SM_Island_Beach` | 71 | 76 | 75 | 0 | y | y | y |
+| `COL_SM_Island_Cave_L` | 2,299 | 351 | 349 | 0 | y | y | y |
+| `COL_SM_Island_Cave_R` | 1,865 | 236 | 235 | 0 | y | y | y |
+| `COL_SM_Island_EntranceSeabed` | 320 | 140 | 140 | 0 | y | y | y |
+| `COL_SM_Island_InteriorCliff_01` | 964 | 279 | 276 | 0 | y | y | y |
+| `COL_SM_Island_InteriorCliff_02` | 4,531 | 871 | 869 | 0 | y | y | y |
+| `COL_SM_Island_InteriorCliff_03` | 2,868 | 464 | 462 | 0 | y | y | y |
+| `COL_SM_Island_InteriorCliff_04` | 844 | 268 | 268 | 0 | y | y | y |
+| `COL_SM_Island_LagoonFloor` | 1,709 | 247 | 247 | 0 | y | y | y |
+| `COL_SM_Island_OuterCliff_F_L` | 1,967 | 445 | 443 | 0 | y | y | y |
+| `COL_SM_Island_OuterCliff_F_R` | 1,202 | 211 | 208 | 0 | y | y | y |
+| `COL_SM_Island_OuterCliff_L` | 5,318 | 622 | 616 | 0 | y | y | y |
+| `COL_SM_Island_OuterCliff_R` | 5,169 | 580 | 571 | 0 | y | y | y |
+| `COL_SM_Island_OuterCliff_Rear_L` | 5,122 | 436 | 430 | 0 | y | y | y |
+| `COL_SM_Island_OuterCliff_Rear_R` | 3,354 | 693 | 688 | 0 | y | y | y |
+| `COL_SM_Island_OuterShelf` | 3,455 | 901 | 901 | 0 | y | y | y |
+| `COL_SM_Island_Plateau_L` | 8,679 | 832 | 829 | 0 | y | y | y |
+| `COL_SM_Island_Plateau_R` | 6,783 | 815 | 813 | 0 | y | y | y |
+| `COL_SM_Island_Plateau_Rear` | 900 | 223 | 220 | 0 | y | y | y |
+| `COL_SM_Island_RearRidge` | 771 | 97 | 97 | 0 | y | y | y |
+| `UCX_SM_Island_DeepSeabed_00` | 200 | 5 | 0 | 0 | y | y | y |

@@ -1,13 +1,13 @@
 {
-  "generated": "2026-08-23 21:46:26",
+  "generated": "2026-08-24 11:50:00",
   "totals": {
     "objects": 44,
-    "tris": 759761,
+    "tris": 770582,
     "ngons": 0,
-    "non_manifold": 23925,
-    "boundary": 23875,
+    "non_manifold": 24808,
+    "boundary": 24752,
     "loose": 0,
-    "zero_area": 1,
+    "zero_area": 0,
     "flipped": 6,
     "missing_uv": 0,
     "missing_vcol": 0,
@@ -18,33 +18,33 @@
     "placeholder_primitives_in_export": [],
     "noexport_in_export_collection": 0,
     "vegetation_point_objects": 11,
-    "foliage_instances": 27909,
+    "foliage_instances": 33178,
     "unsupported_sectors": [],
-    "island_signed_volume_m3": 1742631.0,
+    "island_signed_volume_m3": 1623849.4,
     "winding_outward": true,
     "concave_shells_flagged_by_heuristic": [
       "SM_Island_Beach",
-      "SM_Island_EntranceSeabed",
+      "SM_Island_InteriorCliff_03",
       "SM_Island_LagoonFloor",
       "COL_SM_Island_Beach",
-      "COL_SM_Island_EntranceSeabed",
+      "COL_SM_Island_InteriorCliff_03",
       "COL_SM_Island_LagoonFloor"
     ]
   },
   "objects": [
     {
       "name": "SM_Island_Arch",
-      "verts": 8305,
-      "faces": 16202,
-      "tris": 16202,
+      "verts": 8686,
+      "faces": 16900,
+      "tris": 16900,
       "ngons": 0,
-      "non_manifold_edges": 402,
-      "boundary_edges": 402,
+      "non_manifold_edges": 474,
+      "boundary_edges": 474,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.3715,
+      "outwardness": 0.3699,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -52,31 +52,31 @@
       ],
       "bbox": [
         [
-          -33.93000030517578,
-          -74.05999755859375,
+          -33.31999969482422,
+          -73.58000183105469,
           11.630000114440918
         ],
         [
-          38.27000045776367,
-          -40.36000061035156,
-          43.25
+          37.93000030517578,
+          -40.33000183105469,
+          44.029998779296875
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_Beach",
-      "verts": 3336,
-      "faces": 6094,
-      "tris": 6094,
+      "verts": 225,
+      "faces": 327,
+      "tris": 327,
       "ngons": 0,
-      "non_manifold_edges": 576,
-      "boundary_edges": 576,
+      "non_manifold_edges": 121,
+      "boundary_edges": 121,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 1,
-      "outwardness": -0.0088,
+      "outwardness": -0.2644,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -84,31 +84,31 @@
       ],
       "bbox": [
         [
-          -66.5999984741211,
-          -42.56999969482422,
-          -3.259999990463257
+          -5.0,
+          23.229999542236328,
+          -3.2200000286102295
         ],
         [
-          66.4000015258789,
-          79.2300033569336,
-          4.769999980926514
+          55.20000076293945,
+          66.62999725341797,
+          4.079999923706055
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_Cave_L",
-      "verts": 14977,
-      "faces": 29301,
-      "tris": 29301,
+      "verts": 11801,
+      "faces": 22995,
+      "tris": 22995,
       "ngons": 0,
-      "non_manifold_edges": 663,
-      "boundary_edges": 663,
+      "non_manifold_edges": 601,
+      "boundary_edges": 601,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.5787,
+      "outwardness": 0.5587,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -116,13 +116,13 @@
       ],
       "bbox": [
         [
-          -45.33000183105469,
-          -83.9800033569336,
+          -32.83000183105469,
+          -88.77999877929688,
           -41.45000076293945
         ],
         [
-          -2.450000047683716,
-          1.7999999523162842,
+          -4.710000038146973,
+          -17.90999984741211,
           29.68000030517578
         ]
       ],
@@ -130,17 +130,17 @@
     },
     {
       "name": "SM_Island_Cave_R",
-      "verts": 14080,
-      "faces": 27606,
-      "tris": 27606,
+      "verts": 9547,
+      "faces": 18651,
+      "tris": 18651,
       "ngons": 0,
-      "non_manifold_edges": 576,
-      "boundary_edges": 576,
+      "non_manifold_edges": 437,
+      "boundary_edges": 437,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.5155,
+      "outwardness": 0.5172,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -148,31 +148,31 @@
       ],
       "bbox": [
         [
-          6.5,
-          -74.04000091552734,
+          9.699999809265137,
+          -74.12000274658203,
           -41.45000076293945
         ],
         [
-          43.02000045776367,
-          1.7999999523162842,
-          28.09000015258789
+          32.93000030517578,
+          -16.399999618530273,
+          28.729999542236328
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_DeepSeabed",
-      "verts": 97635,
-      "faces": 193050,
-      "tris": 193050,
+      "verts": 106294,
+      "faces": 210471,
+      "tris": 210471,
       "ngons": 0,
-      "non_manifold_edges": 2220,
-      "boundary_edges": 2220,
+      "non_manifold_edges": 2117,
+      "boundary_edges": 2117,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.1682,
+      "outwardness": 0.1049,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -182,29 +182,29 @@
         [
           -250.0,
           -242.77000427246094,
-          -42.29999923706055
+          -45.91999816894531
         ],
         [
           251.1999969482422,
           258.44000244140625,
-          -10.960000038146973
+          -7.840000152587891
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_EntranceSeabed",
-      "verts": 1326,
-      "faces": 2446,
-      "tris": 2446,
+      "verts": 1714,
+      "faces": 3201,
+      "tris": 3201,
       "ngons": 0,
-      "non_manifold_edges": 204,
-      "boundary_edges": 204,
+      "non_manifold_edges": 225,
+      "boundary_edges": 225,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
-      "flipped_normals": 1,
-      "outwardness": -0.0737,
+      "flipped_normals": 0,
+      "outwardness": 0.1601,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -212,31 +212,31 @@
       ],
       "bbox": [
         [
-          -21.799999237060547,
+          -24.600000381469727,
           -102.7699966430664,
-          -8.529999732971191
+          -18.020000457763672
         ],
         [
-          21.600000381469727,
-          -39.77000045776367,
-          -1.3300000429153442
+          24.399999618530273,
+          -25.770000457763672,
+          -0.9300000071525574
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_InteriorCliff_01",
-      "verts": 4789,
-      "faces": 9075,
-      "tris": 9075,
+      "verts": 5030,
+      "faces": 9651,
+      "tris": 9651,
       "ngons": 0,
-      "non_manifold_edges": 501,
-      "boundary_edges": 501,
+      "non_manifold_edges": 417,
+      "boundary_edges": 417,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.5469,
+      "outwardness": 0.2151,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -244,31 +244,31 @@
       ],
       "bbox": [
         [
-          36.650001525878906,
-          -7.699999809265137,
+          40.779998779296875,
+          -7.489999771118164,
           -41.45000076293945
         ],
         [
-          72.47000122070312,
-          18.309999465942383,
-          38.04999923706055
+          65.4800033569336,
+          18.56999969482422,
+          37.279998779296875
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_InteriorCliff_02",
-      "verts": 15897,
-      "faces": 31109,
-      "tris": 31109,
+      "verts": 23338,
+      "faces": 45327,
+      "tris": 45327,
       "ngons": 0,
-      "non_manifold_edges": 707,
-      "boundary_edges": 707,
+      "non_manifold_edges": 1347,
+      "boundary_edges": 1347,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.1818,
+      "outwardness": 0.4162,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -276,31 +276,31 @@
       ],
       "bbox": [
         [
-          -0.5400000214576721,
-          17.950000762939453,
+          -0.07000000029802322,
+          17.6200008392334,
           -41.45000076293945
         ],
         [
-          72.47000122070312,
-          82.68000030517578,
-          48.68000030517578
+          74.02999877929688,
+          87.91999816894531,
+          48.630001068115234
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_InteriorCliff_03",
-      "verts": 16679,
-      "faces": 32677,
-      "tris": 32677,
+      "verts": 14673,
+      "faces": 28699,
+      "tris": 28699,
       "ngons": 0,
-      "non_manifold_edges": 681,
-      "boundary_edges": 681,
+      "non_manifold_edges": 651,
+      "boundary_edges": 651,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.2694,
+      "flipped_normals": 1,
+      "outwardness": -0.0616,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -308,31 +308,31 @@
       ],
       "bbox": [
         [
-          -71.93000030517578,
-          17.950000762939453,
+          -64.66999816894531,
+          17.6200008392334,
           -41.45000076293945
         ],
         [
-          0.27000001072883606,
-          83.5,
-          41.95000076293945
+          0.10999999940395355,
+          74.62000274658203,
+          43.93000030517578
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_InteriorCliff_04",
-      "verts": 4325,
-      "faces": 8127,
-      "tris": 8127,
+      "verts": 4416,
+      "faces": 8452,
+      "tris": 8452,
       "ngons": 0,
-      "non_manifold_edges": 521,
-      "boundary_edges": 521,
+      "non_manifold_edges": 386,
+      "boundary_edges": 386,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.5324,
+      "outwardness": 0.1393,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -340,31 +340,31 @@
       ],
       "bbox": [
         [
-          -70.9800033569336,
-          -7.699999809265137,
+          -63.720001220703125,
+          -7.510000228881836,
           -41.45000076293945
         ],
         [
-          -37.880001068115234,
-          18.18000030517578,
-          33.16999816894531
+          -40.83000183105469,
+          18.56999969482422,
+          33.2400016784668
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_LagoonFloor",
-      "verts": 3520,
-      "faces": 6776,
-      "tris": 6776,
+      "verts": 4026,
+      "faces": 7771,
+      "tris": 7771,
       "ngons": 0,
-      "non_manifold_edges": 262,
-      "boundary_edges": 262,
+      "non_manifold_edges": 279,
+      "boundary_edges": 279,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 1,
-      "outwardness": -0.2061,
+      "outwardness": -0.0108,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -372,31 +372,31 @@
       ],
       "bbox": [
         [
-          -52.599998474121094,
-          -41.16999816894531,
-          -10.149999618530273
+          -54.0,
+          -28.56999969482422,
+          -10.130000114440918
         ],
         [
-          41.20000076293945,
-          56.83000183105469,
-          -1.6699999570846558
+          53.79999923706055,
+          65.2300033569336,
+          -1.6200000047683716
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_OuterCliff_F_L",
-      "verts": 9529,
-      "faces": 18579,
-      "tris": 18579,
+      "verts": 10188,
+      "faces": 19689,
+      "tris": 19689,
       "ngons": 0,
-      "non_manifold_edges": 485,
-      "boundary_edges": 485,
+      "non_manifold_edges": 683,
+      "boundary_edges": 683,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.4631,
+      "outwardness": 0.4527,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -404,31 +404,31 @@
       ],
       "bbox": [
         [
-          -78.23999786376953,
-          -88.56999969482422,
+          -79.61000061035156,
+          -89.86000061035156,
           -41.45000076293945
         ],
         [
-          -24.43000030517578,
-          -21.0,
-          25.8799991607666
+          -24.770000457763672,
+          -20.3799991607666,
+          24.93000030517578
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_OuterCliff_F_R",
-      "verts": 6450,
-      "faces": 12429,
-      "tris": 12429,
+      "verts": 6246,
+      "faces": 12027,
+      "tris": 12027,
       "ngons": 0,
-      "non_manifold_edges": 467,
-      "boundary_edges": 467,
+      "non_manifold_edges": 463,
+      "boundary_edges": 463,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.2857,
+      "outwardness": 0.3114,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -436,13 +436,13 @@
       ],
       "bbox": [
         [
-          27.81999969482422,
-          -70.69000244140625,
+          28.43000030517578,
+          -70.44000244140625,
           -41.45000076293945
         ],
         [
-          72.62000274658203,
-          -22.899999618530273,
+          72.9000015258789,
+          -21.93000030517578,
           22.079999923706055
         ]
       ],
@@ -450,17 +450,17 @@
     },
     {
       "name": "SM_Island_OuterCliff_L",
-      "verts": 23300,
-      "faces": 45776,
-      "tris": 45776,
+      "verts": 27049,
+      "faces": 53183,
+      "tris": 53183,
       "ngons": 0,
-      "non_manifold_edges": 846,
-      "boundary_edges": 846,
+      "non_manifold_edges": 935,
+      "boundary_edges": 935,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.4595,
+      "outwardness": 0.4729,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -468,31 +468,31 @@
       ],
       "bbox": [
         [
-          -108.91999816894531,
-          -70.91999816894531,
+          -108.5199966430664,
+          -72.19999694824219,
           -41.45000076293945
         ],
         [
-          -28.229999542236328,
-          43.599998474121094,
-          24.170000076293945
+          -27.6200008392334,
+          43.27000045776367,
+          24.049999237060547
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_OuterCliff_R",
-      "verts": 22681,
-      "faces": 44555,
-      "tris": 44555,
+      "verts": 26334,
+      "faces": 51709,
+      "tris": 51709,
       "ngons": 0,
-      "non_manifold_edges": 821,
-      "boundary_edges": 821,
+      "non_manifold_edges": 955,
+      "boundary_edges": 955,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.4967,
+      "outwardness": 0.5283,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -500,31 +500,31 @@
       ],
       "bbox": [
         [
-          29.719999313354492,
-          -65.6500015258789,
+          29.0,
+          -65.02999877929688,
           -41.45000076293945
         ],
         [
-          113.56999969482422,
-          43.11000061035156,
-          24.93000030517578
+          113.95999908447266,
+          43.27000045776367,
+          25.8799991607666
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_OuterCliff_Rear_L",
-      "verts": 24020,
-      "faces": 47273,
-      "tris": 47273,
+      "verts": 25973,
+      "faces": 51232,
+      "tris": 51232,
       "ngons": 0,
-      "non_manifold_edges": 765,
-      "boundary_edges": 765,
+      "non_manifold_edges": 746,
+      "boundary_edges": 746,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.2718,
+      "outwardness": 0.3001,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -532,13 +532,13 @@
       ],
       "bbox": [
         [
-          -100.16000366210938,
-          33.150001525878906,
+          -99.76000213623047,
+          29.969999313354492,
           -41.45000076293945
         ],
         [
-          0.27000001072883606,
-          95.5199966430664,
+          0.05000000074505806,
+          96.97000122070312,
           29.68000030517578
         ]
       ],
@@ -546,17 +546,17 @@
     },
     {
       "name": "SM_Island_OuterCliff_Rear_R",
-      "verts": 19556,
-      "faces": 38490,
-      "tris": 38490,
+      "verts": 17353,
+      "faces": 33545,
+      "tris": 33545,
       "ngons": 0,
-      "non_manifold_edges": 648,
-      "boundary_edges": 648,
+      "non_manifold_edges": 1127,
+      "boundary_edges": 1127,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.3838,
+      "outwardness": 0.3544,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -564,31 +564,31 @@
       ],
       "bbox": [
         [
-          -0.25,
-          33.150001525878906,
+          -0.07000000029802322,
+          31.8700008392334,
           -41.45000076293945
         ],
         [
-          98.12000274658203,
-          102.05000305175781,
-          28.729999542236328
+          98.7300033569336,
+          103.25,
+          29.780000686645508
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_OuterShelf",
-      "verts": 24615,
-      "faces": 47962,
-      "tris": 47962,
+      "verts": 17847,
+      "faces": 34558,
+      "tris": 34558,
       "ngons": 0,
-      "non_manifold_edges": 1268,
-      "boundary_edges": 1268,
+      "non_manifold_edges": 1138,
+      "boundary_edges": 1138,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.1422,
+      "outwardness": 0.2184,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -596,31 +596,31 @@
       ],
       "bbox": [
         [
-          -140.8000030517578,
-          -133.57000732421875,
-          -12.260000228881836
+          -119.80000305175781,
+          -112.56999969482422,
+          -19.81999969482422
         ],
         [
-          140.60000610351562,
-          147.8300018310547,
-          -1.2200000286102295
+          119.5999984741211,
+          126.83000183105469,
+          4.699999809265137
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_Plateau_L",
-      "verts": 18871,
-      "faces": 36644,
-      "tris": 36644,
+      "verts": 20271,
+      "faces": 39458,
+      "tris": 39458,
       "ngons": 0,
-      "non_manifold_edges": 1112,
-      "boundary_edges": 1112,
+      "non_manifold_edges": 1084,
+      "boundary_edges": 1084,
       "loose_verts": 0,
-      "zero_area_faces": 1,
+      "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.2169,
+      "outwardness": 0.1948,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -628,31 +628,31 @@
       ],
       "bbox": [
         [
-          -106.22000122070312,
-          -83.25,
-          19.229999542236328
+          -106.47000122070312,
+          -86.52999877929688,
+          20.170000076293945
         ],
         [
-          -15.880000114440918,
-          92.98999786376953,
-          40.779998779296875
+          -16.219999313354492,
+          93.2300033569336,
+          40.4900016784668
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_Plateau_R",
-      "verts": 16727,
-      "faces": 32510,
-      "tris": 32510,
+      "verts": 15916,
+      "faces": 30832,
+      "tris": 30832,
       "ngons": 0,
-      "non_manifold_edges": 940,
-      "boundary_edges": 940,
+      "non_manifold_edges": 1006,
+      "boundary_edges": 1006,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.3017,
+      "outwardness": 0.2891,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -661,30 +661,30 @@
       "bbox": [
         [
           16.079999923706055,
-          -68.36000061035156,
-          19.229999542236328
+          -67.37999725341797,
+          16.3799991607666
         ],
         [
-          112.61000061035156,
-          102.76000213623047,
-          43.93000030517578
+          113.13999938964844,
+          102.05999755859375,
+          46.63999938964844
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_Plateau_Rear",
-      "verts": 1724,
-      "faces": 3106,
-      "tris": 3106,
+      "verts": 2210,
+      "faces": 4098,
+      "tris": 4098,
       "ngons": 0,
-      "non_manifold_edges": 342,
-      "boundary_edges": 342,
+      "non_manifold_edges": 326,
+      "boundary_edges": 326,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.3909,
+      "outwardness": 0.4211,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -692,639 +692,31 @@
       ],
       "bbox": [
         [
-          -16.829999923706055,
-          -78.94999694824219,
+          -16.34000015258789,
+          -76.95999908447266,
           23.979999542236328
         ],
         [
-          16.420000076293945,
-          102.37000274658203,
-          41.11000061035156
+          16.440000534057617,
+          101.22000122070312,
+          46.45000076293945
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "SM_Island_RearRidge",
-      "verts": 4519,
-      "faces": 8822,
-      "tris": 8822,
+      "verts": 3964,
+      "faces": 7725,
+      "tris": 7725,
       "ngons": 0,
-      "non_manifold_edges": 214,
-      "boundary_edges": 214,
+      "non_manifold_edges": 207,
+      "boundary_edges": 207,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.6297,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          15.470000267028809,
-          41.70000076293945,
-          40.130001068115234
-        ],
-        [
-          65.1500015258789,
-          80.62000274658203,
-          67.77999877929688
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_Arch",
-      "verts": 899,
-      "faces": 1619,
-      "tris": 1619,
-      "ngons": 0,
-      "non_manifold_edges": 172,
-      "boundary_edges": 171,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.3719,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          -33.93000030517578,
-          -74.05999755859375,
-          11.59000015258789
-        ],
-        [
-          38.27000045776367,
-          -40.36000061035156,
-          43.209999084472656
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_Beach",
-      "verts": 892,
-      "faces": 1340,
-      "tris": 1340,
-      "ngons": 0,
-      "non_manifold_edges": 442,
-      "boundary_edges": 442,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 1,
-      "outwardness": -0.009,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Sand_Seabed"
-      ],
-      "bbox": [
-        [
-          -66.5999984741211,
-          -42.56999969482422,
-          -3.259999990463257
-        ],
-        [
-          66.4000015258789,
-          79.2300033569336,
-          4.760000228881836
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_Cave_L",
-      "verts": 1663,
-      "faces": 2930,
-      "tris": 2930,
-      "ngons": 0,
-      "non_manifold_edges": 406,
-      "boundary_edges": 406,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.5804,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          -45.33000183105469,
-          -84.04000091552734,
-          -41.47999954223633
-        ],
-        [
-          -2.319999933242798,
-          1.8300000429153442,
-          29.68000030517578
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_Cave_R",
-      "verts": 1544,
-      "faces": 2760,
-      "tris": 2760,
-      "ngons": 0,
-      "non_manifold_edges": 349,
-      "boundary_edges": 348,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.5166,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          6.5,
-          -74.06999969482422,
-          -41.470001220703125
-        ],
-        [
-          43.06999969482422,
-          1.9600000381469727,
-          28.09000015258789
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_EntranceSeabed",
-      "verts": 189,
-      "faces": 243,
-      "tris": 243,
-      "ngons": 0,
-      "non_manifold_edges": 133,
-      "boundary_edges": 133,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 1,
-      "outwardness": -0.0735,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Sand_Seabed"
-      ],
-      "bbox": [
-        [
-          -21.799999237060547,
-          -102.7699966430664,
-          -8.529999732971191
-        ],
-        [
-          21.600000381469727,
-          -39.7599983215332,
-          -1.2799999713897705
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_InteriorCliff_01",
-      "verts": 579,
-      "faces": 907,
-      "tris": 907,
-      "ngons": 0,
-      "non_manifold_edges": 247,
-      "boundary_edges": 245,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.5479,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          36.7599983215332,
-          -7.699999809265137,
-          -41.45000076293945
-        ],
-        [
-          72.51000213623047,
-          18.309999465942383,
-          38.029998779296875
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_InteriorCliff_02",
-      "verts": 1711,
-      "faces": 3110,
-      "tris": 3110,
-      "ngons": 0,
-      "non_manifold_edges": 331,
-      "boundary_edges": 328,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.1827,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          -0.5400000214576721,
-          17.93000030517578,
-          -41.45000076293945
-        ],
-        [
-          72.4800033569336,
-          82.68000030517578,
-          48.68000030517578
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_InteriorCliff_03",
-      "verts": 1815,
-      "faces": 3267,
-      "tris": 3267,
-      "ngons": 0,
-      "non_manifold_edges": 360,
-      "boundary_edges": 357,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.2707,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          -71.93000030517578,
-          17.850000381469727,
-          -41.45000076293945
-        ],
-        [
-          0.2800000011920929,
-          83.5,
-          41.959999084472656
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_InteriorCliff_04",
-      "verts": 578,
-      "faces": 812,
-      "tris": 812,
-      "ngons": 0,
-      "non_manifold_edges": 337,
-      "boundary_edges": 332,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.5342,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          -70.9800033569336,
-          -7.699999809265137,
-          -41.5099983215332
-        ],
-        [
-          -37.900001525878906,
-          18.18000030517578,
-          33.279998779296875
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_LagoonFloor",
-      "verts": 856,
-      "faces": 1489,
-      "tris": 1489,
-      "ngons": 0,
-      "non_manifold_edges": 221,
-      "boundary_edges": 221,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 1,
-      "outwardness": -0.206,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Sand_Seabed"
-      ],
-      "bbox": [
-        [
-          -52.599998474121094,
-          -41.16999816894531,
-          -10.15999984741211
-        ],
-        [
-          41.209999084472656,
-          56.84000015258789,
-          -1.6699999570846558
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_OuterCliff_F_L",
-      "verts": 1085,
-      "faces": 1856,
-      "tris": 1856,
-      "ngons": 0,
-      "non_manifold_edges": 319,
-      "boundary_edges": 318,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.4697,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          -78.12999725341797,
-          -88.63999938964844,
-          -41.45000076293945
-        ],
-        [
-          -24.43000030517578,
-          -21.0,
-          25.8799991607666
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_OuterCliff_F_R",
-      "verts": 794,
-      "faces": 1241,
-      "tris": 1241,
-      "ngons": 0,
-      "non_manifold_edges": 341,
-      "boundary_edges": 339,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.2884,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          27.81999969482422,
-          -70.58000183105469,
-          -41.45000076293945
-        ],
-        [
-          72.63999938964844,
-          -22.899999618530273,
-          22.1299991607666
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_OuterCliff_L",
-      "verts": 2587,
-      "faces": 4576,
-      "tris": 4576,
-      "ngons": 0,
-      "non_manifold_edges": 620,
-      "boundary_edges": 620,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.4621,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          -109.02999877929688,
-          -70.91999816894531,
-          -41.470001220703125
-        ],
-        [
-          -28.139999389648438,
-          43.630001068115234,
-          24.040000915527344
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_OuterCliff_R",
-      "verts": 2526,
-      "faces": 4454,
-      "tris": 4454,
-      "ngons": 0,
-      "non_manifold_edges": 610,
-      "boundary_edges": 608,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.5043,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          29.719999313354492,
-          -65.69000244140625,
-          -41.45000076293945
-        ],
-        [
-          113.5199966430664,
-          43.11000061035156,
-          24.93000030517578
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_OuterCliff_Rear_L",
-      "verts": 2604,
-      "faces": 4726,
-      "tris": 4726,
-      "ngons": 0,
-      "non_manifold_edges": 479,
-      "boundary_edges": 478,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.2746,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          -100.16000366210938,
-          33.150001525878906,
-          -41.58000183105469
-        ],
-        [
-          0.3799999952316284,
-          95.16000366210938,
-          29.690000534057617
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_OuterCliff_Rear_R",
-      "verts": 2101,
-      "faces": 3849,
-      "tris": 3849,
-      "ngons": 0,
-      "non_manifold_edges": 375,
-      "boundary_edges": 371,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.3866,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          -0.20999999344348907,
-          33.150001525878906,
-          -41.56999969482422
-        ],
-        [
-          98.12999725341797,
-          102.05999755859375,
-          29.010000228881836
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_OuterShelf",
-      "verts": 2871,
-      "faces": 4796,
-      "tris": 4796,
-      "ngons": 0,
-      "non_manifold_edges": 946,
-      "boundary_edges": 946,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.1421,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Sand_Seabed"
-      ],
-      "bbox": [
-        [
-          -140.80999755859375,
-          -133.57000732421875,
-          -12.260000228881836
-        ],
-        [
-          140.60000610351562,
-          147.83999633789062,
-          -1.2100000381469727
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_Plateau_L",
-      "verts": 4478,
-      "faces": 8061,
-      "tris": 8061,
-      "ngons": 0,
-      "non_manifold_edges": 904,
-      "boundary_edges": 899,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.2168,
-      "has_uv": true,
-      "has_vcol": true,
-      "materials": [
-        "MAT_Limestone_Layered"
-      ],
-      "bbox": [
-        [
-          -106.27999877929688,
-          -83.25,
-          19.229999542236328
-        ],
-        [
-          -15.880000114440918,
-          92.98999786376953,
-          40.83000183105469
-        ]
-      ],
-      "transform_identity": true
-    },
-    {
-      "name": "COL_SM_Island_Plateau_R",
-      "verts": 3942,
-      "faces": 7152,
-      "tris": 7152,
-      "ngons": 0,
-      "non_manifold_edges": 727,
-      "boundary_edges": 726,
-      "loose_verts": 0,
-      "zero_area_faces": 0,
-      "degenerate": 0,
-      "flipped_normals": 0,
-      "outwardness": 0.3017,
+      "outwardness": 0.4931,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -1333,30 +725,286 @@
       "bbox": [
         [
           16.079999923706055,
-          -68.4000015258789,
-          19.229999542236328
+          43.27000045776367,
+          42.77000045776367
         ],
         [
-          112.61000061035156,
-          102.69999694824219,
+          59.380001068115234,
+          83.5199966430664,
+          71.97000122070312
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_Arch",
+      "verts": 990,
+      "faces": 1690,
+      "tris": 1690,
+      "ngons": 0,
+      "non_manifold_edges": 291,
+      "boundary_edges": 290,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.3714,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          -33.33000183105469,
+          -73.63999938964844,
+          11.59000015258789
+        ],
+        [
+          37.93000030517578,
+          -40.33000183105469,
+          43.95000076293945
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_Beach",
+      "verts": 75,
+      "faces": 71,
+      "tris": 71,
+      "ngons": 0,
+      "non_manifold_edges": 76,
+      "boundary_edges": 75,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 1,
+      "outwardness": -0.2674,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Sand_Seabed"
+      ],
+      "bbox": [
+        [
+          -4.769999980926514,
+          23.229999542236328,
+          -3.130000114440918
+        ],
+        [
+          55.369998931884766,
+          66.62999725341797,
+          4.059999942779541
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_Cave_L",
+      "verts": 1329,
+      "faces": 2299,
+      "tris": 2299,
+      "ngons": 0,
+      "non_manifold_edges": 351,
+      "boundary_edges": 349,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.5641,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          -32.83000183105469,
+          -88.69999694824219,
+          -41.45000076293945
+        ],
+        [
+          -4.650000095367432,
+          -17.770000457763672,
+          29.690000534057617
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_Cave_R",
+      "verts": 1054,
+      "faces": 1865,
+      "tris": 1865,
+      "ngons": 0,
+      "non_manifold_edges": 236,
+      "boundary_edges": 235,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.5205,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          9.770000457763672,
+          -74.0,
+          -41.59000015258789
+        ],
+        [
+          33.060001373291016,
+          -16.350000381469727,
+          28.729999542236328
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_EntranceSeabed",
+      "verts": 231,
+      "faces": 320,
+      "tris": 320,
+      "ngons": 0,
+      "non_manifold_edges": 140,
+      "boundary_edges": 140,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.1582,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Sand_Seabed"
+      ],
+      "bbox": [
+        [
+          -24.65999984741211,
+          -102.81999969482422,
+          -17.899999618530273
+        ],
+        [
+          24.399999618530273,
+          -25.770000457763672,
+          -0.9300000071525574
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_InteriorCliff_01",
+      "verts": 619,
+      "faces": 964,
+      "tris": 964,
+      "ngons": 0,
+      "non_manifold_edges": 279,
+      "boundary_edges": 276,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.2165,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          40.869998931884766,
+          -8.279999732971191,
+          -41.45000076293945
+        ],
+        [
+          65.48999786376953,
+          18.639999389648438,
+          37.27000045776367
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_InteriorCliff_02",
+      "verts": 2703,
+      "faces": 4531,
+      "tris": 4531,
+      "ngons": 0,
+      "non_manifold_edges": 871,
+      "boundary_edges": 869,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.4223,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          -0.10999999940395355,
+          17.6200008392334,
+          -41.459999084472656
+        ],
+        [
+          74.02999877929688,
+          88.38999938964844,
+          48.66999816894531
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_InteriorCliff_03",
+      "verts": 1665,
+      "faces": 2868,
+      "tris": 2868,
+      "ngons": 0,
+      "non_manifold_edges": 464,
+      "boundary_edges": 462,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 1,
+      "outwardness": -0.0633,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          -64.66999816894531,
+          17.489999771118164,
+          -41.45000076293945
+        ],
+        [
+          -0.019999999552965164,
+          74.62999725341797,
           43.93000030517578
         ]
       ],
       "transform_identity": true
     },
     {
-      "name": "COL_SM_Island_Plateau_Rear",
-      "verts": 471,
-      "faces": 682,
-      "tris": 682,
+      "name": "COL_SM_Island_InteriorCliff_04",
+      "verts": 553,
+      "faces": 844,
+      "tris": 844,
       "ngons": 0,
-      "non_manifold_edges": 256,
-      "boundary_edges": 252,
+      "non_manifold_edges": 268,
+      "boundary_edges": 268,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.3902,
+      "outwardness": 0.14,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -1364,31 +1012,383 @@
       ],
       "bbox": [
         [
-          -16.84000015258789,
-          -78.94999694824219,
-          23.969999313354492
+          -63.720001220703125,
+          -7.510000228881836,
+          -41.45000076293945
+        ],
+        [
+          -40.83000183105469,
+          18.59000015258789,
+          33.54999923706055
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_LagoonFloor",
+      "verts": 979,
+      "faces": 1709,
+      "tris": 1709,
+      "ngons": 0,
+      "non_manifold_edges": 247,
+      "boundary_edges": 247,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 1,
+      "outwardness": -0.0109,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Sand_Seabed"
+      ],
+      "bbox": [
+        [
+          -54.0099983215332,
+          -28.56999969482422,
+          -10.140000343322754
+        ],
+        [
+          53.79999923706055,
+          65.2300033569336,
+          -1.6200000047683716
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_OuterCliff_F_L",
+      "verts": 1209,
+      "faces": 1967,
+      "tris": 1967,
+      "ngons": 0,
+      "non_manifold_edges": 445,
+      "boundary_edges": 443,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.4668,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          -79.66999816894531,
+          -90.04000091552734,
+          -41.5
+        ],
+        [
+          -24.770000457763672,
+          -20.3799991607666,
+          24.93000030517578
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_OuterCliff_F_R",
+      "verts": 709,
+      "faces": 1202,
+      "tris": 1202,
+      "ngons": 0,
+      "non_manifold_edges": 211,
+      "boundary_edges": 208,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.3244,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          28.25,
+          -70.04000091552734,
+          -41.45000076293945
+        ],
+        [
+          72.76000213623047,
+          -21.93000030517578,
+          22.079999923706055
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_OuterCliff_L",
+      "verts": 2963,
+      "faces": 5318,
+      "tris": 5318,
+      "ngons": 0,
+      "non_manifold_edges": 622,
+      "boundary_edges": 616,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.4803,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          -108.56999969482422,
+          -72.05000305175781,
+          -41.5
+        ],
+        [
+          -27.6200008392334,
+          43.29999923706055,
+          24.0
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_OuterCliff_R",
+      "verts": 2881,
+      "faces": 5169,
+      "tris": 5169,
+      "ngons": 0,
+      "non_manifold_edges": 580,
+      "boundary_edges": 571,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.5391,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          29.0,
+          -65.13999938964844,
+          -41.47999954223633
+        ],
+        [
+          113.9000015258789,
+          43.369998931884766,
+          25.8799991607666
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_OuterCliff_Rear_L",
+      "verts": 2766,
+      "faces": 5122,
+      "tris": 5122,
+      "ngons": 0,
+      "non_manifold_edges": 436,
+      "boundary_edges": 430,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.3094,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          -99.66999816894531,
+          29.969999313354492,
+          -41.47999954223633
+        ],
+        [
+          0.009999999776482582,
+          97.05999755859375,
+          29.65999984741211
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_OuterCliff_Rear_R",
+      "verts": 2043,
+      "faces": 3354,
+      "tris": 3354,
+      "ngons": 0,
+      "non_manifold_edges": 693,
+      "boundary_edges": 688,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.3613,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          -0.11999999731779099,
+          31.8700008392334,
+          -41.459999084472656
+        ],
+        [
+          99.08999633789062,
+          103.33999633789062,
+          29.68000030517578
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_OuterShelf",
+      "verts": 2177,
+      "faces": 3455,
+      "tris": 3455,
+      "ngons": 0,
+      "non_manifold_edges": 901,
+      "boundary_edges": 901,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.2188,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Sand_Seabed"
+      ],
+      "bbox": [
+        [
+          -119.9000015258789,
+          -112.62999725341797,
+          -19.729999542236328
+        ],
+        [
+          119.69000244140625,
+          126.87999725341797,
+          4.699999809265137
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_Plateau_L",
+      "verts": 4757,
+      "faces": 8679,
+      "tris": 8679,
+      "ngons": 0,
+      "non_manifold_edges": 832,
+      "boundary_edges": 829,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.195,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          -106.33999633789062,
+          -86.37999725341797,
+          20.170000076293945
+        ],
+        [
+          -16.209999084472656,
+          93.33000183105469,
+          40.52000045776367
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_Plateau_R",
+      "verts": 3797,
+      "faces": 6783,
+      "tris": 6783,
+      "ngons": 0,
+      "non_manifold_edges": 815,
+      "boundary_edges": 813,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.2894,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          16.059999465942383,
+          -67.36000061035156,
+          16.3700008392334
+        ],
+        [
+          113.18000030517578,
+          102.0199966430664,
+          46.63999938964844
+        ]
+      ],
+      "transform_identity": true
+    },
+    {
+      "name": "COL_SM_Island_Plateau_Rear",
+      "verts": 561,
+      "faces": 900,
+      "tris": 900,
+      "ngons": 0,
+      "non_manifold_edges": 223,
+      "boundary_edges": 220,
+      "loose_verts": 0,
+      "zero_area_faces": 0,
+      "degenerate": 0,
+      "flipped_normals": 0,
+      "outwardness": 0.4214,
+      "has_uv": true,
+      "has_vcol": true,
+      "materials": [
+        "MAT_Limestone_Layered"
+      ],
+      "bbox": [
+        [
+          -16.239999771118164,
+          -76.95999908447266,
+          23.979999542236328
         ],
         [
           16.440000534057617,
-          102.37000274658203,
-          41.15999984741211
+          101.19000244140625,
+          46.45000076293945
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "COL_SM_Island_RearRidge",
-      "verts": 497,
-      "faces": 881,
-      "tris": 881,
+      "verts": 432,
+      "faces": 771,
+      "tris": 771,
       "ngons": 0,
-      "non_manifold_edges": 111,
-      "boundary_edges": 111,
+      "non_manifold_edges": 97,
+      "boundary_edges": 97,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.6301,
+      "outwardness": 0.4951,
       "has_uv": true,
       "has_vcol": true,
       "materials": [
@@ -1396,31 +1396,31 @@
       ],
       "bbox": [
         [
-          15.470000267028809,
-          41.70000076293945,
-          40.08000183105469
+          16.079999923706055,
+          43.27000045776367,
+          42.77000045776367
         ],
         [
-          65.1500015258789,
-          80.58000183105469,
-          67.79000091552734
+          58.90999984741211,
+          83.5199966430664,
+          72.08999633789062
         ]
       ],
       "transform_identity": true
     },
     {
       "name": "UCX_SM_Island_DeepSeabed_00",
-      "verts": 200,
-      "faces": 401,
-      "tris": 401,
+      "verts": 101,
+      "faces": 200,
+      "tris": 200,
       "ngons": 0,
-      "non_manifold_edges": 18,
-      "boundary_edges": 3,
+      "non_manifold_edges": 5,
+      "boundary_edges": 0,
       "loose_verts": 0,
       "zero_area_faces": 0,
       "degenerate": 0,
       "flipped_normals": 0,
-      "outwardness": 0.1774,
+      "outwardness": 0.1881,
       "has_uv": true,
       "has_vcol": true,
       "materials": [],
@@ -1428,12 +1428,12 @@
         [
           -250.0,
           -242.77000427246094,
-          -42.29999923706055
+          -45.91999816894531
         ],
         [
           251.1999969482422,
           258.44000244140625,
-          -10.960000038146973
+          -7.840000152587891
         ]
       ],
       "transform_identity": true

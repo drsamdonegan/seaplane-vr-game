@@ -114,7 +114,19 @@ def sky_world(strength, cloud_cover=0.52, cloud_gain=1.0, cloud_height=1.0):
     nt.links.new(cc.outputs[0], mix.inputs["Factor"])
     nt.links.new(ramp.outputs["Color"], mix.inputs[6])
     nt.links.new(white.outputs[0], mix.inputs[7])
-    nt.links.new(mix.outputs[2], bg.inputs["Color"])
+    # What the CAMERA sees must stay a saturated tropical blue, but what the sky
+    # BOUNCES has to be close to neutral: a blue ambient was rendering shaded
+    # limestone at sRGB B=116 where the reference sits at 86, i.e. warm rock going
+    # grey-blue in shadow. Split the two with a Light Path node.
+    hue = nd("ShaderNodeHueSaturation", 900, -560)
+    sv(hue, "Saturation", 0.34); sv(hue, "Value", 1.15)
+    nt.links.new(mix.outputs[2], hue.inputs["Color"])
+    lp = nd("ShaderNodeLightPath", 700, 320)
+    pick = nd("ShaderNodeMix", 960, 60); pick.data_type = 'RGBA'
+    nt.links.new(lp.outputs["Is Camera Ray"], pick.inputs["Factor"])
+    nt.links.new(hue.outputs["Color"], pick.inputs[6])
+    nt.links.new(mix.outputs[2], pick.inputs[7])
+    nt.links.new(pick.outputs[2], bg.inputs["Color"])
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
     return w
 
