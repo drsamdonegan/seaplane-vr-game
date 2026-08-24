@@ -92,9 +92,13 @@ def build_surface(r_max=7000.0, n_r=300, n_a=720, near_step=0.7, pw=6.0, collect
     d_out0 = SB.IF.outer_plan(xs, ys, P, 74219)
     exposed = N.smoothstep(-2.0, 26.0, d_out0).astype(np.float32)
     wave_z = wave_z * (P["wave_geo_shelter"] + (1.0 - P["wave_geo_shelter"])*exposed)
-    # Local wind ripple is NOT sheltered: a lagoon is calm in swell, not in wind,
-    # and the reference cove is covered in it.
-    wave_z = wave_z + ripple.astype(np.float32)
+    # Wind ripple, mostly outside. Carrying it at full amplitude into the lagoon
+    # put a metre-scale FACET pattern across the water in the eye-level view: at
+    # grazing incidence the reflected image is magnified enormously, so the
+    # piecewise-linear normal across each 0.7 m cell reads as a field of flat
+    # tiles. Geometry carries the swell where facets are sub-pixel; inside the
+    # lagoon the ripple is left to the bump, which is analytic and cannot facet.
+    wave_z = wave_z + (ripple*(0.22 + 0.78*exposed)).astype(np.float32)
 
     verts = np.stack([X.ravel(), Y.ravel(), wave_z.ravel()], 1)
     nr, na = X.shape

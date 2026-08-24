@@ -1088,9 +1088,10 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     # Each cobble gets its own TONE from the Voronoi's per-cell colour; keying the
     # colour off the cell EDGE instead renders as dark pepper, because an edge is a
     # thin line between cells rather than the cell itself.
-    cob = _n(nt, "ShaderNodeTexVoronoi", -820, -200, feature='F1',
+    cob = _n(nt, "ShaderNodeTexVoronoi", -820, -200, feature='SMOOTH_F1',
              voronoi_dimensions='3D', label="cobbles")
-    _in(cob, "Scale", 1.7); _in(cob, "Randomness", 1.0)
+    _in(cob, "Scale", 2.8); _in(cob, "Randomness", 1.0)
+    _in(cob, "Smoothness", 0.42)
     nt.links.new(tex.outputs["Object"], cob.inputs["Vector"])
     cobc = _n(nt, "ShaderNodeSeparateColor", -660, -140)
     nt.links.new(cob.outputs["Color"], cobc.inputs["Color"])
@@ -1099,9 +1100,10 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     _in(cobtone, "To Min", 0.0); _in(cobtone, "To Max", 1.0)
     cobtone.clamp = True
     nt.links.new(cobc.outputs["Red"], cobtone.inputs["Value"])
-    cob2 = _n(nt, "ShaderNodeTexVoronoi", -820, -360, feature='F1',
+    cob2 = _n(nt, "ShaderNodeTexVoronoi", -820, -360, feature='SMOOTH_F1',
               voronoi_dimensions='3D', label="cobbles fine")
-    _in(cob2, "Scale", 4.6); _in(cob2, "Randomness", 1.0)
+    _in(cob2, "Scale", 8.0); _in(cob2, "Randomness", 1.0)
+    _in(cob2, "Smoothness", 0.35)
     nt.links.new(tex.outputs["Object"], cob2.inputs["Vector"])
     cob2c = _n(nt, "ShaderNodeSeparateColor", -660, -320)
     nt.links.new(cob2.outputs["Color"], cob2c.inputs["Color"])
@@ -1114,9 +1116,15 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     _in(cobmix, "Factor", 0.42)
     nt.links.new(cobtone.outputs["Result"], cobmix.inputs[2])
     nt.links.new(cob2tone.outputs["Result"], cobmix.inputs[3])
+    # The dry strand is shingle too, not flour: give it a third of the cobble
+    # variation rather than none, or the beach renders as a smooth white ramp.
+    subw = _n(nt, "ShaderNodeMath", -360, -180, operation='MULTIPLY'); _in(subw, 1, 0.62)
+    nt.links.new(subm.outputs["Result"], subw.inputs[0])
+    subw2 = _n(nt, "ShaderNodeMath", -300, -180, operation='ADD'); _in(subw2, 1, 0.38)
+    nt.links.new(subw.outputs[0], subw2.inputs[0])
     cobsub = _n(nt, "ShaderNodeMath", -240, -240, operation='MULTIPLY')
     nt.links.new(cobmix.outputs[0], cobsub.inputs[0])
-    nt.links.new(subm.outputs["Result"], cobsub.inputs[1])
+    nt.links.new(subw2.outputs[0], cobsub.inputs[1])
     # cell EDGES still drive relief, so each block casts its own little shadow
     cobe = _n(nt, "ShaderNodeMapRange", -520, -460)
     _in(cobe, "From Min", 0.02); _in(cobe, "From Max", 0.22)
@@ -1125,7 +1133,7 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     nt.links.new(cob.outputs["Distance"], cobe.inputs["Value"])
     cobesub = _n(nt, "ShaderNodeMath", -360, -460, operation='MULTIPLY')
     nt.links.new(cobe.outputs["Result"], cobesub.inputs[0])
-    nt.links.new(subm.outputs["Result"], cobesub.inputs[1])
+    nt.links.new(subw2.outputs[0], cobesub.inputs[1])
 
     h1 = _n(nt, "ShaderNodeMath", -460, -760, operation='MULTIPLY')
     _in(h1, 1, P["sand_ripple_amp"])
@@ -1138,7 +1146,7 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     nt.links.new(wdry.outputs[0], hdry.inputs[1])
     h2 = _n(nt, "ShaderNodeMath", -460, -960, operation='MULTIPLY'); _in(h2, 1, 0.22)
     nt.links.new(grain.outputs["Fac"], h2.inputs[0])
-    h3 = _n(nt, "ShaderNodeMath", -460, -1160, operation='MULTIPLY'); _in(h3, 1, 0.45)
+    h3 = _n(nt, "ShaderNodeMath", -460, -1160, operation='MULTIPLY'); _in(h3, 1, 0.18)
     nt.links.new(shm.outputs["Result"], h3.inputs[0])
     hs1 = _n(nt, "ShaderNodeMath", -120, -860, operation='ADD')
     nt.links.new(hdry.outputs[0], hs1.inputs[0])
@@ -1146,7 +1154,7 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     hs2 = _n(nt, "ShaderNodeMath", 60, -960, operation='ADD')
     nt.links.new(hs1.outputs[0], hs2.inputs[0])
     nt.links.new(h3.outputs[0], hs2.inputs[1])
-    h4 = _n(nt, "ShaderNodeMath", 60, -1160, operation='MULTIPLY'); _in(h4, 1, 2.60)
+    h4 = _n(nt, "ShaderNodeMath", 60, -1160, operation='MULTIPLY'); _in(h4, 1, 1.10)
     nt.links.new(cobesub.outputs[0], h4.inputs[0])
     hs3 = _n(nt, "ShaderNodeMath", 160, -1060, operation='ADD')
     nt.links.new(hs2.outputs[0], hs3.inputs[0])
@@ -1222,7 +1230,7 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     nt.links.new(cobcen.outputs[0], cobgain.inputs[0])
     cobgate = _n(nt, "ShaderNodeMath", -290, -520, operation='MULTIPLY')
     nt.links.new(cobgain.outputs[0], cobgate.inputs[0])
-    nt.links.new(subm.outputs["Result"], cobgate.inputs[1])
+    nt.links.new(subw2.outputs[0], cobgate.inputs[1])
     cobadd = _n(nt, "ShaderNodeMath", -220, -420, operation='ADD'); _in(cobadd, 1, 1.0)
     nt.links.new(cobgate.outputs[0], cobadd.inputs[0])
     cobcol = _n(nt, "ShaderNodeCombineColor", -100, -420)
@@ -1236,7 +1244,7 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     # shell grit and mineral flecks lighten the dry strand
     spk = _n(nt, "ShaderNodeMix", -260, -180, data_type='RGBA', blend_type='MIX')
     spkc = _n(nt, "ShaderNodeRGB", -440, -420); spkc.outputs[0].default_value = AL("sand", 1.55)
-    spf = _n(nt, "ShaderNodeMath", -440, -560, operation='MULTIPLY'); _in(spf, 1, 0.60)
+    spf = _n(nt, "ShaderNodeMath", -440, -560, operation='MULTIPLY'); _in(spf, 1, 0.30)
     nt.links.new(shm.outputs["Result"], spf.inputs[0])
     nt.links.new(spf.outputs[0], spk.inputs["Factor"])
     nt.links.new(cobmul.outputs[2], spk.inputs[6])
@@ -1354,8 +1362,34 @@ def mat_leaf(name, lit, shade):
     nt = _nt(m)
     out = _n(nt, "ShaderNodeOutputMaterial", 620, 0)
     mix = _n(nt, "ShaderNodeMixShader", 430, 0)
+    # Per-INSTANCE tone. Three shared materials give three tones for a whole
+    # forest, and a forest of three tones reads as one plastic mass however dense
+    # it is; the reference canopy is a mosaic of individually lighter and darker
+    # crowns. Object Info's Random is constant per instance, so each tree keeps one
+    # tone across all its leaves instead of speckling.
+    oi = _n(nt, "ShaderNodeObjectInfo", -420, 0)
+    vr = _n(nt, "ShaderNodeMapRange", -240, 60)
+    _in(vr, "From Min", 0.0); _in(vr, "From Max", 1.0)
+    _in(vr, "To Min", 0.62); _in(vr, "To Max", 1.34)
+    nt.links.new(oi.outputs["Random"], vr.inputs["Value"])
+    hr = _n(nt, "ShaderNodeMapRange", -240, -140)
+    _in(hr, "From Min", 0.0); _in(hr, "From Max", 1.0)
+    _in(hr, "To Min", 0.470); _in(hr, "To Max", 0.535)
+    nt.links.new(oi.outputs["Random"], hr.inputs["Value"])
+    litc = _n(nt, "ShaderNodeRGB", -420, 220); litc.outputs[0].default_value = lit
+    shc = _n(nt, "ShaderNodeRGB", -420, -260); shc.outputs[0].default_value = shade
+    lith = _n(nt, "ShaderNodeHueSaturation", -60, 160)
+    nt.links.new(litc.outputs[0], lith.inputs["Color"])
+    nt.links.new(vr.outputs["Result"], lith.inputs["Value"])
+    nt.links.new(hr.outputs["Result"], lith.inputs["Hue"])
+    shh = _n(nt, "ShaderNodeHueSaturation", -60, -160)
+    nt.links.new(shc.outputs[0], shh.inputs["Color"])
+    nt.links.new(vr.outputs["Result"], shh.inputs["Value"])
+    nt.links.new(hr.outputs["Result"], shh.inputs["Hue"])
     diff = _n(nt, "ShaderNodeBsdfDiffuse", 220, 120); _in(diff, "Color", lit)
     trans = _n(nt, "ShaderNodeBsdfTranslucent", 220, -120); _in(trans, "Color", shade)
+    nt.links.new(lith.outputs["Color"], diff.inputs["Color"])
+    nt.links.new(shh.outputs["Color"], trans.inputs["Color"])
     # Enough translucency that back-lit clumps stay luminous, not so much that the
     # canopy loses its self-shadowing: the references' canopy spans a 7:1 range
     # between sunlit and shaded crowns, and a high translucency mix flattens it.

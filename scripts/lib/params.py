@@ -267,13 +267,13 @@ P = dict(
     # the island, so past it a transparent lobe shows sky through the sea.
     # Displaced wave geometry on the water mesh (metres).
     wave_geo_amp     = 0.52,
-    wave_ripple_amp  = 0.130,  # metre-and-a-half wind ripple, everywhere
+    wave_ripple_amp  = 0.075,  # metre-and-a-half wind ripple, everywhere
     wave_geo_freq    = 0.055,
     wave_geo_shelter = 0.22,   # fraction of the swell that reaches inside the lagoon
     wave_str_open    = 2.40,
-    wave_str_lagoon  = 1.80,
+    wave_str_lagoon  = 2.40,
     wave_dist_open   = 0.170,
-    wave_dist_lagoon = 0.100,
+    wave_dist_lagoon = 0.130,
     water_opaque_lo = 18.0,
     water_opaque_hi = 32.0,
     surf_ring_w = 4.5,        # metres either side of the coastline that surf breaks
