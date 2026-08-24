@@ -168,7 +168,7 @@ P = dict(
     paint_lit_gamma    = 0.60,
     paint_lit_gain     = (1.00, 0.97, 0.90, 1.0),
     paint_shadow_gamma = 1.75,
-    paint_shadow_gain  = (0.78, 0.82, 0.92, 1.0),
+    paint_shadow_gain  = (0.82, 0.77, 0.66, 1.0),
     paint_lit_col      = (0.860, 0.815, 0.640, 1.0),
     paint_lit_flat     = 0.10,
     paint_shadow_col   = (0.022, 0.026, 0.034, 1.0),
@@ -204,8 +204,8 @@ P = dict(
     joint_det_scale   = 0.42,
     joint_det_width   = 0.040,
     flute_det_scale   = 0.34,
-    det_joint_gain    = 0.30,
-    det_flute_gain    = 0.60,
+    det_joint_gain    = 0.16,
+    det_flute_gain    = 0.26,
     det_lamina_gain   = 0.50,
     det_rug_gain      = 1.00,
     det_pit_gain      = 0.55,
@@ -213,7 +213,7 @@ P = dict(
     # cast a shadow into it, and the photographs' cliffs are read almost entirely
     # by the hard shadow each bed lip and each flute throws across the face.
     disp_scale        = 0.42,   # metres of real relief (0 disables displacement)
-    disp_dicing       = 1.0,    # px, Cycles adaptive subdivision
+    disp_dicing       = 3.0,    # px, Cycles adaptive subdivision
     # Stacked plates. The SDF's beds are 2.2 m thick because a 0.45 m voxel cannot
     # sample anything thinner, but the reference wall is built of 30-50 cm plates
     # each with a lip that throws a hard shadow line. That band is exactly the gap
@@ -321,7 +321,10 @@ CAMERAS = {
         loc=(-4.48, -1028.23, 9.27), rot=(91.34, 0.00, -0.35), lens=153.05,
         res=(1448, 1086), ref="REF_01_EXTERIOR_WIDE"),
     "CAM_REF_02_ARCH_APPROACH": dict(
-        loc=(1.90, -109.10, 6.00), rot=(93.01, 0.00, -2.26), lens=30.36,
+        # Framing solved against T2 (sky 13.7% of frame, water 44.5%) by
+        # scripts/37_frame_solve.py: the old camera sat 109 m out at 30 mm, which
+        # filled the frame with cliff and showed no sky and no open sea at all.
+        loc=(1.90, -190.00, 6.00), rot=(90.60, 0.00, -2.26), lens=40.00,
         res=(1448, 1086), ref="REF_02_ARCH_APPROACH"),
     # REF_03 looks UP the tallest interior wall from the water at the foot of the
     # beach - in the reference the aircraft is drawn up on that beach with the wall

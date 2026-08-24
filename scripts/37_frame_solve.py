@@ -34,6 +34,7 @@ if __name__ == "__main__":
     ap.add_argument("--pitch", default="")
     ap.add_argument("--lens", default="")
     ap.add_argument("--z", default="")
+    ap.add_argument("--y", default="")
     ap.add_argument("--samples", type=int, default=24)
     ap.add_argument("--scale", type=float, default=0.45)
     A = ap.parse_args()
@@ -42,14 +43,16 @@ if __name__ == "__main__":
     pitches = [float(v) for v in A.pitch.split(",")] if A.pitch else [None]
     lenses = [float(v) for v in A.lens.split(",")] if A.lens else [None]
     zs = [float(v) for v in A.z.split(",")] if A.z else [None]
+    ys = [float(v) for v in A.y.split(",")] if A.y else [None]
     best = None
-    for p, l, z in itertools.product(pitches, lenses, zs):
-        tag = f"/tmp/frame_{A.cam[8:]}_{p}_{l}_{z}"
+    for p, l, z, yy in itertools.product(pitches, lenses, zs, ys):
+        tag = f"/tmp/frame_{A.cam[8:]}_{p}_{l}_{z}_{yy}"
         expr = (f"import bpy,math\n"
                 f"ob=bpy.data.objects['{A.cam}']\n"
                 + (f"ob.rotation_euler[0]=math.radians({p})\n" if p else "")
                 + (f"ob.data.lens={l}\n" if l else "")
                 + (f"ob.location[2]={z}\n" if z else "")
+                + (f"ob.location[1]={yy}\n" if yy else "")
                 + "import sys,os\n"
                   "sys.path.insert(0, os.path.join(os.getcwd(),'scripts/lib'))\n"
                   "import blender_common as BC\n"
@@ -63,8 +66,9 @@ if __name__ == "__main__":
         err = (abs(f["sky"]-tgt["sky"])*4.0 + abs(f["water"]-tgt["water"])*3.0
                + abs(f["water_row"]-tgt["water_row"])*1.5
                + abs(f["sky_row"]-tgt["sky_row"])*1.0)
-        print(f"  pitch {p} lens {l} z {z}: sky {f['sky']*100:5.1f}% water {f['water']*100:5.1f}% "
+        print(f"  pitch {p} lens {l} z {z} y {yy}: sky {f['sky']*100:5.1f}% water {f['water']*100:5.1f}% "
               f"waterrow {f['water_row']:.2f} -> err {err:.4f}")
         if best is None or err < best[0]:
-            best = (err, p, l, z, f)
-    print("BEST", json.dumps(dict(err=round(best[0], 4), pitch=best[1], lens=best[2], z=best[3])))
+            best = (err, p, l, z, f, yy)
+    print("BEST", json.dumps(dict(err=round(best[0], 4), pitch=best[1], lens=best[2],
+                                 z=best[3], y=best[5])))

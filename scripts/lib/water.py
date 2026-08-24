@@ -352,6 +352,9 @@ def material(palette):
     nt.links.new(bdst.outputs[0], bump.inputs["Distance"])
     nt.links.new(mixb.outputs[0], bump.inputs["Height"])
 
+    fres = nd("ShaderNodeFresnel", 300, 620); sv(fres, "IOR", 1.333)
+    nt.links.new(bump.outputs["Normal"], fres.inputs["Normal"])
+
     # --- surface lobes -------------------------------------------------------
     # TRANSPARENT, not refraction. A Refraction BSDF is a specular interface, and
     # Cycles cannot direct-light-sample through one: the sun's path to the lagoon
@@ -373,7 +376,28 @@ def material(palette):
     # goes dark where the cliffs shade the water.
     glow = nd("ShaderNodeBsdfDiffuse", 620, 60)
     sv(glow, "Roughness", 0.9)
-    nt.links.new(smul.outputs[2], glow.inputs["Color"])
+    # Water-leaving radiance is refracted OUT through the surface, and near grazing
+    # most of it is turned back down by total internal reflection - the same Fresnel
+    # term that makes the surface a mirror there. Without it the in-scatter is
+    # view-independent, and the same ocean that measured 24/97/120 from the air came
+    # back 18/94/183 from a boat: proven by zeroing the deep scatter, which took the
+    # low view from 183 blue to 25. Multiplying by (1 - Fresnel) darkens the grazing
+    # view and leaves the steep one alone.
+    fginv = nd("ShaderNodeMath", 400, 20, operation='SUBTRACT'); sv(fginv, 0, 1.0)
+    nt.links.new(fres.outputs[0], fginv.inputs[1])
+    # A power on the transmittance, because the surface is rough: a wave field
+    # presents a spread of local incidence angles, so the water-leaving radiance
+    # falls off faster with view angle than a flat Fresnel term predicts.
+    fgpow = nd("ShaderNodeMath", 440, 20, operation='POWER'); sv(fgpow, 1, 1.9)
+    nt.links.new(fginv.outputs[0], fgpow.inputs[0])
+    fgcol = nd("ShaderNodeCombineColor", 440, -120)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(fgpow.outputs[0], fgcol.inputs[nm])
+    gmul = nd("ShaderNodeMix", 520, 60, data_type='RGBA', blend_type='MULTIPLY')
+    sv(gmul, "Factor", 1.0)
+    nt.links.new(smul.outputs[2], gmul.inputs[6])
+    nt.links.new(fgcol.outputs["Color"], gmul.inputs[7])
+    nt.links.new(gmul.outputs[2], glow.inputs["Color"])
     body = nd("ShaderNodeAddShader", 820, 140)
     nt.links.new(refr.outputs[0], body.inputs[0])
     nt.links.new(glow.outputs[0], body.inputs[1])
@@ -386,8 +410,6 @@ def material(palette):
     # removes the broad cloud wash.
     sv(gl, "Roughness", 0.008); sv(gl, "Color", (0.86, 0.92, 1.0, 1))
     nt.links.new(bump.outputs["Normal"], gl.inputs["Normal"])
-    fres = nd("ShaderNodeFresnel", 620, 620); sv(fres, "IOR", 1.333)
-    nt.links.new(bump.outputs["Normal"], fres.inputs["Normal"])
 
     # --- foam ----------------------------------------------------------------
     # Lacy, not lumpy. An isotropic noise at one scale renders as cottage cheese;
@@ -440,7 +462,7 @@ def material(palette):
     # wash lying across the far half of the lagoon - correct, and it reads as fog.
     # Holding it to 0.55 keeps the cliffs and sky legible in the reflection without
     # the milk.
-    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.62)
+    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.34)
     nt.links.new(fres.outputs[0], fcap.inputs[0])
     fmix = nd("ShaderNodeMath", 980, 620, operation='MULTIPLY')
     nt.links.new(fcap.outputs[0], fmix.inputs[0])
