@@ -9,8 +9,10 @@ import numpy as np
 from mathutils import Vector, Matrix, Euler
 
 
-CROWN = 0.33   # crown radius as a fraction of tree height. Big enough that
-               # neighbouring canopies merge into one mass, as in the references.
+# Crown radius as a fraction of tree height. Measured against REF_06: at 0.285 m
+# per pixel a reference crown is 8-10 m across, so a 7.5 m tree wants a crown of
+# roughly 7 m - not the 15-18 m blobs an earlier pass produced.
+CROWN = 0.32
 
 
 def _rng(seed): return np.random.RandomState(seed)
@@ -85,40 +87,55 @@ def _frond(bm, base, direction, length, width, droop=0.55, segs=7, mat=0):
             pass
 
 
-def _finish(bm, name, mats):
+def _finish(bm, name, mats, smooth=True):
     me = bpy.data.meshes.new(name)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(me); bm.free()
-    for p in me.polygons: p.use_smooth = True
+    for p in me.polygons: p.use_smooth = smooth
     for m in mats: me.materials.append(m)
     ob = bpy.data.objects.new(name, me)
     return ob
 
 
 # ------------------------------------------------------------------ generators
-def broadleaf(name, seed=0, height=11.0, mats=(), lean=0.10, clumps=6):
-    """Dense rounded canopy tree - the dominant species in the references."""
+def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=11):
+    """Dense rounded canopy tree - the dominant species in the references.
+
+    Built from many small clumps rather than a few large ones. Seen from the air a
+    reference crown is a ragged cauliflower of 1-2 m lobes with hard dark gaps
+    between neighbours; a handful of big smooth spheres reads as moulded plastic
+    instead, which is exactly what the first canopy pass looked like.
+
+    Clumps alternate between the light and dark leaf materials (slots 0 and 2), so
+    a single tree carries internal tonal break-up before any lighting is applied.
+    """
     r = _rng(seed); bm = bmesh.new()
     h = height*(0.85 + 0.30*r.rand())
     tilt = Vector((lean*(r.rand()*2-1), lean*(r.rand()*2-1), 0))
-    trunk_h = h*0.42
+    trunk_h = h*0.44
     pts = [Vector((0, 0, 0)), Vector((0, 0, trunk_h*0.5)) + tilt*trunk_h*0.5,
            Vector((0, 0, trunk_h)) + tilt*trunk_h]
     _taper_trunk(bm, pts, [h*0.045, h*0.032, h*0.024], sides=6, mat=1)
     top = pts[-1]
     cr = h*CROWN
-    _blob(bm, top + Vector((0, 0, cr*0.72)), cr, squash=0.70, seed=seed+1, lumpy=0.34, mat=0)
+    dark = 2 if len(mats) > 2 else 0
+    _blob(bm, top + Vector((0, 0, cr*0.62)), cr*0.74, squash=0.68,
+          seed=seed+1, lumpy=0.42, mat=0)
     for i in range(clumps):
-        a = 2*math.pi*i/clumps + r.rand()*0.7
-        rad = cr*(0.44 + 0.34*r.rand())
-        off = Vector((math.cos(a), math.sin(a), 0))*cr*(0.66 + 0.30*r.rand())
-        off.z = cr*(0.20 + 0.85*r.rand())
-        _blob(bm, top + off, rad, squash=0.66, seed=seed+10+i, lumpy=0.40, mat=0)
-    return _finish(bm, name, mats)
+        a = 2*math.pi*i/clumps + r.rand()*0.9
+        rad = cr*(0.30 + 0.24*r.rand())
+        spread = cr*(0.52 + 0.42*r.rand())
+        off = Vector((math.cos(a), math.sin(a), 0))*spread
+        off.z = cr*(0.12 + 1.00*r.rand())
+        _blob(bm, top + off, rad, squash=0.62 + 0.22*r.rand(), subdiv=1,
+              lumpy=0.52, seed=seed+10+i, mat=(dark if r.rand() < 0.42 else 0))
+    # Flat shading: the facets of a low-poly clump each catch the sun differently,
+    # which is what gives the reference canopy its mottled light/dark texture.
+    return _finish(bm, name, mats, smooth=False)
 
 
-def small_tree(name, seed=0, height=5.5, mats=()):
-    return broadleaf(name, seed=seed, height=height, mats=mats, lean=0.18, clumps=4)
+def small_tree(name, seed=0, height=4.4, mats=()):
+    return broadleaf(name, seed=seed, height=height, mats=mats, lean=0.18, clumps=7)
 
 
 def palm(name, seed=0, height=13.0, mats=(), lean=0.20, fronds=10):

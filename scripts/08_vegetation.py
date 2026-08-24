@@ -24,11 +24,15 @@ HS = P.get("height_scale", 1.0)
 
 # name -> (generator, kwargs, thinning radius in metres, scale range)
 SPECIES = [
-    ("broadleaf_a",  FO.broadleaf,   dict(height=12.0, clumps=7),  4.8,  (0.75, 1.30)),
-    ("broadleaf_b",  FO.broadleaf,   dict(height=9.5,  clumps=6),  4.0,  (0.72, 1.28)),
-    ("small_tree",   FO.small_tree,  dict(height=6.5),             4.0,  (0.70, 1.40)),
-    ("palm_tall",    FO.palm,        dict(height=15.0, fronds=11), 8.0,  (0.78, 1.30)),
-    ("palm_lean",    FO.palm,        dict(height=11.0, lean=0.34), 7.0,  (0.75, 1.30)),
+    # Crown size is measured against REF_06: the island is 222 m across and reads
+    # about 800 px there, so a reference crown of 30-45 px is 8-12 m wide. Trees
+    # any larger merge into the "broccoli" mass that an earlier pass produced and
+    # swallow the cliff line the references depend on.
+    ("broadleaf_a",  FO.broadleaf,   dict(height=8.0,  clumps=12), 2.8,  (0.78, 1.18)),
+    ("broadleaf_b",  FO.broadleaf,   dict(height=6.4,  clumps=10), 2.4,  (0.75, 1.16)),
+    ("small_tree",   FO.small_tree,  dict(height=4.4),             2.4,  (0.70, 1.25)),
+    ("palm_tall",    FO.palm,        dict(height=13.0, fronds=11), 8.0,  (0.78, 1.25)),
+    ("palm_lean",    FO.palm,        dict(height=9.5,  lean=0.34), 7.0,  (0.75, 1.25)),
     ("shrub",        FO.shrub,       dict(height=2.1),             2.6,  (0.65, 1.55)),
     ("fern",         FO.fern,        dict(height=1.4),             2.0,  (0.60, 1.60)),
     ("vine",         FO.vine,        dict(length=5.5),             6.0,  (0.60, 1.70)),
@@ -57,9 +61,16 @@ def build_sources():
     for si, (name, gen, kw, rad, srange) in enumerate(SPECIES):
         objs = []
         for vi in range(VARIANTS[name]):
-            leaf = mats["MAT_Leaf_Palm"] if "palm" in name else mats[TONES[vi % len(TONES)]]
+            if "palm" in name:
+                slots = (mats["MAT_Leaf_Palm"], mats["MAT_Bark"])
+            else:
+                # slot 0 = this variant's tone, slot 2 = one step darker, picked
+                # per clump inside the generator
+                lt = TONES[vi % len(TONES)]
+                dk = TONES[min(len(TONES)-1, (vi % len(TONES)) + 1)]
+                slots = (mats[lt], mats["MAT_Bark"], mats[dk])
             ob = gen(f"SM_Veg_{name}_{vi:02d}", seed=SEED + si*911 + vi*37,
-                     mats=(leaf, mats["MAT_Bark"]), **kw)
+                     mats=slots, **kw)
             src.objects.link(ob)
             # Sources must stay in the RENDER depsgraph or Object Info yields empty
             # instances. Park them far below the seabed instead of hiding them;
@@ -77,10 +88,10 @@ def build_sources():
 # Canopy species are placed on a plan grid over the plateau; understory and cliff
 # species are sampled on the mesh surface where slope and masks actually matter.
 CANOPY = {
-    # name: (plan spacing m, share of the canopy, height jitter)
-    "broadleaf_a": (4.6, 0.46),
-    "broadleaf_b": (3.8, 0.44),
-    "small_tree":  (5.2, 0.26),
+    # name: (plan spacing m, share of the canopy)
+    "broadleaf_a": (2.9, 0.55),
+    "broadleaf_b": (2.4, 0.52),
+    "small_tree":  (3.2, 0.34),
 }
 PALMS = {"palm_tall": (9.0, 0.58), "palm_lean": (11.0, 0.42)}
 
@@ -96,7 +107,7 @@ def scatter_canopy():
         acc = rng.rand(len(pts)) < np.clip(density*share*2.6, 0, 1)
         p = pts[acc]
         if not len(p): continue
-        s = 0.62 + 0.95*rng.rand(len(p))**1.4
+        s = 0.70 + 0.52*rng.rand(len(p))**1.3
         out[key] = dict(pos=p, scale=s, yaw=rng.rand(len(p))*2*math.pi,
                         tilt=rng.rand(len(p))*0.10, tilt_dir=rng.rand(len(p))*2*math.pi)
         print(f"  {key:14s} {len(p):6d} instances (plan grid {spacing} m)", flush=True)
@@ -104,7 +115,7 @@ def scatter_canopy():
         pts = SC.plan_canopy_points(spacing, SEED + 900 + abs(hash(key)) % 5000)
         if not len(pts): continue
         density, palm_w, veg_ok = SC.plan_rules(pts, SEED)
-        acc = rng.rand(len(pts)) < np.clip(palm_w*share*4.5, 0, 1)
+        acc = rng.rand(len(pts)) < np.clip(palm_w*share*1.5, 0, 1)
         p = pts[acc]
         if not len(p): continue
         s = 0.70 + 0.85*rng.rand(len(p))**1.3

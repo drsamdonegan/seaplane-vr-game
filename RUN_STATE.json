@@ -20,38 +20,7 @@
     "UNREAL_EXPORT",
     "QUALITY_CHECKS"
   ],
-  "reference_scores": {
-    "REF_01_EXTERIOR_WIDE": {
-      "silhouette_iou": 0.8478,
-      "d_luminance": 0.012,
-      "d_saturation": -0.039
-    },
-    "REF_02_ARCH_APPROACH": {
-      "silhouette_iou": 0.8973,
-      "d_luminance": -0.017,
-      "d_saturation": -0.146
-    },
-    "REF_03_INTERIOR_UPWARD": {
-      "silhouette_iou": 0.2018,
-      "d_luminance": -0.019,
-      "d_saturation": 0.325
-    },
-    "REF_04_LAGOON_TOPDOWN": {
-      "silhouette_iou": 0.6558,
-      "d_luminance": -0.002,
-      "d_saturation": 0.024
-    },
-    "REF_05_CAVE_PASSAGE": {
-      "silhouette_iou": 0.6082,
-      "d_luminance": 0.09,
-      "d_saturation": -0.285
-    },
-    "REF_06_ISLAND_AERIAL": {
-      "silhouette_iou": 0.7495,
-      "d_luminance": -0.006,
-      "d_saturation": -0.099
-    }
-  },
+  "reference_scores": {},
   "known_defects": [
     {
       "id": "D010",
@@ -101,7 +70,18 @@
   ],
   "blockers": [],
   "last_successful_render": "renders/final",
-  "iteration": 36,
+  "iteration": 79,
   "method": "SDF (numpy) -> marching cubes -> Blender; silhouette-IoU parameter solver; render-compare-correct loop",
-  "updated": "2026-08-23 21:42:41"
+  "updated": "2026-08-23 21:42:41",
+  "focus": "REF_03 interior cliffs (user priority), then REF_04 / REF_06",
+  "notes": [
+    "Seaplane: the supplied Savoia S.21 GLB replaces the block proxy (scripts/18_seaplane_asset.py -> assets/Seaplane_S21.blend, 11.5 m span, 260k tris, textures external in textures/seaplane/).",
+    "Lagoon retuned from 105 m to 76 m across; a rear alcove and two rock buttresses were added, which is what REF_03 is framed between.",
+    "Bedding relief cut from 1.4 m to ~0.3 m on a 2.2 m bed: the wall was a 37 degree staircase, not a cliff. The lamination now comes from colour."
+  ],
+  "fixed_defects": [
+    "07_materials.py built the leaf/bark/sand materials but never assigned them, so Blender dropped them as zero-user datablocks on save and the whole canopy rendered as one flat clay green. Fixed with use_fake_user.",
+    "setup_render() forced view_transform=AgX + look=Punchy + exposure=0 on every render, discarding the grade 12_lighting.py had saved. That capped the brightest rock ~30 sRGB levels below the reference and made every colour calibration meaningless.",
+    "_bed_lines() rewired the shader graph with `l.from_node is ramp`; bpy returns a fresh wrapper per access so the test never matched and every bedding contact line was computed and then discarded."
+  ]
 }

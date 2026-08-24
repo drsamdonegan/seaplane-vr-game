@@ -23,15 +23,23 @@ def build_island(voxel):
     nrm = meshio.vertex_normals(verts, faces)
     R, _, B, A = f.vertex_masks(verts)
     G = f.vertex_moss(verts, nrm)
-    return verts, faces, np.stack([R, G, B, A], 1).astype(np.float32)
+    cav = f.vertex_cavity(F, verts, nrm)
+    zoff = f.vertex_bed_phase(verts)
+    print(f"  cavity: mean {cav.mean():.3f} min {cav.min():.3f} "
+          f"({(cav < 0.55).mean()*100:.1f}% of vertices in recess); "
+          f"bed phase {zoff.min():.1f}..{zoff.max():.1f} m")
+    # R = cavity, G = bed-phase offset in metres, B unused
+    cavity = np.stack([cav, zoff, np.zeros_like(cav), np.ones_like(cav)], 1).astype(np.float32)
+    return verts, faces, np.stack([R, G, B, A], 1).astype(np.float32), cavity
 
 
 def main(quality="blockout"):
     voxel = QUALITY[quality]
     t0 = time.time()
     print(f"[island] quality={quality} voxel={voxel} m")
-    v, f, col = build_island(voxel)
-    p1 = meshio.save_npz(os.path.join(OUT, f"island_{quality}.npz"), v, f, colors=col)
+    v, f, col, cav = build_island(voxel)
+    p1 = meshio.save_npz(os.path.join(OUT, f"island_{quality}.npz"), v, f,
+                         colors=col, cavity=cav)
     print(f"[island] -> {os.path.relpath(p1, ROOT)}  {len(v)} v / {len(f)} tris")
 
     print("[seabed] building")

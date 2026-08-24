@@ -106,14 +106,30 @@ def rules(pos, nrm, msk, seed):
                 * N.smoothstep(34.0*hs*0.72, 46.0*hs*0.72, z)
     veg_ok = np.clip(1.0 - bare_peak, 0.0, 1.0)
 
+    # --- the interior bank ---------------------------------------------------
+    # REF_04 and REF_06 both show forest running right down to the lagoon waterline
+    # on every side EXCEPT the rear arc, which is bare overhanging cliff. Without
+    # this allowance the plateau gate above leaves the whole inside of the island
+    # as a grey terraced quarry - the single largest error in the last pass.
+    dv, _ = IF.void_plan(x/ps, y/ps, P, seed)              # metres out of the void
+    inner_wall = N.smoothstep(-8.0, 2.0, dv) * N.smoothstep(34.0, 14.0, dv)
+    lag_ang = np.degrees(np.arctan2(y/ps - P["lagoon_centre"][1],
+                                    x/ps - P["lagoon_centre"][0]))
+    dang = np.abs((lag_ang - P["bowl_overhang_dir_deg"] + 180.0) % 360.0 - 180.0)
+    hwid = P["bowl_overhang_width_deg"]*0.5
+    bare_arc = N.smoothstep(hwid + 20.0, hwid - 20.0, dang)
+    bank = inner_wall * (1.0 - bare_arc) * N.smoothstep(1.2*hs, 5.0*hs, z)
+    plateau = np.maximum(plateau, bank*ledge)
+
     # Cliff faces must stay readable as pale layered rock. Strata ledges create
     # countless small up-facing patches; allow only sparse cliff plants there.
     face = N.smoothstep(30.0, 62.0, slope)
     cliff_ok = np.clip(1.0 - 0.86*face, 0.06, 1.0)
+    cliff_ok = np.maximum(cliff_ok, bank*0.88)
     # ...but the references clearly show greenery cascading over the cliff lip in
     # patches, so the upper band of the face gets its own allowance.
-    spill = N.smoothstep(26.0, 4.0, below) * np.clip(patch*1.8 - 0.45, 0, 1)
-    cliff_ok = np.clip(cliff_ok + 0.85*spill, 0.06, 1.0)
+    spill = N.smoothstep(15.0, 3.0, below) * np.clip(patch*1.9 - 0.62, 0, 1)
+    cliff_ok = np.clip(cliff_ok + 0.55*spill, 0.05, 1.0)
 
     w = {}
     # 0 canopy broadleaf: the dominant mass on the plateau
@@ -138,15 +154,18 @@ def rules(pos, nrm, msk, seed):
     w["moss"] = 0.22*ledge*(0.2+1.2*G)*N.smoothstep(1.0*hs, 5.0*hs, z)*cliff_ok\
                 * np.clip(patch*1.5-0.3, 0, 1)
     # 6 driftwood: the strand line only
-    w["driftwood"] = N.smoothstep(40.0, 8.0, d_beach)*N.smoothstep(5.0*hs, 0.4*hs, z)*flat*0.8
+    w["driftwood"] = N.smoothstep(24.0, 6.0, d_beach)*N.smoothstep(4.0*hs, 0.4*hs, z)*flat*0.22
 
     keys = list(w.keys())
     W = np.stack([np.clip(w[k], 0, None) for k in keys], 1)
     W *= veg_ok[:, None]                          # nothing on the bare summit
 
-    # steep bare cliff faces must stay readable -> no large plants there at all
+    # steep bare cliff faces must stay readable -> no large plants there at all,
+    # except on the interior bank, which the references show forested despite being
+    # every bit as steep as the sea cliffs.
     big = np.array([k.startswith(("broadleaf", "small_tree", "palm")) for k in keys])
-    W[:, big] *= (1.0 - N.smoothstep(30.0, 55.0, slope))[:, None]
+    steep_cut = N.smoothstep(30.0, 55.0, slope) * (1.0 - 0.80*bank)
+    W[:, big] *= (1.0 - steep_cut)[:, None]
     # keep the arch silhouette clear of large trees, per the references
     ay = P["arch_y"]*ps
     arch_zone = N.smoothstep(34.0, 12.0, np.abs(y-ay)) * N.smoothstep(30.0*hs, 12.0*hs, z)
@@ -156,7 +175,8 @@ def rules(pos, nrm, msk, seed):
     # canopy tree can occupy nearby ground; making them compete for one pick let the
     # (numerous) understory starve the canopy, which is the mass the references need.
     return keys, W, dict(slope=slope, up=up, patch=patch, d_beach=d_beach,
-                                below=below, plateau=plateau, R=R, G=G, B=B, A=A)
+                                below=below, plateau=plateau, bank=bank,
+                                R=R, G=G, B=B, A=A)
 
 
 # ---------------------------------------------------------------- plan scatter
@@ -186,7 +206,14 @@ def plan_canopy_points(spacing, seed, jitter=0.42, margin=1.5):
     d_out = IF.outer_plan(X, Y, P, 74219)
     H = IF.top_height(X, Y, P, 74219)
     d_void, _ = IF.void_plan(X, Y, P, 74219)
-    expand = N.pwl(P["bowl_expand"], H)                 # the void is widest up here
+    # Same sector-signed void expansion the geometry uses, or the plan grid drops
+    # trees inside the overhang and refuses them on the bank.
+    ang_l = np.degrees(np.arctan2(Y - P["lagoon_centre"][1], X - P["lagoon_centre"][0]))
+    dang_l = np.abs((ang_l - P["bowl_overhang_dir_deg"] + 180.0) % 360.0 - 180.0)
+    hw_l = P["bowl_overhang_width_deg"]*0.5
+    in_arc = N.smoothstep(hw_l + 20.0, hw_l - 20.0, dang_l)
+    bowl_k = P["bowl_bank_k"] + (P["bowl_overhang_k"] - P["bowl_bank_k"])*in_arc
+    expand = N.pwl(P["bowl_expand"], H) * bowl_k        # the void is widest up here
     warp = P["macro_warp_amp"] * N.fbm2(X, Y, P["macro_warp_freq"], 3, seed=74219+51)
     micro = P["micro_amp"] * N.fbm3(X, Y, H*1.3, P["micro_freq"], 2, seed=74219+62)
     ztop = H + warp*0.25 + micro*0.6                    # the surface the field builds
@@ -219,6 +246,9 @@ def plan_rules(pos, seed):
     # the canopy thins near the rim and opens up behind the beach
     density = np.clip(0.55 + 0.85*patch, 0, 1.4) * veg_ok
     density *= (1.0 - 0.45*N.smoothstep(48.0, 16.0, d_beach))
-    palm_w = veg_ok * (0.16 + 0.55*N.smoothstep(30.0, 52.0, z)
-                       + 0.75*N.smoothstep(52.0, 18.0, d_beach)) * (0.35 + 0.9*fine)
+    # Palms are ACCENTS. At REF_06's altitude the reference shows almost none on the
+    # plateau - a handful along the rim and behind the beach. An earlier pass had
+    # this weight saturating the acceptance test, so every grid cell grew one.
+    palm_w = veg_ok * (0.04 + 0.20*N.smoothstep(34.0, 54.0, z)
+                       + 0.42*N.smoothstep(46.0, 16.0, d_beach)) * (0.30 + 0.9*fine)
     return density, palm_w, veg_ok

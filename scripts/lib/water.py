@@ -53,12 +53,20 @@ def build_surface(r_max=7000.0, n_r=200, n_a=480, near_step=4.0, collection=None
     faces = np.concatenate([np.stack([a, c, b], 1), np.stack([b, c, d], 1)]).astype(np.int32)
 
     dd = depth.ravel()
-    R1 = np.clip(dd/16.0, 0, 1)**0.72
-    surf = np.clip(1.0 - dd/5.5, 0, 1)**1.2
-    edge = np.clip(1.0 - np.abs(dd-1.3)/3.4, 0, 1)
-    G = np.clip(surf*0.95 + edge*0.85, 0, 1)
-    r_out = np.sqrt(verts[:, 0]**2 + (verts[:, 1]-cy)**2)
-    B = np.clip(1.0 - r_out/(P["lagoon_radii"][0]*ps*1.5), 0, 1)
+    # Depth ramp. 22 m of range rather than 16 keeps the ~6 m lagoon inside the
+    # turquoise half of the gradient instead of pushing it into shelf blue.
+    R1 = np.clip(dd/22.0, 0, 1)**0.72
+    # Surf: a tight band on the shallows, not a wide pale halo.
+    surf = np.clip(1.0 - dd/1.7, 0, 1)**1.25
+    edge = np.clip(1.0 - np.abs(dd-0.55)/1.15, 0, 1)
+    G = np.clip(surf*0.85 + edge*0.70, 0, 1)
+    # B = inside the lagoon, from the lagoon ellipse itself, so the enclosed water
+    # can be graded warmer and brighter than the open sea at the same depth.
+    lagf = SB.IF._ellipse_field(verts[:, 0]/ps, verts[:, 1]/ps,
+                                P["lagoon_centre"][0], P["lagoon_centre"][1],
+                                P["lagoon_radii"][0]*1.05, P["lagoon_radii"][1]*1.05,
+                                P["lagoon_rot_deg"])
+    B = np.clip(N.smoothstep(6.0, -10.0, lagf), 0, 1)
     A4 = np.zeros_like(R1)
 
     old = bpy.data.objects.get(NAME)
@@ -116,12 +124,33 @@ def material(palette):
     ramp = nd("ShaderNodeValToRGB", -480, 60)
     ramp.color_ramp.interpolation = 'B_SPLINE'
     e = ramp.color_ramp.elements
-    e[0].position = 0.00; e[0].color = L("sand_dry", 0.95, 1.2)
+    e[0].position = 0.00; e[0].color = L("sand_dry", 0.30, 1.30)
     e[1].position = 1.00; e[1].color = L("ocean_deep", 1.60, 1.5)
-    a1 = ramp.color_ramp.elements.new(0.16); a1.color = L("lagoon_shallow", 1.75, 1.45)
-    a2 = ramp.color_ramp.elements.new(0.42); a2.color = L("lagoon_deep", 2.35, 1.5)
+    a1 = ramp.color_ramp.elements.new(0.16); a1.color = L("lagoon_shallow", 0.30, 1.60)
+    a2 = ramp.color_ramp.elements.new(0.42); a2.color = L("lagoon_deep", 0.85, 1.58)
     a3 = ramp.color_ramp.elements.new(0.70); a3.color = L("ocean_shelf", 1.55, 1.5)
     nt.links.new(sep.outputs["Red"], ramp.inputs["Fac"])
+
+    # Enclosed lagoon: shallow, sheltered, sand-floored, so it reads far more
+    # turquoise than open water of the same depth. B is the "inside the lagoon"
+    # mask baked in build_surface().
+    lag = nd("ShaderNodeRGB", -480, 380)
+    # Measured against REF_03: the enclosed water reads sRGB ~(14,113,125), a deep
+    # saturated teal. The previous multiplier rendered it at (100,171,183) - a pale
+    # swimming-pool cyan that also washed out the beach next to it.
+    lag.outputs[0].default_value = L("lagoon_shallow", 0.15, 1.68)
+    lagmix = nd("ShaderNodeMix", -260, 200, data_type='RGBA', blend_type='MIX')
+    lagfac = nd("ShaderNodeMath", -480, 300, operation='MULTIPLY')
+    sv(lagfac, 1, 0.72)
+    lagdepth = nd("ShaderNodeMath", -640, 300, operation='MULTIPLY')
+    ldinv = nd("ShaderNodeMath", -800, 300, operation='SUBTRACT'); sv(ldinv, 0, 1.0)
+    nt.links.new(sep.outputs["Red"], ldinv.inputs[1])     # 1 at the shore, 0 deep
+    nt.links.new(sep.outputs["Blue"], lagdepth.inputs[0])
+    nt.links.new(ldinv.outputs[0], lagdepth.inputs[1])
+    nt.links.new(lagdepth.outputs[0], lagfac.inputs[0])
+    nt.links.new(lagfac.outputs[0], lagmix.inputs["Factor"])
+    nt.links.new(ramp.outputs["Color"], lagmix.inputs[6])
+    nt.links.new(lag.outputs[0], lagmix.inputs[7])
 
     # surf: broken white, textured so it never reads as a clean band
     fo = nd("ShaderNodeTexNoise", -700, -260, noise_dimensions='3D')
@@ -139,7 +168,7 @@ def material(palette):
     foam = nd("ShaderNodeRGB", -300, -60); foam.outputs[0].default_value = (0.90, 0.94, 0.96, 1)
     col = nd("ShaderNodeMix", 40, 60, data_type='RGBA', blend_type='MIX')
     nt.links.new(fclamp.outputs[0], col.inputs["Factor"])
-    nt.links.new(ramp.outputs["Color"], col.inputs[6])
+    nt.links.new(lagmix.outputs[2], col.inputs[6])
     nt.links.new(foam.outputs[0], col.inputs[7])
 
     diff = nd("ShaderNodeBsdfDiffuse", 320, -60)
@@ -152,7 +181,10 @@ def material(palette):
     # Clamp the specular share. Physically the sea is nearly all sky reflection at a
     # grazing angle, which renders pale; the references paint it as saturated blue
     # with only glints, so the reflection is deliberately held back.
-    fcap = nd("ShaderNodeMath", 500, 560, operation='MULTIPLY'); sv(fcap, 1, 0.42)
+    # The references paint water as a flat saturated body with only glints. At a
+    # low camera the Fresnel term approaches 1 and a 0.42 share of sky reflection
+    # turned the lagoon into pale swimming-pool cyan.
+    fcap = nd("ShaderNodeMath", 500, 560, operation='MULTIPLY'); sv(fcap, 1, 0.13)
     fmix = nd("ShaderNodeMath", 660, 400, operation='MULTIPLY')
     inv = nd("ShaderNodeMath", 360, 520, operation='SUBTRACT')
     sv(inv, 0, 1.0)

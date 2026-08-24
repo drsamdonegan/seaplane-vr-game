@@ -22,3 +22,44 @@ Append-only record of every meaningful change.
 - **2026-08-23 21:22:25** [MATCHING] Plan-only shape solve DISCARDED: it raised REF_01 0.85->0.90 and REF_06 0.75->0.81 but dropped REF_04 0.60->0.40 and REF_03 0.69->0.53. Net regression on two views, so the pre-solve parameters were kept (references/analysis/solved_plan.json retained for the record).
 - **2026-08-23 21:46:54** [QUALITY] Made the quality checks definitive: island winding is now verified by the signed volume of the closed source solid (+1,742,631 m3, outward) rather than a per-sector heuristic that flags correctly-wound concave shells; the floating-sector probe now tests for support underneath instead of absolute height.
 - **2026-08-23 21:46:54** [MATCHING] Final scores: silhouette IoU REF_01 0.848, REF_02 0.897, REF_04 0.656, REF_06 0.750. Colour agreement within 0.02 luminance on REF_01/03/04/06. Exterior/aerial IoU is below the 0.90 target - recorded as defect D010.
+
+
+## Iterations 37-79 - cliff rebuild and the real seaplane (2026-08-24)
+
+User priority changed to REF_03 / REF_04 / REF_06, cliff faces above all, plus
+"add the supplied red seaplane".
+
+**Seaplane.** `scripts/18_seaplane_asset.py` converts the supplied 1.5 M triangle
+Savoia S.21 GLB into `assets/Seaplane_S21.blend`: joined, decimated to 260 k,
+origin at the float keels, nose along -Y, scaled to an 11.5 m wingspan, textures
+unpacked to `textures/seaplane/`. `blender_common._seaplane()` appends it and
+falls back to the old block proxy if the asset is missing.
+
+**Three bugs that were invalidating the colour work.**
+* `07_materials.py` built the leaf, bark, sand and debris materials but only
+  assigned two of them. Blender does not write zero-user datablocks, so the rest
+  were dropped on save and `08_vegetation.py` fell back to a flat clay green for
+  the entire canopy. Fixed with `use_fake_user`.
+* `setup_render()` overrode `view_transform`, `look` and `exposure` on every
+  render, so the grade `12_lighting.py` wrote into the .blend was never used.
+* `_bed_lines()` compared shader nodes with `is`; bpy hands out a new wrapper on
+  each attribute access, so the rewire silently did nothing.
+
+**Geology.** Bedding is now two-scale and, crucially, low-relief: 0.34 m of
+displacement on a 2.2 m bed instead of 1.4 m, because relief comparable to bed
+thickness turns the face into a 37 degree staircase that no camera distance reads
+as a cliff. The lamination is carried by colour instead - a per-bed tone hashed
+off `floor((z + phase)/period)` in the shader, phase-locked to the geometry
+through a bed-offset baked into `CAVITY.G`. Ambient occlusion is baked
+analytically from the field (`vertex_cavity`) rather than sampled by a Cycles AO
+node, which rendered identically at roughly 25x the cost.
+
+**Cove.** The lagoon was 105 m across, so from anywhere inside it the wall stood
+45 m away and read flat. Reduced to 76 m, with a rear alcove for the beach and
+two rock buttresses projecting into the water. REF_03 is framed between those
+buttresses; a smooth elliptical basin cannot produce that framing at all.
+
+**Colour**, all measured off the reference masks rather than guessed: canopy was
+1.8x too bright in linear, limestone was far too orange (1.00:0.80:0.44 against a
+measured 1.00:1.15:0.92), and the lagoon rendered pale cyan because the water
+shader gave 42 % of itself to a sky reflection at grazing incidence.

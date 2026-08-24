@@ -70,7 +70,41 @@ def mesh_from_arrays(name, verts, faces, colors=None, collection="03_ISLAND_MACR
         set_vertex_colors(ob, colors)
     if shade_smooth:
         for p in me.polygons: p.use_smooth = True
+        # Marching cubes resolves a bedding step in one or two voxels. Fully smooth
+        # normals average straight across that step, which turns every ledge into a
+        # rounded tube - the "stacked pillows" look. Splitting normals above a
+        # threshold angle keeps the flat bed faces flat and the contacts crisp,
+        # while the macro form stays smooth.
+        shade_auto_smooth(ob, math.radians(SMOOTH_ANGLE_DEG))
     return ob
+
+
+SMOOTH_ANGLE_DEG = 34.0
+
+
+def shade_auto_smooth(ob, angle):
+    """Angle-limited smooth shading, without depending on a UI operator context."""
+    me = ob.data
+    try:
+        me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), np.int8))
+    except Exception:
+        pass
+    try:
+        # Blender 4.1+ dropped mesh.use_auto_smooth; sharp edges are explicit now.
+        import bmesh as _bm
+        bm = _bm.new(); bm.from_mesh(me)
+        n = 0
+        for e in bm.edges:
+            if len(e.link_faces) == 2:
+                a = e.link_faces[0].normal.angle(e.link_faces[1].normal)
+                if a > angle:
+                    e.smooth = False; n += 1
+        bm.to_mesh(me); bm.free()
+        me.update()
+        return n
+    except Exception as exc:
+        print("  ! auto-smooth failed:", exc)
+        return 0
 
 def set_vertex_colors(ob, colors, layer="MASKS"):
     """colors: (nverts,4) float array -> a POINT/FLOAT_COLOR attribute (exports as vertex colour)."""
@@ -88,6 +122,8 @@ def npz_into_scene(path, name, collection, shade_smooth=True):
     ob = mesh_from_arrays(name, d["verts"], d["faces"],
                           d["colors"] if "colors" in d.files else None,
                           collection=collection, shade_smooth=shade_smooth)
+    if "cavity" in d.files:
+        set_vertex_colors(ob, d["cavity"], layer="CAVITY")
     return ob
 
 # --------------------------------------------------------------------- cameras
@@ -132,18 +168,48 @@ def build_scale_proxies():
         location=(P["beach_centre"][0]-10, P["beach_centre"][1], 4.3))
     cap = bpy.context.active_object; cap.name = "NOEXPORT_PlayerCapsule_1m8"
     _relink(cap, c)
-    # simplified red seaplane, 11.5 m wingspan
+    # the real Savoia S.21, 11.5 m wingspan (assets/Seaplane_S21.blend)
     plane = _seaplane("NOEXPORT_SeaplaneProxy")
     _relink(plane, c)
-    plane.location = (-4.0, 26.0, 0.9)
-    plane.rotation_euler = Euler((0, 0, math.radians(-118)), 'XYZ')
+    plane.location = SEAPLANE_POSE["loc"]
+    plane.rotation_euler = Euler([math.radians(a) for a in SEAPLANE_POSE["rot"]], 'XYZ')
     return c
 
 def _relink(ob, target):
     for cc in list(ob.users_collection): cc.objects.unlink(ob)
     target.objects.link(ob)
 
+SEAPLANE_ASSET = os.path.join(ROOT, "assets", "Seaplane_S21.blend")
+SEAPLANE_SRC_OBJ = "NOEXPORT_Seaplane_S21"
+# Airborne over the lagoon, matching REF_04 and REF_06: both show the aircraft
+# above the water heading roughly -X with a little nose-toward-camera yaw.
+# The asset's origin is at the float keels and its nose is along -Y.
+SEAPLANE_POSE = dict(loc=(-6.0, 24.0, 3.4), rot=(0.0, -7.0, -104.0))
+
+
 def _seaplane(name):
+    """Append the Savoia S.21 asset built by scripts/18_seaplane_asset.py.
+
+    Falls back to the old block proxy if the asset has not been generated, so a
+    fresh clone still produces a scale reference of the right size.
+    """
+    if os.path.exists(SEAPLANE_ASSET):
+        try:
+            with bpy.data.libraries.load(SEAPLANE_ASSET, link=False) as (src, dst):
+                if SEAPLANE_SRC_OBJ not in src.objects:
+                    raise KeyError(SEAPLANE_SRC_OBJ + " not in asset")
+                dst.objects = [SEAPLANE_SRC_OBJ]
+            ob = dst.objects[0]
+            ob.name = name
+            for cc in list(ob.users_collection): cc.objects.unlink(ob)
+            coll("REF_SCALE_ONLY").objects.link(ob)
+            return ob
+        except Exception as e:
+            print("  ! seaplane asset load failed, using block proxy:", e)
+    return _seaplane_blocks(name)
+
+
+def _seaplane_blocks(name):
     """Blocky stand-in for an ~11.5 m span single-engine floatplane."""
     W = SEAPLANE_WINGSPAN
     bm = bmesh.new()
@@ -257,12 +323,12 @@ def setup_render(engine="CYCLES", samples=48, gpu=True):
         sc.cycles.caustics_refractive = False
     sc.render.image_settings.file_format = 'PNG'
     sc.render.film_transparent = False
-    try:
-        sc.view_settings.view_transform = 'AgX'
-        sc.view_settings.look = 'AgX - Punchy'
-    except Exception:
-        pass
-    sc.view_settings.exposure = 0.0
+    # DO NOT touch view_transform / look / exposure here. scripts/12_lighting.py owns
+    # the colour pipeline and writes it into the .blend; this function used to force
+    # AgX Punchy at exposure 0 on every render, which silently discarded the whole
+    # grade and capped the brightest rock ~30 sRGB levels below the reference.
+    if not sc.view_settings.view_transform:
+        sc.view_settings.view_transform = 'Standard' 
 
 def render_camera(cam_name, out_path, scale=1.0, samples=None):
     sc = bpy.context.scene

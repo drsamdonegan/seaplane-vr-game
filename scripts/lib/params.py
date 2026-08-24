@@ -29,33 +29,70 @@ P = dict(
                      (90.0, 4.0, 28.5, 58.0),
                      (-66.0, 62.0, 32.5, 54.0),
                      (6.0, 82.0, 34.0, 52.0),
-                     (44.4, 64.0, 60.0, 30.0),
-                     (62.0, 46.0, 36.0, 40.0),
+                     (44.4, 62.0, 64.0, 19.0),
+                     (54.0, 74.0, 56.0, 22.0),
+                     (28.0, 76.0, 50.0, 24.0),
+                     (12.0, 70.0, 45.0, 24.0),
+                     (64.0, 46.0, 40.0, 34.0),
                      (4.0, 34.0, 38.0, 36.0),
                      (-40.0, 36.0, 33.0, 42.0)],
     top_base_height = 27.89171452009844,
-    top_noise_amp = 7.6,
+    top_noise_amp = 6.4,
     top_noise_freq = 0.03,
-    rim_round = 4.5,
+    rim_round = 2.2,
     lagoon_centre = (0.0, 20.0),
-    lagoon_radii = (52.0, 47.0),
+    lagoon_radii = (42.0, 36.0),
     lagoon_rot_deg = -8.0,
     lagoon_noise_amp = 5.0,
-    bowl_expand = [   (-30.0, -3.0),
+    # Interior wall profile. `bowl_expand` is a HORIZONTAL offset applied to the
+    # void with height; the sector weight below decides its sign, so the same table
+    # produces both shapes the references show:
+    #   * rear arc  (small weight) -> a steep, near-vertical BARE wall, which is
+    #     what REF_04 and REF_06 actually show: you can see down the face from
+    #     above, so it cannot be overhanging along its whole height;
+    #   * elsewhere (weight 1.0)   -> a wider funnel, the steep vegetated bank that
+    #     runs down to the waterline on every other side.
+    # The profile is a CIRQUE: steep at the waterline, curving gently back as it
+    # rises. Read against REF_03 the wall is concave-up, not overhanging - the
+    # apparent "cave" there is the side walls framing a steeply-angled view. A
+    # monotonic table therefore serves REF_03, REF_04 and REF_06 at once, which the
+    # earlier reversed-lip version did not.
+    bowl_expand = [   (-30.0, -2.0),
                       (0.0, 0.0),
-                      (6.0, 1.2),
-                      (14.0, 4.0),
-                      (24.0, 8.0),
-                      (34.0, 12.0),
-                      (44.0, 15.0),
-                      (54.0, 16.0),
-                      (64.0, 15.0),
-                      (76.0, 11.0),
-                      (95.0, 5.0)],
+                      (8.0, 1.6),
+                      (16.0, 3.4),
+                      (24.0, 5.2),
+                      (32.0, 7.0),
+                      (40.0, 8.6),
+                      (50.0, 10.0),
+                      (60.0, 11.0),
+                      (95.0, 12.0)],
+    bowl_overhang_dir_deg = 85.0,     # plan bearing about the lagoon centre
+    bowl_overhang_width_deg = 112.0,   # angular width of the bare overhanging arc
+    bowl_overhang_k = 0.8,            # scale inside that arc: a steeper, bare wall
+    bowl_bank_k = 1.0,                 # sign/scale outside it
+    void_flute_amp = 0.45,              # vertical runnels on the interior wall
+    void_flute_freq = 0.2,
+    void_strata_k = 1.0,              # bedding is weaker inside than on the sea face
+    # The cove has a second, smaller bay cut into its rear wall: REF_03 is taken
+    # from its mouth, which is why dark rock frames both sides of that frame, and
+    # REF_04 shows the beach tucked into a recess rather than lining the open rim.
+    # Cutting it into the high ground under the summit is also what makes the wall
+    # above the beach a 50 m cliff instead of a bank.
+    alcove_centre = (34.0, 50.0),
+    alcove_radii = (20.0, 14.0),
+    alcove_rot_deg = 42.0,
+    alcove_blend = 10.0,
+    beach_reach = 26.0,
+    # Placed so the REF_03 camera looks BETWEEN them: each tip sits about 25 m out
+    # at 24 deg off the view axis with a 4.5 m radius, which is 9 deg of angular
+    # width - enough to hold the frame edge without closing over the wall behind.
+    spurs = [   dict(a=(-2.0, 70.0), b=(8.7, 57.9), r=3.5, h=36.0),
+                dict(a=(46.0, 26.0), b=(35.8, 35.1), r=3.5, h=33.0)],
     channel_axis_x = -1.0,
     channel_y_inner = -8.0,
     channel_y_mouth = -104.0,
-    channel_half_w = 12.36,
+    channel_half_w = 16.0,
     channel_throat_w = 9.402654867256636,
     channel_throat_y = -34.0,
     channel_bend = 4.0,
@@ -70,36 +107,54 @@ P = dict(
     arch_roof_haunch = 34.88647087776866,
     arch_haunch_bias = 0.33519999999999994,
     peak_centre = (44.4, 71.44),
-    peak_radius = 30.0,
-    peak_height = 60.0,
-    peak_sharpness = 1.9,
-    strata_period = 5.1,
-    strata_amp = 1.05,
+    peak_radius = 28.0,
+    peak_height = 64.0,
+    peak_sharpness = 2.2,
+    strata_period = 2.2,
+    strata_amp = 0.34,
+    outer_strata_k = 1.7,      # the sea face keeps more relief than the cove
+    strata_line_w = 0.16,      # contact-line half width, in bed fractions
+    strata_line_gain = 0.88,
+    strata_line_fine_gain = 0.58,
+    joint_scale = 0.06,        # vertical fracture spacing ~11 m
+    joint_width = 0.06,
+    joint_gain = 0.26,
+    strata_fine_div = 5.0,     # laminae per massive bed
+    strata_fine_amp = 0.1,
+    strata_master_every = 0.14,
+    strata_master_gain = 0.52,
+    strata_lean = 0.1,
+    strata_parting = 0.22,
+    strata_parting_w = 0.055,
     strata_tilt = (0.018, -0.011),
-    strata_jitter = 0.85,
-    strata_warp_amp = 4.6,
+    strata_jitter = 0.72,
+    strata_warp_amp = 3.9,
     strata_warp_freq = 0.0085,
-    fracture_amp = 3.2,
-    fracture_freq = 0.055,
-    meso_amp = 5.2,
-    meso_freq = 0.042,
-    macro_warp_amp = 9.0,
+    strata_warp_amp2 = 1.35,   # beds undulate and pinch at a readable scale
+    strata_warp_freq2 = 0.040,
+    fracture_amp = 2.2,
+    fracture_freq = 0.105,
+    meso_amp = 1.0,
+    meso_freq = 0.052,
+    macro_warp_amp = 6.5,
     macro_warp_freq = 0.013,
-    micro_amp = 0.55,
+    micro_amp = 0.22,
     micro_freq = 0.32,
-    undercut_z = 1.6,
-    undercut_depth = 1.9,
-    beach_centre = (16.0, 44.0),
-    beach_arc_deg = 46.0,
-    beach_radius = 41.0,
-    beach_width = 16.0,
-    beach_back_z = 3.8,
-    lagoon_floor_z = -8.2,
+    undercut_z = 1.4,
+    undercut_depth = 2.7,
+    beach_centre = (40.0, 58.0),
+    beach_arc_deg = 52.0,
+    beach_radius = 38.0,
+    beach_width = 9.0,
+    beach_back_z = 2.8,
+    lagoon_floor_z = -7.6,
     lagoon_floor_tilt = (-0.9, -1.0),
-    channel_floor_z = -6.4,
-    shelf_radius = 148.0,
-    shelf_z = -9.0,
-    deep_radius = 230.0,
+    channel_floor_z = -5.2,
+    shelf_radius = 126.0,
+    surf_reach = 16.0,        # metres offshore that the shallow apron extends
+    surf_shore_z = -0.9,
+    shelf_z = -13.0,
+    deep_radius = 190.0,
     deep_z = -34.0,
     voxel_blockout = 1.6,
     voxel_working = 0.95,
@@ -113,6 +168,11 @@ CAMERAS = {
     # NOTE ON PITCH: rot[0] = 90 is horizontal; values ABOVE 90 tilt the camera UP,
     # below 90 tilt it DOWN. Getting this backwards puts the horizon on the wrong
     # side of frame centre.
+    # NOTE ON YAW: at pitch 90 the view direction is (-sin z, cos z, 0), so yaw 0
+    # looks toward +Y and yaw -90 toward +X. For a compass bearing b measured from
+    # +X counter-clockwise, use  yaw = b - 90.  Reading this backwards aims the
+    # camera at the opposite wall, which is how the first REF_03 solve ended up
+    # pointing out to sea.
     # Locations derived from reports/REFERENCE_ANALYSIS.md, then held. Only small
     # refinements are allowed once macro modelling starts (see CHANGELOG.md).
     "CAM_REF_01_EXTERIOR_WIDE": dict(
@@ -121,8 +181,14 @@ CAMERAS = {
     "CAM_REF_02_ARCH_APPROACH": dict(
         loc=(1.90, -109.10, 6.00), rot=(93.01, 0.00, -2.26), lens=30.36,
         res=(1672, 941), ref="REF_02_ARCH_APPROACH"),
+    # REF_03 looks UP the tallest interior wall from the water at the foot of the
+    # beach - in the reference the aircraft is drawn up on that beach with the wall
+    # towering behind it. The original solve pointed the camera across the middle of
+    # the lagoon at the LOW southern bank, which no amount of geometry work could
+    # match. Re-aimed at the rear-north wall under the summit; everything else about
+    # the camera set is unchanged.
     "CAM_REF_03_INTERIOR_UPWARD": dict(
-        loc=(6.00, 4.00, 1.80), rot=(116.00, 0.00, 8.00), lens=14.00,
+        loc=(2.30, 20.80, 1.40), rot=(126.00, 0.00, -40.00), lens=34.00,
         res=(640, 1064), ref="REF_03_INTERIOR_UPWARD"),
     # REF_04 is internally inconsistent with the other references on scale: read
     # against the seaplane its lagoon is only ~30 m across, yet it shows no ocean
