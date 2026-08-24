@@ -68,9 +68,25 @@ def build_surface(r_max=7000.0, n_r=200, n_a=480, near_step=4.0, collection=None
     # Foam only in the last half-metre. At 1.7 m the band covered the whole shallow
     # shelf, which at eye level rendered as a grey veil lying across the middle of
     # the lagoon - it reads as haze, not as surf.
+    # Two different kinds of white water, and they need different rules.
+    #
+    # The swash line on a beach is a depth thing: the last few centimetres. Keyed on
+    # depth alone at any generous threshold it floods the lagoon's broad shallow
+    # shelf and renders as a grey veil lying across the middle of the water.
     surf = np.clip(1.0 - dd/0.22, 0, 1)**1.6
     edge = np.clip(1.0 - np.abs(dd-0.12)/0.16, 0, 1)
-    G = np.clip(surf*0.95 + edge*0.45, 0, 1)
+    # Surf breaking on the island's OUTSIDE is a coastline thing: swell arrives from
+    # the open sea, trips on the rock and breaks in a ring several metres wide - and
+    # it happens against sheer cliff where the water is deep, so no depth threshold
+    # finds it. Keying it to the outer coastline distance gives the ring the
+    # references show around the island and leaves the sheltered lagoon calm, which
+    # is exactly the distinction a lagoon exists to make.
+    d_out = SB.IF.outer_plan(verts[:, 0]/ps, verts[:, 1]/ps, P, 74219)
+    ring = np.clip(1.0 - np.abs(d_out)/P["surf_ring_w"], 0, 1)**1.3
+    ring = ring * np.clip(0.35 + 0.9*(0.5 + 0.5*N.fbm2(verts[:, 0]/ps*0.9,
+                                                       verts[:, 1]/ps*0.9, 0.10, 3,
+                                                       seed=74219+88)), 0, 1.25)
+    G = np.clip(surf*0.95 + edge*0.45 + ring*P["surf_ring_gain"], 0, 1)
     # B = inside the lagoon, from the lagoon ellipse itself, so the enclosed water
     # can be graded warmer and brighter than the open sea at the same depth.
     lagf = SB.IF._ellipse_field(verts[:, 0]/ps, verts[:, 1]/ps,
@@ -181,11 +197,23 @@ def material(palette):
     nt.links.new(tavg.outputs[0], thalf.inputs[0])
     sinv = nd("ShaderNodeMath", 40, 100, operation='SUBTRACT'); sv(sinv, 0, 1.0)
     nt.links.new(thalf.outputs[0], sinv.inputs[1])
-    scat = nd("ShaderNodeRGB", -120, -80)
-    scat.outputs[0].default_value = L("lagoon_shallow", 1.00, 1.20)
+    # The in-scatter colour has to vary with DEPTH, not sit at one value. A single
+    # bright turquoise saturates as (1 - T) approaches one, so forty metres of open
+    # ocean came out the same cyan as two metres of lagoon - REF_06 showed the whole
+    # sea around the island glowing like a swimming pool where the reference has
+    # navy. Shallow water over sand scatters bright turquoise; deep water scatters
+    # only the blue that is left after everything else has been absorbed.
+    scat = nd("ShaderNodeValToRGB", -180, -80, label="in-scatter by depth")
+    scat.color_ramp.interpolation = 'B_SPLINE'
+    se = scat.color_ramp.elements
+    se[0].position = 0.00; se[0].color = L("lagoon_shallow", 1.30, 1.10)
+    se[1].position = 1.00; se[1].color = L("ocean_deep", 0.80, 2.60)
+    s1 = scat.color_ramp.elements.new(0.20); s1.color = L("lagoon_shallow", 1.00, 1.20)
+    s2 = scat.color_ramp.elements.new(0.46); s2.color = L("lagoon_deep", 1.25, 2.00)
+    nt.links.new(attr.outputs["Alpha"], scat.inputs["Fac"])
     smul = nd("ShaderNodeMix", 220, -20, data_type='RGBA', blend_type='MULTIPLY')
     sv(smul, "Factor", 1.0)
-    nt.links.new(scat.outputs[0], smul.inputs[6])
+    nt.links.new(scat.outputs["Color"], smul.inputs[6])
     sfac = nd("ShaderNodeCombineColor", 40, -80)
     for nm in ("Red", "Green", "Blue"):
         nt.links.new(sinv.outputs[0], sfac.inputs[nm])
@@ -270,7 +298,7 @@ def material(palette):
     fmul = nd("ShaderNodeMath", -600, -260, operation='MULTIPLY')
     nt.links.new(sep.outputs["Green"], fmul.inputs[0])
     nt.links.new(fo.outputs["Result"], fmul.inputs[1])
-    fgain = nd("ShaderNodeMath", -440, -260, operation='MULTIPLY'); sv(fgain, 1, 0.40)
+    fgain = nd("ShaderNodeMath", -440, -260, operation='MULTIPLY'); sv(fgain, 1, 0.62)
     nt.links.new(fmul.outputs[0], fgain.inputs[0])
     fcl = nd("ShaderNodeClamp", -280, -260)
     nt.links.new(fgain.outputs[0], fcl.inputs["Value"])
@@ -285,7 +313,7 @@ def material(palette):
     # wash lying across the far half of the lagoon - correct, and it reads as fog.
     # Holding it to 0.55 keeps the cliffs and sky legible in the reflection without
     # the milk.
-    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.55)
+    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.35)
     nt.links.new(fres.outputs[0], fcap.inputs[0])
     fmix = nd("ShaderNodeMath", 980, 620, operation='MULTIPLY')
     nt.links.new(fcap.outputs[0], fmix.inputs[0])

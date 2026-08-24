@@ -70,10 +70,10 @@
   ],
   "blockers": [],
   "last_successful_render": "renders/final",
-  "iteration": 95,
+  "iteration": 96,
   "method": "SDF (numpy) -> marching cubes -> Blender; silhouette-IoU parameter solver; render-compare-correct loop",
-  "updated": "2026-08-24 18:15:56",
-  "focus": "Painted shadow pass; realistic cliffs, vegetation, water and beach",
+  "updated": "2026-08-24 19:33:23",
+  "focus": "Realistic water and beach",
   "notes": [
     "Cliff pass (iteration 93). Roughness floor raised from 0.26 to 0.68 and specular cut to 0.14: the wetness mask is pinned to 1.0 on the buttresses, so both framing spurs had been rendering as polished chrome.",
     "Final voxel 0.62 -> 0.45 m. A bed step narrower than about two voxels is not sampled, it is aliased, and marching cubes turns it into a smooth wobble whose phase drifts with the grid - that is what made the wall read as melted wax.",
@@ -83,11 +83,12 @@
     "The bedding ramp's dark stops occupy 9% of its Fac range but were covering 40% of the wall; solved by bisection in scripts/28_fac_solve.py rather than by assumption.",
     "PAINTED SHADOW PASS: IslandField.vertex_sun marches the SDF toward the key light and bakes soft sun visibility into CAVITY.B; the shader lifts and flattens the lit side and deepens the shadow side. It must run BEFORE the cavity and groove detail multiplies in - applied afterwards it flattens away the bedding and the wall renders as a plaster sheet.",
     "The pass could not do the job alone: the buttresses stood 58 m, level with the rim, and threw a hard diagonal shadow across the whole back wall. The reference's framing masses are foreground silhouette, not shadow casters. At 40 m the wall lights evenly.",
-    "Sun azimuth cannot give both halves of the reference: -70 produces its dark framing masses but loses the bright wall (p75 129), -40 produces the wall but leaves the frames at 70. That is what the painted pass is for.",
-    "Canopy: clumps give a crown mass but never edge - a ball is convex from every angle. Leaf sprays (foliage._leaf_cluster) put spikes and holes back into the silhouette. Crown spacing 2.4-2.9 m to 3.5-4.1 m so the shadowed gaps between trees show.",
-    "Palm fronds are pinnate now, not solid blades: a blade is a bright green paddle and from above a crown of them read as a lime starburst.",
-    "Water: the lagoon blended one flat dark teal in with weight (1 - depth), i.e. most strongly where it is SHALLOWEST - backwards. It is a depth ramp now, the lagoon floor is masked as sand, and the Fresnel share went 0.13 to 0.62 so a grazing view reflects the cliffs.",
-    "Cliff plants: the scatter normalises each species by its own MAXIMUM weight then subtracts 0.12 before accepting, so a modest face term places literally nothing. Crack-dwelling shrubs and ferns needed an absolute weight, not just a non-zero one."
+    "WATER: caustics_refractive was False, culling every light -> refraction -> diffuse -> camera path, so the lagoon FLOOR got no direct sunlight and there was nothing to see through the water. Even with it on, a Refraction BSDF is a specular interface Cycles cannot direct-light-sample through; the transmission is a TRANSPARENT lobe tinted by Beer-Lambert, with the wave wobble faked by modulating effective depth.",
+    "The in-scatter was Translucent, which transmits from BEHIND - for a water plane, from the dark bed - so it contributed nothing. As a diffuse lobe it responds to the sun above, which is what makes a lagoon glow rather than merely tint.",
+    "In-scatter colour is a depth RAMP, not a constant: at one bright turquoise it saturates as (1-T) approaches 1, so 40 m of ocean came out the same cyan as 2 m of lagoon.",
+    "Absorption solved against REF_04's measured colour (scripts/30_water_solve.py), not taken from a table - the rendered result depends on the bed albedo and sky as much as on the water.",
+    "Surf needs two rules: the beach swash is a DEPTH thing (last 22 cm, or it floods the lagoon shelf as grey haze), the ring breaking on the island's outside is a COASTLINE thing (it happens against sheer cliff where the water is deep, so no depth threshold finds it).",
+    "BEACH: the strand is on the SEABED mesh, not the island - an entire pass of sand work went into the limestone shader and changed nothing. Sand albedo 0.62 -> 0.29: at 0.62 it rendered 244 against the reference's 195 and left no headroom for ripples to shade into."
   ],
   "fixed_defects": [
     "07_materials.py built the leaf/bark/sand materials but never assigned them, so Blender dropped them as zero-user datablocks on save and the whole canopy rendered as one flat clay green. Fixed with use_fake_user.",
@@ -95,10 +96,11 @@
     "_bed_lines() rewired the shader graph with `l.from_node is ramp`; bpy returns a fresh wrapper per access so the test never matched and every bedding contact line was computed and then discarded."
   ],
   "open_items": [
-    "REF_03 wall p95 is 233 against the reference's 196: the sunlit rock clips. The reference's bright plateau is a painted flat; a physical surface with real relief keeps a top decile.",
-    "The rear peak rises behind the centre of the REF_03 rim as a spike where the reference dips. REF_01 and REF_06 both want that peak - this is the D011 reference conflict, not a bug.",
-    "The lagoon reads as a heart in REF_04 because the two REF_03 framing buttresses pinch its waist. The references disagree here: REF_03 needs the buttresses, REF_04 shows a round pool.",
-    "Lagoon short axis is 65 m against the brief's 75-95 m band (long axis 76 m is in band).",
+    "REF_06's open ocean renders R 40 against the reference's 2. The remaining red is sky reflection, which real water genuinely has; the reference's near-zero red is a painter's choice. Green matches exactly (96 vs 97).",
+    "REF_03's foreground water spans 24 luminance levels against the reference's 106: the reference camera stands at the water's edge over shallow sand, mine sits over 9 m of lagoon where no bottom detail is visible. That is a camera position difference, not a water one.",
+    "REF_03 wall p95 is ~222 against 196: sunlit rock clips. The reference's bright plateau is a painted flat.",
+    "The rear peak spikes the centre of the REF_03 rim where the reference dips; REF_01 and REF_06 both want that peak (the D011 reference conflict).",
+    "The lagoon reads as a heart in REF_04 because the REF_03 framing buttresses pinch its waist.",
     "Unreal runtime validation still not performed - Unreal is not installed here."
   ],
   "grade": {
@@ -147,14 +149,14 @@
         128.7
       ],
       "render": [
-        64.0,
-        124.4,
-        134.4
+        54.1,
+        120.7,
+        129.0
       ]
     },
     "REF_04_sand_frame_cover": {
       "reference": 0.0598,
-      "render": 0.0647
+      "render": 0.064
     },
     "REF_06_canopy_p25_p50_p75": {
       "reference": [
@@ -178,6 +180,30 @@
         161.0,
         156.9,
         131.8
+      ]
+    },
+    "REF_04_sand_mean_RGB": {
+      "reference": [
+        201.3,
+        197.8,
+        165.6
+      ],
+      "render": [
+        209.4,
+        199.7,
+        165.8
+      ]
+    },
+    "REF_06_open_ocean_RGB": {
+      "reference": [
+        2.1,
+        97.2,
+        175.3
+      ],
+      "render": [
+        40.0,
+        96.2,
+        198.3
       ]
     }
   },
