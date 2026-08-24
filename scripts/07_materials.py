@@ -160,7 +160,7 @@ def _bed_tone(nt, ph, div):
     wn = _n(nt, "ShaderNodeTexWhiteNoise", 780, 1700, noise_dimensions='1D')
     nt.links.new(flo.outputs[0], wn.inputs["W"])
     # coarser grouping -> massive units
-    grp = _n(nt, "ShaderNodeMath", 620, 1560, operation='MULTIPLY'); _in(grp, 1, 0.34)
+    grp = _n(nt, "ShaderNodeMath", 620, 1560, operation='MULTIPLY'); _in(grp, 1, 0.50)
     nt.links.new(flo.outputs[0], grp.inputs[0])
     gfl = _n(nt, "ShaderNodeMath", 780, 1560, operation='FLOOR')
     nt.links.new(grp.outputs[0], gfl.inputs[0])
@@ -213,14 +213,23 @@ def _bed_lines(nt, tex, csep, ramp):
     lat = _n(nt, "ShaderNodeTexNoise", 1400, 1900, noise_dimensions='3D')
     _in(lat, "Scale", 0.055); _in(lat, "Detail", 3.0); _in(lat, "Roughness", 0.55)
     nt.links.new(tex.outputs["Object"], lat.inputs["Vector"])
-    latmix = _n(nt, "ShaderNodeMix", 1580, 1900, data_type='FLOAT'); _in(latmix, "Factor", 0.26)
+    latmix = _n(nt, "ShaderNodeMix", 1580, 1900, data_type='FLOAT'); _in(latmix, "Factor", 0.12)
     nt.links.new(tone.outputs["Result"], latmix.inputs[2])
     nt.links.new(lat.outputs["Fac"], latmix.inputs[3])
     # bias the tone with the vertex mask so the cliff drifts over tens of metres
-    bias = _n(nt, "ShaderNodeMix", 1440, 1700, data_type='FLOAT'); _in(bias, "Factor", 0.18)
+    bias = _n(nt, "ShaderNodeMix", 1440, 1700, data_type='FLOAT'); _in(bias, "Factor", 0.10)
     nt.links.new(latmix.outputs[0], bias.inputs[2])
     nt.links.new(csep.outputs["Red"], bias.inputs[3])
-    nt.links.new(bias.outputs[0], ramp.inputs["Fac"])
+    # The tone chain's output spans roughly 0.36..0.98 on the wall, not 0..1, so
+    # every colour stop below 0.36 was dead - the same failure that made the first
+    # version of this ramp render a uniform mid-grey. Measure it with
+    # scripts/24_debug_fac.py and re-expand here rather than moving the stops.
+    fnorm = _n(nt, "ShaderNodeMapRange", 1600, 1700, label="fac normalise")
+    _in(fnorm, "From Min", P["bed_fac_lo"]); _in(fnorm, "From Max", P["bed_fac_hi"])
+    _in(fnorm, "To Min", 0.0); _in(fnorm, "To Max", 1.0)
+    fnorm.clamp = True
+    nt.links.new(bias.outputs[0], fnorm.inputs["Value"])
+    nt.links.new(fnorm.outputs["Result"], ramp.inputs["Fac"])
     fr = _n(nt, "ShaderNodeMath", 620, 900, operation='FRACT')
     nt.links.new(ph.outputs[0], fr.inputs[0])
     inv = _n(nt, "ShaderNodeMath", 620, 760, operation='SUBTRACT'); _in(inv, 0, 1.0)
@@ -286,7 +295,7 @@ def _bed_lines(nt, tex, csep, ramp):
     nt.links.new(lscale.outputs[0], tot.inputs[0])
     nt.links.new(tot2.outputs[0], dark.inputs["Factor"])
     linec = _n(nt, "ShaderNodeRGB", 940, 1080)
-    linec.outputs[0].default_value = AL("limestone_bed", 0.55)
+    linec.outputs[0].default_value = AL("limestone_bed", 0.28)
     # Rewire: whatever consumed the ramp now consumes the darkened version.
     # Compare by NAME, not identity - bpy hands out a fresh Python wrapper on every
     # RNA access, so `l.from_node is ramp` is always False and the rewire silently
@@ -298,6 +307,167 @@ def _bed_lines(nt, tex, csep, ramp):
     for node, sock in consumers:
         nt.links.new(dark.outputs[2], sock)
     return dark
+
+
+def _rock_detail(nt, tex, x=1900, y=-1400):
+    """The high-frequency rock surface: laminae, staggered joints, fluting, pitting.
+
+    Geometry is sampled on a 0.62 m voxel grid, so nothing finer than about 1.5 m
+    survives marching cubes. Everything that makes limestone read AS limestone at
+    arm's length - the thin ruling on each bed, the joints that break a course into
+    blocks, the vertical rain runnels, the pitted rugosity - has to live here, in
+    the normal, or the rock renders as smooth clay with stripes painted on it.
+
+    Returns (coarse_height, fine_height, rugosity) sockets.
+    """
+    xyz = _n(nt, "ShaderNodeSeparateXYZ", x, y)
+    nt.links.new(tex.outputs["Object"], xyz.inputs["Vector"])
+
+    # --- L1 laminae: thin horizontal ruling every ~14 cm ---------------------
+    # Each bed in the reference is itself ruled by finer partings. A sawtooth on z
+    # folded to a groove profile gives a crisp dark line; jittering the phase with
+    # a low-frequency noise stops it from looking machined.
+    lz = _n(nt, "ShaderNodeMath", x+180, y, operation='MULTIPLY')
+    _in(lz, 1, 1.0/P["lamina_period"])
+    nt.links.new(xyz.outputs["Z"], lz.inputs[0])
+    ljn = _n(nt, "ShaderNodeTexNoise", x+180, y-200, noise_dimensions='3D')
+    _in(ljn, "Scale", 0.5); _in(ljn, "Detail", 3.0)
+    nt.links.new(tex.outputs["Object"], ljn.inputs["Vector"])
+    ljs = _n(nt, "ShaderNodeMath", x+360, y-200, operation='MULTIPLY'); _in(ljs, 1, 1.6)
+    nt.links.new(ljn.outputs["Fac"], ljs.inputs[0])
+    ladd = _n(nt, "ShaderNodeMath", x+540, y, operation='ADD')
+    nt.links.new(lz.outputs[0], ladd.inputs[0])
+    nt.links.new(ljs.outputs[0], ladd.inputs[1])
+    lf = _n(nt, "ShaderNodeMath", x+720, y, operation='FRACT')
+    nt.links.new(ladd.outputs[0], lf.inputs[0])
+    # fold to distance-from-contact, then a narrow groove
+    lsub = _n(nt, "ShaderNodeMath", x+900, y-160, operation='SUBTRACT'); _in(lsub, 0, 1.0)
+    nt.links.new(lf.outputs[0], lsub.inputs[1])
+    lmin = _n(nt, "ShaderNodeMath", x+1080, y, operation='MINIMUM')
+    nt.links.new(lf.outputs[0], lmin.inputs[0])
+    nt.links.new(lsub.outputs[0], lmin.inputs[1])
+    lam = _n(nt, "ShaderNodeMapRange", x+1260, y)
+    _in(lam, "From Min", 0.0); _in(lam, "From Max", P["lamina_width"])
+    _in(lam, "To Min", 1.0); _in(lam, "To Max", 0.0)
+    lam.clamp = True
+    nt.links.new(lmin.outputs[0], lam.inputs["Value"])
+
+    # --- L2 staggered joints: a course broken into blocks --------------------
+    # A Voronoi taken straight in world XY produces columns that run unbroken up
+    # the whole face. Offsetting the cell space by a hash of the bed ROW staggers
+    # the blocks course to course, which is the masonry read the reference has.
+    rowz = _n(nt, "ShaderNodeMath", x+180, y-420, operation='DIVIDE')
+    _in(rowz, 1, P["joint_row_h"])
+    nt.links.new(xyz.outputs["Z"], rowz.inputs[0])
+    rowf = _n(nt, "ShaderNodeMath", x+360, y-420, operation='FLOOR')
+    nt.links.new(rowz.outputs[0], rowf.inputs[0])
+    rowv = _n(nt, "ShaderNodeCombineXYZ", x+540, y-420)
+    nt.links.new(rowf.outputs[0], rowv.inputs["X"])
+    rown = _n(nt, "ShaderNodeTexWhiteNoise", x+720, y-420, noise_dimensions='1D')
+    nt.links.new(rowf.outputs[0], rown.inputs["W"])
+    rsh = _n(nt, "ShaderNodeMath", x+900, y-420, operation='MULTIPLY'); _in(rsh, 1, 6.0)
+    nt.links.new(rown.outputs["Value"], rsh.inputs[0])
+    jx = _n(nt, "ShaderNodeMath", x+1080, y-420, operation='ADD')
+    nt.links.new(xyz.outputs["X"], jx.inputs[0])
+    nt.links.new(rsh.outputs[0], jx.inputs[1])
+    jy = _n(nt, "ShaderNodeMath", x+1080, y-560, operation='ADD')
+    nt.links.new(xyz.outputs["Y"], jy.inputs[0])
+    nt.links.new(rsh.outputs[0], jy.inputs[1])
+    # The third coordinate is the QUANTISED course index, not z. Feeding continuous
+    # z in makes the cell walls drift as they rise, which renders as a net of
+    # squiggly polygons - cracked mud, not jointed rock. Holding it constant across
+    # a course makes every joint dead vertical within that course and makes the
+    # whole pattern jump at the bed contact, which is exactly where real joints
+    # terminate.
+    jz = _n(nt, "ShaderNodeMath", x+1080, y-700, operation='MULTIPLY')
+    _in(jz, 1, P["joint_z_squash"])
+    nt.links.new(rowf.outputs[0], jz.inputs[0])
+    jvec = _n(nt, "ShaderNodeCombineXYZ", x+1260, y-500)
+    nt.links.new(jx.outputs[0], jvec.inputs["X"])
+    nt.links.new(jy.outputs[0], jvec.inputs["Y"])
+    nt.links.new(jz.outputs[0], jvec.inputs["Z"])
+    jv = _n(nt, "ShaderNodeTexVoronoi", x+1440, y-500, feature='DISTANCE_TO_EDGE',
+            voronoi_dimensions='3D', label="block joints")
+    _in(jv, "Scale", P["joint_det_scale"]); _in(jv, "Randomness", 0.92)
+    nt.links.new(jvec.outputs["Vector"], jv.inputs["Vector"])
+    jm = _n(nt, "ShaderNodeMapRange", x+1620, y-500)
+    _in(jm, "From Min", 0.0); _in(jm, "From Max", P["joint_det_width"])
+    _in(jm, "To Min", 1.0); _in(jm, "To Max", 0.0)
+    jm.clamp = True
+    nt.links.new(jv.outputs["Distance"], jm.inputs["Value"])
+
+    # --- L3 rillenkarren: vertical solution runnels --------------------------
+    # Rain dissolves limestone into near-vertical flutes. Squashing z to almost
+    # nothing turns an ordinary 3D noise into channels that run straight down.
+    fz = _n(nt, "ShaderNodeMath", x+180, y-900, operation='MULTIPLY'); _in(fz, 1, 0.05)
+    nt.links.new(xyz.outputs["Z"], fz.inputs[0])
+    fvec = _n(nt, "ShaderNodeCombineXYZ", x+360, y-900)
+    nt.links.new(xyz.outputs["X"], fvec.inputs["X"])
+    nt.links.new(xyz.outputs["Y"], fvec.inputs["Y"])
+    nt.links.new(fz.outputs[0], fvec.inputs["Z"])
+    flu = _n(nt, "ShaderNodeTexNoise", x+540, y-900, noise_dimensions='3D', label="rillenkarren")
+    _in(flu, "Scale", P["flute_det_scale"]); _in(flu, "Detail", 4.0); _in(flu, "Roughness", 0.5)
+    nt.links.new(fvec.outputs["Vector"], flu.inputs["Vector"])
+    # ridged: |f - 0.5| turns smooth lumps into creases
+    fsub = _n(nt, "ShaderNodeMath", x+720, y-900, operation='SUBTRACT'); _in(fsub, 1, 0.5)
+    nt.links.new(flu.outputs["Fac"], fsub.inputs[0])
+    fabs = _n(nt, "ShaderNodeMath", x+900, y-900, operation='ABSOLUTE')
+    nt.links.new(fsub.outputs[0], fabs.inputs[0])
+    fmap = _n(nt, "ShaderNodeMapRange", x+1080, y-900)
+    _in(fmap, "From Min", 0.0); _in(fmap, "From Max", 0.30)
+    _in(fmap, "To Min", 1.0); _in(fmap, "To Max", 0.0)
+    fmap.clamp = True
+    nt.links.new(fabs.outputs[0], fmap.inputs["Value"])
+
+    # --- L4 rugosity: pitting and grain --------------------------------------
+    rug = _n(nt, "ShaderNodeTexNoise", x+180, y-1200, noise_dimensions='3D', label="rugosity")
+    _in(rug, "Scale", 7.0); _in(rug, "Detail", 9.0); _in(rug, "Roughness", 0.70)
+    nt.links.new(tex.outputs["Object"], rug.inputs["Vector"])
+    pit = _n(nt, "ShaderNodeTexVoronoi", x+180, y-1420, feature='F1',
+             voronoi_dimensions='3D', label="pitting")
+    _in(pit, "Scale", 24.0); _in(pit, "Randomness", 1.0)
+    nt.links.new(tex.outputs["Object"], pit.inputs["Vector"])
+    pmap = _n(nt, "ShaderNodeMapRange", x+360, y-1420)
+    _in(pmap, "From Min", 0.0); _in(pmap, "From Max", 0.55)
+    _in(pmap, "To Min", 0.0); _in(pmap, "To Max", 1.0)
+    pmap.clamp = True
+    nt.links.new(pit.outputs["Distance"], pmap.inputs["Value"])
+
+    # --- combine -------------------------------------------------------------
+    # Coarse: joints and flutes carry real relief. Fine: laminae, grain, pitting.
+    cj = _n(nt, "ShaderNodeMath", x+1800, y-500, operation='MULTIPLY')
+    _in(cj, 1, P["det_joint_gain"])
+    nt.links.new(jm.outputs["Result"], cj.inputs[0])
+    cf = _n(nt, "ShaderNodeMath", x+1260, y-1000, operation='MULTIPLY')
+    _in(cf, 1, P["det_flute_gain"])
+    nt.links.new(fmap.outputs["Result"], cf.inputs[0])
+    coarse = _n(nt, "ShaderNodeMath", x+1980, y-700, operation='ADD')
+    nt.links.new(cj.outputs[0], coarse.inputs[0])
+    nt.links.new(cf.outputs[0], coarse.inputs[1])
+    cneg = _n(nt, "ShaderNodeMath", x+2160, y-700, operation='MULTIPLY'); _in(cneg, 1, -1.0)
+    nt.links.new(coarse.outputs[0], cneg.inputs[0])
+
+    fl = _n(nt, "ShaderNodeMath", x+1440, y, operation='MULTIPLY')
+    _in(fl, 1, P["det_lamina_gain"])
+    nt.links.new(lam.outputs["Result"], fl.inputs[0])
+    fr = _n(nt, "ShaderNodeMath", x+360, y-1200, operation='MULTIPLY')
+    _in(fr, 1, P["det_rug_gain"])
+    nt.links.new(rug.outputs["Fac"], fr.inputs[0])
+    fp = _n(nt, "ShaderNodeMath", x+540, y-1420, operation='MULTIPLY')
+    _in(fp, 1, P["det_pit_gain"])
+    nt.links.new(pmap.outputs["Result"], fp.inputs[0])
+    f1 = _n(nt, "ShaderNodeMath", x+720, y-1300, operation='ADD')
+    nt.links.new(fr.outputs[0], f1.inputs[0])
+    nt.links.new(fp.outputs[0], f1.inputs[1])
+    fine = _n(nt, "ShaderNodeMath", x+1620, y-160, operation='SUBTRACT')
+    nt.links.new(f1.outputs[0], fine.inputs[0])
+    nt.links.new(fl.outputs[0], fine.inputs[1])
+
+    # groove mask for the base colour: dirt collects in laminae and joints
+    gmax = _n(nt, "ShaderNodeMath", x+1980, y-260, operation='MAXIMUM')
+    nt.links.new(fl.outputs[0], gmax.inputs[0])
+    nt.links.new(cj.outputs[0], gmax.inputs[1])
+    return cneg.outputs[0], fine.outputs[0], rug.outputs["Fac"], gmax.outputs[0]
 
 
 def mat_limestone(name="MAT_Limestone_Layered"):
@@ -315,20 +485,23 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     # ledge that casts the shadow, so the rock read as painted stripes rather than
     # as recessed beds.
     ramp = _n(nt, "ShaderNodeValToRGB", -700, -300, label="bedding")
-    ramp.color_ramp.interpolation = 'LINEAR'
+    # CONSTANT, not LINEAR. Bedding is a stack of different ROCKS - a marl course
+    # and the limestone above it do not blend into one another over half a metre,
+    # they meet at a plane. Interpolating between the stops is what produced a
+    # smooth grey wash where the reference has flat-toned courses meeting at a
+    # sharp line. Stop positions are set from the reference's measured tone shares
+    # on the wall strip: 19% dark, 21% mid, 60% ivory.
+    ramp.color_ramp.interpolation = 'CONSTANT'
     e = ramp.color_ramp.elements
-    # Five courses, sampled off the reference wall: charcoal parting, dark bed,
-    # warm grey-brown band, dull ivory, bright ivory. The middle stop is what was
-    # missing - without a warm mid-tone the face is only white and shadow.
-    e[0].position = 0.00; e[0].color = AL("limestone_bed", 0.65)
-    e[1].position = 1.00; e[1].color = AL("limestone_lit", 1.12)
-    # Stop positions are set from the measured wall histogram: the reference sits
-    # at p25 102 / p50 176 / p95 209, so roughly a quarter of the face has to be
-    # dark bed or grey-brown band and the rest ivory.
-    e2 = ramp.color_ramp.elements.new(0.20); e2.color = AL("limestone_bed", 1.50)
-    e3 = ramp.color_ramp.elements.new(0.36); e3.color = AL("limestone_band")
-    e4 = ramp.color_ramp.elements.new(0.52); e4.color = AL("limestone_lit", 0.86)
-    e5 = ramp.color_ramp.elements.new(0.70); e5.color = AL("limestone_lit", 1.02)
+    e[0].position = 0.00; e[0].color = (0.028, 0.029, 0.023, 1.0)   # dark grey, barely warm
+    e[1].position = 0.08; e[1].color = AL("limestone_bed", 0.90)
+    for pos, col in ((0.13, AL("limestone_band", 0.70)),
+                     (0.20, AL("limestone_band", 1.35)),
+                     (0.28, AL("limestone_lit", 0.86)),
+                     (0.44, AL("limestone_lit", 0.94)),
+                     (0.62, AL("limestone_lit", 1.00)),
+                     (0.82, AL("limestone_lit", 1.06))):
+        el = ramp.color_ramp.elements.new(pos); el.color = col
     # Fac is wired in _bed_lines(), which builds the per-bed tone; the vertex R mask
     # is folded in there as a low-frequency bias so large stretches of the cliff
     # still drift lighter and darker.
@@ -413,38 +586,69 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     nt.links.new(csep.outputs["Red"], aop.inputs["Value"])
     aomix = _n(nt, "ShaderNodeMix", 470, -300, data_type='RGBA', blend_type='MIX')
     dirt = _n(nt, "ShaderNodeRGB", 320, -1050)
-    dirt.outputs[0].default_value = (0.085, 0.079, 0.058, 1.0)
+    dirt.outputs[0].default_value = (0.032, 0.033, 0.026, 1.0)
     nt.links.new(aop.outputs["Result"], aomix.inputs["Factor"])
     nt.links.new(dirt.outputs[0], aomix.inputs[6])
     nt.links.new(sand.outputs[2], aomix.inputs[7])
     nt.links.new(aomix.outputs[2], bsdf.inputs["Base Color"])
 
-    # --- roughness: wet is smoother, moss is rougher -------------------------
+    # --- surface detail ------------------------------------------------------
+    dcoarse, dfine, drug, dgroove = _rock_detail(nt, tex)
+
+    # --- roughness -----------------------------------------------------------
+    # Dry limestone is one of the least reflective natural surfaces there is: it is
+    # a porous, chalky, micro-fractured carbonate and it scatters almost everything.
+    # The old range bottomed out at 0.26 because the B (wetness) mask is pushed to
+    # 1.0 on the buttresses, so the two framing spurs rendered as polished chrome.
+    # Even soaking wet sea-cliff limestone does not go below ~0.55.
     rgh = _n(nt, "ShaderNodeMapRange", 320, 240)
     _in(rgh, "From Min", 0.0); _in(rgh, "From Max", 1.0)
-    _in(rgh, "To Min", 0.80); _in(rgh, "To Max", 0.26)
+    _in(rgh, "To Min", P["rock_rough_dry"]); _in(rgh, "To Max", P["rock_rough_wet"])
     nt.links.new(sep.outputs["Blue"], rgh.inputs["Value"])
-    nt.links.new(rgh.outputs["Result"], bsdf.inputs["Roughness"])
-    _in(bsdf, "Specular IOR Level", 0.36)
+    # Break it up: a constant roughness is itself a tell, because it makes the whole
+    # face share one highlight falloff. Vary it with the rugosity noise.
+    rbrk = _n(nt, "ShaderNodeMath", 460, 300, operation='SUBTRACT'); _in(rbrk, 1, 0.5)
+    nt.links.new(drug, rbrk.inputs[0])
+    rbs = _n(nt, "ShaderNodeMath", 600, 300, operation='MULTIPLY'); _in(rbs, 1, 0.14)
+    nt.links.new(rbrk.outputs[0], rbs.inputs[0])
+    radd = _n(nt, "ShaderNodeMath", 740, 300, operation='ADD')
+    nt.links.new(rgh.outputs["Result"], radd.inputs[0])
+    nt.links.new(rbs.outputs[0], radd.inputs[1])
+    rclamp = _n(nt, "ShaderNodeClamp", 880, 300)
+    _in(rclamp, "Min", 0.45); _in(rclamp, "Max", 1.0)
+    nt.links.new(radd.outputs[0], rclamp.inputs["Value"])
+    nt.links.new(rclamp.outputs[0], bsdf.inputs["Roughness"])
+    # Limestone's Fresnel is weak and its specular lobe is broad. Dropping the
+    # specular level is what actually removes the plastic sheen - roughness alone
+    # still leaves a bright rim wherever the surface turns away from camera.
+    _in(bsdf, "Specular IOR Level", P["rock_specular"])
+    _in(bsdf, "IOR", 1.48)
 
-    # --- micro bump: pitting + fine cracks, world-scale so it never stretches -
-    fine = _n(nt, "ShaderNodeTexNoise", 130, -1500, noise_dimensions='3D', label="micro pitting")
-    _in(fine, "Scale", 26.0); _in(fine, "Detail", 6.0); _in(fine, "Roughness", 0.62)
-    nt.links.new(tex.outputs["Object"], fine.inputs["Vector"])
-    crack = _n(nt, "ShaderNodeTexVoronoi", 130, -1780, feature='DISTANCE_TO_EDGE',
-               voronoi_dimensions='3D', label="fractures")
-    _in(crack, "Scale", 3.2)
-    nt.links.new(tex.outputs["Object"], crack.inputs["Vector"])
-    cinv = _n(nt, "ShaderNodeMath", 320, -1780, operation='POWER'); _in(cinv, 1, 0.35)
-    nt.links.new(crack.outputs["Distance"], cinv.inputs[0])
-    cmix = _n(nt, "ShaderNodeMix", 320, -1500, data_type='FLOAT', blend_type='MIX')
-    _in(cmix, "Factor", 0.35)
-    nt.links.new(fine.outputs["Fac"], cmix.inputs[2])
-    nt.links.new(cinv.outputs[0], cmix.inputs[3])
-    bump = _n(nt, "ShaderNodeBump", 460, -1500)
-    _in(bump, "Strength", 0.22); _in(bump, "Distance", 0.09)
-    nt.links.new(cmix.outputs[0], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    # --- normal: coarse relief, then fine grain on top -----------------------
+    # Two chained bumps rather than one. A single node has one Distance, so either
+    # the joints are too shallow or the grain is a boiling mess; splitting them lets
+    # each frequency carry its own real depth.
+    bump_c = _n(nt, "ShaderNodeBump", 1000, -1400, label="joints + flutes")
+    _in(bump_c, "Strength", P["bump_coarse_str"]); _in(bump_c, "Distance", P["bump_coarse_dist"])
+    nt.links.new(dcoarse, bump_c.inputs["Height"])
+    bump_f = _n(nt, "ShaderNodeBump", 1180, -1400, label="laminae + grain")
+    _in(bump_f, "Strength", P["bump_fine_str"]); _in(bump_f, "Distance", P["bump_fine_dist"])
+    nt.links.new(dfine, bump_f.inputs["Height"])
+    nt.links.new(bump_c.outputs["Normal"], bump_f.inputs["Normal"])
+    nt.links.new(bump_f.outputs["Normal"], bsdf.inputs["Normal"])
+
+    # --- dirt in the grooves -------------------------------------------------
+    # Every crack on a real cliff is darker than the face beside it, because that is
+    # where dust, spores and rainwash end up. Fold the detail grooves into the same
+    # cavity factor the baked AO drives, so they darken instead of only shading.
+    ginv = _n(nt, "ShaderNodeMath", 640, 560, operation='SUBTRACT'); _in(ginv, 0, 1.0)
+    gsc = _n(nt, "ShaderNodeMath", 500, 700, operation='MULTIPLY'); _in(gsc, 1, P["groove_dirt"])
+    nt.links.new(dgroove, gsc.inputs[0])
+    nt.links.new(gsc.outputs[0], ginv.inputs[1])
+    gdirt = _n(nt, "ShaderNodeMath", 800, 560, operation='MULTIPLY')
+    nt.links.new(aop.outputs["Result"], gdirt.inputs[0])
+    nt.links.new(ginv.outputs[0], gdirt.inputs[1])
+    nt.links.new(gdirt.outputs[0], aomix.inputs["Factor"])
 
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     return m

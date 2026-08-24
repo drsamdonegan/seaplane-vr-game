@@ -92,6 +92,38 @@ def capsule_plan(X, Y, a, b, r, want_t=False):
     return (d, t.astype(np.float32)) if want_t else d
 
 
+def prism_plan(X, Y, a, b, r, seed, Z=None, faces=7, twist=0.0, want_t=False):
+    """Plan SDF of a FACETED rock prism around a segment.
+
+    A capsule presents the same round profile from every direction and from every
+    height, which is exactly why a spur built from one reads as a stack of tyres.
+    Limestone does not weather to a cylinder - it breaks on joint planes and stands
+    as a blocky prism with a handful of flat faces meeting at arrises. Taking the
+    max of several half-planes at irregular angles and radii gives that, and a
+    slight smax keeps the arrises from going razor sharp.
+
+    Passing Z with a non-zero `twist` rotates the facet set as it rises, so the
+    prism presents different flats at different heights instead of extruding one
+    section the whole way up.
+    """
+    ax, ay = a; bx, by = b
+    pax = X - ax; pay = Y - ay
+    bax = bx - ax; bay = by - ay
+    denom = bax*bax + bay*bay + 1e-9
+    t = np.clip((pax*bax + pay*bay)/denom, 0.0, 1.0)
+    dx = (pax - t*bax).astype(np.float32)
+    dy = (pay - t*bay).astype(np.float32)
+    rng = np.random.default_rng(seed)
+    ang = np.sort(rng.uniform(0.0, 2.0*math.pi, faces)).astype(np.float32)
+    rad = (r * (0.80 + 0.38*rng.random(faces))).astype(np.float32)
+    d = None
+    for th, rr in zip(ang, rad):
+        a_ = th if (Z is None or twist == 0.0) else th + twist*Z
+        h = (np.cos(a_)*dx + np.sin(a_)*dy - rr).astype(np.float32)
+        d = h if d is None else N.smax(d, h, r*0.15)
+    return (d, t.astype(np.float32)) if want_t else d
+
+
 def channel_axis_at(y, P):
     """Lateral position of the channel centre-line at a given Y."""
     y0, y1 = P["channel_y_mouth"], P["channel_y_inner"]
@@ -151,13 +183,22 @@ def bed_resistance(b, P, seed):
     beds between them, not as evenly weighted stripes.
     """
     r = _bed_hash(b, seed + 501, 3.7)
-    m = _bed_hash(np.floor(b*P["strata_master_every"]), seed + 502, 5.3)
-    master = np.clip((m - 0.55)/0.45, 0.0, 1.0)**1.4
+    # Pick ONE master bed per group. Hashing floor(b * every) directly - which is
+    # what this did - hands the same boost to every bed in the group, so instead of
+    # a ledge every seven beds you get a seven-bed block standing proud and the
+    # wall bulges smoothly rather than stepping. Select a single index inside the
+    # group and give only that bed the relief.
+    n = 1.0 / max(P["strata_master_every"], 1e-6)          # beds per group
+    grp = np.floor(b / n)
+    sel = np.floor(_bed_hash(grp, seed + 504, 7.1) * n)    # which bed carries it
+    hit = (np.abs((b - grp*n) - sel) < 0.5).astype(np.float32)
+    stg = np.clip((_bed_hash(grp, seed + 502, 5.3) - 0.30)/0.70, 0.0, 1.0)**1.15
+    master = hit * stg
     # Ordinary beds sit nearly flush with each other and only the master courses
     # stand proud. Spreading the relief evenly across every bed is what produced a
     # uniform "wood grain" face; real bedding is mostly flat rock punctuated by a
     # few resistant ledges.
-    return (0.52 + 0.20*r + P["strata_master_gain"]*master).astype(np.float32)
+    return (0.60 + 0.30*r + P["strata_master_gain"]*master).astype(np.float32)
 
 
 def strata(X, Y, Z, P, seed, jitter2d, warp2d=None, amp2d=None, frac2d=None, out=None):
@@ -181,6 +222,12 @@ def strata(X, Y, Z, P, seed, jitter2d, warp2d=None, amp2d=None, frac2d=None, out
     zz = Z + tx*X + ty*Y + P["strata_jitter"]*jitter2d*per
     if warp2d is not None:
         zz = zz + warp2d                                   # beds undulate in plan
+    # Beds JOG where a major joint crosses them. Without this every contact runs
+    # unbroken around the whole bowl as a smooth arc, which is the single thing
+    # that most gives away a procedural cliff - real bedding is offset panel to
+    # panel. The shader gets the same term through vertex_bed_phase, so the colour
+    # bands step in exactly the same places the geometry does.
+    zz = zz + P["bed_jog"]*per*N.blocky2(X, Y, P["bed_jog_cell"], seed + 58, warp=0.40)
     ph = zz / per
     # Real bedding is not a constant thickness. A smooth non-linear remap of the
     # phase compresses some courses and stretches others; with two incommensurate
@@ -193,7 +240,12 @@ def strata(X, Y, Z, P, seed, jitter2d, warp2d=None, amp2d=None, frac2d=None, out
 
     r0 = bed_resistance(bed, P, seed)
     r1 = bed_resistance(bed + 1.0, P, seed)
-    sw = 0.055 + 0.115*_bed_hash(bed, seed + 503, 11.9)    # shoulder width, in beds
+    # Shoulder width, in beds. This is a RESOLUTION decision, not an art one: a step
+    # narrower than about two voxels is not sampled, it is aliased, and marching
+    # cubes turns it into a smooth wobble whose phase drifts with the grid. That is
+    # what made the wall read as melted wax. Keep the shoulder at or above two
+    # voxels and let the shader's laminae and normal map carry everything finer.
+    sw = P["strata_shoulder_lo"] + P["strata_shoulder_hi"]*_bed_hash(bed, seed + 503, 11.9)
     t = N.smoothstep(1.0 - sw, 1.0, frac)
     prof = r0*(1.0 - t) + r1*t
     # lean each bed out toward its top -> undercut contact
@@ -204,6 +256,15 @@ def strata(X, Y, Z, P, seed, jitter2d, warp2d=None, amp2d=None, frac2d=None, out
     # stack of rounded pillows instead of flat-faced ledges.
     pw = P["strata_parting_w"]
     prof = prof - P["strata_parting"]*np.exp(-(frac/pw)**2)
+    # Break each bed's EDGE into blocks. Up to here every bed protrudes by exactly
+    # the same amount all the way round the cliff, so its outline is a smooth curve
+    # and the face reads as draped cloth. Real bedding fails in slabs: the edge
+    # steps in and out every few metres where blocks have dropped out. Offsetting
+    # the cell lookup by the bed index gives every bed its own independent pattern
+    # of breakage rather than one column of chips running up the wall.
+    prof = prof + P["bed_chip"]*N.blocky2(X + 137.0*bed + 9.0*jitter2d,
+                                          Y - 91.0*bed - 7.0*jitter2d,
+                                          P["bed_chip_cell"], seed + 61)
 
     if out is not None:
         # The colour mask wants the raw profile and the contact lines, not the
@@ -294,6 +355,10 @@ class IslandField:
                  + p["strata_warp_amp2"] * N.fbm2(X, Y, p["strata_warp_freq2"], 3, seed=s+57))
         # where bedding is strong vs where the rock is massive and smooth
         bamp = np.clip(0.30 + 1.15*(0.5 + 0.5*N.fbm2(X, Y, 0.017, 3, seed=s+53)), 0.0, 1.45)
+        # ...and it changes abruptly at the same joints, so one panel of the wall
+        # is strongly ledged and the panel beside it is nearly massive.
+        bamp = np.clip(bamp * (1.0 + 0.45*N.blocky2(X, Y, p["bed_jog_cell"]*1.7,
+                                                    s + 59, warp=0.35)), 0.0, 1.7)
         # vertical fractures: narrow grooves, sparse, cutting across the beds
         fr = N.ridged2(X, Y, p["fracture_freq"], 3, seed=s+54)
         frac = -p["fracture_amp"] * np.clip((fr - 0.42)/0.58, 0.0, 1.0)**1.8
@@ -377,11 +442,21 @@ class IslandField:
         # that: the near walls are always the same distance as the far ones. These
         # spurs are what the reference is actually looking between, and REF_04
         # shows the same rock projecting into the cove at its upper left.
-        for sp in p.get("spurs", ()):
-            ds, ts = capsule_plan(X, Y, sp["a"], sp["b"], sp["r"], want_t=True)
+        for si, sp in enumerate(p.get("spurs", ())):
+            sseed = s + 900 + 37*si
+            ds, ts = prism_plan(X, Y, sp["a"], sp["b"], sp["r"], sseed, Z=Z,
+                                faces=int(p["spur_faces"]),
+                                twist=float(p["spur_twist"]), want_t=True)
             hh = sp["h"]*(1.0 - ts) + sp.get("h_tip", sp["h"]*0.55)*ts
-            top = hh + micro*1.4 + warp*0.20
-            fs = N.smax(ds + detail*0.75, Z - top, 3.0)
+            # A rounded dome top makes the spur a thumb. Break the crest with the
+            # same ridged field the cliffs use so it ends in a jagged arete.
+            top = hh + micro*1.4 + warp*0.20 + p["spur_crest_amp"]*(vflute/max(p["void_flute_amp"], 1e-6))
+            # The spurs are part of the same rock mass as the wall behind them, so
+            # they carry the same bedding and the same vertical solution flutes.
+            # Without this they read as a different material dropped into the shot.
+            sdet = (detail*0.75 + st_bed*p["spur_strata_k"]
+                    + vflute*p["spur_flute_k"]*N.smoothstep(-2.0, 8.0, Z))
+            fs = N.smax(ds + sdet, Z - top, 2.0)
             fs = N.smax(fs, np.float32(p["sea_floor_z"]) - Z, 2.0)
             F = N.smin(F, fs, 3.0)
         return F.astype(np.float32)
@@ -545,7 +620,10 @@ class IslandField:
         jit = N.fbm2(x, y, 0.021, 3, seed=s+41)
         bw = (p["strata_warp_amp"] * N.fbm2(x, y, p["strata_warp_freq"], 3, seed=s+52)
               + p["strata_warp_amp2"] * N.fbm2(x, y, p["strata_warp_freq2"], 3, seed=s+57))
-        return (tx*x + ty*y + p["strata_jitter"]*jit*p["strata_period"] + bw).astype(np.float32)
+        jog = p["bed_jog"]*p["strata_period"]*N.blocky2(x, y, p["bed_jog_cell"],
+                                                        s + 58, warp=0.40)
+        return (tx*x + ty*y + p["strata_jitter"]*jit*p["strata_period"]
+                + bw + jog).astype(np.float32)
 
     def spur_weight(self, verts):
         """1 on the cove buttresses, 0 elsewhere (design-space plan distance)."""
@@ -571,5 +649,5 @@ class IslandField:
         ledge = np.clip(0.35 + 0.65*flat, 0, 1)
         g = np.clip(high * ledge * (0.45 + 0.85*patch), 0, 1)
         sw = self.spur_weight(verts)
-        g = np.maximum(g, 0.96*sw*(0.72 + 0.28*patch))
+        g = np.maximum(g, 0.30*sw*(0.30 + 0.70*patch)*N.smoothstep(24.0, 44.0, z))
         return np.clip(g, 0, 1).astype(np.float32)

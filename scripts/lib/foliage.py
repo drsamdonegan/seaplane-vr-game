@@ -119,7 +119,7 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=11):
     top = pts[-1]
     cr = h*CROWN
     dark = 2 if len(mats) > 2 else 0
-    _blob(bm, top + Vector((0, 0, cr*0.62)), cr*0.74, squash=0.68,
+    _blob(bm, top + Vector((0, 0, cr*0.62)), cr*0.74, squash=0.68, subdiv=2,
           seed=seed+1, lumpy=0.42, mat=0)
     for i in range(clumps):
         a = 2*math.pi*i/clumps + r.rand()*0.9
@@ -127,7 +127,7 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=11):
         spread = cr*(0.52 + 0.42*r.rand())
         off = Vector((math.cos(a), math.sin(a), 0))*spread
         off.z = cr*(0.12 + 1.00*r.rand())
-        _blob(bm, top + off, rad, squash=0.62 + 0.22*r.rand(), subdiv=1,
+        _blob(bm, top + off, rad, squash=0.62 + 0.22*r.rand(), subdiv=2,
               lumpy=0.52, seed=seed+10+i, mat=(dark if r.rand() < 0.42 else 0))
     # Flat shading: the facets of a low-poly clump each catch the sun differently,
     # which is what gives the reference canopy its mottled light/dark texture.

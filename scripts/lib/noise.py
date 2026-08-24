@@ -73,3 +73,23 @@ def pwl(table, x):
     xs = np.array([t[0] for t in table], np.float32)
     ys = np.array([t[1] for t in table], np.float32)
     return np.interp(x, xs, ys).astype(np.float32)
+
+def blocky2(x, y, cell, seed=0, warp=0.0):
+    """Piecewise-CONSTANT 2D value noise: one value per cell, hard edge between.
+
+    fbm2 warps a field smoothly, and smooth is exactly the wrong answer for
+    bedding. Where a fault or a major joint crosses a cliff the courses STEP - the
+    bed on one side does not line up with the bed on the other - and it is that
+    discontinuity, not any amount of undulation, that stops a bedded face from
+    reading as wood grain. `warp` bends the cell boundaries off the lattice so the
+    breaks do not form a visible grid.
+    """
+    x = np.asarray(x, np.float32)/np.float32(cell)
+    y = np.asarray(y, np.float32)/np.float32(cell)
+    if warp:
+        wx = x + warp*fbm2(x, y, 0.7, 2, seed=seed+7)
+        wy = y + warp*fbm2(x, y, 0.7, 2, seed=seed+11)
+        x, y = wx, wy
+    ix = np.floor(x).astype(np.int32); iy = np.floor(y).astype(np.int32)
+    return (_hash(ix, iy, np.zeros_like(ix), seed)*2.0 - 1.0).astype(np.float32)
+

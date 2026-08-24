@@ -69,9 +69,9 @@ P = dict(
                       (95.0, 12.0)],
     bowl_overhang_dir_deg = 85.0,     # plan bearing about the lagoon centre
     bowl_overhang_width_deg = 112.0,   # angular width of the bare overhanging arc
-    bowl_overhang_k = 0.8,            # scale inside that arc: a steeper, bare wall
+    bowl_overhang_k = 0.22,           # scale inside that arc: a near-vertical bare wall
     bowl_bank_k = 1.0,                 # sign/scale outside it
-    void_flute_amp = 0.45,              # vertical runnels on the interior wall
+    void_flute_amp = 0.26,              # vertical runnels on the interior wall
     void_flute_freq = 0.2,
     void_strata_k = 1.0,              # bedding is weaker inside than on the sea face
     # The cove has a second, smaller bay cut into its rear wall: REF_03 is taken
@@ -87,6 +87,17 @@ P = dict(
     # Placed so the REF_03 camera looks BETWEEN them: each tip sits about 25 m out
     # at 24 deg off the view axis with a 4.5 m radius, which is 9 deg of angular
     # width - enough to hold the frame edge without closing over the wall behind.
+    # --- buttress form -------------------------------------------------------
+    # The two masses that frame REF_03 were plan capsules: a cylinder reads as a
+    # stack of tyres however it is textured, because its profile never changes with
+    # angle or with height. They are faceted prisms now, carrying the wall's own
+    # bedding and fluting.
+    spur_faces      = 7,
+    spur_twist      = 0.020,   # radians of facet rotation per metre of height
+    spur_crest_amp  = 3.2,     # jagged arete instead of a rounded dome
+    spur_strata_k   = 1.15,
+    spur_flute_k    = 1.35,
+
     spurs = [   dict(a=(-4.0, 74.0), b=(8.0, 55.0), r=4.6, h=58.0, h_tip=34.0),
                 dict(a=(50.0, 24.0), b=(34.0, 33.5), r=4.6, h=54.0, h_tip=31.0)],
     channel_axis_x = -1.0,
@@ -110,25 +121,67 @@ P = dict(
     peak_radius = 28.0,
     peak_height = 64.0,
     peak_sharpness = 2.2,
+    # Shoulder width in bed units. At voxel_final 0.45 m and a 2.2 m period, 0.20
+    # bed = 0.44 m = one voxel, 0.40 bed = two. Below two the step aliases.
+    strata_shoulder_lo = 0.16,
+    strata_shoulder_hi = 0.20,
+    # Lateral bed offset at major joints, in bed units, and the panel size those
+    # joints break the wall into. 0.42 bed = 0.9 m of step across an 11 m panel.
+    # Per-bed, per-panel edge breakage: how far a bed's outline steps in or out
+    # where blocks have fallen away, and the size of those blocks.
+    bed_chip = 0.12,
+    bed_chip_cell = 3.2,
+    bed_jog = 0.42,
+    bed_jog_cell = 11.0,
     strata_period = 2.2,
-    strata_amp = 0.80,
+    strata_amp = 0.68,
     outer_strata_k = 1.7,      # the sea face keeps more relief than the cove
     bed_wobble_a = 0.55,       # bed thickness varies: phase remap, in beds
     bed_wobble_k1 = 6.3,
     bed_wobble_b = 0.28,
     bed_wobble_k2 = 2.7,
-    strata_line_w = 0.16,      # contact-line half width, in bed fractions
-    strata_line_gain = 0.88,
-    strata_line_fine_gain = 0.58,
+    # Measured span of the bedding tone chain on the REF_03 wall strip. Re-measure
+    # with scripts/24_debug_fac.py after touching _bed_tone.
+    bed_fac_lo = 0.36,
+    bed_fac_hi = 0.98,
+    strata_line_w = 0.115,      # contact-line half width, in bed fractions
+    strata_line_gain = 0.55,
+    strata_line_fine_gain = 0.06,
+    # --- high-frequency rock detail (shader only; below the 0.62 m voxel) -----
+    # Marching cubes cannot carry anything under ~1.5 m, so the surface character
+    # that makes limestone legible at arm's length lives in the normal map.
+    lamina_period     = 0.145,   # m, fine ruling within each bed
+    lamina_width      = 0.085,   # groove half-width as a fraction of the period
+    joint_row_h       = 1.10,    # m, height of one masonry course
+    joint_z_squash    = 3.10,    # blocks are wider than they are tall
+    joint_det_scale   = 0.42,
+    joint_det_width   = 0.040,
+    flute_det_scale   = 0.62,
+    det_joint_gain    = 0.32,
+    det_flute_gain    = 0.10,
+    det_lamina_gain   = 0.30,
+    det_rug_gain      = 0.60,
+    det_pit_gain      = 0.35,
+    bump_coarse_str   = 0.90,
+    bump_coarse_dist  = 0.42,
+    bump_fine_str     = 0.75,
+    bump_fine_dist    = 0.055,
+    groove_dirt       = 0.30,
+    # Dry limestone scatters almost everything it receives. Anything under ~0.55
+    # here reads as wet plastic, which is what the framing buttresses were doing.
+    rock_rough_dry    = 0.94,
+    rock_rough_wet    = 0.68,
+    rock_specular     = 0.14,
+
     joint_scale = 0.06,        # vertical fracture spacing ~11 m
     joint_width = 0.06,
-    joint_gain = 0.26,
+    joint_gain = 0.11,
     strata_fine_div = 5.0,     # laminae per massive bed
-    strata_fine_amp = 0.1,
-    strata_master_every = 0.19,
-    strata_master_gain = 0.88,
+    strata_fine_amp = 0.0,
+    strata_master_every = 0.17,
+    strata_master_gain = 0.95,
     strata_lean = 0.1,
-    strata_parting = 0.22,
+    strata_parting = 0.13,
     strata_parting_w = 0.055,
     strata_tilt = (0.018, -0.011),
     strata_jitter = 0.72,
@@ -162,7 +215,7 @@ P = dict(
     deep_z = -34.0,
     voxel_blockout = 1.6,
     voxel_working = 0.95,
-    voxel_final = 0.62,
+    voxel_final = 0.45,
 )
 
 # ------------------------------------------------------------------ cameras
