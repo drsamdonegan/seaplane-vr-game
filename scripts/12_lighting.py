@@ -65,10 +65,12 @@ def sky_world(strength, cloud_cover=0.52, cloud_gain=1.0, cloud_height=1.0):
     # ---- gradient ----------------------------------------------------------
     ramp = nd("ShaderNodeValToRGB", -260, 160); ramp.color_ramp.interpolation = 'EASE'
     e = ramp.color_ramp.elements
-    e[0].position = 0.00; e[0].color = L("sky_horizon", 1.20)
-    e[1].position = 1.00; e[1].color = L("sky_zenith", 1.70)
-    b1 = ramp.color_ramp.elements.new(0.10); b1.color = L("sky_zenith", 3.10)
-    b2 = ramp.color_ramp.elements.new(0.40); b2.color = L("sky_zenith", 2.40)
+    # REF_03 looks steeply upward, where the reference sky is a pale teal crowded
+    # with cumulus - not the deep saturated blue a straight zenith gradient gives.
+    e[0].position = 0.00; e[0].color = L("sky_horizon", 1.35)
+    e[1].position = 1.00; e[1].color = L("sky_zenith", 2.30)
+    b1 = ramp.color_ramp.elements.new(0.10); b1.color = L("sky_zenith", 3.60)
+    b2 = ramp.color_ramp.elements.new(0.40); b2.color = L("sky_zenith", 3.00)
     mr = nd("ShaderNodeMapRange", -460, 160)
     sv(mr, 1, -0.02); sv(mr, 2, 0.75)
     nt.links.new(sep.outputs["Z"], mr.inputs[0])
@@ -91,8 +93,9 @@ def sky_world(strength, cloud_cover=0.52, cloud_gain=1.0, cloud_height=1.0):
     sv(n1, "Scale", 1.35); sv(n1, "Detail", 8.0); sv(n1, "Roughness", 0.58)
     nt.links.new(comb.outputs["Vector"], n1.inputs["Vector"])
     cr = nd("ShaderNodeValToRGB", 340, -210)
+    # NOTE: cloud_cover is a THRESHOLD - lower means more cloud, not less.
     cr.color_ramp.elements[0].position = max(0.0, cloud_cover - 0.02)
-    cr.color_ramp.elements[1].position = min(1.0, cloud_cover + 0.20)
+    cr.color_ramp.elements[1].position = min(1.0, cloud_cover + 0.24)
     nt.links.new(n1.outputs["Fac"], cr.inputs["Fac"])
     # fade the deck out toward the horizon and toward the zenith
     fade = nd("ShaderNodeMapRange", 340, -420)
@@ -122,7 +125,10 @@ def sun(strength, elev, azim):
     sd = bpy.data.lights.get("SUN_Key") or bpy.data.lights.new("SUN_Key", 'SUN')
     sd.energy = strength
     sd.angle = math.radians(1.2)
-    sd.color = (1.0, 0.955, 0.885)
+    # Tropical midday sun, warmed slightly: the references' limestone reads
+    # 1.00 : 0.94 : 0.67 in linear and a neutral key plus a blue sky fill was
+    # rendering it 1.00 : 1.00 : 0.95, i.e. grey.
+    sd.color = (1.0, 0.930, 0.822)
     ob = bpy.data.objects.get("SUN_Key")
     if ob is None:
         ob = bpy.data.objects.new("SUN_Key", sd); c.objects.link(ob)
@@ -135,7 +141,9 @@ def sun(strength, elev, azim):
     fd.angle = math.radians(28.0)
     # A strongly blue fill washed the warm limestone to neutral grey and pushed
     # the canopy toward sage. Keep the sky bounce, but much less saturated.
-    fd.color = (0.80, 0.88, 1.0)
+    # Even at 7.5 % the blue fill was pushing shaded limestone to sRGB B=123 where
+    # the reference sits at 86. Keep the sky bounce nearly neutral.
+    fd.color = (0.94, 0.955, 1.0)
     fo = bpy.data.objects.get("SUN_Fill")
     if fo is None:
         fo = bpy.data.objects.new("SUN_Fill", fd); c.objects.link(fo)

@@ -30,7 +30,7 @@ KEY = 1.62
 # The earlier albedos were far too orange for the rock (1.00 : 0.80 : 0.44), which
 # is what made the cliffs read as sandstone rather than limestone.
 ALBEDO = {
-    "limestone_lit":   (0.800, 0.762, 0.578),   # warm ivory, measured off REF_03
+    "limestone_lit":   (0.815, 0.770, 0.566),   # warm ivory, measured off REF_03
     "limestone_bed":   (0.105, 0.106, 0.084),   # recessed darker bed
     "limestone_band":  (0.262, 0.238, 0.180),   # warm grey-brown course
     "limestone_warm":  (0.845, 0.778, 0.556),   # warm drift, still not orange
@@ -43,7 +43,7 @@ ALBEDO = {
     "canopy_mid":      (0.070, 0.156, 0.030),
     "canopy_dark":     (0.030, 0.084, 0.019),
     "palm_leaf":       (0.106, 0.226, 0.042),
-    "sand":            (0.865, 0.796, 0.562),
+    "sand":            (0.620, 0.572, 0.404),
     "sand_damp":       (0.300, 0.282, 0.235),
 }
 
@@ -119,7 +119,33 @@ def strata_nodes(nt, x=-1500, y=-400):
     return tex, frac
 
 
-def _bed_tone(nt, add, period, div):
+def _bed_phase_remap(nt, add, period, x=300, y=2100):
+    """z -> bed phase, with the same non-linear wobble island_field.strata() uses."""
+    d0 = _n(nt, "ShaderNodeMath", x, y, operation='DIVIDE'); _in(d0, 1, period)
+    nt.links.new(add.outputs[0], d0.inputs[0])
+    def wob(k, phase, xx, yy):
+        m = _n(nt, "ShaderNodeMath", xx, yy, operation='MULTIPLY')
+        _in(m, 1, 2.0*math.pi/k)
+        nt.links.new(d0.outputs[0], m.inputs[0])
+        a = _n(nt, "ShaderNodeMath", xx+150, yy, operation='ADD'); _in(a, 1, phase)
+        nt.links.new(m.outputs[0], a.inputs[0])
+        sn = _n(nt, "ShaderNodeMath", xx+300, yy, operation='SINE')
+        nt.links.new(a.outputs[0], sn.inputs[0])
+        return sn
+    s1 = wob(P["bed_wobble_k1"], 0.0, x+160, y+160)
+    s2 = wob(P["bed_wobble_k2"], 1.1, x+160, y+320)
+    m1 = _n(nt, "ShaderNodeMath", x+620, y+160, operation='MULTIPLY'); _in(m1, 1, P["bed_wobble_a"])
+    nt.links.new(s1.outputs[0], m1.inputs[0])
+    m2 = _n(nt, "ShaderNodeMath", x+620, y+320, operation='MULTIPLY'); _in(m2, 1, P["bed_wobble_b"])
+    nt.links.new(s2.outputs[0], m2.inputs[0])
+    a1 = _n(nt, "ShaderNodeMath", x+780, y+80, operation='ADD')
+    nt.links.new(d0.outputs[0], a1.inputs[0]); nt.links.new(m1.outputs[0], a1.inputs[1])
+    a2 = _n(nt, "ShaderNodeMath", x+940, y+80, operation='ADD')
+    nt.links.new(a1.outputs[0], a2.inputs[0]); nt.links.new(m2.outputs[0], a2.inputs[1])
+    return a2          # bed phase, in beds
+
+
+def _bed_tone(nt, ph, div):
     """Per-bed tone, hashed off the bed INDEX at pixel resolution.
 
     The vertex R mask can only carry bedding as a value interpolated across
@@ -129,11 +155,8 @@ def _bed_tone(nt, add, period, div):
     and hashing it gives one flat tone per bed with a crisp contact, and hashing
     floor(bed/4) as well groups them into thicker units the way real bedding does.
     """
-    div_n = _n(nt, "ShaderNodeMath", 460, 1700, operation='DIVIDE')
-    _in(div_n, 1, period)
-    nt.links.new(add.outputs[0], div_n.inputs[0])
     flo = _n(nt, "ShaderNodeMath", 620, 1700, operation='FLOOR')
-    nt.links.new(div_n.outputs[0], flo.inputs[0])
+    nt.links.new(ph.outputs[0], flo.inputs[0])
     wn = _n(nt, "ShaderNodeTexWhiteNoise", 780, 1700, noise_dimensions='1D')
     nt.links.new(flo.outputs[0], wn.inputs["W"])
     # coarser grouping -> massive units
@@ -144,9 +167,9 @@ def _bed_tone(nt, add, period, div):
     wn2 = _n(nt, "ShaderNodeTexWhiteNoise", 940, 1560, noise_dimensions='1D')
     nt.links.new(gfl.outputs[0], wn2.inputs["W"])
     # laminae inside the bed
-    divf = _n(nt, "ShaderNodeMath", 460, 1420, operation='DIVIDE')
-    _in(divf, 1, period/div)
-    nt.links.new(add.outputs[0], divf.inputs[0])
+    divf = _n(nt, "ShaderNodeMath", 460, 1420, operation='MULTIPLY')
+    _in(divf, 1, div)
+    nt.links.new(ph.outputs[0], divf.inputs[0])
     ffl = _n(nt, "ShaderNodeMath", 620, 1420, operation='FLOOR')
     nt.links.new(divf.outputs[0], ffl.inputs[0])
     wn3 = _n(nt, "ShaderNodeTexWhiteNoise", 780, 1420, noise_dimensions='1D')
@@ -182,8 +205,9 @@ def _bed_lines(nt, tex, csep, ramp):
     add = _n(nt, "ShaderNodeMath", 300, 900, operation='ADD')
     nt.links.new(xyz.outputs["Z"], add.inputs[0])
     nt.links.new(csep.outputs["Green"], add.inputs[1])
+    ph = _bed_phase_remap(nt, add, P["strata_period"])
 
-    tone = _bed_tone(nt, add, P["strata_period"], P["strata_fine_div"])
+    tone = _bed_tone(nt, ph, P["strata_fine_div"])
     # Lateral break-up: a real bed thins and dies out along its length instead of
     # running as a uniform stripe all the way round the cliff.
     lat = _n(nt, "ShaderNodeTexNoise", 1400, 1900, noise_dimensions='3D')
@@ -197,11 +221,8 @@ def _bed_lines(nt, tex, csep, ramp):
     nt.links.new(latmix.outputs[0], bias.inputs[2])
     nt.links.new(csep.outputs["Red"], bias.inputs[3])
     nt.links.new(bias.outputs[0], ramp.inputs["Fac"])
-    div = _n(nt, "ShaderNodeMath", 460, 900, operation='DIVIDE')
-    _in(div, 1, P["strata_period"])
-    nt.links.new(add.outputs[0], div.inputs[0])
     fr = _n(nt, "ShaderNodeMath", 620, 900, operation='FRACT')
-    nt.links.new(div.outputs[0], fr.inputs[0])
+    nt.links.new(ph.outputs[0], fr.inputs[0])
     inv = _n(nt, "ShaderNodeMath", 620, 760, operation='SUBTRACT'); _in(inv, 0, 1.0)
     nt.links.new(fr.outputs[0], inv.inputs[1])
     mn = _n(nt, "ShaderNodeMath", 780, 860, operation='MINIMUM')
@@ -214,9 +235,9 @@ def _bed_lines(nt, tex, csep, ramp):
     nt.links.new(mn.outputs[0], line.inputs["Value"])
     # A second contact set at the laminae spacing, so the face carries fine ruling
     # inside the massive beds the way the reference wall does.
-    div2 = _n(nt, "ShaderNodeMath", 460, 1200, operation='DIVIDE')
-    _in(div2, 1, P["strata_period"]/P["strata_fine_div"])
-    nt.links.new(add.outputs[0], div2.inputs[0])
+    div2 = _n(nt, "ShaderNodeMath", 460, 1200, operation='MULTIPLY')
+    _in(div2, 1, P["strata_fine_div"])
+    nt.links.new(ph.outputs[0], div2.inputs[0])
     fr2 = _n(nt, "ShaderNodeMath", 620, 1200, operation='FRACT')
     nt.links.new(div2.outputs[0], fr2.inputs[0])
     inv2 = _n(nt, "ShaderNodeMath", 620, 1320, operation='SUBTRACT'); _in(inv2, 0, 1.0)
@@ -300,11 +321,11 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     # warm grey-brown band, dull ivory, bright ivory. The middle stop is what was
     # missing - without a warm mid-tone the face is only white and shadow.
     e[0].position = 0.00; e[0].color = AL("limestone_bed", 0.65)
-    e[1].position = 1.00; e[1].color = AL("limestone_lit", 1.10)
-    e2 = ramp.color_ramp.elements.new(0.22); e2.color = AL("limestone_bed", 1.50)
-    e3 = ramp.color_ramp.elements.new(0.40); e3.color = AL("limestone_band")
-    e4 = ramp.color_ramp.elements.new(0.56); e4.color = AL("limestone_lit", 0.80)
-    e5 = ramp.color_ramp.elements.new(0.74); e5.color = AL("limestone_lit", 0.98)
+    e[1].position = 1.00; e[1].color = AL("limestone_lit", 1.12)
+    e2 = ramp.color_ramp.elements.new(0.12); e2.color = AL("limestone_bed", 1.50)
+    e3 = ramp.color_ramp.elements.new(0.24); e3.color = AL("limestone_band")
+    e4 = ramp.color_ramp.elements.new(0.38); e4.color = AL("limestone_lit", 0.86)
+    e5 = ramp.color_ramp.elements.new(0.56); e5.color = AL("limestone_lit", 1.02)
     # Fac is wired in _bed_lines(), which builds the per-bed tone; the vertex R mask
     # is folded in there as a low-frequency bias so large stretches of the cliff
     # still drift lighter and darker.
@@ -341,7 +362,9 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     wet = _n(nt, "ShaderNodeMix", -60, -300, data_type='RGBA', blend_type='MULTIPLY')
     nt.links.new(sep.outputs["Blue"], wet.inputs["Factor"])
     nt.links.new(rmix.outputs[2], wet.inputs[6])
-    wetc = _n(nt, "ShaderNodeRGB", -250, -1050); wetc.outputs[0].default_value = (0.50, 0.52, 0.55, 1)
+    # Wet limestone is genuinely dark - REF_03's framing buttresses read sRGB ~20/34/29
+    # against a wall at 164. A 0.5 multiplier was nowhere near enough.
+    wetc = _n(nt, "ShaderNodeRGB", -250, -1050); wetc.outputs[0].default_value = (0.20, 0.23, 0.22, 1)
     nt.links.new(wetc.outputs[0], wet.inputs[7])
 
     # --- G mask: moss on ledges ---------------------------------------------

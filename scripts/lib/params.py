@@ -87,8 +87,8 @@ P = dict(
     # Placed so the REF_03 camera looks BETWEEN them: each tip sits about 25 m out
     # at 24 deg off the view axis with a 4.5 m radius, which is 9 deg of angular
     # width - enough to hold the frame edge without closing over the wall behind.
-    spurs = [   dict(a=(-2.0, 70.0), b=(8.7, 57.9), r=3.5, h=36.0),
-                dict(a=(46.0, 26.0), b=(35.8, 35.1), r=3.5, h=33.0)],
+    spurs = [   dict(a=(-4.0, 74.0), b=(8.0, 55.0), r=4.6, h=58.0, h_tip=34.0),
+                dict(a=(50.0, 24.0), b=(34.0, 33.5), r=4.6, h=54.0, h_tip=31.0)],
     channel_axis_x = -1.0,
     channel_y_inner = -8.0,
     channel_y_mouth = -104.0,
@@ -111,8 +111,12 @@ P = dict(
     peak_height = 64.0,
     peak_sharpness = 2.2,
     strata_period = 2.2,
-    strata_amp = 0.34,
+    strata_amp = 0.62,
     outer_strata_k = 1.7,      # the sea face keeps more relief than the cove
+    bed_wobble_a = 0.55,       # bed thickness varies: phase remap, in beds
+    bed_wobble_k1 = 6.3,
+    bed_wobble_b = 0.28,
+    bed_wobble_k2 = 2.7,
     strata_line_w = 0.16,      # contact-line half width, in bed fractions
     strata_line_gain = 0.88,
     strata_line_fine_gain = 0.58,
@@ -121,8 +125,8 @@ P = dict(
     joint_gain = 0.26,
     strata_fine_div = 5.0,     # laminae per massive bed
     strata_fine_amp = 0.1,
-    strata_master_every = 0.14,
-    strata_master_gain = 0.52,
+    strata_master_every = 0.19,
+    strata_master_gain = 0.62,
     strata_lean = 0.1,
     strata_parting = 0.22,
     strata_parting_w = 0.055,

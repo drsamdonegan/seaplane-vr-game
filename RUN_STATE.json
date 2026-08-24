@@ -70,18 +70,26 @@
   ],
   "blockers": [],
   "last_successful_render": "renders/final",
-  "iteration": 79,
+  "iteration": 88,
   "method": "SDF (numpy) -> marching cubes -> Blender; silhouette-IoU parameter solver; render-compare-correct loop",
   "updated": "2026-08-23 21:42:41",
   "focus": "REF_03 interior cliffs (user priority), then REF_04 / REF_06",
   "notes": [
     "Seaplane: the supplied Savoia S.21 GLB replaces the block proxy (scripts/18_seaplane_asset.py -> assets/Seaplane_S21.blend, 11.5 m span, 260k tris, textures external in textures/seaplane/).",
     "Lagoon retuned from 105 m to 76 m across; a rear alcove and two rock buttresses were added, which is what REF_03 is framed between.",
-    "Bedding relief cut from 1.4 m to ~0.3 m on a 2.2 m bed: the wall was a 37 degree staircase, not a cliff. The lamination now comes from colour."
+    "Bedding relief cut from 1.4 m to ~0.3 m on a 2.2 m bed: the wall was a 37 degree staircase, not a cliff. The lamination now comes from colour.",
+    "Bed thickness now varies: a shared non-linear phase remap in island_field.strata() and 07_materials._bed_phase_remap() keeps geometry and colour registered.",
+    "Colour is measured, not guessed. REF_03 wall p50 render (168,164,140) vs reference (176,171,147); p95 within ~15 levels. Canopy was 1.8x too bright in linear before the fix; limestone was far too orange."
   ],
   "fixed_defects": [
     "07_materials.py built the leaf/bark/sand materials but never assigned them, so Blender dropped them as zero-user datablocks on save and the whole canopy rendered as one flat clay green. Fixed with use_fake_user.",
     "setup_render() forced view_transform=AgX + look=Punchy + exposure=0 on every render, discarding the grade 12_lighting.py had saved. That capped the brightest rock ~30 sRGB levels below the reference and made every colour calibration meaningless.",
     "_bed_lines() rewired the shader graph with `l.from_node is ramp`; bpy returns a fresh wrapper per access so the test never matched and every bedding contact line was computed and then discarded."
+  ],
+  "open_items": [
+    "REF_03 shaded rock still reads blue (sRGB B 116 vs 86) - sky ambient.",
+    "The framing buttresses are darker than they were but not the near-black of the reference (p50 67 vs 20).",
+    "Tightening the cove for REF_03 cost REF_06 some of its open bay; the lagoon is 76 x 65 m against a 75-95 m target on the short axis.",
+    "Unreal export has not been re-run since the geometry changed."
   ]
 }

@@ -74,15 +74,22 @@ def _ellipse_field(X, Y, cx, cy, rx, ry, rot_deg):
     return ((k - 1.0) * min(rx, ry)).astype(np.float32)
 
 
-def capsule_plan(X, Y, a, b, r):
-    """Signed distance in plan to a thick line segment: a rock spur or buttress."""
+def capsule_plan(X, Y, a, b, r, want_t=False):
+    """Signed distance in plan to a thick line segment: a rock spur or buttress.
+
+    `want_t` also returns the 0..1 position along the segment, which the spur
+    builder uses to taper height and width from root to tip - a buttress that
+    keeps full height all the way out reads as a freestanding tower, not as part
+    of the wall it springs from.
+    """
     ax, ay = a; bx, by = b
     pax = X - ax; pay = Y - ay
     bax = bx - ax; bay = by - ay
     denom = bax*bax + bay*bay + 1e-9
     t = np.clip((pax*bax + pay*bay)/denom, 0.0, 1.0)
     dx = pax - t*bax; dy = pay - t*bay
-    return (np.sqrt(dx*dx + dy*dy) - r).astype(np.float32)
+    d = (np.sqrt(dx*dx + dy*dy) - r).astype(np.float32)
+    return (d, t.astype(np.float32)) if want_t else d
 
 
 def channel_axis_at(y, P):
@@ -146,7 +153,11 @@ def bed_resistance(b, P, seed):
     r = _bed_hash(b, seed + 501, 3.7)
     m = _bed_hash(np.floor(b*P["strata_master_every"]), seed + 502, 5.3)
     master = np.clip((m - 0.55)/0.45, 0.0, 1.0)**1.4
-    return (0.26 + 0.62*r + P["strata_master_gain"]*master).astype(np.float32)
+    # Ordinary beds sit nearly flush with each other and only the master courses
+    # stand proud. Spreading the relief evenly across every bed is what produced a
+    # uniform "wood grain" face; real bedding is mostly flat rock punctuated by a
+    # few resistant ledges.
+    return (0.52 + 0.20*r + P["strata_master_gain"]*master).astype(np.float32)
 
 
 def strata(X, Y, Z, P, seed, jitter2d, warp2d=None, amp2d=None, frac2d=None, out=None):
@@ -171,6 +182,12 @@ def strata(X, Y, Z, P, seed, jitter2d, warp2d=None, amp2d=None, frac2d=None, out
     if warp2d is not None:
         zz = zz + warp2d                                   # beds undulate in plan
     ph = zz / per
+    # Real bedding is not a constant thickness. A smooth non-linear remap of the
+    # phase compresses some courses and stretches others; with two incommensurate
+    # periods the pattern never visibly repeats. The shader applies the SAME remap
+    # (see 07_materials._bed_phase_remap) so colour and geometry stay registered.
+    ph = (ph + P["bed_wobble_a"]*np.sin(ph*(2*math.pi/P["bed_wobble_k1"]))
+             + P["bed_wobble_b"]*np.sin(ph*(2*math.pi/P["bed_wobble_k2"]) + 1.1))
     bed = np.floor(ph)
     frac = (ph - bed).astype(np.float32)
 
@@ -361,8 +378,9 @@ class IslandField:
         # spurs are what the reference is actually looking between, and REF_04
         # shows the same rock projecting into the cove at its upper left.
         for sp in p.get("spurs", ()):
-            ds = capsule_plan(X, Y, sp["a"], sp["b"], sp["r"])
-            top = sp["h"] + micro*1.4 + warp*0.20
+            ds, ts = capsule_plan(X, Y, sp["a"], sp["b"], sp["r"], want_t=True)
+            hh = sp["h"]*(1.0 - ts) + sp.get("h_tip", sp["h"]*0.55)*ts
+            top = hh + micro*1.4 + warp*0.20
             fs = N.smax(ds + detail*0.75, Z - top, 3.0)
             fs = N.smax(fs, np.float32(p["sea_floor_z"]) - Z, 2.0)
             F = N.smin(F, fs, 3.0)
@@ -536,7 +554,9 @@ class IslandField:
         w = np.zeros(len(verts), np.float32)
         for sp in p.get("spurs", ()):
             d = capsule_plan(v[:, 0], v[:, 1], sp["a"], sp["b"], sp["r"])
-            w = np.maximum(w, N.smoothstep(7.0, -1.0, d))
+            # generous falloff: the displaced surface of a spur sits several metres
+            # outside its plan capsule, and a tight mask left that skin unmarked
+            w = np.maximum(w, N.smoothstep(13.0, 1.0, d))
         return np.clip(w, 0.0, 1.0).astype(np.float32)
 
     def vertex_moss(self, verts, normals):
