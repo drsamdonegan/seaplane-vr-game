@@ -409,7 +409,7 @@ def material(palette):
     # A power on the transmittance, because the surface is rough: a wave field
     # presents a spread of local incidence angles, so the water-leaving radiance
     # falls off faster with view angle than a flat Fresnel term predicts.
-    fgpow = nd("ShaderNodeMath", 440, 20, operation='POWER'); sv(fgpow, 1, 1.3)
+    fgpow = nd("ShaderNodeMath", 440, 20, operation='POWER'); sv(fgpow, 1, 1.6)
     nt.links.new(fginv.outputs[0], fgpow.inputs[0])
     fgcol = nd("ShaderNodeCombineColor", 440, -120)
     for nm in ("Red", "Green", "Blue"):

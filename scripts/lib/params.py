@@ -385,7 +385,11 @@ CAMERAS = {
         # far wall and a 60 m cliff fills the frame - which is why this view kept
         # reading as a wall rather than a bowl however the wall was shaped. Moved
         # to the rim opposite the beach: 54 m of water in front of the lens.
-        loc=(-16.90, 8.20, 1.40), rot=(112.00, 0.00, -37.00), lens=18.00,
+        # PROBED along the view ray: at the rim the bed is only 1-5 m down for the
+        # first six metres, so the bottom of the frame was shallow bright water
+        # over a pale bed - 87 green against the reference's 52. Ten metres
+        # further in the bed is 12-16 m down, which is what T1's foreground is.
+        loc=(-8.90, 14.20, 1.40), rot=(112.00, 0.00, -37.00), lens=18.00,
         res=(1448, 1086), ref="REF_03_INTERIOR_UPWARD"),
     # REF_04 is internally inconsistent with the other references on scale: read
     # against the seaplane its lagoon is only ~30 m across, yet it shows no ocean
