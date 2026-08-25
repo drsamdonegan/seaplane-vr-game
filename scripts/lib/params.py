@@ -295,10 +295,10 @@ P = dict(
     beach_ramp_z = 15.0,      # metres the shelving ramp falls below the waterline
     beach_ramp_u = 2.40,     # vestigial; the ramp is keyed to absolute distance now
     beach_ramp_d0 = 6.50,    # m inside the rim where the shelving starts
-    beach_ramp_d1 = 21.00,   # ...and where it reaches full depth
+    beach_ramp_d1 = 15.00,   # ...and where it reaches full depth
     beach_ramp_pow = 2.0,      # ...over this many beach_widths
     beach_back_z = 1.1,
-    lagoon_floor_z = -12.5,
+    lagoon_floor_z = -16.0,
     lagoon_floor_tilt = (-0.9, -1.0),
     channel_floor_z = -5.2,
     shelf_radius = 126.0,
@@ -393,7 +393,10 @@ CAMERAS = {
     # the compromise - the cove reads at the right proportion and only a little
     # ocean shows at the corners. See reports/REFERENCE_ANALYSIS.md.
     "CAM_REF_04_LAGOON_TOPDOWN": dict(
-        loc=(2.00, 16.00, 158.0), rot=(9.00, 0.00, 2.00), lens=30.90,
+        # The pool is 48 m across now, so at 158 m it filled 5% of frame against
+        # T4's 15%. 70 m puts a 74 m-wide frame round a 48 m pool, which is T4's
+        # proportion.
+        loc=(0.00, 19.00, 112.0), rot=(9.00, 0.00, 2.00), lens=30.90,
         res=(1536, 961), ref="REF_04_LAGOON_TOPDOWN"),
     "CAM_REF_05_CAVE_PASSAGE": dict(
         loc=(2.71, -50.0, 1.60), rot=(91.50, 0.00, 0.00), lens=35.00,

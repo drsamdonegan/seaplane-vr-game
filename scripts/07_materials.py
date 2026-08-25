@@ -30,10 +30,10 @@ KEY = 1.62
 # The earlier albedos were far too orange for the rock (1.00 : 0.80 : 0.44), which
 # is what made the cliffs read as sandstone rather than limestone.
 ALBEDO = {
-    "limestone_lit":   (0.790, 0.690, 0.430),   # warm ivory, measured off REF_03/REF_06
+    "limestone_lit":   (0.630, 0.545, 0.336),   # warm ivory, measured off REF_03/REF_06
     "limestone_bed":   (0.068, 0.069, 0.054),   # recessed darker bed
     "limestone_band":  (0.430, 0.398, 0.312),   # warm grey course
-    "limestone_warm":  (0.810, 0.715, 0.460),   # warm drift, still not orange
+    "limestone_warm":  (0.648, 0.572, 0.367),   # warm drift, still not orange
     "limestone_alt":   (0.300, 0.296, 0.240),
     "limestone_mottle":(0.470, 0.452, 0.372),   # grey-green blotching on the pale rock
     # Measured against the reference masks on REF_01/04/06: the canopy was
@@ -44,8 +44,8 @@ ALBEDO = {
     "canopy_mid":      (0.076, 0.118, 0.044),
     "canopy_dark":     (0.023, 0.047, 0.021),
     "palm_leaf":       (0.080, 0.120, 0.034),
-    "sand":            (0.554, 0.532, 0.466),
-    "sand_damp":       (0.443, 0.425, 0.372),
+    "sand":            (0.430, 0.413, 0.362),
+    "sand_damp":       (0.344, 0.330, 0.290),
 }
 
 def AL(name, mul=1.0):   # "A" collides with the argparse Namespace at module scope
@@ -1450,6 +1450,39 @@ def mat_leaf(name, lit, shade):
     trans = _n(nt, "ShaderNodeBsdfTranslucent", 220, -120); _in(trans, "Color", shade)
     nt.links.new(lith.outputs["Color"], diff.inputs["Color"])
     nt.links.new(shh.outputs["Color"], trans.inputs["Color"])
+    # LEAF RELIEF. The crown is built from clumps, and a clump is a smooth
+    # icosphere: at twenty metres it reads as a pale green BALL, which is what made
+    # the canopy look like moss. Two scales of bump - 20 cm sprays and 3 cm leaves -
+    # break the surface up so a clump shades like foliage instead of like a sphere.
+    ltex = _n(nt, "ShaderNodeTexCoord", -420, -520)
+    lf1 = _n(nt, "ShaderNodeTexNoise", -240, -460, noise_dimensions='3D', label="leaf sprays")
+    _in(lf1, "Scale", 5.0); _in(lf1, "Detail", 6.0); _in(lf1, "Roughness", 0.72)
+    nt.links.new(ltex.outputs["Object"], lf1.inputs["Vector"])
+    lf2 = _n(nt, "ShaderNodeTexNoise", -240, -640, noise_dimensions='3D', label="leaves")
+    _in(lf2, "Scale", 34.0); _in(lf2, "Detail", 5.0); _in(lf2, "Roughness", 0.65)
+    nt.links.new(ltex.outputs["Object"], lf2.inputs["Vector"])
+    lmix = _n(nt, "ShaderNodeMix", -60, -520, data_type='FLOAT')
+    _in(lmix, "Factor", 0.45)
+    nt.links.new(lf1.outputs["Fac"], lmix.inputs[2])
+    nt.links.new(lf2.outputs["Fac"], lmix.inputs[3])
+    lbump = _n(nt, "ShaderNodeBump", 80, -520)
+    _in(lbump, "Strength", 1.0); _in(lbump, "Distance", 0.22)
+    nt.links.new(lmix.outputs[0], lbump.inputs["Height"])
+    nt.links.new(lbump.outputs["Normal"], diff.inputs["Normal"])
+    # ...and the same noise in the COLOUR, because a bump alone barely shades a
+    # leaf clump under a sky-dominated rig.
+    lsh = _n(nt, "ShaderNodeMath", -60, -700, operation='MULTIPLY'); _in(lsh, 1, 0.85)
+    nt.links.new(lmix.outputs[0], lsh.inputs[0])
+    lsa = _n(nt, "ShaderNodeMath", 80, -700, operation='ADD'); _in(lsa, 1, 0.58)
+    nt.links.new(lsh.outputs[0], lsa.inputs[0])
+    lsc = _n(nt, "ShaderNodeCombineColor", 220, -700)
+    for nm_ in ("Red", "Green", "Blue"):
+        nt.links.new(lsa.outputs[0], lsc.inputs[nm_])
+    lmul = _n(nt, "ShaderNodeMix", 60, 160, data_type='RGBA', blend_type='MULTIPLY')
+    _in(lmul, "Factor", 1.0)
+    nt.links.new(lith.outputs["Color"], lmul.inputs[6])
+    nt.links.new(lsc.outputs["Color"], lmul.inputs[7])
+    nt.links.new(lmul.outputs[2], diff.inputs["Color"])
     # Enough translucency that back-lit clumps stay luminous, not so much that the
     # canopy loses its self-shadowing: the references' canopy spans a 7:1 range
     # between sunlit and shaded crowns, and a high translucency mix flattens it.

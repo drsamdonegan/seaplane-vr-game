@@ -200,7 +200,7 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
     # the lower clumps gives the crown its own interior shadow without relying on
     # ray-traced occlusion between neighbours.
     ch = cr*0.62                                   # umbrella: wider than tall
-    nb = int(clumps*1.6)
+    nb = int(clumps*3.2)
     lobes = []
     for i in range(nb):
         # rejection-sample inside the ellipsoid, biased outward so the surface is
@@ -211,13 +211,13 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
                 break
         frac = u.length
         off = Vector((u.x*cr, u.y*cr, u.z*ch*0.85 + ch*0.55))
-        rad = cr*(0.30 - 0.12*frac)*(0.75 + 0.5*r.rand())
+        rad = cr*(0.20 - 0.08*frac)*(0.70 + 0.6*r.rand())
         # lower and inner clumps take the dark tone: that IS the crown's shadow
         below = (off.z - ch*0.55) / max(ch, 1e-3)
         pdark = 0.72 - 0.55*below - 0.25*frac
         m = deep if r.rand() < pdark*0.55 else (dark if r.rand() < pdark else 0)
         _blob(bm, top + off, rad, squash=0.62 + 0.22*r.rand(),
-              subdiv=(2 if frac > 0.72 else 1), lumpy=0.62, seed=seed+10+i, mat=m)
+              subdiv=(2 if frac > 0.72 else 1), lumpy=0.85, seed=seed+10+i, mat=m)
         if frac > 0.66:
             lobes.append((top + off, rad))
 
@@ -275,12 +275,14 @@ def palm(name, seed=0, height=13.0, mats=(), lean=0.20, fronds=10):
 def shrub(name, seed=0, height=1.9, mats=()):
     r = _rng(seed); bm = bmesh.new()
     h = height*(0.7+0.6*r.rand())
-    for i in range(4):
-        a = 2*math.pi*i/4 + r.rand()
-        off = Vector((math.cos(a), math.sin(a), 0))*h*(0.18+0.30*r.rand())
-        off.z = h*(0.35+0.45*r.rand())
-        _blob(bm, off, h*(0.32+0.20*r.rand()), squash=0.62, subdiv=1,
-              lumpy=0.42, seed=seed+i, mat=0)
+    # Nine small lumpy clumps instead of four big smooth ones: at h*0.32-0.52 each
+    # blob was up to 2.7 m across and read as a ball rather than as a bush.
+    for i in range(9):
+        a = 2*math.pi*i/9 + r.rand()
+        off = Vector((math.cos(a), math.sin(a), 0))*h*(0.20+0.34*r.rand())
+        off.z = h*(0.22+0.55*r.rand())
+        _blob(bm, off, h*(0.16+0.13*r.rand()), squash=0.58, subdiv=1,
+              lumpy=0.80, seed=seed+i, mat=(2 if len(mats) > 2 and r.rand() < 0.45 else 0))
     return _finish(bm, name, mats)
 
 

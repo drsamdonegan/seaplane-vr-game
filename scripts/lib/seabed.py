@@ -45,7 +45,7 @@ def height(X, Y, P, seed):
     # boulder on the near half of the lagoon floor and the far half is navy; a floor
     # that never comes shallower than six metres shows nothing anywhere, which is
     # what made the water read as a flat blue disc.
-    zl = P["lagoon_floor_z"] * np.clip(0.28 + 0.72*N.smoothstep(-1.4, 0.5, tilt), 0, 1)
+    zl = P["lagoon_floor_z"] * np.clip(0.15 + 0.85*N.smoothstep(-1.6, 0.2, tilt), 0, 1)
     z = z*(1-inlag) + zl*inlag
     # Rubble on the lagoon floor: limestone blocks fallen off the rim. It is what
     # gives the shallow half of the basin its texture through the water.

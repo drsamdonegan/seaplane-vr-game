@@ -150,8 +150,12 @@ def rules(pos, nrm, msk, seed):
     # Mediterranean limestone with pine and holm oak, and a palm seen from directly
     # overhead reads as a bright green starburst.
     # 3 shrubs / ferns: ledges, cracks, cliff shelves
-    w["shrub"] = ledge*dry*(0.45+0.8*G)*(0.5+0.7*fine)*(0.42+0.95*plateau+0.9*spill)*cliff_ok
-    w["fern"] = ledge*dry*(0.30+0.9*G)*N.smoothstep(0.0, 0.6, B*0.5+G*0.8)*(0.38+0.95*plateau)*cliff_ok
+    # The plateau is CLOSED-CANOPY forest: what you see from above is tree crowns,
+    # not understory. Weighting shrubs by `plateau` carpeted the top of the island
+    # with 2.7 m blobs that read from the air as a field of pale green balls -
+    # the most conspicuous single difference from the reference canopy.
+    w["shrub"] = ledge*dry*(0.45+0.8*G)*(0.5+0.7*fine)*(0.42+0.10*plateau+0.9*spill)*cliff_ok
+    w["fern"] = ledge*dry*(0.30+0.9*G)*N.smoothstep(0.0, 0.6, B*0.5+G*0.8)*(0.38+0.12*plateau)*cliff_ok
     # Crack dwellers. `ledge` is (up - 0.02)/0.45, so on a near-vertical wall it is
     # ~0 and the two lines above put nothing on the face at all. The reference wall
     # is dotted with small tufts all the way down, rooted in the partings between
@@ -182,7 +186,7 @@ def rules(pos, nrm, msk, seed):
     steep = N.smoothstep(58.0, 86.0, slope)
     w["vine"] = 0.28*steep*N.smoothstep(9.0, 0.0, below)*(0.20+1.0*G)*np.clip(patch*1.6-0.35, 0, 1)
     # 5 groundcover + moss: flat shelves
-    w["groundcover"] = flat*dry*(0.5+0.8*G)*0.55*plateau*cliff_ok
+    w["groundcover"] = flat*dry*(0.5+0.8*G)*0.16*plateau*cliff_ok
     w["moss"] = 0.22*ledge*(0.2+1.2*G)*N.smoothstep(1.0*hs, 5.0*hs, z)*cliff_ok\
                 * np.clip(patch*1.5-0.3, 0, 1)
     # 6 driftwood: the strand line only
@@ -212,7 +216,7 @@ def rules(pos, nrm, msk, seed):
 
 
 # ---------------------------------------------------------------- plan scatter
-def plan_canopy_points(spacing, seed, jitter=0.42, margin_out=1.5, margin_void=6.0):
+def plan_canopy_points(spacing, seed, jitter=0.42, margin_out=1.5, margin_void=2.5):
     """Jittered plan grid projected onto the island's top surface.
 
     Area-weighted sampling of the mesh is dominated by cliff faces (all those
