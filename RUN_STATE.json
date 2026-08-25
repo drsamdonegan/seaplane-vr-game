@@ -70,19 +70,11 @@
   ],
   "blockers": [],
   "last_successful_render": "renders/final",
-  "iteration": 140,
+  "iteration": 168,
   "method": "SDF (numpy) -> marching cubes -> Blender; silhouette-IoU parameter solver; render-compare-correct loop",
-  "updated": "2026-08-25 12:30:00",
-  "focus": "Photographic match to references/target_v2 (cliffs, water, beach, trees)",
+  "updated": "2026-08-25 16:10:00",
+  "focus": "Bowl widened, crowns rebuilt as volumes (references/target_v2)",
   "notes": [
-    "Clouds were the rest of it: cover 0.40 at strength 1.6 put white across most of the reflected hemisphere. Removing them dropped the sea's red from 47 to 17.",
-    "BATHYMETRY: shelf profile measured from the coastline (90 m, later 55 m); beach taken as a MAXIMUM against the basin floor, because a blend that fades out partway down the ramp leaves the floor to reassert itself and puts a submerged SILL across the bay - the probe found sand at +2.8, down to -3.7 at ten metres, back UP to -0.7 at twenty-two.",
-    "The basin is a WEDGE, not a dish: shallow rubble on the beach side, 15 m on the far side. A floor that never comes shallower than six metres shows nothing anywhere.",
-    "TEXTURE: measured as high-pass luminance. The reference lagoon carries 5.9 units where a smooth floor gave 1.3. Per-cell cobble tone (Voronoi Color, not cell EDGE - an edge is a thin line and renders as dark pepper) took the water-free bed to 7.6.",
-    "CLIFF: true displacement via Cycles adaptive subdivision. A bump can shade a groove but cannot cast a shadow into it. Also, the vertical flutes fed the NORMAL only and never reached the albedo, and the painted pass was blending 26/72 percent of the rock toward two flat colours - right for a painting's histogram, wrong for a photograph.",
-    "FOAM: the texture noise was at Scale 95, a one-centimetre period, far below a pixel at every camera in the build - so surf averaged to flat grey and rendered as fog. At Scale 2.2 it is lace.",
-    "WATER FACETS: wind ripple carried into the lagoon at full amplitude put metre-scale flat TILES across the eye-level water. At grazing incidence the reflected image is magnified enormously, so the piecewise-linear normal across each 0.7 m cell is visible. Geometry carries the swell only where facets are sub-pixel; the lagoon ripple is left to the bump.",
-    "CANOPY: three shared leaf materials gave a whole forest three tones. Object Info's Random is constant per instance, so each tree now keeps one tone across all its leaves.",
     "AUDIT: 29 agents measured every surface against the four photographic targets and adversarially checked each finding; 17 survived. scripts/33_target_stats.py is the shared metric.",
     "N.fbm2 is NOT unit-normalised - measured std 0.186 - so every wave amplitude in the build was delivering a fifth of its nominal value. The open sea's RMS was 0.11 m on an 18 m wavelength, a steepness of 0.006 against a real sea's 0.02-0.03. That is why the water rendered as a mirror.",
     "The water mesh was 2.6 m per radial cell thirty metres in front of the sea-level camera - 135 pixels tall. Now uniform 0.7 m rings to 200 m, then geometric: 646k verts.",
@@ -92,7 +84,14 @@
     "SUN AZIMUTH swept against T3's rock class (target p50 92/93/89): -40 renders 152, +15 renders 161, +70 renders 75. The reference island is lit from behind-left with its seaward faces in shade; no exposure or albedo change produces that from a sun that is lighting them. Now 55 deg, and vertex_sun is rebaked with it.",
     "CLIFF: nothing occupied the band between the 2 m bedding and the 0.22 m roughness, so the face was a smooth fluted cylinder. noise.blocky3 supplies 0.8 m blocks, wider than tall; a sawtooth plate layer at joint_row_h supplies the 30 cm bed lips that throw the shadow lines.",
     "The vertical joints were a 2D plan field broadcast over Z - every groove a dead-straight prism from cliff-top to waterline. Warped in Z now.",
-    "Cycles adaptive-subdivision dicing at 1.0 px cost two and a half HOURS per close frame. 2.0 px renders the same frame in about a minute and the bedding still reads."
+    "Cycles adaptive-subdivision dicing at 1.0 px cost two and a half HOURS per close frame. 2.0 px renders the same frame in about a minute and the bedding still reads.",
+    "SILENT-FAILURE BUG: 39_rebuild.sh piped the field build into grep, so the pipeline took grep's exit code. A NameError in island_field (Z-warped joints placed in plan_layers, which has no Z) was reported as SUCCESS, and every rebuild for several iterations silently kept the old mesh. The flare, block relief, spur changes and lowered summit were all in params and none were in the geometry. The script now writes to a log and exits non-zero.",
+    "BOWL, measured off T4 with the seaplane as a scale bar (11.5 m span, 95 px): the cove water is a 47 x 45 m near-circle of 1,160 m2 with a 40 m beach taking another 34%. The build had 3,858 m2 in a heart. The fix was not a bigger pool but a wall that FLARES: bowl_expand went from 12 m of horizontal expansion over 95 m of height (a near-cylindrical shaft) to 29 m. Pool now 1,228 m2 of water and 526 m2 of beach.",
+    "The alcove sat 40 m from a lagoon of radius 23, so smin never bridged it: the basin was TWO pools with the beach stranded between them. Pulled in to (16, 34) so it merges into one bowl.",
+    "The cove camera follows from the geometry: a camera at the centre of a 48 m pool stands 24 m from the far wall, which is why that view kept reading as a wall however the wall was shaped. Moved to the rim opposite the beach, 46 m of water in front of the lens.",
+    "CROWNS are volumes now: a flattened ellipsoid filled by rejection-sampled lumpy clumps biased outward, with the dark and darkest leaf slots assigned by depth inside the crown, so each tree carries its own interior shadow. Flat leaf-spray cards read fine in silhouette but present face-on from directly overhead.",
+    "The field of pale green balls in the aerials was the UNDERSTORY, not the trees: w['shrub'] carried a (0.42 + 0.95*plateau) term and FO.shrub built each shrub from four smooth blobs up to 2.7 m across. Shrubs are now ledge/crack/rim only and built from nine small lumpy clumps.",
+    "Leaf clumps carry two scales of relief (20 cm sprays, 3 cm leaves) in both normal and albedo: an icosphere reads as a green ball at twenty metres however it is coloured."
   ],
   "fixed_defects": [
     "07_materials.py built the leaf/bark/sand materials but never assigned them, so Blender dropped them as zero-user datablocks on save and the whole canopy rendered as one flat clay green. Fixed with use_fake_user.",
@@ -100,11 +99,11 @@
     "_bed_lines() rewired the shader graph with `l.from_node is ramp`; bpy returns a fresh wrapper per access so the test never matched and every bedding contact line was computed and then discarded."
   ],
   "open_items": [
-    "T2/REF_02's open sea measures p50 16/71/81 against 28/89/118: at a grazing view the render is short of blue. The same water matches at 28/88/126 against 16/87/124 from the air, so the two references disagree about the same sea.",
-    "Canopy tone is a reference conflict: T3's aerial matches (74/106/44 against 92/108/50) while T4's top-down wants 41/51/19 and the render gives 78/107/43. One albedo cannot satisfy both.",
-    "T1/REF_03's rim vegetation reads 37/60/34 against 106/136/114 - the reference's rim trees are sunlit against sky, mine are in the new azimuth's shade.",
-    "The beach is 10-45 levels dark depending on view; the wide exterior (T2) is the worst.",
-    "The cove bowl is narrower than T1's, which is geometry rather than camera: the frame solver cannot close the last of that gap.",
+    "T1/REF_03 water 22/141/135 against 15/66/66: the pool is bright turquoise throughout where the reference's foreground is deep teal. The camera sits over the shallow half of a 48 m basin.",
+    "T1/REF_03 rim vegetation 38/51/27 against 106/136/114: the reference's rim trees are sunlit against sky, and at the solved sun azimuth of 55 deg mine are shaded. The azimuth was chosen because it is the only one that matches T3's rock class.",
+    "Rock renders 126-135 against 92-116 in three views: the flared bowl lets much more sky into the interior.",
+    "Beach 186 against 218-236 in the two exterior wide shots, though it matches within 15 in the cove and the lagoon aerial.",
+    "The lagoon aerial still shows a bare tan band round the rim where T4 has forest to the cliff edge.",
     "Unreal runtime validation still not performed - Unreal is not installed here."
   ],
   "grade": {
