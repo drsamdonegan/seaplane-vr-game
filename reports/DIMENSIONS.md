@@ -41,10 +41,10 @@ Fitted by `scripts/04_shape_solve.py` against the reference silhouettes.
 |---|---:|---|---|
 | plan_scale (solved) | 0.90 |  |  |
 | height_scale (solved) | 1.22 |  |  |
-| Island width (X) | 222.48 | m | 200-240 |
-| Island depth (Y) | 193.11 | m | 170-220 |
-| Highest point | 71.97 | m |  |
-| Sea floor (field bottom) | -41.45 | m |  |
+| Island width (X) | 218.40 | m | 200-240 |
+| Island depth (Y) | 187.39 | m | 170-220 |
+| Highest point | 80.07 | m |  |
+| Sea floor (field bottom) | -42.36 | m |  |
 | Outer cliff top, front-left | 37.18 | m | 18-35 |
 | Outer cliff top, front-right | 29.26 | m | 18-35 |
 | Outer cliff top, left flank | 31.08 | m | 18-35 |
@@ -67,7 +67,7 @@ Fitted by `scripts/04_shape_solve.py` against the reference silhouettes.
 | Arch depth front-to-back | 22.00 | m |  |
 | Arch Y position | -57.13 | m |  |
 | Beach crescent radius | 34.35 | m |  |
-| Beach band depth | 8.14 | m | 15-28 |
+| Beach band depth | 11.75 | m | 15-28 |
 | Beach dry-sand height | 3.41 | m |  |
 | Lagoon floor (deepest) | -9.26 | m |  |
 | Channel floor | -6.34 | m |  |
@@ -76,5 +76,5 @@ Fitted by `scripts/04_shape_solve.py` against the reference silhouettes.
 | Limestone bed spacing | 2.68 | m |  |
 | Wave-cut notch height | 1.71 | m |  |
 
-Mesh at `working` quality: **454,272 triangles** (voxel 0.95 m), seabed 256,328 triangles.
+Mesh at `working` quality: **414,640 triangles** (voxel 0.95 m), seabed 256,328 triangles.
 
