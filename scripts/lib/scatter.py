@@ -146,8 +146,9 @@ def rules(pos, nrm, msk, seed):
     # 2 palms: ridge and beach accents, never the bulk
     ridge = plateau * N.smoothstep(0.55, 0.95, up) * N.smoothstep(14.0*hs, 30.0*hs, z)
     beachside = N.smoothstep(56.0, 16.0, d_beach)*dry*N.smoothstep(9.0, 1.0, below)
-    w["palm_tall"] = (ridge*0.55 + beachside*0.9)*(0.35+0.9*fine)
-    w["palm_lean"] = (ridge*0.30 + beachside*0.8)*(0.30+0.8*patch)
+    # Palms were removed from SPECIES: all four photographic references are
+    # Mediterranean limestone with pine and holm oak, and a palm seen from directly
+    # overhead reads as a bright green starburst.
     # 3 shrubs / ferns: ledges, cracks, cliff shelves
     w["shrub"] = ledge*dry*(0.45+0.8*G)*(0.5+0.7*fine)*(0.42+0.95*plateau+0.9*spill)*cliff_ok
     w["fern"] = ledge*dry*(0.30+0.9*G)*N.smoothstep(0.0, 0.6, B*0.5+G*0.8)*(0.38+0.95*plateau)*cliff_ok

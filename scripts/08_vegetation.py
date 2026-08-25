@@ -31,8 +31,6 @@ SPECIES = [
     ("broadleaf_a",  FO.broadleaf,   dict(height=9.5,  clumps=16), 4.5,  (0.78, 1.18)),
     ("broadleaf_b",  FO.broadleaf,   dict(height=7.5,  clumps=14), 4.0,  (0.75, 1.16)),
     ("small_tree",   FO.small_tree,  dict(height=5.5),             3.2,  (0.70, 1.25)),
-    ("palm_tall",    FO.palm,        dict(height=13.0, fronds=11), 8.0,  (0.78, 1.25)),
-    ("palm_lean",    FO.palm,        dict(height=9.5,  lean=0.34), 7.0,  (0.75, 1.25)),
     ("shrub",        FO.shrub,       dict(height=2.1),             1.4,  (0.35, 0.85)),
     ("fern",         FO.fern,        dict(height=1.4),             1.2,  (0.35, 0.90)),
     ("vine",         FO.vine,        dict(length=5.5),             6.0,  (0.60, 1.70)),
@@ -41,8 +39,8 @@ SPECIES = [
     ("driftwood",    FO.driftwood,   dict(length=2.8),             4.5,  (0.70, 1.40)),
 ]
 # how many variants of each, so nothing repeats visibly
-VARIANTS = {"broadleaf_a": 6, "broadleaf_b": 6, "small_tree": 3, "palm_tall": 3,
-            "palm_lean": 3, "shrub": 3, "fern": 3, "vine": 3,
+VARIANTS = {"broadleaf_a": 6, "broadleaf_b": 6, "small_tree": 3,
+            "shrub": 3, "fern": 3, "vine": 3,
             "groundcover": 2, "moss": 2, "driftwood": 2}
 
 
