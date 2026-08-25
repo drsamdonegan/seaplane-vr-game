@@ -8,7 +8,10 @@ B=/Applications/Blender.app/Contents/MacOS/Blender
 M=blender/Island_Master.blend
 GRADE="--sun 11.0 --world 1.15 --elev 52 --azim 55 --exposure -0.40 --view Standard --cloud-cover 0.62 --cloud-strength 1.25"
 if [ "$1" = "--geo" ]; then
-  python3 scripts/03_macro_blockout.py final 2>&1 | grep -E "marching|->" || true
+  # NOT piped into grep: a pipeline takes grep's exit code, so a field build
+  # that raised was reported as success and the mesh silently stayed stale.
+  python3 scripts/03_macro_blockout.py final > /tmp/field.log 2>&1 || { tail -30 /tmp/field.log; exit 1; }
+  grep -E "marching|->" /tmp/field.log || true
   $B -b --python scripts/00_bootstrap.py -- final 2>&1 | grep -E "SAVED|Error"
   $B -b $M --python scripts/19_cameras.py -- --save 2>&1 | grep -E "CAMERAS_DONE|Error"
 fi

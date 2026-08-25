@@ -64,9 +64,13 @@ def build_sources():
             else:
                 # slot 0 = this variant's tone, slot 2 = one step darker, picked
                 # per clump inside the generator
+                # slot 0 = this variant's tone, 1 = bark, 2 = one step darker,
+                # 3 = two steps darker. The volumetric crown picks per clump by
+                # depth inside the crown, which is where its own shadow comes from.
                 lt = TONES[vi % len(TONES)]
                 dk = TONES[min(len(TONES)-1, (vi % len(TONES)) + 1)]
-                slots = (mats[lt], mats["MAT_Bark"], mats[dk])
+                dk2 = TONES[min(len(TONES)-1, (vi % len(TONES)) + 2)]
+                slots = (mats[lt], mats["MAT_Bark"], mats[dk], mats[dk2])
             ob = gen(f"SM_Veg_{name}_{vi:02d}", seed=SEED + si*911 + vi*37,
                      mats=slots, **kw)
             src.objects.link(ob)

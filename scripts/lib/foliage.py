@@ -178,6 +178,8 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
     top = pts[-1]
     cr = h*CROWN
     dark = 2 if len(mats) > 2 else 0
+    # NOTE slot 1 is BARK. The leaf tones are 0 (light), 2 (dark), 3 (darkest).
+    deep = 3 if len(mats) > 3 else dark
 
     # a few real branches, so the crown is carried rather than floating
     nb = 3 + int(r.rand()*3)
@@ -190,32 +192,48 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
                      [h*0.020, h*0.013, h*0.007], sides=4, mat=1)
         tipv.append(tip)
 
-    # Flatter and wider. The references' trees are Mediterranean umbrella crowns -
-    # broader than they are tall, with the mass held in a layer - and a crown built
-    # tall reads as broccoli from the air however good its silhouette is.
-    _blob(bm, top + Vector((0, 0, cr*0.48)), cr*0.82, squash=0.50, subdiv=2,
-          seed=seed+1, lumpy=0.46, mat=0)
+    # A crown built as a VOLUME, not as cards. Flat leaf-spray polygons read fine
+    # in silhouette but from directly overhead - which is what the lagoon aerial is
+    # - they present face-on as pale flat shapes, and the canopy rendered as
+    # green paper cut-outs. Filling a flattened ellipsoid with small lumpy clumps
+    # gives a mass that shades from any direction, and putting the DARK material on
+    # the lower clumps gives the crown its own interior shadow without relying on
+    # ray-traced occlusion between neighbours.
+    ch = cr*0.62                                   # umbrella: wider than tall
+    nb = int(clumps*1.6)
     lobes = []
-    for i in range(clumps):
-        a = 2*math.pi*i/clumps + r.rand()*0.9
-        rad = cr*(0.18 + 0.16*r.rand())
-        spread = cr*(0.64 + 0.52*r.rand())
-        off = Vector((math.cos(a), math.sin(a), 0))*spread
-        off.z = cr*(0.04 + 0.58*r.rand())
-        _blob(bm, top + off, rad, squash=0.44 + 0.22*r.rand(), subdiv=2,
-              lumpy=0.56, seed=seed+10+i, mat=(dark if r.rand() < 0.42 else 0))
-        lobes.append((top + off, rad))
+    for i in range(nb):
+        # rejection-sample inside the ellipsoid, biased outward so the surface is
+        # denser than the core (leaves live on the outside of a tree)
+        while True:
+            u = Vector((r.rand()*2-1, r.rand()*2-1, r.rand()*2-1))
+            if u.length <= 1.0 and u.length > 0.25:
+                break
+        frac = u.length
+        off = Vector((u.x*cr, u.y*cr, u.z*ch*0.85 + ch*0.55))
+        rad = cr*(0.30 - 0.12*frac)*(0.75 + 0.5*r.rand())
+        # lower and inner clumps take the dark tone: that IS the crown's shadow
+        below = (off.z - ch*0.55) / max(ch, 1e-3)
+        pdark = 0.72 - 0.55*below - 0.25*frac
+        m = deep if r.rand() < pdark*0.55 else (dark if r.rand() < pdark else 0)
+        _blob(bm, top + off, rad, squash=0.62 + 0.22*r.rand(),
+              subdiv=(2 if frac > 0.72 else 1), lumpy=0.62, seed=seed+10+i, mat=m)
+        if frac > 0.66:
+            lobes.append((top + off, rad))
 
-    # sprays on the outside of the crown and at every branch tip
-    # Eight small sprays per lobe rather than three big ones: the visible foliage
-    # unit in the references is a 0.4-1.2 m tuft, and at 0.9-2.6 m each spray was
-    # reading as a leaf the size of a car, which is what sealed the silhouette.
+    # sprays only where they do something: on the OUTER clumps, aimed outward, so
+    # they ragged the silhouette instead of tiling the top of the crown
     for j, (c, rad) in enumerate(lobes):
-        for k in range(8):
-            d = Vector((r.rand()*2-1, r.rand()*2-1, r.rand()*1.4-0.35)).normalized()
-            _leaf_cluster(bm, c + d*rad*0.92, d, rad*(0.40 + 0.30*r.rand()),
-                          seed=seed+400+7*j+k, mat=(dark if r.rand() < 0.35 else 0),
-                          points=6 + int(r.rand()*3), droop=0.45 + 0.45*r.rand())
+        for k in range(3):
+            d = (c - top)
+            d.z *= 0.35
+            if d.length < 1e-4:
+                d = Vector((1, 0, 0))
+            d = (d.normalized()
+                 + Vector((r.rand()*0.5-0.25, r.rand()*0.5-0.25, r.rand()*0.4-0.25))).normalized()
+            _leaf_cluster(bm, c + d*rad*0.85, d, rad*(0.55 + 0.35*r.rand()),
+                          seed=seed+400+7*j+k, mat=(dark if r.rand() < 0.5 else 0),
+                          points=6 + int(r.rand()*3), droop=0.55 + 0.45*r.rand())
     for j, t in enumerate(tipv):
         d = (t - top).normalized()
         _leaf_cluster(bm, t, d, cr*(0.34 + 0.20*r.rand()), seed=seed+700+j,

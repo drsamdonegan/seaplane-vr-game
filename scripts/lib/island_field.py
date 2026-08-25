@@ -367,15 +367,12 @@ class IslandField:
         bamp = np.clip(bamp * (1.0 + 0.45*N.blocky2(X, Y, p["bed_jog_cell"]*1.7,
                                                     s + 59, warp=0.35)), 0.0, 1.7)
         # vertical fractures: narrow grooves, sparse, cutting across the beds.
-        # Warped in Z, because a plan field broadcast up the wall makes every joint a
-        # dead-straight prism from cliff-top to waterline - which is exactly how they
-        # read in both exterior frames: full-height black slots. A real joint wanders.
-        jwa = 2.2*N.fbm3(X, Y, Z*0.55, 0.035, 2, seed=s+63)
-        jwb = 2.2*N.fbm3(X, Y, Z*0.55, 0.035, 2, seed=s+64)
-        fr = N.ridged2(X + jwa, Y + jwb, p["fracture_freq"], 3, seed=s+54)
+        # NOTE the Z-warped version lives in _slab: there is no Z in scope here, and
+        # a plan field broadcast up the wall makes every joint a dead-straight prism
+        # from cliff-top to waterline.
+        fr = N.ridged2(X, Y, p["fracture_freq"], 3, seed=s+54)
         frac = -p["fracture_amp"] * np.clip((fr - 0.42)/0.58, 0.0, 1.0)**1.8
-        # a second, finer set of vertical runnels
-        fr2 = N.ridged2(X + jwa*0.6, Y + jwb*0.6, p["fracture_freq"]*2.7, 2, seed=s+55)
+        fr2 = N.ridged2(X, Y, p["fracture_freq"]*2.7, 2, seed=s+55)
         frac = frac - p["fracture_amp"]*0.45 * np.clip((fr2 - 0.55)/0.45, 0.0, 1.0)**1.5
         # Which way the interior wall leans. The references disagree about the bowl
         # only because they look at different sides of it: REF_03 and the top-left of
@@ -419,8 +416,17 @@ class IslandField:
         # interior wall wants bedding almost alone, or the fractures cut it into
         # vertical columns and the horizontal ruling the references are built from
         # disappears.
+        # Re-cut the vertical joints here, warped in Z, and use them instead of the
+        # plan-layer copy. Broadcast from plan they are perfect prisms running the
+        # full height of the wall; a real joint wanders as it climbs.
+        jwa = 2.2*N.fbm3(X, Y, Z*0.55, 0.035, 2, seed=s+63)
+        jwb = 2.2*N.fbm3(X, Y, Z*0.55, 0.035, 2, seed=s+64)
+        frz = N.ridged2(X + jwa, Y + jwb, p["fracture_freq"], 3, seed=s+54)
+        frac3 = -p["fracture_amp"] * np.clip((frz - 0.42)/0.58, 0.0, 1.0)**1.8
+        frz2 = N.ridged2(X + jwa*0.6, Y + jwb*0.6, p["fracture_freq"]*2.7, 2, seed=s+55)
+        frac3 = frac3 - p["fracture_amp"]*0.45 * np.clip((frz2 - 0.55)/0.45, 0.0, 1.0)**1.5
         st_bed = strata(X, Y, Z, p, s, jit, warp2d=bwarp, amp2d=bamp)
-        st = st_bed*p["outer_strata_k"] + frac*flute_fade
+        st = st_bed*p["outer_strata_k"] + frac3*flute_fade
         meso = p["meso_amp"] * N.fbm3(X, Y, Z*1.8, p["meso_freq"], 4, seed=s+61)
         micro = p["micro_amp"] * N.fbm3(X, Y, Z*1.3, p["micro_freq"], 2, seed=s+62)
         # Block-scale relief. The only term between the 2 m bedding and the 0.22 m

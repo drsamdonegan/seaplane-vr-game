@@ -41,7 +41,7 @@ P = dict(
     top_noise_freq = 0.03,
     rim_round = 2.2,
     lagoon_centre = (0.0, 20.0),
-    lagoon_radii = (40.0, 29.0),
+    lagoon_radii = (24.0, 21.0),   # 52 x 46 m of water, against T4's measured 47 x 45
     lagoon_rot_deg = -8.0,
     lagoon_noise_amp = 2.2,
     # Interior wall profile. `bowl_expand` is a HORIZONTAL offset applied to the
@@ -57,19 +57,25 @@ P = dict(
     # apparent "cave" there is the side walls framing a steeply-angled view. A
     # monotonic table therefore serves REF_03, REF_04 and REF_06 at once, which the
     # earlier reversed-lip version did not.
+    # MEASURED off T4 with the seaplane as a scale bar (11.5 m span, 95 px): the
+    # water in the cove is a 47 x 45 m near-CIRCLE, 1,160 m2, with a 40 m beach
+    # taking another 34%. The reference bowl is not a wide pool - it is a compact
+    # pool inside a wall that FLARES. At 12 m of expansion over 95 m of height the
+    # void was a near-cylindrical shaft, so the cove read as a slot; the rim
+    # opening in T3 is about 100 m against a waterline of 48, which needs ~26 m.
     bowl_expand = [   (-30.0, -2.0),
                       (0.0, 0.0),
-                      (8.0, 1.6),
-                      (16.0, 3.4),
-                      (24.0, 5.2),
-                      (32.0, 7.0),
-                      (40.0, 8.6),
-                      (50.0, 10.0),
-                      (60.0, 11.0),
-                      (95.0, 12.0)],
+                      (8.0, 3.4),
+                      (16.0, 7.2),
+                      (24.0, 11.0),
+                      (32.0, 14.6),
+                      (40.0, 18.0),
+                      (50.0, 21.6),
+                      (60.0, 24.5),
+                      (95.0, 29.0)],
     bowl_overhang_dir_deg = 85.0,     # plan bearing about the lagoon centre
     bowl_overhang_width_deg = 112.0,   # angular width of the bare overhanging arc
-    bowl_overhang_k = 0.22,           # scale inside that arc: a near-vertical bare wall
+    bowl_overhang_k = 0.45,           # scale inside that arc: a near-vertical bare wall
     bowl_bank_k = 1.0,                 # sign/scale outside it
     void_flute_amp = 0.26,              # vertical runnels on the interior wall
     void_flute_freq = 0.2,
@@ -79,8 +85,11 @@ P = dict(
     # REF_04 shows the beach tucked into a recess rather than lining the open rim.
     # Cutting it into the high ground under the summit is also what makes the wall
     # above the beach a 50 m cliff instead of a bank.
-    alcove_centre = (34.0, 50.0),
-    alcove_radii = (13.0, 8.0),
+    # The alcove sat 40 m from a lagoon whose radius is 23, so smin never bridged
+    # it and the basin rendered as TWO pools with the beach stranded between
+    # them. Pulled in so it merges into one bowl with a lobe behind the beach.
+    alcove_centre = (16.0, 34.0),
+    alcove_radii = (11.0, 8.0),
     alcove_rot_deg = 42.0,
     alcove_blend = 10.0,
     beach_reach = 100.0,
@@ -92,8 +101,10 @@ P = dict(
     # stack of tyres however it is textured, because its profile never changes with
     # angle or with height. They are faceted prisms now, carrying the wall's own
     # bedding and fluting.
-    spur_faces      = 7,
-    spur_twist      = 0.020,   # radians of facet rotation per metre of height
+    # 13 facets and more twist: at 7 a single flat face spanned most of the
+    # cove frame, which is what made a curving bowl read as a flat wall.
+    spur_faces      = 13,
+    spur_twist      = 0.055,   # radians of facet rotation per metre of height
     spur_crest_amp  = 3.2,     # jagged arete instead of a rounded dome
     spur_strata_k   = 1.15,
     spur_flute_k    = 1.35,
@@ -102,12 +113,14 @@ P = dict(
     # threw a hard diagonal shadow right across the back wall, which is the single
     # biggest reason the render's third quartile sat 40 levels under the reference's.
     # The reference's framing masses are foreground silhouette, not shadow casters.
-    spurs = [   dict(a=(-4.0, 74.0), b=(8.0, 55.0), r=4.3, h=40.0, h_tip=25.0),
-                dict(a=(50.0, 24.0), b=(34.0, 33.5), r=4.3, h=38.0, h_tip=23.0)],
+    # Pulled back and thinned: at r=4.3 sitting on the rim they pinched the plan
+    # into a heart. They are foreground framing masses, not walls of the bowl.
+    spurs = [   dict(a=(-10.0, 80.0), b=(2.0, 62.0), r=3.0, h=34.0, h_tip=21.0),
+                dict(a=(58.0, 20.0), b=(44.0, 30.0), r=3.0, h=32.0, h_tip=20.0)],
     channel_axis_x = -1.0,
-    channel_y_inner = -8.0,
+    channel_y_inner = -22.0,
     channel_y_mouth = -104.0,
-    channel_half_w = 16.0,
+    channel_half_w = 10.0,
     channel_throat_w = 9.402654867256636,
     channel_throat_y = -34.0,
     channel_bend = 4.0,
@@ -275,17 +288,17 @@ P = dict(
     # ray-marching the field there returns LAND with a top at 79.6 m - so only the
     # arc that spilled into the void ever rendered, 3-6 m wide on the radials the
     # cameras actually see.
-    beach_centre = (38.0, 52.0),
+    beach_centre = (20.0, 36.0),
     beach_arc_deg = 30.0,
     beach_radius = 38.0,
-    beach_width = 14.0,
+    beach_width = 11.0,
     beach_ramp_z = 15.0,      # metres the shelving ramp falls below the waterline
     beach_ramp_u = 2.40,     # vestigial; the ramp is keyed to absolute distance now
-    beach_ramp_d0 = 8.30,    # m inside the rim where the shelving starts
-    beach_ramp_d1 = 28.80,   # ...and where it reaches full depth
+    beach_ramp_d0 = 6.50,    # m inside the rim where the shelving starts
+    beach_ramp_d1 = 21.00,   # ...and where it reaches full depth
     beach_ramp_pow = 2.0,      # ...over this many beach_widths
     beach_back_z = 1.1,
-    lagoon_floor_z = -15.0,
+    lagoon_floor_z = -12.5,
     lagoon_floor_tilt = (-0.9, -1.0),
     channel_floor_z = -5.2,
     shelf_radius = 126.0,
@@ -368,7 +381,11 @@ CAMERAS = {
         # sky 6.1% of frame, water 19.5%, water centroid at 0.875 of frame height.
         # Yaw -24 puts the beach centre at u~0.75, matching T1's sand centroid of
         # 0.748 and leaving dark rock across the left half of the waterline.
-        loc=(2.30, 20.80, 1.40), rot=(112.00, 0.00, -44.00), lens=18.00,
+        # The pool is 48 m across, so a camera at its CENTRE stands 24 m from the
+        # far wall and a 60 m cliff fills the frame - which is why this view kept
+        # reading as a wall rather than a bowl however the wall was shaped. Moved
+        # to the rim opposite the beach: 54 m of water in front of the lens.
+        loc=(-16.90, 8.20, 1.40), rot=(112.00, 0.00, -37.00), lens=18.00,
         res=(1448, 1086), ref="REF_03_INTERIOR_UPWARD"),
     # REF_04 is internally inconsistent with the other references on scale: read
     # against the seaplane its lagoon is only ~30 m across, yet it shows no ocean
@@ -385,7 +402,7 @@ CAMERAS = {
         # Solved by projection against T3: horizon at v=0.054 (T3 0.055), island
         # 0.816 of frame width (T3 0.821), near shore at v=0.924 (T3 0.923). The
         # old camera cropped the horizon out entirely - 0% sky against T3's 5.5%.
-        loc=(-17.52, -198.00, 120.00), rot=(67.82, 0.00, -3.00), lens=29.50,
+        loc=(-17.52, -198.00, 96.00), rot=(67.82, 0.00, -3.00), lens=29.50,
         res=(1448, 1086), ref="REF_06_ISLAND_AERIAL"),
 }
 
