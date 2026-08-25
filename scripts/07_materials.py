@@ -40,9 +40,9 @@ ALBEDO = {
     # rendering p50 104-118 where the references sit at 81-89, i.e. about 1.8x too
     # bright in linear. Tropical broadleaf in full sun is a much darker green than
     # an untuned albedo suggests.
-    "canopy_light":    (0.150, 0.212, 0.062),
-    "canopy_mid":      (0.076, 0.118, 0.044),
-    "canopy_dark":     (0.023, 0.047, 0.021),
+    "canopy_light":    (0.188, 0.265, 0.078),
+    "canopy_mid":      (0.095, 0.148, 0.055),
+    "canopy_dark":     (0.029, 0.059, 0.026),
     "palm_leaf":       (0.080, 0.120, 0.034),
     "sand":            (0.430, 0.413, 0.362),
     "sand_damp":       (0.344, 0.330, 0.290),
@@ -1486,7 +1486,12 @@ def mat_leaf(name, lit, shade):
     # Enough translucency that back-lit clumps stay luminous, not so much that the
     # canopy loses its self-shadowing: the references' canopy spans a 7:1 range
     # between sunlit and shaded crowns, and a high translucency mix flattens it.
-    _in(mix, "Fac", 0.035)
+    # Backlit foliage GLOWS, and the rim trees in the cove frame are seen against
+    # the sky with the sun behind them: they measure 25/33/15 against the
+    # reference's 106/136/114, which is not an albedo problem - it is that a
+    # 3.5% translucent lobe passes almost nothing through the leaf. The aerials
+    # look DOWN on a canopy lit from above, where the term barely contributes.
+    _in(mix, "Fac", 0.16)
     nt.links.new(diff.outputs[0], mix.inputs[1])
     nt.links.new(trans.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])

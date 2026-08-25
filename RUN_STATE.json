@@ -70,16 +70,11 @@
   ],
   "blockers": [],
   "last_successful_render": "renders/final",
-  "iteration": 168,
+  "iteration": 175,
   "method": "SDF (numpy) -> marching cubes -> Blender; silhouette-IoU parameter solver; render-compare-correct loop",
-  "updated": "2026-08-25 16:10:00",
+  "updated": "2026-08-25 18:40:00",
   "focus": "Bowl widened, crowns rebuilt as volumes (references/target_v2)",
   "notes": [
-    "AUDIT: 29 agents measured every surface against the four photographic targets and adversarially checked each finding; 17 survived. scripts/33_target_stats.py is the shared metric.",
-    "N.fbm2 is NOT unit-normalised - measured std 0.186 - so every wave amplitude in the build was delivering a fifth of its nominal value. The open sea's RMS was 0.11 m on an 18 m wavelength, a steepness of 0.006 against a real sea's 0.02-0.03. That is why the water rendered as a mirror.",
-    "The water mesh was 2.6 m per radial cell thirty metres in front of the sea-level camera - 135 pixels tall. Now uniform 0.7 m rings to 200 m, then geometric: 646k verts.",
-    "CANOPY: 7,387 trees at 0.88 m median nearest-neighbour spacing on a 2.7 ha plateau. Every crown overlapped its neighbours eight deep, which is what fused the forest into one connected mass with no shadow in it.",
-    "plan_canopy_points used ONE margin for two different tests, so holding the canopy back from the interior lip also stripped 22% of the seaward rim - the silhouette edge the references are read by.",
     "PALMS: removing them from the PALMS dict alone moved them into surface_only = keys - CANOPY - PALMS, so they were scattered over the whole island instead of nowhere. They had to come out of SPECIES.",
     "SUN AZIMUTH swept against T3's rock class (target p50 92/93/89): -40 renders 152, +15 renders 161, +70 renders 75. The reference island is lit from behind-left with its seaward faces in shade; no exposure or albedo change produces that from a sun that is lighting them. Now 55 deg, and vertex_sun is rebaked with it.",
     "CLIFF: nothing occupied the band between the 2 m bedding and the 0.22 m roughness, so the face was a smooth fluted cylinder. noise.blocky3 supplies 0.8 m blocks, wider than tall; a sawtooth plate layer at joint_row_h supplies the 30 cm bed lips that throw the shadow lines.",
@@ -91,7 +86,9 @@
     "The cove camera follows from the geometry: a camera at the centre of a 48 m pool stands 24 m from the far wall, which is why that view kept reading as a wall however the wall was shaped. Moved to the rim opposite the beach, 46 m of water in front of the lens.",
     "CROWNS are volumes now: a flattened ellipsoid filled by rejection-sampled lumpy clumps biased outward, with the dark and darkest leaf slots assigned by depth inside the crown, so each tree carries its own interior shadow. Flat leaf-spray cards read fine in silhouette but present face-on from directly overhead.",
     "The field of pale green balls in the aerials was the UNDERSTORY, not the trees: w['shrub'] carried a (0.42 + 0.95*plateau) term and FO.shrub built each shrub from four smooth blobs up to 2.7 m across. Shrubs are now ledge/crack/rim only and built from nine small lumpy clumps.",
-    "Leaf clumps carry two scales of relief (20 cm sprays, 3 cm leaves) in both normal and albedo: an icosphere reads as a green ball at twenty metres however it is coloured."
+    "Leaf clumps carry two scales of relief (20 cm sprays, 3 cm leaves) in both normal and albedo: an icosphere reads as a green ball at twenty metres however it is coloured.",
+    "COVE WATER was not a shader problem. Probed along the view ray: at the pool's rim the bed is 1-5 m down for the first six metres, so the bottom of the frame was shallow bright water over a pale bed - 87 green against the reference's 52. Moving the camera ten metres in, over 12-16 m of water, took it to 62. Neither the scatter ramp nor the Fresnel gate had moved it at all.",
+    "Leaf translucency 0.035 -> 0.16 changed the cove's rim vegetation by one level (25 -> 24): those trees are not backlit-translucency-limited, they are simply in shade at the solved sun azimuth."
   ],
   "fixed_defects": [
     "07_materials.py built the leaf/bark/sand materials but never assigned them, so Blender dropped them as zero-user datablocks on save and the whole canopy rendered as one flat clay green. Fixed with use_fake_user.",
@@ -99,11 +96,11 @@
     "_bed_lines() rewired the shader graph with `l.from_node is ramp`; bpy returns a fresh wrapper per access so the test never matched and every bedding contact line was computed and then discarded."
   ],
   "open_items": [
-    "T1/REF_03 water 22/141/135 against 15/66/66: the pool is bright turquoise throughout where the reference's foreground is deep teal. The camera sits over the shallow half of a 48 m basin.",
-    "T1/REF_03 rim vegetation 38/51/27 against 106/136/114: the reference's rim trees are sunlit against sky, and at the solved sun azimuth of 55 deg mine are shaded. The azimuth was chosen because it is the only one that matches T3's rock class.",
-    "Rock renders 126-135 against 92-116 in three views: the flared bowl lets much more sky into the interior.",
-    "Beach 186 against 218-236 in the two exterior wide shots, though it matches within 15 in the cove and the lagoon aerial.",
-    "The lagoon aerial still shows a bare tan band round the rim where T4 has forest to the cliff edge.",
+    "T1/REF_03 rim vegetation 25/34/15 against 106/136/114 - the single largest remaining number. The reference's rim trees are sunlit against sky; at sun azimuth 55 deg mine are in shade. That azimuth is the only one that matches T3's rock class (at -40 the aerial's cliffs render 152 against a target of 92), so the two references disagree about where the sun is.",
+    "Rock renders 132/135 against 92/98 in the two aerials: the flared bowl lets much more sky into the interior than the old shaft did. The cove itself now matches within 1.3 levels.",
+    "Beach 186 against 218-236 in the two exterior wides, though it matches within 5 in the cove and 15 in the lagoon aerial.",
+    "T2/REF_02's open sea 17/73/83 against 28/89/118 at a grazing view, while the same water matches within 6 from the air.",
+    "Canopy tone is a straight reference conflict: T3 wants 92/108/50 and T4 wants 41/51/19 for the same forest. The current 53/70/41 splits them.",
     "Unreal runtime validation still not performed - Unreal is not installed here."
   ],
   "grade": {

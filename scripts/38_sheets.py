@@ -3,7 +3,7 @@
 import os
 from PIL import Image, ImageDraw
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-OUT = os.path.join(ROOT, "renders/final_v7")
+OUT = os.path.join(ROOT, "renders/final_v9")
 PAIRS = [
     ("T1_COVE_PHOTO", "CAM_REF_03_INTERIOR_UPWARD", "cove from the water"),
     ("T4_LAGOON_AERIAL", "CAM_REF_04_LAGOON_TOPDOWN", "lagoon from above"),
