@@ -215,7 +215,7 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
             d = Vector((r.rand()*2-1, r.rand()*2-1, r.rand()*1.4-0.35)).normalized()
             _leaf_cluster(bm, c + d*rad*0.92, d, rad*(0.40 + 0.30*r.rand()),
                           seed=seed+400+7*j+k, mat=(dark if r.rand() < 0.35 else 0),
-                          points=6 + int(r.rand()*3), droop=0.22 + 0.30*r.rand())
+                          points=6 + int(r.rand()*3), droop=0.45 + 0.45*r.rand())
     for j, t in enumerate(tipv):
         d = (t - top).normalized()
         _leaf_cluster(bm, t, d, cr*(0.34 + 0.20*r.rand()), seed=seed+700+j,

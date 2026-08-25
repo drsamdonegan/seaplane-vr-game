@@ -1430,7 +1430,7 @@ def mat_leaf(name, lit, shade):
     oi = _n(nt, "ShaderNodeObjectInfo", -420, 0)
     vr = _n(nt, "ShaderNodeMapRange", -240, 60)
     _in(vr, "From Min", 0.0); _in(vr, "From Max", 1.0)
-    _in(vr, "To Min", 0.30); _in(vr, "To Max", 1.05)
+    _in(vr, "To Min", 0.34); _in(vr, "To Max", 0.86)
     nt.links.new(oi.outputs["Random"], vr.inputs["Value"])
     hr = _n(nt, "ShaderNodeMapRange", -240, -140)
     _in(hr, "From Min", 0.0); _in(hr, "From Max", 1.0)

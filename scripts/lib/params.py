@@ -368,7 +368,7 @@ CAMERAS = {
         # sky 6.1% of frame, water 19.5%, water centroid at 0.875 of frame height.
         # Yaw -24 puts the beach centre at u~0.75, matching T1's sand centroid of
         # 0.748 and leaving dark rock across the left half of the waterline.
-        loc=(2.30, 20.80, 1.40), rot=(112.00, 0.00, -36.00), lens=18.00,
+        loc=(2.30, 20.80, 1.40), rot=(112.00, 0.00, -44.00), lens=18.00,
         res=(1448, 1086), ref="REF_03_INTERIOR_UPWARD"),
     # REF_04 is internally inconsistent with the other references on scale: read
     # against the seaplane its lagoon is only ~30 m across, yet it shows no ocean
