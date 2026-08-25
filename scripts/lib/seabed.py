@@ -45,7 +45,7 @@ def height(X, Y, P, seed):
     # boulder on the near half of the lagoon floor and the far half is navy; a floor
     # that never comes shallower than six metres shows nothing anywhere, which is
     # what made the water read as a flat blue disc.
-    zl = P["lagoon_floor_z"] * np.clip(0.10 + 0.90*N.smoothstep(-1.0, 1.0, tilt), 0, 1)
+    zl = P["lagoon_floor_z"] * np.clip(0.28 + 0.72*N.smoothstep(-1.4, 0.5, tilt), 0, 1)
     z = z*(1-inlag) + zl*inlag
     # Rubble on the lagoon floor: limestone blocks fallen off the rim. It is what
     # gives the shallow half of the basin its texture through the water.
@@ -82,7 +82,11 @@ def height(X, Y, P, seed):
     # middle, which puts the whole 0-3 m band - the bright turquoise the references
     # live on - into about ten metres of shore. A square law keeps the first twenty
     # metres inside three metres of water and then falls away.
-    tt = np.clip((u - 0.90) / max(P["beach_ramp_u"] - 0.90, 1e-3), 0.0, 1.0)
+    # Keyed to ABSOLUTE distance inside the rim, not to beach_width: widening the dry
+    # strand used to drag the whole turquoise shelf out with it.
+    dd_in = np.clip(-lagf, 0.0, None)
+    tt = np.clip((dd_in - P["beach_ramp_d0"])
+                 / max(P["beach_ramp_d1"] - P["beach_ramp_d0"], 1e-3), 0.0, 1.0)
     zb = P["beach_back_z"]*(1.0 - N.smoothstep(0.50, 0.92, u)) \
          - P["beach_ramp_z"]*tt**P["beach_ramp_pow"]
     z = z*(1-cres) + np.maximum(z, zb)*cres

@@ -32,13 +32,13 @@ NAME = "NOEXPORT_WaterPreview"
 # Red at 0.22/m leaves 11% of the bed's red showing through seven metres, which is
 # where the render's 60-red pedestal came from. Clear coastal water absorbs red
 # about five times faster than that.
-P_ABSORB = (0.55, 0.125, 0.090)
+P_ABSORB = (0.55, 0.107, 0.098)
 # In-scatter is a RAMP over depth (see below); these are its two far ends.
-P_MID_SCATTER = (0.00020, 0.0175, 0.0420, 1.0)
-P_DEEP_SCATTER = (0.00005, 0.0400, 0.1900, 1.0)
+P_MID_SCATTER = (0.00020, 0.0240, 0.0530, 1.0)
+P_DEEP_SCATTER = (0.00002, 0.0205, 0.1350, 1.0)
 
 
-def build_surface(r_max=7000.0, n_r=300, n_a=720, near_step=0.7, pw=6.0, collection=None):
+def build_surface(r_max=7000.0, n_r=300, n_a=1800, near_step=0.7, pw=6.0, collection=None):
     """Polar water surface: fine near the island, coarse to the horizon.
 
     A square grid big enough to reach the horizon would be millions of vertices, and a
@@ -49,13 +49,13 @@ def build_surface(r_max=7000.0, n_r=300, n_a=720, near_step=0.7, pw=6.0, collect
     """
     ps = P.get("plan_scale", 1.0); hs = P.get("height_scale", 1.0)
     cy = P["outer_centre"][1]*ps
-    i = np.arange(n_r + 1, dtype=np.float64)
-    # A 4th power spends its resolution too early: at 1.5 m near-step the lagoon
-    # was sampled at 1.5 m, and a 3 m ripple on a 1.5 m grid is two samples per
-    # wavelength - exactly the case marching cubes and everything else turns into
-    # a smooth wobble. A 6th power holds sub-metre cells out to about eighty
-    # metres, which covers the lagoon and the shelf, and still reaches 7 km.
-    r = near_step*i + r_max*(i/n_r)**pw
+    # A power law spends its resolution wrongly whatever the exponent: projected
+    # against the sea-level camera, thirty metres in front of the lens the radial
+    # cell was 2.6 m = 135 PIXELS tall. Uniform 0.7 m rings out to 200 m, then a 5%
+    # geometric growth to the horizon: 359 rings, and the near field is finally
+    # finer than the wave it has to carry.
+    r = np.concatenate([np.arange(0.0, 200.0, near_step),
+                        200.0*1.05**np.arange(1, 74)])
     th = np.linspace(0.0, 2*math.pi, n_a, endpoint=False)
     R, TH = np.meshgrid(r, th, indexing="ij")
     X = (R*np.cos(TH)).astype(np.float32)
@@ -77,7 +77,7 @@ def build_surface(r_max=7000.0, n_r=300, n_a=720, near_step=0.7, pw=6.0, collect
     xs = X/ps; ys = Y/ps
     swell = (P["wave_geo_amp"] *
              N.fbm2(xs*1.0, ys*0.45, P["wave_geo_freq"], 4, seed=74219+21))
-    chop = (P["wave_geo_amp"]*0.42 *
+    chop = (P["wave_geo_amp"]*0.28 *
             N.fbm2(xs*0.55, ys*1.0, P["wave_geo_freq"]*3.7, 3, seed=74219+22))
     wave_z = (swell + chop).astype(np.float32)
     # A third octave at about a metre and a half. This is the scale that produces
@@ -120,8 +120,8 @@ def build_surface(r_max=7000.0, n_r=300, n_a=720, near_step=0.7, pw=6.0, collect
     # The swash line on a beach is a depth thing: the last few centimetres. Keyed on
     # depth alone at any generous threshold it floods the lagoon's broad shallow
     # shelf and renders as a grey veil lying across the middle of the water.
-    surf = np.clip(1.0 - dd/0.55, 0, 1)**1.5
-    edge = np.clip(1.0 - np.abs(dd-0.22)/0.30, 0, 1)
+    surf = np.clip(1.0 - np.abs(dd - 0.09)/0.09, 0, 1)**1.5
+    edge = np.clip(1.0 - np.abs(dd-0.05)/0.08, 0, 1)
     # Surf breaking on the island's OUTSIDE is a coastline thing: swell arrives from
     # the open sea, trips on the rock and breaks in a ring several metres wide - and
     # it happens against sheer cliff where the water is deep, so no depth threshold
@@ -129,11 +129,15 @@ def build_surface(r_max=7000.0, n_r=300, n_a=720, near_step=0.7, pw=6.0, collect
     # references show around the island and leaves the sheltered lagoon calm, which
     # is exactly the distinction a lagoon exists to make.
     d_out = SB.IF.outer_plan(verts[:, 0]/ps, verts[:, 1]/ps, P, 74219)
-    ring = np.clip(1.0 - np.abs(d_out)/P["surf_ring_w"], 0, 1)**1.3
+    # Seaward-biased, not symmetric: whitewater runs out from the rock, it does not
+    # run into it. A symmetric band put half the foam inside the coastline where
+    # there is no water, so the visible surf was a two-pixel hairline.
+    ring = (np.clip(1.0 - d_out/P["surf_ring_w"], 0, 1)**1.6
+            * np.clip(1.0 + d_out/3.0, 0, 1))
     ring = ring * np.clip(0.35 + 0.9*(0.5 + 0.5*N.fbm2(verts[:, 0]/ps*0.9,
                                                        verts[:, 1]/ps*0.9, 0.10, 3,
                                                        seed=74219+88)), 0, 1.25)
-    G = np.clip(surf*0.95 + edge*0.45 + ring*P["surf_ring_gain"], 0, 1)
+    # (G is assembled below, once the lagoon mask B exists)
     # B = inside the lagoon, from the lagoon ellipse itself, so the enclosed water
     # can be graded warmer and brighter than the open sea at the same depth.
     lagf = SB.IF._ellipse_field(verts[:, 0]/ps, verts[:, 1]/ps,
@@ -141,9 +145,21 @@ def build_surface(r_max=7000.0, n_r=300, n_a=720, near_step=0.7, pw=6.0, collect
                                 P["lagoon_radii"][0]*1.05, P["lagoon_radii"][1]*1.05,
                                 P["lagoon_rot_deg"])
     B = np.clip(N.smoothstep(6.0, -10.0, lagf), 0, 1)
+    # Swash is gated by the lagoon mask: the cove is sheltered and its waterline is
+    # crisp in both references, while a symmetric depth rule had drawn a 4-12 m
+    # white collar right round it.
+    # Gated on the OUTER coastline, not on the lagoon ellipse: traced through the
+    # live field, B is 0.000 across the entire beach and swash zone and only reaches
+    # 0.087 eighteen metres out, so the lagoon gate did nothing where the foam was.
+    inside = N.smoothstep(-6.0, -20.0, d_out)
+    G = np.clip((surf*0.95 + edge*0.15)*(1.0 - P["surf_lagoon_k"]*inside)
+                + ring*P["surf_ring_gain"], 0, 1)
     # A carries RAW depth in metres / 40, because Beer-Lambert needs actual metres
     # and R has already been through a 0.72 power curve for the stylised ramp.
-    A4 = np.clip(dd/40.0, 0.0, 1.0)
+    # /70, not /40. At /40 every pixel deeper than forty metres clamps to 1.0, so
+    # the whole open ocean - 59% of the exterior frame - is mathematically ONE
+    # colour and no wave or depth variation can reach it. The seabed runs to 46 m.
+    A4 = np.clip(dd/70.0, 0.0, 1.0)
 
     old = bpy.data.objects.get(NAME)
     if old:
@@ -210,7 +226,7 @@ def material(palette):
 
     # --- depth in metres -----------------------------------------------------
     dm0 = nd("ShaderNodeMath", -800, 340, operation='MULTIPLY')
-    sv(dm0, 1, 40.0)
+    sv(dm0, 1, 70.0)
     nt.links.new(attr.outputs["Alpha"], dm0.inputs[0])
     # (wave-modulated below, once the wave field exists)
     dm = nd("ShaderNodeMath", -640, 340, operation='ADD')
@@ -279,12 +295,12 @@ def material(palette):
     # out violet. Measured on REF_01 the reference's sea sits at B/G = 1.38 with
     # very little red - navy, not indigo.
     se[1].position = 1.00; se[1].color = P_DEEP_SCATTER
-    # Fac is depth/40, so these positions are 4.8 m, 14 m and 26 m. Blue has to stay
+    # Fac is depth/70, so these positions are 4.9 m, 14 m and 26 m. Blue has to stay
     # low through the lagoon's depth band and only climb out at sea: one blue value
     # that satisfies the 40 m ocean turns the 13 m basin into a swimming pool.
-    s1 = scat.color_ramp.elements.new(0.12); s1.color = (0.0005, 0.0260, 0.0300, 1.0)
-    s2 = scat.color_ramp.elements.new(0.35); s2.color = P_MID_SCATTER
-    s3 = scat.color_ramp.elements.new(0.65); s3.color = (0.00003, 0.0150, 0.0700, 1.0)
+    s1 = scat.color_ramp.elements.new(0.07); s1.color = (0.0005, 0.0260, 0.0300, 1.0)
+    s2 = scat.color_ramp.elements.new(0.20); s2.color = P_MID_SCATTER
+    s3 = scat.color_ramp.elements.new(0.37); s3.color = (0.00003, 0.0150, 0.0260, 1.0)
     nt.links.new(attr.outputs["Alpha"], scat.inputs["Fac"])
     smul = nd("ShaderNodeMix", 220, -20, data_type='RGBA', blend_type='MULTIPLY')
     sv(smul, "Factor", 1.0)
@@ -304,9 +320,14 @@ def material(palette):
         sv(n, "Scale", scale); sv(n, "Detail", detail); sv(n, "Roughness", rough)
         nt.links.new(mp.outputs["Vector"], n.inputs["Vector"])
         return n
-    w1 = wave(0.35, 4.0, 0.50, 1.0, 0.42, -1000, -600)   # long swell
-    w2 = wave(2.60, 6.0, 0.55, 0.65, 1.0, -1000, -800)   # chop
-    w3 = wave(11.0, 7.0, 0.60, 1.0, 1.0, -1000, -1000)   # ripple
+    # Scale is cycles per METRE. At 0.35/2.6/11 these were periods of 2.9 m, 38 cm
+    # and 9 cm, and every exterior camera's pixel footprint on the sea is 0.4-4 m -
+    # so two of the three octaves were pure aliasing. They did not add texture; they
+    # biased the Fresnel term upward, which is where the open sea's pale pedestal
+    # came from. 8.3 m / 2.5 m / 0.83 m all sit above the footprint.
+    w1 = wave(0.12, 4.0, 0.50, 1.0, 0.42, -1000, -600)   # long swell
+    w2 = wave(0.40, 6.0, 0.55, 0.65, 1.0, -1000, -800)   # chop
+    w3 = wave(1.20, 7.0, 0.60, 1.0, 1.0, -1000, -1000)   # ripple
     mixa = nd("ShaderNodeMix", -600, -700, data_type='FLOAT'); sv(mixa, "Factor", 0.45)
     nt.links.new(w1.outputs["Fac"], mixa.inputs[2])
     nt.links.new(w2.outputs["Fac"], mixa.inputs[3])
@@ -388,7 +409,7 @@ def material(palette):
     # A power on the transmittance, because the surface is rough: a wave field
     # presents a spread of local incidence angles, so the water-leaving radiance
     # falls off faster with view angle than a flat Fresnel term predicts.
-    fgpow = nd("ShaderNodeMath", 440, 20, operation='POWER'); sv(fgpow, 1, 1.9)
+    fgpow = nd("ShaderNodeMath", 440, 20, operation='POWER'); sv(fgpow, 1, 1.3)
     nt.links.new(fginv.outputs[0], fgpow.inputs[0])
     fgcol = nd("ShaderNodeCombineColor", 440, -120)
     for nm in ("Red", "Green", "Blue"):
@@ -408,7 +429,7 @@ def material(palette):
     # from, against a reference red of 3. Blue-tinting the reflection keeps the sun
     # glints (which the references DO have, up to 123 red in the glitter path) and
     # removes the broad cloud wash.
-    sv(gl, "Roughness", 0.008); sv(gl, "Color", (0.86, 0.92, 1.0, 1))
+    sv(gl, "Roughness", 0.008); sv(gl, "Color", (0.42, 0.78, 1.00, 1))
     nt.links.new(bump.outputs["Normal"], gl.inputs["Normal"])
 
     # --- foam ----------------------------------------------------------------
@@ -452,7 +473,7 @@ def material(palette):
     fcl = nd("ShaderNodeClamp", -280, -260)
     nt.links.new(fgain.outputs[0], fcl.inputs["Value"])
     foamsh = nd("ShaderNodeBsdfDiffuse", 620, -160)
-    sv(foamsh, "Color", (0.70, 0.74, 0.78, 1)); sv(foamsh, "Roughness", 0.85)
+    sv(foamsh, "Color", (0.45, 0.47, 0.49, 1)); sv(foamsh, "Roughness", 0.85)
 
     # reflection share falls to nothing under foam - broken water is not a mirror
     finv = nd("ShaderNodeMath", 820, 620, operation='SUBTRACT'); sv(finv, 0, 1.0)
@@ -462,7 +483,7 @@ def material(palette):
     # wash lying across the far half of the lagoon - correct, and it reads as fog.
     # Holding it to 0.55 keeps the cliffs and sky legible in the reflection without
     # the milk.
-    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.34)
+    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.45)
     nt.links.new(fres.outputs[0], fcap.inputs[0])
     fmix = nd("ShaderNodeMath", 980, 620, operation='MULTIPLY')
     nt.links.new(fcap.outputs[0], fmix.inputs[0])

@@ -103,7 +103,7 @@ def rules(pos, nrm, msk, seed):
     pkx, pky = P["peak_centre"][0]*ps, P["peak_centre"][1]*ps
     d_peak = np.sqrt((x-pkx)**2 + (y-pky)**2)
     bare_peak = N.smoothstep(P["peak_radius"]*ps*0.95, P["peak_radius"]*ps*0.42, d_peak) \
-                * N.smoothstep(34.0*hs*0.72, 46.0*hs*0.72, z)
+                * N.smoothstep(60.0*hs, 75.0*hs, z)
     veg_ok = np.clip(1.0 - bare_peak, 0.0, 1.0)
 
     # --- the interior bank ---------------------------------------------------
@@ -129,12 +129,12 @@ def rules(pos, nrm, msk, seed):
     # will hold soil - they are most of what tells you the rock is weathered and
     # alive rather than freshly quarried. Only the SMALL species get this; big
     # trees are still cut off the face further down.
-    cliff_ok = np.clip(1.0 - 0.72*face, 0.24, 1.0)
+    cliff_ok = np.clip(1.0 - 0.72*face, 0.12, 1.0)
     cliff_ok = np.maximum(cliff_ok, bank*0.88)
     # ...but the references clearly show greenery cascading over the cliff lip in
     # patches, so the upper band of the face gets its own allowance.
-    spill = N.smoothstep(15.0, 3.0, below) * np.clip(patch*1.9 - 0.62, 0, 1)
-    cliff_ok = np.clip(cliff_ok + 0.85*spill, 0.05, 1.0)
+    spill = N.smoothstep(8.0, 1.0, below) * np.clip(patch*1.9 - 0.62, 0, 1)
+    cliff_ok = np.clip(cliff_ok + 0.25*spill, 0.05, 1.0)
 
     w = {}
     # 0 canopy broadleaf: the dominant mass on the plateau
@@ -169,9 +169,12 @@ def rules(pos, nrm, msk, seed):
     # falls away exactly where the plateau rolls over into the cliff - which is
     # where these trees actually grow. Same absolute-weight point as the crack term
     # above: it has to clear the sampler's 0.12 acceptance floor to place anything.
-    lip = N.smoothstep(16.0, 0.0, below) * N.smoothstep(60.0, 34.0, slope) * high
-    w["small_tree"] = np.maximum(w["small_tree"], 1.35*lip*(0.45 + 0.75*patch))
-    w["shrub"] = np.maximum(w["shrub"], 0.95*lip*(0.35 + 0.85*patch))
+    # MEASURED: 55% of the reference frame's top-band rock was under foliage in
+    # the render against 4% in T1, and 0% of my skyline was bare rock against
+    # 34% of the reference's. The rim fringe has to stop well short of the lip.
+    lip = N.smoothstep(2.0, 10.0, below) * N.smoothstep(60.0, 34.0, slope) * high
+    w["small_tree"] = np.maximum(w["small_tree"], 0.55*lip*(0.45 + 0.75*patch))
+    w["shrub"] = np.maximum(w["shrub"], 0.45*lip*(0.35 + 0.85*patch))
 
     # 4 vines: steep faces and overhangs only
     # vines hang from the rim and the arch underside, in patches - not everywhere
@@ -208,7 +211,7 @@ def rules(pos, nrm, msk, seed):
 
 
 # ---------------------------------------------------------------- plan scatter
-def plan_canopy_points(spacing, seed, jitter=0.42, margin=1.5):
+def plan_canopy_points(spacing, seed, jitter=0.42, margin_out=1.5, margin_void=6.0):
     """Jittered plan grid projected onto the island's top surface.
 
     Area-weighted sampling of the mesh is dominated by cliff faces (all those
@@ -246,7 +249,10 @@ def plan_canopy_points(spacing, seed, jitter=0.42, margin=1.5):
     micro = P["micro_amp"] * N.fbm3(X, Y, H*1.3, P["micro_freq"], 2, seed=74219+62)
     ztop = H + warp*0.25 + micro*0.6                    # the surface the field builds
 
-    keep = (d_out < -margin) & ((d_void - expand) > margin)
+    # Two different tests were sharing one margin. Raising it to hold the canopy
+    # back from the INTERIOR lip also stripped 22% of the grid off the seaward
+    # rim, which is the silhouette edge the references are read by.
+    keep = (d_out < -margin_out) & ((d_void - expand) > margin_void)
     # the arch roof is walkable rock but must not be forested over the opening
     ay = P["arch_y"]
     keep &= ~((np.abs(Y - ay) < P["arch_half_depth"] + 8.0) &
@@ -267,7 +273,7 @@ def plan_rules(pos, seed):
     pkx, pky = P["peak_centre"][0]*ps, P["peak_centre"][1]*ps
     d_peak = np.sqrt((x-pkx)**2 + (y-pky)**2)
     bare = N.smoothstep(P["peak_radius"]*ps*0.90, P["peak_radius"]*ps*0.35, d_peak) \
-           * N.smoothstep(44.0, 56.0, z)
+           * N.smoothstep(60.0*hs, 75.0*hs, z)
     veg_ok = np.clip(1.0 - bare, 0.0, 1.0)
     bx, by = P["beach_centre"][0]*ps, P["beach_centre"][1]*ps
     d_beach = np.sqrt((x-bx)**2 + (y-by)**2)

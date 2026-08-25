@@ -198,7 +198,7 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
     lobes = []
     for i in range(clumps):
         a = 2*math.pi*i/clumps + r.rand()*0.9
-        rad = cr*(0.26 + 0.22*r.rand())
+        rad = cr*(0.18 + 0.16*r.rand())
         spread = cr*(0.64 + 0.52*r.rand())
         off = Vector((math.cos(a), math.sin(a), 0))*spread
         off.z = cr*(0.04 + 0.58*r.rand())
@@ -207,10 +207,13 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
         lobes.append((top + off, rad))
 
     # sprays on the outside of the crown and at every branch tip
+    # Eight small sprays per lobe rather than three big ones: the visible foliage
+    # unit in the references is a 0.4-1.2 m tuft, and at 0.9-2.6 m each spray was
+    # reading as a leaf the size of a car, which is what sealed the silhouette.
     for j, (c, rad) in enumerate(lobes):
-        for k in range(3):
+        for k in range(8):
             d = Vector((r.rand()*2-1, r.rand()*2-1, r.rand()*1.4-0.35)).normalized()
-            _leaf_cluster(bm, c + d*rad*0.92, d, rad*(0.85 + 0.55*r.rand()),
+            _leaf_cluster(bm, c + d*rad*0.92, d, rad*(0.40 + 0.30*r.rand()),
                           seed=seed+400+7*j+k, mat=(dark if r.rand() < 0.35 else 0),
                           points=6 + int(r.rand()*3), droop=0.22 + 0.30*r.rand())
     for j, t in enumerate(tipv):

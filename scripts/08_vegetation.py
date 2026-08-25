@@ -28,13 +28,13 @@ SPECIES = [
     # about 800 px there, so a reference crown of 30-45 px is 8-12 m wide. Trees
     # any larger merge into the "broccoli" mass that an earlier pass produced and
     # swallow the cliff line the references depend on.
-    ("broadleaf_a",  FO.broadleaf,   dict(height=6.6,  clumps=12), 2.4,  (0.78, 1.18)),
-    ("broadleaf_b",  FO.broadleaf,   dict(height=5.4,  clumps=10), 2.1,  (0.75, 1.16)),
-    ("small_tree",   FO.small_tree,  dict(height=3.8),             2.1,  (0.70, 1.25)),
+    ("broadleaf_a",  FO.broadleaf,   dict(height=9.5,  clumps=16), 4.5,  (0.78, 1.18)),
+    ("broadleaf_b",  FO.broadleaf,   dict(height=7.5,  clumps=14), 4.0,  (0.75, 1.16)),
+    ("small_tree",   FO.small_tree,  dict(height=5.5),             3.2,  (0.70, 1.25)),
     ("palm_tall",    FO.palm,        dict(height=13.0, fronds=11), 8.0,  (0.78, 1.25)),
     ("palm_lean",    FO.palm,        dict(height=9.5,  lean=0.34), 7.0,  (0.75, 1.25)),
-    ("shrub",        FO.shrub,       dict(height=2.1),             2.6,  (0.65, 1.55)),
-    ("fern",         FO.fern,        dict(height=1.4),             2.0,  (0.60, 1.60)),
+    ("shrub",        FO.shrub,       dict(height=2.1),             1.4,  (0.35, 0.85)),
+    ("fern",         FO.fern,        dict(height=1.4),             1.2,  (0.35, 0.90)),
     ("vine",         FO.vine,        dict(length=5.5),             6.0,  (0.60, 1.70)),
     ("groundcover",  FO.groundcover, dict(size=1.2),               2.8,  (0.60, 1.70)),
     ("moss",         FO.moss_clump,  dict(size=0.8),               3.0,  (0.60, 1.80)),
@@ -93,11 +93,21 @@ CANOPY = {
     # overlaps its neighbours twice over, and the canopy renders as one continuous
     # green mass; the reference's 25th percentile sits 18 levels darker than that
     # because you can see the shadowed gaps BETWEEN its trees.
-    "broadleaf_a": (3.4, 0.55),
-    "broadleaf_b": (3.0, 0.52),
-    "small_tree":  (2.9, 0.34),
+    # MEASURED: at 3.4/3.0/2.9 m the build placed 7,387 canopy trees on a 2.7 ha
+    # plateau - a median nearest-neighbour distance of 0.88 m between trees whose
+    # crowns are 7-8 m across. Every crown overlapped its neighbours eight deep, so
+    # the canopy fused into one connected green mass with no individual trees in it
+    # and no gaps for shadow. The reference aerial has separable crowns with rock
+    # and shadow visible between them.
+    "broadleaf_a": (5.5, 0.55),
+    "broadleaf_b": (5.0, 0.52),
+    "small_tree":  (4.5, 0.34),
 }
-PALMS = {"palm_tall": (15.0, 0.58), "palm_lean": (18.0, 0.42)}
+# No palms. All four photographic references are Mediterranean limestone with
+# pine and holm oak; a palm seen from directly overhead reads as a bright green
+# starburst, and two dozen of them were the most conspicuous non-reference
+# object in the lagoon aerial.
+PALMS = {}
 
 
 def scatter_canopy():
@@ -111,7 +121,7 @@ def scatter_canopy():
         acc = rng.rand(len(pts)) < np.clip(density*share*2.6, 0, 1)
         p = pts[acc]
         if not len(p): continue
-        s = 0.70 + 0.52*rng.rand(len(p))**1.3
+        s = 0.62 + 0.95*rng.rand(len(p))**1.2
         out[key] = dict(pos=p, scale=s, yaw=rng.rand(len(p))*2*math.pi,
                         tilt=rng.rand(len(p))*0.10, tilt_dir=rng.rand(len(p))*2*math.pi)
         print(f"  {key:14s} {len(p):6d} instances (plan grid {spacing} m)", flush=True)

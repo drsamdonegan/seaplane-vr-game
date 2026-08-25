@@ -113,3 +113,23 @@ def panel_tilt(x, y, cell, seed, amp):
                 np.ones_like(ix, np.int32), seed + 17)*2.0 - 1.0)
     return (amp*(tx*(x - cx) + ty*(y - cy))).astype(np.float32)
 
+
+
+def blocky3(x, y, z, cell_xy, cell_z, seed=0, warp=0.0):
+    """Piecewise-CONSTANT 3D value noise: one value per block, hard face between.
+
+    blocky2 with a third axis, and blocks wider than they are tall - which is what
+    a bedded limestone actually breaks into. Without the warp the world is on a
+    perfect axis-aligned grid and the seams run dead straight for a hundred metres.
+    """
+    x = np.asarray(x, np.float32)/np.float32(cell_xy)
+    y = np.asarray(y, np.float32)/np.float32(cell_xy)
+    z = np.asarray(z, np.float32)/np.float32(cell_z)
+    if warp:
+        wx = x + warp*fbm2(x, y, 0.7, 2, seed=seed+7)
+        wy = y + warp*fbm2(x, y, 0.7, 2, seed=seed+11)
+        x, y = wx, wy
+    ix = np.floor(x).astype(np.int32)
+    iy = np.floor(y).astype(np.int32)
+    iz = np.floor(z).astype(np.int32)
+    return (_hash(ix, iy, iz, seed)*2.0 - 1.0).astype(np.float32)

@@ -13,7 +13,7 @@ from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 B = "/Applications/Blender.app/Contents/MacOS/Blender"
 M = "blender/Island_Master.blend"
-GRADE = ["--sun", "11.0", "--world", "1.15", "--elev", "52", "--azim", "-40",
+GRADE = ["--sun", "13.0", "--world", "1.15", "--elev", "52", "--azim", "-40",
          "--exposure", "-0.40", "--view", "Standard",
          "--cloud-cover", "0.62", "--cloud-strength", "1.25"]
 

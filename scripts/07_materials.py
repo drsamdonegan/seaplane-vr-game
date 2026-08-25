@@ -30,22 +30,22 @@ KEY = 1.62
 # The earlier albedos were far too orange for the rock (1.00 : 0.80 : 0.44), which
 # is what made the cliffs read as sandstone rather than limestone.
 ALBEDO = {
-    "limestone_lit":   (0.720, 0.672, 0.462),   # warm ivory, measured off REF_03/REF_06
+    "limestone_lit":   (0.790, 0.690, 0.430),   # warm ivory, measured off REF_03/REF_06
     "limestone_bed":   (0.068, 0.069, 0.054),   # recessed darker bed
     "limestone_band":  (0.430, 0.398, 0.312),   # warm grey course
-    "limestone_warm":  (0.742, 0.694, 0.500),   # warm drift, still not orange
+    "limestone_warm":  (0.810, 0.715, 0.460),   # warm drift, still not orange
     "limestone_alt":   (0.300, 0.296, 0.240),
     "limestone_mottle":(0.470, 0.452, 0.372),   # grey-green blotching on the pale rock
     # Measured against the reference masks on REF_01/04/06: the canopy was
     # rendering p50 104-118 where the references sit at 81-89, i.e. about 1.8x too
     # bright in linear. Tropical broadleaf in full sun is a much darker green than
     # an untuned albedo suggests.
-    "canopy_light":    (0.118, 0.173, 0.042),
-    "canopy_mid":      (0.068, 0.112, 0.029),
-    "canopy_dark":     (0.022, 0.045, 0.012),
-    "palm_leaf":       (0.074, 0.109, 0.031),
-    "sand":            (0.545, 0.470, 0.440),
-    "sand_damp":       (0.125, 0.115, 0.115),
+    "canopy_light":    (0.156, 0.200, 0.074),
+    "canopy_mid":      (0.079, 0.110, 0.053),
+    "canopy_dark":     (0.024, 0.044, 0.025),
+    "palm_leaf":       (0.080, 0.120, 0.034),
+    "sand":            (0.554, 0.532, 0.466),
+    "sand_damp":       (0.443, 0.425, 0.372),
 }
 
 def AL(name, mul=1.0):   # "A" collides with the argparse Namespace at module scope
@@ -484,20 +484,28 @@ def _rock_detail(nt, tex, x=1900, y=-1400):
     nt.links.new(pjs.outputs[0], padd.inputs[1])
     pfr = _n(nt, "ShaderNodeMath", x+540, y-1000, operation='FRACT')
     nt.links.new(padd.outputs[0], pfr.inputs[0])
-    pcen = _n(nt, "ShaderNodeMath", x+720, y-1000, operation='SUBTRACT')
-    _in(pcen, 1, 0.5)
-    nt.links.new(pfr.outputs[0], pcen.inputs[0])
+    # A flat SHELF with a riser, not a sawtooth ramp. A sawtooth tilts the whole bed
+    # face, so the light falls off gradually across it and the contact reads as a
+    # soft gradient; the reference's beds are flat plates whose front edge stands
+    # proud and drops in one step, and it is that step - a hard, narrow shadow line
+    # - that the eye reads as bedding. Measured on the reference the bed-line
+    # transition is 3 px against the render's 6-7.
+    pcen = _n(nt, "ShaderNodeMapRange", x+720, y-1000, label="plate shelf")
+    _in(pcen, "From Min", 0.70); _in(pcen, "From Max", 0.94)
+    _in(pcen, "To Min", 0.0); _in(pcen, "To Max", -1.0)
+    pcen.clamp = True
+    nt.links.new(pfr.outputs[0], pcen.inputs["Value"])
     pflo = _n(nt, "ShaderNodeMath", x+540, y-1140, operation='FLOOR')
     nt.links.new(padd.outputs[0], pflo.inputs[0])
     pwn = _n(nt, "ShaderNodeTexWhiteNoise", x+720, y-1140, noise_dimensions='1D')
     nt.links.new(pflo.outputs[0], pwn.inputs["W"])
     pamp = _n(nt, "ShaderNodeMapRange", x+900, y-1140)
     _in(pamp, "From Min", 0.0); _in(pamp, "From Max", 1.0)
-    _in(pamp, "To Min", 0.35); _in(pamp, "To Max", 1.45)
+    _in(pamp, "To Min", 0.45); _in(pamp, "To Max", 1.20)
     nt.links.new(pwn.outputs["Value"], pamp.inputs["Value"])
     plate = _n(nt, "ShaderNodeMath", x+1080, y-1000, operation='MULTIPLY',
                label="plate step")
-    nt.links.new(pcen.outputs[0], plate.inputs[0])
+    nt.links.new(pcen.outputs["Result"], plate.inputs[0])
     nt.links.new(pamp.outputs["Result"], plate.inputs[1])
 
     # --- L4 rugosity: pitting and grain --------------------------------------
@@ -560,11 +568,11 @@ def _rock_detail(nt, tex, x=1900, y=-1400):
     # darker than the face beside it anyway, so this is not a cheat.
     ginv_r = _n(nt, "ShaderNodeMath", x+540, y-1200, operation='SUBTRACT'); _in(ginv_r, 0, 1.0)
     nt.links.new(rug.outputs["Result"], ginv_r.inputs[1])
-    grs = _n(nt, "ShaderNodeMath", x+720, y-1200, operation='MULTIPLY'); _in(grs, 1, 0.55)
+    grs = _n(nt, "ShaderNodeMath", x+720, y-1200, operation='MULTIPLY'); _in(grs, 1, 0.85)
     nt.links.new(ginv_r.outputs[0], grs.inputs[0])
     ginv_p = _n(nt, "ShaderNodeMath", x+720, y-1500, operation='SUBTRACT'); _in(ginv_p, 0, 1.0)
     nt.links.new(pmap.outputs["Result"], ginv_p.inputs[1])
-    gps = _n(nt, "ShaderNodeMath", x+900, y-1500, operation='MULTIPLY'); _in(gps, 1, 0.40)
+    gps = _n(nt, "ShaderNodeMath", x+900, y-1500, operation='MULTIPLY'); _in(gps, 1, 0.65)
     nt.links.new(ginv_p.outputs[0], gps.inputs[0])
     # The FLUTES have to be in here too. They were feeding the normal only, and a
     # normal barely shades under a sky-dominated rig - so the cliff carried the
@@ -573,8 +581,8 @@ def _rock_detail(nt, tex, x=1900, y=-1400):
     # vertical channels several metres deep.
     # the recess under each lip is darker, like every other hollow on the rock
     pdk = _n(nt, "ShaderNodeMapRange", x+1260, y-1000)
-    _in(pdk, "From Min", -0.50); _in(pdk, "From Max", -0.12)
-    _in(pdk, "To Min", 0.18); _in(pdk, "To Max", 0.0)
+    _in(pdk, "From Min", -1.00); _in(pdk, "From Max", -0.25)
+    _in(pdk, "To Min", 0.38); _in(pdk, "To Max", 0.0)
     pdk.clamp = True
     nt.links.new(plate.outputs[0], pdk.inputs["Value"])
     g0 = _n(nt, "ShaderNodeMath", x+1800, y-260, operation='MAXIMUM')
@@ -802,13 +810,13 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     # Most of a cliff is open air, so the raw term sits near 1 almost everywhere.
     # Remap it so only genuine recesses darken instead of dimming the whole face.
     aop = _n(nt, "ShaderNodeMapRange", 470, 560)
-    _in(aop, "From Min", 0.42); _in(aop, "From Max", 0.94)
+    _in(aop, "From Min", 0.25); _in(aop, "From Max", 0.94)
     _in(aop, "To Min", 0.0); _in(aop, "To Max", 1.0)
     aop.clamp = True
     nt.links.new(csep.outputs["Red"], aop.inputs["Value"])
     aomix = _n(nt, "ShaderNodeMix", 470, -300, data_type='RGBA', blend_type='MIX')
     dirt = _n(nt, "ShaderNodeRGB", 320, -1050)
-    dirt.outputs[0].default_value = (0.032, 0.033, 0.026, 1.0)
+    dirt.outputs[0].default_value = (0.090, 0.088, 0.075, 1.0)
     nt.links.new(aop.outputs["Result"], aomix.inputs["Factor"])
     nt.links.new(dirt.outputs[0], aomix.inputs[6])
     # inputs[7] is wired to the painted colour further down, after the paint
@@ -1170,9 +1178,9 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     nt.links.new(cob2tone.outputs["Result"], cobmix.inputs[3])
     # The dry strand is shingle too, not flour: give it a third of the cobble
     # variation rather than none, or the beach renders as a smooth white ramp.
-    subw = _n(nt, "ShaderNodeMath", -360, -180, operation='MULTIPLY'); _in(subw, 1, 0.62)
+    subw = _n(nt, "ShaderNodeMath", -360, -180, operation='MULTIPLY'); _in(subw, 1, 0.15)
     nt.links.new(subm.outputs["Result"], subw.inputs[0])
-    subw2 = _n(nt, "ShaderNodeMath", -300, -180, operation='ADD'); _in(subw2, 1, 0.38)
+    subw2 = _n(nt, "ShaderNodeMath", -300, -180, operation='ADD'); _in(subw2, 1, 0.85)
     nt.links.new(subw.outputs[0], subw2.inputs[0])
     cobsub = _n(nt, "ShaderNodeMath", -240, -240, operation='MULTIPLY')
     nt.links.new(cobmix.outputs[0], cobsub.inputs[0])
@@ -1422,7 +1430,7 @@ def mat_leaf(name, lit, shade):
     oi = _n(nt, "ShaderNodeObjectInfo", -420, 0)
     vr = _n(nt, "ShaderNodeMapRange", -240, 60)
     _in(vr, "From Min", 0.0); _in(vr, "From Max", 1.0)
-    _in(vr, "To Min", 0.62); _in(vr, "To Max", 1.34)
+    _in(vr, "To Min", 0.30); _in(vr, "To Max", 1.05)
     nt.links.new(oi.outputs["Random"], vr.inputs["Value"])
     hr = _n(nt, "ShaderNodeMapRange", -240, -140)
     _in(hr, "From Min", 0.0); _in(hr, "From Max", 1.0)
@@ -1445,7 +1453,7 @@ def mat_leaf(name, lit, shade):
     # Enough translucency that back-lit clumps stay luminous, not so much that the
     # canopy loses its self-shadowing: the references' canopy spans a 7:1 range
     # between sunlit and shaded crowns, and a high translucency mix flattens it.
-    _in(mix, "Fac", 0.10)
+    _in(mix, "Fac", 0.035)
     nt.links.new(diff.outputs[0], mix.inputs[1])
     nt.links.new(trans.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])

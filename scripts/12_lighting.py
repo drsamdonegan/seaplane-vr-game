@@ -127,7 +127,11 @@ def sky_world(strength, cloud_cover=0.52, cloud_gain=1.0, cloud_height=1.0):
     # limestone at sRGB B=116 where the reference sits at 86, i.e. warm rock going
     # grey-blue in shadow. Split the two with a Light Path node.
     hue = nd("ShaderNodeHueSaturation", 900, -560)
-    sv(hue, "Saturation", 0.34); sv(hue, "Value", 1.15)
+    # MEASURED: the canopy's shadow fraction was 2% against the references' 42-52%,
+    # because sky fill sat at 0.51 of the key. Clear midday is 0.15-0.25. This value
+    # is on the DIFFUSE-ray branch only, so the visible sky and the water's
+    # reflection of it are untouched - only the fill is pulled down.
+    sv(hue, "Saturation", 0.55); sv(hue, "Value", 0.80)
     nt.links.new(mix.outputs[2], hue.inputs["Color"])
     # ...and what the sea REFLECTS is the camera-visible sky, not the neutral
     # bounce version. Splitting on "Is Camera Ray" handed every glossy ray the
@@ -156,7 +160,7 @@ def sun(strength, elev, azim):
     # Tropical midday sun, warmed slightly: the references' limestone reads
     # 1.00 : 0.94 : 0.67 in linear and a neutral key plus a blue sky fill was
     # rendering it 1.00 : 1.00 : 0.95, i.e. grey.
-    sd.color = (1.0, 0.912, 0.775)
+    sd.color = (1.0, 0.880, 0.720)
     ob = bpy.data.objects.get("SUN_Key")
     if ob is None:
         ob = bpy.data.objects.new("SUN_Key", sd); c.objects.link(ob)

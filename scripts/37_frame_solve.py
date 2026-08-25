@@ -18,7 +18,7 @@ def frac(path):
     r, g, b = im[..., 0], im[..., 1], im[..., 2]
     lum = 0.2126*r + 0.7152*g + 0.0722*b
     sky = (b > r + 40) & (b > 120) & (lum > 110)
-    water = (b > r + 6) & (g > r + 2) & (lum < 200) & ~sky
+    water = (b > r + 40) & (g > r + 2) & (lum < 110) & ~sky
     h, w, _ = im.shape
     rows = np.arange(h)[:, None]*np.ones((1, w))
     out = dict(sky=float(sky.mean()), water=float(water.mean()))

@@ -42,6 +42,10 @@ def outer_plan(X, Y, P, seed):
              + (-p0 + 3*p1 - 3*p2 + p3)*f*f*f)
     R = R + P["outer_noise_amp"] * N.fbm2(X, Y, P["outer_noise_freq"], 4, seed=seed+11)
     R = R + 0.45*P["outer_noise_amp"] * N.ridged2(X, Y, P["outer_noise_freq"]*2.7, 3, seed=seed+12)
+    # ...and one piecewise-constant term, so the outline STEPS. Catmull-Rom plus two
+    # smooth noises can only ever give a rounded blob; the reference outline is
+    # crenulated with square inlets and stacks.
+    R = R + P["coast_block_amp"] * N.blocky2(X, Y, P["coast_block_cell"], seed+13, warp=0.35)
     return (r - R).astype(np.float32)
 
 
@@ -60,7 +64,7 @@ def top_height(X, Y, P, seed):
     H = H + P["top_noise_amp"] * N.fbm2(X, Y, P["top_noise_freq"], 4, seed=seed+21)
     # The rear high ground is a craggy limestone spine in the references, not a
     # smooth cone: give it its own ridged relief at a readable scale.
-    H = H + (8.5*pk) * N.ridged2(X, Y, 0.062, 4, seed=seed+22)
+    H = H + (3.5*pk) * N.ridged2(X, Y, 0.062, 4, seed=seed+22)
     H = H + (3.0*pk) * N.ridged2(X, Y, 0.15, 3, seed=seed+23)
     return H.astype(np.float32)
 
@@ -362,11 +366,16 @@ class IslandField:
         # is strongly ledged and the panel beside it is nearly massive.
         bamp = np.clip(bamp * (1.0 + 0.45*N.blocky2(X, Y, p["bed_jog_cell"]*1.7,
                                                     s + 59, warp=0.35)), 0.0, 1.7)
-        # vertical fractures: narrow grooves, sparse, cutting across the beds
-        fr = N.ridged2(X, Y, p["fracture_freq"], 3, seed=s+54)
+        # vertical fractures: narrow grooves, sparse, cutting across the beds.
+        # Warped in Z, because a plan field broadcast up the wall makes every joint a
+        # dead-straight prism from cliff-top to waterline - which is exactly how they
+        # read in both exterior frames: full-height black slots. A real joint wanders.
+        jwa = 2.2*N.fbm3(X, Y, Z*0.55, 0.035, 2, seed=s+63)
+        jwb = 2.2*N.fbm3(X, Y, Z*0.55, 0.035, 2, seed=s+64)
+        fr = N.ridged2(X + jwa, Y + jwb, p["fracture_freq"], 3, seed=s+54)
         frac = -p["fracture_amp"] * np.clip((fr - 0.42)/0.58, 0.0, 1.0)**1.8
         # a second, finer set of vertical runnels
-        fr2 = N.ridged2(X, Y, p["fracture_freq"]*2.7, 2, seed=s+55)
+        fr2 = N.ridged2(X + jwa*0.6, Y + jwb*0.6, p["fracture_freq"]*2.7, 2, seed=s+55)
         frac = frac - p["fracture_amp"]*0.45 * np.clip((fr2 - 0.55)/0.45, 0.0, 1.0)**1.5
         # Which way the interior wall leans. The references disagree about the bowl
         # only because they look at different sides of it: REF_03 and the top-left of
@@ -414,7 +423,16 @@ class IslandField:
         st = st_bed*p["outer_strata_k"] + frac*flute_fade
         meso = p["meso_amp"] * N.fbm3(X, Y, Z*1.8, p["meso_freq"], 4, seed=s+61)
         micro = p["micro_amp"] * N.fbm3(X, Y, Z*1.3, p["micro_freq"], 2, seed=s+62)
-        detail = st + meso + micro + warp*0.35
+        # Block-scale relief. The only term between the 2 m bedding and the 0.22 m
+        # micro roughness was nothing at all, so the face rendered as a smooth fluted
+        # cylinder where the references are stacked blocks that each step in or out
+        # and cast their own shadow. Blocks wider than tall, warped so the seams are
+        # not on a world-axis grid, and 0.8 m is 1.8 voxels so it survives marching
+        # cubes. Added only to `detail` - micro_amp is consumed at four sites and a
+        # discontinuous field in the others would terrace the plateau.
+        blocks = p["block_amp"] * N.blocky3(X, Y, Z, p["block_cell_xy"],
+                                            p["block_cell_z"], s + 71, warp=0.35)
+        detail = st + meso + micro + blocks + warp*0.35
 
         # --- outer solid: inside coastline AND below the cliff top --------------
         f_out = d_out + detail
