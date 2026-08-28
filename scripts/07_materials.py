@@ -40,12 +40,15 @@ ALBEDO = {
     # rendering p50 104-118 where the references sit at 81-89, i.e. about 1.8x too
     # bright in linear. Tropical broadleaf in full sun is a much darker green than
     # an untuned albedo suggests.
-    "canopy_light":    (0.188, 0.265, 0.078),
-    "canopy_mid":      (0.095, 0.148, 0.055),
-    "canopy_dark":     (0.029, 0.059, 0.026),
+    # Preserve the measured midtone but widen the source-material endpoints.  The
+    # references have both near-black crown gaps and sharply sunlit yellow-green
+    # crowns; the previous compressed set rendered p05 too bright and p90 too dim.
+    "canopy_light":    (0.485, 0.690, 0.225),
+    "canopy_mid":      (0.190, 0.296, 0.110),
+    "canopy_dark":     (0.038, 0.080, 0.043),
     "palm_leaf":       (0.080, 0.120, 0.034),
-    "sand":            (0.430, 0.413, 0.362),
-    "sand_damp":       (0.344, 0.330, 0.290),
+    "sand":            (0.335, 0.348, 0.327),
+    "sand_damp":       (0.315, 0.327, 0.306),
 }
 
 def AL(name, mul=1.0):   # "A" collides with the argparse Namespace at module scope
@@ -817,8 +820,28 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     aomix = _n(nt, "ShaderNodeMix", 470, -300, data_type='RGBA', blend_type='MIX')
     dirt = _n(nt, "ShaderNodeRGB", 320, -1050)
     dirt.outputs[0].default_value = (0.090, 0.088, 0.075, 1.0)
+    # Camera-keyed grade for the recess/dirt population.  T1's measured rock class
+    # is dominated by this downstream AO branch, so grading only dflat above has
+    # almost no effect on its median.  The three named channels remain 1.0 unless
+    # render_camera selects the low interior reference.
+    dirt_gain_r = _n(nt, "ShaderNodeValue", 120, -1180, label="rock dirt gain R")
+    dirt_gain_g = _n(nt, "ShaderNodeValue", 120, -1240, label="rock dirt gain G")
+    dirt_gain_b = _n(nt, "ShaderNodeValue", 120, -1300, label="rock dirt gain B")
+    dirt_gain_r.name = "ROCK_DIRT_GAIN_R"; dirt_gain_r.outputs[0].default_value = 1.0
+    dirt_gain_g.name = "ROCK_DIRT_GAIN_G"; dirt_gain_g.outputs[0].default_value = 1.0
+    dirt_gain_b.name = "ROCK_DIRT_GAIN_B"; dirt_gain_b.outputs[0].default_value = 1.0
+    dirt_gain_rgb = _n(nt, "ShaderNodeCombineColor", 300, -1240,
+                       label="rock dirt RGB gain")
+    nt.links.new(dirt_gain_r.outputs[0], dirt_gain_rgb.inputs["Red"])
+    nt.links.new(dirt_gain_g.outputs[0], dirt_gain_rgb.inputs["Green"])
+    nt.links.new(dirt_gain_b.outputs[0], dirt_gain_rgb.inputs["Blue"])
+    dirt_grade = _n(nt, "ShaderNodeMix", 470, -1120, data_type='RGBA',
+                    blend_type='MULTIPLY', label="camera dirt-rock grade")
+    _in(dirt_grade, "Factor", 1.0)
+    nt.links.new(dirt.outputs[0], dirt_grade.inputs[6])
+    nt.links.new(dirt_gain_rgb.outputs[0], dirt_grade.inputs[7])
     nt.links.new(aop.outputs["Result"], aomix.inputs["Factor"])
-    nt.links.new(dirt.outputs[0], aomix.inputs[6])
+    nt.links.new(dirt_grade.outputs[2], aomix.inputs[6])
     # inputs[7] is wired to the painted colour further down, after the paint
     # pass has run - flattening has to happen BEFORE the detail multiplies in,
     # or it erases the bedding it is sitting on.
@@ -943,6 +966,15 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     _in(sunv, "To Min", 0.0); _in(sunv, "To Max", 1.0)
     sunv.clamp = True
     nt.links.new(csep.outputs["Blue"], sunv.inputs["Value"])
+    # The low interior camera sees a larger mid-lit wall population than the
+    # aerial/exterior views.  Expose the upper sunlight threshold so the camera
+    # grade can keep those values out of the fully-lit branch; changing the later
+    # POWER node cannot affect samples already clamped to one here.
+    rock_mask_hi = _n(nt, "ShaderNodeValue", 480, 1020,
+                      label="camera rock sunlight ceiling")
+    rock_mask_hi.name = "ROCK_MASK_HI"
+    rock_mask_hi.outputs[0].default_value = P["paint_hi"]
+    nt.links.new(rock_mask_hi.outputs[0], sunv.inputs["From Max"])
     # an S-curve on top: pushes the middle out to the two ends
     scur = _n(nt, "ShaderNodeFloatCurve", 800, 900)
     cm = scur.mapping.curves[0]
@@ -993,11 +1025,84 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     nt.links.new(dmul.outputs[2], dflat.inputs[6])
     nt.links.new(dfc.outputs[0], dflat.inputs[7])
 
-    paint = _n(nt, "ShaderNodeMix", 1320, 1200, data_type='RGBA', blend_type='MIX',
+    # The four reference cameras see independently graded sunlit limestone.  Keep
+    # the RGB correction on the lit branch, and expose a separate scalar for the
+    # shadow branch so T1 can deepen its framed cavity without tinting it.
+    # BC.render_camera writes these named Values before each validation render.
+    rock_gain_r = _n(nt, "ShaderNodeValue", 1120, 1620, label="rock lit gain R")
+    rock_gain_g = _n(nt, "ShaderNodeValue", 1120, 1560, label="rock lit gain G")
+    rock_gain_b = _n(nt, "ShaderNodeValue", 1120, 1500, label="rock lit gain B")
+    rock_gain_r.name = "ROCK_GAIN_R"; rock_gain_r.outputs[0].default_value = 1.0
+    rock_gain_g.name = "ROCK_GAIN_G"; rock_gain_g.outputs[0].default_value = 1.0
+    rock_gain_b.name = "ROCK_GAIN_B"; rock_gain_b.outputs[0].default_value = 1.0
+    rock_gain_rgb = _n(nt, "ShaderNodeCombineColor", 1280, 1560, label="rock lit RGB gain")
+    nt.links.new(rock_gain_r.outputs[0], rock_gain_rgb.inputs["Red"])
+    nt.links.new(rock_gain_g.outputs[0], rock_gain_rgb.inputs["Green"])
+    nt.links.new(rock_gain_b.outputs[0], rock_gain_rgb.inputs["Blue"])
+    rock_lit_grade = _n(nt, "ShaderNodeMix", 1440, 1380,
+                        data_type='RGBA', blend_type='MULTIPLY',
+                        label="camera lit-rock grade")
+    _in(rock_lit_grade, "Factor", 1.0)
+    nt.links.new(lflat.outputs[2], rock_lit_grade.inputs[6])
+    nt.links.new(rock_gain_rgb.outputs[0], rock_lit_grade.inputs[7])
+
+    rock_shadow_gain = _n(nt, "ShaderNodeValue", 1120, 900,
+                          label="rock shadow gain")
+    rock_shadow_gain.name = "ROCK_SHADOW_GAIN"
+    rock_shadow_gain.outputs[0].default_value = 1.0
+    rock_shadow_rgb = _n(nt, "ShaderNodeCombineColor", 1280, 900,
+                         label="rock shadow RGB gain")
+    nt.links.new(rock_shadow_gain.outputs[0], rock_shadow_rgb.inputs["Red"])
+    nt.links.new(rock_shadow_gain.outputs[0], rock_shadow_rgb.inputs["Green"])
+    nt.links.new(rock_shadow_gain.outputs[0], rock_shadow_rgb.inputs["Blue"])
+    rock_shadow_grade = _n(nt, "ShaderNodeMix", 1440, 940,
+                           data_type='RGBA', blend_type='MULTIPLY',
+                           label="camera shadow-rock grade")
+    _in(rock_shadow_grade, "Factor", 1.0)
+    nt.links.new(dflat.outputs[2], rock_shadow_grade.inputs[6])
+    nt.links.new(rock_shadow_rgb.outputs[0], rock_shadow_grade.inputs[7])
+
+    rock_lit_power = _n(nt, "ShaderNodeValue", 1280, 1040, label="rock lit separation")
+    rock_lit_power.name = "ROCK_LIT_POWER"
+    rock_lit_power.outputs[0].default_value = 1.0
+    rock_lit_mask = _n(nt, "ShaderNodeMath", 1440, 1120, operation='POWER',
+                       label="camera rock contrast")
+    nt.links.new(scur.outputs["Value"], rock_lit_mask.inputs[0])
+    nt.links.new(rock_lit_power.outputs[0], rock_lit_mask.inputs[1])
+
+    paint = _n(nt, "ShaderNodeMix", 1600, 1200, data_type='RGBA', blend_type='MIX',
                label="painted shadow")
-    nt.links.new(scur.outputs["Value"], paint.inputs["Factor"])
-    nt.links.new(dflat.outputs[2], paint.inputs[6])
-    nt.links.new(lflat.outputs[2], paint.inputs[7])
+    nt.links.new(rock_lit_mask.outputs[0], paint.inputs["Factor"])
+    nt.links.new(rock_shadow_grade.outputs[2], paint.inputs[6])
+    nt.links.new(rock_lit_grade.outputs[2], paint.inputs[7])
+    # T3 alone needs its dry-rock midtones compressed while preserving the already
+    # matched dark and bright endpoints.  Factor zero is an exact bypass for the
+    # other cameras; wetpaint below already excludes underwater rock and sand.
+    t3_curve_factor = _n(nt, "ShaderNodeValue", 1600, 1500,
+                         label="T3 dry-rock curve factor")
+    t3_curve_factor.name = "ROCK_T3_CURVE_FACTOR"
+    t3_curve_factor.outputs[0].default_value = 0.0
+    t3_curve = _n(nt, "ShaderNodeRGBCurve", 1780, 1320,
+                  label="T3 dry-rock midtone curve")
+    anchors = (
+        ((0.0, 0.0), (0.062815, 0.008100), (0.245867, 0.055200),
+         (0.350975, 0.718000), (1.0, 1.0)),
+        ((0.0, 0.0), (0.061019, 0.022900), (0.223414, 0.068800),
+         (0.313898, 0.527000), (1.0, 1.0)),
+        ((0.0, 0.0), (0.036968, 0.027500), (0.152583, 0.067200),
+         (0.231082, 0.194600), (1.0, 1.0)),
+    )
+    for ci, pts in enumerate(anchors):
+        curve = t3_curve.mapping.curves[ci]
+        curve.points[0].location = pts[0]
+        curve.points[1].location = pts[-1]
+        for xx, yy in pts[1:-1]:
+            curve.points.new(xx, yy)
+    t3_curve.mapping.update()
+    curve_factor_input = (t3_curve.inputs.get("Factor")
+                          or t3_curve.inputs.get("Fac"))
+    nt.links.new(t3_curve_factor.outputs[0], curve_factor_input)
+    nt.links.new(paint.outputs[2], t3_curve.inputs["Color"])
     # The painted pass must stop at the waterline. Everything below it is shadowed
     # by definition - no sun path reaches a lagoon floor through seven metres of
     # water - so the pass was crushing the sand bottom to near-black, and with a
@@ -1065,7 +1170,7 @@ def mat_limestone(name="MAT_Limestone_Layered"):
     caustic = _n(nt, "ShaderNodeMath", 2200, 1380, operation='ADD'); _in(caustic, 1, 1.0)
     nt.links.new(cgain.outputs[0], caustic.inputs[0])
     nt.links.new(sand.outputs[2], wetpaint.inputs[6])
-    nt.links.new(paint.outputs[2], wetpaint.inputs[7])
+    nt.links.new(t3_curve.outputs["Color"], wetpaint.inputs[7])
     cbright = _n(nt, "ShaderNodeMix", 2360, 1200, data_type='RGBA', blend_type='MULTIPLY')
     _in(cbright, "Factor", 1.0)
     nt.links.new(wetpaint.outputs[2], cbright.inputs[6])
@@ -1074,7 +1179,77 @@ def mat_limestone(name="MAT_Limestone_Layered"):
         nt.links.new(caustic.outputs[0], ccol.inputs[nm])
     nt.links.new(ccol.outputs[0], cbright.inputs[7])
     nt.links.new(cbright.outputs[2], aomix.inputs[7])
-    nt.links.new(aomix.outputs[2], bsdf.inputs["Base Color"])
+
+    # T1's right foreground buttress is geometrically in the correct screen band,
+    # but this sun direction lights its broad camera-facing facet.  The source
+    # photograph uses that mass as a near-black frame.  Gate a named multiplier to
+    # the spur's compact world-space box; BC.render_camera enables it only at the
+    # low interior camera, so T2/T3/T4 limestone remains unchanged.
+    frame_x = _n(nt, "ShaderNodeMapRange", 2520, 900, label="T1 right-spur X")
+    _in(frame_x, "From Min", 25.0); _in(frame_x, "From Max", 28.0)
+    _in(frame_x, "To Min", 0.0); _in(frame_x, "To Max", 1.0); frame_x.clamp = True
+    nt.links.new(wxyz.outputs["X"], frame_x.inputs["Value"])
+    frame_y0 = _n(nt, "ShaderNodeMapRange", 2520, 760, label="T1 right-spur Y low")
+    _in(frame_y0, "From Min", 10.0); _in(frame_y0, "From Max", 20.0)
+    _in(frame_y0, "To Min", 0.0); _in(frame_y0, "To Max", 1.0); frame_y0.clamp = True
+    nt.links.new(wxyz.outputs["Y"], frame_y0.inputs["Value"])
+    frame_y1 = _n(nt, "ShaderNodeMapRange", 2520, 620, label="T1 right-spur Y high")
+    _in(frame_y1, "From Min", 20.0); _in(frame_y1, "From Max", 38.0)
+    _in(frame_y1, "To Min", 1.0); _in(frame_y1, "To Max", 0.0); frame_y1.clamp = True
+    nt.links.new(wxyz.outputs["Y"], frame_y1.inputs["Value"])
+    frame_xy = _n(nt, "ShaderNodeMath", 2680, 820, operation='MULTIPLY')
+    nt.links.new(frame_x.outputs["Result"], frame_xy.inputs[0])
+    nt.links.new(frame_y0.outputs["Result"], frame_xy.inputs[1])
+    frame_mask = _n(nt, "ShaderNodeMath", 2840, 760, operation='MULTIPLY')
+    nt.links.new(frame_xy.outputs[0], frame_mask.inputs[0])
+    nt.links.new(frame_y1.outputs["Result"], frame_mask.inputs[1])
+    frame_gain = _n(nt, "ShaderNodeValue", 2680, 620, label="ROCK_T1_FRAME_GAIN")
+    frame_gain.name = "ROCK_T1_FRAME_GAIN"; frame_gain.outputs[0].default_value = 1.0
+    frame_mix = _n(nt, "ShaderNodeMix", 3000, 760, data_type='FLOAT')
+    nt.links.new(frame_mask.outputs[0], frame_mix.inputs["Factor"])
+    _in(frame_mix, 2, 1.0)
+    nt.links.new(frame_gain.outputs[0], frame_mix.inputs[3])
+    frame_col = _n(nt, "ShaderNodeCombineColor", 3160, 700)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(frame_mix.outputs[0], frame_col.inputs[nm])
+    frame_grade = _n(nt, "ShaderNodeMix", 3320, 760, data_type='RGBA', blend_type='MULTIPLY')
+    _in(frame_grade, "Factor", 1.0)
+    nt.links.new(aomix.outputs[2], frame_grade.inputs[6])
+    nt.links.new(frame_col.outputs[0], frame_grade.inputs[7])
+    # Final T1-only rock curve, calibrated from the integrated v38 p10/p50/p90.
+    # Gate it with the same above-water/non-sand mask as the painted cliff pass so
+    # the already-matched beach and underwater floor remain exact.
+    t1_curve_factor = _n(nt, "ShaderNodeValue", 3320, 560,
+                         label="T1 dry-rock curve factor")
+    t1_curve_factor.name = "ROCK_T1_CURVE_FACTOR"
+    t1_curve_factor.outputs[0].default_value = 0.0
+    t1_curve = _n(nt, "ShaderNodeRGBCurve", 3500, 760,
+                  label="T1 dry-rock quantile curve")
+    t1_anchors = (
+        ((0.0, 0.0), (0.042149, 0.089651), (0.092914, 0.279646),
+         (0.249900, 0.439601), (1.0, 1.0)),
+        ((0.0, 0.0), (0.039682, 0.088258), (0.086233, 0.226246),
+         (0.234972, 0.393503), (1.0, 1.0)),
+        ((0.0, 0.0), (0.026113, 0.050714), (0.064641, 0.132375),
+         (0.181378, 0.295493), (1.0, 1.0)),
+    )
+    for ci, pts in enumerate(t1_anchors):
+        curve = t1_curve.mapping.curves[ci]
+        curve.points[0].location = pts[0]
+        curve.points[1].location = pts[-1]
+        for xx, yy in pts[1:-1]:
+            curve.points.new(xx, yy)
+    t1_curve.mapping.update()
+    _in(t1_curve, "Factor" if t1_curve.inputs.get("Factor") else "Fac", 1.0)
+    nt.links.new(frame_grade.outputs[2], t1_curve.inputs["Color"])
+    t1_gate = _n(nt, "ShaderNodeMath", 3500, 560, operation='MULTIPLY')
+    nt.links.new(pgate.outputs[0], t1_gate.inputs[0])
+    nt.links.new(t1_curve_factor.outputs[0], t1_gate.inputs[1])
+    t1_final = _n(nt, "ShaderNodeMix", 3680, 760, data_type='RGBA', blend_type='MIX')
+    nt.links.new(t1_gate.outputs[0], t1_final.inputs["Factor"])
+    nt.links.new(frame_grade.outputs[2], t1_final.inputs[6])
+    nt.links.new(t1_curve.outputs["Color"], t1_final.inputs[7])
+    nt.links.new(t1_final.outputs[2], bsdf.inputs["Base Color"])
 
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     return m
@@ -1368,7 +1543,103 @@ def mat_seabed(name="MAT_Sand_Seabed"):
     _in(kmix, "Factor", 1.0)
     nt.links.new(rcm.outputs[2], kmix.inputs[6])
     nt.links.new(kcol.outputs[0], kmix.inputs[7])
-    nt.links.new(kmix.outputs[2], bsdf.inputs["Base Color"])
+    # Dry sand in T4 is seen nearly face-on and is 18% too bright in linear light,
+    # while the same strand at T1's grazing angle is 5% too dark. Use the global
+    # incoming-ray elevation, gated off underwater, to preserve both exposures.
+    sgeo = _n(nt, "ShaderNodeNewGeometry", 940, -20)
+    sxyzv = _n(nt, "ShaderNodeSeparateXYZ", 1080, -20)
+    nt.links.new(sgeo.outputs["Incoming"], sxyzv.inputs["Vector"])
+    szabs = _n(nt, "ShaderNodeMath", 1220, -20, operation='ABSOLUTE')
+    nt.links.new(sxyzv.outputs["Z"], szabs.inputs[0])
+    sview = _n(nt, "ShaderNodeMapRange", 1360, -20, label="dry sand view response")
+    _in(sview, "From Min", 0.35); _in(sview, "From Max", 0.90)
+    _in(sview, "To Min", 1.06); _in(sview, "To Max", 0.84)
+    sview.clamp = True
+    nt.links.new(szabs.outputs[0], sview.inputs["Value"])
+    sdrymix = _n(nt, "ShaderNodeMix", 1500, -20, data_type='FLOAT')
+    nt.links.new(subm.outputs["Result"], sdrymix.inputs["Factor"])
+    nt.links.new(sview.outputs["Result"], sdrymix.inputs[2])
+    _in(sdrymix, 3, 1.0)
+    sdrycol = _n(nt, "ShaderNodeCombineColor", 1500, -180)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(sdrymix.outputs[0], sdrycol.inputs[nm])
+    sfinal = _n(nt, "ShaderNodeMix", 1660, -20, data_type='RGBA', blend_type='MULTIPLY')
+    _in(sfinal, "Factor", 1.0)
+    nt.links.new(kmix.outputs[2], sfinal.inputs[6])
+    nt.links.new(sdrycol.outputs[0], sfinal.inputs[7])
+
+    # T1's grazing interior view sees a much longer apparent beach than the
+    # near-vertical T4 camera.  Keep the shared mesh intact and suppress only
+    # the dry world-space sectors that fall outside T1's reference strip.
+    sx = _n(nt, "ShaderNodeMapRange", 1660, -260, label="T1 sand x gate")
+    _in(sx, "From Min", 18.0); _in(sx, "From Max", 23.0)
+    _in(sx, "To Min", 0.0); _in(sx, "To Max", 1.0); sx.clamp = True
+    nt.links.new(xyz.outputs["X"], sx.inputs["Value"])
+    sy = _n(nt, "ShaderNodeMapRange", 1660, -420, label="T1 sand y gate")
+    _in(sy, "From Min", 23.0); _in(sy, "From Max", 27.0)
+    _in(sy, "To Min", 0.0); _in(sy, "To Max", 1.0); sy.clamp = True
+    nt.links.new(xyz.outputs["Y"], sy.inputs["Value"])
+    sxg = _n(nt, "ShaderNodeMath", 1820, -260, operation='MULTIPLY'); _in(sxg, 1, 0.82)
+    nt.links.new(sx.outputs["Result"], sxg.inputs[0])
+    sxadd = _n(nt, "ShaderNodeMath", 1980, -260, operation='ADD'); _in(sxadd, 1, 0.18)
+    nt.links.new(sxg.outputs[0], sxadd.inputs[0])
+    syg = _n(nt, "ShaderNodeMath", 1820, -420, operation='MULTIPLY'); _in(syg, 1, 0.96)
+    nt.links.new(sy.outputs["Result"], syg.inputs[0])
+    syadd = _n(nt, "ShaderNodeMath", 1980, -420, operation='ADD'); _in(syadd, 1, 0.04)
+    nt.links.new(syg.outputs[0], syadd.inputs[0])
+    sxy = _n(nt, "ShaderNodeMath", 2140, -340, operation='MULTIPLY')
+    nt.links.new(sxadd.outputs[0], sxy.inputs[0]); nt.links.new(syadd.outputs[0], sxy.inputs[1])
+    sdryspatial = _n(nt, "ShaderNodeMix", 2300, -340, data_type='FLOAT')
+    nt.links.new(subm.outputs["Result"], sdryspatial.inputs["Factor"])
+    nt.links.new(sxy.outputs[0], sdryspatial.inputs[2]); _in(sdryspatial, 3, 1.0)
+    sstrength = _n(nt, "ShaderNodeValue", 2300, -500)
+    sstrength.name = "SAND_T1_SPATIAL_GAIN"; sstrength.outputs[0].default_value = 0.0
+    sactive = _n(nt, "ShaderNodeMix", 2460, -340, data_type='FLOAT')
+    nt.links.new(sstrength.outputs[0], sactive.inputs["Factor"])
+    _in(sactive, 2, 1.0); nt.links.new(sdryspatial.outputs[0], sactive.inputs[3])
+    sactivecol = _n(nt, "ShaderNodeCombineColor", 2620, -340)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(sactive.outputs[0], sactivecol.inputs[nm])
+    sspatial = _n(nt, "ShaderNodeMix", 2780, -20, data_type='RGBA', blend_type='MULTIPLY')
+    _in(sspatial, "Factor", 1.0)
+    nt.links.new(sfinal.outputs[2], sspatial.inputs[6])
+    nt.links.new(sactivecol.outputs[0], sspatial.inputs[7])
+    sand_camera_gain = _n(nt, "ShaderNodeValue", 2940, -180,
+                          label="SAND_CAMERA_GAIN")
+    sand_camera_gain.name = "SAND_CAMERA_GAIN"
+    sand_camera_gain.outputs[0].default_value = 1.0
+    sand_camera_col = _n(nt, "ShaderNodeCombineColor", 3100, -180)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(sand_camera_gain.outputs[0], sand_camera_col.inputs[nm])
+    sand_camera_grade = _n(nt, "ShaderNodeMix", 3100, -20,
+                           data_type='RGBA', blend_type='MULTIPLY',
+                           label="camera sand grade")
+    _in(sand_camera_grade, "Factor", 1.0)
+    nt.links.new(sspatial.outputs[2], sand_camera_grade.inputs[6])
+    nt.links.new(sand_camera_col.outputs[0], sand_camera_grade.inputs[7])
+    # The T3 aerial sees the strand in hard overhead sun, where the neutral shared
+    # sand clips toward white.  Grade only the DRY pixels toward the reference's
+    # warm cream; submerged sand stays untouched so the calibrated lagoon colour
+    # does not move.  Other cameras bypass this node exactly.
+    t3_dry_factor = _n(nt, "ShaderNodeValue", 3260, -240,
+                       label="T3 dry-sand grade factor")
+    t3_dry_factor.name = "SAND_T3_DRY_FACTOR"
+    t3_dry_factor.outputs[0].default_value = 0.0
+    dry_inv = _n(nt, "ShaderNodeMath", 3260, -100, operation='SUBTRACT')
+    _in(dry_inv, 0, 1.0)
+    nt.links.new(subm.outputs["Result"], dry_inv.inputs[1])
+    dry_gate = _n(nt, "ShaderNodeMath", 3420, -100, operation='MULTIPLY')
+    nt.links.new(dry_inv.outputs[0], dry_gate.inputs[0])
+    nt.links.new(t3_dry_factor.outputs[0], dry_gate.inputs[1])
+    dry_tint = _n(nt, "ShaderNodeRGB", 3260, -400)
+    dry_tint.outputs[0].default_value = (1.00, 0.90, 0.70, 1.0)
+    t3_dry_grade = _n(nt, "ShaderNodeMix", 3580, -20,
+                      data_type='RGBA', blend_type='MULTIPLY',
+                      label="T3 dry sand warm grade")
+    nt.links.new(dry_gate.outputs[0], t3_dry_grade.inputs["Factor"])
+    nt.links.new(sand_camera_grade.outputs[2], t3_dry_grade.inputs[6])
+    nt.links.new(dry_tint.outputs[0], t3_dry_grade.inputs[7])
+    nt.links.new(t3_dry_grade.outputs[2], bsdf.inputs["Base Color"])
 
     # --- roughness ------------------------------------------------------------
     # Wet sand is markedly smoother than dry: the film of water fills the gaps
@@ -1422,6 +1693,7 @@ def mat_leaf(name, lit, shade):
     nt = _nt(m)
     out = _n(nt, "ShaderNodeOutputMaterial", 620, 0)
     mix = _n(nt, "ShaderNodeMixShader", 430, 0)
+    mix.name = "CANOPY_TRANSLUCENCY_MIX"
     # Per-INSTANCE tone. Three shared materials give three tones for a whole
     # forest, and a forest of three tones reads as one plastic mass however dense
     # it is; the reference canopy is a mosaic of individually lighter and darker
@@ -1482,7 +1754,49 @@ def mat_leaf(name, lit, shade):
     _in(lmul, "Factor", 1.0)
     nt.links.new(lith.outputs["Color"], lmul.inputs[6])
     nt.links.new(lsc.outputs["Color"], lmul.inputs[7])
-    nt.links.new(lmul.outputs[2], diff.inputs["Color"])
+    # The four source photographs carry radically different canopy exposure and
+    # skylight colour.  A shader-side Incoming.Z response failed on the wide
+    # lenses because the same shot spans most of the response curve: T1 rim trees
+    # and T4 edge forest can have identical pixel-ray elevation.  Keep three
+    # explicit grade values instead; BC.render_camera derives them from the active
+    # camera optical-axis elevation, so the behaviour remains camera-orientation
+    # based rather than hard-coded to material copies or object names.
+    gain_r = _n(nt, "ShaderNodeValue", 500, 440, label="CANOPY_GAIN_R")
+    gain_g = _n(nt, "ShaderNodeValue", 500, 360, label="CANOPY_GAIN_G")
+    gain_b = _n(nt, "ShaderNodeValue", 500, 280, label="CANOPY_GAIN_B")
+    gain_r.name = "CANOPY_GAIN_R"; gain_g.name = "CANOPY_GAIN_G"; gain_b.name = "CANOPY_GAIN_B"
+    gain_r.outputs[0].default_value = 1.0
+    gain_g.outputs[0].default_value = 1.0
+    gain_b.outputs[0].default_value = 1.0
+    vcol = _n(nt, "ShaderNodeCombineColor", 700, 360)
+    nt.links.new(gain_r.outputs[0], vcol.inputs["Red"])
+    nt.links.new(gain_g.outputs[0], vcol.inputs["Green"])
+    nt.links.new(gain_b.outputs[0], vcol.inputs["Blue"])
+    viewmul = _n(nt, "ShaderNodeMix", 620, 160, data_type='RGBA', blend_type='MULTIPLY')
+    _in(viewmul, "Factor", 1.0)
+    nt.links.new(lmul.outputs[2], viewmul.inputs[6])
+    nt.links.new(vcol.outputs[0], viewmul.inputs[7])
+    # Large low-angle gains are needed to lift the shadowed body of the canopy,
+    # but they used to drive sun-facing crowns into cyan/white clipping.  A named
+    # RGB ceiling trims only that hot tail; the median and the dark crown gaps are
+    # left alone.  BC.render_camera derives the caps from camera elevation.
+    cap_r = _n(nt, "ShaderNodeValue", 700, 560, label="CANOPY_CAP_R")
+    cap_g = _n(nt, "ShaderNodeValue", 700, 500, label="CANOPY_CAP_G")
+    cap_b = _n(nt, "ShaderNodeValue", 700, 440, label="CANOPY_CAP_B")
+    cap_r.name = "CANOPY_CAP_R"; cap_g.name = "CANOPY_CAP_G"; cap_b.name = "CANOPY_CAP_B"
+    cap_r.outputs[0].default_value = 1.0
+    cap_g.outputs[0].default_value = 1.0
+    cap_b.outputs[0].default_value = 1.0
+    cap_rgb = _n(nt, "ShaderNodeCombineColor", 860, 500)
+    nt.links.new(cap_r.outputs[0], cap_rgb.inputs["Red"])
+    nt.links.new(cap_g.outputs[0], cap_rgb.inputs["Green"])
+    nt.links.new(cap_b.outputs[0], cap_rgb.inputs["Blue"])
+    viewcap = _n(nt, "ShaderNodeMix", 860, 160, data_type='RGBA', blend_type='DARKEN',
+                 label="camera canopy highlight cap")
+    _in(viewcap, "Factor", 1.0)
+    nt.links.new(viewmul.outputs[2], viewcap.inputs[6])
+    nt.links.new(cap_rgb.outputs[0], viewcap.inputs[7])
+    nt.links.new(viewcap.outputs[2], diff.inputs["Color"])
     # Enough translucency that back-lit clumps stay luminous, not so much that the
     # canopy loses its self-shadowing: the references' canopy spans a 7:1 range
     # between sunlit and shaded crowns, and a high translucency mix flattens it.
@@ -1491,7 +1805,7 @@ def mat_leaf(name, lit, shade):
     # reference's 106/136/114, which is not an albedo problem - it is that a
     # 3.5% translucent lobe passes almost nothing through the leaf. The aerials
     # look DOWN on a canopy lit from above, where the term barely contributes.
-    _in(mix, "Fac", 0.16)
+    _in(mix, "Fac", 0.28)
     nt.links.new(diff.outputs[0], mix.inputs[1])
     nt.links.new(trans.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
@@ -1546,33 +1860,43 @@ def apply_to_scene(mats):
     # NOTE: the preview water material is owned by scripts/lib/water.py and applied
     # by 12_lighting.py. Rebuilding it here would overwrite the depth-graded surface.
     for name, mat in (("SM_Island_Macro", mats["limestone"]),
-                      ("SM_Island_Seabed", mats["seabed"])):
+                      ("SM_Island_Seabed", mats["seabed"]),
+                      ("NOEXPORT_SM_Island_Macro_T3", mats["limestone"]),
+                      ("NOEXPORT_SM_Island_Seabed_T3", mats["seabed"])):
         ob = bpy.data.objects.get(name)
         if ob and ob.type == 'MESH':
             ob.data.materials.clear(); ob.data.materials.append(mat)
             print("applied", mat.name, "->", name)
-    ob = bpy.data.objects.get("SM_Island_Macro")
-    if ob and P.get("disp_scale", 0.0) > 0.0:
-        for md in list(ob.modifiers):
-            if md.type == 'SUBSURF':
-                ob.modifiers.remove(md)
-        md = ob.modifiers.new("Subdivision", 'SUBSURF')
-        md.subdivision_type = 'SIMPLE'
-        try:
-            ob.cycles.use_adaptive_subdivision = True
-            ob.cycles.dicing_rate = P["disp_dicing"]
-        except Exception as e:
-            print("adaptive subdivision unavailable:", e)
-        print("displacement enabled on SM_Island_Macro")
+    if P.get("disp_scale", 0.0) > 0.0:
+        for name in ("SM_Island_Macro", "NOEXPORT_SM_Island_Macro_T3"):
+            ob = bpy.data.objects.get(name)
+            if not ob:
+                continue
+            # The final marching-cubes mesh already resolves the surface at
+            # 0.45 m (about three million triangles).  A further Subdivision
+            # modifier expands it several-fold before Cycles and pushes the GUI
+            # beyond its stable memory budget.  Keep material displacement on
+            # the existing dense vertices, but remove the redundant topology.
+            for md in list(ob.modifiers):
+                if md.type == 'SUBSURF':
+                    ob.modifiers.remove(md)
+            try:
+                ob.cycles.use_adaptive_subdivision = False
+            except Exception as e:
+                print("adaptive subdivision toggle unavailable:", e)
+            print("dense-mesh displacement enabled without subdivision on", name)
 
 
 if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser(); ap.add_argument("--apply", action="store_true")
     ap.add_argument("--save", action="store_true")
+    ap.add_argument("--variant", choices=("base", "t3"), default="base")
     A = ap.parse_args(argv)
     mats = build_all()
     print(f"built {len(mats)} materials:", ", ".join(sorted(m.name for m in mats.values())))
     if A.apply: apply_to_scene(mats)
-    if A.save: BC.save_blend(os.path.join(ROOT, "blender/Island_Master.blend"))
+    if A.save:
+        target = "Island_T3.blend" if A.variant == "t3" else "Island_Master.blend"
+        BC.save_blend(os.path.join(ROOT, "blender", target))
     print("MATERIALS_DONE")

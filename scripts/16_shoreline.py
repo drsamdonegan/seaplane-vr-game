@@ -1,6 +1,7 @@
 """Shoreline sea stacks and boulders - the white-surf rock fringe in REF_01/REF_06.
 
-blender -b blender/Island_Master.blend --python scripts/16_shoreline.py -- [--save] [--export]
+blender -b blender/Island_Master.blend --python scripts/16_shoreline.py -- \
+    [--save] [--export] [--variant base|t3]
 """
 import bpy, os, sys, math, json, argparse
 import numpy as np
@@ -10,7 +11,7 @@ import foliage as FO
 import island_field as IF
 import noise as N
 import seabed as SB
-from params import P, SEED
+from params import P as BASE_P, SEED, t3_variant_params
 
 ROOT = BC.ROOT
 argv = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
@@ -18,7 +19,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--save", action="store_true")
 ap.add_argument("--export", action="store_true")
 ap.add_argument("--count", type=int, default=45)
+ap.add_argument("--variant", choices=("base", "t3"), default="base")
 A = ap.parse_args(argv)
+
+# The T3 file uses a different outer plan and channel.  Its vegetation rebuild
+# clears 08_VEGETATION_SOURCE (where the shoreline source meshes also live), so
+# shoreline must be regenerated afterwards with the same variant parameters.
+P = t3_variant_params() if A.variant == "t3" else BASE_P
 
 VARIANTS = 5
 
@@ -63,21 +70,16 @@ def ring_points(n, seed):
 def main():
     BC.ensure_collections()
     BC.clear_collection("07_ROCK_DEBRIS")
+    BC.clear_collection("07_SHORELINE_SOURCE")
     dst = BC.coll("07_ROCK_DEBRIS")
-    src = BC.coll("08_VEGETATION_SOURCE")
+    # Keep shoreline prototypes independent of vegetation prototypes.  The T3
+    # vegetation pass deliberately clears 08_VEGETATION_SOURCE and previously
+    # left GN_ShoreRocks with deleted Object Info targets.
+    src = BC.coll("07_SHORELINE_SOURCE")
     rock = (bpy.data.materials.get("MAT_Rock_Shore")
             or bpy.data.materials.get("MAT_Limestone_Layered")
             or BC.clay_material("MAT_Rock_Debris"))
     variants = []
-    for i in range(VARIANTS):
-        gen = FO.sea_stack if i < 3 else FO.boulder
-        kw = dict(height=3.4) if i < 3 else dict(size=1.5)
-        ob = gen(f"SM_Rock_Shore_{i:02d}", seed=SEED + 3300 + i*53, mats=(rock,), **kw)
-        ob.location = (0, 0, -3000.0)
-        ob.hide_viewport = True
-        src.objects.link(ob)
-        variants.append(ob)
-
     pos, depth = ring_points(A.count, SEED + 77)
     n = len(pos)
     rng = np.random.RandomState(SEED + 78)
@@ -122,7 +124,8 @@ def main():
                         f"{math.degrees(yaw[i]):.2f},0.00,0.00,{scale[i]:.4f}")
         open(os.path.join(out, "shore_rocks.csv"), "w").write("\n".join(rows))
     if A.save:
-        BC.save_blend(os.path.join(ROOT, "blender/Island_Master.blend"))
+        target = "Island_T3.blend" if A.variant == "t3" else "Island_Master.blend"
+        BC.save_blend(os.path.join(ROOT, "blender", target))
     print("SHORELINE_DONE", n, flush=True)
 
 

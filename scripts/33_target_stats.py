@@ -16,8 +16,14 @@ def classes(rgb):
     water = (b > r + 0.06) & (g > r + 0.02) & (lum < 0.85)
     veg = (g > r + 0.02) & (g > b + 0.04)
     sand = (lum > 0.62) & (sat < 0.30) & (r >= g - 0.01) & (g >= b - 0.02)
-    rock = (lum > 0.20) & (lum < 0.95) & (sat < 0.34) & ~water & ~veg & ~sand
     foam = (lum > 0.78) & (sat < 0.22)
+    # `foam` must be subtracted from `rock`. Without it, CLOUD lands in the rock
+    # class: a bright cloud edge is ~(230,241,252) - luminance 0.94 (just under the
+    # 0.95 cap), saturation 0.09, not water (too bright), not sand (b > r). It was
+    # inflating the reference's rock luminance p95 to 230 against a true 157, which
+    # made the render's correctly-lit cove rock look 83 levels too dark and sent
+    # two iterations chasing a highlight that was never rock in the first place.
+    rock = (lum > 0.20) & (lum < 0.95) & (sat < 0.34) & ~water & ~veg & ~sand & ~foam
     return dict(water=water, veg=veg, sand=sand, rock=rock, foam=foam)
 
 

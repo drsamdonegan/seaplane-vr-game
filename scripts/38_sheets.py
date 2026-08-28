@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Reference-beside-render sheets for the v2 (photographic) targets."""
-import os
+import os, sys
 from PIL import Image, ImageDraw
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-OUT = os.path.join(ROOT, "renders/final_v9")
+# python3 scripts/38_sheets.py [render_dir]
+OUT = os.path.join(ROOT, sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "renders/final_v9")
 PAIRS = [
     ("T1_COVE_PHOTO", "CAM_REF_03_INTERIOR_UPWARD", "cove from the water"),
     ("T4_LAGOON_AERIAL", "CAM_REF_04_LAGOON_TOPDOWN", "lagoon from above"),
@@ -22,6 +23,8 @@ def sheet(pairs, name, h=430):
     for ref, cam, label in pairs:
         rp = os.path.join(ROOT, "references/target_v2", ref + ".png")
         mp = os.path.join(OUT, cam + ".png")
+        if not os.path.exists(mp):
+            mp = os.path.join(OUT, cam + "_half.png")
         if not (os.path.exists(rp) and os.path.exists(mp)):
             continue
         rows.append((fit(rp, h), fit(mp, h), label))

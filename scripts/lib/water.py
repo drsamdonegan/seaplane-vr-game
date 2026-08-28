@@ -32,7 +32,17 @@ NAME = "NOEXPORT_WaterPreview"
 # Red at 0.22/m leaves 11% of the bed's red showing through seven metres, which is
 # where the render's 60-red pedestal came from. Clear coastal water absorbs red
 # about five times faster than that.
-P_ABSORB = (0.55, 0.107, 0.098)
+# The four references were shot through very different path angles. A single
+# vertical coefficient triplet cannot show the lit T4 floor and also hold T1's
+# grazing cove water dark. Interpolate the base coefficients by global view-facing,
+# then still apply the physical 1/Facing path-length term below.
+P_ABSORB_FACE = (0.140, 0.020, 0.018)   # near-vertical T4 / aerial rays
+P_ABSORB_GRAZE = (0.900, 0.085, 0.076) # low boat-level rays before path scaling
+# In-scatter opacity is a property of the vertical water column, not of the
+# camera ray used for the transparent bed term.  Keeping its Beer coefficients
+# separate stops clearer face-on transmission from accidentally removing the
+# turquoise body colour over the shaded half of the lagoon.
+P_SCATTER_ABSORB = (0.045, 0.042)
 # In-scatter is a RAMP over depth (see below); these are its two far ends.
 P_MID_SCATTER = (0.00020, 0.0240, 0.0530, 1.0)
 P_DEEP_SCATTER = (0.00002, 0.0205, 0.1350, 1.0)
@@ -140,10 +150,17 @@ def build_surface(r_max=7000.0, n_r=300, n_a=1800, near_step=0.7, pw=6.0, collec
     # (G is assembled below, once the lagoon mask B exists)
     # B = inside the lagoon, from the lagoon ellipse itself, so the enclosed water
     # can be graded warmer and brighter than the open sea at the same depth.
-    lagf = SB.IF._ellipse_field(verts[:, 0]/ps, verts[:, 1]/ps,
-                                P["lagoon_centre"][0], P["lagoon_centre"][1],
-                                P["lagoon_radii"][0]*1.05, P["lagoon_radii"][1]*1.05,
-                                P["lagoon_rot_deg"])
+    if P.get("lagoon_left_lobe"):
+        # REF_06's isolated basin is a smooth union of the main lagoon, alcove,
+        # and two rear-left lobes.  Treating only the original ellipse as lagoon
+        # left the new water on the open-ocean branch, which rendered it navy even
+        # with the correct shallow depth baked into A.
+        lagf = SB.IF.lagoon_plan(verts[:, 0]/ps, verts[:, 1]/ps, P, 74219)
+    else:
+        lagf = SB.IF._ellipse_field(verts[:, 0]/ps, verts[:, 1]/ps,
+                                    P["lagoon_centre"][0], P["lagoon_centre"][1],
+                                    P["lagoon_radii"][0]*1.05, P["lagoon_radii"][1]*1.05,
+                                    P["lagoon_rot_deg"])
     B = np.clip(N.smoothstep(6.0, -10.0, lagf), 0, 1)
     # Swash is gated by the lagoon mask: the cove is sheltered and its waterline is
     # crisp in both references, while a symmetric depth rule had drawn a 4-12 m
@@ -232,18 +249,44 @@ def material(palette):
     dm = nd("ShaderNodeMath", -640, 340, operation='ADD')
     nt.links.new(dm0.outputs[0], dm.inputs[0])
 
+    # Beer-Lambert is a path-length law, not a vertical-depth law. Near-vertical
+    # T4 sees almost the baked depth; oblique T1 travels farther through the same
+    # water column and therefore stays darker even with clearer G/B coefficients.
+    # Layer Weight's `Facing` socket is an EDGE weight (1-|N.V|), not N.V.  The
+    # previous graph treated it as a cosine, so T4 selected the grazing
+    # coefficients and divided its depth by the 0.35 floor while T1 did nearly
+    # the opposite.  Incoming is in world space; abs(Z) is a stable shot-level
+    # view cosine that is not scrambled by the displaced water normal.
+    view_geo = nd("ShaderNodeNewGeometry", -980, 560)
+    view_xyz = nd("ShaderNodeSeparateXYZ", -820, 560)
+    nt.links.new(view_geo.outputs["Incoming"], view_xyz.inputs["Vector"])
+    view_cos = nd("ShaderNodeMath", -660, 650, operation='ABSOLUTE')
+    nt.links.new(view_xyz.outputs["Z"], view_cos.inputs[0])
+    facing_floor = nd("ShaderNodeMath", -660, 520, operation='MAXIMUM')
+    sv(facing_floor, 1, 0.35)
+    nt.links.new(view_cos.outputs[0], facing_floor.inputs[0])
+    dm_view = nd("ShaderNodeMath", -520, 340, operation='DIVIDE')
+    nt.links.new(dm.outputs[0], dm_view.inputs[0])
+    nt.links.new(facing_floor.outputs[0], dm_view.inputs[1])
+
     # --- Beer-Lambert transmission ------------------------------------------
     # Clear tropical water: red is gone in about three metres, green in fifteen,
     # blue barely attenuates at all. Those three numbers are the whole reason a
     # lagoon is turquoise in the shallows and navy over the drop-off, and getting
     # them from a colour ramp instead is what made the old water look painted.
     trans = []
-    for i, k in enumerate(P_ABSORB):
+    for i, (k_face, k_graze) in enumerate(zip(P_ABSORB_FACE, P_ABSORB_GRAZE)):
         dcl = nd("ShaderNodeMath", -520, 560 - i*140, operation='MAXIMUM'); sv(dcl, 1, 0.0)
-        nt.links.new(dm.outputs[0], dcl.inputs[0])
+        nt.links.new(dm_view.outputs[0], dcl.inputs[0])
+        kmix = nd("ShaderNodeMix", -520, 700 - i*140, data_type='FLOAT')
+        nt.links.new(view_cos.outputs[0], kmix.inputs["Factor"])
+        sv(kmix, 2, float(k_graze)); sv(kmix, 3, float(k_face))
         mul = nd("ShaderNodeMath", -400, 420 - i*140, operation='MULTIPLY')
-        sv(mul, 1, -float(k))
         nt.links.new(dcl.outputs[0], mul.inputs[0])
+        kneg = nd("ShaderNodeMath", -400, 620 - i*140, operation='MULTIPLY')
+        sv(kneg, 1, -1.0)
+        nt.links.new(kmix.outputs[0], kneg.inputs[0])
+        nt.links.new(kneg.outputs[0], mul.inputs[1])
         ex = nd("ShaderNodeMath", -260, 420 - i*140, operation='POWER')
         sv(ex, 0, math.e)
         nt.links.new(mul.outputs[0], ex.inputs[1])
@@ -270,9 +313,25 @@ def material(palette):
     nt.links.new(dfc.outputs["Color"], tcol.inputs[7])
 
     # --- in-scatter: the glow, not just the tint ----------------------------
-    tavg = nd("ShaderNodeMath", -280, 100, operation='ADD')
-    nt.links.new(trans[1].outputs[0], tavg.inputs[0])
-    nt.links.new(trans[2].outputs[0], tavg.inputs[1])
+    # Scatter opacity comes from vertical column depth with its own fixed
+    # coefficients.  Deriving it from the view-dependent transparent-bed
+    # transmission made coefficient tuning self-cancelling: making T4 clearer
+    # exposed its shaded bed *and* removed the water glow at the same time.
+    scatter_depth = nd("ShaderNodeMath", -520, 100, operation='MAXIMUM')
+    sv(scatter_depth, 1, 0.0)
+    nt.links.new(dm.outputs[0], scatter_depth.inputs[0])
+    scatter_trans = []
+    for i, k in enumerate(P_SCATTER_ABSORB):
+        sk = nd("ShaderNodeMath", -430, 100 - i*90, operation='MULTIPLY')
+        sv(sk, 1, -float(k))
+        nt.links.new(scatter_depth.outputs[0], sk.inputs[0])
+        se = nd("ShaderNodeMath", -300, 100 - i*90, operation='POWER')
+        sv(se, 0, math.e)
+        nt.links.new(sk.outputs[0], se.inputs[1])
+        scatter_trans.append(se)
+    tavg = nd("ShaderNodeMath", -140, 100, operation='ADD')
+    nt.links.new(scatter_trans[0].outputs[0], tavg.inputs[0])
+    nt.links.new(scatter_trans[1].outputs[0], tavg.inputs[1])
     thalf = nd("ShaderNodeMath", -120, 100, operation='MULTIPLY'); sv(thalf, 1, 0.5)
     nt.links.new(tavg.outputs[0], thalf.inputs[0])
     sinv = nd("ShaderNodeMath", 40, 100, operation='SUBTRACT'); sv(sinv, 0, 1.0)
@@ -344,7 +403,14 @@ def material(palette):
     # matter how hard the bump was driven. Modulating the effective DEPTH puts the
     # wave field into the colour itself, which is what the eye reads as texture on
     # water seen from above.
-    wamp = nd("ShaderNodeMath", -300, -560, operation='MULTIPLY'); sv(wamp, 1, 3.2)
+    water_contrast = nd("ShaderNodeValue", -500, -460, label="WATER_CONTRAST")
+    water_contrast.name = "WATER_CONTRAST"
+    water_contrast.outputs[0].default_value = 1.0
+    wamp_gain = nd("ShaderNodeMath", -380, -500, operation='MULTIPLY')
+    sv(wamp_gain, 0, 3.2)
+    nt.links.new(water_contrast.outputs[0], wamp_gain.inputs[1])
+    wamp = nd("ShaderNodeMath", -300, -560, operation='MULTIPLY')
+    nt.links.new(wamp_gain.outputs[0], wamp.inputs[1])
     nt.links.new(wcen.outputs[0], wamp.inputs[0])
     # ...but not in the shallows, where a 1.6 m wobble would swing the bed through
     # the surface and strobe the waterline.
@@ -369,7 +435,11 @@ def material(palette):
     nt.links.new(bstr.outputs[0], bump.inputs["Strength"])
     bdst = nd("ShaderNodeMix", -440, -1040, data_type='FLOAT')
     nt.links.new(sep.outputs["Blue"], bdst.inputs["Factor"])
-    sv(bdst, 2, P["wave_dist_open"]); sv(bdst, 3, P["wave_dist_lagoon"])
+    sv(bdst, 2, P["wave_dist_open"])
+    bdst_lagoon = nd("ShaderNodeMath", -600, -1080, operation='MULTIPLY')
+    sv(bdst_lagoon, 0, P["wave_dist_lagoon"])
+    nt.links.new(water_contrast.outputs[0], bdst_lagoon.inputs[1])
+    nt.links.new(bdst_lagoon.outputs[0], bdst.inputs[3])
     nt.links.new(bdst.outputs[0], bump.inputs["Distance"])
     nt.links.new(mixb.outputs[0], bump.inputs["Height"])
 
@@ -387,7 +457,21 @@ def material(palette):
     # visible; the ray does not bend, but the waves are carried by the REFLECTION,
     # which is what the eye reads as a water surface at almost every angle anyway.
     refr = nd("ShaderNodeBsdfTransparent", 620, 220)
-    nt.links.new(tcol.outputs[2], refr.inputs["Color"])
+    trans_gain_r = nd("ShaderNodeValue", 260, 220, label="WATER_TRANS_GAIN_R")
+    trans_gain_g = nd("ShaderNodeValue", 260, 150, label="WATER_TRANS_GAIN_G")
+    trans_gain_b = nd("ShaderNodeValue", 260, 80, label="WATER_TRANS_GAIN_B")
+    trans_gain_r.name = "WATER_TRANS_GAIN_R"; trans_gain_r.outputs[0].default_value = 1.0
+    trans_gain_g.name = "WATER_TRANS_GAIN_G"; trans_gain_g.outputs[0].default_value = 1.0
+    trans_gain_b.name = "WATER_TRANS_GAIN_B"; trans_gain_b.outputs[0].default_value = 1.0
+    trans_gain_rgb = nd("ShaderNodeCombineColor", 420, 180)
+    nt.links.new(trans_gain_r.outputs[0], trans_gain_rgb.inputs["Red"])
+    nt.links.new(trans_gain_g.outputs[0], trans_gain_rgb.inputs["Green"])
+    nt.links.new(trans_gain_b.outputs[0], trans_gain_rgb.inputs["Blue"])
+    trans_grade = nd("ShaderNodeMix", 460, 300, data_type='RGBA', blend_type='MULTIPLY')
+    sv(trans_grade, "Factor", 1.0)
+    nt.links.new(tcol.outputs[2], trans_grade.inputs[6])
+    nt.links.new(trans_gain_rgb.outputs["Color"], trans_grade.inputs[7])
+    nt.links.new(trans_grade.outputs[2], refr.inputs["Color"])
     # In-scatter as a DIFFUSE lobe, not translucent. Translucent transmits light
     # from BEHIND the surface, which for a water plane means from the dark bed
     # below - so the term contributed almost nothing and the lagoon stayed dim
@@ -409,8 +493,13 @@ def material(palette):
     # A power on the transmittance, because the surface is rough: a wave field
     # presents a spread of local incidence angles, so the water-leaving radiance
     # falls off faster with view angle than a flat Fresnel term predicts.
-    fgpow = nd("ShaderNodeMath", 440, 20, operation='POWER'); sv(fgpow, 1, 1.6)
+    fgexp = nd("ShaderNodeMix", 300, -20, data_type='FLOAT')
+    nt.links.new(sep.outputs["Blue"], fgexp.inputs["Factor"])
+    sv(fgexp, 2, 0.65)   # exposed sea: retain more water-leaving radiance at grazing
+    sv(fgexp, 3, 1.60)   # sheltered lagoon: preserve the calibrated angular falloff
+    fgpow = nd("ShaderNodeMath", 440, 20, operation='POWER')
     nt.links.new(fginv.outputs[0], fgpow.inputs[0])
+    nt.links.new(fgexp.outputs[0], fgpow.inputs[1])
     fgcol = nd("ShaderNodeCombineColor", 440, -120)
     for nm in ("Red", "Green", "Blue"):
         nt.links.new(fgpow.outputs[0], fgcol.inputs[nm])
@@ -418,7 +507,115 @@ def material(palette):
     sv(gmul, "Factor", 1.0)
     nt.links.new(smul.outputs[2], gmul.inputs[6])
     nt.links.new(fgcol.outputs["Color"], gmul.inputs[7])
-    nt.links.new(gmul.outputs[2], glow.inputs["Color"])
+    # The photographic shots need more water-body radiance at both extremes than
+    # at the calibrated T3 pivot: the shaded T1 cove otherwise falls below the
+    # water classifier, while the near-vertical T4 shows only its dark floor.
+    # Two smooth gates keep T3 (view cosine ~.56) at exactly 1.0, lift low views
+    # by 1.4x, and lift the top-down lagoon by 2.0x.
+    glow_low = nd("ShaderNodeMapRange", 520, -80, label="low-view scatter gain")
+    sv(glow_low, "From Min", 0.375); sv(glow_low, "From Max", 0.559)
+    sv(glow_low, "To Min", 1.0); sv(glow_low, "To Max", 0.0)
+    glow_low.clamp = True; glow_low.interpolation_type = 'SMOOTHERSTEP'
+    nt.links.new(view_cos.outputs[0], glow_low.inputs["Value"])
+    # Shot-level extra amplitude. A per-pixel Incoming.Z grade intended for T2
+    # also hit T3's near-horizon sea across the upper half of its wide frame.
+    # BC.render_camera derives this Value from the active camera optical axis.
+    glow_low_amp = nd("ShaderNodeValue", 660, -20, label="WATER_LOW_EXTRA")
+    glow_low_amp.name = "WATER_LOW_EXTRA"
+    glow_low_amp.outputs[0].default_value = 0.0
+    glow_low_k = nd("ShaderNodeMath", 680, -80, operation='MULTIPLY')
+    nt.links.new(glow_low.outputs["Result"], glow_low_k.inputs[0])
+    nt.links.new(glow_low_amp.outputs[0], glow_low_k.inputs[1])
+    glow_high = nd("ShaderNodeMapRange", 520, -200, label="top-view scatter gain")
+    sv(glow_high, "From Min", 0.559); sv(glow_high, "From Max", 0.988)
+    sv(glow_high, "To Min", 0.0); sv(glow_high, "To Max", 1.0)
+    glow_high.clamp = True; glow_high.interpolation_type = 'SMOOTHERSTEP'
+    nt.links.new(view_cos.outputs[0], glow_high.inputs["Value"])
+    glow_gain0 = nd("ShaderNodeMath", 680, -160, operation='ADD'); sv(glow_gain0, 1, 1.0)
+    nt.links.new(glow_low_k.outputs[0], glow_gain0.inputs[0])
+    top_extra = []
+    for i, channel in enumerate(("R", "G", "B")):
+        val = nd("ShaderNodeValue", 660, -240 - i*70,
+                 label=f"WATER_TOP_EXTRA_{channel}")
+        val.name = f"WATER_TOP_EXTRA_{channel}"
+        val.outputs[0].default_value = 0.0
+        mul = nd("ShaderNodeMath", 780, -240 - i*70, operation='MULTIPLY')
+        nt.links.new(glow_high.outputs["Result"], mul.inputs[0])
+        nt.links.new(val.outputs[0], mul.inputs[1])
+        gain = nd("ShaderNodeMath", 900, -240 - i*70, operation='ADD')
+        nt.links.new(glow_gain0.outputs[0], gain.inputs[0])
+        nt.links.new(mul.outputs[0], gain.inputs[1])
+        top_extra.append(gain)
+    glow_gain_col = nd("ShaderNodeCombineColor", 820, -20)
+    for nm, gain in zip(("Red", "Green", "Blue"), top_extra):
+        nt.links.new(gain.outputs[0], glow_gain_col.inputs[nm])
+    gmul_view = nd("ShaderNodeMix", 700, 60, data_type='RGBA', blend_type='MULTIPLY')
+    sv(gmul_view, "Factor", 1.0)
+    nt.links.new(gmul.outputs[2], gmul_view.inputs[6])
+    nt.links.new(glow_gain_col.outputs["Color"], gmul_view.inputs[7])
+    body_gain_r = nd("ShaderNodeValue", 860, -520, label="WATER_BODY_GAIN_R")
+    body_gain_g = nd("ShaderNodeValue", 860, -590, label="WATER_BODY_GAIN_G")
+    body_gain_b = nd("ShaderNodeValue", 860, -660, label="WATER_BODY_GAIN_B")
+    body_gain_r.name = "WATER_BODY_GAIN_R"; body_gain_r.outputs[0].default_value = 1.0
+    body_gain_g.name = "WATER_BODY_GAIN_G"; body_gain_g.outputs[0].default_value = 1.0
+    body_gain_b.name = "WATER_BODY_GAIN_B"; body_gain_b.outputs[0].default_value = 1.0
+    body_gain_rgb = nd("ShaderNodeCombineColor", 1020, -590)
+    nt.links.new(body_gain_r.outputs[0], body_gain_rgb.inputs["Red"])
+    nt.links.new(body_gain_g.outputs[0], body_gain_rgb.inputs["Green"])
+    nt.links.new(body_gain_b.outputs[0], body_gain_rgb.inputs["Blue"])
+    body_grade = nd("ShaderNodeMix", 1020, -440, data_type='RGBA', blend_type='MULTIPLY')
+    sv(body_grade, "Factor", 1.0)
+    nt.links.new(gmul_view.outputs[2], body_grade.inputs[6])
+    nt.links.new(body_gain_rgb.outputs["Color"], body_grade.inputs[7])
+    # The open ocean and enclosed lagoon need independent body grades in the
+    # whole-island aerial: globally lifting green to recover the turquoise basin
+    # also turns the surrounding deep sea cyan. Blend an extra RGB multiplier by
+    # the baked lagoon mask (attribute B), leaving open water exactly unchanged.
+    lag_body_g = nd("ShaderNodeValue", 1060, -720, label="WATER_LAGOON_BODY_GAIN_G")
+    lag_body_b = nd("ShaderNodeValue", 1060, -790, label="WATER_LAGOON_BODY_GAIN_B")
+    lag_body_g.name = "WATER_LAGOON_BODY_GAIN_G"; lag_body_g.outputs[0].default_value = 1.0
+    lag_body_b.name = "WATER_LAGOON_BODY_GAIN_B"; lag_body_b.outputs[0].default_value = 1.0
+    lag_body_rgb = nd("ShaderNodeCombineColor", 1200, -750)
+    sv(lag_body_rgb, "Red", 1.0)
+    nt.links.new(lag_body_g.outputs[0], lag_body_rgb.inputs["Green"])
+    nt.links.new(lag_body_b.outputs[0], lag_body_rgb.inputs["Blue"])
+    lag_body_mix = nd("ShaderNodeMix", 1200, -600, data_type='RGBA')
+    nt.links.new(sep.outputs["Blue"], lag_body_mix.inputs["Factor"])
+    sv(lag_body_mix, 6, (1.0, 1.0, 1.0, 1.0))
+    nt.links.new(lag_body_rgb.outputs["Color"], lag_body_mix.inputs[7])
+    body_lagoon_grade = nd("ShaderNodeMix", 1360, -440, data_type='RGBA', blend_type='MULTIPLY')
+    sv(body_lagoon_grade, "Factor", 1.0)
+    nt.links.new(body_grade.outputs[2], body_lagoon_grade.inputs[6])
+    nt.links.new(lag_body_mix.outputs[2], body_lagoon_grade.inputs[7])
+    # Restore the strong deep-left / turquoise-right gradient visible through the
+    # basin. R is baked depth (0 shallow, 1 deep); combine its inverse with the
+    # lagoon mask so this lift cannot touch the surrounding ocean.
+    shallow_gate0 = nd("ShaderNodeMapRange", 1360, -720, label="lagoon shallow gate")
+    shallow_gate0.name = "WATER_LAGOON_SHALLOW_GATE"
+    sv(shallow_gate0, "From Min", 0.18); sv(shallow_gate0, "From Max", 0.62)
+    sv(shallow_gate0, "To Min", 1.0); sv(shallow_gate0, "To Max", 0.0)
+    shallow_gate0.clamp = True; shallow_gate0.interpolation_type = 'SMOOTHERSTEP'
+    nt.links.new(sep.outputs["Red"], shallow_gate0.inputs["Value"])
+    shallow_gate = nd("ShaderNodeMath", 1520, -720, operation='MULTIPLY')
+    nt.links.new(shallow_gate0.outputs["Result"], shallow_gate.inputs[0])
+    nt.links.new(sep.outputs["Blue"], shallow_gate.inputs[1])
+    shallow_g = nd("ShaderNodeValue", 1520, -800, label="WATER_LAGOON_SHALLOW_GAIN_G")
+    shallow_b = nd("ShaderNodeValue", 1520, -870, label="WATER_LAGOON_SHALLOW_GAIN_B")
+    shallow_g.name="WATER_LAGOON_SHALLOW_GAIN_G"; shallow_g.outputs[0].default_value=1.0
+    shallow_b.name="WATER_LAGOON_SHALLOW_GAIN_B"; shallow_b.outputs[0].default_value=1.0
+    shallow_rgb = nd("ShaderNodeCombineColor", 1680, -830)
+    sv(shallow_rgb,"Red",1.0)
+    nt.links.new(shallow_g.outputs[0],shallow_rgb.inputs["Green"])
+    nt.links.new(shallow_b.outputs[0],shallow_rgb.inputs["Blue"])
+    shallow_mix = nd("ShaderNodeMix", 1680, -620, data_type='RGBA')
+    nt.links.new(shallow_gate.outputs[0],shallow_mix.inputs["Factor"])
+    sv(shallow_mix,6,(1.0,1.0,1.0,1.0))
+    nt.links.new(shallow_rgb.outputs["Color"],shallow_mix.inputs[7])
+    body_shallow_grade = nd("ShaderNodeMix",1840,-440,data_type='RGBA',blend_type='MULTIPLY')
+    sv(body_shallow_grade,"Factor",1.0)
+    nt.links.new(body_lagoon_grade.outputs[2],body_shallow_grade.inputs[6])
+    nt.links.new(shallow_mix.outputs[2],body_shallow_grade.inputs[7])
+    nt.links.new(body_shallow_grade.outputs[2], glow.inputs["Color"])
     body = nd("ShaderNodeAddShader", 820, 140)
     nt.links.new(refr.outputs[0], body.inputs[0])
     nt.links.new(glow.outputs[0], body.inputs[1])
@@ -429,7 +626,24 @@ def material(palette):
     # from, against a reference red of 3. Blue-tinting the reflection keeps the sun
     # glints (which the references DO have, up to 123 red in the glitter path) and
     # removes the broad cloud wash.
-    sv(gl, "Roughness", 0.008); sv(gl, "Color", (0.42, 0.78, 1.00, 1))
+    sv(gl, "Roughness", 0.008)
+    refl_col = nd("ShaderNodeMix", 460, 500, data_type='RGBA')
+    nt.links.new(sep.outputs["Blue"], refl_col.inputs["Factor"])
+    open_refl_r = nd("ShaderNodeValue", 260, 540, label="WATER_OPEN_REFLECT_R")
+    open_refl_r.name = "WATER_OPEN_REFLECT_R"
+    open_refl_r.outputs[0].default_value = 0.25
+    open_refl_col = nd("ShaderNodeCombineColor", 320, 500)
+    nt.links.new(open_refl_r.outputs[0], open_refl_col.inputs["Red"])
+    sv(open_refl_col, "Green", 0.86); sv(open_refl_col, "Blue", 1.00)
+    nt.links.new(open_refl_col.outputs["Color"], refl_col.inputs[6])
+    lagoon_refl_r = nd("ShaderNodeValue", 260, 400, label="WATER_LAGOON_REFLECT_R")
+    lagoon_refl_r.name = "WATER_LAGOON_REFLECT_R"
+    lagoon_refl_r.outputs[0].default_value = 0.18
+    lagoon_refl_col = nd("ShaderNodeCombineColor", 420, 400)
+    nt.links.new(lagoon_refl_r.outputs[0], lagoon_refl_col.inputs["Red"])
+    sv(lagoon_refl_col, "Green", 0.78); sv(lagoon_refl_col, "Blue", 1.00)
+    nt.links.new(lagoon_refl_col.outputs["Color"], refl_col.inputs[7])
+    nt.links.new(refl_col.outputs[2], gl.inputs["Color"])
     nt.links.new(bump.outputs["Normal"], gl.inputs["Normal"])
 
     # --- foam ----------------------------------------------------------------
@@ -458,8 +672,8 @@ def material(palette):
     sv(fbrk0, "Scale", 0.30); sv(fbrk0, "Detail", 3.0); sv(fbrk0, "Roughness", 0.6)
     nt.links.new(tex.outputs["Object"], fbrk0.inputs["Vector"])
     fbrk = nd("ShaderNodeMapRange", -640, -520)
-    sv(fbrk, "From Min", 0.42); sv(fbrk, "From Max", 0.62)
-    sv(fbrk, "To Min", 0.15); sv(fbrk, "To Max", 1.35)
+    sv(fbrk, "From Min", 0.46); sv(fbrk, "From Max", 0.62)
+    sv(fbrk, "To Min", 0.0); sv(fbrk, "To Max", 1.35)
     fbrk.clamp = True
     nt.links.new(fbrk0.outputs["Fac"], fbrk.inputs["Value"])
     fo_b = nd("ShaderNodeMath", -500, -400, operation='MULTIPLY')
@@ -468,12 +682,52 @@ def material(palette):
     fmul = nd("ShaderNodeMath", -600, -260, operation='MULTIPLY')
     nt.links.new(sep.outputs["Green"], fmul.inputs[0])
     nt.links.new(fo_b.outputs[0], fmul.inputs[1])
-    fgain = nd("ShaderNodeMath", -440, -260, operation='MULTIPLY'); sv(fgain, 1, 1.30)
+    foam_camera_gain = nd("ShaderNodeValue", -600, -160, label="WATER_FOAM_GAIN")
+    foam_camera_gain.name = "WATER_FOAM_GAIN"
+    foam_camera_gain.outputs[0].default_value = 1.0
+    foam_gain_total = nd("ShaderNodeMath", -520, -220, operation='MULTIPLY')
+    sv(foam_gain_total, 0, 2.20)
+    nt.links.new(foam_camera_gain.outputs[0], foam_gain_total.inputs[1])
+    fgain = nd("ShaderNodeMath", -440, -260, operation='MULTIPLY')
+    nt.links.new(foam_gain_total.outputs[0], fgain.inputs[1])
     nt.links.new(fmul.outputs[0], fgain.inputs[0])
     fcl = nd("ShaderNodeClamp", -280, -260)
     nt.links.new(fgain.outputs[0], fcl.inputs["Value"])
+    foam_color_gain = nd("ShaderNodeValue", 260, -180,
+                         label="WATER_FOAM_COLOR_GAIN")
+    foam_color_gain.name = "WATER_FOAM_COLOR_GAIN"
+    foam_color_gain.outputs[0].default_value = 1.0
+    foam_gain_col = nd("ShaderNodeCombineColor", 360, -180)
+    for nm in ("Red", "Green", "Blue"):
+        nt.links.new(foam_color_gain.outputs[0], foam_gain_col.inputs[nm])
+    foam_base = nd("ShaderNodeRGB", 300, -80)
+    # Sunlit tropical foam is warm-neutral in the references (p50 234/229/214),
+    # not blue-white.  Keep it diffuse and slightly creamy so wider coverage does
+    # not become a clipped cyan outline around the island.
+    foam_base.outputs[0].default_value = (0.90, 0.83, 0.71, 1)
+    foam_col = nd("ShaderNodeMix", 460, -100, data_type='RGBA', blend_type='MULTIPLY')
+    sv(foam_col, "Factor", 1.0)
+    nt.links.new(foam_base.outputs[0], foam_col.inputs[6])
+    nt.links.new(foam_gain_col.outputs[0], foam_col.inputs[7])
     foamsh = nd("ShaderNodeBsdfDiffuse", 620, -160)
-    sv(foamsh, "Color", (0.45, 0.47, 0.49, 1)); sv(foamsh, "Roughness", 0.85)
+    nt.links.new(foam_col.outputs[2], foamsh.inputs["Color"])
+    sv(foamsh, "Roughness", 0.85)
+    # The lace mask below supplies the spatial breakup.  Add a small radiometric
+    # floor so the surviving crests stay white instead of turning grey under the
+    # overcast key, without creating an unbroken emissive shoreline halo.
+    foam_emit_base = nd("ShaderNodeRGB", 300, -320)
+    foam_emit_base.outputs[0].default_value = (0.40, 0.39, 0.36, 1)
+    foam_emit_col = nd("ShaderNodeMix", 460, -300,
+                       data_type='RGBA', blend_type='MULTIPLY')
+    sv(foam_emit_col, "Factor", 1.0)
+    nt.links.new(foam_emit_base.outputs[0], foam_emit_col.inputs[6])
+    nt.links.new(foam_gain_col.outputs[0], foam_emit_col.inputs[7])
+    foam_emit = nd("ShaderNodeEmission", 620, -300)
+    nt.links.new(foam_emit_col.outputs[2], foam_emit.inputs["Color"])
+    sv(foam_emit, "Strength", 0.35)
+    foam_add = nd("ShaderNodeAddShader", 820, -160)
+    nt.links.new(foamsh.outputs[0], foam_add.inputs[0])
+    nt.links.new(foam_emit.outputs[0], foam_add.inputs[1])
 
     # reflection share falls to nothing under foam - broken water is not a mirror
     finv = nd("ShaderNodeMath", 820, 620, operation='SUBTRACT'); sv(finv, 0, 1.0)
@@ -481,10 +735,14 @@ def material(palette):
     # Cap the grazing reflection. Physically a water surface goes to a full mirror
     # at grazing incidence, and under a 40% cloud sky that renders as a milky grey
     # wash lying across the far half of the lagoon - correct, and it reads as fog.
-    # Holding it to 0.55 keeps the cliffs and sky legible in the reflection without
-    # the milk.
-    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY'); sv(fcap, 1, 0.45)
+    # Keep the default conservative, while allowing the reference-camera render
+    # path to recover T1's brighter crest reflections through this named control.
+    reflect_cap = nd("ShaderNodeValue", 700, 820, label="WATER_REFLECT_CAP")
+    reflect_cap.name = "WATER_REFLECT_CAP"
+    reflect_cap.outputs[0].default_value = 0.45
+    fcap = nd("ShaderNodeMath", 820, 760, operation='MULTIPLY')
     nt.links.new(fres.outputs[0], fcap.inputs[0])
+    nt.links.new(reflect_cap.outputs[0], fcap.inputs[1])
     fmix = nd("ShaderNodeMath", 980, 620, operation='MULTIPLY')
     nt.links.new(fcap.outputs[0], fmix.inputs[0])
     nt.links.new(finv.outputs[0], fmix.inputs[1])
@@ -496,6 +754,6 @@ def material(palette):
     final = nd("ShaderNodeMixShader", 1320, 60)
     nt.links.new(fcl.outputs[0], final.inputs["Fac"])
     nt.links.new(surf.outputs[0], final.inputs[1])
-    nt.links.new(foamsh.outputs[0], final.inputs[2])
+    nt.links.new(foam_add.outputs[0], final.inputs[2])
     nt.links.new(final.outputs[0], out.inputs["Surface"])
     return m

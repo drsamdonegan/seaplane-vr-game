@@ -3,11 +3,13 @@ import sys, importlib.util, numpy as np
 spec = importlib.util.spec_from_file_location("ts", "scripts/33_target_stats.py")
 ts = importlib.util.module_from_spec(spec); spec.loader.exec_module(ts)
 
+# python3 scripts/34_ab.py [render_dir]      default renders/final_v9
+D = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "renders/final_v9"
 PAIRS = [
-    ("T1_COVE_PHOTO",   "references/target_v2/T1_COVE_PHOTO.png",   "renders/showcase/CAM_REF_03_INTERIOR_UPWARD.png"),
-    ("T2_ARCH",         "references/target_v2/T2_ARCH_EXTERIOR.png","renders/showcase/CAM_REF_02_ARCH_APPROACH.png"),
-    ("T3_AERIAL",       "references/target_v2/T3_ISLAND_AERIAL.png","renders/showcase/CAM_REF_06_ISLAND_AERIAL.png"),
-    ("T4_LAGOON",       "references/target_v2/T4_LAGOON_AERIAL.png","renders/showcase/CAM_REF_04_LAGOON_TOPDOWN.png"),
+    ("T1_COVE_PHOTO", "references/target_v2/T1_COVE_PHOTO.png",   f"{D}/CAM_REF_03_INTERIOR_UPWARD.png"),
+    ("T2_ARCH",       "references/target_v2/T2_ARCH_EXTERIOR.png", f"{D}/CAM_REF_02_ARCH_APPROACH.png"),
+    ("T3_AERIAL",     "references/target_v2/T3_ISLAND_AERIAL.png", f"{D}/CAM_REF_06_ISLAND_AERIAL.png"),
+    ("T4_LAGOON",     "references/target_v2/T4_LAGOON_AERIAL.png", f"{D}/CAM_REF_04_LAGOON_TOPDOWN.png"),
 ]
 KEYS = ["water", "sand", "foam", "rock", "veg"]
 

@@ -132,14 +132,18 @@ def channel_axis_at(y, P):
     """Lateral position of the channel centre-line at a given Y."""
     y0, y1 = P["channel_y_mouth"], P["channel_y_inner"]
     tt = np.clip((np.asarray(y, np.float32) - y0) / (y1 - y0), 0.0, 1.0)
-    return P["channel_axis_x"] + P["channel_bend"] * np.sin(tt*math.pi)
+    xm = float(P.get("channel_mouth_x", P["channel_axis_x"]))
+    xi = float(P.get("channel_inner_x", P["channel_axis_x"]))
+    return xm + (xi-xm)*tt + P["channel_bend"] * np.sin(tt*math.pi)
 
 
 def channel_field(X, Y, P):
     """Negative inside the entrance channel corridor. Also returns a 0..1 'in channel' weight."""
     y0, y1 = P["channel_y_mouth"], P["channel_y_inner"]
     t = np.clip((Y - y0) / (y1 - y0), 0.0, 1.0)
-    axis = P["channel_axis_x"] + P["channel_bend"] * np.sin(t*math.pi)
+    xm = float(P.get("channel_mouth_x", P["channel_axis_x"]))
+    xi = float(P.get("channel_inner_x", P["channel_axis_x"]))
+    axis = xm + (xi-xm)*t + P["channel_bend"] * np.sin(t*math.pi)
     # half-width: wide at the mouth, pinched at the throat, flaring into the lagoon
     tt = np.clip((Y - y0) / (P["channel_throat_y"] - y0), 0.0, 1.0)
     hw_a = P["channel_half_w"] + (P["channel_throat_w"] - P["channel_half_w"]) * N.smoothstep(0, 1, tt)
@@ -163,7 +167,39 @@ def lagoon_plan(X, Y, P, seed):
     ac = P["alcove_centre"]; ar = P["alcove_radii"]
     alc = _ellipse_field(X, Y, ac[0], ac[1], ar[0], ar[1], P["alcove_rot_deg"])
     alc = alc + P["lagoon_noise_amp"]*0.7 * N.fbm2(X, Y, 0.036, 4, seed=seed+33)
-    return N.smin(lag, alc, P["alcove_blend"]).astype(np.float32)
+    out = N.smin(lag, alc, P["alcove_blend"])
+
+    # Optional camera-specific extension.  The shared island omits this key, so
+    # T1/T2/T4 retain their solved lagoon.  A caller that supplies the lobe gets a
+    # deterministic smooth union that is consumed identically by the island void
+    # and seabed height/mask fields.
+    lobe = P.get("lagoon_left_lobe")
+    if lobe:
+        lobes = lobe.get("lobes", (lobe,))
+        for li, part in enumerate(lobes):
+            cx, cy = part["c"]; rx, ry = part["r"]
+            lf = _ellipse_field(X, Y, cx, cy, rx, ry, part.get("rot", 0.0))
+            amp = float(part.get("noise_amp", 0.0))
+            if amp:
+                lf = lf + amp * N.fbm2(
+                    X, Y, float(part.get("noise_freq", 0.032)), 4,
+                    seed=seed+35+li*2)
+            out = N.smin(
+                out, lf, float(part.get("blend", lobe.get("blend", P["alcove_blend"]))))
+    return out.astype(np.float32)
+
+
+def beach_gate(X, Y, P):
+    """Rear-right crescent shared by beach geometry and every dry-sand mask."""
+    bx, by = P["beach_centre"]
+    rx = float(P["beach_reach"])
+    # Most views use a circular local gate.  The broad aerial lagoon needs a
+    # longer gate along Y so sand follows the inner wall as a crescent instead of
+    # collapsing into one round patch at the ellipse's right-most point.
+    ry = float(P.get("beach_reach_y", rx))
+    dbeach = np.sqrt(((X-bx)/max(rx, 1e-3))**2
+                     + ((Y-by)/max(ry, 1e-3))**2)
+    return N.smoothstep(1.0, 0.30, dbeach)
 
 
 def void_plan(X, Y, P, seed):
@@ -461,7 +497,12 @@ class IslandField:
         F = N.smax(body, -f_void, 3.2)
 
         # --- rock bridge (the arch) unioned back over the channel ---------------
-        F = N.smin(F, self._arch(X, Y, Z, detail), 4.0)
+        # The shared hero views need the bridge, but the isolated whole-island
+        # reference reads as a continuous sea-cut cleft from the outer coast into
+        # the lagoon. Let that camera variant omit the bridge instead of hiding
+        # the passage beneath an opaque roof.
+        if not p.get("disable_arch", False):
+            F = N.smin(F, self._arch(X, Y, Z, detail), 4.0)
 
         # --- buttresses projecting into the cove --------------------------------
         # REF_03 is framed by two dark masses of rock much nearer the camera than
@@ -586,7 +627,15 @@ class IslandField:
         # B: wetness - strongest at the waterline, fades up; plus permanent shade in the cave
         wet = np.exp(-np.clip(z - 0.4, 0, None)/3.2) * N.smoothstep(-14.0, -1.0, z)
         wet = np.maximum(wet, np.exp(-np.clip(z, 0, None)/1.2))
-        cave = N.smoothstep(-40.0, -84.0, y) * N.smoothstep(30.0, 8.0, z)
+        # Only the actual passage is permanently damp. The old reversed Y ramp
+        # reached 1 on the entire seaward facade, falsely painting the exterior
+        # towers as cave-wet dark rock.
+        cave_start = (p["channel_y_mouth"] + 4.0 if p.get("disable_arch", False)
+                      else p["arch_y"] - 2.0)
+        cave_in = N.smoothstep(cave_start, cave_start + 10.0, y)
+        cave_out = N.smoothstep(p["channel_y_inner"] + 4.0,
+                                p["channel_y_inner"] - 10.0, y)
+        cave = cave_in * cave_out * N.smoothstep(30.0, 8.0, z)
         # The cove buttresses stand in permanent shade at the water's edge: damp,
         # mossy, dark grey-green. In REF_03 they read almost black against the
         # sunlit wall behind, and no sun angle produces that on clean limestone -
@@ -597,7 +646,8 @@ class IslandField:
         # A: sediment / sand - low, flat, near the beach and lagoon floor
         bx, by = p["beach_centre"]
         dbeach = np.sqrt((x-bx)**2 + (y-by)**2)
-        A = np.clip(N.smoothstep(9.0, 1.0, z) * N.smoothstep(88.0, 30.0, dbeach)
+        sand_gate = beach_gate(x, y, p)
+        A = np.clip(N.smoothstep(9.0, 1.0, z) * sand_gate
                     + 0.25*N.smoothstep(2.5, -3.0, z), 0, 1)
         # No sand on the buttresses - they are wet mossy rock standing in the water,
         # and letting the sediment mask onto them washed them back to pale limestone.
@@ -614,7 +664,8 @@ class IslandField:
         # The reference's beach is a crescent wrapping the pool, not the single
         # radial wedge one beach_centre produces; sand covers 6.0% of its frame
         # against the render's 3.3%.
-        strand = N.smoothstep(9.0, -14.0, lagf) * N.smoothstep(3.4, -0.4, z)
+        strand = (N.smoothstep(9.0, -14.0, lagf)
+                  * N.smoothstep(3.4, -0.4, z) * sand_gate)
         A = np.clip(np.maximum(A, 0.90*strand), 0, 1)
         A = A * (1.0 - 0.95*sw)
         # ...and sand does not read as wet rock, so pull the wetness back where the
@@ -686,7 +737,19 @@ class IslandField:
             vis = np.minimum(vis, np.clip(val/(0.26*float(t)), 0.0, 1.0))
         # a face turned away from the sun is dark however open the sky above it is
         lam = np.clip(normals @ d, 0.0, 1.0)
-        return np.clip(vis*(0.15 + 0.85*N.smoothstep(0.0, 0.35, lam)), 0, 1).astype(np.float32)
+        base = np.clip(vis*(0.15 + 0.85*N.smoothstep(0.0, 0.35, lam)), 0, 1)
+
+        # A facade-local painted key restores the bright vertical planes that T2
+        # and T3 show on the sea-facing towers. It is directional rather than a
+        # flat floor, so joints remain deep and the cove/T4 bowl are untouched.
+        v = self.to_design(verts)
+        d2 = np.array([-0.35, -0.50, 0.79], np.float32)
+        d2 /= np.linalg.norm(d2)
+        front = (N.smoothstep(-50.0, -75.0, v[:, 1])
+                 * N.smoothstep(0.0, 8.0, v[:, 2]))
+        front_key = front * N.smoothstep(
+            0.15, 0.48, np.clip(normals @ d2, 0.0, 1.0))
+        return np.maximum(base, front_key).astype(np.float32)
 
     def vertex_bed_phase(self, verts):
         """Vertical offset (metres) that shifts the bedding at each vertex.

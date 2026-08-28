@@ -18,5 +18,5 @@ for n in list(CAMERAS) + list(DIAG_CAMERAS):
     d = math.degrees
     print(f"  {n:32s} loc=({ob.location.x:.1f},{ob.location.y:.1f},{ob.location.z:.1f}) "
           f"rot=({d(ob.rotation_euler.x):.1f},{d(ob.rotation_euler.y):.1f},{d(ob.rotation_euler.z):.1f})")
-BC.save_blend(os.path.join(BC.ROOT, "blender/Island_Master.blend"))
+BC.save_blend(bpy.data.filepath or os.path.join(BC.ROOT, "blender/Island_Master.blend"))
 print("CAMERAS_DONE")

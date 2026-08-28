@@ -118,7 +118,13 @@ def rules(pos, nrm, msk, seed):
     dang = np.abs((lag_ang - P["bowl_overhang_dir_deg"] + 180.0) % 360.0 - 180.0)
     hwid = P["bowl_overhang_width_deg"]*0.5
     bare_arc = N.smoothstep(hwid + 20.0, hwid - 20.0, dang)
-    bank = inner_wall * (1.0 - bare_arc) * N.smoothstep(1.2*hs, 5.0*hs, z)
+    # MEASURED FROM T4: the canopy stops DEAD at the cliff lip. Forest reaches the
+    # waterline only where the rim is low (the near/south side); the tall bowl wall
+    # is bare pale limestone from lip to water. Without a `below` gate this term
+    # forested the entire 40 m back wall, which is 93% of the render's cove
+    # vegetation against 11% in T1.
+    bank = inner_wall * (1.0 - bare_arc) * N.smoothstep(1.2*hs, 5.0*hs, z) \
+           * N.smoothstep(16.0, 5.0, below)
     plateau = np.maximum(plateau, bank*ledge)
 
     # Cliff faces must stay readable as pale layered rock. Strata ledges create
@@ -129,12 +135,15 @@ def rules(pos, nrm, msk, seed):
     # will hold soil - they are most of what tells you the rock is weathered and
     # alive rather than freshly quarried. Only the SMALL species get this; big
     # trees are still cut off the face further down.
-    cliff_ok = np.clip(1.0 - 0.72*face, 0.12, 1.0)
-    cliff_ok = np.maximum(cliff_ok, bank*0.88)
+    # T1 and T4 both show the wall as ~95% bare rock. The floor was 0.12, which
+    # over a wall of this area still places thousands of plants; the tufts in the
+    # reference are genuinely rare and small.
+    cliff_ok = np.clip(1.0 - 0.92*face, 0.03, 1.0)
+    cliff_ok = np.maximum(cliff_ok, bank*0.45)
     # ...but the references clearly show greenery cascading over the cliff lip in
     # patches, so the upper band of the face gets its own allowance.
-    spill = N.smoothstep(8.0, 1.0, below) * np.clip(patch*1.9 - 0.62, 0, 1)
-    cliff_ok = np.clip(cliff_ok + 0.25*spill, 0.05, 1.0)
+    spill = N.smoothstep(6.0, 1.0, below) * np.clip(patch*2.4 - 1.35, 0, 1)
+    cliff_ok = np.clip(cliff_ok + 0.10*spill, 0.03, 1.0)
 
     w = {}
     # 0 canopy broadleaf: the dominant mass on the plateau
@@ -165,9 +174,9 @@ def rules(pos, nrm, msk, seed):
     # normalises by each species' MAXIMUM weight and then subtracts 0.12 before
     # accepting, so anything under about 9% of the plateau's value is rejected
     # outright. A modest face term therefore places literally nothing.
-    crack = face * high * np.clip(patch*2.6 - 1.42, 0, 1)
-    w["shrub"] = np.maximum(w["shrub"], 0.85*crack)
-    w["fern"] = np.maximum(w["fern"], 0.62*crack*N.smoothstep(0.0, 0.7, B*0.6+G*0.9+0.35))
+    crack = face * high * np.clip(patch*3.4 - 2.25, 0, 1) * np.clip(fine*1.7 - 0.62, 0, 1)
+    w["shrub"] = np.maximum(w["shrub"], 0.20*crack)
+    w["fern"] = np.maximum(w["fern"], 0.13*crack*N.smoothstep(0.0, 0.7, B*0.6+G*0.9+0.35))
 
     # The rim fringe. In REF_03 the lip of the bowl is an unbroken green line
     # against the sky; the render had bare rock showing through it, because `ledge`
@@ -179,7 +188,16 @@ def rules(pos, nrm, msk, seed):
     # 34% of the reference's. The rim fringe has to stop well short of the lip.
     lip = N.smoothstep(2.0, 10.0, below) * N.smoothstep(60.0, 34.0, slope) * high
     w["small_tree"] = np.maximum(w["small_tree"], 0.55*lip*(0.45 + 0.75*patch))
-    w["shrub"] = np.maximum(w["shrub"], 0.45*lip*(0.35 + 0.85*patch))
+    w["shrub"] = np.maximum(w["shrub"], 0.18*lip*(0.35 + 0.85*patch))
+
+    # The species sampler normalises each weight layer by its own maximum, so merely
+    # reducing shrub/fern amplitudes leaves almost the same acceptance pattern. Apply
+    # an explicit spatial gate after every maximum: understory is confined to the
+    # narrow soil-bearing transition just below the rim, while the tall bowl walls
+    # stay bare limestone like T1/T4.
+    understory_rim = (1.0 - plateau) * N.smoothstep(14.0, 6.0, below)
+    w["shrub"] *= understory_rim
+    w["fern"] *= understory_rim
 
     # 4 vines: steep faces and overhangs only
     # vines hang from the rim and the arch underside, in patches - not everywhere
@@ -191,6 +209,17 @@ def rules(pos, nrm, msk, seed):
                 * np.clip(patch*1.5-0.3, 0, 1)
     # 6 driftwood: the strand line only
     w["driftwood"] = N.smoothstep(24.0, 6.0, d_beach)*N.smoothstep(4.0*hs, 0.4*hs, z)*flat*0.22
+
+    # Full-size trees in the narrow cove-lip transition. The plan-projected canopy
+    # cannot reach this band, while the small_tree rule is intentionally excluded
+    # from surface scattering. A dedicated broadleaf layer closes that visible gap
+    # without repopulating the tall bare limestone walls below it.
+    rim_band = (inner_wall
+                * N.smoothstep(-1.0, 1.0, below)
+                * N.smoothstep(10.0, 5.0, below)
+                * N.smoothstep(62.0, 38.0, slope)
+                * high)
+    w["broadleaf_rim"] = rim_band * (0.55 + 0.75*patch)
 
     keys = list(w.keys())
     W = np.stack([np.clip(w[k], 0, None) for k in keys], 1)
@@ -216,7 +245,8 @@ def rules(pos, nrm, msk, seed):
 
 
 # ---------------------------------------------------------------- plan scatter
-def plan_canopy_points(spacing, seed, jitter=0.42, margin_out=1.5, margin_void=2.5):
+def plan_canopy_points(spacing, seed, jitter=0.42, margin_out=1.5,
+                       margin_void=2.5, params=None):
     """Jittered plan grid projected onto the island's top surface.
 
     Area-weighted sampling of the mesh is dominated by cliff faces (all those
@@ -227,9 +257,10 @@ def plan_canopy_points(spacing, seed, jitter=0.42, margin_out=1.5, margin_void=2
 
     Returns world-space positions, plus the analytic masks at those points.
     """
-    ps = P.get("plan_scale", 1.0); hs = P.get("height_scale", 1.0)
-    rmax = max(P["outer_radii"]) + P["outer_noise_amp"] + P["macro_warp_amp"]
-    cx, cy = P["outer_centre"]
+    p = P if params is None else params
+    ps = p.get("plan_scale", 1.0); hs = p.get("height_scale", 1.0)
+    rmax = max(p["outer_radii"]) + p["outer_noise_amp"] + p["macro_warp_amp"]
+    cx, cy = p["outer_centre"]
     r = np.random.RandomState(seed)
     step = spacing/ps                                   # design units
     gx = np.arange(cx - rmax, cx + rmax + step, step)
@@ -239,19 +270,19 @@ def plan_canopy_points(spacing, seed, jitter=0.42, margin_out=1.5, margin_void=2
     Y = Y + (r.rand(*Y.shape)-0.5)*step*2*jitter
     X = X.ravel(); Y = Y.ravel()
 
-    d_out = IF.outer_plan(X, Y, P, 74219)
-    H = IF.top_height(X, Y, P, 74219)
-    d_void, _ = IF.void_plan(X, Y, P, 74219)
+    d_out = IF.outer_plan(X, Y, p, 74219)
+    H = IF.top_height(X, Y, p, 74219)
+    d_void, _ = IF.void_plan(X, Y, p, 74219)
     # Same sector-signed void expansion the geometry uses, or the plan grid drops
     # trees inside the overhang and refuses them on the bank.
-    ang_l = np.degrees(np.arctan2(Y - P["lagoon_centre"][1], X - P["lagoon_centre"][0]))
-    dang_l = np.abs((ang_l - P["bowl_overhang_dir_deg"] + 180.0) % 360.0 - 180.0)
-    hw_l = P["bowl_overhang_width_deg"]*0.5
+    ang_l = np.degrees(np.arctan2(Y - p["lagoon_centre"][1], X - p["lagoon_centre"][0]))
+    dang_l = np.abs((ang_l - p["bowl_overhang_dir_deg"] + 180.0) % 360.0 - 180.0)
+    hw_l = p["bowl_overhang_width_deg"]*0.5
     in_arc = N.smoothstep(hw_l + 20.0, hw_l - 20.0, dang_l)
-    bowl_k = P["bowl_bank_k"] + (P["bowl_overhang_k"] - P["bowl_bank_k"])*in_arc
-    expand = N.pwl(P["bowl_expand"], H) * bowl_k        # the void is widest up here
-    warp = P["macro_warp_amp"] * N.fbm2(X, Y, P["macro_warp_freq"], 3, seed=74219+51)
-    micro = P["micro_amp"] * N.fbm3(X, Y, H*1.3, P["micro_freq"], 2, seed=74219+62)
+    bowl_k = p["bowl_bank_k"] + (p["bowl_overhang_k"] - p["bowl_bank_k"])*in_arc
+    expand = N.pwl(p["bowl_expand"], H) * bowl_k        # the void is widest up here
+    warp = p["macro_warp_amp"] * N.fbm2(X, Y, p["macro_warp_freq"], 3, seed=74219+51)
+    micro = p["micro_amp"] * N.fbm3(X, Y, H*1.3, p["micro_freq"], 2, seed=74219+62)
     ztop = H + warp*0.25 + micro*0.6                    # the surface the field builds
 
     # Two different tests were sharing one margin. Raising it to hold the canopy
@@ -259,9 +290,14 @@ def plan_canopy_points(spacing, seed, jitter=0.42, margin_out=1.5, margin_void=2
     # rim, which is the silhouette edge the references are read by.
     keep = (d_out < -margin_out) & ((d_void - expand) > margin_void)
     # the arch roof is walkable rock but must not be forested over the opening
-    ay = P["arch_y"]
-    keep &= ~((np.abs(Y - ay) < P["arch_half_depth"] + 8.0) &
-              (np.abs(X - IF.channel_axis_at(ay, P)) < P["arch_span"]*0.5 + 10.0))
+    ay = p["arch_y"]
+    # The compact aerial variant needs crowns to reach the two channel lobes.
+    # Retain only a narrow safety strip over its opening; the base views keep the
+    # wider clearance that protects the architectural arch silhouette.
+    depth_pad = 2.0 if params is not None else 8.0
+    span_pad = 2.0 if params is not None else 10.0
+    keep &= ~((np.abs(Y - ay) < p["arch_half_depth"] + depth_pad) &
+              (np.abs(X - IF.channel_axis_at(ay, p)) < p["arch_span"]*0.5 + span_pad))
 
     x = (X[keep]*ps).astype(np.float32)
     y = (Y[keep]*ps).astype(np.float32)
@@ -269,18 +305,19 @@ def plan_canopy_points(spacing, seed, jitter=0.42, margin_out=1.5, margin_void=2
     return np.stack([x, y, z], 1)
 
 
-def plan_rules(pos, seed):
+def plan_rules(pos, seed, params=None):
     """Canopy density / species weights at plan-scattered points."""
-    ps = P.get("plan_scale", 1.0); hs = P.get("height_scale", 1.0)
+    p = P if params is None else params
+    ps = p.get("plan_scale", 1.0); hs = p.get("height_scale", 1.0)
     x, y, z = pos[:, 0], pos[:, 1], pos[:, 2]
     patch = 0.5 + 0.5*N.fbm2(x, y, 0.014, 4, seed=seed+401)
     fine = 0.5 + 0.5*N.fbm2(x, y, 0.060, 3, seed=seed+402)
-    pkx, pky = P["peak_centre"][0]*ps, P["peak_centre"][1]*ps
+    pkx, pky = p["peak_centre"][0]*ps, p["peak_centre"][1]*ps
     d_peak = np.sqrt((x-pkx)**2 + (y-pky)**2)
-    bare = N.smoothstep(P["peak_radius"]*ps*0.90, P["peak_radius"]*ps*0.35, d_peak) \
+    bare = N.smoothstep(p["peak_radius"]*ps*0.90, p["peak_radius"]*ps*0.35, d_peak) \
            * N.smoothstep(60.0*hs, 75.0*hs, z)
     veg_ok = np.clip(1.0 - bare, 0.0, 1.0)
-    bx, by = P["beach_centre"][0]*ps, P["beach_centre"][1]*ps
+    bx, by = p["beach_centre"][0]*ps, p["beach_centre"][1]*ps
     d_beach = np.sqrt((x-bx)**2 + (y-by)**2)
     # the canopy thins near the rim and opens up behind the beach
     density = np.clip(0.55 + 0.85*patch, 0, 1.4) * veg_ok

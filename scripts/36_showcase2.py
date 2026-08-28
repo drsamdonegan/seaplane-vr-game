@@ -8,7 +8,7 @@ import os, sys, subprocess, argparse, time, importlib.util
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 B = "/Applications/Blender.app/Contents/MacOS/Blender"
 M = "blender/Island_Master.blend"
-GRADE = ["--sun", "11.0", "--world", "1.15", "--elev", "52", "--azim", "55",
+GRADE = ["--sun", "11.0", "--world", "1.15", "--elev", "52", "--azim", "290",
          "--exposure", "-0.40", "--view", "Standard",
          "--cloud-cover", "0.62", "--cloud-strength", "1.25"]
 SHOTS = ["CAM_REF_01_EXTERIOR_WIDE", "CAM_REF_02_ARCH_APPROACH",

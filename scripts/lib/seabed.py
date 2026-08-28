@@ -64,8 +64,7 @@ def height(X, Y, P, seed):
     # A radial gate around beach_centre instead of an angular sector: the shoreline
     # now includes the alcove, and an angle measured from the lagoon centre sweeps
     # across it unevenly.
-    dbc = np.sqrt((X - bx)**2 + (Y - by)**2)
-    arc = N.smoothstep(P["beach_reach"], P["beach_reach"]*0.30, dbc)
+    arc = IF.beach_gate(X, Y, P)
     # gate on the rim itself as well as on the inward distance, otherwise the
     # sand keeps its full height everywhere OUTSIDE the lagoon (u stays 0 there)
     # and floods the whole rear of the island.
@@ -107,6 +106,7 @@ def height(X, Y, P, seed):
 
 def build(P=None, seed=SEED, cell=1.4, half=250.0):
     P = dict(_P if P is None else P)
+    half = float(P.get("seabed_half", half))
     ps = float(P.get("plan_scale", 1.0)); hs = float(P.get("height_scale", 1.0))
     cy = P["outer_centre"][1]*ps
     xs = np.arange(-half, half+cell, cell, np.float32)
@@ -131,8 +131,9 @@ def masks(verts, P=None, seed=SEED):
     # Clean sand belongs to the beach and its immediate shallows. Applying it to
     # every shallow vertex turned the whole lagoon rim into a pale ring that the
     # references do not have - they meet forest and rock directly at the waterline.
-    A = np.clip(N.smoothstep(-9.0, 0.5, z)*N.smoothstep(88.0, 40.0, dbeach)*0.62
-                + N.smoothstep(60.0, 18.0, dbeach)*N.smoothstep(-9.0, 2.0, z)*0.85, 0, 1)
+    sand_gate = IF.beach_gate(x, y, P)
+    A = np.clip((N.smoothstep(-9.0, 0.5, z)*0.62
+                 + N.smoothstep(-9.0, 2.0, z)*0.85) * sand_gate, 0, 1)
     # The shelf outside the island is pale limestone rubble and carbonate sand, not
     # weed. Gating clean bed on distance from the BEACH left the whole outer shelf
     # dark, and a dark bed under two metres of water is not turquoise: the reference

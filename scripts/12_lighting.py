@@ -6,6 +6,7 @@ blender -b blender/Island_Master.blend --python scripts/12_lighting.py -- \
 import bpy, os, sys, json, math, argparse
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 import blender_common as BC
+from params import t3_variant_params
 
 ROOT = BC.ROOT
 PAL = json.load(open(os.path.join(ROOT, "references/analysis/palette.json")))
@@ -27,6 +28,7 @@ ap.add_argument("--elev", type=float, default=54.0)
 ap.add_argument("--azim", type=float, default=-34.0)
 ap.add_argument("--cloud-strength", dest="cloud_strength", type=float, default=1.15)
 ap.add_argument("--cloud-cover", dest="cloud_cover", type=float, default=0.56)
+ap.add_argument("--variant", choices=("base", "t3"), default="base")
 ap.add_argument("--save", action="store_true")
 A = ap.parse_args(argv)
 
@@ -252,6 +254,10 @@ def clouds(strength=1.0, coverage=0.55, height=900.0):
 def water():
     """Depth-graded stylised water surface + surf. See scripts/lib/water.py."""
     import water as W
+    if A.variant == "t3":
+        # water.py bakes seabed depth into the polar surface; the REF_06 lobe
+        # therefore needs the same isolated parameter set as its terrain mesh.
+        W.P = t3_variant_params()
     BC.ensure_collections()
     ob, info = W.build_surface(collection=BC.coll("10_WATER_PREVIEW"))
     mat = W.material(PAL)
@@ -326,5 +332,7 @@ if __name__ == "__main__":
     sc.view_settings.exposure = A.exposure
     print(f"LIGHTING sun={A.sun} world={A.world} view={A.view} look={A.look} "
           f"exposure={A.exposure} elev={A.elev} azim={A.azim}")
-    if A.save: BC.save_blend(os.path.join(ROOT, "blender/Island_Master.blend"))
+    if A.save:
+        target = "Island_T3.blend" if A.variant == "t3" else "Island_Master.blend"
+        BC.save_blend(os.path.join(ROOT, "blender", target))
     print("LIGHTING_DONE")

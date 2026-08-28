@@ -159,7 +159,8 @@ def _leaf_cluster(bm, centre, normal, radius, seed=0, mat=0, points=7, droop=0.2
 
 
 # ------------------------------------------------------------------ generators
-def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
+def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13,
+              trunk_frac=0.36):
     """Dense rounded canopy tree - the dominant species in the references.
 
     Mass from clumps, EDGE from leaf sprays. Clumps alone are convex from every
@@ -171,7 +172,10 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
     r = _rng(seed); bm = bmesh.new()
     h = height*(0.85 + 0.30*r.rand())
     tilt = Vector((lean*(r.rand()*2-1), lean*(r.rand()*2-1), 0))
-    trunk_h = h*0.44
+    # In a closed coastal canopy the crown hides most of the trunk from every
+    # reference camera. The old 0.44 fraction exposed a continuous picket fence
+    # of grey trunks along both the sea-cliff and cove lips.
+    trunk_h = h*trunk_frac
     pts = [Vector((0, 0, 0)), Vector((0, 0, trunk_h*0.5)) + tilt*trunk_h*0.5,
            Vector((0, 0, trunk_h)) + tilt*trunk_h]
     _taper_trunk(bm, pts, [h*0.045, h*0.032, h*0.024], sides=6, mat=1)
@@ -216,8 +220,11 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
         below = (off.z - ch*0.55) / max(ch, 1e-3)
         pdark = 0.72 - 0.55*below - 0.25*frac
         m = deep if r.rand() < pdark*0.55 else (dark if r.rand() < pdark else 0)
+        # One more icosphere level keeps the close aerial from exposing large
+        # triangular crown facets.  Moderate distortion retains an organic edge;
+        # the leaf sprays below supply the fine ragged silhouette.
         _blob(bm, top + off, rad, squash=0.62 + 0.22*r.rand(),
-              subdiv=(2 if frac > 0.72 else 1), lumpy=0.85, seed=seed+10+i, mat=m)
+              subdiv=2, lumpy=0.45, seed=seed+10+i, mat=m)
         if frac > 0.66:
             lobes.append((top + off, rad))
 
@@ -231,12 +238,12 @@ def broadleaf(name, seed=0, height=7.5, mats=(), lean=0.10, clumps=13):
                 d = Vector((1, 0, 0))
             d = (d.normalized()
                  + Vector((r.rand()*0.5-0.25, r.rand()*0.5-0.25, r.rand()*0.4-0.25))).normalized()
-            _leaf_cluster(bm, c + d*rad*0.85, d, rad*(0.55 + 0.35*r.rand()),
+            _leaf_cluster(bm, c + d*rad*0.85, d, rad*(0.28 + 0.22*r.rand()),
                           seed=seed+400+7*j+k, mat=(dark if r.rand() < 0.5 else 0),
                           points=6 + int(r.rand()*3), droop=0.55 + 0.45*r.rand())
     for j, t in enumerate(tipv):
         d = (t - top).normalized()
-        _leaf_cluster(bm, t, d, cr*(0.34 + 0.20*r.rand()), seed=seed+700+j,
+        _leaf_cluster(bm, t, d, cr*(0.20 + 0.13*r.rand()), seed=seed+700+j,
                       mat=0, points=7, droop=0.30)
     # Flat shading: each facet of a clump catches the sun differently, which is what
     # gives the reference canopy its mottled light/dark texture.
