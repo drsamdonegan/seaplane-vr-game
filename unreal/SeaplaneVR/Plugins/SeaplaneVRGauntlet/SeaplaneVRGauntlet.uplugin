@@ -1,0 +1,19 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Seaplane VR Gauntlet Bridge",
+  "Description": "Development-only packaged smoke-test orchestration bridge.",
+  "Category": "Testing",
+  "EnabledByDefault": false,
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "SeaplaneVRGauntlet",
+      "Type": "DeveloperTool",
+      "LoadingPhase": "Default",
+      "PlatformAllowList": ["Win64"],
+      "TargetConfigurationAllowList": ["Development", "Test"]
+    }
+  ]
+}

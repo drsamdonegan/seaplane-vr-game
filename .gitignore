@@ -7,3 +7,20 @@ exports/usd/*.usdc
 renders/diagnostics/_fit/
 renders/diagnostics/_light/
 scripts/lib/_params_backup_*.py
+
+# Python/editor caches
+**/__pycache__/
+*.py[cod]
+.DS_Store
+
+# Unreal generated/transient output (retain Config, Content, Source and BuildScripts)
+unreal/**/Binaries/
+unreal/**/DerivedDataCache/
+unreal/**/Intermediate/
+unreal/**/Saved/
+unreal/**/.vs/
+unreal/**/*.sln
+unreal/**/LocalBuilds/
+
+# Local runtime-export scratch. Versioned artifacts live under artifacts/.
+.runtime_logs/

@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seaplane-vr.local/schemas/runtime_manifest.schema.json",
+  "title": "Seaplane VR Island Runtime Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "build_id",
+    "git_commit",
+    "dirty_worktree",
+    "seed",
+    "blender_version",
+    "python_version",
+    "units",
+    "up_axis",
+    "island_entrance_direction",
+    "sea_level_m",
+    "bounds_m",
+    "render_sector_count",
+    "render_triangle_count",
+    "collision_triangle_count",
+    "foliage_counts",
+    "prop_counts",
+    "source_hashes",
+    "artifact_hashes",
+    "camera_specific_content",
+    "contact_sheet",
+    "render_sectors",
+    "collision",
+    "placements"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "build_id": {"type": "string", "pattern": "^island-[0-9a-f]{16}$"},
+    "git_commit": {"type": "string", "minLength": 7},
+    "dirty_worktree": {"type": "boolean"},
+    "seed": {"const": 74219},
+    "blender_version": {"type": "string", "minLength": 3},
+    "python_version": {"type": "string", "minLength": 3},
+    "units": {"const": "metres"},
+    "up_axis": {"const": "Z"},
+    "island_entrance_direction": {"const": "-Y"},
+    "sea_level_m": {"const": 0.0},
+    "bounds_m": {"$ref": "#/$defs/bounds"},
+    "render_sector_count": {"type": "integer", "minimum": 1},
+    "render_triangle_count": {"type": "integer", "minimum": 1},
+    "collision_triangle_count": {"type": "integer", "minimum": 1},
+    "foliage_counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "prop_counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "source_hashes": {"$ref": "#/$defs/hashes"},
+    "artifact_hashes": {"$ref": "#/$defs/hashes"},
+    "camera_specific_content": {"const": false},
+    "contact_sheet": {"type": "string", "pattern": "^runtime_single_world_island-[0-9a-f]{16}\\.png$"},
+    "render_sectors": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "triangles", "bounds_m", "material_slot", "uv_channels", "traversal_collision"],
+        "properties": {
+          "file": {"type": "string"},
+          "triangles": {"type": "integer", "minimum": 1},
+          "bounds_m": {"$ref": "#/$defs/bounds"},
+          "material_slot": {"type": "string"},
+          "uv_channels": {
+            "type": "array",
+            "prefixItems": [
+              {"const": "UV0_WorldPlanar"},
+              {"const": "UV1_Lightmap"}
+            ],
+            "minItems": 2
+          },
+          "traversal_collision": {"type": "string", "pattern": "^COLQ_"}
+        }
+      }
+    },
+    "collision": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/collision"}
+    },
+    "placements": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/placement"}
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "bounds": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/vec3"},
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "hashes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "collision": {
+      "type": "object",
+      "required": [
+        "object",
+        "source_mesh",
+        "file",
+        "collision_layer",
+        "target_unreal_profile",
+        "collision_enabled",
+        "triangles",
+        "bounds_m",
+        "transform",
+        "responses"
+      ],
+      "properties": {
+        "object": {"type": "string", "pattern": "^COL[QV]_"},
+        "source_mesh": {"type": "string"},
+        "file": {"type": "string"},
+        "collision_layer": {"enum": ["TraversalQuery", "AircraftSafety"]},
+        "target_unreal_profile": {"enum": ["IslandTraversalQuery", "IslandAircraftSafety"]},
+        "collision_enabled": {"enum": ["QueryOnly", "QueryAndPhysics"]},
+        "triangles": {"type": "integer", "minimum": 1},
+        "bounds_m": {"$ref": "#/$defs/bounds"},
+        "transform": {"type": "object"},
+        "responses": {"type": "object"}
+      }
+    },
+    "placement": {
+      "type": "object",
+      "required": ["count", "csv", "source_prefix", "placement_kind", "coordinate_space", "sha256"],
+      "properties": {
+        "count": {"type": "integer", "minimum": 0},
+        "csv": {"type": "string", "pattern": "^foliage/"},
+        "source_prefix": {"type": "string", "minLength": 3},
+        "placement_kind": {"enum": ["foliage", "shoreline"]},
+        "coordinate_space": {"const": "world_metres"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

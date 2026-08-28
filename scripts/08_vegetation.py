@@ -3,7 +3,7 @@
 blender -b blender/Island_Master.blend --python scripts/08_vegetation.py -- \
    [--samples 260000] [--save] [--export]
 """
-import bpy, bmesh, os, sys, math, json, argparse, time, zlib
+import bpy, bmesh, os, sys, math, json, argparse, time, zlib, glob
 import numpy as np
 from mathutils import Vector, Euler
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
@@ -22,6 +22,8 @@ ap.add_argument("--samples", type=int, default=500000)
 ap.add_argument("--save", action="store_true")
 ap.add_argument("--export", action="store_true")
 ap.add_argument("--variant", choices=("base", "t3"), default="base")
+ap.add_argument("--runtime", action="store_true",
+                help="base world only: omit T3-safe and T4 camera-only point clouds")
 A = ap.parse_args(argv)
 
 HS = P.get("height_scale", 1.0)
@@ -251,7 +253,7 @@ def scatter(sources):
     return out
 
 
-def make_instance_systems(placements, sources, variant="base"):
+def make_instance_systems(placements, sources, variant="base", runtime=False):
     BC.clear_collection("09_VEGETATION_INSTANCES")
     dst = BC.coll("09_VEGETATION_INSTANCES")
     total = 0
@@ -312,13 +314,14 @@ def make_instance_systems(placements, sources, variant="base"):
         else:
             all_points = np.ones(n, dtype=bool)
             add_points(f"GN_Veg_{key}", f"GN_VegPoints_{key}", all_points, False)
-            total_t3 += add_points(
-                f"NOEXPORT_GN_Veg_T3_{key}", f"NOEXPORT_GN_VegPoints_T3_{key}",
-                t3_keep, True,
-                T3_CROWN_SCALE if key in T3_CROWN_KEYS else 1.0)
+            if not runtime:
+                total_t3 += add_points(
+                    f"NOEXPORT_GN_Veg_T3_{key}", f"NOEXPORT_GN_VegPoints_T3_{key}",
+                    t3_keep, True,
+                    T3_CROWN_SCALE if key in T3_CROWN_KEYS else 1.0)
             total += n
     print(f"  {total} total instances across {len(placements)} species", flush=True)
-    if variant != "t3":
+    if variant != "t3" and not runtime:
         print(f"  {total_t3} T3-safe instances (camera-only NOEXPORT copy)", flush=True)
     return total
 
@@ -634,6 +637,11 @@ def build_instancer_nodegroup(name, variants):
 def export_transforms(placements):
     out = os.path.join(ROOT, "exports/foliage")
     os.makedirs(out, exist_ok=True)
+    # This directory used to accumulate species removed from the approved base
+    # world (notably the legacy palms). A runtime build must be a snapshot, not a
+    # merge with whatever a previous camera-tuning pass happened to leave behind.
+    for stale in glob.glob(os.path.join(out, "*.csv")):
+        os.remove(stale)
     manifest = {}
     for key, d in placements.items():
         rows = ["x,y,z,yaw_deg,tilt_deg,tilt_dir_deg,scale"]
@@ -644,7 +652,13 @@ def export_transforms(placements):
                         f"{math.degrees(d['tilt_dir'][i]):.2f},{d['scale'][i]:.4f}")
         p = os.path.join(out, f"{key}.csv")
         open(p, "w").write("\n".join(rows))
-        manifest[key] = dict(count=len(d["pos"]), csv=f"exports/foliage/{key}.csv")
+        manifest[key] = dict(
+            count=len(d["pos"]),
+            csv=f"exports/foliage/{key}.csv",
+            source_prefix=f"SM_Veg_{key}_",
+            placement_kind="foliage",
+            coordinate_space="world_metres",
+        )
     json.dump(manifest, open(os.path.join(out, "manifest.json"), "w"), indent=2)
     print("  exported foliage transforms ->", os.path.relpath(out, ROOT), flush=True)
     return manifest
@@ -659,10 +673,10 @@ if __name__ == "__main__":
     print("[veg] canopy (plan grid)", flush=True)
     pl.update(scatter_canopy(A.variant))
     print("[veg] instancing", flush=True)
-    total = make_instance_systems(pl, sources, A.variant)
+    total = make_instance_systems(pl, sources, A.variant, A.runtime)
     if A.variant == "t3":
         total += make_t3_channel_canopy(sources)
-    else:
+    elif not A.runtime:
         total += make_t4_foreground(sources)
     if A.export: export_transforms(pl)
     if A.save:

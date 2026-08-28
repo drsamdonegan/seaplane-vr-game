@@ -79,7 +79,24 @@ def main():
     rock = (bpy.data.materials.get("MAT_Rock_Shore")
             or bpy.data.materials.get("MAT_Limestone_Layered")
             or BC.clay_material("MAT_Rock_Debris"))
+    # The old code advertised five variants but passed an empty list to the
+    # instancer. That produced valid placement points with no renderable source
+    # geometry. Runtime packaging treats that mismatch as a hard failure.
     variants = []
+    for vi in range(VARIANTS):
+        if vi % 2:
+            source_ob = FO.boulder(
+                f"SM_ShoreRock_{vi:02d}", seed=SEED + 1700 + vi * 31,
+                size=2.8 + 0.35 * vi, mats=(rock,))
+        else:
+            source_ob = FO.sea_stack(
+                f"SM_ShoreRock_{vi:02d}", seed=SEED + 1700 + vi * 31,
+                height=4.2 + 0.55 * vi, mats=(rock,))
+        src.objects.link(source_ob)
+        source_ob.location = (0.0, 0.0, -3000.0)
+        source_ob.hide_render = False
+        source_ob.hide_viewport = True
+        variants.append(source_ob)
     pos, depth = ring_points(A.count, SEED + 77)
     n = len(pos)
     rng = np.random.RandomState(SEED + 78)
@@ -123,6 +140,20 @@ def main():
             rows.append(f"{pos[i,0]:.3f},{pos[i,1]:.3f},{pos[i,2]:.3f},"
                         f"{math.degrees(yaw[i]):.2f},0.00,0.00,{scale[i]:.4f}")
         open(os.path.join(out, "shore_rocks.csv"), "w").write("\n".join(rows))
+        manifest_path = os.path.join(out, "manifest.json")
+        manifest = {}
+        if os.path.isfile(manifest_path):
+            with open(manifest_path) as fh:
+                manifest = json.load(fh)
+        manifest["shore_rocks"] = dict(
+            count=n,
+            csv="exports/foliage/shore_rocks.csv",
+            source_prefix="SM_ShoreRock_",
+            placement_kind="shoreline",
+            coordinate_space="world_metres",
+        )
+        with open(manifest_path, "w") as fh:
+            json.dump(manifest, fh, indent=2, sort_keys=True)
     if A.save:
         target = "Island_T3.blend" if A.variant == "t3" else "Island_Master.blend"
         BC.save_blend(os.path.join(ROOT, "blender", target))

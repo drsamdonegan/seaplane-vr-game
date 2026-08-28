@@ -1,7 +1,8 @@
 """Build the small beach landmarks visible in the locked cove references.
 
-The pier, tent and umbrella are intentionally lightweight procedural meshes. They
-are visual scale/identity cues, not part of the collision or island export.
+The pier, tent and umbrella are intentionally lightweight procedural meshes. The
+runtime exporter packages them separately from the island and authors intentional
+query/safety collision for the pier; decorative props remain non-colliding.
 
 blender -b blender/Island_Master.blend --python scripts/17_lagoon_props.py -- [--save]
 """
