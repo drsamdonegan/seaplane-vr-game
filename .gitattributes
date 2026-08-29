@@ -10,8 +10,12 @@
 *.exr filter=lfs diff=lfs merge=lfs -text
 *.wav filter=lfs diff=lfs merge=lfs -text
 *.flac filter=lfs diff=lfs merge=lfs -text
-*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/island/**/*.png filter=lfs diff=lfs merge=lfs -text
 *.blend1 filter=lfs diff=lfs merge=lfs -text
 *.mkv filter=lfs diff=lfs merge=lfs -text
 *.mov filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
+
+# These pre-existing, modest-sized source assets remain ordinary Git blobs.
+assets/Seaplane_S21.blend -filter -diff -merge -text
+exports/usd/textures/color_CCCCCC.exr -filter -diff -merge -text
