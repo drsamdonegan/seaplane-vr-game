@@ -1,11 +1,31 @@
 # VR implementation status
 
-Last updated: 2026-08-28, Australia/Melbourne.
+Last updated: 2026-08-29, Australia/Sydney.
 
-Current gate: `G1_PROJECT_BASELINE` — **blocked awaiting target Windows PC execution**.
+Current gate: `G2_PSVR2_OPENXR` — **implementation can proceed; physical headset qualification is pending because the HMD is currently disconnected**.
 
-Most recently passed gate: `G0_SOURCE_TRUTH`, build
-`island-893c4f9c0ecbbba7`.
+Most recently passed gate: `G1_PROJECT_BASELINE`, using artifact
+`island-6a94452fb58f8072` and UE 5.8.2.
+
+## Latest merged scene proof (Windows)
+
+- `main` and `origin/main` both resolve to
+  `03cd946141bfedf073d4a6c63478f022a6769bc9`; Git LFS 3.7.1 completed the
+  corresponding pull.
+- The immutable `island-6a94452fb58f8072` bundle was revalidated and imported
+  into `/Game/SeaplaneVR/Maps/L_Island`: 152 generated Unreal assets, 971 level
+  actors, 862 representative authored foliage placements, and 47 hidden
+  complex-as-simple collision actors.
+- The corrected eight-material graph compiles with authored terrain textures,
+  normal/roughness inputs, foliage/prop colours, translucent water, and an
+  unlit deterministic sky backdrop.
+- `L_Island` entered Play-In-Editor in 0.242 seconds using
+  `SeaplaneVRGameModeBase`; the live session contained zero errors, fatals,
+  failed ensures, or failed assertions.
+- Blender 5.2.1 LTS rendered the latest `Island_Master.blend` at 800×600 with
+  Cycles/16 samples. Blender and Unreal Editor were left open and responsive.
+- Machine-readable details and SHA-256 proof hashes are in
+  `renders/proof_2026-08-29/scene_sync_evidence.json`.
 
 ## Worktree preservation snapshot
 
@@ -38,23 +58,37 @@ items. Runtime scripts target only their declared generated artifact directory.
 
 | Gate | State | Evidence / next action |
 |---|---|---|
-| G0 Source truth | Passed (local/source) | 43 artifact hashes validated; 22 sectors; 3,437,464 render tris; 469,781 collision tris; zero loose/zero-area faces; single-world sheet reviewed |
-| G1 Packaged shell | Blocked (external execution) | Source and proof runner are ready; no generated maps, Win64 compile/package, Chaos run, log evidence, or clean packaged launch exists yet |
-| G2 PSVR2 OpenXR | Not started | Physical headset gate on Windows; cannot be passed from macOS |
+| G0 Source truth | Passed | Current immutable artifact `island-6a94452fb58f8072`; 43 hashes validated; 22 sectors; 3,437,477 render triangles; single-world sheet reviewed |
+| G1 Packaged shell | Passed | UE 5.8.2 build; 4/4 editor tests; 4/4 packaged tests including Chaos lifetime; D3D11/SM5 packaged launch exited cleanly; manual review found zero project-owned warnings/errors |
+| G2 PSVR2 OpenXR | In progress / hardware pending | SteamVR 2.16.7 is the active OpenXR runtime and both Sense controllers are present; the PS VR2 HMD is disconnected, so stereo/pose/input/haptic proof still requires a connected headset |
 | G3–G17 | Not started | Follow the implementation plan in order |
 
 ## Current external gate blockers
 
 - Aircraft creator/store/license/attribution are unknown. Local development may
   continue, but `G6_AIRCRAFT_GAME_ASSET` and any distributable build remain blocked.
-- Unreal Engine/Windows/PSVR2 hardware tests are unavailable on this Mac. The
-  engine-independent G1 source work is exhausted: as of 2026-08-28 there are no
-  generated `.umap`/`.uasset` files, no `Saved/Gates/G1_PROJECT_BASELINE`
-  evidence, and no Unreal installation on this host. The strict scaffold
-  validator fails only on the eight required binary maps. Run the Windows
-  handoff and return its evidence before G1 can be accepted or G2 can begin.
+- The Windows implementation host is available and G1 is accepted. Physical
+  PSVR2 validation remains unavailable until the headset is connected; this
+  blocks only the hardware observations in G2, not island import or gameplay
+  implementation.
+- `BuildScripts/ProbePSVR2Host.ps1 -RequireHmd` now makes the physical G2
+  prerequisite executable. Its latest evidence passes SteamVR-as-OpenXR and
+  both Sense controllers, but fails solely because no PSVR2 HMD/adapter PnP
+  candidate is present; recent SteamVR logs end in
+  `VRInitError_Init_HmdNotFound`.
 
 ## G1 local scaffold evidence
+
+- Accepted on Windows at commit `03cd946141bfedf073d4a6c63478f022a6769bc9`.
+  Automated evidence is in
+  `Saved/Gates/G1_PROJECT_BASELINE/g1_automated_evidence.json`; the complete
+  warning classification is in `g1_manual_log_review.json`.
+- The packaged executable SHA-256 is
+  `9ecd55604c0d379e61239db6051008d9f34785add912b5def0ccdc89c3e213cd`.
+- D3D12 was rejected on NVIDIA driver 560.94 by six PSO creation failures.
+  D3D11/SM5 is now the default and completed editor tests, packaged tests, and a
+  bounded desktop launch without RHI errors. SM6/D3D12 remains available for a
+  later driver-qualified override.
 
 - `unreal/SeaplaneVR/SeaplaneVR.uproject` declares the runtime, early
   `PostConfigInit` OpenXR diagnostics, and Development/Test-only test modules.

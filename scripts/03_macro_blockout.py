@@ -5,6 +5,17 @@ Usage:  python3 scripts/03_macro_blockout.py [blockout|working|final]
 """
 import os, sys, time, json
 import numpy as np
+
+try:
+    import scipy  # noqa: F401 -- preflight before the expensive field build
+    import skimage  # noqa: F401 -- marching-cubes backend
+except ImportError as error:
+    raise SystemExit(
+        "Missing geometry dependency. Run "
+        "`python -m pip install -r requirements-runtime.txt` before rebuilding: "
+        f"{error}"
+    ) from error
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 from params import P, SEED, t3_variant_params
 from island_field import IslandField

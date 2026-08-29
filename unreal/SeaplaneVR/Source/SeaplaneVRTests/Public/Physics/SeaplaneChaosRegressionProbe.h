@@ -6,6 +6,10 @@
 #include "SeaplaneChaosRegressionProbe.generated.h"
 
 class FSeaplaneChaosRegressionBridge;
+struct FSeaplaneChaosRegressionBridgeDeleter
+{
+    void operator()(FSeaplaneChaosRegressionBridge* Ptr) const;
+};
 class UBoxComponent;
 class UPhysicsConstraintComponent;
 
@@ -47,7 +51,7 @@ private:
     UPROPERTY(VisibleAnywhere)
     TObjectPtr<UPhysicsConstraintComponent> Constraint;
 
-    TUniquePtr<FSeaplaneChaosRegressionBridge> Bridge;
+    TUniquePtr<FSeaplaneChaosRegressionBridge, FSeaplaneChaosRegressionBridgeDeleter> Bridge;
     FString Failure;
     int32 PreRecreateCallbackCount = 0;
     bool bConstraintActivated = false;

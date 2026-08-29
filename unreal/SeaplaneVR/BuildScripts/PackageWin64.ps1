@@ -10,7 +10,6 @@ $ResolvedEngine = Resolve-SeaplaneEngineRoot -EngineRoot $EngineRoot
 $Project = Get-SeaplaneProjectPath
 if (-not $SkipTests -and $Configuration -ne "Shipping") {
     & (Join-Path $PSScriptRoot "RunTests.ps1") -EngineRoot $ResolvedEngine
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
 if ([string]::IsNullOrWhiteSpace($ArchiveDirectory)) {

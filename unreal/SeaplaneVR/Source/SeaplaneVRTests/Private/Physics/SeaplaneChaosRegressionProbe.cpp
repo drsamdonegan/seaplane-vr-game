@@ -59,11 +59,11 @@ public:
 private:
     void Calculate(float DeltaTime, FBodyInstance* BodyInstance)
     {
-        InFlightCount.FetchAdd(1);
+        ++InFlightCount;
         struct FScopeExit final
         {
             explicit FScopeExit(TAtomic<int32>& InCount) : Count(InCount) {}
-            ~FScopeExit() { Count.FetchSub(1); }
+            ~FScopeExit() { --Count; }
             TAtomic<int32>& Count;
         } ScopeExit(InFlightCount);
 
@@ -77,7 +77,7 @@ private:
             return;
         }
 
-        CallbackCount.FetchAdd(1);
+        ++CallbackCount;
         BodyInstance->AddForce(FVector(0.0, 0.0, 1000.0), false, false);
     }
 
@@ -87,6 +87,12 @@ private:
     TAtomic<bool> bActive{true};
     TAtomic<bool> bOnlyFiniteDeltas{true};
 };
+
+void FSeaplaneChaosRegressionBridgeDeleter::operator()(
+    FSeaplaneChaosRegressionBridge* Ptr) const
+{
+    delete Ptr;
+}
 
 ASeaplaneChaosRegressionProbe::ASeaplaneChaosRegressionProbe()
 {
@@ -137,7 +143,7 @@ void ASeaplaneChaosRegressionProbe::BeginPlay()
         return;
     }
 
-    Bridge = MakeUnique<FSeaplaneChaosRegressionBridge>();
+    Bridge.Reset(new FSeaplaneChaosRegressionBridge());
 }
 
 void ASeaplaneChaosRegressionProbe::Tick(float DeltaSeconds)
@@ -196,7 +202,7 @@ void ASeaplaneChaosRegressionProbe::EndPlay(const EEndPlayReason::Type EndPlayRe
             UE_LOG(LogSeaplaneChaosRegression, Error,
                 TEXT("Bridge teardown could not prove zero callbacks in flight; "
                      "leaking the test bridge to prevent a raw-delegate use-after-free."));
-            Bridge.Release();
+            static_cast<void>(Bridge.Release());
         }
         else
         {
@@ -293,7 +299,7 @@ bool ASeaplaneChaosRegressionProbe::RecreateBodyAndBridge()
         return false;
     }
 
-    Bridge = MakeUnique<FSeaplaneChaosRegressionBridge>();
+    Bridge.Reset(new FSeaplaneChaosRegressionBridge());
     bBodyRecreated = true;
     return true;
 }

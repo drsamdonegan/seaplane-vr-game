@@ -16,6 +16,18 @@ Typical candidate smoke:
 .\BuildScripts\LaunchVRDiagnostics.ps1 -PackagedBuild .\LocalBuilds\Win64-Development
 ```
 
+Before the physical G2 run, capture the live host/adapter/controller state:
+
+```powershell
+.\BuildScripts\ProbePSVR2Host.ps1
+.\BuildScripts\ProbePSVR2Host.ps1 -RequireHmd
+```
+
+The probe writes `Saved/Gates/G2_PSVR2_OPENXR/g2_host_probe.json`. The first
+form always records evidence; the `-RequireHmd` form also fails unless SteamVR
+is the active OpenXR runtime, a PSVR2 HMD/adapter is present, and both Sense
+controllers are detected.
+
 After migrating the untouched `/Game/VRTemplate` content, the preferred G1
 entry point is:
 

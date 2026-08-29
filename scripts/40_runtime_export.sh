@@ -11,6 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 BLENDER_BIN="${SEAPLANE_BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}"
+PYTHON_BIN="${SEAPLANE_PYTHON_BIN:-python3}"
 QUALITY=final
 QUERY_RATIO=0.10
 VEHICLE_RATIO=0.015
@@ -46,8 +47,22 @@ while [ "$#" -gt 0 ]; do
   shift
 done
 
+# Windows commonly exposes a non-functional Microsoft Store `python3` alias.
+# Validate the requested interpreter up front and fall back to `python` when it
+# is a real Python executable, so long exports never fail after doing work.
+if ! "$PYTHON_BIN" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)' \
+    >/dev/null 2>&1; then
+  if python -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)' \
+      >/dev/null 2>&1; then
+    PYTHON_BIN=python
+  else
+    echo "RUNTIME_EXPORT_ERROR: Python 3.10+ not found; set SEAPLANE_PYTHON_BIN" >&2
+    exit 1
+  fi
+fi
+
 if [ -n "$VALIDATE_ONLY" ]; then
-  python3 scripts/validate_runtime_bundle.py "$VALIDATE_ONLY"
+  "$PYTHON_BIN" scripts/validate_runtime_bundle.py "$VALIDATE_ONLY"
   exit $?
 fi
 
@@ -62,11 +77,11 @@ fi
 
 # The ID is owned by canonical scripts/NPZ/assets, not Blender's generated master
 # container (which rewrites save metadata on an equivalent assembly).
-BUILD_ID="$(python3 scripts/runtime_bundle.py build-id \
+BUILD_ID="$("$PYTHON_BIN" scripts/runtime_bundle.py build-id \
   --quality "$QUALITY" --query-ratio "$QUERY_RATIO" --vehicle-ratio "$VEHICLE_RATIO")"
 ARTIFACT_DIR="artifacts/island/$BUILD_ID"
 if [ -e "$ARTIFACT_DIR" ]; then
-  if python3 scripts/validate_runtime_bundle.py "$ARTIFACT_DIR" >/dev/null 2>&1; then
+  if "$PYTHON_BIN" scripts/validate_runtime_bundle.py "$ARTIFACT_DIR" >/dev/null 2>&1; then
     echo "RUNTIME_EXPORT_ALREADY_VALID $BUILD_ID"
     exit 0
   fi
@@ -95,7 +110,7 @@ run_stage() {
 }
 
 if [ "$REBUILD_GEO" = "1" ]; then
-  run_stage field '^FIELD_BUILD_DONE final' python3 scripts/03_macro_blockout.py final
+  run_stage field '^FIELD_BUILD_DONE final' "$PYTHON_BIN" scripts/03_macro_blockout.py final
 fi
 
 run_stage bootstrap '^BOOTSTRAP_DONE final base-only' \
@@ -145,7 +160,7 @@ run_stage runtime_views "^RUNTIME_VIEWS_DONE $BUILD_ID 6" \
   --build-id "$BUILD_ID" --scale 0.22 --samples 16
 cp "$RUNTIME_LOG_DIR/runtime_views.log" "$ARTIFACT_DIR/logs/"
 run_stage contact_sheet "^RUNTIME_CONTACT_SHEET_DONE $BUILD_ID" \
-  python3 scripts/42_runtime_contact_sheet.py --artifact-dir "$ARTIFACT_DIR" \
+  "$PYTHON_BIN" scripts/42_runtime_contact_sheet.py --artifact-dir "$ARTIFACT_DIR" \
   --build-id "$BUILD_ID"
 cp "$RUNTIME_LOG_DIR/contact_sheet.log" "$ARTIFACT_DIR/logs/"
 
@@ -156,13 +171,13 @@ run_stage quality "^QUALITY_DONE $BUILD_ID" \
 cp "$RUNTIME_LOG_DIR/quality.log" "$ARTIFACT_DIR/logs/"
 
 run_stage finalize "^BUNDLE_FINALIZED $BUILD_ID" \
-  python3 scripts/runtime_bundle.py finalize --artifact-dir "$ARTIFACT_DIR"
+  "$PYTHON_BIN" scripts/runtime_bundle.py finalize --artifact-dir "$ARTIFACT_DIR"
 cp "$RUNTIME_LOG_DIR/finalize.log" "$ARTIFACT_DIR/logs/"
 
 # Finalization hashed the pre-finalize logs; refresh once with all logs present.
 run_stage refinalize "^BUNDLE_FINALIZED $BUILD_ID" \
-  python3 scripts/runtime_bundle.py finalize --artifact-dir "$ARTIFACT_DIR"
+  "$PYTHON_BIN" scripts/runtime_bundle.py finalize --artifact-dir "$ARTIFACT_DIR"
 run_stage validate "^RUNTIME_BUNDLE_VALID $BUILD_ID" \
-  python3 scripts/validate_runtime_bundle.py "$ARTIFACT_DIR"
+  "$PYTHON_BIN" scripts/validate_runtime_bundle.py "$ARTIFACT_DIR"
 
 echo "RUNTIME_BUNDLE_DONE $BUILD_ID $ARTIFACT_DIR"

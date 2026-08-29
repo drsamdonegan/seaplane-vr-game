@@ -6,6 +6,8 @@
 #include "Modules/ModuleManager.h"
 #include "OpenXRCore.h"
 
+#include <atomic>
+
 DEFINE_LOG_CATEGORY_STATIC(LogSeaplaneOpenXRDiagnostics, Log, All);
 
 namespace
@@ -258,7 +260,7 @@ public:
 
     int32 GetInFlightCallbackCount() const
     {
-        return InFlightCallbacks.Load(EMemoryOrder::Acquire);
+        return InFlightCallbacks.load(std::memory_order_acquire);
     }
 
 private:
@@ -286,11 +288,11 @@ private:
     public:
         explicit FCallbackGuard(FSeaplaneOpenXRExtension& InOwner) : Owner(InOwner)
         {
-            Owner.InFlightCallbacks.FetchAdd(1, EMemoryOrder::AcqRel);
+            Owner.InFlightCallbacks.fetch_add(1, std::memory_order_acq_rel);
         }
         ~FCallbackGuard()
         {
-            Owner.InFlightCallbacks.FetchSub(1, EMemoryOrder::AcqRel);
+            Owner.InFlightCallbacks.fetch_sub(1, std::memory_order_acq_rel);
         }
     private:
         FSeaplaneOpenXRExtension& Owner;
@@ -303,6 +305,12 @@ private:
         PFN_xrVoidFunction Function = nullptr;
         if (XR_SUCCEEDED(xrGetInstanceProcAddr(Instance, Name, &Function)))
         {
+#if PLATFORM_WINDOWS
+            // OpenXR intentionally returns an untyped function pointer. MSVC's
+            // C4191 warns for the API-mandated conversion even though OpenXR
+            // guarantees the requested function's signature.
+#pragma warning(suppress : 4191)
+#endif
             OutFunction = reinterpret_cast<TFunction>(Function);
         }
     }
@@ -366,7 +374,7 @@ private:
     }
 
     mutable FCriticalSection Mutex;
-    TAtomic<int32> InFlightCallbacks{0};
+    std::atomic<int32> InFlightCallbacks{0};
     FState State;
     FSeaplaneOpenXRDiagnosticSnapshot Snapshot;
 };

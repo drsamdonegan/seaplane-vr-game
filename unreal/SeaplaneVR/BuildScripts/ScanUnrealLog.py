@@ -27,7 +27,11 @@ class Finding:
 
 RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("fatal", re.compile(r"\bfatal error\b|\bcritical error\b", re.IGNORECASE)),
-    ("crash", re.compile(r"\bunhandled exception\b|\bcrash report", re.IGNORECASE)),
+    ("crash", re.compile(
+        r"\bunhandled exception\b|\bthe application has crashed\b|"
+        r"\bcrash report (?:generated|saved|submitted)\b",
+        re.IGNORECASE,
+    )),
     ("assert", re.compile(
         r"assertion failed|ensure condition failed|lowlevelfatalerror",
         re.IGNORECASE,

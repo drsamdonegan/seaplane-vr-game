@@ -1,42 +1,111 @@
 {
-  "FileVersion": 3,
-  "EngineAssociation": "5.8",
-  "Category": "Games",
-  "Description": "PSVR2/OpenXR island exploration and seaplane flight simulation.",
-  "Modules": [
-    {
-      "Name": "SeaplaneVROpenXRDiagnostics",
-      "Type": "Runtime",
-      "LoadingPhase": "PostConfigInit",
-      "PlatformAllowList": ["Win64"]
-    },
-    {
-      "Name": "SeaplaneVR",
-      "Type": "Runtime",
-      "LoadingPhase": "Default"
-    },
-    {
-      "Name": "SeaplaneVRTests",
-      "Type": "DeveloperTool",
-      "LoadingPhase": "Default",
-      "PlatformAllowList": ["Win64"],
-      "TargetAllowList": ["Editor", "Game"]
-    }
-  ],
-  "Plugins": [
-    {"Name": "OpenXR", "Enabled": true},
-    {"Name": "EnhancedInput", "Enabled": true},
-    {"Name": "FunctionalTesting", "Enabled": true},
-    {"Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"]},
-    {"Name": "Niagara", "Enabled": true},
-    {"Name": "Water", "Enabled": true},
-    {"Name": "PCG", "Enabled": true},
-    {"Name": "SeaplaneVRGauntlet", "Enabled": true, "TargetAllowList": ["Game", "Editor"]},
-    {"Name": "SteamVR", "Enabled": false},
-    {"Name": "OculusVR", "Enabled": false},
-    {"Name": "WindowsMixedReality", "Enabled": false},
-    {"Name": "OpenXREyeTracker", "Enabled": false},
-    {"Name": "OpenXRHandTracking", "Enabled": false}
-  ],
-  "TargetPlatforms": ["Windows"]
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "Games",
+	"Description": "PSVR2/OpenXR island exploration and seaplane flight simulation.",
+	"Modules": [
+		{
+			"Name": "SeaplaneVROpenXRDiagnostics",
+			"Type": "Runtime",
+			"LoadingPhase": "PostConfigInit",
+			"PlatformAllowList": [
+				"Win64"
+			]
+		},
+		{
+			"Name": "SeaplaneVR",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "SeaplaneVRTests",
+			"Type": "DeveloperTool",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64"
+			],
+			"TargetAllowList": [
+				"Editor",
+				"Game"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "OpenXR",
+			"Enabled": true
+		},
+		{
+			"Name": "EnhancedInput",
+			"Enabled": true
+		},
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "ModelContextProtocol",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "AllToolsets",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "GameFeatures",
+			"Enabled": true
+		},
+		{
+			"Name": "Niagara",
+			"Enabled": true
+		},
+		{
+			"Name": "Water",
+			"Enabled": true
+		},
+		{
+			"Name": "PCG",
+			"Enabled": true
+		},
+		{
+			"Name": "SeaplaneVRGauntlet",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Game",
+				"Editor"
+			]
+		},
+		{
+			"Name": "SteamVR",
+			"Enabled": false
+		},
+		{
+			"Name": "OculusVR",
+			"Enabled": false
+		},
+		{
+			"Name": "WindowsMixedReality",
+			"Enabled": false
+		},
+		{
+			"Name": "OpenXREyeTracker",
+			"Enabled": false
+		},
+		{
+			"Name": "OpenXRHandTracking",
+			"Enabled": false
+		}
+	],
+	"TargetPlatforms": [
+		"Windows"
+	]
 }

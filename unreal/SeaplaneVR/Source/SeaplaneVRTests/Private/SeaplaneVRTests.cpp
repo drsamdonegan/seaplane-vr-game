@@ -13,7 +13,7 @@
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(
     FSeaplaneModuleLoadSmoke,
     "SeaplaneVR.Smoke.ModuleLoad",
-    EAutomationTestFlags::ApplicationContextMask
+    EAutomationTestFlags_ApplicationContextMask
         | EAutomationTestFlags::SmokeFilter)
 
 bool FSeaplaneModuleLoadSmoke::RunTest(const FString& Parameters)
@@ -28,7 +28,7 @@ bool FSeaplaneModuleLoadSmoke::RunTest(const FString& Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(
     FSeaplaneXRPluginPolicyTest,
     "SeaplaneVR.Smoke.XRPluginPolicy",
-    EAutomationTestFlags::ApplicationContextMask
+    EAutomationTestFlags_ApplicationContextMask
         | EAutomationTestFlags::ProductFilter)
 
 bool FSeaplaneXRPluginPolicyTest::RunTest(const FString& Parameters)
@@ -57,7 +57,7 @@ bool FSeaplaneXRPluginPolicyTest::RunTest(const FString& Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(
     FSeaplaneRendererBaselineTest,
     "SeaplaneVR.Smoke.RendererBaseline",
-    EAutomationTestFlags::ApplicationContextMask
+    EAutomationTestFlags_ApplicationContextMask
         | EAutomationTestFlags::ProductFilter)
 
 bool FSeaplaneRendererBaselineTest::RunTest(const FString& Parameters)

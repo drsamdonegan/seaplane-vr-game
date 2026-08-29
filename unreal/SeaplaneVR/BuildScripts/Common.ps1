@@ -52,6 +52,6 @@ function Invoke-SeaplaneNative {
     & $Executable @Arguments
     $ExitCode = $LASTEXITCODE
     if ($ExitCode -ne 0) {
-        throw "Native command failed with exit code $ExitCode: $Executable"
+        throw "Native command failed with exit code ${ExitCode}: $Executable"
     }
 }

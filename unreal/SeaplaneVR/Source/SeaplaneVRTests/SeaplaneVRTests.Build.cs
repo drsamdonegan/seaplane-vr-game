@@ -13,6 +13,7 @@ public class SeaplaneVRTests : ModuleRules
             "Core",
             "CoreUObject",
             "Engine",
+            "FunctionalTesting",
             "PhysicsCore",
             "Projects",
             "SeaplaneVR",

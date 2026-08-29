@@ -10,7 +10,6 @@ $ResolvedEngine = Resolve-SeaplaneEngineRoot -EngineRoot $EngineRoot
 $Project = Get-SeaplaneProjectPath
 if (-not $SkipBuild) {
     & (Join-Path $PSScriptRoot "BuildEditor.ps1") -EngineRoot $ResolvedEngine
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
 if ([string]::IsNullOrWhiteSpace($ReportDirectory)) {

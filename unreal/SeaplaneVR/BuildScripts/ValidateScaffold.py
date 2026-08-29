@@ -19,8 +19,9 @@ REQUIRED_MODULES = {
     "SeaplaneVRTests": ("DeveloperTool", "Default"),
 }
 ENABLED_PLUGINS = {
-    "OpenXR", "EnhancedInput", "FunctionalTesting", "PythonScriptPlugin",
-    "Niagara", "Water", "PCG", "SeaplaneVRGauntlet",
+    "OpenXR", "EnhancedInput", "PythonScriptPlugin",
+    "ModelContextProtocol", "AllToolsets", "Niagara", "Water", "PCG",
+    "SeaplaneVRGauntlet",
 }
 FORBIDDEN_PLUGINS = {
     "SteamVR", "OculusVR", "WindowsMixedReality",
@@ -118,6 +119,9 @@ def main() -> int:
     if "SeaplaneVRTests" not in target or "bBuildDeveloperTools" not in target:
         errors.append("Development/Test target guard for SeaplaneVRTests is missing")
     tests = (PROJECT / "Source/SeaplaneVRTests/Private/SeaplaneVRTests.cpp").read_text()
+    tests_build = (PROJECT / "Source/SeaplaneVRTests/SeaplaneVRTests.Build.cs").read_text()
+    if '"FunctionalTesting"' not in tests_build:
+        errors.append("SeaplaneVRTests must depend on the UE FunctionalTesting module")
     if "#if WITH_DEV_AUTOMATION_TESTS" not in tests:
         errors.append("automation implementation is not compiled behind WITH_DEV_AUTOMATION_TESTS")
     if "WorldToMeters" not in tests or "LoadPackage" not in tests:
