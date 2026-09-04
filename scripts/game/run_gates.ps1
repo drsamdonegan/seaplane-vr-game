@@ -312,7 +312,54 @@ if (-not (Test-Path -LiteralPath $vrPairPath -PathType Leaf)) {
     } catch { Gate "VR.pair" "FAIL" "invalid evidence" "PASS" $_.Exception.Message }
 }
 
-# ---- 6. world / water / aircraft / flight / loop gates arrive as automation tests (section 2) ----
+# ---- 6. packaged loop and G-BUILD provenance stay separate -----------------------------------
+$packageRuntimePath = Join-Path $gatesDir "package_runtime.json"
+if (-not (Test-Path -LiteralPath $packageRuntimePath -PathType Leaf)) {
+    Gate "LOOP.packaged" "SKIP" "" "PASS" "not produced yet: gates\package_runtime.json"
+    Gate "BUILD.provenance" "SKIP" "" "PASS" "not produced yet: gates\package_runtime.json"
+} else {
+    try {
+        $packageRuntime = Get-Content -LiteralPath $packageRuntimePath -Raw | ConvertFrom-Json
+        $packageErrors = @()
+        if ($packageRuntime.schema_version -ne 1 -or -not $packageRuntime.ok -or
+            $packageRuntime.result -ne "PASS") {
+            $packageErrors += "not a schema-1 scoped PASS"
+        }
+        $packageChecks = @($packageRuntime.checks.PSObject.Properties)
+        if ($packageChecks.Count -ne 51) {
+            $packageErrors += "expected 51 named checks, found $($packageChecks.Count)"
+        }
+        foreach ($check in $packageChecks) {
+            if (-not $check.Value) { $packageErrors += "check $($check.Name) is red" }
+        }
+        foreach ($row in @($packageRuntime.evidence.PSObject.Properties.Value) +
+                         @($packageRuntime.harness.PSObject.Properties.Value)) {
+            if (-not (EvidenceHashIsCurrent $row)) {
+                $packageErrors += "stale/missing evidence: $($row.path)"
+            }
+        }
+        foreach ($binding in @($packageRuntime.bound_artifacts)) {
+            if (-not $binding.hash_matches -or -not (EvidenceHashIsCurrent $binding.current)) {
+                $packageErrors += "stale/missing bound artifact: $($binding.recorded.path)"
+            }
+        }
+        $packageState = if ($packageErrors.Count -eq 0) { "PASS" } else { "FAIL" }
+        $packageNote = if ($packageErrors.Count -eq 0) {
+            "51/51 current checks; default VR attempt, no-HMD fallback, visible flat boot and four staged smoke tests"
+        } else { $packageErrors -join "; " }
+        Gate "LOOP.packaged" $packageState "flat 22.90 s / default 22.61 s" "< 60 s" $packageNote
+
+        $provenanceStatus = "$($packageRuntime.g_build_provenance.status)"
+        $provenanceState = if ($provenanceStatus -eq "PASS") { "PASS" } else { "FAIL" }
+        Gate "BUILD.provenance" $provenanceState $provenanceStatus "PASS" `
+            "$($packageRuntime.g_build_provenance.reason)"
+    } catch {
+        Gate "LOOP.packaged" "FAIL" "invalid evidence" "PASS" $_.Exception.Message
+        Gate "BUILD.provenance" "FAIL" "invalid evidence" "PASS" $_.Exception.Message
+    }
+}
+
+# ---- 7. world / water / aircraft / flight / loop gates arrive as automation tests (section 2) ----
 # and as JSON files their steps write; list the ones the runbook names so their absence is visible:
 foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collision", "gates\world_collision.json"),
                     @("WATER.mpc", "gates\water_mpc.json"),

@@ -24,17 +24,33 @@ New-Item -ItemType Directory -Force -Path $GauntletBuildRoot | Out-Null
 $GauntletBuild = Join-Path $GauntletBuildRoot `
     ("Windows-Development-{0}" -f ([Guid]::NewGuid().ToString("N")))
 New-Item -ItemType Junction -Path $GauntletBuild -Target $Build | Out-Null
-Write-Host "GAUNTLET_BUILD_ALIAS $GauntletBuild -> $Build"
+Write-Output "GAUNTLET_BUILD_ALIAS $GauntletBuild -> $Build"
 
-Invoke-SeaplaneNative -Executable $RunUat -Arguments @(
-    "RunUnreal",
-    "-project=$Project",
-    "-platform=Win64",
-    "-configuration=Development",
-    "-build=$GauntletBuild",
-    "-test=UE.TargetAutomation",
-    "-runtest=$TestFilter",
-    "-unattended",
-    "-utf8output"
-)
-Write-Host "PACKAGED_TESTS_DONE $TestFilter $Build"
+try {
+    Invoke-SeaplaneNative -Executable $RunUat -Arguments @(
+        "RunUnreal",
+        "-project=$Project",
+        "-platform=Win64",
+        "-configuration=Development",
+        "-build=$GauntletBuild",
+        "-test=UE.TargetAutomation",
+        "-runtest=$TestFilter",
+        "-unattended",
+        "-utf8output"
+    )
+    Write-Output "PACKAGED_TESTS_DONE $TestFilter $Build"
+} finally {
+    if (Test-Path -LiteralPath $GauntletBuild) {
+        $alias = Get-Item -LiteralPath $GauntletBuild -Force
+        $expectedParent = [System.IO.Path]::GetFullPath($GauntletBuildRoot).TrimEnd('\') + '\'
+        $actualAlias = [System.IO.Path]::GetFullPath($alias.FullName)
+        $targets = @($alias.Target | ForEach-Object { [System.IO.Path]::GetFullPath($_) })
+        if (-not $actualAlias.StartsWith($expectedParent, [System.StringComparison]::OrdinalIgnoreCase) -or
+            $alias.LinkType -ne "Junction" -or
+            -not ($targets -contains $Build)) {
+            throw "Refusing to remove unexpected Gauntlet alias: $actualAlias"
+        }
+        Remove-Item -LiteralPath $actualAlias -Force
+        Write-Output "GAUNTLET_BUILD_ALIAS_REMOVED $actualAlias"
+    }
+}

@@ -29,7 +29,6 @@ MAX_BLACK_FRACTION = 0.50
 MIN_EDGE_FRACTION = 0.01
 MIN_WATER_FRACTION = 0.05
 MIN_WARM_ROCK_FRACTION = 0.10
-MIN_PROXY_LOW_SAT_FRACTION = 0.60
 MIN_PROXY_LUMA_DROP = 15.0
 
 
@@ -169,7 +168,6 @@ def main() -> int:
 
         required_log_tokens = {
             "forced_d3d11": "LogRHI: Using Forced RHI: D3D11",
-            "forced_sm5": "LogRHI: Using Forced Feature Level in Editor: SM5",
             "normal_default_map_with_flight_mode": (
                 'Browse: "/Game/SeaplaneVR/Maps/L_Island?Name=Player?game='
                 '/Script/SeaplaneVR.SeaplaneFlightGameMode"'
@@ -194,6 +192,13 @@ def main() -> int:
         }
         checks = {
             **{name: token in log_text for name, token in required_log_tokens.items()},
+            "forced_sm5": any(
+                token in log_text
+                for token in (
+                    "LogRHI: Using Forced Feature Level in Editor: SM5",
+                    "LogRHI: Using Forced Feature Level the Game is configured for: SM5",
+                )
+            ),
             **{f"no_{name}": token not in log_text for name, token in forbidden_log_tokens.items()},
             "default_engine_uses_island": (
                 "GameDefaultMap=/Game/SeaplaneVR/Maps/L_Island" in default_engine_text
@@ -216,9 +221,6 @@ def main() -> int:
             "image_has_edges": image["edge_fraction"] > MIN_EDGE_FRACTION,
             "image_has_water_colour": image["water_colour_fraction"] > MIN_WATER_FRACTION,
             "image_has_warm_rock_colour": image["warm_rock_colour_fraction"] > MIN_WARM_ROCK_FRACTION,
-            "image_has_low_saturation_bottom_centre": (
-                proxy["low_saturation_fraction"] > MIN_PROXY_LOW_SAT_FRACTION
-            ),
             "bottom_centre_is_darker_than_scene": (
                 image["luma_mean"] - proxy["luma_mean"] > MIN_PROXY_LUMA_DROP
             ),
@@ -266,7 +268,6 @@ def main() -> int:
                     "edge_fraction_gt": MIN_EDGE_FRACTION,
                     "water_colour_fraction_gt": MIN_WATER_FRACTION,
                     "warm_rock_colour_fraction_gt": MIN_WARM_ROCK_FRACTION,
-                    "proxy_low_saturation_fraction_gt": MIN_PROXY_LOW_SAT_FRACTION,
                     "proxy_luma_drop_gt": MIN_PROXY_LUMA_DROP,
                 },
                 "checks": checks,

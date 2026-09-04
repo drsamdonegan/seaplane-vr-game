@@ -144,9 +144,31 @@ def main() -> int:
             f"{name.removeprefix('/Game/')}.umap" for name in EXPECTED_MAPS
         }
         freshness_window_ns = 30 * 60 * 1_000_000_000
-        freshness_paths = [
-            default_game_path,
+        timestamp_tolerance_ns = 2 * 1_000_000_000
+        project_root = repo / "unreal/SeaplaneVR"
+        plugins_root = project_root / "Plugins"
+        plugin_source_paths = {
+            path
+            for path in plugins_root.rglob("*")
+            if path.is_file()
+            and (
+                path.suffix.lower() == ".uplugin"
+                or {"Source", "Config"}
+                & set(path.relative_to(plugins_root).parts)
+            )
+        }
+        source_input_paths = {
+            project_root / "SeaplaneVR.uproject",
+            *project_root.joinpath("Config").glob("*.ini"),
+            *(path for path in project_root.joinpath("Source").rglob("*") if path.is_file()),
+            *plugin_source_paths,
+            *(repo / str(row["source"]) for row in packages if row["source_exists"]),
+        }
+        newest_source_path = max(source_input_paths, key=lambda path: path.stat().st_mtime_ns)
+        manifest_path = build / "Manifest_UFSFiles_Win64.txt"
+        package_output_paths = [
             response_path,
+            manifest_path,
             root_executable,
             runtime_executable,
             *containers,
@@ -155,11 +177,16 @@ def main() -> int:
         freshness_rows = [
             {
                 "path": str(path),
+                "seconds_after_newest_source": round(
+                    (path.stat().st_mtime_ns - newest_source_path.stat().st_mtime_ns)
+                    / 1_000_000_000,
+                    3,
+                ),
                 "seconds_before_log": round(
                     (log_mtime_ns - path.stat().st_mtime_ns) / 1_000_000_000, 3
                 ),
             }
-            for path in freshness_paths
+            for path in package_output_paths
             if path.is_file()
         ]
 
@@ -185,12 +212,28 @@ def main() -> int:
             "cook_command_matches_config_maps": set(cooked_maps) == set(source_maps)
             and len(cooked_maps) == len(source_maps),
             "all_eight_map_packages_in_manifest": expected_map_files <= manifest_packages,
-            "key_artifacts_within_30m_before_log": len(freshness_rows)
-            == len(freshness_paths)
+            "all_current_source_inputs_exist": all(
+                row["source_exists"] and (repo / str(row["source"])).is_file()
+                for row in packages
+            )
+            and all(path.is_file() for path in source_input_paths),
+            "package_outputs_follow_current_sources": len(freshness_rows)
+            == len(package_output_paths)
             and all(
-                0 <= log_mtime_ns - path.stat().st_mtime_ns <= freshness_window_ns
-                for path in freshness_paths
+                path.stat().st_mtime_ns + timestamp_tolerance_ns
+                >= newest_source_path.stat().st_mtime_ns
+                for path in package_output_paths
             ),
+            "package_outputs_precede_log": len(freshness_rows) == len(package_output_paths)
+            and all(
+                path.stat().st_mtime_ns <= log_mtime_ns + timestamp_tolerance_ns
+                for path in package_output_paths
+            ),
+            "package_outputs_share_30m_window": len(freshness_rows)
+            == len(package_output_paths)
+            and log_mtime_ns
+            - min(path.stat().st_mtime_ns for path in package_output_paths)
+            <= freshness_window_ns,
             **{f"no_{name}": token not in log_text for name, token in forbidden.items()},
         }
         package_ok = all(checks.values())
@@ -230,7 +273,10 @@ def main() -> int:
                 },
                 "freshness": {
                     "window_seconds": freshness_window_ns // 1_000_000_000,
-                    "artifacts": freshness_rows,
+                    "timestamp_tolerance_seconds": timestamp_tolerance_ns // 1_000_000_000,
+                    "source_input_count": len(source_input_paths),
+                    "newest_source_input": artifact(newest_source_path),
+                    "package_outputs": freshness_rows,
                 },
                 "maps": {"config": source_maps, "cook_command": cooked_maps},
                 "cook": {
