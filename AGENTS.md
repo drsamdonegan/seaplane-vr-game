@@ -12,3 +12,7 @@
 - After changing C++ code, build the appropriate editor target and run focused automation tests before broader tests.
 - After adding or hot-reloading a toolset implementation, run `ModelContextProtocol.RefreshTools` and reconnect the MCP client. Adding a new C++ `UFUNCTION` tool requires an editor restart.
 - Keep the MCP endpoint loopback-only. Do not expose port 8000 outside the local machine.
+
+## Project orientation
+
+This repo is one half of a two-repository project — the world is generated in `../Seaplanes` and only rendered here. Read `CLAUDE.md` in this directory first; it explains the seam, the load-bearing pipeline order in `scripts/unity_bridge/`, and where the traps and the work queue live.
