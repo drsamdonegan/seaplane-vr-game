@@ -70,21 +70,55 @@ if (Test-Path $idx) {
 $rendersDir = Join-Path $gameRoot "renders\game"
 if (-not $SkipCapture) {
     if (EditorBusy) { Gate "LOOK.capture" "SKIP" "" "" "another UnrealEditor is running" }
-    else { & (Join-Path $here "capture_shots.ps1") | Out-Null; Gate "LOOK.capture" "PASS" "" "" "capture_shots.ps1 ran" }
+    else {
+        # capture_shots uses exit 3 for an intentional refusal. Isolate it so a refusal becomes
+        # one gate row instead of terminating this whole-list runner.
+        $shellExe = (Get-Process -Id $PID).Path
+        $captureOutput = @(& $shellExe -NoProfile -NonInteractive -File `
+            (Join-Path $here "capture_shots.ps1") -Force 2>&1)
+        $captureExit = $LASTEXITCODE
+        if ($captureExit -eq 0) {
+            Gate "LOOK.capture" "PASS" "exit 0" "exit 0" "capture_shots.ps1 ran"
+        } else {
+            $captureLastLine = @($captureOutput | ForEach-Object { "$_" } |
+                Where-Object { $_.Trim() }) | Select-Object -Last 1
+            Gate "LOOK.capture" "FAIL" "exit $captureExit" "exit 0" $captureLastLine
+        }
+    }
 } else { Gate "LOOK.capture" "SKIP" "" "" "-SkipCapture" }
 $pngs = Get-ChildItem $rendersDir -Filter "ue0*.png" -ErrorAction SilentlyContinue
 if ($pngs.Count -lt 3) {
+    Gate "LOOK.manifest" "FAIL" "$($pngs.Count) captures" "current schema-2 manifest" "cannot validate an incomplete capture set"
     Gate "LOOK.shot_stats" "SKIP" "$($pngs.Count) captures" "3" "renders\game has fewer than three ue0*.png"
 } else {
     $lookJson = Join-Path $gatesDir "look.json"
-    & $env.python (Join-Path $env.seaplanes "tools\shot_stats.py") --dir $rendersDir --gates-json $lookJson 2>&1 | Out-Null
-    if (Test-Path $lookJson) {
+    Remove-Item -LiteralPath $lookJson -Force -ErrorAction SilentlyContinue
+    $shotOutput = @(& $env.python (Join-Path $env.seaplanes "tools\shot_stats.py") `
+        --dir $rendersDir --expect-manifest --gates-json $lookJson 2>&1)
+    $shotExit = $LASTEXITCODE
+    $manifestLines = @($shotOutput | ForEach-Object { "$_" } |
+        Where-Object { $_ -like "CAPTURE_MANIFEST_PASS *" })
+    if ($shotExit -ne 0) {
+        $shotLastLine = @($shotOutput | ForEach-Object { "$_" } |
+            Where-Object { $_.Trim() }) | Select-Object -Last 1
+        Gate "LOOK.manifest" "FAIL" "exit $shotExit" "current schema-2 manifest" $shotLastLine
+        Gate "LOOK.shot_stats" "SKIP" "" "validated manifest" "grading refused before reading stale captures"
+    } elseif ($manifestLines.Count -ne 1) {
+        Gate "LOOK.manifest" "FAIL" "$($manifestLines.Count) PASS markers" "exactly one" `
+            "shot_stats exited zero without exactly one manifest success marker"
+        Gate "LOOK.shot_stats" "SKIP" "" "validated manifest" "grading output was not trusted"
+    } elseif (Test-Path $lookJson) {
+        Gate "LOOK.manifest" "PASS" ($manifestLines[0] -replace '^CAPTURE_MANIFEST_PASS\s+', '') `
+            "current schema-2 manifest" "all content inputs and output PNG hashes match"
         foreach ($lookGate in (Get-Content $lookJson -Raw | ConvertFrom-Json)) {
             Gate ("LOOK." + $lookGate.shot + " :: " + $lookGate.gate) $(if ($lookGate.pass) { "PASS" } else { "FAIL" }) "" "" $lookGate.detail
         }
         $oldest = ($pngs | Sort-Object LastWriteTime | Select-Object -First 1).LastWriteTime
         Gate "LOOK.capture_age" "PASS" $oldest.ToString("s") "" "oldest capture mtime -- check it postdates your last content change"
-    } else { Gate "LOOK.shot_stats" "FAIL" "" "" "shot_stats.py wrote no --gates-json (is the flag present?)" }
+    } else {
+        Gate "LOOK.manifest" "PASS" "validated" "current schema-2 manifest" "all content inputs and output PNG hashes match"
+        Gate "LOOK.shot_stats" "FAIL" "" "" "shot_stats.py wrote no --gates-json"
+    }
 }
 
 # ---- 4. perf (G-PERF): emulated-stereo proxy vs GAME-PLAN section 5.K budget at 85% ----------

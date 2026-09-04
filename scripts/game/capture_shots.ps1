@@ -13,9 +13,37 @@ $tunablesPath = Join-Path $here "game_tunables.json"
 $shots = Get-Content $shotsPath -Raw | ConvertFrom-Json
 $editor = Join-Path $config.ue "Binaries\Win64\UnrealEditor.exe"
 $commandlet = Join-Path $config.ue "Binaries\Win64\UnrealEditor-Cmd.exe"
+$expectedProject = Join-Path $gameRoot "unreal\SeaplaneVR\SeaplaneVR.uproject"
+if (-not (Test-Path -LiteralPath $config.proj -PathType Leaf) -or
+    -not [IO.Path]::GetFullPath((Resolve-Path -LiteralPath $config.proj).Path).Equals(
+        [IO.Path]::GetFullPath($expectedProject), [StringComparison]::OrdinalIgnoreCase)) {
+    throw "env.json project is not this workspace's SeaplaneVR.uproject: $($config.proj)"
+}
 $outDir = Join-Path $gameRoot "renders\game"
 $logDir = Join-Path $here "logs"
 New-Item -ItemType Directory -Force -Path $outDir, $logDir | Out-Null
+
+function Get-FileBinding([string]$Label, [string]$Path) {
+    $item = Get-Item -LiteralPath $Path -ErrorAction Stop
+    return [ordered]@{
+        label = $Label
+        path = $item.FullName
+        sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $item.FullName).Hash
+        mtime_utc = $item.LastWriteTimeUtc.ToString("o")
+    }
+}
+
+function Get-ContentFingerprint([string]$BundleId, [array]$Bindings) {
+    [string[]]$pairs = @($Bindings | ForEach-Object {
+        "$($_.label)=$($($_.sha256).ToUpperInvariant())"
+    })
+    [Array]::Sort($pairs, [StringComparer]::Ordinal)
+    $lines = @("bundle_id=$BundleId") + $pairs
+    $bytes = [Text.Encoding]::UTF8.GetBytes(($lines -join "`n"))
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return ([BitConverter]::ToString($sha.ComputeHash($bytes))).Replace("-", "") }
+    finally { $sha.Dispose() }
+}
 
 $running = @(Get-Process | Where-Object { $_.ProcessName -like "UnrealEditor*" })
 if ($running.Count -gt 0) {
@@ -137,6 +165,59 @@ foreach ($specFile in $specs) {
     }
 }
 
+# A capture is evidence for a specific content build, not merely three PNG mtimes. Bind the
+# island bundle, current map/tunables, material builders, renderer settings, shot generators and
+# generated camera assets into one deterministic fingerprint that shot_stats can verify later.
+$bundleManifestPath = Join-Path $gameRoot "artifacts\island\island-6a94452fb58f8072\manifest.json"
+$bundleManifest = Get-Content -LiteralPath $bundleManifestPath -Raw | ConvertFrom-Json
+if ([string]::IsNullOrWhiteSpace("$($bundleManifest.build_id)")) {
+    throw "island bundle manifest has no build_id: $bundleManifestPath"
+}
+$contentInputs = @(
+    Get-FileBinding "bundle_manifest" $bundleManifestPath
+    Get-FileBinding "capture_script" $MyInvocation.MyCommand.Path
+    Get-FileBinding "editor_exe" $editor
+    Get-FileBinding "engine_ini" $engineIni
+    Get-FileBinding "engine_build_version" (Join-Path $config.ue "Build\Build.version")
+    Get-FileBinding "environment" (Join-Path $here "env.json")
+    Get-FileBinding "game_tunables" $tunablesPath
+    Get-FileBinding "island_map" $mapFile
+    Get-FileBinding "make_shot_specs" (Join-Path $here "make_shot_specs.py")
+    Get-FileBinding "material_build_foliage" (Join-Path $gameRoot "tools\unreal_art\build_foliage.py")
+    Get-FileBinding "material_build_rock" (Join-Path $gameRoot "tools\unreal_art\build_rock.py")
+    Get-FileBinding "material_build_water" (Join-Path $gameRoot "tools\unreal_art\build_water2.py")
+    Get-FileBinding "project" $expectedProject
+    Get-FileBinding "runtime_module" (Join-Path $gameRoot "unreal\SeaplaneVR\Binaries\Win64\UnrealEditor-SeaplaneVR.dll")
+    Get-FileBinding "shot_stats" (Join-Path $config.seaplanes "tools\shot_stats.py")
+    Get-FileBinding "shots" $shotsPath
+    Get-FileBinding "water_mpc_builder" (Join-Path $here "make_water_mpc.py")
+)
+$contentRoot = Join-Path $gameRoot "unreal\SeaplaneVR\Content"
+$contentFiles = @(Get-ChildItem -LiteralPath $contentRoot -Recurse -File | Sort-Object FullName)
+if ($contentFiles.Count -eq 0) { throw "no Unreal content files found under $contentRoot" }
+foreach ($contentFile in $contentFiles) {
+    $relative = $contentFile.FullName.Substring($contentRoot.Length).TrimStart("\").Replace("\", "/")
+    $contentInputs += Get-FileBinding ("content/" + $relative) $contentFile.FullName
+}
+$configRoot = Join-Path $gameRoot "unreal\SeaplaneVR\Config"
+$configFiles = @(Get-ChildItem -LiteralPath $configRoot -Recurse -File -Filter "*.ini" |
+    Sort-Object FullName)
+if ($configFiles.Count -eq 0) { throw "no Unreal configuration files found under $configRoot" }
+foreach ($configFile in $configFiles) {
+    $relative = $configFile.FullName.Substring($configRoot.Length).TrimStart("\").Replace("\", "/")
+    $contentInputs += Get-FileBinding ("config/" + $relative) $configFile.FullName
+}
+foreach ($specFile in $specs) {
+    $contentInputs += Get-FileBinding ("shot_spec_" + $specFile.BaseName) $specFile.FullName
+    $contentInputs += Get-FileBinding ("shot_sequence_" + $specFile.BaseName) `
+        (Join-Path $gameRoot "unreal\SeaplaneVR\Content\SeaplaneVR\Cinematics\$($specFile.BaseName).uasset")
+}
+foreach ($shotName in @($shots.shots.PSObject.Properties.Name | Sort-Object)) {
+    $referencePath = Join-Path $config.seaplanes "docs\reference\ideal\$($shots.shots.$shotName.ref_file)"
+    $contentInputs += Get-FileBinding ("shot_reference_" + $shotName) $referencePath
+}
+$contentFingerprint = Get-ContentFingerprint "$($bundleManifest.build_id)" $contentInputs
+
 $sourceFiles = @(
     Get-ChildItem (Join-Path $gameRoot "unreal\SeaplaneVR\Content") -Recurse -File -ErrorAction SilentlyContinue
     Get-ChildItem (Join-Path $gameRoot "unreal\SeaplaneVR\Config") -Recurse -File -ErrorAction SilentlyContinue
@@ -144,6 +225,13 @@ $sourceFiles = @(
 )
 $latestSourceMtime = ($sourceFiles | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1).LastWriteTimeUtc
 $destinations = @($shots.shots.PSObject.Properties.Name | ForEach-Object { Join-Path $outDir ("$_" + ".png") })
+$expectedPngNames = @($destinations | ForEach-Object { [IO.Path]::GetFileName($_) } | Sort-Object)
+$unexpectedPngs = @(Get-ChildItem -LiteralPath $outDir -Filter "*.png" -File |
+    Where-Object { $_.Name -notin $expectedPngNames })
+if ($unexpectedPngs.Count -gt 0) {
+    Write-Output "REFUSED: unbound root PNG(s) would make the capture set ambiguous: $(@($unexpectedPngs.Name) -join ', ')"
+    exit 3
+}
 $freshDestinations = @($destinations | Where-Object {
     (Test-Path -LiteralPath $_) -and (Get-Item -LiteralPath $_).LastWriteTimeUtc -ge $latestSourceMtime
 })
@@ -156,8 +244,18 @@ $runStamp = Get-Date -Format "yyyyMMdd-HHmmssfff"
 $workDir = Join-Path $outDir "_capture-$runStamp"
 New-Item -ItemType Directory -Force -Path $workDir | Out-Null
 $manifest = @{
+    schema_version = 2
     status = "IN_PROGRESS"
     captured_at = (Get-Date).ToUniversalTime().ToString("o")
+    content_identity = [ordered]@{
+        bundle_id = "$($bundleManifest.build_id)"
+        sha256 = $contentFingerprint
+        content_root = $contentRoot
+        content_file_count = $contentFiles.Count
+        config_root = $configRoot
+        config_file_count = $configFiles.Count
+        inputs = $contentInputs
+    }
     settings = @{ width = [int]$shots.frame[0]; height = [int]$shots.frame[1]; msaa = 4; antialiasing = "MSAA"; auto_exposure = $false; hmd = $false }
     map = @{ path = $mapFile; sha256 = $mapHash }
     pre_capture_actor_proof = $actorProof
@@ -236,13 +334,42 @@ foreach ($specFile in $specs) {
     }
 }
 
-if ((Get-FileHash -Algorithm SHA256 -LiteralPath $mapFile).Hash -ne $mapHash) {
-    throw "L_Island changed during capture; old captures remain untouched"
+$currentContentPaths = @(Get-ChildItem -LiteralPath $contentRoot -Recurse -File | Sort-Object FullName |
+    ForEach-Object { $_.FullName })
+$boundContentPaths = @($contentInputs | Where-Object { $_.label -like "content/*" } |
+    ForEach-Object { $_.path } | Sort-Object)
+if (Compare-Object $boundContentPaths $currentContentPaths) {
+    throw "the Unreal content inventory changed during capture; old captures remain untouched"
+}
+$currentConfigPaths = @(Get-ChildItem -LiteralPath $configRoot -Recurse -File -Filter "*.ini" |
+    Sort-Object FullName | ForEach-Object { $_.FullName })
+$boundConfigPaths = @($contentInputs | Where-Object { $_.label -like "config/*" } |
+    ForEach-Object { $_.path } | Sort-Object)
+if (Compare-Object $boundConfigPaths $currentConfigPaths) {
+    throw "the Unreal config inventory changed during capture; old captures remain untouched"
+}
+$changedInputs = @($contentInputs | Where-Object {
+    -not (Test-Path -LiteralPath $_.path -PathType Leaf) -or
+    (Get-FileHash -Algorithm SHA256 -LiteralPath $_.path).Hash -ine $_.sha256
+})
+if ($changedInputs.Count -gt 0) {
+    throw "content inputs changed during capture: $(@($changedInputs.label) -join ', '); old captures remain untouched"
+}
+$unexpectedPngs = @(Get-ChildItem -LiteralPath $outDir -Filter "*.png" -File |
+    Where-Object { $_.Name -notin $expectedPngNames })
+if ($unexpectedPngs.Count -gt 0) {
+    throw "unbound root PNG(s) appeared during capture: $(@($unexpectedPngs.Name) -join ', '); old captures remain untouched"
 }
 foreach ($name in $manifest.shots.Keys) {
     Copy-Item -LiteralPath (Join-Path $workDir ($name + ".png")) -Destination (Join-Path $outDir ($name + ".png")) -Force
 }
+$publishedPngNames = @(Get-ChildItem -LiteralPath $outDir -Filter "*.png" -File |
+    ForEach-Object { $_.Name } | Sort-Object)
+if (Compare-Object $expectedPngNames $publishedPngNames) {
+    throw "published PNG inventory is not the exact configured shot set"
+}
 $manifest.status = "PASS"
+$manifest.completed_at = (Get-Date).ToUniversalTime().ToString("o")
 $manifest.git = @{
     game = (& git -C $gameRoot rev-parse HEAD)
     game_dirty = [bool](& git -C $gameRoot status --porcelain)
