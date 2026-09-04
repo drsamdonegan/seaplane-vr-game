@@ -631,3 +631,21 @@ Caveats: this is **mono on a desktop GPU**. Stereo runs ~1.6–1.8× with instan
 stereo, i.e. ~10–11 ms, which is at the limit on this machine — and PS5 is weaker
 hardware. So there is headroom, but it is not proven headroom, and the render thread
 (5.82 ms) is nearly as expensive as the GPU, so draw-call count is the thing to watch.
+
+### Comparison poses
+`LS_Compare` reused the flythrough's waypoints, so several shots sat far lower and
+closer than the reference they were paired with — which exaggerated apparent differences
+and made every side-by-side in this document misleading. Structural frame-matching
+scored only 0.31–0.78 and is not reliable enough to correct this automatically, so poses
+0–2 were reframed by hand against REF_A/B/C. Comparisons from here are like-for-like.
+
+### Lightmap bake: not a missing step, an architecture change
+Both lights are **Movable** and all 156 mesh components are non-Static, so Lightmass has
+nothing to bake — a bake would produce no result. The island is also imported with
+`generate_lightmap_u_vs = False`, so it has no lightmap UVs at all, which is almost
+certainly why the two earlier attempts blew the scene to near-white.
+
+Making the scene bakeable means converting everything to Static mobility, generating
+lightmap UVs for an 890k-triangle mesh, and giving up the dynamic sun. At 56% of the
+90 Hz budget there is no performance argument for it either. Left as a deliberate
+decision rather than an outstanding task.
