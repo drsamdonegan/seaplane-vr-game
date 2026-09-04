@@ -65,7 +65,10 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float ProbeVolumeM3 = 0.6f;      // each; 4 x 0.6 = 2.4 m3 displacement
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float ProbeHeightM = 1.0f;       // depth at which a probe is fully immersed
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float ProbeDampingNsPerM = 2500.0f;
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float WaterLinearDragNsPerM = 400.0f;   // per wet probe, horizontal
+    // per wet probe, horizontal. 400 capped the takeoff run at 7.5 m/s under full thrust (smoke
+    // test cycle 1, 2026-09-04: 4 x 400 x 7.5 x 0.58 immersion ~ 7 kN = thrust); a hull's linear
+    // (viscous) term is small next to the quadratic one, so 40.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float WaterLinearDragNsPerM = 40.0f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float WaterQuadDragCdA = 0.01f;       // per wet probe: 0.5 rho CdA v^2
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float MaxProbeForceN = 60000.0f;      // clamp, keeps a bad frame from launching the hull
 
