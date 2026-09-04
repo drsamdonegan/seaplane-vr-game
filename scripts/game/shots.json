@@ -1,0 +1,11 @@
+{
+  "_doc": "The three graded framings on L_Island, in world METRES (mkseq.py multiplies by 100). Poses are ART_MATCH_GOAL.md's REF_C / REF_A / REF_E, which are byte-identical to Seaplanes/docs/reference/ideal/ideal-02/01/04 (SHA-256 checked 2026-09-04). Keys are the filenames tools/shot_stats.py expects. `fov_deg` is horizontal; `focal_mm` is derived for the CineCamera's 23.76 mm sensor: focal = 11.88 / tan(fov/2). Bracket fov once with compare_to_ideal.py and record the winner here.",
+  "frame": [1920, 1080],
+  "fps": 30,
+  "hold_frames": 15,
+  "shots": {
+    "ue01-cove-from-water":  {"pos_m": [-4, 24, 5],    "look_m": [0, 0, 2.5],  "fov_deg": 88, "focal_mm": 12.3, "ref": "ideal-02", "src": "REF_C_lagoon_wide"},
+    "ue02-island-from-sea":  {"pos_m": [70, 230, 160], "look_m": [0, 20, 30],  "fov_deg": 68, "focal_mm": 17.6, "ref": "ideal-01", "src": "REF_A_aerial_high"},
+    "ue03-aerial-into-cove": {"pos_m": [-24, -12, 32], "look_m": [-4, 4, 0],   "fov_deg": 39, "focal_mm": 33.5, "ref": "ideal-04", "src": "REF_E_lagoon_topdown"}
+  }
+}
