@@ -308,6 +308,8 @@ bool FRunPass0InputReplay::Update()
         Aircraft->GetResetRequestCount(), ResetCountBefore + 1);
     Test->TestTrue(TEXT("held reset restores the mooring transform"),
         Aircraft->GetActorTransform().Equals(ResetTransform, 0.01f));
+    Test->TestFalse(TEXT("held reset restores engine-off mooring state"),
+        Router->IsEngineRunning());
     for (int32 Frame = 0; Frame < 30; ++Frame)
     {
         TickInput();

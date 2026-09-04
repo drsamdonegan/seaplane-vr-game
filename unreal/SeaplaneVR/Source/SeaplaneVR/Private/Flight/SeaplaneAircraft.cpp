@@ -5,6 +5,7 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "UObject/ConstructorHelpers.h"
+#include "Engine/Engine.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/StaticMesh.h"
 #include "EnhancedInputComponent.h"
@@ -109,6 +110,30 @@ ASeaplaneAircraft::ASeaplaneAircraft()
     RightHand->SetGenerateOverlapEvents(false);
     RightHand->SetCastShadow(false);
 
+    // P0's explicitly permitted box-plane needs stable near-field references even while the
+    // scripted S.21 import is parked at 1/100 scale. These seven non-colliding cubes form only
+    // the coaming, panel, nose deck and windscreen frame; P1.G replaces them with the real cockpit.
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> ProxyCubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
+    const auto AddCockpitProxy = [this](
+        const TCHAR* Name, const FVector& LocationCm, const FVector& Scale)
+    {
+        UStaticMeshComponent* Part = CreateDefaultSubobject<UStaticMeshComponent>(Name);
+        Part->SetupAttachment(PhysicsBody);
+        Part->SetStaticMesh(ProxyCubeMesh.Object);
+        Part->SetRelativeLocation(LocationCm);
+        Part->SetRelativeScale3D(Scale);
+        Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Part->SetGenerateOverlapEvents(false);
+        CockpitProxyParts.Add(Part);
+    };
+    AddCockpitProxy(TEXT("P0PanelProxy"), FVector(165.0f, 0.0f, 75.0f), FVector(0.08f, 1.10f, 0.28f));
+    AddCockpitProxy(TEXT("P0NoseDeckProxy"), FVector(250.0f, 0.0f, 58.0f), FVector(1.40f, 0.48f, 0.12f));
+    AddCockpitProxy(TEXT("P0LeftCoamingProxy"), FVector(180.0f, -58.0f, 83.0f), FVector(1.30f, 0.06f, 0.10f));
+    AddCockpitProxy(TEXT("P0RightCoamingProxy"), FVector(180.0f, 58.0f, 83.0f), FVector(1.30f, 0.06f, 0.10f));
+    AddCockpitProxy(TEXT("P0LeftWindscreenProxy"), FVector(190.0f, -52.0f, 120.0f), FVector(0.04f, 0.04f, 0.35f));
+    AddCockpitProxy(TEXT("P0RightWindscreenProxy"), FVector(190.0f, 52.0f, 120.0f), FVector(0.04f, 0.04f, 0.35f));
+    AddCockpitProxy(TEXT("P0WindscreenTopProxy"), FVector(190.0f, 0.0f, 153.0f), FVector(0.04f, 0.56f, 0.04f));
+
     InputRouter = CreateDefaultSubobject<UFlightInputRouterComponent>(TEXT("InputRouter"));
     FlightModel = CreateDefaultSubobject<USeaplaneFlightModelComponent>(TEXT("FlightModel"));
     Hydro = CreateDefaultSubobject<USeaplaneHydrodynamicsComponent>(TEXT("Hydrodynamics"));
@@ -126,7 +151,7 @@ void ASeaplaneAircraft::BeginPlay()
         // the data asset is config; when none is assigned the class defaults (which mirror
         // s21_params.json) apply, and that is logged so a test never silently runs on them
         Data = NewObject<USeaplaneAircraftDataAsset>(this, TEXT("DefaultS21Data"));
-        UE_LOG(LogSeaplaneAircraft, Warning, TEXT("%s: no DA assigned, using class defaults"), *GetName());
+        UE_LOG(LogSeaplaneAircraft, Log, TEXT("%s: no DA assigned, using class defaults"), *GetName());
     }
     SpawnTransform = GetActorTransform();
 
@@ -154,11 +179,45 @@ void ASeaplaneAircraft::ConfigureSeatedTracking()
 {
     // A seated cockpit: the tracking origin is the HMD's start pose ("Local" in 5.8; the old
     // "Eye" name is gone), so the seat socket is where the head begins. Recenter re-anchors it.
-    if (UHeadMountedDisplayFunctionLibrary::IsHeadMountedDisplayEnabled())
+    const bool bConnected = UHeadMountedDisplayFunctionLibrary::IsHeadMountedDisplayConnected();
+    const bool bEnabled = UHeadMountedDisplayFunctionLibrary::IsHeadMountedDisplayEnabled();
+    const bool bEmulatedStereo = FParse::Param(FCommandLine::Get(), TEXT("emulatestereo"));
+    const FName DeviceName = UHeadMountedDisplayFunctionLibrary::GetHMDDeviceName();
+    if (bEmulatedStereo)
     {
+        bFlatCockpitFallback = false;
+        VRCamera->bLockToHmd = false;
+        VRCamera->SetRelativeTransform(FTransform::Identity);
+        UE_LOG(LogSeaplaneAircraft, Log,
+            TEXT("P0_J1_XR_MODE mode=emulated_stereo connected=%s enabled=%s device=%s camera_lock=false"),
+            bConnected ? TEXT("true") : TEXT("false"),
+            bEnabled ? TEXT("true") : TEXT("false"), *DeviceName.ToString());
+    }
+    else if (bConnected && bEnabled)
+    {
+        bFlatCockpitFallback = false;
+        VRCamera->bLockToHmd = true;
         UHeadMountedDisplayFunctionLibrary::SetTrackingOrigin(EHMDTrackingOrigin::Local);
         UHeadMountedDisplayFunctionLibrary::ResetOrientationAndPosition(0.0f, EOrientPositionSelector::OrientationAndPosition);
-        UE_LOG(LogSeaplaneAircraft, Log, TEXT("HMD present: seated (Local) tracking origin set"));
+        UE_LOG(LogSeaplaneAircraft, Log,
+            TEXT("P0_J1_XR_MODE mode=seated_xr connected=true enabled=true device=%s "
+                 "tracking_origin=Local camera_lock=true"), *DeviceName.ToString());
+    }
+    else
+    {
+        const bool bDisableSucceeded = UHeadMountedDisplayFunctionLibrary::EnableHMD(false);
+        bFlatCockpitFallback = true;
+        VRCamera->bLockToHmd = false;
+        VRCamera->SetRelativeTransform(FTransform::Identity);
+        const bool bStereoEnabledAfter = GEngine != nullptr && GEngine->IsStereoscopic3D();
+        UE_LOG(LogSeaplaneAircraft, Log,
+            TEXT("P0_J1_XR_MODE mode=flat_cockpit_fallback connected=%s enabled=%s device=%s "
+                 "disable_succeeded=%s stereo_after=%s camera_lock=false nohmd_arg=%s"),
+            bConnected ? TEXT("true") : TEXT("false"),
+            bEnabled ? TEXT("true") : TEXT("false"), *DeviceName.ToString(),
+            bDisableSucceeded ? TEXT("true") : TEXT("false"),
+            bStereoEnabledAfter ? TEXT("true") : TEXT("false"),
+            FParse::Param(FCommandLine::Get(), TEXT("nohmd")) ? TEXT("true") : TEXT("false"));
     }
 }
 
@@ -191,6 +250,9 @@ void ASeaplaneAircraft::AttachVisualParts()
         ++Found;
     }
     UE_LOG(LogSeaplaneAircraft, Log, TEXT("%s: %d visual parts attached (0 = box-plane; import_s21.py not run yet)"), *GetName(), Found);
+    UE_LOG(LogSeaplaneAircraft, Log,
+        TEXT("P0_J1_COCKPIT_PROXY parts=%d reason=parked_s21_100x_scale replacement=P1.G"),
+        CockpitProxyParts.Num());
 }
 
 void ASeaplaneAircraft::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -269,6 +331,7 @@ void ASeaplaneAircraft::OnRecenter(const FInputActionValue& Value)
 
 void ASeaplaneAircraft::ResetToTransform(const FTransform& Transform)
 {
+    ScriptedPilot->Stop();
     PhysicsBody->SetPhysicsLinearVelocity(FVector::ZeroVector);
     PhysicsBody->SetPhysicsAngularVelocityInRadians(FVector::ZeroVector);
     SetActorTransform(Transform, false, nullptr, ETeleportType::TeleportPhysics);
@@ -276,4 +339,8 @@ void ASeaplaneAircraft::ResetToTransform(const FTransform& Transform)
     InputRouter->SetRoll(0.0f);
     InputRouter->SetYaw(0.0f);
     InputRouter->SetThrottle(0.0f);
+    InputRouter->SetEngineRunning(false);
+    UE_LOG(LogSeaplaneAircraft, Log,
+        TEXT("P0_J1_RESET engine=off pilot=stopped location_cm=(X=%.3f,Y=%.3f,Z=%.3f)"),
+        Transform.GetLocation().X, Transform.GetLocation().Y, Transform.GetLocation().Z);
 }

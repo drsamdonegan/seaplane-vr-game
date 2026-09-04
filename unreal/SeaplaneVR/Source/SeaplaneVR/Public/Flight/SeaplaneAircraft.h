@@ -41,8 +41,11 @@ public:
     USeaplaneScriptedPilot* GetScriptedPilot() const { return ScriptedPilot; }
     const USeaplaneAircraftDataAsset* GetData() const { return Data; }
     UBoxComponent* GetPhysicsBody() const { return PhysicsBody; }
+    USceneComponent* GetSeatTrackingOrigin() const { return SeatTrackingOrigin; }
+    UCameraComponent* GetVRCamera() const { return VRCamera; }
     int32 GetResetRequestCount() const { return ResetRequestCount; }
     int32 GetRecenterRequestCount() const { return RecenterRequestCount; }
+    bool IsFlatCockpitFallback() const { return bFlatCockpitFallback; }
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Flight")
     TObjectPtr<USeaplaneAircraftDataAsset> Data;
@@ -55,6 +58,7 @@ protected:
     UPROPERTY(VisibleAnywhere) TObjectPtr<UMotionControllerComponent> RightMotionController;
     UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> LeftHand;
     UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> RightHand;
+    UPROPERTY(VisibleAnywhere) TArray<TObjectPtr<UStaticMeshComponent>> CockpitProxyParts;
     UPROPERTY(VisibleAnywhere) TObjectPtr<UFlightInputRouterComponent> InputRouter;
     UPROPERTY(VisibleAnywhere) TObjectPtr<USeaplaneFlightModelComponent> FlightModel;
     UPROPERTY(VisibleAnywhere) TObjectPtr<USeaplaneHydrodynamicsComponent> Hydro;
@@ -74,6 +78,7 @@ protected:
     FTransform SpawnTransform;
     int32 ResetRequestCount = 0;
     int32 RecenterRequestCount = 0;
+    bool bFlatCockpitFallback = false;
 
 private:
     void AttachVisualParts();

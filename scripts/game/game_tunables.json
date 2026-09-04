@@ -18,6 +18,17 @@
     },
     "cove_reference": "Seaplanes/docs/reference/ideal/ideal-02-cove-from-water.png"
   },
+  "mooring": {
+    "source": "artifacts/island/island-6a94452fb58f8072 plus scripts/17_lagoon_props.py",
+    "basis_blender_to_unreal": "(x, y, z) metres -> (x, -y, z) * 100 centimetres",
+    "pier_shore_m_blender": [5.2, 44.0, 1.34],
+    "pier_water_end_m_blender": [0.0, 33.9, 1.34],
+    "offset_beyond_water_end_m": 15.0,
+    "aircraft_forward_axis": "+X",
+    "location_cm_unreal": [-686.619, -2056.375, -3.333],
+    "rotation_deg_rpy_unreal": [0.0, 0.0, 117.242],
+    "root_z_note": "flat-water equilibrium from the current 1400 kg/four-probe Pass-0 model"
+  },
   "sun": {
     "bearing_deg": 92.0,
     "diagnostic_flip_bearing_deg": 272.0,
