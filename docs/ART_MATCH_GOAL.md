@@ -709,3 +709,21 @@ shadows. Keeping **real-time capture at full intensity and pushing the tint hard
 
 Final: rock coverage 3.0 → 4.0%, p5 67 → 92.7, std 34.6 → 38.1 against the reference's
 60.0. Better, not matched — our shade is still lighter than REF_A's.
+
+### Flat ambient is worse than captured sky for contrast
+The cubemap-ambient test was re-run cleanly — mode only, intensity held at 1.55 — and it
+is **worse**, not better: rock coverage 3.9% → 1.0%, p5 87.9 → 129.8, std 38.6 → 30.9.
+
+Flat ambient fills uniformly from every direction. The captured sky is *directional*:
+bright above, dark below, so it gives less fill on downward-facing and occluded surfaces.
+The original failure was the intensity drop, not the mode. **Capture mode stays.**
+
+The untested lever is therefore skylight intensity alone. Every attempt so far moved it
+together with the sun, so it has never been isolated.
+
+### Cavity was being thrown away
+`gen_island_hi.py` clipped the raw cavity (range −6.8..6.8, median 0.989) straight to 0–1
+when packing it into vertex alpha, so 42% of the mesh saturated at exactly 1.0 and only
+hairline crevices ever darkened — which is why `RockCavityAmount` appeared to do nothing
+through several passes. A gamma (default 6.0, `SEAPLANE_CAVITY_GAMMA`) spreads it:
+p10 0.085, p50 0.936. Effect is real but modest — p5 92.7 → 87.9, std 38.1 → 38.6.

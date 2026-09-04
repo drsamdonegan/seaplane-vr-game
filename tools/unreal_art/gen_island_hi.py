@@ -42,6 +42,16 @@ if colors is not None or cavity is not None:
     n = len(me.vertices)
     rgb = colors[:, :3] if colors is not None else np.ones((n, 3), np.float32)
     a = cavity[:, 0] if cavity is not None else np.ones(n, np.float32)
+    # The raw cavity spans -6.8..6.8 but is crushed against the top: median 0.989, and
+    # 42% clip to exactly 1.0. Packed straight into alpha it carries almost no AO, so
+    # only hairline crevices ever darkened and RockCavityAmount appeared to do nothing --
+    # which is why the shaded rock stayed light and blue against the reference's deep
+    # recesses. A gamma spreads the signal across the surface.
+    a = np.clip(a, 0.0, 1.0)
+    gamma = float(os.environ.get("SEAPLANE_CAVITY_GAMMA", "6.0"))
+    a = np.power(a, gamma)
+    print("CAVITY p10 %.3f p50 %.3f p90 %.3f (gamma %.1f)"
+          % (np.percentile(a, 10), np.percentile(a, 50), np.percentile(a, 90), gamma))
     rgba = np.concatenate([np.clip(rgb, 0, 1), np.clip(a, 0, 1)[:, None]], axis=1).astype(np.float32)
     lay = me.color_attributes.new(name="Col", type="FLOAT_COLOR", domain="POINT")
     lay.data.foreach_set("color", rgba.reshape(-1))
