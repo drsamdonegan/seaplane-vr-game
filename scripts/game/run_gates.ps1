@@ -515,8 +515,10 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
                     @($requiredEvidenceKeys | Where-Object { $_ -notin $actualEvidenceKeys }).Count -ne 0) {
                     $levelErrors += "evidence key inventory is not exact"
                 }
-                $requiredHarnessKeys = @("audit_python", "checker", "wrapper", "gate_runner",
-                    "environment", "project", "editor")
+                $requiredHarnessKeys = @(
+                    "audit_python", "checker", "audit_bridge_header", "audit_bridge_source",
+                    "test_module", "wrapper", "gate_runner", "environment", "project", "editor"
+                )
                 $actualHarnessKeys = @($artifact.harness.PSObject.Properties.Name)
                 if ($actualHarnessKeys.Count -ne $requiredHarnessKeys.Count -or
                     @($requiredHarnessKeys | Where-Object { $_ -notin $actualHarnessKeys }).Count -ne 0) {

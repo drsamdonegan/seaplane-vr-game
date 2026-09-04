@@ -81,6 +81,15 @@ STAT_FIELDS = {
     "uv_scalars",
     "interpolator_scalars",
 }
+MATERIAL_DOMAINS = {
+    "MD_SURFACE",
+    "MD_DEFERRED_DECAL",
+    "MD_LIGHT_FUNCTION",
+    "MD_VOLUME",
+    "MD_POST_PROCESS",
+    "MD_UI",
+    "MD_VIRTUAL_TEXTURE",
+}
 INVENTORY_FIELDS = {
     "actors",
     "render_components",
@@ -271,7 +280,7 @@ def material_schema(row: object) -> bool:
     if not isinstance(row, dict):
         return False
     required = {
-        "interface", "class", "package", "base", "parents", "transient", "default_material",
+        "interface", "class", "package", "base", "parents", "domain", "transient", "default_material",
         "statistics", "statistics_error", "preload", "postload", "consumers", "roles",
     }
     if set(row) != required:
@@ -279,6 +288,8 @@ def material_schema(row: object) -> bool:
     if not all(isinstance(row[name], str) and row[name] for name in ("interface", "class", "package", "base")):
         return False
     if not isinstance(row["parents"], list) or not all(isinstance(value, str) for value in row["parents"]):
+        return False
+    if row["domain"] not in MATERIAL_DOMAINS:
         return False
     if type(row["transient"]) is not bool or type(row["default_material"]) is not bool:
         return False
@@ -386,7 +397,7 @@ def hism_schema(row: object) -> bool:
 def raw_schema(raw: object) -> bool:
     if not isinstance(raw, dict) or set(raw) != RAW_FIELDS:
         return False
-    if not (is_int(raw.get("schema_version")) and raw["schema_version"] == 1):
+    if not (is_int(raw.get("schema_version")) and raw["schema_version"] == 2):
         return False
     if raw.get("result") not in {"PASS", "FAIL"} or type(raw.get("ok")) is not bool:
         return False
@@ -432,6 +443,17 @@ def role_counts(materials: list[dict[str, Any]]) -> dict[str, int]:
     return result
 
 
+def pixel_instruction_rows_pass(materials: list[dict[str, Any]]) -> bool:
+    """Representative BasePass pixel counts are meaningful only for surface materials."""
+    return bool(materials) and all(
+        row.get("domain") != "MD_SURFACE"
+        or isinstance(row.get("statistics"), dict)
+        and is_int(row["statistics"].get("pixel_shader_instructions"))
+        and row["statistics"]["pixel_shader_instructions"] > 0
+        for row in materials
+    )
+
+
 def recompute_claims(raw: dict[str, Any], nonce: str, project: Path) -> tuple[dict[str, bool], dict[str, bool], dict[str, bool], bool]:
     materials = raw.get("materials", [])
     hisms = raw.get("hisms", [])
@@ -463,11 +485,7 @@ def recompute_claims(raw: dict[str, Any], nonce: str, project: Path) -> tuple[di
         "all_render_materials_resolved": diagnostics.get("unresolved_render_slots") == 0,
         "all_render_materials_nondefault": bool(render_materials) and all(row.get("default_material") is False for row in render_materials),
         "all_used_statistics_available": bool(render_materials) and all(isinstance(row.get("statistics"), dict) for row in render_materials),
-        "all_pixel_instruction_counts_positive": bool(render_materials) and all(
-            isinstance(row.get("statistics"), dict)
-            and is_int(row["statistics"].get("pixel_shader_instructions"))
-            and row["statistics"]["pixel_shader_instructions"] > 0 for row in render_materials
-        ),
+        "all_pixel_instruction_counts_positive": pixel_instruction_rows_pass(render_materials),
         "all_sampler_counts_nonnegative": bool(render_materials) and all(
             isinstance(row.get("statistics"), dict)
             and is_int(row["statistics"].get("samplers")) and row["statistics"]["samplers"] >= 0
@@ -597,6 +615,9 @@ def finalize(args: argparse.Namespace) -> int:
     harness_paths = {
         "audit_python": Path(args.script).absolute(),
         "checker": Path(args.checker).absolute(),
+        "audit_bridge_header": Path(args.audit_bridge_header).absolute(),
+        "audit_bridge_source": Path(args.audit_bridge_source).absolute(),
+        "test_module": Path(args.test_module).absolute(),
         "wrapper": Path(args.wrapper).absolute(),
         "gate_runner": Path(args.gate_runner).absolute(),
         "environment": Path(args.env).absolute(),
@@ -775,14 +796,35 @@ def finalize(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
+def self_test() -> int:
+    def row(domain: str, pixels: int) -> dict[str, Any]:
+        return {"domain": domain, "statistics": {"pixel_shader_instructions": pixels}}
+
+    cases = (
+        ([], False, "empty inventory fails closed"),
+        ([row("MD_SURFACE", 0)], False, "zero-instruction surface fails"),
+        ([row("MD_SURFACE", 1)], True, "positive-instruction surface passes"),
+        ([row("MD_POST_PROCESS", 0)], True, "valid non-BasePass domain may report zero"),
+        ([row("MD_SURFACE", 1), row("MD_LIGHT_FUNCTION", 0)], True, "mixed domains stay valid"),
+    )
+    for materials, expected, label in cases:
+        actual = pixel_instruction_rows_pass(materials)
+        if actual is not expected:
+            print(f"LEVEL_AUDIT_SELF_TEST_FAIL {label}: got {actual}, expected {expected}", file=sys.stderr)
+            return 1
+    print(f"LEVEL_AUDIT_SELF_TEST_PASS cases={len(cases)}")
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser()
     sub = root.add_subparsers(dest="command", required=True)
+    sub.add_parser("self-test")
     snapshot = sub.add_parser("snapshot")
     snapshot.add_argument("--content", required=True)
     snapshot.add_argument("--out", required=True)
     final = sub.add_parser("finalize")
-    for name in ("raw", "snapshot", "expected_hashes", "content", "map", "baseline", "script", "checker", "wrapper", "gate_runner", "env", "project", "editor", "nonce", "started_utc", "out"):
+    for name in ("raw", "snapshot", "expected_hashes", "content", "map", "baseline", "script", "checker", "audit_bridge_header", "audit_bridge_source", "test_module", "wrapper", "gate_runner", "env", "project", "editor", "nonce", "started_utc", "out"):
         final.add_argument("--" + name.replace("_", "-"), required=True)
     final.add_argument("--log", action="append", required=True)
     final.add_argument("--exit-code", required=True, type=int)
@@ -791,6 +833,8 @@ def parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     args = parser().parse_args()
+    if args.command == "self-test":
+        return self_test()
     if args.command == "snapshot":
         return make_snapshot(Path(args.content).absolute(), Path(args.out).absolute())
     return finalize(args)

@@ -10,6 +10,9 @@ $config = Get-Content -LiteralPath (Join-Path $here "env.json") -Raw | ConvertFr
 $editor = Join-Path $config.ue "Binaries\Win64\UnrealEditor.exe"
 $pythonScript = Join-Path $here "audit_level.py"
 $checker = Join-Path $here "level_audit_check.py"
+$auditBridgeHeader = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Public\Audit\SeaplaneAuditLibrary.h"
+$auditBridgeSource = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Audit\SeaplaneAuditLibrary.cpp"
+$testModuleBinary = Join-Path $gameRoot "unreal\SeaplaneVR\Binaries\Win64\UnrealEditor-SeaplaneVRTests.dll"
 $wrapper = $MyInvocation.MyCommand.Path
 $gateRunner = Join-Path $here "run_gates.ps1"
 $environmentFile = Join-Path $here "env.json"
@@ -31,7 +34,7 @@ if ([System.IO.Path]::GetFullPath((Split-Path -Parent $EvidencePath)).TrimEnd('\
 if ($TimeoutSec -lt 60 -or $TimeoutSec -gt 3600) { throw "TimeoutSec must be between 60 and 3600" }
 New-Item -ItemType Directory -Force -Path $gates,$logs | Out-Null
 
-foreach ($required in @($editor,$config.proj,$pythonScript,$checker,$wrapper,$gateRunner,$environmentFile,$content,$mapFile,$baselineFile,$expectedProject)) {
+foreach ($required in @($editor,$config.proj,$pythonScript,$checker,$auditBridgeHeader,$auditBridgeSource,$testModuleBinary,$wrapper,$gateRunner,$environmentFile,$content,$mapFile,$baselineFile,$expectedProject)) {
     if (-not (Test-Path -LiteralPath $required)) { throw "required audit input is missing: $required" }
 }
 if ([System.IO.Path]::GetFullPath($config.proj) -ine [System.IO.Path]::GetFullPath($expectedProject)) {
@@ -310,6 +313,9 @@ try {
     $harnessPaths = [ordered]@{
         audit_python = $pythonScript
         checker = $checker
+        audit_bridge_header = $auditBridgeHeader
+        audit_bridge_source = $auditBridgeSource
+        test_module = $testModuleBinary
         wrapper = $wrapper
         gate_runner = $gateRunner
         environment = $environmentFile
@@ -321,6 +327,10 @@ try {
     Write-AtomicJson $harnessManifestPath ([ordered]@{
         schema_version = 1; nonce = $nonce; created_utc = [DateTime]::UtcNow.ToString("o"); files = $harnessRows
     })
+
+    $stage = "checker self-test"
+    & $config.python $checker self-test
+    if ($LASTEXITCODE -ne 0) { throw "level audit checker self-test failed" }
 
     $stage = "content snapshot"
     & $config.python $checker snapshot --content $content --out $snapshotPath
@@ -431,6 +441,8 @@ try {
         --content $content --map $mapFile --baseline $baselineFile `
         --log $engineLog --log $stdoutLog --log $stderrLog `
         --script $pythonScript --checker $checker --wrapper $wrapper --gate-runner $gateRunner `
+        --audit-bridge-header $auditBridgeHeader --audit-bridge-source $auditBridgeSource `
+        --test-module $testModuleBinary `
         --env $environmentFile --project $config.proj --editor $editor --nonce $nonce `
         --started-utc $startedText --exit-code $exitCode --out $EvidencePath
     $checkerExit = $LASTEXITCODE

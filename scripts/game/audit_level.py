@@ -18,7 +18,7 @@ from typing import Any
 import unreal
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 MAP_PATH = "/Game/SeaplaneVR/Maps/L_Island"
 RAW_ENV = "SEAPLANE_LEVEL_AUDIT_RAW"
 NONCE_ENV = "SEAPLANE_LEVEL_AUDIT_NONCE"
@@ -58,6 +58,15 @@ DEFAULT_MATERIAL_PATHS = {
 }
 DEFAULT_DEFERRED_DECAL_PATH = (
     "/Engine/EngineMaterials/DefaultDeferredDecalMaterial.DefaultDeferredDecalMaterial"
+)
+MATERIAL_DOMAINS = (
+    "MD_SURFACE",
+    "MD_DEFERRED_DECAL",
+    "MD_LIGHT_FUNCTION",
+    "MD_VOLUME",
+    "MD_POST_PROCESS",
+    "MD_UI",
+    "MD_VIRTUAL_TEXTURE",
 )
 INTEGRITY_CHECKS = (
     "full_renderer_d3d11_sm5",
@@ -225,25 +234,71 @@ def project_material_mounts() -> list[str]:
     project = Path(
         unreal.Paths.convert_relative_path_to_full(unreal.Paths.get_project_file_path())
     ).resolve()
+    bridge = getattr(unreal, "SeaplaneAuditLibrary", None)
+    if bridge is None:
+        raise RuntimeError("SeaplaneAuditLibrary is unavailable while enumerating mounted roots")
+    mounted = {str(root).rstrip("/") for root in bridge.get_mounted_content_roots()}
+    if "/Game" not in mounted:
+        raise RuntimeError(f"/Game is absent from mounted content roots: {sorted(mounted)}")
     mounts = ["/Game"]
     plugins = project.parent / "Plugins"
     if plugins.is_dir():
-        mounts.extend("/" + descriptor.stem for descriptor in plugins.rglob("*.uplugin"))
+        mounts.extend(
+            candidate for candidate in ("/" + descriptor.stem for descriptor in plugins.rglob("*.uplugin"))
+            if candidate in mounted
+        )
     return sorted(set(mounts), key=str.lower)
+
+
+def project_package(package: str, mounts: list[str]) -> bool:
+    return any(package == mount or package.startswith(mount + "/") for mount in mounts)
+
+
+def level_reachable_project_packages(registry: object, mounts: list[str]) -> set[str]:
+    options = unreal.AssetRegistryDependencyOptions(
+        include_soft_package_references=True,
+        include_hard_package_references=True,
+        include_game_package_references=True,
+        include_editor_only_package_references=False,
+        include_searchable_names=False,
+        include_soft_management_references=False,
+        include_hard_management_references=False,
+    )
+    reachable = {MAP_PATH}
+    pending = [MAP_PATH]
+    while pending:
+        package = pending.pop()
+        for dependency in registry.get_dependencies(unreal.Name(package), options):
+            candidate = str(dependency)
+            if candidate in reachable or not project_package(candidate, mounts):
+                continue
+            reachable.add(candidate)
+            pending.append(candidate)
+    return reachable
 
 
 def preload_materials() -> tuple[dict[str, dict[str, Any]], list[str]]:
     registry = unreal.AssetRegistryHelpers.get_asset_registry()
     mounts = project_material_mounts()
     registry.scan_paths_synchronous(mounts, True)
+    registry.wait_for_completion()
     rows: dict[str, dict[str, Any]] = {}
     errors: list[str] = []
     dirty = dirty_content_packages()
+    try:
+        reachable = level_reachable_project_packages(registry, mounts)
+    except Exception as exc:
+        return {}, [f"level dependency traversal: {type(exc).__name__}: {exc}"]
     assets: dict[str, object] = {}
     for mount in mounts:
         for data in registry.get_assets_by_path(mount, True):
-            assets[object_path(data) or str(data)] = data
-    for data in assets.values():
+            try:
+                package = str(data.package_name)
+            except Exception:
+                package = str(prop(data, "package_name", ""))
+            if package in reachable:
+                assets[object_path(data) or str(data)] = data
+    for data in sorted(assets.values(), key=lambda value: object_path(value) or str(value)):
         try:
             class_name = str(data.asset_class_path.asset_name)
         except Exception:
@@ -259,6 +314,15 @@ def preload_materials() -> tuple[dict[str, dict[str, Any]], list[str]]:
         except Exception as exc:
             errors.append(f"{object_path(data)}: {type(exc).__name__}: {exc}")
     return rows, errors
+
+
+def material_domain(interface: object) -> str:
+    base = interface.get_base_material()
+    raw = str(prop(base, "material_domain", "")).upper()
+    for domain in MATERIAL_DOMAINS:
+        if domain in raw:
+            return domain
+    raise RuntimeError(f"unrecognised material domain {raw!r} for {object_path(interface)}")
 
 
 def material_parent_chain(interface: object) -> list[str]:
@@ -370,6 +434,23 @@ def as_material_interface(candidate: object | None) -> object | None:
         return None
 
 
+def primitive_used_materials(component: object, errors: list[str]) -> list[object]:
+    """Call the native virtual; GetUsedMaterials is not reflected on PrimitiveComponent."""
+    component_path = object_path(component) or "<unknown>"
+    bridge = getattr(unreal, "SeaplaneAuditLibrary", None)
+    if bridge is None:
+        errors.append(f"{component_path}: SeaplaneAuditLibrary is unavailable")
+        return []
+    try:
+        return [
+            material for material in bridge.get_primitive_used_materials(component)
+            if isinstance(material, unreal.MaterialInterface)
+        ]
+    except Exception as exc:
+        errors.append(f"{component_path}: native GetUsedMaterials: {type(exc).__name__}: {exc}")
+        return []
+
+
 def nonprimitive_bindings(component: object, errors: list[str]) -> list[tuple[str, str, object]]:
     """Enumerate material-bearing scene components that are not PrimitiveComponents."""
     result: list[tuple[str, str, object]] = []
@@ -454,6 +535,7 @@ def add_consumer(materials: dict[str, dict[str, Any]], interface: object, consum
             "package": package_name(interface),
             "base": object_path(base),
             "parents": material_parent_chain(interface),
+            "domain": material_domain(interface),
             "transient": "/Engine/Transient" in path or "MaterialInstanceDynamic" in str(interface.get_class().get_name()),
             "default_material": path in DEFAULT_MATERIAL_PATHS or object_path(base) in DEFAULT_MATERIAL_PATHS,
             "statistics": stats,
@@ -537,6 +619,7 @@ def build_report() -> dict[str, Any]:
             component_class = str(component.get_class().get_name())
             source_mesh = mesh_path(component)
             component_overlay_paths: list[str] = []
+            component_material_paths: set[str] = set()
             try:
                 slot_count = int(component.get_num_materials())
             except Exception as exc:
@@ -562,6 +645,7 @@ def build_report() -> dict[str, Any]:
                         if flags["render_eligible"]:
                             unresolved_render_slots += 1
                         continue
+                    component_material_paths.add(object_path(interface) or "<unresolved>")
                     add_consumer(
                         materials,
                         interface,
@@ -614,6 +698,7 @@ def build_report() -> dict[str, Any]:
                         if overlay_key in seen_overlays:
                             continue
                         seen_overlays.add(overlay_key)
+                        component_material_paths.add(overlay_key[1])
                         if overlay_render_eligible:
                             component_overlay_paths.append(overlay_key[1])
                         add_consumer(
@@ -631,6 +716,35 @@ def build_report() -> dict[str, Any]:
                                 "render_eligible": overlay_render_eligible,
                             },
                         )
+            missing_native_materials: list[tuple[int, object]] = []
+            for native_index, interface in enumerate(primitive_used_materials(component, enumeration_errors)):
+                interface_path = object_path(interface) or "<unresolved>"
+                if interface_path in component_material_paths:
+                    continue
+                component_material_paths.add(interface_path)
+                missing_native_materials.append((native_index, interface))
+                add_consumer(
+                    materials,
+                    interface,
+                    {
+                        "kind": "slot",
+                        "binding_kind": "native_used_material",
+                        "actor": actor_label,
+                        "actor_path": actor_path,
+                        "component": component_path,
+                        "component_class": component_class,
+                        "slot": f"used:{native_index}",
+                        "mesh": source_mesh,
+                        "hism": is_hism,
+                        "render_eligible": flags["render_eligible"],
+                    },
+                )
+            if missing_native_materials:
+                material_slot_count += len(missing_native_materials)
+                if flags["render_eligible"]:
+                    if not slots:
+                        render_component_count += 1
+                    render_material_slot_count += len(missing_native_materials)
             if slots and not flags["render_eligible"]:
                 exclusions.append(
                     {
@@ -826,7 +940,8 @@ def build_report() -> dict[str, Any]:
         "all_render_materials_nondefault": all(not row["default_material"] for row in render_material_rows),
         "all_used_statistics_available": all(row["statistics"] is not None for row in render_material_rows),
         "all_pixel_instruction_counts_positive": all(
-            row["statistics"] is not None and row["statistics"]["pixel_shader_instructions"] > 0
+            row["domain"] != "MD_SURFACE"
+            or row["statistics"] is not None and row["statistics"]["pixel_shader_instructions"] > 0
             for row in render_material_rows
         ),
         "all_sampler_counts_nonnegative": all(
