@@ -12,9 +12,9 @@ param(
     [switch]$Packaged        # perf on the packaged exe
 )
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$G = (Resolve-Path (Join-Path $here "..\..")).Path
+$gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
 $env = Get-Content (Join-Path $here "env.json") -Raw | ConvertFrom-Json
-$gatesDir = Join-Path $G "gates"; New-Item -ItemType Directory -Force -Path $gatesDir | Out-Null
+$gatesDir = Join-Path $gameRoot "gates"; New-Item -ItemType Directory -Force -Path $gatesDir | Out-Null
 $gates = @()
 function Gate($name, $state, $value, $need, $note) {
     $script:gates += [pscustomobject]@{ gate = $name; state = $state; value = "$value"; need = "$need"; note = "$note" }
@@ -27,7 +27,7 @@ $envj = Get-Content (Join-Path $gatesDir "env.json") -Raw | ConvertFrom-Json
 foreach ($c in $envj.checks) { Gate ("ENV." + $c.check) $(if ($c.ok) { "PASS" } else { "FAIL" }) $c.detail "" "" }
 
 # ---- 2. build + automation tests (G-BUILD, plus every C++ gate test) --------------------------
-$reportDir = Join-Path $G "unreal\SeaplaneVR\Saved\AutomationReports"
+$reportDir = Join-Path $gameRoot "unreal\SeaplaneVR\Saved\AutomationReports"
 if ($SkipBuild) {
     Gate "BUILD.run" "SKIP" "" "" "-SkipBuild; parsing the last report if any"
 } elseif (EditorBusy) {
@@ -35,7 +35,7 @@ if ($SkipBuild) {
 } else {
     $env:SEAPLANE_UE_ROOT = (Split-Path $env.ue -Parent)   # Common.ps1 expects the folder ABOVE Engine
     try {
-        & (Join-Path $G "unreal\SeaplaneVR\BuildScripts\RunTests.ps1") -ReportDirectory $reportDir 2>&1 | Out-Null
+        & (Join-Path $gameRoot "unreal\SeaplaneVR\BuildScripts\RunTests.ps1") -ReportDirectory $reportDir 2>&1 | Out-Null
         Gate "BUILD.run" "PASS" "" "" "RunTests.ps1 completed (exit code not trusted; tests below are the evidence)"
     } catch { Gate "BUILD.run" "FAIL" "" "" ("RunTests.ps1 threw: " + $_.Exception.Message) }
 }
@@ -52,7 +52,7 @@ if (Test-Path $idx) {
 } else { Gate "TEST.report" "SKIP" "" "" "no automation report at $idx" }
 
 # ---- 3. look (G-LOOK): captures through the game renderer, then the reference-derived gates ----
-$rendersDir = Join-Path $G "renders\game"
+$rendersDir = Join-Path $gameRoot "renders\game"
 if (-not $SkipCapture) {
     if (EditorBusy) { Gate "LOOK.capture" "SKIP" "" "" "another UnrealEditor is running" }
     else { & (Join-Path $here "capture_shots.ps1") | Out-Null; Gate "LOOK.capture" "PASS" "" "" "capture_shots.ps1 ran" }
@@ -64,8 +64,8 @@ if ($pngs.Count -lt 3) {
     $lookJson = Join-Path $gatesDir "look.json"
     & $env.python (Join-Path $env.seaplanes "tools\shot_stats.py") --dir $rendersDir --gates-json $lookJson 2>&1 | Out-Null
     if (Test-Path $lookJson) {
-        foreach ($g in (Get-Content $lookJson -Raw | ConvertFrom-Json)) {
-            Gate ("LOOK." + $g.shot + " :: " + $g.gate) $(if ($g.pass) { "PASS" } else { "FAIL" }) "" "" $g.detail
+        foreach ($lookGate in (Get-Content $lookJson -Raw | ConvertFrom-Json)) {
+            Gate ("LOOK." + $lookGate.shot + " :: " + $lookGate.gate) $(if ($lookGate.pass) { "PASS" } else { "FAIL" }) "" "" $lookGate.detail
         }
         $oldest = ($pngs | Sort-Object LastWriteTime | Select-Object -First 1).LastWriteTime
         Gate "LOOK.capture_age" "PASS" $oldest.ToString("s") "" "oldest capture mtime -- check it postdates your last content change"
@@ -73,7 +73,7 @@ if ($pngs.Count -lt 3) {
 }
 
 # ---- 4. perf (G-PERF): emulated-stereo proxy vs GAME-PLAN section 5.K budget at 85% ----------
-$perfJson = Join-Path $G "perf\latest.json"
+$perfJson = Join-Path $gameRoot "perf\latest.json"
 if (-not $SkipPerf) {
     if (EditorBusy) { Gate "PERF.run" "SKIP" "" "" "another UnrealEditor is running" }
     else { $pa = @(); if ($Packaged) { $pa += "-Packaged" }; & (Join-Path $here "perf_probe.ps1") @pa | Out-Null; Gate "PERF.run" "PASS" "" "" "perf_probe.ps1 ran" }
@@ -82,7 +82,7 @@ if (Test-Path $perfJson) {
     $pf = Get-Content $perfJson -Raw | ConvertFrom-Json
     $budget = @{ game = 7.0; render = 7.0; gpu = 9.5 }        # medians, ms, from the spec section 6.5
     $proxy = 0.85                                              # emulation under-reports; calibrated at track A L2
-    $cal = Join-Path $G "perf\calibration.json"
+    $cal = Join-Path $gameRoot "perf\calibration.json"
     if (Test-Path $cal) { $proxy = (Get-Content $cal -Raw | ConvertFrom-Json).proxy_factor }
     foreach ($k in $budget.Keys) {
         $m = $pf.ms.$k
@@ -99,11 +99,78 @@ if (Test-Path $perfJson) {
 # ---- 5. world / water / aircraft / flight / vr / loop gates arrive as automation tests (section 2) ----
 # and as JSON files their steps write; list the ones the runbook names so their absence is visible:
 foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collision", "gates\world_collision.json"),
+                    @("WATER.mpc", "gates\water_mpc.json"),
                     @("AIRCRAFT.import", "gates\aircraft_import.json"), @("FLIGHT.smoke", "gates\flight_smoke.csv"),
                     @("LEVEL.audit", "gates\level_audit.json"))) {
-    $f = Join-Path $G $pair[1]
+    $f = Join-Path $gameRoot $pair[1]
     if (-not (Test-Path $f)) { Gate $pair[0] "SKIP" "" "" ("not produced yet: " + $pair[1]) }
-    else { Gate $pair[0] "INFO" (Get-Item $f).LastWriteTime.ToString("s") "" "see file; its pass/fail is asserted by its automation test above" }
+    elseif ([System.IO.Path]::GetExtension($f) -eq ".json") {
+        try {
+            $artifact = Get-Content -LiteralPath $f -Raw | ConvertFrom-Json
+            if ($pair[0] -eq "WATER.mpc") {
+                $waterErrors = @()
+                if ($artifact.schema_version -ne 2 -or -not $artifact.composite -or
+                    -not $artifact.ok -or $artifact.result -ne "PASS") {
+                    $waterErrors += "not a schema-2 composite PASS"
+                }
+                foreach ($checkName in @("apply_pass", "reload_pass", "reload_noop",
+                                          "topology_exact", "five_required_bindings",
+                                          "compile_errors_zero", "asset_hashes_stable_across_reload",
+                                          "instance_unchanged", "map_unchanged")) {
+                    if (-not $artifact.checks.$checkName) { $waterErrors += "check $checkName is red" }
+                }
+                if ([double]$artifact.checks.pass0_visible_displacement_cm -ne 0.0) {
+                    $waterErrors += "Pass-0 displacement is non-zero"
+                }
+                foreach ($assetName in @("mpc", "material", "instance", "map")) {
+                    $assetRow = $artifact.assets.$assetName
+                    if (-not $assetRow -or -not (Test-Path -LiteralPath $assetRow.path -PathType Leaf)) {
+                        $waterErrors += "asset $assetName is missing"
+                    } else {
+                        $currentHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $assetRow.path).Hash
+                        if ($currentHash -ne $assetRow.sha256) { $waterErrors += "asset $assetName hash is stale" }
+                        if ((Get-Item -LiteralPath $f).LastWriteTimeUtc -lt
+                            (Get-Item -LiteralPath $assetRow.path).LastWriteTimeUtc) {
+                            $waterErrors += "evidence predates asset $assetName"
+                        }
+                    }
+                }
+                foreach ($scriptName in @("python", "harness")) {
+                    $scriptRow = $artifact.scripts.$scriptName
+                    if (-not $scriptRow -or -not (Test-Path -LiteralPath $scriptRow.path -PathType Leaf)) {
+                        $waterErrors += "script $scriptName is missing"
+                    } elseif ((Get-FileHash -Algorithm SHA256 -LiteralPath $scriptRow.path).Hash -ne
+                              $scriptRow.sha256) {
+                        $waterErrors += "script $scriptName changed after evidence"
+                    }
+                }
+                foreach ($childName in @("apply", "reload")) {
+                    $childRow = $artifact.children.$childName
+                    if (-not $childRow -or -not (Test-Path -LiteralPath $childRow.path -PathType Leaf)) {
+                        $waterErrors += "child evidence $childName is missing"
+                    } elseif ((Get-FileHash -Algorithm SHA256 -LiteralPath $childRow.path).Hash -ne
+                              $childRow.sha256) {
+                        $waterErrors += "child evidence $childName hash is stale"
+                    }
+                }
+                $waterState = if ($waterErrors.Count -eq 0) { "PASS" } else { "FAIL" }
+                $waterNote = if ($waterErrors.Count -eq 0) {
+                    "schema-2 composite; topology, fresh-process no-op and current hashes verified"
+                } else { $waterErrors -join "; " }
+                Gate $pair[0] $waterState (Get-Item $f).LastWriteTime.ToString("s") "PASS" $waterNote
+                continue
+            }
+            $names = @($artifact.PSObject.Properties.Name)
+            $artifactState = "INFO"
+            if ($names -contains "ok") { $artifactState = if ($artifact.ok) { "PASS" } else { "FAIL" } }
+            elseif ($names -contains "result" -and "$($artifact.result)" -match "^(PASS|FAIL)$") {
+                $artifactState = "$($artifact.result)"
+            }
+            Gate $pair[0] $artifactState (Get-Item $f).LastWriteTime.ToString("s") "PASS" $pair[1]
+        } catch {
+            Gate $pair[0] "FAIL" "invalid JSON" "readable evidence" ("$($pair[1]): " + $_.Exception.Message)
+        }
+    } else { Gate $pair[0] "INFO" (Get-Item $f).LastWriteTime.ToString("s") "" "see file; its pass/fail is asserted by its automation test above" }
 }
 
 # ---- report --------------------------------------------------------------------------------------
