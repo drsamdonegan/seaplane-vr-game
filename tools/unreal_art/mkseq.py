@@ -29,6 +29,9 @@ end = keys[-1][0] + (HOLD if INTERP == "constant" else 0)
 cam = eas.spawn_actor_from_class(unreal.CineCameraActor, unreal.Vector(0,0,0))
 cc = cam.camera_component
 fb = cc.filmback; fb.sensor_width = 36.0; fb.sensor_height = 20.25
+if "sensor_width" in SPEC:
+    fb.sensor_width = float(SPEC["sensor_width"])
+    fb.sensor_height = fb.sensor_width * 9.0 / 16.0
 cc.set_editor_property("filmback", fb)
 cc.set_editor_property("current_focal_length", SPEC.get("focal", 20.0))
 fs = cc.focus_settings; fs.focus_method = unreal.CameraFocusMethod.DISABLE
@@ -37,8 +40,11 @@ cc.set_editor_property("focus_settings", fs)
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 path = "%s/%s" % (PKG, NAME)
 if unreal.EditorAssetLibrary.does_asset_exist(path):
-    unreal.EditorAssetLibrary.delete_asset(path)
+    if not unreal.EditorAssetLibrary.delete_asset(path):
+        raise RuntimeError("could not replace existing sequence: %s" % path)
 seq = tools.create_asset(NAME, PKG, unreal.LevelSequence, unreal.LevelSequenceFactoryNew())
+if seq is None:
+    raise RuntimeError("could not create sequence: %s" % path)
 seq.set_display_rate(unreal.FrameRate(FPS, 1))
 seq.set_playback_start(0); seq.set_playback_end(end)
 
@@ -69,6 +75,8 @@ except Exception:
     bid = unreal.MovieSceneObjectBindingID(); bid.set_editor_property("guid", binding.get_id())
 cs.set_camera_binding_id(bid)
 
-unreal.EditorAssetLibrary.save_asset(path)
-print("SEQ_OK %s end=%d dur=%.2fs" % (path, end, end/float(FPS)))
+saved = unreal.EditorAssetLibrary.save_asset(path)
+if not saved or not unreal.EditorAssetLibrary.does_asset_exist(path):
+    raise RuntimeError("sequence did not save: %s" % path)
+unreal.log("SEQ_OK %s end=%d dur=%.2fs" % (path, end, end/float(FPS)))
 unreal.SystemLibrary.quit_editor()

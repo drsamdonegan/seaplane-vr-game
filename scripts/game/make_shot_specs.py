@@ -21,13 +21,22 @@ for name, s in shots["shots"].items():
         "fps": fps,
         "interp": "constant",
         "hold": hold,
+        "sensor_width": float(shots.get("sensor_width_mm", 23.76)),
         "focal": float(s["focal_mm"]),
         "poses": [{"pos": s["pos_m"], "look": s["look_m"]}],
         "_shot": name,
         "_ref": s.get("ref"),
     }
     p = os.path.join(out_dir, seq + ".json")
-    with open(p, "w") as fh:
-        json.dump(spec, fh, indent=1)
+    encoded = json.dumps(spec, indent=1)
+    previous = None
+    try:
+        with open(p, encoding="utf-8") as fh:
+            previous = fh.read()
+    except FileNotFoundError:
+        pass
+    if previous != encoded:
+        with open(p, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(encoded)
     written.append(p)
 print("\n".join(written))
