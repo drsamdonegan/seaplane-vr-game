@@ -141,6 +141,14 @@ col = col * (1 - sm * 0.25) + stain * (sm * 0.25)
 macro = 0.5 + 0.5 * np.tanh(pnoise(1, 4, 1.7, 61) * 0.9)
 col = col * (0.94 + 0.13 * macro)[..., None]
 col = col + fine[..., None] * 6.0
+# Measured against REF_A at matched framing: mean luminance already agreed (165 vs 165)
+# but tonal spread did not -- std 29.5 against the reference's 42.0, spanning 123-203
+# where the reference spans 114-236. The rock needs deeper recesses AND brighter sunlit
+# faces, so expand contrast about the mean rather than shifting brightness.
+_k = CFG.get("contrast", 1.0)
+if _k != 1.0:
+    _m = col.mean()
+    col = _m + (col - _m) * _k
 base = np.clip(col, 0, 255).astype(np.uint8)
 
 # ---- normal from height ----

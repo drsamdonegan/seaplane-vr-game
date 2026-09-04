@@ -649,3 +649,36 @@ Making the scene bakeable means converting everything to Static mobility, genera
 lightmap UVs for an 890k-triangle mesh, and giving up the dynamic sun. At 56% of the
 90 Hz budget there is no performance argument for it either. Left as a deliberate
 decision rather than an outstanding task.
+
+### The measurement was lying about the rock, twice
+With framing finally matched, the rock mask required `lum > 105` — which excludes the
+shadow tail, i.e. exactly the thing being measured. Contrast could never appear to
+improve however the lighting moved. `cmp_rock.py` identifies rock by hue and saturation
+only, and it changes the picture completely:
+
+| | coverage | median lum | std |
+|---|---|---|---|
+| REF_A | 12.9% | 94.3 | 60.0 |
+| render | 3.0% | 192.3 | 44.5 |
+
+Two facts fall out. Our rock is roughly twice as bright at the median, and it covers a
+quarter of the frame area the reference's does — because our shadowed rock is
+blue-tinted and fails a "warm" test that the reference's warm-grey shade passes.
+
+The same pass corrected a second wrong diagnosis: the canopy was never too dense
+(14.3% reference vs 15.4% ours). It was **26% too dark**. Brightness, not density.
+
+**What did not work on rock contrast**: expanding the albedo texture's tonal range
+(std moved 29.5 → 29.2 — rendered tone is dominated by lighting, not albedo);
+raising `RockNormalStrength` (no effect on spread); and raising the sun/ambient ratio,
+which produced near-black shadows and a dead flat sky — reverted. A modest global
+post-process contrast lift (1.14 → 1.24) is what actually helped.
+
+**Standing lesson, now three times over:** these classifiers shift their own pixel
+population as the image changes, so a delta can move the wrong way while the picture
+improves. Look at the frame; use numbers only to confirm what the eye already found.
+
+### Sky
+Clouds faded out over the last few degrees above the horizon — the exact strip an aerial
+camera sees. `band_lo`/`band_hi` moved to −0.05/0.004 so cumulus sit on the horizon line
+(verified with a dedicated horizon-facing pose, `LS_Horizon`).
