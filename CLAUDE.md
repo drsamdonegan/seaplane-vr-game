@@ -12,6 +12,22 @@ that export into the three graded renders of the Porco Rosso cove.
 **Read `../Seaplanes/CLAUDE.md` and `../Seaplanes/docs/TRAPS.md` before touching the bridge.**
 Most of the traps were paid for on this side of the seam, and they are recorded there, not here.
 
+**The master plan is `../Seaplanes/docs/goals/GAME-PLAN.md`** (2026-09-04) and its work order is
+`../Seaplanes/docs/goals/GAME-STATE.md`. The goal is a playable PSVR2 game, not stills. Three
+facts an agent in this repo needs before anything else:
+
+- `docs/PSVR2_UNREAL_IMPLEMENTATION_PLAN.md` is the **engineering spec** (pawn, input, flight
+  contract, water provider, perf budgets, test catalogue) — still authoritative for *what* each
+  system must do. Its phase ORDER is superseded by the master plan's breadth-first passes.
+- **Three island pipelines exist here**: this `scripts/unity_bridge/` one (retired from world
+  duty by decision D-G2), the Blender pipeline in `blender/` + `scripts/00–49` (the world
+  source), and the off-plan `tools/unreal_art/` re-export that is what `L_Island` renders today.
+  `docs/ART_MATCH_GOAL.md` holds the engine facts learned on `L_Island`; read it before touching
+  that level.
+- The game pipeline lives in `scripts/game/` (created in Pass 0). `scripts/unity_bridge/` stays
+  as the record of the look-dev work and the home of `sun_math.py`, `sun_mpc.py`,
+  `gen_textures.py` and `look_tunables.json`, which carry over.
+
 ---
 
 ## The seam
