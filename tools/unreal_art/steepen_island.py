@@ -16,7 +16,7 @@ inland rise into a wall. z = 0 maps to 0, so the waterline itself does not move.
 The lagoon, its beach and its entrance channel are excluded by flood-filling the sea
 from the grid border: only water connected to the outside counts as "open sea".
 """
-import numpy as np, json, sys
+import numpy as np, json, sys, os
 from scipy import ndimage
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else "blender/export/island_t3_final.npz"
@@ -100,6 +100,49 @@ print("moved %d verts (%.1f%%)  max lift %.1f m  mean lift %.2f m  new z %.1f..%
     float(lift[moved].max()) if moved.any() else 0.0,
     float(lift[moved].mean()) if moved.any() else 0.0,
     V[:, 2].min(), V[:, 2].max()))
+
+# ---- shallow the lagoon ----
+# REF_C's bowl reads turquoise across its width because you can see the bottom. Ours
+# measured 11.2 m median with 46% deeper than 12 m, so absorption takes it to deep blue
+# and no grading can bring it back -- the colour was correct for the geometry. Compress
+# depth above 3 m toward a cap so the floor stays visible, keeping the first few metres
+# untouched so the beach shelf and waterline do not move.
+# Off by default. Raising the lagoon floor tears the mesh: the basin is not a clean
+# heightfield near its walls, so any column- or surface-based mask cuts through
+# connected geometry and leaves 30 m fins. The same look is reachable by weakening the
+# water's attenuation instead, which is safe and physically defensible for clear water.
+CAP = float(os.environ.get("SEAPLANE_LAGOON_CAP", "11.0"))
+K = float(os.environ.get("SEAPLANE_LAGOON_K", "14.0"))
+FLAT = 3.0
+FEATHER = 34.0
+d_lag_v = sample(d_lag, vi, vj)
+# feathered weight: full inside the lagoon, fading out over FEATHER metres. A hard mask
+# edge would tear the mesh exactly the way the waterline clamp did -- one vertex lifted
+# 20 m while its neighbour stayed put.
+lw = np.clip(1.0 - d_lag_v / FEATHER, 0.0, 1.0)
+lw = lw * lw * (3.0 - 2.0 * lw)
+# Only the visible floor. The mesh is a closed solid, so a column-based mask also
+# catches its underside, and moving that stretched 27k edges into fins.
+top_v = sample(top, vi, vj)
+on_surface = V[:, 2] > top_v - 1.5
+deep = V[:, 2] < -FLAT
+sel = deep & on_surface & (lw > 0.001)
+# Off by default. Raising the floor tears the mesh: the basin is not a clean heightfield
+# near its walls, so any column- or surface-based mask cuts through connected geometry
+# and leaves 30 m fins. The same look is reachable by weakening the water's attenuation,
+# which is safe and defensible for clear water.
+if os.environ.get("SEAPLANE_LAGOON_CARVE", "0") != "1":
+    sel = np.zeros(len(V), bool)
+if sel.any():
+    dep = -V[sel, 2]
+    # gentle compression: keeps the basin's relative shape instead of flattening it
+    # to a plate at the cap, which a hard asymptote does
+    new = FLAT + (CAP - FLAT) * (1.0 - np.exp(-(dep - FLAT) / K))
+    tgt = -new
+    V[sel, 2] = V[sel, 2] * (1.0 - lw[sel]) + tgt * lw[sel]
+    d2 = -V[sel, 2]
+    print("lagoon: %d verts, depth median %.1f -> %.1f m, max %.1f -> %.1f"
+          % (sel.sum(), np.median(dep), np.median(d2), dep.max(), d2.max()))
 
 out = {"verts": V.astype(np.float32), "faces": F.astype(np.int32)}
 for k in ("colors", "cavity"):

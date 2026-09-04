@@ -682,3 +682,30 @@ improves. Look at the frame; use numbers only to confirm what the eye already fo
 Clouds faded out over the last few degrees above the horizon — the exact strip an aerial
 camera sees. `band_lo`/`band_hi` moved to −0.05/0.004 so cumulus sit on the horizon line
 (verified with a dedicated horizon-facing pose, `LS_Horizon`).
+
+### Lagoon colour was geometry, then wasn't
+REF_C's bowl reads turquoise across its width. Ours measured **11.2 m median depth, 46%
+deeper than 12 m, 39.6 m at its deepest** — so deep blue was the *correct* result for the
+geometry, and no grading could have fixed it.
+
+Re-carving it failed, twice, in the same way the waterline clamp did. A column-based
+mask also catches the closed solid's underside (539k verts, 27.5k stretched edges); a
+"within 1.5 m of the column top" surface test cuts through connected geometry near the
+basin walls (30 m fins). **The basin is not a heightfield, and mask-based vertex edits
+tear it.** The carve is left in `steepen_island.py` behind `SEAPLANE_LAGOON_CARVE=1`,
+off by default, with the failure recorded.
+
+What worked was attenuation, which is defensible for clear water: a long absorb distance
+(12.5 m) keeps shallows clear, while the deep-colour crossover stays short (21 m) so the
+42 m open ocean still goes navy. Flat opacity 0.44. Those two have to be tuned together —
+at 0.44 with a 60 m crossover the lagoon was right but the open sea went transparent.
+
+### Warm ambient without losing the sky
+Shadowed rock read blue and so failed a "warm" test the reference's warm-grey shade
+passes — which is why rock coverage measured 3.0% against 12.9%. Switching the skylight
+to flat-ambient cubemap mode fixed the hue but killed the level and produced near-black
+shadows. Keeping **real-time capture at full intensity and pushing the tint hard warm**
+(255, 214, 158) shifts the hue without touching the level.
+
+Final: rock coverage 3.0 → 4.0%, p5 67 → 92.7, std 34.6 → 38.1 against the reference's
+60.0. Better, not matched — our shade is still lighter than REF_A's.
