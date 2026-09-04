@@ -12,7 +12,8 @@ that export into the three graded renders of the Porco Rosso cove.
 **Read `../Seaplanes/CLAUDE.md` and `../Seaplanes/docs/TRAPS.md` before touching the bridge.**
 Most of the traps were paid for on this side of the seam, and they are recorded there, not here.
 
-**The master plan is `../Seaplanes/docs/goals/GAME-PLAN.md`** (2026-09-04) and its work order is
+**The master plan is `../Seaplanes/docs/goals/GAME-PLAN.md`** (2026-09-04), the step-by-step is
+`../Seaplanes/docs/goals/GAME-RUNBOOK.md`, and the work order is
 `../Seaplanes/docs/goals/GAME-STATE.md`. The goal is a playable PSVR2 game, not stills. Three
 facts an agent in this repo needs before anything else:
 
