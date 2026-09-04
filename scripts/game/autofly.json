@@ -1,0 +1,13 @@
+{
+  "_doc": "Scripted-pilot keys for -AutoFly (perf_probe.ps1 -Mode autofly, GAME-RUNBOOK P0.K1). Step-held: each key applies until the next. A 60 s loop: settle, takeoff run, climb, a banked circuit, descent. Inputs are normalised (pitch/roll/yaw in [-1,1] nose-up / roll-right / yaw-right positive; throttle 0..1).",
+  "loop": true,
+  "keys": [
+    {"t": 0.0,  "throttle": 0.0, "pitch": 0.0,  "roll": 0.0,  "engine": false},
+    {"t": 2.0,  "throttle": 1.0, "pitch": 0.0,  "roll": 0.0,  "engine": true},
+    {"t": 10.0, "throttle": 1.0, "pitch": 0.35, "roll": 0.0,  "engine": true},
+    {"t": 22.0, "throttle": 0.8, "pitch": 0.10, "roll": 0.35, "engine": true},
+    {"t": 40.0, "throttle": 0.8, "pitch": 0.10, "roll": -0.35, "engine": true},
+    {"t": 50.0, "throttle": 0.2, "pitch": -0.05, "roll": 0.0, "engine": true},
+    {"t": 60.0, "throttle": 0.0, "pitch": 0.05, "roll": 0.0,  "engine": false}
+  ]
+}

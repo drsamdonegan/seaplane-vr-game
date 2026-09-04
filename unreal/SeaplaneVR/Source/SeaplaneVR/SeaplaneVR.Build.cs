@@ -21,6 +21,8 @@ public class SeaplaneVR : ModuleRules
         {
             "ApplicationCore",
             "DeveloperSettings",
+            "Json",
+            "JsonUtilities",
             "NavigationSystem",
             "PhysicsCore",
             "Projects"
