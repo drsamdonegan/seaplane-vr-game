@@ -29,3 +29,11 @@ unreal/**/LocalBuilds/
 
 # Local runtime-export scratch. Versioned artifacts live under artifacts/.
 .runtime_logs/
+
+# Art-match render output and regenerable intermediates (see docs/ART_MATCH_GOAL.md)
+tools/unreal_art/out/
+exports/fbx/*.npz
+renders/walkthrough_aaa_v1/
+renders/*.mp4
+renders/unity_bridge/
+exports/unity/

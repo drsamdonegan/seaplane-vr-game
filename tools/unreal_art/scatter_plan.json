@@ -1,0 +1,233 @@
+{
+ "npz": "blender/export/island_t3_cliff.npz",
+ "out": "tools/unreal_art/out/placements.json",
+ "seed": 4242,
+ "cx": 0,
+ "cy": 0,
+ "radius_m": 190.0,
+ "groups": [
+  {
+   "name": "canopy",
+   "z_min": 16.0,
+   "z_max": 80.0,
+   "nz_min": 0.72,
+   "nz_max": 1.01,
+   "per_m2": 0.135,
+   "spacing_m": 3.1,
+   "max": 6000,
+   "scale": [
+    0.7,
+    1.15
+   ],
+   "lean": 0.06,
+   "sink_m": 0.4,
+   "meshes": [
+    "/Game/SeaplaneVR/Environment/Trees/SM_Pine_A",
+    "/Game/SeaplaneVR/Environment/Trees/SM_Pine_B",
+    "/Game/SeaplaneVR/Environment/Trees/SM_Pine_C",
+    "/Game/SeaplaneVR/Environment/Trees/SM_Pine_D"
+   ],
+   "split": {
+    "cx": -3.0,
+    "cy": -13.0,
+    "radius_m": 118.0,
+    "near_name": "canopyrim"
+   },
+   "water_clear_m": 12.0,
+   "edge_inset_m": 2.5,
+   "clump": {
+    "cell_m": 46.0,
+    "threshold": 0.37,
+    "seed": 23
+   }
+  },
+  {
+   "name": "under",
+   "z_min": 15.0,
+   "z_max": 80.0,
+   "nz_min": 0.68,
+   "nz_max": 1.01,
+   "per_m2": 0.24,
+   "spacing_m": 1.9,
+   "max": 9000,
+   "scale": [
+    0.5,
+    1.05
+   ],
+   "lean": 0.1,
+   "sink_m": 0.15,
+   "meshes": [
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_groundcover_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_groundcover_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_02",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_moss_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_moss_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_02"
+   ],
+   "water_clear_m": 12.0,
+   "edge_inset_m": 3.0,
+   "clump": {
+    "cell_m": 34.0,
+    "threshold": 0.4,
+    "seed": 29
+   }
+  },
+  {
+   "name": "ledge",
+   "z_min": 5.0,
+   "z_max": 66.0,
+   "nz_min": 0.46,
+   "nz_max": 0.72,
+   "per_m2": 0.26,
+   "spacing_m": 2.4,
+   "max": 1100,
+   "scale": [
+    0.6,
+    1.25
+   ],
+   "lean": 0.22,
+   "sink_m": 0.3,
+   "meshes": [
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_02",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_small_tree_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_small_tree_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_small_tree_02",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_broadleaf_rim_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_02"
+   ],
+   "water_clear_m": 4.5,
+   "clump": {
+    "cell_m": 26.0,
+    "threshold": 0.46,
+    "seed": 11
+   },
+   "edge_inset_m": 0.0
+  },
+  {
+   "name": "cliff",
+   "z_min": 7.0,
+   "z_max": 64.0,
+   "nz_min": 0.06,
+   "nz_max": 0.4,
+   "per_m2": 0.13,
+   "spacing_m": 3.0,
+   "max": 650,
+   "scale": [
+    0.4,
+    0.85
+   ],
+   "lean": 0.16,
+   "sink_m": 0.25,
+   "meshes": [
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_02",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_vine_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_vine_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_moss_00"
+   ],
+   "water_clear_m": 6.0,
+   "clump": {
+    "cell_m": 30.0,
+    "threshold": 0.5,
+    "seed": 5
+   }
+  },
+  {
+   "name": "shore",
+   "z_min": 0.4,
+   "z_max": 3.4,
+   "nz_min": 0.35,
+   "nz_max": 1.01,
+   "per_m2": 0.16,
+   "spacing_m": 2.0,
+   "max": 900,
+   "scale": [
+    0.1,
+    0.3
+   ],
+   "lean": 0.05,
+   "sink_m": 0.25,
+   "meshes": [
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_02",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_03",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_04",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_driftwood_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_driftwood_01"
+   ],
+   "water_clear_m": 0.35,
+   "clump": {
+    "cell_m": 16.0,
+    "threshold": 0.5,
+    "seed": 3
+   }
+  },
+  {
+   "name": "seabed",
+   "z_min": -4.5,
+   "z_max": -0.6,
+   "nz_min": 0.22,
+   "nz_max": 1.01,
+   "per_m2": 0.4,
+   "spacing_m": 2.6,
+   "max": 550,
+   "scale": [
+    0.09,
+    0.26
+   ],
+   "lean": 0.05,
+   "sink_m": 0.15,
+   "meshes": [
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_02",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_03",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_04"
+   ],
+   "clump": {
+    "cell_m": 14.0,
+    "threshold": 0.46,
+    "seed": 9
+   }
+  },
+  {
+   "name": "beach",
+   "z_min": 0.15,
+   "z_max": 2.2,
+   "nz_min": 0.55,
+   "nz_max": 1.01,
+   "per_m2": 0.75,
+   "spacing_m": 1.6,
+   "max": 260,
+   "scale": [
+    0.06,
+    0.2
+   ],
+   "lean": 0.05,
+   "sink_m": 0.1,
+   "meshes": [
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_00",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_01",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_02",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_03",
+    "/Game/Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_04"
+   ],
+   "clump": {
+    "cell_m": 12.0,
+    "threshold": 0.55,
+    "seed": 17
+   }
+  }
+ ],
+ "render_mesh_npz": "exports/fbx/SM_Island_T3_Hi_decimated.npz",
+ "edge_cell_m": 2.0,
+ "edge_land_z": 6.0
+}
