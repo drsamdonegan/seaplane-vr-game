@@ -595,3 +595,39 @@ a narrow fy band against a wide fx band gives structure that varies fast horizon
 slowly vertically, i.e. vertical stripes. One band alone reads as corduroy, so it is
 blended with a coarser band for varied widths and gated by a low-frequency mask so the
 grooves cluster and leave smooth panels between.
+
+### Foliage cards
+The crowns were clusters of ico-spheres and read as opaque green lumps — the last large
+structural gap against the references, whose pines have soft, layered, see-through
+foliage. Replaced with alpha-masked needle cards:
+
+- `gen_needle_tex.py` draws a needle spray radiating from one edge (RGBA). Sample the
+  needle polyline at ≥250 steps or the needles come out dotted at their tips.
+- `gen_trees.py` builds crowns from horizontal plates of two crossed quads. Two sizing
+  mistakes worth remembering: few large cards read as fern fronds rather than a pine
+  crown, and because a card's origin sits at 0.55·rr and grows outward, shortening the
+  card shrinks the whole crown — trees came out as spindly saplings. ~50 plates at
+  0.36–0.58·crown_r is right.
+- `M_Needle_Card` is masked, two-sided, `used_with_instanced_static_meshes = True`
+  (without which every HISM silently falls back to default grey), with
+  `PerInstanceRandom` driving brightness so a stand does not read as a repeated stamp.
+
+Cost: 158–254 tris/tree against ~324 for the sphere clumps.
+
+### Measured performance (finally)
+600 frames, `-game`, 2000×2040 (PSVR2 per-eye), `-csvCaptureFrames` + `-csvGpuStats`:
+
+| | median | p95 |
+|---|---|---|
+| FrameTime | 6.19 ms | 7.22 ms |
+| GPUTime | 6.25 ms | 7.01 ms |
+| RenderThreadTime | 5.82 ms | 6.77 ms |
+| GameThreadTime | 1.00 ms | 1.16 ms |
+
+**56% of the 11.1 ms 90 Hz budget.** Card foliage cost 0.06 ms against the sphere
+clumps — free, for a large visual gain.
+
+Caveats: this is **mono on a desktop GPU**. Stereo runs ~1.6–1.8× with instanced
+stereo, i.e. ~10–11 ms, which is at the limit on this machine — and PS5 is weaker
+hardware. So there is headroom, but it is not proven headroom, and the render thread
+(5.82 ms) is nearly as expensive as the GPU, so draw-call count is the thing to watch.

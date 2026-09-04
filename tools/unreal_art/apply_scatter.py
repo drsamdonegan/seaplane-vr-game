@@ -20,6 +20,9 @@ bark = (unreal.EditorAssetLibrary.load_asset(PKG + "/Materials/MI_Bark_Island") 
         unreal.EditorAssetLibrary.load_asset(PKG + "/Materials/M_Bark_Island"))
 leaf = unreal.EditorAssetLibrary.load_asset(PKG + "/Materials/MI_Leaves_Mid")
 rock = unreal.EditorAssetLibrary.load_asset(PKG + "/Materials/MI_Rock_Island")
+# pines are alpha-masked needle cards now, not opaque sphere clumps
+needle = (unreal.EditorAssetLibrary.load_asset(PKG + "/Materials/MI_Needle_Card") or
+          unreal.EditorAssetLibrary.load_asset(PKG + "/Materials/M_Needle_Card") or leaf)
 cls = unreal.EditorAssetLibrary.load_blueprint_class(BPPATH)
 info["bp_class"] = bool(cls)
 
@@ -67,7 +70,7 @@ for g in PLAN["groups"]:
             nslots = c.get_num_materials()
         for si in range(nslots):
             if "Pine" in mesh.get_name():
-                c.set_material(si, bark if si == 0 else leaf)
+                c.set_material(si, bark if si == 0 else needle)
             elif "ShoreRock" in mesh.get_name():
                 c.set_material(si, rock)
             else:
