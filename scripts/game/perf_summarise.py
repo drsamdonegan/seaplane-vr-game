@@ -264,7 +264,7 @@ def main():
                     % (len(axes["x"]), expected_used)
                 )
     if options.require_motion and not camera_path.get("motion_verified", False):
-        errors.append("sequence camera did not move by at least 1000 cm after warm-up")
+        errors.append("recorded view did not move by at least 1000 cm after warm-up")
 
     actor_count = {"missing": True}
     actor_index = indices.get(ACTOR_COUNT)

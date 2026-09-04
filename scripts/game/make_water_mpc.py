@@ -524,9 +524,14 @@ def actor_materials(actor) -> list[dict]:
     rows = []
     for component in list(actor.get_components_by_class(unreal.StaticMeshComponent) or []):
         materials = list(component.get_materials() or [])
+        body = component.get_editor_property("body_instance")
         rows.append({
             "component": str(component.get_name()),
             "slots": [asset_path(material) for material in materials],
+            "collision_enabled": (
+                "NO_COLLISION" if component.get_collision_enabled()
+                == unreal.CollisionEnabled.NO_COLLISION else str(component.get_collision_enabled())),
+            "collision_profile": str(body.get_editor_property("collision_profile_name")),
         })
     return rows
 
@@ -551,6 +556,10 @@ def verify_level_binding(instance) -> dict:
     deep_slots = [slot for row in deep_rows for slot in row["slots"]]
     require(ocean_slots and ocean_slots[0] == asset_path(instance),
             "A_Island_Ocean slot 0 does not use MI_Water_Island: %s" % ocean_slots)
+    require(ocean_rows and all(row["collision_enabled"] == "NO_COLLISION"
+                               and row["collision_profile"] == "NoCollision"
+                               for row in ocean_rows),
+            "A_Island_Ocean is visual water and must be NoCollision: %s" % ocean_rows)
     require(asset_path(instance) not in deep_slots,
             "deep plane unexpectedly uses the active surface-water instance")
     return {

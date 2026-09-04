@@ -73,17 +73,28 @@ if ($Mode -eq "sequence") {
     }
 }
 
+$packageRoot = Join-Path $gameRoot "unreal\SeaplaneVR\LocalBuilds\Win64-Development"
 if ($Packaged) {
-    $exe = Get-ChildItem (Join-Path $gameRoot "unreal\SeaplaneVR\LocalBuilds") -Recurse -Filter "SeaplaneVR.exe" -ErrorAction SilentlyContinue |
-           Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
-    if (-not $exe) {
-        Write-Output "REFUSED: no packaged SeaplaneVR.exe under unreal\SeaplaneVR\LocalBuilds"
+    # Launch the renderer itself, never the small BootstrapPackagedGame at the archive root.
+    # Owning the real process makes timeout and native-exit evidence unambiguous.
+    $packagedRenderer = Join-Path $packageRoot "SeaplaneVR\Binaries\Win64\SeaplaneVR.exe"
+    if (-not (Test-Path -LiteralPath $packagedRenderer -PathType Leaf)) {
+        Write-Output "REFUSED: canonical packaged renderer is absent: $packagedRenderer"
         exit 3
     }
+    $exe = (Resolve-Path -LiteralPath $packagedRenderer).Path
     $launchArgs = @()
 } else {
     $exe = Join-Path $config.ue "Binaries\Win64\UnrealEditor.exe"
-    $launchArgs = @("`"$($config.proj)`"", $Map, "-game")
+    # An explicit map URL bypasses GameMapsSettings.LocalMapOptions. Sequence/static probes use
+    # the inert global mode, but AutoFly must spawn and possess the aircraft just like the
+    # packaged default-map boot does.
+    $mapUrl = if ($Mode -eq "autofly") {
+        "${Map}?game=/Script/SeaplaneVR.SeaplaneFlightGameMode"
+    } else {
+        $Map
+    }
+    $launchArgs = @("`"$($config.proj)`"", $mapUrl, "-game")
 }
 
 $probeId = [guid]::NewGuid().ToString("N")
@@ -93,6 +104,12 @@ $launchArgs += @(
     "-log", "-stdout", "-FullStdOutLogOutput", "-csvCaptureFrames=$Frames", "-csvGpuStats",
     "-csvMetadata=seaplaneprobeid=$probeId", "-ExitAfterCsvProfiling"
 )
+if ($Packaged) {
+    # UE 5.8's packaged D3D11 CSV processing-thread teardown terminates this build with
+    # ECrashExitCodes::CrashReporterCrashed (777003). The official single-threaded profiler
+    # switch preserves the finalized CSV and makes the renderer return its real clean status.
+    $launchArgs += "-csvNoProcessingThread"
+}
 if ($Mode -eq "autofly") {
     $autoFly = (Resolve-Path (Join-Path $here "autofly.json")).Path
     $launchArgs += "-AutoFly=`"$autoFly`""
@@ -100,7 +117,6 @@ if ($Mode -eq "autofly") {
 
 $projectCsv = Join-Path $gameRoot "unreal\SeaplaneVR\Saved\Profiling\CSV"
 $engineCsv = Join-Path $env:LOCALAPPDATA "UnrealEngine\5.8\Saved\Profiling\CSV"
-$packageRoot = Join-Path $gameRoot "unreal\SeaplaneVR\LocalBuilds"
 function Get-ProfileCsvs {
     $roots = @($projectCsv, $engineCsv)
     if ($Packaged) { $roots += $packageRoot }
@@ -128,24 +144,70 @@ $stderrLog = Join-Path $logDir "probe-$stamp.stderr.log"
 $command = "$exe $($launchArgs -join ' ')"
 Write-Output "> $command"
 $started = Get-Date
-$process = Start-Process -FilePath $exe -ArgumentList $launchArgs -PassThru -NoNewWindow `
-    -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog
+$startInfo = New-Object System.Diagnostics.ProcessStartInfo
+$startInfo.FileName = $exe
+$startInfo.Arguments = $launchArgs -join " "
+$startInfo.WorkingDirectory = Split-Path -Parent $exe
+$startInfo.UseShellExecute = $false
+$startInfo.CreateNoWindow = $true
+$startInfo.RedirectStandardOutput = $true
+$startInfo.RedirectStandardError = $true
+$process = New-Object System.Diagnostics.Process
+$process.StartInfo = $startInfo
+$processStarted = $false
+$stdoutTask = $null
+$stderrTask = $null
+$timedOut = $false
+$exitCode = $null
+$runError = $null
+try {
+    if (-not $process.Start()) { throw "Process.Start returned false" }
+    $processStarted = $true
+    # Begin both reads before waiting: either redirected pipe can otherwise fill and deadlock.
+    $stdoutTask = $process.StandardOutput.ReadToEndAsync()
+    $stderrTask = $process.StandardError.ReadToEndAsync()
 
-# At this resolution a slow baseline can be well below 30 fps. A timeout is always a failed
-# capture: a partial CSV is retained for diagnosis but can never become latest.json.
-$budgetSec = [int]([math]::Max(720, $Frames / 8 + 180))
-$timedOut = -not $process.WaitForExit($budgetSec * 1000)
+    # At this resolution a slow baseline can be well below 30 fps. A timeout is always a failed
+    # capture: a partial CSV is retained for diagnosis but can never become latest.json.
+    $budgetSec = [int]([math]::Max(720, $Frames / 8 + 180))
+    $timedOut = -not $process.WaitForExit($budgetSec * 1000)
+    if ($timedOut) {
+        try { $process.Kill() } catch { if (-not $process.HasExited) { throw } }
+    }
+    # The timed overload can return before redirected streams close. Bound that drain too.
+    $process.WaitForExit()
+    $streamTasks = [System.Threading.Tasks.Task[]]@($stdoutTask, $stderrTask)
+    if (-not [System.Threading.Tasks.Task]::WaitAll($streamTasks, 30000)) {
+        throw "renderer exited but redirected streams did not close within 30 seconds"
+    }
+    $stdoutText = $stdoutTask.GetAwaiter().GetResult()
+    $stderrText = $stderrTask.GetAwaiter().GetResult()
+    [System.IO.File]::WriteAllText($stdoutLog, [string]$stdoutText)
+    [System.IO.File]::WriteAllText($stderrLog, [string]$stderrText)
+    $exitCode = [int]$process.ExitCode
+} catch {
+    $runError = $_.Exception.Message
+    if ($processStarted) {
+        try {
+            if (-not $process.HasExited) { $process.Kill() }
+            $process.WaitForExit()
+        } catch {}
+    }
+} finally {
+    $process.Dispose()
+}
+$elapsed = [int]((Get-Date) - $started).TotalSeconds
+Write-Output "run took $elapsed s, exit=$exitCode"
+if ($runError) {
+    Write-Output "FAILED: renderer launch or evidence collection failed: $runError"
+    exit 1
+}
 if ($timedOut) {
-    try { $process.Kill() } catch {}
-    Start-Sleep -Seconds 3
     Write-Output "FAILED: profiling exceeded ${budgetSec}s; partial output retained, never accepted"
     exit 1
 }
-$process.Refresh()
-$elapsed = [int]((Get-Date) - $started).TotalSeconds
-Write-Output "run took $elapsed s, exit=$($process.ExitCode)"
-if ($process.ExitCode -ne 0) {
-    Write-Output "FAILED: renderer returned nonzero; inspect $stdoutLog and $stderrLog"
+if ($null -eq $exitCode -or $exitCode -ne 0) {
+    Write-Output "FAILED: renderer status was unavailable or nonzero; inspect $stdoutLog and $stderrLog"
     exit 1
 }
 
@@ -185,7 +247,7 @@ $summaryArgs = @(
 if ($null -ne $backgroundGpuPercent) {
     $summaryArgs += @("--background-gpu-percent", "$backgroundGpuPercent")
 }
-if ($Mode -eq "sequence") { $summaryArgs += "--require-motion" }
+if ($Mode -ne "static") { $summaryArgs += "--require-motion" }
 & $config.python @summaryArgs
 $summaryExit = $LASTEXITCODE
 if (-not (Test-Path -LiteralPath $summary)) {

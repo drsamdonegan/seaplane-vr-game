@@ -91,7 +91,32 @@ if ($pngs.Count -lt 3) {
 $perfJson = Join-Path $gameRoot "perf\latest.json"
 if (-not $SkipPerf) {
     if (EditorBusy) { Gate "PERF.run" "SKIP" "" "" "another UnrealEditor is running" }
-    else { $pa = @(); if ($Packaged) { $pa += "-Packaged" }; & (Join-Path $here "perf_probe.ps1") @pa | Out-Null; Gate "PERF.run" "PASS" "" "" "perf_probe.ps1 ran" }
+    else {
+        # perf_probe intentionally uses `exit 3` for a refused launch. Run it in a child shell so
+        # that refusal cannot terminate this gate runner before the complete report is written.
+        # A zero child status alone is insufficient: require a freshly written PASS summary.
+        $pa = @(); if ($Packaged) { $pa += "-Packaged" }
+        $perfStartedUtc = [DateTime]::UtcNow
+        $shellExe = (Get-Process -Id $PID).Path
+        $perfScript = Join-Path $here "perf_probe.ps1"
+        $perfOutput = @(& $shellExe -NoProfile -NonInteractive -File $perfScript @pa 2>&1)
+        $perfExit = $LASTEXITCODE
+        $perfFreshPass = $false
+        if ($perfExit -eq 0 -and (Test-Path -LiteralPath $perfJson -PathType Leaf) -and
+            (Get-Item -LiteralPath $perfJson).LastWriteTimeUtc -ge $perfStartedUtc) {
+            try {
+                $freshPerf = Get-Content -LiteralPath $perfJson -Raw | ConvertFrom-Json
+                $perfFreshPass = ($freshPerf.status -eq "PASS")
+            } catch { $perfFreshPass = $false }
+        }
+        if ($perfFreshPass) {
+            Gate "PERF.run" "PASS" "exit $perfExit" "fresh PASS summary" "perf_probe.ps1 completed"
+        } else {
+            $perfLastLine = @($perfOutput | ForEach-Object { "$_" } | Where-Object { $_.Trim() }) |
+                Select-Object -Last 1
+            Gate "PERF.run" "FAIL" "exit $perfExit" "fresh PASS summary" $perfLastLine
+        }
+    }
 } else { Gate "PERF.run" "SKIP" "" "" "-SkipPerf" }
 if (Test-Path $perfJson) {
     $pf = Get-Content $perfJson -Raw | ConvertFrom-Json
