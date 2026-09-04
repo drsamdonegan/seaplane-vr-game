@@ -20,6 +20,11 @@ function Gate($name, $state, $value, $need, $note) {
     $script:gates += [pscustomobject]@{ gate = $name; state = $state; value = "$value"; need = "$need"; note = "$note" }
 }
 function EditorBusy { return ((Get-Process | Where-Object { $_.ProcessName -like "UnrealEditor*" }).Count -gt 0) }
+function EvidenceHashIsCurrent($row) {
+    if (-not $row -or -not $row.path -or -not $row.sha256 -or
+        -not (Test-Path -LiteralPath $row.path -PathType Leaf)) { return $false }
+    return (Get-FileHash -Algorithm SHA256 -LiteralPath $row.path).Hash -ieq "$($row.sha256)"
+}
 
 # ---- 1. environment --------------------------------------------------------------------------
 & (Join-Path $here "env_check.ps1") | Out-Null
@@ -96,7 +101,218 @@ if (Test-Path $perfJson) {
     }
 } else { Gate "PERF.latest" "SKIP" "" "" "no perf\latest.json yet (P0.A2)" }
 
-# ---- 5. world / water / aircraft / flight / vr / loop gates arrive as automation tests (section 2) ----
+# ---- 5. G-VR-0: strict generated input/replay and rendered stereo composites -------------------
+$inputContractPath = Join-Path $gatesDir "input_contract.json"
+if (-not (Test-Path -LiteralPath $inputContractPath -PathType Leaf)) {
+    Gate "INPUT.contract" "SKIP" "" "PASS" "not produced yet: gates\input_contract.json"
+} else {
+    try {
+        $input = Get-Content -LiteralPath $inputContractPath -Raw | ConvertFrom-Json
+        $inputErrors = @()
+        if ($input.schema_version -ne 2 -or -not $input.composite -or -not $input.ok -or $input.result -ne "PASS") {
+            $inputErrors += "not a schema-2 composite PASS"
+        }
+        $requiredInputChecks = @("first_process_pass", "second_process_noop", "third_process_read_only_audit",
+            "current_generator_hash", "exact_seven_actions", "action_types_exact", "action_stacks_exact",
+            "exact_20_mappings", "gamepad_fallback_present", "keyboard_fallback_present",
+            "mapping_profile_overrides_clear", "asset_inventory_hashes_stable")
+        $actualInputChecks = @($input.checks.PSObject.Properties.Name)
+        if ($actualInputChecks.Count -ne $requiredInputChecks.Count -or
+            @($requiredInputChecks | Where-Object { $_ -notin $actualInputChecks }).Count -ne 0) {
+            $inputErrors += "required check inventory is incomplete"
+        }
+        foreach ($checkName in $requiredInputChecks) {
+            if (-not [bool]$input.checks.$checkName) { $inputErrors += "check $checkName is red/missing" }
+        }
+        if ([int]$input.verification.action_count -ne 7 -or [int]$input.verification.mapping_count -ne 20) {
+            $inputErrors += "inventory is not exactly seven actions / 20 mappings"
+        }
+        foreach ($script in @($input.scripts.PSObject.Properties)) {
+            if (-not (EvidenceHashIsCurrent $script.Value)) { $inputErrors += "script $($script.Name) is missing/stale" }
+        }
+        foreach ($child in @($input.children.PSObject.Properties)) {
+            if (-not (EvidenceHashIsCurrent $child.Value)) { $inputErrors += "child $($child.Name) is missing/stale" }
+        }
+        $inputAssets = @($input.asset_files)
+        if ($inputAssets.Count -ne 8) { $inputErrors += "asset evidence count is $($inputAssets.Count), expected 8" }
+        foreach ($asset in $inputAssets) {
+            if (-not (EvidenceHashIsCurrent $asset)) { $inputErrors += "asset $($asset.name) is missing/stale" }
+        }
+        $state = if ($inputErrors.Count -eq 0) { "PASS" } else { "FAIL" }
+        $note = if ($inputErrors.Count -eq 0) {
+            "APPLY -> fresh no-op APPLY -> audit; seven actions, 20 mappings, eight current package hashes"
+        } else { $inputErrors -join "; " }
+        Gate "INPUT.contract" $state "7 actions / 20 mappings" "PASS" $note
+    } catch { Gate "INPUT.contract" "FAIL" "invalid evidence" "PASS" $_.Exception.Message }
+}
+
+$inputReplayPath = Join-Path $gatesDir "input_replay.json"
+if (-not (Test-Path -LiteralPath $inputReplayPath -PathType Leaf)) {
+    Gate "INPUT.replay" "SKIP" "" "PASS" "not produced yet: gates\input_replay.json"
+} else {
+    try {
+        $replay = Get-Content -LiteralPath $inputReplayPath -Raw | ConvertFrom-Json
+        $replayErrors = @()
+        $replayTests = @($replay.tests)
+        if ($replay.schema_version -ne 2 -or -not $replay.composite -or -not $replay.ok -or $replay.result -ne "PASS") {
+            $replayErrors += "not a schema-2 composite PASS"
+        }
+        if ($replay.filter -cne "SeaplaneVR.Input.Pass0Replay" -or $replayTests.Count -ne 1 -or
+            $replayTests[0].path -cne "SeaplaneVR.Input.Pass0Replay" -or
+            $replayTests[0].state -cne "Success" -or [int]$replayTests[0].errors -ne 0) {
+            $replayErrors += "exact Pass0Replay Success/zero-error result is absent"
+        }
+        if ($replay.process.timed_out -or [int]$replay.process.exit_code -ne 0) {
+            $replayErrors += "client process timed out or exited nonzero"
+        }
+        foreach ($rowName in @("harness", "report", "log", "stderr_log")) {
+            if (-not (EvidenceHashIsCurrent $replay.$rowName)) { $replayErrors += "$rowName is missing/stale" }
+        }
+        $state = if ($replayErrors.Count -eq 0) { "PASS" } else { "FAIL" }
+        $note = if ($replayErrors.Count -eq 0) {
+            "real Enhanced Input key replay reached aircraft bindings and FlightInputRouter; current report/log hashes"
+        } else { $replayErrors -join "; " }
+        Gate "INPUT.replay" $state $replayTests[0].state "Success" $note
+    } catch { Gate "INPUT.replay" "FAIL" "invalid evidence" "PASS" $_.Exception.Message }
+}
+
+$vrPairPath = Join-Path $gatesDir "vr_pair.json"
+if (-not (Test-Path -LiteralPath $vrPairPath -PathType Leaf)) {
+    Gate "VR.pair" "SKIP" "" "PASS" "not produced yet: gates\vr_pair.json"
+} else {
+    try {
+        $vr = Get-Content -LiteralPath $vrPairPath -Raw | ConvertFrom-Json
+        $vrErrors = @()
+        if ($vr.schema_version -ne 2 -or -not $vr.composite -or -not $vr.ok -or $vr.result -ne "PASS") {
+            $vrErrors += "not a schema-2 composite PASS"
+        }
+        $requiredVrChecks = @("exact_requested_resolution", "real_d3d11_sm5", "not_null_rhi",
+            "fake_stereo_commanded", "openxr_loader_fallback_proved", "screenshot_texture_array_mode_one",
+            "launch_scheduled_marker", "screenshot_requested_marker", "screenshot_processed_marker",
+            "wall_settle_delay_met",
+            "process_completed", "process_exit_zero", "exact_one_owned_screenshot", "screenshot_fresh",
+            "red_log_signatures_zero", "pixel_analyzer_exit_zero", "pixel_analyzer_schema2_pass",
+            "analyzer_bound_to_owned_source", "analyzer_image_hash_matches", "analyzer_exact_dimensions",
+            "analyzer_named_checks_all_true", "project_module_current", "map_unchanged",
+            "canonical_hash_matches_source")
+        $actualVrChecks = @($vr.checks.PSObject.Properties.Name)
+        if ($actualVrChecks.Count -ne $requiredVrChecks.Count -or
+            @($requiredVrChecks | Where-Object { $_ -notin $actualVrChecks }).Count -ne 0) {
+            $vrErrors += "required check inventory is incomplete"
+        }
+        foreach ($checkName in $requiredVrChecks) {
+            if (-not [bool]$vr.checks.$checkName) { $vrErrors += "check $checkName is red/missing" }
+        }
+        if ($vr.scene.map -cne "/Game/SeaplaneVR/Maps/L_Island" -or
+            $vr.scene.map_hash_before -cne $vr.scene.map_hash_after) {
+            $vrErrors += "scene is not unchanged L_Island"
+        }
+        $expectedMapFile = Join-Path $gameRoot "unreal\SeaplaneVR\Content\SeaplaneVR\Maps\L_Island.umap"
+        if ((Get-Item -LiteralPath $vr.scene.map_file).FullName -ine (Get-Item -LiteralPath $expectedMapFile).FullName) {
+            $vrErrors += "scene map file is not the authoritative L_Island package"
+        }
+        if ((@($vr.analysis.image.size) -join 'x') -cne '2000x1020' -or
+            (@($vr.analysis.image.half_size) -join 'x') -cne '1000x1020') {
+            $vrErrors += "image/eye dimensions are not exact"
+        }
+        if ([double]$vr.analysis.metrics_raw.left_mean_luma -le 10.0 -or
+            [double]$vr.analysis.metrics_raw.right_mean_luma -le 10.0 -or
+            [double]$vr.analysis.metrics_raw.mean_abs_diff -le 2.0) {
+            $vrErrors += "raw eye metrics do not clear strict thresholds"
+        }
+        if (@($vr.logs.red_matches).Count -ne 0 -or @($vr.logs.known_host_diagnostics).Count -gt 1) {
+            $vrErrors += "unclassified red log lines or unexpected host diagnostics"
+        }
+        if ($vr.process.timed_out -or [int]$vr.process.exit_code -ne 0) {
+            $vrErrors += "render process timed out or exited nonzero"
+        }
+        if ([double]$vr.timing.required_wall_seconds -lt 5.0 -or
+            [double]$vr.timing.measured_wall_seconds -lt [double]$vr.timing.required_wall_seconds) {
+            $vrErrors += "monotonic rendered-world settle delay was shorter than five seconds"
+        }
+        $requiredArguments = @("-game", "-d3d11", "-sm5", "-nohmd", "-emulatestereo",
+            "-ResX=2000", "-ResY=1020", "-ForceRes", "-windowed",
+            '-ExecCmds="r.Screenshot.TextureArrayMode 1"', "-StereoShot=5")
+        $actualArguments = @($vr.command.arguments)
+        foreach ($argument in $requiredArguments) {
+            if ($argument -cnotin $actualArguments) { $vrErrors += "required launch argument absent: $argument" }
+        }
+        $expectedPngName = "StereoPair_$($vr.token).png"
+        if ("$($vr.token)" -cnotmatch '^[0-9a-f]{32}$' -or
+            (Split-Path -Leaf $vr.screenshot.path) -cne $expectedPngName -or
+            "-StereoShotName=StereoPair_$($vr.token)" -cnotin $actualArguments) {
+            $vrErrors += "launch token and owned screenshot filename are not bound"
+        }
+        $expectedLabels = @("harness", "analyzer", "game_mode_source", "game_mode_header",
+                            "project_module", "map", "default_engine", "default_game", "uproject")
+        $provenance = @($vr.provenance)
+        if ($provenance.Count -ne $expectedLabels.Count -or
+            @($expectedLabels | Where-Object { $_ -notin @($provenance.label) }).Count -ne 0) {
+            $vrErrors += "provenance inventory is incomplete"
+        }
+        foreach ($row in $provenance) {
+            if (-not (EvidenceHashIsCurrent $row)) { $vrErrors += "provenance $($row.label) is missing/stale" }
+        }
+        $mapRow = $provenance | Where-Object { $_.label -ceq "map" } | Select-Object -First 1
+        $uprojectRow = $provenance | Where-Object { $_.label -ceq "uproject" } | Select-Object -First 1
+        if (-not $mapRow -or $mapRow.path -ine $vr.scene.map_file -or $mapRow.sha256 -ine $vr.scene.map_hash_after) {
+            $vrErrors += "scene and map provenance are not bound"
+        }
+        if (-not $uprojectRow -or $actualArguments.Count -eq 0 -or
+            $actualArguments[0].Trim('"') -ine $uprojectRow.path) {
+            $vrErrors += "launched project and uproject provenance are not bound"
+        }
+        $moduleRow = $provenance | Where-Object { $_.label -ceq "project_module" } | Select-Object -First 1
+        $sourceRow = $provenance | Where-Object { $_.label -ceq "game_mode_source" } | Select-Object -First 1
+        $headerRow = $provenance | Where-Object { $_.label -ceq "game_mode_header" } | Select-Object -First 1
+        if ($moduleRow -and $sourceRow -and $headerRow -and
+            ((Get-Item -LiteralPath $moduleRow.path).LastWriteTimeUtc -lt (Get-Item -LiteralPath $sourceRow.path).LastWriteTimeUtc -or
+             (Get-Item -LiteralPath $moduleRow.path).LastWriteTimeUtc -lt (Get-Item -LiteralPath $headerRow.path).LastWriteTimeUtc)) {
+            $vrErrors += "project module predates GameMode source/header"
+        }
+        foreach ($namedRow in @($vr.logs.stdout, $vr.logs.stderr, $vr.screenshot,
+                                $vr.analysis_evidence, $vr.canonical_image)) {
+            if (-not (EvidenceHashIsCurrent $namedRow)) { $vrErrors += "bound log/image/analysis evidence is missing/stale" }
+        }
+        if ($vr.analysis.source -ine $vr.screenshot.path -or
+            $vr.analysis.image.sha256 -ine $vr.screenshot.sha256 -or
+            $vr.analysis.image.sha256 -ine $vr.canonical_image.sha256) {
+            $vrErrors += "embedded analysis, owned screenshot and canonical PNG hashes are not bound"
+        }
+        if (Test-Path -LiteralPath $vr.analysis_evidence.path -PathType Leaf) {
+            $childAnalysis = Get-Content -LiteralPath $vr.analysis_evidence.path -Raw | ConvertFrom-Json
+            $analysisCheckNames = @("decode_rgb", "even_width", "exact_2000x1020", "exact_1000x1020_halves",
+                "left_mean_luma_gt_10", "right_mean_luma_gt_10", "mean_abs_diff_gt_2")
+            if ($childAnalysis.source -ine $vr.analysis.source -or
+                $childAnalysis.image.sha256 -ine $vr.analysis.image.sha256 -or
+                (@($childAnalysis.image.size) -join 'x') -cne (@($vr.analysis.image.size) -join 'x') -or
+                (@($childAnalysis.image.half_size) -join 'x') -cne (@($vr.analysis.image.half_size) -join 'x') -or
+                [double]$childAnalysis.metrics_raw.left_mean_luma -ne [double]$vr.analysis.metrics_raw.left_mean_luma -or
+                [double]$childAnalysis.metrics_raw.right_mean_luma -ne [double]$vr.analysis.metrics_raw.right_mean_luma -or
+                [double]$childAnalysis.metrics_raw.mean_abs_diff -ne [double]$vr.analysis.metrics_raw.mean_abs_diff) {
+                $vrErrors += "embedded analysis does not match its bound child JSON"
+            }
+            foreach ($checkName in $analysisCheckNames) {
+                if (-not [bool]$childAnalysis.checks.$checkName -or
+                    [bool]$childAnalysis.checks.$checkName -ne [bool]$vr.analysis.checks.$checkName) {
+                    $vrErrors += "analysis child check $checkName is red/mismatched"
+                }
+            }
+        }
+        if (-not (Test-Path -LiteralPath $vr.canonical_image.path -PathType Leaf) -or
+            (Get-Item -LiteralPath $vr.canonical_image.path).FullName -ine (Get-Item -LiteralPath (Join-Path $gatesDir "vr_pair.png")).FullName) {
+            $vrErrors += "canonical image is not gates\vr_pair.png"
+        }
+        $state = if ($vrErrors.Count -eq 0) { "PASS" } else { "FAIL" }
+        $metrics = "L=$([math]::Round([double]$vr.analysis.metrics_raw.left_mean_luma,2)) R=$([math]::Round([double]$vr.analysis.metrics_raw.right_mean_luma,2)) diff=$([math]::Round([double]$vr.analysis.metrics_raw.mean_abs_diff,2))"
+        $note = if ($vrErrors.Count -eq 0) {
+            "fresh GUID-owned D3D11/SM5 fake-stereo pair; exact dimensions and all current hashes"
+        } else { $vrErrors -join "; " }
+        Gate "VR.pair" $state $metrics "L/R > 10; diff > 2" $note
+    } catch { Gate "VR.pair" "FAIL" "invalid evidence" "PASS" $_.Exception.Message }
+}
+
+# ---- 6. world / water / aircraft / flight / loop gates arrive as automation tests (section 2) ----
 # and as JSON files their steps write; list the ones the runbook names so their absence is visible:
 foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collision", "gates\world_collision.json"),
                     @("WATER.mpc", "gates\water_mpc.json"),

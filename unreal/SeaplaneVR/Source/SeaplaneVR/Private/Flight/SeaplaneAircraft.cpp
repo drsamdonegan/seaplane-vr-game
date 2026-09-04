@@ -2,7 +2,9 @@
 
 #include "Camera/CameraComponent.h"
 #include "Components/BoxComponent.h"
+#include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "UObject/ConstructorHelpers.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/StaticMesh.h"
 #include "EnhancedInputComponent.h"
@@ -12,11 +14,14 @@
 #include "Flight/SeaplaneFlightModelComponent.h"
 #include "Flight/SeaplaneScriptedPilot.h"
 #include "GameFramework/PlayerController.h"
+#include "HeadMountedDisplayFunctionLibrary.h"
+#include "HeadMountedDisplayTypes.h"
 #include "InputAction.h"
 #include "InputActionValue.h"
 #include "InputMappingContext.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Paths.h"
+#include "MotionControllerComponent.h"
 #include "Water/SeaplaneHydrodynamicsComponent.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogSeaplaneAircraft, Log, All);
@@ -68,11 +73,41 @@ ASeaplaneAircraft::ASeaplaneAircraft()
     PhysicsBody->SetLinearDamping(0.0f);
     PhysicsBody->SetAngularDamping(0.05f);
 
-    SeatCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("SeatCamera"));
-    SeatCamera->SetupAttachment(PhysicsBody);
-    SeatCamera->SetRelativeLocation(SeatEyeM * CmPerM);
-    SeatCamera->bUsePawnControlRotation = false;
-    SeatCamera->bLockToHmd = true;
+    // Pass 0 uses one named, seat-relative XR basis. The validated aircraft socket replaces
+    // this manifest-backed offset after the currently parked P0.G1 scale defect is resolved.
+    SeatTrackingOrigin = CreateDefaultSubobject<USceneComponent>(TEXT("SeatTrackingOrigin"));
+    SeatTrackingOrigin->SetupAttachment(PhysicsBody);
+    SeatTrackingOrigin->SetRelativeLocation(SeatEyeM * CmPerM);
+
+    VRCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("VRCamera"));
+    VRCamera->SetupAttachment(SeatTrackingOrigin);
+    VRCamera->bUsePawnControlRotation = false;
+    VRCamera->bLockToHmd = true;
+
+    LeftMotionController = CreateDefaultSubobject<UMotionControllerComponent>(TEXT("LeftMotionController"));
+    LeftMotionController->SetupAttachment(SeatTrackingOrigin);
+    LeftMotionController->SetTrackingMotionSource(TEXT("LeftGrip"));
+
+    RightMotionController = CreateDefaultSubobject<UMotionControllerComponent>(TEXT("RightMotionController"));
+    RightMotionController->SetupAttachment(SeatTrackingOrigin);
+    RightMotionController->SetTrackingMotionSource(TEXT("RightGrip"));
+
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> HandSphereMesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    LeftHand = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("LeftHand"));
+    LeftHand->SetupAttachment(LeftMotionController);
+    LeftHand->SetStaticMesh(HandSphereMesh.Object);
+    LeftHand->SetRelativeScale3D(FVector(0.06f)); // 100 cm stock sphere -> 6 cm diameter / 3 cm radius.
+    LeftHand->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    LeftHand->SetGenerateOverlapEvents(false);
+    LeftHand->SetCastShadow(false);
+
+    RightHand = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("RightHand"));
+    RightHand->SetupAttachment(RightMotionController);
+    RightHand->SetStaticMesh(HandSphereMesh.Object);
+    RightHand->SetRelativeScale3D(FVector(0.06f));
+    RightHand->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    RightHand->SetGenerateOverlapEvents(false);
+    RightHand->SetCastShadow(false);
 
     InputRouter = CreateDefaultSubobject<UFlightInputRouterComponent>(TEXT("InputRouter"));
     FlightModel = CreateDefaultSubobject<USeaplaneFlightModelComponent>(TEXT("FlightModel"));
@@ -97,6 +132,7 @@ void ASeaplaneAircraft::BeginPlay()
 
     ConfigureMass();
     AttachVisualParts();
+    ConfigureSeatedTracking();
     FlightModel->Configure(PhysicsBody, Data, InputRouter, Hydro);
     ScriptedPilot->SetTarget(InputRouter);
 
@@ -111,6 +147,18 @@ void ASeaplaneAircraft::BeginPlay()
         {
             ScriptedPilot->Start();
         }
+    }
+}
+
+void ASeaplaneAircraft::ConfigureSeatedTracking()
+{
+    // A seated cockpit: the tracking origin is the HMD's start pose ("Local" in 5.8; the old
+    // "Eye" name is gone), so the seat socket is where the head begins. Recenter re-anchors it.
+    if (UHeadMountedDisplayFunctionLibrary::IsHeadMountedDisplayEnabled())
+    {
+        UHeadMountedDisplayFunctionLibrary::SetTrackingOrigin(EHMDTrackingOrigin::Local);
+        UHeadMountedDisplayFunctionLibrary::ResetOrientationAndPosition(0.0f, EOrientPositionSelector::OrientationAndPosition);
+        UE_LOG(LogSeaplaneAircraft, Log, TEXT("HMD present: seated (Local) tracking origin set"));
     }
 }
 
@@ -159,23 +207,28 @@ void ASeaplaneAircraft::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
     ActionThrottle = LoadAction(TEXT("IA_Throttle"));
     ActionReset = LoadAction(TEXT("IA_Reset"));
     ActionEngineToggle = LoadAction(TEXT("IA_EngineToggle"));
+    ActionRecenter = LoadAction(TEXT("IA_Recenter"));
     GamepadContext = LoadObject<UInputMappingContext>(nullptr, TEXT("/Game/SeaplaneVR/Input/IMC_Gamepad.IMC_Gamepad"));
 
     UEnhancedInputComponent* EIC = Cast<UEnhancedInputComponent>(PlayerInputComponent);
-    if (EIC == nullptr || GamepadContext == nullptr)
+    const bool bAllActionsLoaded = ActionPitch && ActionRoll && ActionYaw && ActionThrottle
+        && ActionReset && ActionEngineToggle && ActionRecenter;
+    if (EIC == nullptr || GamepadContext == nullptr || !bAllActionsLoaded)
     {
-        UE_LOG(LogSeaplaneAircraft, Warning, TEXT("Enhanced Input assets missing (run scripts/game/make_input.py); only the scripted pilot can fly"));
+        UE_LOG(LogSeaplaneAircraft, Error,
+            TEXT("Pass-0 Enhanced Input contract is incomplete (run scripts/game/make_input.ps1); only the scripted pilot can fly"));
         return;
     }
-    if (ActionPitch) EIC->BindAction(ActionPitch, ETriggerEvent::Triggered, this, &ASeaplaneAircraft::OnPitch);
-    if (ActionPitch) EIC->BindAction(ActionPitch, ETriggerEvent::Completed, this, &ASeaplaneAircraft::OnPitch);
-    if (ActionRoll) EIC->BindAction(ActionRoll, ETriggerEvent::Triggered, this, &ASeaplaneAircraft::OnRoll);
-    if (ActionRoll) EIC->BindAction(ActionRoll, ETriggerEvent::Completed, this, &ASeaplaneAircraft::OnRoll);
-    if (ActionYaw) EIC->BindAction(ActionYaw, ETriggerEvent::Triggered, this, &ASeaplaneAircraft::OnYaw);
-    if (ActionYaw) EIC->BindAction(ActionYaw, ETriggerEvent::Completed, this, &ASeaplaneAircraft::OnYaw);
-    if (ActionThrottle) EIC->BindAction(ActionThrottle, ETriggerEvent::Triggered, this, &ASeaplaneAircraft::OnThrottle);
-    if (ActionReset) EIC->BindAction(ActionReset, ETriggerEvent::Started, this, &ASeaplaneAircraft::OnReset);
-    if (ActionEngineToggle) EIC->BindAction(ActionEngineToggle, ETriggerEvent::Started, this, &ASeaplaneAircraft::OnEngineToggle);
+    EIC->BindAction(ActionPitch, ETriggerEvent::Triggered, this, &ASeaplaneAircraft::OnPitch);
+    EIC->BindAction(ActionPitch, ETriggerEvent::Completed, this, &ASeaplaneAircraft::OnPitch);
+    EIC->BindAction(ActionRoll, ETriggerEvent::Triggered, this, &ASeaplaneAircraft::OnRoll);
+    EIC->BindAction(ActionRoll, ETriggerEvent::Completed, this, &ASeaplaneAircraft::OnRoll);
+    EIC->BindAction(ActionYaw, ETriggerEvent::Triggered, this, &ASeaplaneAircraft::OnYaw);
+    EIC->BindAction(ActionYaw, ETriggerEvent::Completed, this, &ASeaplaneAircraft::OnYaw);
+    EIC->BindAction(ActionThrottle, ETriggerEvent::Triggered, this, &ASeaplaneAircraft::OnThrottle);
+    EIC->BindAction(ActionReset, ETriggerEvent::Triggered, this, &ASeaplaneAircraft::OnReset);
+    EIC->BindAction(ActionEngineToggle, ETriggerEvent::Started, this, &ASeaplaneAircraft::OnEngineToggle);
+    EIC->BindAction(ActionRecenter, ETriggerEvent::Started, this, &ASeaplaneAircraft::OnRecenter);
 
     if (const APlayerController* PC = Cast<APlayerController>(GetController()))
     {
@@ -183,7 +236,12 @@ void ASeaplaneAircraft::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
         {
             if (UEnhancedInputLocalPlayerSubsystem* Sub = LP->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
             {
-                Sub->AddMappingContext(GamepadContext, 0);
+                if (!Sub->HasMappingContext(GamepadContext))
+                {
+                    Sub->AddMappingContext(GamepadContext, 0);
+                }
+                UE_LOG(LogSeaplaneAircraft, Log,
+                    TEXT("Pass-0 Enhanced Input active: IMC_Gamepad, 7 actions"));
             }
         }
     }
@@ -197,8 +255,17 @@ void ASeaplaneAircraft::OnThrottle(const FInputActionValue& Value)
     // an axis in [-1, 1]: triggers map to +1 / -1, applied as a rate
     InputRouter->AddThrottle(Value.Get<float>() * 0.02f);
 }
-void ASeaplaneAircraft::OnReset(const FInputActionValue& Value) { ResetToTransform(SpawnTransform); }
+void ASeaplaneAircraft::OnReset(const FInputActionValue& Value)
+{
+    ++ResetRequestCount;
+    ResetToTransform(SpawnTransform);
+}
 void ASeaplaneAircraft::OnEngineToggle(const FInputActionValue& Value) { InputRouter->SetEngineRunning(!InputRouter->IsEngineRunning()); }
+void ASeaplaneAircraft::OnRecenter(const FInputActionValue& Value)
+{
+    ++RecenterRequestCount;
+    ConfigureSeatedTracking();
+}
 
 void ASeaplaneAircraft::ResetToTransform(const FTransform& Transform)
 {

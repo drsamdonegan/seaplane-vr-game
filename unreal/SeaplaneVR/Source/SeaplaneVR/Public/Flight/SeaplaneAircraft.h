@@ -9,6 +9,8 @@ class UCameraComponent;
 class UFlightInputRouterComponent;
 class UInputAction;
 class UInputMappingContext;
+class UMotionControllerComponent;
+class USceneComponent;
 class USeaplaneAircraftDataAsset;
 class USeaplaneFlightModelComponent;
 class USeaplaneHydrodynamicsComponent;
@@ -39,13 +41,20 @@ public:
     USeaplaneScriptedPilot* GetScriptedPilot() const { return ScriptedPilot; }
     const USeaplaneAircraftDataAsset* GetData() const { return Data; }
     UBoxComponent* GetPhysicsBody() const { return PhysicsBody; }
+    int32 GetResetRequestCount() const { return ResetRequestCount; }
+    int32 GetRecenterRequestCount() const { return RecenterRequestCount; }
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Flight")
     TObjectPtr<USeaplaneAircraftDataAsset> Data;
 
 protected:
     UPROPERTY(VisibleAnywhere) TObjectPtr<UBoxComponent> PhysicsBody;
-    UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> SeatCamera;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<USceneComponent> SeatTrackingOrigin;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<UCameraComponent> VRCamera;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<UMotionControllerComponent> LeftMotionController;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<UMotionControllerComponent> RightMotionController;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> LeftHand;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> RightHand;
     UPROPERTY(VisibleAnywhere) TObjectPtr<UFlightInputRouterComponent> InputRouter;
     UPROPERTY(VisibleAnywhere) TObjectPtr<USeaplaneFlightModelComponent> FlightModel;
     UPROPERTY(VisibleAnywhere) TObjectPtr<USeaplaneHydrodynamicsComponent> Hydro;
@@ -60,8 +69,11 @@ protected:
     UPROPERTY() TObjectPtr<UInputAction> ActionThrottle;
     UPROPERTY() TObjectPtr<UInputAction> ActionReset;
     UPROPERTY() TObjectPtr<UInputAction> ActionEngineToggle;
+    UPROPERTY() TObjectPtr<UInputAction> ActionRecenter;
 
     FTransform SpawnTransform;
+    int32 ResetRequestCount = 0;
+    int32 RecenterRequestCount = 0;
 
 private:
     void AttachVisualParts();
@@ -72,4 +84,6 @@ private:
     void OnThrottle(const FInputActionValue& Value);
     void OnReset(const FInputActionValue& Value);
     void OnEngineToggle(const FInputActionValue& Value);
+    void OnRecenter(const FInputActionValue& Value);
+    void ConfigureSeatedTracking();
 };

@@ -14,7 +14,8 @@ public class SeaplaneVR : ModuleRules
             "Engine",
             "InputCore",
             "EnhancedInput",
-            "HeadMountedDisplay"
+            "HeadMountedDisplay",
+            "XRBase"
         });
 
         PrivateDependencyModuleNames.AddRange(new[]
