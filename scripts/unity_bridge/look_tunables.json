@@ -1,0 +1,53 @@
+{
+  "_notes": {
+    "cove_bounce_strength": "0.3, calibrated 2026-09-01 from a measured k-response anchor -- the term is tonemapper-compressed, do NOT scale it linearly. Owner: add_bounce_and_canopy.add_limestone_emissive.",
+    "history": "older notes removed 2026-09-01; they narrated values three suns out of date, which is the exact stale-note trap TRAPS records.",
+    "light_ratio": "2026-09-01: radiance moved out of the SHADOWLESS fill (3.0 -> 0.5) into the sun (4 -> 16). That is what rock texture needed -- it is shading, and a shadowless fill cannot shade. But cutting the SKYLIGHT with it was wrong and cost the pool its turquoise: the fill was the flattener (2.79 of the wall's 3.76 radiance); the skylight is what the water's colour reflects. Skylight restored to 0.95, fill stays at 0.5. | Sun 16 -> 11: at 16 the limestone clipped toward WHITE and rule 1 (lit rock R-G >= 1) failed on all three shots at -1 to 0 -- channels saturating together go neutral, and the cove wall read bleached and blotchy where the karst hit its ceiling. 11 keeps the sun well above the 0.5 fill (the ratio that bought the texture) with headroom to stay warm. | Sun restored to 16 and LIME_ALBEDO_MAX cut 0.86 -> 0.62 instead: the clipping was a ceiling problem, not a light problem.",
+    "sun": "PER-SHOT since 2026-09-01 (per_shot_sun; sun_math.py owns the formula). The scalar sun_*_override keys are the LEVEL DEFAULT the builder uses and the cove shot happens to match; the aerial renders under its own entry. Bearing = direction light comes FROM, no inversion (TRAPS)."
+  },
+  "contrast": 1.1,
+  "cove_bounce_strength": 0.3,
+  "cove_fill_intensity": 0.0,
+  "exposure_lock": 1.0,
+  "fill_intensity": 0.5,
+  "fog_color": [
+    176,
+    196,
+    218
+  ],
+  "fog_density": 0.0055,
+  "fog_start_m": 350.0,
+  "per_shot_sun": {
+    "ue01-cove-from-water": {
+      "bearing": 200.0,
+      "elevation": 52.0
+    },
+    "ue02-island-from-sea": {
+      "bearing": 65.0,
+      "elevation": 56.0
+    },
+    "ue03-aerial-into-cove": {
+      "bearing": 65.0,
+      "elevation": 76.0
+    }
+  },
+  "saturation": 1.05,
+  "sky_use_cloud_texture": true,
+  "skylight_color": [
+    255,
+    236,
+    210
+  ],
+  "skylight_intensity": 0.55,
+  "sparkle_force": 0.0,
+  "sun_bearing_override": 200.0,
+  "sun_color": [
+    255,
+    246,
+    230
+  ],
+  "sun_elevation_override": 76.0,
+  "sun_intensity": 16.0,
+  "water_depth_debug": 0.0,
+  "water_sky_kill": 0.0
+}
