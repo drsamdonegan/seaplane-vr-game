@@ -14,9 +14,15 @@ def periodic(beta, lo, hi, seed):
     out = np.real(np.fft.ifft2(spec))
     return out / (out.std() + 1e-9)
 # elongated swell + fine chop
-h = 1.00 * periodic(1.5, 3, 14, 5) + 0.55 * periodic(1.2, 14, 48, 9) + 0.28 * periodic(1.0, 48, 150, 17)
+# Sun sparkle at distance comes from HIGH-frequency slope, not from swell. The old
+# weights (1.00/0.55/0.28) plus strength 1.6 made a near-flat map, so the sea rendered
+# glassy. Push the chop bands up and steepen the whole thing.
+h = (0.70 * periodic(1.5, 3, 14, 5)
+     + 0.85 * periodic(1.2, 14, 48, 9)
+     + 0.70 * periodic(1.0, 48, 150, 17)
+     + 0.42 * periodic(0.9, 150, 380, 23))
 h = h / (np.abs(h).max() + 1e-9)
-strength = 1.6
+strength = float(os.environ.get('SEAPLANE_WATER_N', '0.28'))
 gy, gx = np.gradient(h * strength)
 nz = np.ones_like(h)
 nx, ny = -gx * N / 64.0, -gy * N / 64.0

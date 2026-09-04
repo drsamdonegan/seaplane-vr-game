@@ -86,6 +86,27 @@ blk = anoise(CFG.get("block_fx", [10, 46])[0], CFG.get("block_fx", [10, 46])[1],
 breakout = smooth(CFG.get("block_thr", 1.10), CFG.get("block_thr", 1.10) + 0.35, np.abs(blk))
 breakout = breakout * smooth(0.0, 0.45, contact + 0.25 * jmask)
 
+# ---- karren: vertical solution grooves ----
+# The signature of weathered coastal limestone and the most obvious thing missing from
+# our cliffs: narrow channels running straight down the face, cutting across the beds.
+# A narrow fy band with a wide fx band gives structure that varies fast horizontally
+# and slowly vertically, i.e. vertical stripes.
+kf = anoise(CFG.get("karren_fx", [22, 80])[0], CFG.get("karren_fx", [22, 80])[1],
+            0, 3, 0.75, CFG.get("karren_seed", 53))
+kt = CFG.get("karren_thr", 0.55)
+karren = smooth(kt, kt + 0.65, np.abs(kf))
+# grooves deepen down-face and are interrupted where a bed juts out
+karren = karren * smooth(0.0, 0.6, 1.0 - 0.7 * contact)
+# A single narrow band gives evenly spaced grooves that read as corduroy. Vary depth
+# and coverage with a low-frequency mask so grooves cluster, and blend a second,
+# coarser band so their widths differ.
+kf2 = anoise(CFG.get("karren_fx2", [6, 26])[0], CFG.get("karren_fx2", [6, 26])[1],
+             0, 2, 0.9, CFG.get("karren_seed", 53) + 7)
+karren2 = smooth(kt + 0.1, kt + 0.8, np.abs(kf2))
+karren = np.maximum(karren * 0.75, karren2)
+kmask = 0.5 + 0.5 * np.tanh(pnoise(2, 11, 1.5, CFG.get("karren_seed", 53) + 19) * 1.1)
+karren = karren * smooth(0.18, 0.86, kmask)
+
 # ---- mottling / weathering ----
 mot = 0.5 + 0.5 * np.tanh(pnoise(3, 40, 1.35, 37) * 0.8)
 fine = pnoise(60, 340, 1.0, 41)
@@ -95,6 +116,7 @@ h = (bed_tone - 0.9) * 0.5
 h -= contact * CFG.get("contact_depth", 0.55)
 h -= jmask * CFG.get("joint_depth", 0.45)
 h -= breakout * CFG.get("block_depth", 0.40)
+h -= karren * CFG.get("karren_depth", 0.55)
 h += mot * 0.10 + fine * 0.045
 h = h - h.min(); h /= max(h.max(), 1e-9)
 
@@ -109,6 +131,7 @@ col = col * (0.90 + 0.20 * mot)[..., None]
 col = col * (1.0 - 0.45 * contact)[..., None]
 col = col * (1.0 - 0.35 * jmask)[..., None]
 col = col * (1.0 - 0.30 * breakout)[..., None]
+col = col * (1.0 - 0.28 * karren)[..., None]
 # staining is warm grey-brown, not just darker
 stain_col = np.array(CFG.get("streak_color", [96, 84, 68]), float)
 sm2 = np.clip(streak, 0, 1)[..., None]

@@ -572,3 +572,26 @@ longer needed and was thinning the fringe REF_C depends on. Dropped to 2.5 m.
   but not scipy**, so the open is hand-written; and at 0.75 m the mask is full of
   one-cell sampling holes, so it must be CLOSED before it is opened or erosion eats half
   the island.
+
+### Water was incapable of showing a surface at all
+`M_Water_Island` sat on `TLM_VOLUMETRIC_NON_DIRECTIONAL`, the default translucency
+lighting mode, which **discards the normal and produces no specular**. The ripple normal
+map was wired to MP_NORMAL and doing nothing; `WaveStrength` and `SparkleAmount` were
+inert. Proof: setting them to 9.0 and 4.0 changed the water not at all.
+
+`TLM_SURFACE_PER_PIXEL_LIGHTING` gives a per-pixel lit translucent surface, which is
+what a water surface with sun glint needs. (The enum has no `TLM_SURFACE_FORWARD_SHADING`
+member in 5.8 — the surface modes are `TLM_SURFACE` and `TLM_SURFACE_PER_PIXEL_LIGHTING`.)
+
+The normal map was also far too flat to sparkle even once lit: weights 1.00/0.55/0.28
+with strength 1.6. Sparkle at distance comes from HIGH-frequency slope, not swell, so
+`gen_water_n.py` now carries a fourth band at 150–380 and is calibrated by measured slope
+RMS (0.345; open sea is ~0.3–0.4) rather than by eye.
+
+### Karren
+The references' cliffs are cut by vertical solution grooves, which our rock lacked
+entirely — it had horizontal bedding and nothing else. `gen_rock.py` adds a karren layer:
+a narrow fy band against a wide fx band gives structure that varies fast horizontally and
+slowly vertically, i.e. vertical stripes. One band alone reads as corduroy, so it is
+blended with a coarser band for varied widths and gated by a low-frequency mask so the
+grooves cluster and leave smooth panels between.
