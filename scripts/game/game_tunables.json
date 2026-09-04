@@ -1,0 +1,64 @@
+{
+  "_schema_version": 1,
+  "_decision": "P0.C1 one immutable game light rig; bearing 92 is the deliberate 180-degree consequence flip from the accepted A3 map's measured bearing 272",
+  "_provenance": {
+    "legacy_grade": "tools/unreal_art/g_final.json",
+    "legacy_raw_ue_rotation": {
+      "pitch_deg": -55.0,
+      "yaw_deg": 15.0
+    },
+    "legacy_rotation_as_canonical_sun": {
+      "bearing_deg": 285.0,
+      "elevation_deg": 55.0
+    },
+    "accepted_a3_map_sun_readback": {
+      "bearing_deg": 272.0,
+      "elevation_deg": 62.0,
+      "map_sha256": "4BFB4BE73492436FBCA84FF43DEE2FA33AC41708FE987620F710A4F5372C5DD9"
+    },
+    "cove_reference": "Seaplanes/docs/reference/ideal/ideal-02-cove-from-water.png"
+  },
+  "sun": {
+    "bearing_deg": 92.0,
+    "diagnostic_flip_bearing_deg": 272.0,
+    "elevation_deg": 62.0,
+    "intensity_lux": 10.0,
+    "temperature_k": 5800.0,
+    "source_angle_deg": 0.55,
+    "cascades": 3,
+    "shadow_distance_m": 1200.0,
+    "csm_resolution": 2048
+  },
+  "skylight": {
+    "intensity": 1.0,
+    "real_time_capture": false,
+    "source": "captured_scene",
+    "distance_threshold_m": 500.0
+  },
+  "exposure": {
+    "mode": "manual",
+    "ev100": 13.5,
+    "aperture_fstop": 8.0,
+    "iso": 100.0,
+    "shutter_speed_reciprocal": 181.01933598375618,
+    "compensation_stops": 0.0
+  },
+  "fog": {
+    "density": 0.002,
+    "start_distance_m": 1500.0,
+    "height_falloff": 0.2,
+    "max_opacity": 0.25,
+    "inscattering_color_linear": [0.45, 0.58, 0.72, 1.0]
+  },
+  "post": {
+    "bloom_intensity": 0.1,
+    "vignette_intensity": 0.0,
+    "motion_blur_amount": 0.0,
+    "motion_blur_max": 0.0,
+    "color_saturation": [1.0, 1.0, 1.0, 1.0],
+    "color_contrast": [1.0, 1.0, 1.0, 1.0],
+    "color_gamma": [1.0, 1.0, 1.0, 1.0],
+    "color_gain": [1.0, 1.0, 1.0, 1.0]
+  },
+  "_sun_convention": "sun_math.py: yaw = bearing + 90, pitch = -elevation; bearing = where the light comes FROM"
+}

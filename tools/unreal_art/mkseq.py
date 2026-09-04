@@ -34,6 +34,7 @@ if "sensor_width" in SPEC:
     fb.sensor_height = fb.sensor_width * 9.0 / 16.0
 cc.set_editor_property("filmback", fb)
 cc.set_editor_property("current_focal_length", SPEC.get("focal", 20.0))
+cc.set_editor_property("current_aperture", float(SPEC.get("aperture_fstop", 8.0)))
 fs = cc.focus_settings; fs.focus_method = unreal.CameraFocusMethod.DISABLE
 cc.set_editor_property("focus_settings", fs)
 

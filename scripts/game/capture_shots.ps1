@@ -9,6 +9,7 @@ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
 $config = Get-Content (Join-Path $here "env.json") -Raw | ConvertFrom-Json
 $shotsPath = Join-Path $here "shots.json"
+$tunablesPath = Join-Path $here "game_tunables.json"
 $shots = Get-Content $shotsPath -Raw | ConvertFrom-Json
 $editor = Join-Path $config.ue "Binaries\Win64\UnrealEditor.exe"
 $commandlet = Join-Path $config.ue "Binaries\Win64\UnrealEditor-Cmd.exe"
@@ -47,17 +48,27 @@ foreach ($required in @(
     }
 }
 
-$removedEvidencePath = Join-Path $gameRoot "gates\perf_actor_removed.json"
-if (-not (Test-Path -LiteralPath $removedEvidencePath)) {
-    Write-Output "REFUSED: remove and verify the temporary gen:perf actor before shot capture"
-    exit 3
-}
-$removedEvidence = Get-Content -LiteralPath $removedEvidencePath -Raw | ConvertFrom-Json
 $mapFile = Join-Path $gameRoot "unreal\SeaplaneVR\Content\SeaplaneVR\Maps\L_Island.umap"
 $mapHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $mapFile).Hash
-if (-not $removedEvidence.ok -or $removedEvidence.remaining.Count -ne 0 -or
-    $removedEvidence.map.sha256 -ne $mapHash) {
-    Write-Output "REFUSED: gen:perf removal evidence is stale or red"
+$actorProof = $null
+$removedEvidencePath = Join-Path $gameRoot "gates\perf_actor_removed.json"
+if (Test-Path -LiteralPath $removedEvidencePath) {
+    $removedEvidence = Get-Content -LiteralPath $removedEvidencePath -Raw | ConvertFrom-Json
+    if ($removedEvidence.ok -and @($removedEvidence.remaining).Count -eq 0 -and
+        $removedEvidence.map.sha256 -eq $mapHash) {
+        $actorProof = @{ kind = "perf_actor_removed"; path = $removedEvidencePath }
+    }
+}
+$lightingEvidencePath = Join-Path $gameRoot "gates\lighting.json"
+if (-not $actorProof -and (Test-Path -LiteralPath $lightingEvidencePath)) {
+    $lightingEvidence = Get-Content -LiteralPath $lightingEvidencePath -Raw | ConvertFrom-Json
+    if ($lightingEvidence.ok -and @($lightingEvidence.validation.remaining_gen_perf).Count -eq 0 -and
+        $lightingEvidence.map.sha256 -eq $mapHash) {
+        $actorProof = @{ kind = "lighting"; path = $lightingEvidencePath }
+    }
+}
+if (-not $actorProof) {
+    Write-Output "REFUSED: no fresh evidence proves gen:perf is absent from this exact map"
     exit 3
 }
 
@@ -112,6 +123,8 @@ if ($BuildSequences) {
 
 $sequenceInputs = @(
     Get-Item -LiteralPath $shotsPath
+    Get-Item -LiteralPath $tunablesPath
+    Get-Item -LiteralPath (Join-Path $here "make_shot_specs.py")
     Get-Item -LiteralPath (Join-Path $gameRoot "tools\unreal_art\mkseq.py")
 ) + $specs
 $sequenceInputMtime = ($sequenceInputs | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1).LastWriteTimeUtc
@@ -147,6 +160,7 @@ $manifest = @{
     captured_at = (Get-Date).ToUniversalTime().ToString("o")
     settings = @{ width = [int]$shots.frame[0]; height = [int]$shots.frame[1]; msaa = 4; antialiasing = "MSAA"; auto_exposure = $false; hmd = $false }
     map = @{ path = $mapFile; sha256 = $mapHash }
+    pre_capture_actor_proof = $actorProof
     shots = @{}
 }
 
@@ -238,6 +252,7 @@ $manifest.git = @{
 $manifest.sources = @{
     capture_script_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $MyInvocation.MyCommand.Path).Hash
     shots_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $shotsPath).Hash
+    game_tunables_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $tunablesPath).Hash
     engine_ini_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $engineIni).Hash
     shot_stats_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $config.seaplanes "tools\shot_stats.py")).Hash
     engine = "5.8.2"
