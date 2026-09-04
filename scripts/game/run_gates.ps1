@@ -13,8 +13,8 @@ param(
 )
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
-$env = Get-Content (Join-Path $here "env.json") -Raw | ConvertFrom-Json
-$gatesDir = Join-Path $gameRoot "gates"; New-Item -ItemType Directory -Force -Path $gatesDir | Out-Null
+$env = $null
+$gatesDir = Join-Path $gameRoot "gates"
 $gates = @()
 function Gate($name, $state, $value, $need, $note) {
     $script:gates += [pscustomobject]@{ gate = $name; state = $state; value = "$value"; need = "$need"; note = "$note" }
@@ -25,6 +25,16 @@ function EvidenceHashIsCurrent($row) {
         -not (Test-Path -LiteralPath $row.path -PathType Leaf)) { return $false }
     return (Get-FileHash -Algorithm SHA256 -LiteralPath $row.path).Hash -ieq "$($row.sha256)"
 }
+function IsTrueBoolean($value) {
+    return (($value -is [System.Boolean]) -and $value)
+}
+function IsJsonInteger($value) {
+    return (($value -is [System.Int32]) -or ($value -is [System.Int64]))
+}
+
+try {
+$env = Get-Content (Join-Path $here "env.json") -Raw | ConvertFrom-Json
+New-Item -ItemType Directory -Force -Path $gatesDir | Out-Null
 
 # ---- 1. environment --------------------------------------------------------------------------
 & (Join-Path $here "env_check.ps1") | Out-Null
@@ -366,7 +376,22 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
                     @("AIRCRAFT.import", "gates\aircraft_import.json"), @("FLIGHT.smoke", "gates\flight_smoke.csv"),
                     @("LEVEL.audit", "gates\level_audit.json"))) {
     $f = Join-Path $gameRoot $pair[1]
-    if (-not (Test-Path $f)) { Gate $pair[0] "SKIP" "" "" ("not produced yet: " + $pair[1]) }
+    if (-not (Test-Path $f)) {
+        if ($pair[0] -eq "LEVEL.audit") {
+            $attempt = Join-Path $gatesDir "level_audit.attempt.json"
+            if (Test-Path -LiteralPath $attempt -PathType Leaf) {
+                Gate "LEVEL.audit" "FAIL" "missing evidence" "PASS" "a level-audit attempt exists but its evidence is absent"
+                Gate "SURFACE.audit" "FAIL" "missing evidence" "PASS" "LEVEL.audit evidence is absent after an attempted run"
+                Gate "FOLIAGE.audit" "FAIL" "missing evidence" "PASS" "LEVEL.audit evidence is absent after an attempted run"
+            } else {
+                Gate "LEVEL.audit" "SKIP" "" "" ("not produced yet: " + $pair[1])
+                Gate "SURFACE.audit" "SKIP" "" "PASS" "LEVEL.audit evidence is absent"
+                Gate "FOLIAGE.audit" "SKIP" "" "PASS" "LEVEL.audit evidence is absent"
+            }
+        } else {
+            Gate $pair[0] "SKIP" "" "" ("not produced yet: " + $pair[1])
+        }
+    }
     elseif ([System.IO.Path]::GetExtension($f) -eq ".json") {
         try {
             $artifact = Get-Content -LiteralPath $f -Raw | ConvertFrom-Json
@@ -423,6 +448,187 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
                 Gate $pair[0] $waterState (Get-Item $f).LastWriteTime.ToString("s") "PASS" $waterNote
                 continue
             }
+            if ($pair[0] -eq "LEVEL.audit") {
+                $levelErrors = @()
+                if (-not (IsJsonInteger $artifact.schema_version) -or [int64]$artifact.schema_version -ne 2 -or
+                    -not (IsTrueBoolean $artifact.composite) -or
+                    -not (IsTrueBoolean $artifact.ok) -or $artifact.result -cne "PASS") {
+                    $levelErrors += "not a schema-2 composite integrity PASS"
+                }
+                $attemptPath = Join-Path $gatesDir "level_audit.attempt.json"
+                if (-not (Test-Path -LiteralPath $attemptPath -PathType Leaf)) {
+                    $levelErrors += "level-audit attempt marker is missing"
+                } else {
+                    $attempt = Get-Content -LiteralPath $attemptPath -Raw | ConvertFrom-Json
+                    if (-not (IsJsonInteger $attempt.schema_version) -or [int64]$attempt.schema_version -ne 1 -or
+                        $attempt.status -cne "PASS" -or $attempt.nonce -cne $artifact.run.nonce -or
+                        -not (EvidenceHashIsCurrent $attempt.evidence) -or
+                        [System.IO.Path]::GetFullPath("$($attempt.evidence.path)") -ine [System.IO.Path]::GetFullPath($f)) {
+                        $levelErrors += "attempt marker does not bind this completed evidence"
+                    }
+                }
+                $requiredLevelChecks = @(
+                    "raw_schema_exact", "raw_check_inventory_exact", "raw_integrity_pass",
+                    "section_check_inventories_exact", "section_statuses_recomputed",
+                    "material_table_well_formed", "hism_table_well_formed", "inventory_counts_match",
+                    "full_renderer_d3d11_sm5", "renderer_log_confirms_d3d11_sm5",
+                    "engine_version_5_8", "process_exit_zero", "fresh_outputs",
+                    "exact_pass_marker", "no_log_errors", "content_packages_unchanged",
+                    "all_project_assets_resolved", "all_project_assets_match_snapshot", "harness_current"
+                )
+                $actualLevelChecks = @($artifact.checks.PSObject.Properties.Name)
+                if ($actualLevelChecks.Count -ne $requiredLevelChecks.Count -or
+                    @($requiredLevelChecks | Where-Object { $_ -notin $actualLevelChecks }).Count -ne 0) {
+                    $levelErrors += "integrity check inventory is not exact"
+                }
+                foreach ($checkName in $requiredLevelChecks) {
+                    if (-not (IsTrueBoolean $artifact.checks.$checkName)) { $levelErrors += "check $checkName is not Boolean true" }
+                }
+                $requiredEvidenceKeys = @("log_0", "log_1", "log_2", "raw", "pre_snapshot", "pre_harness")
+                $actualEvidenceKeys = @($artifact.evidence.PSObject.Properties.Name)
+                if ($actualEvidenceKeys.Count -ne $requiredEvidenceKeys.Count -or
+                    @($requiredEvidenceKeys | Where-Object { $_ -notin $actualEvidenceKeys }).Count -ne 0) {
+                    $levelErrors += "evidence key inventory is not exact"
+                }
+                $requiredHarnessKeys = @("audit_python", "checker", "wrapper", "gate_runner",
+                    "environment", "project", "editor")
+                $actualHarnessKeys = @($artifact.harness.PSObject.Properties.Name)
+                if ($actualHarnessKeys.Count -ne $requiredHarnessKeys.Count -or
+                    @($requiredHarnessKeys | Where-Object { $_ -notin $actualHarnessKeys }).Count -ne 0) {
+                    $levelErrors += "harness key inventory is not exact"
+                }
+                foreach ($row in @($artifact.evidence.PSObject.Properties.Value) +
+                                 @($artifact.harness.PSObject.Properties.Value)) {
+                    if (-not (EvidenceHashIsCurrent $row)) {
+                        $levelErrors += "stale/missing evidence or harness: $($row.path)"
+                    }
+                }
+                $levelAssets = @($artifact.asset_files)
+                if ($levelAssets.Count -eq 0) { $levelErrors += "no bound project assets" }
+                foreach ($row in $levelAssets) {
+                    if (-not (EvidenceHashIsCurrent $row)) {
+                        $levelErrors += "stale/missing project asset: $($row.path)"
+                    } elseif ((Get-Item -LiteralPath $f).LastWriteTimeUtc -lt
+                        (Get-Item -LiteralPath $row.path).LastWriteTimeUtc) {
+                        $levelErrors += "level evidence predates asset: $($row.path)"
+                    }
+                }
+                if (-not (IsTrueBoolean $artifact.content_snapshot.unchanged) -or
+                    -not (IsJsonInteger $artifact.content_snapshot.file_count) -or
+                    [int64]$artifact.content_snapshot.file_count -le 0) {
+                    $levelErrors += "full content snapshot is missing or changed during audit"
+                }
+                if (EvidenceHashIsCurrent $artifact.evidence.pre_snapshot) {
+                    $snapshot = Get-Content -LiteralPath $artifact.evidence.pre_snapshot.path -Raw | ConvertFrom-Json
+                    $snapshotRows = @($snapshot.files)
+                    $snapshotRoots = @($snapshot.roots)
+                    if (-not (IsJsonInteger $snapshot.schema_version) -or [int64]$snapshot.schema_version -ne 1 -or
+                        -not (IsJsonInteger $snapshot.file_count) -or
+                        [int64]$snapshot.file_count -ne $snapshotRows.Count -or $snapshotRoots.Count -eq 0) {
+                        $levelErrors += "pre-snapshot schema/count/root inventory is invalid"
+                    } else {
+                        $currentRoots = @([System.IO.Path]::GetFullPath("$($snapshot.content_root)"))
+                        $projectDir = Split-Path -Parent $artifact.harness.project.path
+                        $pluginsDir = Join-Path $projectDir "Plugins"
+                        if (Test-Path -LiteralPath $pluginsDir -PathType Container) {
+                            foreach ($descriptor in @(Get-ChildItem -LiteralPath $pluginsDir -Recurse -Filter "*.uplugin" -File)) {
+                                $pluginContent = Join-Path $descriptor.Directory.FullName "Content"
+                                if (Test-Path -LiteralPath $pluginContent -PathType Container) {
+                                    $currentRoots += [System.IO.Path]::GetFullPath($pluginContent)
+                                }
+                            }
+                        }
+                        $currentRoots = @($currentRoots | Sort-Object -Unique)
+                        $recordedRoots = @($snapshotRoots | ForEach-Object { [System.IO.Path]::GetFullPath("$_") } |
+                            Sort-Object -Unique)
+                        if ($currentRoots.Count -ne $recordedRoots.Count -or
+                            @(Compare-Object -ReferenceObject $recordedRoots -DifferenceObject $currentRoots).Count -ne 0) {
+                            $levelErrors += "project content-root inventory changed after audit"
+                        }
+                        $recordByPath = @{}
+                        foreach ($row in $snapshotRows) {
+                            if (-not $row.path -or $recordByPath.ContainsKey("$($row.path)")) {
+                                $levelErrors += "pre-snapshot has a missing or duplicate path"
+                                break
+                            }
+                            $recordByPath["$($row.path)"] = $row
+                        }
+                        $currentContent = @()
+                        foreach ($root in $snapshotRoots) {
+                            if (-not (Test-Path -LiteralPath $root -PathType Container)) {
+                                $levelErrors += "snapshot root is missing: $root"
+                                continue
+                            }
+                            $currentContent += @(Get-ChildItem -LiteralPath $root -Recurse -File |
+                                Where-Object { $_.Extension -in @(".uasset", ".umap") })
+                        }
+                        $currentContent = @($currentContent | Sort-Object -Property FullName -Unique)
+                        $staleContent = @()
+                        foreach ($item in $currentContent) {
+                            $row = $recordByPath[$item.FullName]
+                            if (-not $row -or -not (IsJsonInteger $row.bytes) -or
+                                [int64]$row.bytes -ne [int64]$item.Length -or
+                                (Get-FileHash -Algorithm SHA256 -LiteralPath $item.FullName).Hash -ine "$($row.sha256)") {
+                                $staleContent += $item.FullName
+                            }
+                        }
+                        if ($currentContent.Count -ne $snapshotRows.Count -or $staleContent.Count -gt 0) {
+                            $levelErrors += "$($staleContent.Count) changed and $($currentContent.Count)/$($snapshotRows.Count) present project content packages"
+                        }
+                    }
+                } else {
+                    $levelErrors += "pre-snapshot artifact is missing or stale"
+                }
+                $levelState = if ($levelErrors.Count -eq 0) { "PASS" } else { "FAIL" }
+                $levelNote = if ($levelErrors.Count -eq 0) {
+                    "full UnrealEditor D3D11/SM5 audit; exact schema/checks and current content/harness hashes"
+                } else { $levelErrors -join "; " }
+                Gate "LEVEL.audit" $levelState "$($artifact.inventory.actors) actors / $($artifact.inventory.used_material_interfaces) materials" "PASS" $levelNote
+
+                $sectionSpecs = @(
+                    [pscustomobject]@{
+                        Name = "SURFACE.audit"; Property = "surfaces";
+                        Checks = @("all_render_materials_resolved", "all_render_materials_nondefault",
+                            "all_used_statistics_available", "all_pixel_instruction_counts_positive",
+                            "all_sampler_counts_nonnegative", "all_required_surface_roles_present",
+                            "all_material_packages_clean")
+                    },
+                    [pscustomobject]@{
+                        Name = "FOLIAGE.audit"; Property = "foliage";
+                        Checks = @("hism_components_present", "hism_instances_present",
+                            "all_hism_meshes_resolved", "all_hism_components_nonempty",
+                            "all_hism_materials_resolved", "all_hism_collision_disabled",
+                            "all_hism_render_eligible", "all_hism_usage_serialized",
+                            "all_hism_packages_clean", "all_hism_lods_present",
+                            "all_hism_cull_values_valid")
+                    }
+                )
+                foreach ($spec in $sectionSpecs) {
+                    $section = $artifact.sections.($spec.Property)
+                    $sectionErrors = @()
+                    $actualSectionChecks = @($section.checks.PSObject.Properties.Name)
+                    if ($actualSectionChecks.Count -ne $spec.Checks.Count -or
+                        @($spec.Checks | Where-Object { $_ -notin $actualSectionChecks }).Count -ne 0) {
+                        $sectionErrors += "section check inventory is not exact"
+                    }
+                    foreach ($checkName in $spec.Checks) {
+                        if (-not (IsTrueBoolean $section.checks.$checkName)) { $sectionErrors += "$checkName is not Boolean true" }
+                    }
+                    if ($section.status -cne "PASS") { $sectionErrors += "section status is $($section.status)" }
+                    if ($levelErrors.Count -gt 0) { $sectionErrors += "LEVEL.audit integrity is red" }
+                    $sectionState = if ($sectionErrors.Count -eq 0) { "PASS" } else { "FAIL" }
+                    if ($spec.Name -eq "SURFACE.audit") {
+                        $sectionValue = "$($artifact.inventory.used_material_interfaces) interfaces / $($artifact.inventory.material_slots) slots"
+                        $sectionPassNote = "every effective interface has full-renderer instruction/sampler statistics; rock/sand/water/bark/leaves present"
+                    } else {
+                        $sectionValue = "$($artifact.inventory.hism_components) HISM / $($artifact.inventory.hism_instances) instances / $($artifact.inventory.hism_unique_meshes) meshes"
+                        $sectionPassNote = "serialized effective usage flags, cull values and per-mesh LOD inventories verified"
+                    }
+                    Gate $spec.Name $sectionState $sectionValue "PASS" `
+                        $(if ($sectionErrors.Count -eq 0) { $sectionPassNote } else { $sectionErrors -join "; " })
+                }
+                continue
+            }
             $names = @($artifact.PSObject.Properties.Name)
             $artifactState = "INFO"
             if ($names -contains "ok") { $artifactState = if ($artifact.ok) { "PASS" } else { "FAIL" } }
@@ -432,14 +638,32 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
             Gate $pair[0] $artifactState (Get-Item $f).LastWriteTime.ToString("s") "PASS" $pair[1]
         } catch {
             Gate $pair[0] "FAIL" "invalid JSON" "readable evidence" ("$($pair[1]): " + $_.Exception.Message)
+            if ($pair[0] -eq "LEVEL.audit") {
+                Gate "SURFACE.audit" "FAIL" "invalid evidence" "PASS" "LEVEL.audit could not be validated"
+                Gate "FOLIAGE.audit" "FAIL" "invalid evidence" "PASS" "LEVEL.audit could not be validated"
+            }
         }
     } else { Gate $pair[0] "INFO" (Get-Item $f).LastWriteTime.ToString("s") "" "see file; its pass/fail is asserted by its automation test above" }
 }
 
-# ---- report --------------------------------------------------------------------------------------
-$gates | Format-Table -Property gate, state, value, need, note -AutoSize | Out-String -Width 260 | Write-Output
-$fails = ($gates | Where-Object { $_.state -eq "FAIL" }).Count
-$skips = ($gates | Where-Object { $_.state -eq "SKIP" }).Count
-[pscustomobject]@{ run_at = (Get-Date).ToString("s"); failing = $fails; skipped = $skips; gates = $gates } |
-    ConvertTo-Json -Depth 5 | Set-Content (Join-Path $gatesDir "latest.json") -Encoding utf8
-Write-Output "GATES failing=$fails skipped=$skips total=$($gates.Count)  ->  $gatesDir\latest.json"
+} catch {
+    Gate "RUNNER.error" "FAIL" "" "complete gate traversal" $_.Exception.Message
+} finally {
+    foreach ($auditName in @("LEVEL.audit", "SURFACE.audit", "FOLIAGE.audit")) {
+        $auditRows = @($gates | Where-Object { $_.gate -eq $auditName })
+        if ($auditRows.Count -eq 0) {
+            Gate $auditName "FAIL" "runner aborted" "PASS" "run_gates stopped before this audit row could be evaluated"
+        } elseif ($auditRows.Count -gt 1) {
+            $keep = $auditRows[-1]
+            $gates = @($gates | Where-Object { $_.gate -ne $auditName }) + @($keep)
+        }
+    }
+
+    # ---- report ----------------------------------------------------------------------------------
+    $gates | Format-Table -Property gate, state, value, need, note -AutoSize | Out-String -Width 260 | Write-Output
+    $fails = @($gates | Where-Object { $_.state -eq "FAIL" }).Count
+    $skips = @($gates | Where-Object { $_.state -eq "SKIP" }).Count
+    [pscustomobject]@{ run_at = (Get-Date).ToString("s"); failing = $fails; skipped = $skips; gates = $gates } |
+        ConvertTo-Json -Depth 5 | Set-Content (Join-Path $gatesDir "latest.json") -Encoding utf8
+    Write-Output "GATES failing=$fails skipped=$skips total=$($gates.Count)  ->  $gatesDir\latest.json"
+}
