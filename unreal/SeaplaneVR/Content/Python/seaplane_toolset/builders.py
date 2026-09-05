@@ -647,6 +647,20 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def set_review_game_view(enabled: bool) -> str:
+        """Toggle only the active editor viewport's Game View; verify native state and preserve assets/scene."""
+        _require(not _STATE["busy"], "A Seaplane tool call is already running")
+        before = _snapshot()
+        editor = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+        previous = editor.editor_get_game_view()
+        editor.editor_set_game_view(enabled)
+        current = editor.editor_get_game_view()
+        _require(current == enabled and _snapshot() == before, "Game View toggle changed scene or did not apply")
+        return json.dumps({"map": before["map"], "previous_game_view": previous,
+                           "game_view": current, "scene_unchanged": True, "acceptance_eligible": False})
+
+    @toolset_registry.tool_call
+    @staticmethod
     def preflight_foliage_pilot(run_id: str) -> str:
         """Read the first fixed tree prototype and validate transient import settings; no persistent mutation."""
         return _run("preflight_foliage_pilot", run_id)
