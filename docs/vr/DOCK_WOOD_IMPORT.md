@@ -89,6 +89,11 @@ during the subsequent explicit import. A missing enum/property/compiler result f
 persistent mutation; no guessed fallback or error suppression. This source preparation did
 not run that native preflight.
 
+The complete installed texture property plan and three native-default-only limits are
+listed in [DOCK_WOOD_TEXTURE_API.md](DOCK_WOOD_TEXTURE_API.md). Preflight probes all required
+texture property names and retains all failures before applying its supported settings.
+`CompressionNone` is protected from Python and is not reported as saved-value verified.
+
 APPLY accepts an empty destination or verifies a complete existing candidate without saving.
 Each synchronous TextureFactory import must return exactly its one canonical Texture2D. The
 factory retains its native Auto source mode; after import the recipe explicitly writes and reads

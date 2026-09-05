@@ -19,6 +19,19 @@ DEST_DIR = ROOT / "unreal/SeaplaneVR/Content" / C.DEST[6:]
 MODE = os.environ.get("SEAPLANE_DOCK_WOOD_MODE", "PREFLIGHT").upper()
 EVIDENCE = Path(os.environ.get("SEAPLANE_DOCK_WOOD_EVIDENCE", ROOT / "gates/dock_wood.json"))
 WANTED = {C.MASTER, C.GANGWAY} | {r["name"] for r in C.TEXTURES.values()}
+# Native defaults are kept separate from settings the Python recipe actually proves.
+# CompressionNone/NoCompression are UPROPERTY() without Edit/Blueprint visibility;
+# even their raw C++ names are denied by PropertyAccessUtil, not just missing aliases.
+NATIVE_DEFAULT_ONLY = {
+    "Texture.CompressionNone": {"expected_native_default": False,
+        "source": "Texture.cpp:172 initializes false; EditorFactories.cpp:4064 copies fresh TextureFactory.NoCompression",
+        "saved_value_and_pixel_format_readback": "UNVERIFIED; not exposed by the current Python recipe"},
+    "TextureFactory.NoCompression": {"expected_native_default": False,
+        "source": "TextureFactory.h:52 UPROPERTY() bitfield; fresh UObject initialization, no reused factory/import settings",
+        "python_read_or_write": False},
+    "TextureFactory.ColorSpaceMode": {"expected_native_default": "Auto",
+        "source": "EditorFactories.cpp:2847; only chooses Texture.SRGB, which this recipe explicitly writes/readbacks",
+        "python_read_or_write": False}}
 
 
 def package(name):
@@ -58,7 +71,7 @@ def texture_props(role):
         "mip_gen_settings": unreal.TextureMipGenSettings.TMGS_SIMPLE_AVERAGE,
         "filter": unreal.TextureFilter.TF_DEFAULT, "address_x": unreal.TextureAddress.TA_WRAP,
         "address_y": unreal.TextureAddress.TA_WRAP, "flip_green_channel": False, "never_stream": False,
-        "compression_none": False, "compression_no_alpha": True, "use_legacy_gamma": False,
+        "compression_no_alpha": True, "use_legacy_gamma": False,
         "adjust_brightness": 1.0, "adjust_brightness_curve": 1.0, "adjust_saturation": 1.0,
         "adjust_rgb_curve": 1.0, "adjust_vibrance": 0.0, "adjust_hue": 0.0,
         "adjust_min_alpha": 0.0, "adjust_max_alpha": 1.0}
@@ -269,7 +282,7 @@ def task_for(role):
     return task
 
 
-def preflight():
+def preflight(report):
     for method in ("create_material_expression", "connect_material_expressions", "connect_material_property",
         "get_material_expressions", "get_inputs_for_material_expression", "get_material_expression_input_names",
         "get_input_node_output_name_for_material_expression", "get_material_expression_output_names", "recompile_material",
@@ -277,9 +290,23 @@ def preflight():
         require(callable(getattr(MEL, method, None)), "missing material API: " + method)
     require(callable(getattr(unreal.Texture2D, "set_virtual_texture_streaming", None)), "missing native VT setter")
     textures = {}
+    # Probe the complete fixed property plan before applying it, so one unsupported
+    # alias cannot hide the rest of the installed API findings in another cycle.
+    probe = {"native_default_only": NATIVE_DEFAULT_ONLY, "roles": {}, "errors": []}
+    report["texture_api_preflight"] = probe
+    for role in C.TEXTURES:
+        textures[role] = unreal.new_object(unreal.Texture2D)
+        keys = [*texture_props(role), "virtual_texture_streaming", "asset_import_data"]
+        probe["roles"][role] = {"required_read_names": keys, "read_success": []}
+        for key in keys:
+            try:
+                textures[role].get_editor_property(key)
+                probe["roles"][role]["read_success"].append(key)
+            except Exception as exc:
+                probe["errors"].append(role + "." + key + ": " + str(exc))
+    require(not probe["errors"], "unsupported required texture property plan: " + " | ".join(probe["errors"]))
     for role in C.TEXTURES:
         task_for(role)  # Validate all reflected factory/task properties before any asset import.
-        textures[role] = unreal.new_object(unreal.Texture2D)
         set_texture(textures[role], role)
         verify_texture(textures[role], role, False)
     finish_texture_compilation()
@@ -318,7 +345,8 @@ def main():
         require((not files and not assets) or (set(files) == {n + ".uasset" for n in WANTED} and set(assets) == {package(n) for n in WANTED}), "partial/unexpected destination; retain failure, no overwrite")
         require(MODE != "AUDIT" or bool(files), "AUDIT requires complete saved derivative")
         report.update(authored_profile=profile, authored_sha256=C.identity(profile), source_hashes=inputs,
-                      protected_before=before, pre_files=files, api_preflight=preflight())
+                      protected_before=before, pre_files=files, native_default_only=NATIVE_DEFAULT_ONLY)
+        report["api_preflight"] = preflight(report)
         require(protected() == before, "protected assets changed in preflight")
         if MODE == "PREFLIGHT":
             report.update(result="PREFLIGHT_ONLY", ok=True)
