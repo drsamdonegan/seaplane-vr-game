@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "status": "HOST_WAVE_SOURCE_PASS",
+  "acceptance_eligible": false,
+  "schema_sha256": "674f8f0b32f9fa84d62909fb43b6c9a687021e1161013fe9891b3c51c9ad6f2d",
+  "equation_sha256": "70f9fb4e7df7d5e6e37b9c2a93135e3e8a570b153e22497a1d8c358104909f54",
+  "compiled_cpu": true,
+  "compiled_hlsl": true,
+  "gpu_executed": false,
+  "unreal_built": false,
+  "runtime_activated": false,
+  "golden_cases": 528,
+  "phase_times": [
+    0.0,
+    0.25,
+    1.0,
+    2.0,
+    7.0,
+    11.0,
+    17.0,
+    31.0
+  ],
+  "max_golden_errors": {
+    "HeightM": 1.4113710200547303e-14,
+    "NormalX": 1.2968061069429382e-09,
+    "NormalY": 1.0440699693692324e-10,
+    "NormalZ": 2.4471968895767304e-10,
+    "VelocityX": 4.9904524956900786e-14,
+    "VelocityY": 1.8318679906315083e-14,
+    "VelocityZ": 1.464266252693136e-08,
+    "HeightDx": 1.346092154408396e-09,
+    "HeightDy": 1.1418514744843122e-10,
+    "HeightDt": 1.4858300811937397e-08,
+    "Exposure": 5.551115123125783e-16
+  },
+  "host_controls": {
+    "count": 101162,
+    "max_finite_difference_error": 1.1614974981810633e-08,
+    "max_boundary_continuity_difference": 7.127166138187757e-05,
+    "max_double_rebase_height_error_m": 3.328625763215909e-08,
+    "max_rebased_float_height_error_m": 4.3547376702424145e-06,
+    "evaluate_100000_host_seconds": 0.0197097
+  },
+  "regeneration_no_diff": true,
+  "regeneration_preserves_mtime": true,
+  "mutation_controls_rejected": [
+    "unknown",
+    "nonfinite",
+    "direction",
+    "steepness",
+    "wavelength",
+    "capacity",
+    "blend_width",
+    "responses",
+    "unsupported_schema_keyword",
+    "compiled_missing_exposure_derivative"
+  ],
+  "generated_coefficients": [
+    {
+      "DirectionX": 0.6,
+      "DirectionY": 0.8,
+      "AmplitudeM": 0.18,
+      "WaveNumberPerM": 0.5235987755982988,
+      "AngularFrequencyRadps": 2.2663856663461566,
+      "Steepness": 0.0,
+      "PhaseOffsetRad": 0.2,
+      "CalmResponse": 0.07,
+      "ChannelResponse": 0.45,
+      "OpenResponse": 1.0
+    },
+    {
+      "DirectionX": -0.8,
+      "DirectionY": 0.6,
+      "AmplitudeM": 0.07,
+      "WaveNumberPerM": 1.2566370614359172,
+      "AngularFrequencyRadps": 3.5110695767367455,
+      "Steepness": 0.0,
+      "PhaseOffsetRad": 1.1,
+      "CalmResponse": 0.08,
+      "ChannelResponse": 0.55,
+      "OpenResponse": 1.0
+    },
+    {
+      "DirectionX": 1.0,
+      "DirectionY": 0.0,
+      "AmplitudeM": 0.025,
+      "WaveNumberPerM": 3.141592653589793,
+      "AngularFrequencyRadps": 5.551488442905729,
+      "Steepness": 0.0,
+      "PhaseOffsetRad": 2.4,
+      "CalmResponse": 0.12,
+      "ChannelResponse": 0.65,
+      "OpenResponse": 1.0
+    }
+  ],
+  "compilers": [
+    {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "sha256": "88c8344236a27a6e727e0a8edc49aaa2690bdc7a9464b9d18cc7abe70a9f1c0d",
+      "output_sha256": "7225f5050dd7b33b79caaef6162ca5d32884595cf81d483046a100abf7c4add7"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\dxc.exe",
+      "sha256": "7c6918a0e2d4e437629fa8549f5ce800970494780f363bbbe1e3d3034f435aee",
+      "output_sha256": "40ead1d92393946b66c6f3da932961371e842b828d8d6442b8fb0da28578a52c"
+    }
+  ],
+  "limitations": [
+    "Zero horizontal-displacement heightfield, not full Gerstner; world-XY inverse is identity.",
+    "Linear horizontal orbital velocity with vertical kinematic correction; no nonlinear potential-flow or bathymetry claim.",
+    "Exposure dimensions are initial source knobs and require calibration to the accepted navigation/world geometry.",
+    "Standalone HLSL compilation and float CPU emulation do not prove GPU numerical, production WPO/LOD/ring, material or stereo parity.",
+    "Renderer must upload one schema, anchor and solver timestamp coherently; no subsystem, material, MPC or flight-kernel activation.",
+    "Host timing is informational; no Unreal per-substep query performance acceptance."
+  ],
+  "source_bindings": [
+    {
+      "path": "scripts/water/waves.json",
+      "sha256": "af21f81401159829771ae02e985f48ab6bb6530ef5d98852bc3bacc8c17cb778"
+    },
+    {
+      "path": "scripts/water/wave_schema.json",
+      "sha256": "debfff9ecd3d8f56860bf5004bd3037aff182e931ac11353fae6c34cf591f99e"
+    },
+    {
+      "path": "scripts/water/generate_wave_eval.py",
+      "sha256": "a9abcb5b18036ad1d71099ed689d2c0a04831c07ada970cf4eca18a527192717"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaveEval.generated.h",
+      "sha256": "ad2244ed34dd00cc0d961a8e478e0e67e32ca6bc4880ca8ede6e23563e9d7aac"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Shaders/Private/WaveEval.generated.ush",
+      "sha256": "1a2c756b7edfb2cef86a6e8051cb985abde132d5eb9e8766785a2715eb12178c"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaveRenderSnapshot.h",
+      "sha256": "262996608460dcd27cfb1976ce52005b4929a9ce14d8de60a6e667fc1a42515b"
+    },
+    {
+      "path": "docs/audits/2026-09-05-wave-source/check_waves.py",
+      "sha256": "df6b2d89db4547962d737c749454373424cb14dc612a373d52be8656ced0e344"
+    },
+    {
+      "path": "docs/audits/2026-09-05-wave-source/wave_host.cpp",
+      "sha256": "cd418ec64977a1fade7910e534fa50f47660b58b360f7ef54115c6845098a250"
+    }
+  ]
+}
