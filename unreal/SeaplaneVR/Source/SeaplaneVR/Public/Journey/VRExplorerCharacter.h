@@ -50,6 +50,9 @@ public:
     UPROPERTY(VisibleAnywhere, Category="XR") TObjectPtr<USeaplaneSeatFollowComponent> SeatFollow;
     UPROPERTY(EditDefaultsOnly, Category="Input") TObjectPtr<UJourneyInputConfig> InputConfig;
     UPROPERTY(EditDefaultsOnly, Category="Input") bool bEnableDesktopFlightFallback = false;
+    // Explicit -flat development camera. This is never a tracked HMD or a VR acceptance path.
+    UPROPERTY(EditDefaultsOnly, Category="Desktop", meta=(ClampMin="120", ClampMax="200")) float DesktopEyeHeightCm = 170.0f;
+    UPROPERTY(EditDefaultsOnly, Category="Desktop", meta=(ClampMin="0.01", ClampMax="2")) float DesktopMouseSensitivity = 0.12f;
     UPROPERTY(EditDefaultsOnly, Category="Comfort", meta=(ClampMin="0.15", ClampMax="0.30")) float FadeSeconds = 0.2f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float GripAcquireThreshold = 0.75f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float GripReleaseThreshold = 0.25f;
@@ -61,6 +64,7 @@ public:
     UPROPERTY(EditDefaultsOnly, Category="Boarding") FVector SeatAdjustmentCm = FVector::ZeroVector;
 
     UFUNCTION(BlueprintPure, Category="Journey") EExplorerState GetJourneyState() const { return State; }
+    UFUNCTION(BlueprintPure, Category="Journey") bool IsFlatDevelopmentMode() const { return bFlatDevelopment; }
     UFUNCTION(BlueprintCallable, Category="Journey") void SetApproachAircraft(ASeaplaneJourneyAircraft* Candidate);
     UFUNCTION(BlueprintCallable, Category="Journey") bool RequestBoard();
     UFUNCTION(BlueprintCallable, Category="Journey") bool ConfirmSittingOrResume();
@@ -86,7 +90,8 @@ private:
     void OnApplicationDeactivated();
     void OnApplicationReactivated();
     void OnReferenceSpaceReset();
-    bool ReadHeadPose(FTransform& Pose) const;
+    bool ReadViewPose(FTransform& Pose) const;
+    void UpdateDesktopView();
     bool HasFocusAndControllers() const;
     bool IsHeadClear(const FVector& WorldHead) const;
     bool IsHandReachClear(const FVector& GripWorld, const FVector& AnchorWorld) const;
@@ -123,6 +128,7 @@ private:
     bool bFloorReady = false;
     bool bLocalFloorFallback = false;
     bool bApplicationActive = true;
+    bool bFlatDevelopment = false;
     bool bFollowingSeat = false;
     bool bSeatCalibrated = false;
     bool bReferenceResetPending = false;
