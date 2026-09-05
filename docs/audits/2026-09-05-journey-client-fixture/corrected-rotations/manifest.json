@@ -1,0 +1,283 @@
+{
+  "status": "PASS_SAVED_ROTATION_AND_MEASURED_SPAWN_REPAIR_FRESH_REOPEN",
+  "acceptance_eligible": false,
+  "runs": {
+    "journey-rotation-fixture-repair-1": {
+      "pid": 36416,
+      "mode": "REPAIR",
+      "builder_sha256": "8c8eb9ee60fd1763479ed62b65f26b611af7be1f7a20a15e8bfaa190fb21d888",
+      "started_utc": "2026-09-05T10:29:07.282313+00:00",
+      "completed_utc": "2026-09-05T10:29:08.345280+00:00"
+    },
+    "journey-rotation-fixture-fresh-audit-1": {
+      "pid": 3896,
+      "mode": "AUDIT",
+      "builder_sha256": "fb497852aa0c9ecbdb14ffecf970bc16012226769bb37dd0a9bb0ac21b71ab31",
+      "started_utc": "2026-09-05T10:30:29.973785+00:00",
+      "completed_utc": "2026-09-05T10:30:30.770041+00:00"
+    },
+    "p1j-corrected-fixture-fresh-audit-1": {
+      "pid": 3896,
+      "mode": "AUDIT",
+      "builder_sha256": "f64d9c3d88047ab9fdf7d937600bde8b79f78ab93fc41254edc0bbec8d3e7389",
+      "started_utc": "2026-09-05T10:30:30.853116+00:00",
+      "completed_utc": "2026-09-05T10:30:31.693878+00:00"
+    }
+  },
+  "retained_editor_actors": 6,
+  "spawned_or_retired_actors": 0,
+  "map_sha256": "12cde18511c6aef95a1130893244d4ebf2ff598fa5ab7572dda1d9ef3217faaf",
+  "authored_identity_sha256": "faa30b96e22ecca995825a7b2b602c64d8398479bec70bcce2a799c8f3c929d9",
+  "scope": "Two world rotations, fixture Start208\u2192210cm and authored identity tag; light and other actors/assets unchanged.",
+  "prior_orientation_claims": "Old shared positional-constructor fixture world-rotation PASS is invalid; raw prior archives remain unchanged.",
+  "limits": "Editor persistence only. Full dependency byte hashes remain in raw receipts; large asset/DLL closure is not duplicated. Client2 outcome is separate.",
+  "payloads": [
+    {
+      "source": "gates/journey-fixture-bindings-v2.json",
+      "archive": "gates/journey-fixture-bindings-v2.json",
+      "bytes": 604,
+      "sha256": "395d20b2e48a527d9e7d42b8389c9512481d7b85b72eca32fd7e0f99fc45fe6e"
+    },
+    {
+      "source": "gates/mcp/journey-rotation-fixture-fresh-audit-1/builder.json",
+      "archive": "gates/mcp/journey-rotation-fixture-fresh-audit-1/builder.json",
+      "bytes": 380630,
+      "sha256": "fb497852aa0c9ecbdb14ffecf970bc16012226769bb37dd0a9bb0ac21b71ab31"
+    },
+    {
+      "source": "gates/mcp/journey-rotation-fixture-fresh-audit-1/receipt.json",
+      "archive": "gates/mcp/journey-rotation-fixture-fresh-audit-1/receipt.json",
+      "bytes": 4433,
+      "sha256": "ba5fe360ce0e6a150e7212a5073f7da85dfc6f8fd72a8d458c1a7bc31eace865"
+    },
+    {
+      "source": "gates/mcp/journey-rotation-fixture-repair-1/builder.json",
+      "archive": "gates/mcp/journey-rotation-fixture-repair-1/builder.json",
+      "bytes": 727701,
+      "sha256": "8c8eb9ee60fd1763479ed62b65f26b611af7be1f7a20a15e8bfaa190fb21d888"
+    },
+    {
+      "source": "gates/mcp/journey-rotation-fixture-repair-1/receipt.json",
+      "archive": "gates/mcp/journey-rotation-fixture-repair-1/receipt.json",
+      "bytes": 4420,
+      "sha256": "996fb085f873a5bc27d9408c7ba875fac2126832c7416638f972e3349eae9e14"
+    },
+    {
+      "source": "gates/mcp/journey-spawn-probe-2/builder.json",
+      "archive": "gates/mcp/journey-spawn-probe-2/builder.json",
+      "bytes": 144456,
+      "sha256": "ba1ba8fa49c190b4dba1a1c3984a61658493d4dd9b6bdb9018cc8ddbde3bb9f6"
+    },
+    {
+      "source": "gates/mcp/p1j-corrected-fixture-fresh-audit-1/builder.json",
+      "archive": "gates/mcp/p1j-corrected-fixture-fresh-audit-1/builder.json",
+      "bytes": 225196,
+      "sha256": "f64d9c3d88047ab9fdf7d937600bde8b79f78ab93fc41254edc0bbec8d3e7389"
+    },
+    {
+      "source": "gates/mcp/p1j-corrected-fixture-fresh-audit-1/receipt.json",
+      "archive": "gates/mcp/p1j-corrected-fixture-fresh-audit-1/receipt.json",
+      "bytes": 3608,
+      "sha256": "3ed09a3a9e70d40f87e830d7344c8c51edb37694b7c56e7353d2c4ca21a42eb5"
+    },
+    {
+      "source": "scripts/game/aircraft_fbx_names.py",
+      "archive": "scripts/game/aircraft_fbx_names.py",
+      "bytes": 3213,
+      "sha256": "75ca197e4cf8a1e1456196f76a0c2bde71ee6aac91545cd455d73d8d2c224b7c"
+    },
+    {
+      "source": "scripts/game/aircraft_import_profile.py",
+      "archive": "scripts/game/aircraft_import_profile.py",
+      "bytes": 10343,
+      "sha256": "da5650bb0672cfcd2ab4a767691e30b2728d6864a26402435f3bfc62dbfed0a3"
+    },
+    {
+      "source": "scripts/game/aircraft_profiles/s21_boarding_traversal_v1.json",
+      "archive": "scripts/game/aircraft_profiles/s21_boarding_traversal_v1.json",
+      "bytes": 72550,
+      "sha256": "07c7bdc57df9abd5e130099fe16cd784d8f5f6416889f6e333ef17b8fe5a78a9"
+    },
+    {
+      "source": "scripts/game/aircraft_profiles/s21_l1_recovered.json",
+      "archive": "scripts/game/aircraft_profiles/s21_l1_recovered.json",
+      "bytes": 36492,
+      "sha256": "ac0db1d3bc4160d54ae358e22703049a551b58a1d78227c894b7ee3ad88f8711"
+    },
+    {
+      "source": "scripts/game/audit_navigation_scene.py",
+      "archive": "scripts/game/audit_navigation_scene.py",
+      "bytes": 20733,
+      "sha256": "1ad8ca7456ef790c3236699e380367b402bd2969f77aa4814e3aeab81dd5d3e1"
+    },
+    {
+      "source": "scripts/game/import_journey_traversal.py",
+      "archive": "scripts/game/import_journey_traversal.py",
+      "bytes": 12888,
+      "sha256": "7e5794c1c3797d02e38e6c99c1ff5ac161c91858d4e0a91ed4ddac0db858e631"
+    },
+    {
+      "source": "scripts/game/import_s21.py",
+      "archive": "scripts/game/import_s21.py",
+      "bytes": 34492,
+      "sha256": "1d1109035e06d6def2d0ea1993af888cf4464bcc6ed645a00d8904e45d00c701"
+    },
+    {
+      "source": "scripts/game/import_s21_l1.py",
+      "archive": "scripts/game/import_s21_l1.py",
+      "bytes": 12252,
+      "sha256": "f9729f722f19096c671a8fc2bf85295df66f5a8cbaaa0c57f7231e9909a968d7"
+    },
+    {
+      "source": "scripts/game/journey_boarding_profile.py",
+      "archive": "scripts/game/journey_boarding_profile.py",
+      "bytes": 6602,
+      "sha256": "833b8b33f7b182adbda27ba64af7eae95c1b34e3c301254885d985e69e0bc286"
+    },
+    {
+      "source": "scripts/game/journey_fixture_identity.py",
+      "archive": "scripts/game/journey_fixture_identity.py",
+      "bytes": 6411,
+      "sha256": "88c42168604b6ac9d7684005ba99225ba9509f5175c878579b20604fe2f1bf51"
+    },
+    {
+      "source": "scripts/game/journey_pose_math.py",
+      "archive": "scripts/game/journey_pose_math.py",
+      "bytes": 2464,
+      "sha256": "7fbca831e847de48e574768c67a32e8d6c902478d9b98d1efdd5cca957658331"
+    },
+    {
+      "source": "scripts/game/journey_spawn_clearance.py",
+      "archive": "scripts/game/journey_spawn_clearance.py",
+      "bytes": 2178,
+      "sha256": "63b25816f2d572ad49596271f9a838c27071bd1477b2797cb9fa75ee2b897021"
+    },
+    {
+      "source": "scripts/game/make_journey_aircraft_visual.py",
+      "archive": "scripts/game/make_journey_aircraft_visual.py",
+      "bytes": 12235,
+      "sha256": "2ed6f720147e21c32ba4e8c5f8721c592ea436837b2da4d4e61f0195dacc54a0"
+    },
+    {
+      "source": "scripts/game/make_journey_client_fixture.py",
+      "archive": "scripts/game/make_journey_client_fixture.py",
+      "bytes": 60706,
+      "sha256": "a40826c50ed5777a5e20b4695c2ea69486567275b7c2bfe825c3c56d259ec522"
+    },
+    {
+      "source": "scripts/game/make_journey_fixture_visual.py",
+      "archive": "scripts/game/make_journey_fixture_visual.py",
+      "bytes": 10922,
+      "sha256": "c81301359ce8747707f75d9b009ee1b6bc4d0e1fbd735b76be100cb0acace73c"
+    },
+    {
+      "source": "scripts/game/make_journey_mooring_socket.py",
+      "archive": "scripts/game/make_journey_mooring_socket.py",
+      "bytes": 15888,
+      "sha256": "1eca5b2a2dd455d8dca0b9fc7c9cdaefd1080e8e96433be1ea6c12f8406ab4bf"
+    },
+    {
+      "source": "scripts/game/make_navigation_scene.py",
+      "archive": "scripts/game/make_navigation_scene.py",
+      "bytes": 38105,
+      "sha256": "164f8a1c92c77886031cadec55b848a5d76f210705053af1af64f5e01a031192"
+    },
+    {
+      "source": "scripts/game/navigation_scene_contract.py",
+      "archive": "scripts/game/navigation_scene_contract.py",
+      "bytes": 10842,
+      "sha256": "68348f22ff0470d494d8e718f8c1b924756c496f25c8292c8567df965e962cb3",
+      "retrieval": "Reviewed54265cd two-pin change reversed while preserving original mixed newlines; exact receipt hash matched"
+    },
+    {
+      "source": "scripts/game/navigation_scene_profile.py",
+      "archive": "scripts/game/navigation_scene_profile.py",
+      "bytes": 9349,
+      "sha256": "1ca6eebe3ca04d51bd293562c0b14c9181d58fd6c29b15c0adc516ab1d2fbd76"
+    },
+    {
+      "source": "scripts/game/repair_journey_rotations.py",
+      "archive": "scripts/game/repair_journey_rotations.py",
+      "bytes": 17737,
+      "sha256": "688c1df75ae31094bbfa41469446caa0e6e19d22a517ce36f906439e165537a3"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Content/Python/init_unreal.py",
+      "archive": "unreal/SeaplaneVR/Content/Python/init_unreal.py",
+      "bytes": 934,
+      "sha256": "83770a62b8075bbce21c4617681ddb69cffcc61a18a5819743f60562868bb1ec"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Content/Python/seaplane_toolset/__init__.py",
+      "archive": "unreal/SeaplaneVR/Content/Python/seaplane_toolset/__init__.py",
+      "bytes": 209,
+      "sha256": "a69bdf02cd8b34ad018a4477e388c6c99fe44a1544286f65fc08837db72df86f"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py",
+      "archive": "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py",
+      "bytes": 50231,
+      "sha256": "829a0fe779c5ac82129c51be36186a1f23b1c3d00367a337ff3811a10ad3f94b"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Content/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.uasset",
+      "archive": "unreal/SeaplaneVR/Content/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.uasset",
+      "bytes": 1419,
+      "sha256": "d4530e1e456abdb29bd7ca310c7543ba85f52968739b30ea4a92f4ce4a17e8a9"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_JourneyClientFixture.umap",
+      "archive": "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_JourneyClientFixture.umap",
+      "bytes": 44381,
+      "sha256": "12cde18511c6aef95a1130893244d4ebf2ff598fa5ab7572dda1d9ef3217faaf"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp",
+      "bytes": 15638,
+      "sha256": "c04c2c4fca7ec5fb3acfad3197d80a303ab8648b1a10e3832780264daec6291d"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyAircraft.cpp",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyAircraft.cpp",
+      "bytes": 18520,
+      "sha256": "67eea16a0600bc9497ff21d82c2ab00109330b48a5604f6b333ff7802d87736e"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/WaterSurfaceSubsystem.cpp",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/WaterSurfaceSubsystem.cpp",
+      "bytes": 2349,
+      "sha256": "76f4246fe93ebf7d30aed5c13ebccc8bb760e3c39aa64674657a3a40f995c898"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h",
+      "bytes": 9162,
+      "sha256": "9c79cb4df536e8b3cd5b75e57a1a1f32dea3005fab6f52b5d4bf872044143118"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneJourneyAircraft.h",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneJourneyAircraft.h",
+      "bytes": 6315,
+      "sha256": "3ef301cf2e305aa2d663180b33bd6460e090260ee713cf09465894819a879deb"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaterSurfaceSubsystem.h",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaterSurfaceSubsystem.h",
+      "bytes": 2795,
+      "sha256": "801ca33a5b7be07679af452a665f505e7e11511ce42d95e9b773b375f82e7b01"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneNavigationAuditLibrary.cpp",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneNavigationAuditLibrary.cpp",
+      "bytes": 8512,
+      "sha256": "533d1746816944cde33533755338e4e0902356b77139aab0c92993883f2566a6"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Public/Audit/SeaplaneNavigationAuditLibrary.h",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Public/Audit/SeaplaneNavigationAuditLibrary.h",
+      "bytes": 801,
+      "sha256": "06d02ef29975c846e7332f866376d6ec13a927fe0239ebb136341a021e511db2"
+    }
+  ]
+}
