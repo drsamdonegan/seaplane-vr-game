@@ -92,11 +92,13 @@ def _inputs(operation, bundle_id):
         script = SCRIPT_ROOT / "make_journey_input.py"
         source.append(SCRIPT_ROOT / "journey_input_profile.py")
         environment = {"SEAPLANE_JOURNEY_INPUT_MODE": "APPLY" if operation == "make_journey_input" else "AUDIT"}
-    elif operation in ("import_s21_l1", "make_journey_aircraft_visual"):
-        script = SCRIPT_ROOT / (operation + ".py")
+    elif operation in ("import_s21_l1", "make_journey_aircraft_visual", "make_journey_mooring_socket", "audit_journey_mooring_socket"):
+        script = SCRIPT_ROOT / (("make_journey_mooring_socket" if operation == "audit_journey_mooring_socket" else operation) + ".py")
         source.extend([SCRIPT_ROOT / "import_s21.py", SCRIPT_ROOT / "aircraft_import_profile.py", SCRIPT_ROOT / "aircraft_fbx_names.py"])
-        if operation == "make_journey_aircraft_visual":
+        if operation != "import_s21_l1":
             source.append(SCRIPT_ROOT / "import_s21_l1.py")
+        if operation in ("make_journey_mooring_socket", "audit_journey_mooring_socket"):
+            environment = {"SEAPLANE_JOURNEY_MOORING_MODE": "AUDIT" if operation.startswith("audit_") else "APPLY"}
         profile = SCRIPT_ROOT / "aircraft_profiles" / "s21_l1_recovered.json"
         data = json.loads(profile.read_text(encoding="utf-8"))
         _require(data.get("profile_id") == "S21-L1-recovered-12234a1-v1", "Unexpected L1 profile")
@@ -178,6 +180,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     if script:
         evidence_key = ("SEAPLANE_AIRCRAFT_IMPORT_EVIDENCE" if operation in ("import_s21_l0", "import_s21_l1")
                         else "SEAPLANE_JOURNEY_VISUAL_EVIDENCE" if operation == "make_journey_aircraft_visual"
+                        else "SEAPLANE_JOURNEY_MOORING_EVIDENCE" if operation in ("make_journey_mooring_socket", "audit_journey_mooring_socket")
                         else "SEAPLANE_JOURNEY_INPUT_EVIDENCE" if operation in ("make_journey_input", "audit_journey_input")
                         else "SEAPLANE_LIGHTING_EVIDENCE" if operation == "restore_lighting"
                         else "SEAPLANE_WORLD_EVIDENCE")
@@ -293,6 +296,18 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def make_journey_aircraft_visual(run_id: str) -> str:
         """Create or audit the recovered L1 visual Blueprint; no scene, collision or boarding authorization changes."""
         return _run("make_journey_aircraft_visual", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def make_journey_mooring_socket(run_id: str) -> str:
+        """Create the fixed Hull socket derivative; no original mesh, Blueprint or map changes."""
+        return _run("make_journey_mooring_socket", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_journey_mooring_socket(run_id: str) -> str:
+        """Read-only verification of the fixed Hull socket derivative and original source assets."""
+        return _run("audit_journey_mooring_socket", run_id)
 
     @toolset_registry.tool_call
     @staticmethod
