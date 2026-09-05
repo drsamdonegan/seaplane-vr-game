@@ -171,14 +171,9 @@ def main():
             require(unreal.BlueprintEditorLibrary.compile_blueprint(blueprint), "Journey visual Blueprint compile failed")
             evidence["action"] = "created"
         evidence["components"] = verify(subsystem, blueprint, profile, assets)
-        package = ROOT / "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/Journey" / (NAME + ".uasset")
-        if not package.is_file():
-            # A previous failed readback may leave this newly created asset only
-            # in memory. Exact verification above permits completing its save.
-            require(unreal.BlueprintEditorLibrary.compile_blueprint(blueprint), "Verified Blueprint compile failed")
+        if not exists:
             require(unreal.EditorAssetLibrary.save_loaded_asset(blueprint, False), "Blueprint save failed")
-            if exists:
-                evidence["action"] = "verified_unsaved_asset_then_saved"
+        package = ROOT / "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/Journey" / (NAME + ".uasset")
         require(package.is_file(), "Blueprint package was not persisted")
         evidence.update(ok=True, result="PASS", package_sha256=hashlib.sha256(package.read_bytes()).hexdigest())
     except Exception as error:
