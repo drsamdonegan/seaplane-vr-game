@@ -1,5 +1,14 @@
 {
   "_schema_version": 1,
+  "foliage_runtime_v1": {
+    "screen_sizes": [1, 0.15, 0.05, 0.01],
+    "start_cull_distance_cm": 0,
+    "end_cull_distance_cm": 150000,
+    "collision_profile": "NoCollision",
+    "cast_shadow": true,
+    "scale": [1, 1, 1],
+    "instancing_seed": 42173
+  },
   "_decision": "P0.C1 one immutable game light rig; bearing 92 is the deliberate 180-degree consequence flip from the accepted A3 map's measured bearing 272",
   "_provenance": {
     "legacy_grade": "tools/unreal_art/g_final.json",

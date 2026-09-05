@@ -22,6 +22,8 @@ ROOT = PROJECT.parents[1]
 RUNS = ROOT / "gates" / "mcp"
 SCRIPT_ROOT = ROOT / "scripts" / "game"
 MAP = "/Game/SeaplaneVR/Maps/L_Island"
+FOLIAGE_ROLLOUT = ("preflight_foliage_rollout", "import_foliage_rollout", "audit_foliage_rollout")
+FOLIAGE_PLACEMENT = ("preflight_foliage_placement", "apply_foliage_placement", "audit_foliage_placement")
 
 
 def _require(condition, message):
@@ -83,7 +85,27 @@ def _inputs(operation, bundle_id):
     inputs, environment, bundle = [], {}, None
     if operation == "inspect_editor":
         return None, source, inputs, environment, bundle
-    if operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
+    if operation in FOLIAGE_ROLLOUT + FOLIAGE_PLACEMENT:
+        placement = operation in FOLIAGE_PLACEMENT
+        script = SCRIPT_ROOT / ("place_foliage_rollout.py" if placement else "import_foliage_rollout.py")
+        profile_path = SCRIPT_ROOT / "foliage_rollout_profile.py"
+        spec = importlib.util.spec_from_file_location("fixed_foliage_rollout_profile", profile_path)
+        contract = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(contract)
+        profile = contract.profile(ROOT)
+        source.extend(SCRIPT_ROOT / (name + ".py") for name in (
+            "foliage_rollout_profile", "import_foliage_rollout", "verify_foliage_rollout", "foliage_rollout_selftest",
+            "foliage_pilot_profile", "import_foliage_pilot", "verify_foliage_pilot", "verify_navigation_import",
+            "import_s21", "assign_production_cockpit", "cockpit_production_plan", "make_navigation_scene",
+            "navigation_scene_contract", "audit_navigation_scene"))
+        source.extend(ROOT / path for path in contract.native_source_bindings(ROOT))
+        inputs = [ROOT / path for path in {**profile["input_hashes"], **profile["protected_hashes"], **profile["pilot_hashes"]}]
+        if placement:
+            inputs.append(SCRIPT_ROOT / "game_tunables.json")
+        prefix = "SEAPLANE_FOLIAGE_PLACEMENT" if placement else "SEAPLANE_FOLIAGE_ROLLOUT"
+        environment[prefix + "_MODE"] = ("PREFLIGHT" if operation.startswith("preflight_") else
+                                         "AUDIT" if operation.startswith("audit_") else "APPLY" if placement else "IMPORT")
+    elif operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
         script = SCRIPT_ROOT / "import_foliage_pilot.py"
         profile_path = SCRIPT_ROOT / "foliage_pilot_profile.py"
         spec = importlib.util.spec_from_file_location("fixed_foliage_pilot_profile", profile_path)
@@ -372,7 +394,8 @@ def _dock_wood_result(result, mode, input_hashes):
 
 def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256="", navigation_assets_json="", navigation_previous_run_id="",
          rotation_target="", rotation_previous_run_id="", rotation_fixture_run_id="",
-         cockpit_previous_run_id="", cockpit_previous_sha256="", foliage_previous_run_id=""):
+         cockpit_previous_run_id="", cockpit_previous_sha256="", foliage_previous_run_id="",
+         foliage_mesh_audit_run_id="", foliage_scene_audit_run_id="", foliage_scene_audit_sha256=""):
     _identifier(run_id)
     _require(not _STATE["busy"], "A Seaplane tool call is already running")
     _require(operation != "build_island" or not _STATE["cleanup_started"],
@@ -382,6 +405,22 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
              "Save or explicitly resolve dirty packages before running a builder")
     script, source, inputs, environment, bundle = _inputs(operation, bundle_id)
     names = None
+    if operation in FOLIAGE_ROLLOUT + FOLIAGE_PLACEMENT:
+        _require(len(run_id) <= 40 and bool(foliage_previous_run_id) == (not operation.startswith("preflight_")),
+                 "Foliage rollout ID length/prior stage mismatch")
+        if foliage_previous_run_id:
+            _identifier(foliage_previous_run_id)
+            _require(len(foliage_previous_run_id) <= 40, "Foliage predecessor ID too long")
+        prefix = "SEAPLANE_FOLIAGE_PLACEMENT" if operation in FOLIAGE_PLACEMENT else "SEAPLANE_FOLIAGE_ROLLOUT"
+        environment.update({prefix + "_RUN_ID": run_id, prefix + "_PREVIOUS_RUN_ID": foliage_previous_run_id})
+        if operation in FOLIAGE_PLACEMENT:
+            for value in (foliage_mesh_audit_run_id, foliage_scene_audit_run_id):
+                _identifier(value)
+                _require(len(value) <= 40, "Foliage checkpoint ID too long")
+            _require(re.fullmatch(r"[0-9a-f]{64}", foliage_scene_audit_sha256) is not None, "Exact fresh surface SHA256 required")
+            environment.update(SEAPLANE_FOLIAGE_PLACEMENT_MESH_AUDIT_RUN_ID=foliage_mesh_audit_run_id,
+                               SEAPLANE_FOLIAGE_PLACEMENT_SCENE_AUDIT_RUN_ID=foliage_scene_audit_run_id,
+                               SEAPLANE_FOLIAGE_PLACEMENT_SCENE_AUDIT_SHA256=foliage_scene_audit_sha256)
     if operation in ("author_aircraft_surfaces", "apply_aircraft_surfaces", "audit_aircraft_surfaces"):
         has_previous = operation != "author_aircraft_surfaces"
         _require(bool(cockpit_previous_run_id) == has_previous and bool(cockpit_previous_sha256) == has_previous,
@@ -442,7 +481,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     source_hashes, input_hashes = _hashes(source), _hashes(inputs)
     # Binaries is an established storage junction outside the checkout. Bind this
     # exact project's DLL separately without relaxing source/bundle containment.
-    native_path = PROJECT / "Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll" if names is not None or operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot") else None
+    native_path = PROJECT / "Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll" if names is not None or operation in FOLIAGE_ROLLOUT + FOLIAGE_PLACEMENT + ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot") else None
     native_binding = ({"logical_path": str(native_path), "resolved_path": str(native_path.resolve(strict=True)),
                        "sha256": _hash(native_path)} if native_path else None)
     cleanup = (_cleanup_receipt(cleanup_run_id, cleanup_receipt_sha256, source_hashes, input_hashes, bundle_id)
@@ -450,6 +489,9 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     directory = _inside(RUNS / run_id, ROOT, exists=False)
     directory.mkdir(parents=True, exist_ok=False)
     receipt_path, raw = directory / "receipt.json", directory / "builder.json"
+    if operation in FOLIAGE_ROLLOUT + FOLIAGE_PLACEMENT:
+        raw = ROOT / "gates" / ("foliage-placement" if operation in FOLIAGE_PLACEMENT else "foliage-rollout") / run_id / "receipt.json"
+        _require(not raw.parent.exists(), "Preserve existing foliage rollout evidence")
     if operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
         raw = ROOT / "gates/foliage-pilot" / run_id / "receipt.json"
         _require(not raw.parent.exists(), "Preserve existing foliage pilot evidence")
@@ -489,7 +531,25 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
         if script:
             runpy.run_path(str(script), run_name="__seaplane_mcp_builder__")
             result = json.loads(raw.read_text(encoding="utf-8"))
-            if operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
+            if operation in FOLIAGE_ROLLOUT + FOLIAGE_PLACEMENT:
+                placement = operation in FOLIAGE_PLACEMENT
+                prefix = "SEAPLANE_FOLIAGE_PLACEMENT" if placement else "SEAPLANE_FOLIAGE_ROLLOUT"
+                mode = environment[prefix + "_MODE"]
+                expected = ({"PREFLIGHT": "PREFLIGHT_ONLY", "APPLY": "SAVED_PLACEMENT_VERIFIED", "AUDIT": "FRESH_PLACEMENT_VERIFIED"}
+                            if placement else {"PREFLIGHT": "PREFLIGHT_ONLY", "IMPORT": "NATIVE_COLLECTED_HOST_PENDING", "AUDIT": "FRESH_NATIVE_COLLECTED_HOST_PENDING"})[mode]
+                _require(result.get("ok") is True and result.get("status") == expected
+                         and result.get("schema") == ("foliage-placement-v1" if placement else "foliage-rollout-v1")
+                         and result.get("acceptance_eligible") is False and result.get("mode") == mode
+                         and result.get("run_id") == run_id and result.get("previous_run_id") == foliage_previous_run_id
+                         and result.get("editor_pid") == os.getpid(), "Fixed foliage rollout operation did not complete")
+                if not placement:
+                    _require(len(result.get("rows", {})) == 21 and result["after"]["dirty"] == [], "Incomplete foliage mesh inventory")
+                elif mode != "PREFLIGHT":
+                    _require(len(result.get("rows", [])) == 21 and result.get("instance_count") == 18367,
+                             "Incomplete foliage placement inventory")
+                receipt.update(native_result_path=str(raw), native_result_sha256=_hash(raw),
+                               native_readback_status=expected, host_verification_required=not placement and mode != "PREFLIGHT")
+            elif operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
                 expected = {"PREFLIGHT": "PREFLIGHT_ONLY", "IMPORT": "NATIVE_COLLECTED_HOST_PENDING",
                             "AUDIT": "FRESH_NATIVE_COLLECTED_HOST_PENDING"}[environment["SEAPLANE_FOLIAGE_PILOT_MODE"]]
                 _require(result.get("ok") is True and result.get("status") == expected
@@ -554,6 +614,13 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation in FOLIAGE_ROLLOUT + FOLIAGE_PLACEMENT:
+            expected_snapshot = dict(before)
+            if operation == "apply_foliage_placement":
+                expected_snapshot["actor_count"] += 21
+            _require(receipt["after"] == expected_snapshot
+                     and receipt["after"]["map"] == "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+                     "Foliage operation changed unexpected editor state or left unsaved packages")
         if operation in ("author_aircraft_surfaces", "apply_aircraft_surfaces", "audit_aircraft_surfaces"):
             _require(receipt["after"] == before and receipt["after"]["map"] == result["map"],
                      "Aircraft surfaces changed scene inventory/selection or left unsaved packages")
@@ -645,6 +712,47 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 
 @unreal.uclass()
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
+    @toolset_registry.tool_call
+    @staticmethod
+    def preflight_foliage_rollout(run_id: str) -> str:
+        """Read all21 fixed tree sources and verify the accepted pilot; no persistent mutation."""
+        return _run("preflight_foliage_rollout", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def import_foliage_rollout(run_id: str, previous_run_id: str) -> str:
+        """Create remaining20 reviewed tree derivatives and collect all21 for host correspondence."""
+        return _run("import_foliage_rollout", run_id, foliage_previous_run_id=previous_run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_foliage_rollout(run_id: str, previous_run_id: str) -> str:
+        """Read all21 saved derivatives in a fresh editor; host verification follows."""
+        return _run("audit_foliage_rollout", run_id, foliage_previous_run_id=previous_run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def preflight_foliage_placement(run_id: str, mesh_audit_run_id: str, scene_audit_run_id: str, scene_audit_sha256: str) -> str:
+        """Validate fixed foliage placement against fresh mesh and aircraft-surface evidence; no mutation."""
+        return _run("preflight_foliage_placement", run_id, foliage_mesh_audit_run_id=mesh_audit_run_id,
+                    foliage_scene_audit_run_id=scene_audit_run_id, foliage_scene_audit_sha256=scene_audit_sha256)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def apply_foliage_placement(run_id: str, previous_run_id: str, mesh_audit_run_id: str, scene_audit_run_id: str, scene_audit_sha256: str) -> str:
+        """Add21 fixed HISM actors and18367 reviewed instances; preserve existing scene and save only production map."""
+        return _run("apply_foliage_placement", run_id, foliage_previous_run_id=previous_run_id,
+                    foliage_mesh_audit_run_id=mesh_audit_run_id, foliage_scene_audit_run_id=scene_audit_run_id,
+                    foliage_scene_audit_sha256=scene_audit_sha256)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_foliage_placement(run_id: str, previous_run_id: str, mesh_audit_run_id: str, scene_audit_run_id: str, scene_audit_sha256: str) -> str:
+        """Read all18367 saved foliage poses and completed native HISM bounds in a fresh editor."""
+        return _run("audit_foliage_placement", run_id, foliage_previous_run_id=previous_run_id,
+                    foliage_mesh_audit_run_id=mesh_audit_run_id, foliage_scene_audit_run_id=scene_audit_run_id,
+                    foliage_scene_audit_sha256=scene_audit_sha256)
+
     @toolset_registry.tool_call
     @staticmethod
     def set_review_game_view(enabled: bool) -> str:
