@@ -1,0 +1,12 @@
+{
+  "bundle_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\island\\island-6a94452fb58f8072",
+  "error": "render/generated actor retained collision: GEN_Prop_SM_BeachTent QUERY_AND_PHYSICS",
+  "imports": {
+    "runs": []
+  },
+  "ok": false,
+  "phase": "preflight",
+  "result": "FAIL",
+  "schema_version": 1,
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\build_island_level.py\", line 1268, in <module>\n    RESULT = main()\n             ^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\build_island_level.py\", line 1261, in main\n    return preflight(manifest, bundle_facts)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\build_island_level.py\", line 1232, in preflight\n    saved_world_verification, saved_world_actors = verify_generated(\n                                                   ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\build_island_level.py\", line 1004, in verify_generated\n    fail(\"render/generated actor retained collision: %s %s\" %\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\build_island_level.py\", line 124, in fail\n    raise RuntimeError(message)\nRuntimeError: render/generated actor retained collision: GEN_Prop_SM_BeachTent QUERY_AND_PHYSICS\n"
+}

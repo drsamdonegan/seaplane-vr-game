@@ -1,0 +1,1396 @@
+{
+  "bundle_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\island\\island-6a94452fb58f8072",
+  "error": "Transform: Failed to convert parameter 'rotation' when calling function 'KismetMathLibrary.MakeTransform' on 'Default__KismetMathLibrary'\n  TypeError: NativizeProperty: Cannot nativize 'Quat' as 'Rotation' (StructProperty)\n    TypeError: NativizeStructInstance: Cannot nativize 'Quat' as 'Rotator'",
+  "imports": {
+    "runs": [
+      {
+        "destination": "/Game/Generated/Island/Sectors",
+        "import_offset_uniform_scale": 1.0,
+        "imported_object_paths": [
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_Arch.COLQ_SM_Island_Arch",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_Beach.COLQ_SM_Island_Beach",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_Cave_L.COLQ_SM_Island_Cave_L",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_Cave_R.COLQ_SM_Island_Cave_R",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_DeepSeabed.COLQ_SM_Island_DeepSeabed",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_EntranceSeabed.COLQ_SM_Island_EntranceSeabed",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_01.COLQ_SM_Island_InteriorCliff_01",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_02.COLQ_SM_Island_InteriorCliff_02",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_03.COLQ_SM_Island_InteriorCliff_03",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_04.COLQ_SM_Island_InteriorCliff_04",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_LagoonFloor.COLQ_SM_Island_LagoonFloor",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_F_L.COLQ_SM_Island_OuterCliff_F_L",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_F_R.COLQ_SM_Island_OuterCliff_F_R",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_L.COLQ_SM_Island_OuterCliff_L",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_R.COLQ_SM_Island_OuterCliff_R",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_Rear_L.COLQ_SM_Island_OuterCliff_Rear_L",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_Rear_R.COLQ_SM_Island_OuterCliff_Rear_R",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterShelf.COLQ_SM_Island_OuterShelf",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_Plateau_L.COLQ_SM_Island_Plateau_L",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_Plateau_R.COLQ_SM_Island_Plateau_R",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_Plateau_Rear.COLQ_SM_Island_Plateau_Rear",
+          "/Game/Generated/Island/Sectors/COLQ_SM_Island_RearRidge.COLQ_SM_Island_RearRidge",
+          "/Game/Generated/Island/Sectors/COLV_IslandMass.COLV_IslandMass",
+          "/Game/Generated/Island/Sectors/COLV_SeabedShelf.COLV_SeabedShelf",
+          "/Game/Generated/Island/Sectors/SM_Island_Arch.SM_Island_Arch",
+          "/Game/Generated/Island/Sectors/SM_Island_Beach.SM_Island_Beach",
+          "/Game/Generated/Island/Sectors/SM_Island_Cave_L.SM_Island_Cave_L",
+          "/Game/Generated/Island/Sectors/SM_Island_Cave_R.SM_Island_Cave_R",
+          "/Game/Generated/Island/Sectors/SM_Island_DeepSeabed.SM_Island_DeepSeabed",
+          "/Game/Generated/Island/Sectors/SM_Island_EntranceSeabed.SM_Island_EntranceSeabed",
+          "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_01.SM_Island_InteriorCliff_01",
+          "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_02.SM_Island_InteriorCliff_02",
+          "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_03.SM_Island_InteriorCliff_03",
+          "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_04.SM_Island_InteriorCliff_04",
+          "/Game/Generated/Island/Sectors/SM_Island_LagoonFloor.SM_Island_LagoonFloor",
+          "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_F_L.SM_Island_OuterCliff_F_L",
+          "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_F_R.SM_Island_OuterCliff_F_R",
+          "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_L.SM_Island_OuterCliff_L",
+          "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_R.SM_Island_OuterCliff_R",
+          "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_Rear_L.SM_Island_OuterCliff_Rear_L",
+          "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_Rear_R.SM_Island_OuterCliff_Rear_R",
+          "/Game/Generated/Island/Sectors/SM_Island_OuterShelf.SM_Island_OuterShelf",
+          "/Game/Generated/Island/Sectors/SM_Island_Plateau_L.SM_Island_Plateau_L",
+          "/Game/Generated/Island/Sectors/SM_Island_Plateau_R.SM_Island_Plateau_R",
+          "/Game/Generated/Island/Sectors/SM_Island_Plateau_Rear.SM_Island_Plateau_Rear",
+          "/Game/Generated/Island/Sectors/SM_Island_RearRidge.SM_Island_RearRidge"
+        ],
+        "imported_object_paths_role": "diagnostic_only",
+        "pipeline": {
+          "asset_type_sub_folders": "ok",
+          "bake_meshes": "ok",
+          "build_nanite": "ok",
+          "build_reversed_index_buffer": "ok",
+          "collision": "ok",
+          "combine_static_meshes_behavior": "ok",
+          "dst_lightmap_index": "ok",
+          "force_all_mesh_as_type": "ok",
+          "generate_lightmap_u_vs": "ok",
+          "import_materials": "ok",
+          "import_offset_uniform_scale": "ok",
+          "import_static_meshes": "ok",
+          "import_textures": "ok",
+          "recompute_normals": "ok",
+          "recompute_tangents": "ok",
+          "remove_degenerates": "ok",
+          "scene_name_sub_folder": "ok",
+          "src_lightmap_index": "ok",
+          "use_source_name_for_asset": "ok",
+          "vertex_color_import_option": "ok"
+        },
+        "resolution": {
+          "alias_conflicts": [],
+          "ambiguous": [],
+          "destination": "/Game/Generated/Island/Sectors",
+          "duplicate_object_paths": [],
+          "expected_names": [
+            "COLQ_SM_Island_Arch",
+            "COLQ_SM_Island_Beach",
+            "COLQ_SM_Island_Cave_L",
+            "COLQ_SM_Island_Cave_R",
+            "COLQ_SM_Island_DeepSeabed",
+            "COLQ_SM_Island_EntranceSeabed",
+            "COLQ_SM_Island_InteriorCliff_01",
+            "COLQ_SM_Island_InteriorCliff_02",
+            "COLQ_SM_Island_InteriorCliff_03",
+            "COLQ_SM_Island_InteriorCliff_04",
+            "COLQ_SM_Island_LagoonFloor",
+            "COLQ_SM_Island_OuterCliff_F_L",
+            "COLQ_SM_Island_OuterCliff_F_R",
+            "COLQ_SM_Island_OuterCliff_L",
+            "COLQ_SM_Island_OuterCliff_R",
+            "COLQ_SM_Island_OuterCliff_Rear_L",
+            "COLQ_SM_Island_OuterCliff_Rear_R",
+            "COLQ_SM_Island_OuterShelf",
+            "COLQ_SM_Island_Plateau_L",
+            "COLQ_SM_Island_Plateau_R",
+            "COLQ_SM_Island_Plateau_Rear",
+            "COLQ_SM_Island_RearRidge",
+            "COLV_IslandMass",
+            "COLV_SeabedShelf",
+            "SM_Island_Arch",
+            "SM_Island_Beach",
+            "SM_Island_Cave_L",
+            "SM_Island_Cave_R",
+            "SM_Island_DeepSeabed",
+            "SM_Island_EntranceSeabed",
+            "SM_Island_InteriorCliff_01",
+            "SM_Island_InteriorCliff_02",
+            "SM_Island_InteriorCliff_03",
+            "SM_Island_InteriorCliff_04",
+            "SM_Island_LagoonFloor",
+            "SM_Island_OuterCliff_F_L",
+            "SM_Island_OuterCliff_F_R",
+            "SM_Island_OuterCliff_L",
+            "SM_Island_OuterCliff_R",
+            "SM_Island_OuterCliff_Rear_L",
+            "SM_Island_OuterCliff_Rear_R",
+            "SM_Island_OuterShelf",
+            "SM_Island_Plateau_L",
+            "SM_Island_Plateau_R",
+            "SM_Island_Plateau_Rear",
+            "SM_Island_RearRidge"
+          ],
+          "invalid_returned_objects": [],
+          "missing": [],
+          "out_of_destination": [],
+          "provenance": "AssetImportTask.get_objects",
+          "resolved": {
+            "COLQ_SM_Island_Arch": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Arch.COLQ_SM_Island_Arch",
+            "COLQ_SM_Island_Beach": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Beach.COLQ_SM_Island_Beach",
+            "COLQ_SM_Island_Cave_L": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Cave_L.COLQ_SM_Island_Cave_L",
+            "COLQ_SM_Island_Cave_R": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Cave_R.COLQ_SM_Island_Cave_R",
+            "COLQ_SM_Island_DeepSeabed": "/Game/Generated/Island/Sectors/COLQ_SM_Island_DeepSeabed.COLQ_SM_Island_DeepSeabed",
+            "COLQ_SM_Island_EntranceSeabed": "/Game/Generated/Island/Sectors/COLQ_SM_Island_EntranceSeabed.COLQ_SM_Island_EntranceSeabed",
+            "COLQ_SM_Island_InteriorCliff_01": "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_01.COLQ_SM_Island_InteriorCliff_01",
+            "COLQ_SM_Island_InteriorCliff_02": "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_02.COLQ_SM_Island_InteriorCliff_02",
+            "COLQ_SM_Island_InteriorCliff_03": "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_03.COLQ_SM_Island_InteriorCliff_03",
+            "COLQ_SM_Island_InteriorCliff_04": "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_04.COLQ_SM_Island_InteriorCliff_04",
+            "COLQ_SM_Island_LagoonFloor": "/Game/Generated/Island/Sectors/COLQ_SM_Island_LagoonFloor.COLQ_SM_Island_LagoonFloor",
+            "COLQ_SM_Island_OuterCliff_F_L": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_F_L.COLQ_SM_Island_OuterCliff_F_L",
+            "COLQ_SM_Island_OuterCliff_F_R": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_F_R.COLQ_SM_Island_OuterCliff_F_R",
+            "COLQ_SM_Island_OuterCliff_L": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_L.COLQ_SM_Island_OuterCliff_L",
+            "COLQ_SM_Island_OuterCliff_R": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_R.COLQ_SM_Island_OuterCliff_R",
+            "COLQ_SM_Island_OuterCliff_Rear_L": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_Rear_L.COLQ_SM_Island_OuterCliff_Rear_L",
+            "COLQ_SM_Island_OuterCliff_Rear_R": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_Rear_R.COLQ_SM_Island_OuterCliff_Rear_R",
+            "COLQ_SM_Island_OuterShelf": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterShelf.COLQ_SM_Island_OuterShelf",
+            "COLQ_SM_Island_Plateau_L": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Plateau_L.COLQ_SM_Island_Plateau_L",
+            "COLQ_SM_Island_Plateau_R": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Plateau_R.COLQ_SM_Island_Plateau_R",
+            "COLQ_SM_Island_Plateau_Rear": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Plateau_Rear.COLQ_SM_Island_Plateau_Rear",
+            "COLQ_SM_Island_RearRidge": "/Game/Generated/Island/Sectors/COLQ_SM_Island_RearRidge.COLQ_SM_Island_RearRidge",
+            "COLV_IslandMass": "/Game/Generated/Island/Sectors/COLV_IslandMass.COLV_IslandMass",
+            "COLV_SeabedShelf": "/Game/Generated/Island/Sectors/COLV_SeabedShelf.COLV_SeabedShelf",
+            "SM_Island_Arch": "/Game/Generated/Island/Sectors/SM_Island_Arch.SM_Island_Arch",
+            "SM_Island_Beach": "/Game/Generated/Island/Sectors/SM_Island_Beach.SM_Island_Beach",
+            "SM_Island_Cave_L": "/Game/Generated/Island/Sectors/SM_Island_Cave_L.SM_Island_Cave_L",
+            "SM_Island_Cave_R": "/Game/Generated/Island/Sectors/SM_Island_Cave_R.SM_Island_Cave_R",
+            "SM_Island_DeepSeabed": "/Game/Generated/Island/Sectors/SM_Island_DeepSeabed.SM_Island_DeepSeabed",
+            "SM_Island_EntranceSeabed": "/Game/Generated/Island/Sectors/SM_Island_EntranceSeabed.SM_Island_EntranceSeabed",
+            "SM_Island_InteriorCliff_01": "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_01.SM_Island_InteriorCliff_01",
+            "SM_Island_InteriorCliff_02": "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_02.SM_Island_InteriorCliff_02",
+            "SM_Island_InteriorCliff_03": "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_03.SM_Island_InteriorCliff_03",
+            "SM_Island_InteriorCliff_04": "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_04.SM_Island_InteriorCliff_04",
+            "SM_Island_LagoonFloor": "/Game/Generated/Island/Sectors/SM_Island_LagoonFloor.SM_Island_LagoonFloor",
+            "SM_Island_OuterCliff_F_L": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_F_L.SM_Island_OuterCliff_F_L",
+            "SM_Island_OuterCliff_F_R": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_F_R.SM_Island_OuterCliff_F_R",
+            "SM_Island_OuterCliff_L": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_L.SM_Island_OuterCliff_L",
+            "SM_Island_OuterCliff_R": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_R.SM_Island_OuterCliff_R",
+            "SM_Island_OuterCliff_Rear_L": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_Rear_L.SM_Island_OuterCliff_Rear_L",
+            "SM_Island_OuterCliff_Rear_R": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_Rear_R.SM_Island_OuterCliff_Rear_R",
+            "SM_Island_OuterShelf": "/Game/Generated/Island/Sectors/SM_Island_OuterShelf.SM_Island_OuterShelf",
+            "SM_Island_Plateau_L": "/Game/Generated/Island/Sectors/SM_Island_Plateau_L.SM_Island_Plateau_L",
+            "SM_Island_Plateau_R": "/Game/Generated/Island/Sectors/SM_Island_Plateau_R.SM_Island_Plateau_R",
+            "SM_Island_Plateau_Rear": "/Game/Generated/Island/Sectors/SM_Island_Plateau_Rear.SM_Island_Plateau_Rear",
+            "SM_Island_RearRidge": "/Game/Generated/Island/Sectors/SM_Island_RearRidge.SM_Island_RearRidge"
+          },
+          "returned_object_count": 46,
+          "returned_objects": [
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_Arch",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Arch.COLQ_SM_Island_Arch",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_Beach",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Beach.COLQ_SM_Island_Beach",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_Cave_L",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Cave_L.COLQ_SM_Island_Cave_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_Cave_R",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Cave_R.COLQ_SM_Island_Cave_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_DeepSeabed",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_DeepSeabed.COLQ_SM_Island_DeepSeabed",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_EntranceSeabed",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_EntranceSeabed.COLQ_SM_Island_EntranceSeabed",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_InteriorCliff_01",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_01.COLQ_SM_Island_InteriorCliff_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_InteriorCliff_02",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_02.COLQ_SM_Island_InteriorCliff_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_InteriorCliff_03",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_03.COLQ_SM_Island_InteriorCliff_03",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_InteriorCliff_04",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_InteriorCliff_04.COLQ_SM_Island_InteriorCliff_04",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_LagoonFloor",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_LagoonFloor.COLQ_SM_Island_LagoonFloor",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_OuterCliff_F_L",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_F_L.COLQ_SM_Island_OuterCliff_F_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_OuterCliff_F_R",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_F_R.COLQ_SM_Island_OuterCliff_F_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_OuterCliff_L",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_L.COLQ_SM_Island_OuterCliff_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_OuterCliff_R",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_R.COLQ_SM_Island_OuterCliff_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_OuterCliff_Rear_L",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_Rear_L.COLQ_SM_Island_OuterCliff_Rear_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_OuterCliff_Rear_R",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterCliff_Rear_R.COLQ_SM_Island_OuterCliff_Rear_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_OuterShelf",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_OuterShelf.COLQ_SM_Island_OuterShelf",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_Plateau_L",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Plateau_L.COLQ_SM_Island_Plateau_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_Plateau_R",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Plateau_R.COLQ_SM_Island_Plateau_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_Plateau_Rear",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_Plateau_Rear.COLQ_SM_Island_Plateau_Rear",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Island_RearRidge",
+              "path": "/Game/Generated/Island/Sectors/COLQ_SM_Island_RearRidge.COLQ_SM_Island_RearRidge",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLV_IslandMass",
+              "path": "/Game/Generated/Island/Sectors/COLV_IslandMass.COLV_IslandMass",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLV_SeabedShelf",
+              "path": "/Game/Generated/Island/Sectors/COLV_SeabedShelf.COLV_SeabedShelf",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_Arch",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_Arch.SM_Island_Arch",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_Beach",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_Beach.SM_Island_Beach",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_Cave_L",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_Cave_L.SM_Island_Cave_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_Cave_R",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_Cave_R.SM_Island_Cave_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_DeepSeabed",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_DeepSeabed.SM_Island_DeepSeabed",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_EntranceSeabed",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_EntranceSeabed.SM_Island_EntranceSeabed",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_InteriorCliff_01",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_01.SM_Island_InteriorCliff_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_InteriorCliff_02",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_02.SM_Island_InteriorCliff_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_InteriorCliff_03",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_03.SM_Island_InteriorCliff_03",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_InteriorCliff_04",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_InteriorCliff_04.SM_Island_InteriorCliff_04",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_LagoonFloor",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_LagoonFloor.SM_Island_LagoonFloor",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_OuterCliff_F_L",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_F_L.SM_Island_OuterCliff_F_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_OuterCliff_F_R",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_F_R.SM_Island_OuterCliff_F_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_OuterCliff_L",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_L.SM_Island_OuterCliff_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_OuterCliff_R",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_R.SM_Island_OuterCliff_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_OuterCliff_Rear_L",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_Rear_L.SM_Island_OuterCliff_Rear_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_OuterCliff_Rear_R",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_OuterCliff_Rear_R.SM_Island_OuterCliff_Rear_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_OuterShelf",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_OuterShelf.SM_Island_OuterShelf",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_Plateau_L",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_Plateau_L.SM_Island_Plateau_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_Plateau_R",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_Plateau_R.SM_Island_Plateau_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_Plateau_Rear",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_Plateau_Rear.SM_Island_Plateau_Rear",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Island_RearRidge",
+              "path": "/Game/Generated/Island/Sectors/SM_Island_RearRidge.SM_Island_RearRidge",
+              "static_mesh": true
+            }
+          ],
+          "source_stem": "Island_Sectors",
+          "static_mesh_count": 46,
+          "unexpected": []
+        },
+        "resolver_sha256": "14ce948e212122000593bc12cadf1aaba8d0eb988fccdeee1b6cc758084517ee",
+        "source": "geometry/Island_Sectors.fbx",
+        "source_sha256": "cd20520457352db41f1f3d1f3b01f1d215847510bf40073d1e4dd18395b9837e",
+        "unit_contract": "pinned FBX centimetres via baked model scale; CSV/manifest metres convert separately"
+      },
+      {
+        "destination": "/Game/Generated/Island/Props",
+        "import_offset_uniform_scale": 1.0,
+        "imported_object_paths": [
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_00.COLQ_SM_Pier_Plank_00",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_01.COLQ_SM_Pier_Plank_01",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_02.COLQ_SM_Pier_Plank_02",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_03.COLQ_SM_Pier_Plank_03",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_04.COLQ_SM_Pier_Plank_04",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_05.COLQ_SM_Pier_Plank_05",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_06.COLQ_SM_Pier_Plank_06",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_07.COLQ_SM_Pier_Plank_07",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_08.COLQ_SM_Pier_Plank_08",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_09.COLQ_SM_Pier_Plank_09",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_10.COLQ_SM_Pier_Plank_10",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_11.COLQ_SM_Pier_Plank_11",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_12.COLQ_SM_Pier_Plank_12",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_13.COLQ_SM_Pier_Plank_13",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_00_L.COLQ_SM_Pier_Post_00_L",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_00_R.COLQ_SM_Pier_Post_00_R",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_01_L.COLQ_SM_Pier_Post_01_L",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_01_R.COLQ_SM_Pier_Post_01_R",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_02_L.COLQ_SM_Pier_Post_02_L",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_02_R.COLQ_SM_Pier_Post_02_R",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_03_L.COLQ_SM_Pier_Post_03_L",
+          "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_03_R.COLQ_SM_Pier_Post_03_R",
+          "/Game/Generated/Island/Props/COLV_LagoonPier.COLV_LagoonPier",
+          "/Game/Generated/Island/Props/SM_BeachTent.SM_BeachTent",
+          "/Game/Generated/Island/Props/SM_BeachTent_Entrance.SM_BeachTent_Entrance",
+          "/Game/Generated/Island/Props/SM_BeachUmbrella_Canopy.SM_BeachUmbrella_Canopy",
+          "/Game/Generated/Island/Props/SM_BeachUmbrella_Pole.SM_BeachUmbrella_Pole",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_00.SM_Pier_Plank_00",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_01.SM_Pier_Plank_01",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_02.SM_Pier_Plank_02",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_03.SM_Pier_Plank_03",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_04.SM_Pier_Plank_04",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_05.SM_Pier_Plank_05",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_06.SM_Pier_Plank_06",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_07.SM_Pier_Plank_07",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_08.SM_Pier_Plank_08",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_09.SM_Pier_Plank_09",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_10.SM_Pier_Plank_10",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_11.SM_Pier_Plank_11",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_12.SM_Pier_Plank_12",
+          "/Game/Generated/Island/Props/SM_Pier_Plank_13.SM_Pier_Plank_13",
+          "/Game/Generated/Island/Props/SM_Pier_Post_00_L.SM_Pier_Post_00_L",
+          "/Game/Generated/Island/Props/SM_Pier_Post_00_R.SM_Pier_Post_00_R",
+          "/Game/Generated/Island/Props/SM_Pier_Post_01_L.SM_Pier_Post_01_L",
+          "/Game/Generated/Island/Props/SM_Pier_Post_01_R.SM_Pier_Post_01_R",
+          "/Game/Generated/Island/Props/SM_Pier_Post_02_L.SM_Pier_Post_02_L",
+          "/Game/Generated/Island/Props/SM_Pier_Post_02_R.SM_Pier_Post_02_R",
+          "/Game/Generated/Island/Props/SM_Pier_Post_03_L.SM_Pier_Post_03_L",
+          "/Game/Generated/Island/Props/SM_Pier_Post_03_R.SM_Pier_Post_03_R"
+        ],
+        "imported_object_paths_role": "diagnostic_only",
+        "pipeline": {
+          "asset_type_sub_folders": "ok",
+          "bake_meshes": "ok",
+          "build_nanite": "ok",
+          "build_reversed_index_buffer": "ok",
+          "collision": "ok",
+          "combine_static_meshes_behavior": "ok",
+          "dst_lightmap_index": "ok",
+          "force_all_mesh_as_type": "ok",
+          "generate_lightmap_u_vs": "ok",
+          "import_materials": "ok",
+          "import_offset_uniform_scale": "ok",
+          "import_static_meshes": "ok",
+          "import_textures": "ok",
+          "recompute_normals": "ok",
+          "recompute_tangents": "ok",
+          "remove_degenerates": "ok",
+          "scene_name_sub_folder": "ok",
+          "src_lightmap_index": "ok",
+          "use_source_name_for_asset": "ok",
+          "vertex_color_import_option": "ok"
+        },
+        "resolution": {
+          "alias_conflicts": [],
+          "ambiguous": [],
+          "destination": "/Game/Generated/Island/Props",
+          "duplicate_object_paths": [],
+          "expected_names": [
+            "COLQ_SM_Pier_Plank_00",
+            "COLQ_SM_Pier_Plank_01",
+            "COLQ_SM_Pier_Plank_02",
+            "COLQ_SM_Pier_Plank_03",
+            "COLQ_SM_Pier_Plank_04",
+            "COLQ_SM_Pier_Plank_05",
+            "COLQ_SM_Pier_Plank_06",
+            "COLQ_SM_Pier_Plank_07",
+            "COLQ_SM_Pier_Plank_08",
+            "COLQ_SM_Pier_Plank_09",
+            "COLQ_SM_Pier_Plank_10",
+            "COLQ_SM_Pier_Plank_11",
+            "COLQ_SM_Pier_Plank_12",
+            "COLQ_SM_Pier_Plank_13",
+            "COLQ_SM_Pier_Post_00_L",
+            "COLQ_SM_Pier_Post_00_R",
+            "COLQ_SM_Pier_Post_01_L",
+            "COLQ_SM_Pier_Post_01_R",
+            "COLQ_SM_Pier_Post_02_L",
+            "COLQ_SM_Pier_Post_02_R",
+            "COLQ_SM_Pier_Post_03_L",
+            "COLQ_SM_Pier_Post_03_R",
+            "COLV_LagoonPier",
+            "SM_BeachTent",
+            "SM_BeachTent_Entrance",
+            "SM_BeachUmbrella_Canopy",
+            "SM_BeachUmbrella_Pole",
+            "SM_Pier_Plank_00",
+            "SM_Pier_Plank_01",
+            "SM_Pier_Plank_02",
+            "SM_Pier_Plank_03",
+            "SM_Pier_Plank_04",
+            "SM_Pier_Plank_05",
+            "SM_Pier_Plank_06",
+            "SM_Pier_Plank_07",
+            "SM_Pier_Plank_08",
+            "SM_Pier_Plank_09",
+            "SM_Pier_Plank_10",
+            "SM_Pier_Plank_11",
+            "SM_Pier_Plank_12",
+            "SM_Pier_Plank_13",
+            "SM_Pier_Post_00_L",
+            "SM_Pier_Post_00_R",
+            "SM_Pier_Post_01_L",
+            "SM_Pier_Post_01_R",
+            "SM_Pier_Post_02_L",
+            "SM_Pier_Post_02_R",
+            "SM_Pier_Post_03_L",
+            "SM_Pier_Post_03_R"
+          ],
+          "invalid_returned_objects": [],
+          "missing": [],
+          "out_of_destination": [],
+          "provenance": "AssetImportTask.get_objects",
+          "resolved": {
+            "COLQ_SM_Pier_Plank_00": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_00.COLQ_SM_Pier_Plank_00",
+            "COLQ_SM_Pier_Plank_01": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_01.COLQ_SM_Pier_Plank_01",
+            "COLQ_SM_Pier_Plank_02": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_02.COLQ_SM_Pier_Plank_02",
+            "COLQ_SM_Pier_Plank_03": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_03.COLQ_SM_Pier_Plank_03",
+            "COLQ_SM_Pier_Plank_04": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_04.COLQ_SM_Pier_Plank_04",
+            "COLQ_SM_Pier_Plank_05": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_05.COLQ_SM_Pier_Plank_05",
+            "COLQ_SM_Pier_Plank_06": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_06.COLQ_SM_Pier_Plank_06",
+            "COLQ_SM_Pier_Plank_07": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_07.COLQ_SM_Pier_Plank_07",
+            "COLQ_SM_Pier_Plank_08": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_08.COLQ_SM_Pier_Plank_08",
+            "COLQ_SM_Pier_Plank_09": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_09.COLQ_SM_Pier_Plank_09",
+            "COLQ_SM_Pier_Plank_10": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_10.COLQ_SM_Pier_Plank_10",
+            "COLQ_SM_Pier_Plank_11": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_11.COLQ_SM_Pier_Plank_11",
+            "COLQ_SM_Pier_Plank_12": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_12.COLQ_SM_Pier_Plank_12",
+            "COLQ_SM_Pier_Plank_13": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_13.COLQ_SM_Pier_Plank_13",
+            "COLQ_SM_Pier_Post_00_L": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_00_L.COLQ_SM_Pier_Post_00_L",
+            "COLQ_SM_Pier_Post_00_R": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_00_R.COLQ_SM_Pier_Post_00_R",
+            "COLQ_SM_Pier_Post_01_L": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_01_L.COLQ_SM_Pier_Post_01_L",
+            "COLQ_SM_Pier_Post_01_R": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_01_R.COLQ_SM_Pier_Post_01_R",
+            "COLQ_SM_Pier_Post_02_L": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_02_L.COLQ_SM_Pier_Post_02_L",
+            "COLQ_SM_Pier_Post_02_R": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_02_R.COLQ_SM_Pier_Post_02_R",
+            "COLQ_SM_Pier_Post_03_L": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_03_L.COLQ_SM_Pier_Post_03_L",
+            "COLQ_SM_Pier_Post_03_R": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_03_R.COLQ_SM_Pier_Post_03_R",
+            "COLV_LagoonPier": "/Game/Generated/Island/Props/COLV_LagoonPier.COLV_LagoonPier",
+            "SM_BeachTent": "/Game/Generated/Island/Props/SM_BeachTent.SM_BeachTent",
+            "SM_BeachTent_Entrance": "/Game/Generated/Island/Props/SM_BeachTent_Entrance.SM_BeachTent_Entrance",
+            "SM_BeachUmbrella_Canopy": "/Game/Generated/Island/Props/SM_BeachUmbrella_Canopy.SM_BeachUmbrella_Canopy",
+            "SM_BeachUmbrella_Pole": "/Game/Generated/Island/Props/SM_BeachUmbrella_Pole.SM_BeachUmbrella_Pole",
+            "SM_Pier_Plank_00": "/Game/Generated/Island/Props/SM_Pier_Plank_00.SM_Pier_Plank_00",
+            "SM_Pier_Plank_01": "/Game/Generated/Island/Props/SM_Pier_Plank_01.SM_Pier_Plank_01",
+            "SM_Pier_Plank_02": "/Game/Generated/Island/Props/SM_Pier_Plank_02.SM_Pier_Plank_02",
+            "SM_Pier_Plank_03": "/Game/Generated/Island/Props/SM_Pier_Plank_03.SM_Pier_Plank_03",
+            "SM_Pier_Plank_04": "/Game/Generated/Island/Props/SM_Pier_Plank_04.SM_Pier_Plank_04",
+            "SM_Pier_Plank_05": "/Game/Generated/Island/Props/SM_Pier_Plank_05.SM_Pier_Plank_05",
+            "SM_Pier_Plank_06": "/Game/Generated/Island/Props/SM_Pier_Plank_06.SM_Pier_Plank_06",
+            "SM_Pier_Plank_07": "/Game/Generated/Island/Props/SM_Pier_Plank_07.SM_Pier_Plank_07",
+            "SM_Pier_Plank_08": "/Game/Generated/Island/Props/SM_Pier_Plank_08.SM_Pier_Plank_08",
+            "SM_Pier_Plank_09": "/Game/Generated/Island/Props/SM_Pier_Plank_09.SM_Pier_Plank_09",
+            "SM_Pier_Plank_10": "/Game/Generated/Island/Props/SM_Pier_Plank_10.SM_Pier_Plank_10",
+            "SM_Pier_Plank_11": "/Game/Generated/Island/Props/SM_Pier_Plank_11.SM_Pier_Plank_11",
+            "SM_Pier_Plank_12": "/Game/Generated/Island/Props/SM_Pier_Plank_12.SM_Pier_Plank_12",
+            "SM_Pier_Plank_13": "/Game/Generated/Island/Props/SM_Pier_Plank_13.SM_Pier_Plank_13",
+            "SM_Pier_Post_00_L": "/Game/Generated/Island/Props/SM_Pier_Post_00_L.SM_Pier_Post_00_L",
+            "SM_Pier_Post_00_R": "/Game/Generated/Island/Props/SM_Pier_Post_00_R.SM_Pier_Post_00_R",
+            "SM_Pier_Post_01_L": "/Game/Generated/Island/Props/SM_Pier_Post_01_L.SM_Pier_Post_01_L",
+            "SM_Pier_Post_01_R": "/Game/Generated/Island/Props/SM_Pier_Post_01_R.SM_Pier_Post_01_R",
+            "SM_Pier_Post_02_L": "/Game/Generated/Island/Props/SM_Pier_Post_02_L.SM_Pier_Post_02_L",
+            "SM_Pier_Post_02_R": "/Game/Generated/Island/Props/SM_Pier_Post_02_R.SM_Pier_Post_02_R",
+            "SM_Pier_Post_03_L": "/Game/Generated/Island/Props/SM_Pier_Post_03_L.SM_Pier_Post_03_L",
+            "SM_Pier_Post_03_R": "/Game/Generated/Island/Props/SM_Pier_Post_03_R.SM_Pier_Post_03_R"
+          },
+          "returned_object_count": 49,
+          "returned_objects": [
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_00",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_00.COLQ_SM_Pier_Plank_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_01",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_01.COLQ_SM_Pier_Plank_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_02",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_02.COLQ_SM_Pier_Plank_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_03",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_03.COLQ_SM_Pier_Plank_03",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_04",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_04.COLQ_SM_Pier_Plank_04",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_05",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_05.COLQ_SM_Pier_Plank_05",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_06",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_06.COLQ_SM_Pier_Plank_06",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_07",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_07.COLQ_SM_Pier_Plank_07",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_08",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_08.COLQ_SM_Pier_Plank_08",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_09",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_09.COLQ_SM_Pier_Plank_09",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_10",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_10.COLQ_SM_Pier_Plank_10",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_11",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_11.COLQ_SM_Pier_Plank_11",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_12",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_12.COLQ_SM_Pier_Plank_12",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Plank_13",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Plank_13.COLQ_SM_Pier_Plank_13",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Post_00_L",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_00_L.COLQ_SM_Pier_Post_00_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Post_00_R",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_00_R.COLQ_SM_Pier_Post_00_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Post_01_L",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_01_L.COLQ_SM_Pier_Post_01_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Post_01_R",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_01_R.COLQ_SM_Pier_Post_01_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Post_02_L",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_02_L.COLQ_SM_Pier_Post_02_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Post_02_R",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_02_R.COLQ_SM_Pier_Post_02_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Post_03_L",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_03_L.COLQ_SM_Pier_Post_03_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLQ_SM_Pier_Post_03_R",
+              "path": "/Game/Generated/Island/Props/COLQ_SM_Pier_Post_03_R.COLQ_SM_Pier_Post_03_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "COLV_LagoonPier",
+              "path": "/Game/Generated/Island/Props/COLV_LagoonPier.COLV_LagoonPier",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_BeachTent",
+              "path": "/Game/Generated/Island/Props/SM_BeachTent.SM_BeachTent",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_BeachTent_Entrance",
+              "path": "/Game/Generated/Island/Props/SM_BeachTent_Entrance.SM_BeachTent_Entrance",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_BeachUmbrella_Canopy",
+              "path": "/Game/Generated/Island/Props/SM_BeachUmbrella_Canopy.SM_BeachUmbrella_Canopy",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_BeachUmbrella_Pole",
+              "path": "/Game/Generated/Island/Props/SM_BeachUmbrella_Pole.SM_BeachUmbrella_Pole",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_00",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_00.SM_Pier_Plank_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_01",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_01.SM_Pier_Plank_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_02",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_02.SM_Pier_Plank_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_03",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_03.SM_Pier_Plank_03",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_04",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_04.SM_Pier_Plank_04",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_05",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_05.SM_Pier_Plank_05",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_06",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_06.SM_Pier_Plank_06",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_07",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_07.SM_Pier_Plank_07",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_08",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_08.SM_Pier_Plank_08",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_09",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_09.SM_Pier_Plank_09",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_10",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_10.SM_Pier_Plank_10",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_11",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_11.SM_Pier_Plank_11",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_12",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_12.SM_Pier_Plank_12",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Plank_13",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Plank_13.SM_Pier_Plank_13",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Post_00_L",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Post_00_L.SM_Pier_Post_00_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Post_00_R",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Post_00_R.SM_Pier_Post_00_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Post_01_L",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Post_01_L.SM_Pier_Post_01_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Post_01_R",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Post_01_R.SM_Pier_Post_01_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Post_02_L",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Post_02_L.SM_Pier_Post_02_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Post_02_R",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Post_02_R.SM_Pier_Post_02_R",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Post_03_L",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Post_03_L.SM_Pier_Post_03_L",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Pier_Post_03_R",
+              "path": "/Game/Generated/Island/Props/SM_Pier_Post_03_R.SM_Pier_Post_03_R",
+              "static_mesh": true
+            }
+          ],
+          "source_stem": "Lagoon_Props",
+          "static_mesh_count": 49,
+          "unexpected": []
+        },
+        "resolver_sha256": "14ce948e212122000593bc12cadf1aaba8d0eb988fccdeee1b6cc758084517ee",
+        "source": "props/Lagoon_Props.fbx",
+        "source_sha256": "a3be796f5358fef5d2927d8c41f0225ce8084725df45033b74d5378eb725ce07",
+        "unit_contract": "pinned FBX centimetres via baked model scale; CSV/manifest metres convert separately"
+      },
+      {
+        "destination": "/Game/Generated/Island/Foliage",
+        "import_offset_uniform_scale": 1.0,
+        "imported_object_paths": [
+          "/Game/Generated/Island/Foliage/SM_ShoreRock_00.SM_ShoreRock_00",
+          "/Game/Generated/Island/Foliage/SM_ShoreRock_01.SM_ShoreRock_01",
+          "/Game/Generated/Island/Foliage/SM_ShoreRock_02.SM_ShoreRock_02",
+          "/Game/Generated/Island/Foliage/SM_ShoreRock_03.SM_ShoreRock_03",
+          "/Game/Generated/Island/Foliage/SM_ShoreRock_04.SM_ShoreRock_04",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_00.SM_Veg_broadleaf_a_00",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_01.SM_Veg_broadleaf_a_01",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_02.SM_Veg_broadleaf_a_02",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_03.SM_Veg_broadleaf_a_03",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_04.SM_Veg_broadleaf_a_04",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_05.SM_Veg_broadleaf_a_05",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_00.SM_Veg_broadleaf_b_00",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_01.SM_Veg_broadleaf_b_01",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_02.SM_Veg_broadleaf_b_02",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_03.SM_Veg_broadleaf_b_03",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_04.SM_Veg_broadleaf_b_04",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_05.SM_Veg_broadleaf_b_05",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_00.SM_Veg_broadleaf_rim_00",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_01.SM_Veg_broadleaf_rim_01",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_02.SM_Veg_broadleaf_rim_02",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_03.SM_Veg_broadleaf_rim_03",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_04.SM_Veg_broadleaf_rim_04",
+          "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_05.SM_Veg_broadleaf_rim_05",
+          "/Game/Generated/Island/Foliage/SM_Veg_driftwood_00.SM_Veg_driftwood_00",
+          "/Game/Generated/Island/Foliage/SM_Veg_driftwood_01.SM_Veg_driftwood_01",
+          "/Game/Generated/Island/Foliage/SM_Veg_fern_00.SM_Veg_fern_00",
+          "/Game/Generated/Island/Foliage/SM_Veg_fern_01.SM_Veg_fern_01",
+          "/Game/Generated/Island/Foliage/SM_Veg_fern_02.SM_Veg_fern_02",
+          "/Game/Generated/Island/Foliage/SM_Veg_groundcover_00.SM_Veg_groundcover_00",
+          "/Game/Generated/Island/Foliage/SM_Veg_groundcover_01.SM_Veg_groundcover_01",
+          "/Game/Generated/Island/Foliage/SM_Veg_moss_00.SM_Veg_moss_00",
+          "/Game/Generated/Island/Foliage/SM_Veg_moss_01.SM_Veg_moss_01",
+          "/Game/Generated/Island/Foliage/SM_Veg_shrub_00.SM_Veg_shrub_00",
+          "/Game/Generated/Island/Foliage/SM_Veg_shrub_01.SM_Veg_shrub_01",
+          "/Game/Generated/Island/Foliage/SM_Veg_shrub_02.SM_Veg_shrub_02",
+          "/Game/Generated/Island/Foliage/SM_Veg_small_tree_00.SM_Veg_small_tree_00",
+          "/Game/Generated/Island/Foliage/SM_Veg_small_tree_01.SM_Veg_small_tree_01",
+          "/Game/Generated/Island/Foliage/SM_Veg_small_tree_02.SM_Veg_small_tree_02",
+          "/Game/Generated/Island/Foliage/SM_Veg_vine_00.SM_Veg_vine_00",
+          "/Game/Generated/Island/Foliage/SM_Veg_vine_01.SM_Veg_vine_01",
+          "/Game/Generated/Island/Foliage/SM_Veg_vine_02.SM_Veg_vine_02"
+        ],
+        "imported_object_paths_role": "diagnostic_only",
+        "pipeline": {
+          "asset_type_sub_folders": "ok",
+          "bake_meshes": "ok",
+          "build_nanite": "ok",
+          "build_reversed_index_buffer": "ok",
+          "collision": "ok",
+          "combine_static_meshes_behavior": "ok",
+          "dst_lightmap_index": "ok",
+          "force_all_mesh_as_type": "ok",
+          "generate_lightmap_u_vs": "ok",
+          "import_materials": "ok",
+          "import_offset_uniform_scale": "ok",
+          "import_static_meshes": "ok",
+          "import_textures": "ok",
+          "recompute_normals": "ok",
+          "recompute_tangents": "ok",
+          "remove_degenerates": "ok",
+          "scene_name_sub_folder": "ok",
+          "src_lightmap_index": "ok",
+          "use_source_name_for_asset": "ok",
+          "vertex_color_import_option": "ok"
+        },
+        "resolution": {
+          "alias_conflicts": [],
+          "ambiguous": [],
+          "destination": "/Game/Generated/Island/Foliage",
+          "duplicate_object_paths": [],
+          "expected_names": [
+            "SM_ShoreRock_00",
+            "SM_ShoreRock_01",
+            "SM_ShoreRock_02",
+            "SM_ShoreRock_03",
+            "SM_ShoreRock_04",
+            "SM_Veg_broadleaf_a_00",
+            "SM_Veg_broadleaf_a_01",
+            "SM_Veg_broadleaf_a_02",
+            "SM_Veg_broadleaf_a_03",
+            "SM_Veg_broadleaf_a_04",
+            "SM_Veg_broadleaf_a_05",
+            "SM_Veg_broadleaf_b_00",
+            "SM_Veg_broadleaf_b_01",
+            "SM_Veg_broadleaf_b_02",
+            "SM_Veg_broadleaf_b_03",
+            "SM_Veg_broadleaf_b_04",
+            "SM_Veg_broadleaf_b_05",
+            "SM_Veg_broadleaf_rim_00",
+            "SM_Veg_broadleaf_rim_01",
+            "SM_Veg_broadleaf_rim_02",
+            "SM_Veg_broadleaf_rim_03",
+            "SM_Veg_broadleaf_rim_04",
+            "SM_Veg_broadleaf_rim_05",
+            "SM_Veg_driftwood_00",
+            "SM_Veg_driftwood_01",
+            "SM_Veg_fern_00",
+            "SM_Veg_fern_01",
+            "SM_Veg_fern_02",
+            "SM_Veg_groundcover_00",
+            "SM_Veg_groundcover_01",
+            "SM_Veg_moss_00",
+            "SM_Veg_moss_01",
+            "SM_Veg_shrub_00",
+            "SM_Veg_shrub_01",
+            "SM_Veg_shrub_02",
+            "SM_Veg_small_tree_00",
+            "SM_Veg_small_tree_01",
+            "SM_Veg_small_tree_02",
+            "SM_Veg_vine_00",
+            "SM_Veg_vine_01",
+            "SM_Veg_vine_02"
+          ],
+          "invalid_returned_objects": [],
+          "missing": [],
+          "out_of_destination": [],
+          "provenance": "AssetImportTask.get_objects",
+          "resolved": {
+            "SM_ShoreRock_00": "/Game/Generated/Island/Foliage/SM_ShoreRock_00.SM_ShoreRock_00",
+            "SM_ShoreRock_01": "/Game/Generated/Island/Foliage/SM_ShoreRock_01.SM_ShoreRock_01",
+            "SM_ShoreRock_02": "/Game/Generated/Island/Foliage/SM_ShoreRock_02.SM_ShoreRock_02",
+            "SM_ShoreRock_03": "/Game/Generated/Island/Foliage/SM_ShoreRock_03.SM_ShoreRock_03",
+            "SM_ShoreRock_04": "/Game/Generated/Island/Foliage/SM_ShoreRock_04.SM_ShoreRock_04",
+            "SM_Veg_broadleaf_a_00": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_00.SM_Veg_broadleaf_a_00",
+            "SM_Veg_broadleaf_a_01": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_01.SM_Veg_broadleaf_a_01",
+            "SM_Veg_broadleaf_a_02": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_02.SM_Veg_broadleaf_a_02",
+            "SM_Veg_broadleaf_a_03": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_03.SM_Veg_broadleaf_a_03",
+            "SM_Veg_broadleaf_a_04": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_04.SM_Veg_broadleaf_a_04",
+            "SM_Veg_broadleaf_a_05": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_05.SM_Veg_broadleaf_a_05",
+            "SM_Veg_broadleaf_b_00": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_00.SM_Veg_broadleaf_b_00",
+            "SM_Veg_broadleaf_b_01": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_01.SM_Veg_broadleaf_b_01",
+            "SM_Veg_broadleaf_b_02": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_02.SM_Veg_broadleaf_b_02",
+            "SM_Veg_broadleaf_b_03": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_03.SM_Veg_broadleaf_b_03",
+            "SM_Veg_broadleaf_b_04": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_04.SM_Veg_broadleaf_b_04",
+            "SM_Veg_broadleaf_b_05": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_05.SM_Veg_broadleaf_b_05",
+            "SM_Veg_broadleaf_rim_00": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_00.SM_Veg_broadleaf_rim_00",
+            "SM_Veg_broadleaf_rim_01": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_01.SM_Veg_broadleaf_rim_01",
+            "SM_Veg_broadleaf_rim_02": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_02.SM_Veg_broadleaf_rim_02",
+            "SM_Veg_broadleaf_rim_03": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_03.SM_Veg_broadleaf_rim_03",
+            "SM_Veg_broadleaf_rim_04": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_04.SM_Veg_broadleaf_rim_04",
+            "SM_Veg_broadleaf_rim_05": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_05.SM_Veg_broadleaf_rim_05",
+            "SM_Veg_driftwood_00": "/Game/Generated/Island/Foliage/SM_Veg_driftwood_00.SM_Veg_driftwood_00",
+            "SM_Veg_driftwood_01": "/Game/Generated/Island/Foliage/SM_Veg_driftwood_01.SM_Veg_driftwood_01",
+            "SM_Veg_fern_00": "/Game/Generated/Island/Foliage/SM_Veg_fern_00.SM_Veg_fern_00",
+            "SM_Veg_fern_01": "/Game/Generated/Island/Foliage/SM_Veg_fern_01.SM_Veg_fern_01",
+            "SM_Veg_fern_02": "/Game/Generated/Island/Foliage/SM_Veg_fern_02.SM_Veg_fern_02",
+            "SM_Veg_groundcover_00": "/Game/Generated/Island/Foliage/SM_Veg_groundcover_00.SM_Veg_groundcover_00",
+            "SM_Veg_groundcover_01": "/Game/Generated/Island/Foliage/SM_Veg_groundcover_01.SM_Veg_groundcover_01",
+            "SM_Veg_moss_00": "/Game/Generated/Island/Foliage/SM_Veg_moss_00.SM_Veg_moss_00",
+            "SM_Veg_moss_01": "/Game/Generated/Island/Foliage/SM_Veg_moss_01.SM_Veg_moss_01",
+            "SM_Veg_shrub_00": "/Game/Generated/Island/Foliage/SM_Veg_shrub_00.SM_Veg_shrub_00",
+            "SM_Veg_shrub_01": "/Game/Generated/Island/Foliage/SM_Veg_shrub_01.SM_Veg_shrub_01",
+            "SM_Veg_shrub_02": "/Game/Generated/Island/Foliage/SM_Veg_shrub_02.SM_Veg_shrub_02",
+            "SM_Veg_small_tree_00": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_00.SM_Veg_small_tree_00",
+            "SM_Veg_small_tree_01": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_01.SM_Veg_small_tree_01",
+            "SM_Veg_small_tree_02": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_02.SM_Veg_small_tree_02",
+            "SM_Veg_vine_00": "/Game/Generated/Island/Foliage/SM_Veg_vine_00.SM_Veg_vine_00",
+            "SM_Veg_vine_01": "/Game/Generated/Island/Foliage/SM_Veg_vine_01.SM_Veg_vine_01",
+            "SM_Veg_vine_02": "/Game/Generated/Island/Foliage/SM_Veg_vine_02.SM_Veg_vine_02"
+          },
+          "returned_object_count": 41,
+          "returned_objects": [
+            {
+              "class": "StaticMesh",
+              "name": "SM_ShoreRock_00",
+              "path": "/Game/Generated/Island/Foliage/SM_ShoreRock_00.SM_ShoreRock_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_ShoreRock_01",
+              "path": "/Game/Generated/Island/Foliage/SM_ShoreRock_01.SM_ShoreRock_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_ShoreRock_02",
+              "path": "/Game/Generated/Island/Foliage/SM_ShoreRock_02.SM_ShoreRock_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_ShoreRock_03",
+              "path": "/Game/Generated/Island/Foliage/SM_ShoreRock_03.SM_ShoreRock_03",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_ShoreRock_04",
+              "path": "/Game/Generated/Island/Foliage/SM_ShoreRock_04.SM_ShoreRock_04",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_a_00",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_00.SM_Veg_broadleaf_a_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_a_01",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_01.SM_Veg_broadleaf_a_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_a_02",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_02.SM_Veg_broadleaf_a_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_a_03",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_03.SM_Veg_broadleaf_a_03",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_a_04",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_04.SM_Veg_broadleaf_a_04",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_a_05",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_05.SM_Veg_broadleaf_a_05",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_b_00",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_00.SM_Veg_broadleaf_b_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_b_01",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_01.SM_Veg_broadleaf_b_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_b_02",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_02.SM_Veg_broadleaf_b_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_b_03",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_03.SM_Veg_broadleaf_b_03",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_b_04",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_04.SM_Veg_broadleaf_b_04",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_b_05",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_05.SM_Veg_broadleaf_b_05",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_rim_00",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_00.SM_Veg_broadleaf_rim_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_rim_01",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_01.SM_Veg_broadleaf_rim_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_rim_02",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_02.SM_Veg_broadleaf_rim_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_rim_03",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_03.SM_Veg_broadleaf_rim_03",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_rim_04",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_04.SM_Veg_broadleaf_rim_04",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_broadleaf_rim_05",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_05.SM_Veg_broadleaf_rim_05",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_driftwood_00",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_driftwood_00.SM_Veg_driftwood_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_driftwood_01",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_driftwood_01.SM_Veg_driftwood_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_fern_00",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_fern_00.SM_Veg_fern_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_fern_01",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_fern_01.SM_Veg_fern_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_fern_02",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_fern_02.SM_Veg_fern_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_groundcover_00",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_groundcover_00.SM_Veg_groundcover_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_groundcover_01",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_groundcover_01.SM_Veg_groundcover_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_moss_00",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_moss_00.SM_Veg_moss_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_moss_01",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_moss_01.SM_Veg_moss_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_shrub_00",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_shrub_00.SM_Veg_shrub_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_shrub_01",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_shrub_01.SM_Veg_shrub_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_shrub_02",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_shrub_02.SM_Veg_shrub_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_small_tree_00",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_00.SM_Veg_small_tree_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_small_tree_01",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_01.SM_Veg_small_tree_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_small_tree_02",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_02.SM_Veg_small_tree_02",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_vine_00",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_vine_00.SM_Veg_vine_00",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_vine_01",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_vine_01.SM_Veg_vine_01",
+              "static_mesh": true
+            },
+            {
+              "class": "StaticMesh",
+              "name": "SM_Veg_vine_02",
+              "path": "/Game/Generated/Island/Foliage/SM_Veg_vine_02.SM_Veg_vine_02",
+              "static_mesh": true
+            }
+          ],
+          "source_stem": "Foliage_Sources",
+          "static_mesh_count": 41,
+          "unexpected": []
+        },
+        "resolver_sha256": "14ce948e212122000593bc12cadf1aaba8d0eb988fccdeee1b6cc758084517ee",
+        "source": "foliage_meshes/Foliage_Sources.fbx",
+        "source_sha256": "c375180e56a1e935f7ef82ee5e4e4e3de07b202aa5bd1773ff4748707ecc06a9",
+        "unit_contract": "pinned FBX centimetres via baked model scale; CSV/manifest metres convert separately"
+      }
+    ]
+  },
+  "ok": false,
+  "phase": "build",
+  "result": "FAIL",
+  "schema_version": 1,
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\build_island_level.py\", line 1234, in <module>\n    RESULT = main()\n             ^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\build_island_level.py\", line 1230, in main\n    return build(manifest, bundle_facts)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\build_island_level.py\", line 1106, in build\n    batches, foliage_total = build_foliage(manifest, foliage)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\build_island_level.py\", line 869, in build_foliage\n    transform = unreal.Transform(\n                ^^^^^^^^^^^^^^^^^\nTypeError: Transform: Failed to convert parameter 'rotation' when calling function 'KismetMathLibrary.MakeTransform' on 'Default__KismetMathLibrary'\n  TypeError: NativizeProperty: Cannot nativize 'Quat' as 'Rotation' (StructProperty)\n    TypeError: NativizeStructInstance: Cannot nativize 'Quat' as 'Rotator'\n"
+}

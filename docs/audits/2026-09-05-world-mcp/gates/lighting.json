@@ -1,0 +1,226 @@
+{
+  "csm_resolution_readback": 2048,
+  "deleted": [],
+  "fog": {
+    "fog_density": 0.0020000000949949026,
+    "fog_height_falloff": 0.20000000298023224,
+    "fog_inscattering_luminance": "<Struct 'LinearColor' (0x000001C0C2F642B4) {r: 0.450000, g: 0.580000, b: 0.720000, a: 1.000000}>",
+    "fog_max_opacity": 0.25,
+    "start_distance": 150000.0
+  },
+  "inputs": {
+    "script_sha256": "6704a5894fa198eb27c66a73e8d5acf5cfe818655144e1111d989885cd9c4a8f",
+    "sun_math": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\unity_bridge\\sun_math.py",
+    "sun_math_sha256": "501715f2bf08d162e2b37a9634d054ec82c5f4046e3efc0f02f8a3497483823c",
+    "tunables": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\game_tunables.json",
+    "tunables_sha256": "99deef92b53aef70c09dd5a362f883dbb7e72b7588f770cf46c344de18cb8a29"
+  },
+  "map": {
+    "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap",
+    "package": "/Game/SeaplaneVR/Maps/L_Island",
+    "sha256": "71cff45f5fc07c2ee2bcab250a79f7a0492b0c7ee82831d6260289ef93d39d6d"
+  },
+  "ok": true,
+  "post_process": {
+    "component": {
+      "auto_exposure_apply_physical_camera_exposure": true,
+      "auto_exposure_bias": 0.0,
+      "auto_exposure_method": "<AutoExposureMethod.AEM_MANUAL: 2>",
+      "bloom_intensity": 0.10000000149011612,
+      "camera_iso": 100.0,
+      "camera_shutter_speed": 181.0193328857422,
+      "color_contrast": "<Struct 'Vector4' (0x000001C069D26070) {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}>",
+      "color_gain": "<Struct 'Vector4' (0x000001C069D260B0) {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}>",
+      "color_gamma": "<Struct 'Vector4' (0x000001C069D26090) {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}>",
+      "color_saturation": "<Struct 'Vector4' (0x000001C069D26050) {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}>",
+      "depth_of_field_fstop": 8.0,
+      "motion_blur_amount": 0.0,
+      "motion_blur_max": 0.0,
+      "override_auto_exposure_apply_physical_camera_exposure": true,
+      "override_auto_exposure_bias": true,
+      "override_auto_exposure_method": true,
+      "override_bloom_intensity": true,
+      "override_camera_iso": true,
+      "override_camera_shutter_speed": true,
+      "override_color_contrast": true,
+      "override_color_gain": true,
+      "override_color_gamma": true,
+      "override_color_saturation": true,
+      "override_depth_of_field_fstop": true,
+      "override_motion_blur_amount": true,
+      "override_motion_blur_max": true,
+      "override_vignette_intensity": true,
+      "vignette_intensity": 0.0
+    },
+    "manual_ev100": 13.5
+  },
+  "result": "PASS",
+  "rock_material": {
+    "by_type": {
+      "get_scalar_parameter_names": [
+        "RockAbsorbDepth",
+        "RockBrightness",
+        "RockCavityAmount",
+        "RockCavityCurve",
+        "RockDeepCurve",
+        "RockDeepDepth",
+        "RockEps",
+        "RockNormalStrength",
+        "RockRoughScale",
+        "RockSpecular",
+        "RockWorldScale",
+        "RockZSRockAbsorbDepth",
+        "RockZSRockDeepDepth"
+      ],
+      "get_static_switch_parameter_names": [],
+      "get_texture_parameter_names": [
+        "RockBaseA",
+        "RockBaseB",
+        "RockNrmA",
+        "RockNrmB"
+      ],
+      "get_vector_parameter_names": [
+        "RockAbsorbColor",
+        "RockDeepColor",
+        "RockTint"
+      ]
+    },
+    "forbidden_parameter_names": [],
+    "inspection_method": "inherited parameter names; Material.expressions intentionally unused",
+    "instance": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island",
+    "parameter_names": [
+      "RockAbsorbColor",
+      "RockAbsorbDepth",
+      "RockBaseA",
+      "RockBaseB",
+      "RockBrightness",
+      "RockCavityAmount",
+      "RockCavityCurve",
+      "RockDeepColor",
+      "RockDeepCurve",
+      "RockDeepDepth",
+      "RockEps",
+      "RockNormalStrength",
+      "RockNrmA",
+      "RockNrmB",
+      "RockRoughScale",
+      "RockSpecular",
+      "RockTint",
+      "RockWorldScale",
+      "RockZSRockAbsorbDepth",
+      "RockZSRockDeepDepth"
+    ],
+    "parent": "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island",
+    "result": "PASS"
+  },
+  "save": [
+    {
+      "method": "save_current_level",
+      "ok": true,
+      "returned": true
+    },
+    {
+      "method": "save_map",
+      "ok": true,
+      "returned": true
+    }
+  ],
+  "schema_version": 1,
+  "sky_dome": {
+    "broken_geometry": [
+      {
+        "hidden": true,
+        "label": "ENV_SkyDome"
+      }
+    ],
+    "component_count": 1,
+    "label_after": "SkyDome",
+    "label_before": "A_Island_Sectors_SM_Island_Arch",
+    "material": "/Game/SeaplaneVR/Environment/Materials/MI_Sky_Island.MI_Sky_Island",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "skylight": {
+    "component": {
+      "intensity": 1.0,
+      "light_color": "<Struct 'Color' (0x000001BE97186BB8) {b: 255, g: 255, r: 255, a: 255}>",
+      "mobility": "<ComponentMobility.STATIONARY: 1>",
+      "real_time_capture": false,
+      "sky_distance_threshold": 50000.0,
+      "source_type": "<SkyLightSourceType.SLS_CAPTURED_SCENE: 0>"
+    },
+    "real_time_capture": false,
+    "recapture_requests": 1
+  },
+  "sun": {
+    "actual_bearing_deg": 91.99999999999999,
+    "actual_rotator": {
+      "pitch": -62.00000000000005,
+      "roll": -0.0,
+      "yaw": -178.00000000000003
+    },
+    "bearing_error_deg": 0.0,
+    "bearing_override": false,
+    "canonical_bearing_deg": 92.0,
+    "component": {
+      "atmosphere_sun_light": true,
+      "cast_dynamic_shadows": true,
+      "cast_shadows": true,
+      "cast_static_shadows": true,
+      "dynamic_shadow_cascades": 3,
+      "dynamic_shadow_distance_stationary_light": 120000.0,
+      "intensity": 10.0,
+      "light_color": "<Struct 'Color' (0x000001BEBEFDDAB8) {b: 255, g: 255, r: 255, a: 255}>",
+      "light_source_angle": 0.550000011920929,
+      "mobility": "<ComponentMobility.STATIONARY: 1>",
+      "temperature": 5800.0,
+      "use_temperature": true
+    },
+    "effective_bearing_deg": 92.0,
+    "forward": {
+      "x": -0.4691855733945376,
+      "y": -0.016384321257364012,
+      "z": -0.8829475928589273
+    },
+    "requested_elevation_deg": 62.0,
+    "rotator_from_sun_math": {
+      "pitch": -62.0,
+      "roll": 0.0,
+      "yaw": 182.0
+    }
+  },
+  "validation": {
+    "actor_count": 299,
+    "directional_lights": [
+      "Sun"
+    ],
+    "gen_light": {
+      "HeightFog": [
+        "gen:light"
+      ],
+      "PPV_Game": [
+        "gen:light"
+      ],
+      "Sky": [
+        "gen:light"
+      ],
+      "SkyDome": [
+        "gen:light"
+      ],
+      "Sun": [
+        "gen:light"
+      ]
+    },
+    "named_fills": [],
+    "post_process_volumes": [
+      "PPV_Game"
+    ],
+    "remaining_gen_perf": [],
+    "skylights": [
+      "Sky"
+    ]
+  }
+}
