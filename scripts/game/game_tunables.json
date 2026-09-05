@@ -85,15 +85,18 @@
       "scope_audit": "gates/level_audit.json",
       "scope_audit_sha256": "4BB5A1FA3E07A335747E31442C2D14F209247304EBD563238D806AF87DCD4DBB",
       "expected_map": "/Game/SeaplaneVR/Maps/L_Island",
+      "water_scope_audit": {
+        "path": "docs/audits/2026-09-05-water-scope/engine/gates/mcp/water-current-scope-1/builder.json",
+        "sha256": "54745fe9c55f6bf7f628ac541647e43a2f958ee85a36dd0c91c3c342293a6d27"
+      },
       "modes": {
         "disabled": { "expected_components": 0, "expected_instances": 0 },
         "water_hidden": {
-          "expected_components": 3,
+          "expected_components": 2,
           "expected_instances": 0,
           "material_paths": [
             "/Game/SeaplaneVR/Environment/Materials/MI_Water_Island.MI_Water_Island",
-            "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean",
-            "/Game/SeaplaneVR/Environment/Materials/MI_Foam_Island.MI_Foam_Island"
+            "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean"
           ]
         },
         "vegetation_hidden": {

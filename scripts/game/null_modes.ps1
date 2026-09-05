@@ -236,12 +236,34 @@ function Get-SeaplaneNullScope([string]$GameRoot, [string]$Mode) {
         $settings.acceptance_eligible -ne $false -or $settings.expected_map -cne '/Game/SeaplaneVR/Maps/L_Island') {
         throw 'Invalid null diagnostic policy/schema/map.'
     }
-    if ($settings.scope_audit -cne 'gates/level_audit.json' -or
+    $scope = $settings.modes.$Mode
+    if ($Mode -in @('water_hidden', 'flat_water') -and $settings.PSObject.Properties.Name -contains 'water_scope_audit') {
+        $waterAudit = $settings.water_scope_audit
+        $fixedWaterAudit = 'docs/audits/2026-09-05-water-scope/engine/gates/mcp/water-current-scope-1/builder.json'
+        if ($waterAudit.path -cne $fixedWaterAudit -or $waterAudit.sha256 -notmatch '^[0-9a-fA-F]{64}$' -or
+            (Get-FileHash -LiteralPath (Join-Path $GameRoot $waterAudit.path) -Algorithm SHA256).Hash -ine $waterAudit.sha256) {
+            throw 'Current water scope observation is missing or changed.'
+        }
+        $waterFacts = Get-Content -LiteralPath (Join-Path $GameRoot $waterAudit.path) -Raw | ConvertFrom-Json
+        $waterMapRelative = 'unreal\SeaplaneVR\Content\SeaplaneVR\Maps\L_Island.umap'
+        $waterObservedScope = $waterFacts.scopes.$Mode
+        if ($waterFacts.status -cne 'OBSERVABLE_WATER_SCOPE_AUDIT_COMPLETE' -or $waterFacts.acceptance_eligible -ne $false -or
+            $waterFacts.expected_map -cne $settings.expected_map -or @($waterFacts.observation.enumeration_errors).Count -ne 0 -or
+            (Get-FileHash -LiteralPath (Join-Path $GameRoot $waterMapRelative) -Algorithm SHA256).Hash -ine $waterFacts.input_sha256.$waterMapRelative -or
+            @($waterObservedScope.unknown_observable_components).Count -ne 0 -or
+            @($waterObservedScope.water_hide_mixed_material_components).Count -ne 0 -or
+            $scope.expected_components -ne $waterObservedScope.observable_candidate_count -or
+            (Compare-Object @($scope.material_paths | Sort-Object) @($waterObservedScope.candidate_material_paths | Sort-Object))) {
+            throw 'Water scope must match the measured candidate identities on the unchanged saved map.'
+        }
+        # Registration remains unknown in Python. The native diagnostic still
+        # validates its full rendered predicate, counts and coverage before effect.
+    }
+    elseif ($settings.scope_audit -cne 'gates/level_audit.json' -or
         $settings.scope_audit_sha256 -notmatch '^[0-9a-fA-F]{64}$' -or
         (Get-FileHash -LiteralPath (Join-Path $GameRoot $settings.scope_audit) -Algorithm SHA256).Hash -ine $settings.scope_audit_sha256) {
         throw 'Null diagnostic scope inventory hash changed; reconcile the explicit tunables scopes first.'
     }
-    $scope = $settings.modes.$Mode
     Assert-SeaplaneNullInteger $scope.expected_components 'expected_components'
     Assert-SeaplaneNullInteger $scope.expected_instances 'expected_instances'
     if (($Mode -eq 'disabled' -and $scope.expected_components -ne 0) -or
