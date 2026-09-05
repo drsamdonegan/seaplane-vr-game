@@ -26,6 +26,7 @@
 #include "Misc/Paths.h"
 #include "PhysicsEngine/PhysicsSettings.h"
 #include "PhysicsEngine/PhysicsObjectExternalInterface.h"
+#include "Physics/Experimental/PhysScene_Chaos.h"
 #include "Chaos/ShapeInstance.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
