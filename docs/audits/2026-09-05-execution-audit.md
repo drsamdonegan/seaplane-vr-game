@@ -1,5 +1,13 @@
 # Execution-plan audit — 5 September 2026
 
+**Current rendering correction:** The registered MSAA selection now replaces an obsolete
+configuration key. Matched cockpit views show substantially clearer labels and dial
+numerals; [native settings and image evidence](2026-09-05-msaa-selection/native-cycle-1/manifest.json)
+are retained. This is a visual improvement, not headset or frame-budget acceptance.
+The foliage bounds failure is traced to unused source control points, with actual
+triangles preserved; a bounded continuation is being prepared. Native water observations
+are complete and support one subsequent grazing-opacity experiment.
+
 **Current checkpoint — fresh aircraft surfaces:** Build12 and all six focused Journey
 editor contract tests pass. The saved production map now retains explicit red paint and
 clearer glass across ten aircraft material overrides, independently verified in a fresh
