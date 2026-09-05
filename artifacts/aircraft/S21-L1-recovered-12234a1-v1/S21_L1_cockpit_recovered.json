@@ -1,0 +1,1988 @@
+{
+  "stage": "Recovered L1 cockpit source candidate; new binary bindings; no runtime acceptance",
+  "origins_m": {
+    "AileronL": [
+      -0.325,
+      4.3313,
+      1.35
+    ],
+    "AileronR": [
+      -0.325,
+      -4.3313,
+      1.35
+    ],
+    "CockpitWell": [
+      1.2,
+      0.0,
+      0.875
+    ],
+    "Elevator": [
+      -3.64,
+      0.0,
+      0.9
+    ],
+    "Fin": [
+      -3.38,
+      0.0,
+      1.5
+    ],
+    "FloatL": [
+      0.1,
+      4.4,
+      -0.35
+    ],
+    "FloatR": [
+      0.1,
+      -4.4,
+      -0.35
+    ],
+    "FloatStrutL": [
+      0.1,
+      4.4,
+      0.5
+    ],
+    "FloatStrutR": [
+      0.1,
+      -4.4,
+      0.5
+    ],
+    "Hull": [
+      0.0,
+      0.0,
+      0.15
+    ],
+    "Nacelle": [
+      0.0,
+      0.0,
+      2.1
+    ],
+    "Panel": [
+      1.6,
+      0.0,
+      0.85
+    ],
+    "PROBE_Bow": [
+      3.6,
+      0.0,
+      -0.55
+    ],
+    "PROBE_FloatL": [
+      0.1,
+      4.4,
+      -0.55
+    ],
+    "PROBE_FloatR": [
+      0.1,
+      -4.4,
+      -0.55
+    ],
+    "PROBE_Stern": [
+      -3.0,
+      0.0,
+      -0.55
+    ],
+    "PropDisc": [
+      -1.05,
+      0.0,
+      2.1
+    ],
+    "PropHub": [
+      -0.95,
+      0.0,
+      2.1
+    ],
+    "Pylon": [
+      0.0,
+      0.0,
+      1.565
+    ],
+    "Rudder": [
+      -3.71,
+      0.0,
+      1.5
+    ],
+    "S21_Root": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Seat": [
+      0.9,
+      0.0,
+      0.25
+    ],
+    "SOCKET_Exhaust": [
+      0.3,
+      0.35,
+      2.3
+    ],
+    "SOCKET_Eye": [
+      0.9,
+      0.0,
+      1.05
+    ],
+    "SOCKET_Mooring": [
+      3.9,
+      0.0,
+      0.2
+    ],
+    "SOCKET_Prop": [
+      -0.95,
+      0.0,
+      2.1
+    ],
+    "SOCKET_Seat": [
+      0.9,
+      0.0,
+      0.25
+    ],
+    "SOCKET_Stick": [
+      1.3,
+      0.0,
+      0.3
+    ],
+    "SOCKET_Throttle": [
+      1.2,
+      -0.45,
+      0.55
+    ],
+    "Stabiliser": [
+      -3.37,
+      0.0,
+      0.9
+    ],
+    "Stick": [
+      1.3,
+      0.0,
+      0.525
+    ],
+    "StrutL1": [
+      0.6,
+      0.9,
+      1.06
+    ],
+    "StrutL2": [
+      0.1,
+      0.9,
+      1.06
+    ],
+    "StrutL3": [
+      -0.4,
+      0.9,
+      1.06
+    ],
+    "StrutR1": [
+      0.6,
+      -0.9,
+      1.06
+    ],
+    "StrutR2": [
+      0.1,
+      -0.9,
+      1.06
+    ],
+    "StrutR3": [
+      -0.4,
+      -0.9,
+      1.06
+    ],
+    "Throttle": [
+      1.2,
+      -0.45,
+      0.55
+    ],
+    "UCX_FloatL": [
+      0.1,
+      4.4,
+      -0.35
+    ],
+    "UCX_FloatR": [
+      0.1,
+      -4.4,
+      -0.35
+    ],
+    "UCX_Hull": [
+      0.0,
+      0.0,
+      0.15
+    ],
+    "UCX_Nacelle": [
+      0.0,
+      0.0,
+      2.1
+    ],
+    "UCX_Wing": [
+      0.1,
+      0.0,
+      1.35
+    ],
+    "Windscreen": [
+      1.85,
+      0.0,
+      1.0
+    ],
+    "Wing": [
+      0.1,
+      0.0,
+      1.35
+    ]
+  },
+  "mesh_audit": {
+    "AileronL": {
+      "vertices": 70,
+      "faces": 101,
+      "triangles": 136,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0349747440496841,
+      "local_bounds_m": [
+        [
+          -0.425,
+          0.0
+        ],
+        [
+          -0.91875,
+          0.91875
+        ],
+        [
+          -0.049381804466247556,
+          0.03302382469177246
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        -0.325,
+        4.331250305175781,
+        1.35
+      ],
+      "material_indices_sha256": "c38da4a9a4e40e879968a4c6fd933131ac8011709d1eb5a004254533a1a49c13"
+    },
+    "AileronR": {
+      "vertices": 70,
+      "faces": 101,
+      "triangles": 136,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0349747440496841,
+      "local_bounds_m": [
+        [
+          -0.425,
+          0.0
+        ],
+        [
+          -0.91875,
+          0.91875
+        ],
+        [
+          -0.049381804466247556,
+          0.03302382469177246
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        -0.325,
+        -4.331250305175781,
+        1.35
+      ],
+      "material_indices_sha256": "c38da4a9a4e40e879968a4c6fd933131ac8011709d1eb5a004254533a1a49c13"
+    },
+    "CockpitWell": {
+      "vertices": 1730,
+      "faces": 1736,
+      "triangles": 3440,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.06893210282398411,
+      "local_bounds_m": [
+        [
+          -0.7249998474121093,
+          0.7249998474121093
+        ],
+        [
+          -0.5449999237060547,
+          0.5449999237060547
+        ],
+        [
+          -0.775,
+          -0.03328444480895996
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint",
+        "M_S21_Metal",
+        "M_S21_Wood",
+        "M_S21_Glass"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        1.2000000762939453,
+        0.0,
+        0.875
+      ],
+      "material_indices_sha256": "f4099a6f77f4ac5a9cb92b93011680bea56bf68859692aa075c60982efa386f1"
+    },
+    "Elevator": {
+      "vertices": 2011,
+      "faces": 2058,
+      "triangles": 4018,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.02525502302788327,
+      "local_bounds_m": [
+        [
+          -0.36,
+          0.0
+        ],
+        [
+          -1.52,
+          1.52
+        ],
+        [
+          -0.03,
+          0.03
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        -3.64,
+        0.0,
+        0.9
+      ],
+      "material_indices_sha256": "8d095b4e71f601498795271fdadf7a1e5f6451b4526d547e768d086a3e02e4a2"
+    },
+    "Fin": {
+      "vertices": 2059,
+      "faces": 2059,
+      "triangles": 4114,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.04547940900971813,
+      "local_bounds_m": [
+        [
+          -0.33,
+          0.33
+        ],
+        [
+          -0.04,
+          0.04
+        ],
+        [
+          -0.65,
+          0.65
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        -3.38,
+        0.0,
+        1.5
+      ],
+      "material_indices_sha256": "4b755a1698be67d0dd168c51ec0c00dbbf730d0d3a7a7e6e3599a189c030bd77"
+    },
+    "FloatL": {
+      "vertices": 1232,
+      "faces": 2460,
+      "triangles": 2460,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.15998374242578184,
+      "local_bounds_m": [
+        [
+          -0.8,
+          0.8
+        ],
+        [
+          -0.225,
+          0.225
+        ],
+        [
+          -0.2,
+          0.2
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.1,
+        4.4,
+        -0.35
+      ],
+      "material_indices_sha256": "9b115d11f91b2fc5c881be8de034a4dc9f734ef2c7de1d8a367db34e735527be"
+    },
+    "FloatR": {
+      "vertices": 1232,
+      "faces": 2460,
+      "triangles": 2460,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.15998374242578184,
+      "local_bounds_m": [
+        [
+          -0.8,
+          0.8
+        ],
+        [
+          -0.225,
+          0.225
+        ],
+        [
+          -0.2,
+          0.2
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.1,
+        -4.4,
+        -0.35
+      ],
+      "material_indices_sha256": "9b115d11f91b2fc5c881be8de034a4dc9f734ef2c7de1d8a367db34e735527be"
+    },
+    "FloatStrutL": {
+      "vertices": 32,
+      "faces": 18,
+      "triangles": 60,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0041329810256214615,
+      "local_bounds_m": [
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.75,
+          0.75
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.1,
+        4.4,
+        0.5
+      ],
+      "material_indices_sha256": "de00ad3c3dbe7586a4cb252dada6eb7836e4c94fb28ff62fe8ae7ba451d174e6"
+    },
+    "FloatStrutR": {
+      "vertices": 32,
+      "faces": 18,
+      "triangles": 60,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0041329810256214615,
+      "local_bounds_m": [
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.75,
+          0.75
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.1,
+        -4.4,
+        0.5
+      ],
+      "material_indices_sha256": "de00ad3c3dbe7586a4cb252dada6eb7836e4c94fb28ff62fe8ae7ba451d174e6"
+    },
+    "Hull": {
+      "vertices": 3918,
+      "faces": 7541,
+      "triangles": 7832,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 5.493131907741222,
+      "local_bounds_m": [
+        [
+          -4.1,
+          4.1
+        ],
+        [
+          -0.6,
+          0.6
+        ],
+        [
+          -0.7,
+          0.7
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.0,
+        0.0,
+        0.15000000953674317
+      ],
+      "material_indices_sha256": "6c4b2d61bd224b404e1e0805efa9f08d690abf3bc20942485b6bfc442e787174"
+    },
+    "Nacelle": {
+      "vertices": 384,
+      "faces": 338,
+      "triangles": 764,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.48531897968500387,
+      "local_bounds_m": [
+        [
+          -0.8,
+          0.8
+        ],
+        [
+          -0.32,
+          0.32
+        ],
+        [
+          -0.32,
+          0.32
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.0,
+        0.0,
+        2.0999998474121093
+      ],
+      "material_indices_sha256": "1f88454603647f6da23842c3159c54236aae618c91ac35da7a8be967d7eebbd2"
+    },
+    "Panel": {
+      "vertices": 3456,
+      "faces": 2670,
+      "triangles": 6108,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.010917675710264925,
+      "local_bounds_m": [
+        [
+          -0.10133235931396484,
+          0.09442338943481446
+        ],
+        [
+          -0.325,
+          0.325
+        ],
+        [
+          -0.13926150321960448,
+          0.13926150321960448
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint",
+        "M_S21_Metal",
+        "M_S21_Wood",
+        "M_S21_Glass"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        1.6,
+        0.0,
+        0.85
+      ],
+      "material_indices_sha256": "a80fce3190a5b9b3110528a3cc0e635faebbe22f0d1784ac0c078d2d05584c01"
+    },
+    "PropDisc": {
+      "vertices": 64,
+      "faces": 34,
+      "triangles": 124,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.08989762339671051,
+      "local_bounds_m": [
+        [
+          -0.01,
+          0.01
+        ],
+        [
+          -1.2000000762939453,
+          1.2000000762939453
+        ],
+        [
+          -1.2000000762939453,
+          1.2000000762939453
+        ]
+      ],
+      "materials": [
+        "M_S21_Glass"
+      ],
+      "visible_at_stopped_prop": false,
+      "parent": "PropHub",
+      "local_origin_m": [
+        -0.1,
+        0.0,
+        0.0
+      ],
+      "material_indices_sha256": "98a135126104709e0a9ad36022ce4085fe6f57ac9681bf674e3d145b2eeec98f"
+    },
+    "PropHub": {
+      "vertices": 1782,
+      "faces": 1874,
+      "triangles": 3552,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.010183958393671809,
+      "local_bounds_m": [
+        [
+          -0.13000370025634767,
+          0.125
+        ],
+        [
+          -1.2,
+          1.2
+        ],
+        [
+          -0.10749192237854004,
+          0.10749192237854004
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        -0.95,
+        0.0,
+        2.0999998474121093
+      ],
+      "material_indices_sha256": "6998665a58903047e138af818294903e2de3ae5072d7a9ac8f1101698e83d0b3"
+    },
+    "Pylon": {
+      "vertices": 32,
+      "faces": 18,
+      "triangles": 60,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.02116086285118188,
+      "local_bounds_m": [
+        [
+          -0.12,
+          0.12
+        ],
+        [
+          -0.12,
+          0.12
+        ],
+        [
+          -0.24,
+          0.24
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.0,
+        0.0,
+        1.565
+      ],
+      "material_indices_sha256": "de00ad3c3dbe7586a4cb252dada6eb7836e4c94fb28ff62fe8ae7ba451d174e6"
+    },
+    "Rudder": {
+      "vertices": 2011,
+      "faces": 2058,
+      "triangles": 4018,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.011879829927416664,
+      "local_bounds_m": [
+        [
+          -0.44,
+          0.0
+        ],
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.585,
+          0.585
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        -3.71,
+        0.0,
+        1.5
+      ],
+      "material_indices_sha256": "8d095b4e71f601498795271fdadf7a1e5f6451b4526d547e768d086a3e02e4a2"
+    },
+    "Seat": {
+      "vertices": 1728,
+      "faces": 1524,
+      "triangles": 3432,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.03399022353557015,
+      "local_bounds_m": [
+        [
+          -0.28009708404541017,
+          0.23
+        ],
+        [
+          -0.225,
+          0.225
+        ],
+        [
+          -0.14,
+          0.4890779113769531
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint",
+        "M_S21_Metal",
+        "M_S21_Wood",
+        "M_S21_Glass"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.9,
+        0.0,
+        0.25
+      ],
+      "material_indices_sha256": "d09185736a92667350e089f2b5634d6ab4381d61f1f75d58e7fd97e947e1f029"
+    },
+    "Stabiliser": {
+      "vertices": 2011,
+      "faces": 2058,
+      "triangles": 4018,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.09316578343465609,
+      "local_bounds_m": [
+        [
+          -0.27,
+          0.27
+        ],
+        [
+          -1.6,
+          1.6
+        ],
+        [
+          -0.04,
+          0.04
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        -3.37,
+        0.0,
+        0.9
+      ],
+      "material_indices_sha256": "8d095b4e71f601498795271fdadf7a1e5f6451b4526d547e768d086a3e02e4a2"
+    },
+    "Stick": {
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.00072,
+      "local_bounds_m": [
+        [
+          -0.02,
+          0.02
+        ],
+        [
+          -0.02,
+          0.02
+        ],
+        [
+          -0.225,
+          0.225
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        1.3,
+        0.0,
+        0.5249999618530273
+      ],
+      "material_indices_sha256": "f374340b09f26f5f466e5100242a498e5a644885210171fa76c0ef0897132cbd"
+    },
+    "StrutL1": {
+      "vertices": 32,
+      "faces": 18,
+      "triangles": 60,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0011572346871740091,
+      "local_bounds_m": [
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.21,
+          0.21
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.6000000381469727,
+        0.9,
+        1.0599999237060547
+      ],
+      "material_indices_sha256": "de00ad3c3dbe7586a4cb252dada6eb7836e4c94fb28ff62fe8ae7ba451d174e6"
+    },
+    "StrutL2": {
+      "vertices": 32,
+      "faces": 18,
+      "triangles": 60,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0011572346871740091,
+      "local_bounds_m": [
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.21,
+          0.21
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.1,
+        0.9,
+        1.0599999237060547
+      ],
+      "material_indices_sha256": "de00ad3c3dbe7586a4cb252dada6eb7836e4c94fb28ff62fe8ae7ba451d174e6"
+    },
+    "StrutL3": {
+      "vertices": 32,
+      "faces": 18,
+      "triangles": 60,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0011572346871740091,
+      "local_bounds_m": [
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.21,
+          0.21
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        -0.4,
+        0.9,
+        1.0599999237060547
+      ],
+      "material_indices_sha256": "de00ad3c3dbe7586a4cb252dada6eb7836e4c94fb28ff62fe8ae7ba451d174e6"
+    },
+    "StrutR1": {
+      "vertices": 32,
+      "faces": 18,
+      "triangles": 60,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0011572346871740091,
+      "local_bounds_m": [
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.21,
+          0.21
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.6000000381469727,
+        -0.9,
+        1.0599999237060547
+      ],
+      "material_indices_sha256": "de00ad3c3dbe7586a4cb252dada6eb7836e4c94fb28ff62fe8ae7ba451d174e6"
+    },
+    "StrutR2": {
+      "vertices": 32,
+      "faces": 18,
+      "triangles": 60,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0011572346871740091,
+      "local_bounds_m": [
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.21,
+          0.21
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.1,
+        -0.9,
+        1.0599999237060547
+      ],
+      "material_indices_sha256": "de00ad3c3dbe7586a4cb252dada6eb7836e4c94fb28ff62fe8ae7ba451d174e6"
+    },
+    "StrutR3": {
+      "vertices": 32,
+      "faces": 18,
+      "triangles": 60,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0011572346871740091,
+      "local_bounds_m": [
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.03,
+          0.03
+        ],
+        [
+          -0.21,
+          0.21
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        -0.4,
+        -0.9,
+        1.0599999237060547
+      ],
+      "material_indices_sha256": "de00ad3c3dbe7586a4cb252dada6eb7836e4c94fb28ff62fe8ae7ba451d174e6"
+    },
+    "Throttle": {
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.0006000000381469725,
+      "local_bounds_m": [
+        [
+          -0.07500000476837158,
+          0.07500000476837158
+        ],
+        [
+          -0.02,
+          0.02
+        ],
+        [
+          -0.05,
+          0.05
+        ]
+      ],
+      "materials": [
+        "M_S21_Metal"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        1.2000000762939453,
+        -0.45,
+        0.55
+      ],
+      "material_indices_sha256": "f374340b09f26f5f466e5100242a498e5a644885210171fa76c0ef0897132cbd"
+    },
+    "UCX_FloatL": {
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.288,
+      "local_bounds_m": [
+        [
+          -0.8,
+          0.8
+        ],
+        [
+          -0.225,
+          0.225
+        ],
+        [
+          -0.2,
+          0.2
+        ]
+      ],
+      "materials": [],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.1,
+        4.4,
+        -0.35
+      ],
+      "material_indices_sha256": "f374340b09f26f5f466e5100242a498e5a644885210171fa76c0ef0897132cbd"
+    },
+    "UCX_FloatR": {
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.288,
+      "local_bounds_m": [
+        [
+          -0.8,
+          0.8
+        ],
+        [
+          -0.225,
+          0.225
+        ],
+        [
+          -0.2,
+          0.2
+        ]
+      ],
+      "materials": [],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.1,
+        -4.4,
+        -0.35
+      ],
+      "material_indices_sha256": "f374340b09f26f5f466e5100242a498e5a644885210171fa76c0ef0897132cbd"
+    },
+    "UCX_Hull": {
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 13.776000875854491,
+      "local_bounds_m": [
+        [
+          -4.1,
+          4.1
+        ],
+        [
+          -0.6000000381469727,
+          0.6000000381469727
+        ],
+        [
+          -0.7,
+          0.7
+        ]
+      ],
+      "materials": [],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.0,
+        0.0,
+        0.15000000953674317
+      ],
+      "material_indices_sha256": "f374340b09f26f5f466e5100242a498e5a644885210171fa76c0ef0897132cbd"
+    },
+    "UCX_Nacelle": {
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.6553599999999998,
+      "local_bounds_m": [
+        [
+          -0.8,
+          0.8
+        ],
+        [
+          -0.32,
+          0.32
+        ],
+        [
+          -0.32,
+          0.32
+        ]
+      ],
+      "materials": [],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.0,
+        0.0,
+        2.0999998474121093
+      ],
+      "material_indices_sha256": "f374340b09f26f5f466e5100242a498e5a644885210171fa76c0ef0897132cbd"
+    },
+    "UCX_Wing": {
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 2.856,
+      "local_bounds_m": [
+        [
+          -0.85,
+          0.85
+        ],
+        [
+          -5.25,
+          5.25
+        ],
+        [
+          -0.08,
+          0.08
+        ]
+      ],
+      "materials": [],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.1,
+        0.0,
+        1.35
+      ],
+      "material_indices_sha256": "f374340b09f26f5f466e5100242a498e5a644885210171fa76c0ef0897132cbd"
+    },
+    "Windscreen": {
+      "vertices": 8,
+      "faces": 6,
+      "triangles": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 0.00735,
+      "local_bounds_m": [
+        [
+          -0.015,
+          0.015
+        ],
+        [
+          -0.35,
+          0.35
+        ],
+        [
+          -0.175,
+          0.175
+        ]
+      ],
+      "materials": [
+        "M_S21_Glass"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        1.85,
+        0.0,
+        1.0
+      ],
+      "material_indices_sha256": "f374340b09f26f5f466e5100242a498e5a644885210171fa76c0ef0897132cbd"
+    },
+    "Wing": {
+      "vertices": 328,
+      "faces": 423,
+      "triangles": 652,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "signed_volume_m3": 1.8354179675689735,
+      "local_bounds_m": [
+        [
+          -0.85,
+          0.85
+        ],
+        [
+          -5.25,
+          5.25
+        ],
+        [
+          -0.08,
+          0.08
+        ]
+      ],
+      "materials": [
+        "M_S21_Paint"
+      ],
+      "visible_at_stopped_prop": true,
+      "parent": "S21_Root",
+      "local_origin_m": [
+        0.1,
+        0.0,
+        1.35
+      ],
+      "material_indices_sha256": "322109bb125e70d27c0bc590162a2da0b76145b6ff856a17b3ee096b7a5879bb"
+    }
+  },
+  "cockpit_metrics": {
+    "changed_parts": [
+      "CockpitWell",
+      "Seat",
+      "Panel"
+    ],
+    "static_gauge_labels": [
+      "AIR",
+      "RPM",
+      "FUEL"
+    ],
+    "glyph_vertex_ranges": [
+      [
+        840,
+        848
+      ],
+      [
+        848,
+        856
+      ],
+      [
+        856,
+        864
+      ],
+      [
+        864,
+        872
+      ],
+      [
+        872,
+        880
+      ],
+      [
+        880,
+        888
+      ],
+      [
+        888,
+        896
+      ],
+      [
+        896,
+        904
+      ],
+      [
+        904,
+        912
+      ],
+      [
+        912,
+        920
+      ],
+      [
+        920,
+        928
+      ],
+      [
+        928,
+        936
+      ],
+      [
+        936,
+        944
+      ],
+      [
+        944,
+        952
+      ],
+      [
+        952,
+        960
+      ],
+      [
+        960,
+        968
+      ],
+      [
+        968,
+        976
+      ],
+      [
+        976,
+        984
+      ],
+      [
+        984,
+        992
+      ],
+      [
+        992,
+        1000
+      ],
+      [
+        1000,
+        1008
+      ],
+      [
+        1008,
+        1016
+      ],
+      [
+        1016,
+        1024
+      ],
+      [
+        1024,
+        1032
+      ],
+      [
+        1032,
+        1040
+      ],
+      [
+        1040,
+        1048
+      ],
+      [
+        1048,
+        1056
+      ],
+      [
+        1056,
+        1064
+      ],
+      [
+        1064,
+        1072
+      ],
+      [
+        1072,
+        1080
+      ],
+      [
+        1080,
+        1088
+      ],
+      [
+        1088,
+        1096
+      ],
+      [
+        1096,
+        1104
+      ],
+      [
+        1104,
+        1112
+      ],
+      [
+        1112,
+        1120
+      ],
+      [
+        1120,
+        1128
+      ],
+      [
+        1128,
+        1136
+      ],
+      [
+        1136,
+        1144
+      ],
+      [
+        1144,
+        1152
+      ],
+      [
+        1760,
+        1768
+      ],
+      [
+        1768,
+        1776
+      ],
+      [
+        1776,
+        1784
+      ],
+      [
+        1784,
+        1792
+      ],
+      [
+        1792,
+        1800
+      ],
+      [
+        1800,
+        1808
+      ],
+      [
+        1808,
+        1816
+      ],
+      [
+        1816,
+        1824
+      ],
+      [
+        1824,
+        1832
+      ],
+      [
+        1832,
+        1840
+      ],
+      [
+        1840,
+        1848
+      ],
+      [
+        1848,
+        1856
+      ],
+      [
+        1856,
+        1864
+      ],
+      [
+        1864,
+        1872
+      ],
+      [
+        1872,
+        1880
+      ],
+      [
+        1880,
+        1888
+      ],
+      [
+        1888,
+        1896
+      ],
+      [
+        1896,
+        1904
+      ],
+      [
+        1904,
+        1912
+      ],
+      [
+        1912,
+        1920
+      ],
+      [
+        1920,
+        1928
+      ],
+      [
+        1928,
+        1936
+      ],
+      [
+        1936,
+        1944
+      ],
+      [
+        1944,
+        1952
+      ],
+      [
+        1952,
+        1960
+      ],
+      [
+        1960,
+        1968
+      ],
+      [
+        1968,
+        1976
+      ],
+      [
+        1976,
+        1984
+      ],
+      [
+        1984,
+        1992
+      ],
+      [
+        1992,
+        2000
+      ],
+      [
+        2000,
+        2008
+      ],
+      [
+        2008,
+        2016
+      ],
+      [
+        2016,
+        2024
+      ],
+      [
+        2024,
+        2032
+      ],
+      [
+        2032,
+        2040
+      ],
+      [
+        2040,
+        2048
+      ],
+      [
+        2048,
+        2056
+      ],
+      [
+        2056,
+        2064
+      ],
+      [
+        2064,
+        2072
+      ],
+      [
+        2072,
+        2080
+      ],
+      [
+        2080,
+        2088
+      ],
+      [
+        2696,
+        2704
+      ],
+      [
+        2704,
+        2712
+      ],
+      [
+        2712,
+        2720
+      ],
+      [
+        2720,
+        2728
+      ],
+      [
+        2728,
+        2736
+      ],
+      [
+        2736,
+        2744
+      ],
+      [
+        2744,
+        2752
+      ],
+      [
+        2752,
+        2760
+      ],
+      [
+        2760,
+        2768
+      ],
+      [
+        2768,
+        2776
+      ],
+      [
+        2776,
+        2784
+      ],
+      [
+        2784,
+        2792
+      ],
+      [
+        2792,
+        2800
+      ],
+      [
+        2800,
+        2808
+      ],
+      [
+        2808,
+        2816
+      ],
+      [
+        2816,
+        2824
+      ],
+      [
+        2824,
+        2832
+      ],
+      [
+        2832,
+        2840
+      ],
+      [
+        2840,
+        2848
+      ],
+      [
+        2848,
+        2856
+      ],
+      [
+        2856,
+        2864
+      ],
+      [
+        2864,
+        2872
+      ],
+      [
+        2872,
+        2880
+      ],
+      [
+        2880,
+        2888
+      ],
+      [
+        2888,
+        2896
+      ],
+      [
+        2896,
+        2904
+      ],
+      [
+        2904,
+        2912
+      ],
+      [
+        2912,
+        2920
+      ],
+      [
+        2920,
+        2928
+      ],
+      [
+        2928,
+        2936
+      ],
+      [
+        2936,
+        2944
+      ],
+      [
+        2944,
+        2952
+      ],
+      [
+        2952,
+        2960
+      ],
+      [
+        2960,
+        2968
+      ],
+      [
+        2968,
+        2976
+      ],
+      [
+        2976,
+        2984
+      ],
+      [
+        2984,
+        2992
+      ],
+      [
+        2992,
+        3000
+      ],
+      [
+        3000,
+        3008
+      ],
+      [
+        3008,
+        3016
+      ]
+    ],
+    "glyph_right_aircraft_m": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "instruments_live": false,
+    "controls_and_sockets_unchanged": true,
+    "collision_unchanged": true,
+    "throttle_handedness_note": "Authored SOCKET_Throttle Y=-0.45m; inspected earlier runtime anchor Y=+0.45m. Integration unresolved."
+  },
+  "changed_parts": [
+    "CockpitWell",
+    "Seat",
+    "Panel"
+  ],
+  "source_hashes": {
+    "s21_params.json": "7ed8b882d0d4782ec5255f13ba5be6a280ff789083a88fbd799aa8cfa1feaead",
+    "l1_cockpit_visual.json": "77cd837dd3cca182e41516009bcb64e182a82cc45c268af470a731db71d2e4cc",
+    "build_s21_l1_cockpit.py": "749f0ae088ea9a2e862df837faa25f08e771a32c63ca96d88f1aa6988d440ec3",
+    "l1_cockpit.py": "7e3369894c78d8e4261f3091a2b944547b071154f04921cd0c14c48f2c5e674c"
+  },
+  "unselected_objects_unchanged": [
+    "AileronL",
+    "AileronR",
+    "Elevator",
+    "Fin",
+    "FloatL",
+    "FloatR",
+    "FloatStrutL",
+    "FloatStrutR",
+    "Hull",
+    "Nacelle",
+    "PROBE_Bow",
+    "PROBE_FloatL",
+    "PROBE_FloatR",
+    "PROBE_Stern",
+    "PropDisc",
+    "PropHub",
+    "Pylon",
+    "Rudder",
+    "S21_Root",
+    "SOCKET_Exhaust",
+    "SOCKET_Eye",
+    "SOCKET_Mooring",
+    "SOCKET_Prop",
+    "SOCKET_Seat",
+    "SOCKET_Stick",
+    "SOCKET_Throttle",
+    "Stabiliser",
+    "Stick",
+    "StrutL1",
+    "StrutL2",
+    "StrutL3",
+    "StrutR1",
+    "StrutR2",
+    "StrutR3",
+    "Throttle",
+    "UCX_FloatL",
+    "UCX_FloatR",
+    "UCX_Hull",
+    "UCX_Nacelle",
+    "UCX_Wing",
+    "Windscreen",
+    "Wing"
+  ],
+  "aircraft_bounds_m": {
+    "False": [
+      [
+        -4.15,
+        4.1
+      ],
+      [
+        -5.25,
+        5.25
+      ],
+      [
+        -0.55,
+        3.3
+      ]
+    ],
+    "True": [
+      [
+        -4.15,
+        4.1
+      ],
+      [
+        -5.25,
+        5.25
+      ],
+      [
+        -0.55,
+        2.419999847412109
+      ]
+    ]
+  },
+  "checks": {
+    "all_object_transforms_preserved": true,
+    "unselected_objects_unchanged": true,
+    "all_meshes_closed_nondegenerate": true,
+    "existing_four_materials_only": true,
+    "aircraft_bounds_preserved": true
+  },
+  "acceptance": {
+    "source_geometry": "RECOVERED_MEMORY_CHECKS_PASS",
+    "persisted_reopen": "PASS",
+    "fbx_verification": "RECOVERY_CONTROLS_PASS; historical baseline diff not repeated",
+    "visual_review": "HISTORICAL_ONLY",
+    "instruments_live": "UNVERIFIED",
+    "boarding_collision": "UNVERIFIED",
+    "psvr2_gameplay": "UNVERIFIED"
+  },
+  "known_limitations": [
+    "Dials and decorative knobs are static merged geometry; no instrument pivots or live values are implemented.",
+    "Stick/throttle meshes and authored pivots are unchanged; no interaction or traversal collision is solved.",
+    "Authored throttle Y=-45cm differs from the earlier runtime +45cm anchor; integration remains unresolved."
+  ],
+  "recovery": {
+    "stage": "Recovered from intact preview memory; new binary bindings",
+    "original_sidecar_sha256": "80f3633db53c1557bde9aad06172fee9f396da58d2a49f0af990a284df026866",
+    "memory_blend_sha256": "2da100a7bfce61ab042eb1c0d9ff9e9cad1f1e34f2a2a52bb6fa3a82b689832d",
+    "recovery_script_sha256": "a55024d5ace7d1a86af3a1c1cbe74fb4cd90334fd3b8731574551c32c8a0429f",
+    "aircraft_objects": 45,
+    "mesh_count": 33,
+    "source_units_m_per_blender_unit": 0.01,
+    "geometry_materials_pivots_unchanged_from_recovery_memory": true,
+    "original_binary_identity": "NOT_RESTORED_OR_CLAIMED",
+    "files": {
+      "blend": "64df3e8b44f4c0255daa853a2388f3b4dfdbb2e1d1bd9a5d46b146e7892e7e56",
+      "fbx": "5f23a659f5fc6727c83fbb3a16496a31d657ae83c444fdc12d2b999d04d04db7"
+    },
+    "persisted_verification": "PASS; reopened signatures and independent FBX recovery controls",
+    "runtime_acceptance": "UNVERIFIED"
+  },
+  "historical_input_hashes": {
+    "S21_L1_tail_outline_candidate.blend": "a7df119e34fa7a6dd8d4172c5ffc2ca3b20190f2f67d5bdaab74858cde8feb20",
+    "S21_L1_tail_outline_candidate.fbx": "037f3bc1a8ddd4a712e52d97687527526b06946fab3d7c40498205a11785dc05",
+    "S21_L1_tail_outline_candidate.json": "afb364ee4d5a51fa9e8a14b7b9f16bcb9796fb51e9df91bb7c57d3702b8148e1"
+  },
+  "input_hashes": {
+    "Aircraft_Preview_Memory_Recovery.blend": "2da100a7bfce61ab042eb1c0d9ff9e9cad1f1e34f2a2a52bb6fa3a82b689832d",
+    "original-candidate.json": "80f3633db53c1557bde9aad06172fee9f396da58d2a49f0af990a284df026866"
+  }
+}
