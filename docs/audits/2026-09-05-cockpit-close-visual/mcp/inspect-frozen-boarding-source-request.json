@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy,json,hashlib\nfrom pathlib import Path\nout=Path('C:/Users/User/Desktop/seaplane-vr-assets-mcp/docs/audits/2026-09-05-cockpit-close-visual')\nsource=out.parent/'2026-09-05-aircraft-boarding-source/candidate-v2/S21_RuntimeBoarding.blend'\nassert hashlib.sha256(source.read_bytes()).hexdigest()=='a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9'\nprevious=bpy.data.filepath;bpy.ops.wm.open_mainfile(filepath=str(source))\nresult={'previous_scene':previous,'source':str(source),'sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'objects':len(bpy.context.scene.objects),'scale_length':bpy.context.scene.unit_settings.scale_length,\n'controls':{n:{'origin_cm':list(bpy.data.objects[n].matrix_world.translation),'dimensions_cm':list(bpy.data.objects[n].dimensions)} for n in ('Stick','Throttle','BOARD_StickGrip','BOARD_ThrottleGrip','SOCKET_Stick','SOCKET_Throttle','Panel','CockpitWell','Seat')},\n'font_align_y':[v.identifier for v in bpy.types.TextCurve.bl_rna.properties['align_y'].enum_items]}\n(out/'inspection.json').write_text(json.dumps(result,indent=2)+'\\n')\n"
+  }
+}

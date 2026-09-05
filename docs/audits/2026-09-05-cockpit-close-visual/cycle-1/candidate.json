@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "status": "SAVED_REOPENED_VISUAL_CANDIDATE",
+  "acceptance_eligible": false,
+  "blend": "S21_CloseCockpit.blend",
+  "blend_sha256": "987c0bda67a959dee4a7ba5a57212cfb69868bae21c5252dee7e383f24f2e207",
+  "source_blend": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-aircraft-boarding-source\\candidate-v2\\S21_RuntimeBoarding.blend",
+  "source_blend_sha256": "a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9",
+  "source_hashes": {
+    "author_cockpit.py": "7dcc4684573c86751647fdcf22794f1ba74a7d0d2e1cb09509a7fe2ba125e7b4",
+    "visual.json": "1d50910c331ff49530f95894a073272cf8ac8e0e8af8d7465742c8ffadc64672",
+    "l1_cockpit.py": "7e3369894c78d8e4261f3091a2b944547b071154f04921cd0c14c48f2c5e674c",
+    "font": "c9b76220a5be42ead4733611e417cd65c5fd8aeaa33eb56576ac378a37d130a1"
+  },
+  "preservation": {
+    "objects": 79,
+    "identical_unselected_objects": 74,
+    "changed_render_meshes": [
+      "CockpitWell",
+      "Panel",
+      "Seat",
+      "Stick",
+      "Throttle"
+    ],
+    "all_object_transforms_properties_preserved": true
+  },
+  "metrics": {
+    "parts": {
+      "CockpitWell": {
+        "vertices": 2876,
+        "triangles": 5344,
+        "source_origin_cm": [
+          120.00000762939453,
+          0.0,
+          87.5
+        ],
+        "bounds_source_cm": [
+          [
+            47.500022888183594,
+            -54.4999885559082,
+            10.0
+          ],
+          [
+            192.5,
+            54.4999885559082,
+            96.04576110839844
+          ]
+        ],
+        "material_slots": [
+          "M_Cockpit_InteriorPaint",
+          "M_Cockpit_Leather",
+          "M_Cockpit_Steel",
+          "M_Cockpit_Dial",
+          "M_Cockpit_Markings"
+        ],
+        "used_material_sections": 5,
+        "used_material_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "Panel": {
+        "vertices": 6311,
+        "triangles": 9137,
+        "source_origin_cm": [
+          160.0,
+          0.0,
+          85.0
+        ],
+        "bounds_source_cm": [
+          [
+            151.81756591796875,
+            -32.5,
+            71.78472137451172
+          ],
+          [
+            168.18243408203125,
+            32.5,
+            98.21527862548828
+          ]
+        ],
+        "material_slots": [
+          "M_Cockpit_PanelPaint",
+          "M_Cockpit_Steel",
+          "M_Cockpit_Dial",
+          "M_Cockpit_Markings",
+          "M_Cockpit_Red"
+        ],
+        "used_material_sections": 5,
+        "used_material_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "Seat": {
+        "vertices": 1728,
+        "triangles": 3432,
+        "source_origin_cm": [
+          90.0,
+          0.0,
+          25.0
+        ],
+        "bounds_source_cm": [
+          [
+            61.99029541015625,
+            -22.5,
+            11.0
+          ],
+          [
+            113.0,
+            22.5,
+            73.90779113769531
+          ]
+        ],
+        "material_slots": [
+          "M_Cockpit_Leather",
+          "M_Cockpit_Steel"
+        ],
+        "used_material_sections": 2,
+        "used_material_indices": [
+          0,
+          1
+        ]
+      },
+      "Stick": {
+        "vertices": 832,
+        "triangles": 1640,
+        "source_origin_cm": [
+          130.0,
+          0.0,
+          52.499996185302734
+        ],
+        "bounds_source_cm": [
+          [
+            126.69999694824219,
+            -3.299999952316284,
+            29.799999237060547
+          ],
+          [
+            133.3000030517578,
+            3.299999952316284,
+            77.92500305175781
+          ]
+        ],
+        "material_slots": [
+          "M_Cockpit_Steel",
+          "M_Cockpit_GripRubber",
+          "M_Cockpit_Red"
+        ],
+        "used_material_sections": 3,
+        "used_material_indices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "Throttle": {
+        "vertices": 204,
+        "triangles": 392,
+        "source_origin_cm": [
+          120.00000762939453,
+          45.0,
+          55.0
+        ],
+        "bounds_source_cm": [
+          [
+            116.50000762939453,
+            42.900001525878906,
+            43.55241775512695
+          ],
+          [
+            123.50000762939453,
+            47.099998474121094,
+            57.375
+          ]
+        ],
+        "material_slots": [
+          "M_Cockpit_Steel",
+          "M_Cockpit_GripRubber"
+        ],
+        "used_material_sections": 2,
+        "used_material_indices": [
+          0,
+          1
+        ]
+      }
+    },
+    "total_render_triangles": 54781,
+    "full_aircraft_bounds_source_cm": [
+      [
+        -415.0,
+        -525.0,
+        -55.0
+      ],
+      [
+        410.0,
+        525.0,
+        330.0
+      ]
+    ]
+  },
+  "lods": "One close-detail source LOD; no lower-LOD runtime acceptance",
+  "source_axis": "X forward, Y left, Z up; cm; existing object pivots retained",
+  "limits": [
+    "Visual-only static gauges, decorative switches, and throttle track",
+    "No changes to query or simulated collision; panel/seat/control physical obstructions remain excluded",
+    "No input, live instruments, hand tracking, Unreal or headset proof",
+    "Procedural Blender material graphs require deliberate Unreal material recreation; FBX does not translate the full graph"
+  ]
+}

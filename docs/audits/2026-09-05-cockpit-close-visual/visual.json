@@ -1,0 +1,362 @@
+{
+  "cycle": 3,
+  "source_blend": "../2026-09-05-aircraft-boarding-source/candidate-v2/S21_RuntimeBoarding.blend",
+  "source_blend_sha256": "a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9",
+  "font": "C:/Windows/Fonts/arial.ttf",
+  "font_resolution": 2,
+  "bevel": {
+    "corner_segments": 4,
+    "bevel_steps": 2
+  },
+  "panel": {
+    "centre_m": [
+      1.6,
+      0,
+      0.85
+    ],
+    "tilt_deg": 30,
+    "size_m": [
+      0.65,
+      0.3,
+      0.025
+    ],
+    "bevel_m": 0.01,
+    "gauges": [
+      {
+        "centre_uv_m": [
+          -0.205,
+          0.03
+        ],
+        "radius_m": 0.055,
+        "label": "AIRSPEED",
+        "units": "KNOTS",
+        "numbers": [
+          "0",
+          "40",
+          "80",
+          "120",
+          "160"
+        ],
+        "needle_deg": 215
+      },
+      {
+        "centre_uv_m": [
+          0,
+          0.038
+        ],
+        "radius_m": 0.064,
+        "label": "RPM",
+        "units": "x100",
+        "numbers": [
+          "0",
+          "5",
+          "10",
+          "15",
+          "20",
+          "25",
+          "30"
+        ],
+        "needle_deg": 177
+      },
+      {
+        "centre_uv_m": [
+          0.205,
+          0.03
+        ],
+        "radius_m": 0.055,
+        "label": "FUEL",
+        "units": "LEVEL",
+        "numbers": [
+          "E",
+          "1/4",
+          "1/2",
+          "3/4",
+          "F"
+        ],
+        "needle_deg": -18
+      }
+    ],
+    "gauge_segments": 48,
+    "switches": [
+      [
+        -0.24,
+        "MASTER"
+      ],
+      [
+        -0.12,
+        "FUEL"
+      ],
+      [
+        0.12,
+        "IGN"
+      ],
+      [
+        0.24,
+        "LIGHTS"
+      ]
+    ]
+  },
+  "stick": {
+    "stem_m": [
+      [
+        1.3,
+        0,
+        0.3
+      ],
+      [
+        1.3,
+        0,
+        0.39
+      ],
+      [
+        1.285,
+        0,
+        0.51
+      ],
+      [
+        1.29,
+        0,
+        0.62
+      ],
+      [
+        1.3,
+        0,
+        0.69
+      ]
+    ],
+    "stem_radius_m": 0.0095,
+    "grip_centre_m": [
+      1.3,
+      0,
+      0.73
+    ],
+    "grip_size_m": [
+      0.04,
+      0.036,
+      0.095
+    ],
+    "ergonomic_profile": [
+      [
+        0.682,
+        0.01,
+        0.011,
+        0
+      ],
+      [
+        0.69,
+        0.016,
+        0.015,
+        0
+      ],
+      [
+        0.706,
+        0.02,
+        0.018,
+        0.001
+      ],
+      [
+        0.73,
+        0.021,
+        0.018,
+        0
+      ],
+      [
+        0.752,
+        0.019,
+        0.017,
+        -0.002
+      ],
+      [
+        0.77,
+        0.018,
+        0.016,
+        0
+      ],
+      [
+        0.778,
+        0.01,
+        0.011,
+        0
+      ]
+    ]
+  },
+  "throttle": {
+    "grip_centre_m": [
+      1.2000000762939453,
+      0.45,
+      0.55
+    ],
+    "grip_size_m": [
+      0.07,
+      0.042,
+      0.046
+    ],
+    "track_centre_m": [
+      1.2,
+      0.45,
+      0.425
+    ],
+    "track_size_m": [
+      0.23,
+      0.07,
+      0.012
+    ]
+  },
+  "materials": {
+    "PanelPaint": {
+      "color": [
+        0.012,
+        0.02,
+        0.023
+      ],
+      "roughness": 0.46,
+      "metallic": 0.12,
+      "noise_scale": 950,
+      "bump_m": 7e-05,
+      "rough_variation": 0.1
+    },
+    "InteriorPaint": {
+      "color": [
+        0.045,
+        0.073,
+        0.046
+      ],
+      "roughness": 0.49,
+      "metallic": 0.12,
+      "noise_scale": 650,
+      "bump_m": 8e-05,
+      "rough_variation": 0.08
+    },
+    "Leather": {
+      "color": [
+        0.053,
+        0.018,
+        0.008
+      ],
+      "roughness": 0.76,
+      "metallic": 0,
+      "noise_scale": 240,
+      "bump_m": 0.00035,
+      "rough_variation": 0.14
+    },
+    "Steel": {
+      "color": [
+        0.34,
+        0.38,
+        0.4
+      ],
+      "roughness": 0.24,
+      "metallic": 1,
+      "noise_scale": 700,
+      "bump_m": 1.2e-05,
+      "rough_variation": 0.08
+    },
+    "Dial": {
+      "color": [
+        0.008,
+        0.011,
+        0.009
+      ],
+      "roughness": 0.6,
+      "metallic": 0,
+      "noise_scale": 0,
+      "bump_m": 0,
+      "rough_variation": 0
+    },
+    "Markings": {
+      "color": [
+        0.74,
+        0.7,
+        0.57
+      ],
+      "roughness": 0.55,
+      "metallic": 0,
+      "noise_scale": 0,
+      "bump_m": 0,
+      "rough_variation": 0
+    },
+    "Red": {
+      "color": [
+        0.65,
+        0.025,
+        0.009
+      ],
+      "roughness": 0.36,
+      "metallic": 0,
+      "noise_scale": 0,
+      "bump_m": 0,
+      "rough_variation": 0
+    },
+    "GripRubber": {
+      "color": [
+        0.012,
+        0.015,
+        0.013
+      ],
+      "roughness": 0.63,
+      "metallic": 0,
+      "noise_scale": 450,
+      "bump_m": 0.00012,
+      "rough_variation": 0.12
+    }
+  },
+  "preview": {
+    "resolution": [
+      1200,
+      900
+    ],
+    "samples": 24,
+    "threads": 4,
+    "world_strength": 0.45,
+    "lights": [
+      [
+        "Key",
+        [
+          2.5,
+          -2,
+          4.5
+        ],
+        1500,
+        3.5
+      ],
+      [
+        "Fill",
+        [
+          0.5,
+          3,
+          3
+        ],
+        1000,
+        3
+      ]
+    ],
+    "views": {
+      "pilot": {
+        "position_m": [
+          0.9,
+          0,
+          1.0499999237060547
+        ],
+        "target_m": [
+          1.45,
+          0,
+          0.65
+        ],
+        "lens_mm": 18
+      },
+      "quarter": {
+        "position_m": [
+          2.4,
+          -2.0,
+          2.1
+        ],
+        "target_m": [
+          1.2,
+          0,
+          0.62
+        ],
+        "lens_mm": 48
+      }
+    }
+  }
+}
