@@ -61,7 +61,7 @@ def expected_location(profile, name):
 
 
 def verify(subsystem, blueprint, profile, assets):
-    require(isinstance(blueprint, unreal.Blueprint) and blueprint.get_editor_property("parent_class")
+    require(isinstance(blueprint, unreal.Blueprint) and blueprint.get_blueprint_parent_class()
             == unreal.SeaplaneJourneyAircraft.static_class(), "wrong Journey Blueprint parent")
     parts = tagged_components(subsystem, blueprint)
     require(set(parts) == set(profile["meshes"]), "expected exact 28 tagged visual components")
@@ -171,9 +171,14 @@ def main():
             require(unreal.BlueprintEditorLibrary.compile_blueprint(blueprint), "Journey visual Blueprint compile failed")
             evidence["action"] = "created"
         evidence["components"] = verify(subsystem, blueprint, profile, assets)
-        if not exists:
-            require(unreal.EditorAssetLibrary.save_loaded_asset(blueprint, False), "Blueprint save failed")
         package = ROOT / "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/Journey" / (NAME + ".uasset")
+        if not package.is_file():
+            # A previous failed readback may leave this newly created asset only
+            # in memory. Exact verification above permits completing its save.
+            require(unreal.BlueprintEditorLibrary.compile_blueprint(blueprint), "Verified Blueprint compile failed")
+            require(unreal.EditorAssetLibrary.save_loaded_asset(blueprint, False), "Blueprint save failed")
+            if exists:
+                evidence["action"] = "verified_unsaved_asset_then_saved"
         require(package.is_file(), "Blueprint package was not persisted")
         evidence.update(ok=True, result="PASS", package_sha256=hashlib.sha256(package.read_bytes()).hexdigest())
     except Exception as error:
