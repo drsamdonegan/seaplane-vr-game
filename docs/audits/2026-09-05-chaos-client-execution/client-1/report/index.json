@@ -1,0 +1,153 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "698082964F0964676A6189B3C9B06398",
+			"instanceName": "DANS-PC-29728",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-05.26.41",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.066451497375965118,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ChaosJourney",
+			"fullTestPath": "SeaplaneVR.Flight.ChaosJourney",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"698082964F0964676A6189B3C9B06398"
+			],
+			"duration": 0.066451497375965118,
+			"dateTime": "2026.09.05-05.26.41",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(185): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-05.26.41"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "unexpected physics collider in flat-water test world: /Game/SeaplaneVR/Maps/L_FlightTest.L_FlightTest:PersistentLevel.GameplayDebuggerCategoryReplicator_0.RenderingComp",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyTest.cpp",
+					"lineNumber": 94,
+					"timestamp": "2026.09.05-05.26.41"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'actual completed 6DOF flight reached 40m/s AND 100m by 60 simulation seconds' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyTest.cpp",
+					"lineNumber": 98,
+					"timestamp": "2026.09.05-05.26.41"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'airborne heading completed an observed 360 degree circuit' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyTest.cpp",
+					"lineNumber": 99,
+					"timestamp": "2026.09.05-05.26.41"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'engine-off return has two seconds of stable wet contact by 170 simulation seconds' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyTest.cpp",
+					"lineNumber": 100,
+					"timestamp": "2026.09.05-05.26.41"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'CG never below -3m' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyTest.cpp",
+					"lineNumber": 101,
+					"timestamp": "2026.09.05-05.26.41"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'nose-up command raised the nose above 5 degrees' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyTest.cpp",
+					"lineNumber": 102,
+					"timestamp": "2026.09.05-05.26.41"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'real Chaos callback sequence exceeded 100' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyTest.cpp",
+					"lineNumber": 103,
+					"timestamp": "2026.09.05-05.26.41"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "CHAOS_JOURNEY_COMPLETE result=FAIL evidence=C:/Users/User/Desktop/seaplane-vr-boarding-spike/unreal/SeaplaneVR/Saved/Automation/FlightChaosJourney/b-chaos-client-1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-05.26.41"
+				}
+			],
+			"warnings": 0,
+			"errors": 7,
+			"artifacts": []
+		}
+	]
+}

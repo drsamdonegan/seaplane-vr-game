@@ -30,7 +30,7 @@ bool FSeaplaneMooringPolicyTest::RunTest(const FString&)
     TestTrue(TEXT("Rolled/pitched departure refused"),Check(C,false)==ERefusal::Moving);
     C=Ready; C.Throttle=0.01;
     TestTrue(TEXT("Throttle must return to zero"),Check(C,false)==ERefusal::Throttle);
-    C=Ready; C.BerthDistanceCm=75.001;
+    C=Ready; C.MooringSocketDistanceCm=50.001;
     TestTrue(TEXT("Cannot create a new berth out on the lagoon"),Check(C,true)==ERefusal::ReturnLocation);
     C=Ready; C.BerthHeadingErrorDeg=8.001;
     TestTrue(TEXT("Misaligned return refused"),Check(C,true)==ERefusal::ReturnLocation);
@@ -38,8 +38,15 @@ bool FSeaplaneMooringPolicyTest::RunTest(const FString&)
     TestTrue(TEXT("Idle engine may release but may not capture"),Check(C,false)==ERefusal::None && Check(C,true)==ERefusal::Engine);
     C=Ready; C.LinearSpeedCmS=std::numeric_limits<double>::quiet_NaN();
     TestTrue(TEXT("Nonfinite motion is never stopped"),Check(C,false)==ERefusal::Moving);
-    C=Ready; C.BerthDistanceCm=std::numeric_limits<double>::infinity();
+    C=Ready; C.MooringSocketDistanceCm=std::numeric_limits<double>::infinity();
     TestTrue(TEXT("Nonfinite return distance refused"),Check(C,true)==ERefusal::ReturnLocation);
+    C=Ready; C.MooringSocketDistanceCm=50;
+    TestTrue(TEXT("The explicit 50cm bow-socket boundary is allowed"),Check(C,true)==ERefusal::None);
+    // Rotation can move a bow outside the berth while the actor origin is unchanged.
+    const FVector Bow(400,0,0);
+    C=Ready; C.MooringSocketDistanceCm=FVector::Dist(Bow,FRotator(0,8,0).RotateVector(Bow));
+    C.BerthHeadingErrorDeg=8;
+    TestTrue(TEXT("Actor centre at berth cannot substitute for actual bow socket distance"),Check(C,true)==ERefusal::ReturnLocation);
     return !HasAnyErrors();
 }
 #endif

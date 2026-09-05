@@ -98,7 +98,11 @@ void ASeaplaneJourneyAircraft::BeginPlay()
         DockFixture->SetWorldTransform(CompletedPhysicsWorld);
         DockFixture->SetConstrainedComponents(PhysicsBody, NAME_None, nullptr, NAME_None);
         bFixtureInstalled = DockFixture->ConstraintInstance.IsValidConstraintInstance() && !DockFixture->IsBroken();
-        if (bFixtureInstalled) { OriginalBerthWorld = CompletedPhysicsWorld; bBerthKnown = true; }
+        if (bFixtureInstalled)
+        {
+            OriginalBerthWorld = CompletedPhysicsWorld;
+            bBerthKnown = ReadReviewedMooringSocket(OriginalBerthSocketWorld);
+        }
     }
     if (!IsSetupReady(Reason)) UE_LOG(LogJourneyAircraft, Error, TEXT("JOURNEY_NOT_READY %s"), *Reason);
 }
@@ -204,6 +208,20 @@ void ASeaplaneJourneyAircraft::Neutralize()
     InputRouter->SetPitch(0); InputRouter->SetRoll(0); InputRouter->SetYaw(0);
     InputRouter->SetThrottle(0); InputRouter->SetEngineRunning(false);
 }
+bool ASeaplaneJourneyAircraft::ReadReviewedMooringSocket(FTransform& WorldSocket) const
+{
+    if (!bReviewedMooringSocket || !IsValid(MooringSocketSource) || MooringSocketSource->GetOwner()!=this
+        || MooringSocketSource->IsSimulatingPhysics() || MooringSocketName.IsNone()
+        || !MooringSocketSource->DoesSocketExist(MooringSocketName)
+        || !SeaplaneSeatMath::IsRigid(MooringSocketInPhysics)) return false;
+    const FTransform ActualWorld=MooringSocketSource->GetSocketTransform(MooringSocketName,RTS_World);
+    if (!SeaplaneSeatMath::IsRigid(ActualWorld)) return false;
+    const FTransform ActualRelative=ActualWorld.GetRelativeTransform(PhysicsBody->GetComponentTransform());
+    if (FVector::Dist(ActualRelative.GetLocation(),MooringSocketInPhysics.GetLocation())>0.1
+        || ActualRelative.GetRotation().AngularDistance(MooringSocketInPhysics.GetRotation())>1e-4) return false;
+    WorldSocket=ActualWorld;
+    return true;
+}
 bool ASeaplaneJourneyAircraft::IsGangwayEmpty() const
 {
     if (!bReviewedGangwayClearanceVolume || !GangwayClearanceVolume || !GetWorld()) return false;
@@ -232,14 +250,15 @@ bool ASeaplaneJourneyAircraft::ToggleMooring(AVRExplorerCharacter* Producer, FSt
     C.bSeatedOwner=Producer && ControlOwner.Get()==Producer && Producer->GetJourneyState()==EExplorerState::Seated;
     const auto& T=FlightModel->GetTelemetry();
     C.bCompletedControls=T.bCompletedPhysicsValid && T.bControlsReady && PhysicsBody->IsSimulatingPhysics();
-    C.bBerthKnown=bBerthKnown;
+    FTransform CurrentSocketWorld;
+    C.bBerthKnown=bBerthKnown && ReadReviewedMooringSocket(CurrentSocketWorld);
     C.bReviewedStowedGangway=bReviewedGangwayStowed;
     C.bGangwayEmpty=IsGangwayEmpty();
     C.bEngineStopped=!InputRouter->IsEngineRunning(); C.Throttle=InputRouter->GetThrottle();
     C.LinearSpeedCmS=PhysicsBody->GetPhysicsLinearVelocity().Size();
     C.AngularSpeedDegS=PhysicsBody->GetPhysicsAngularVelocityInDegrees().Size();
     C.TiltDegrees=FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(PhysicsBody->GetUpVector(),FVector::UpVector),-1.0,1.0)));
-    C.BerthDistanceCm=FVector::Dist(PhysicsBody->GetComponentLocation(),OriginalBerthWorld.GetLocation());
+    C.MooringSocketDistanceCm=FVector::Dist(CurrentSocketWorld.GetLocation(),OriginalBerthSocketWorld.GetLocation());
     C.BerthHeadingErrorDeg=FRotator::NormalizeAxis(PhysicsBody->GetComponentRotation().Yaw-OriginalBerthWorld.Rotator().Yaw);
     const bool bCapture=!bFixtureInstalled || !DockFixture->ConstraintInstance.IsValidConstraintInstance() || DockFixture->IsBroken();
     const ERefusal Refusal=Check(C,bCapture);
@@ -264,7 +283,8 @@ bool ASeaplaneJourneyAircraft::ToggleMooring(AVRExplorerCharacter* Producer, FSt
     }
     FlightModel->RequestNeutralReset();
     Reason=bCapture ? TEXT("Moored at berth; stop engine before exit") : TEXT("Mooring released; aircraft controls remain neutral until reset acknowledgement");
-    UE_LOG(LogJourneyAircraft,Display,TEXT("JOURNEY_MOOR_CHANGED captured=%d berth_distance_cm=%.3f fixture_only=true"),bCapture,C.BerthDistanceCm);
+    UE_LOG(LogJourneyAircraft,Display,TEXT("JOURNEY_MOOR_CHANGED captured=%d mooring_socket=%s socket_distance_cm=%.3f fixture_only=true"),
+        bCapture,*MooringSocketName.ToString(),C.MooringSocketDistanceCm);
     return true;
 }
 void ASeaplaneJourneyAircraft::AddInputPrerequisite(AActor* ControlProducer) { FlightModel->AddTickPrerequisiteActor(ControlProducer); }

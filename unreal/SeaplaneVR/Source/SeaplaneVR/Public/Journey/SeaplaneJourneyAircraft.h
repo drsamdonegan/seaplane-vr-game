@@ -63,6 +63,13 @@ public:
     // volume placement; a runtime overlap query still vetoes occupied departure.
     UPROPERTY(EditAnywhere, Category="Boarding|Gangway") bool bReviewedGangwayStowed = false;
     UPROPERTY(EditAnywhere, Category="Boarding|Gangway") bool bReviewedGangwayClearanceVolume = false;
+    // The pose alone is insufficient: read the actual imported bow socket from
+    // this actor's nonphysical visual component and compare it with the reviewed
+    // physics-relative authoring value before capturing the original berth.
+    UPROPERTY(EditAnywhere, Category="Boarding|Mooring") TObjectPtr<UStaticMeshComponent> MooringSocketSource;
+    UPROPERTY(EditAnywhere, Category="Boarding|Mooring") FName MooringSocketName = TEXT("MooringSocket");
+    UPROPERTY(EditAnywhere, Category="Boarding|Mooring") FTransform MooringSocketInPhysics;
+    UPROPERTY(EditAnywhere, Category="Boarding|Mooring") bool bReviewedMooringSocket = false;
 
     bool IsSetupReady(FString& Reason) const;
     bool CanTransition(FString& Reason) const;
@@ -79,9 +86,11 @@ public:
 private:
     void Neutralize();
     bool IsGangwayEmpty() const;
+    bool ReadReviewedMooringSocket(FTransform& WorldSocket) const;
     TWeakObjectPtr<AVRExplorerCharacter> ControlOwner;
     FTransform CompletedPhysicsWorld;
     FTransform OriginalBerthWorld;
+    FTransform OriginalBerthSocketWorld;
     uint64 CompletedPhysicsFrame = 0;
     uint64 ControlEpoch = 0;
     uint64 LastSequence = 0;
