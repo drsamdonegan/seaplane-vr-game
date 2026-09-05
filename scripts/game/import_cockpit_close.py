@@ -111,6 +111,15 @@ def verify_material(material, values):
                  unreal.MaterialProperty.MP_OPACITY_MASK):
         require(MEL.get_material_property_input_node(material, prop) is None, "unexpected extra material output")
     rows["generated_grain_and_bump"] = "not implemented; source parameters retained in profile"
+    # RecompileMaterial may return before asynchronous shader jobs have finished.
+    # GetStatistics submits missing jobs and explicitly FinishCompilation in UE5.8
+    # MaterialEditingLibrary.cpp:2123-2127. Missing counters cannot prove readiness.
+    stats = MEL.get_statistics(material)
+    counters = {key: int(stats.get_editor_property(key)) for key in (
+        "num_vertex_shader_instructions", "num_pixel_shader_instructions", "num_samplers")}
+    require(counters["num_vertex_shader_instructions"] > 0 and counters["num_pixel_shader_instructions"] > 0,
+            "completed native shader instruction evidence missing: " + str(counters))
+    rows["completed_shader_statistics"] = counters
     return rows
 
 
@@ -157,7 +166,7 @@ def task_for(filename, override):
 
 def preflight(profile):
     for owner, names in ((MEL, ("create_material_expression", "connect_material_property", "get_material_expressions",
-            "get_material_property_input_node", "get_material_property_input_node_output_name", "get_material_expression_output_names", "recompile_material")),
+            "get_material_property_input_node", "get_material_property_input_node_output_name", "get_material_expression_output_names", "recompile_material", "get_statistics")),
         (unreal.EditorAssetLibrary, ("save_loaded_asset", "set_metadata_tag", "get_metadata_tag")),
         (unreal.StaticMesh, ("get_num_lods", "get_num_sections", "get_num_triangles", "get_num_tex_coords", "set_material"))):
         for name in names:

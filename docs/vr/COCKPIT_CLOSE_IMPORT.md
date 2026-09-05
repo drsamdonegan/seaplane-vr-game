@@ -56,6 +56,11 @@ read back by native material APIs. Blender generated-coordinate noise/bump is **
 ported in this first recipe**; its original values remain in the profile and receipt.
 It needs a separate visual/material refinement cycle. No FBX shader-graph equivalence
 or AAA material-quality claim is made.
+An empty `RecompileMaterial` error array alone does not prove async shader completion.
+The recipe also calls native `GetStatistics`, which submits missing jobs and fences
+`FinishCompilation` in UE5.8 `MaterialEditingLibrary.cpp:2123–2127`, and requires positive
+vertex/pixel instruction evidence. Unavailable counters refuse success. Those compiler
+counters are unrelated to measured game/PSVR2 frame-time acceptance.
 
 Bind imported slots by exact name. Actual section indices are translated through
 `GetLODMaterialSlot`; all 17 used role identities must match. Seat may retain or prune
