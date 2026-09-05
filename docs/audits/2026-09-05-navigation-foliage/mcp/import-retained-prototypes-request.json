@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib.util\np='C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-assets-mcp\\\\docs\\\\audits\\\\2026-09-05-navigation-foliage\\\\author_scatter.py'\ns=importlib.util.spec_from_file_location('navigation_scatter_author',p)\nm=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nresult=m.import_prototypes()"
+  }
+}

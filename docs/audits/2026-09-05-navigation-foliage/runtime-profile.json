@@ -1,0 +1,789 @@
+{
+  "schema": 1,
+  "profile_id": "island-nav-foliage-v1",
+  "status": "SAVED_REOPENED_FOLIAGE_SOURCE_CANDIDATE",
+  "acceptance_eligible": false,
+  "source_blend": "Island_Navigable_Foliage.blend",
+  "source_blend_sha256": "9b33bc0b83a61b5175c6877dbc5e07290c837d75446ef65377de7ae6446dfafc",
+  "source_navigation_blend_sha256": "2aabed0fb74245bd38cca73bbb3821cd17098b7b9e6f2938d9d299b79124de56",
+  "source_navigation_profile_sha256": "7908d1c39fe4847d0f45cb2f6b6620462b8c3218b8ec26cfb498a1654c7d0c11",
+  "prototype_inventory": "prototype-inventory.json",
+  "prototype_inventory_sha256": "667ea0868241bccf623f5a928bbda04f7b093139e3d2e6a5d17c35eeb6762343",
+  "planned_placements_sha256": "03e16c8093eaee88e8181949722be1c5a9b520769fb67684121bda98df7bcf99",
+  "config_sha256": "c4025e5632ed6cb8c0e2b1df2cdc1a3f8f10c41ae2fad0cdb13b70ff2a6b4e97",
+  "composer_sha256": "adfd38686e21105bd1c80d328a3c513085bfb662da0aee72406cd2b3d56f12e1",
+  "persisted_instances": "persisted-instances.json",
+  "persisted_instances_sha256": "c2e32d236fabfb7c507e81abee4a850699d88654a1d6cc2ab262c0ea6e6166be",
+  "source_axis": "X forward/Y left/Z up, metres",
+  "quaternion_format": "xyzw; source rotation acts on column vectors; Unreal reflection(-qx,+qy,-qz,+qw)",
+  "unreal_position_conversion": "(100*x,-100*y,100*z)cm exactly once; prototype imports already have physical cm dimensions",
+  "navigation_objects_unchanged": 188,
+  "prototype_variants_available": 24,
+  "prototype_variants_used": 21,
+  "instance_count": 18367,
+  "batches": [
+    {
+      "id": "navveg:SM_Veg_broadleaf_a_00",
+      "prototype_id": "SM_Veg_broadleaf_a_00",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_00.SM_Veg_broadleaf_a_00",
+      "mesh_sha256": "45ff08b44b0e3004c9bde8f9741e1ddb25b388fd352f35ded6acff3f536ac465",
+      "csv": "batches/SM_Veg_broadleaf_a_00.csv",
+      "csv_sha256": "8ba14ce76d93a4192523770772c7ef29a8124dba28b707a162f3d4c84741846f",
+      "count": 1241,
+      "triangles_per_instance": 5814,
+      "full_lod0_triangle_instances": 7215174,
+      "source_material_sections": 4,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_a_01",
+      "prototype_id": "SM_Veg_broadleaf_a_01",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_01.SM_Veg_broadleaf_a_01",
+      "mesh_sha256": "82c3443ce51796b2ccded20d3bde941c02a8f1d39f7b731bd4f67d64eeb85d97",
+      "csv": "batches/SM_Veg_broadleaf_a_01.csv",
+      "csv_sha256": "60c64bacb550394ff2a6668e31e4b4ba591efbf3d9abd16b694601b1aaa618fb",
+      "count": 1311,
+      "triangles_per_instance": 5932,
+      "full_lod0_triangle_instances": 7776852,
+      "source_material_sections": 3,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_a_02",
+      "prototype_id": "SM_Veg_broadleaf_a_02",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_02.SM_Veg_broadleaf_a_02",
+      "mesh_sha256": "46f2797eed8138a701d43062def532262e17b977b0785b0ab1384226b6d25f66",
+      "csv": "batches/SM_Veg_broadleaf_a_02.csv",
+      "csv_sha256": "1f6767120003c2ca62d060a381a3233f1c349ca16a94613df575f3a4b1c18b43",
+      "count": 1294,
+      "triangles_per_instance": 5910,
+      "full_lod0_triangle_instances": 7647540,
+      "source_material_sections": 2,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_a_03",
+      "prototype_id": "SM_Veg_broadleaf_a_03",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_03.SM_Veg_broadleaf_a_03",
+      "mesh_sha256": "7accfc006bc3cbe06ca5723858116b6581e2bd2b406fc0d740e7d0bf5fdcf563",
+      "csv": "batches/SM_Veg_broadleaf_a_03.csv",
+      "csv_sha256": "4097e57dcfedbd5dbfc830bd8db8d69fe14cf2aaf959a5d7fadf43f2fe0eb14f",
+      "count": 1301,
+      "triangles_per_instance": 5700,
+      "full_lod0_triangle_instances": 7415700,
+      "source_material_sections": 4,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_a_04",
+      "prototype_id": "SM_Veg_broadleaf_a_04",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_04.SM_Veg_broadleaf_a_04",
+      "mesh_sha256": "8f17e4cdb23ca2f3ab4a6c749475100491a9f7495f6b407cf3e0b889a3cec413",
+      "csv": "batches/SM_Veg_broadleaf_a_04.csv",
+      "csv_sha256": "d7216ac4aacc704b4825da8c6e3c9e03a0c920a8258a7f554b58cfefd21e5921",
+      "count": 1314,
+      "triangles_per_instance": 6136,
+      "full_lod0_triangle_instances": 8062704,
+      "source_material_sections": 3,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_a_05",
+      "prototype_id": "SM_Veg_broadleaf_a_05",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_05.SM_Veg_broadleaf_a_05",
+      "mesh_sha256": "6f7f4a4f103148c309216e592b9adbd246b5be30e8525bb7d69077b9b359b268",
+      "csv": "batches/SM_Veg_broadleaf_a_05.csv",
+      "csv_sha256": "2ebc38db7bcab51d7d0ad60f981ecf4906bf85f8e28d6b49e87b6f2ff841c5f3",
+      "count": 1327,
+      "triangles_per_instance": 5898,
+      "full_lod0_triangle_instances": 7826646,
+      "source_material_sections": 2,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_b_00",
+      "prototype_id": "SM_Veg_broadleaf_b_00",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_00.SM_Veg_broadleaf_b_00",
+      "mesh_sha256": "4ae2a135abf8984c95cb4549fb9a6ea425a575234915951c4a59ae199f006b5c",
+      "csv": "batches/SM_Veg_broadleaf_b_00.csv",
+      "csv_sha256": "57e56cded540a91b0905fb6020c8c6ebd19ec2b5db559cae7fa5920f2300e02b",
+      "count": 1117,
+      "triangles_per_instance": 5156,
+      "full_lod0_triangle_instances": 5759252,
+      "source_material_sections": 4,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_b_01",
+      "prototype_id": "SM_Veg_broadleaf_b_01",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_01.SM_Veg_broadleaf_b_01",
+      "mesh_sha256": "7d5a26d0bbbf95700141728800814d6b940ab062a485b80c9da2fe94b4f87ae4",
+      "csv": "batches/SM_Veg_broadleaf_b_01.csv",
+      "csv_sha256": "8ec8f6a1b5db760fd12457312fcdbd97c748c12b378e2c8e1cccb7303053b1d1",
+      "count": 1118,
+      "triangles_per_instance": 5078,
+      "full_lod0_triangle_instances": 5677204,
+      "source_material_sections": 3,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_b_02",
+      "prototype_id": "SM_Veg_broadleaf_b_02",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_02.SM_Veg_broadleaf_b_02",
+      "mesh_sha256": "390a18280289bd8d7ef7a40c5dbe1abba2f818fcc1b92f068e09084fa4c2b13f",
+      "csv": "batches/SM_Veg_broadleaf_b_02.csv",
+      "csv_sha256": "91f7de460e02c25d1466f23c0c414dc1574493219e995e6dd35f0f63dd3b47dc",
+      "count": 1150,
+      "triangles_per_instance": 5046,
+      "full_lod0_triangle_instances": 5802900,
+      "source_material_sections": 2,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_b_03",
+      "prototype_id": "SM_Veg_broadleaf_b_03",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_03.SM_Veg_broadleaf_b_03",
+      "mesh_sha256": "6a564318f3883d0fd162fb998c6f7beacb4cf84f437dfcf0efca2a9d648c2e70",
+      "csv": "batches/SM_Veg_broadleaf_b_03.csv",
+      "csv_sha256": "45e808bbe7822e0f1d18ec51e91044dd0d3b669e1dedcadf8d374436bf66a9a4",
+      "count": 1111,
+      "triangles_per_instance": 5032,
+      "full_lod0_triangle_instances": 5590552,
+      "source_material_sections": 4,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_b_04",
+      "prototype_id": "SM_Veg_broadleaf_b_04",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_04.SM_Veg_broadleaf_b_04",
+      "mesh_sha256": "05ab57f2c9375a6a9918f270561246e5e358a2d6e658cda2c4ea0d5339576b97",
+      "csv": "batches/SM_Veg_broadleaf_b_04.csv",
+      "csv_sha256": "b22ce177cf365c70214eb503da67deb13420ce0d9938722aff53ec61187f7527",
+      "count": 1110,
+      "triangles_per_instance": 5302,
+      "full_lod0_triangle_instances": 5885220,
+      "source_material_sections": 3,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_b_05",
+      "prototype_id": "SM_Veg_broadleaf_b_05",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_05.SM_Veg_broadleaf_b_05",
+      "mesh_sha256": "6d5d983ede5ddca352fb5e3f3db6b5b8090bdc30e77a6837a99077719ab1380e",
+      "csv": "batches/SM_Veg_broadleaf_b_05.csv",
+      "csv_sha256": "cf2e050a1a1c58b5e4e724f81eb1b3e0045e4b2e330e4f6925b6eef48441ce65",
+      "count": 1079,
+      "triangles_per_instance": 5066,
+      "full_lod0_triangle_instances": 5466214,
+      "source_material_sections": 2,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_rim_00",
+      "prototype_id": "SM_Veg_broadleaf_rim_00",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_00.SM_Veg_broadleaf_rim_00",
+      "mesh_sha256": "d1d79a35643061d334dca783f3fb8a542bf7d4d0fc689a00a496c411f56927ed",
+      "csv": "batches/SM_Veg_broadleaf_rim_00.csv",
+      "csv_sha256": "b7ec4e38231126ef90bc4bcff6bc8b4bc041a2def6990bc9af4dd2622e75ec90",
+      "count": 437,
+      "triangles_per_instance": 5646,
+      "full_lod0_triangle_instances": 2467302,
+      "source_material_sections": 4,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_rim_01",
+      "prototype_id": "SM_Veg_broadleaf_rim_01",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_01.SM_Veg_broadleaf_rim_01",
+      "mesh_sha256": "2690149f9dde5d8b96ab630eb7a745f372f989046b626ab8f97757ea5ba96978",
+      "csv": "batches/SM_Veg_broadleaf_rim_01.csv",
+      "csv_sha256": "ce42fbf99f6b4aa9a6bed861addd17c3c9b56520c9351cc5632b33dcabf9775d",
+      "count": 436,
+      "triangles_per_instance": 5728,
+      "full_lod0_triangle_instances": 2497408,
+      "source_material_sections": 3,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_rim_02",
+      "prototype_id": "SM_Veg_broadleaf_rim_02",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_02.SM_Veg_broadleaf_rim_02",
+      "mesh_sha256": "747dd2376c75d859879fd392c1c4858832d440b3d80d896c95e72133cdc9dec8",
+      "csv": "batches/SM_Veg_broadleaf_rim_02.csv",
+      "csv_sha256": "6d43aaed9e1fee1220442dafd4b466264db2a078d60f7e5a7d90e52245a5e526",
+      "count": 424,
+      "triangles_per_instance": 5708,
+      "full_lod0_triangle_instances": 2420192,
+      "source_material_sections": 2,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_rim_03",
+      "prototype_id": "SM_Veg_broadleaf_rim_03",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_03.SM_Veg_broadleaf_rim_03",
+      "mesh_sha256": "73c1a3739a5068961afa269f1f1fd8d9ea2cfc9304fbc5c2610afcaf29eb5eb8",
+      "csv": "batches/SM_Veg_broadleaf_rim_03.csv",
+      "csv_sha256": "d2c1203f1fce59bf4aa3007c1c7538759f14675b9e408c27fcd0f92a6d678210",
+      "count": 429,
+      "triangles_per_instance": 5746,
+      "full_lod0_triangle_instances": 2465034,
+      "source_material_sections": 4,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_rim_04",
+      "prototype_id": "SM_Veg_broadleaf_rim_04",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_04.SM_Veg_broadleaf_rim_04",
+      "mesh_sha256": "24424bc2f689772398e339d67f4754eb5aae3f55b88c287de9207ef53931ac1e",
+      "csv": "batches/SM_Veg_broadleaf_rim_04.csv",
+      "csv_sha256": "296393b75067d44d5c677de94005be23c97beecd7687dcbba8e5a7cee4961fb2",
+      "count": 459,
+      "triangles_per_instance": 5756,
+      "full_lod0_triangle_instances": 2642004,
+      "source_material_sections": 3,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_broadleaf_rim_05",
+      "prototype_id": "SM_Veg_broadleaf_rim_05",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_05.SM_Veg_broadleaf_rim_05",
+      "mesh_sha256": "88fcd6750afe363413c1e083119d6db54d527e1bb895b886a3fefd93599bb91b",
+      "csv": "batches/SM_Veg_broadleaf_rim_05.csv",
+      "csv_sha256": "b5c67ac1473e21048190440e17a2d570a493f667965de5a1a8555986da9fd637",
+      "count": 445,
+      "triangles_per_instance": 5614,
+      "full_lod0_triangle_instances": 2498230,
+      "source_material_sections": 2,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_small_tree_00",
+      "prototype_id": "SM_Veg_small_tree_00",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_00.SM_Veg_small_tree_00",
+      "mesh_sha256": "214c89787d5b6ed2a1d92b54bfb2f6966473350012f46894ac8d0955cb8ba4e7",
+      "csv": "batches/SM_Veg_small_tree_00.csv",
+      "csv_sha256": "d1a24a4786eb9c8f6c64017b9fe678b530360bf778d4bab4ba02b43ca81736a0",
+      "count": 419,
+      "triangles_per_instance": 3014,
+      "full_lod0_triangle_instances": 1262866,
+      "source_material_sections": 4,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_small_tree_01",
+      "prototype_id": "SM_Veg_small_tree_01",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_01.SM_Veg_small_tree_01",
+      "mesh_sha256": "fa68fd81d5cc209bcea890c53bb881081df6746c9aa6fa4969ac3764754c4eca",
+      "csv": "batches/SM_Veg_small_tree_01.csv",
+      "csv_sha256": "e85e41c93684f922331474f0f9a8d97a6cdd3c3406c4cebfaa7331e5b42714d9",
+      "count": 440,
+      "triangles_per_instance": 2836,
+      "full_lod0_triangle_instances": 1247840,
+      "source_material_sections": 3,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    },
+    {
+      "id": "navveg:SM_Veg_small_tree_02",
+      "prototype_id": "SM_Veg_small_tree_02",
+      "mesh": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_02.SM_Veg_small_tree_02",
+      "mesh_sha256": "122e86e3b9127d6488285a1acd1362a6544d160beafef50840ec21cca3ec1a2a",
+      "csv": "batches/SM_Veg_small_tree_02.csv",
+      "csv_sha256": "bf9abd9d7b3a35a17c63e1af4720d95a1e8deb90a9869bc55e0dace7c6cd00a4",
+      "count": 405,
+      "triangles_per_instance": 2906,
+      "full_lod0_triangle_instances": 1176930,
+      "source_material_sections": 2,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision": "NoCollision",
+      "cast_shadow": true
+    }
+  ],
+  "material_packages": {
+    "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid": {
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Environment\\Materials\\MI_Leaves_Mid.uasset",
+      "sha256": "900e15c990189d3b0158aab09cae9ab82ec4d1d2980f1153b5dd77b440e6e3b0"
+    },
+    "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island": {
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Environment\\Materials\\MI_Bark_Island.uasset",
+      "sha256": "67bfed51cafb1a696b2069d82524ad148a5bb32f4484207c9524aded5ebc20fb"
+    }
+  },
+  "maximum_saved_position_error_m": 3.05168725844851e-05,
+  "maximum_saved_quaternion_component_error": 2.9802093126640727e-08,
+  "full_lod0_triangle_instances": 98803764,
+  "source_material_sections_sum": 63,
+  "lod_and_culling_requirement": "Retained prototypes have costly source geometry. Actual runtime LOD/cull authoring and PSVR2 frame-time measurement are required before acceptance; fullLOD0 sum is a worst-case geometry count, not a measured draw-call cost",
+  "exclusions": {
+    "boxes": [
+      {
+        "id": "takeoff_lane_900x30",
+        "bounds_xy_m": [
+          [
+            -15,
+            -767.2566528320312
+          ],
+          [
+            15,
+            132.7433624267578
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Dock_BeachRamp",
+        "bounds_xy_m": [
+          [
+            76.6500015258789,
+            178.0
+          ],
+          [
+            82.6500015258789,
+            186.0
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Dock_BoardingStep_Proposed",
+        "bounds_xy_m": [
+          [
+            83.75,
+            150.64999389648438
+          ],
+          [
+            88.05000305175781,
+            155.35000610351562
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Dock_Crossarm",
+        "bounds_xy_m": [
+          [
+            78.64999389648438,
+            149.1999969482422
+          ],
+          [
+            87.75,
+            155.1999969482422
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Dock_HingeApron",
+        "bounds_xy_m": [
+          [
+            76.6500015258789,
+            149.1999969482422
+          ],
+          [
+            82.6500015258789,
+            154.1999969482422
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Dock_Neck",
+        "bounds_xy_m": [
+          [
+            76.6500015258789,
+            150.20001220703125
+          ],
+          [
+            82.6500015258789,
+            182.0
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Support_0_L",
+        "bounds_xy_m": [
+          [
+            76.8499984741211,
+            152.9199981689453
+          ],
+          [
+            81.01000213623047,
+            157.0800018310547
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Support_0_R",
+        "bounds_xy_m": [
+          [
+            78.29000091552734,
+            152.9199981689453
+          ],
+          [
+            82.45000457763672,
+            157.0800018310547
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Support_1_L",
+        "bounds_xy_m": [
+          [
+            76.8499984741211,
+            160.9199981689453
+          ],
+          [
+            81.01000213623047,
+            165.0800018310547
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Support_1_R",
+        "bounds_xy_m": [
+          [
+            78.29000091552734,
+            160.9199981689453
+          ],
+          [
+            82.45000457763672,
+            165.0800018310547
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Support_2_L",
+        "bounds_xy_m": [
+          [
+            76.8499984741211,
+            168.9199981689453
+          ],
+          [
+            81.01000213623047,
+            173.0800018310547
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Support_2_R",
+        "bounds_xy_m": [
+          [
+            78.29000091552734,
+            168.9199981689453
+          ],
+          [
+            82.45000457763672,
+            173.0800018310547
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Support_3_L",
+        "bounds_xy_m": [
+          [
+            76.8499984741211,
+            175.9199981689453
+          ],
+          [
+            81.01000213623047,
+            180.0800018310547
+          ]
+        ]
+      },
+      {
+        "id": "SM_NAV_Support_3_R",
+        "bounds_xy_m": [
+          [
+            78.29000091552734,
+            175.9199981689453
+          ],
+          [
+            82.45000457763672,
+            180.0800018310547
+          ]
+        ]
+      },
+      {
+        "id": "continuous_gangway_sweep",
+        "bounds_xy_m": [
+          [
+            73.23520544885177,
+            149.1999969482422
+          ],
+          [
+            88.06479760290604,
+            155.35000610351562
+          ]
+        ]
+      },
+      {
+        "id": "full_aircraft_berth_and_10m_forward",
+        "bounds_xy_m": [
+          [
+            78.4000015258789,
+            138.5999969482422
+          ],
+          [
+            94.9000015258789,
+            162.8499969482422
+          ]
+        ]
+      }
+    ],
+    "shore_route_xy_m": [
+      [
+        79.65,
+        190
+      ],
+      [
+        79.65,
+        184
+      ],
+      [
+        79.65,
+        152.2
+      ],
+      [
+        84.95,
+        152.2
+      ],
+      [
+        85.25,
+        152.7
+      ]
+    ],
+    "route_radius_m": 2,
+    "projection": "Full rotated prototype AABB versus reserved XY columns: conservative at every height",
+    "boarding_profile_sha256": "eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46"
+  },
+  "grounding_requirement": "Highest visible terrain hit, sector whitelist,25deg slope cap, moss mask and five root-support samples; continuous root/body-terrain intersection is not proved",
+  "limits": [
+    "No G or Unreal changes; new HISM batches only, no old-landform instance reuse",
+    "No tree scale variation or enlarged assets; all instances scale1",
+    "No leaf-quality acceptance; current retained coarse prototypes and existing bark/leaf mappings only",
+    "Reserved full-tree AABBs tested against conservative XY columns, not live runtime movement"
+  ]
+}

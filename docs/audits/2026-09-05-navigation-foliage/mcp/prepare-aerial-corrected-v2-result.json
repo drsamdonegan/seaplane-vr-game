@@ -1,0 +1,103 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"label\": \"aerial-corrected\",\n    \"view\": \"aerial\",\n    \"review_scene\": \"Review_aerial-corrected.blend\",\n    \"review_scene_sha256\": \"a429227655e6841f174f019e9f54dfee81363c4758ee3e8c2451a183b327a7c6\",\n    \"source_blend_sha256\": \"9b33bc0b83a61b5175c6877dbc5e07290c837d75446ef65377de7ae6446dfafc\",\n    \"config_sha256\": \"c4025e5632ed6cb8c0e2b1df2cdc1a3f8f10c41ae2fad0cdb13b70ff2a6b4e97\",\n    \"preview_builder_sha256\": \"c9b61141ad2001e1b414709f72355ba9bab52ec42673531523366d6fdda4f80a\",\n    \"materials\": {\n      \"leaf_dark_linear\": [\n        0.029999999329447746,\n        0.07199999690055847,\n        0.026000000536441803,\n        1.0\n      ],\n      \"leaf_light_linear\": [\n        0.10499999672174454,\n        0.20499999821186066,\n        0.07000000029802322,\n        1.0\n      ],\n      \"leaf_brightness\": 1,\n      \"leaf_roughness\": 0.7599999904632568,\n      \"leaf_specular\": 0.20000000298023224,\n      \"bark_linear\": [\n        0.30000001192092896,\n        0.23499999940395355,\n        0.17499999701976776,\n        1.0\n      ],\n      \"bark_roughness\": 0.8799999952316284,\n      \"recipe_sha256\": {\n        \"tools\\\\unreal_art\\\\build_leaves2.py\": \"5fd729abc52725aea00042a996993c80f34859d4d3fdeeae2932c75cdaddd2e3\",\n        \"tools\\\\unreal_art\\\\fix_bark.py\": \"e45fc958442682eb52e390263b6eece580285a6f2d9ec3ab02536c93f5b583e7\"\n      },\n      \"limits\": \"Authored recipe approximation; native current MI values not reread. Blender noise replaces native T_Noise; native two-sided foliage/subsurface not reproduced.\"\n    },\n    \"aircraft\": {\n      \"source_render_parts\": 27,\n      \"source_bounds_cm\": [\n        [\n          -415.0,\n          -525.0,\n          -55.0\n        ],\n        [\n          410.0,\n          525.0,\n          241.99998474121094\n        ]\n      ],\n      \"source_vertices_max_error_cm\": 0.0,\n      \"preview_world_bounds_m\": [\n        [\n          81.4000015258789,\n          151.59999084472656,\n          -0.583329975605011\n        ],\n        [\n          91.9000015258789,\n          159.85000610351562,\n          2.386669874191284\n        ]\n      ],\n      \"source_blend_sha256\": \"a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9\",\n      \"source_profile_sha256\": \"77887b639b53a6e2c329a432ec97bdf759d784fa462cb6ec57b02e9351e12cc4\"\n    },\n    \"camera\": {\n      \"eye_m\": [\n        1050,\n        -1400,\n        920\n      ],\n      \"target_m\": [\n        0,\n        70,\n        10\n      ],\n      \"lens_mm\": 48\n    },\n    \"renderer\": \"Cycles CPU\",\n    \"samples\": 12,\n    \"threads\": 4,\n    \"tree_instances\": 18367,\n    \"sun_euler_deg\": [\n      28,\n      -23,\n      -35\n    ],\n    \"sun_energy\": 3\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "label": "aerial-corrected",
+      "view": "aerial",
+      "review_scene": "Review_aerial-corrected.blend",
+      "review_scene_sha256": "a429227655e6841f174f019e9f54dfee81363c4758ee3e8c2451a183b327a7c6",
+      "source_blend_sha256": "9b33bc0b83a61b5175c6877dbc5e07290c837d75446ef65377de7ae6446dfafc",
+      "config_sha256": "c4025e5632ed6cb8c0e2b1df2cdc1a3f8f10c41ae2fad0cdb13b70ff2a6b4e97",
+      "preview_builder_sha256": "c9b61141ad2001e1b414709f72355ba9bab52ec42673531523366d6fdda4f80a",
+      "materials": {
+        "leaf_dark_linear": [
+          0.029999999329447746,
+          0.07199999690055847,
+          0.026000000536441803,
+          1.0
+        ],
+        "leaf_light_linear": [
+          0.10499999672174454,
+          0.20499999821186066,
+          0.07000000029802322,
+          1.0
+        ],
+        "leaf_brightness": 1,
+        "leaf_roughness": 0.7599999904632568,
+        "leaf_specular": 0.20000000298023224,
+        "bark_linear": [
+          0.30000001192092896,
+          0.23499999940395355,
+          0.17499999701976776,
+          1.0
+        ],
+        "bark_roughness": 0.8799999952316284,
+        "recipe_sha256": {
+          "tools\\unreal_art\\build_leaves2.py": "5fd729abc52725aea00042a996993c80f34859d4d3fdeeae2932c75cdaddd2e3",
+          "tools\\unreal_art\\fix_bark.py": "e45fc958442682eb52e390263b6eece580285a6f2d9ec3ab02536c93f5b583e7"
+        },
+        "limits": "Authored recipe approximation; native current MI values not reread. Blender noise replaces native T_Noise; native two-sided foliage/subsurface not reproduced."
+      },
+      "aircraft": {
+        "source_render_parts": 27,
+        "source_bounds_cm": [
+          [
+            -415.0,
+            -525.0,
+            -55.0
+          ],
+          [
+            410.0,
+            525.0,
+            241.99998474121094
+          ]
+        ],
+        "source_vertices_max_error_cm": 0.0,
+        "preview_world_bounds_m": [
+          [
+            81.4000015258789,
+            151.59999084472656,
+            -0.583329975605011
+          ],
+          [
+            91.9000015258789,
+            159.85000610351562,
+            2.386669874191284
+          ]
+        ],
+        "source_blend_sha256": "a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9",
+        "source_profile_sha256": "77887b639b53a6e2c329a432ec97bdf759d784fa462cb6ec57b02e9351e12cc4"
+      },
+      "camera": {
+        "eye_m": [
+          1050,
+          -1400,
+          920
+        ],
+        "target_m": [
+          0,
+          70,
+          10
+        ],
+        "lens_mm": 48
+      },
+      "renderer": "Cycles CPU",
+      "samples": 12,
+      "threads": 4,
+      "tree_instances": 18367,
+      "sun_euler_deg": [
+        28,
+        -23,
+        -35
+      ],
+      "sun_energy": 3
+    }
+  },
+  "isError": false
+}

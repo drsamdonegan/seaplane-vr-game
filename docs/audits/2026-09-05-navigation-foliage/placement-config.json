@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "profile_id": "island-nav-foliage-v1",
+  "navigation_bundle": "../2026-09-05-navigation-runtime-export/bundle-final2",
+  "navigation_blend_sha256": "2aabed0fb74245bd38cca73bbb3821cd17098b7b9e6f2938d9d299b79124de56",
+  "navigation_profile_sha256": "7908d1c39fe4847d0f45cb2f6b6620462b8c3218b8ec26cfb498a1654c7d0c11",
+  "foliage_bundle": "C:/Users/User/Desktop/seaplane-vr-game/artifacts/island/island-6a94452fb58f8072",
+  "foliage_fbx_sha256": "c375180e56a1e935f7ef82ee5e4e4e3de07b202aa5bd1773ff4748707ecc06a9",
+  "families": {"broadleaf_a": 6, "broadleaf_b": 6, "broadleaf_rim": 6, "small_tree": 3, "shrub": 3},
+  "eligible_sectors": ["SM_NAV_Plateau_L", "SM_NAV_Plateau_R", "SM_NAV_Plateau_Rear", "SM_NAV_RearRidge"],
+  "max_ground_slope_deg": 25,
+  "min_ground_z_m": 15,
+  "minimum_moss_mask": 0.12,
+  "candidate_density_per_m2": 0.15,
+  "max_canopy_instances": 24000,
+  "minimum_tree_spacing_m": 3.4,
+  "root_footprint_radius_m": 0.30,
+  "maximum_root_height_span_m": 0.35,
+  "scale": [1, 1, 1],
+  "seed": "island-nav-foliage-v1-canopy",
+  "route_clearance_radius_m": 2,
+  "dock_padding_m": 2,
+  "aircraft_padding_m": 3,
+  "ground_embed_m": 0.015,
+  "preview": {
+    "resolution": [1100, 800], "samples": 12, "threads": 4,
+    "sun_euler_deg": [28, -23, -35], "sun_energy": 3, "world_strength": 0.65,
+    "views": {
+      "aerial": {"eye_m": [1050,-1400,920], "target_m": [0,70,10], "lens_mm": 48},
+      "lagoon": {"eye_m": [15,-85,5], "target_m": [80,230,31], "lens_mm": 42},
+      "shore": {"eye_m": [79.65,190,2.931], "target_m": [82,152.2,2.1], "lens_mm": 24}
+    }
+  }
+}

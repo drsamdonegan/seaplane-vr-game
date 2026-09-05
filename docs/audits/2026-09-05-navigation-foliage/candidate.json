@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "RETAINED_SOURCE_PLACEMENT_CANDIDATE",
+  "acceptance_eligible": false,
+  "source_blend": "Island_Navigable_Foliage.blend",
+  "source_blend_sha256": "9b33bc0b83a61b5175c6877dbc5e07290c837d75446ef65377de7ae6446dfafc",
+  "runtime_profile": "runtime-profile.json",
+  "runtime_profile_sha256": "04af09063cc57c1de7de95e0381dd1d598ad003a919c9ae85eead6797ba943e1",
+  "verification": "placement-verification.json",
+  "verification_sha256": "0fdf15faee9eca77bedc6541c97a7670414708a896ff990e8b45205edffdc25b",
+  "instances": 18367,
+  "prototype_batches": 21,
+  "all_instance_scales": [
+    1,
+    1,
+    1
+  ],
+  "full_lod0_triangle_instances": 98803764,
+  "material_sections_sum": 63,
+  "draw_calls_measured": false,
+  "reviews": [
+    {
+      "image": "reviews/aerial-corrected.png",
+      "sha256": "29e974f427c4bc7d760149fe6b8cf3b7f163526e874ef2be63583c736bfe02b4",
+      "inspected": true,
+      "scope": "source composition only"
+    },
+    {
+      "image": "reviews/lagoon.png",
+      "sha256": "4cd282ee5056514089366499ca5433f40b05f8bf37f1c2d365f2722048c1369a",
+      "inspected": true,
+      "scope": "source composition only"
+    }
+  ],
+  "invalid_review": "reviews/aerial.png",
+  "render_count_including_invalid": 3,
+  "placement_iterations": 1,
+  "frozen_external_inputs_rechecked": [
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-navigation-foliage\\..\\2026-09-05-navigation-runtime-export\\bundle-final2\\Island_Navigable_Runtime.blend",
+      "sha256": "2aabed0fb74245bd38cca73bbb3821cd17098b7b9e6f2938d9d299b79124de56"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-navigation-foliage\\..\\2026-09-05-navigation-runtime-export\\bundle-final2\\runtime-profile.json",
+      "sha256": "7908d1c39fe4847d0f45cb2f6b6620462b8c3218b8ec26cfb498a1654c7d0c11"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\island\\island-6a94452fb58f8072\\foliage_meshes\\Foliage_Sources.fbx",
+      "sha256": "c375180e56a1e935f7ef82ee5e4e4e3de07b202aa5bd1773ff4748707ecc06a9"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-aircraft-boarding-source\\candidate-v2\\S21_RuntimeBoarding.blend",
+      "sha256": "a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-aircraft-boarding-source\\candidate-v2\\S21_RuntimeBoarding.blend",
+      "sha256": "a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9"
+    }
+  ],
+  "limits": [
+    "Coarse retained prototypes and gaps between crowns still fail reference-quality canopy",
+    "Single-LOD cost requires separate LOD/cull authoring and native VR performance proof",
+    "Source grounding/reservation checks only; no runtime or headset acceptance",
+    "Preview shaders are authored recipe approximations; no G or Unreal changes"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "PASS_SAVED_SOURCE_PLACEMENT_ONLY",
+  "acceptance_eligible": false,
+  "runtime_profile_sha256": "04af09063cc57c1de7de95e0381dd1d598ad003a919c9ae85eead6797ba943e1",
+  "collector_sha256": "05204d7d2140629f9e3d8b8f90fac337b3b93b25454086404878ec0b120d7c97",
+  "instances": 18367,
+  "prototype_max_coordinate_errors_m": {
+    "SM_Veg_broadleaf_a_00": 0.0,
+    "SM_Veg_broadleaf_a_01": 0.0,
+    "SM_Veg_broadleaf_a_02": 0.0,
+    "SM_Veg_broadleaf_a_03": 0.0,
+    "SM_Veg_broadleaf_a_04": 0.0,
+    "SM_Veg_broadleaf_a_05": 0.0,
+    "SM_Veg_broadleaf_b_00": 0.0,
+    "SM_Veg_broadleaf_b_01": 0.0,
+    "SM_Veg_broadleaf_b_02": 0.0,
+    "SM_Veg_broadleaf_b_03": 0.0,
+    "SM_Veg_broadleaf_b_04": 0.0,
+    "SM_Veg_broadleaf_b_05": 0.0,
+    "SM_Veg_broadleaf_rim_00": 0.0,
+    "SM_Veg_broadleaf_rim_01": 0.0,
+    "SM_Veg_broadleaf_rim_02": 0.0,
+    "SM_Veg_broadleaf_rim_03": 0.0,
+    "SM_Veg_broadleaf_rim_04": 0.0,
+    "SM_Veg_broadleaf_rim_05": 0.0,
+    "SM_Veg_shrub_00": 0.0,
+    "SM_Veg_shrub_01": 0.0,
+    "SM_Veg_shrub_02": 0.0,
+    "SM_Veg_small_tree_00": 0.0,
+    "SM_Veg_small_tree_01": 0.0,
+    "SM_Veg_small_tree_02": 0.0
+  },
+  "highest_surface_points_checked": 91835,
+  "terrain_triangles": 614754,
+  "minimum_trunk_spacing_m": 3.3999732252090875,
+  "maximum_actual_root_ground_error_m": 1.196602045894224e-05,
+  "maximum_root_support_span_m": 0.27360120234904883,
+  "maximum_source_triangle_binding_error_m": 3.05168725844851e-05,
+  "maximum_support_slope_deg": 24.969347140921784,
+  "minimum_support_moss_mask": 0.13757506432179106,
+  "clearance": {
+    "reserved_box_minimum_separation_m": {
+      "takeoff_lane": 57.62381987799753,
+      "SM_NAV_Dock_BeachRamp": 30.772367891316783,
+      "SM_NAV_Dock_BoardingStep_Proposed": 62.21743373915177,
+      "SM_NAV_Dock_Crossarm": 61.30134665186051,
+      "SM_NAV_Dock_HingeApron": 61.987368690219135,
+      "SM_NAV_Dock_Neck": 34.64032069223952,
+      "SM_NAV_Support_0_L": 59.1631439845759,
+      "SM_NAV_Support_0_R": 59.38758304325717,
+      "SM_NAV_Support_1_L": 51.25945036177455,
+      "SM_NAV_Support_1_R": 51.51833328992054,
+      "SM_NAV_Support_2_L": 43.39106931896006,
+      "SM_NAV_Support_2_R": 43.696593805729336,
+      "SM_NAV_Support_3_L": 36.553137160002,
+      "SM_NAV_Support_3_R": 36.915298316795784,
+      "gangway_entire_rotation": 60.4757941061747,
+      "full_aircraft_berth_and_10m": 53.728513348384
+    },
+    "shore_route_minimum_clearance_lower_bound_m": 26.45541269336948
+  },
+  "negative_controls_rejected": [
+    "lane_occupied",
+    "berth_occupied",
+    "route_occupied"
+  ],
+  "limits": [
+    "Five support points per trunk, not continuous root/terrain collision",
+    "Conservative full-tree XY bounds protect fixed source route, berth and gangway; actual runtime motion untested",
+    "Single-LOD source cost and native shader/culling/stereo performance remain unaccepted"
+  ]
+}

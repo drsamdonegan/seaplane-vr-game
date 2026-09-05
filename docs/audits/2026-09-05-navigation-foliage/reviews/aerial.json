@@ -1,0 +1,55 @@
+{
+  "view": "aerial",
+  "image": "aerial.png",
+  "image_sha256": "825ce85a5049baba6e9ec9714895ea193a1626255fbf17e7c545c118afac638f",
+  "review_scene": "Review_aerial.blend",
+  "review_scene_sha256": "147bafd4797f0be28518792df57ccce9024aba61d14f929b1071817fb24a923a",
+  "source_blend_sha256": "9b33bc0b83a61b5175c6877dbc5e07290c837d75446ef65377de7ae6446dfafc",
+  "camera": {
+    "eye_m": [
+      1050,
+      -1400,
+      920
+    ],
+    "target_m": [
+      0,
+      70,
+      10
+    ],
+    "lens_mm": 48
+  },
+  "sun_euler_deg": [
+    28,
+    -23,
+    -35
+  ],
+  "sun_energy": 3,
+  "renderer": "Cycles CPU",
+  "samples": 12,
+  "threads": 4,
+  "tree_instances": 18367,
+  "source_mid_leaf_rgba": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+  ],
+  "preview_aircraft_bounds_source_m": [
+    [
+      81.4000015258789,
+      151.59999084472656,
+      -0.8083299994468689
+    ],
+    [
+      91.9000015258789,
+      159.8000030517578,
+      0.7166699767112732
+    ]
+  ],
+  "preview_builder_sha256": "4e816ff6d79728c8cbde4902c66d4fc24584ff6808faca1655c527a5eb55637b",
+  "limits": [
+    "Composition/scale review only; retained coarse source trees with all leaf tones mapped to mid role",
+    "Simple source terrain and flat water are not Unreal materials or visual acceptance",
+    "Existing frozen boarding aircraft is a source-scale reference only; no runtime or headset test"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 5, in <module>\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-assets-mcp\\\\docs\\\\audits\\\\2026-09-05-navigation-foliage\\\\preview_corrected.py\\\", line 79, in prepare\\n    aircraft_readback=aircraft(scene)\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-assets-mcp\\\\docs\\\\audits\\\\2026-09-05-navigation-foliage\\\\preview_corrected.py\\\", line 53, in aircraft\\n    assert np.allclose(source_bounds,[[-415,-525,-55],[410,525,330]],atol=.001),source_bounds\\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: [[-415.0, -525.0, -55.0], [410.0, 525.0, 241.99998474121094]]\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 5, in <module>\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-navigation-foliage\\preview_corrected.py\", line 79, in prepare\n    aircraft_readback=aircraft(scene)\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-navigation-foliage\\preview_corrected.py\", line 53, in aircraft\n    assert np.allclose(source_bounds,[[-415,-525,-55],[410,525,330]],atol=.001),source_bounds\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [[-415.0, -525.0, -55.0], [410.0, 525.0, 241.99998474121094]]\n"
+  },
+  "isError": false
+}
