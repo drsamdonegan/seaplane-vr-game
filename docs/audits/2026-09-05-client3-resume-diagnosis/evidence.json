@@ -1,0 +1,84 @@
+{
+  "schema": "client3-resume-source-diagnosis-v1",
+  "acceptance_eligible": false,
+  "campaign_status": "PARKED_3_OF_3_NO_FOURTH_RUN",
+  "archive_manifest_sha256": "6777718d9c08015eb182d9f01b8de08e07e57ff858988255f19c30789444f4f7",
+  "verified_archive_payloads": [
+    {
+      "archive": "docs/audits/2026-09-05-journey-client-fixture/build10-client3/gates/journey-g-build-10-inputs.json",
+      "sha256": "7e2ee76a33be9c901dad23aaa8ae046b052f6991d21191de4a18681c06d1524e",
+      "bytes": 24417
+    },
+    {
+      "archive": "docs/audits/2026-09-05-journey-client-fixture/build10-client3/gates/journey-g-build-10-result.json",
+      "sha256": "63a1c7020e5c2b3e6463cc85f52c31b23c9d03adfd455cd248fe8d41196e4aa4",
+      "bytes": 1362
+    },
+    {
+      "archive": "docs/audits/2026-09-05-journey-client-fixture/build10-client3/gates/journey-g-build-10.log",
+      "sha256": "c16e5a87d08f6514d7fb604b9e9e6de56d87fe622e8953dc6299517079e4f395",
+      "bytes": 3400
+    },
+    {
+      "archive": "docs/audits/2026-09-05-journey-client-fixture/build10-client3/gates/journey-client/journey-boarding-20260905/cycle-3/manifest.json",
+      "sha256": "39fcd4cf73a9ad297221bd45a277ec019564be35be17ffc0cc93d0529b85c04d",
+      "bytes": 74397
+    },
+    {
+      "archive": "docs/audits/2026-09-05-journey-client-fixture/build10-client3/gates/journey-client/journey-boarding-20260905/cycle-3/unreal.log",
+      "sha256": "c535a80a14bd4d8f446665c7e22502f8f222225af2171c3b496de9f4f4fc2f8a",
+      "bytes": 222920
+    },
+    {
+      "archive": "docs/audits/2026-09-05-journey-client-fixture/build10-client3/unreal/SeaplaneVR/Saved/Automation/JourneyClientBoarding/journey-boarding-20260905-c3/result.json",
+      "sha256": "a5f71d477326a3329d789b4346927c8f94a7664031cc0d30771ef663e24e3021",
+      "bytes": 6519
+    },
+    {
+      "archive": "docs/audits/2026-09-05-journey-client-fixture/build10-client3/unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/JourneyClientBoardingTest.cpp",
+      "sha256": "324ddebf467cac706f9c7bdf55cc0d9026c36fe548dd63c4d6f1b7a7f713f117",
+      "bytes": 42251
+    }
+  ],
+  "runtime_observations": {
+    "pid": 17272,
+    "result": "FAIL",
+    "failure": "mapped F did not resume into supported near-approach state",
+    "initial_release_stable_wall_s": 0.7501119002699852,
+    "initial_release_stable_world_s": 0.7500790990889072,
+    "initial_release_frame": 5082,
+    "new_press_frame": 5442,
+    "cleanup_frame": 5923,
+    "cleanup_state": 1,
+    "cleanup_prompt": "Press F to board",
+    "cleanup_F_raw_down": true,
+    "completed_physics_delta_since_press_s": 1.0015114024281502,
+    "head_world_after_resume": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+    "movement_mode_recorded": false,
+    "mapping_contexts_recorded": false
+  },
+  "source_inference": {
+    "startup_unpossessed_save_can_capture_MOVE_None": true,
+    "restoring_saved_none_fails_IsMovingOnGround": true,
+    "c3_failed_individual_predicate": "UNOBSERVED; ground is the source-predicted candidate; actual contexts not recorded",
+    "runtime_fix_applied": false,
+    "test_only_change": "capture exact pre-cleanup predicates, public movement/floor/context state, split unchanged failure guards"
+  },
+  "G_source_sha256": {
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/VRExplorerCharacter.cpp": "6b215aed82106d9f5aa232e396a850514cfb9c075a2e4672c93daceed12a42ad",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/VRExplorerCharacter.h": "fecd374479ef399da0f822b0968d67890f3c34e2377c4b012f7de5f67637f362",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyGameMode.cpp": "db2a0536783be117a0d8c85ab2466a206b8acc523ca9617a258011f5efb54931",
+    "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/JourneyClientBoardingTest.cpp": "324ddebf467cac706f9c7bdf55cc0d9026c36fe548dd63c4d6f1b7a7f713f117"
+  },
+  "installed_engine_sha256": {
+    "Build/Build.version": "ff99fc3dd98e7c7fd2f5700334bc792dfb7baced3828cdee32940bb69581a6a4",
+    "Source/Runtime/Engine/Private/Actor.cpp": "53022fa18c2e33a389fdfa8cc49e63f2795eef648fb755157f78625965e6f329",
+    "Source/Runtime/Engine/Private/Character.cpp": "f5f4690ec18854ddba912489d6b74e7ac1366cd07a93097b8478185b62fa43e8",
+    "Source/Runtime/Engine/Private/Pawn.cpp": "0adc6c63e82e280e9ef14eaed65343f1dd21aaad82bcba760e3c3a15ffe2f3ae",
+    "Source/Runtime/Engine/Private/GameModeBase.cpp": "ce43286030ee4c821f4ab9847d787c8465d7a4ec189288380dcb6640b20e46d6",
+    "Source/Runtime/Engine/Private/Components/CharacterMovementComponent.cpp": "fcf827d7c5adaa73a4f272a716a53b03f66fc7352f3eacc1be4d51cc9b3e15a8",
+    "Source/Runtime/Engine/Classes/GameFramework/CharacterMovementComponent.h": "cccc38a8df4fc9ca043caa7bbff40666c8b25d6beca8afd0bb2087abdc025f27",
+    "Source/Runtime/Engine/Private/PlayerController.cpp": "d2946876bc3c3bad60e3eb833c1cfd034a55574e420841e60b72298a8e5a5ead",
+    "Source/Runtime/Engine/Private/UserInterface/PlayerInput.cpp": "ffea97690caf6feba2f3d08ea81fdb9e3d43e8bd05b64faea382eed38e4de9ca"
+  }
+}

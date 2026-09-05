@@ -172,6 +172,36 @@ struct FBoardingProbe
             Row->SetNumberField(TEXT("state"), static_cast<int32>(Explorer->GetJourneyState()));
             Row->SetStringField(TEXT("prompt"), Explorer->PromptLayer ? Explorer->PromptLayer->GetPromptText() : TEXT(""));
             Row->SetStringField(TEXT("head_world"), Explorer->HMD->GetComponentTransform().ToHumanReadableString());
+            if (const auto* Move = Explorer->GetCharacterMovement())
+            {
+                Row->SetNumberField(TEXT("movement_mode"), static_cast<int32>(Move->MovementMode));
+                Row->SetNumberField(TEXT("custom_movement_mode"), Move->CustomMovementMode);
+                Row->SetBoolField(TEXT("movement_tick_enabled"), Move->IsComponentTickEnabled());
+                Row->SetBoolField(TEXT("movement_active"), Move->IsActive());
+                Row->SetBoolField(TEXT("moving_on_ground"), Move->IsMovingOnGround());
+                Row->SetBoolField(TEXT("floor_walkable"), Move->CurrentFloor.IsWalkableFloor());
+                Row->SetBoolField(TEXT("floor_blocking"), Move->CurrentFloor.bBlockingHit);
+                Row->SetBoolField(TEXT("floor_start_penetrating"), Move->CurrentFloor.HitResult.bStartPenetrating);
+                Row->SetNumberField(TEXT("floor_distance_cm"), Move->CurrentFloor.FloorDist);
+                Row->SetStringField(TEXT("floor_component"), GetPathNameSafe(Move->CurrentFloor.HitResult.GetComponent()));
+            }
+            const auto* LP = Controller.IsValid() ? Controller->GetLocalPlayer() : nullptr;
+            const auto* Sub = LP ? LP->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>() : nullptr;
+            Row->SetBoolField(TEXT("mapping_subsystem_present"), Sub != nullptr);
+            TArray<TSharedPtr<FJsonValue>> Contexts;
+            if (Sub && Explorer->InputConfig)
+                for (uint8 I = 0; I < static_cast<uint8>(EJourneyContext::Count); ++I)
+                {
+                    const auto Id = static_cast<EJourneyContext>(I);
+                    const auto Item = MakeShared<FJsonObject>();
+                    int32 Priority = 0;
+                    Item->SetNumberField(TEXT("context_id"), I);
+                    Item->SetStringField(TEXT("asset"), GetPathNameSafe(Explorer->InputConfig->Context(Id)));
+                    Item->SetBoolField(TEXT("present"), Sub->HasMappingContext(Explorer->InputConfig->Context(Id), Priority));
+                    Item->SetNumberField(TEXT("priority"), Priority);
+                    Contexts.Add(MakeShared<FJsonValueObject>(Item));
+                }
+            Row->SetArrayField(TEXT("actual_mapping_contexts"), Contexts);
         }
         if (Aircraft.IsValid())
         {
@@ -454,9 +484,22 @@ bool FRunJourneyClientBoarding::Update()
             return Fail(TEXT("held resume F chained into boarding without a new press"));
         if (Since >= 1.0)
         {
-            if (Journey != EExplorerState::Approaching || !ContextsMatch(Explorer, true, false)
-                || !Explorer->GetCharacterMovement()->IsMovingOnGround() || !PC->IsInputKeyDown(EKeys::F))
-                return Fail(TEXT("mapped F did not resume into supported near-approach state"));
+            // Capture each unchanged acceptance predicate before Finish releases F.
+            // A resumed state alone does not prove restored movement or contexts.
+            const bool bApproaching = Journey == EExplorerState::Approaching;
+            const bool bContexts = ContextsMatch(Explorer, true, false);
+            const bool bGround = Explorer->GetCharacterMovement()->IsMovingOnGround();
+            const bool bFDown = PC->IsInputKeyDown(EKeys::F);
+            State->Record(TEXT("resume_held_acceptance_predicates_before_cleanup"));
+            const auto Row = State->Events.Last()->AsObject();
+            Row->SetBoolField(TEXT("resume_requires_approaching"), bApproaching);
+            Row->SetBoolField(TEXT("resume_requires_foot_contexts"), bContexts);
+            Row->SetBoolField(TEXT("resume_requires_grounded"), bGround);
+            Row->SetBoolField(TEXT("resume_requires_F_down"), bFDown);
+            if (!bApproaching) return Fail(TEXT("mapped F resume did not reach Approaching"));
+            if (!bContexts) return Fail(TEXT("mapped F resumed but actual on-foot context membership/priority differs"));
+            if (!bGround) return Fail(TEXT("mapped F resumed but CharacterMovement is not moving on ground"));
+            if (!bFDown) return Fail(TEXT("mapped F resumed but the held raw F is not down"));
             State->Key(EKeys::F, false); State->Advance(EBoardingProbe::ResumeReleased, TEXT("resume_release"));
         }
         break;
