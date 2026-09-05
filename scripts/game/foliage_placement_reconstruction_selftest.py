@@ -9,7 +9,7 @@ U = types.ModuleType("unreal")
 sys.modules["unreal"] = U
 import place_foliage_rollout as P
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "docs/audits/2026-09-05-foliage-native-rollout/placement-cycle-3"
+OUTPUT = ROOT / "docs/audits/2026-09-05-foliage-native-rollout/placement-next-pass-bindings"
 checks=[]
 
 
@@ -52,7 +52,7 @@ class Component:
         props=dict(self.props);props[key]=value.values.copy() if isinstance(value,Body) else value
         self.actor.live=Component(self.actor,props)  # Same UObject path; a replacement wrapper and empty data.
     def __getattr__(self,method):
-        mapping={"set_mobility":"mobility","set_static_mesh":"static_mesh","set_generate_overlap_events":"generate_overlap_events",
+        mapping={"set_mobility":"mobility","set_static_mesh":"static_mesh",
             "set_collision_profile_name":"collision_profile","set_collision_enabled":"collision_enabled","set_cast_shadow":"cast_shadow",
             "set_visibility":"visible","set_hidden_in_game":"hidden_in_game","set_render_in_main_pass":"render_in_main_pass"}
         def call(*args):
@@ -62,7 +62,7 @@ class Component:
             elif method=="set_material":self.props["material"+str(args[0])]=args[1]
             elif method in mapping:self.props[mapping[method]]=args[0]
             else:raise AttributeError(method)
-        if method.startswith("set_"):return call
+        if method in mapping or method in ("set_cull_distances", "set_material"):return call
         raise AttributeError(method)
     def add_instances(self,transforms,return_indices,world_space,update_navigation):
         self.valid();self.actor.events.append("add_instances")
@@ -88,9 +88,11 @@ actor=Actor();steps=[]
 P.populate_hism(actor,spec,settings,[1,2,3],steps)
 check("live replacement component retains all requested instances",actor.live.count==3)
 check("body copy sets flags without touching owner-backed view",actor.live.props["body_instance"]=={"auto_weld":False,"simulate_physics":False})
-check("editor notifications replace component and are reacquired",sum(r.get("same_python_wrapper_as_write_target") is False for r in steps)==3)
-check("all editor writes precede public setters and addition",actor.events[:3]==["editor:body_instance","editor:cast_dynamic_shadow","editor:instancing_random_seed"]
-    and all(not e.startswith("editor:") for e in actor.events[3:]))
+check("editor notifications replace component and are reacquired",sum(r.get("same_python_wrapper_as_write_target") is False for r in steps)==4)
+check("all editor writes precede public setters and addition",actor.events[:4]==["editor:body_instance","editor:generate_overlap_events","editor:cast_dynamic_shadow","editor:instancing_random_seed"]
+    and all(not e.startswith("editor:") for e in actor.events[4:]))
+check("overlap disabled without an unavailable Python method",actor.live.props["generate_overlap_events"] is False
+    and not hasattr(actor.live,"set_generate_overlap_events"))
 check("AddInstances is final mutating call",actor.events[-1]=="add_instances")
 check("live count trace is empty until final addition",all(r["instance_count"]==0 for r in steps[:-1]) and steps[-1]["instance_count"]==3)
 check("live seed and cull survive",actor.live.props["instancing_random_seed"]==42173 and actor.live.props["instance_end_cull_distance"]==150000)
@@ -106,10 +108,21 @@ old=Actor();stale=old.live;stale.set_editor_property("instancing_random_seed",1)
 try:stale.get_instance_count()
 except AssertionError:checks.append("fixture rejects stale-wrapper reuse")
 else:raise AssertionError("stale fixture guard ineffective")
+# These are capability-check controls only, not proof of native Python exposure.
+class BoundMethods:pass
+for method in P.HISM_MUTATOR_METHODS:setattr(BoundMethods,method,lambda *args:None)
+U.HierarchicalInstancedStaticMeshComponent=BoundMethods
+check("class capability preflight accepts complete callable inventory",all(P.hism_python_bindings().values()))
+for method in P.HISM_MUTATOR_METHODS:
+    setattr(BoundMethods,method,None)
+    observed=P.hism_python_bindings()
+    check("class capability preflight detects missing "+method,[k for k,v in observed.items() if not v]==[method])
+    setattr(BoundMethods,method,lambda *args:None)
+check("excluded BlueprintSetter is not a required method","set_generate_overlap_events" not in P.HISM_MUTATOR_METHODS)
 OUTPUT.mkdir(parents=True,exist_ok=True)
 report={"schema":"foliage-placement-reconstruction-controls-v1","status":"HOST_RECONSTRUCTION_CONTROLS_PASS","acceptance_eligible":False,
     "count":len(checks),"checks":checks,"positive_steps":steps,
     "source_sha256":{Path(p).name:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (__file__,P.__file__)},
-    "limits":"Synthetic replacement/stale-wrapper controls only; no native reconstruction, population, save/reload or visual/performance pass."}
+    "limits":"Synthetic replacement/stale-wrapper and class-capability controls only; no native Python exposure, population, save/reload or visual/performance pass. Placement remains parked at three attempts this pass."}
 (OUTPUT/"host-controls.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
 print(json.dumps({"status":report["status"],"checks":len(checks)}))

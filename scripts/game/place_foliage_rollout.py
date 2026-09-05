@@ -14,6 +14,15 @@ c = meshes.c
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "gates/foliage-placement"
+HISM_MUTATOR_METHODS = ("set_editor_property", "set_mobility", "set_static_mesh", "set_collision_profile_name",
+    "set_collision_enabled", "set_cast_shadow", "set_visibility", "set_hidden_in_game", "set_render_in_main_pass",
+    "set_cull_distances", "set_material", "add_instances")
+
+
+def hism_python_bindings():
+    """Inspect the loaded Python class, not C++ reflection or a synthetic UObject."""
+    return {name: callable(getattr(unreal.HierarchicalInstancedStaticMeshComponent, name, None))
+            for name in HISM_MUTATOR_METHODS}
 
 
 def mesh_checkpoint(run_id):
@@ -146,16 +155,18 @@ def populate_hism(actor, spec, settings, transforms, steps):
     component.set_editor_property("body_instance", body)
     after("editor:body_instance", component)
     body = component = None
-    for key,value in (("cast_dynamic_shadow", settings["cast_shadow"]), ("instancing_random_seed", settings["instancing_seed"])):
+    # BlueprintSetter functions are excluded from Python methods. The overlap
+    # property is EditAnywhere; use its notifying editor path before population.
+    for key,value in (("generate_overlap_events", False), ("cast_dynamic_shadow", settings["cast_shadow"]),
+                      ("instancing_random_seed", settings["instancing_seed"])):
         component = before("editor:"+key)
         component.set_editor_property(key,value)
         after("editor:"+key,component)
         component = None
 
-    # These reflected public setters update the current component directly.
+    # Python exposure is checked on the loaded class before any actor spawn.
     operations = (("mobility", "set_mobility", (unreal.ComponentMobility.MOVABLE,)),
         ("mesh", "set_static_mesh", (unreal.load_asset(spec["derivative_mesh_proposed"]),)),
-        ("overlaps", "set_generate_overlap_events", (False,)),
         ("collision_profile", "set_collision_profile_name", (unreal.Name("NoCollision"),)),
         ("collision_enabled", "set_collision_enabled", (unreal.CollisionEnabled.NO_COLLISION,)),
         ("cast_shadow", "set_cast_shadow", (settings["cast_shadow"],)),
@@ -299,6 +310,9 @@ def main(mode=None, run_id=None, previous_run_id=None, mesh_audit_run_id=None, s
         blueprint = unreal.EditorAssetLibrary.load_blueprint_class(c.BP)
         c.require(blueprint is not None, "retained BP_VegHISM unavailable")
         report["blueprint_primitive_scope"] = blueprint_primitive_scope()
+        report["hism_python_bindings"] = hism_python_bindings()
+        c.require(all(report["hism_python_bindings"].values()), "required HISM Python methods unavailable: "
+            + ", ".join(k for k,v in report["hism_python_bindings"].items() if not v))
         if previous:
             nav.C.equal(report["blueprint_primitive_scope"], previous["blueprint_primitive_scope"], "unchanged Blueprint primitive template scope")
         expected_poses = {r["prototype"]: c.poses(ROOT, r) for r in contract["plan"]["prototypes"]}
