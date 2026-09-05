@@ -1,0 +1,174 @@
+--- a/unreal/SeaplaneVR/Source/SeaplaneVRTests/Public/Audit/SeaplaneFoliagePilotAuditLibrary.h
++++ b/unreal/SeaplaneVR/Source/SeaplaneVRTests/Public/Audit/SeaplaneFoliagePilotAuditLibrary.h
+@@ -4,6 +4,7 @@
+ #include "SeaplaneFoliagePilotAuditLibrary.generated.h"
+ 
+ class UStaticMesh;
++class UHierarchicalInstancedStaticMeshComponent;
+ 
+ // Dedicated read-only collector; existing107 navigation import proof is unchanged.
+ UCLASS()
+@@ -11,8 +12,12 @@
+ {
+     GENERATED_BODY()
+ public:
+-    // Exactly broadleaf_a_00 original LOD0 or FoliageRuntime_V1 clone LOD0..3.
++    // Exactly 21 frozen originals LOD0 or their 21 FoliageRuntime_V1 derivatives LOD0..3.
+     // Writes fresh corner and per-triangle material evidence below Saved/FoliagePilot.
+     UFUNCTION(BlueprintCallable, Category="SeaplaneVR|Audit")
+     static FString ExportFoliagePilotMeshReadback(UStaticMesh* Mesh, int32 LodIndex, const FString& RunId);
++    // Read-only completed-tree facts for the 21 exact production foliage actors.
++    // Does not force a tree build, change instances, register components or save.
++    UFUNCTION(BlueprintCallable, Category="SeaplaneVR|Audit")
++    static FString InspectFoliageHism(UHierarchicalInstancedStaticMeshComponent* Component);
+ };
+--- a/unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneFoliagePilotAuditLibrary.cpp
++++ b/unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneFoliagePilotAuditLibrary.cpp
+@@ -1,6 +1,9 @@
+ #include "Audit/SeaplaneFoliagePilotAuditLibrary.h"
+ #include "Dom/JsonObject.h"
+ #include "Engine/StaticMesh.h"
++#include "Components/HierarchicalInstancedStaticMeshComponent.h"
++#include "Engine/World.h"
++#include "GameFramework/Actor.h"
+ #include "Materials/MaterialInterface.h"
+ #include "HAL/FileManager.h"
+ #include "Misc/FileHelper.h"
+@@ -25,6 +28,38 @@
+     FJsonSerializer::Serialize(Object, Writer);
+     return Text;
+ }
++}
++
++static const TCHAR* FoliageNames[]{
++    TEXT("SM_Veg_broadleaf_a_00"),
++    TEXT("SM_Veg_broadleaf_a_01"),
++    TEXT("SM_Veg_broadleaf_a_02"),
++    TEXT("SM_Veg_broadleaf_a_03"),
++    TEXT("SM_Veg_broadleaf_a_04"),
++    TEXT("SM_Veg_broadleaf_a_05"),
++    TEXT("SM_Veg_broadleaf_b_00"),
++    TEXT("SM_Veg_broadleaf_b_01"),
++    TEXT("SM_Veg_broadleaf_b_02"),
++    TEXT("SM_Veg_broadleaf_b_03"),
++    TEXT("SM_Veg_broadleaf_b_04"),
++    TEXT("SM_Veg_broadleaf_b_05"),
++    TEXT("SM_Veg_broadleaf_rim_00"),
++    TEXT("SM_Veg_broadleaf_rim_01"),
++    TEXT("SM_Veg_broadleaf_rim_02"),
++    TEXT("SM_Veg_broadleaf_rim_03"),
++    TEXT("SM_Veg_broadleaf_rim_04"),
++    TEXT("SM_Veg_broadleaf_rim_05"),
++    TEXT("SM_Veg_small_tree_00"),
++    TEXT("SM_Veg_small_tree_01"),
++    TEXT("SM_Veg_small_tree_02"),
++};
++static const int32 FoliageCounts[]{1241, 1311, 1294, 1301, 1314, 1327, 1117, 1118, 1150, 1111, 1110, 1079, 437, 436, 424, 429, 459, 445, 419, 440, 405};
++
++static int32 FoliageIndex(const FString& Name)
++{
++    for (int32 I = 0; I < UE_ARRAY_COUNT(FoliageNames); ++I)
++        if (Name == FoliageNames[I]) return I;
++    return INDEX_NONE;
+ }
+ 
+ static FString ExportMeshReadback(
+@@ -41,8 +76,10 @@
+         || (C >= '0' && C <= '9') || C == '-' || C == '_';
+     if (!bSafeRun || !Mesh) return Fail(TEXT("safe run ID and mesh required"));
+     const FString MeshPath = Mesh->GetPathName();
+-    const bool bOriginal = MeshPath == TEXT("/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_00.SM_Veg_broadleaf_a_00");
+-    const bool bDerivative = MeshPath == TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_a_00.SM_Veg_broadleaf_a_00");
++    const FString Name = Mesh->GetName();
++    if (FoliageIndex(Name) == INDEX_NONE) return Fail(TEXT("unknown frozen prototype"));
++    const bool bOriginal = MeshPath == TEXT("/Game/Generated/Island/Foliage/") + Name + TEXT(".") + Name;
++    const bool bDerivative = MeshPath == TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/") + Name + TEXT(".") + Name;
+     if (!(bOriginal || bDerivative))
+         return Fail(TEXT("mesh outside explicit collector scope"));
+     if (bFoliagePilot && (LodIndex < 0 || LodIndex > (bOriginal ? 0 : 3)))
+@@ -241,3 +278,85 @@
+ {
+     return ExportMeshReadback(Mesh, LodIndex, RunId);
+ }
++
++FString USeaplaneFoliagePilotAuditLibrary::InspectFoliageHism(UHierarchicalInstancedStaticMeshComponent* Component)
++{
++    check(IsInGameThread());
++    const TSharedRef<FJsonObject> Facts = MakeShared<FJsonObject>();
++    Facts->SetBoolField(TEXT("ok"), false);
++    Facts->SetBoolField(TEXT("acceptance_eligible"), false);
++    Facts->SetStringField(TEXT("schema"), TEXT("foliage-hism-native-v1"));
++    auto Fail = [&](const TCHAR* Error) { Facts->SetStringField(TEXT("error"), Error); return Json(Facts); };
++#if WITH_EDITOR
++    if (!Component || !Component->GetOwner() || !Component->GetWorld() || Component->GetWorld()->WorldType != EWorldType::Editor)
++        return Fail(TEXT("editor component required"));
++    UStaticMesh* Mesh = Component->GetStaticMesh();
++    if (!Mesh || FoliageIndex(Mesh->GetName()) == INDEX_NONE) return Fail(TEXT("unknown frozen prototype"));
++    const FString Name = Mesh->GetName();
++    const int32 Index = FoliageIndex(Name);
++    if (Mesh->GetPathName() != TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/") + Name + TEXT(".") + Name
++        || Component->GetWorld()->GetPathName() != TEXT("/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1")
++        || Component->GetOwner()->Tags.Num() != 1
++        || !Component->GetOwner()->ActorHasTag(FName(*(TEXT("navruntime:foliage:") + Name))))
++        return Fail(TEXT("component outside fixed production foliage scope"));
++    Facts->SetStringField(TEXT("component"), Component->GetPathName());
++    Facts->SetStringField(TEXT("mesh"), Mesh->GetPathName());
++    Facts->SetNumberField(TEXT("instances"), Component->GetInstanceCount());
++    Facts->SetNumberField(TEXT("built_instances"), Component->NumBuiltInstances);
++    Facts->SetNumberField(TEXT("built_render_instances"), Component->NumBuiltRenderInstances);
++    Facts->SetBoolField(TEXT("registered"), Component->IsRegistered());
++    Facts->SetBoolField(TEXT("async_building"), Component->IsAsyncBuilding());
++    Facts->SetBoolField(TEXT("tree_fully_built"), Component->IsTreeFullyBuilt());
++    if (Mesh->IsCompiling() || Component->IsAsyncBuilding() || !Component->IsTreeFullyBuilt()
++        || !Component->ClusterTreePtr.IsValid() || !Component->IsRegistered())
++        return Fail(TEXT("mesh/component/tree not ready; inspect again after editor work completes"));
++    const int32 Count = Component->GetInstanceCount();
++    if (Count != FoliageCounts[Index] || Component->NumBuiltInstances != Count || Component->NumBuiltRenderInstances != Count)
++        return Fail(TEXT("fixed instance or built-render count differs"));
++    TArray<FClusterNode> Tree;
++    Component->GetTree(Tree);
++    if (Tree.IsEmpty()) return Fail(TEXT("nonempty completed tree required"));
++    // Same top-node + translated-origin calculation as the protected UE helper.
++    const FVector Offset = Component->TranslatedInstanceSpaceOrigin;
++    const FBox ClusterLocal(Offset + FVector(Tree[0].BoundMin), Offset + FVector(Tree[0].BoundMax));
++    const FBox ClusterWorld = ClusterLocal.TransformBy(Component->GetComponentTransform());
++    const FBox ComponentWorld = Component->GetBounds().GetBox();
++    FBox ExpectedWorld(ForceInit);
++    const FBox MeshLocal = Mesh->GetBounds().GetBox();
++    for (int32 I = 0; I < Count; ++I)
++    {
++        FTransform Pose;
++        if (!Component->GetInstanceTransform(I, Pose, true) || Pose.ContainsNaN())
++            return Fail(TEXT("invalid native instance transform"));
++        ExpectedWorld += MeshLocal.TransformBy(Pose);
++    }
++    auto Valid = [](const FBox& Box) { return Box.IsValid && !Box.Min.ContainsNaN() && !Box.Max.ContainsNaN(); };
++    auto Contains = [](const FBox& Outer, const FBox& Inner) {
++        for (int32 Axis = 0; Axis < 3; ++Axis)
++            if (Outer.Min[Axis] > Inner.Min[Axis] + .1 || Outer.Max[Axis] < Inner.Max[Axis] - .1) return false;
++        return true;
++    };
++    if (!Valid(ExpectedWorld) || !Valid(ClusterWorld) || !Valid(ComponentWorld)
++        || !Contains(ClusterWorld, ExpectedWorld) || !Contains(ComponentWorld, ExpectedWorld))
++        return Fail(TEXT("completed cluster/component bounds miss transformed mesh extended bounds"));
++    auto BoxJson = [](const FBox& Box) {
++        TArray<TSharedPtr<FJsonValue>> Result;
++        for (const FVector& P : {Box.Min, Box.Max})
++        {
++            TArray<TSharedPtr<FJsonValue>> V;
++            for (double X : {P.X, P.Y, P.Z}) V.Add(MakeShared<FJsonValueNumber>(X));
++            Result.Add(MakeShared<FJsonValueArray>(V));
++        }
++        return Result;
++    };
++    Facts->SetArrayField(TEXT("cluster_world_bounds_cm"), BoxJson(ClusterWorld));
++    Facts->SetArrayField(TEXT("component_world_bounds_cm"), BoxJson(ComponentWorld));
++    Facts->SetArrayField(TEXT("expected_extended_world_bounds_cm"), BoxJson(ExpectedWorld));
++    Facts->SetNumberField(TEXT("bounds_tolerance_cm"), .1);
++    Facts->SetNumberField(TEXT("tree_nodes"), Tree.Num());
++    Facts->SetBoolField(TEXT("ok"), true);
++    return Json(Facts);
++#else
++    return Fail(TEXT("editor build required"));
++#endif
++}
