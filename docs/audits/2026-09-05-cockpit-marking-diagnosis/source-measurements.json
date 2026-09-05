@@ -1,0 +1,44 @@
+{
+  "schema": "cockpit-marking-source-diagnostic-v1",
+  "source_hashes": {
+    "docs/audits/2026-09-05-cockpit-close-visual/author_cockpit.py": "544706fc0fd8326c5142f4509be932d18ce9011fc4d219c6168fc0ac7deff425",
+    "docs/audits/2026-09-05-cockpit-close-visual/source-versions/cycle-3-author_cockpit.py": "544706fc0fd8326c5142f4509be932d18ce9011fc4d219c6168fc0ac7deff425",
+    "docs/audits/2026-09-05-cockpit-close-visual/visual.json": "e1081095e13ae3750cae73f2b3f68b6825a78a3d3ed83d1811625fa25689d3c8",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports.json": "4a93c2a916b52747922bfdbd34c36ea57c0f3a797c7ee026454af9139c737ffa",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/preview-pilot.png": "30c6e11fae155d6c32702adc7fdcbd12e6290c23935aef92f1c2dd6067cffcd3",
+    "gates/aircraft-surfaces-after-seat.png": "96d7e358c49e8a9c0d9f8cecaa8030547d81c0531ee78a0e052e38b25aa0d2b8",
+    "gates/aircraft-surfaces-after-seat-camera.json": "3a6bf80c163e01e1a4b7b801f0422f0731d9a198db2c39d09391495bcbc4d717",
+    "scripts/game/import_cockpit_close.py": "f81f72f92e118561ba98c006641390a33e87d6fb9f76290d6d5c14441de6a31b",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Panel-expected.npz": "fb77020bdad7a89fa754ef12ae6b63221c917690b088dc349ea23f9e9ecf1958",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/CockpitWell-expected.npz": "414434c41e8b5c9bae4f2cd856141898a46bca154ae02063e3f0e8d5722ef242"
+  },
+  "measurements": {
+    "Panel": {
+      "triangles": 9697,
+      "marking_triangles": 3529,
+      "coincident_triangle_duplicates_at_1e_minus6_cm": 0,
+      "opposed_corner_normals_dot_below_minus_0_01": 0,
+      "minimum_triangle_area_cm2": 6.543701601913199e-06,
+      "flat_marking_depth_cm_and_triangles": {
+        "1.32": 593,
+        "1.33": 455,
+        "2.67": 146,
+        "2.69": 146,
+        "2.7": 982,
+        "2.71": 623
+      },
+      "text_triangles": 2653,
+      "text_front_facing_triangles": 2653,
+      "text_back_facing_triangles": 0
+    },
+    "CockpitWell": {
+      "triangles": 13328,
+      "marking_triangles": 2976,
+      "coincident_triangle_duplicates_at_1e_minus6_cm": 0,
+      "opposed_corner_normals_dot_below_minus_0_01": 0,
+      "minimum_triangle_area_cm2": 4.647299647331238e-07
+    }
+  },
+  "acceptance_eligible": false,
+  "limits": "Frozen source arrays only. Duplicate test checks identical triangles, not arbitrary intersections. Native corner correspondence, current renderer settings and image causality remain unverified."
+}
