@@ -12,8 +12,10 @@ other parts attach to the native PhysicsBody at their source aircraft-space orig
 
 Each visual is movable, has unit scale and zero authored rest rotation, and disables
 collision, simulation, welding and overlap generation. PropDisc is hidden in editor/game
-pending a reviewed blurred-prop material. A separate presentation component will animate
-the visible controls/prop using completed telemetry; this recipe does not add one yet.
+pending a reviewed blurred-prop material. The recipe adds exactly one native
+`SeaplaneAircraftPresentationComponent` to animate the visible controls and propeller
+using completed telemetry. Its visual RPM remains a proxy, with no engine-RPM acceptance.
+Runtime animation and rendering are still unverified.
 
 Before mutation, source pins and all imported mesh bounds, triangle totals, section roles,
 named UCX geometry and source metadata are checked. A new Blueprint is compiled explicitly,

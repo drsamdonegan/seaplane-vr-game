@@ -70,10 +70,19 @@ def verify(subsystem, blueprint, profile, assets):
     roots = [(handle, obj) for handle, data, obj in subobjects(subsystem, blueprint)
              if obj and obj.get_name() == "PhysicsBody"]
     require(len(roots) == 1, "expected one native PhysicsBody")
+    presenters = [obj for handle, data, obj in subobjects(subsystem, blueprint)
+                  if isinstance(obj, unreal.SeaplaneAircraftPresentationComponent)]
+    require(len(presenters) == 1, "expected one native aircraft presentation component")
+    require(presenters[0].get_editor_property("stick_travel_cm") == 12.0
+            and presenters[0].get_editor_property("throttle_travel_cm") == 18.0,
+            "presentation and hand travel contracts differ")
     for name, (handle, data, component) in parts.items():
         require(component.get_editor_property("static_mesh") == assets[name], name + " wrong mesh")
         require(component.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION, name + " visual collision enabled")
         require(not component.get_editor_property("body_instance").get_editor_property("auto_weld"), name + " visual auto-weld enabled")
+        require(not component.get_editor_property("body_instance").get_editor_property("simulate_physics"), name + " visual simulation enabled")
+        require(component.get_editor_property("mobility") == unreal.ComponentMobility.MOVABLE, name + " visual not movable")
+        require(not component.get_editor_property("generate_overlap_events"), name + " visual overlaps enabled")
         location = component.get_editor_property("relative_location")
         actual = [location.x, location.y, location.z]
         require(max(abs(a-b) for a,b in zip(actual, expected_location(profile, name))) < 0.001, name + " pivot changed")
@@ -93,7 +102,7 @@ def verify(subsystem, blueprint, profile, assets):
 
 def main():
     evidence = {"ok": False, "result": "FAIL", "acceptance_eligible": False, "blueprint": PATH,
-                "limits": ["Visual assembly only; traversal collider, reviewed anchors, data, scene and presentation component remain separate.",
+                "limits": ["Visual assembly and opt-in presentation only; traversal collider, reviewed anchors, data and scene remain separate.",
                            "No boarding, draw-call, flight, PSVR2 or visual-quality acceptance."]}
     try:
         importer = load_importer()
@@ -114,6 +123,7 @@ def main():
             evidence["action"] = "audit_existing"
         else:
             require(hasattr(unreal, "SeaplaneJourneyAircraft"), "Build the integrated Journey runtime first")
+            require(hasattr(unreal, "SeaplaneAircraftPresentationComponent"), "Build the integrated presentation component first")
             factory = unreal.BlueprintFactory()
             factory.set_editor_property("parent_class", unreal.SeaplaneJourneyAircraft)
             blueprint = unreal.AssetToolsHelpers.get_asset_tools().create_asset(NAME, DEST, unreal.Blueprint, factory)
@@ -152,6 +162,12 @@ def main():
                     component.set_editor_property("hidden_in_game", name == "PropDisc")
                     handles[name] = handle
                     pending.remove(name)
+            parameters = unreal.AddNewSubobjectParams(parent_handle=roots[0][0],
+                new_class=unreal.SeaplaneAircraftPresentationComponent, blueprint_context=blueprint)
+            presenter_handle, presenter_error = subsystem.add_new_subobject(parameters)
+            require(unreal.SubobjectDataBlueprintFunctionLibrary.is_handle_valid(presenter_handle),
+                    "Presentation add failed: " + str(presenter_error))
+            require(subsystem.rename_subobject(presenter_handle, "AircraftPresentation"), "Presentation rename failed")
             require(unreal.BlueprintEditorLibrary.compile_blueprint(blueprint), "Journey visual Blueprint compile failed")
             evidence["action"] = "created"
         evidence["components"] = verify(subsystem, blueprint, profile, assets)
