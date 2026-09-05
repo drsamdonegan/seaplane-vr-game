@@ -26,6 +26,7 @@ def package(name):
 
 
 def put(obj, key, value):
+    obj.get_editor_property(key)  # Check the installed reflected name before writing it.
     obj.set_editor_property(key, value)
     require(obj.get_editor_property(key) == value, "reflected write/read differs: " + key)
 
@@ -252,8 +253,12 @@ def verify_instance(instance, master):
 def task_for(role):
     row = C.TEXTURES[role]
     factory = unreal.TextureFactory()
+    # UE5.8 TextureFactory.h:39/152: ColorSpaceMode uses a non-Blueprint UENUM
+    # on a transient, non-editor-exported property, so Python has no enum wrapper.
+    # EditorFactories.cpp:3267/3690 uses it only to set Texture.SRGB. Keep native
+    # Auto here; set_texture explicitly writes/readbacks the intended srgb flag
+    # after import and drains the resulting texture build before verification/save.
     for key,value in {"create_material": False, "compression_settings": getattr(unreal.TextureCompressionSettings, row["compression"]),
-        "color_space_mode": unreal.TextureSourceColorSpace.SRGB if row["srgb"] else unreal.TextureSourceColorSpace.LINEAR,
         "flip_normal_map_green_channel": False, "defer_compression": False, "no_alpha": True}.items():
         put(factory, key, value)
     task = unreal.AssetImportTask()
@@ -284,6 +289,9 @@ def preflight():
     mi = build_instance(instance, material)
     require(not dirty(), "preflight dirtied a persistent package")
     return {"transient_graph": graph, "transient_instance": mi,
+            "factory_properties_written_and_read": ["create_material", "compression_settings",
+                "flip_normal_map_green_channel", "defer_compression", "no_alpha"],
+            "source_color_space": "native Auto import; explicit Texture.srgb write/readback before save",
             "png_decode_and_actual_import": "not performed during preflight"}
 
 

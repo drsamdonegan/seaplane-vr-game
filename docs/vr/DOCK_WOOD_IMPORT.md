@@ -91,7 +91,11 @@ not run that native preflight.
 
 APPLY accepts an empty destination or verifies a complete existing candidate without saving.
 Each synchronous TextureFactory import must return exactly its one canonical Texture2D. The
-factory's source color-space mode is explicit even for16-bit PNGs. Actual textures must report
+factory retains its native Auto source mode; after import the recipe explicitly writes and reads
+each texture's `srgb` flag, then drains texture compilation before verification/save. UE 5.8's
+transient `ColorSpaceMode` uses a non-exported enum and cannot be assigned through its Python
+name. Installed `EditorFactories.cpp` uses that field only to choose this same `Texture.SRGB`
+flag, with no separate decode transform. Actual textures must report
 4096×4096, exact source paths, sRGB/compression/addressing/mip settings, no virtual texturing,
 no green flip, no tint/color adjustment, and no source-size cap. Streaming and mips remain enabled.
 Default per-platform texture-group limits still affect runtime residency; this is not proof of
@@ -118,7 +122,7 @@ Same-process audit cannot establish reload. Only after that should root assign t
 a derivative scene, inspect dock/side/post close views and moving BOARD→STOW grain/normal stability,
 and decide whether it improves the reference look. Existing `MaterialTimber` remains untouched.
 
-Installed source used: `TextureFactory.h` explicit color-space mode and factory flags;
+Installed source used: `TextureFactory.h` color-space enum and factory flags;
 `Texture.h` compression/gamma/settings; `MaterialExpressionTransformPosition.h` translated-world
 to local; `MaterialExpressionTransform.h`; `HLSLMaterialTranslator.cpp:11747` geometric vertex
 normal in pixel shaders; `MaterialExpressionCustom.h`; `MaterialExpressions.cpp:2724` Coordinates
