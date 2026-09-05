@@ -1,0 +1,43 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/06/26 07:26:01] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"file\": \"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\artifacts\\\\aircraft\\\\instruments-v1\\\\cycle-1\\\\S21_Instruments.blend\",\n    \"dirty\": false,\n    \"objects\": 85,\n    \"panel_location\": [\n      160.0,\n      0.0,\n      85.0\n    ],\n    \"panel_vertices\": 31720,\n    \"materials\": [\n      \"M_Cockpit_PanelPaint\",\n      \"M_Cockpit_Steel\",\n      \"M_Cockpit_Dial\",\n      \"M_Cockpit_Markings\",\n      \"M_Cockpit_Red\"\n    ],\n    \"needles\": [\n      \"Needle_Airspeed\",\n      \"Needle_Altitude\",\n      \"Needle_Heading\",\n      \"Needle_Sideslip\",\n      \"Needle_VerticalSpeed\"\n    ]\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\instruments-v1\\cycle-1\\S21_Instruments.blend",
+      "dirty": false,
+      "objects": 85,
+      "panel_location": [
+        160.0,
+        0.0,
+        85.0
+      ],
+      "panel_vertices": 31720,
+      "materials": [
+        "M_Cockpit_PanelPaint",
+        "M_Cockpit_Steel",
+        "M_Cockpit_Dial",
+        "M_Cockpit_Markings",
+        "M_Cockpit_Red"
+      ],
+      "needles": [
+        "Needle_Airspeed",
+        "Needle_Altitude",
+        "Needle_Heading",
+        "Needle_Sideslip",
+        "Needle_VerticalSpeed"
+      ]
+    }
+  },
+  "isError": false
+}

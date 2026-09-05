@@ -1,0 +1,98 @@
+{
+  "schema": "instrument-lettering-v1",
+  "mode": "IMPORT",
+  "run_id": "p2-lettering-import-3",
+  "pid": 37484,
+  "result": "SAVED_VERIFIED",
+  "mutation_started": true,
+  "acceptance_eligible": false,
+  "script_sha256": "0c118ff902d3b03b8bce3382a1a1fbf01ddf4c670c330027354fb2fb190e9ab8",
+  "map_sha256_before": "1124ae75d9b434a0dd13b3cbde94f808f663b3114a71d5e240ce1443c15d2212",
+  "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0",
+  "panel": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Panel",
+  "pipeline_settings": {
+    "import_offset_translation": "<Struct 'Vector' (0x000002746AA3F780) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "import_offset_rotation": "<Struct 'Rotator' (0x000002746AA3F798) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+    "import_offset_uniform_scale": "1.0",
+    "scene_name_sub_folder": "False",
+    "asset_type_sub_folders": "False",
+    "use_source_name_for_asset": "False",
+    "force_all_mesh_as_type": "<InterchangeForceMeshType.IFMT_STATIC_MESH: 1>",
+    "import_lods": "False",
+    "bake_meshes": "False",
+    "bake_pivot_meshes": "False",
+    "import_sockets": "False",
+    "keep_sections_separate": "False",
+    "recompute_normals": "False",
+    "recompute_tangents": "True",
+    "use_mikk_t_space": "False",
+    "use_high_precision_tangent_basis": "True",
+    "remove_degenerates": "False",
+    "import_static_meshes": "True",
+    "combine_static_meshes_behavior": "<InterchangeCombineStaticMeshesBehavior.DO_NOT_COMBINE: 2>",
+    "collision": "False",
+    "import_collision_according_to_mesh_name": "False",
+    "fallback_collision_type": "<InterchangeMeshCollision.NONE: 255>",
+    "force_collision_primitive_generation": "False",
+    "build_nanite": "False",
+    "build_reversed_index_buffer": "False",
+    "generate_lightmap_u_vs": "False",
+    "import_materials": "False",
+    "import_textures": "False"
+  },
+  "mesh": {
+    "path": "/Game/SeaplaneVR/Aircraft/InstrumentLettering_V1/Panel.Panel",
+    "triangles": 21896,
+    "uv_channels": 1,
+    "uv_contract": "Metric face projection,10cm/tile; overlaps intentional, no baked atlas",
+    "bounds_cm": {
+      "min_cm": [
+        -8.582531929016113,
+        -48.19015884399414,
+        -31.950000762939453
+      ],
+      "max_cm": [
+        8.582531929016113,
+        48.19015884399414,
+        13.615381240844727
+      ],
+      "size_cm": [
+        17.165063858032227,
+        96.38031768798828,
+        45.56538200378418
+      ],
+      "centre_cm": [
+        0.0,
+        0.0,
+        -9.167309761047363
+      ]
+    },
+    "collision": {
+      "simple_count": 0,
+      "convex_count": 0,
+      "non_convex_shape_counts": {
+        "sphere": 0,
+        "box": 0,
+        "capsule": 0,
+        "tapered_capsule": 0,
+        "level_set": 0,
+        "skinned_level_set": 0,
+        "ml_level_set": 0,
+        "skinned_triangle_mesh": 0
+      },
+      "convex_bounds": [],
+      "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+    },
+    "materials": [
+      "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_PanelPaint.M_Cockpit_PanelPaint",
+      "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Steel.M_Cockpit_Steel",
+      "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Dial.M_Cockpit_Dial",
+      "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Markings.M_Cockpit_Markings",
+      "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Red.M_Cockpit_Red"
+    ],
+    "exact_native_corner_correspondence": "UNVERIFIED"
+  },
+  "protected_unchanged": true,
+  "map_sha256_after": "1124ae75d9b434a0dd13b3cbde94f808f663b3114a71d5e240ce1443c15d2212",
+  "saved_panel_sha256": "e6a42d0cbd1b164ed8a24af7397b291f23762b4e89d23c25d1a70288bf1308e8"
+}

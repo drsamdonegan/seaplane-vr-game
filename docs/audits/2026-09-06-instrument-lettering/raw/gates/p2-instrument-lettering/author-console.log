@@ -1,0 +1,142 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/06/26 07:27:31] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/06/26 07:27:32] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"status\": \"SAVED_REOPENED_PANEL_LETTERING_DERIVATIVE\",\n    \"acceptance_eligible\": false,\n    \"blend\": \"artifacts\\\\aircraft\\\\instruments-v1\\\\cycle-2\\\\S21_Instruments.blend\",\n    \"blend_sha256\": \"c17e305845df8d2b620916c0dd730b38973c5144a234dcad8ecde52b8c9e33e0\",\n    \"source_sha256\": \"906c7d4bfc194e4dcabcea5172ee677a60bf820b8ac786962496806a4d0dbba0\",\n    \"config_sha256\": \"91dfe87be20a4693e299de991d6537b9d40cbfb0233dcb6b90b497d620fe40e9\",\n    \"layout_sha256\": \"301018cd8e70c6d109e8262458dc6cb741850ee0755044b7b44c2f87cfbae5ce\",\n    \"author_sha256\": \"7da8e6f27b1bb2c6f30a0b3af29bb0019dd0ec429fc61aee5bacb1dfea3b7c6f\",\n    \"primitives_sha256\": \"47b8fd7865cf2eaa4af3b41f877272b907ac53ce431fe28f208a104e5abbaf36\",\n    \"font_name\": \"Arial Bold\",\n    \"font_sha256\": \"766f06ac8761f82f25d032a220e89438f6064591af9915061f20b949efdedf69\",\n    \"font_binary_redistributed\": false,\n    \"changed_objects\": [\n      \"Panel\"\n    ],\n    \"preserved_stay_polygons\": 206,\n    \"parts\": {\n      \"Panel\": {\n        \"origin_source_cm\": [\n          160.0,\n          0.0,\n          85.0\n        ],\n        \"panel_relative_unreal_cm\": [\n          0.0,\n          -0.0,\n          0.0\n        ],\n        \"vertices\": 20152,\n        \"polygons\": 13864\n      },\n      \"InstrumentDataFlag\": {\n        \"origin_source_cm\": [\n          157.14212036132812,\n          0.0,\n          86.6500015258789\n        ],\n        \"panel_relative_unreal_cm\": [\n          -2.857879638671875,\n          -0.0,\n          1.6500015258789062\n        ],\n        \"vertices\": 852,\n        \"polygons\": 627\n      },\n      \"Needle_Airspeed\": {\n        \"origin_source_cm\": [\n          160.48460388183594,\n          20.5,\n          91.87935638427734\n        ],\n        \"panel_relative_unreal_cm\": [\n          0.4846038818359375,\n          -20.5,\n          6.879356384277344\n        ],\n        \"vertices\": 8,\n        \"polygons\": 6\n      },\n      \"Needle_Altitude\": {\n        \"origin_source_cm\": [\n          160.48460388183594,\n          -20.5,\n          91.87935638427734\n        ],\n        \"panel_relative_unreal_cm\": [\n          0.4846038818359375,\n          20.5,\n          6.879356384277344\n        ],\n        \"vertices\": 8,\n        \"polygons\": 6\n      },\n      \"Needle_VerticalSpeed\": {\n        \"origin_source_cm\": [\n          154.28460693359375,\n          20.5,\n          81.14064025878906\n        ],\n        \"panel_relative_unreal_cm\": [\n          -5.71539306640625,\n          -20.5,\n          -3.8593597412109375\n        ],\n        \"vertices\": 8,\n        \"polygons\": 6\n      },\n      \"Needle_Heading\": {\n        \"origin_source_cm\": [\n          154.28460693359375,\n          0.0,\n          81.14064025878906\n        ],\n        \"panel_relative_unreal_cm\": [\n          -5.71539306640625,\n          -0.0,\n          -3.8593597412109375\n        ],\n        \"vertices\": 8,\n        \"polygons\": 6\n      },\n      \"Needle_Sideslip\": {\n        \"origin_source_cm\": [\n          154.28460693359375,\n          -20.5,\n          81.14064025878906\n        ],\n        \"panel_relative_unreal_cm\": [\n          -5.71539306640625,\n          20.5,\n          -3.8593597412109375\n        ],\n        \"vertices\": 8,\n        \"polygons\": 6\n      }\n    },\n    \"limits\": [\n      \"RPM remains INOP\",\n      \"Needles and DATA flag unchanged\",\n      \"Native seated and stereo readability must be checked\",\n      \"No claim to resolve tangent warnings without native evidence\"\n    ]\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "status": "SAVED_REOPENED_PANEL_LETTERING_DERIVATIVE",
+      "acceptance_eligible": false,
+      "blend": "artifacts\\aircraft\\instruments-v1\\cycle-2\\S21_Instruments.blend",
+      "blend_sha256": "c17e305845df8d2b620916c0dd730b38973c5144a234dcad8ecde52b8c9e33e0",
+      "source_sha256": "906c7d4bfc194e4dcabcea5172ee677a60bf820b8ac786962496806a4d0dbba0",
+      "config_sha256": "91dfe87be20a4693e299de991d6537b9d40cbfb0233dcb6b90b497d620fe40e9",
+      "layout_sha256": "301018cd8e70c6d109e8262458dc6cb741850ee0755044b7b44c2f87cfbae5ce",
+      "author_sha256": "7da8e6f27b1bb2c6f30a0b3af29bb0019dd0ec429fc61aee5bacb1dfea3b7c6f",
+      "primitives_sha256": "47b8fd7865cf2eaa4af3b41f877272b907ac53ce431fe28f208a104e5abbaf36",
+      "font_name": "Arial Bold",
+      "font_sha256": "766f06ac8761f82f25d032a220e89438f6064591af9915061f20b949efdedf69",
+      "font_binary_redistributed": false,
+      "changed_objects": [
+        "Panel"
+      ],
+      "preserved_stay_polygons": 206,
+      "parts": {
+        "Panel": {
+          "origin_source_cm": [
+            160.0,
+            0.0,
+            85.0
+          ],
+          "panel_relative_unreal_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "vertices": 20152,
+          "polygons": 13864
+        },
+        "InstrumentDataFlag": {
+          "origin_source_cm": [
+            157.14212036132812,
+            0.0,
+            86.6500015258789
+          ],
+          "panel_relative_unreal_cm": [
+            -2.857879638671875,
+            -0.0,
+            1.6500015258789062
+          ],
+          "vertices": 852,
+          "polygons": 627
+        },
+        "Needle_Airspeed": {
+          "origin_source_cm": [
+            160.48460388183594,
+            20.5,
+            91.87935638427734
+          ],
+          "panel_relative_unreal_cm": [
+            0.4846038818359375,
+            -20.5,
+            6.879356384277344
+          ],
+          "vertices": 8,
+          "polygons": 6
+        },
+        "Needle_Altitude": {
+          "origin_source_cm": [
+            160.48460388183594,
+            -20.5,
+            91.87935638427734
+          ],
+          "panel_relative_unreal_cm": [
+            0.4846038818359375,
+            20.5,
+            6.879356384277344
+          ],
+          "vertices": 8,
+          "polygons": 6
+        },
+        "Needle_VerticalSpeed": {
+          "origin_source_cm": [
+            154.28460693359375,
+            20.5,
+            81.14064025878906
+          ],
+          "panel_relative_unreal_cm": [
+            -5.71539306640625,
+            -20.5,
+            -3.8593597412109375
+          ],
+          "vertices": 8,
+          "polygons": 6
+        },
+        "Needle_Heading": {
+          "origin_source_cm": [
+            154.28460693359375,
+            0.0,
+            81.14064025878906
+          ],
+          "panel_relative_unreal_cm": [
+            -5.71539306640625,
+            -0.0,
+            -3.8593597412109375
+          ],
+          "vertices": 8,
+          "polygons": 6
+        },
+        "Needle_Sideslip": {
+          "origin_source_cm": [
+            154.28460693359375,
+            -20.5,
+            81.14064025878906
+          ],
+          "panel_relative_unreal_cm": [
+            -5.71539306640625,
+            20.5,
+            -3.8593597412109375
+          ],
+          "vertices": 8,
+          "polygons": 6
+        }
+      },
+      "limits": [
+        "RPM remains INOP",
+        "Needles and DATA flag unchanged",
+        "Native seated and stereo readability must be checked",
+        "No claim to resolve tangent warnings without native evidence"
+      ]
+    }
+  },
+  "isError": false
+}

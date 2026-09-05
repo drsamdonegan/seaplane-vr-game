@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import importlib.util\np='C:/Users/User/Desktop/seaplane-vr-game/scripts/game/instruments/author_lettering.py'\nspec=importlib.util.spec_from_file_location('author_lettering_candidate',p)\nm=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nresult=m.main()"
+  },
+  "tool": "execute_blender_code"
+}

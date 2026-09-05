@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import importlib.util\np='C:/Users/User/Desktop/seaplane-vr-game/scripts/game/instruments/export_panel.py'\nspec=importlib.util.spec_from_file_location('export_lettering_candidate',p)\nm=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nresult=m.main(cycle='2',export_pass='3')"
+  },
+  "tool": "execute_blender_code"
+}

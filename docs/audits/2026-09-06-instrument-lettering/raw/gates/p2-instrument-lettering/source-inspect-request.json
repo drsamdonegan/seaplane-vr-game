@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy, hashlib\nfrom pathlib import Path\np=Path('C:/Users/User/Desktop/seaplane-vr-game/artifacts/aircraft/instruments-v1/cycle-1/S21_Instruments.blend')\nassert hashlib.sha256(p.read_bytes()).hexdigest()=='906c7d4bfc194e4dcabcea5172ee677a60bf820b8ac786962496806a4d0dbba0'\nassert not bpy.data.is_dirty\nbpy.ops.wm.open_mainfile(filepath=str(p))\npanel=bpy.data.objects['Panel']\nresult={'file':bpy.data.filepath,'dirty':bpy.data.is_dirty,'objects':len(bpy.data.objects),'panel_location':list(panel.location),'panel_vertices':len(panel.data.vertices),'materials':[m.name for m in panel.data.materials],'needles':[o.name for o in bpy.data.objects if o.name.startswith('Needle_')]}"
+  }
+}
