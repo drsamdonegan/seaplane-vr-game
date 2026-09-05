@@ -1,0 +1,9 @@
+# Grazing-opacity control rejected and rolled back
+
+Native AUTHOR1/APPLY1 completed in PID31376. The experiment created one child MIC with the sole scalar OpacityEdge0.60 and assigned only GEN_Sea slot0. Full source/Content checks and save/reload passed. Both reviewers inspected matched actual dock PNGs: the shallow floor became warmer/brighter beige with no useful jade/teal or deep-channel improvement. The slight distant cliff-reflection change did not satisfy the look criteria.
+
+ROLLBACK1 passed: original water slot restored, map explicitly saved/reloaded, full authored world equals the AUTHOR baseline, all protected packages and executing sources unchanged. The rejected MIC remains as an unused experimental asset. Root viewed the rollback PNG and closed the editor cleanly. A separate fresh-process AUDIT of the rejected candidate was not run; no appearance/AAA/VR/performance acceptance is claimed.
+
+The saved map is now5a73e28e98b9edb144384015b2d1fda881333eebef39de2c074a886f42cb6bca, after serialization. Before39b and rejected203408 candidate bytes are retained. Exact semantic restoration does not make those raw hashes equal. Future foliage preflight requires a renewed fresh scene/surface checkpoint bound to the saved map; old39b surface evidence must not be passed through or weakened.
+
+Foliage remains PARKED3/3 and the scene has no new forest. This experiment used the explicitly recorded clean forest-free baseline. New material hash ee14bf4f3b53cc61b8d6b67d2276c9c5baeb52651bd37b94a6d6943592006ca4. Camera location8500,-16200,350cm; pitch-8,yaw76; native FOV90; Game View;2038x788. Normal phase can vary, so moving ripple pixels are not a quality score. Water depth/backing response remains the next source-diagnosis target; do not compound parameter edits without a separate bounded cycle.

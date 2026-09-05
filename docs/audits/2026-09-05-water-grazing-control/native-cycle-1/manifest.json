@@ -1,0 +1,133 @@
+{
+  "schema": "water-grazing-visual-decision-v1",
+  "acceptance_eligible": false,
+  "status": "VISUALLY_REJECTED_ROLLBACK_VERIFIED",
+  "pid": 31376,
+  "reviewers": [
+    "root",
+    "blender_mcp_discovery"
+  ],
+  "comparison": "OpacityEdge0.94 versus0.60, all other resolved material values and scene semantics preserved",
+  "decision": "ROLLBACK: brighter beige shallows without useful teal/deep-channel improvement; slight distant reflection change does not compensate.",
+  "rollback_semantics_verified": true,
+  "fresh_process_audit_performed": false,
+  "protected_content_count": 1033,
+  "assets": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap": "5a73e28e98b9edb144384015b2d1fda881333eebef39de2c074a886f42cb6bca",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Water/Look_V1/MI_Water_Grazing60.uasset": "ee14bf4f3b53cc61b8d6b67d2276c9c5baeb52651bd37b94a6d6943592006ca4"
+  },
+  "payloads": {
+    "scripts/game/water_grazing_experiment.py": {
+      "sha256": "f7be6d9f2b3dd05b893b06a65291a2d59cd15879d98715288d4b4caf4532861a",
+      "bytes": 17721
+    },
+    "scripts/game/water_grazing_experiment_selftest.py": {
+      "sha256": "5703c8593d930a791f85fe1ca3ada8d904855c9b12578daca537981af1027317",
+      "bytes": 4320
+    },
+    "scripts/game/probe_production_water.py": {
+      "sha256": "ddc1e971bfe824629de599115456e2444d4f443fa416d70128a7dd9f88598c8f",
+      "bytes": 19548
+    },
+    "unreal/SeaplaneVR/Config/DefaultEngine.ini": {
+      "sha256": "4a4b4c3598c30f4ed63078b148a73e4d169a7a79b4b5de1a1e827a894791bcc0",
+      "bytes": 4506
+    },
+    "gates/mcp/production-water-native-probe-1/builder.json": {
+      "sha256": "9703f220ae766ee1350ab0f5e14487b45a72148f7ff7978af3265d46c6692219",
+      "bytes": 763004
+    },
+    "gates/mcp/water-grazing-author-1/builder.json": {
+      "sha256": "50ec30ae41643ccda2e8bdcf11dfb3bab17fb86c227c2086c3b312c647a7acb7",
+      "bytes": 8106605
+    },
+    "gates/mcp/water-grazing-author-1/receipt.json": {
+      "sha256": "18aa3b3931a5fb33805e5a899bc90827fd43f6b8d3e2e5ba6b2bdc3ed01a7cff",
+      "bytes": 2945
+    },
+    "gates/mcp/water-grazing-apply-1/builder.json": {
+      "sha256": "45597142064472dcbb41d5826cab900f2c5dd8b7b38c0358c173e8c2855f590b",
+      "bytes": 8106906
+    },
+    "gates/mcp/water-grazing-apply-1/receipt.json": {
+      "sha256": "88fb461eb13fda967feb1720806fb826509a3241f171b5f2973a3ac6bfc19198",
+      "bytes": 2942
+    },
+    "gates/mcp/water-grazing-rollback-1/builder.json": {
+      "sha256": "b5bdf715e176962d3a79a8b11915c16aea2949778c8e156277773daaff3ee476",
+      "bytes": 8106915
+    },
+    "gates/mcp/water-grazing-rollback-1/receipt.json": {
+      "sha256": "d1e535fab9710477a3556df9911bdc174c16f4a6eb2fcad94033e5f99d76bf30",
+      "bytes": 2951
+    },
+    "gates/water-grazing-after-dock-1-camera.json": {
+      "sha256": "2cadb50b16f457be82efa2c950640873291c2b6ccae056aaea88b01a5255a331",
+      "bytes": 376
+    },
+    "gates/water-grazing-after-dock-1.png": {
+      "sha256": "cfa1ce0c3a43f028a290600c0e922cda8364766266fe15c68308a6cfab624e38",
+      "bytes": 1896801
+    },
+    "gates/water-grazing-before-dock-1-camera.json": {
+      "sha256": "2cadb50b16f457be82efa2c950640873291c2b6ccae056aaea88b01a5255a331",
+      "bytes": 376
+    },
+    "gates/water-grazing-before-dock-1.png": {
+      "sha256": "83a43487af1595d09f1d6b405b2924a5764aec3b4e3a2528e37204119499b077",
+      "bytes": 1962048
+    },
+    "gates/water-grazing-dock-arguments-1.json": {
+      "sha256": "b3ce322807eb2a6d90993ebdd34eb77f5f224bd423a9d258c36d9fc70546f5d7",
+      "bytes": 533
+    },
+    "gates/water-grazing-editor-1-close.json": {
+      "sha256": "d5e6a6adcd5930cae4d27aab6eb7401309a8408b13d5ae5a079051342bf4223d",
+      "bytes": 22
+    },
+    "gates/water-grazing-editor-1-launch.json": {
+      "sha256": "44cac4792068a2ce71dac35b053e57fc2b6ba239ec45f9762bd494951be1223f",
+      "bytes": 416
+    },
+    "gates/water-grazing-editor-1.log": {
+      "sha256": "227614781db8d1a87cc3285bd97f9b158a0cd302be049e285e340604c5ed430b",
+      "bytes": 340754
+    },
+    "gates/water-grazing-gameview-after-1.json": {
+      "sha256": "ea654454e2050c3e6d745c5de038217dc5993178a0ed15aedafe174caf2acbd5",
+      "bytes": 186
+    },
+    "gates/water-grazing-gameview-before-1.json": {
+      "sha256": "ea654454e2050c3e6d745c5de038217dc5993178a0ed15aedafe174caf2acbd5",
+      "bytes": 186
+    },
+    "gates/water-grazing-gameview-rollback-1.json": {
+      "sha256": "ea654454e2050c3e6d745c5de038217dc5993178a0ed15aedafe174caf2acbd5",
+      "bytes": 186
+    },
+    "gates/water-grazing-rollback-dock-1-camera.json": {
+      "sha256": "2cadb50b16f457be82efa2c950640873291c2b6ccae056aaea88b01a5255a331",
+      "bytes": 376
+    },
+    "gates/water-grazing-rollback-dock-1.png": {
+      "sha256": "041b6424600f3458bb0f4f1f307cd453c5c131cb548475b940fd111a1f4be191",
+      "bytes": 1960324
+    },
+    "gates/mcp/water-grazing-apply-1/before-water-control.umap": {
+      "sha256": "39b119da5dc841857a152f7e121b3873b39318e12b90f4ca25d44488941a1ff6",
+      "bytes": 2047604
+    },
+    "gates/mcp/water-grazing-apply-1/saved-candidate.umap": {
+      "sha256": "203408e8284532c9f960e4d92f8cf5307ffe88fda1cfcf6da664b01e419cada5",
+      "bytes": 2047773
+    },
+    "gates/mcp/water-grazing-rollback-1/before-water-control.umap": {
+      "sha256": "203408e8284532c9f960e4d92f8cf5307ffe88fda1cfcf6da664b01e419cada5",
+      "bytes": 2047773
+    },
+    "gates/mcp/water-grazing-start-inspect-1/receipt.json": {
+      "sha256": "766988263423931fe3fd8db22b187e69f04bac5ba71688bc507fdcd5d03ab43e",
+      "bytes": 1650
+    }
+  }
+}
