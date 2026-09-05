@@ -95,7 +95,7 @@ def _inputs(operation, bundle_id):
                  "Navigation import profile changed")
         data = json.loads(profile.read_text(encoding="utf-8"))
         folder = ROOT / "artifacts/navigation/island-nav-900x30-runtime-v1"
-        inputs = [profile, PROJECT / "Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll"]
+        inputs = [profile]
         for name, expected in data["source_pins"].items():
             path = _inside(folder / name, folder)
             _require(_hash(path) == expected, "Frozen navigation input changed: " + name)
@@ -190,6 +190,11 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                  and len(set(names)) == len(names), "Expected 1-8 unique canonical navigation asset names")
         environment.update(SEAPLANE_NAV_IMPORT_ASSETS_JSON=json.dumps(names), SEAPLANE_NAV_IMPORT_RUN_ID=run_id)
     source_hashes, input_hashes = _hashes(source), _hashes(inputs)
+    # Binaries is an established storage junction outside the checkout. Bind this
+    # exact project's DLL separately without relaxing source/bundle containment.
+    native_path = PROJECT / "Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll" if names is not None else None
+    native_binding = ({"logical_path": str(native_path), "resolved_path": str(native_path.resolve(strict=True)),
+                       "sha256": _hash(native_path)} if native_path else None)
     cleanup = (_cleanup_receipt(cleanup_run_id, cleanup_receipt_sha256, source_hashes, input_hashes, bundle_id)
                if operation == "build_island" else None)
     directory = _inside(RUNS / run_id, ROOT, exists=False)
@@ -200,6 +205,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                "started_utc": datetime.now(timezone.utc).isoformat(), "acceptance_eligible": False,
                "bundle_id": bundle_id, "bundle_path": str(bundle) if bundle else None,
                "source_hashes": source_hashes, "input_hashes": input_hashes, "before": before,
+               "compiled_native": native_binding,
                "cleanup": cleanup, "receipt_path": str(receipt_path)}
     _write(receipt_path, receipt)
     if script:
@@ -241,6 +247,9 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                      "L1 asset import changed the editor scene or left unsaved packages")
         _require(_hashes(source) == source_hashes and _hashes(inputs) == input_hashes,
                  "Source or input files changed during the operation")
+        if native_path:
+            _require(str(native_path.resolve(strict=True)) == native_binding["resolved_path"]
+                     and _hash(native_path) == native_binding["sha256"], "Compiled native library changed during operation")
         if bundle or operation == "restore_lighting":
             _require(receipt["after"]["map"] == MAP, "Builder did not leave L_Island loaded")
         receipt["status"] = ("SCOPED_NATIVE_READBACK_COLLECTED_HOST_VERIFICATION_PENDING"
