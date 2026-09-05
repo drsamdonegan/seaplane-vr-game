@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "status": "HOST_FACADE_SOURCE_PASS",
+  "acceptance_eligible": false,
+  "unreal_built": false,
+  "runtime_activated": false,
+  "pure_clock_packet_controls": 48,
+  "mpc_vector_count": 34,
+  "mpc_scalar_count": 1,
+  "standalone_hlsl_packet_compile": true,
+  "schema_sha256": "674f8f0b32f9fa84d62909fb43b6c9a687021e1161013fe9891b3c51c9ad6f2d",
+  "equation_sha256": "70f9fb4e7df7d5e6e37b9c2a93135e3e8a570b153e22497a1d8c358104909f54",
+  "regeneration_no_diff_and_mtime": true,
+  "packet_vectors": [
+    [
+      0.0,
+      0.0,
+      3.0,
+      1.0
+    ],
+    [
+      32.0,
+      64.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -32.0,
+      -64.0,
+      32.0,
+      110.0
+    ],
+    [
+      -32.0,
+      -39.0,
+      0.0,
+      1.0
+    ],
+    [
+      70.0,
+      12.0,
+      24.0,
+      0.0
+    ],
+    [
+      36619.0,
+      26447.0,
+      64132.0,
+      13049.0
+    ],
+    [
+      2555.0,
+      54825.0,
+      51622.0,
+      17334.0
+    ],
+    [
+      7697.0,
+      34562.0,
+      16361.0,
+      24833.0
+    ],
+    [
+      15441.0,
+      35099.0,
+      28461.0,
+      51629.0
+    ],
+    [
+      0.600000024,
+      0.800000012,
+      0.180000007,
+      0.52359879
+    ],
+    [
+      2.26638556,
+      5.36212921,
+      0.0700000003,
+      0.449999988
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -0.800000012,
+      0.600000024,
+      0.0700000003,
+      1.2566371
+    ],
+    [
+      3.51106954,
+      4.1796999,
+      0.0799999982,
+      0.550000012
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0250000004,
+      3.14159274
+    ],
+    [
+      5.5514884,
+      1.70606399,
+      0.119999997,
+      0.649999976
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "compilers": [
+    {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+      "sha256": "88c8344236a27a6e727e0a8edc49aaa2690bdc7a9464b9d18cc7abe70a9f1c0d",
+      "output_sha256": "efb9557be65dc47a67461a10dc1949e923bfa27b90f6c723be19bd2832f112f1"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\dxc.exe",
+      "sha256": "7c6918a0e2d4e437629fa8549f5ce800970494780f363bbbe1e3d3034f435aee",
+      "output_sha256": "b6e4ca252058e78cac7072ac61990e7e9f0a741b699a8eb067282b98fd4c9945"
+    }
+  ],
+  "limitations": [
+    "GT UObject facade/module code is source checked, not compiled in Unreal or exercised.",
+    "Actual scene-completion and retirement fences remain bridge/caller responsibilities; the facade requires explicit evidence flags and rejects missing ones.",
+    "Material upload readback is GT value evidence only; render fence/GPU geometry parity is not established.",
+    "No caller activates Prepare/Publish yet; no generated-water branch was added to the frozen flight kernel."
+  ],
+  "source_bindings": [
+    {
+      "path": "scripts/water/generate_wave_material_contract.py",
+      "sha256": "3d2ab259a3bf532ebcd421f5480d930f89df4d821e57e998bf70023f175873ad"
+    },
+    {
+      "path": "scripts/water/wave_mpc_v1.generated.json",
+      "sha256": "b5f50904732dbe0358bc554da45c22cb9cf023a474761cf9120cc43459d27858"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaveMPCV1.generated.h",
+      "sha256": "97795cfefcaaee85d459a8dcac4463ed1a64c6f22a7fb0f6d79844b408c8d09f"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Shaders/Private/WaveMPCV1.generated.ush",
+      "sha256": "f9a15724ae0c9fe5f0745b427b4d30d418d0354f7461e0057ce301d49b31ffa2"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/SeaplaneWaterClock.h",
+      "sha256": "246cb3ade74a752aeb066dfdeac0a8dfba26513de80eda1ed97c24676158ef10"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/GeneratedWaterProvider.h",
+      "sha256": "a7b5b5a8d34af7314a24bdcaaddfce5e58263b869e7034dd294be96346a15921"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/GeneratedWaterProvider.cpp",
+      "sha256": "a5ac3801c4a060483d8e1340af78050e3f49610aba99ff63586fd35ea4c86d3d"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaterSurfaceSubsystem.h",
+      "sha256": "8d984f32153475de5258742858019025d78a1ebccef21ada3f7025a6fe205dc5"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/WaterSurfaceSubsystem.cpp",
+      "sha256": "0a3195472fa3f059aaf26d2d6bd131b21617ecbed1cdfce303ea92fde9a78c44"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/WaterWaveFacade.cpp",
+      "sha256": "ef904f3c9a5c9c385e6ab643fe2f067476a60c5cc1e349b3005c3b15259bdffe"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/SeaplaneVR.cpp",
+      "sha256": "e3ee2ce7c2bb33b50aef554415a1e69c665ead8b4466346ffc6602c380784c9a"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/SeaplaneVR.Build.cs",
+      "sha256": "317d86794042c6e504afa853de1a08a2492d680ac3b2611514eac1fad702c6a8"
+    },
+    {
+      "path": "docs/audits/2026-09-05-water-facade/check_facade.py",
+      "sha256": "d4df73bf248062e4b51c2c7f0e40dbd6a76959706e515ab6d862fb77dbab8499"
+    },
+    {
+      "path": "docs/audits/2026-09-05-water-facade/facade_host.cpp",
+      "sha256": "634f7c1022adc2534d491513a0d5c828503703a75fc1b0cda5633449dc2fcb8f"
+    }
+  ]
+}

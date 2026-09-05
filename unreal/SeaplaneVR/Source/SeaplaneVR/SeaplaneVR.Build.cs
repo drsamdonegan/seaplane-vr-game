@@ -28,7 +28,8 @@ public class SeaplaneVR : ModuleRules
             "JsonUtilities",
             "NavigationSystem",
             "PhysicsCore",
-            "Projects"
+            "Projects",
+            "RenderCore"
         });
     }
 }
