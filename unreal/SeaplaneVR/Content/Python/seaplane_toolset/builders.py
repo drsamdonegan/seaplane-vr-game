@@ -108,6 +108,14 @@ def _inputs(operation, bundle_id):
             path = _inside(folder / name, folder)
             _require(_hash(path) == expected, "Frozen navigation input changed: " + name)
             inputs.append(path)
+    elif operation in ("repair_journey_rotations", "audit_journey_rotations"):
+        script = SCRIPT_ROOT / "repair_journey_rotations.py"
+        _, fixture_source, fixture_inputs, _, _ = _inputs("audit_journey_client_fixture", "")
+        source.extend(fixture_source)
+        source.extend(SCRIPT_ROOT / name for name in ("journey_pose_math.py", "journey_spawn_clearance.py", "make_navigation_scene.py",
+                      "navigation_scene_contract.py", "navigation_scene_profile.py", "audit_navigation_scene.py"))
+        inputs = fixture_inputs
+        environment = {"SEAPLANE_ROTATION_MODE": "REPAIR" if operation == "repair_journey_rotations" else "AUDIT"}
     elif operation == "probe_journey_spawn":
         script = SCRIPT_ROOT / "probe_journey_spawn.py"
         inputs = [ROOT / "gates/mcp/p1j-repaired-fixture-fresh-audit-1/builder.json"]
@@ -327,7 +335,8 @@ def _dock_wood_result(result, mode, input_hashes):
                  "Dock wood native texture/space/instance readback is missing or differs")
 
 
-def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256="", navigation_assets_json="", navigation_previous_run_id=""):
+def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256="", navigation_assets_json="", navigation_previous_run_id="",
+         rotation_target="", rotation_previous_run_id="", rotation_fixture_run_id=""):
     _identifier(run_id)
     _require(not _STATE["busy"], "A Seaplane tool call is already running")
     _require(operation != "build_island" or not _STATE["cleanup_started"],
@@ -343,6 +352,15 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
         environment["SEAPLANE_NAV_SCENE_RUN_ID"] = run_id
     if operation == "probe_journey_spawn":
         environment["SEAPLANE_JOURNEY_SPAWN_PROBE_RUN_ID"] = run_id
+    if operation in ("repair_journey_rotations", "audit_journey_rotations"):
+        _require(rotation_target in ("FIXTURE", "PRODUCTION"), "Explicit fixed rotation target required")
+        _require(bool(rotation_previous_run_id) if operation == "audit_journey_rotations" else not rotation_previous_run_id,
+                 "Fresh AUDIT requires predecessor; REPAIR uses only the fixed archived failed maps")
+        _require(bool(rotation_fixture_run_id) if rotation_target == "PRODUCTION" else not rotation_fixture_run_id,
+                 "Production rotation repair/audit requires corrected fixture evidence")
+        environment.update(SEAPLANE_ROTATION_TARGET=rotation_target, SEAPLANE_ROTATION_RUN_ID=run_id,
+                           SEAPLANE_ROTATION_PREVIOUS_RUN_ID=_identifier(rotation_previous_run_id) if rotation_previous_run_id else "",
+                           SEAPLANE_ROTATION_FIXTURE_RUN_ID=_identifier(rotation_fixture_run_id) if rotation_fixture_run_id else "")
     if operation in ("copy_navigation_world", "assemble_navigation_world", "audit_navigation_world"):
         _require(not navigation_previous_run_id if operation == "copy_navigation_world" else bool(navigation_previous_run_id),
                  "COPY has no predecessor; ASSEMBLE/AUDIT require one")
@@ -380,6 +398,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                         else "SEAPLANE_WATER_SCOPE_EVIDENCE" if operation == "audit_water_scope"
                         else "SEAPLANE_NAV_SCENE_EVIDENCE" if operation == "audit_navigation_scene"
                         else "SEAPLANE_JOURNEY_SPAWN_PROBE_EVIDENCE" if operation == "probe_journey_spawn"
+                        else "SEAPLANE_ROTATION_EVIDENCE" if operation in ("repair_journey_rotations", "audit_journey_rotations")
                         else "SEAPLANE_NAV_WORLD_EVIDENCE" if operation in ("copy_navigation_world", "assemble_navigation_world", "audit_navigation_world")
                         else "SEAPLANE_COCKPIT_CLOSE_EVIDENCE" if operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close")
                         else "SEAPLANE_DOCK_WOOD_EVIDENCE" if operation in ("preflight_dock_wood", "import_dock_wood", "audit_dock_wood")
@@ -426,6 +445,19 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation in ("repair_journey_rotations", "audit_journey_rotations"):
+            target_map = "/Game/SeaplaneVR/Maps/" + ("L_JourneyClientFixture" if rotation_target == "FIXTURE" else "L_IslandJourney_V1")
+            _require(result.get("schema") == "journey-rotation-repair-v1" and result.get("run_id") == run_id
+                     and result.get("target") == rotation_target and result.get("mode") == environment["SEAPLANE_ROTATION_MODE"]
+                     and result.get("pid") == os.getpid() and result.get("map") == target_map
+                     and result.get("status") == "SAVED_WORLD_ROTATIONS_VERIFIED_RUNTIME_PENDING"
+                     and result.get("acceptance_eligible") is False and result.get("created_or_retired_actors") == 0
+                     and receipt["after"]["map"] == target_map and not receipt["after"]["dirty_packages"],
+                     "Fixed rotation repair result identity/state mismatch")
+            if operation == "audit_journey_rotations":
+                _require(result.get("fresh_process_audit") is True
+                         and result.get("repair_predecessor_run_id") == rotation_previous_run_id
+                         and receipt["after"] == before, "Rotation audit requires fresh process and unchanged editor state")
         if operation == "probe_journey_spawn":
             _require(result.get("schema") == "journey-spawn-editor-probe-v1" and result.get("run_id") == run_id
                      and result.get("status") == "EDITOR_SPAWN_QUERY_OBSERVATIONS_COLLECTED"
@@ -576,6 +608,19 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def probe_journey_spawn(run_id: str) -> str:
         """Read native editor capsule queries at the exact saved start and +2cm; no movement or runtime acceptance."""
         return _run("probe_journey_spawn", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def repair_journey_rotations(target: str, run_id: str, fixture_run_id: str = "") -> str:
+        """Repair only the exact archived fixture/production transforms using independent axis verification."""
+        return _run("repair_journey_rotations", run_id, rotation_target=target, rotation_fixture_run_id=fixture_run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_journey_rotations(target: str, run_id: str, previous_run_id: str, fixture_run_id: str = "") -> str:
+        """Verify the exact repaired map in a distinct editor process without mutation."""
+        return _run("audit_journey_rotations", run_id, rotation_target=target,
+                    rotation_previous_run_id=previous_run_id, rotation_fixture_run_id=fixture_run_id)
 
     @toolset_registry.tool_call
     @staticmethod

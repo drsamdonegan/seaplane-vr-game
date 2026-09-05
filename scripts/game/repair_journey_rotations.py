@@ -1,6 +1,7 @@
 """Fixed in-place migration of two archived pitch90-as-yaw90 map defects.
 
-No spawning, retirement, import, data/Blueprint edit, margin change or runtime PASS.
+Fixture Start also gains the independently measured 2cm contact margin.
+No spawning, retirement, import, data/Blueprint edit or runtime PASS.
 """
 from copy import deepcopy
 from pathlib import Path
