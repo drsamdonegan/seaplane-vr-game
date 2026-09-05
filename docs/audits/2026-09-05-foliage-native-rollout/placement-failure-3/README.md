@@ -1,0 +1,7 @@
+# Placement cycle3: Python setter unavailable; parked
+
+PREFLIGHT3 passed. APPLY3 stopped before any instance addition or save: the actual HISM Python object has no `set_generate_overlap_events` method. The retained construction trace confirms detached body assignment, dynamic-shadow and seed edits, live reacquisition, mobility and mesh setters ran; zero instances existed at the refused overlap setter. No full prototype row passed.
+
+The earlier C++ reflection/API review and14 synthetic host checks did not establish generated Python method exposure. Installed PyGenUtil.cpp1617–1620 excludes BlueprintGetter/BlueprintSetter UFUNCTION methods; SetGenerateOverlapEvents carries BlueprintSetter metadata. A prepares a next-pass correction and live capability preflight, not another current-pass attempt. Placement is PARKED3/3. No forest, culling, frame-budget or appearance pass.
+
+Native inventory was267 editable actors, only the candidate map dirty and no selection. PID20668 closed cleanly, discarding the unsaved actor. This archive verifies map39b and all1033 protected Content packages unchanged. The15 raw/source payloads retain exact code, traces, receipts, closed log and a fresh pre-mutation dock image. Current screenshot remains visibly unfinished: no canopy, pale water, placeholder timber and coarse aircraft exterior. Water work proceeds from this explicitly parked forest baseline.

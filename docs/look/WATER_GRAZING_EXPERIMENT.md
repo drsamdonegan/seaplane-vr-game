@@ -41,8 +41,10 @@ Environment keys are `SEAPLANE_WATER_GRAZING_MODE`, `_RUN_ID`, `_PREVIOUS_RUN_ID
 `_PREVIOUS_SHA256`. No caller map, material path, scalar value, camera or arbitrary
 script is accepted. Every receipt goes to `gates/mcp/<run_id>/builder.json`, once.
 
-1. Complete foliage recovery, import audits and placement first. Capture a **fresh**
-   dock baseline afterward. AUTHOR accepts the current clean production map; it does
+1. Complete foliage recovery/import audits, then resolve or explicitly park placement
+   at its runbook cap. Placement is now PARKED3/3 with saved map39b unchanged; the
+   experiment proceeds on that recorded forest-free baseline. Capture a **fresh**
+   dock baseline from the clean reopened saved map. AUTHOR accepts the current clean production map; it does
    not require the native probe's historical pre-foliage map hash. It requires the
    pinned native probe's original material/texture/MPC bytes and rereads its exact
    current surface graph, source parameters, neutral water and five CVar values.
