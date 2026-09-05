@@ -16,6 +16,7 @@ public class SeaplaneVRTests : ModuleRules
             "Engine",
             "EnhancedInput",
             "FunctionalTesting",
+            "HeadMountedDisplay",
             "InputCore",
             "Json",
             "PhysicsCore",
