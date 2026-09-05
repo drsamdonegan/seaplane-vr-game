@@ -1,0 +1,872 @@
+{
+  "schema": "cockpit-close-import-v1",
+  "result": "PREFLIGHT_ONLY",
+  "ok": true,
+  "mode": "PREFLIGHT",
+  "editor_pid": 25852,
+  "started_utc": "2026-09-05T09:56:59.229426+00:00",
+  "mutation_started": false,
+  "acceptance_eligible": false,
+  "destination": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1",
+  "limits": [
+    "Derivative asset summaries and PBR graph only; no actor/BP/map/query/anchor changes.",
+    "No live gauges, micro-grain/bump, native corner correspondence, lower LOD, client or stereo proof."
+  ],
+  "engine_version": "5.8.2-56702186+++UE5+Release-5.8",
+  "source_hashes": {
+    "docs/audits/2026-09-05-cockpit-close-visual/candidate.json": "5d785f3ab41a5b107eadebc6998794f102c92db1e0155a132b2ca0c2b9ccb544",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports.json": "4a93c2a916b52747922bfdbd34c36ea57c0f3a797c7ee026454af9139c737ffa",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/export-verification.json": "7e304b090dfbff7d4ebac9dd87976070660594264375b3d397e53c7159f11552",
+    "docs/audits/2026-09-05-cockpit-close-visual/source-versions/cycle-3-visual.json": "e1081095e13ae3750cae73f2b3f68b6825a78a3d3ed83d1811625fa25689d3c8",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/candidate.json": "1ba1f4adb197b95cacd6381f5b1fb9d0a46f878a27868024fff1af937a2baba9",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/S21_CloseCockpit.blend": "14f1df48dbc5cf968049a86d6c9a17528c28e14c7372756796ece14578ae0938",
+    "docs/audits/2026-09-05-cockpit-close-visual/export_visual.py": "c0d8e16b872f0c51673e35265979cb2f698da06ea8e3b4487cd4f09e1282f942",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Stick.fbx": "205752b7d88ac54c6b851141ef9477d4927713c64a941b735162663319c935fb",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Stick-expected.npz": "f0914e9f47a682005f27da1e2556b03b7edb778c6458ef31cd71dd5cc1837895",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Throttle.fbx": "dc133787140a1a94364fddc0b884f73fa2a90f2da6d7facd3a2863e08046c06d",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Throttle-expected.npz": "15db989df0be0f89f4d7f4af950be2a9575913736605fd009d6b58e13d994d06",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Panel.fbx": "26cd8e71c128495e5ae57a2f82d7fa8f4029b2cea391749f76ad8e70770fbf41",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Panel-expected.npz": "fb77020bdad7a89fa754ef12ae6b63221c917690b088dc349ea23f9e9ecf1958",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/CockpitWell.fbx": "8964cd50d3008e9ac93280211d0d1e14bf087dab6f6212ef9fa86485b107e05c",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/CockpitWell-expected.npz": "414434c41e8b5c9bae4f2cd856141898a46bca154ae02063e3f0e8d5722ef242",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Seat.fbx": "525160d8ba56b6dfd6353311bf76dc70bc176fc757aaf2cc56fb795068238bad",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Seat-expected.npz": "0c7d31289947490846284cedcb78ce6311e2e80afe593f055e6539ac144963c0",
+    "scripts/game/import_cockpit_close.py": "f81f72f92e118561ba98c006641390a33e87d6fb9f76290d6d5c14441de6a31b",
+    "scripts/game/cockpit_close_profile.py": "fd2aef57292ed534a6caa61aebae5ad39e02297073196af2e1ee73de835102a4",
+    "scripts/game/import_s21.py": "1d1109035e06d6def2d0ea1993af888cf4464bcc6ed645a00d8904e45d00c701",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll": "9b9eb45371ce3cb6b86ce1a96b073f11d6e36ad674b720427fa6495bfc204f89",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVROpenXRDiagnostics.dll": "43763b7fb5e4837aad952a69dbaf896b022d2f6c6463b4914b7c84564f8f88c5",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll": "a646d32bcb213cfe8e6cf8510519316910259741303b0a46ee2b12eec6fea9ab"
+  },
+  "authored_profile": {
+    "schema": "cockpit-close-import-v1",
+    "destination": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1",
+    "source_pins": {
+      "docs/audits/2026-09-05-cockpit-close-visual/candidate.json": "5d785f3ab41a5b107eadebc6998794f102c92db1e0155a132b2ca0c2b9ccb544",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports.json": "4a93c2a916b52747922bfdbd34c36ea57c0f3a797c7ee026454af9139c737ffa",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/export-verification.json": "7e304b090dfbff7d4ebac9dd87976070660594264375b3d397e53c7159f11552",
+      "docs/audits/2026-09-05-cockpit-close-visual/source-versions/cycle-3-visual.json": "e1081095e13ae3750cae73f2b3f68b6825a78a3d3ed83d1811625fa25689d3c8",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/candidate.json": "1ba1f4adb197b95cacd6381f5b1fb9d0a46f878a27868024fff1af937a2baba9",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/S21_CloseCockpit.blend": "14f1df48dbc5cf968049a86d6c9a17528c28e14c7372756796ece14578ae0938",
+      "docs/audits/2026-09-05-cockpit-close-visual/export_visual.py": "c0d8e16b872f0c51673e35265979cb2f698da06ea8e3b4487cd4f09e1282f942",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Stick.fbx": "205752b7d88ac54c6b851141ef9477d4927713c64a941b735162663319c935fb",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Stick-expected.npz": "f0914e9f47a682005f27da1e2556b03b7edb778c6458ef31cd71dd5cc1837895",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Throttle.fbx": "dc133787140a1a94364fddc0b884f73fa2a90f2da6d7facd3a2863e08046c06d",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Throttle-expected.npz": "15db989df0be0f89f4d7f4af950be2a9575913736605fd009d6b58e13d994d06",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Panel.fbx": "26cd8e71c128495e5ae57a2f82d7fa8f4029b2cea391749f76ad8e70770fbf41",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Panel-expected.npz": "fb77020bdad7a89fa754ef12ae6b63221c917690b088dc349ea23f9e9ecf1958",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/CockpitWell.fbx": "8964cd50d3008e9ac93280211d0d1e14bf087dab6f6212ef9fa86485b107e05c",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/CockpitWell-expected.npz": "414434c41e8b5c9bae4f2cd856141898a46bca154ae02063e3f0e8d5722ef242",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Seat.fbx": "525160d8ba56b6dfd6353311bf76dc70bc176fc757aaf2cc56fb795068238bad",
+      "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Seat-expected.npz": "0c7d31289947490846284cedcb78ce6311e2e80afe593f055e6539ac144963c0"
+    },
+    "parts": {
+      "Stick": {
+        "part": "Stick",
+        "file": "exports/Stick.fbx",
+        "sha256": "205752b7d88ac54c6b851141ef9477d4927713c64a941b735162663319c935fb",
+        "bytes": 50092,
+        "expected_arrays": "exports/Stick-expected.npz",
+        "expected_arrays_sha256": "f0914e9f47a682005f27da1e2556b03b7edb778c6458ef31cd71dd5cc1837895",
+        "model_geometry": "Stick",
+        "model_transform": "identity",
+        "geometry_space": "part-local centimetres, X forward Y left Z up",
+        "source_root_origin_cm": [
+          130.0,
+          0.0,
+          52.499996185302734
+        ],
+        "unreal_root_origin_cm": [
+          130.0,
+          -0.0,
+          52.499996185302734
+        ],
+        "unreal_hull_origin_cm": [
+          130.0,
+          -0.0,
+          37.49999523162842
+        ],
+        "triangles": 1736,
+        "vertices": 880,
+        "material_slots": [
+          "M_Cockpit_Steel",
+          "M_Cockpit_GripRubber",
+          "M_Cockpit_Red"
+        ],
+        "used_material_sections": 3,
+        "lod_count": 1,
+        "uv_channels": 0,
+        "collision": null,
+        "used_material_slots": [
+          "M_Cockpit_Steel",
+          "M_Cockpit_GripRubber",
+          "M_Cockpit_Red"
+        ],
+        "material_triangle_counts": {
+          "M_Cockpit_Steel": 156,
+          "M_Cockpit_GripRubber": 1520,
+          "M_Cockpit_Red": 60
+        },
+        "unreal_bounds_cm": [
+          [
+            -3.299999952316284,
+            -3.299999952316284,
+            -22.699996948242188
+          ],
+          [
+            3.299999952316284,
+            3.299999952316284,
+            25.425003051757812
+          ]
+        ]
+      },
+      "Throttle": {
+        "part": "Throttle",
+        "file": "exports/Throttle.fbx",
+        "sha256": "dc133787140a1a94364fddc0b884f73fa2a90f2da6d7facd3a2863e08046c06d",
+        "bytes": 23212,
+        "expected_arrays": "exports/Throttle-expected.npz",
+        "expected_arrays_sha256": "15db989df0be0f89f4d7f4af950be2a9575913736605fd009d6b58e13d994d06",
+        "model_geometry": "Throttle",
+        "model_transform": "identity",
+        "geometry_space": "part-local centimetres, X forward Y left Z up",
+        "source_root_origin_cm": [
+          120.00000762939453,
+          45.0,
+          55.0
+        ],
+        "unreal_root_origin_cm": [
+          120.00000762939453,
+          -45.0,
+          55.0
+        ],
+        "unreal_hull_origin_cm": [
+          120.00000762939453,
+          -45.0,
+          39.999999046325684
+        ],
+        "triangles": 392,
+        "vertices": 204,
+        "material_slots": [
+          "M_Cockpit_Steel",
+          "M_Cockpit_GripRubber"
+        ],
+        "used_material_sections": 2,
+        "lod_count": 1,
+        "uv_channels": 0,
+        "collision": null,
+        "used_material_slots": [
+          "M_Cockpit_Steel",
+          "M_Cockpit_GripRubber"
+        ],
+        "material_triangle_counts": {
+          "M_Cockpit_Steel": 156,
+          "M_Cockpit_GripRubber": 236
+        },
+        "unreal_bounds_cm": [
+          [
+            -3.5,
+            -2.0999999046325684,
+            -11.447583198547363
+          ],
+          [
+            3.5,
+            2.0999999046325684,
+            2.375
+          ]
+        ]
+      },
+      "Panel": {
+        "part": "Panel",
+        "file": "exports/Panel.fbx",
+        "sha256": "26cd8e71c128495e5ae57a2f82d7fa8f4029b2cea391749f76ad8e70770fbf41",
+        "bytes": 251260,
+        "expected_arrays": "exports/Panel-expected.npz",
+        "expected_arrays_sha256": "fb77020bdad7a89fa754ef12ae6b63221c917690b088dc349ea23f9e9ecf1958",
+        "model_geometry": "Panel",
+        "model_transform": "identity",
+        "geometry_space": "part-local centimetres, X forward Y left Z up",
+        "source_root_origin_cm": [
+          160.0,
+          0.0,
+          85.0
+        ],
+        "unreal_root_origin_cm": [
+          160.0,
+          -0.0,
+          85.0
+        ],
+        "unreal_hull_origin_cm": [
+          160.0,
+          -0.0,
+          69.99999904632568
+        ],
+        "triangles": 9697,
+        "vertices": 6599,
+        "material_slots": [
+          "M_Cockpit_PanelPaint",
+          "M_Cockpit_Steel",
+          "M_Cockpit_Dial",
+          "M_Cockpit_Markings",
+          "M_Cockpit_Red"
+        ],
+        "used_material_sections": 5,
+        "lod_count": 1,
+        "uv_channels": 0,
+        "collision": null,
+        "used_material_slots": [
+          "M_Cockpit_PanelPaint",
+          "M_Cockpit_Steel",
+          "M_Cockpit_Dial",
+          "M_Cockpit_Markings",
+          "M_Cockpit_Red"
+        ],
+        "material_triangle_counts": {
+          "M_Cockpit_PanelPaint": 236,
+          "M_Cockpit_Steel": 3236,
+          "M_Cockpit_Dial": 2660,
+          "M_Cockpit_Markings": 3529,
+          "M_Cockpit_Red": 36
+        },
+        "unreal_bounds_cm": [
+          [
+            -8.182432174682617,
+            -48.19015884399414,
+            -31.950000762939453
+          ],
+          [
+            8.182432174682617,
+            48.19015884399414,
+            13.21528148651123
+          ]
+        ]
+      },
+      "CockpitWell": {
+        "part": "CockpitWell",
+        "file": "exports/CockpitWell.fbx",
+        "sha256": "8964cd50d3008e9ac93280211d0d1e14bf087dab6f6212ef9fa86485b107e05c",
+        "bytes": 274252,
+        "expected_arrays": "exports/CockpitWell-expected.npz",
+        "expected_arrays_sha256": "414434c41e8b5c9bae4f2cd856141898a46bca154ae02063e3f0e8d5722ef242",
+        "model_geometry": "CockpitWell",
+        "model_transform": "identity",
+        "geometry_space": "part-local centimetres, X forward Y left Z up",
+        "source_root_origin_cm": [
+          120.00000762939453,
+          0.0,
+          87.5
+        ],
+        "unreal_root_origin_cm": [
+          120.00000762939453,
+          -0.0,
+          87.5
+        ],
+        "unreal_hull_origin_cm": [
+          120.00000762939453,
+          -0.0,
+          72.49999904632568
+        ],
+        "triangles": 13328,
+        "vertices": 7184,
+        "material_slots": [
+          "M_Cockpit_InteriorPaint",
+          "M_Cockpit_Leather",
+          "M_Cockpit_Steel",
+          "M_Cockpit_Dial",
+          "M_Cockpit_Markings"
+        ],
+        "used_material_sections": 5,
+        "lod_count": 1,
+        "uv_channels": 0,
+        "collision": null,
+        "used_material_slots": [
+          "M_Cockpit_InteriorPaint",
+          "M_Cockpit_Leather",
+          "M_Cockpit_Steel",
+          "M_Cockpit_Dial",
+          "M_Cockpit_Markings"
+        ],
+        "material_triangle_counts": {
+          "M_Cockpit_InteriorPaint": 524,
+          "M_Cockpit_Leather": 3152,
+          "M_Cockpit_Steel": 1248,
+          "M_Cockpit_Dial": 5428,
+          "M_Cockpit_Markings": 2976
+        },
+        "unreal_bounds_cm": [
+          [
+            -72.49998474121094,
+            -54.4999885559082,
+            -77.5
+          ],
+          [
+            72.49998474121094,
+            54.4999885559082,
+            -3.2534420490264893
+          ]
+        ]
+      },
+      "Seat": {
+        "part": "Seat",
+        "file": "exports/Seat.fbx",
+        "sha256": "525160d8ba56b6dfd6353311bf76dc70bc176fc757aaf2cc56fb795068238bad",
+        "bytes": 79164,
+        "expected_arrays": "exports/Seat-expected.npz",
+        "expected_arrays_sha256": "0c7d31289947490846284cedcb78ce6311e2e80afe593f055e6539ac144963c0",
+        "model_geometry": "Seat",
+        "model_transform": "identity",
+        "geometry_space": "part-local centimetres, X forward Y left Z up",
+        "source_root_origin_cm": [
+          90.0,
+          0.0,
+          25.0
+        ],
+        "unreal_root_origin_cm": [
+          90.0,
+          -0.0,
+          25.0
+        ],
+        "unreal_hull_origin_cm": [
+          90.0,
+          -0.0,
+          9.999999046325684
+        ],
+        "triangles": 3512,
+        "vertices": 1776,
+        "material_slots": [
+          "M_Cockpit_Leather",
+          "M_Cockpit_Steel",
+          "M_Cockpit_Markings"
+        ],
+        "used_material_sections": 2,
+        "lod_count": 1,
+        "uv_channels": 0,
+        "collision": null,
+        "used_material_slots": [
+          "M_Cockpit_Leather",
+          "M_Cockpit_Steel"
+        ],
+        "material_triangle_counts": {
+          "M_Cockpit_Leather": 1224,
+          "M_Cockpit_Steel": 2288
+        },
+        "unreal_bounds_cm": [
+          [
+            -28.009706497192383,
+            -22.5,
+            -14.0
+          ],
+          [
+            22.999998092651367,
+            22.5,
+            48.90779113769531
+          ]
+        ]
+      }
+    },
+    "materials": {
+      "PanelPaint": {
+        "color": [
+          0.012,
+          0.02,
+          0.023
+        ],
+        "roughness": 0.46,
+        "metallic": 0.12,
+        "noise_scale": 950,
+        "bump_m": 7e-05,
+        "rough_variation": 0.1
+      },
+      "InteriorPaint": {
+        "color": [
+          0.045,
+          0.073,
+          0.046
+        ],
+        "roughness": 0.49,
+        "metallic": 0.12,
+        "noise_scale": 650,
+        "bump_m": 8e-05,
+        "rough_variation": 0.08
+      },
+      "Leather": {
+        "color": [
+          0.053,
+          0.018,
+          0.008
+        ],
+        "roughness": 0.76,
+        "metallic": 0,
+        "noise_scale": 240,
+        "bump_m": 0.00035,
+        "rough_variation": 0.14
+      },
+      "Steel": {
+        "color": [
+          0.34,
+          0.38,
+          0.4
+        ],
+        "roughness": 0.24,
+        "metallic": 1,
+        "noise_scale": 700,
+        "bump_m": 1.2e-05,
+        "rough_variation": 0.08
+      },
+      "Dial": {
+        "color": [
+          0.008,
+          0.011,
+          0.009
+        ],
+        "roughness": 0.6,
+        "metallic": 0,
+        "noise_scale": 0,
+        "bump_m": 0,
+        "rough_variation": 0
+      },
+      "Markings": {
+        "color": [
+          0.74,
+          0.7,
+          0.57
+        ],
+        "roughness": 0.55,
+        "metallic": 0,
+        "noise_scale": 0,
+        "bump_m": 0,
+        "rough_variation": 0
+      },
+      "Red": {
+        "color": [
+          0.65,
+          0.025,
+          0.009
+        ],
+        "roughness": 0.36,
+        "metallic": 0,
+        "noise_scale": 0,
+        "bump_m": 0,
+        "rough_variation": 0
+      },
+      "GripRubber": {
+        "color": [
+          0.012,
+          0.015,
+          0.013
+        ],
+        "roughness": 0.63,
+        "metallic": 0,
+        "noise_scale": 450,
+        "bump_m": 0.00012,
+        "rough_variation": 0.12
+      }
+    },
+    "material_recipe": "exact-linear-base-metallic-roughness-v1; generated grain/bump pending",
+    "component_placement": "not performed; choose explicit Unreal-root OR Hull-relative origin once"
+  },
+  "authored_sha256": "e606efa5e713dd51559f8fbbd97b3b842bc498e877e7509a4692001f1ae7e071",
+  "protected_before": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/Journey/BP_S21_Journey.uasset": "f3a38e371339b2172ce26ce3d02581be3da6b85a7360145a83e36516d6e785eb",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/Journey/SM_S21_JourneyHull.uasset": "50605c387ab7ae50ccfd0d40d912ec8ad9410ffa06d6ed985cbf1cd4f444cdc2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/Journey/Traversal_V1/SM_S21_CockpitTraversal.uasset": "4216b5fe5338da673535f86f2ad10b21596e32e80bf34523662eb0b68ce5ba13",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/AileronL.uasset": "1030e1337e849b3d580d56a2504cf1b2618ad092f0a54f35ad408310592f20fe",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/AileronR.uasset": "467bd7b5a241789532020fe68ca7b7b7a20ee4749872e1631320c108b7a0270a",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/CockpitWell.uasset": "322be4781c5025a44bb9b9c377541b39726ebf28c46f36016982000ac234b456",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Elevator.uasset": "95dfd2a2e8f3de8fbc188b6fab25e49a214a865f03ae4cfabee03967b47bd1f3",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Fin.uasset": "9c3a02632fe7039b57bda18a7d872a6332f77da667064eb286355aaf9829b6a8",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/FloatL.uasset": "5550b75fb0e26008e14f16ad8923219146414b849f394a2f83876ba76a222810",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/FloatR.uasset": "7481946e093bbbf3370388944eeaf7c208c116b26a51c2bbfc9d51305e07f70d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/FloatStrutL.uasset": "eba28e8b6d8bf31183d3fb4455ad9aa6a7997b77c1442277ede6d1dc6663c4b2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/FloatStrutR.uasset": "89698506312bb4a4fbab7032dc0c7aa07c73d946d8167b3447ae4db7ff7ba422",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Hull.uasset": "30f315a7db7871c18a97e806f0aa6de0ed15a62f88bc21bdea952442ce1e956f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/M_S21_Glass.uasset": "9759e2d8c5dee00dd7b19ef4ca8c24372ab2401a58878d11aa2210fd0f239382",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/M_S21_Metal.uasset": "59e3a9030f78f68c678ba792eec310bf9808ae4e8ef2bba89ddbd75736cd8826",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/M_S21_Paint.uasset": "6cbaa434fd7b9effacaf3ff1129fc16b90bc10d528ebfc67b59a4819ea599aa3",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/M_S21_Wood.uasset": "b4a53fe72d0a437ab806d0d3e8c127b2907afd86cfec011b8573ea1da03119b7",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Nacelle.uasset": "b09dd7504557aa69c974110d25feec85144344307e83180682f37eb9437f8f3b",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Panel.uasset": "b7053443d4f8ffdbfa04114efe705b66262540a86881db5e06e11b3d8fece961",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/PropDisc.uasset": "9199a6ffc3c727e2b9c12182970e90c4db93bc8f9763599e4bf5a21b84b6dfc0",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/PropHub.uasset": "c33074d5d9ef7b4450beb8c13212b2ef013ca06cc549a505cbfdeaece06256ab",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Pylon.uasset": "070bdb5398ca966081180e81eb2a611bb06a761f82362fae180296c354371c65",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Rudder.uasset": "4ccc57ff7219b631355034f0b8d6749a47666787149a5fa26e4683ec2a63e31e",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Seat.uasset": "0cb99cf8ad39f78b479875702ac29d02b39ebeb44ccc0b767c443f636f94d167",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Stabiliser.uasset": "6552e40d8ddcc013e38bfe400179a77245b6bfff679bc60b5fdacb3835f5b900",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Stick.uasset": "14a0cec43ac3d5b80675d528a216098574a21daba934a5f46b1e194c965c6407",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutL1.uasset": "c001ace5468d74a79884b48ede5b005436726589e8358f11bda57818b474eaff",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutL2.uasset": "0fd7e66a396328981accbd6b7e5f1c4391970ed6af967673036f2018dc089b25",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutL3.uasset": "2e22bc76e832df2ffb9a5411ee8bcd28628365dd24dde6503d20e1ee4ed18286",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutR1.uasset": "1a8f625fe6290018ee58bf9ee2a25dbc82a278c24256219700408925a009d074",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutR2.uasset": "3c8c5721797ecba52d0cfd93490d1adb950c5c4e393ce935b5c024bb664e7c2e",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutR3.uasset": "7cf9a607ee7dada1ee3b0daf21436542f0a00b53e62d0295005722b0bc2c36d1",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Throttle.uasset": "bc3bb03d543d4e6551ff6e88189f31afc0c6c314e227987bc354c7f4ac8705cb",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Windscreen.uasset": "599ac464565f4af7f9dc060a4972f994e4b82d7e645efd0f55eda3fe1ebce75c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Wing.uasset": "24c11a90b7b7173356e845435c19b385445d0933ace9468d57009bfed3a16911",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/AileronL_L1.uasset": "81a3cb699fbed57cd9202c54fbce8769add01c393b3041faa8f184dd2ef12fcd",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/AileronR_L1.uasset": "044a16acb2bbb990a497fd63320cf03ace851f846f41a234cf8270f346257cb1",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/CockpitWell_L1_Cockpit.uasset": "4230929c542ba9ba02819edcdbc4f52d27f9ce5e717a7854d7428f888bc4f988",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Elevator_L1_Tail.uasset": "779de84463196aa982aa150be151e2dd8a0f40825d56fb9a65d531033bdc079b",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Fin_L1_Tail.uasset": "ee34ca4c772b7e8276efbd7bc4a302175b65056e43a5cda5a6e6973a36d69dce",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/FloatL_L1.uasset": "0f6dd6a875c4750e94278dc739ea6ac439d8f39bac4da4a2fa28e6af3daa3b63",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/FloatR_L1.uasset": "e08bbadf3c870e3b03a01eae747d2fddfbb58d13dcf2ff92e641d5cb798134c2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/FloatStrutL.uasset": "450dbdfb978974f70eeea7ff38bab1c4467d3e69431a4ff64ad9b35fa83023cd",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/FloatStrutR.uasset": "4dc1b92ebe32ff24a3eb7e8dc429b555e457091350daa3f64292ea143103514a",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Hull_L1.uasset": "764b605cd881eae9ec87f05cc5b8eea5aa29d251b4c5ffda63a52a4234d1b1dd",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/M_S21_Glass.uasset": "74728978a8e4b08dd524653c2460a17f3430c13478abb89529b850380a28adb2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.uasset": "c90a54530d7dce7c5b9c06f828ba800d6352bcf46a1854dbe66a691bd28b635c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.uasset": "58e1c0c9ed03a7857aa386f7f5120dc956c612d19c89ce52e4e554f6cebeab42",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/M_S21_Wood.uasset": "c21317dca6d35a2463026c61d80e9a2a0fa2e0f644066b5ed930b2045994deca",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Nacelle_L1.uasset": "a6307dd992a4a72f78f466c0dc4b9182dded6be8c6a710d618fa3b4a0b2c2eef",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Panel_L1_Cockpit.uasset": "d412afad79904db3411ae01449d1764f0df1d1d9aba71748ef4f021977db807c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/PropDisc.uasset": "4b42c639a40d26fa5e1f8492b71bb69ce81c5f0657e940bbc4c6ac810f60387f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/PropHub_L1.uasset": "3581473c3bb32b9dfbf0fc0daa73b3a05e1fa45b921d24a21c475c2d767d7d32",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Pylon.uasset": "cf42c707bb5bde2dc455d64a3597ecb26606182706edba5b1a74bacc9477c6b4",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Rudder_L1_Tail.uasset": "d0057362ecf9b2ea64fb204e39b9799aeb55103a9b32ebcbb5e341f9ed3779ef",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Seat_L1_Cockpit.uasset": "7a4adbba8e552aba0df04a5a7a623e28812ede5153fba9072de495bd27df1dbb",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Stabiliser_L1_Tail.uasset": "4f8d57ef4d3ce97b1643b64fc59dd62f2c9a17775ea363095b684d7f8ff6c688",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Stick.uasset": "c9ce80e7a96c6d1bdf65bcb1402131bc1dc9a6e1aa039da1df62fbcb0de0d692",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutL1.uasset": "dfaf14075eee7eca79c408cf0a06363801065df3ed0d5aecc68f0372d773f95d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutL2.uasset": "897f93490f9bf3ff9fa44c310c400afb76bb3c4d4e09f461585eeefff25939d6",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutL3.uasset": "a40e7f830b3be34ee13a9dd3ea845c9389c92878bb0e527cc85720acd2de72d6",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutR1.uasset": "6a3449f50297faf119c9d3c29ed802e8fd218a61c8a73f77fa04b6543b6d755f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutR2.uasset": "b530c9572c62bcd34da0c94b5ec783f5f194c481abad1f7d20facbf5c4116802",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutR3.uasset": "03a5132c5cb04af9814c8439fc79b7a7129d92a0146d9fa1cd89add52128ffb9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Throttle.uasset": "2dbaa42349db0263bd26f850c0c30f79030074bdcedb86eae02ba7d32199c516",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Windscreen.uasset": "f986685b56f4bccd7475ef8eddde954ccf85c4b3796bf17b4323227c3ddfb051",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Wing_L1.uasset": "d0aa74074b0ffd66773cda3b94c50bd673fda5091df072b4e718cd56c20e21e9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Fixtures/Journey/BP_S21_JourneyFixture.uasset": "26c00a2553058aefaf557b2ab86ba882931f24daafcb963ade3e9ac2c2eeae5f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.uasset": "d4530e1e456abdb29bd7ca310c7543ba85f52968739b30ea4a92f4ce4a17e8a9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/DA_JourneyInput.uasset": "3416eb203d8a9922830ecb96d7414174df4646d5d19a07fe85a02fe201379620",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_ExitVehicle.uasset": "d091d08c79f2c1c5cff6361f48dd35bed96eb83151c30a6eedb9d32bc92a7874",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_FlightPitchRoll.uasset": "55b0cc471832690be944a231bee8329d31fde510c10057b54a5d2b2db8a402d4",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_FlightYaw.uasset": "d10407e43b437dfcee56405821f1a2e064c156843ab3258c8367974cf57c6972",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_GrabLeft.uasset": "c736ffca92209a6591f11239d8656f594a447ae07c5362853ab89d13dbf0fdac",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_GrabRight.uasset": "e261cc4c43c9ef6a6e52e28ed1467c7c35e8737a86cd06b3abe7ac39c1c6fd85",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Jump.uasset": "febc3240e32f6499c3777d41b8174728eb9f241849416394196c3d6cc9e0f570",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Menu.uasset": "21f4fa68d7e23b8e06c120be306ec7192a3bb73ebc2ef2244679bba82eaf7c6e",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_MoorToggle.uasset": "4abd9cf481fb2739b84d601372f50d6bef46877c0e5e562fcb2e7797a74eb3fe",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Move.uasset": "ca585dee15eee5124178046f312fb733f314eefd071eb22dabff0bda76e42b5c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_QuickStart.uasset": "b2158a325a1637ccf827078f96a316f19640759a5d76538960385d0deb1fe82b",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Recenter.uasset": "54b7301a61e85db049e40612d9736dd9d8c7b4eb1e0e1fb84d213fdbb43bb6da",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Reset.uasset": "b409cc44aaa183914cadd497fe4206dd895639ad90325c7d112acc391ad413c8",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_TeleportAim.uasset": "b5796c013bd3bcb58905b12c247ca6f95b5a03aca7cb76bca2ba33f1e514cafb",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_TeleportCommit.uasset": "6a06b9bb0ba3f3133a33e590a587dc0c8fd23b98a35e2ecd419e71e1a634f671",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Throttle.uasset": "d9ae389ce1ddb34737fdf7d711507f40321e11111b81f7f17849455e8eba956f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_TrimDown.uasset": "f2a9e6b939e0658956ab4c85cc5708c7b7c7c3f90b63e69df0ef6264b680e639",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_TrimUp.uasset": "17f59e02f1ffd28fbb1413140a6ea43665a9002792df02586e5c6287a13501e3",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Turn.uasset": "812ce6eeb973664619959a430a747ceb88ef291f3672bc1e0c95c15d435b695f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_UseLeft.uasset": "fe15429e3eab304978a2e2f4071d12384bed38702625b19ba51f87a347831eb9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_UseRight.uasset": "0e92a5a0c2d34696d79742482636e3b08925b2d328d552df0563b4091cff65f5",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_Debug.uasset": "cf061c5364238d1834deae4b2038cbc669a7b374245d4416af680543bf16f036",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_DesktopFlight.uasset": "c614314a05a5226694fb0200c19b2f0cff18ea493ed47f23f1e79be057d16e6d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_UI.uasset": "ffd602d2171900018b0397ea284b22b363e347ecb551379078b9938532489171",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.uasset": "2552dd6c28137c95fff9ce436d42ab7f3733c3d7524ab71469f2910132f33f76",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_VR_Global.uasset": "0b435b9fca9cb9e24a393a0f02566c1868f2c90b51e30876bd5986344a848275",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.uasset": "71938388a3af3a4f99466423e2c38d40843d5eb67f0f5695d2cecada625fedb9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_Boot.umap": "4cbb7ed9bc2fa33f04dbc77c0854028358380432fba3fa28993451a8d93db259",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_FlightTest.umap": "50cdd0a1b05562495e1443b8890f70f3e88be2c7d4a17f48f9588c3ca3206caf",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IntegratedTest.umap": "89a642059c14db7f86aa2b75f1e9cae5556f48339376a0bddfda1b39364a817b",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_Island.umap": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap": "a79d9cf598b0cda3265b6681d7f1c7f396b0d4582bfd46eef59016855391c8dc",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandTraversal.umap": "b9c201d422d26d15e66f13290342845c905fbc22a9bdebfa63504419ab21f859",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_JourneyClientFixture.umap": "b5837cf3d802f423183484ee77339d58ca4cb58b9c1bec2fcda64c6dd0cf868d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_VRDiagnostics.umap": "e951edf81b0c50f5fb40d01f9b08ed607c24b2eaf45d6a78c662f3076ca80bb2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_VRTemplateBaseline.umap": "61df6ab6abb2d6723f33a2305e9038b167fa94a4bcfaa96c25b64a116afc72f6",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_WaterTest.umap": "0137040057d260801f81eaa70939aed60512f67cd36ef575f02e3e254f8ad6f4"
+  },
+  "pre_files": {},
+  "interchange": {
+    "cvar": "Interchange.FeatureFlags.Import.FBX",
+    "requested": 1,
+    "value": 1
+  },
+  "api_preflight": {
+    "transient_material_compile": {
+      "BaseColor": [
+        0.012000000104308128,
+        0.019999999552965164,
+        0.023000000044703484,
+        1.0
+      ],
+      "Metallic": [
+        0.11999999731779099
+      ],
+      "Roughness": [
+        0.46000000834465027
+      ],
+      "generated_grain_and_bump": "not implemented; source parameters retained in profile",
+      "completed_shader_statistics": {
+        "num_vertex_shader_instructions": 354,
+        "num_pixel_shader_instructions": 1239,
+        "num_samplers": 5
+      }
+    },
+    "pipelines": {
+      "CockpitWell": {
+        "import_offset_translation": "<Struct 'Vector' (0x000002B5F5AAA080) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+        "import_offset_rotation": "<Struct 'Rotator' (0x000002B5F5AAA098) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+        "import_offset_uniform_scale": "1.0",
+        "scene_name_sub_folder": "False",
+        "asset_type_sub_folders": "False",
+        "use_source_name_for_asset": "False",
+        "force_all_mesh_as_type": "<InterchangeForceMeshType.IFMT_STATIC_MESH: 1>",
+        "import_lods": "False",
+        "bake_meshes": "False",
+        "bake_pivot_meshes": "False",
+        "import_sockets": "False",
+        "keep_sections_separate": "False",
+        "recompute_normals": "False",
+        "recompute_tangents": "True",
+        "use_mikk_t_space": "False",
+        "use_high_precision_tangent_basis": "True",
+        "remove_degenerates": "False",
+        "import_static_meshes": "True",
+        "combine_static_meshes_behavior": "<InterchangeCombineStaticMeshesBehavior.DO_NOT_COMBINE: 2>",
+        "collision": "False",
+        "import_collision_according_to_mesh_name": "False",
+        "fallback_collision_type": "<InterchangeMeshCollision.NONE: 255>",
+        "force_collision_primitive_generation": "False",
+        "build_nanite": "False",
+        "build_reversed_index_buffer": "False",
+        "generate_lightmap_u_vs": "False",
+        "import_materials": "False",
+        "import_textures": "False"
+      },
+      "Panel": {
+        "import_offset_translation": "<Struct 'Vector' (0x000002B5F5AA5E80) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+        "import_offset_rotation": "<Struct 'Rotator' (0x000002B5F5AA5E98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+        "import_offset_uniform_scale": "1.0",
+        "scene_name_sub_folder": "False",
+        "asset_type_sub_folders": "False",
+        "use_source_name_for_asset": "False",
+        "force_all_mesh_as_type": "<InterchangeForceMeshType.IFMT_STATIC_MESH: 1>",
+        "import_lods": "False",
+        "bake_meshes": "False",
+        "bake_pivot_meshes": "False",
+        "import_sockets": "False",
+        "keep_sections_separate": "False",
+        "recompute_normals": "False",
+        "recompute_tangents": "True",
+        "use_mikk_t_space": "False",
+        "use_high_precision_tangent_basis": "True",
+        "remove_degenerates": "False",
+        "import_static_meshes": "True",
+        "combine_static_meshes_behavior": "<InterchangeCombineStaticMeshesBehavior.DO_NOT_COMBINE: 2>",
+        "collision": "False",
+        "import_collision_according_to_mesh_name": "False",
+        "fallback_collision_type": "<InterchangeMeshCollision.NONE: 255>",
+        "force_collision_primitive_generation": "False",
+        "build_nanite": "False",
+        "build_reversed_index_buffer": "False",
+        "generate_lightmap_u_vs": "False",
+        "import_materials": "False",
+        "import_textures": "False"
+      },
+      "Seat": {
+        "import_offset_translation": "<Struct 'Vector' (0x000002B5F5AA6A80) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+        "import_offset_rotation": "<Struct 'Rotator' (0x000002B5F5AA6A98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+        "import_offset_uniform_scale": "1.0",
+        "scene_name_sub_folder": "False",
+        "asset_type_sub_folders": "False",
+        "use_source_name_for_asset": "False",
+        "force_all_mesh_as_type": "<InterchangeForceMeshType.IFMT_STATIC_MESH: 1>",
+        "import_lods": "False",
+        "bake_meshes": "False",
+        "bake_pivot_meshes": "False",
+        "import_sockets": "False",
+        "keep_sections_separate": "False",
+        "recompute_normals": "False",
+        "recompute_tangents": "True",
+        "use_mikk_t_space": "False",
+        "use_high_precision_tangent_basis": "True",
+        "remove_degenerates": "False",
+        "import_static_meshes": "True",
+        "combine_static_meshes_behavior": "<InterchangeCombineStaticMeshesBehavior.DO_NOT_COMBINE: 2>",
+        "collision": "False",
+        "import_collision_according_to_mesh_name": "False",
+        "fallback_collision_type": "<InterchangeMeshCollision.NONE: 255>",
+        "force_collision_primitive_generation": "False",
+        "build_nanite": "False",
+        "build_reversed_index_buffer": "False",
+        "generate_lightmap_u_vs": "False",
+        "import_materials": "False",
+        "import_textures": "False"
+      },
+      "Stick": {
+        "import_offset_translation": "<Struct 'Vector' (0x000002B5F5AAF480) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+        "import_offset_rotation": "<Struct 'Rotator' (0x000002B5F5AAF498) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+        "import_offset_uniform_scale": "1.0",
+        "scene_name_sub_folder": "False",
+        "asset_type_sub_folders": "False",
+        "use_source_name_for_asset": "False",
+        "force_all_mesh_as_type": "<InterchangeForceMeshType.IFMT_STATIC_MESH: 1>",
+        "import_lods": "False",
+        "bake_meshes": "False",
+        "bake_pivot_meshes": "False",
+        "import_sockets": "False",
+        "keep_sections_separate": "False",
+        "recompute_normals": "False",
+        "recompute_tangents": "True",
+        "use_mikk_t_space": "False",
+        "use_high_precision_tangent_basis": "True",
+        "remove_degenerates": "False",
+        "import_static_meshes": "True",
+        "combine_static_meshes_behavior": "<InterchangeCombineStaticMeshesBehavior.DO_NOT_COMBINE: 2>",
+        "collision": "False",
+        "import_collision_according_to_mesh_name": "False",
+        "fallback_collision_type": "<InterchangeMeshCollision.NONE: 255>",
+        "force_collision_primitive_generation": "False",
+        "build_nanite": "False",
+        "build_reversed_index_buffer": "False",
+        "generate_lightmap_u_vs": "False",
+        "import_materials": "False",
+        "import_textures": "False"
+      },
+      "Throttle": {
+        "import_offset_translation": "<Struct 'Vector' (0x000002B5F5AA1F80) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+        "import_offset_rotation": "<Struct 'Rotator' (0x000002B5F5AA1F98) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+        "import_offset_uniform_scale": "1.0",
+        "scene_name_sub_folder": "False",
+        "asset_type_sub_folders": "False",
+        "use_source_name_for_asset": "False",
+        "force_all_mesh_as_type": "<InterchangeForceMeshType.IFMT_STATIC_MESH: 1>",
+        "import_lods": "False",
+        "bake_meshes": "False",
+        "bake_pivot_meshes": "False",
+        "import_sockets": "False",
+        "keep_sections_separate": "False",
+        "recompute_normals": "False",
+        "recompute_tangents": "True",
+        "use_mikk_t_space": "False",
+        "use_high_precision_tangent_basis": "True",
+        "remove_degenerates": "False",
+        "import_static_meshes": "True",
+        "combine_static_meshes_behavior": "<InterchangeCombineStaticMeshesBehavior.DO_NOT_COMBINE: 2>",
+        "collision": "False",
+        "import_collision_according_to_mesh_name": "False",
+        "fallback_collision_type": "<InterchangeMeshCollision.NONE: 255>",
+        "force_collision_primitive_generation": "False",
+        "build_nanite": "False",
+        "build_reversed_index_buffer": "False",
+        "generate_lightmap_u_vs": "False",
+        "import_materials": "False",
+        "import_textures": "False"
+      }
+    },
+    "native_probe": "/Game/SeaplaneVR/Aircraft/S21_L1/AileronL_L1.AileronL_L1"
+  },
+  "protected_after": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/Journey/BP_S21_Journey.uasset": "f3a38e371339b2172ce26ce3d02581be3da6b85a7360145a83e36516d6e785eb",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/Journey/SM_S21_JourneyHull.uasset": "50605c387ab7ae50ccfd0d40d912ec8ad9410ffa06d6ed985cbf1cd4f444cdc2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/Journey/Traversal_V1/SM_S21_CockpitTraversal.uasset": "4216b5fe5338da673535f86f2ad10b21596e32e80bf34523662eb0b68ce5ba13",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/AileronL.uasset": "1030e1337e849b3d580d56a2504cf1b2618ad092f0a54f35ad408310592f20fe",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/AileronR.uasset": "467bd7b5a241789532020fe68ca7b7b7a20ee4749872e1631320c108b7a0270a",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/CockpitWell.uasset": "322be4781c5025a44bb9b9c377541b39726ebf28c46f36016982000ac234b456",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Elevator.uasset": "95dfd2a2e8f3de8fbc188b6fab25e49a214a865f03ae4cfabee03967b47bd1f3",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Fin.uasset": "9c3a02632fe7039b57bda18a7d872a6332f77da667064eb286355aaf9829b6a8",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/FloatL.uasset": "5550b75fb0e26008e14f16ad8923219146414b849f394a2f83876ba76a222810",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/FloatR.uasset": "7481946e093bbbf3370388944eeaf7c208c116b26a51c2bbfc9d51305e07f70d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/FloatStrutL.uasset": "eba28e8b6d8bf31183d3fb4455ad9aa6a7997b77c1442277ede6d1dc6663c4b2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/FloatStrutR.uasset": "89698506312bb4a4fbab7032dc0c7aa07c73d946d8167b3447ae4db7ff7ba422",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Hull.uasset": "30f315a7db7871c18a97e806f0aa6de0ed15a62f88bc21bdea952442ce1e956f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/M_S21_Glass.uasset": "9759e2d8c5dee00dd7b19ef4ca8c24372ab2401a58878d11aa2210fd0f239382",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/M_S21_Metal.uasset": "59e3a9030f78f68c678ba792eec310bf9808ae4e8ef2bba89ddbd75736cd8826",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/M_S21_Paint.uasset": "6cbaa434fd7b9effacaf3ff1129fc16b90bc10d528ebfc67b59a4819ea599aa3",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/M_S21_Wood.uasset": "b4a53fe72d0a437ab806d0d3e8c127b2907afd86cfec011b8573ea1da03119b7",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Nacelle.uasset": "b09dd7504557aa69c974110d25feec85144344307e83180682f37eb9437f8f3b",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Panel.uasset": "b7053443d4f8ffdbfa04114efe705b66262540a86881db5e06e11b3d8fece961",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/PropDisc.uasset": "9199a6ffc3c727e2b9c12182970e90c4db93bc8f9763599e4bf5a21b84b6dfc0",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/PropHub.uasset": "c33074d5d9ef7b4450beb8c13212b2ef013ca06cc549a505cbfdeaece06256ab",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Pylon.uasset": "070bdb5398ca966081180e81eb2a611bb06a761f82362fae180296c354371c65",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Rudder.uasset": "4ccc57ff7219b631355034f0b8d6749a47666787149a5fa26e4683ec2a63e31e",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Seat.uasset": "0cb99cf8ad39f78b479875702ac29d02b39ebeb44ccc0b767c443f636f94d167",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Stabiliser.uasset": "6552e40d8ddcc013e38bfe400179a77245b6bfff679bc60b5fdacb3835f5b900",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Stick.uasset": "14a0cec43ac3d5b80675d528a216098574a21daba934a5f46b1e194c965c6407",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutL1.uasset": "c001ace5468d74a79884b48ede5b005436726589e8358f11bda57818b474eaff",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutL2.uasset": "0fd7e66a396328981accbd6b7e5f1c4391970ed6af967673036f2018dc089b25",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutL3.uasset": "2e22bc76e832df2ffb9a5411ee8bcd28628365dd24dde6503d20e1ee4ed18286",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutR1.uasset": "1a8f625fe6290018ee58bf9ee2a25dbc82a278c24256219700408925a009d074",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutR2.uasset": "3c8c5721797ecba52d0cfd93490d1adb950c5c4e393ce935b5c024bb664e7c2e",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/StrutR3.uasset": "7cf9a607ee7dada1ee3b0daf21436542f0a00b53e62d0295005722b0bc2c36d1",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Throttle.uasset": "bc3bb03d543d4e6551ff6e88189f31afc0c6c314e227987bc354c7f4ac8705cb",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Windscreen.uasset": "599ac464565f4af7f9dc060a4972f994e4b82d7e645efd0f55eda3fe1ebce75c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/Wing.uasset": "24c11a90b7b7173356e845435c19b385445d0933ace9468d57009bfed3a16911",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/AileronL_L1.uasset": "81a3cb699fbed57cd9202c54fbce8769add01c393b3041faa8f184dd2ef12fcd",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/AileronR_L1.uasset": "044a16acb2bbb990a497fd63320cf03ace851f846f41a234cf8270f346257cb1",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/CockpitWell_L1_Cockpit.uasset": "4230929c542ba9ba02819edcdbc4f52d27f9ce5e717a7854d7428f888bc4f988",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Elevator_L1_Tail.uasset": "779de84463196aa982aa150be151e2dd8a0f40825d56fb9a65d531033bdc079b",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Fin_L1_Tail.uasset": "ee34ca4c772b7e8276efbd7bc4a302175b65056e43a5cda5a6e6973a36d69dce",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/FloatL_L1.uasset": "0f6dd6a875c4750e94278dc739ea6ac439d8f39bac4da4a2fa28e6af3daa3b63",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/FloatR_L1.uasset": "e08bbadf3c870e3b03a01eae747d2fddfbb58d13dcf2ff92e641d5cb798134c2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/FloatStrutL.uasset": "450dbdfb978974f70eeea7ff38bab1c4467d3e69431a4ff64ad9b35fa83023cd",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/FloatStrutR.uasset": "4dc1b92ebe32ff24a3eb7e8dc429b555e457091350daa3f64292ea143103514a",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Hull_L1.uasset": "764b605cd881eae9ec87f05cc5b8eea5aa29d251b4c5ffda63a52a4234d1b1dd",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/M_S21_Glass.uasset": "74728978a8e4b08dd524653c2460a17f3430c13478abb89529b850380a28adb2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.uasset": "c90a54530d7dce7c5b9c06f828ba800d6352bcf46a1854dbe66a691bd28b635c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.uasset": "58e1c0c9ed03a7857aa386f7f5120dc956c612d19c89ce52e4e554f6cebeab42",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/M_S21_Wood.uasset": "c21317dca6d35a2463026c61d80e9a2a0fa2e0f644066b5ed930b2045994deca",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Nacelle_L1.uasset": "a6307dd992a4a72f78f466c0dc4b9182dded6be8c6a710d618fa3b4a0b2c2eef",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Panel_L1_Cockpit.uasset": "d412afad79904db3411ae01449d1764f0df1d1d9aba71748ef4f021977db807c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/PropDisc.uasset": "4b42c639a40d26fa5e1f8492b71bb69ce81c5f0657e940bbc4c6ac810f60387f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/PropHub_L1.uasset": "3581473c3bb32b9dfbf0fc0daa73b3a05e1fa45b921d24a21c475c2d767d7d32",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Pylon.uasset": "cf42c707bb5bde2dc455d64a3597ecb26606182706edba5b1a74bacc9477c6b4",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Rudder_L1_Tail.uasset": "d0057362ecf9b2ea64fb204e39b9799aeb55103a9b32ebcbb5e341f9ed3779ef",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Seat_L1_Cockpit.uasset": "7a4adbba8e552aba0df04a5a7a623e28812ede5153fba9072de495bd27df1dbb",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Stabiliser_L1_Tail.uasset": "4f8d57ef4d3ce97b1643b64fc59dd62f2c9a17775ea363095b684d7f8ff6c688",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Stick.uasset": "c9ce80e7a96c6d1bdf65bcb1402131bc1dc9a6e1aa039da1df62fbcb0de0d692",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutL1.uasset": "dfaf14075eee7eca79c408cf0a06363801065df3ed0d5aecc68f0372d773f95d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutL2.uasset": "897f93490f9bf3ff9fa44c310c400afb76bb3c4d4e09f461585eeefff25939d6",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutL3.uasset": "a40e7f830b3be34ee13a9dd3ea845c9389c92878bb0e527cc85720acd2de72d6",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutR1.uasset": "6a3449f50297faf119c9d3c29ed802e8fd218a61c8a73f77fa04b6543b6d755f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutR2.uasset": "b530c9572c62bcd34da0c94b5ec783f5f194c481abad1f7d20facbf5c4116802",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/StrutR3.uasset": "03a5132c5cb04af9814c8439fc79b7a7129d92a0146d9fa1cd89add52128ffb9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Throttle.uasset": "2dbaa42349db0263bd26f850c0c30f79030074bdcedb86eae02ba7d32199c516",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Windscreen.uasset": "f986685b56f4bccd7475ef8eddde954ccf85c4b3796bf17b4323227c3ddfb051",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21_L1/Wing_L1.uasset": "d0aa74074b0ffd66773cda3b94c50bd673fda5091df072b4e718cd56c20e21e9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Fixtures/Journey/BP_S21_JourneyFixture.uasset": "26c00a2553058aefaf557b2ab86ba882931f24daafcb963ade3e9ac2c2eeae5f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.uasset": "d4530e1e456abdb29bd7ca310c7543ba85f52968739b30ea4a92f4ce4a17e8a9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/DA_JourneyInput.uasset": "3416eb203d8a9922830ecb96d7414174df4646d5d19a07fe85a02fe201379620",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_ExitVehicle.uasset": "d091d08c79f2c1c5cff6361f48dd35bed96eb83151c30a6eedb9d32bc92a7874",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_FlightPitchRoll.uasset": "55b0cc471832690be944a231bee8329d31fde510c10057b54a5d2b2db8a402d4",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_FlightYaw.uasset": "d10407e43b437dfcee56405821f1a2e064c156843ab3258c8367974cf57c6972",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_GrabLeft.uasset": "c736ffca92209a6591f11239d8656f594a447ae07c5362853ab89d13dbf0fdac",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_GrabRight.uasset": "e261cc4c43c9ef6a6e52e28ed1467c7c35e8737a86cd06b3abe7ac39c1c6fd85",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Jump.uasset": "febc3240e32f6499c3777d41b8174728eb9f241849416394196c3d6cc9e0f570",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Menu.uasset": "21f4fa68d7e23b8e06c120be306ec7192a3bb73ebc2ef2244679bba82eaf7c6e",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_MoorToggle.uasset": "4abd9cf481fb2739b84d601372f50d6bef46877c0e5e562fcb2e7797a74eb3fe",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Move.uasset": "ca585dee15eee5124178046f312fb733f314eefd071eb22dabff0bda76e42b5c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_QuickStart.uasset": "b2158a325a1637ccf827078f96a316f19640759a5d76538960385d0deb1fe82b",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Recenter.uasset": "54b7301a61e85db049e40612d9736dd9d8c7b4eb1e0e1fb84d213fdbb43bb6da",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Reset.uasset": "b409cc44aaa183914cadd497fe4206dd895639ad90325c7d112acc391ad413c8",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_TeleportAim.uasset": "b5796c013bd3bcb58905b12c247ca6f95b5a03aca7cb76bca2ba33f1e514cafb",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_TeleportCommit.uasset": "6a06b9bb0ba3f3133a33e590a587dc0c8fd23b98a35e2ecd419e71e1a634f671",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Throttle.uasset": "d9ae389ce1ddb34737fdf7d711507f40321e11111b81f7f17849455e8eba956f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_TrimDown.uasset": "f2a9e6b939e0658956ab4c85cc5708c7b7c7c3f90b63e69df0ef6264b680e639",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_TrimUp.uasset": "17f59e02f1ffd28fbb1413140a6ea43665a9002792df02586e5c6287a13501e3",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_Turn.uasset": "812ce6eeb973664619959a430a747ceb88ef291f3672bc1e0c95c15d435b695f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_UseLeft.uasset": "fe15429e3eab304978a2e2f4071d12384bed38702625b19ba51f87a347831eb9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IA_UseRight.uasset": "0e92a5a0c2d34696d79742482636e3b08925b2d328d552df0563b4091cff65f5",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_Debug.uasset": "cf061c5364238d1834deae4b2038cbc669a7b374245d4416af680543bf16f036",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_DesktopFlight.uasset": "c614314a05a5226694fb0200c19b2f0cff18ea493ed47f23f1e79be057d16e6d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_UI.uasset": "ffd602d2171900018b0397ea284b22b363e347ecb551379078b9938532489171",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.uasset": "2552dd6c28137c95fff9ce436d42ab7f3733c3d7524ab71469f2910132f33f76",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_VR_Global.uasset": "0b435b9fca9cb9e24a393a0f02566c1868f2c90b51e30876bd5986344a848275",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.uasset": "71938388a3af3a4f99466423e2c38d40843d5eb67f0f5695d2cecada625fedb9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_Boot.umap": "4cbb7ed9bc2fa33f04dbc77c0854028358380432fba3fa28993451a8d93db259",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_FlightTest.umap": "50cdd0a1b05562495e1443b8890f70f3e88be2c7d4a17f48f9588c3ca3206caf",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IntegratedTest.umap": "89a642059c14db7f86aa2b75f1e9cae5556f48339376a0bddfda1b39364a817b",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_Island.umap": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap": "a79d9cf598b0cda3265b6681d7f1c7f396b0d4582bfd46eef59016855391c8dc",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandTraversal.umap": "b9c201d422d26d15e66f13290342845c905fbc22a9bdebfa63504419ab21f859",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_JourneyClientFixture.umap": "b5837cf3d802f423183484ee77339d58ca4cb58b9c1bec2fcda64c6dd0cf868d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_VRDiagnostics.umap": "e951edf81b0c50f5fb40d01f9b08ed607c24b2eaf45d6a78c662f3076ca80bb2",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_VRTemplateBaseline.umap": "61df6ab6abb2d6723f33a2305e9038b167fa94a4bcfaa96c25b64a116afc72f6",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_WaterTest.umap": "0137040057d260801f81eaa70939aed60512f67cd36ef575f02e3e254f8ad6f4"
+  },
+  "protected_unchanged": true,
+  "source_inputs_unchanged": true,
+  "dirty_after": [],
+  "final_files": {},
+  "final_registry": [],
+  "finished_utc": "2026-09-05T09:56:59.855254+00:00"
+}
