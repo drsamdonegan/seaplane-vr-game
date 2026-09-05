@@ -69,6 +69,11 @@ public:
     }
 
 private:
+    // UE 5.8's shared simulation-callback list also dispatches PreSimulate for
+    // integration callbacks. The base implementation asserts; force work belongs
+    // exclusively to PreIntegrate, so acknowledge this engine hook without work.
+    virtual void OnPreSimulate_Internal() override {}
+
     virtual void OnPreIntegrate_Internal() override
     {
         FCallbackGuard Guard(Shared->Lifetime);

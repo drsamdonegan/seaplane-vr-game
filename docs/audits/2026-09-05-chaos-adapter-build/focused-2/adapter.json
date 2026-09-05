@@ -1,0 +1,55 @@
+{
+	"run_id": "96A7F0C847BBBD552A1F7D8E93C072E5",
+	"started_utc": "2026-09-05T04:24:23.680Z",
+	"test": "SeaplaneVR.Physics.AdapterExecution",
+	"engine": "5.8.2-56702186+++UE5+Release-5.8",
+	"scope": "Isolated real physics scene; explicit frame intervals; inactive flight adapter spike",
+	"limitations": "No live FlightModel activation, rendered frame pacing, torque impulse, allocation trace, headset or production map acceptance. Source SHA1/current module hashes require a matching build receipt.",
+	"source_and_modules_sha1_before":
+	{
+		"Source/SeaplaneVR/Public/Flight/SeaplanePhysicsCommandBridge.h": "7f7070a565be9092bec0211c638d847ee8909c97",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneChaosAdapter.h": "5807adb274c99099a123f1181110f34f59196735",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneChaosAdapter.cpp": "bc11ab71bb077ab332d676dab65ed856aefbe3ae",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneFlightKernel.h": "164c27aefbd2a73d320d8eeb75b1962b51884328",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp": "47f220341717ccde0f6415606cef90928df7e7fb",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneFlightSnapshots.h": "4f6804eb9e96c11a1a59619810d2056bf8870979",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneFlightSnapshots.cpp": "0ba827fc26689fbe609eac357e78c9df11c63ce8",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h": "6c0f0d21e41923fe33ff96937c11badddf188b26",
+		"Source/SeaplaneVR/SeaplaneVR.Build.cs": "597ada3c5e17b921348f296882f4850cf107244f",
+		"Source/SeaplaneVRTests/SeaplaneVRTests.Build.cs": "42487ec99f02e76357e366ada686a413146f886e",
+		"Source/SeaplaneVRTests/Private/Physics/SeaplaneChaosAdapterSpikeTest.cpp": "d4cfc04c1c33f7c42e2bdf89ba3707eb59c7f369",
+		"Config/DefaultEngine.ini": "04e7b71503db3cfd6fc471accc1e55242ff36d05",
+		"SeaplaneVR_module_path": "../../../../../../Users/User/Desktop/seaplane-vr-boarding-spike/unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll",
+		"SeaplaneVR_module_sha1": "8bff8e8935c28cf17e81317920cecd3e6136def0",
+		"SeaplaneVRTests_module_path": "../../../../../../Users/User/Desktop/seaplane-vr-boarding-spike/unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll",
+		"SeaplaneVRTests_module_sha1": "9bd6577a5d64265f3a170bb37c84bddacf01f886"
+	},
+	"cases": [
+		{
+			"frame_hz": 60,
+			"hitch": false,
+			"status": "SETUP_FAILED"
+		}
+	],
+	"source_and_modules_sha1_after":
+	{
+		"Source/SeaplaneVR/Public/Flight/SeaplanePhysicsCommandBridge.h": "7f7070a565be9092bec0211c638d847ee8909c97",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneChaosAdapter.h": "5807adb274c99099a123f1181110f34f59196735",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneChaosAdapter.cpp": "bc11ab71bb077ab332d676dab65ed856aefbe3ae",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneFlightKernel.h": "164c27aefbd2a73d320d8eeb75b1962b51884328",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp": "47f220341717ccde0f6415606cef90928df7e7fb",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneFlightSnapshots.h": "4f6804eb9e96c11a1a59619810d2056bf8870979",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneFlightSnapshots.cpp": "0ba827fc26689fbe609eac357e78c9df11c63ce8",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h": "6c0f0d21e41923fe33ff96937c11badddf188b26",
+		"Source/SeaplaneVR/SeaplaneVR.Build.cs": "597ada3c5e17b921348f296882f4850cf107244f",
+		"Source/SeaplaneVRTests/SeaplaneVRTests.Build.cs": "42487ec99f02e76357e366ada686a413146f886e",
+		"Source/SeaplaneVRTests/Private/Physics/SeaplaneChaosAdapterSpikeTest.cpp": "d4cfc04c1c33f7c42e2bdf89ba3707eb59c7f369",
+		"Config/DefaultEngine.ini": "04e7b71503db3cfd6fc471accc1e55242ff36d05",
+		"SeaplaneVR_module_path": "../../../../../../Users/User/Desktop/seaplane-vr-boarding-spike/unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll",
+		"SeaplaneVR_module_sha1": "8bff8e8935c28cf17e81317920cecd3e6136def0",
+		"SeaplaneVRTests_module_path": "../../../../../../Users/User/Desktop/seaplane-vr-boarding-spike/unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll",
+		"SeaplaneVRTests_module_sha1": "9bd6577a5d64265f3a170bb37c84bddacf01f886"
+	},
+	"status": "FAIL",
+	"completed_utc": "2026-09-05T04:24:23.732Z"
+}

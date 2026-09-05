@@ -152,6 +152,7 @@ public:
         if (!Records.Num()) { Test.AddError(TEXT("Reset produced no callback acknowledgement")); return false; }
         Test.TestTrue(TEXT("Reset is observed after integration and remains neutral"),
             Records.Last().bPostIntegrateObserved && Records.Last().bWaitingForResume && !Records.Last().Faults);
+        if (Test.HasAnyErrors()) return false;
         if (!Publish(ECommandKind::ResumeNeutral)) return false;
         Tick(1.0f / 60.0f);
         return !Test.HasAnyErrors();
@@ -194,7 +195,35 @@ TSharedRef<FJsonObject> RunCase(FAutomationTestBase& Test, float Hz, bool bHitch
     auto Case = MakeShared<FJsonObject>();
     Case->SetNumberField(TEXT("frame_hz"), Hz); Case->SetBoolField(TEXT("hitch"), bHitch);
     FAdapterWorld Probe(Test);
-    if (!Probe.bReady || !Probe.Arm()) { Case->SetStringField(TEXT("status"), TEXT("SETUP_FAILED")); return Case; }
+    if (!Probe.bReady || !Probe.Arm())
+    {
+        Case->SetStringField(TEXT("status"), TEXT("SETUP_FAILED"));
+        Case->SetNumberField(TEXT("max_step_seconds"), Probe.MaxStep);
+        Case->SetNumberField(TEXT("max_substeps"), Probe.MaxSteps);
+        if (Probe.Scene) Case->SetNumberField(TEXT("setup_solver_time"), Probe.Scene->GetSolver()->GetSolverTime());
+        if (Probe.Body) Case->SetBoolField(TEXT("setup_body_awake"), Probe.Body->IsAnyRigidBodyAwake());
+        TArray<TSharedPtr<FJsonValue>> SetupRecords;
+        for (const auto& Output : Probe.Records)
+        {
+            auto Step = MakeShared<FJsonObject>();
+            Step->SetNumberField(TEXT("callback"), Output.CallbackSequence);
+            Step->SetNumberField(TEXT("generation"), Output.BodyGeneration);
+            Step->SetNumberField(TEXT("epoch"), Output.Epoch);
+            Step->SetNumberField(TEXT("input_sequence"), Output.InputSequence);
+            Step->SetNumberField(TEXT("reset_ack_sequence"), Output.ResetAckSequence);
+            Step->SetNumberField(TEXT("time"), Output.SimulationTimeSeconds);
+            Step->SetNumberField(TEXT("dt"), Output.DeltaSeconds);
+            Step->SetNumberField(TEXT("faults"), Output.Faults);
+            Step->SetBoolField(TEXT("post_integrate"), Output.bPostIntegrateObserved);
+            Step->SetBoolField(TEXT("waiting"), Output.bWaitingForResume);
+            Step->SetBoolField(TEXT("applied_force"), Output.bAppliedForce);
+            Step->SetBoolField(TEXT("on_game_thread"), Output.bOnGameThread);
+            Step->SetBoolField(TEXT("in_physics_context"), Output.bInPhysicsContext);
+            SetupRecords.Add(MakeShared<FJsonValueObject>(Step));
+        }
+        Case->SetArrayField(TEXT("setup_records"), SetupRecords);
+        return Case;
+    }
     Case->SetNumberField(TEXT("max_step_seconds"), Probe.MaxStep);
     Case->SetNumberField(TEXT("max_substeps"), Probe.MaxSteps);
     const FVector InitialVelocity = Probe.Body->GetPhysicsLinearVelocity();

@@ -1,5 +1,9 @@
 # Chaos command bridge source spike — 2026-09-05
 
+Later execution evidence: the combined sources compile, but the measured adapter
+spike remains failed/unaccepted; see the [bounded build/test checkpoint](2026-09-05-chaos-adapter-build/README.md).
+The design and authored-only status below describe the earlier source checkpoint.
+
 This is an inactive source candidate in the isolated boarding worktree, based on
 `8ae862f353cfba0c3a2c59fa7d231cb988ac7e98`. It has not been compiled or executed.
 The earlier boarding build/test receipt does not cover these added sources. No
