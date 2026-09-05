@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
   "rock_dry_roughness": 0.82,
+  "rock_cavity_amount": 0.0,
   "rock_textures": {
     "RockBaseA": "/Game/Generated/Island/Materials/Textures/T_Limestone_Reference_BaseColor_v2.T_Limestone_Reference_BaseColor_v2",
     "RockBaseB": "/Game/Generated/Island/Materials/Textures/T_Limestone_Reference_BaseColor_v2.T_Limestone_Reference_BaseColor_v2",
     "RockNrmA": "/Game/Generated/Island/Materials/Textures/T_Limestone_Reference_Normal_v2.T_Limestone_Reference_Normal_v2",
     "RockNrmB": "/Game/Generated/Island/Materials/Textures/T_Limestone_Reference_Normal_v2.T_Limestone_Reference_Normal_v2"
   },
-  "note": "P1.D candidate: matte dry limestone; independent of base-colour darkness. Requires image review; this is not a measured final material."
+  "note": "P1.D candidate: matte dry limestone. MASKS.A in the accepted sector FBX is sediment, not cavity openness; disable the invalid alpha-as-AO multiply. A separate authored cavity channel is required before enabling it."
 }
