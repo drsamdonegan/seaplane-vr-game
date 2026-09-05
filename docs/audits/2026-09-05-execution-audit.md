@@ -1,5 +1,15 @@
 # Execution-plan audit — 5 September 2026
 
+**18:13 current execution update:** Unreal is the only runtime. All107 new island
+meshes and the corrected aircraft/cockpit prerequisite assets now pass native import
+and separate fresh-editor checks. The integrated physics has completed an isolated
+native takeoff/circuit/engine-off landing; persistent explorer/input/boarding code
+builds. Actual boarding-scene construction is being repaired after API mismatches,
+and full island placement, physical gangway integration, rendered boarding, current
+packaging, PSVR2 and reference-quality visual acceptance remain open. The current
+[Pass1 queue](../../../Seaplanes/docs/goals/GAME-STATE.md) owns live status; the dated
+findings below describe their original checkpoints rather than current defects.
+
 **We are at the beginning of Pass 1, with a substantial environment prototype and runtime
 scaffolding, but no verified playable shore-to-flight experience.** Pass 0 was tagged as a
 breadth-first snapshot: six tracks reached their recorded L0 checks and five were parked.
