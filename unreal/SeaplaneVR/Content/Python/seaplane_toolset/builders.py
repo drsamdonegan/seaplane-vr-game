@@ -108,6 +108,9 @@ def _inputs(operation, bundle_id):
             path = _inside(folder / name, folder)
             _require(_hash(path) == expected, "Frozen navigation input changed: " + name)
             inputs.append(path)
+    elif operation == "probe_journey_spawn":
+        script = SCRIPT_ROOT / "probe_journey_spawn.py"
+        inputs = [ROOT / "gates/mcp/p1j-repaired-fixture-fresh-audit-1/builder.json"]
     elif operation in ("make_journey_client_fixture", "audit_journey_client_fixture", "repair_journey_fixture_render"):
         script = SCRIPT_ROOT / "make_journey_client_fixture.py"
         source.extend(SCRIPT_ROOT / name for name in ("journey_boarding_profile.py", "journey_fixture_identity.py", "make_journey_fixture_visual.py",
@@ -338,6 +341,8 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
         environment["SEAPLANE_WATER_SCOPE_RUN_ID"] = run_id
     if operation == "audit_navigation_scene":
         environment["SEAPLANE_NAV_SCENE_RUN_ID"] = run_id
+    if operation == "probe_journey_spawn":
+        environment["SEAPLANE_JOURNEY_SPAWN_PROBE_RUN_ID"] = run_id
     if operation in ("copy_navigation_world", "assemble_navigation_world", "audit_navigation_world"):
         _require(not navigation_previous_run_id if operation == "copy_navigation_world" else bool(navigation_previous_run_id),
                  "COPY has no predecessor; ASSEMBLE/AUDIT require one")
@@ -374,6 +379,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                         else "SEAPLANE_NAV_IMPORT_EVIDENCE" if operation == "import_navigation_runtime"
                         else "SEAPLANE_WATER_SCOPE_EVIDENCE" if operation == "audit_water_scope"
                         else "SEAPLANE_NAV_SCENE_EVIDENCE" if operation == "audit_navigation_scene"
+                        else "SEAPLANE_JOURNEY_SPAWN_PROBE_EVIDENCE" if operation == "probe_journey_spawn"
                         else "SEAPLANE_NAV_WORLD_EVIDENCE" if operation in ("copy_navigation_world", "assemble_navigation_world", "audit_navigation_world")
                         else "SEAPLANE_COCKPIT_CLOSE_EVIDENCE" if operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close")
                         else "SEAPLANE_DOCK_WOOD_EVIDENCE" if operation in ("preflight_dock_wood", "import_dock_wood", "audit_dock_wood")
@@ -420,6 +426,12 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation == "probe_journey_spawn":
+            _require(result.get("schema") == "journey-spawn-editor-probe-v1" and result.get("run_id") == run_id
+                     and result.get("status") == "EDITOR_SPAWN_QUERY_OBSERVATIONS_COLLECTED"
+                     and result.get("mutation") is False and result.get("original_predicate_changed") is False
+                     and result.get("acceptance_eligible") is False and receipt["after"] == before,
+                     "Read-only fixture spawn probe identity/state mismatch")
         if operation in ("copy_navigation_world", "assemble_navigation_world", "audit_navigation_world"):
             expected_status = "SAVED_EXACT_COPY_VERIFIED" if operation == "copy_navigation_world" else "SAVED_NAVIGATION_COMPOSITION_VERIFIED_RUNTIME_PENDING"
             _require(result.get("schema") == "navigation-scene-recipe-v1" and result.get("run_id") == run_id
@@ -558,6 +570,12 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def audit_navigation_scene(run_id: str) -> str:
         """Read current L_Island actors, material consumers and foliage transforms; no mutations or geometry rerun."""
         return _run("audit_navigation_scene", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def probe_journey_spawn(run_id: str) -> str:
+        """Read native editor capsule queries at the exact saved start and +2cm; no movement or runtime acceptance."""
+        return _run("probe_journey_spawn", run_id)
 
     @toolset_registry.tool_call
     @staticmethod
