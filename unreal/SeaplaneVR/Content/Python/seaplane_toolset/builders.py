@@ -157,6 +157,17 @@ def _inputs(operation, bundle_id):
         inputs = [_inside(ROOT / name, ROOT) for name in profile["source_pins"]]
         environment = {"SEAPLANE_COCKPIT_CLOSE_MODE": {"preflight_cockpit_close": "PREFLIGHT",
                        "import_cockpit_close": "APPLY", "audit_cockpit_close": "AUDIT"}[operation]}
+    elif operation in ("copy_navigation_world", "assemble_navigation_world", "audit_navigation_world"):
+        script = SCRIPT_ROOT / "make_navigation_scene.py"
+        _, fixture_source, fixture_inputs, _, _ = _inputs("audit_journey_client_fixture", "")
+        source.extend(fixture_source)
+        source.extend(SCRIPT_ROOT / name for name in ("navigation_scene_contract.py", "navigation_scene_profile.py",
+                      "navigation_import_profile.py", "audit_navigation_scene.py", "foliage_material_slots.py", "build_island_level.py"))
+        inputs = fixture_inputs + [ROOT / "gates/mcp/p1j-repaired-fixture-fresh-audit-1/builder.json",
+                                  SCRIPT_ROOT / "navigation_profiles/island_nav_runtime_v1.json"]
+        environment = {"SEAPLANE_NAV_WORLD_STAGE": {"copy_navigation_world": "COPY",
+                       "assemble_navigation_world": "ASSEMBLE", "audit_navigation_world": "AUDIT"}[operation],
+                       "SEAPLANE_NAV_WORLD_FIXTURE_RUN_ID": "p1j-repaired-fixture-fresh-audit-1"}
     elif operation == "audit_navigation_scene":
         script = SCRIPT_ROOT / "audit_navigation_scene.py"
         source.extend(SCRIPT_ROOT / name for name in ("foliage_material_slots.py", "build_island_level.py"))
@@ -243,7 +254,7 @@ def _cleanup_receipt(run_id, expected_hash, source_hashes, input_hashes, bundle_
     return {"run_id": run_id, "receipt_sha256": expected_hash.lower()}
 
 
-def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256="", navigation_assets_json=""):
+def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256="", navigation_assets_json="", navigation_previous_run_id=""):
     _identifier(run_id)
     _require(not _STATE["busy"], "A Seaplane tool call is already running")
     _require(operation != "build_island" or not _STATE["cleanup_started"],
@@ -257,6 +268,11 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
         environment["SEAPLANE_WATER_SCOPE_RUN_ID"] = run_id
     if operation == "audit_navigation_scene":
         environment["SEAPLANE_NAV_SCENE_RUN_ID"] = run_id
+    if operation in ("copy_navigation_world", "assemble_navigation_world", "audit_navigation_world"):
+        _require(not navigation_previous_run_id if operation == "copy_navigation_world" else bool(navigation_previous_run_id),
+                 "COPY has no predecessor; ASSEMBLE/AUDIT require one")
+        environment.update(SEAPLANE_NAV_WORLD_RUN_ID=run_id,
+                           SEAPLANE_NAV_WORLD_PREVIOUS_RUN_ID=_identifier(navigation_previous_run_id) if navigation_previous_run_id else "")
     if operation == "import_navigation_runtime":
         names = json.loads(navigation_assets_json)
         profile = json.loads((SCRIPT_ROOT / "navigation_profiles/island_nav_runtime_v1.json").read_text(encoding="utf-8"))
@@ -288,6 +304,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                         else "SEAPLANE_NAV_IMPORT_EVIDENCE" if operation == "import_navigation_runtime"
                         else "SEAPLANE_WATER_SCOPE_EVIDENCE" if operation == "audit_water_scope"
                         else "SEAPLANE_NAV_SCENE_EVIDENCE" if operation == "audit_navigation_scene"
+                        else "SEAPLANE_NAV_WORLD_EVIDENCE" if operation in ("copy_navigation_world", "assemble_navigation_world", "audit_navigation_world")
                         else "SEAPLANE_COCKPIT_CLOSE_EVIDENCE" if operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close")
                         else "SEAPLANE_JOURNEY_TRAVERSAL_EVIDENCE" if operation in ("import_journey_traversal", "audit_journey_traversal")
                         else "SEAPLANE_JOURNEY_FIXTURE_VISUAL_EVIDENCE" if operation in ("make_journey_fixture_visual", "audit_journey_fixture_visual")
@@ -330,6 +347,19 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation in ("copy_navigation_world", "assemble_navigation_world", "audit_navigation_world"):
+            expected_status = "SAVED_EXACT_COPY_VERIFIED" if operation == "copy_navigation_world" else "SAVED_NAVIGATION_COMPOSITION_VERIFIED_RUNTIME_PENDING"
+            _require(result.get("schema") == "navigation-scene-recipe-v1" and result.get("run_id") == run_id
+                     and result.get("stage") == environment["SEAPLANE_NAV_WORLD_STAGE"]
+                     and result.get("previous_run_id") == navigation_previous_run_id
+                     and result.get("fixture_audit_run_id") == environment["SEAPLANE_NAV_WORLD_FIXTURE_RUN_ID"]
+                     and result.get("status") == expected_status and result.get("acceptance_eligible") is False
+                     and result.get("destination") == "/Game/SeaplaneVR/Maps/L_IslandJourney_V1"
+                     and receipt["after"]["map"] == result["destination"] and not receipt["after"]["dirty_packages"],
+                     "Fixed navigation world result identity/state mismatch")
+            if operation == "audit_navigation_world":
+                _require(result.get("fresh_process_from_predecessor") is True and receipt["after"] == before,
+                         "Read-only navigation world audit changed editor state or reused predecessor process")
         if operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close"):
             _require(receipt["after"] == before, "Cockpit asset operation changed the scene or left unsaved packages")
         if operation == "audit_navigation_scene":
@@ -453,6 +483,24 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def audit_navigation_scene(run_id: str) -> str:
         """Read current L_Island actors, material consumers and foliage transforms; no mutations or geometry rerun."""
         return _run("audit_navigation_scene", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def copy_navigation_world(run_id: str) -> str:
+        """Copy the exact observed L_Island into the absent fixed journey candidate; preserve source packages."""
+        return _run("copy_navigation_world", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def assemble_navigation_world(run_id: str, previous_run_id: str) -> str:
+        """Assemble the fixed navigation/gangway/aircraft scene only from the exact completed COPY checkpoint."""
+        return _run("assemble_navigation_world", run_id, navigation_previous_run_id=previous_run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_navigation_world(run_id: str, previous_run_id: str) -> str:
+        """Fresh-process read-only verification of the exact completed journey candidate checkpoint."""
+        return _run("audit_navigation_world", run_id, navigation_previous_run_id=previous_run_id)
 
     @toolset_registry.tool_call
     @staticmethod
