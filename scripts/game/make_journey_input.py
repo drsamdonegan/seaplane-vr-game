@@ -74,6 +74,15 @@ def main():
                                 (Path(__file__), HERE / "journey_input_profile.py")}}
     try:
         require(MODE in ("APPLY", "AUDIT"), "Unknown mode")
+        # UE 5.8 UKismetInputLibrary has ScriptName="InputLibrary".
+        # Resolve all registered keys before allocating any asset.
+        registered_keys = {}
+        for rows in profile.MAPPINGS.values():
+            for _, key_name, _ in rows:
+                key = unreal.Key()
+                key.set_editor_property("key_name", key_name)
+                require(unreal.InputLibrary.key_is_valid(key), "Unregistered engine key " + key_name)
+                registered_keys[key_name] = key
         expected_names = ["IA_" + n for n, _ in profile.ACTIONS] + [n for _, n in profile.CONTEXTS] + ["DA_JourneyInput"]
         existing = {name: unreal.EditorAssetLibrary.load_asset(path(name)) for name in expected_names
                     if unreal.EditorAssetLibrary.does_asset_exist(path(name))}
@@ -103,10 +112,7 @@ def main():
             require(isinstance(asset, unreal.InputMappingContext), "Wrong context class " + name)
             if create:
                 for action, key_name, _ in profile.MAPPINGS[semantic]:
-                    key = unreal.Key()
-                    key.set_editor_property("key_name", key_name)
-                    require(unreal.KismetInputLibrary.key_is_valid(key), "Unregistered engine key " + key_name)
-                    asset.map_key(actions[action], key)
+                    asset.map_key(actions[action], registered_keys[key_name])
                 rows = mappings(asset)
                 require(len(rows) == len(profile.MAPPINGS[semantic]), "MapKey count mismatch")
                 for row, (_, _, kinds) in zip(rows, profile.MAPPINGS[semantic]):

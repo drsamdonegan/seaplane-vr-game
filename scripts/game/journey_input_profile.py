@@ -84,4 +84,4 @@ RESET_HOLD_SECONDS = 1.5
 DEADZONE = (0.18, 1.0)
 CUMULATIVE_ACTIONS = ("Move", "FlightPitchRoll", "FlightYaw", "Throttle")
 UNBOUND_RESERVED = ("TeleportAim", "TeleportCommit")
-RUNTIME_UNIMPLEMENTED_AT_RECIPE = ("TeleportAim", "TeleportCommit", "UseLeft", "TrimUp", "TrimDown", "MoorToggle", "Reset")
+RUNTIME_UNIMPLEMENTED_AT_RECIPE = ("TeleportAim", "TeleportCommit", "UseLeft", "TrimUp", "TrimDown", "Reset")
