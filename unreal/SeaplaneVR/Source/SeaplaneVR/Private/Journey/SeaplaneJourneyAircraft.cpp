@@ -36,6 +36,9 @@ ASeaplaneJourneyAircraft::ASeaplaneJourneyAircraft()
 
     TraversalCollision = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BoardingTraversalCollision"));
     TraversalCollision->SetupAttachment(PhysicsBody);
+    // StaticMeshComponent defaults bAutoWeld=true in UE 5.8. Explicitly disable it;
+    // disabling simulation alone does not keep a child collider out of the parent body.
+    TraversalCollision->BodyInstance.bAutoWeld = false;
     TraversalCollision->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
     TraversalCollision->SetCollisionObjectType(ECC_WorldDynamic);
     TraversalCollision->SetCollisionResponseToAllChannels(ECR_Ignore);
@@ -108,6 +111,7 @@ bool ASeaplaneJourneyAircraft::IsSetupReady(FString& Reason) const
     const UBodySetup* Setup = Mesh ? Mesh->GetBodySetup() : nullptr;
     if (!Setup || Setup->AggGeom.GetElementCount() == 0
         || TraversalCollision->GetCollisionEnabled() != ECollisionEnabled::QueryOnly
+        || TraversalCollision->BodyInstance.bAutoWeld
         || TraversalCollision->GetCollisionResponseToChannel(ECC_Pawn) != ECR_Block
         || PhysicsBody->GetCollisionResponseToChannel(ECC_Pawn) != ECR_Ignore)
     { Reason = TEXT("Requires separate query-only simple cockpit/hull collision with an opening; broad solid physics box is not traversal collision"); return false; }

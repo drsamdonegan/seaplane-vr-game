@@ -20,7 +20,7 @@ shape guidance; this work does not introduce an island scale requirement.
 | `USeaplaneSeatFollowComponent` / `SeaplaneSeatMath` | Explicit PostPhysics aircraft tick prerequisite; unit-scale seat/base/eye transforms use the documented Unreal multiplication order. There is no scene attachment or second vehicle anchor. |
 | `JourneyInputConfig` | Exact 20 semantic action names and types, six context identities and a Reset Hold trigger required. The explorer owns context changes, keeps on-foot/cockpit exclusive, and removes its bindings/contexts on teardown. No Sense keys are invented. |
 | `SeaplaneJourneyGameMode` | Opt-in map-owned mode. Defers readiness until map actors finish BeginPlay; refuses legacy aircraft pawns, duplicate explorers, absent independent aircraft, incomplete input configuration and unsupported PlayerStart capsule. Does not change the default map/game mode or existing diagnostic test URLs. |
-| `SeaplaneSeatMathTest.cpp` | Proposed `SeaplaneVR.Journey.SeatTransformContract` automation: translated/banked aircraft, nonzero HMD and both controller poses, explicit wrong-order negative fixture, external reference reset, rigid-transform rejection and repeated solve drift. **Authored, not executed; not added to required_tests.json.** |
+| `SeaplaneSeatMathTest.cpp` | Proposed `SeaplaneVR.Journey.SeatTransformContract` and `SeaplaneVR.Journey.AnalogReleaseContract` automation: translated/banked aircraft, nonzero HMD and both controller poses, wrong-order negative fixture, reference reset, rigid-transform rejection, repeated solve drift and raw analog release guards. **Authored, not executed; not added to required_tests.json.** |
 
 Approach → Boarding fades out and saves on-foot movement, collision and floor basis. Boarding
 requires a valid reviewed setup, a live fixed-world dock constraint, speed ≤20 cm/s, angular
@@ -117,9 +117,10 @@ Author/inspect through serial Unreal MCP under the engine owner:
 ## Host verification
 
 `python scripts/game/boarding_source_check.py --output docs/audits/2026-09-05-boarding-source-spike-checks.json`
-passed **30/30 structural/source checks**, including five in-memory negative mutations
+passed **38/38 structural/source checks**, including eight in-memory negative mutations
 (missing Aim, wrong transform order, accepted stale epoch, non-neutral Canceled value and
-renamed semantic action). Eight load-bearing legacy source/config/manifest files match the
+renamed semantic action, processed-zero release, collider auto-weld and input rebind without
+resume). Eight load-bearing legacy source/config/manifest files match the
 base git contents after CRLF normalization. The report binds exact on-disk SHA-256 hashes of
 the candidate sources, checker, proposed automation and preserved inputs.
 
@@ -127,3 +128,26 @@ Installed UE 5.8 headers/implementation were read for FTransform composition, cu
 pose/origin/focus APIs, Grip/Aim controller tracking, input binding removal/context options,
 constraint validity and game-mode startup. No engine executable was invoked. These are
 source-level checks, not C++ compilation, runtime or headset proof. No product gate is promoted.
+
+## UE 5.8 source self-review
+
+The follow-up review corrected concrete issues before any engine build:
+
+- `bIgnoreAllPressedKeysUntilRelease` is documented for Boolean actions only. Axis1D Grip/Use
+  now require known raw mapped key release after a later stable input frame. Canceled or
+  processed zeros and freshly flushed keys cannot re-arm a held grip or confirmation.
+- Explicit seated recenter retains its previous calibration until fade-out and a new sitting
+  confirmation finish. Failed control claims remain faded; a reference reset uses the frozen
+  previous world head/floor basis after stable recovery. Nonrigid solved seat output is rejected.
+- Traversal collision explicitly disables the static-mesh component's default auto-weld and
+  readiness rejects it if re-enabled, preventing query geometry from changing the force body.
+- Input setup reapplies startup fade after possession, because BeginPlay can run before a
+  player camera manager is available. A later live input rebind requires deliberate resume.
+
+Installed primary source reviewed: EnhancedInputSubsystemInterface.h (Boolean-only held-key
+option), PlayerInput.h / KeyState.h / PlayerInput.cpp (raw key states and flush flag),
+StaticMeshComponent.cpp (default auto-weld), Pawn.cpp (input setup after possession), and
+the HMD/camera, constraint, transform and game-mode APIs listed above. Actual controller
+disconnect/reconnect timing, input mapping consumption and fade/late-update behavior still
+require engine and physical headset checks. The exact 13-file payload and dependencies are
+listed in [the integration manifest](2026-09-05-boarding-integration-manifest.md).

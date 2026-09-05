@@ -53,6 +53,14 @@ def source_checks(contents: dict[str, str]) -> dict[str, bool]:
         "composition_order_explicit": "return Local * Parent;" in maths,
         "sitting_confirmation_explicit": "State != EExplorerState::SeatedCalibrating" in explorer
             and "SeatCalibration = Head; bSeatCalibrated = true;" in explorer and "StableSeconds < 0.5f" in explorer,
+        "axis1d_release_uses_raw_keys": "Key->RawValue.Size() > Threshold" in inputs and "Key->bWasJustFlushed" in inputs
+            and "bAnalogReleaseRequired[Index]" in explorer and "PollAnalogReleaseGuards();" in explorer,
+        "recenter_retains_old_calibration_during_fade": "bSeatCalibrated = false" not in explorer.split("case EJourneyAction::Recenter:")[1].split("default:")[0],
+        "reference_reset_uses_frozen_world_pose": "ReferenceHeadWorld = LastWorldHead;" in explorer
+            and "PreserveHeadAcrossReferenceReset(ReferenceHeadWorld, Head)" in explorer,
+        "traversal_collider_auto_weld_disabled": "TraversalCollision->BodyInstance.bAutoWeld = false;" in aircraft,
+        "possession_applies_startup_fade": "if (HasActorBegunPlay()) Suspend(" in explorer.split("void AVRExplorerCharacter::SetupPlayerInputComponent")[1].split("void AVRExplorerCharacter::RemoveBindings")[0]
+            and "FadeTo(1);" in explorer.split("void AVRExplorerCharacter::SetupPlayerInputComponent")[1].split("void AVRExplorerCharacter::RemoveBindings")[0],
     }
 
 
@@ -82,6 +90,9 @@ def main() -> int:
         "stale_epoch_accepted": ("SeaplaneJourneyAircraft.cpp", "Frame.Epoch != ControlEpoch", "false", "old_epoch_rejected"),
         "canceled_value_not_zeroed": ("VRExplorerCharacter.cpp", "Neutral.Reset();", "", "canceled_input_explicitly_zeroed"),
         "semantic_action_renamed": ("JourneyInputConfig.cpp", 'TEXT("IA_UseRight")', 'TEXT("IA_Board")', "canonical_20_semantic_action_names"),
+        "processed_zero_mistaken_for_release": ("JourneyInputConfig.cpp", "Key->RawValue.Size() > Threshold", "Key->Value.Size() > Threshold", "axis1d_release_uses_raw_keys"),
+        "collider_auto_weld_enabled": ("SeaplaneJourneyAircraft.cpp", "TraversalCollision->BodyInstance.bAutoWeld = false;", "TraversalCollision->BodyInstance.bAutoWeld = true;", "traversal_collider_auto_weld_disabled"),
+        "input_rebind_without_resume": ("VRExplorerCharacter.cpp", "if (HasActorBegunPlay()) Suspend(", "if (false) Suspend(", "possession_applies_startup_fade"),
     }
     for name, (file, old, new, check) in mutations.items():
         fixture = dict(contents)

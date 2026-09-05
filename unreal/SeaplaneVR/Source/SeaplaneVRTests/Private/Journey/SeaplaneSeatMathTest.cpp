@@ -1,6 +1,11 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "Journey/SeaplaneSeatMath.h"
+#include "Journey/JourneyInputConfig.h"
+#include "GameFramework/PlayerInput.h"
+#include "InputAction.h"
+#include "InputMappingContext.h"
+#include "KeyState.h"
 #include "Misc/AutomationTest.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneJourneySeatMathTest, "SeaplaneVR.Journey.SeatTransformContract",
@@ -58,6 +63,41 @@ bool FSeaplaneJourneySeatMathTest::RunTest(const FString& Parameters)
         const auto Again = SeaplaneSeatMath::Solve(Physics, Base, Eye, Neutral);
         TestTrue(TEXT("Repeated calibration solve has no drift"), Again.TrackingWorld.Equals(Frame.TrackingWorld, 0.0001));
     }
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneJourneyAnalogReleaseTest, "SeaplaneVR.Journey.AnalogReleaseContract",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FSeaplaneJourneyAnalogReleaseTest::RunTest(const FString& Parameters)
+{
+    UJourneyInputConfig* Config = NewObject<UJourneyInputConfig>();
+    UInputAction* Use = NewObject<UInputAction>();
+    Use->ValueType = EInputActionValueType::Axis1D;
+    UInputMappingContext* Global = NewObject<UInputMappingContext>();
+    Global->MapKey(Use, EKeys::Gamepad_RightTriggerAxis);
+    Config->Actions.Add(EJourneyAction::UseRight, Use);
+    Config->Contexts.Add(EJourneyContext::VRGlobal, Global);
+    UPlayerInput* PlayerInput = NewObject<UPlayerInput>();
+    TestFalse(TEXT("Absent source is not proof of physical release"),
+        Config->AreBoundKeysReleased(PlayerInput, EJourneyAction::UseRight, 0.25f));
+    FKeyState& Key = PlayerInput->GetKeyStateMap().Add(EKeys::Gamepad_RightTriggerAxis);
+    Key.RawValue = FVector(1, 0, 0);
+    Key.Value = FVector::ZeroVector; // A canceled/consumed action can report zero while raw key is held.
+    TestFalse(TEXT("Processed zero cannot re-arm held Axis1D use"),
+        Config->AreBoundKeysReleased(PlayerInput, EJourneyAction::UseRight, 0.25f));
+    Key.RawValue = FVector::ZeroVector;
+    Key.bWasJustFlushed = true;
+    TestFalse(TEXT("Flushed zero cannot re-arm a grip/use"),
+        Config->AreBoundKeysReleased(PlayerInput, EJourneyAction::UseRight, 0.25f));
+    Key.bWasJustFlushed = false;
+    TestTrue(TEXT("Known raw release permits a deliberate later press"),
+        Config->AreBoundKeysReleased(PlayerInput, EJourneyAction::UseRight, 0.25f));
+    Key.RawValue = FVector(0.8, 0, 0);
+    TestFalse(TEXT("A later physical press is no longer released"),
+        Config->AreBoundKeysReleased(PlayerInput, EJourneyAction::UseRight, 0.25f));
+    TestFalse(TEXT("Wrong/unmapped semantic action remains blocked"),
+        Config->AreBoundKeysReleased(PlayerInput, EJourneyAction::GrabRight, 0.25f));
     return true;
 }
 

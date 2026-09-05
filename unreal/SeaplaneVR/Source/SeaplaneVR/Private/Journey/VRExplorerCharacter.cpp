@@ -92,6 +92,11 @@ void AVRExplorerCharacter::BeginPlay()
 void AVRExplorerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
     Super::SetupPlayerInputComponent(PlayerInputComponent);
+    // BeginPlay may run before possession, when FadeTo has no camera manager. Reapply
+    // the fade after possession; a live input rebind also requires explicit resume.
+    if (HasActorBegunPlay()) Suspend(TEXT("Input setup changed; hold still and confirm to resume"));
+    FadeTo(1);
+    ClearControls();
     RemoveBindings();
     RemoveOwnedContexts();
     BoundInput = Cast<UEnhancedInputComponent>(PlayerInputComponent);
@@ -218,8 +223,9 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
         StableHeadAnchor = Head; bStableAnchorSet = true; StableSeconds = 0;
     }
     else StableSeconds += DeltaSeconds;
+    PollAnalogReleaseGuards();
 
-    if (State == EExplorerState::Boarding && StateSeconds >= FadeSeconds)
+    if (State == EExplorerState::Boarding && StateSeconds >= FMath::Clamp(FadeSeconds, 0.15f, 0.30f))
     {
         FString Reason;
         if (!IsValid(Aircraft) || !Aircraft->CanTransition(Reason)
@@ -234,14 +240,15 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
         SetState(EExplorerState::SeatedCalibrating, TEXT("Sit comfortably, hold still, then release and press Use Right to confirm"));
         return;
     }
-    if (State == EExplorerState::Exiting && StateSeconds >= FadeSeconds)
+    if (State == EExplorerState::Exiting && StateSeconds >= FMath::Clamp(FadeSeconds, 0.15f, 0.30f))
     {
         FString Reason;
         FTransform CheckedExit;
         if (!IsValid(Aircraft) || !Aircraft->CanTransition(Reason) || !FindSafeExit(CheckedExit))
         {
-            SetState(EExplorerState::Seated, TEXT("Both exits are blocked or aircraft is unsafe; remain seated"));
             InputEpoch = IsValid(Aircraft) ? Aircraft->ClaimControls(this) : 0;
+            if (!InputEpoch) { Suspend(TEXT("Aircraft ownership unavailable; remain under fade")); return; }
+            SetState(EExplorerState::Seated, TEXT("Both exits are blocked or aircraft is unsafe; remain seated"));
             FadeTo(0); return;
         }
         EndSeatFollow();
@@ -350,22 +357,29 @@ bool AVRExplorerCharacter::ConfirmSittingOrResume()
     {
         if (!IsHeadClear(SeaplaneSeatMath::Compose(VROrigin->GetComponentTransform(), Head).GetLocation())) return false;
         ClearControls();
+        if (bFollowingSeat && ResumeState == EExplorerState::Seated)
+        {
+            InputEpoch = IsValid(Aircraft) ? Aircraft->ClaimControls(this) : 0;
+            if (!InputEpoch) return false;
+        }
         // Focus recovery preserves the existing world tracking basis. Only a deliberate
         // EXIT reconstructs it at a new floor socket; centering here would move the head.
         if (!bFollowingSeat) RestoreFootMovement();
         SetState(ResumeState, TEXT("Resumed; release grips before re-grabbing"));
-        if (State == EExplorerState::Seated && IsValid(Aircraft)) InputEpoch = Aircraft->ClaimControls(this);
         if (State != EExplorerState::SeatedCalibrating) FadeTo(0);
         return true;
     }
-    if (State != EExplorerState::SeatedCalibrating || !IsValid(Aircraft)) return false;
+    if (State != EExplorerState::SeatedCalibrating || StateSeconds < FMath::Clamp(FadeSeconds, 0.15f, 0.30f)
+        || !IsValid(Aircraft)) return false;
     FString Reason;
     if (!Aircraft->CanTransition(Reason)) return false;
     // The explicit new press confirms the user is sitting. Never promote the standing
     // boarding pose to the seat neutral. This calibration is transient, never persisted.
-    SeatCalibration = Head; bSeatCalibrated = true;
-    ClearControls(); SetState(EExplorerState::Seated, TEXT("Seated; grip right for stick and left for throttle"));
+    ClearControls();
     InputEpoch = Aircraft->ClaimControls(this);
+    if (!InputEpoch) { Suspend(TEXT("Aircraft ownership unavailable; calibration remains under fade")); return false; }
+    SeatCalibration = Head; bSeatCalibrated = true;
+    SetState(EExplorerState::Seated, TEXT("Seated; grip right for stick and left for throttle"));
     FadeTo(0); return InputEpoch != 0;
 }
 
@@ -375,11 +389,11 @@ void AVRExplorerCharacter::UpdateSeatAfterPhysics(float DeltaSeconds)
     const bool bHeadValid = ReadHeadPose(Head);
     if (bFollowingSeat && (!IsValid(Aircraft) || Aircraft->GetCompletedPhysicsFrame() != GFrameCounter))
     { Suspend(TEXT("Completed aircraft physics pose unavailable")); return; }
-    if (bReferenceResetPending && bHeadValid && bHasLastWorldHead)
+    if (bReferenceResetPending && bHeadValid && HasFocusAndControllers() && StableSeconds >= 0.5f)
     {
-        const FTransform Tracking = SeaplaneSeatMath::PreserveHeadAcrossReferenceReset(LastWorldHead, Head);
-        const FVector OldFloorWorld = LastTrackingWorld.TransformPosition(FVector(0, 0, TrackingFloorZ));
-        const FVector NewFloorNormal = Tracking.InverseTransformVectorNoScale(LastTrackingWorld.GetUnitAxis(EAxis::Z));
+        const FTransform Tracking = SeaplaneSeatMath::PreserveHeadAcrossReferenceReset(ReferenceHeadWorld, Head);
+        const FVector OldFloorWorld = ReferenceTrackingWorld.TransformPosition(FVector(0, 0, ReferenceFloorZ));
+        const FVector NewFloorNormal = Tracking.InverseTransformVectorNoScale(ReferenceTrackingWorld.GetUnitAxis(EAxis::Z));
         if (!NewFloorNormal.Equals(FVector::UpVector, 0.001f))
         {
             bFloorReady = false;
@@ -403,6 +417,8 @@ void AVRExplorerCharacter::UpdateSeatAfterPhysics(float DeltaSeconds)
         if (!bSeatCalibrated && !bHeadValid) return;
         const auto Frame = SeaplaneSeatMath::Solve(Aircraft->GetCompletedPhysicsWorld(),
             Aircraft->SeatBaseInPhysics, AdjustedSeatEye(), bSeatCalibrated ? SeatCalibration : Head);
+        if (!SeaplaneSeatMath::IsRigid(Frame.CharacterWorld) || !SeaplaneSeatMath::IsRigid(Frame.OriginRelative))
+        { Suspend(TEXT("Seat transform is nonfinite or nonrigid")); return; }
         SetActorTransform(Frame.CharacterWorld, false, nullptr, ETeleportType::TeleportPhysics);
         VROrigin->SetRelativeTransform(Frame.OriginRelative);
     }
@@ -480,6 +496,24 @@ void AVRExplorerCharacter::ClearControls()
     CommandThrottle = 0; bCommandEngine = false;
     for (int32 I = 0; I < 2; ++I) { GripValues[I] = 0; bGripArmed[I] = false; bGrabbed[I] = false; }
     for (bool& Down : bActionDown) Down = false;
+    AnalogReleaseBarrierFrame = GFrameCounter;
+    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight})
+        bAnalogReleaseRequired[static_cast<uint8>(Id)] = true;
+}
+void AVRExplorerCharacter::PollAnalogReleaseGuards()
+{
+    if (GFrameCounter <= AnalogReleaseBarrierFrame || StableSeconds < 0.5f || !bInputReady || !InputConfig) return;
+    const APlayerController* PC = Cast<APlayerController>(GetController());
+    if (!PC || !PC->PlayerInput) return;
+    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight})
+    {
+        const uint8 Index = static_cast<uint8>(Id);
+        if (bAnalogReleaseRequired[Index] && InputConfig->AreBoundKeysReleased(PC->PlayerInput, Id, GripReleaseThreshold))
+        {
+            bAnalogReleaseRequired[Index] = false;
+            bActionDown[Index] = false;
+        }
+    }
 }
 void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
 {
@@ -493,7 +527,9 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
         Local[I] = Physics.InverseTransformPosition(Grips[I]->GetComponentLocation());
         const bool bReachClear = IsHandReachClear(Grips[I]->GetComponentLocation(), Physics.TransformPosition(Anchors[I].GetLocation()));
         if (!bReachClear || FVector::Dist(Local[I], Anchors[I].GetLocation()) > 60.0f) bGrabbed[I] = false;
-        if (GripValues[I] <= GripReleaseThreshold) { bGripArmed[I] = true; bGrabbed[I] = false; }
+        const auto GripId = I == 0 ? EJourneyAction::GrabLeft : EJourneyAction::GrabRight;
+        if (!bAnalogReleaseRequired[static_cast<uint8>(GripId)] && GripValues[I] <= GripReleaseThreshold)
+        { bGripArmed[I] = true; bGrabbed[I] = false; }
         if (bGripArmed[I] && GripValues[I] >= GripAcquireThreshold)
         {
             bGripArmed[I] = false;
@@ -526,6 +562,8 @@ void AVRExplorerCharacter::HandleReleasedAction(const FInputActionValue& Value, 
 void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourneyAction Id)
 {
     const uint8 Index = static_cast<uint8>(Id);
+    // Completed/Canceled zero values are command neutralization, not raw key release proof.
+    if (bAnalogReleaseRequired[Index]) return;
     const bool bDown = Value.GetMagnitude() >= 0.75f;
     const bool bPressed = bDown && !bActionDown[Index];
     if (Value.GetMagnitude() <= 0.25f) bActionDown[Index] = false;
@@ -549,7 +587,9 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
     case EJourneyAction::Recenter:
         if (bPressed && State == EExplorerState::Seated)
         {
-            ClearControls(); bSeatCalibrated = false; StableSeconds = 0; bStableAnchorSet = false;
+            ClearControls(); StableSeconds = 0; bStableAnchorSet = false;
+            // Retain the previous tracking basis while fading out. Only a later explicit
+            // sitting confirmation replaces it, after the view is fully faded.
             SetState(EExplorerState::SeatedCalibrating, TEXT("Sit comfortably and confirm a new seat calibration")); FadeTo(1);
         }
         // On foot, no origin reset: physical-floor calibration remains intact.
@@ -564,7 +604,8 @@ void AVRExplorerCharacter::Suspend(const FString& Reason)
 {
     if (State == EExplorerState::Suspended) return;
     if (State == EExplorerState::OnFoot || State == EExplorerState::Approaching) SaveFootState();
-    ResumeState = bFollowingSeat ? (bSeatCalibrated ? EExplorerState::Seated : EExplorerState::SeatedCalibrating) : EExplorerState::OnFoot;
+    ResumeState = bFollowingSeat ? ((State == EExplorerState::SeatedCalibrating || !bSeatCalibrated)
+        ? EExplorerState::SeatedCalibrating : EExplorerState::Seated) : EExplorerState::OnFoot;
     ClearControls();
     GetCharacterMovement()->StopMovementImmediately(); GetCharacterMovement()->DisableMovement();
     GetCharacterMovement()->SetComponentTickEnabled(false);
@@ -574,7 +615,13 @@ void AVRExplorerCharacter::OnApplicationDeactivated() { bApplicationActive = fal
 void AVRExplorerCharacter::OnApplicationReactivated() { bApplicationActive = true; StableSeconds = 0; bStableAnchorSet = false; }
 void AVRExplorerCharacter::OnReferenceSpaceReset()
 {
-    bReferenceResetPending = bHasLastWorldHead;
+    if (!bReferenceResetPending && bHasLastWorldHead)
+    {
+        ReferenceHeadWorld = LastWorldHead;
+        ReferenceTrackingWorld = LastTrackingWorld;
+        ReferenceFloorZ = TrackingFloorZ;
+        bReferenceResetPending = true;
+    }
     StableSeconds = 0; bStableAnchorSet = false;
     Suspend(TEXT("Runtime reference space changed; world head preserved, confirm to resume"));
 }

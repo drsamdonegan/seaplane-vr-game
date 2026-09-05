@@ -3,6 +3,8 @@
 #include "InputAction.h"
 #include "InputMappingContext.h"
 #include "InputTriggers.h"
+#include "GameFramework/PlayerInput.h"
+#include "KeyState.h"
 
 namespace
 {
@@ -39,6 +41,30 @@ UInputAction* UJourneyInputConfig::Action(EJourneyAction Id) const
 UInputMappingContext* UJourneyInputConfig::Context(EJourneyContext Id) const
 {
     const auto* Item = Contexts.Find(Id); return Item ? Item->Get() : nullptr;
+}
+bool UJourneyInputConfig::AreBoundKeysReleased(const UPlayerInput* PlayerInput, EJourneyAction Id, float Threshold) const
+{
+    // Enhanced Input's bIgnoreAllPressedKeysUntilRelease explicitly covers Boolean actions
+    // only. A canceled/consumed Axis1D action can report zero while its physical key is held.
+    // Inspect known raw mapped key states after a later input frame instead. Unknown keys
+    // and freshly flushed zeros cannot, on their own, prove a release.
+    const UInputAction* Target = Action(Id);
+    if (!PlayerInput || !Target) return false;
+    bool bKnownSource = false;
+    for (const auto& Entry : Contexts)
+    {
+        if (!Entry.Value) continue;
+        for (const FEnhancedActionKeyMapping& Mapping : Entry.Value->GetMappings())
+        {
+            if (Mapping.Action != Target || !Mapping.Key.IsValid()) continue;
+            const FKeyState* Key = PlayerInput->GetKeyState(Mapping.Key);
+            if (!Key) continue;
+            if (Key->bWasJustFlushed || Key->RawValue.ContainsNaN()
+                || Key->RawValue.Size() > Threshold || (!Mapping.Key.IsAnalog() && Key->bDown)) return false;
+            bKnownSource = true;
+        }
+    }
+    return bKnownSource;
 }
 bool UJourneyInputConfig::Validate(FString& Reason) const
 {

@@ -79,6 +79,7 @@ private:
     void RemoveOwnedContexts();
     void RemoveBindings();
     void ClearControls();
+    void PollAnalogReleaseGuards();
     void UpdateControls(float DeltaSeconds);
     void UpdateOnFoot(float DeltaSeconds, const FTransform& HeadInTracking);
     void Suspend(const FString& Reason);
@@ -109,6 +110,7 @@ private:
     float TurnAxis = 0, YawAxis = 0, ThrottleRate = 0;
     float GripValues[2] = {0, 0};
     bool bActionDown[20] = {};
+    bool bAnalogReleaseRequired[20] = {};
     bool bGripArmed[2] = {false, false};
     bool bGrabbed[2] = {false, false};
     FVector GrabLocal[2] = {FVector::ZeroVector, FVector::ZeroVector};
@@ -116,6 +118,7 @@ private:
     bool bCommandEngine = false;
     bool bTurnArmed = true;
     uint64 InputEpoch = 0, InputSequence = 0;
+    uint64 AnalogReleaseBarrierFrame = 0;
     bool bInputReady = false;
     bool bFloorReady = false;
     bool bLocalFloorFallback = false;
@@ -130,6 +133,9 @@ private:
     FTransform SeatCalibration;
     FTransform LastWorldHead;
     FTransform LastTrackingWorld;
+    FTransform ReferenceHeadWorld;
+    FTransform ReferenceTrackingWorld;
+    float ReferenceFloorZ = 0;
     FTransform SavedFootWorld;
     FTransform SavedFootOrigin;
     FTransform PendingExitWorld;
