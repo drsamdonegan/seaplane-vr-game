@@ -24,6 +24,11 @@ public:
 
     const IWaterSurfaceProvider* GetProvider() const;
 
+    // Read the active object, not a similarly named inactive/default provider.
+    // Editor fixtures and client diagnostics use this without changing selection.
+    UFUNCTION(BlueprintPure, Category = "Water")
+    UObject* GetActiveProviderObject() const { return ProviderObject.Get(); }
+
     // ProviderObject must implement IWaterSurfaceProvider; anything else is refused and logged.
     void SetProvider(UObject* InProviderObject);
 

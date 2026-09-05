@@ -37,6 +37,8 @@
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
 #include "UnrealClient.h"
+#include "Water/FlatWaterProvider.h"
+#include "Water/WaterSurfaceSubsystem.h"
 
 namespace
 {
@@ -187,6 +189,11 @@ bool InitializeProbe(FBoardingProbe& State)
     if (!World || World->GetOutermost()->GetName() != State.ExpectedMap
         || !Cast<ASeaplaneJourneyGameMode>(World->GetAuthGameMode()))
     { State.Failure = TEXT("explicit authored fixture map and production JourneyGameMode required"); return false; }
+    const auto* Water = World->GetSubsystem<UWaterSurfaceSubsystem>();
+    const auto* Flat = Water ? Cast<UFlatWaterProvider>(Water->GetActiveProviderObject()) : nullptr;
+    if (!Flat || Flat->SeaLevelCm != 0.0f)
+    { State.Failure = TEXT("fixture requires its own actual active flat water provider at zero centimetres"); return false; }
+    State.Record(TEXT("active_flat_water_provider_zero_cm_verified"));
     int32 ExplorerCount = 0, AircraftCount = 0, StartCount = 0, ModelCount = 0;
     APlayerStart* Start = nullptr;
     for (TActorIterator<AActor> It(World); It; ++It)
@@ -264,6 +271,10 @@ bool FRunJourneyClientBoarding::Update()
     auto* Aircraft = State->Aircraft.Get(); auto* PC = State->Controller.Get();
     if (!World || World->IsPaused() || !Explorer || !Aircraft || !PC || PC->GetPawn() != Explorer || !HasRealClientFocus(World))
         return Fail(TEXT("world/pawn ownership or actual client focus lost; no retry or focus override"));
+    const auto* Water = World->GetSubsystem<UWaterSurfaceSubsystem>();
+    const auto* Flat = Water ? Cast<UFlatWaterProvider>(Water->GetActiveProviderObject()) : nullptr;
+    if (!Flat || Flat->SeaLevelCm != 0.0f)
+        return Fail(TEXT("fixture active flat water provider or sea level changed"));
     const TArray<USceneComponent*> CurrentRig = {Explorer->VROrigin, Explorer->HMD, Explorer->LeftGrip, Explorer->RightGrip, Explorer->LeftAim, Explorer->RightAim};
     for (int32 I = 0; I < CurrentRig.Num(); ++I)
         if (!State->Rig[I].IsValid() || State->Rig[I].Get() != CurrentRig[I]) return Fail(TEXT("persistent rig identity changed"));
