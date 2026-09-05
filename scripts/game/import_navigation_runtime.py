@@ -26,6 +26,7 @@ def module(name, file):
 contract = module("navigation_contract", "navigation_import_profile.py")
 common = module("navigation_fbx_common", "import_s21.py")
 PROFILE = HERE / "navigation_profiles/island_nav_runtime_v1.json"
+RECOVERY = HERE / "navigation_profiles/nav_first_2_recovery.json"
 BUNDLE = ROOT / "artifacts/navigation" / contract.PROFILE_ID
 DEST_DIR = ROOT / "unreal/SeaplaneVR/Content/SeaplaneVR/Island/NavRuntime_V1"
 common.DEST = contract.DESTINATION
@@ -61,7 +62,9 @@ def pipeline(file):
             common.set_property(candidate, name, value, settings)
         meshes = candidate.get_editor_property("common_meshes_properties")
         for name, value in {"force_all_mesh_as_type": unreal.InterchangeForceMeshType.IFMT_STATIC_MESH,
-            "import_lods": False, "bake_meshes": True, "bake_pivot_meshes": False, "import_sockets": False,
+            # Vertices already carry the reviewed source placement; the FBX
+            # scene-axis conversion must not add its instance -90 degree yaw.
+            "import_lods": False, "bake_meshes": False, "bake_pivot_meshes": True, "import_sockets": False,
             "use_full_precision_u_vs": True, "keep_sections_separate": False,
             "vertex_color_import_option": unreal.InterchangeVertexColorImportOption.IVCIO_REPLACE,
             "recompute_normals": False, "recompute_tangents": False, "remove_degenerates": True}.items():
@@ -113,6 +116,51 @@ def facts(mesh, target, run_id):
             "collision": common.collision_facts(mesh), "component_collision_channels": "NOT_AUTHORED"}
 
 
+def recover_first_partial(mesh, before, target, run_id, metadata):
+    """One pinned failed import only; preserve its archive and refuse other state."""
+    require = contract.require
+    plan = contract.load(RECOVERY)
+    name = plan["asset_name"]
+    require(mesh.get_name() == name and set(before) == {name}, "recovery requires the sole pinned partial asset")
+    files = common.file_inventory()
+    package = DEST_DIR / (name + ".uasset")
+    require(len(files) == 1 and files[0]["relative"] == name + ".uasset"
+            and contract.sha(package) == plan["package_sha256"], "partial destination/package differs from recovery pin")
+    require(all(not unreal.EditorAssetLibrary.get_metadata_tag(mesh, key) for key in metadata), "partial already carries navigation provenance")
+    require(mesh.get_num_lods() == 4 and [mesh.get_num_triangles(i) for i in range(4)] == plan["lod_triangles"], "partial LOD inventory differs")
+    require(plan["profile_sha256"] == contract.sha(PROFILE)
+            and target["lods"][0]["sha256"] == plan["source_fbx_sha256"], "recovery profile/source changed")
+    archive_files = [(ROOT / path, digest) for path, digest in plan["archive_sha256"].items()]
+    require(all(path.is_relative_to(ROOT) and contract.sha(path) == digest for path, digest in archive_files), "required failure archive is missing or changed")
+    old = contract.load(ROOT / plan["failed_builder"])
+    require(old["status"] == "FAIL" and old["assets"] == {} and old["pre_files"] == []
+            and old["run_id"] == "nav-first-2" and old["profile_sha256"] == plan["profile_sha256"]
+            and old["error"] == "actual source_bounds_cm differs from source axes/units/pivot", "wrong failed-import evidence")
+    observed = json.loads(unreal.SeaplaneNavigationAuditLibrary.export_navigation_mesh_readback(mesh, 0, run_id + "-recovery"))
+    require(observed["ok"] and observed["mesh"] == contract.DESTINATION + "/" + name + "." + name
+            and observed["source_triangles"] == observed["render_triangles"] == plan["lod_triangles"][0]
+            and contract.sha(observed["file"]) == plan["bad_native_binary_sha256"], "partial live geometry differs from pinned failed readback")
+    for key in ("source_bounds_cm", "render_bounds_cm"):
+        require(observed[key] == plan["bad_bounds_cm"], "partial does not have the recorded rotation")
+    asset_path = contract.DESTINATION + "/" + name
+    referencers = list(unreal.EditorAssetLibrary.find_package_referencers_for_asset(asset_path, True))
+    require(not referencers, "partial package has external referencers; preserve it")
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    for actor in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor):
+        for component in actor.get_components_by_class(unreal.StaticMeshComponent):
+            require(component.get_editor_property("static_mesh") != mesh, "partial is referenced by a live world component")
+    # The only deletion is this exact backed-up failed package. Readback occurs
+    # first, archive and package hashes are checked again immediately before it.
+    require(contract.sha(package) == plan["package_sha256"]
+            and all(contract.sha(path) == digest for path, digest in archive_files), "recovery inputs changed before deletion")
+    require(unreal.EditorAssetLibrary.delete_asset(asset_path), "checked partial deletion failed")
+    require(not package.exists() and not inventory(), "partial deletion did not leave the sole destination empty")
+    return {"action": "deleted_exact_archived_failed_partial_before_corrected_import",
+            "plan_sha256": contract.sha(RECOVERY), "package_before_sha256": plan["package_sha256"],
+            "native_before": observed, "native_before_sha256": plan["bad_native_binary_sha256"],
+            "package_referencers": referencers, "archive_preserved": True}
+
+
 def main(names=None, run_id=None):
     require = contract.require
     if names is None:
@@ -130,9 +178,10 @@ def main(names=None, run_id=None):
         require(hasattr(unreal, "SeaplaneNavigationAuditLibrary"), "build/restart native navigation audit helper before import")
         profile = contract.validate(BUNDLE, contract.load(PROFILE))
         require(all(n in profile["assets"] for n in names), "requested mesh outside frozen profile")
-        sources = [Path(__file__), HERE / "navigation_import_profile.py", HERE / "import_s21.py", PROFILE,
+        sources = [Path(__file__), HERE / "navigation_import_profile.py", HERE / "import_s21.py", PROFILE, RECOVERY,
             ROOT / "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneNavigationAuditLibrary.cpp",
             ROOT / "unreal/SeaplaneVR/Source/SeaplaneVRTests/Public/Audit/SeaplaneNavigationAuditLibrary.h"]
+        sources.extend(ROOT / path for path in contract.load(RECOVERY)["archive_sha256"])
         source_hashes = {str(p.relative_to(ROOT)): contract.sha(p) for p in sources}
         evidence.update(profile_file=str(PROFILE), profile_sha256=contract.sha(PROFILE), source_hashes=source_hashes,
                         engine_version=str(unreal.SystemLibrary.get_engine_version()), pre_files=common.file_inventory())
@@ -144,6 +193,11 @@ def main(names=None, run_id=None):
         for name in names:
             target = profile["assets"][name]
             mesh = before.get(name)
+            if mesh is not None and not common.mesh_has_current_metadata(mesh, metadata):
+                require(name == contract.load(RECOVERY)["asset_name"], "unbound package outside the one reviewed recovery")
+                evidence["recovery"] = recover_first_partial(mesh, before, target, run_id, metadata)
+                before = {}
+                mesh = None
             created = mesh is None
             if created:
                 require(not (DEST_DIR / (name + ".uasset")).exists(), "unregistered saved package already exists")

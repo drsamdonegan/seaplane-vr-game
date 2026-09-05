@@ -29,8 +29,9 @@ def main():
         stream[:, :, 6 + i * 2:8 + i * 2] = uv
     quantized = np.floor(data["masks"].astype(float)[data["faces"]] * 255) / 255
     stream[:, :, -4:] = quantized
-    # Reflecting source Y requires the actual engine triangle winding to reverse.
-    render = stream[:, [0, 2, 1], :][::-1].copy()
+    # UE retains serialized winding when it reflects Y into left-handed space.
+    # Cyclic corner rotation and triangle reorder preserve that winding.
+    render = stream[:, [1, 2, 0], :][::-1].copy()
     source = render.copy()
     rgb = source[:, :, -4:-1].astype(float)
     source[:, :, -4:-1] = np.where(rgb <= .04045, rgb / 12.92, ((rgb + .055) / 1.055) ** 2.4)

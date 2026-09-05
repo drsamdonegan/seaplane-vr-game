@@ -1,0 +1,57 @@
+{
+  "acceptance_eligible": false,
+  "engine_or_asset_mutation_executed": false,
+  "limit": "Baking flags are a source-supported next import candidate; the rotation here is analytical, not an Unreal correction PASS.",
+  "native_binary_sha256": "e446ee868f2d17984cdbf0de33b3a4885c3057426e1eafab58486511d2bfb161",
+  "recovery_plan_sha256": "41217b552e01a9838bc2f339aaac9cbda9d5eb2401bebbdfb8737ec6d752c80d",
+  "results": {
+    "render": {
+      "actual_reversed_winding_rejected": true,
+      "analytical_plus_90_degree_yaw": {
+        "max_color_error": 2.9685450542160652e-08,
+        "max_position_error_cm": 0.0,
+        "serialized_fbx_corner_normals_compared": true,
+        "triangles": 2745,
+        "uv_channels": 2
+      },
+      "observed_failed_bounds_cm": [
+        [
+          25424.623046875,
+          -12200.0,
+          1067.8001708984375
+        ],
+        [
+          36400.0,
+          12400.0,
+          3899.40576171875
+        ]
+      ],
+      "observed_failure": "render wrong axes/units/vertices"
+    },
+    "source": {
+      "actual_reversed_winding_rejected": true,
+      "analytical_plus_90_degree_yaw": {
+        "max_color_error": 3.297060646723082e-08,
+        "max_position_error_cm": 0.0,
+        "serialized_fbx_corner_normals_compared": true,
+        "triangles": 2745,
+        "uv_channels": 2
+      },
+      "observed_failed_bounds_cm": [
+        [
+          25424.623046875,
+          -12200.0,
+          1067.8001708984375
+        ],
+        [
+          36400.0,
+          12400.0,
+          3899.40576171875
+        ]
+      ],
+      "observed_failure": "source wrong axes/units/vertices"
+    }
+  },
+  "source_fbx_sha256": "d31fe99911dccedba03e1b5e3bd50c24c61a3847134b2bde93d83df7c1a45f7d",
+  "status": "PASS_HOST_DIAGNOSIS_ONLY"
+}

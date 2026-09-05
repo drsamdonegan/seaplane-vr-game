@@ -73,7 +73,10 @@ def compare(data, actual, uv_count, stage, source_uv_count, source_normals=None)
     contract.require(np.array_equal(actual_keys, wanted_keys), stage + " triangle topology/multiplicity differs")
     contract.require(not len(wanted_keys) > 1 or not np.any(np.all(wanted_keys[1:] == wanted_keys[:-1], axis=1)),
                      "ambiguous duplicate source triangles require explicit review")
-    wanted_cross = -np.cross(points[faces[:, 1]] - points[faces[:, 0]], points[faces[:, 2]] - points[faces[:, 0]])
+    # UE FbxConvert flips positions/normals Y while FbxMesh CreateTriangle keeps
+    # the serialized corner order. Do not impose an extra right-handed reversal
+    # on UE's left-handed front-face convention. Reversing actual indices fails.
+    wanted_cross = np.cross(points[faces[:, 1]] - points[faces[:, 0]], points[faces[:, 2]] - points[faces[:, 0]])
     actual_cross = np.cross(actual[:, 1, :3] - actual[:, 0, :3], actual[:, 2, :3] - actual[:, 0, :3])
     _, expected_winding = canonical(source_ids, np.repeat(wanted_cross[:, None, :], 3, axis=1))
     _, actual_winding = canonical(ids, np.repeat(actual_cross[:, None, :], 3, axis=1))
