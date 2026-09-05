@@ -1587,6 +1587,13 @@ replace depth testing, mesh placement, moving-range tests or actual stereo visib
 See `docs/audits/2026-09-06-instrument-culling/README.md` for restored negative controls and
 native close/seat-eye/angled captures. The saved scene remains map1124ae75.
 
+The subsequent lettering derivative is controlled by `scripts/game/instruments/lettering.json`.
+It replaces only Panel with larger Arial Bold legends/numbers and shorter unit strings,
+retaining the exact dial ranges, needle pivots, material roles and culling enclosure.
+The current saved map is494413d3; see `docs/audits/2026-09-06-instrument-lettering/README.md`.
+Its native matched-eye improvement does not pass actual stereo readability or resolve the
+remaining Panel tangent warnings. These product requirements remain open.
+
 - complete surfaces visible within normal head movement, including footwell and panel backs;
 - no holes or backface exposure at seated eye/IPD extremes;
 - readable essential instruments: airspeed, altitude, vertical speed, RPM, heading/compass, slip indicator or simple equivalent;

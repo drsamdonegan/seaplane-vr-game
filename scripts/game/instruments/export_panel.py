@@ -17,10 +17,11 @@ def main(cycle='1', export_pass='2'):
     folder=ROOT/'artifacts/aircraft/instruments-v1'/('cycle-'+cycle)
     candidate=json.loads((folder/'candidate.json').read_text())
     source=ROOT/candidate['blend'];assert sha(source)==candidate['blend_sha256']
-    assert export_pass=='2', 'Export pass1 is retained unchanged'
-    export=folder/'exports-2';export.mkdir(exist_ok=False)
+    assert (cycle,export_pass) in (('1','2'),('2','3')), 'Only the pinned instrument and lettering derivatives'
+    export=folder/('exports-'+export_pass);export.mkdir(exist_ok=False)
     rows=[]
     for name,part in candidate['parts'].items():
+        if cycle=='2' and name!='Panel': continue  # Existing five needles and DATA asset are preserved.
         bpy.ops.wm.open_mainfile(filepath=str(source))
         original=bpy.data.objects[name];original.data.calc_loop_triangles()
         vertices=np.array([list(v.co) for v in original.data.vertices],dtype=np.float64)
@@ -69,6 +70,7 @@ def main(cycle='1', export_pass='2'):
     report={'schema':1,'status':'EXPORTED_REOPENED_SOURCE_UNCHANGED','acceptance_eligible':False,
             'candidate_sha256':sha(folder/'candidate.json'),'blend_sha256':sha(source),
             'exporter_sha256':sha(__file__),'exports':rows}
-    (folder/'exports-2.json').write_text(json.dumps(report,indent=2)+'\n')
+    manifest=folder/('exports-'+export_pass+'.json')
+    manifest.write_text(json.dumps(report,indent=2)+'\n')
     return {'status':report['status'],'triangles':sum(r['triangles'] for r in rows),'meshes':len(rows),
-            'manifest':str(folder/'exports-2.json'),'sha256':sha(folder/'exports-2.json')}
+            'manifest':str(manifest),'sha256':sha(manifest)}

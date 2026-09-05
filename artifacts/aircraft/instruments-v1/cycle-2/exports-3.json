@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "EXPORTED_REOPENED_SOURCE_UNCHANGED",
+  "acceptance_eligible": false,
+  "candidate_sha256": "4e5e16c248ead221f17f1d0b472baa36ba5a705b1f1997d6c789de31d1d4d09b",
+  "blend_sha256": "c17e305845df8d2b620916c0dd730b38973c5144a234dcad8ecde52b8c9e33e0",
+  "exporter_sha256": "06ab925aa25fab817beb91464e66ff1fe2fa67499372315a11f26085c2c26d4a",
+  "exports": [
+    {
+      "origin_source_cm": [
+        160.0,
+        0.0,
+        85.0
+      ],
+      "panel_relative_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "vertices": 20152,
+      "polygons": 13864,
+      "name": "Panel",
+      "file": "artifacts\\aircraft\\instruments-v1\\cycle-2\\exports-3\\Panel.fbx",
+      "sha256": "f321f20eb7b920575ff37a3768afa696282e8d445448810dfdc62bea619a02a7",
+      "expected_arrays": "artifacts\\aircraft\\instruments-v1\\cycle-2\\exports-3\\Panel-expected.npz",
+      "expected_arrays_sha256": "609f69f5d6f7392a91f5d16a5d34f68e5628c26b63897d513c577dae4126a6ff",
+      "triangles": 21896,
+      "material_slots": [
+        "M_Cockpit_PanelPaint",
+        "M_Cockpit_Steel",
+        "M_Cockpit_Dial",
+        "M_Cockpit_Markings",
+        "M_Cockpit_Red"
+      ],
+      "used_sections": 5,
+      "bounds_unreal_cm": [
+        [
+          -8.582531929016113,
+          -48.19015884399414,
+          -31.950000762939453
+        ],
+        [
+          8.582531929016113,
+          48.19015884399414,
+          13.615381240844727
+        ]
+      ],
+      "geometry_space": "part-local cm; X forward; Blender Y reflected exactly once by Unreal FBX import",
+      "collision": "None",
+      "lods": 1,
+      "uv_channels": 1,
+      "uv_contract": "Metric face projection,10cm/tile; overlaps intentional, no baked atlas"
+    }
+  ]
+}

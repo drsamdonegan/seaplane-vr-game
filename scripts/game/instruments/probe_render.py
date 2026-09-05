@@ -39,8 +39,11 @@ def main(mode,run_id):
     presenter=presenters[0]
     assert presenter.get_editor_property('instruments_ready') and presenter.get_editor_property('instrument_data_valid')
     assert panel.get_attach_parent()==actor.get_editor_property('physics_body')
-    assert panel.get_editor_property('static_mesh').get_path_name()==DEST+'Panel.Panel'
+    panel_path=panel.get_editor_property('static_mesh').get_path_name()
+    assert panel_path in (DEST+'Panel.Panel','/Game/SeaplaneVR/Aircraft/InstrumentLettering_V1/Panel.Panel')
     assets=[CONTENT/MAP]+sorted((CONTENT/DEST[6:]).glob('*.uasset'))
+    if 'InstrumentLettering_V1' in panel_path:
+        assets.append(CONTENT/'SeaplaneVR/Aircraft/InstrumentLettering_V1/Panel.uasset')
     before={str(p.relative_to(CONTENT)):sha(p) for p in assets}
     def state():
         return {'panel':panel.get_path_name(),'parent':panel.get_attach_parent().get_path_name(),

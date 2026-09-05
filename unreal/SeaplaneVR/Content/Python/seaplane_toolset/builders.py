@@ -775,6 +775,22 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def instrument_lettering(mode: str, run_id: str) -> str:
+        """Fixed Panel lettering derivative: inspect/import, apply, fresh audit or explicit rollback; preserves other scene state."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            path = SCRIPT_ROOT / 'instruments' / 'unreal_lettering.py'
+            spec = importlib.util.spec_from_file_location('_instrument_lettering', path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def probe_instrument_render(mode: str, run_id: str) -> str:
         """Production PIE only: bounded visual/occlusion nulls and explicit restores, or capability inspection. Never saves assets."""
         _identifier(run_id)
