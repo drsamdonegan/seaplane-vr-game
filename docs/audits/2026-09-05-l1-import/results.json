@@ -1,0 +1,134 @@
+{
+  "result": "PASS",
+  "acceptance_eligible": false,
+  "checks": [
+    {
+      "name": "profile_regenerates_exact_bytes",
+      "result": "PASS"
+    },
+    {
+      "name": "exact_render_ucx_marker_inventory",
+      "result": "PASS"
+    },
+    {
+      "name": "cockpit_sections_2_2_3",
+      "result": "PASS"
+    },
+    {
+      "name": "render_triangles_47840",
+      "result": "PASS"
+    },
+    {
+      "name": "prop_local_and_world_pivot_distinct",
+      "result": "PASS"
+    },
+    {
+      "name": "altered_generated_profile_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "stage_copies_only_exact_pinned_files",
+      "result": "PASS"
+    },
+    {
+      "name": "staging_refuses_existing_conflicting_bytes",
+      "result": "PASS"
+    },
+    {
+      "name": "changed_fbx_pin_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "ucx_derived_independently_of_render_bounds",
+      "result": "PASS"
+    },
+    {
+      "name": "prop_parent_change_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "nonfinite_source_geometry_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "p0_entry___main__",
+      "result": "PASS"
+    },
+    {
+      "name": "p0_entry___seaplane_mcp_builder__",
+      "result": "PASS"
+    },
+    {
+      "name": "p0_entry_reusable_import",
+      "result": "PASS"
+    },
+    {
+      "name": "mocked_valid_import_readback",
+      "result": "PASS"
+    },
+    {
+      "name": "legacy_single_section_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "wrong_section_material_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "dropped_triangles_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "shifted_local_bounds_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "shifted_ucx_bounds_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "missing_ucx_vertex_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "complex_as_simple_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "stale_metadata_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "wrong_import_path_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "helper_asset_rejected",
+      "result": "PASS"
+    }
+  ],
+  "passed": 26,
+  "failed": 0,
+  "source_pins": {
+    "S21_L1_cockpit_recovered.fbx": "5f23a659f5fc6727c83fbb3a16496a31d657ae83c444fdc12d2b999d04d04db7",
+    "S21_L1_cockpit_recovered.blend": "64df3e8b44f4c0255daa853a2388f3b4dfdbb2e1d1bd9a5d46b146e7892e7e56",
+    "S21_L1_cockpit_recovered.json": "011aa7e83e517a339b115c4902b1c77b87208e56a3f028b2f08bf6517a575ef0",
+    "source-signatures.json": "f70e741e75d6c1a528dcd6ade85a4e88b9e1a100de0a2e29d29797d30cd27364",
+    "reopened-signatures.json": "f70e741e75d6c1a528dcd6ade85a4e88b9e1a100de0a2e29d29797d30cd27364",
+    "export-verification.json": "5bec1292eb63e7eddd249bdf1c8b01d8d32a72b8e93a74ad187daa026dfe4635",
+    "verify_recovery.py": "9aae83e4549f64409a00ba7f4014f3e005e3cee889307a08da0ee12da49afbe7"
+  },
+  "bindings": {
+    "docs\\audits\\2026-09-05-l1-import\\check_import.py": "433e21343787efd24c92614fc923928d4c6a5028244d8133574728b3728122fe",
+    "scripts\\game\\aircraft_import_profile.py": "94b7af8a8157b1800d14d6445f712f73824de0c5f6807fa96299c7886e1df7eb",
+    "scripts\\game\\import_s21.py": "efe9607b7640b4dfa6285801d79791a4317fc8648e93a877c1b6ad1f8779cde9",
+    "scripts\\game\\import_s21_l1.py": "0a305fc62fb983fb25247f031488317d61602126899afe0d6abd56b66d603f34",
+    "scripts\\game\\aircraft_profiles\\s21_l1_recovered.json": "b7967fd3132c2c5e1fecb9ee5e0f5ba40b9893d353ff602e7cae71770216855d",
+    "docs\\audits\\2026-09-05-l1-import\\builders.patch": "0d3a913cbb779112f78bd0705f5449267816a1bed59a8b7bf29988f5aa36be7c"
+  },
+  "engine_called": false,
+  "limits": [
+    "Mock readback proves refusal logic only; no import/save/reopen occurred.",
+    "Actual UE Interchange handedness, triangulation, sections, UCX cooking and byte-stable reopen remain unverified."
+  ]
+}

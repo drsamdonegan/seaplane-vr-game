@@ -727,4 +727,5 @@ def main() -> None:
         raise
 
 
-main()
+if __name__ in ("__main__", "__seaplane_mcp_builder__"):
+    main()
