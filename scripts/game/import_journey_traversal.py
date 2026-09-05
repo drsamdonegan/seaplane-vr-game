@@ -63,7 +63,7 @@ def pipeline(file):
     return override, settings
 
 
-def matched_vertices(actual, expected, tolerance=0.05):
+def matched_vertices(actual, expected, tolerance=0.005):
     if len(actual) != len(expected):
         return False
     remaining = list(expected)
@@ -98,7 +98,7 @@ def verify(mesh, expected, metadata=None):
         require(len(matches) == 1, "native convex %d has no unique exact source counterpart" % index)
         target = remaining.pop(matches[0])
         rows.append({"element_index": index, "source_ucx": target["name"], "vertices_cm": vertices,
-                     "serialized": serialized, "tolerance_cm": 0.05})
+                     "serialized": serialized, "tolerance_cm": 0.005})
     require(not remaining, "named source convex pieces missing")
     require(common.import_sources(mesh) == [os.path.normcase(os.path.abspath(common.FBX))], "wrong import source")
     slots = common.material_slots(mesh)
