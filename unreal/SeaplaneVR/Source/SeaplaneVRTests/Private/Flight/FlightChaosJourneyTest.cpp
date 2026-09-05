@@ -39,7 +39,7 @@ namespace Pilot = SeaplaneChaosJourneyPilot;
 constexpr double ClimbDeadline = 60.0, LandingDeadline = 170.0;
 constexpr double StartupWallTimeout = 30.0, StaleWallTimeout = 5.0, RunWallTimeout = 600.0;
 constexpr float TargetSpeed = 40.0f, TargetAltitude = 100.0f, FloorAltitude = -3.0f;
-constexpr TCHAR Map[] = TEXT("/Game/SeaplaneVR/Maps/L_FlightTest");
+constexpr TCHAR JourneyTestMap[] = TEXT("/Game/SeaplaneVR/Maps/L_FlightTest");
 constexpr TCHAR Mode[] = TEXT("game=/Script/SeaplaneVRTests.SeaplaneFlightChaosJourneyGameMode");
 
 UWorld* ClientWorld()
@@ -375,7 +375,7 @@ bool FSeaplaneFlightChaosJourney::RunTest(const FString&)
     State->Evidence->SetNumberField(TEXT("pid"), FPlatformProcess::GetCurrentProcessId());
     State->Evidence->SetStringField(TEXT("time_origin_policy"), TEXT("first observed completed physics boundary before applying engine power; completed time drives all pilot and flight deadlines"));
     State->Evidence->SetStringField(TEXT("driver"), TEXT("feedback_circuit_v1_engine_off_approach; ordinary production router commands only"));
-    UGameplayStatics::OpenLevel(World, FName(Map), true, Mode);
+    UGameplayStatics::OpenLevel(World, FName(JourneyTestMap), true, Mode);
     ADD_LATENT_AUTOMATION_COMMAND(FRunSeaplaneChaosJourney(this, State));
     return true;
 }

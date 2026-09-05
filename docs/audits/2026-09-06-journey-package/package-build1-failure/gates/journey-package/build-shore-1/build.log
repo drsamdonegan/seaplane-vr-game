@@ -1,0 +1,146 @@
+UE candidate: 5.8.2 at C:\Program Files\Epic Games\UE_5.8
+> C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat BuildCookRun -project=C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -platform=Win64 -clientarchitecture=x64 -clientconfig=Development -build -cook -stage -pak -iostore -prereqs -archive -archivedirectory=C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-shore-1\archive -map=/Game/SeaplaneVR/Maps/L_Boot+/Game/SeaplaneVR/Maps/L_VRTemplateBaseline+/Game/SeaplaneVR/Maps/L_VRDiagnostics+/Game/SeaplaneVR/Maps/L_IslandTraversal+/Game/SeaplaneVR/Maps/L_FlightTest+/Game/SeaplaneVR/Maps/L_WaterTest+/Game/SeaplaneVR/Maps/L_IntegratedTest+/Game/SeaplaneVR/Maps/L_Island+/Game/SeaplaneVR/Maps/L_IslandJourney_V1 -unattended -utf8output -nop4
+Running AutomationTool...
+Using bundled DotNet SDK version: 10.0 win-x64
+Starting AutomationTool...
+Parsing command line: BuildCookRun -project=C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -platform=Win64 -clientarchitecture=x64 -clientconfig=Development -build -cook -stage -pak -iostore -prereqs -archive -archivedirectory=C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-shore-1\archive -map=/Game/SeaplaneVR/Maps/L_Boot+/Game/SeaplaneVR/Maps/L_VRTemplateBaseline+/Game/SeaplaneVR/Maps/L_VRDiagnostics+/Game/SeaplaneVR/Maps/L_IslandTraversal+/Game/SeaplaneVR/Maps/L_FlightTest+/Game/SeaplaneVR/Maps/L_WaterTest+/Game/SeaplaneVR/Maps/L_IntegratedTest+/Game/SeaplaneVR/Maps/L_Island+/Game/SeaplaneVR/Maps/L_IslandJourney_V1 -unattended -utf8output -nop4
+Initializing script modules...
+Total script module initialization time: 0.19 s.
+Using C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe
+Executing commands...
+Setting up ProjectParams for C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject
+********** BUILD COMMAND STARTED **********
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Target="SeaplaneVREditor Win64 Development -Project=C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject" -Target="SeaplaneVR Win64 Development -Project=C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject  -remoteini=\"C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\"  -architecture=x64" -log="C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-SeaplaneVREditor-Win64-Development.txt"
+Log file: C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-SeaplaneVREditor-Win64-Development.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Invalidating makefile for SeaplaneVR (source file added)
+UHT compiled-in object format Default
+Building SeaplaneVREditor and SeaplaneVR...
+===== Toolchain Information =====
+SeaplaneVREditor Win64 Development:
+  Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+    Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+  Using Visual Studio 14.44.35228 toolchain (C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+  [Adaptive Build] Excluded from SeaplaneVRGauntlet unity file: SeaplaneVRGauntlet.cpp
+  [Adaptive Build] Excluded from SeaplaneVR unity file: SeaplaneVR.cpp, SeaplaneFlightGameMode.cpp, SeaplaneVRGameModeBase.cpp, SeaplaneNullModeSubsystem.cpp, FlightInputRouterComponent.cpp, SeaplaneAircraft.cpp, SeaplaneAircraftBodyComponent.cpp, SeaplaneChaosAdapter.cpp, SeaplaneFlightKernel.cpp, SeaplaneFlightModelComponent.cpp, SeaplaneFlightRuntime.cpp, SeaplaneFlightSnapshots.cpp, SeaplaneScriptedPilot.cpp, JourneyInputConfig.cpp, JourneyPromptPresentation.cpp, SeaplaneAircraftPresentationComponent.cpp, SeaplaneGangway.cpp, SeaplaneJourneyAircraft.cpp, SeaplaneJourneyBootObserver.cpp, SeaplaneJourneyGameMode.cpp, VRExplorerCharacter.cpp, GeneratedWaterProvider.cpp, SeaplaneHydrodynamicsComponent.cpp, WaterSurfaceSubsystem.cpp, WaterWaveFacade.cpp
+SeaplaneVR Win64 Development:
+  Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+    Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+  Using Visual Studio 14.44.35228 toolchain (C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+  [Adaptive Build] Excluded from SeaplaneVR unity file: SeaplaneVR.cpp, SeaplaneFlightGameMode.cpp, SeaplaneVRGameModeBase.cpp, SeaplaneNullModeSubsystem.cpp, FlightInputRouterComponent.cpp, SeaplaneAircraft.cpp, SeaplaneAircraftBodyComponent.cpp, SeaplaneChaosAdapter.cpp, SeaplaneFlightKernel.cpp, SeaplaneFlightModelComponent.cpp, SeaplaneFlightRuntime.cpp, SeaplaneFlightSnapshots.cpp, SeaplaneScriptedPilot.cpp, JourneyInputConfig.cpp, JourneyPromptPresentation.cpp, SeaplaneAircraftPresentationComponent.cpp, SeaplaneGangway.cpp, SeaplaneJourneyAircraft.cpp, SeaplaneJourneyBootObserver.cpp, SeaplaneJourneyGameMode.cpp, VRExplorerCharacter.cpp, GeneratedWaterProvider.cpp, SeaplaneHydrodynamicsComponent.cpp, WaterSurfaceSubsystem.cpp, WaterWaveFacade.cpp
+  [Adaptive Build] Excluded from SeaplaneVRGauntlet unity file: SeaplaneVRGauntlet.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 50 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.91 GB physical, 26.7 GB/40.38 GB committed
+  UBA Storage capacity 40 GB
+** For SeaplaneVR-Win64-Development **
+[1/50] Compile [x64] FlightChaosJourneyWorld.cpp
+[2/50] Compile [x64] FlightSmokeTest.cpp
+[3/50] Compile [x64] FlightChaosJourneyTest.cpp
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Map.h.inl(856,69): error C4459: declaration of 'Map' hides global declaration
+		[[nodiscard]] explicit UE_FORCEINLINE_HINT TBaseIterator(MapType& Map)
+		                                                                  ^
+C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Flight\FlightChaosJourneyTest.cpp(42,17): note: see declaration of '`anonymous-namespace'::Map'
+constexpr TCHAR Map[] = TEXT("/Game/SeaplaneVR/Maps/L_FlightTest");
+                ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Map.h.inl(856,69): note: the template instantiation context (the oldest one first) is
+		[[nodiscard]] explicit UE_FORCEINLINE_HINT TBaseIterator(MapType& Map)
+		                                                                  ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\AssetRegistry\ARFilter.h(107,41): note: see reference to class template instantiation 'TMapBase<KeyType,ValueType,SetAllocator,KeyFuncs>::TBaseIterator<true>' being compiled
+        with
+        [
+            KeyType=FName,
+            ValueType=TOptional<FString>,
+            SetAllocator=FDefaultSetAllocator,
+            KeyFuncs=TDefaultMapHashableKeyFuncs<FName,TOptional<FString>,true>
+        ]
+		for (auto TagIt = Other.TagsAndValues.CreateConstIterator(); TagIt; ++TagIt)
+		                                      ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Map.h.inl(856,17): note: while compiling class template member function 'TMapBase<KeyType,ValueType,SetAllocator,KeyFuncs>::TBaseIterator<true>::TBaseIterator(const TMapBase<KeyType,ValueType,SetAllocator,KeyFuncs> &)'
+        with
+        [
+            KeyType=FName,
+            ValueType=TOptional<FString>,
+            SetAllocator=FDefaultSetAllocator,
+            KeyFuncs=TDefaultMapHashableKeyFuncs<FName,TOptional<FString>,true>
+        ]
+		[[nodiscard]] explicit UE_FORCEINLINE_HINT TBaseIterator(MapType& Map)
+		              ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Map.h.inl(987,3): note: see the first reference to 'TMapBase<KeyType,ValueType,SetAllocator,KeyFuncs>::TBaseIterator<true>::TBaseIterator' in 'TMapBase<KeyType,ValueType,SetAllocator,KeyFuncs>::CreateConstIterator'
+        with
+        [
+            KeyType=FName,
+            ValueType=TOptional<FString>,
+            SetAllocator=FDefaultSetAllocator,
+            KeyFuncs=TDefaultMapHashableKeyFuncs<FName,TOptional<FString>,true>
+        ]
+		return TConstIterator(*this);
+		^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\AssetRegistry\ARFilter.h(107,41): note: see the first reference to 'TMapBase<KeyType,ValueType,SetAllocator,KeyFuncs>::CreateConstIterator' in 'FARFilter::Append'
+        with
+        [
+            KeyType=FName,
+            ValueType=TOptional<FString>,
+            SetAllocator=FDefaultSetAllocator,
+            KeyFuncs=TDefaultMapHashableKeyFuncs<FName,TOptional<FString>,true>
+        ]
+		for (auto TagIt = Other.TagsAndValues.CreateConstIterator(); TagIt; ++TagIt)
+		                                      ^
+[4/50] Compile [x64] Module.SeaplaneVRTests.gen.cpp
+[5/50] Compile [x64] InputContractTest.cpp
+[6/50] Compile [x64] NullModeTest.cpp
+[7/50] Compile [x64] SeaplaneAuditLibrary.cpp
+[8/50] Compile [x64] JourneyClientBoardingTest.cpp
+[9/50] Compile [x64] SeaplaneChaosRegressionProbe.cpp
+[10/50] Compile [x64] SeaplaneChaosRegressionTest.cpp
+[11/50] Compile [x64] SeaplaneCommandBridgeTest.cpp
+[12/50] Compile [x64] SeaplaneFlightRuntimeTest.cpp
+[13/50] Compile [x64] SeaplaneFoliagePilotAuditLibrary.cpp
+[14/50] Compile [x64] SeaplaneGangwayMathTest.cpp
+[15/50] Compile [x64] SeaplaneMooringBindingTest.cpp
+[16/50] Compile [x64] SeaplaneMooringPolicyTest.cpp
+[17/50] Compile [x64] SeaplaneNavigationAuditLibrary.cpp
+[18/50] Compile [x64] SeaplanePresentationMathTest.cpp
+[19/50] Compile [x64] SeaplaneVRTests.cpp
+[20/50] Compile [x64] SeaplaneSeatMathTest.cpp
+[21/50] Compile [x64] WaterProviderTest.cpp
+[22/50] Compile [x64] FlightInputRouterComponent.cpp
+[23/50] Compile [x64] GeneratedWaterProvider.cpp
+[24/50] Compile [x64] SeaplaneChaosAdapterSpikeTest.cpp
+[25/50] Compile [x64] JourneyInputConfig.cpp
+[26/50] Compile [x64] JourneyPromptPresentation.cpp
+[27/50] Compile [x64] Module.SeaplaneVR.cpp
+[28/50] Compile [x64] SeaplaneAircraftBodyComponent.cpp
+[29/50] Compile [x64] SeaplaneAircraft.cpp
+[30/50] Compile [x64] SeaplaneAircraftPresentationComponent.cpp
+[31/50] Compile [x64] SeaplaneFlightGameMode.cpp
+[32/50] Compile [x64] SeaplaneFlightKernel.cpp
+[33/50] Compile [x64] SeaplaneFlightModelComponent.cpp
+[34/50] Compile [x64] SeaplaneFlightSnapshots.cpp
+[35/50] Compile [x64] SeaplaneChaosAdapter.cpp
+[36/50] Compile [x64] SeaplaneGangway.cpp
+[37/50] Compile [x64] SeaplaneHydrodynamicsComponent.cpp
+[38/50] Compile [x64] SeaplaneFlightRuntime.cpp
+[39/50] Compile [x64] SeaplaneJourneyGameMode.cpp
+[40/50] Compile [x64] SeaplaneJourneyAircraft.cpp
+[41/50] Compile [x64] SeaplaneJourneyBootObserver.cpp
+[42/50] Compile [x64] SeaplaneScriptedPilot.cpp
+[43/50] Compile [x64] SeaplaneNullModeSubsystem.cpp
+[44/50] Compile [x64] SeaplaneVR.cpp
+[45/50] Compile [x64] SeaplaneVRGameModeBase.cpp
+[46/50] Compile [x64] WaterSurfaceSubsystem.cpp
+[47/50] Compile [x64] WaterWaveFacade.cpp
+[48/50] Compile [x64] VRExplorerCharacter.cpp
+Total time in Unreal Build Accelerator local executor: 282.66 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 285.76 seconds
+Trace written to file C:\Users\User\AppData\Local\UnrealBuildTool\Trace.uba with size 44.1kb
+Took 285.97s to run dotnet.exe, ExitCode=6
+UnrealBuildTool failed. See log for more details. (C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-SeaplaneVREditor-Win64-Development.txt)
+AutomationTool executed for 0h 4m 47s
+AutomationTool exiting with ExitCode=6 (6)
+BUILD FAILED
