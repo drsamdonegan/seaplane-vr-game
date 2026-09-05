@@ -10,6 +10,7 @@ class ASeaplaneJourneyAircraft;
 class UCameraComponent;
 class UEnhancedInputComponent;
 class UMotionControllerComponent;
+class UJourneyPromptLayer;
 
 UENUM(BlueprintType)
 enum class EExplorerState : uint8
@@ -48,6 +49,7 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="XR") TObjectPtr<UMotionControllerComponent> LeftAim;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="XR") TObjectPtr<UMotionControllerComponent> RightAim;
     UPROPERTY(VisibleAnywhere, Category="XR") TObjectPtr<USeaplaneSeatFollowComponent> SeatFollow;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<UJourneyPromptLayer> PromptLayer;
     UPROPERTY(EditDefaultsOnly, Category="Input") TObjectPtr<UJourneyInputConfig> InputConfig;
     UPROPERTY(EditDefaultsOnly, Category="Input") bool bEnableDesktopFlightFallback = false;
     // Explicit -flat development camera. This is never a tracked HMD or a VR acceptance path.
@@ -72,7 +74,8 @@ public:
     // Local fallback requires an explicit measured tracking-space floor plane. Neither
     // guessed standing eye height nor ResetOrientationAndPosition is a floor calibration.
     UFUNCTION(BlueprintCallable, Category="XR") bool ConfirmMeasuredLocalFloor(float FloorZInTrackingCm);
-    UFUNCTION(BlueprintImplementableEvent, Category="Journey") void OnJourneyPrompt(EExplorerState NewState, const FString& Message);
+    UFUNCTION(BlueprintNativeEvent, Category="Journey") void OnJourneyPrompt(EExplorerState NewState, const FString& Message);
+    virtual void OnJourneyPrompt_Implementation(EExplorerState NewState, const FString& Message);
     void UpdateSeatAfterPhysics(float DeltaSeconds);
 
 private:

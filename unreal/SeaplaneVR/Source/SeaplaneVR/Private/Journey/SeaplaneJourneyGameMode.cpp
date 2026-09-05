@@ -8,6 +8,7 @@
 #include "GameFramework/PlayerStart.h"
 #include "Journey/SeaplaneJourneyAircraft.h"
 #include "Journey/VRExplorerCharacter.h"
+#include "Journey/JourneyPromptPresentation.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogJourneyBoot, Log, All);
 
@@ -15,6 +16,7 @@ ASeaplaneJourneyGameMode::ASeaplaneJourneyGameMode()
 {
     DefaultPawnClass = AVRExplorerCharacter::StaticClass();
     PlayerControllerClass = ASeaplaneVRPlayerController::StaticClass();
+    HUDClass = AJourneyPromptHUD::StaticClass();
 }
 
 void ASeaplaneJourneyGameMode::StartPlay()

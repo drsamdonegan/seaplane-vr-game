@@ -16,6 +16,7 @@
 #include "IXRTrackingSystem.h"
 #include "Journey/SeaplaneJourneyAircraft.h"
 #include "Journey/SeaplaneSeatMath.h"
+#include "Journey/JourneyPromptPresentation.h"
 #include "Misc/CoreDelegates.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
@@ -53,6 +54,8 @@ AVRExplorerCharacter::AVRExplorerCharacter()
     HMD->SetupAttachment(VROrigin);
     HMD->bLockToHmd = true;
     HMD->bUsePawnControlRotation = false;
+    PromptLayer = CreateDefaultSubobject<UJourneyPromptLayer>(TEXT("JourneyPrompt"));
+    PromptLayer->SetupAttachment(HMD);
     bFlatDevelopment = FParse::Param(FCommandLine::Get(), TEXT("flat"));
     if (bFlatDevelopment)
     {
@@ -709,6 +712,11 @@ void AVRExplorerCharacter::SetState(EExplorerState Next, const FString& Message)
 {
     State = Next; StateSeconds = 0; ApplyContexts(); OnJourneyPrompt(State, Message);
     UE_LOG(LogVRExplorer, Log, TEXT("JOURNEY_STATE state=%d detail=%s"), static_cast<int32>(State), *Message);
+}
+void AVRExplorerCharacter::OnJourneyPrompt_Implementation(EExplorerState NewState, const FString& Message)
+{
+    if (PromptLayer) PromptLayer->ShowPrompt(Message,
+        NewState != EExplorerState::OnFoot && NewState != EExplorerState::Seated);
 }
 void AVRExplorerCharacter::FadeTo(float Alpha)
 {
