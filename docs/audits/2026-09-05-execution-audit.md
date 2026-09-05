@@ -1,5 +1,23 @@
 # Execution-plan audit — 5 September 2026
 
+**21:23 current checkpoint:** Production island placement and the five detailed
+cockpit replacements persist in a fresh editor. The cockpit recovery verified all
+28 aircraft parts and the full scene; its earlier crashed save/reload remains a
+separate failed operation. The first foliage prototype now passes actual native
+import and fresh-editor source correspondence across four LODs, with its saved
+asset and 56 evidence payloads retained in [the pilot archive](2026-09-05-foliage-native-pilot/verified-prototype-1/manifest.json).
+The other 20 prototypes and forest placement are next.
+
+Build10 passes. Rendered boarding cycle3 now reaches Approaching after a valid
+initial F release, but a combined context/ground/held-key assertion fails before
+boarding. The three-cycle campaign is parked pending source diagnosis. Current
+seat imagery shows the new panel and an obstructive white-looking windscreen;
+explicit red paint and glass materials are being prepared. Visual quality remains
+well below the references. OpenXR1.0 fallback succeeds, followed by SteamVR instance
+path-conformance failure; [the current XR diagnosis](2026-09-05-openxr-instance-diagnosis.md)
+replaces the old version-negotiation explanation. A current package, complete
+journey, frame budget, actual PSVR2 controls and user visual acceptance remain open.
+
 **20:38 current checkpoint:** The retained fixture and full production island now
 have corrected aircraft/Start rotations, independently verified native axes and
 successful fresh-editor persistence. Fixture Start also has a measured2cm margin.
