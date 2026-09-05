@@ -54,6 +54,22 @@ try:
         C.platform_archive(archive_root) == archive_root / "Windows", "Wrong platform archive"))
     (archive_root / "foreign.exe").write_bytes(b"fixture")
     refuse("mixed archive root", lambda: C.platform_archive(archive_root))
+    platform = archive_root / "Windows"
+    for name in ("SeaplaneVR.exe", "SeaplaneVR/Binaries/Win64/SeaplaneVR.exe",
+                 "Manifest_UFSFiles_Win64.txt", "SeaplaneVR/Content/Paks/game.pak",
+                 "SeaplaneVR/Content/Paks/game.utoc", "SeaplaneVR/Content/Paks/game.ucas"):
+        path = platform / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"package fixture")
+    baseline = C.package_inventory(platform)
+    runtime_manifest = platform / "Engine/Saved/Config/Windows/Manifest.ini"
+    runtime_manifest.parent.mkdir(parents=True)
+    runtime_manifest.write_bytes(b"generated config cache")
+    pass_case("known generated engine config manifest", lambda: C.require(
+        C.package_inventory(platform) == baseline, "Generated manifest altered immutable archive"))
+    (runtime_manifest.parent / "foreign.dll").write_bytes(b"foreign")
+    pass_case("other Engine Saved bytes remain visible", lambda: C.require(
+        len(C.package_inventory(platform)) == len(baseline)+1, "Overbroad runtime exclusion"))
     from PIL import Image
     output = fixture / "runtime"
     output.mkdir()
@@ -73,6 +89,8 @@ try:
         floor_impact_normal=[0., 0., 1.], walkable_floor_z=.7,
         physics_observed_generation="1", physics_observed_epoch="1", physics_first_sequence="10",
         physics_last_sequence="12", physics_sequence_delta="2", physics_distinct_samples=3,
+        viewport_has_focus=True, viewport_foreground=True, viewport_width=1280, viewport_height=720,
+        movement_tick_enabled=False,
         physics_first_completed_seconds=1., physics_last_completed_seconds=1.03, physics_completed_delta_seconds=.03)
     snapshot = {"run_id": "host-control", "output_directory": str(output)}
     launch = {"pid": 1234}
@@ -98,6 +116,9 @@ try:
         ("extra active context", lambda n: n["observations"]["active_contexts"].append({"path": asset("IMC_OnFoot"), "priority": 10})),
         ("capsule penetration", lambda n: n["observations"].update(capsule_overlap=True)),
         ("wrong startup state", lambda n: n["observations"].update(journey_state=1)),
+        ("native restart reenabled movement", lambda n: n["observations"].update(movement_mode=1)),
+        ("native restart reenabled tick", lambda n: n["observations"].update(movement_tick_enabled=True)),
+        ("background viewport", lambda n: n["observations"].update(viewport_foreground=False)),
         ("wrong source yaw basis", lambda n: n["observations"].update(shore_start_forward=[1., 0., 0.])),
         ("unwalkable native floor", lambda n: n["observations"].update(floor_impact_normal=[1., 0., 0.])),
         ("single stale physics sample", lambda n: n["observations"].update(physics_distinct_samples=1)),

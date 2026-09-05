@@ -46,3 +46,24 @@ lines103–105 forwards AdditionalCookerOptions. Runtime settings and project de
 are unchanged. Keeping cooked packages on disk allows exact byte verification without
 accepting virtual Zen paths as file hashes. The consumer now requires exactly one
 Windows archive folder. All32 package host controls and34 runtime-target controls pass.
+
+First packaged shore observation (PID35780) loads the correct Journey map/mode, one
+possessed explorer/independent aircraft, supported nonpenetrating floor, exact57 input
+mappings, mooring and fault-free neutral completed physics. Readiness fails because native
+ACharacter::Restart restores MOVE_Walking after initial Suspend; viewport focus also
+fails its composite check. No screenshot was requested. Windows graceful exit returned0
+although the explicit native result is FAIL; the receipt remains authoritative. The
+[raw boot failure](shore-boot1-failure/manifest.json) preserves all results.
+
+All51 original packaged files and complete sources remained unchanged. The game added
+only Engine/Saved/Config/Windows/Manifest.ini; the host now treats that exact generated
+cache as runtime output, while other Engine/Saved files remain inventoried. The runtime
+correction enforces suspended movement after native Restart, preserves SavedFootState,
+clears held controls and requests normal GameOnly input mode. The observer now records
+focus, foreground, viewport dimensions and movement ticking separately. Focus/physics
+predicates and the30-second deadline are unchanged.37 host controls pass; editor build
+and focused tests precede the second native shore run in a refreshed package.
+
+Package creation passed on its third attempt. The refreshed package is a prerequisite
+of the independent shore-startup fix (native boot cycle2/3), not a fourth attempt to
+repeat the resolved packaging failure. ClientBoarding/foliage remain parked3/3.

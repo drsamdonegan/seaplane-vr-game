@@ -179,9 +179,12 @@ def cook_response_contract(text, cooked_root, cooked_rows, root):
 
 def package_inventory(archive):
     # The game may create Saved config/cache files on boot. These are runtime
-    # outputs, never part of the cooked executable/container provenance.
+    # outputs, never part of the cooked executable/container provenance. UE5.8
+    # also writes the exact Engine Saved Manifest.ini observed in boot1. Other
+    # Engine/Saved files remain inventoried; this is not a blanket exclusion.
     result = rows(p for p in tree(archive)
-                  if p.relative_to(archive).parts[:2] != ("SeaplaneVR", "Saved"))
+                  if p.relative_to(archive).parts[:2] != ("SeaplaneVR", "Saved")
+                  and p.relative_to(archive).as_posix() != "Engine/Saved/Config/Windows/Manifest.ini")
     paths = {Path(r["path"]).relative_to(archive).as_posix() for r in result}
     require({"SeaplaneVR.exe", "SeaplaneVR/Binaries/Win64/SeaplaneVR.exe",
              "Manifest_UFSFiles_Win64.txt"} <= paths, "Archive executable/manifest missing")
@@ -393,6 +396,10 @@ def validate_native(native, launch, snapshot, input_hash):
             and observed["movement_mode"] == 0 and observed["journey_state"] == 6 and .99 <= observed["fade_amount"] <= 1
             and observed["prompt_text"] and observed["physics_faults"] == 0 and observed["sea_level_cm"] == 0,
             "Observed startup/floor/physics values disagree")
+    require(observed["viewport_has_focus"] is True and observed["viewport_foreground"] is True
+            and observed["viewport_width"] == 1280 and observed["viewport_height"] == 720
+            and observed["movement_tick_enabled"] is False,
+            "Observed viewport focus/dimensions or suspended movement tick disagree")
     require(observed["water_provider"] and observed["water_provider_class"] == "/Script/SeaplaneVR.FlatWaterProvider",
             "Observed water provider class absent/wrong")
     validate_shore_physics_observation(observed)

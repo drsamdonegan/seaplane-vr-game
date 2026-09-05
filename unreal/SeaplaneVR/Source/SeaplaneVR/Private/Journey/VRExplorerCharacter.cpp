@@ -131,6 +131,18 @@ void AVRExplorerCharacter::BeginPlay()
         : TEXT("Hold still and press Use Right to begin after floor/input/tracking checks"));
 }
 
+void AVRExplorerCharacter::Restart()
+{
+    Super::Restart();
+    if (!HasActorBegunPlay()) return;
+    // ACharacter::Restart restores native default movement after BeginPlay.
+    // Retain the saved on-foot mode, but keep the live capsule stopped until
+    // the player explicitly resumes; a restart also invalidates held inputs.
+    const bool bWasSuspended = State == EExplorerState::Suspended;
+    Suspend(TEXT("Controller restarted; hold still and confirm to resume"));
+    if (bWasSuspended) { ClearControls(); FadeTo(1); }
+}
+
 void AVRExplorerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
     Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -161,6 +173,12 @@ void AVRExplorerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
         }
     }
     ApplyContexts();
+    if (APlayerController* PC = Cast<APlayerController>(GetController()); PC && PC->IsLocalController())
+    {
+        // The native HUD uses semantic actions; mouse/keyboard input belongs to
+        // the game viewport. This does not activate a background OS window.
+        PC->SetInputMode(FInputModeGameOnly());
+    }
 }
 
 void AVRExplorerCharacter::RemoveBindings()
@@ -749,7 +767,15 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
 
 void AVRExplorerCharacter::Suspend(const FString& Reason)
 {
-    if (State == EExplorerState::Suspended) return;
+    if (State == EExplorerState::Suspended)
+    {
+        // State already suspended does not imply native Restart left movement
+        // disabled. Enforce the live invariant without replacing SavedFootState.
+        GetCharacterMovement()->StopMovementImmediately();
+        GetCharacterMovement()->DisableMovement();
+        GetCharacterMovement()->SetComponentTickEnabled(false);
+        return;
+    }
     if (State == EExplorerState::OnFoot || State == EExplorerState::Approaching) SaveFootState();
     ResumeState = bFollowingSeat ? ((State == EExplorerState::SeatedCalibrating || !bSeatCalibrated)
         ? EExplorerState::SeatedCalibrating : EExplorerState::Seated) : EExplorerState::OnFoot;

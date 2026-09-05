@@ -283,6 +283,10 @@ bool USeaplaneJourneyBootObserver::Observe()
         && Aircraft->DockFixture->ConstraintInstance.IsValidConstraintInstance() && !Aircraft->DockFixture->IsBroken());
     Observations->SetStringField(TEXT("aircraft_setup_reason"), SetupReason);
     FViewport* Viewport = World->GetGameViewport() ? World->GetGameViewport()->Viewport : nullptr;
+    Observations->SetBoolField(TEXT("viewport_has_focus"), Viewport && Viewport->HasFocus());
+    Observations->SetBoolField(TEXT("viewport_foreground"), Viewport && Viewport->IsForegroundWindow());
+    Observations->SetNumberField(TEXT("viewport_width"), Viewport ? Viewport->GetSizeXY().X : 0);
+    Observations->SetNumberField(TEXT("viewport_height"), Viewport ? Viewport->GetSizeXY().Y : 0);
     Check(TEXT("real_focused_1280x720_viewport"), Viewport && Viewport->HasFocus() && Viewport->IsForegroundWindow()
         && Viewport->GetSizeXY() == FIntPoint(1280, 720));
     const auto* Move = Explorer->GetCharacterMovement();
@@ -303,6 +307,7 @@ bool USeaplaneJourneyBootObserver::Observe()
     Observations->SetNumberField(TEXT("floor_distance_cm"), Floor.FloorDist);
     Observations->SetBoolField(TEXT("capsule_overlap"), bOverlap);
     Observations->SetNumberField(TEXT("movement_mode"), Move ? static_cast<int32>(Move->MovementMode) : -1);
+    Observations->SetBoolField(TEXT("movement_tick_enabled"), Move && Move->IsComponentTickEnabled());
     Observations->SetNumberField(TEXT("journey_state"), static_cast<int32>(Explorer->GetJourneyState()));
     Check(TEXT("suspended_startup_full_fade"), Explorer->IsFlatDevelopmentMode()
         && Explorer->GetJourneyState() == EExplorerState::Suspended && Move && Move->MovementMode == MOVE_None
