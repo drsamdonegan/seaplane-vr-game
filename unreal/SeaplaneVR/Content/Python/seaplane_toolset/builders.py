@@ -92,9 +92,11 @@ def _inputs(operation, bundle_id):
         script = SCRIPT_ROOT / "make_journey_input.py"
         source.append(SCRIPT_ROOT / "journey_input_profile.py")
         environment = {"SEAPLANE_JOURNEY_INPUT_MODE": "APPLY" if operation == "make_journey_input" else "AUDIT"}
-    elif operation == "import_s21_l1":
-        script = SCRIPT_ROOT / "import_s21_l1.py"
+    elif operation in ("import_s21_l1", "make_journey_aircraft_visual"):
+        script = SCRIPT_ROOT / (operation + ".py")
         source.extend([SCRIPT_ROOT / "import_s21.py", SCRIPT_ROOT / "aircraft_import_profile.py", SCRIPT_ROOT / "aircraft_fbx_names.py"])
+        if operation == "make_journey_aircraft_visual":
+            source.append(SCRIPT_ROOT / "import_s21_l1.py")
         profile = SCRIPT_ROOT / "aircraft_profiles" / "s21_l1_recovered.json"
         data = json.loads(profile.read_text(encoding="utf-8"))
         _require(data.get("profile_id") == "S21-L1-recovered-12234a1-v1", "Unexpected L1 profile")
@@ -175,6 +177,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     _write(receipt_path, receipt)
     if script:
         evidence_key = ("SEAPLANE_AIRCRAFT_IMPORT_EVIDENCE" if operation in ("import_s21_l0", "import_s21_l1")
+                        else "SEAPLANE_JOURNEY_VISUAL_EVIDENCE" if operation == "make_journey_aircraft_visual"
                         else "SEAPLANE_JOURNEY_INPUT_EVIDENCE" if operation in ("make_journey_input", "audit_journey_input")
                         else "SEAPLANE_LIGHTING_EVIDENCE" if operation == "restore_lighting"
                         else "SEAPLANE_WORLD_EVIDENCE")
@@ -193,7 +196,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
-        if operation == "import_s21_l1":
+        if operation in ("import_s21_l1", "make_journey_aircraft_visual"):
             _require(all(receipt["after"][key] == before[key] for key in
                          ("world", "map", "actor_count", "selected_actors", "dirty_packages")),
                      "L1 asset import changed the editor scene or left unsaved packages")
@@ -284,6 +287,12 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def import_s21_l1(run_id: str) -> str:
         """Import the fixed recovered L1 profile into S21_L1; source proof only. Restart and repeat for no-op verification."""
         return _run("import_s21_l1", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def make_journey_aircraft_visual(run_id: str) -> str:
+        """Create or audit the recovered L1 visual Blueprint; no scene, collision or boarding authorization changes."""
+        return _run("make_journey_aircraft_visual", run_id)
 
     @toolset_registry.tool_call
     @staticmethod
