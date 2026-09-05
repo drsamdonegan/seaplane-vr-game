@@ -1,0 +1,156 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "0C001E264C5FC4EE36014F831B865F00",
+			"instanceName": "DANS-PC-29796",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-04.28.57",
+	"succeeded": 5,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.094022497534751892,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Epoch",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Epoch",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C001E264C5FC4EE36014F831B865F00"
+			],
+			"duration": 0.0075167976319789886,
+			"dateTime": "2026.09.05-04.28.57",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Queue",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Queue",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C001E264C5FC4EE36014F831B865F00"
+			],
+			"duration": 0.008170299232006073,
+			"dateTime": "2026.09.05-04.28.57",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ResetBarrier",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.ResetBarrier",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C001E264C5FC4EE36014F831B865F00"
+			],
+			"duration": 0.0081436000764369965,
+			"dateTime": "2026.09.05-04.28.57",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Retirement",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Retirement",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C001E264C5FC4EE36014F831B865F00"
+			],
+			"duration": 0.0081332996487617493,
+			"dateTime": "2026.09.05-04.28.57",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Validity",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Validity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0C001E264C5FC4EE36014F831B865F00"
+			],
+			"duration": 0.0081648007035255432,
+			"dateTime": "2026.09.05-04.28.57",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AdapterExecution",
+			"fullTestPath": "SeaplaneVR.Physics.AdapterExecution",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"0C001E264C5FC4EE36014F831B865F00"
+			],
+			"duration": 0.053893700242042542,
+			"dateTime": "2026.09.05-04.28.57",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Reset is observed after integration and remains neutral' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneChaosAdapterSpikeTest.cpp",
+					"lineNumber": 155,
+					"timestamp": "2026.09.05-04.28.57"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'All four requested frame-interval scenarios executed' to be 4, but it was 1.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneChaosAdapterSpikeTest.cpp",
+					"lineNumber": 370,
+					"timestamp": "2026.09.05-04.28.57"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SEAPLANE_ADAPTER_EVIDENCE path=C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\docs\\audits\\2026-09-05-chaos-adapter-build\\focused-3\\adapter.json status=FAIL",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-04.28.57"
+				}
+			],
+			"warnings": 0,
+			"errors": 2,
+			"artifacts": []
+		}
+	]
+}

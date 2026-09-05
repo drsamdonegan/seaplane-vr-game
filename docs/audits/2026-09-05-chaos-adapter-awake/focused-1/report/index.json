@@ -1,0 +1,132 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "CE7760A241EC3A5604E93B983E5453DA",
+			"instanceName": "DANS-PC-37496",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-04.36.03",
+	"succeeded": 6,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.085714995861053467,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Epoch",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Epoch",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"CE7760A241EC3A5604E93B983E5453DA"
+			],
+			"duration": 0.0072697997093200684,
+			"dateTime": "2026.09.05-04.36.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Queue",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Queue",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"CE7760A241EC3A5604E93B983E5453DA"
+			],
+			"duration": 0.0083827003836631775,
+			"dateTime": "2026.09.05-04.36.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ResetBarrier",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.ResetBarrier",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"CE7760A241EC3A5604E93B983E5453DA"
+			],
+			"duration": 0.0065370984375476837,
+			"dateTime": "2026.09.05-04.36.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Retirement",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Retirement",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"CE7760A241EC3A5604E93B983E5453DA"
+			],
+			"duration": 0.0085120014846324921,
+			"dateTime": "2026.09.05-04.36.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Validity",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Validity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"CE7760A241EC3A5604E93B983E5453DA"
+			],
+			"duration": 0.0080286003649234772,
+			"dateTime": "2026.09.05-04.36.02",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AdapterExecution",
+			"fullTestPath": "SeaplaneVR.Physics.AdapterExecution",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"CE7760A241EC3A5604E93B983E5453DA"
+			],
+			"duration": 0.046984799206256866,
+			"dateTime": "2026.09.05-04.36.02",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SEAPLANE_ADAPTER_EVIDENCE path=C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\docs\\audits\\2026-09-05-chaos-adapter-awake\\focused-1\\adapter.json status=PASS",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-04.36.02"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

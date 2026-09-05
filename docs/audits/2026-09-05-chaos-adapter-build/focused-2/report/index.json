@@ -1,0 +1,168 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "E57AD0E04F3D8D9BCA441C8816E9247F",
+			"instanceName": "DANS-PC-16224",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-04.24.23",
+	"succeeded": 5,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.10031770169734955,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Epoch",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Epoch",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E57AD0E04F3D8D9BCA441C8816E9247F"
+			],
+			"duration": 0.0075969025492668152,
+			"dateTime": "2026.09.05-04.24.23",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Queue",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Queue",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E57AD0E04F3D8D9BCA441C8816E9247F"
+			],
+			"duration": 0.0081532001495361328,
+			"dateTime": "2026.09.05-04.24.23",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ResetBarrier",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.ResetBarrier",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E57AD0E04F3D8D9BCA441C8816E9247F"
+			],
+			"duration": 0.007711898535490036,
+			"dateTime": "2026.09.05-04.24.23",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Retirement",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Retirement",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E57AD0E04F3D8D9BCA441C8816E9247F"
+			],
+			"duration": 0.0077775008976459503,
+			"dateTime": "2026.09.05-04.24.23",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Validity",
+			"fullTestPath": "SeaplaneVR.Physics.CommandBridge.Validity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E57AD0E04F3D8D9BCA441C8816E9247F"
+			],
+			"duration": 0.008185800164937973,
+			"dateTime": "2026.09.05-04.24.23",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AdapterExecution",
+			"fullTestPath": "SeaplaneVR.Physics.AdapterExecution",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"E57AD0E04F3D8D9BCA441C8816E9247F"
+			],
+			"duration": 0.060892399400472641,
+			"dateTime": "2026.09.05-04.24.23",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Reset is observed after integration and remains neutral' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneChaosAdapterSpikeTest.cpp",
+					"lineNumber": 155,
+					"timestamp": "2026.09.05-04.24.23"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Command publication accepted' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneChaosAdapterSpikeTest.cpp",
+					"lineNumber": 146,
+					"timestamp": "2026.09.05-04.24.23"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'All four requested frame-interval scenarios executed' to be 4, but it was 1.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneChaosAdapterSpikeTest.cpp",
+					"lineNumber": 341,
+					"timestamp": "2026.09.05-04.24.23"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "SEAPLANE_ADAPTER_EVIDENCE path=C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\docs\\audits\\2026-09-05-chaos-adapter-build\\focused-2\\adapter.json status=FAIL",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-04.24.23"
+				}
+			],
+			"warnings": 0,
+			"errors": 3,
+			"artifacts": []
+		}
+	]
+}

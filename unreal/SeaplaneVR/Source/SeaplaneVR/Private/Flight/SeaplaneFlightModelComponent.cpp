@@ -4,6 +4,8 @@
 #include "Engine/World.h"
 #include "Flight/FlightInputRouterComponent.h"
 #include "Flight/SeaplaneAircraftDataAsset.h"
+#include "Flight/SeaplaneAircraftBodyComponent.h"
+#include "Misc/CoreDelegates.h"
 #include "Water/SeaplaneHydrodynamicsComponent.h"
 #include "Water/WaterSurfaceSubsystem.h"
 
@@ -21,16 +23,46 @@ USeaplaneFlightModelComponent::USeaplaneFlightModelComponent()
 {
     PrimaryComponentTick.bCanEverTick = true;
     PrimaryComponentTick.TickGroup = TG_PrePhysics;
+    PostPhysicsTick.Target = this;
+    PostPhysicsTick.bCanEverTick = true;
+    PostPhysicsTick.TickGroup = TG_PostPhysics;
+    PostPhysicsTick.EndTickGroup = TG_PostPhysics;
     CustomPhysics.BindUObject(this, &USeaplaneFlightModelComponent::CalculateCustomPhysics);
 }
 
 void USeaplaneFlightModelComponent::Configure(UPrimitiveComponent* InBody, USeaplaneAircraftDataAsset* InData,
-    UFlightInputRouterComponent* InInput, USeaplaneHydrodynamicsComponent* InHydro)
+    UFlightInputRouterComponent* InInput, USeaplaneHydrodynamicsComponent* InHydro, bool bLegacyImmediateDiagnostic)
 {
+    check(IsInGameThread());
+    if (!RetirePhysics()) return;
+    if (auto* Prior = Cast<USeaplaneAircraftBodyComponent>(Body)) Prior->BeforePhysicsStateDestroy.Remove(BodyDestroyHandle);
     Body = InBody;
     Data = InData;
     Input = InInput;
     Hydro = InHydro;
+    bLegacyDiagnostic = bLegacyImmediateDiagnostic;
+    bEnding = false; bActivationFailed = false;
+    bActive.Store(true);
+    if (!bLegacyDiagnostic)
+    {
+        auto* ManagedBody = Cast<USeaplaneAircraftBodyComponent>(Body);
+        if (!ManagedBody)
+        {
+            UE_LOG(LogSeaplaneFlight, Error, TEXT("FLIGHT_ACTIVATION_REFUSED requires body with pre-destruction retirement hook"));
+            bActivationFailed = true; return;
+        }
+        BodyDestroyHandle = ManagedBody->BeforePhysicsStateDestroy.AddLambda([this]()
+        {
+            ensureMsgf(RetirePhysics(), TEXT("Flight callback could not detach before body destruction"));
+            bResetRequested = true;
+        });
+        if (!WorldTearDownHandle.IsValid()) WorldTearDownHandle = FWorldDelegates::OnWorldBeginTearDown.AddUObject(this, &USeaplaneFlightModelComponent::OnWorldTearDown);
+        if (!DeactivatedHandle.IsValid()) DeactivatedHandle = FCoreDelegates::ApplicationWillDeactivateDelegate.AddUObject(this, &USeaplaneFlightModelComponent::OnApplicationDeactivated);
+        if (!ReactivatedHandle.IsValid()) ReactivatedHandle = FCoreDelegates::ApplicationHasReactivatedDelegate.AddUObject(this, &USeaplaneFlightModelComponent::OnApplicationReactivated);
+    }
+    RequestNeutralReset();
+    UE_LOG(LogSeaplaneFlight, Display, TEXT("FLIGHT_EXECUTION_PATH mode=%s"),
+        bLegacyDiagnostic ? TEXT("legacy_immediate_diagnostic") : TEXT("synchronous_chaos"));
 }
 
 void USeaplaneFlightModelComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
@@ -40,6 +72,7 @@ void USeaplaneFlightModelComponent::TickComponent(float DeltaTime, ELevelTick Ti
     {
         return;
     }
+    if (!bLegacyDiagnostic) { TickSolverPath(); return; }
     if (Water == nullptr)
     {
         Water = GetWorld() ? GetWorld()->GetSubsystem<UWaterSurfaceSubsystem>() : nullptr;
@@ -65,6 +98,12 @@ void USeaplaneFlightModelComponent::TickComponent(float DeltaTime, ELevelTick Ti
     Telemetry.HeadingDeg = Rot.Yaw;
     Telemetry.ThrustN = LastThrustN;
     Telemetry.LiftN = LastLiftN;
+    Telemetry.BuoyancyN = LastBuoyancyN;
+    Telemetry.PlaningLiftN = LastPlaningLiftN;
+    Telemetry.WaterFormAndSkinDragN = LastWaterDragN;
+    Telemetry.DisplacedVolumeM3 = LastDisplacedVolumeM3;
+    Telemetry.WettedAreaM2 = LastWettedAreaM2;
+    Telemetry.ClampedWaterPanels = LastClampedWaterPanels;
     Telemetry.WetProbes = LastWetProbes;
     Telemetry.Substeps = SubstepCount.Load();
     Telemetry.bSawNonFinite = bNonFinite.Load();
@@ -83,7 +122,14 @@ void USeaplaneFlightModelComponent::TickComponent(float DeltaTime, ELevelTick Ti
 
 void USeaplaneFlightModelComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+    bEnding = true;
+    ensure(RetirePhysics());
     bActive.Store(false);
+    FWorldDelegates::OnWorldBeginTearDown.Remove(WorldTearDownHandle);
+    FCoreDelegates::ApplicationWillDeactivateDelegate.Remove(DeactivatedHandle);
+    FCoreDelegates::ApplicationHasReactivatedDelegate.Remove(ReactivatedHandle);
+    WorldTearDownHandle.Reset(); DeactivatedHandle.Reset(); ReactivatedHandle.Reset();
+    if (auto* Managed = Cast<USeaplaneAircraftBodyComponent>(Body)) Managed->BeforePhysicsStateDestroy.Remove(BodyDestroyHandle);
     Super::EndPlay(EndPlayReason);
 }
 
@@ -169,12 +215,21 @@ void USeaplaneFlightModelComponent::CalculateCustomPhysics(float DeltaTime, FBod
     int32 WetProbes = 0;
     FVector HydroForceWorld = FVector::ZeroVector;
     FVector HydroTorqueWorld = FVector::ZeroVector;
+    LastBuoyancyN = LastPlaningLiftN = LastWaterDragN = 0.0f;
+    LastDisplacedVolumeM3 = LastWettedAreaM2 = 0.0f;
+    LastClampedWaterPanels = 0;
     if (Hydro != nullptr && Water != nullptr)
     {
         const USeaplaneHydrodynamicsComponent::FProbeReport R = Hydro->Accumulate(BI, D, Water, In.WorldTime);
         WetProbes = R.WetProbes;
         HydroForceWorld = R.ForceN;
         HydroTorqueWorld = R.TorqueNm;
+        LastBuoyancyN = R.BuoyancyN;
+        LastPlaningLiftN = R.PlaningLiftN;
+        LastWaterDragN = R.DragN;
+        LastDisplacedVolumeM3 = R.DisplacedVolumeM3;
+        LastWettedAreaM2 = R.WettedAreaM2;
+        LastClampedWaterPanels = R.ClampedPanels;
     }
 
     // ---- one force, one torque -------------------------------------------------------------------

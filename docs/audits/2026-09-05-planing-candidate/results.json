@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "acceptance_eligible": false,
+  "kind": "independent longitudinal SI model, not Unreal execution",
+  "physical_invariants": "PASS",
+  "simulation_prediction": {
+    "target_reached_s": 35.39999999999992,
+    "returned_below3m_s": 59.90000000000021,
+    "first_airborne_s": 14.399999999999991,
+    "first_airborne_x_m": 235.35230228365214,
+    "maximum_speed_mps": 86.17324968916685,
+    "maximum_altitude_m": 454.0757091544096,
+    "minimum_altitude_m": -6.508014808443335,
+    "maximum_pitch_deg": 69.23097561301388,
+    "clamped_panel_samples": 5
+  },
+  "unchanged_open_loop_smoke_prediction": "FAIL: floor penetration after steep impact; do not promote target reach alone",
+  "panel_count": 10,
+  "inertia_yy_assumed_kg_m2": 8073.333333333332,
+  "limitations": [
+    "No engine collision, mass/inertia readback, roll/yaw, waves, XR or integration bridge.",
+    "Equation transcription requires source review; this does not compile or execute the C++.",
+    "Current smoke schedule retained, including cutoff at45s; wall/solver clock mismatch remains unresolved."
+  ],
+  "source_bindings": [
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-route-audit\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneAircraftDataAsset.h",
+      "sha256": "2b36362db22cdd831b37ebf8e01f08f4f4c36896b7dcb01fa9fb3863feacacf0"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-route-audit\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Water\\SeaplaneHydrodynamicsComponent.cpp",
+      "sha256": "7826074f292b59c6aaaee2d792371d4387e00530c6b0be313bd91c410513437f"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-route-audit\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneFlightModelComponent.cpp",
+      "sha256": "3ea4b2b0e9475aa1674fa1a4917a9dec1fe02abdeba7726a87d78a0689738d11"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-route-audit\\docs\\audits\\2026-09-05-planing-candidate\\check_math.py",
+      "sha256": "c00aa23e665115c227cda7a1f88638d690a1e6cdba127f4b159790e019efb9d8"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-route-audit\\docs\\audits\\2026-09-05-planing-candidate\\trajectory.csv",
+      "sha256": "78e2948acd5afdefd5672a51a25f40dc7523cd393681d0de027f2d4a68436bed"
+    }
+  ]
+}

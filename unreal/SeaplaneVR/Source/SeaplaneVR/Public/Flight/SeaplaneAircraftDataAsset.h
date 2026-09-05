@@ -4,11 +4,28 @@
 #include "Engine/DataAsset.h"
 #include "SeaplaneAircraftDataAsset.generated.h"
 
+// Effective volume and pressure-area samples. Positions describe the shaped keel, not
+// the four visual debug markers. SI units; eight hull strips and two tip-float panels.
+USTRUCT(BlueprintType)
+struct FSeaplaneWaterPanel
+{
+    GENERATED_BODY()
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) FVector OffsetM = FVector::ZeroVector;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) float VolumeM3 = 0.0f;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) float HeightM = 1.0f;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) float AreaM2 = 0.0f;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) bool bPlaning = false;
+
+    FSeaplaneWaterPanel() = default;
+    FSeaplaneWaterPanel(FVector Position, float Volume, float Height, float Area, bool bPressure)
+        : OffsetM(Position), VolumeM3(Volume), HeightM(Height), AreaM2(Area), bPlaning(bPressure) {}
+};
+
 // Every number the aircraft's physics reads. SI units throughout (metres, kilograms, newtons,
 // seconds); the components convert to Unreal's centimetres exactly once at the boundary
-// (D-008). Pass 0 defaults are the S.21's design values from scripts/aircraft/s21_params.json
-// and s21_flight.json; make_data_asset.py writes DA_S21 from those files -- the defaults here
-// are what a test gets when no asset is assigned, and must match the JSON.
+// (D-008). Geometry/mass originate in scripts/aircraft/s21_params.json. These class defaults
+// are the active fallback when no DA is assigned. The planing coefficients below are an
+// unaccepted source candidate; authored DA provenance/calibration remains a P1.H requirement.
 UCLASS(BlueprintType)
 class SEAPLANEVR_API USeaplaneAircraftDataAsset : public UPrimaryDataAsset
 {
@@ -46,8 +63,12 @@ public:
 
     // Torque axis signs: +1 or -1 so that "nose-up / roll-right / yaw-right positive" maps onto
     // Unreal's body axes. Measured by the flight smoke test, never assumed (GAME-RUNBOOK P0.H1).
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero|Moments") float PitchTorqueSign = 1.0f;
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero|Moments") float RollTorqueSign = 1.0f;
+    // +Rotator pitch (nose up) maps to -Y angular-vector torque in Unreal. Keep rate
+    // conversion paired with torque conversion so CmQ remains dissipative for either sign.
+    // Source-grounded candidate; the isolated dry-axis engine test must confirm it.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero|Moments") float PitchTorqueSign = -1.0f;
+    // Rotator roll has the same axis-angle inversion as pitch (Rotator.h:26-32).
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero|Moments") float RollTorqueSign = -1.0f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero|Moments") float YawTorqueSign = 1.0f;
 
     // ---- engine (Pass 0: thrust = throttle * Tmax * (1 - ThrustFalloff * V / VRef)) --------
@@ -56,14 +77,32 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine") float ThrustVRefMps = 90.0f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine") float PropRpmMax = 1900.0f;
 
-    // ---- hydrodynamics (Pass 0: four buoyancy probes) ----------------------------------------
+    // ---- hydrodynamics: geometry-aware displacement and continuous planing -----------------
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float WaterDensity = 1000.0f;
-    // probe offsets in AIRCRAFT space, metres, X forward / Y right / Z up (Unreal handedness)
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") TArray<FVector> ProbeOffsetsM = {
-        FVector(3.6f, 0.0f, -0.55f), FVector(-3.0f, 0.0f, -0.55f),
-        FVector(0.1f, -4.4f, -0.55f), FVector(0.1f, 4.4f, -0.55f)};
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float ProbeVolumeM3 = 0.6f;      // each; 4 x 0.6 = 2.4 m3 displacement
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float ProbeHeightM = 1.0f;       // depth at which a probe is fully immersed
+    // X forward / Y right / Z up. Keel samples follow the L1 hull's 8.2m envelope,
+    // raised afterbody and -0.4m step. Effective volumes remain tuning candidates.
+    // Aft-of-step hull panels retain hydrostatic support but have no planing pressure.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") TArray<FSeaplaneWaterPanel> WaterPanels = {
+        FSeaplaneWaterPanel(FVector(-3.5875f, 0.0f, 0.32012f), 0.10368f, 1.0f, 0.23039f, false),
+        FSeaplaneWaterPanel(FVector(-2.5625f, 0.0f, -0.07131f), 0.25266f, 1.0f, 0.56147f, false),
+        FSeaplaneWaterPanel(FVector(-1.5375f, 0.0f, -0.32749f), 0.39528f, 1.0f, 0.87839f, false),
+        FSeaplaneWaterPanel(FVector(-0.5125f, 0.0f, -0.39000f), 0.51674f, 1.0f, 1.14832f, false),
+        FSeaplaneWaterPanel(FVector(0.5125f, 0.0f, -0.55000f), 0.55350f, 1.0f, 1.23000f, true),
+        FSeaplaneWaterPanel(FVector(1.5375f, 0.0f, -0.53271f), 0.55097f, 1.0f, 1.22438f, true),
+        FSeaplaneWaterPanel(FVector(2.5625f, 0.0f, -0.39124f), 0.47508f, 1.0f, 1.05573f, true),
+        FSeaplaneWaterPanel(FVector(3.5875f, 0.0f, -0.01474f), 0.21223f, 1.0f, 0.47162f, true),
+        FSeaplaneWaterPanel(FVector(0.1f, -4.4f, -0.55f), 0.08f, 0.4f, 0.45f, true),
+        FSeaplaneWaterPanel(FVector(0.1f, 4.4f, -0.55f), 0.08f, 0.4f, 0.45f, true)};
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float PlaningWettingDepthM = 0.15f;
+    // Effective pressure coefficient against bottom-incidence angle, degrees. This
+    // bounded design curve is not claimed as a validated Savitsky/S.21 coefficient set.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") TArray<FVector2D> PlaningLiftCurve = {
+        FVector2D(0.0f, 0.0f), FVector2D(2.0f, 0.025f), FVector2D(4.0f, 0.05f),
+        FVector2D(6.0f, 0.075f), FVector2D(10.0f, 0.11f), FVector2D(16.0f, 0.12f)};
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float PlaningSkinFrictionCd = 0.004f;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float WaterLateralDragMultiplier = 4.0f;
+    // Existing per-0.6m3 coefficients retain their scale when the panel count changes.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float WaterReferenceVolumeM3 = 0.6f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float ProbeDampingNsPerM = 2500.0f;
     // per wet probe, horizontal. 400 capped the takeoff run at 7.5 m/s under full thrust (smoke
     // test cycle 1, 2026-09-04: 4 x 400 x 7.5 x 0.58 immersion ~ 7 kN = thrust); a hull's linear

@@ -15,6 +15,7 @@
 #include "Flight/FlightInputRouterComponent.h"
 #include "Flight/SeaplaneAircraftDataAsset.h"
 #include "Flight/SeaplaneFlightModelComponent.h"
+#include "Flight/SeaplaneAircraftBodyComponent.h"
 #include "Flight/SeaplaneScriptedPilot.h"
 #include "GameFramework/PlayerController.h"
 #include "HeadMountedDisplayFunctionLibrary.h"
@@ -65,7 +66,7 @@ ASeaplaneAircraft::ASeaplaneAircraft()
 {
     PrimaryActorTick.bCanEverTick = false;
 
-    PhysicsBody = CreateDefaultSubobject<UBoxComponent>(TEXT("PhysicsBody"));
+    PhysicsBody = CreateDefaultSubobject<USeaplaneAircraftBodyComponent>(TEXT("PhysicsBody"));
     SetRootComponent(PhysicsBody);
     PhysicsBody->InitBoxExtent(FVector(410.0f, 60.0f, 70.0f));
     PhysicsBody->SetCollisionProfileName(TEXT("PhysicsActor"));
@@ -160,7 +161,8 @@ void ASeaplaneAircraft::BeginPlay()
     ConfigureMass();
     AttachVisualParts();
     ConfigureSeatedTracking();
-    FlightModel->Configure(PhysicsBody, Data, InputRouter, Hydro);
+    FlightModel->Configure(PhysicsBody, Data, InputRouter, Hydro,
+        FParse::Param(FCommandLine::Get(), TEXT("SeaplaneLegacyImmediatePhysics")));
     ScriptedPilot->SetTarget(InputRouter);
     if (USeaplaneNullModeSubsystem* NullModes = GetWorld()->GetSubsystem<USeaplaneNullModeSubsystem>())
     {

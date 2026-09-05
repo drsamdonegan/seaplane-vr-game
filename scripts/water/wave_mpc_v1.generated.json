@@ -1,0 +1,579 @@
+{
+  "version": 1,
+  "asset_path": "/Game/SeaplaneVR/Water/MPC_WaveV1.MPC_WaveV1",
+  "schema_sha256": "674f8f0b32f9fa84d62909fb43b6c9a687021e1161013fe9891b3c51c9ad6f2d",
+  "equation_sha256": "70f9fb4e7df7d5e6e37b9c2a93135e3e8a570b153e22497a1d8c358104909f54",
+  "shader_include": "/SeaplaneVR/Private/WaveMPCV1.generated.ush",
+  "scalars": [
+    {
+      "name": "WaveV1_Ready",
+      "default": 0.0
+    }
+  ],
+  "vectors": [
+    {
+      "name": "WaveV1_Global",
+      "fields": [
+        "SeaLevelM",
+        "0",
+        "WaveCount",
+        "SchemaVersion"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_AnchorHigh",
+      "fields": [
+        "anchor_x_high",
+        "anchor_y_high",
+        "0",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_AnchorLow",
+      "fields": [
+        "anchor_x_low",
+        "anchor_y_low",
+        "0",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Exposure0",
+      "fields": [
+        "LagoonCenterX",
+        "LagoonCenterY",
+        "LagoonInnerRadiusM",
+        "LagoonOuterRadiusM"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Exposure1",
+      "fields": [
+        "ChannelStartX",
+        "ChannelStartY",
+        "ChannelDirectionX",
+        "ChannelDirectionY"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Exposure2",
+      "fields": [
+        "ChannelLengthM",
+        "ChannelInnerHalfWidthM",
+        "ChannelOuterHalfWidthM",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Schema00",
+      "fields": [
+        "schema_0_low",
+        "schema_0_high",
+        "schema_1_low",
+        "schema_1_high"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Schema01",
+      "fields": [
+        "schema_2_low",
+        "schema_2_high",
+        "schema_3_low",
+        "schema_3_high"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Schema02",
+      "fields": [
+        "schema_4_low",
+        "schema_4_high",
+        "schema_5_low",
+        "schema_5_high"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Schema03",
+      "fields": [
+        "schema_6_low",
+        "schema_6_high",
+        "schema_7_low",
+        "schema_7_high"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave00_A",
+      "fields": [
+        "Waves[0].DirectionX",
+        "Waves[0].DirectionY",
+        "Waves[0].AmplitudeM",
+        "Waves[0].WaveNumberPerM"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave00_B",
+      "fields": [
+        "Waves[0].AngularFrequencyRadps",
+        "Waves[0].PhaseOffsetRad",
+        "Waves[0].CalmResponse",
+        "Waves[0].ChannelResponse"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave00_C",
+      "fields": [
+        "Waves[0].OpenResponse",
+        "Waves[0].Steepness",
+        "0",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave01_A",
+      "fields": [
+        "Waves[1].DirectionX",
+        "Waves[1].DirectionY",
+        "Waves[1].AmplitudeM",
+        "Waves[1].WaveNumberPerM"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave01_B",
+      "fields": [
+        "Waves[1].AngularFrequencyRadps",
+        "Waves[1].PhaseOffsetRad",
+        "Waves[1].CalmResponse",
+        "Waves[1].ChannelResponse"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave01_C",
+      "fields": [
+        "Waves[1].OpenResponse",
+        "Waves[1].Steepness",
+        "0",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave02_A",
+      "fields": [
+        "Waves[2].DirectionX",
+        "Waves[2].DirectionY",
+        "Waves[2].AmplitudeM",
+        "Waves[2].WaveNumberPerM"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave02_B",
+      "fields": [
+        "Waves[2].AngularFrequencyRadps",
+        "Waves[2].PhaseOffsetRad",
+        "Waves[2].CalmResponse",
+        "Waves[2].ChannelResponse"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave02_C",
+      "fields": [
+        "Waves[2].OpenResponse",
+        "Waves[2].Steepness",
+        "0",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave03_A",
+      "fields": [
+        "Waves[3].DirectionX",
+        "Waves[3].DirectionY",
+        "Waves[3].AmplitudeM",
+        "Waves[3].WaveNumberPerM"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave03_B",
+      "fields": [
+        "Waves[3].AngularFrequencyRadps",
+        "Waves[3].PhaseOffsetRad",
+        "Waves[3].CalmResponse",
+        "Waves[3].ChannelResponse"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave03_C",
+      "fields": [
+        "Waves[3].OpenResponse",
+        "Waves[3].Steepness",
+        "0",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave04_A",
+      "fields": [
+        "Waves[4].DirectionX",
+        "Waves[4].DirectionY",
+        "Waves[4].AmplitudeM",
+        "Waves[4].WaveNumberPerM"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave04_B",
+      "fields": [
+        "Waves[4].AngularFrequencyRadps",
+        "Waves[4].PhaseOffsetRad",
+        "Waves[4].CalmResponse",
+        "Waves[4].ChannelResponse"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave04_C",
+      "fields": [
+        "Waves[4].OpenResponse",
+        "Waves[4].Steepness",
+        "0",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave05_A",
+      "fields": [
+        "Waves[5].DirectionX",
+        "Waves[5].DirectionY",
+        "Waves[5].AmplitudeM",
+        "Waves[5].WaveNumberPerM"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave05_B",
+      "fields": [
+        "Waves[5].AngularFrequencyRadps",
+        "Waves[5].PhaseOffsetRad",
+        "Waves[5].CalmResponse",
+        "Waves[5].ChannelResponse"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave05_C",
+      "fields": [
+        "Waves[5].OpenResponse",
+        "Waves[5].Steepness",
+        "0",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave06_A",
+      "fields": [
+        "Waves[6].DirectionX",
+        "Waves[6].DirectionY",
+        "Waves[6].AmplitudeM",
+        "Waves[6].WaveNumberPerM"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave06_B",
+      "fields": [
+        "Waves[6].AngularFrequencyRadps",
+        "Waves[6].PhaseOffsetRad",
+        "Waves[6].CalmResponse",
+        "Waves[6].ChannelResponse"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave06_C",
+      "fields": [
+        "Waves[6].OpenResponse",
+        "Waves[6].Steepness",
+        "0",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave07_A",
+      "fields": [
+        "Waves[7].DirectionX",
+        "Waves[7].DirectionY",
+        "Waves[7].AmplitudeM",
+        "Waves[7].WaveNumberPerM"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave07_B",
+      "fields": [
+        "Waves[7].AngularFrequencyRadps",
+        "Waves[7].PhaseOffsetRad",
+        "Waves[7].CalmResponse",
+        "Waves[7].ChannelResponse"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WaveV1_Wave07_C",
+      "fields": [
+        "Waves[7].OpenResponse",
+        "Waves[7].Steepness",
+        "0",
+        "0"
+      ],
+      "default": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "custom_node": {
+    "inputs": [
+      "LocalXYM",
+      "WaveV1_Ready",
+      "WaveV1_Global",
+      "WaveV1_AnchorHigh",
+      "WaveV1_AnchorLow",
+      "WaveV1_Exposure0",
+      "WaveV1_Exposure1",
+      "WaveV1_Exposure2",
+      "WaveV1_Schema00",
+      "WaveV1_Schema01",
+      "WaveV1_Schema02",
+      "WaveV1_Schema03",
+      "WaveV1_Wave00_A",
+      "WaveV1_Wave00_B",
+      "WaveV1_Wave00_C",
+      "WaveV1_Wave01_A",
+      "WaveV1_Wave01_B",
+      "WaveV1_Wave01_C",
+      "WaveV1_Wave02_A",
+      "WaveV1_Wave02_B",
+      "WaveV1_Wave02_C",
+      "WaveV1_Wave03_A",
+      "WaveV1_Wave03_B",
+      "WaveV1_Wave03_C",
+      "WaveV1_Wave04_A",
+      "WaveV1_Wave04_B",
+      "WaveV1_Wave04_C",
+      "WaveV1_Wave05_A",
+      "WaveV1_Wave05_B",
+      "WaveV1_Wave05_C",
+      "WaveV1_Wave06_A",
+      "WaveV1_Wave06_B",
+      "WaveV1_Wave06_C",
+      "WaveV1_Wave07_A",
+      "WaveV1_Wave07_B",
+      "WaveV1_Wave07_C"
+    ],
+    "output": "height_metres",
+    "additional_outputs": [
+      "WaveNormal",
+      "WaveVelocityMps",
+      "WaveValid"
+    ],
+    "code": "FWaterWaveSnapshot S=SeaplaneWaveV1Unpack(WaveV1_Global,WaveV1_AnchorHigh,WaveV1_AnchorLow,WaveV1_Exposure0,WaveV1_Exposure1,WaveV1_Exposure2,WaveV1_Schema00,WaveV1_Schema01,WaveV1_Schema02,WaveV1_Schema03,WaveV1_Wave00_A,WaveV1_Wave00_B,WaveV1_Wave00_C,WaveV1_Wave01_A,WaveV1_Wave01_B,WaveV1_Wave01_C,WaveV1_Wave02_A,WaveV1_Wave02_B,WaveV1_Wave02_C,WaveV1_Wave03_A,WaveV1_Wave03_B,WaveV1_Wave03_C,WaveV1_Wave04_A,WaveV1_Wave04_B,WaveV1_Wave04_C,WaveV1_Wave05_A,WaveV1_Wave05_B,WaveV1_Wave05_C,WaveV1_Wave06_A,WaveV1_Wave06_B,WaveV1_Wave06_C,WaveV1_Wave07_A,WaveV1_Wave07_B,WaveV1_Wave07_C);\nFWaterWaveSample O=SeaplaneWaveZero();\nbool Valid=WaveV1_Ready>0.5 && SeaplaneWaveEvaluate(S,LocalXYM.x,LocalXYM.y,0.0,O);\nif (!Valid) { O=SeaplaneWaveZero(); O.HeightM=WaveV1_Global.x; }\nWaveNormal=float3(O.NormalX,O.NormalY,O.NormalZ);\nWaveVelocityMps=float3(O.VelocityX,O.VelocityY,O.VelocityZ);\nWaveValid=Valid ? 1.0 : 0.0;\nreturn O.HeightM;\n"
+  },
+  "contract": [
+    "New collection only; existing MPC_Water parameter names/assets are untouched.",
+    "CPU packet rebases phase to the completed physics timestamp; shader local time is exactly zero until the next packet.",
+    "Set all vectors and verify readback before Ready=1; publish one deferred uniform-buffer update on the game thread.",
+    "World-position minus double anchor must happen before narrowing to float; AnchorHigh/Low are available for split world positions.",
+    "Log source schema/equation hashes and packet bytes with clock body/epoch/sequence; HLSL returns WaveValid=0 on inactive or invalid data."
+  ]
+}

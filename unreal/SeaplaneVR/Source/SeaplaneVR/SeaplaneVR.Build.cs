@@ -22,12 +22,14 @@ public class SeaplaneVR : ModuleRules
         PrivateDependencyModuleNames.AddRange(new[]
         {
             "ApplicationCore",
+            "Chaos",
             "DeveloperSettings",
             "Json",
             "JsonUtilities",
             "NavigationSystem",
             "PhysicsCore",
-            "Projects"
+            "Projects",
+            "RenderCore"
         });
     }
 }
