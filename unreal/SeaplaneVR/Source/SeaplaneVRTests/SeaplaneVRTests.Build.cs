@@ -24,5 +24,9 @@ public class SeaplaneVRTests : ModuleRules
             "SeaplaneVR",
             "SeaplaneVROpenXRDiagnostics"
         });
+        // Navigation import readback is an editor-only native bridge; no runtime
+        // game module, solver or material implementation depends on these modules.
+        if (Target.bBuildEditor)
+            PrivateDependencyModuleNames.AddRange(new[] { "Json", "MeshDescription", "StaticMeshDescription", "RenderCore" });
     }
 }
