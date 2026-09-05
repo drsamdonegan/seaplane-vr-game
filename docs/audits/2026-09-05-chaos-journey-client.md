@@ -70,3 +70,20 @@ physics settings. The command columns apply to the next world frame, not the jus
 force sample. Source and binary hash binding belongs to the root-owned launch receipt.
 Preserve the full Automation result, logs and files even on failure. Existing output
 directories are refused; the test never overwrites earlier attempts.
+
+## First actual client attempt and bounded preflight correction
+
+B compiled the new test on its first build, then ran frozen source `494d594`. Attempt
+`b-chaos-client-1` stopped before spawning any aircraft: the preflight treated
+`GameplayDebuggerCategoryReplicator_0.RenderingComp`'s default collision flag as a physical
+obstacle. The saved result has zero trajectory records, so it supplies no flight evidence.
+The full attempt remains in B's `docs/audits/2026-09-05-chaos-client-execution/client-1`.
+
+The corrected check follows installed UE 5.8 APIs: registered physics state, all component
+physics objects, a scene read lock, and `VisitEveryShape` over actual particles' shapes.
+Only a shape with `GetSimEnabled()` is an obstacle. It has no actor-name exclusions and
+still detects static, dynamic and multi-body collision shapes. The spawned production
+aircraft must itself have a simulation shape, providing a positive in-run consequence for
+the same query. The source signatures are in `PhysicsObjectExternalInterface.h` and
+`Chaos/PhysicsObjectInterface.h`; the engine's `PostProcessComponent.cpp` uses the same
+external visitor pattern. Flight/pilot criteria and production physics are unchanged.

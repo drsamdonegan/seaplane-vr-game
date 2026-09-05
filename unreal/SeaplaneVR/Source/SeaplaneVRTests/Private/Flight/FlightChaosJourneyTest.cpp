@@ -25,6 +25,8 @@
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "PhysicsEngine/PhysicsSettings.h"
+#include "PhysicsEngine/PhysicsObjectExternalInterface.h"
+#include "Chaos/ShapeInstance.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
 #include "UObject/UnrealType.h"
@@ -53,6 +55,26 @@ void Neutral(UFlightInputRouterComponent* Router)
     if (!Router) return;
     Router->SetPitch(0); Router->SetRoll(0); Router->SetYaw(0);
     Router->SetThrottle(0); Router->SetEngineRunning(false);
+}
+
+bool HasSimulationShape(UPrimitiveComponent* Component, UWorld* World)
+{
+    if (!Component->IsRegistered() || !Component->IsPhysicsStateCreated()) return false;
+    TArray<Chaos::FConstPhysicsObjectHandle> Objects;
+    for (const auto* Object : Component->GetAllPhysicsObjects())
+        if (Object) Objects.Add(Object);
+    if (Objects.IsEmpty()) return false;
+    bool bFound = false;
+    auto Interface = FPhysicsObjectExternalInterface::LockRead(World->GetPhysicsScene());
+    // Visits only existing particles' actual shapes, including multi-body components.
+    // A default collision flag on a debug drawing component does not create a collider.
+    Interface->VisitEveryShape(Objects, [&](const Chaos::FConstPhysicsObjectHandle,
+        Chaos::TThreadShapeInstance<Chaos::EThreadContext::External>* Shape) -> bool
+    {
+        bFound = Shape && Shape->GetSimEnabled();
+        return bFound;
+    });
+    return bFound;
 }
 
 bool IsRunId(const FString& Value)
@@ -148,8 +170,8 @@ bool Initialize(UWorld* World, FJourney& State)
     for (TActorIterator<AActor> It(World); It; ++It)
     {
         TArray<UPrimitiveComponent*> Components; It->GetComponents(Components);
-        for (const auto* Component : Components)
-            if (Component->K2_IsPhysicsCollisionEnabled())
+        for (auto* Component : Components)
+            if (HasSimulationShape(Component, World))
             { State.Failure = TEXT("unexpected physics collider in flat-water test world: ") + Component->GetPathName(); return false; }
     }
     auto* Water = World->GetSubsystem<UWaterSurfaceSubsystem>();
@@ -172,7 +194,7 @@ bool Initialize(UWorld* World, FJourney& State)
     Neutral(Plane->GetInputRouter());
     auto* Body = Cast<USeaplaneAircraftBodyComponent>(Plane->GetPhysicsBody());
     FBodyInstance* BI = Body ? Body->GetBodyInstance() : nullptr;
-    if (!Body || !BI || !Body->IsSimulatingPhysics() || !Body->IsGravityEnabled()
+    if (!Body || !BI || !HasSimulationShape(Body, World) || !Body->IsSimulatingPhysics() || !Body->IsGravityEnabled()
         || Plane->GetFlightModel()->IsLegacyImmediateDiagnostic()
         || FBodyInstance::ResolveDOFMode(BI->DOFMode) != EDOFMode::SixDOF
         || BI->bLockXTranslation || BI->bLockYTranslation || BI->bLockZTranslation
