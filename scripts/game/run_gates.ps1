@@ -7,7 +7,7 @@
 #   * it never launches Unreal while another UnrealEditor process is alive (see env_check)
 param(
     [switch]$SkipBuild,      # skip BuildEditor + automation tests
-    [switch]$SkipCapture,    # skip capture_shots (use existing renders\game)
+    [switch]$SkipCapture,    # skip capture_shots (current production renders/journey only)
     [switch]$SkipPerf,       # skip perf_probe; cached values remain historical without current input proof
     [switch]$Packaged,       # perf on the packaged exe
     [switch]$NoUba          # measured local compiler fallback; disables UBA detouring
@@ -93,6 +93,40 @@ function Get-PerfMetricGateRows($Summary, [bool]$RunAttempted = $false, $ChildEx
     }
     return [pscustomobject]@{ ready = $ready; reason = $reason; rows = $rows }
 }
+function Get-RequiredClientCampaignGateRows([string]$CataloguePath) {
+    # These identities have distinct rendered/focus/trajectory contracts. No legacy
+    # composite or historical custom result is accepted, and no client is launched here.
+    $expected = @(
+        @('SeaplaneVR.Flight.ChaosJourney', 'flight_chaos_journey'),
+        @('SeaplaneVR.Journey.ClientBoarding', 'journey_client_boarding'),
+        @('SeaplaneVR.Journey.ClientGangway', 'journey_client_gangway')
+    )
+    $errorText = ''
+    $catalogue = $null
+    try {
+        $catalogue = Get-Content -LiteralPath $CataloguePath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+        if ($catalogue.schema_version -ne 1 -or $catalogue.scope -cne 'required-current-client-campaigns' -or
+            $catalogue.automatic_launch -isnot [bool] -or $catalogue.automatic_launch -ne $false -or
+            @($catalogue.campaigns).Count -ne 3) { throw 'Required client campaign catalogue header/inventory differs' }
+        for ($index = 0; $index -lt $expected.Count; $index++) {
+            $entry = $catalogue.campaigns[$index]
+            if ($entry.name -cne $expected[$index][0] -or $entry.key -cne $expected[$index][1] -or
+                $entry.context -cne 'client' -or [string]::IsNullOrWhiteSpace($entry.contract)) {
+                throw "Required client identity/context differs at index $index"
+            }
+        }
+    } catch { $errorText = $_.Exception.Message }
+    $rows = @()
+    foreach ($identity in $expected) {
+        $note = "client/$($identity[1]); separate bounded current-evidence adapter pending; no automatic launch or historical-result acceptance"
+        if ($errorText) { $note += "; catalogue error: $errorText" }
+        $rows += [pscustomobject]@{ gate = 'TEST.' + $identity[0]; state = 'SKIP'; value = 'UNVERIFIED'; need = 'current exact rendered client proof'; note = $note }
+    }
+    $rows += [pscustomobject]@{ gate = 'TEST.journey_coverage'; state = 'FAIL'; value = '0/3 current campaigns';
+        need = '3/3 current campaigns plus 27/27 automated tests';
+        note = 'All 30 required identities comprise 24 editor/common, 3 legacy client, and these 3 current client campaigns. TEST.coverage measures only the automated 27; campaign cap remains in force.' }
+    return $rows
+}
 $expectedTests = @(
     [pscustomobject]@{ name = "SeaplaneVR.Audit.UsedMaterialsBridge"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Content.RequiredMaps"; context = "editor"; key = "editor" },
@@ -100,6 +134,20 @@ $expectedTests = @(
     [pscustomobject]@{ name = "SeaplaneVR.Diagnostics.NullModes.HashContract"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Diagnostics.NullModes.ScopeContract"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Input.Pass0Contract"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Journey.AnalogReleaseContract"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Journey.GangwayMath"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Journey.MooringBinding"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Journey.MooringPolicy"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Journey.PresentationMath"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Journey.SeatTransformContract"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Physics.AdapterExecution"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Physics.CommandBridge.Epoch"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Physics.CommandBridge.Queue"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Physics.CommandBridge.ResetBarrier"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Physics.CommandBridge.Retirement"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Physics.CommandBridge.Validity"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Physics.FlightComponent"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Physics.TorqueComImpulse"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Smoke.ModuleLoad"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Smoke.RendererBaseline"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Smoke.XRPluginPolicy"; context = "editor"; key = "editor" },
@@ -205,11 +253,13 @@ if (Test-Path -LiteralPath $coveragePath -PathType Leaf) {
         $coverageTests = @($coverageArtifact.tests)
         $coverageRuns = @($coverageArtifact.runs)
         if ($coverageArtifact.schema_version -ne 3 -or -not (IsTrueBoolean $coverageArtifact.composite) -or
-            $coverageArtifact.suite -cne "SeaplaneVR.P1.A1.RequiredAutomation") {
+            $coverageArtifact.suite -cne "SeaplaneVR.P1.A1.RequiredAutomation" -or
+            $coverageArtifact.coverage_scope -cne '24_editor_plus_3_legacy_clients' -or
+            $coverageArtifact.separate_required_current_client_campaigns -ne 3) {
             $coverageIntegrityErrors += "not the schema-3 P1.A1 coverage composite"
         }
-        if ($coverageArtifact.required_test_count -ne 13 -or $coverageTests.Count -ne 13) {
-            $coverageIntegrityErrors += "required inventory is not exactly 13 tests"
+        if ($coverageArtifact.required_test_count -ne 27 -or $coverageTests.Count -ne 27) {
+            $coverageIntegrityErrors += "automated inventory is not exactly 27 tests"
         }
         if (-not (EvidenceHashIsCurrent $coverageArtifact.manifest) -or
             [System.IO.Path]::GetFullPath("$($coverageArtifact.manifest.path)") -ine
@@ -275,9 +325,9 @@ if ($null -ne $coverageInvocationExit -and $coverageInvocationExit -ne 0) {
     $coverageStateErrors += "coverage orchestration exited $coverageInvocationExit"
 }
 $coverageState = if ($coverageStateErrors.Count -eq 0) { "PASS" } else { "FAIL" }
-Gate "TEST.coverage" $coverageState "$($coverageTests.Count)/13 named tests" "13/13 current" `
+Gate "TEST.coverage" $coverageState "$($coverageTests.Count)/27 automated named tests" "27/27 automated current" `
     $(if ($coverageStateErrors.Count -eq 0) {
-        "ten editor/common plus three exact client-context runs; product result $($coverageArtifact.product_result)"
+        "24 editor/common plus three legacy client runs only; three additional required current client campaigns are reported separately and remain UNVERIFIED; automated product result $($coverageArtifact.product_result)"
     } else { $coverageStateErrors -join "; " })
 
 foreach ($expected in $expectedTests) {
@@ -305,7 +355,7 @@ foreach ($expected in $expectedTests) {
 }
 
 # ---- 3. look (G-LOOK): captures through the game renderer, then the reference-derived gates ----
-$rendersDir = Join-Path $gameRoot "renders\game"
+$rendersDir = Join-Path $gameRoot "renders/journey"
 if (-not $SkipCapture) {
     if (EditorBusy) { Gate "LOOK.capture" "SKIP" "" "" "another UnrealEditor is running" }
     else {
@@ -336,10 +386,20 @@ $lookReady = $false
 $lookJsonText = $null
 if ($pngs.Count -lt 3) {
     $lookManifestValue = "$($pngs.Count) captures"
-    $lookUnavailableReason = "renders\game has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    $lookUnavailableReason = "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
     $lookAgeNote = $lookUnavailableReason
 } else {
     try {
+        $captureManifest = Get-Content -LiteralPath (Join-Path $rendersDir '_manifest.json') -Raw -ErrorAction Stop |
+            ConvertFrom-Json -ErrorAction Stop
+        $productionMap = Join-Path $gameRoot 'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'
+        if ($captureManifest.map.requested_url -cne '/Game/SeaplaneVR/Maps/L_IslandJourney_V1?game=/Script/SeaplaneVR.SeaplaneJourneyGameMode' -or
+            [IO.Path]::GetFullPath("$($captureManifest.map.path)") -ine [IO.Path]::GetFullPath($productionMap) -or
+            -not (EvidenceHashIsCurrent $captureManifest.map) -or
+            -not (IsTrueBoolean $captureManifest.map.native_loaded_map_verified) -or
+            -not (IsTrueBoolean $captureManifest.acceptance_eligible)) {
+            throw 'Production capture lacks current exact map/native loaded-map and eligible evidence; legacy pixels and requested URL alone cannot satisfy current LOOK rows'
+        }
         # Current grading has its own path. Keep old look.json/lighting reports untouched as
         # labelled historical diagnostics; no previous PASS is a fallback for current evidence.
         $lookJson = Join-Path $gatesDir "look.current.json"
@@ -977,6 +1037,12 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
 } catch {
     Gate "RUNNER.error" "FAIL" "" "complete gate traversal" $_.Exception.Message
 } finally {
+    # Always print the three required current client identities, including on early failure.
+    foreach ($row in @(Get-RequiredClientCampaignGateRows (Join-Path $here 'required_client_campaigns.json'))) {
+        if (@($gates | Where-Object { $_.gate -ceq $row.gate }).Count -eq 0) {
+            Gate $row.gate $row.state $row.value $row.need $row.note
+        }
+    }
     # Preserve all four numeric identities even if an earlier stage or malformed file aborted traversal.
     $perfFallback = Get-PerfMetricGateRows -UnavailableReason "runner stopped before current performance evidence was verified" -Proxy $perfProxy
     foreach ($row in $perfFallback.rows) {
@@ -1001,7 +1067,7 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
             "LOOK catalogue could not be loaded; report inventory is incomplete"
     }
     if (@($gates | Where-Object { $_.gate -eq "TEST.coverage" }).Count -eq 0) {
-        Gate "TEST.coverage" "FAIL" "runner aborted" "13/13 current" `
+        Gate "TEST.coverage" "FAIL" "runner aborted" "27/27 automated current" `
             "run_gates stopped before exact Automation coverage could be evaluated"
     }
     foreach ($expected in $expectedTests) {

@@ -4,9 +4,11 @@
 The Unreal reports say whether tests passed.  The schema-3 launcher composites say
 whether each report was produced by the requested editor/client invocation and is
 still bound to the current harness, project, binaries, source, and map.  This tool
-checks both layers and deliberately keeps these two questions separate:
+checks both layers and deliberately keeps these two questions separate. The three
+additional required current client campaigns are reported separately by run_gates;
+this automated composite is not complete Journey or 30-test coverage:
 
-* ``evidence_complete`` / ``coverage_result``: did all thirteen named tests run in the
+* ``evidence_complete`` / ``coverage_result``: did the 27 automated named tests run in the
   required context with current, exact evidence?
 * ``product_result``: did those tests pass?  A current failing Flight.Smoke report
   is complete coverage and a truthful product failure.
@@ -71,6 +73,20 @@ EDITOR_TESTS: tuple[tuple[str, str], ...] = (
     ("SeaplaneVR.Diagnostics.NullModes.HashContract", "null_modes"),
     ("SeaplaneVR.Diagnostics.NullModes.ScopeContract", "null_modes"),
     ("SeaplaneVR.Input.Pass0Contract", "input"),
+    ("SeaplaneVR.Journey.AnalogReleaseContract", "journey_seat"),
+    ("SeaplaneVR.Journey.GangwayMath", "journey_gangway"),
+    ("SeaplaneVR.Journey.MooringBinding", "journey_binding"),
+    ("SeaplaneVR.Journey.MooringPolicy", "journey_mooring"),
+    ("SeaplaneVR.Journey.PresentationMath", "journey_presentation"),
+    ("SeaplaneVR.Journey.SeatTransformContract", "journey_seat"),
+    ("SeaplaneVR.Physics.AdapterExecution", "physics_adapter"),
+    ("SeaplaneVR.Physics.CommandBridge.Epoch", "physics_bridge"),
+    ("SeaplaneVR.Physics.CommandBridge.Queue", "physics_bridge"),
+    ("SeaplaneVR.Physics.CommandBridge.ResetBarrier", "physics_bridge"),
+    ("SeaplaneVR.Physics.CommandBridge.Retirement", "physics_bridge"),
+    ("SeaplaneVR.Physics.CommandBridge.Validity", "physics_bridge"),
+    ("SeaplaneVR.Physics.FlightComponent", "physics_flight"),
+    ("SeaplaneVR.Physics.TorqueComImpulse", "physics_adapter"),
     ("SeaplaneVR.Smoke.ModuleLoad", "scaffold"),
     ("SeaplaneVR.Smoke.RendererBaseline", "scaffold"),
     ("SeaplaneVR.Smoke.XRPluginPolicy", "scaffold"),
@@ -79,8 +95,16 @@ EDITOR_TESTS: tuple[tuple[str, str], ...] = (
 
 EDITOR_SOURCE_PATHS = {
     "audit": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneAuditLibrary.cpp",
-    "null_modes": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Diagnostics/NullModeTest.cpp",
     "input": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Input/InputContractTest.cpp",
+    "journey_binding": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneMooringBindingTest.cpp",
+    "journey_gangway": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneGangwayMathTest.cpp",
+    "journey_mooring": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneMooringPolicyTest.cpp",
+    "journey_presentation": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplanePresentationMathTest.cpp",
+    "journey_seat": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneSeatMathTest.cpp",
+    "null_modes": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Diagnostics/NullModeTest.cpp",
+    "physics_adapter": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneChaosAdapterSpikeTest.cpp",
+    "physics_bridge": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneCommandBridgeTest.cpp",
+    "physics_flight": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneFlightRuntimeTest.cpp",
     "scaffold": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/SeaplaneVRTests.cpp",
     "water": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Water/WaterProviderTest.cpp",
 }
@@ -1585,6 +1609,8 @@ def compose_coverage(
         "schema_version": EVIDENCE_SCHEMA_VERSION,
         "composite": True,
         "suite": SUITE_NAME,
+        "coverage_scope": "24_editor_plus_3_legacy_clients",
+        "separate_required_current_client_campaigns": 3,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "manifest": artifact(manifest_path),
         "engine_root": str(engine_root),
@@ -1614,7 +1640,8 @@ def _print_summary(payload: dict[str, Any], output: Path) -> None:
         "TEST_COVERAGE "
         f"coverage={payload['coverage_result']} "
         f"product={payload['product_result']} "
-        f"required={payload['required_test_count']}"
+        f"required={payload['required_test_count']} scope=automated_only "
+        "separate_required_current_client_campaigns=3"
     )
     for row in payload["tests"]:
         print(

@@ -74,6 +74,20 @@ $expectedEditorTests = @(
     "SeaplaneVR.Diagnostics.NullModes.HashContract",
     "SeaplaneVR.Diagnostics.NullModes.ScopeContract",
     "SeaplaneVR.Input.Pass0Contract",
+    "SeaplaneVR.Journey.AnalogReleaseContract",
+    "SeaplaneVR.Journey.GangwayMath",
+    "SeaplaneVR.Journey.MooringBinding",
+    "SeaplaneVR.Journey.MooringPolicy",
+    "SeaplaneVR.Journey.PresentationMath",
+    "SeaplaneVR.Journey.SeatTransformContract",
+    "SeaplaneVR.Physics.AdapterExecution",
+    "SeaplaneVR.Physics.CommandBridge.Epoch",
+    "SeaplaneVR.Physics.CommandBridge.Queue",
+    "SeaplaneVR.Physics.CommandBridge.ResetBarrier",
+    "SeaplaneVR.Physics.CommandBridge.Retirement",
+    "SeaplaneVR.Physics.CommandBridge.Validity",
+    "SeaplaneVR.Physics.FlightComponent",
+    "SeaplaneVR.Physics.TorqueComImpulse",
     "SeaplaneVR.Smoke.ModuleLoad",
     "SeaplaneVR.Smoke.RendererBaseline",
     "SeaplaneVR.Smoke.XRPluginPolicy",
@@ -81,8 +95,8 @@ $expectedEditorTests = @(
 )
 if ([int]$manifest.schema_version -ne 1 -or "$($manifest.editor.filter)" -cne "SeaplaneVR" -or
     "$($manifest.editor.evidence)" -cne "gates/editor_tests/editor.json" -or
-    @($manifest.editor.tests).Count -ne 10 -or @($manifest.clients).Count -ne 3) {
-    throw "required_tests.json does not contain the exact P1.A1 10-editor/3-client contract"
+    @($manifest.editor.tests).Count -ne 24 -or @($manifest.clients).Count -ne 3) {
+    throw "required_tests.json does not contain the exact P1.A1 24-editor/3-legacy-client automated contract"
 }
 for ($index = 0; $index -lt $expectedEditorTests.Count; $index++) {
     if ("$($manifest.editor.tests[$index].name)" -cne $expectedEditorTests[$index]) {

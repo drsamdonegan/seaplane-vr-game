@@ -2,7 +2,7 @@
   "schema_version": 1,
   "evidence_schema_version": 3,
   "suite": "SeaplaneVR.P1.A1.RequiredAutomation",
-  "description": "Versioned, identity-based editor and client test inventory. Counts never substitute for a missing named test.",
+  "description": "Exact 24 editor/common plus 3 legacy client automated inventory. Three additional required current client campaigns are independently enumerated in required_client_campaigns.json and remain UNVERIFIED until bounded evidence integration; these 27 tests never stand for all 30.",
   "freshness_tolerance_seconds": 2.0,
   "common_inputs": {
     "required_tests": {
@@ -150,14 +150,54 @@
         "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneAuditLibrary.cpp"
       },
       {
+        "key": "input",
+        "root": "game",
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Input/InputContractTest.cpp"
+      },
+      {
+        "key": "journey_binding",
+        "root": "game",
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneMooringBindingTest.cpp"
+      },
+      {
+        "key": "journey_gangway",
+        "root": "game",
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneGangwayMathTest.cpp"
+      },
+      {
+        "key": "journey_mooring",
+        "root": "game",
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneMooringPolicyTest.cpp"
+      },
+      {
+        "key": "journey_presentation",
+        "root": "game",
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplanePresentationMathTest.cpp"
+      },
+      {
+        "key": "journey_seat",
+        "root": "game",
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneSeatMathTest.cpp"
+      },
+      {
         "key": "null_modes",
         "root": "game",
         "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Diagnostics/NullModeTest.cpp"
       },
       {
-        "key": "input",
+        "key": "physics_adapter",
         "root": "game",
-        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Input/InputContractTest.cpp"
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneChaosAdapterSpikeTest.cpp"
+      },
+      {
+        "key": "physics_bridge",
+        "root": "game",
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneCommandBridgeTest.cpp"
+      },
+      {
+        "key": "physics_flight",
+        "root": "game",
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneFlightRuntimeTest.cpp"
       },
       {
         "key": "scaffold",
@@ -194,6 +234,62 @@
       {
         "name": "SeaplaneVR.Input.Pass0Contract",
         "source_key": "input"
+      },
+      {
+        "name": "SeaplaneVR.Journey.AnalogReleaseContract",
+        "source_key": "journey_seat"
+      },
+      {
+        "name": "SeaplaneVR.Journey.GangwayMath",
+        "source_key": "journey_gangway"
+      },
+      {
+        "name": "SeaplaneVR.Journey.MooringBinding",
+        "source_key": "journey_binding"
+      },
+      {
+        "name": "SeaplaneVR.Journey.MooringPolicy",
+        "source_key": "journey_mooring"
+      },
+      {
+        "name": "SeaplaneVR.Journey.PresentationMath",
+        "source_key": "journey_presentation"
+      },
+      {
+        "name": "SeaplaneVR.Journey.SeatTransformContract",
+        "source_key": "journey_seat"
+      },
+      {
+        "name": "SeaplaneVR.Physics.AdapterExecution",
+        "source_key": "physics_adapter"
+      },
+      {
+        "name": "SeaplaneVR.Physics.CommandBridge.Epoch",
+        "source_key": "physics_bridge"
+      },
+      {
+        "name": "SeaplaneVR.Physics.CommandBridge.Queue",
+        "source_key": "physics_bridge"
+      },
+      {
+        "name": "SeaplaneVR.Physics.CommandBridge.ResetBarrier",
+        "source_key": "physics_bridge"
+      },
+      {
+        "name": "SeaplaneVR.Physics.CommandBridge.Retirement",
+        "source_key": "physics_bridge"
+      },
+      {
+        "name": "SeaplaneVR.Physics.CommandBridge.Validity",
+        "source_key": "physics_bridge"
+      },
+      {
+        "name": "SeaplaneVR.Physics.FlightComponent",
+        "source_key": "physics_flight"
+      },
+      {
+        "name": "SeaplaneVR.Physics.TorqueComImpulse",
+        "source_key": "physics_adapter"
       },
       {
         "name": "SeaplaneVR.Smoke.ModuleLoad",

@@ -33,6 +33,20 @@ $expectedTests = @(
     "SeaplaneVR.Diagnostics.NullModes.HashContract",
     "SeaplaneVR.Diagnostics.NullModes.ScopeContract",
     "SeaplaneVR.Input.Pass0Contract",
+    "SeaplaneVR.Journey.AnalogReleaseContract",
+    "SeaplaneVR.Journey.GangwayMath",
+    "SeaplaneVR.Journey.MooringBinding",
+    "SeaplaneVR.Journey.MooringPolicy",
+    "SeaplaneVR.Journey.PresentationMath",
+    "SeaplaneVR.Journey.SeatTransformContract",
+    "SeaplaneVR.Physics.AdapterExecution",
+    "SeaplaneVR.Physics.CommandBridge.Epoch",
+    "SeaplaneVR.Physics.CommandBridge.Queue",
+    "SeaplaneVR.Physics.CommandBridge.ResetBarrier",
+    "SeaplaneVR.Physics.CommandBridge.Retirement",
+    "SeaplaneVR.Physics.CommandBridge.Validity",
+    "SeaplaneVR.Physics.FlightComponent",
+    "SeaplaneVR.Physics.TorqueComImpulse",
     "SeaplaneVR.Smoke.ModuleLoad",
     "SeaplaneVR.Smoke.RendererBaseline",
     "SeaplaneVR.Smoke.XRPluginPolicy",
@@ -68,11 +82,21 @@ $gauntletModulesManifest = Join-Path $gameRoot "unreal\SeaplaneVR\Plugins\Seapla
 $gameTargetSource = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVR.Target.cs"
 $editorTargetSource = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVREditor.Target.cs"
 $editorBuildReceipt = Join-Path $gameRoot "unreal\SeaplaneVR\Binaries\Win64\SeaplaneVREditor.target"
-$sourceAudit = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Audit\SeaplaneAuditLibrary.cpp"
-$sourceNullModes = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Diagnostics\NullModeTest.cpp"
-$sourceInput = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Input\InputContractTest.cpp"
-$sourceCore = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\SeaplaneVRTests.cpp"
-$sourceWater = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Water\WaterProviderTest.cpp"
+$editorSources = @(
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneAuditLibrary.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Input/InputContractTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneMooringBindingTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneGangwayMathTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneMooringPolicyTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplanePresentationMathTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneSeatMathTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Diagnostics/NullModeTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneChaosAdapterSpikeTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneCommandBridgeTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneFlightRuntimeTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/SeaplaneVRTests.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Water/WaterProviderTest.cpp")
+)
 
 New-Item -ItemType Directory -Force -Path $evidenceDir,$logDir | Out-Null
 Remove-Item -LiteralPath $evidencePath,$stdoutLog,$stderrLog -Force -ErrorAction SilentlyContinue
@@ -81,8 +105,7 @@ New-Item -ItemType Directory -Force -Path $reportDir | Out-Null
 
 $requiredInputs = @($requiredTestsPath,$configPath,$snapshotHarness,$buildProvenance,$projectPath,$editor,$testModule,$runtimeModule,
     $diagnosticsModule,$gauntletModule,$gauntletDescriptor,$projectModulesManifest,$gauntletModulesManifest,
-    $gameTargetSource,$editorTargetSource,$editorBuildReceipt,
-    $sourceAudit,$sourceNullModes,$sourceInput,$sourceCore,$sourceWater)
+    $gameTargetSource,$editorTargetSource,$editorBuildReceipt) + $editorSources
 $missingInputs = @($requiredInputs | Where-Object { -not (Test-Path -LiteralPath $_ -PathType Leaf) })
 $boundInputPaths = @()
 $prelaunchInputs = [ordered]@{
@@ -127,7 +150,7 @@ if ($missingInputs.Count -eq 0) {
         $prelaunchInputs.editor_target_source = New-FileRow $editorTargetSource
         $prelaunchInputs.editor_build_receipt = New-FileRow $editorBuildReceipt
         $prelaunchInputs.editor = New-FileRow $editor
-        $prelaunchInputs.test_sources = @(@($sourceAudit,$sourceNullModes,$sourceInput,$sourceCore,$sourceWater) |
+        $prelaunchInputs.test_sources = @(@($editorSources) |
             ForEach-Object { New-FileRow $_ })
         $prelaunchInputs.bound_inputs = @($boundInputPaths | ForEach-Object { New-FileRow $_ })
     } catch { $snapshotError = $_.Exception.Message }
