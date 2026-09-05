@@ -142,7 +142,9 @@ def verify_target(unreal, N, F, plan, rotation, new):
         require(c.get_editor_property("static_mesh").get_path_name().split(".")[0] == spec["new_mesh" if new else "old_mesh"], "Unexpected instance mesh: " + spec["part"])
         body = c.get_editor_property("body_instance")
         require(c.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION
-            and str(c.get_collision_profile_name()) == "NoCollision" and not c.is_simulating_physics()
+            # Native five-part readback after preflight1: Custom with collision
+            # disabled. Preserve the existing profile instead of renaming it.
+            and str(c.get_collision_profile_name()) == "Custom" and not c.is_simulating_physics()
             and not body.get_editor_property("simulate_physics") and not body.get_editor_property("auto_weld")
             and not c.get_editor_property("generate_overlap_events") and not list(c.get_editor_property("override_materials"))
             and c.get_editor_property("mobility") == unreal.ComponentMobility.MOVABLE

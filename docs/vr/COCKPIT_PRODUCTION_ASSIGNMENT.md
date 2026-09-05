@@ -88,7 +88,7 @@ API execution, registration, save/reload, rendered clearance and moving controls
    tags, exactly one presenter, the five expected old StaticMesh references and empty
    material override arrays. Read the five source-matching local transforms within
    0.001 cm, identity quaternion/unit scale, direct PhysicsBody parent, Movable,
-   NoCollision profile and enabled state, no simulation/weld/overlap generation.
+   observed Custom profile with NoCollision enabled state, no simulation/weld/overlap generation.
    Refuse unexpected components, duplicate tags, existing overrides or different poses.
 4. Record all actor/component identities and observable state, the native presenter
    settings, all seven anchors, traversal asset/pose/collision responses, physical root,
