@@ -1,0 +1,69 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "BB8CD78C45E1A43E9743A7B6B48CB33D",
+			"instanceName": "DANS-PC-24480",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-09.38.28",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.95993208885192871,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClientBoarding",
+			"fullTestPath": "SeaplaneVR.Journey.ClientBoarding",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"BB8CD78C45E1A43E9743A7B6B48CB33D"
+			],
+			"duration": 0.95993208885192871,
+			"dateTime": "2026.09.05-09.38.27",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "fixture needs one explorer, independent aircraft, flight model and tagged JourneyClientStart; nothing is spawned by this test",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\JourneyClientBoardingTest.cpp",
+					"lineNumber": 209,
+					"timestamp": "2026.09.05-09.38.28"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "JOURNEY_CLIENT_COMPLETE result=FAIL evidence=C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Automation/JourneyClientBoarding/journey-boarding-20260905-c1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-09.38.28"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}
