@@ -256,6 +256,10 @@ def _inputs(operation, bundle_id):
                   SCRIPT_ROOT / "navigation_profiles/island_nav_runtime_v1.json",
                   ROOT / "docs/audits/2026-09-05-navigation-import/complete/manifest.json",
                   ROOT / "docs/audits/2026-09-05-navigation-import/complete/gates/navigation-full-correspondence.json"]
+    elif operation == "probe_production_water":
+        script = SCRIPT_ROOT / "probe_production_water.py"
+        source.extend(SCRIPT_ROOT / name for name in ("probe_production_water_selftest.py", "audit_water_scope.py"))
+        inputs = [SCRIPT_ROOT / "game_tunables.json", PROJECT / "Config/DefaultEngine.ini"]
     elif operation == "audit_water_scope":
         script = SCRIPT_ROOT / "audit_water_scope.py"
         config = SCRIPT_ROOT / "game_tunables.json"
@@ -453,6 +457,8 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                            SEAPLANE_COCKPIT_INSTANCE_PREVIOUS_SHA256=cockpit_previous_sha256)
     if operation == "audit_water_scope":
         environment["SEAPLANE_WATER_SCOPE_RUN_ID"] = run_id
+    if operation == "probe_production_water":
+        environment["SEAPLANE_WATER_VISUAL_RUN_ID"] = run_id
     if operation == "audit_navigation_scene":
         environment["SEAPLANE_NAV_SCENE_RUN_ID"] = run_id
     if operation == "probe_journey_spawn":
@@ -507,6 +513,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
         evidence_key = ("SEAPLANE_AIRCRAFT_IMPORT_EVIDENCE" if operation in ("import_s21_l0", "import_s21_l1")
                         else "SEAPLANE_NAV_IMPORT_EVIDENCE" if operation == "import_navigation_runtime"
                         else "SEAPLANE_WATER_SCOPE_EVIDENCE" if operation == "audit_water_scope"
+                        else "SEAPLANE_WATER_VISUAL_EVIDENCE" if operation == "probe_production_water"
                         else "SEAPLANE_NAV_SCENE_EVIDENCE" if operation == "audit_navigation_scene"
                         else "SEAPLANE_JOURNEY_SPAWN_PROBE_EVIDENCE" if operation == "probe_journey_spawn"
                         else "SEAPLANE_ROTATION_EVIDENCE" if operation in ("repair_journey_rotations", "audit_journey_rotations")
@@ -560,6 +567,12 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                          "Fixed foliage pilot native operation did not complete")
                 receipt.update(native_result_path=str(raw), native_result_sha256=_hash(raw),
                                native_readback_status=expected, host_verification_required=operation != "preflight_foliage_pilot")
+            elif operation == "probe_production_water":
+                _require(result.get("schema") == "production-water-visual-probe-v1" and result.get("run_id") == run_id
+                         and result.get("ok") is True and result.get("result") == "READ_ONLY_OBSERVATIONS_COLLECTED"
+                         and result.get("status") in ("PARTIAL", "COMPLETE_EXPOSED_FIELDS")
+                         and result.get("acceptance_eligible") is False and result.get("native_scope_pass") is None,
+                         "Fixed read-only water/render collection did not complete")
             elif operation == "import_navigation_runtime":
                 _require(result.get("status") == "SCOPED_NATIVE_READBACK_COLLECTED_HOST_VERIFICATION_PENDING",
                          "Navigation native readback did not complete")
@@ -614,6 +627,8 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation == "probe_production_water":
+            _require(receipt["after"] == before, "Read-only water/render probe changed editor state")
         if operation in FOLIAGE_ROLLOUT + FOLIAGE_PLACEMENT:
             expected_snapshot = dict(before)
             if operation == "apply_foliage_placement":
@@ -712,6 +727,12 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 
 @unreal.uclass()
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
+    @toolset_registry.tool_call
+    @staticmethod
+    def probe_production_water(run_id: str) -> str:
+        """Read fixed production water graphs, material parameters and renderer CVars; unavailable fields stay explicit."""
+        return _run("probe_production_water", run_id)
+
     @toolset_registry.tool_call
     @staticmethod
     def preflight_foliage_rollout(run_id: str) -> str:
