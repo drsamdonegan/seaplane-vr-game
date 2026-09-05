@@ -432,7 +432,7 @@ def flat_readback(world):
 def preflight(report):
     report["collision_api"] = collision_api_preflight()
     require(hasattr(unreal.SeaplaneJourneyAircraft, "resolve_mooring_socket_source"), "Compile/restart the durable canonical Hull resolver before fixture audit")
-    require(MODE in ("APPLY", "AUDIT"), "Unknown fixture mode")
+    require(MODE in ("APPLY", "AUDIT", "REPAIR_RENDER"), "Unknown fixture mode")
     require(Path(unreal.Paths.project_dir()).resolve() == (ROOT / "unreal/SeaplaneVR").resolve(), "Wrong loaded project")
     require((ROOT / "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_Island.umap").is_file(), "Production map must exist before fixture mutation")
     require(PROFILE.is_file(), "Native receipt selection file is not available; no mutation")
@@ -561,7 +561,22 @@ def configure_aircraft(aircraft, data, p, traversal_mesh):
             "immediate_pointer_and_socket_readback": True}
 
 
-def verify_scene(p, report):
+def configure_render_support(component):
+    # Set the persisted named profile, not only the live collision-enabled flag.
+    component.modify()
+    component.set_collision_profile_name(unreal.Name("NoCollision"), False)
+    body = component.get_editor_property("body_instance")
+    body.set_editor_property("auto_weld", False)
+    body.set_editor_property("simulate_physics", False)
+    component.set_editor_property("body_instance", body)
+    component.set_editor_property("generate_overlap_events", False)
+    component.set_editor_property("visible", True)
+    component.set_editor_property("hidden_in_game", False)
+    component.set_collision_profile_name(unreal.Name("NoCollision"), False)
+    component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+
+
+def verify_scene(p, report, allow_exact_archived_render=False):
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     require(world.get_outermost().get_name() == MAP, "Fixture world mismatch")
     settings = world.get_world_settings()
@@ -609,8 +624,23 @@ def verify_scene(p, report):
             require(comp.get_editor_property("hidden_in_game") and not comp.get_editor_property("visible"), "Query support must be hidden")
             require(comp.get_collision_profile_name() == unreal.Name("IslandTraversalQuery"), "Crossarm must retain the configured navigation query profile")
         else:
-            require(comp.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION
-                    and not comp.get_editor_property("hidden_in_game") and comp.get_editor_property("visible"), "Render support must remain visible/noncolliding")
+            require(not comp.get_editor_property("hidden_in_game") and comp.get_editor_property("visible"),
+                    "Render support must remain visible")
+            body = comp.get_editor_property("body_instance")
+            if allow_exact_archived_render:
+                require(MODE == "REPAIR_RENDER" and sha(package_file(MAP)) == identity.MAP_SHA
+                        and sha(package_file(DATA)) == identity.DATA_SHA
+                        and comp.get_path_name() == MAP + ".L_JourneyClientFixture:PersistentLevel.StaticMeshActor_1.StaticMeshComponent0"
+                        and row["asset"] == "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_Crossarm"
+                        and comp.get_collision_enabled() == unreal.CollisionEnabled.QUERY_AND_PHYSICS
+                        and comp.get_collision_profile_name() == unreal.Name("Custom")
+                        and body.get_editor_property("auto_weld") and not body.get_editor_property("simulate_physics"),
+                        "Repair requires the exact observed saved render-profile defect")
+            else:
+                require(comp.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION
+                        and comp.get_collision_profile_name() == unreal.Name("NoCollision")
+                        and not body.get_editor_property("auto_weld") and not body.get_editor_property("simulate_physics"),
+                        "Render support must retain saved NoCollision/nonwelded profile")
     for comp, camera in components:
         require(comp.get_collision_enabled() == unreal.CollisionEnabled.QUERY_ONLY
                 and not comp.get_editor_property("body_instance").get_editor_property("auto_weld")
@@ -643,7 +673,29 @@ def main():
         before_map = sha(package_file(MAP)) if exists else None
         before_data = sha(package_file(DATA)) if exists and package_file(DATA).is_file() else None
         require(exists or MODE == "APPLY", "Fixture map absent; APPLY is required to construct it")
-        if not exists:
+        if MODE == "REPAIR_RENDER":
+            require(exists and before_map == identity.MAP_SHA and before_data == identity.DATA_SHA,
+                    "Saved render repair only permits the archived full fixture pair")
+            require(level.load_level(MAP), "Could not load exact saved fixture for component repair")
+            verify_scene(p, report, allow_exact_archived_render=True)
+            require(report["fixture_identity"]["mode"] == "READ_ONLY_LEGACY_IDENTITY_RECOGNITION",
+                    "Repair requires full legacy authored/default identity recognition")
+            actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
+            render = [a for a in actors if a.get_actor_label() == "JourneySupport_SMNAVDockCrossarm"]
+            require(len(render) == 1, "Repair support selection changed")
+            report["mutation_started"] = True
+            report["repair"] = {"action": "persist_one_render_profile_and_migrate_identity_tag", "before_map_sha256": before_map,
+                                "before_data_sha256": before_data, "component": render[0].static_mesh_component.get_path_name(),
+                                "new_map_created": False, "retired_or_spawned_actors": 0}
+            configure_render_support(render[0].static_mesh_component)
+            settings = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_world_settings()
+            tags = [tag for tag in settings.get_editor_property("tags")
+                    if not str(tag).startswith(("journey-profile:", "journey-authored:"))]
+            settings.set_editor_property("tags", tags + [unreal.Name("journey-authored:" + report["profile_sha256"])])
+            verify_scene(p, report)
+            require(level.save_current_level(), "Saved render profile repair could not save its map")
+            report["action"] = "repaired_saved_render_profile"
+        elif not exists:
             require(not unreal.EditorAssetLibrary.does_asset_exist(DATA) and not package_file(DATA).exists(), "Partial fixture data exists; inspect before retry")
             require(sha(PROFILE) == report["bindings_sha256"]
                     and all(sha(path) == digest for path, digest in p["frozen_files"].items())
@@ -690,9 +742,7 @@ def main():
                     component.set_editor_property("visible", False)
                     component.set_editor_property("hidden_in_game", True)
                 else:
-                    component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
-                    component.set_editor_property("visible", True)
-                    component.set_editor_property("hidden_in_game", False)
+                    configure_render_support(component)
             start_pose = pose(p["player_start_world"])
             start = actors.spawn_actor_from_class(unreal.PlayerStart, start_pose.translation, start_pose.rotation.rotator())
             require(start is not None, "Could not spawn fixture PlayerStart")
@@ -716,9 +766,10 @@ def main():
         require(protected_before is not None and sha(production) == protected_before, "Production L_Island changed or is missing")
         require(not unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()
                 and not unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages(), "Unexpected dirty packages after fixture readback")
-        require(not exists or (sha(package_file(MAP)) == before_map and sha(package_file(DATA)) == before_data),
+        require(not exists or (sha(package_file(DATA)) == before_data
+                and (MODE == "REPAIR_RENDER" or sha(package_file(MAP)) == before_map)),
                 "Existing fixture audit changed saved bytes")
-        report.update(ok=True, result="PASS", idempotent_noop=exists, map_sha256=sha(package_file(MAP)), data_sha256=sha(package_file(DATA)),
+        report.update(ok=True, result="PASS", idempotent_noop=exists and MODE != "REPAIR_RENDER", map_sha256=sha(package_file(MAP)), data_sha256=sha(package_file(DATA)),
                       protected_production_sha256=protected_before)
     except Exception as error:
         report.update(error=str(error), traceback=traceback.format_exc(), partial_work_requires_inspection=report["mutation_started"])

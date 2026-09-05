@@ -108,7 +108,7 @@ def _inputs(operation, bundle_id):
             path = _inside(folder / name, folder)
             _require(_hash(path) == expected, "Frozen navigation input changed: " + name)
             inputs.append(path)
-    elif operation in ("make_journey_client_fixture", "audit_journey_client_fixture"):
+    elif operation in ("make_journey_client_fixture", "audit_journey_client_fixture", "repair_journey_fixture_render"):
         script = SCRIPT_ROOT / "make_journey_client_fixture.py"
         source.extend(SCRIPT_ROOT / name for name in ("journey_boarding_profile.py", "journey_fixture_identity.py", "make_journey_fixture_visual.py",
                       "make_journey_mooring_socket.py", "import_journey_traversal.py", "make_journey_aircraft_visual.py",
@@ -116,7 +116,7 @@ def _inputs(operation, bundle_id):
         profile = ROOT / "gates/journey-fixture-bindings-v2.json"
         inputs = [profile, SCRIPT_ROOT / "aircraft_profiles/s21_boarding_traversal_v1.json",
                   SCRIPT_ROOT / "aircraft_profiles/s21_l1_recovered.json"]
-        environment = {"SEAPLANE_JOURNEY_FIXTURE_MODE": "AUDIT" if operation.startswith("audit_") else "APPLY",
+        environment = {"SEAPLANE_JOURNEY_FIXTURE_MODE": "REPAIR_RENDER" if operation == "repair_journey_fixture_render" else "AUDIT" if operation.startswith("audit_") else "APPLY",
                        "SEAPLANE_JOURNEY_FIXTURE_PROFILE": str(profile)}
     elif operation in ("import_journey_traversal", "audit_journey_traversal", "make_journey_fixture_visual", "audit_journey_fixture_visual"):
         visual = operation in ("make_journey_fixture_visual", "audit_journey_fixture_visual")
@@ -291,7 +291,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                         else "SEAPLANE_COCKPIT_CLOSE_EVIDENCE" if operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close")
                         else "SEAPLANE_JOURNEY_TRAVERSAL_EVIDENCE" if operation in ("import_journey_traversal", "audit_journey_traversal")
                         else "SEAPLANE_JOURNEY_FIXTURE_VISUAL_EVIDENCE" if operation in ("make_journey_fixture_visual", "audit_journey_fixture_visual")
-                        else "SEAPLANE_JOURNEY_FIXTURE_EVIDENCE" if operation in ("make_journey_client_fixture", "audit_journey_client_fixture")
+                        else "SEAPLANE_JOURNEY_FIXTURE_EVIDENCE" if operation in ("make_journey_client_fixture", "audit_journey_client_fixture", "repair_journey_fixture_render")
                         else "SEAPLANE_JOURNEY_VISUAL_EVIDENCE" if operation == "make_journey_aircraft_visual"
                         else "SEAPLANE_JOURNEY_MOORING_EVIDENCE" if operation in ("make_journey_mooring_socket", "audit_journey_mooring_socket")
                         else "SEAPLANE_JOURNEY_INPUT_EVIDENCE" if operation in ("make_journey_input", "audit_journey_input")
@@ -348,7 +348,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                      and _hash(native_path) == native_binding["sha256"], "Compiled native library changed during operation")
         if bundle or operation == "restore_lighting":
             _require(receipt["after"]["map"] == MAP, "Builder did not leave L_Island loaded")
-        if operation in ("make_journey_client_fixture", "audit_journey_client_fixture"):
+        if operation in ("make_journey_client_fixture", "audit_journey_client_fixture", "repair_journey_fixture_render"):
             _require(receipt["after"]["map"] == "/Game/SeaplaneVR/Maps/L_JourneyClientFixture"
                      and not receipt["after"]["dirty_packages"], "Fixture must leave its dedicated map loaded and saved")
         receipt["status"] = ("SCOPED_NATIVE_READBACK_COLLECTED_HOST_VERIFICATION_PENDING"
@@ -507,6 +507,12 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def audit_journey_client_fixture(run_id: str) -> str:
         """Audit the dedicated saved boarding fixture; actual client execution remains required."""
         return _run("audit_journey_client_fixture", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def repair_journey_fixture_render(run_id: str) -> str:
+        """Repair only the exact archived fixture render-profile defect and migrate its verified authored identity tag."""
+        return _run("repair_journey_fixture_render", run_id)
 
     @toolset_registry.tool_call
     @staticmethod

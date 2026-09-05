@@ -1,0 +1,5 @@
+# First saved-scene audit after durable binding
+
+Build9 passed14actions. Native GangwayMath and MooringBinding passed with zero test errors/warnings. Fresh editorPID25556 resolved the current canonical Hull and recognized the exact retained full fixture identity. Audit then failed on the visible Crossarm support: its saved instance has Custom/QueryAndPhysics and auto_weld=true, despite visibility being correct. The hidden COLQ support remains correct.
+
+The creation recipe had changed only the render component's live collision-enabled state. The existing island pipeline's persisted NoCollision-profile pattern provides the focused correction. REPAIR_RENDER permits only the exact archived fullmap7cca609f/data d4530e1e and exact observed render component/defaults. It performs every other full-scene check before mutating that one component and the WorldSettings identity tag, saves/reloads, and preserves data/source/assets. It creates or deletes no actors/packages; this is a separate saved-component repair, not a fourth scene creation. A subsequent fresh-process AUDIT and rendered client still remain required.
