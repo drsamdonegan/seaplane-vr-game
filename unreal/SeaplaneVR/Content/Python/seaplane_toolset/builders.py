@@ -94,12 +94,13 @@ def _inputs(operation, bundle_id):
         environment = {"SEAPLANE_JOURNEY_INPUT_MODE": "APPLY" if operation == "make_journey_input" else "AUDIT"}
     elif operation == "import_s21_l1":
         script = SCRIPT_ROOT / "import_s21_l1.py"
-        source.extend([SCRIPT_ROOT / "import_s21.py", SCRIPT_ROOT / "aircraft_import_profile.py"])
+        source.extend([SCRIPT_ROOT / "import_s21.py", SCRIPT_ROOT / "aircraft_import_profile.py", SCRIPT_ROOT / "aircraft_fbx_names.py"])
         profile = SCRIPT_ROOT / "aircraft_profiles" / "s21_l1_recovered.json"
         data = json.loads(profile.read_text(encoding="utf-8"))
         _require(data.get("profile_id") == "S21-L1-recovered-12234a1-v1", "Unexpected L1 profile")
         folder = ROOT / "artifacts" / "aircraft" / "S21-L1-recovered-12234a1-v1"
         inputs = [profile]
+        inputs.append(ROOT / "docs/audits/2026-09-05-l1-import/first-import-builder.json")
         for name, expected in data["source_pins"].items():
             path = _inside(folder / name, folder)
             _require(_hash(path) == expected, "Protected L1 input changed: " + name)

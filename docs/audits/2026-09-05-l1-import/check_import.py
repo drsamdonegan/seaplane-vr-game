@@ -53,6 +53,18 @@ def run(asset_root):
           and sum(m["collision"] is not None for m in profile["meshes"].values()) == 5)
     check("cockpit_sections_2_2_3", [profile["meshes"][n]["sections"] for n in ("CockpitWell", "Seat", "Panel")] == [2, 2, 3])
     check("render_triangles_47840", sum(m["triangles"] for m in profile["meshes"].values()) == 47840)
+    # Independent installed Blender parser, following raw OO links rather than suffix rules.
+    reference = load_module("reference_fbx", asset_root / "scripts/aircraft/verify_secondary_fbx.py")
+    tree, _ = reference._parser().parse(str(source / profile["fbx"]))
+    objects = {e.props[0]: e for e in reference._child(tree, "Objects").elems}
+    reference_names = {}
+    for link in reference._child(tree, "Connections").elems:
+        if link.id != b"C" or link.props[0] != b"OO": continue
+        _, src, dst = link.props
+        if src in objects and dst in objects and objects[src].id == b"Geometry" and objects[dst].id == b"Model":
+            reference_names[reference._name(objects[dst])] = reference._name(objects[src])
+    check("geometry_names_match_independent_binary_parser", profile["asset_names"] ==
+          {name: reference_names[name] for name in sorted(contract.RENDER)})
     check("prop_local_and_world_pivot_distinct", profile["identities"]["PropDisc"]["local_origin_cm"] == [-10., 0., 0.]
           and profile["identities"]["PropDisc"]["world_origin_cm"][0] == -105.)
     with tempfile.TemporaryDirectory(prefix="seaplane-l1-import-") as tmp:
@@ -123,7 +135,8 @@ def run(asset_root):
             c = target["collision"]
             mesh.collision = {"simple_count": int(bool(c)), "convex_count": int(bool(c)), "complexity": "CTF_UseDefault",
                               "convex_bounds": [{"min_cm": c["bounds_cm"]["min"][:], "max_cm": c["bounds_cm"]["max"][:]}] if c else []}
-            mesh.path = common.DEST + "/" + name + "." + name
+            asset_name = profile["asset_names"][name]
+            mesh.path = common.DEST + "/" + asset_name + "." + asset_name
             mesh.sources = [os.path.normcase(os.path.abspath(common.FBX))]
             mesh.materials = [{"slot_name": role, "material": common.DEST + "/" + role + "." + role} for role in target["source_material_slots"]]
             mesh.sections = [target["source_material_slots"].index(role) for role in target["material_triangles"]]
@@ -135,6 +148,16 @@ def run(asset_root):
     meshes, assets = fixture()
     verified = importer.verify(meshes, assets, profile, {})
     check("mocked_valid_import_readback", verified["render_triangles"] == 47840)
+    raw = {profile["asset_names"][name]: mesh for name, mesh in meshes.items()}
+    check("canonical_identity_resolves_exact_geometry_name", importer.canonical_meshes(raw, profile) == meshes)
+    rejected("canonical_name_substitution_refused", lambda: importer.canonical_meshes(meshes, profile))
+    old = contract.load(importer.RECOVERY)
+    old_assets = [{"name": row["relative"]} for row in old["post_files"]]
+    check("exact_first_failure_recovery", importer.recovery_proof(old["post_files"], old_assets, old["source_hashes"])["exact_saved_packages"] == 32)
+    changed = copy.deepcopy(old["post_files"])
+    changed[0]["sha256"] = "0" * 64
+    rejected("modified_partial_package_refused", lambda: importer.recovery_proof(changed, old_assets, old["source_hashes"]))
+    rejected("incomplete_partial_import_refused", lambda: importer.recovery_proof(old["post_files"][:-1], old_assets, old["source_hashes"]))
     mutations = {
         "legacy_single_section_rejected": lambda m, a: setattr(m["Panel"], "sections", [0]),
         "wrong_section_material_rejected": lambda m, a: m["Panel"].sections.__setitem__(0, 3),
@@ -145,13 +168,14 @@ def run(asset_root):
         "complex_as_simple_rejected": lambda m, a: m["Hull"].collision.__setitem__("complexity", "CTF_USE_COMPLEX_AS_SIMPLE"),
         "stale_metadata_rejected": lambda m, a: setattr(m["Hull"], "metadata_current", False),
         "wrong_import_path_rejected": lambda m, a: setattr(m["Hull"], "sources", ["S21_L0.fbx"]),
+        "wrong_geometry_asset_name_rejected": lambda m, a: setattr(m["Hull"], "path", common.DEST + "/Hull.Hull"),
         "helper_asset_rejected": lambda m, a: a.append({"name": "UCX_Hull", "class": "StaticMesh"}),
     }
     for name, mutation in mutations.items():
         meshes, assets = fixture()
         mutation(meshes, assets)
         rejected(name, lambda: importer.verify(meshes, assets, profile, {}))
-    paths = [Path(__file__), GAME / "aircraft_import_profile.py", GAME / "import_s21.py", GAME / "import_s21_l1.py", profile_path, HERE / "builders.patch"]
+    paths = [Path(__file__), GAME / "aircraft_import_profile.py", GAME / "aircraft_fbx_names.py", GAME / "import_s21.py", GAME / "import_s21_l1.py", profile_path, HERE / "builders.patch", importer.RECOVERY]
     return {"result": "PASS", "acceptance_eligible": False, "checks": checks,
             "passed": len(checks), "failed": 0, "source_pins": contract.PINS,
             "bindings": {str(p.relative_to(ROOT)): contract.sha(p) for p in paths},

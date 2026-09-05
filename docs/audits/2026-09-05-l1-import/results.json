@@ -19,6 +19,10 @@
       "result": "PASS"
     },
     {
+      "name": "geometry_names_match_independent_binary_parser",
+      "result": "PASS"
+    },
+    {
       "name": "prop_local_and_world_pivot_distinct",
       "result": "PASS"
     },
@@ -67,6 +71,26 @@
       "result": "PASS"
     },
     {
+      "name": "canonical_identity_resolves_exact_geometry_name",
+      "result": "PASS"
+    },
+    {
+      "name": "canonical_name_substitution_refused",
+      "result": "PASS"
+    },
+    {
+      "name": "exact_first_failure_recovery",
+      "result": "PASS"
+    },
+    {
+      "name": "modified_partial_package_refused",
+      "result": "PASS"
+    },
+    {
+      "name": "incomplete_partial_import_refused",
+      "result": "PASS"
+    },
+    {
       "name": "legacy_single_section_rejected",
       "result": "PASS"
     },
@@ -103,11 +127,15 @@
       "result": "PASS"
     },
     {
+      "name": "wrong_geometry_asset_name_rejected",
+      "result": "PASS"
+    },
+    {
       "name": "helper_asset_rejected",
       "result": "PASS"
     }
   ],
-  "passed": 26,
+  "passed": 33,
   "failed": 0,
   "source_pins": {
     "S21_L1_cockpit_recovered.fbx": "5f23a659f5fc6727c83fbb3a16496a31d657ae83c444fdc12d2b999d04d04db7",
@@ -119,12 +147,14 @@
     "verify_recovery.py": "9aae83e4549f64409a00ba7f4014f3e005e3cee889307a08da0ee12da49afbe7"
   },
   "bindings": {
-    "docs\\audits\\2026-09-05-l1-import\\check_import.py": "433e21343787efd24c92614fc923928d4c6a5028244d8133574728b3728122fe",
-    "scripts\\game\\aircraft_import_profile.py": "94b7af8a8157b1800d14d6445f712f73824de0c5f6807fa96299c7886e1df7eb",
-    "scripts\\game\\import_s21.py": "efe9607b7640b4dfa6285801d79791a4317fc8648e93a877c1b6ad1f8779cde9",
-    "scripts\\game\\import_s21_l1.py": "0a305fc62fb983fb25247f031488317d61602126899afe0d6abd56b66d603f34",
-    "scripts\\game\\aircraft_profiles\\s21_l1_recovered.json": "b7967fd3132c2c5e1fecb9ee5e0f5ba40b9893d353ff602e7cae71770216855d",
-    "docs\\audits\\2026-09-05-l1-import\\builders.patch": "0d3a913cbb779112f78bd0705f5449267816a1bed59a8b7bf29988f5aa36be7c"
+    "docs\\audits\\2026-09-05-l1-import\\check_import.py": "e56894b141c6903806f2677d04b1349f7969859264dde7a2d15ee09ea62d757f",
+    "scripts\\game\\aircraft_import_profile.py": "da5650bb0672cfcd2ab4a767691e30b2728d6864a26402435f3bfc62dbfed0a3",
+    "scripts\\game\\aircraft_fbx_names.py": "75ca197e4cf8a1e1456196f76a0c2bde71ee6aac91545cd455d73d8d2c224b7c",
+    "scripts\\game\\import_s21.py": "1d1109035e06d6def2d0ea1993af888cf4464bcc6ed645a00d8904e45d00c701",
+    "scripts\\game\\import_s21_l1.py": "f9729f722f19096c671a8fc2bf85295df66f5a8cbaaa0c57f7231e9909a968d7",
+    "scripts\\game\\aircraft_profiles\\s21_l1_recovered.json": "ac0db1d3bc4160d54ae358e22703049a551b58a1d78227c894b7ee3ad88f8711",
+    "docs\\audits\\2026-09-05-l1-import\\builders.patch": "0d3a913cbb779112f78bd0705f5449267816a1bed59a8b7bf29988f5aa36be7c",
+    "docs\\audits\\2026-09-05-l1-import\\first-import-builder.json": "e44cd680b65e7784d4465c3b3aa49dfc135175b0c26c210ecbbffa62ae5744c1"
   },
   "engine_called": false,
   "limits": [

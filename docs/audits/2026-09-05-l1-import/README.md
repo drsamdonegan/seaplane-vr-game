@@ -1,8 +1,33 @@
 # Recovered L1 aircraft import contract — 2026-09-05
 
-Source preparation only. No Blender, Unreal, build, asset import, save, reopen or runtime
-test was run for this change. The host controls use mocked Unreal readback; they cannot
-establish an engine PASS. The current runtime still selects its existing S21 assembly.
+Current status: first Unreal MCP import saved 32 packages but failed verification on asset
+names. A source correction is prepared; full geometry/collision verification and fresh-editor
+no-op remain pending. The current runtime still selects its existing S21 assembly.
+
+## First engine cycle and exact recovery
+
+MCP run `p1g-l1-import-r1`, editor PID 13520, UE 5.8.2, imported into an empty destination.
+The failure `import produced no persisted package for AileronL` occurs because unbaked
+Interchange uses connected FBX Geometry names (`AileronL_L1`), while runtime identities are
+Model names (`AileronL`). `first-import-builder.json` preserves the original source hashes
+and every saved package hash, SHA256
+`e44cd680b65e7784d4465c3b3aa49dfc135175b0c26c210ecbbffa62ae5744c1`.
+No package was stamped with current provenance. The map, actors and selection were untouched;
+MCP inspection found no dirty packages, and the editor closed normally.
+
+The corrected profile derives all 33 Geometry/Model links from the pinned binary directory,
+retains the 28 exact asset names separately from canonical runtime identities, and agrees
+with the installed Blender parser's independent OO-connection traversal. No source asset
+was renamed or changed. The narrowly scoped recovery requires byte equality with all 32
+packages in that exact failure receipt, the original empty destination and identical source
+and Interchange-helper bytes. Modified, missing or unrelated partial imports are refused.
+Full geometry, section, source and named UCX verification precedes any metadata save. This
+does not waive a failed geometry/collision check or change its threshold.
+
+An independent source review found no blocker in this order. Source hashes and, for recovery,
+saved package hashes are checked again immediately before provenance saves.
+The updated 33 host controls pass. `results-before-name-repair.json` retains the previous
+26-control source result. Engine cycle 2 and fresh-editor verification remain due.
 
 The source is A commit `12234a1`, protected under
 `docs/audits/2026-09-05-aircraft-recovery/`. Its recovered FBX is
@@ -42,8 +67,9 @@ final invocation guard; both normal `__main__` and MCP's `__seaplane_mcp_builder
 P0 exactly once. Importing it as a helper does not start a second transaction.
 
 L1 has a separate `/Game/SeaplaneVR/Aircraft/S21_L1` destination and evidence path. It refuses
-an existing destination with changed/unbound metadata. A clean destination imports, proves
-all 28 package replacements, explicitly saves provenance and verifies exact inventory,
+an existing destination with changed/unbound metadata except the exact reviewed first-import
+recovery above. A clean destination imports, proves all 28 package replacements, verifies
+geometry before explicitly saving provenance, and verifies exact inventory,
 local bounds, mesh triangle totals, section roles, collision counts/bounds/vertices, source
 FBX identity and metadata. A current destination verifies without saving and requires
 unchanged package bytes. No fallback primitives or acceptance thresholds were introduced.
@@ -60,7 +86,7 @@ Host command, from the R/G checkout after applying the source changes:
 python docs/audits/2026-09-05-l1-import/check_import.py --asset-root ../seaplane-vr-assets-mcp
 ```
 
-`results.json` binds source and reports 26 controls. They cover deterministic profile bytes,
+`results.json` binds source and reports 33 controls. They cover deterministic profile bytes,
 protected FBX pin rejection, forged profile refusal, pivot/nonfinite errors, P0 invocation
 preservation, and mocked positive plus negative engine readbacks. Missing sections,
 misassigned material roles, dropped triangles, wrong local/UCX bounds or vertices, stale

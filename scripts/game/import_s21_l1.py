@@ -32,6 +32,30 @@ EVIDENCE = Path(os.environ.get("SEAPLANE_AIRCRAFT_IMPORT_EVIDENCE", ROOT / "gate
 common.DEST = contract.DESTINATION
 common.DEST_DIR = str(DEST_DIR)
 common.FBX = str(SOURCE / "S21_L1_cockpit_recovered.fbx")
+RECOVERY = ROOT / "docs/audits/2026-09-05-l1-import/first-import-builder.json"
+RECOVERY_SHA = "e44cd680b65e7784d4465c3b3aa49dfc135175b0c26c210ecbbffa62ae5744c1"
+
+
+def canonical_meshes(meshes, profile):
+    common.require(set(meshes) == set(profile["asset_names"].values()), "unexpected imported Geometry names")
+    return {name: meshes[asset] for name, asset in profile["asset_names"].items()}
+
+
+def recovery_proof(files, assets, source_hashes):
+    """Recover only the exact saved packages from the retained first failed call."""
+    common.require(contract.sha(RECOVERY) == RECOVERY_SHA, "first-import receipt bytes changed")
+    old = contract.load(RECOVERY)
+    common.require(old["error"] == "import produced no persisted package for AileronL"
+                   and old["result"] == "FAIL" and old["pre_files"] == [] and old["registry_before"] == [],
+                   "unexpected first-import failure")
+    common.require(files == old["post_files"] and len(files) == len(assets) == 32,
+                   "partial import packages changed; refusing recovery")
+    for name in contract.PINS:
+        relative = str((SOURCE / name).relative_to(ROOT))
+        common.require(old["source_hashes"][relative] == source_hashes[relative], "recovery source identity changed")
+    common.require(old["source_hashes"][str((HERE / "import_s21.py").relative_to(ROOT))]
+                   == source_hashes[str((HERE / "import_s21.py").relative_to(ROOT))], "Interchange implementation changed")
+    return {"receipt_sha256": RECOVERY_SHA, "exact_saved_packages": 32, "original_destination_empty": True}
 
 
 def verify(meshes, assets, profile, metadata):
@@ -79,7 +103,9 @@ def verify(meshes, assets, profile, metadata):
             require(len(vertices) == len(expected_vertices) and all(
                 abs(a - b) <= 0.5 for actual, expected in zip(vertices, expected_vertices) for a, b in zip(actual, expected)),
                 name + " named UCX vertex geometry mismatch")
-        require(common.mesh_has_current_metadata(mesh, metadata), name + " provenance mismatch")
+        require(common.object_path(mesh).rsplit(".", 1)[-1] == profile["asset_names"][name], name + " Geometry asset identity mismatch")
+        if metadata is not None:
+            require(common.mesh_has_current_metadata(mesh, metadata), name + " provenance mismatch")
         origin = profile["identities"][name]["world_origin_cm"]
         assembled += [[origin[i] + bounds[key][i] for i in range(3)] for key in ("min_cm", "max_cm")]
         rows[name] = {"bounds": bounds, "collision": collision, "material_slots": slots,
@@ -90,7 +116,7 @@ def verify(meshes, assets, profile, metadata):
             "meshes": rows, "assembled_bounds_cm": total_bounds,
             "checks": {"exact_inventory": True, "source_derived_local_bounds": True,
                        "source_triangle_counts": True, "section_material_roles": True,
-                       "named_ucx_source_bounds": True, "current_metadata": True},
+                       "named_ucx_source_bounds": True, "current_metadata": metadata is not None},
             "limits": profile["limitations"] + ["Section triangle distribution and imported normal/tangent fidelity require further engine inspection."]}
 
 
@@ -100,7 +126,7 @@ def main():
                 "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat()}
     try:
         profile = contract.validated_profile(SOURCE, PROFILE)
-        sources = [Path(__file__), HERE / "import_s21.py", HERE / "aircraft_import_profile.py", PROFILE]
+        sources = [Path(__file__), HERE / "import_s21.py", HERE / "aircraft_import_profile.py", HERE / "aircraft_fbx_names.py", PROFILE, RECOVERY]
         source_hashes = {str(path.relative_to(ROOT)): contract.sha(path) for path in sources}
         source_hashes.update({str((SOURCE / name).relative_to(ROOT)): contract.sha(SOURCE / name) for name in contract.PINS})
         metadata = {"SeaplaneVR.ImportSchema": contract.PROFILE_ID,
@@ -112,20 +138,30 @@ def main():
         meshes_before, assets_before = common.asset_inventory()
         evidence.update(source_hashes=source_hashes, pre_files=before_files, registry_before=assets_before,
                         engine_version=str(unreal.SystemLibrary.get_engine_version()))
-        current = set(meshes_before) == set(profile["meshes"]) and all(common.mesh_has_current_metadata(m, metadata) for m in meshes_before.values())
+        current = set(meshes_before) == set(profile["asset_names"].values()) and all(common.mesh_has_current_metadata(m, metadata) for m in meshes_before.values())
         if not current:
-            common.require(not assets_before, "L1 destination already exists with different/unbound provenance; inspect it before any replacement")
-            feature = common.enable_interchange_fbx()
-            override, pipeline = common.get_fbx_pipeline()
-            paths = common.import_fbx(override)
-            meshes, assets = common.asset_inventory()
-            proof = common.prove_import_replacement(sorted(profile["meshes"]), before_files, common.file_inventory(), paths)
+            if assets_before:
+                proof = recovery_proof(before_files, assets_before, source_hashes)
+                meshes, assets = meshes_before, assets_before
+                evidence.update(action="recover_exact_first_import", recovery_proof=proof)
+            else:
+                feature = common.enable_interchange_fbx()
+                override, pipeline = common.get_fbx_pipeline()
+                paths = common.import_fbx(override)
+                evidence.update(action="imported", feature_flag=feature, pipeline=pipeline, imported_paths=paths)
+                meshes, assets = common.asset_inventory()
+                proof = common.prove_import_replacement(sorted(profile["asset_names"].values()), before_files, common.file_inventory(), paths)
+                evidence.update(replacement_proof=proof)
+            # Full source/geometry/collision readback precedes every provenance save.
+            evidence["before_metadata_verification"] = verify(canonical_meshes(meshes, profile), assets, profile, None)
+            common.require(source_hashes == {relative: contract.sha(ROOT / relative) for relative in source_hashes}, "input bytes changed before provenance save")
+            if assets_before:
+                common.require(common.file_inventory() == before_files, "partial packages changed before provenance save")
             common.stamp_mesh_metadata(meshes, metadata)
-            evidence.update(action="imported", feature_flag=feature, pipeline=pipeline, replacement_proof=proof)
         else:
             meshes, assets = meshes_before, assets_before
             evidence.update(action="noop")
-        result = verify(meshes, assets, profile, metadata)
+        result = verify(canonical_meshes(meshes, profile), assets, profile, metadata)
         contract.validated_profile(SOURCE, PROFILE)
         common.require(source_hashes == {relative: contract.sha(ROOT / relative) for relative in source_hashes}, "input bytes changed during import")
         post_files = common.file_inventory()

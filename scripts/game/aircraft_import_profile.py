@@ -7,6 +7,7 @@ No generated report is allowed to redefine the accepted source or destination.
 from __future__ import annotations
 import argparse
 import hashlib
+import importlib.util
 import json
 import math
 import shutil
@@ -130,7 +131,15 @@ def build_from_folder(folder):
             "independent persisted source audit did not pass")
     require(len(audit["checks"]) == 157 and all(c["result"] == "PASS" for c in audit["checks"]), "incomplete recovery checks")
     require(load(folder / "source-signatures.json") == load(folder / "reopened-signatures.json"), "reopen mismatch")
-    return derive(load(folder / "source-signatures.json"), load(folder / "S21_L1_cockpit_recovered.json"))
+    result = derive(load(folder / "source-signatures.json"), load(folder / "S21_L1_cockpit_recovered.json"))
+    spec = importlib.util.spec_from_file_location("seaplane_fbx_names", Path(__file__).with_name("aircraft_fbx_names.py"))
+    reader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reader)
+    names = reader.geometry_names(folder / result["fbx"])
+    require(set(names) == RENDER | set(UCX.values()), "FBX Geometry/Model identities differ from signatures")
+    result["asset_names"] = {name: names[name] for name in sorted(RENDER)}
+    result["asset_naming"] = "Unbaked Interchange meshes use connected FBX Geometry names; runtime identities remain Model names."
+    return result
 
 
 def build_profile(asset_root):
