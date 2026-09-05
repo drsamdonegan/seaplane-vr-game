@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "host-compiled pure geometry and stop math only; no Unreal runtime/build/test or product acceptance",
+  "header_sha256": "9f92648dceda501fdf12bd8fad0bc857e090f866b43e5ec2908e0f354a307928",
+  "test_sha256": "4f6b78ef52965219eb36e69d16279ee169e0794fec12b62e3f206bc1bcc8b17a",
+  "compiler_environment": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat",
+  "run_dir": "C:\\Users\\User\\Desktop\\seaplane-vr-boarding-spike\\unreal\\SeaplaneVR\\Saved\\SourceChecks\\Gangway\\20260905-182416",
+  "cases": [
+    {
+      "case": "baseline",
+      "compile_exit": 0,
+      "native_exit": 0,
+      "expected_exit": 0,
+      "output": "GANGWAY_MATH checks=47 failed=0",
+      "case_header_sha256": "9f92648dceda501fdf12bd8fad0bc857e090f866b43e5ec2908e0f354a307928"
+    },
+    {
+      "case": "wrong_stow_sign",
+      "compile_exit": 0,
+      "native_exit": 1,
+      "expected_exit": 1,
+      "output": "FAIL STOW matrix sends X to +Z\nFAIL STOW matrix sends Z to -X\nFAIL all moving poses preserve shared hinge half-space\nGANGWAY_MATH checks=47 failed=3",
+      "case_header_sha256": "552305534193e4bf0a66b4896c8fac9ea60067854f1bdf6d67471cd5a5780035"
+    },
+    {
+      "case": "missing_arc_inflation",
+      "compile_exit": 0,
+      "native_exit": 1,
+      "expected_exit": 1,
+      "output": "FAIL 12960 corner/angle samples inside conservative midpoint sweep\nGANGWAY_MATH checks=47 failed=1",
+      "case_header_sha256": "2d3dbb272c10c603f929bcaa8bc1df3c2e9bc8dac745b47a731db6b1d11ab01f"
+    },
+    {
+      "case": "authority_bypass",
+      "compile_exit": 0,
+      "native_exit": 1,
+      "expected_exit": 1,
+      "output": "FAIL authority loss preserves actual pose\nFAIL authority loss preserves actual pose\nFAIL authority loss preserves actual pose\nFAIL authority loss preserves actual pose\nFAIL authority loss preserves actual pose\nFAIL authority loss preserves actual pose\nFAIL authority loss preserves actual pose\nFAIL authority loss preserves actual pose\nGANGWAY_MATH checks=47 failed=8",
+      "case_header_sha256": "f0a4a6f9bd222ceb319d0f06723f83a7c9bd8be6202305960ac2b595e2fe860d"
+    }
+  ]
+}

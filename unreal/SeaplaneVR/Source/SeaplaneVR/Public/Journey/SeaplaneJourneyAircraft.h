@@ -12,6 +12,7 @@ class USeaplaneAircraftDataAsset;
 class USeaplaneFlightModelComponent;
 class USeaplaneHydrodynamicsComponent;
 class UStaticMeshComponent;
+class ASeaplaneGangway;
 
 // Game-thread ingress for the one seated producer. The shared flight component
 // copies accepted values into the measured POD command queue at PrePhysics.
@@ -44,6 +45,7 @@ public:
     UPROPERTY(VisibleAnywhere, Category="Flight") TObjectPtr<USeaplaneHydrodynamicsComponent> Hydrodynamics;
     UPROPERTY(VisibleAnywhere, Category="Boarding") TObjectPtr<UPhysicsConstraintComponent> DockFixture;
     UPROPERTY(VisibleAnywhere, Category="Boarding|Gangway") TObjectPtr<UBoxComponent> GangwayClearanceVolume;
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Boarding|Gangway") TObjectPtr<ASeaplaneGangway> Gangway;
 
     // Author from reviewed sockets relative to PhysicsBody, in CENTIMETRES. Defaults
     // deliberately cannot authorize boarding. Visual assets are composed in the BP through
@@ -57,10 +59,10 @@ public:
     UPROPERTY(EditAnywhere, Category="Controls") FTransform ThrottleGripInPhysics;
     UPROPERTY(EditAnywhere, Category="Boarding") bool bReviewedAnchorsAndCockpitClearance = false;
     // Explicit fixed-world transition fixture; release/near-berth capture use M.
-    // Physical rope/cleat and gangway movement are not implemented by this fixture.
+    // Physical rope/cleat compliance is not implemented by this fixture.
     UPROPERTY(EditAnywhere, Category="Boarding|Fixture") bool bStartWithDockFixture = false;
-    // Both default false. Editor review must establish actual stowed geometry and
-    // volume placement; a runtime overlap query still vetoes occupied departure.
+    // Legacy serialized fields retained for old fixture assets. These fields do not
+    // authorize departure; the bound physical Gangway's actual poses/queries do.
     UPROPERTY(EditAnywhere, Category="Boarding|Gangway") bool bReviewedGangwayStowed = false;
     UPROPERTY(EditAnywhere, Category="Boarding|Gangway") bool bReviewedGangwayClearanceVolume = false;
     // The pose alone is insufficient: read the actual imported bow socket from
@@ -73,6 +75,9 @@ public:
 
     bool IsSetupReady(FString& Reason) const;
     bool CanTransition(FString& Reason) const;
+    bool CanUseBoardingAccess(FString& Reason) const;
+    bool CanOperateGangway(AVRExplorerCharacter* Producer, FString& Reason) const;
+    bool ToggleGangway(AVRExplorerCharacter* Producer, FString& Reason);
     FTransform GetCompletedPhysicsWorld() const { return CompletedPhysicsWorld; }
     uint64 GetCompletedPhysicsFrame() const { return CompletedPhysicsFrame; }
     FVector ApproachWorld() const;
@@ -85,7 +90,6 @@ public:
 
 private:
     void Neutralize();
-    bool IsGangwayEmpty() const;
     bool ReadReviewedMooringSocket(FTransform& WorldSocket) const;
     TWeakObjectPtr<AVRExplorerCharacter> ControlOwner;
     FTransform CompletedPhysicsWorld;
@@ -97,4 +101,5 @@ private:
     bool bFixtureInstalled = false;
     bool bConfigured = false;
     bool bBerthKnown = false;
+    bool bRequiresPhysicalGangway = false;
 };

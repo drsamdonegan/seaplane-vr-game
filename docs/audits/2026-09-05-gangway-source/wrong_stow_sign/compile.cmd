@@ -1,0 +1,4 @@
+@echo off
+call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
+cl /nologo /std:c++20 /EHsc /W4 /DSEAPLANE_GANGWAY_HOST_CHECK /I"C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Saved\SourceChecks\Gangway\20260905-182416\wrong_stow_sign" "C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Journey\SeaplaneGangwayMathTest.cpp" /Fo"C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Saved\SourceChecks\Gangway\20260905-182416\wrong_stow_sign\check.obj" /Fe"C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Saved\SourceChecks\Gangway\20260905-182416\wrong_stow_sign\check.exe" >"C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Saved\SourceChecks\Gangway\20260905-182416\wrong_stow_sign\compile.log" 2>&1
+exit /b %errorlevel%

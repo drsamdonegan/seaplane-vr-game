@@ -271,7 +271,7 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
     if (State == EExplorerState::Boarding && StateSeconds >= FMath::Clamp(FadeSeconds, 0.15f, 0.30f))
     {
         FString Reason;
-        if (!IsValid(Aircraft) || !Aircraft->CanTransition(Reason)
+        if (!IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason)
             || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) > ApproachReachCm)
         {
             SetActorTransform(SavedFootWorld, false, nullptr, ETeleportType::TeleportPhysics);
@@ -289,7 +289,7 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
     {
         FString Reason;
         FTransform CheckedExit;
-        if (!IsValid(Aircraft) || !Aircraft->CanTransition(Reason) || !FindSafeExit(CheckedExit))
+        if (!IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason) || !FindSafeExit(CheckedExit))
         {
             InputEpoch = IsValid(Aircraft) ? Aircraft->ClaimControls(this) : 0;
             if (!InputEpoch) { Suspend(TEXT("Aircraft ownership unavailable; remain under fade")); return; }
@@ -304,7 +304,7 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
     if (State == EExplorerState::OnFoot || State == EExplorerState::Approaching)
     {
         FString Reason;
-        const bool bCanApproach = IsValid(Aircraft) && Aircraft->CanTransition(Reason)
+        const bool bCanApproach = IsValid(Aircraft) && Aircraft->CanUseBoardingAccess(Reason)
             && FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) <= ApproachReachCm;
         const EExplorerState Next = bCanApproach ? EExplorerState::Approaching : EExplorerState::OnFoot;
         if (State != Next) SetState(Next, bCanApproach
@@ -374,7 +374,7 @@ bool AVRExplorerCharacter::RequestBoard()
     FTransform Head, Eye; FString Reason;
     if ((State != EExplorerState::Approaching && State != EExplorerState::OnFoot)
         || !bInputReady || !bFloorReady || !ReadViewPose(Head) || !HasFocusAndControllers()
-        || !IsValid(Aircraft) || !Aircraft->CanTransition(Reason) || !GetCharacterMovement()->IsMovingOnGround()
+        || !IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason) || !GetCharacterMovement()->IsMovingOnGround()
         || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) > ApproachReachCm) return false;
     if (!TryAdjustedSeatEye(Eye))
     {
@@ -483,8 +483,8 @@ bool AVRExplorerCharacter::ConfirmSittingOrResume()
     if (!InputEpoch) { Suspend(TEXT("Aircraft ownership unavailable; calibration remains under fade")); return false; }
     SeatCalibration = Head; bSeatCalibrated = true;
     SetState(EExplorerState::Seated, bFlatDevelopment
-        ? TEXT("Desktop: M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, X exit")
-        : TEXT("Seated; grip right for stick and left for throttle"));
+        ? TEXT("Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, X exit")
+        : TEXT("Seated; Use Left raises/lowers gangway while moored with grips released. Grip right for stick and left for throttle"));
     FadeTo(0); return InputEpoch != 0;
 }
 
@@ -572,7 +572,7 @@ bool AVRExplorerCharacter::FindSafeExit(FTransform& ExitCapsuleWorld) const
 bool AVRExplorerCharacter::RequestExit()
 {
     FString Reason;
-    if (State != EExplorerState::Seated || !IsValid(Aircraft) || !Aircraft->CanTransition(Reason)
+    if (State != EExplorerState::Seated || !IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason)
         || !FindSafeExit(PendingExitWorld)) return false;
     ClearControls(); SetState(EExplorerState::Exiting, TEXT("Exiting")); FadeTo(1); return true;
 }
@@ -670,6 +670,15 @@ void AVRExplorerCharacter::HandleReleasedAction(const FInputActionValue& Value, 
     Neutral.Reset();
     HandleAction(Neutral, Id);
 }
+bool AVRExplorerCharacter::IsGangwayOperatorReady() const
+{
+    FTransform View;
+    return State==EExplorerState::Seated&&bInputReady&&HasFocusAndControllers()&&ReadViewPose(View)
+        &&!bReferenceResetPending&&!bGrabbed[0]&&!bGrabbed[1]
+        &&GripValues[0]<=GripReleaseThreshold&&GripValues[1]<=GripReleaseThreshold
+        &&FlightAxis.IsNearlyZero(0.001f)&&FMath::Abs(YawAxis)<=0.001f&&FMath::Abs(ThrottleRate)<=0.001f
+        &&CommandThrottle<=0.001f&&!bCommandEngine;
+}
 void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourneyAction Id)
 {
     const uint8 Index = static_cast<uint8>(Id);
@@ -691,6 +700,14 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
     case EJourneyAction::Throttle: ThrottleRate = State == EExplorerState::Seated ? Value.Get<float>() : 0; break;
     case EJourneyAction::UseRight:
         if (bPressed) { if (bFoot) RequestBoard(); else ConfirmSittingOrResume(); } break;
+    case EJourneyAction::UseLeft:
+        if (bPressed && State==EExplorerState::Seated && IsValid(Aircraft))
+        {
+            FString Reason;
+            Aircraft->ToggleGangway(this,Reason);
+            OnJourneyPrompt(State,Reason);
+        }
+        break;
     case EJourneyAction::ExitVehicle: if (bPressed) RequestExit(); break;
     case EJourneyAction::QuickStart: if (bPressed && State == EExplorerState::Seated) bCommandEngine = !bCommandEngine; break;
     case EJourneyAction::MoorToggle:

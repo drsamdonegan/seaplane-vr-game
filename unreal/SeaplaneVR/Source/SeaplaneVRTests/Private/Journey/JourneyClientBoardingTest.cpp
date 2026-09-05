@@ -3,10 +3,13 @@
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/BoxComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Dom/JsonObject.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/LocalPlayer.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "EnhancedInputSubsystems.h"
@@ -25,6 +28,7 @@
 #include "Journey/JourneyPromptPresentation.h"
 #include "Journey/SeaplaneJourneyAircraft.h"
 #include "Journey/SeaplaneJourneyGameMode.h"
+#include "Journey/SeaplaneGangway.h"
 #include "Journey/VRExplorerCharacter.h"
 #include "Misc/App.h"
 #include "Misc/AutomationTest.h"
@@ -39,13 +43,15 @@
 #include "UnrealClient.h"
 #include "Water/FlatWaterProvider.h"
 #include "Water/WaterSurfaceSubsystem.h"
+#include "Widgets/SWindow.h"
 
 namespace
 {
 enum class EBoardingProbe : uint8
 {
     Prerequisites, ResumeHeld, ResumeReleased, BoardHeld, BoardReleased,
-    ConfirmHeld, ConfirmReleased, PitchHeld, PitchReleased
+    ConfirmHeld, ConfirmReleased, PitchHeld, PitchReleased,
+    ObstructionHeld, ObstructionReleased, Raising, FocusLossRequested, FocusStopped
 };
 
 UWorld* JourneyClientWorld()
@@ -83,14 +89,52 @@ struct FBoardingProbe
     TWeakObjectPtr<AVRExplorerCharacter> Explorer;
     TWeakObjectPtr<ASeaplaneJourneyAircraft> Aircraft;
     TWeakObjectPtr<APlayerController> Controller;
+    TWeakObjectPtr<ASeaplaneGangway> Gangway;
+    TWeakObjectPtr<AActor> OwnedObstacle;
+    TArray<FTransform> SavedGangwayPoses;
+    FString ObstaclePath;
     TArray<TWeakObjectPtr<USceneComponent>> Rig;
     EBoardingProbe Phase = EBoardingProbe::Prerequisites;
     FString ExpectedMap, Directory, Failure;
     double StartWall = FPlatformTime::Seconds(), PhaseWall = StartWall, FocusReadySince = -1;
     double LastFreshWall = StartWall, LastCompleted = -1;
     uint64 InitialGeneration = 0, SeatedEpoch = 0, LastSequence = 0;
-    bool bFHeld = false, bSHeld = false;
+    bool bFHeld = false, bSHeld = false, bLeftHeld = false, bGangwayProbe = false;
+    uint64 LastStoppedFrame = 0;
+    int32 StoppedFrameCount = 0;
     TArray<TSharedPtr<FJsonValue>> Events;
+
+    TArray<UStaticMeshComponent*> GangwayParts() const
+    {
+        if (!Gangway.IsValid()) return {};
+        return {Gangway->CrossarmRender, Gangway->CrossarmQuery, Gangway->CrossarmVehicle,
+            Gangway->BoardingStepRender, Gangway->BoardingStepQuery, Gangway->BoardingStepVehicle};
+    }
+    TArray<FTransform> ReadGangwayPoses() const
+    {
+        TArray<FTransform> Poses;
+        const auto Parts = GangwayParts();
+        if (Parts.Num() != 6) return Poses;
+        for (int32 I = 0; I < Parts.Num(); ++I)
+        {
+            if (!IsValid(Parts[I]) || !Parts[I]->IsRegistered()) return {};
+            Poses.Add(Parts[I]->GetComponentTransform());
+            if (I % 3 != 0)
+            {
+                if (!Parts[I]->BodyInstance.IsValidBodyInstance()) return {};
+                Poses.Add(Parts[I]->BodyInstance.GetUnrealWorldTransform(false, true));
+            }
+        }
+        return Poses; // Six scene and four native collision transforms, deterministic order.
+    }
+    bool GangwayPosesMatch() const
+    {
+        const auto Current = ReadGangwayPoses();
+        if (Current.Num() != 10 || SavedGangwayPoses.Num() != 10) return false;
+        for (int32 I = 0; I < Current.Num(); ++I)
+            if (!Current[I].Equals(SavedGangwayPoses[I], 0.0001)) return false;
+        return true;
+    }
 
     void Record(const FString& Event)
     {
@@ -112,6 +156,26 @@ struct FBoardingProbe
             Row->SetNumberField(TEXT("completed_sequence"), static_cast<double>(Step.CallbackSequence));
             Row->SetNumberField(TEXT("completed_s"), Step.SimulationTimeSeconds + Step.DeltaSeconds);
         }
+        if (bGangwayProbe)
+        {
+            Row->SetBoolField(TEXT("actual_client_focus"), HasRealClientFocus(World.Get()));
+            Row->SetNumberField(TEXT("gangway_state"), Gangway.IsValid() ? static_cast<int32>(Gangway->GetGangwayState()) : -1);
+            Row->SetNumberField(TEXT("distinct_stopped_frames"), StoppedFrameCount);
+            Row->SetBoolField(TEXT("mooring_constraint_valid"), Aircraft.IsValid()
+                && Aircraft->DockFixture->ConstraintInstance.IsValidConstraintInstance() && !Aircraft->DockFixture->IsBroken());
+            TArray<TSharedPtr<FJsonValue>> Poses;
+            for (const auto& Pose : ReadGangwayPoses())
+            {
+                const auto Item = MakeShared<FJsonObject>();
+                const FVector P = Pose.GetLocation(); const FQuat Q = Pose.GetRotation();
+                TArray<TSharedPtr<FJsonValue>> Location, Rotation;
+                for (double V : {P.X, P.Y, P.Z}) Location.Add(MakeShared<FJsonValueNumber>(V));
+                for (double V : {Q.X, Q.Y, Q.Z, Q.W}) Rotation.Add(MakeShared<FJsonValueNumber>(V));
+                Item->SetArrayField(TEXT("location_cm"), Location); Item->SetArrayField(TEXT("rotation_xyzw"), Rotation);
+                Poses.Add(MakeShared<FJsonValueObject>(Item));
+            }
+            Row->SetArrayField(TEXT("six_scene_four_native_poses"), Poses);
+        }
         Events.Add(MakeShared<FJsonValueObject>(Row));
     }
 
@@ -125,6 +189,7 @@ struct FBoardingProbe
             -1, INPUTDEVICEID_NONE, false, JourneyViewport(World.Get())));
         if (Key == EKeys::F) bFHeld = bPressed;
         if (Key == EKeys::S) bSHeld = bPressed;
+        if (Key == EKeys::LeftMouseButton) bLeftHeld = bPressed;
         Record(FString::Printf(TEXT("key=%s event=%s handled=%d"), *Key.ToString(),
             bPressed ? TEXT("pressed") : TEXT("released"), bHandled));
     }
@@ -138,9 +203,11 @@ struct FBoardingProbe
     {
         if (bFHeld) Key(EKeys::F, false);
         if (bSHeld) Key(EKeys::S, false);
+        if (bLeftHeld) Key(EKeys::LeftMouseButton, false);
+        if (OwnedObstacle.IsValid()) OwnedObstacle->Destroy();
         if (!Failure.IsEmpty()) Test->AddError(Failure);
         const auto Result = MakeShared<FJsonObject>();
-        Result->SetStringField(TEXT("test"), TEXT("SeaplaneVR.Journey.ClientBoarding"));
+        Result->SetStringField(TEXT("test"), bGangwayProbe ? TEXT("SeaplaneVR.Journey.ClientGangway") : TEXT("SeaplaneVR.Journey.ClientBoarding"));
         Result->SetStringField(TEXT("result"), bPass && Failure.IsEmpty() ? TEXT("PASS") : TEXT("FAIL"));
         Result->SetStringField(TEXT("failure"), Failure);
         Result->SetStringField(TEXT("map"), ExpectedMap);
@@ -156,7 +223,8 @@ struct FBoardingProbe
         if (!FJsonSerializer::Serialize(Result, Writer)
             || !FFileHelper::SaveStringToFile(Json, *(Directory / TEXT("result.json")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))
             Test->AddError(TEXT("could not save client boarding evidence"));
-        Test->AddInfo(FString::Printf(TEXT("JOURNEY_CLIENT_COMPLETE result=%s evidence=%s"),
+        Test->AddInfo(FString::Printf(TEXT("%s result=%s evidence=%s"),
+            bGangwayProbe ? TEXT("JOURNEY_GANGWAY_COMPLETE") : TEXT("JOURNEY_CLIENT_COMPLETE"),
             bPass && Failure.IsEmpty() ? TEXT("PASS") : TEXT("FAIL"), *Directory));
         return true;
     }
@@ -216,6 +284,21 @@ bool InitializeProbe(FBoardingProbe& State)
     { State.Failure = TEXT("one possessed flat explorer with canonical 20-action/6-context assets required: ") + Reason; return false; }
     if (!Aircraft->IsSetupReady(Reason) || !Aircraft->CanTransition(Reason))
     { State.Failure = TEXT("authored data/traversal/anchors/fixed berth not ready: ") + Reason; return false; }
+    if (State.bGangwayProbe)
+    {
+        int32 Count = 0;
+        for (TActorIterator<ASeaplaneGangway> It(World); It; ++It) { ++Count; State.Gangway = *It; }
+        if (Count != 1 || !State.Gangway.IsValid() || Aircraft->Gangway != State.Gangway.Get()
+            || State.Gangway->Aircraft != Aircraft || !State.Gangway->IsBoardPoseReady(Reason)
+            || State.ReadGangwayPoses().Num() != 10)
+        { State.Failure = TEXT("gangway fixture needs one actual six-part BOARD mechanism and bidirectional aircraft binding: ") + Reason; return false; }
+        int32 LeftMappings = 0;
+        for (const auto& Mapping : Explorer->InputConfig->Context(EJourneyContext::VRGlobal)->GetMappings())
+            if (Mapping.Key == EKeys::LeftMouseButton && Mapping.Action == Explorer->InputConfig->Action(EJourneyAction::UseLeft)) ++LeftMappings;
+        if (LeftMappings != 1 || PC->IsInputKeyDown(EKeys::LeftMouseButton))
+        { State.Failure = TEXT("canonical single LeftMouseButton->UseLeft mapping and released button required"); return false; }
+        State.Record(TEXT("actual_six_part_BOARD_mechanism_and_mapping_ready"));
+    }
     if (FVector::Dist(Explorer->GetActorLocation(), Aircraft->ApproachWorld()) > Explorer->ApproachReachCm
         || FVector::Dist(Start->GetActorLocation(), Aircraft->ApproachWorld()) > Explorer->ApproachReachCm)
     { State.Failure = TEXT("dedicated fixture start must be near the authored approach; no teleport or production shore shortcut is permitted"); return false; }
@@ -249,7 +332,7 @@ bool FRunJourneyClientBoarding::Update()
 {
     const double Now = FPlatformTime::Seconds();
     auto Fail = [&](const FString& Reason) { State->Failure = Reason; return State->Finish(Test, false); };
-    if (Now - State->StartWall > 45.0) return Fail(TEXT("bounded client boarding watchdog expired"));
+    if (Now - State->StartWall > (State->bGangwayProbe ? 60.0 : 45.0)) return Fail(TEXT("bounded client journey watchdog expired"));
     if (State->Phase == EBoardingProbe::Prerequisites)
     {
         UWorld* World = JourneyClientWorld();
@@ -269,7 +352,8 @@ bool FRunJourneyClientBoarding::Update()
     }
     auto* World = State->World.Get(); auto* Explorer = State->Explorer.Get();
     auto* Aircraft = State->Aircraft.Get(); auto* PC = State->Controller.Get();
-    if (!World || World->IsPaused() || !Explorer || !Aircraft || !PC || PC->GetPawn() != Explorer || !HasRealClientFocus(World))
+    const bool bFocusProbe = State->bGangwayProbe && (State->Phase == EBoardingProbe::FocusLossRequested || State->Phase == EBoardingProbe::FocusStopped);
+    if (!World || World->IsPaused() || !Explorer || !Aircraft || !PC || PC->GetPawn() != Explorer || (!bFocusProbe && !HasRealClientFocus(World)))
         return Fail(TEXT("world/pawn ownership or actual client focus lost; no retry or focus override"));
     const auto* Water = World->GetSubsystem<UWaterSurfaceSubsystem>();
     const auto* Flat = Water ? Cast<UFlatWaterProvider>(Water->GetActiveProviderObject()) : nullptr;
@@ -292,7 +376,9 @@ bool FRunJourneyClientBoarding::Update()
         if (Completed <= State->LastCompleted) return Fail(TEXT("new fixture callback did not advance completed solver time"));
         State->LastSequence = Step.CallbackSequence; State->LastCompleted = Completed; State->LastFreshWall = Now;
     }
-    else if (Now - State->LastFreshWall > 0.5) return Fail(TEXT("fixture stopped publishing fresh completed physics"));
+    else if (!bFocusProbe && Now - State->LastFreshWall > 0.5) return Fail(TEXT("fixture stopped publishing fresh completed physics"));
+    // Minimized client throttling is not a flight-clock/performance proof. The
+    // focus phase still checks monotonic available publications and real actor ticks.
     if (Aircraft->InputRouter->IsEngineRunning() || FMath::Abs(Aircraft->InputRouter->GetThrottle()) > 0.001f
         || !Aircraft->DockFixture->ConstraintInstance.IsValidConstraintInstance() || Aircraft->DockFixture->IsBroken())
         return Fail(TEXT("boarding-only probe must remain engine-off, zero throttle and physically moored"));
@@ -381,7 +467,98 @@ bool FRunJourneyClientBoarding::Update()
             if (Journey != EExplorerState::Seated || Step.Epoch != State->SeatedEpoch
                 || FMath::Abs(Aircraft->InputRouter->GetPitch()) > 0.001f || PC->IsInputKeyDown(EKeys::S))
                 return Fail(TEXT("mapped seated pitch did not return to neutral on key release"));
-            State->Record(TEXT("PASS_authored_fixture_mapped_boarding_calibration_and_neutral_control_release"));
+            if (!State->bGangwayProbe)
+            {
+                State->Record(TEXT("PASS_authored_fixture_mapped_boarding_calibration_and_neutral_control_release"));
+                return State->Finish(Test, true);
+            }
+            FString Reason;
+            if (!State->Gangway.IsValid() || !State->Gangway->IsBoardPoseReady(Reason) || !Explorer->IsGangwayOperatorReady())
+                return Fail(TEXT("actual gangway/operator not ready after mapped boarding: ") + Reason);
+            State->SavedGangwayPoses = State->ReadGangwayPoses();
+            auto* Obstacle = World->SpawnActor<AActor>();
+            if (!Obstacle) return Fail(TEXT("could not create owned gangway obstruction control"));
+            State->OwnedObstacle = Obstacle;
+            auto* Box = NewObject<UBoxComponent>(Obstacle, TEXT("GangwayObstructionControl"));
+            Obstacle->SetRootComponent(Box); Obstacle->AddInstanceComponent(Box);
+            Box->SetBoxExtent(FVector(12, 12, 12)); Box->SetMobility(EComponentMobility::Movable);
+            Box->SetCollisionEnabled(ECollisionEnabled::QueryOnly); Box->SetCollisionObjectType(ECC_WorldDynamic);
+            Box->SetCollisionResponseToAllChannels(ECR_Block); Box->SetGenerateOverlapEvents(false);
+            Box->SetSimulatePhysics(false); Box->SetHiddenInGame(true);
+            const auto* Crossarm = State->Gangway->CrossarmRender.Get();
+            const FVector Position = Crossarm->GetComponentTransform().TransformPosition(Crossarm->GetStaticMesh()->GetBoundingBox().GetCenter());
+            Obstacle->SetActorLocation(Position); Box->RegisterComponent();
+            if (!Box->IsPhysicsStateCreated() || !Box->BodyInstance.IsValidBodyInstance())
+                return Fail(TEXT("owned obstruction lacks actual query collision"));
+            State->ObstaclePath = Box->GetPathName();
+            State->Key(EKeys::LeftMouseButton, true);
+            State->Advance(EBoardingProbe::ObstructionHeld, TEXT("actual_query_obstruction_inserted_raise_press"));
+        }
+        break;
+    case EBoardingProbe::ObstructionHeld:
+        if (Journey != EExplorerState::Seated || !State->Gangway.IsValid()
+            || State->Gangway->GetGangwayState() != ESeaplaneGangwayState::Board || !State->GangwayPosesMatch())
+            return Fail(TEXT("obstructed raise changed state/pose or seat ownership"));
+        if (Since >= 0.4)
+        {
+            if (!Explorer->PromptLayer->GetPromptText().Contains(State->ObstaclePath))
+                return Fail(TEXT("mapped raise did not report the actual inserted obstruction; no no-op pass"));
+            State->Key(EKeys::LeftMouseButton, false);
+            State->OwnedObstacle->Destroy(); State->OwnedObstacle.Reset();
+            State->Advance(EBoardingProbe::ObstructionReleased, TEXT("obstruction_refusal_verified_owned_control_removed"));
+        }
+        break;
+    case EBoardingProbe::ObstructionReleased:
+        if (Journey != EExplorerState::Seated || !State->GangwayPosesMatch()) return Fail(TEXT("gangway moved without a new raise press"));
+        if (Since >= 0.6)
+        {
+            if (PC->IsInputKeyDown(EKeys::LeftMouseButton)) return Fail(TEXT("UseLeft release not processed"));
+            State->Key(EKeys::LeftMouseButton, true);
+            State->Advance(EBoardingProbe::Raising, TEXT("fresh_mapped_raise_press_after_clearance"));
+        }
+        break;
+    case EBoardingProbe::Raising:
+        if (Journey != EExplorerState::Seated || !State->Gangway.IsValid()) return Fail(TEXT("seat/mechanism lost before focus probe"));
+        if (Since >= 0.5)
+        {
+            if (State->Gangway->GetGangwayState() != ESeaplaneGangwayState::MovingToStow || State->GangwayPosesMatch())
+                return Fail(TEXT("fresh mapped raise did not physically move the clear gangway"));
+            const auto Poses = State->ReadGangwayPoses();
+            if (Poses.Num() != 10) return Fail(TEXT("moving gangway lost a scene/native collision pose"));
+            // Every part must rotate and all four real collision bodies must agree;
+            // changing only a render component cannot satisfy the positive control.
+            for (int32 I = 0; I < Poses.Num(); ++I)
+                if (Poses[I].GetRotation().AngularDistance(State->SavedGangwayPoses[I].GetRotation()) < 0.01
+                    || FVector::Dist(Poses[I].GetLocation(), Poses[0].GetLocation()) > 0.02
+                    || Poses[I].GetRotation().AngularDistance(Poses[0].GetRotation()) > 1e-4
+                    || !Poses[I].GetScale3D().Equals(FVector::OneVector, 1e-6))
+                    return Fail(TEXT("not all six parts/four native bodies followed the physical raise"));
+            auto Window = World->GetGameViewport()->GetWindow();
+            if (!Window.IsValid()) return Fail(TEXT("actual standalone window unavailable for own-window focus control"));
+            State->Key(EKeys::LeftMouseButton, false);
+            State->Advance(EBoardingProbe::FocusLossRequested, TEXT("actual_own_window_minimize_requested_no_focus_forgery_or_restore"));
+            Window->Minimize(); // Explicitly scoped to this test's own actual game window.
+        }
+        break;
+    case EBoardingProbe::FocusLossRequested:
+        if (Since > 5.0) return Fail(TEXT("actual window focus loss and stopped mechanism were not observed"));
+        if (!HasRealClientFocus(World) && Journey == EExplorerState::Suspended && State->Gangway.IsValid()
+            && State->Gangway->GetGangwayState() == ESeaplaneGangwayState::Blocked)
+        {
+            State->SavedGangwayPoses = State->ReadGangwayPoses();
+            if (State->SavedGangwayPoses.Num() != 10) return Fail(TEXT("focus stop lost native/scene pose evidence"));
+            State->LastStoppedFrame = GFrameCounter; State->StoppedFrameCount = 0;
+            State->Advance(EBoardingProbe::FocusStopped, TEXT("actual_focus_loss_suspended_owner_stopped_mechanism_observed"));
+        }
+        break;
+    case EBoardingProbe::FocusStopped:
+        if (HasRealClientFocus(World) || Journey != EExplorerState::Suspended || !State->Gangway.IsValid()
+            || State->Gangway->GetGangwayState() != ESeaplaneGangwayState::Blocked || !State->GangwayPosesMatch())
+            return Fail(TEXT("six scene/four native poses or focus/stop state changed after actual focus loss"));
+        if (GFrameCounter != State->LastStoppedFrame) { State->LastStoppedFrame = GFrameCounter; ++State->StoppedFrameCount; }
+        if (Since >= 1.5 && State->StoppedFrameCount >= 3)
+        {
+            State->Record(TEXT("PASS_real_obstruction_refusal_raise_and_actual_focus_stop_moored; window_not_restored"));
             return State->Finish(Test, true);
         }
         break;
@@ -404,6 +581,24 @@ bool FJourneyClientBoardingTest::RunTest(const FString&)
     State->Directory = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Automation/JourneyClientBoarding") / RunId);
     if (IFileManager::Get().DirectoryExists(*State->Directory) || !IFileManager::Get().MakeDirectory(*State->Directory, true))
     { AddError(TEXT("journey client needs a new writable evidence directory")); return false; }
+    ADD_LATENT_AUTOMATION_COMMAND(FRunJourneyClientBoarding(this, State));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FJourneyClientGangwayTest, "SeaplaneVR.Journey.ClientGangway",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+bool FJourneyClientGangwayTest::RunTest(const FString&)
+{
+    const auto State = MakeShared<FBoardingProbe>(); State->bGangwayProbe = true;
+    FString RunId;
+    if (!FParse::Param(FCommandLine::Get(), TEXT("flat")) || FParse::Param(FCommandLine::Get(), TEXT("NullRHI"))
+        || !FParse::Value(FCommandLine::Get(), TEXT("SeaplaneJourneyFixtureMap="), State->ExpectedMap)
+        || !State->ExpectedMap.StartsWith(TEXT("/Game/"))
+        || !FParse::Value(FCommandLine::Get(), TEXT("SeaplaneJourneyRunId="), RunId) || !SafeRunId(RunId))
+    { AddError(TEXT("requires rendered -flat actual gangway fixture and fresh safe run ID; owns one minimization, never restores focus")); return false; }
+    State->Directory = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Automation/JourneyClientGangway") / RunId);
+    if (IFileManager::Get().DirectoryExists(*State->Directory) || !IFileManager::Get().MakeDirectory(*State->Directory, true))
+    { AddError(TEXT("gangway client needs a new writable evidence directory")); return false; }
     ADD_LATENT_AUTOMATION_COMMAND(FRunJourneyClientBoarding(this, State));
     return true;
 }

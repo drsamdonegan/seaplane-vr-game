@@ -73,6 +73,7 @@ public:
     UFUNCTION(BlueprintCallable, Category="Journey") bool RequestBoard();
     UFUNCTION(BlueprintCallable, Category="Journey") bool ConfirmSittingOrResume();
     UFUNCTION(BlueprintCallable, Category="Journey") bool RequestExit();
+    bool IsGangwayOperatorReady() const;
     // Local fallback requires an explicit measured tracking-space floor plane. Neither
     // guessed standing eye height nor ResetOrientationAndPosition is a floor calibration.
     UFUNCTION(BlueprintCallable, Category="XR") bool ConfirmMeasuredLocalFloor(float FloorZInTrackingCm);

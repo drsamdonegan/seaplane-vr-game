@@ -10,6 +10,7 @@
 #include "Flight/SeaplaneAircraftBodyComponent.h"
 #include "Journey/SeaplaneSeatMath.h"
 #include "Journey/SeaplaneMooringPolicy.h"
+#include "Journey/SeaplaneGangway.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Journey/VRExplorerCharacter.h"
@@ -77,6 +78,7 @@ ASeaplaneJourneyAircraft::ASeaplaneJourneyAircraft()
 void ASeaplaneJourneyAircraft::BeginPlay()
 {
     Super::BeginPlay();
+    bRequiresPhysicalGangway = Gangway != nullptr;
     if (!Data || Data->HullHalfExtentM.ContainsNaN() || Data->HullHalfExtentM.GetMin() <= 0
         || !FMath::IsFinite(Data->MassKg) || Data->MassKg <= 0)
     {
@@ -171,6 +173,34 @@ FVector ASeaplaneJourneyAircraft::ApproachWorld() const
     return SeaplaneSeatMath::Compose(PhysicsBody->GetComponentTransform(), ApproachInPhysics).GetLocation();
 }
 
+bool ASeaplaneJourneyAircraft::CanUseBoardingAccess(FString& Reason) const
+{
+    if (!CanTransition(Reason)) return false;
+    // The original boarding-only fixture has a fixed, query-tested floor and no
+    // moving mechanism. It cannot depart. A bound moving gangway must actually be down.
+    if (!Gangway && !bRequiresPhysicalGangway) return true;
+    if (!IsValid(Gangway)) { Reason=TEXT("Bound gangway was removed"); return false; }
+    return Gangway->IsBoardPoseReady(Reason);
+}
+bool ASeaplaneJourneyAircraft::CanOperateGangway(AVRExplorerCharacter* Producer,FString& Reason) const
+{
+    if (!IsValid(Producer)||ControlOwner.Get()!=Producer||!Producer->IsGangwayOperatorReady())
+    { Reason=TEXT("Seated owner, actual focus/tracking and released neutral controls required"); return false; }
+    if (!IsValid(Gangway)||Gangway->Aircraft!=this||!CanTransition(Reason))
+    { if (Reason.IsEmpty()) Reason=TEXT("Bound gangway and stable moored aircraft required"); return false; }
+    const auto& T=FlightModel->GetTelemetry();
+    if (!T.bCompletedPhysicsValid||!T.bControlsReady||!CompletedPhysicsFrame||CompletedPhysicsFrame+1<GFrameCounter
+        ||!GetWorld()||GetWorld()->IsPaused())
+    { Reason=TEXT("Fresh completed neutral aircraft physics required"); return false; }
+    Reason.Reset(); return true;
+}
+bool ASeaplaneJourneyAircraft::ToggleGangway(AVRExplorerCharacter* Producer,FString& Reason)
+{
+    check(IsInGameThread());
+    if (!IsValid(Gangway)) { Reason=TEXT("No physical lifting gangway is bound"); return false; }
+    return Gangway->RequestToggle(Producer,Reason);
+}
+
 uint64 ASeaplaneJourneyAircraft::ClaimControls(AVRExplorerCharacter* ControlProducer)
 {
     check(IsInGameThread());
@@ -225,26 +255,6 @@ bool ASeaplaneJourneyAircraft::ReadReviewedMooringSocket(FTransform& WorldSocket
     WorldSocket=ActualWorld;
     return true;
 }
-bool ASeaplaneJourneyAircraft::IsGangwayEmpty() const
-{
-    if (!bReviewedGangwayClearanceVolume || !GangwayClearanceVolume || !GetWorld()) return false;
-    const FTransform Volume = GangwayClearanceVolume->GetComponentTransform();
-    const FVector Extent = GangwayClearanceVolume->GetScaledBoxExtent();
-    if (!SeaplaneSeatMath::IsRigid(Volume) || Extent.ContainsNaN() || Extent.GetMin() <= 0) return false;
-    FCollisionQueryParams Query(SCENE_QUERY_STAT(GangwayOccupancy),false,this);
-    FCollisionObjectQueryParams Pawns(ECC_Pawn);
-    if (GetWorld()->OverlapAnyTestByObjectType(Volume.GetLocation(),Volume.GetRotation(),Pawns,
-        FCollisionShape::MakeBox(Extent),Query)) return false;
-    // A seated capsule has collision disabled; the actual head must still stay
-    // clear of the gangway. Check each explorer head with a 15cm padded volume.
-    for (TActorIterator<AVRExplorerCharacter> It(GetWorld()); It; ++It)
-    {
-        if (!It->HMD) return false;
-        const FVector P=Volume.InverseTransformPosition(It->HMD->GetComponentLocation());
-        if (FMath::Abs(P.X)<=Extent.X+15 && FMath::Abs(P.Y)<=Extent.Y+15 && FMath::Abs(P.Z)<=Extent.Z+15) return false;
-    }
-    return true;
-}
 bool ASeaplaneJourneyAircraft::ToggleMooring(AVRExplorerCharacter* Producer, FString& Reason)
 {
     check(IsInGameThread());
@@ -255,8 +265,10 @@ bool ASeaplaneJourneyAircraft::ToggleMooring(AVRExplorerCharacter* Producer, FSt
     C.bCompletedControls=T.bCompletedPhysicsValid && T.bControlsReady && PhysicsBody->IsSimulatingPhysics();
     FTransform CurrentSocketWorld;
     C.bBerthKnown=bBerthKnown && ReadReviewedMooringSocket(CurrentSocketWorld);
-    C.bReviewedStowedGangway=bReviewedGangwayStowed;
-    C.bGangwayEmpty=IsGangwayEmpty();
+    FString GangwayReason;
+    const bool bPhysicalStow=IsValid(Gangway)&&Gangway->Aircraft==this&&Gangway->IsStowedAndClear(GangwayReason);
+    C.bReviewedStowedGangway=bPhysicalStow;
+    C.bGangwayEmpty=bPhysicalStow;
     C.bEngineStopped=!InputRouter->IsEngineRunning(); C.Throttle=InputRouter->GetThrottle();
     C.LinearSpeedCmS=PhysicsBody->GetPhysicsLinearVelocity().Size();
     C.AngularSpeedDegS=PhysicsBody->GetPhysicsAngularVelocityInDegrees().Size();
@@ -267,7 +279,9 @@ bool ASeaplaneJourneyAircraft::ToggleMooring(AVRExplorerCharacter* Producer, FSt
     const ERefusal Refusal=Check(C,bCapture);
     if (Refusal!=ERefusal::None)
     {
-        Reason=FString::Printf(TEXT("Mooring refused (%d): seated owner, completed controls, stopped level aircraft, zero throttle and reviewed stowed/empty gangway required; return also requires engine off near original berth"),static_cast<int32>(Refusal));
+        Reason=Refusal==ERefusal::Gangway
+            ? (GangwayReason.IsEmpty()?TEXT("Actual physical gangway STOW and live clearance required"):GangwayReason)
+            : FString::Printf(TEXT("Mooring refused (%d): seated owner, completed controls, stopped level aircraft and zero throttle required; return also requires engine off near original berth"),static_cast<int32>(Refusal));
         UE_LOG(LogJourneyAircraft,Warning,TEXT("JOURNEY_MOOR_REFUSED reason=%d capture=%d"),static_cast<int32>(Refusal),bCapture);
         return false;
     }

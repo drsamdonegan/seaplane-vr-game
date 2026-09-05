@@ -22,6 +22,7 @@ public class SeaplaneVRTests : ModuleRules
             "PhysicsCore",
             "Projects",
             "SeaplaneVR",
+            "SlateCore",
             "SeaplaneVROpenXRDiagnostics"
         });
         // Navigation import readback is an editor-only native bridge; no runtime
