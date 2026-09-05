@@ -23,6 +23,7 @@ INPUT = "/Game/SeaplaneVR/Input/Journey/DA_JourneyInput"
 PROFILE = Path(os.environ.get("SEAPLANE_JOURNEY_FIXTURE_PROFILE", ROOT / "artifacts/aircraft/journey-fixture-profile.json"))
 MODE = os.environ.get("SEAPLANE_JOURNEY_FIXTURE_MODE", "AUDIT").upper()
 EVIDENCE = Path(os.environ.get("SEAPLANE_JOURNEY_FIXTURE_EVIDENCE", ROOT / "gates/journey_fixture.json"))
+RECOVERY_PLAN = HERE / "aircraft_profiles/journey_fixture_failed_create_2.json"
 ANCHORS = ("seat_base_in_physics", "seat_eye_in_physics", "approach_in_physics", "exit_left_in_physics",
            "exit_right_in_physics", "stick_grip_in_physics", "throttle_grip_in_physics")
 SCALARS = ("mass_kg", "wing_area_m2", "wing_span_m", "wing_chord_m", "air_density", "cl_alpha_per_rad",
@@ -46,6 +47,82 @@ def sha(path):
 def package_file(package):
     require(package.startswith("/Game/") and "." not in package and ".." not in package, "Expected /Game package path")
     return ROOT / "unreal/SeaplaneVR/Content" / (package[6:] + (".umap" if package == MAP else ".uasset"))
+
+
+def collision_api_preflight():
+    # EngineTypes.h uses ECC_* entries and ScriptName="CollisionResponseType".
+    # PyGenUtil preserves those entry prefixes while converting to upper snake case.
+    expected = {"CollisionChannel": ("ECC_WORLD_DYNAMIC", "ECC_WORLD_STATIC", "ECC_PAWN", "ECC_VISIBILITY", "ECC_CAMERA"),
+                "CollisionResponseType": ("ECR_IGNORE", "ECR_BLOCK"),
+                "CollisionEnabled": ("NO_COLLISION", "QUERY_ONLY")}
+    result = {}
+    for type_name, members in expected.items():
+        enum_type = getattr(unreal, type_name, None)
+        require(enum_type is not None, "Required Unreal collision enum absent: " + type_name)
+        for member in members:
+            require(hasattr(enum_type, member), "Required Unreal collision member absent: " + type_name + "." + member)
+            result[type_name + "." + member] = str(getattr(enum_type, member))
+    return result
+
+
+def recovery_archive():
+    plan = json.loads(RECOVERY_PLAN.read_text(encoding="utf-8-sig"))
+    require(plan["schema"] == "journey-fixture-failed-create-2-recovery-v1"
+            and plan["packages"] == [MAP, DATA], "Recovery may only target the exact blank fixture map/data pair")
+    archive = ROOT / "docs/audits/2026-09-05-journey-client-fixture/failed-create-2"
+    manifest_path = archive / "manifest.json"
+    require(sha(manifest_path) == plan["archive_manifest_sha256"], "Fixture recovery archive manifest changed")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+    require(manifest["schema"] == "fixture-partial-archive-v1", "Wrong recovery archive schema")
+    files, records = [RECOVERY_PLAN, manifest_path], {}
+    for row in manifest["payloads"]:
+        path = (ROOT / row["archive"]).resolve()
+        require(path.is_relative_to(archive.resolve()) and row["source"] not in records,
+                "Recovery archive path escaped or source repeated")
+        require(path.is_file() and path.stat().st_size == row["bytes"] and sha(path) == row["sha256"], "Recovery archive payload changed")
+        files.append(path)
+        records[row["source"]] = row
+    for package in plan["packages"]:
+        relative = package_file(package).relative_to(ROOT).as_posix()
+        require(relative in records and records[relative]["sha256"] == plan["package_sha256"][package], "Recovery target is not the archived pair")
+    failure_key = "gates/mcp/p1j-client-fixture-create-2/builder.json"
+    failure = json.loads((ROOT / records[failure_key]["archive"]).read_text(encoding="utf-8-sig"))
+    require(failure["schema"] == "journey-client-fixture-v2" and failure["result"] == "FAIL" and failure["ok"] is False
+            and failure["mode"] == "APPLY" and failure["mutation_started"] is True
+            and failure["created_assets"] == [DATA, MAP]
+            and failure["error"] == "type object 'CollisionChannel' has no attribute 'WORLD_DYNAMIC'",
+            "Recovery archive does not describe the exact known failed creation")
+    return plan, files
+
+
+def recover_archived_blank_fixture(report, profile):
+    plan, files = recovery_archive()
+    targets = plan["packages"]
+    # Different bytes follow normal read-only verification, never this recovery.
+    if MODE != "APPLY" or not all(package_file(p).is_file() and sha(package_file(p)) == plan["package_sha256"][p] for p in targets):
+        return
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    require(world.get_path_name() == "/Game/SeaplaneVR/Maps/L_Island.L_Island", "Recover only from the clean production map")
+    require(not unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()
+            and not unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages(), "Discard transient failed fixture before recovery")
+    for package in targets:
+        require(unreal.EditorAssetLibrary.does_asset_exist(package), "Recovery registry/disk pair differs")
+        require(not unreal.EditorAssetLibrary.find_package_referencers_for_asset(package, True), "Recovery target has an external package referencer")
+    require(not any(item.get_path_name().startswith(MAP + ".") for item in unreal.ObjectIterator(unreal.Actor)),
+            "Failed fixture actors are still loaded; reopen before recovery")
+    require(all(sha(path) == digest for path, digest in profile["frozen_files"].items())
+            and all(sha(package_file(package)) == digest for package, digest in profile["frozen_assets"].items()),
+            "Fixture inputs changed before checked recovery")
+    report["recovery"] = {"action": "delete_exact_archived_blank_map_and_default_data_then_recreate",
+        "archive_manifest_sha256": plan["archive_manifest_sha256"], "package_sha256": plan["package_sha256"], "deleted": []}
+    report["mutation_started"] = True
+    for package in targets:
+        require(sha(package_file(package)) == plan["package_sha256"][package]
+                and all(sha(path) == profile["frozen_files"][str(path.resolve())] for path in files), "Recovery bytes changed before deletion")
+        require(not unreal.EditorAssetLibrary.find_package_referencers_for_asset(package, True), "Recovery referencers changed")
+        require(unreal.EditorAssetLibrary.delete_asset(package), "Checked fixture recovery deletion failed: " + package)
+        require(not unreal.EditorAssetLibrary.does_asset_exist(package) and not package_file(package).exists(), "Recovery package remains after deletion")
+        report["recovery"]["deleted"].append(package)
 
 
 def xyz(value):
@@ -238,6 +315,8 @@ def bound_profile(report):
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaterSurfaceSubsystem.h",
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/WaterSurfaceSubsystem.cpp"):
         bind_file(path)
+    for path in recovery_archive()[1]:
+        bind_file(path)
     traversal, traversal_receipt = receipt(selection["traversal_audit"])
     socket, socket_receipt = receipt(selection["socket_audit"])
     visual, visual_receipt = receipt(selection["visual_audit"])
@@ -324,6 +403,7 @@ def flat_readback(world):
 
 
 def preflight(report):
+    report["collision_api"] = collision_api_preflight()
     require(MODE in ("APPLY", "AUDIT"), "Unknown fixture mode")
     require(Path(unreal.Paths.project_dir()).resolve() == (ROOT / "unreal/SeaplaneVR").resolve(), "Wrong loaded project")
     require((ROOT / "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_Island.umap").is_file(), "Production map must exist before fixture mutation")
@@ -409,12 +489,12 @@ def mooring_component(actor, p):
 
 def configure_query(component, dynamic=False, camera=True):
     component.set_collision_enabled(unreal.CollisionEnabled.QUERY_ONLY)
-    component.set_collision_object_type(unreal.CollisionChannel.WORLD_DYNAMIC if dynamic else unreal.CollisionChannel.WORLD_STATIC)
-    component.set_collision_response_to_all_channels(unreal.CollisionResponse.IGNORE)
-    channels = [unreal.CollisionChannel.PAWN, unreal.CollisionChannel.VISIBILITY]
-    if camera: channels.append(unreal.CollisionChannel.CAMERA)
+    component.set_collision_object_type(unreal.CollisionChannel.ECC_WORLD_DYNAMIC if dynamic else unreal.CollisionChannel.ECC_WORLD_STATIC)
+    component.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
+    channels = [unreal.CollisionChannel.ECC_PAWN, unreal.CollisionChannel.ECC_VISIBILITY]
+    if camera: channels.append(unreal.CollisionChannel.ECC_CAMERA)
     for channel in channels:
-        component.set_collision_response_to_channel(channel, unreal.CollisionResponse.BLOCK)
+        component.set_collision_response_to_channel(channel, unreal.CollisionResponseType.ECR_BLOCK)
     body = component.get_editor_property("body_instance")
     body.set_editor_property("auto_weld", False)
     body.set_editor_property("simulate_physics", False)
@@ -471,10 +551,10 @@ def verify_scene(p, report):
         require(comp.get_collision_enabled() == unreal.CollisionEnabled.QUERY_ONLY
                 and not comp.get_editor_property("body_instance").get_editor_property("auto_weld")
                 and not comp.get_editor_property("body_instance").get_editor_property("simulate_physics"), "Query support/traversal body contract changed")
-        require(comp.get_collision_response_to_channel(unreal.CollisionChannel.PAWN) == unreal.CollisionResponse.BLOCK,
+        require(comp.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN) == unreal.CollisionResponseType.ECR_BLOCK,
                 "Query Pawn channel changed")
-        require(comp.get_collision_response_to_channel(unreal.CollisionChannel.CAMERA) ==
-                (unreal.CollisionResponse.BLOCK if camera else unreal.CollisionResponse.IGNORE), "Query Camera channel changed")
+        require(comp.get_collision_response_to_channel(unreal.CollisionChannel.ECC_CAMERA) ==
+                (unreal.CollisionResponseType.ECR_BLOCK if camera else unreal.CollisionResponseType.ECR_IGNORE), "Query Camera channel changed")
     actual_static = [a for a in actors if isinstance(a, unreal.StaticMeshActor)]
     require(len(actual_static) == len(p["supports"]), "Unexpected static mesh actors in isolated fixture")
     report["water"] = flat_readback(world)
@@ -493,6 +573,7 @@ def main():
     protected_before = sha(production) if production.is_file() else None
     try:
         p, level, blueprint, traversal_mesh, supports = preflight(report)
+        recover_archived_blank_fixture(report, p)
         exists = unreal.EditorAssetLibrary.does_asset_exist(MAP)
         require(exists == package_file(MAP).is_file(), "Fixture map registry/disk mismatch")
         before_map = sha(package_file(MAP)) if exists else None
