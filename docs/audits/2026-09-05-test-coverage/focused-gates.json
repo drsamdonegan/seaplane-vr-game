@@ -1,0 +1,322 @@
+{
+  "run_at": "2026-09-05T10:10:56",
+  "failing": 14,
+  "skipped": 5,
+  "gates": [
+    {
+      "gate": "ENV.ue.editor",
+      "state": "PASS",
+      "value": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.ue.cmd",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.ue.version",
+      "state": "PASS",
+      "value": "5.8.2",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.project",
+      "state": "PASS",
+      "value": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.blender",
+      "state": "PASS",
+      "value": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.seaplanes",
+      "state": "PASS",
+      "value": "C:\\Users\\User\\Desktop\\Seaplanes",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.python.numpy.pil",
+      "state": "PASS",
+      "value": "3.12.10",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.git.lfs",
+      "state": "PASS",
+      "value": "git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.openxr.steamvr",
+      "state": "PASS",
+      "value": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\SteamVR\\steamxr_win64.json",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.ue.no_other_editor",
+      "state": "PASS",
+      "value": "none",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.git.seaplane-vr-game",
+      "state": "PASS",
+      "value": "branch=main dirty=146 (dirty you did not make = another agent's work; log it, do not revert it)",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.git.Seaplanes",
+      "state": "PASS",
+      "value": "branch=main dirty=8 (dirty you did not make = another agent's work; log it, do not revert it)",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "BUILD.run",
+      "state": "SKIP",
+      "value": "",
+      "need": "",
+      "note": "-SkipBuild; no Automation process launched"
+    },
+    {
+      "gate": "TEST.coverage",
+      "state": "PASS",
+      "value": "10/10 named tests",
+      "need": "10/10 current",
+      "note": "seven editor/common plus three exact client-context runs; product result FAIL"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Audit.UsedMaterialsBridge",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Content.RequiredMaps",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Input.Pass0Contract",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.ModuleLoad",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.RendererBaseline",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.XRPluginPolicy",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Water.FlatProvider",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Flight.Smoke",
+      "state": "FAIL",
+      "value": "Fail",
+      "need": "Success",
+      "note": "client/flight_smoke; current exact run; errors=3, warnings=0"
+    },
+    {
+      "gate": "FLIGHT.smoke",
+      "state": "FAIL",
+      "value": "Fail",
+      "need": "Success",
+      "note": "exact source/content-bound client test; see gates\\client_tests\\flight_smoke.json"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Input.Pass0Replay",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "client/input_pass0_replay; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.ChaosLifetime",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "client/smoke_chaos_lifetime; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "LOOK.capture",
+      "state": "SKIP",
+      "value": "",
+      "need": "",
+      "note": "-SkipCapture"
+    },
+    {
+      "gate": "LOOK.manifest",
+      "state": "FAIL",
+      "value": "exit 3",
+      "need": "current schema-2 manifest",
+      "note": "STALE_CAPTURE_MANIFEST: bound input hash is stale: runtime_module: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVR.dll"
+    },
+    {
+      "gate": "LOOK.shot_stats",
+      "state": "SKIP",
+      "value": "",
+      "need": "validated manifest",
+      "note": "grading refused before reading stale captures"
+    },
+    {
+      "gate": "PERF.run",
+      "state": "SKIP",
+      "value": "",
+      "need": "",
+      "note": "-SkipPerf"
+    },
+    {
+      "gate": "PERF.gpu.median",
+      "state": "FAIL",
+      "value": "20.907 ms",
+      "need": "<= 8.07 ms",
+      "note": "p95 22.206 p99 22.364 (P0.A2 denominator run 2 of 2)"
+    },
+    {
+      "gate": "PERF.render.median",
+      "state": "FAIL",
+      "value": "19.536 ms",
+      "need": "<= 5.95 ms",
+      "note": "p95 20.508 p99 38.738 (P0.A2 denominator run 2 of 2)"
+    },
+    {
+      "gate": "PERF.game.median",
+      "state": "PASS",
+      "value": "0.865 ms",
+      "need": "<= 5.95 ms",
+      "note": "p95 1.188 p99 1.464 (P0.A2 denominator run 2 of 2)"
+    },
+    {
+      "gate": "PERF.frame.p99",
+      "state": "FAIL",
+      "value": "22.595 ms",
+      "need": "<= 9.44 ms",
+      "note": "spec: p99 < 11.11 ms on device"
+    },
+    {
+      "gate": "INPUT.contract",
+      "state": "PASS",
+      "value": "7 actions / 20 mappings",
+      "need": "PASS",
+      "note": "APPLY -> fresh no-op APPLY -> audit; seven actions, 20 mappings, eight current package hashes"
+    },
+    {
+      "gate": "INPUT.replay",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "exact current client-context replay; source/report/log hashes validated by TEST.coverage"
+    },
+    {
+      "gate": "VR.pair",
+      "state": "FAIL",
+      "value": "L=127.5 R=138.9 diff=46.81",
+      "need": "L/R > 10; diff > 2",
+      "note": "provenance project_module is missing/stale"
+    },
+    {
+      "gate": "LOOP.packaged",
+      "state": "FAIL",
+      "value": "flat 22.90 s / default 22.61 s",
+      "need": "< 60 s",
+      "note": "stale/missing evidence: C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\map_dependency_audit.json; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap"
+    },
+    {
+      "gate": "BUILD.provenance",
+      "state": "FAIL",
+      "value": "FAIL",
+      "need": "PASS",
+      "note": "L_Island reaches all 50 cooked untracked source packages; five are direct hard dependencies. See map_dependency_audit.json."
+    },
+    {
+      "gate": "WORLD.build",
+      "state": "FAIL",
+      "value": "2026-09-04T20:31:57",
+      "need": "PASS",
+      "note": "gates\\world_build.json"
+    },
+    {
+      "gate": "WORLD.collision",
+      "state": "SKIP",
+      "value": "",
+      "need": "",
+      "note": "not produced yet: gates\\world_collision.json"
+    },
+    {
+      "gate": "WATER.mpc",
+      "state": "PASS",
+      "value": "2026-09-05T06:59:50",
+      "need": "PASS",
+      "note": "schema-2 composite; topology, fresh-process no-op and current hashes verified"
+    },
+    {
+      "gate": "AIRCRAFT.import",
+      "state": "FAIL",
+      "value": "2026-09-04T22:44:21",
+      "need": "PASS",
+      "note": "gates\\aircraft_import.json"
+    },
+    {
+      "gate": "LEVEL.audit",
+      "state": "FAIL",
+      "value": "162 actors / 35 materials",
+      "need": "PASS",
+      "note": "stale/missing evidence or harness: C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\run_gates.ps1; stale/missing evidence or harness: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVRTests.dll"
+    },
+    {
+      "gate": "SURFACE.audit",
+      "state": "FAIL",
+      "value": "35 interfaces / 201 slots",
+      "need": "PASS",
+      "note": "LEVEL.audit integrity is red"
+    },
+    {
+      "gate": "FOLIAGE.audit",
+      "state": "FAIL",
+      "value": "49 HISM / 8086 instances / 27 meshes",
+      "need": "PASS",
+      "note": "LEVEL.audit integrity is red"
+    }
+  ]
+}

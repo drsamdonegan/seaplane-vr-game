@@ -16,6 +16,7 @@ $gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
 $env = $null
 $gatesDir = Join-Path $gameRoot "gates"
 $gates = @()
+$expectedLookGates = @()
 function Gate($name, $state, $value, $need, $note) {
     $script:gates += [pscustomobject]@{ gate = $name; state = $state; value = "$value"; need = "$need"; note = "$note" }
 }
@@ -31,8 +32,28 @@ function IsTrueBoolean($value) {
 function IsJsonInteger($value) {
     return (($value -is [System.Int32]) -or ($value -is [System.Int64]))
 }
+$expectedTests = @(
+    [pscustomobject]@{ name = "SeaplaneVR.Audit.UsedMaterialsBridge"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Content.RequiredMaps"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Input.Pass0Contract"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Smoke.ModuleLoad"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Smoke.RendererBaseline"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Smoke.XRPluginPolicy"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Water.FlatProvider"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Flight.Smoke"; context = "client"; key = "flight_smoke" },
+    [pscustomobject]@{ name = "SeaplaneVR.Input.Pass0Replay"; context = "client"; key = "input_pass0_replay" },
+    [pscustomobject]@{ name = "SeaplaneVR.Smoke.ChaosLifetime"; context = "client"; key = "smoke_chaos_lifetime" }
+)
+$expectedRuns = @(
+    [pscustomobject]@{ context = "editor"; key = "editor" },
+    [pscustomobject]@{ context = "client"; key = "flight_smoke" },
+    [pscustomobject]@{ context = "client"; key = "input_pass0_replay" },
+    [pscustomobject]@{ context = "client"; key = "smoke_chaos_lifetime" }
+)
 
 try {
+. (Join-Path $here "look_gate_common.ps1")
+$expectedLookGates = @(Get-LookGateCatalogue (Join-Path $here "required_look_gates.json"))
 $env = Get-Content (Join-Path $here "env.json") -Raw | ConvertFrom-Json
 New-Item -ItemType Directory -Force -Path $gatesDir | Out-Null
 
@@ -41,30 +62,181 @@ New-Item -ItemType Directory -Force -Path $gatesDir | Out-Null
 $envj = Get-Content (Join-Path $gatesDir "env.json") -Raw | ConvertFrom-Json
 foreach ($c in $envj.checks) { Gate ("ENV." + $c.check) $(if ($c.ok) { "PASS" } else { "FAIL" }) $c.detail "" "" }
 
-# ---- 2. build + automation tests (G-BUILD, plus every C++ gate test) --------------------------
-$reportDir = Join-Path $gameRoot "unreal\SeaplaneVR\Saved\AutomationReports"
+# ---- 2. build + exact editor/client Automation inventory (G-BUILD) -----------------------------
+$requiredTestsPath = Join-Path $here "required_tests.json"
+$coverageValidator = Join-Path $here "test_coverage.py"
+$coveragePath = Join-Path $gatesDir "test_coverage.json"
+$coverageArtifact = $null
+$coverageInvocationExit = $null
+$coverageValidationExit = $null
+$coverageArtifactTrusted = $false
+$coverageRunReadiness = @{}
+$shellExe = (Get-Process -Id $PID).Path
+
 if ($SkipBuild) {
-    Gate "BUILD.run" "SKIP" "" "" "-SkipBuild; parsing the last report if any"
+    Gate "BUILD.run" "SKIP" "" "" "-SkipBuild; no Automation process launched"
 } elseif (EditorBusy) {
     Gate "BUILD.run" "SKIP" "" "" "another UnrealEditor is running; not launching a second one"
 } else {
-    $env:SEAPLANE_UE_ROOT = (Split-Path $env.ue -Parent)   # Common.ps1 expects the folder ABOVE Engine
-    try {
-        & (Join-Path $gameRoot "unreal\SeaplaneVR\BuildScripts\RunTests.ps1") -ReportDirectory $reportDir 2>&1 | Out-Null
-        Gate "BUILD.run" "PASS" "" "" "RunTests.ps1 completed (exit code not trusted; tests below are the evidence)"
-    } catch { Gate "BUILD.run" "FAIL" "" "" ("RunTests.ps1 threw: " + $_.Exception.Message) }
-}
-$idx = Join-Path $reportDir "index.json"
-if (Test-Path $idx) {
-    $rep = Get-Content $idx -Raw | ConvertFrom-Json
-    $tests = @($rep.tests)
-    if ($tests.Count -eq 0) { Gate "TEST.report" "FAIL" "0 tests" ">= 8" "index.json has no tests" }
-    foreach ($t in $tests) {
-        $name = if ($t.fullTestPath) { $t.fullTestPath } else { $t.testDisplayName }
-        $st = "$($t.state)"
-        Gate ("TEST." + $name) $(if ($st -match "^Success") { "PASS" } elseif ($st -match "NotRun|Skip") { "SKIP" } else { "FAIL" }) $st "Success" ""
+    $coverageOutput = @(& $shellExe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `
+        (Join-Path $here "run_test_coverage.ps1") 2>&1)
+    $coverageInvocationExit = $LASTEXITCODE
+    $buildMarkers = @($coverageOutput | ForEach-Object { "$_" } |
+        Where-Object { $_ -match '^TEST_COVERAGE_BUILD exit=\d+ mode=(clean|incremental) provenance_exit=\d+$' })
+    if ($buildMarkers.Count -eq 1 -and $buildMarkers[0] -match '^TEST_COVERAGE_BUILD exit=0 mode=(clean|incremental) provenance_exit=0$') {
+        Gate "BUILD.run" "PASS" "exit 0" "exit 0" `
+            "SeaplaneVREditor Win64 Development $($Matches[1]) build with current provenance"
+    } else {
+        $buildNote = if ($buildMarkers.Count -eq 1) { $buildMarkers[0] } else {
+            "missing or duplicate exact TEST_COVERAGE_BUILD marker"
+        }
+        Gate "BUILD.run" "FAIL" "orchestrator exit $coverageInvocationExit" "exit 0" $buildNote
     }
-} else { Gate "TEST.report" "SKIP" "" "" "no automation report at $idx" }
+}
+
+# Re-compose on every gate read. This is host-only validation: it never turns old or partial
+# Automation outputs green, and it keeps -SkipBuild honest after any harness/source edit.
+$coverageValidationOutput = @()
+$coverageFreshMarkerValid = $false
+$coverageValidationStartedUtc = [DateTime]::UtcNow
+Remove-Item -LiteralPath $coveragePath -Force -ErrorAction SilentlyContinue
+if (Test-Path -LiteralPath $coverageValidator -PathType Leaf) {
+    $priorErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Stop"
+        $pythonCommand = Get-Command -Name "$($env.python)" -ErrorAction Stop
+        $coverageValidationOutput = @(& $pythonCommand.Source $coverageValidator --game-root $gameRoot `
+            --manifest $requiredTestsPath --out $coveragePath 2>&1)
+        $coverageValidationExit = $LASTEXITCODE
+    } catch {
+        $coverageValidationOutput = @("coverage validator launch failed: $($_.Exception.Message)")
+        $coverageValidationExit = 2
+    } finally {
+        $ErrorActionPreference = $priorErrorActionPreference
+    }
+} else {
+    $coverageValidationExit = 2
+    $coverageValidationOutput = @("coverage validator is missing: $coverageValidator")
+}
+if (Test-Path -LiteralPath $coveragePath -PathType Leaf) {
+    $coverageItem = Get-Item -LiteralPath $coveragePath
+    $coverageHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $coveragePath).Hash.ToLowerInvariant()
+    $expectedCoverageMarker = "TEST_COVERAGE_EVIDENCE $coveragePath $coverageHash"
+    $markerMatches = @($coverageValidationOutput | ForEach-Object { "$_" } |
+        Where-Object { $_ -ceq $expectedCoverageMarker })
+    $coverageFreshMarkerValid = $coverageItem.LastWriteTimeUtc -ge $coverageValidationStartedUtc -and
+        $markerMatches.Count -eq 1
+}
+
+$coverageTests = @()
+$coverageRuns = @()
+$coverageIntegrityErrors = @()
+$coverageStateErrors = @()
+$coverageParseError = $null
+if (Test-Path -LiteralPath $coveragePath -PathType Leaf) {
+    try {
+        $coverageArtifact = Get-Content -LiteralPath $coveragePath -Raw | ConvertFrom-Json
+        $coverageTests = @($coverageArtifact.tests)
+        $coverageRuns = @($coverageArtifact.runs)
+        if ($coverageArtifact.schema_version -ne 3 -or -not (IsTrueBoolean $coverageArtifact.composite) -or
+            $coverageArtifact.suite -cne "SeaplaneVR.P1.A1.RequiredAutomation") {
+            $coverageIntegrityErrors += "not the schema-3 P1.A1 coverage composite"
+        }
+        if ($coverageArtifact.required_test_count -ne 10 -or $coverageTests.Count -ne 10) {
+            $coverageIntegrityErrors += "required inventory is not exactly 10 tests"
+        }
+        if (-not (EvidenceHashIsCurrent $coverageArtifact.manifest) -or
+            [System.IO.Path]::GetFullPath("$($coverageArtifact.manifest.path)") -ine
+                [System.IO.Path]::GetFullPath($requiredTestsPath)) {
+            $coverageIntegrityErrors += "coverage manifest is missing/stale/foreign"
+        }
+        foreach ($expected in $expectedTests) {
+            $matches = @($coverageTests | Where-Object {
+                $_.name -ceq $expected.name -and $_.context -ceq $expected.context -and $_.key -ceq $expected.key
+            })
+            if ($matches.Count -ne 1) { $coverageIntegrityErrors += "missing/duplicate exact test row: $($expected.name)" }
+        }
+        foreach ($actual in $coverageTests) {
+            $matches = @($expectedTests | Where-Object {
+                $_.name -ceq $actual.name -and $_.context -ceq $actual.context -and $_.key -ceq $actual.key
+            })
+            if ($matches.Count -ne 1) { $coverageIntegrityErrors += "unexpected/duplicate test row: $($actual.name)" }
+        }
+        foreach ($expected in $expectedRuns) {
+            $matches = @($coverageRuns | Where-Object {
+                $_.context -ceq $expected.context -and $_.key -ceq $expected.key
+            })
+            if ($matches.Count -ne 1) { $coverageIntegrityErrors += "missing/duplicate exact run: $($expected.key)" }
+        }
+        foreach ($actual in $coverageRuns) {
+            $matches = @($expectedRuns | Where-Object {
+                $_.context -ceq $actual.context -and $_.key -ceq $actual.key
+            })
+            if ($matches.Count -ne 1) { $coverageIntegrityErrors += "unexpected/duplicate run: $($actual.key)" }
+        }
+        if ($coverageValidationExit -notin @(0, 1)) {
+            $coverageIntegrityErrors += "coverage validator configuration/error exit $coverageValidationExit"
+        }
+        if (-not $coverageFreshMarkerValid) {
+            $coverageIntegrityErrors += "coverage aggregate lacks a unique fresh validator path/hash marker"
+        }
+        $coverageArtifactTrusted = $coverageIntegrityErrors.Count -eq 0
+        if ($coverageArtifactTrusted) {
+            foreach ($expected in $expectedRuns) {
+                $run = @($coverageRuns | Where-Object {
+                    $_.context -ceq $expected.context -and $_.key -ceq $expected.key
+                })[0]
+                $coverageRunReadiness[$expected.key] = (IsTrueBoolean $run.evidence_complete) -and
+                    $run.coverage_result -ceq "PASS"
+            }
+        }
+    } catch {
+        $coverageParseError = $_.Exception.Message
+    }
+} else {
+    $coverageParseError = "gates\test_coverage.json was not produced"
+}
+
+if ($coverageParseError) { $coverageStateErrors += $coverageParseError }
+$coverageStateErrors += $coverageIntegrityErrors
+if ($coverageArtifactTrusted) {
+    if ($coverageValidationExit -ne 0) { $coverageStateErrors += "coverage validation exited $coverageValidationExit" }
+    if (-not (IsTrueBoolean $coverageArtifact.evidence_complete) -or $coverageArtifact.coverage_result -cne "PASS") {
+        $coverageStateErrors += "one or more exact required runs are incomplete"
+    }
+}
+if ($null -ne $coverageInvocationExit -and $coverageInvocationExit -ne 0) {
+    $coverageStateErrors += "coverage orchestration exited $coverageInvocationExit"
+}
+$coverageState = if ($coverageStateErrors.Count -eq 0) { "PASS" } else { "FAIL" }
+Gate "TEST.coverage" $coverageState "$($coverageTests.Count)/10 named tests" "10/10 current" `
+    $(if ($coverageStateErrors.Count -eq 0) {
+        "seven editor/common plus three exact client-context runs; product result $($coverageArtifact.product_result)"
+    } else { $coverageStateErrors -join "; " })
+
+foreach ($expected in $expectedTests) {
+    $matches = @($coverageTests | Where-Object {
+        $_.name -ceq $expected.name -and $_.context -ceq $expected.context -and $_.key -ceq $expected.key
+    })
+    $runReady = $coverageArtifactTrusted -and $coverageRunReadiness.ContainsKey($expected.key) -and
+        $coverageRunReadiness[$expected.key]
+    if ($matches.Count -eq 1 -and $runReady) {
+        $row = $matches[0]
+        $testState = if ($row.result -ceq "PASS") { "PASS" } else { "FAIL" }
+        $testValue = "$($row.state)"
+        $testNote = "$($expected.context)/$($expected.key); current exact run; errors=$($row.errors), warnings=$($row.warnings)"
+    } else {
+        $row = $null
+        $testState = "FAIL"
+        $testValue = "UNVERIFIED"
+        $testNote = "$($expected.context)/$($expected.key) exact run is absent, stale, or incomplete"
+    }
+    Gate ("TEST." + $expected.name) $testState $testValue "Success" $testNote
+    if ($expected.name -ceq "SeaplaneVR.Flight.Smoke") {
+        Gate "FLIGHT.smoke" $testState $testValue "Success" `
+            "exact source/content-bound client test; see gates\client_tests\flight_smoke.json"
+    }
+}
 
 # ---- 3. look (G-LOOK): captures through the game renderer, then the reference-derived gates ----
 $rendersDir = Join-Path $gameRoot "renders\game"
@@ -86,40 +258,86 @@ if (-not $SkipCapture) {
         }
     }
 } else { Gate "LOOK.capture" "SKIP" "" "" "-SkipCapture" }
-$pngs = Get-ChildItem $rendersDir -Filter "ue0*.png" -ErrorAction SilentlyContinue
+$pngs = @(Get-ChildItem $rendersDir -Filter "ue0*.png" -File -ErrorAction SilentlyContinue)
+$lookManifestState = "FAIL"
+$lookManifestValue = "UNVERIFIED"
+$lookUnavailableReason = "current source-bound captures are unavailable"
+$lookAgeState = "SKIP"
+$lookAgeValue = "UNVERIFIED"
+$lookAgeNeed = "captures postdate every bound input"
+$lookAgeNote = $lookUnavailableReason
+$lookReady = $false
+$lookJsonText = $null
 if ($pngs.Count -lt 3) {
-    Gate "LOOK.manifest" "FAIL" "$($pngs.Count) captures" "current schema-2 manifest" "cannot validate an incomplete capture set"
-    Gate "LOOK.shot_stats" "SKIP" "$($pngs.Count) captures" "3" "renders\game has fewer than three ue0*.png"
+    $lookManifestValue = "$($pngs.Count) captures"
+    $lookUnavailableReason = "renders\game has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    $lookAgeNote = $lookUnavailableReason
 } else {
-    $lookJson = Join-Path $gatesDir "look.json"
-    Remove-Item -LiteralPath $lookJson -Force -ErrorAction SilentlyContinue
-    $shotOutput = @(& $env.python (Join-Path $env.seaplanes "tools\shot_stats.py") `
-        --dir $rendersDir --expect-manifest --gates-json $lookJson 2>&1)
-    $shotExit = $LASTEXITCODE
-    $manifestLines = @($shotOutput | ForEach-Object { "$_" } |
-        Where-Object { $_ -like "CAPTURE_MANIFEST_PASS *" })
-    if ($shotExit -ne 0) {
-        $shotLastLine = @($shotOutput | ForEach-Object { "$_" } |
-            Where-Object { $_.Trim() }) | Select-Object -Last 1
-        Gate "LOOK.manifest" "FAIL" "exit $shotExit" "current schema-2 manifest" $shotLastLine
-        Gate "LOOK.shot_stats" "SKIP" "" "validated manifest" "grading refused before reading stale captures"
-    } elseif ($manifestLines.Count -ne 1) {
-        Gate "LOOK.manifest" "FAIL" "$($manifestLines.Count) PASS markers" "exactly one" `
-            "shot_stats exited zero without exactly one manifest success marker"
-        Gate "LOOK.shot_stats" "SKIP" "" "validated manifest" "grading output was not trusted"
-    } elseif (Test-Path $lookJson) {
-        Gate "LOOK.manifest" "PASS" ($manifestLines[0] -replace '^CAPTURE_MANIFEST_PASS\s+', '') `
-            "current schema-2 manifest" "all content inputs and output PNG hashes match"
-        foreach ($lookGate in (Get-Content $lookJson -Raw | ConvertFrom-Json)) {
-            Gate ("LOOK." + $lookGate.shot + " :: " + $lookGate.gate) $(if ($lookGate.pass) { "PASS" } else { "FAIL" }) "" "" $lookGate.detail
+    try {
+        # Current grading has its own path. Keep old look.json/lighting reports untouched as
+        # labelled historical diagnostics; no previous PASS is a fallback for current evidence.
+        $lookJson = Join-Path $gatesDir "look.current.json"
+        Remove-Item -LiteralPath $lookJson -Force -ErrorAction SilentlyContinue
+        $shotStartedUtc = [DateTime]::UtcNow
+        $lookPython = Get-Command -Name "$($env.python)" -ErrorAction Stop
+        $shotOutput = @(& $lookPython.Source (Join-Path $env.seaplanes "tools\shot_stats.py") `
+            --dir $rendersDir --expect-manifest --gates-json $lookJson 2>&1)
+        $shotExit = $LASTEXITCODE
+        $manifestLines = @($shotOutput | ForEach-Object { "$_" } |
+            Where-Object { $_ -cmatch '^CAPTURE_MANIFEST_PASS [A-Fa-f0-9]{64}$' })
+        if ($shotExit -ne 0) {
+            $shotLastLine = @($shotOutput | ForEach-Object { "$_" } |
+                Where-Object { $_.Trim() }) | Select-Object -Last 1
+            $lookManifestValue = "exit $shotExit"
+            $lookUnavailableReason = "grading refused: $shotLastLine"
+        } elseif ($manifestLines.Count -ne 1) {
+            $lookManifestValue = "$($manifestLines.Count) PASS markers"
+            $lookUnavailableReason = "shot_stats exited zero without exactly one exact manifest success marker"
+        } else {
+            $lookManifestState = "PASS"
+            $lookManifestValue = $manifestLines[0] -replace '^CAPTURE_MANIFEST_PASS\s+', ''
+            $captureManifest = Get-Content -LiteralPath (Join-Path $rendersDir "_manifest.json") -Raw -ErrorAction Stop |
+                ConvertFrom-Json -ErrorAction Stop
+            $inputTimes = @($captureManifest.content_identity.inputs | ForEach-Object {
+                (Get-Item -LiteralPath $_.path -ErrorAction Stop).LastWriteTimeUtc
+            })
+            if ($inputTimes.Count -eq 0) { throw "capture manifest has no bound input timestamps" }
+            $newestInputUtc = ($inputTimes | Sort-Object -Descending | Select-Object -First 1)
+            $oldestCaptureUtc = ($pngs | Sort-Object LastWriteTimeUtc | Select-Object -First 1).LastWriteTimeUtc
+            $lookAgeValue = $oldestCaptureUtc.ToString("o")
+            $lookAgeNeed = ">= $($newestInputUtc.ToString('o'))"
+            $lookAgeState = if ($oldestCaptureUtc -ge $newestInputUtc) { "PASS" } else { "FAIL" }
+            $lookAgeNote = "oldest bound PNG compared with newest current bound input; manifest hashes verified"
+            if ($lookAgeState -ne "PASS") {
+                $lookUnavailableReason = "oldest capture predates the newest bound input"
+            } elseif (-not (Test-Path -LiteralPath $lookJson -PathType Leaf)) {
+                $lookUnavailableReason = "shot_stats.py wrote no current --gates-json output"
+            } elseif ((Get-Item -LiteralPath $lookJson).LastWriteTimeUtc -lt $shotStartedUtc) {
+                $lookUnavailableReason = "grading JSON predates this invocation"
+            } else {
+                $lookJsonText = Get-Content -LiteralPath $lookJson -Raw -ErrorAction Stop
+                $lookReady = $true
+            }
         }
-        $oldest = ($pngs | Sort-Object LastWriteTime | Select-Object -First 1).LastWriteTime
-        Gate "LOOK.capture_age" "PASS" $oldest.ToString("s") "" "oldest capture mtime -- check it postdates your last content change"
-    } else {
-        Gate "LOOK.manifest" "PASS" "validated" "current schema-2 manifest" "all content inputs and output PNG hashes match"
-        Gate "LOOK.shot_stats" "FAIL" "" "" "shot_stats.py wrote no --gates-json"
+    } catch {
+        $lookManifestState = "FAIL"
+        $lookUnavailableReason = "LOOK evidence validation failed: $($_.Exception.Message)"
+        $lookReady = $false
     }
+    if ($lookAgeState -eq "SKIP") { $lookAgeNote = $lookUnavailableReason }
 }
+Gate "LOOK.manifest" $lookManifestState $lookManifestValue "current schema-2 manifest" `
+    $(if ($lookManifestState -eq "PASS") { "all content inputs and output PNG hashes match" } else { $lookUnavailableReason })
+$lookEvidence = Resolve-LookMetricEvidence -Catalogue $expectedLookGates -JsonText $lookJsonText `
+    -EvidenceReady $lookReady -UnavailableReason $lookUnavailableReason
+$lookStatsState = if ($lookEvidence.complete) { "PASS" } elseif ($lookManifestState -eq "PASS") { "FAIL" } else { "SKIP" }
+Gate "LOOK.shot_stats" $lookStatsState $(if ($lookEvidence.complete) { "55/55 exact identities" } else { "UNVERIFIED" }) `
+    "complete current historical diagnostics" `
+    $(if ($lookEvidence.complete) { "exact shot/metric inventory and Boolean results; does not establish G-VISUAL acceptance" } else { $lookEvidence.errors -join "; " })
+foreach ($lookGate in $lookEvidence.rows) {
+    Gate $lookGate.gate $lookGate.state $lookGate.value $lookGate.need $lookGate.note
+}
+Gate "LOOK.capture_age" $lookAgeState $lookAgeValue $lookAgeNeed $lookAgeNote
 
 # ---- 4. perf (G-PERF): emulated-stereo proxy vs GAME-PLAN section 5.K budget at 85% ----------
 $perfJson = Join-Path $gameRoot "perf\latest.json"
@@ -215,34 +433,22 @@ if (-not (Test-Path -LiteralPath $inputContractPath -PathType Leaf)) {
     } catch { Gate "INPUT.contract" "FAIL" "invalid evidence" "PASS" $_.Exception.Message }
 }
 
-$inputReplayPath = Join-Path $gatesDir "input_replay.json"
-if (-not (Test-Path -LiteralPath $inputReplayPath -PathType Leaf)) {
-    Gate "INPUT.replay" "SKIP" "" "PASS" "not produced yet: gates\input_replay.json"
+$replayCoverageRow = @()
+if ($coverageArtifact) {
+    $replayCoverageRow = @($coverageArtifact.tests | Where-Object {
+        $_.name -ceq "SeaplaneVR.Input.Pass0Replay" -and $_.context -ceq "client" -and
+        $_.key -ceq "input_pass0_replay"
+    })
+}
+$replayRunReady = $coverageArtifactTrusted -and $coverageRunReadiness.ContainsKey("input_pass0_replay") -and
+    $coverageRunReadiness["input_pass0_replay"]
+if ($replayRunReady -and $replayCoverageRow.Count -eq 1 -and $replayCoverageRow[0].result -ceq "PASS") {
+    Gate "INPUT.replay" "PASS" "$($replayCoverageRow[0].state)" "Success" `
+        "exact current client-context replay; source/report/log hashes validated by TEST.coverage"
 } else {
-    try {
-        $replay = Get-Content -LiteralPath $inputReplayPath -Raw | ConvertFrom-Json
-        $replayErrors = @()
-        $replayTests = @($replay.tests)
-        if ($replay.schema_version -ne 2 -or -not $replay.composite -or -not $replay.ok -or $replay.result -ne "PASS") {
-            $replayErrors += "not a schema-2 composite PASS"
-        }
-        if ($replay.filter -cne "SeaplaneVR.Input.Pass0Replay" -or $replayTests.Count -ne 1 -or
-            $replayTests[0].path -cne "SeaplaneVR.Input.Pass0Replay" -or
-            $replayTests[0].state -cne "Success" -or [int]$replayTests[0].errors -ne 0) {
-            $replayErrors += "exact Pass0Replay Success/zero-error result is absent"
-        }
-        if ($replay.process.timed_out -or [int]$replay.process.exit_code -ne 0) {
-            $replayErrors += "client process timed out or exited nonzero"
-        }
-        foreach ($rowName in @("harness", "report", "log", "stderr_log")) {
-            if (-not (EvidenceHashIsCurrent $replay.$rowName)) { $replayErrors += "$rowName is missing/stale" }
-        }
-        $state = if ($replayErrors.Count -eq 0) { "PASS" } else { "FAIL" }
-        $note = if ($replayErrors.Count -eq 0) {
-            "real Enhanced Input key replay reached aircraft bindings and FlightInputRouter; current report/log hashes"
-        } else { $replayErrors -join "; " }
-        Gate "INPUT.replay" $state $replayTests[0].state "Success" $note
-    } catch { Gate "INPUT.replay" "FAIL" "invalid evidence" "PASS" $_.Exception.Message }
+    $replayValue = $(if ($replayCoverageRow.Count -eq 1) { "$($replayCoverageRow[0].state)" } else { "UNVERIFIED" })
+    Gate "INPUT.replay" "FAIL" $replayValue "Success" `
+        "exact current Pass0Replay client evidence is absent, stale, incomplete, or red"
 }
 
 $vrPairPath = Join-Path $gatesDir "vr_pair.json"
@@ -432,7 +638,7 @@ if (-not (Test-Path -LiteralPath $packageRuntimePath -PathType Leaf)) {
 # and as JSON files their steps write; list the ones the runbook names so their absence is visible:
 foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collision", "gates\world_collision.json"),
                     @("WATER.mpc", "gates\water_mpc.json"),
-                    @("AIRCRAFT.import", "gates\aircraft_import.json"), @("FLIGHT.smoke", "gates\flight_smoke.csv"),
+                    @("AIRCRAFT.import", "gates\aircraft_import.json"),
                     @("LEVEL.audit", "gates\level_audit.json"))) {
     $f = Join-Path $gameRoot $pair[1]
     if (-not (Test-Path $f)) {
@@ -710,6 +916,27 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
 } catch {
     Gate "RUNNER.error" "FAIL" "" "complete gate traversal" $_.Exception.Message
 } finally {
+    if ($expectedLookGates.Count -eq 55) {
+        $gates = @(Complete-LookGateInventory -Catalogue $expectedLookGates -Rows $gates)
+    } else {
+        Gate "LOOK.catalogue" "FAIL" "UNVERIFIED" "canonical shot/metric identities" `
+            "LOOK catalogue could not be loaded; report inventory is incomplete"
+    }
+    if (@($gates | Where-Object { $_.gate -eq "TEST.coverage" }).Count -eq 0) {
+        Gate "TEST.coverage" "FAIL" "runner aborted" "10/10 current" `
+            "run_gates stopped before exact Automation coverage could be evaluated"
+    }
+    foreach ($expected in $expectedTests) {
+        $testGate = "TEST." + $expected.name
+        if (@($gates | Where-Object { $_.gate -eq $testGate }).Count -eq 0) {
+            Gate $testGate "FAIL" "UNVERIFIED" "Success" `
+                "run_gates stopped before this canonical test row could be evaluated"
+        }
+    }
+    if (@($gates | Where-Object { $_.gate -eq "FLIGHT.smoke" }).Count -eq 0) {
+        Gate "FLIGHT.smoke" "FAIL" "UNVERIFIED" "Success" `
+            "run_gates stopped before the exact Flight.Smoke alias could be evaluated"
+    }
     foreach ($auditName in @("LEVEL.audit", "SURFACE.audit", "FOLIAGE.audit")) {
         $auditRows = @($gates | Where-Object { $_.gate -eq $auditName })
         if ($auditRows.Count -eq 0) {
@@ -718,6 +945,32 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
             $keep = $auditRows[-1]
             $gates = @($gates | Where-Object { $_.gate -ne $auditName }) + @($keep)
         }
+    }
+
+    # A duplicated identity is itself a failed gate, never two competing rows whose order could
+    # decide what a collector sees. Normalize duplicates before publishing latest.json.
+    $duplicateGateGroups = @($gates | Group-Object gate | Where-Object { $_.Count -gt 1 })
+    if ($duplicateGateGroups.Count -gt 0) {
+        $duplicateNames = @($duplicateGateGroups | ForEach-Object { $_.Name })
+        $normalizedGates = @()
+        $seenGateNames = @{}
+        foreach ($row in $gates) {
+            if ($seenGateNames.ContainsKey($row.gate)) { continue }
+            $seenGateNames[$row.gate] = $true
+            if ($duplicateNames -contains $row.gate) {
+                $count = @($gates | Where-Object { $_.gate -eq $row.gate }).Count
+                $normalizedGates += [pscustomobject]@{
+                    gate = $row.gate
+                    state = "FAIL"
+                    value = "$count duplicate rows"
+                    need = "one unique row"
+                    note = "runner normalized duplicate gate identities before publication"
+                }
+            } else {
+                $normalizedGates += $row
+            }
+        }
+        $gates = $normalizedGates
     }
 
     # ---- report ----------------------------------------------------------------------------------

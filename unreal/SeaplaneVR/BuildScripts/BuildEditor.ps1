@@ -1,6 +1,7 @@
 param(
     [string]$EngineRoot = "",
-    [ValidateSet("Development", "DebugGame")][string]$Configuration = "Development"
+    [ValidateSet("Development", "DebugGame")][string]$Configuration = "Development",
+    [switch]$Clean
 )
 
 . (Join-Path $PSScriptRoot "Common.ps1")
@@ -10,7 +11,7 @@ $BuildBat = Join-Path $ResolvedEngine "Engine\Build\BatchFiles\Build.bat"
 
 & (Join-Path $PSScriptRoot "AuditEngineAPI.ps1") -EngineRoot $ResolvedEngine
 
-Invoke-SeaplaneNative -Executable $BuildBat -Arguments @(
+$BuildArguments = @(
     "SeaplaneVREditor",
     "Win64",
     $Configuration,
@@ -18,4 +19,10 @@ Invoke-SeaplaneNative -Executable $BuildBat -Arguments @(
     "-WaitMutex",
     "-NoHotReloadFromIDE"
 )
+if ($Clean) {
+    Invoke-SeaplaneNative -Executable $BuildBat -Arguments ($BuildArguments + @("-clean"))
+    Write-Host "EDITOR_CLEAN_DONE $Project"
+}
+
+Invoke-SeaplaneNative -Executable $BuildBat -Arguments $BuildArguments
 Write-Host "EDITOR_BUILD_DONE $Project"

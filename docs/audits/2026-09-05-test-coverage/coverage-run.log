@@ -1,0 +1,19 @@
+TEST_BUILD_PROVENANCE PASS C:\Users\User\Desktop\seaplane-vr-game\gates\test_build_provenance.json acd25db4d7c4b39b3957df5de1d9f241779cacdc79b7a801726b67341f15093f
+TEST_COVERAGE_BUILD exit=0 mode=clean provenance_exit=0
+TEST_COVERAGE_EDITOR exit=0
+TEST_COVERAGE_CLIENT flight_smoke exit=1
+TEST_COVERAGE_CLIENT input_pass0_replay exit=0
+TEST_COVERAGE_CLIENT smoke_chaos_lifetime exit=0
+TEST_COVERAGE coverage=PASS product=FAIL required=10
+  editor Success      SeaplaneVR.Audit.UsedMaterialsBridge (editor)
+  editor Success      SeaplaneVR.Content.RequiredMaps (editor)
+  editor Success      SeaplaneVR.Input.Pass0Contract (editor)
+  editor Success      SeaplaneVR.Smoke.ModuleLoad (editor)
+  editor Success      SeaplaneVR.Smoke.RendererBaseline (editor)
+  editor Success      SeaplaneVR.Smoke.XRPluginPolicy (editor)
+  editor Success      SeaplaneVR.Water.FlatProvider (editor)
+  client Fail         SeaplaneVR.Flight.Smoke (flight_smoke)
+  client Success      SeaplaneVR.Input.Pass0Replay (input_pass0_replay)
+  client Success      SeaplaneVR.Smoke.ChaosLifetime (smoke_chaos_lifetime)
+TEST_COVERAGE_EVIDENCE C:\Users\User\Desktop\seaplane-vr-game\gates\test_coverage.json 8039b37c271f9f8d0dae7e5d494a8d849a312c327f73a9f3df7fc9a1fd2460eb
+TEST_COVERAGE_COMPOSITE exit=0 path=C:\Users\User\Desktop\seaplane-vr-game\gates\test_coverage.json
