@@ -1,0 +1,96 @@
+{
+  "schema": "aircraft-surfaces-verified-archive-v1",
+  "acceptance_eligible": false,
+  "payloads": {
+    "docs/vr/cockpit_production_plan.json": {
+      "sha256": "97dc272ef1f3fd5670c3627d59a52cefddc05df067e2dbda742477f9520b9f0f",
+      "bytes": 13122
+    },
+    "gates/aircraft-surfaces-after-dock-camera.json": {
+      "sha256": "1e9f7ad6076e85394e563b4c09f94d7d99e19a9cd97f8ebbbf56672e3f6ac198",
+      "bytes": 392
+    },
+    "gates/aircraft-surfaces-after-dock.png": {
+      "sha256": "5216d570ae910e240bfb9f93ebf66408694fca055b4a66c5fe3feb0fa68d5d1d",
+      "bytes": 2177360
+    },
+    "gates/aircraft-surfaces-after-seat-camera.json": {
+      "sha256": "3a6bf80c163e01e1a4b7b801f0422f0731d9a198db2c39d09391495bcbc4d717",
+      "bytes": 396
+    },
+    "gates/aircraft-surfaces-after-seat.png": {
+      "sha256": "96d7e358c49e8a9c0d9f8cecaa8030547d81c0531ee78a0e052e38b25aa0d2b8",
+      "bytes": 2051844
+    },
+    "gates/aircraft-surfaces-before-dock-camera.json": {
+      "sha256": "1e9f7ad6076e85394e563b4c09f94d7d99e19a9cd97f8ebbbf56672e3f6ac198",
+      "bytes": 392
+    },
+    "gates/aircraft-surfaces-before-dock.png": {
+      "sha256": "a2743f390a599b121d507f81adde452431ac61b70d3b24ae9387876014226c89",
+      "bytes": 2199450
+    },
+    "gates/aircraft-surfaces-before-seat-camera.json": {
+      "sha256": "3a6bf80c163e01e1a4b7b801f0422f0731d9a198db2c39d09391495bcbc4d717",
+      "bytes": 396
+    },
+    "gates/aircraft-surfaces-before-seat.png": {
+      "sha256": "3de99cbfefd543e18779437b6bc516a51ea3134c510c038610f6f30b2eead355",
+      "bytes": 1965821
+    },
+    "gates/aircraft-surfaces-editor-2-launch.json": {
+      "sha256": "9d3546da6d8162e6022a541ffd8c7c2cbc4ec1310de61b344c90429fa6ce69e7",
+      "bytes": 411
+    },
+    "gates/aircraft-surfaces-editor-2.log": {
+      "sha256": "0d7be946f5a8cc3137766cfd865451eddcc30f356fdc835812cc9d1b66dce921",
+      "bytes": 341179
+    },
+    "gates/aircraft-surfaces-editor-3-launch.json": {
+      "sha256": "0a6eed94e9ddb13637db9fe43893bc1c5c9a1693003f48a705138ed709c252d8",
+      "bytes": 407
+    },
+    "gates/mcp/aircraft-surfaces-apply-1/builder.json": {
+      "sha256": "88fe9f0f268b40532d8d86c56ad96f248c06c4e1929c7bf7f33ce669e01dea4c",
+      "bytes": 4664429
+    },
+    "gates/mcp/aircraft-surfaces-apply-1/receipt.json": {
+      "sha256": "946dc49f14ab41795eeda4e487e306d443dc33cc411f5e1b338b4cdb73e37d96",
+      "bytes": 2978
+    },
+    "gates/mcp/aircraft-surfaces-author-2/builder.json": {
+      "sha256": "32cb3fea799875e954bd0805546b23bc21f3f9a9b959c2b94816380dbb4feb46",
+      "bytes": 4626382
+    },
+    "gates/mcp/aircraft-surfaces-author-2/receipt.json": {
+      "sha256": "8f58ac77a1288211d2a881c038888fa3969c9aed6c62c81f25d3a13f726f7384",
+      "bytes": 2982
+    },
+    "gates/mcp/aircraft-surfaces-fresh-audit-1/builder.json": {
+      "sha256": "515fb8bbdf6db99d37c4e48f8b5a9fd4b19286cd396d1f1ab4aec6a6afec7113",
+      "bytes": 4661969
+    },
+    "gates/mcp/aircraft-surfaces-fresh-audit-1/receipt.json": {
+      "sha256": "f3f91adefa8c334db6fe975909b7808f47a70a705f2b24a15d5902aabf79d310",
+      "bytes": 2996
+    },
+    "scripts/game/aircraft_surface_materials.py": {
+      "sha256": "5df3666153293a3eb7566ad4488ce5a530dcf4116f8c09a24f2c1ed7cf6b46ca",
+      "bytes": 14295
+    },
+    "scripts/game/aircraft_surfaces_operation_selftest.py": {
+      "sha256": "36c6d0a579c6d70707ee3921691dd060ab24a43419e72e7079410c43cccfb089",
+      "bytes": 3861
+    },
+    "scripts/game/author_production_aircraft_surfaces.py": {
+      "sha256": "54518713741c06972395390280ba51e25386ee2c0df6b99dece7e67af898e86a",
+      "bytes": 13921
+    }
+  },
+  "retained_asset_sha256": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap": "39b119da5dc841857a152f7e121b3873b39318e12b90f4ca25d44488941a1ff6",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/SurfaceLook_V1/M_S21_ClearGlass.uasset": "0c49c00bfa40d12592e93f0c858f84973ab58e10c1969177257df39992f61464",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/SurfaceLook_V1/M_S21_RedPaint.uasset": "5daaffae77d3bd8b83ccd82ed4e6f29d3dab5930347d36859591fb08a39f5dfc"
+  },
+  "fresh_audit": "gates/mcp/aircraft-surfaces-fresh-audit-1/builder.json"
+}

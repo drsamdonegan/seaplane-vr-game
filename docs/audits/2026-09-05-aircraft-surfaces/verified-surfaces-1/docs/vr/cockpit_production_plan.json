@@ -1,0 +1,316 @@
+{
+  "schema": "cockpit-production-assignment-plan-v1",
+  "status": "SOURCE_READY_BOUND_NATIVE_ROTATION_ASSIGNMENT_PENDING",
+  "acceptance_eligible": false,
+  "plan_only": true,
+  "engine_operation_performed": false,
+  "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+  "actor_tag": "navruntime:aircraft",
+  "actor_class": "/Script/SeaplaneVR.SeaplaneJourneyAircraft",
+  "required_actor_count": 1,
+  "required_visual_count": 28,
+  "required_presenter_count": 1,
+  "new_static_mesh_component_count": 0,
+  "assignments": [
+    {
+      "part": "CockpitWell",
+      "component_tag": "seaplane-part:CockpitWell",
+      "old_mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/CockpitWell_L1_Cockpit",
+      "new_mesh": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/CockpitWell",
+      "parent": "PhysicsBody",
+      "required_existing_relative_cm": [
+        120.00000762939453,
+        -0.0,
+        72.49999904632568
+      ],
+      "required_existing_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "required_existing_scale": [
+        1,
+        1,
+        1
+      ],
+      "allowed_mutation": "StaticMesh reference only; existing material override array must be empty",
+      "transform_write": false,
+      "required_used_sections": 5,
+      "material_roles": [
+        "M_Cockpit_InteriorPaint",
+        "M_Cockpit_Leather",
+        "M_Cockpit_Steel",
+        "M_Cockpit_Dial",
+        "M_Cockpit_Markings"
+      ],
+      "triangles": 13328
+    },
+    {
+      "part": "Panel",
+      "component_tag": "seaplane-part:Panel",
+      "old_mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Panel_L1_Cockpit",
+      "new_mesh": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/Panel",
+      "parent": "PhysicsBody",
+      "required_existing_relative_cm": [
+        160.0,
+        -0.0,
+        69.99999904632568
+      ],
+      "required_existing_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "required_existing_scale": [
+        1,
+        1,
+        1
+      ],
+      "allowed_mutation": "StaticMesh reference only; existing material override array must be empty",
+      "transform_write": false,
+      "required_used_sections": 5,
+      "material_roles": [
+        "M_Cockpit_PanelPaint",
+        "M_Cockpit_Steel",
+        "M_Cockpit_Dial",
+        "M_Cockpit_Markings",
+        "M_Cockpit_Red"
+      ],
+      "triangles": 9697
+    },
+    {
+      "part": "Seat",
+      "component_tag": "seaplane-part:Seat",
+      "old_mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Seat_L1_Cockpit",
+      "new_mesh": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/Seat",
+      "parent": "PhysicsBody",
+      "required_existing_relative_cm": [
+        90.0,
+        -0.0,
+        9.999999046325684
+      ],
+      "required_existing_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "required_existing_scale": [
+        1,
+        1,
+        1
+      ],
+      "allowed_mutation": "StaticMesh reference only; existing material override array must be empty",
+      "transform_write": false,
+      "required_used_sections": 2,
+      "material_roles": [
+        "M_Cockpit_Leather",
+        "M_Cockpit_Steel"
+      ],
+      "triangles": 3512
+    },
+    {
+      "part": "Stick",
+      "component_tag": "seaplane-part:Stick",
+      "old_mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Stick",
+      "new_mesh": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/Stick",
+      "parent": "PhysicsBody",
+      "required_existing_relative_cm": [
+        130.0,
+        -0.0,
+        37.49999523162842
+      ],
+      "required_existing_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "required_existing_scale": [
+        1,
+        1,
+        1
+      ],
+      "allowed_mutation": "StaticMesh reference only; existing material override array must be empty",
+      "transform_write": false,
+      "required_used_sections": 3,
+      "material_roles": [
+        "M_Cockpit_Steel",
+        "M_Cockpit_GripRubber",
+        "M_Cockpit_Red"
+      ],
+      "triangles": 1736
+    },
+    {
+      "part": "Throttle",
+      "component_tag": "seaplane-part:Throttle",
+      "old_mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Throttle",
+      "new_mesh": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/Throttle",
+      "parent": "PhysicsBody",
+      "required_existing_relative_cm": [
+        120.00000762939453,
+        -45.0,
+        39.999999046325684
+      ],
+      "required_existing_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "required_existing_scale": [
+        1,
+        1,
+        1
+      ],
+      "allowed_mutation": "StaticMesh reference only; existing material override array must be empty",
+      "transform_write": false,
+      "required_used_sections": 2,
+      "material_roles": [
+        "M_Cockpit_Steel",
+        "M_Cockpit_GripRubber"
+      ],
+      "triangles": 392
+    }
+  ],
+  "asset_evidence": {
+    "import_pid": 25852,
+    "fresh_reopen_pid": 36360,
+    "same_saved_packages": 13,
+    "native_corners": "UNVERIFIED",
+    "live_gauges_or_switches": false
+  },
+  "presenter": {
+    "class": "/Script/SeaplaneVR.SeaplaneAircraftPresentationComponent",
+    "stick_base_local_cm": [
+      0.0,
+      0.0,
+      -22.4999942779541
+    ],
+    "required_native_stick_base_local_cm": [
+      0,
+      0,
+      -22.5
+    ],
+    "stick_height_cm": 45,
+    "stick_travel_cm": 12,
+    "throttle_travel_cm": 18,
+    "stick_grip_in_physics": {
+      "source_object": "BOARD_StickGrip",
+      "translation_cm": [
+        130.0,
+        -0.0,
+        58.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "semantic": "StickGrip"
+    },
+    "throttle_grip_in_physics": {
+      "source_object": "BOARD_ThrottleGrip",
+      "translation_cm": [
+        120.00000762939453,
+        -45.0,
+        40.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "semantic": "ThrottleGrip"
+    },
+    "control_component_replacement_or_reparenting": false,
+    "second_throttle_offset_cm": [
+      0,
+      0,
+      0
+    ]
+  },
+  "required_production_pose_binding": {
+    "map_sha256": "5caa67cec7c56fa7bed9e60723e364910e1fc9b8f65ce73ee21ed9bc7b210016",
+    "audit_run_id": "journey-rotation-production-fresh-audit-1",
+    "audit_sha256": "d06a0e596e9db575b286c9532a6ac431e8cd5075869e62401d41af6ed2dff0c6",
+    "required_schema": "journey-rotation-repair-v1",
+    "required_target": "PRODUCTION",
+    "required_mode": "AUDIT",
+    "required_fresh_process_audit": true,
+    "rotation_contract": "unreal-pitch-yaw-roll-explicit-keywords-independent-axes-v1",
+    "aircraft_world_cm": [
+      8665.00015258789,
+      -15569.999694824219,
+      11.667000859975815
+    ],
+    "aircraft_yaw_deg": 90
+  },
+  "protected": {
+    "all_blueprints": true,
+    "fixture_map": true,
+    "imported_mesh_material_packages": true,
+    "traversal_26ucx": true,
+    "all_anchors_physics_data_inputs_and_reviewed_flags": true,
+    "all_other_world_actors_and_components": true,
+    "default_maps": true
+  },
+  "clearance": {
+    "current_simple_query_collision": "preserve exact asset/transform/profile/responses; no changes",
+    "new_visual_vs_head_hands_and_control_sweeps": "UNVERIFIED; must be inspected independently of query clearance",
+    "head_radius_cm": 10,
+    "hand_radius_cm": 4,
+    "upper_seat_adjustment_obstruction": "retain runtime rejection; never mark complete envelope clear"
+  },
+  "source_and_saved_asset_pins": {
+    "docs/audits/2026-09-05-cockpit-close-visual/candidate.json": "5d785f3ab41a5b107eadebc6998794f102c92db1e0155a132b2ca0c2b9ccb544",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports.json": "4a93c2a916b52747922bfdbd34c36ea57c0f3a797c7ee026454af9139c737ffa",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/export-verification.json": "7e304b090dfbff7d4ebac9dd87976070660594264375b3d397e53c7159f11552",
+    "docs/audits/2026-09-05-cockpit-close-visual/source-versions/cycle-3-visual.json": "e1081095e13ae3750cae73f2b3f68b6825a78a3d3ed83d1811625fa25689d3c8",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/candidate.json": "1ba1f4adb197b95cacd6381f5b1fb9d0a46f878a27868024fff1af937a2baba9",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/S21_CloseCockpit.blend": "14f1df48dbc5cf968049a86d6c9a17528c28e14c7372756796ece14578ae0938",
+    "docs/audits/2026-09-05-cockpit-close-visual/export_visual.py": "c0d8e16b872f0c51673e35265979cb2f698da06ea8e3b4487cd4f09e1282f942",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Stick.fbx": "205752b7d88ac54c6b851141ef9477d4927713c64a941b735162663319c935fb",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Stick-expected.npz": "f0914e9f47a682005f27da1e2556b03b7edb778c6458ef31cd71dd5cc1837895",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Throttle.fbx": "dc133787140a1a94364fddc0b884f73fa2a90f2da6d7facd3a2863e08046c06d",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Throttle-expected.npz": "15db989df0be0f89f4d7f4af950be2a9575913736605fd009d6b58e13d994d06",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Panel.fbx": "26cd8e71c128495e5ae57a2f82d7fa8f4029b2cea391749f76ad8e70770fbf41",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Panel-expected.npz": "fb77020bdad7a89fa754ef12ae6b63221c917690b088dc349ea23f9e9ecf1958",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/CockpitWell.fbx": "8964cd50d3008e9ac93280211d0d1e14bf087dab6f6212ef9fa86485b107e05c",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/CockpitWell-expected.npz": "414434c41e8b5c9bae4f2cd856141898a46bca154ae02063e3f0e8d5722ef242",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Seat.fbx": "525160d8ba56b6dfd6353311bf76dc70bc176fc757aaf2cc56fb795068238bad",
+    "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/exports/Seat-expected.npz": "0c7d31289947490846284cedcb78ce6311e2e80afe593f055e6539ac144963c0",
+    "gates/mcp/cockpit-close-import-1/builder.json": "8c0c88d9722824c6d221bf508f5411e6460824ddc945c58cf5c6a8f24d629b39",
+    "gates/mcp/cockpit-close-fresh-audit-1/builder.json": "62750abc09e16e277b631c554c06dbd76fcfc827602680f816e243dbcdfd5fd1",
+    "artifacts/aircraft/s21-runtime-boarding-source-v1/runtime-profile.json": "eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46",
+    "gates/mcp/journey-rotation-production-fresh-audit-1/builder.json": "d06a0e596e9db575b286c9532a6ac431e8cd5075869e62401d41af6ed2dff0c6",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/CockpitWell.uasset": "a8a8da735b668dcd59518b6a4a915eae9e70d35815070b8f51f668fdb3ca2aa1",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Dial.uasset": "a5d01e7cbd072c7d2d0f5a9d9435d66d8ee67c8f3e6327c0a8953a58e5d4225c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_GripRubber.uasset": "6c3d48d836172d2a0ec047b85b8b092dcf25bc59ba8035c3f5884fd4ee991515",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_InteriorPaint.uasset": "9264e12b468c0ca82f223cdfea76c900a821a94eed192f4f6b304c4a34bb84ef",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Leather.uasset": "9f5f0e6319456e4773f0208cd43d8e6577fde9c8b21c5fc14a4631d4e960b385",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Markings.uasset": "55dcceb11c714512813933bd8dfc3b80f66dab47b9c3b87ba1bf515907056498",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_PanelPaint.uasset": "f9a35f5a60dd28aa568cf688e1bd21a80174425365ba6efe7948bd85323b229a",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Red.uasset": "5e22355521eb91d13aa60ac8106ac0fb8b4ce512fb70844633c9c87be4932f65",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Steel.uasset": "c42e6a804dbd7e9a4c62088f883ac44d56d5e482bacff703618e6c9d087edd86",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/Panel.uasset": "88993205c49bc2e87a8a8d4ba7272160c9700fd83c4177cbeb4420ed3a6462e4",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/Seat.uasset": "f2060782a41bfc5ccfe6997fd2a429b377862c60b51dcd563a5a1d99fcd636dd",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/Stick.uasset": "9f3d3a7863ee58f91c72f72c06179557294ad5e79cc5f6405017cfb20955371f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/Throttle.uasset": "1b19230808117553c49676f9f61e7f2f1ec782a0df95a9f0691a3cad9136e82c",
+    "scripts/game/aircraft_profiles/s21_l1_recovered.json": "ac0db1d3bc4160d54ae358e22703049a551b58a1d78227c894b7ee3ad88f8711"
+  }
+}

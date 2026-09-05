@@ -1,5 +1,21 @@
 # Execution-plan audit — 5 September 2026
 
+**Current checkpoint — fresh aircraft surfaces:** Build12 and all six focused Journey
+editor contract tests pass. The saved production map now retains explicit red paint and
+clearer glass across ten aircraft material overrides, independently verified in a fresh
+editor. [Exact receipts and matched images](2026-09-05-aircraft-surfaces/verified-surfaces-1/manifest.json)
+are retained. The clean before image was already coral-red; earlier grey screenshots did
+not prove missing source colour. The first foliage prototype is verified and the remaining
+20 are now importing after a successful full preflight. Forest placement follows their
+fresh native/source checks.
+
+The rendered boarding campaign remains parked after three attempts, though its diagnosed
+initial movement correction is now compiled. No complete shore-to-flight client or PSVR2
+journey is proved. Water, cliffs, dock and vegetation still fall below the reference target;
+current packaging, complete-route frame timing and user visual approval remain open.
+Dated entries below are historical snapshots, not the current work order.
+
+
 **21:23 current checkpoint:** Production island placement and the five detailed
 cockpit replacements persist in a fresh editor. The cockpit recovery verified all
 28 aircraft parts and the full scene; its earlier crashed save/reload remains a
