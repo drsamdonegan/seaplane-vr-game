@@ -1,0 +1,535 @@
+# Blender 5.2.1, Commit date: 2026-08-24 16:50, Hash 9e2066aef7ef
+
+# backtrace
+Exception Record:
+
+ExceptionCode         : EXCEPTION_ACCESS_VIOLATION (0xc0000005)
+Exception Address     : 0x00007FF6031E7603
+Exception Module      : blender.exe
+Exception Flags       : 0x00000000
+Exception Parameters  : 0x2
+	Parameters[0] (action)  : 0x0000000000000001 (write)
+	Parameters[1] (address) : 0x0000000000000010
+
+
+Stack trace:
+blender.exe         :0x00007FF6031E74D0  blender::BKE_view_layer_copy_data
+blender.exe         :0x00007FF602D9F430  blender::scene_copy_data
+blender.exe         :0x00007FF602D7A7A0  blender::BKE_id_copy_in_lib
+blender.exe         :0x00007FF602D51430  blender::bke::blendfile::PartialWriteContext::id_add_copy
+blender.exe         :0x00007FF602D51F40  blender::bke::blendfile::PartialWriteContext::id_add
+blender.exe         :0x00007FF6061B49F0  blender::bpy_lib_write
+python313.dll       :0x00007FF998C2E840  PyCFunction_GetFlags
+python313.dll       :0x00007FF998BD3790  PyObject_MakeTpCall
+python313.dll       :0x00007FF998BD3B90  PyObject_Vectorcall
+python313.dll       :0x00007FF998D5C5A0  PyEval_EvalFrameDefault
+python313.dll       :0x00007FF998D5C330  PyEval_EvalCode
+python313.dll       :0x00007FF998E18130  PyRun_FileExFlags
+python313.dll       :0x00007FF998E18130  PyRun_FileExFlags
+python313.dll       :0x00007FF998E17EA0  PyErr_DisplayException
+python313.dll       :0x00007FF998D47CE0  PyErr_WarnExplicitFormat
+python313.dll       :0x00007FF998D47CE0  PyErr_WarnExplicitFormat
+python313.dll       :0x00007FF998D5C5A0  PyEval_EvalFrameDefault
+python313.dll       :0x00007FF998BD3D40  PyObject_CallOneArg
+python313.dll       :0x00007FF998BD3A30  PyVectorcall_Function
+python313.dll       :0x00007FF998BD3B90  PyObject_Vectorcall
+blender.exe         :0x00007FF604FE9840  blender::BPyCommandHandler::exec
+blender.exe         :0x00007FF602D43B10  blender::arg_handle_command_set
+blender.exe         :0x00007FF602D416A0  main_arg_deferred_handle
+blender.exe         :0x00007FF602D41030  main
+blender.exe         :0x00007FF607943EC4  __scrt_common_main_seh
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Threads:
+Thread : 0000804c
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00007a68
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 000002c8
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00007cd0
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 000059b8
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00006298
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 0000853c
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 000083b4
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00008178
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 000076b8
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00001468
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 000045b4
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00005f70
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00002490
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00008a84
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 0000775c
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+IlmThread.dll       :0x00007FF9F80F4920  IlmThread_3_4::Semaphore::wait
+IlmThread.dll       :0x00007FF9F80F33C0  IlmThread_3_4::ThreadPool::setThreadProvider
+IlmThread.dll       :0x00007FF9F80F1280  IlmThread_3_4::supportsThreads
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 000090d8
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00007e60
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00007d60
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 000082d8
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00007250
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00002c90
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 000086d8
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00007b50
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00009288
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00008cac
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 0000364c
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00005e74
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00008664
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 000072b8
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00006948
+ntdll.dll           :0x00007FFA24C0D610  ZwWaitForSingleObject
+KERNELBASE.dll      :0x00007FFA228AB620  WaitForSingleObjectEx
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+tbb12.dll           :0x00007FF9E5655600  tbb::detail::r1::set_end_of_input
+ucrtbase.dll        :0x00007FFA22551B20  configthreadlocale
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00003048
+ntdll.dll           :0x00007FFA24C11020  ZwWaitForWorkViaWorkerFactory
+ntdll.dll           :0x00007FFA24BBCCC0  TpReleaseCleanupGroupMembers
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00001f70
+ntdll.dll           :0x00007FFA24C11020  ZwWaitForWorkViaWorkerFactory
+ntdll.dll           :0x00007FFA24BBCCC0  TpReleaseCleanupGroupMembers
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Thread : 00006d24
+ntdll.dll           :0x00007FFA24C11020  ZwWaitForWorkViaWorkerFactory
+ntdll.dll           :0x00007FFA24BBCCC0  TpReleaseCleanupGroupMembers
+KERNEL32.DLL        :0x00007FFA24147360  BaseThreadInitThunk
+ntdll.dll           :0x00007FFA24BBCC70  RtlUserThreadStart
+
+
+Loaded Modules :
+0x00007FF602D40000 5.2.1.0              blender.exe C:\Program Files\Blender Foundation\Blender 5.2\blender.pdb 
+0x00007FFA24B70000 10.0.19041.6456      ntdll.dll  
+0x00007FFA24130000 10.0.19041.5915      KERNEL32.DLL  
+0x00007FFA22890000 10.0.19041.6280      KERNELBASE.dll  
+0x00007FFA22E60000 10.0.19041.6456      SHELL32.dll  
+0x00007FFA226B0000 10.0.19041.3636      msvcp_win.dll  
+0x00007FF9FDD10000                      blender_cpu_check.dll  
+0x00007FF9E6FE0000 2022.3.0.0           tbbmalloc.dll  
+0x00007FFA22530000 10.0.19041.3636      ucrtbase.dll  
+0x00007FFA23C80000 10.0.19041.6456      USER32.dll  
+0x00007FFA22750000 10.0.19041.6456      win32u.dll  
+0x00007FFA24200000 10.0.19041.6157      GDI32.dll  
+0x00007FFA22200000 10.0.19041.6157      gdi32full.dll  
+0x00007FFA22D10000 10.0.19041.5915      ole32.dll  
+0x00007FF9E41A0000 14.44.35211.0        MSVCP140.dll  
+0x00007FF9E8FA0000 14.44.35211.0        VCRUNTIME140.dll  
+0x00007FFA24990000 10.0.19041.6280      RPCRT4.dll  
+0x00007FF9FB100000 14.44.35211.0        VCRUNTIME140_1.dll  
+0x00007FFA235D0000 10.0.19041.6456      combase.dll  
+0x00007FFA24930000 10.0.19041.6392      SHLWAPI.dll  
+0x00007FFA23E30000 7.0.19041.3636       msvcrt.dll  
+0x00007FF9D8550000                      gmp-10.dll  
+0x00007FF9F9640000 2022.3.0.0           tbbmalloc_proxy.dll  
+0x00007FFA23A30000 10.0.19041.6328      ADVAPI32.dll  
+0x00007FF9E5640000 2022.3.0.0           tbb12.dll  
+0x00007FFA23BE0000 10.0.19041.6328      sechost.dll  
+0x00007FF9D8120000 3.1.13.0             OpenImageIO_Util.dll  
+0x00007FFA227D0000 10.0.19041.5369      bcrypt.dll  
+0x00007FFA24080000 10.0.19041.5794      shcore.dll  
+0x00007FF9D54A0000 13.0.0.0             openvdb.dll  
+0x00007FFA23960000 10.0.19041.3636      OLEAUT32.dll  
+0x00007FFA23930000 10.0.19041.6157      IMM32.dll  
+0x00007FFA22780000 10.0.19041.3996      CFGMGR32.dll  
+0x00007FFA1A5A0000 10.0.19041.5848      dbghelp.dll  
+0x00007FFA071A0000 6.10.19041.6456      COMCTL32.dll  
+0x00007FFA1D4B0000 10.0.19041.3636      VERSION.dll  
+0x00007FFA20A80000 10.0.19041.5794      dxgi.dll  
+0x00007FF9E40B0000                      epoxy-0.dll  
+0x00007FF9D7EC0000 60.26.100.0          avutil-60.dll  
+0x00007FF9D4680000 62.12.100.0          avformat-62.dll  
+0x00007FFA22320000 10.0.19041.6157      CRYPT32.dll  
+0x00007FFA23F90000 10.0.19041.3636      WS2_32.dll  
+0x00007FF9E8C20000 62.3.100.0           avdevice-62.dll  
+0x00007FF998A90000 3.13.13150.1013      python313.dll  
+0x00007FF9614C0000 62.28.100.0          avcodec-62.dll  
+0x00007FF9D7D40000 1.39.4.0             MaterialXCore.dll  
+0x00007FF9E5200000 1.39.4.0             MaterialXFormat.dll  
+0x00007FF9D8B20000 1.4.341.0            vulkan-1.dll  
+0x00007FF9A1560000                      OpenColorIO_2_5.dll  
+0x00007FF99F950000                      shaderc_shared.dll  
+0x00007FF9D7C00000 9.5.100.0            swscale-9.dll  
+0x00007FF9D7690000                      OpenEXR.dll  
+0x00007FF9E3FC0000                      Iex.dll  
+0x00007FF9E3900000                      Imath.dll  
+0x00007FF9D5F30000 1.23.1.0             OpenAL32.dll  
+0x00007FF9E51C0000 2.5.0.0              OpenImageDenoise.dll  
+0x00007FF924E60000                      usd_ms.dll  
+0x00007FFA1FF80000 10.0.19041.6157      dwmapi.dll  
+0x00007FF9972F0000 3.1.13.0             OpenImageIO.dll  
+0x00007FFA089D0000 10.0.19041.3636      MPR.dll  
+0x00007FF9E4E70000                      oslquery.dll  
+0x00007FF9902B0000                      oslcomp.dll  
+0x00007FF9D3F20000 1.2.2.0              sndfile.dll  
+0x00007FF94E840000                      oslexec.dll  
+0x00007FF99DE60000                      ceres.dll  
+0x00007FF9D3E00000                      hiprt0200564.dll  
+0x00007FF95FAC0000 4.4.1.0              embree4.dll  
+0x00007FF99C570000 8.0.0.0              sycl8.dll  
+0x00007FF94C250000                      cycles_kernel_oneapi_aot.dll  
+0x00007FF9E3540000 14.44.35211.0        MSVCP140_2.dll  
+0x00007FFA07A90000 10.0.19041.3636      Secur32.dll  
+0x00007FF9956F0000 11.14.100.0          avfilter-11.dll  
+0x00007FFA21CA0000 10.0.19041.5007      ncrypt.dll  
+0x00007FF9E8770000 10.0.19041.1         AVICAP32.dll  
+0x00007FF9E3F90000 6.3.100.0            swresample-6.dll  
+0x00007FF98F8E0000                      aom.dll  
+0x00007FF9F80F0000                      IlmThread.dll  
+0x00007FF9D4500000                      OpenEXRCore.dll  
+0x00007FFA1A550000 10.0.19041.3636      WINMM.dll  
+0x00007FF9E5340000 10.0.19041.5794      OPENGL32.dll  
+0x00007FF9DDF40000 1.39.4.0             MaterialXRender.dll  
+0x00007FF9E3120000 1.39.4.0             MaterialXGenGlsl.dll  
+0x00007FF9DEF70000 1.39.4.0             MaterialXGenMsl.dll  
+0x00007FF946830000 2.5.0.0              OpenImageDenoise_core.dll  
+0x00007FF9A1B70000 1.39.4.0             MaterialXGenShader.dll  
+0x00007FF9DD3C0000                      openjph.0.25.dll  
+0x00007FF9E7B10000 14.44.35211.0        MSVCP140_ATOMIC_WAIT.dll  
+0x00007FF9F6F40000                      oslnoise.dll  
+0x00007FF9F5940000 8.8.0.0              ur_win_proxy_loader.dll  
+0x00007FF9E3510000 10.0.19041.1         MSVFW32.dll  
+0x00007FFA009D0000 10.0.19041.3636      GLU32.dll  
+0x00007FFA220E0000 10.0.19041.6328      SSPICLI.DLL  
+0x00007FFA21C60000 10.0.19041.3636      NTASN1.dll  
+0x00007FF99FF70000 0.12.0.0             ur_loader.dll  
+0x00007FFA1FFB0000 10.0.19041.3758      kernel.appcore.dll  
+0x00007FFA20290000 10.0.19041.6456      windows.storage.dll  
+0x00007FFA21C30000 10.0.19041.5794      Wldp.dll  
+0x00007FFA22130000 10.0.19041.6033      profapi.dll  
+0x00007FFA21B80000 10.0.19041.3636      CRYPTBASE.DLL  
+0x00007FFA22800000 10.0.19041.5007      bcryptPrimitives.dll  
+0x00007FFA23ED0000 2001.12.10941.16384  clbcatq.dll  
+0x00007FFA19640000 10.0.19041.5915      MMDevApi.dll  
+0x00007FFA21F90000 10.0.19041.5794      DEVOBJ.dll  
+0x00007FFA1FB00000 10.0.19041.5794      uxtheme.dll  
+0x000001A657F40000 3.13.13150.1013      python3.DLL  
+0x00007FF9EC660000 3.13.13150.1013      _wmi.pyd  
+0x00007FFA1F490000 7.0.19041.5794       PROPSYS.dll  
+0x00007FF9E70D0000 3.13.13150.1013      _socket.pyd  
+0x00007FFA21620000 10.0.19041.3636      IPHLPAPI.DLL  
+0x00007FF9E9860000 3.13.13150.1013      select.pyd  
+0x00007FFA14330000 10.0.19041.4355      amsi.dll  
+0x00007FFA220B0000 10.0.19041.5794      USERENV.dll  
+0x00007FF9E5540000 4.18.26080.3         MpOav.dll  
+0x00007FF9E57E0000 3.13.13150.1013      _bz2.pyd  
+0x00007FF9DBAC0000 3.13.13150.1013      _lzma.pyd  
+0x00007FF9D3D50000 3.13.13150.1013      unicodedata.pyd  
+0x00007FF9E5620000 3.13.13150.1013      _hashlib.pyd  
+0x00007FF98EB90000 3.5.6.0              libcrypto-3.dll  
+0x00007FF9E9020000 3.13.13150.1013      _multiprocessing.pyd  
+0x00007FF9E2E10000 3.13.13150.1013      _ssl.pyd  
+0x00007FF99F7C0000 3.5.6.0              libssl-3.dll  
+0x00007FFA21990000 10.0.19041.5915      mswsock.dll  
+0x00007FF9A1AE0000                      backend_c.cp313-win_amd64.pyd  
+0x00007FF9F56F0000 3.13.13150.1013      _queue.pyd  
+0x00007FFA21B90000 10.0.19041.5856      CRYPTSP.dll  
+0x00007FFA21240000 10.0.19041.6093      rsaenh.dll  
+0x00007FFA139D0000 3.13.13150.1013      _uuid.pyd  
+0x00007FF95E9F0000                      _multiarray_umath.cp313-win_amd64.pyd  
+0x00007FF9DBA60000 3.13.13150.1013      _ctypes.pyd  
+0x00007FF9E9030000                      libffi-8.dll  
+0x00007FF98D8F0000                      _umath_linalg.cp313-win_amd64.pyd  
+
+# Python backtrace
+  File "C:/Users/User/Desktop/seaplane-vr-game/scripts/game/author_gangway_clearance.py", line 49 in main
+  File "<string>", line 4 in <module>
+  File "C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-user\extensions\user_default\mcp\mcp_to_blender_server.py", line 230 in _execute_code
+  File "C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-user\extensions\user_default\mcp\mcp_to_blender_server.py", line 328 in _execute_code_from_request
+  File "C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-user\extensions\user_default\mcp\mcp_to_blender_server.py", line 505 in _handle_blocking_client
+  File "C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-user\extensions\user_default\mcp\mcp_to_blender_server.py", line 551 in poll_blocking
+  File "C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-user\extensions\user_default\mcp\execute_blocking.py", line 30 in run
+  File "C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-user\extensions\user_default\mcp\cli.py", line 55 in cli_execute
+  File "C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-user\extensions\user_default\mcp\__init__.py", line 310 in _cli_execute_handler

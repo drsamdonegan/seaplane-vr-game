@@ -1,0 +1,6856 @@
+{
+	"test": "SeaplaneVR.Journey.ClientGangway",
+	"result": "FAIL",
+	"failure": "fresh mapped raise did not physically move the clear gangway",
+	"map": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture",
+	"pid": 23784,
+	"wall_elapsed_s": 8.2717817984521389,
+	"whole_game_acceptance": false,
+	"physical_keyboard_or_psvr2_proof": false,
+	"prompt_pixel_or_headset_legibility_proof": false,
+	"shore_navigation_or_moor_exit_loop_proof": false,
+	"events": [
+		{
+			"event": "active_flat_water_provider_zero_cm_verified",
+			"wall_elapsed_s": 0.75129289925098419,
+			"phase": 0,
+			"game_frame": 2124,
+			"actual_client_focus": true,
+			"gangway_state": -1,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": false,
+			"six_scene_four_native_poses": []
+		},
+		{
+			"event": "actual_six_part_BOARD_mechanism_and_mapping_ready",
+			"wall_elapsed_s": 0.75148649886250496,
+			"phase": 0,
+			"game_frame": 2124,
+			"f_raw_state_known": false,
+			"mapped_use_right_sources_released": false,
+			"left_mouse_raw_state_known": false,
+			"mapped_use_left_sources_released": false,
+			"initial_release_frame": 0,
+			"observed_initial_view_stable_wall_s": 0,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2476,
+			"completed_s": 10.852486897259951,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "authored_fixture_and_prompt_logic_ready; pixels_unverified",
+			"wall_elapsed_s": 0.75155109912157059,
+			"phase": 0,
+			"game_frame": 2124,
+			"f_raw_state_known": false,
+			"mapped_use_right_sources_released": false,
+			"left_mouse_raw_state_known": false,
+			"mapped_use_left_sources_released": false,
+			"initial_release_frame": 0,
+			"observed_initial_view_stable_wall_s": 0,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2476,
+			"completed_s": 10.852486897259951,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=F event=released handled=1",
+			"wall_elapsed_s": 0.75159920006990433,
+			"phase": 0,
+			"game_frame": 2124,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": false,
+			"mapped_use_left_sources_released": false,
+			"initial_release_frame": 0,
+			"observed_initial_view_stable_wall_s": 0,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2476,
+			"completed_s": 10.852486897259951,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=PageUp event=released handled=0",
+			"wall_elapsed_s": 0.75164699926972389,
+			"phase": 0,
+			"game_frame": 2124,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": false,
+			"mapped_use_left_sources_released": false,
+			"initial_release_frame": 0,
+			"observed_initial_view_stable_wall_s": 0,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2476,
+			"completed_s": 10.852486897259951,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=PageDown event=released handled=0",
+			"wall_elapsed_s": 0.75169340148568153,
+			"phase": 0,
+			"game_frame": 2124,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": false,
+			"mapped_use_left_sources_released": false,
+			"initial_release_frame": 0,
+			"observed_initial_view_stable_wall_s": 0,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2476,
+			"completed_s": 10.852486897259951,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=LeftMouseButton event=released handled=1",
+			"wall_elapsed_s": 0.75173430144786835,
+			"phase": 0,
+			"game_frame": 2124,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 0,
+			"observed_initial_view_stable_wall_s": 0,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2476,
+			"completed_s": 10.852486897259951,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "initial_F_release_wait_for_processed_raw_release_and_stable_view",
+			"wall_elapsed_s": 0.7517756000161171,
+			"phase": 1,
+			"game_frame": 2124,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 0.00052060186862945557,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2476,
+			"completed_s": 10.852486897259951,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "initial_raw_release_and_observed_stability_verified_before_new_press",
+			"wall_elapsed_s": 1.5056194998323917,
+			"phase": 1,
+			"game_frame": 2272,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 0.75437109917402267,
+			"observed_initial_view_stable_world_s": 0.75434320047497749,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2646,
+			"completed_s": 11.606830097734928,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=F event=pressed handled=1",
+			"wall_elapsed_s": 1.5056829005479813,
+			"phase": 1,
+			"game_frame": 2272,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 0.75442900136113167,
+			"observed_initial_view_stable_world_s": 0.75434320047497749,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2646,
+			"completed_s": 11.606830097734928,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "resume_press_hold",
+			"wall_elapsed_s": 1.5057242996990681,
+			"phase": 2,
+			"game_frame": 2272,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 0.7544700987637043,
+			"observed_initial_view_stable_world_s": 0.75434320047497749,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2646,
+			"completed_s": 11.606830097734928,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "resume_held_acceptance_predicates_before_cleanup",
+			"wall_elapsed_s": 2.5079561993479729,
+			"phase": 2,
+			"game_frame": 2468,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 1.7567103989422321,
+			"observed_initial_view_stable_world_s": 1.7566270977258682,
+			"state": 1,
+			"prompt": "Press F to board",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 1,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": true,
+			"movement_active": true,
+			"moving_on_ground": true,
+			"floor_walkable": true,
+			"floor_blocking": true,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 1.9999947547912598,
+			"floor_component": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2875,
+			"completed_s": 12.609113994985819,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			],
+			"resume_requires_approaching": true,
+			"resume_requires_foot_contexts": true,
+			"resume_requires_grounded": true,
+			"resume_requires_F_down": true
+		},
+		{
+			"event": "key=F event=released handled=1",
+			"wall_elapsed_s": 2.5080294981598854,
+			"phase": 2,
+			"game_frame": 2468,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 1.7567761987447739,
+			"observed_initial_view_stable_world_s": 1.7566270977258682,
+			"state": 1,
+			"prompt": "Press F to board",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 1,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": true,
+			"movement_active": true,
+			"moving_on_ground": true,
+			"floor_walkable": true,
+			"floor_blocking": true,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 1.9999947547912598,
+			"floor_component": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2875,
+			"completed_s": 12.609113994985819,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "resume_release",
+			"wall_elapsed_s": 2.5080728009343147,
+			"phase": 3,
+			"game_frame": 2468,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 1.756818201392889,
+			"observed_initial_view_stable_world_s": 1.7566270977258682,
+			"state": 1,
+			"prompt": "Press F to board",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 1,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": true,
+			"movement_active": true,
+			"moving_on_ground": true,
+			"floor_walkable": true,
+			"floor_blocking": true,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 1.9999947547912598,
+			"floor_component": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 2875,
+			"completed_s": 12.609113994985819,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=F event=pressed handled=1",
+			"wall_elapsed_s": 3.2104016989469528,
+			"phase": 3,
+			"game_frame": 2608,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 2.4591564014554024,
+			"observed_initial_view_stable_world_s": 2.4590318985283375,
+			"state": 1,
+			"prompt": "Press F to board",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 1,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": true,
+			"movement_active": true,
+			"moving_on_ground": true,
+			"floor_walkable": true,
+			"floor_blocking": true,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 1.9999947547912598,
+			"floor_component": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 3035,
+			"completed_s": 13.311518795788288,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "board_new_press_hold",
+			"wall_elapsed_s": 3.2104745991528034,
+			"phase": 4,
+			"game_frame": 2608,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 2.459222499281168,
+			"observed_initial_view_stable_world_s": 2.4590318985283375,
+			"state": 1,
+			"prompt": "Press F to board",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 291.999993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 1,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": true,
+			"movement_active": true,
+			"moving_on_ground": true,
+			"floor_walkable": true,
+			"floor_blocking": true,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 1.9999947547912598,
+			"floor_component": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 3035,
+			"completed_s": 13.311518795788288,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=F event=released handled=1",
+			"wall_elapsed_s": 4.2107541002333164,
+			"phase": 4,
+			"game_frame": 2802,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 3.4595094993710518,
+			"observed_initial_view_stable_world_s": 3.4592073000967503,
+			"state": 3,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to enter flight controls",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 3266,
+			"completed_s": 14.311694197356701,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "calibration_requires_release",
+			"wall_elapsed_s": 4.210828498005867,
+			"phase": 5,
+			"game_frame": 2802,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 3.4595763981342316,
+			"observed_initial_view_stable_world_s": 3.4592073000967503,
+			"state": 3,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to enter flight controls",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 3266,
+			"completed_s": 14.311694197356701,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=F event=pressed handled=1",
+			"wall_elapsed_s": 4.9131219014525414,
+			"phase": 5,
+			"game_frame": 2942,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 4.1618749015033245,
+			"observed_initial_view_stable_world_s": 4.1618253998458385,
+			"state": 3,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to enter flight controls",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 3427,
+			"completed_s": 15.014312297105789,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "seat_confirm_new_press",
+			"wall_elapsed_s": 4.9132027998566628,
+			"phase": 6,
+			"game_frame": 2942,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 4.1619498990476131,
+			"observed_initial_view_stable_world_s": 4.1618253998458385,
+			"state": 3,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to enter flight controls",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 3427,
+			"completed_s": 15.014312297105789,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=F event=released handled=1",
+			"wall_elapsed_s": 5.4176361002027988,
+			"phase": 6,
+			"game_frame": 3042,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 4.6663910001516342,
+			"observed_initial_view_stable_world_s": 4.666160199791193,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 3547,
+			"completed_s": 15.518647097051144,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "seat_confirm_release",
+			"wall_elapsed_s": 5.4177004992961884,
+			"phase": 7,
+			"game_frame": 3042,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 4.6664468012750149,
+			"observed_initial_view_stable_world_s": 4.666160199791193,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 3547,
+			"completed_s": 15.518647097051144,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=S event=pressed handled=1",
+			"wall_elapsed_s": 6.2219723984599113,
+			"phase": 7,
+			"game_frame": 3200,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 5.4707270003855228,
+			"observed_initial_view_stable_world_s": 5.4706347994506359,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 3729,
+			"completed_s": 16.323121696710587,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "mapped_seated_S_pitch_probe_engine_off",
+			"wall_elapsed_s": 6.2220425009727478,
+			"phase": 8,
+			"game_frame": 3200,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 5.4707896001636982,
+			"observed_initial_view_stable_world_s": 5.4706347994506359,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 3729,
+			"completed_s": 16.323121696710587,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=S event=released handled=1",
+			"wall_elapsed_s": 6.4725113995373249,
+			"phase": 8,
+			"game_frame": 3249,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 5.7212646007537842,
+			"observed_initial_view_stable_world_s": 5.7211061976850033,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 3785,
+			"completed_s": 16.573593094944954,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 1,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "mapped_pitch_release",
+			"wall_elapsed_s": 6.4725947007536888,
+			"phase": 9,
+			"game_frame": 3249,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 5.721341498196125,
+			"observed_initial_view_stable_world_s": 5.7211061976850033,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 3785,
+			"completed_s": 16.573593094944954,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 1,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=LeftMouseButton event=pressed handled=1",
+			"wall_elapsed_s": 6.7229911983013153,
+			"phase": 9,
+			"game_frame": 3298,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 5.9717453010380268,
+			"observed_initial_view_stable_world_s": 5.9713267982006073,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 3841,
+			"completed_s": 16.823813695460558,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "actual_query_obstruction_inserted_raise_press",
+			"wall_elapsed_s": 6.7230577990412712,
+			"phase": 10,
+			"game_frame": 3298,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 5.9718050993978977,
+			"observed_initial_view_stable_world_s": 5.9713267982006073,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 3841,
+			"completed_s": 16.823813695460558,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=LeftMouseButton event=released handled=1",
+			"wall_elapsed_s": 7.128379799425602,
+			"phase": 10,
+			"game_frame": 3376,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": true,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": false,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 6.3771340996026993,
+			"observed_initial_view_stable_world_s": 6.3768799006938934,
+			"state": 4,
+			"prompt": "Gangway swept path blocked by /Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.Actor_0.GangwayObstructionControl",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 3935,
+			"completed_s": 17.229366797953844,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "obstruction_refusal_verified_owned_control_removed",
+			"wall_elapsed_s": 7.1285105012357235,
+			"phase": 11,
+			"game_frame": 3376,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": true,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": false,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 6.3772584013640881,
+			"observed_initial_view_stable_world_s": 6.3768799006938934,
+			"state": 4,
+			"prompt": "Gangway swept path blocked by /Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.Actor_0.GangwayObstructionControl",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 3935,
+			"completed_s": 17.229366797953844,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=LeftMouseButton event=pressed handled=1",
+			"wall_elapsed_s": 7.7286802008748055,
+			"phase": 11,
+			"game_frame": 3493,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 6.9774333983659744,
+			"observed_initial_view_stable_world_s": 6.9771379977464676,
+			"state": 4,
+			"prompt": "Gangway swept path blocked by /Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.Actor_0.GangwayObstructionControl",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 4074,
+			"completed_s": 17.829624895006418,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "fresh_mapped_raise_press_after_clearance",
+			"wall_elapsed_s": 7.7287435010075569,
+			"phase": 12,
+			"game_frame": 3493,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": false,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": true,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 6.977489598095417,
+			"observed_initial_view_stable_world_s": 6.9771379977464676,
+			"state": 4,
+			"prompt": "Gangway swept path blocked by /Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.Actor_0.GangwayObstructionControl",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 4074,
+			"completed_s": 17.829624895006418,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 0,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						0,
+						0,
+						1
+					]
+				}
+			]
+		},
+		{
+			"event": "key=LeftMouseButton event=released handled=1",
+			"wall_elapsed_s": 8.2346053011715412,
+			"phase": 12,
+			"game_frame": 3594,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"left_mouse_raw_state_known": true,
+			"left_mouse_raw_down": true,
+			"left_mouse_raw_just_flushed": false,
+			"left_mouse_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_left_sources_released": false,
+			"initial_release_frame": 2124,
+			"observed_initial_view_stable_wall_s": 7.4833597019314766,
+			"observed_initial_view_stable_world_s": 7.4831617996096611,
+			"state": 4,
+			"prompt": "Gangway native collision pose has not reached its scene pose",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 4192,
+			"completed_s": 18.335648696869612,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"actual_client_focus": true,
+			"gangway_state": 5,
+			"distinct_stopped_frames": 0,
+			"mooring_constraint_valid": true,
+			"six_scene_four_native_poses": [
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						-0.0041527550852577394,
+						0,
+						0.99999137727542531
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						-0.0041527550852577394,
+						0,
+						0.99999137727542531
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						-0.0041527552530169487,
+						0,
+						0.99999135732650757
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						-0.0041527550852577394,
+						0,
+						0.99999137727542531
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						-0.0041527552530169487,
+						0,
+						0.99999135732650757
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						-0.0041527550852577394,
+						0,
+						0.99999137727542531
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						-0.0041527550852577394,
+						0,
+						0.99999137727542531
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						-0.0041527552530169487,
+						0,
+						0.99999135732650757
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						-0.0041527550852577394,
+						0,
+						0.99999137727542531
+					]
+				},
+				{
+					"location_cm": [
+						8065.0001525878906,
+						-15219.999694824219,
+						120.00000476837158
+					],
+					"rotation_xyzw": [
+						0,
+						-0.0041527552530169487,
+						0,
+						0.99999135732650757
+					]
+				}
+			]
+		}
+	]
+}

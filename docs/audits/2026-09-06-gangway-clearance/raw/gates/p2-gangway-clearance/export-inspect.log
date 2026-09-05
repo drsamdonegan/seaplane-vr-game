@@ -1,0 +1,41 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/06/26 08:48:25] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"COLQ_SM_NAV_Dock_BoardingStep_Proposed\": {\n      \"hide_viewport\": false,\n      \"hide_get\": true,\n      \"hide_render\": true,\n      \"hide_select\": false,\n      \"triangles\": 12\n    },\n    \"COLV_SM_NAV_Dock_BoardingStep_Proposed\": {\n      \"hide_viewport\": false,\n      \"hide_get\": true,\n      \"hide_render\": true,\n      \"hide_select\": false,\n      \"triangles\": 12\n    },\n    \"SM_NAV_Dock_BoardingStep_Proposed\": {\n      \"hide_viewport\": false,\n      \"hide_get\": false,\n      \"hide_render\": false,\n      \"hide_select\": false,\n      \"triangles\": 12\n    }\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "COLQ_SM_NAV_Dock_BoardingStep_Proposed": {
+        "hide_viewport": false,
+        "hide_get": true,
+        "hide_render": true,
+        "hide_select": false,
+        "triangles": 12
+      },
+      "COLV_SM_NAV_Dock_BoardingStep_Proposed": {
+        "hide_viewport": false,
+        "hide_get": true,
+        "hide_render": true,
+        "hide_select": false,
+        "triangles": 12
+      },
+      "SM_NAV_Dock_BoardingStep_Proposed": {
+        "hide_viewport": false,
+        "hide_get": false,
+        "hide_render": false,
+        "hide_select": false,
+        "triangles": 12
+      }
+    }
+  },
+  "isError": false
+}

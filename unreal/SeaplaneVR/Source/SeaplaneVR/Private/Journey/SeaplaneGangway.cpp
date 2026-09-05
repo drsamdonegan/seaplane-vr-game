@@ -76,10 +76,15 @@ bool ASeaplaneGangway::ReadDefinition(FString& Reason) const
     TArray<UStaticMeshComponent*> Actual; GetComponents(Actual);
     UStaticMeshComponent* Parts[]={CrossarmRender,CrossarmQuery,CrossarmVehicle,BoardingStepRender,BoardingStepQuery,BoardingStepVehicle};
     if (Actual.Num()!=UE_ARRAY_COUNT(Parts)) { Reason=TEXT("Gangway must contain exactly six authored meshes"); return false; }
+    // The clearance derivative changes only the underside. All three step roles
+    // must use the same revision; crossarm geometry keeps its original contract.
+    const bool bClearanceStep=IsValid(BoardingStepRender)&&BoardingStepRender->GetStaticMesh()
+        &&BoardingStepRender->GetStaticMesh()->GetPathName()==TEXT("/Game/SeaplaneVR/Island/GangwayClearance_V1/SM_NAV_Dock_BoardingStep_Proposed.SM_NAV_Dock_BoardingStep_Proposed");
     for (int32 I=0;I<UE_ARRAY_COUNT(Parts);++I)
     {
         auto* C=Parts[I]; const UStaticMesh* Mesh=IsValid(C)?C->GetStaticMesh():nullptr;
-        const FString Asset=FString::Printf(TEXT("/Game/SeaplaneVR/Island/NavRuntime_V1/%s.%s"),MeshNames[I],MeshNames[I]);
+        const FString Asset=FString::Printf(TEXT("/Game/SeaplaneVR/Island/%s/%s.%s"),
+            I>=3&&bClearanceStep?TEXT("GangwayClearance_V1"):TEXT("NavRuntime_V1"),MeshNames[I],MeshNames[I]);
         if (!C||!C->IsRegistered()||!Mesh||Mesh->GetPathName()!=Asset||C->GetAttachParent()!=MovingRoot
             ||!SamePose(C->GetRelativeTransform(),FTransform::Identity)||C->IsSimulatingPhysics()||C->BodyInstance.bAutoWeld
             ||C->Mobility!=EComponentMobility::Movable||C->GetGenerateOverlapEvents()

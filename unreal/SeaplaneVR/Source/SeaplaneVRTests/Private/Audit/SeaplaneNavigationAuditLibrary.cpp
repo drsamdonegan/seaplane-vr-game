@@ -37,7 +37,11 @@ FString USeaplaneNavigationAuditLibrary::ExportNavigationMeshReadback(
     bool bSafeRun = !RunId.IsEmpty() && RunId.Len() <= 80;
     for (TCHAR C : RunId) bSafeRun &= (C >= 'a' && C <= 'z') || (C >= 'A' && C <= 'Z')
         || (C >= '0' && C <= '9') || C == '-' || C == '_';
-    if (!bSafeRun || !Mesh || !Mesh->GetPathName().StartsWith(TEXT("/Game/SeaplaneVR/Island/NavRuntime_V1/")))
+    const FString MeshPath=Mesh?Mesh->GetPathName():FString();
+    const bool bClearanceStep=MeshPath==TEXT("/Game/SeaplaneVR/Island/GangwayClearance_V1/SM_NAV_Dock_BoardingStep_Proposed.SM_NAV_Dock_BoardingStep_Proposed")
+        ||MeshPath==TEXT("/Game/SeaplaneVR/Island/GangwayClearance_V1/COLQ_SM_NAV_Dock_BoardingStep_Proposed.COLQ_SM_NAV_Dock_BoardingStep_Proposed")
+        ||MeshPath==TEXT("/Game/SeaplaneVR/Island/GangwayClearance_V1/COLV_SM_NAV_Dock_BoardingStep_Proposed.COLV_SM_NAV_Dock_BoardingStep_Proposed");
+    if (!bSafeRun || !Mesh || (!MeshPath.StartsWith(TEXT("/Game/SeaplaneVR/Island/NavRuntime_V1/"))&&!bClearanceStep))
         return Fail(TEXT("explicit navigation destination and safe run ID required"));
     UStaticMesh* Pending[]{Mesh};
     FStaticMeshCompilingManager::Get().FinishCompilation(Pending);

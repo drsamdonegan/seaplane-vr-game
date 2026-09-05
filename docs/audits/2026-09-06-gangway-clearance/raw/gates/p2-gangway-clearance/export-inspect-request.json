@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy,json\nfrom pathlib import Path\nassert not bpy.data.is_dirty\nbpy.ops.wm.open_mainfile(filepath=r'C:/Users/User/Desktop/seaplane-vr-game/artifacts/navigation/gangway-clearance-v1/cycle-2/GangwayClearance.blend')\nresult={o.name:{'hide_viewport':o.hide_viewport,'hide_get':o.hide_get(),'hide_render':o.hide_render,'hide_select':o.hide_select,'triangles':len(o.data.polygons)} for o in bpy.data.objects if 'BoardingStep' in o.name}"
+  }
+}

@@ -2163,11 +2163,15 @@ poses, and actual focus-loss stop. Unknown raw Axis1D sources do not prove relea
 test setup must send a public release event before the first press. Full STOW, mooring
 release/capture and departure/return remain additional required behaviour.
 
-The [gangway audit](audits/2026-09-06-gangway-client/README.md) records a current
-step/aircraft-box intersection that prevents raising. A clearance derivative must preserve
-the walking surface and use corresponding render/query/vehicle geometry. The aircraft,
-world and occupants must remain included in collision checks; an actor-name exemption or
-a looser acceptance threshold is not a repair.
+The [clearance audit](audits/2026-09-06-gangway-clearance/README.md) records the saved
+underside-only4cm correction. All three step roles use the coherent
+`/Game/SeaplaneVR/Island/GangwayClearance_V1` set, while crossarm assets stay in
+`NavRuntime_V1`. The walking surface, anchors and matching render/query/vehicle geometry
+are preserved. The aircraft, world and occupants remain included in collision checks.
+Client3 moves0.475872degrees then faults on native pose comparison; its campaign remains
+PARKED3/3. Retained native poses expose quaternion normalization precision in AngularDistance.
+A subsequent repair must keep finite/rigid validation and the original0.02cm/0.0001rad
+limits, with a float-to-double regression; increasing the limit is not a repair.
 
 - every player transition edge and invalid rejection;
 - 100 repeated board/exit cycles with simulated tracking offsets, no transform drift above 1 mm/0.05 degrees at reference point;

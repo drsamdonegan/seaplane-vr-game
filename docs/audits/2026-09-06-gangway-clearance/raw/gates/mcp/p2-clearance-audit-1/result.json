@@ -1,0 +1,250 @@
+{
+  "schema": "journey-gangway-fixture-v1",
+  "mode": "AUDIT",
+  "run_id": "p2-clearance-audit-1",
+  "pid": 14532,
+  "result": "VERIFIED",
+  "mutation_started": false,
+  "whole_game_acceptance": false,
+  "maps": {
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1": {
+      "sha256": "e7d4d95b76165ecdd3613b0e44a16b6892e68dd5b22bd0a1902df345f89ea259",
+      "actor_count": 287,
+      "components": [
+        "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepRender",
+        "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepQuery",
+        "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.SeaplaneGangway_0.BoardingStepVehicle"
+      ]
+    },
+    "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture": {
+      "sha256": "67342b71feaa9557113d0a28603160fb458f1e07ad24afbbf29a635be3b91a22",
+      "actor_count": 287,
+      "components": [
+        "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.BoardingStepRender",
+        "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.BoardingStepQuery",
+        "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.BoardingStepVehicle"
+      ]
+    }
+  },
+  "assets": {
+    "SM_NAV_Dock_BoardingStep_Proposed": {
+      "readbacks": [
+        {
+          "ok": true,
+          "mesh": "/Game/SeaplaneVR/Island/GangwayClearance_V1/SM_NAV_Dock_BoardingStep_Proposed.SM_NAV_Dock_BoardingStep_Proposed",
+          "file": "C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/NavigationImport/p2-clearance-audit-1/SM_NAV_Dock_BoardingStep_Proposed_LOD0.bin",
+          "lod": 0,
+          "source_triangles": 12,
+          "render_triangles": 12,
+          "source_uv_channels": 2,
+          "render_uv_channels": 2,
+          "source_normal_min_length": 1,
+          "source_normal_max_length": 1,
+          "source_bounds_cm": [
+            [
+              509.9998474121094,
+              -115.00091552734375,
+              -36.0000114440918
+            ],
+            [
+              540.0001220703125,
+              -44.99969482421875,
+              -20.000003814697266
+            ]
+          ],
+          "render_bounds_cm": [
+            [
+              509.9998474121094,
+              -115.00091552734375,
+              -36.0000114440918
+            ],
+            [
+              540.0001220703125,
+              -44.99969482421875,
+              -20.000003814697266
+            ]
+          ],
+          "full_precision_uvs": true,
+          "generate_lightmap_uvs": false,
+          "acceptance_eligible": false,
+          "sha256": "40c39ca4baa6fa0940aa391a42fbdd1eeee1f6c40947f2eb8e0e4c5de11cfe94"
+        }
+      ],
+      "material_slots": [
+        "MAT_Dock_Wood"
+      ],
+      "lod_screen_sizes": [
+        1.0
+      ],
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "component_collision_channels": "NOT_AUTHORED"
+    },
+    "COLQ_SM_NAV_Dock_BoardingStep_Proposed": {
+      "readbacks": [
+        {
+          "ok": true,
+          "mesh": "/Game/SeaplaneVR/Island/GangwayClearance_V1/COLQ_SM_NAV_Dock_BoardingStep_Proposed.COLQ_SM_NAV_Dock_BoardingStep_Proposed",
+          "file": "C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/NavigationImport/p2-clearance-audit-1/COLQ_SM_NAV_Dock_BoardingStep_Proposed_LOD0.bin",
+          "lod": 0,
+          "source_triangles": 12,
+          "render_triangles": 12,
+          "source_uv_channels": 1,
+          "render_uv_channels": 1,
+          "source_normal_min_length": 1,
+          "source_normal_max_length": 1,
+          "source_bounds_cm": [
+            [
+              509.9998474121094,
+              -115.00091552734375,
+              -36.0000114440918
+            ],
+            [
+              540.0001220703125,
+              -44.99969482421875,
+              -20.000003814697266
+            ]
+          ],
+          "render_bounds_cm": [
+            [
+              509.9998474121094,
+              -115.00091552734375,
+              -36.0000114440918
+            ],
+            [
+              540.0001220703125,
+              -44.99969482421875,
+              -20.000003814697266
+            ]
+          ],
+          "full_precision_uvs": true,
+          "generate_lightmap_uvs": false,
+          "acceptance_eligible": false,
+          "sha256": "f6369a6ca9aec151dce0351c99f1f8b9a7a588b439523bc0580b7b4862f012e8"
+        }
+      ],
+      "material_slots": [
+        "Material_0"
+      ],
+      "lod_screen_sizes": [
+        1.0
+      ],
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+      },
+      "component_collision_channels": "NOT_AUTHORED"
+    },
+    "COLV_SM_NAV_Dock_BoardingStep_Proposed": {
+      "readbacks": [
+        {
+          "ok": true,
+          "mesh": "/Game/SeaplaneVR/Island/GangwayClearance_V1/COLV_SM_NAV_Dock_BoardingStep_Proposed.COLV_SM_NAV_Dock_BoardingStep_Proposed",
+          "file": "C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/NavigationImport/p2-clearance-audit-1/COLV_SM_NAV_Dock_BoardingStep_Proposed_LOD0.bin",
+          "lod": 0,
+          "source_triangles": 12,
+          "render_triangles": 12,
+          "source_uv_channels": 1,
+          "render_uv_channels": 1,
+          "source_normal_min_length": 1,
+          "source_normal_max_length": 1,
+          "source_bounds_cm": [
+            [
+              509.9998474121094,
+              -115.00091552734375,
+              -36.0000114440918
+            ],
+            [
+              540.0001220703125,
+              -44.99969482421875,
+              -20.000003814697266
+            ]
+          ],
+          "render_bounds_cm": [
+            [
+              509.9998474121094,
+              -115.00091552734375,
+              -36.0000114440918
+            ],
+            [
+              540.0001220703125,
+              -44.99969482421875,
+              -20.000003814697266
+            ]
+          ],
+          "full_precision_uvs": true,
+          "generate_lightmap_uvs": false,
+          "acceptance_eligible": false,
+          "sha256": "f6369a6ca9aec151dce0351c99f1f8b9a7a588b439523bc0580b7b4862f012e8"
+        }
+      ],
+      "material_slots": [
+        "Material_0"
+      ],
+      "lod_screen_sizes": [
+        1.0
+      ],
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+      },
+      "component_collision_channels": "NOT_AUTHORED"
+    }
+  },
+  "input_sha256": {
+    "scripts\\game\\unreal_gangway_clearance.py": "e0be918027e448e1ff85cdee2d7d9f861a9fab8e5098a9e8e8f0feee91fda8e2",
+    "artifacts\\navigation\\gangway-clearance-v1\\cycle-2\\exports-3.json": "c5fea1faf4dd47a7db80578bbfd71ec9546e296ffbde891482124a0808375593",
+    "scripts\\game\\author_gangway_clearance.py": "f1def033fcafb9c1b259657e900ff8991c2100dc28a04fa03d97907b15c684e6",
+    "scripts\\game\\export_gangway_clearance.py": "71cd6b3e128d28987b684d5ab83fdaafd5f1f6df933a845a8927ba6177034888",
+    "scripts\\game\\import_navigation_runtime.py": "9dfe1c3b5e08fda905a3c3f544a85a1b666cebf579d7ad59a0c0ba0957feb32d",
+    "scripts\\game\\import_s21.py": "1d1109035e06d6def2d0ea1993af888cf4464bcc6ed645a00d8904e45d00c701",
+    "unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVR.dll": "e09415087d77ad801623ad7ac83fca71ac07d511bc028f88634a242dc17e6a21",
+    "unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVRTests.dll": "5e19d423b2277f89761ab55e8137a886adf83a3c8eb5df61b1c5b38e2603b0fb",
+    "gates\\p2-gangway-clearance\\corner-comparison.json": "4e1adbb9d6e21b43a6bb29d837e9ed682a4af17f023855dc4d2de395db63368c",
+    "unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Island\\GangwayClearance_V1\\SM_NAV_Dock_BoardingStep_Proposed.uasset": "6b8fd770e69c775df46292095ce3055397ef104e2fb54ca53a6b7efde4fccb88",
+    "unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Island\\GangwayClearance_V1\\COLQ_SM_NAV_Dock_BoardingStep_Proposed.uasset": "d176bb1437987e5779f75af19ef51679a979391d5871c9ee2f8926c9a606d3ed",
+    "unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Island\\GangwayClearance_V1\\COLV_SM_NAV_Dock_BoardingStep_Proposed.uasset": "6470d2e8c562e51d0eb32eae7bc50df00b5dcafc1cedaebff9133f69644d5363"
+  },
+  "map": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture",
+  "map_sha256": "67342b71feaa9557113d0a28603160fb458f1e07ad24afbbf29a635be3b91a22",
+  "production_sha256": "e7d4d95b76165ecdd3613b0e44a16b6892e68dd5b22bd0a1902df345f89ea259",
+  "protected_unchanged": true
+}

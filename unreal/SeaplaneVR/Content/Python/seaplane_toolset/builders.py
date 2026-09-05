@@ -775,6 +775,21 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def gangway_clearance(mode: str, run_id: str) -> str:
+        """Fixed three-mesh clearance IMPORT, two-map APPLY or fresh AUDIT; preserve all other world state."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_gangway_clearance', SCRIPT_ROOT / 'unreal_gangway_clearance.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def probe_gangway_clearance(run_id: str) -> str:
         """Read actual moored PIE physics-box and gangway geometry in the dedicated fixture; never mutates or saves."""
         _identifier(run_id)

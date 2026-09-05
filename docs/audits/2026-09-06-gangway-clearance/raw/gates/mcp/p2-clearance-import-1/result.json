@@ -1,0 +1,121 @@
+{
+  "schema": "journey-gangway-fixture-v1",
+  "mode": "IMPORT",
+  "run_id": "p2-clearance-import-1",
+  "pid": 21404,
+  "result": "FAIL",
+  "mutation_started": true,
+  "whole_game_acceptance": false,
+  "maps": {},
+  "assets": {
+    "SM_NAV_Dock_BoardingStep_Proposed": {
+      "readbacks": [
+        {
+          "ok": true,
+          "mesh": "/Game/SeaplaneVR/Island/GangwayClearance_V1/SM_NAV_Dock_BoardingStep_Proposed.SM_NAV_Dock_BoardingStep_Proposed",
+          "file": "C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/NavigationImport/p2-clearance-import-1/SM_NAV_Dock_BoardingStep_Proposed_LOD0.bin",
+          "lod": 0,
+          "source_triangles": 12,
+          "render_triangles": 12,
+          "source_uv_channels": 2,
+          "render_uv_channels": 2,
+          "source_normal_min_length": 1,
+          "source_normal_max_length": 1,
+          "source_bounds_cm": [
+            [
+              509.9998474121094,
+              -115.00091552734375,
+              -36.0000114440918
+            ],
+            [
+              540.0001220703125,
+              -44.99969482421875,
+              -20.000003814697266
+            ]
+          ],
+          "render_bounds_cm": [
+            [
+              509.9998474121094,
+              -115.00091552734375,
+              -36.0000114440918
+            ],
+            [
+              540.0001220703125,
+              -44.99969482421875,
+              -20.000003814697266
+            ]
+          ],
+          "full_precision_uvs": true,
+          "generate_lightmap_uvs": false,
+          "acceptance_eligible": false,
+          "sha256": "40c39ca4baa6fa0940aa391a42fbdd1eeee1f6c40947f2eb8e0e4c5de11cfe94"
+        }
+      ],
+      "material_slots": [
+        "MAT_Dock_Wood"
+      ],
+      "lod_screen_sizes": [
+        1.0
+      ],
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "component_collision_channels": "NOT_AUTHORED",
+      "package_sha256": "6b8fd770e69c775df46292095ce3055397ef104e2fb54ca53a6b7efde4fccb88",
+      "pipeline": {
+        "import_offset_translation": "<Struct 'Vector' (0x000001E1161EE580) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+        "import_offset_rotation": "<Struct 'Rotator' (0x000001E1161EE598) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+        "import_offset_uniform_scale": "1.0",
+        "scene_name_sub_folder": "False",
+        "asset_type_sub_folders": "False",
+        "use_source_name_for_asset": "False",
+        "force_all_mesh_as_type": "<InterchangeForceMeshType.IFMT_STATIC_MESH: 1>",
+        "import_lods": "False",
+        "bake_meshes": "False",
+        "bake_pivot_meshes": "True",
+        "import_sockets": "False",
+        "use_full_precision_u_vs": "True",
+        "keep_sections_separate": "False",
+        "vertex_color_import_option": "<InterchangeVertexColorImportOption.IVCIO_REPLACE: 0>",
+        "recompute_normals": "False",
+        "recompute_tangents": "False",
+        "remove_degenerates": "True",
+        "import_static_meshes": "True",
+        "combine_static_meshes_behavior": "<InterchangeCombineStaticMeshesBehavior.DO_NOT_COMBINE: 2>",
+        "collision": "False",
+        "import_collision_according_to_mesh_name": "False",
+        "fallback_collision_type": "<InterchangeMeshCollision.NONE: 255>",
+        "force_collision_primitive_generation": "False",
+        "build_nanite": "False",
+        "build_reversed_index_buffer": "False",
+        "generate_lightmap_u_vs": "False",
+        "import_materials": "False",
+        "import_textures": "False"
+      }
+    }
+  },
+  "input_sha256": {
+    "scripts\\game\\unreal_gangway_clearance.py": "e2503db54e3a5664f43f7f057cf54589b5ffdce7548cccfd667030eb2e57e721",
+    "artifacts\\navigation\\gangway-clearance-v1\\cycle-2\\manifest.json": "385d751027b051dd0ffd920ffc799bc9f081a6a752f431d21b9e368312276ebf",
+    "scripts\\game\\author_gangway_clearance.py": "f1def033fcafb9c1b259657e900ff8991c2100dc28a04fa03d97907b15c684e6",
+    "scripts\\game\\import_navigation_runtime.py": "9dfe1c3b5e08fda905a3c3f544a85a1b666cebf579d7ad59a0c0ba0957feb32d",
+    "scripts\\game\\import_s21.py": "1d1109035e06d6def2d0ea1993af888cf4464bcc6ed645a00d8904e45d00c701",
+    "unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVR.dll": "e09415087d77ad801623ad7ac83fca71ac07d511bc028f88634a242dc17e6a21",
+    "unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVRTests.dll": "5e19d423b2277f89761ab55e8137a886adf83a3c8eb5df61b1c5b38e2603b0fb"
+  },
+  "error": "No imported mesh",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\unreal_gangway_clearance.py\", line 74, in main\n    mesh=U.load_asset(reference(name));require(isinstance(mesh,U.StaticMesh) and paths,'No imported mesh')\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\instruments\\unreal_assets.py\", line 21, in require\n    if not value: raise RuntimeError(message)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: No imported mesh\n"
+}
