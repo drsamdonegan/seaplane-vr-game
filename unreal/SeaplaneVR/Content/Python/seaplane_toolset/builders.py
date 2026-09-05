@@ -83,7 +83,22 @@ def _inputs(operation, bundle_id):
     inputs, environment, bundle = [], {}, None
     if operation == "inspect_editor":
         return None, source, inputs, environment, bundle
-    if operation == "import_navigation_runtime":
+    if operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
+        script = SCRIPT_ROOT / "import_foliage_pilot.py"
+        profile_path = SCRIPT_ROOT / "foliage_pilot_profile.py"
+        spec = importlib.util.spec_from_file_location("fixed_foliage_pilot_profile", profile_path)
+        contract = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(contract)
+        profile = contract.profile(ROOT)
+        native_sources = contract.native_source_bindings(ROOT)
+        source.extend([profile_path, SCRIPT_ROOT / "verify_foliage_pilot.py", SCRIPT_ROOT / "foliage_pilot_selftest.py",
+                       SCRIPT_ROOT / "import_s21.py", PROJECT / "Source/SeaplaneVRTests/SeaplaneVRTests.Build.cs"])
+        source.extend(ROOT / path for path in native_sources)
+        inputs = [ROOT / path for path in {**profile["input_hashes"], **profile["protected_hashes"]}]
+        inputs.append(ROOT / contract.NATIVE)
+        environment = {"SEAPLANE_FOLIAGE_PILOT_MODE": {"preflight_foliage_pilot": "PREFLIGHT",
+                       "import_foliage_pilot": "IMPORT", "audit_foliage_pilot": "AUDIT"}[operation]}
+    elif operation == "import_navigation_runtime":
         script = SCRIPT_ROOT / "import_navigation_runtime.py"
         native = PROJECT / "Source" / "SeaplaneVRTests"
         source.extend([SCRIPT_ROOT / "navigation_import_profile.py", SCRIPT_ROOT / "import_s21.py",
@@ -349,7 +364,7 @@ def _dock_wood_result(result, mode, input_hashes):
 
 def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256="", navigation_assets_json="", navigation_previous_run_id="",
          rotation_target="", rotation_previous_run_id="", rotation_fixture_run_id="",
-         cockpit_previous_run_id="", cockpit_previous_sha256=""):
+         cockpit_previous_run_id="", cockpit_previous_sha256="", foliage_previous_run_id=""):
     _identifier(run_id)
     _require(not _STATE["busy"], "A Seaplane tool call is already running")
     _require(operation != "build_island" or not _STATE["cleanup_started"],
@@ -359,6 +374,14 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
              "Save or explicitly resolve dirty packages before running a builder")
     script, source, inputs, environment, bundle = _inputs(operation, bundle_id)
     names = None
+    if operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
+        _require(len(run_id) <= 40 and bool(foliage_previous_run_id) == (operation != "preflight_foliage_pilot"),
+                 "Foliage pilot ID length/prior stage mismatch")
+        if foliage_previous_run_id:
+            _identifier(foliage_previous_run_id)
+            _require(len(foliage_previous_run_id) <= 40, "Foliage predecessor ID too long")
+        environment.update(SEAPLANE_FOLIAGE_PILOT_RUN_ID=run_id,
+                           SEAPLANE_FOLIAGE_PILOT_PREVIOUS_RUN_ID=foliage_previous_run_id)
     if operation == "recover_production_cockpit":
         environment["SEAPLANE_COCKPIT_RECOVERY_RUN_ID"] = run_id
     if operation in ("assign_production_cockpit", "audit_production_cockpit"):
@@ -401,7 +424,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     source_hashes, input_hashes = _hashes(source), _hashes(inputs)
     # Binaries is an established storage junction outside the checkout. Bind this
     # exact project's DLL separately without relaxing source/bundle containment.
-    native_path = PROJECT / "Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll" if names is not None else None
+    native_path = PROJECT / "Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll" if names is not None or operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot") else None
     native_binding = ({"logical_path": str(native_path), "resolved_path": str(native_path.resolve(strict=True)),
                        "sha256": _hash(native_path)} if native_path else None)
     cleanup = (_cleanup_receipt(cleanup_run_id, cleanup_receipt_sha256, source_hashes, input_hashes, bundle_id)
@@ -409,6 +432,9 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     directory = _inside(RUNS / run_id, ROOT, exists=False)
     directory.mkdir(parents=True, exist_ok=False)
     receipt_path, raw = directory / "receipt.json", directory / "builder.json"
+    if operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
+        raw = ROOT / "gates/foliage-pilot" / run_id / "receipt.json"
+        _require(not raw.parent.exists(), "Preserve existing foliage pilot evidence")
     receipt = {"schema_version": 1, "operation": operation, "run_id": run_id,
                "pid": os.getpid(), "session_id": _STATE["session_id"], "status": "RUNNING",
                "started_utc": datetime.now(timezone.utc).isoformat(), "acceptance_eligible": False,
@@ -445,7 +471,18 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
         if script:
             runpy.run_path(str(script), run_name="__seaplane_mcp_builder__")
             result = json.loads(raw.read_text(encoding="utf-8"))
-            if operation == "import_navigation_runtime":
+            if operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
+                expected = {"PREFLIGHT": "PREFLIGHT_ONLY", "IMPORT": "NATIVE_COLLECTED_HOST_PENDING",
+                            "AUDIT": "FRESH_NATIVE_COLLECTED_HOST_PENDING"}[environment["SEAPLANE_FOLIAGE_PILOT_MODE"]]
+                _require(result.get("ok") is True and result.get("status") == expected
+                         and result.get("schema") == "foliage-single-pilot-v1" and result.get("acceptance_eligible") is False
+                         and result.get("mode") == environment["SEAPLANE_FOLIAGE_PILOT_MODE"]
+                         and result.get("run_id") == run_id and result.get("previous_run_id") == foliage_previous_run_id
+                         and result.get("editor_pid") == os.getpid() and result["after"]["dirty"] == [],
+                         "Fixed foliage pilot native operation did not complete")
+                receipt.update(native_result_path=str(raw), native_result_sha256=_hash(raw),
+                               native_readback_status=expected, host_verification_required=operation != "preflight_foliage_pilot")
+            elif operation == "import_navigation_runtime":
                 _require(result.get("status") == "SCOPED_NATIVE_READBACK_COLLECTED_HOST_VERIFICATION_PENDING",
                          "Navigation native readback did not complete")
                 _require(result.get("acceptance_eligible") is False and result.get("run_id") == run_id
@@ -488,6 +525,8 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
+            _require(receipt["after"] == before, "Foliage prototype import changed scene or left unsaved packages")
         if operation == "recover_production_cockpit":
             _require(receipt["after"] == before and receipt["after"]["map"] == "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
                      "Read-only cockpit recovery changed editor state")
@@ -572,6 +611,24 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 
 @unreal.uclass()
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
+    @toolset_registry.tool_call
+    @staticmethod
+    def preflight_foliage_pilot(run_id: str) -> str:
+        """Read the first fixed tree prototype and validate transient import settings; no persistent mutation."""
+        return _run("preflight_foliage_pilot", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def import_foliage_pilot(run_id: str, previous_run_id: str) -> str:
+        """Import three LODs into one new fixed tree derivative; collect native data for host verification."""
+        return _run("import_foliage_pilot", run_id, foliage_previous_run_id=previous_run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_foliage_pilot(run_id: str, previous_run_id: str) -> str:
+        """Collect the exact saved tree derivative in a fresh editor process; no scene placement."""
+        return _run("audit_foliage_pilot", run_id, foliage_previous_run_id=previous_run_id)
+
     """Fixed SeaplaneVR builders with source-bound receipts; inspect before mutation."""
 
     @toolset_registry.tool_call
