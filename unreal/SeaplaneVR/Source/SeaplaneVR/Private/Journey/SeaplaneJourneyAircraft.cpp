@@ -132,10 +132,13 @@ bool ASeaplaneJourneyAircraft::IsSetupReady(FString& Reason) const
     const UStaticMesh* Mesh = TraversalCollision->GetStaticMesh();
     const UBodySetup* Setup = Mesh ? Mesh->GetBodySetup() : nullptr;
     if (!Setup || Setup->AggGeom.GetElementCount() == 0
+        || Setup->GetCollisionTraceFlag() == CTF_UseComplexAsSimple
         || TraversalCollision->GetCollisionEnabled() != ECollisionEnabled::QueryOnly
         || TraversalCollision->BodyInstance.bAutoWeld
         || TraversalCollision->GetCollisionResponseToChannel(ECC_Pawn) != ECR_Block
-        || PhysicsBody->GetCollisionResponseToChannel(ECC_Pawn) != ECR_Ignore)
+        || TraversalCollision->GetCollisionResponseToChannel(ECC_Camera) != ECR_Block
+        || PhysicsBody->GetCollisionResponseToChannel(ECC_Pawn) != ECR_Ignore
+        || PhysicsBody->GetCollisionResponseToChannel(ECC_Camera) != ECR_Ignore)
     { Reason = TEXT("Requires separate query-only simple cockpit/hull collision with an opening; broad solid physics box is not traversal collision"); return false; }
     for (const FTransform* Pose : {&SeatBaseInPhysics, &SeatEyeInPhysics, &ApproachInPhysics,
         &ExitLeftInPhysics, &ExitRightInPhysics, &StickGripInPhysics, &ThrottleGripInPhysics})

@@ -63,6 +63,8 @@ public:
     UPROPERTY(EditDefaultsOnly, Category="Controls") float ThrottleTravelCm = 18.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float FallbackThrottlePerSecond = 0.5f;
     UPROPERTY(EditDefaultsOnly, Category="Boarding") float ApproachReachCm = 140.0f;
+    // Numeric limits are not a clearance promise. The actual simple cockpit/world
+    // collision must accept the adjusted 10 cm head volume before calibration/follow.
     UPROPERTY(EditDefaultsOnly, Category="Boarding") FVector SeatAdjustmentCm = FVector::ZeroVector;
 
     UFUNCTION(BlueprintPure, Category="Journey") EExplorerState GetJourneyState() const { return State; }
@@ -105,7 +107,7 @@ private:
     void BeginSeatFollow();
     void EndSeatFollow();
     void FadeTo(float Alpha);
-    FTransform AdjustedSeatEye() const;
+    bool TryAdjustedSeatEye(FTransform& EyeInPhysics) const;
 
     UPROPERTY() TObjectPtr<ASeaplaneJourneyAircraft> Aircraft;
     UPROPERTY() TObjectPtr<UEnhancedInputComponent> BoundInput;

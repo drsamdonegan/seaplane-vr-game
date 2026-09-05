@@ -4,6 +4,7 @@
 #include "Camera/PlayerCameraManager.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Engine/Engine.h"
@@ -370,11 +371,16 @@ void AVRExplorerCharacter::SaveFootState()
 }
 bool AVRExplorerCharacter::RequestBoard()
 {
-    FTransform Head; FString Reason;
+    FTransform Head, Eye; FString Reason;
     if ((State != EExplorerState::Approaching && State != EExplorerState::OnFoot)
         || !bInputReady || !bFloorReady || !ReadViewPose(Head) || !HasFocusAndControllers()
         || !IsValid(Aircraft) || !Aircraft->CanTransition(Reason) || !GetCharacterMovement()->IsMovingOnGround()
         || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) > ApproachReachCm) return false;
+    if (!TryAdjustedSeatEye(Eye))
+    {
+        OnJourneyPrompt(State, TEXT("Seat adjustment is obstructed; boarding remains unavailable"));
+        return false;
+    }
     SaveFootState(); ClearControls();
     GetCharacterMovement()->StopMovementImmediately();
     GetCharacterMovement()->DisableMovement();
@@ -401,13 +407,33 @@ void AVRExplorerCharacter::EndSeatFollow()
     }
     bFollowingSeat = false;
 }
-FTransform AVRExplorerCharacter::AdjustedSeatEye() const
+bool AVRExplorerCharacter::TryAdjustedSeatEye(FTransform& EyeInPhysics) const
 {
+    if (!IsValid(Aircraft) || !GetWorld() || SeatAdjustmentCm.ContainsNaN()) return false;
+    FString Reason;
+    if (!Aircraft->IsSetupReady(Reason) || !Aircraft->TraversalCollision->IsRegistered()
+        || !Aircraft->TraversalCollision->IsPhysicsStateCreated()) return false;
+    const FTransform Physics = Aircraft->GetCompletedPhysicsWorld();
     FTransform Eye = Aircraft->SeatEyeInPhysics;
+    if (!SeaplaneSeatMath::IsRigid(Physics) || !SeaplaneSeatMath::IsRigid(Eye)) return false;
+    const FVector NominalWorld = SeaplaneSeatMath::Compose(Physics, Eye).GetLocation();
     const FVector Adjustment(FMath::Clamp(SeatAdjustmentCm.X, -15.0, 15.0),
         FMath::Clamp(SeatAdjustmentCm.Y, -10.0, 10.0), FMath::Clamp(SeatAdjustmentCm.Z, -15.0, 15.0));
     Eye.AddToTranslation(Adjustment);
-    return Eye;
+    const FVector AdjustedWorld = SeaplaneSeatMath::Compose(Physics, Eye).GetLocation();
+    // The recovered cockpit has upper adjustment poses inside the wing. Test the
+    // actual imported simple Camera collision, including aircraft and world; do not
+    // infer a continuous safe range from sampled source clearance or a reviewed flag.
+    if (!IsHeadClear(NominalWorld) || !IsHeadClear(AdjustedWorld)) return false;
+    if (!NominalWorld.Equals(AdjustedWorld, UE_SMALL_NUMBER))
+    {
+        FHitResult Hit;
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(JourneySeatAdjustment), false, this);
+        if (GetWorld()->SweepSingleByChannel(Hit, NominalWorld, AdjustedWorld, FQuat::Identity,
+            ECC_Camera, FCollisionShape::MakeSphere(10.0f), Query)) return false;
+    }
+    EyeInPhysics = Eye;
+    return true;
 }
 bool AVRExplorerCharacter::ConfirmSittingOrResume()
 {
@@ -417,6 +443,14 @@ bool AVRExplorerCharacter::ConfirmSittingOrResume()
     if (State == EExplorerState::Suspended)
     {
         if (!IsHeadClear(SeaplaneSeatMath::Compose(VROrigin->GetComponentTransform(), Head).GetLocation())) return false;
+        if (bFollowingSeat)
+        {
+            FTransform Eye;
+            if (!TryAdjustedSeatEye(Eye)) return false;
+            const auto Candidate = SeaplaneSeatMath::Solve(Aircraft->GetCompletedPhysicsWorld(),
+                Aircraft->SeatBaseInPhysics, Eye, bSeatCalibrated ? SeatCalibration : Head);
+            if (!IsHeadClear(SeaplaneSeatMath::Compose(Candidate.TrackingWorld, Head).GetLocation())) return false;
+        }
         ClearControls();
         if (bFollowingSeat && ResumeState == EExplorerState::Seated)
         {
@@ -434,6 +468,14 @@ bool AVRExplorerCharacter::ConfirmSittingOrResume()
         || !IsValid(Aircraft)) return false;
     FString Reason;
     if (!Aircraft->CanTransition(Reason)) return false;
+    FTransform Eye;
+    if (!TryAdjustedSeatEye(Eye))
+    {
+        ClearControls();
+        OnJourneyPrompt(State, TEXT("Seat adjustment is obstructed; calibration remains under fade"));
+        FadeTo(1);
+        return false;
+    }
     // The explicit new press confirms the user is sitting. Never promote the standing
     // boarding pose to the seat neutral. This calibration is transient, never persisted.
     ClearControls();
@@ -452,6 +494,9 @@ void AVRExplorerCharacter::UpdateSeatAfterPhysics(float DeltaSeconds)
     const bool bHeadValid = ReadViewPose(Head);
     if (bFollowingSeat && (!IsValid(Aircraft) || Aircraft->GetCompletedPhysicsFrame() != GFrameCounter))
     { Suspend(TEXT("Completed aircraft physics pose unavailable")); return; }
+    FTransform Eye;
+    if (bFollowingSeat && !TryAdjustedSeatEye(Eye))
+    { Suspend(TEXT("Seat adjustment is obstructed; previous tracking pose retained")); return; }
     if (bReferenceResetPending && bHeadValid && HasFocusAndControllers() && StableSeconds >= 0.5f)
     {
         const FTransform Tracking = SeaplaneSeatMath::PreserveHeadAcrossReferenceReset(ReferenceHeadWorld, Head);
@@ -465,7 +510,7 @@ void AVRExplorerCharacter::UpdateSeatAfterPhysics(float DeltaSeconds)
         }
         TrackingFloorZ = Tracking.InverseTransformPosition(OldFloorWorld).Z;
         if (bFollowingSeat && bSeatCalibrated)
-            SeatCalibration = SeaplaneSeatMath::CalibrationForTrackingWorld(Aircraft->GetCompletedPhysicsWorld(), AdjustedSeatEye(), Tracking);
+            SeatCalibration = SeaplaneSeatMath::CalibrationForTrackingWorld(Aircraft->GetCompletedPhysicsWorld(), Eye, Tracking);
         else
         {
             VROrigin->SetWorldTransform(Tracking);
@@ -479,9 +524,11 @@ void AVRExplorerCharacter::UpdateSeatAfterPhysics(float DeltaSeconds)
         // controls remain neutral. The temporary pose is not an accepted calibration.
         if (!bSeatCalibrated && !bHeadValid) return;
         const auto Frame = SeaplaneSeatMath::Solve(Aircraft->GetCompletedPhysicsWorld(),
-            Aircraft->SeatBaseInPhysics, AdjustedSeatEye(), bSeatCalibrated ? SeatCalibration : Head);
+            Aircraft->SeatBaseInPhysics, Eye, bSeatCalibrated ? SeatCalibration : Head);
         if (!SeaplaneSeatMath::IsRigid(Frame.CharacterWorld) || !SeaplaneSeatMath::IsRigid(Frame.OriginRelative))
         { Suspend(TEXT("Seat transform is nonfinite or nonrigid")); return; }
+        if (bHeadValid && !IsHeadClear(SeaplaneSeatMath::Compose(Frame.TrackingWorld, Head).GetLocation()))
+        { Suspend(TEXT("Head intersects cockpit collision; previous tracking pose retained")); return; }
         SetActorTransform(Frame.CharacterWorld, false, nullptr, ETeleportType::TeleportPhysics);
         VROrigin->SetRelativeTransform(Frame.OriginRelative);
     }
