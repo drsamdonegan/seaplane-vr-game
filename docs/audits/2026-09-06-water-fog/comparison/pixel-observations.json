@@ -1,0 +1,135 @@
+{
+  "purpose": "Matched editor Game View observations; not a visual acceptance score or PSVR2 performance test.",
+  "dynamic_normals": "Time advances between captures; regional colour means are diagnostic only.",
+  "regions": {
+    "pier_far_water": {
+      "view": "pier",
+      "pixel_rect": [
+        1450,
+        330,
+        1780,
+        420
+      ],
+      "values": {
+        "baseline-gameview": {
+          "mean_srgb8": [
+            154.43367003367004,
+            178.26895622895623,
+            201.766531986532
+          ],
+          "mean_luma8": 174.89809935353534
+        },
+        "specular0": {
+          "mean_srgb8": [
+            128.29949494949494,
+            156.3539057239057,
+            184.999797979798
+          ],
+          "mean_luma8": 152.4577714141414
+        },
+        "water-hidden": {
+          "mean_srgb8": [
+            31.649158249158248,
+            52.8837037037037,
+            74.1915824915825
+          ],
+          "mean_luma8": 49.90766818855218
+        },
+        "per-pixel-fog": {
+          "mean_srgb8": [
+            112.3662962962963,
+            139.69195286195287,
+            175.263367003367
+          ],
+          "mean_luma8": 136.45077437710438
+        }
+      }
+    },
+    "pier_near_water": {
+      "view": "pier",
+      "pixel_rect": [
+        40,
+        610,
+        230,
+        745
+      ],
+      "values": {
+        "baseline-gameview": {
+          "mean_srgb8": [
+            196.7340350877193,
+            196.13231968810916,
+            195.5280701754386
+          ],
+          "mean_luma8": 196.21661756725143
+        },
+        "specular0": {
+          "mean_srgb8": [
+            194.99964912280703,
+            193.517738791423,
+            191.25500974658868
+          ],
+          "mean_luma8": 193.6694238908382
+        },
+        "water-hidden": {
+          "mean_srgb8": [
+            220.68319688109162,
+            211.17251461988303,
+            184.56740740740742
+          ],
+          "mean_luma8": 211.27359692787522
+        },
+        "per-pixel-fog": {
+          "mean_srgb8": [
+            182.86187134502924,
+            175.89481481481482,
+            162.71157894736842
+          ],
+          "mean_luma8": 176.42418140350878
+        }
+      }
+    },
+    "aerial_lagoon": {
+      "view": "aerial",
+      "pixel_rect": [
+        970,
+        455,
+        1060,
+        490
+      ],
+      "values": {
+        "baseline-gameview": {
+          "mean_srgb8": [
+            89.53587301587302,
+            120.33619047619048,
+            157.93587301587303
+          ],
+          "mean_luma8": 116.50274006349207
+        },
+        "specular0": {
+          "mean_srgb8": [
+            87.7615873015873,
+            118.38126984126984,
+            156.02539682539683
+          ],
+          "mean_luma8": 114.58943130158731
+        },
+        "water-hidden": {
+          "mean_srgb8": [
+            46.46952380952381,
+            68.26825396825397,
+            100.13873015873016
+          ],
+          "mean_luma8": 65.93489231746031
+        },
+        "per-pixel-fog": {
+          "mean_srgb8": [
+            36.34444444444444,
+            64.59333333333333,
+            103.7831746031746
+          ],
+          "mean_luma8": 61.417126095238096
+        }
+      }
+    }
+  }
+}

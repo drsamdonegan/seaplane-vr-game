@@ -1,0 +1,561 @@
+{
+  "schema": "water-fog-audit-v1",
+  "created_utc": "2026-09-05T19:25:52.556019+00:00",
+  "result": "SAVED_FOG_FIX_FRESH_EDITOR_VERIFIED",
+  "whole_game_acceptance": false,
+  "package": {
+    "result": "PASS",
+    "file_count": 51,
+    "bytes": 1606469850,
+    "archive": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\build-p2-water-fog-1\\archive\\Windows",
+    "startup": "NOT_RUN: prior startup focus campaign remains parked3/3",
+    "whole_game_acceptance": false
+  },
+  "scope": "bComputeFogPerPixel false to true only; null controls restored; exposed scene/graph/parameter/MPC groups equal in fresh editor.",
+  "inputs": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap": "466e7f6de1dbe01187c04c4d546ed13b16f31c13d4928cc766255ca051d6e2c5",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Environment/Materials/M_Water_Island.uasset": "851d935fd766e8e5f450a6175af0c09bc934d23e9a5f634f5923b7a0a2c26ff7"
+  },
+  "files": [
+    {
+      "path": "comparison/baseline/pier-request.json",
+      "source": "gates/p2-water-looks/baseline/pier-request.json",
+      "sha256": "9a68dc3175841b2d4805c4f3db7132c97477a9bccca5fa302848435103eb9cf2",
+      "bytes": 477
+    },
+    {
+      "path": "comparison/baseline/pier.json",
+      "source": "gates/p2-water-looks/baseline/pier.json",
+      "sha256": "db8f91a74a9851f24927b441d6fe58eddcb798e18c6267e7da91aff12e8d7c3c",
+      "bytes": 445
+    },
+    {
+      "path": "comparison/baseline/pier.png",
+      "source": "gates/p2-water-looks/baseline/pier.png",
+      "sha256": "1b53996b1e68998e30d7d1cf6cf1d9152914304c4707d77f5a9d870bcda430d2",
+      "bytes": 2088888
+    },
+    {
+      "path": "comparison/baseline-gameview/aerial-request.json",
+      "source": "gates/p2-water-looks/baseline-gameview/aerial-request.json",
+      "sha256": "ea433d09dae583f924b569fa69063f4b47544e167236e42e34b3dbf59e1b0b10",
+      "bytes": 477
+    },
+    {
+      "path": "comparison/baseline-gameview/aerial.json",
+      "source": "gates/p2-water-looks/baseline-gameview/aerial.json",
+      "sha256": "2092b4ff354ea5de74986d5c0a8732efb647d9f052325f23b7b0c04d4cf765bc",
+      "bytes": 443
+    },
+    {
+      "path": "comparison/baseline-gameview/aerial.png",
+      "source": "gates/p2-water-looks/baseline-gameview/aerial.png",
+      "sha256": "a448187b05bd7e8143d3b4c2b33337fc771a47022982f0e75afaef1747aa5cf3",
+      "bytes": 2291207
+    },
+    {
+      "path": "comparison/baseline-gameview/exterior-request.json",
+      "source": "gates/p2-water-looks/baseline-gameview/exterior-request.json",
+      "sha256": "eb2439e462a8dccf7b4ef6067b4de0eb2ee6198a44c50ae03c9b302897e52990",
+      "bytes": 482
+    },
+    {
+      "path": "comparison/baseline-gameview/exterior.json",
+      "source": "gates/p2-water-looks/baseline-gameview/exterior.json",
+      "sha256": "cb40b39e4af261c27d57c782ebef34c511c676c997ebc05cd44f8316b6f5073a",
+      "bytes": 413
+    },
+    {
+      "path": "comparison/baseline-gameview/exterior.png",
+      "source": "gates/p2-water-looks/baseline-gameview/exterior.png",
+      "sha256": "d3bc6122f742c50f88d119a2c50691a1a42e66d1d2eb769b0f0c5d271e2ed3af",
+      "bytes": 1418863
+    },
+    {
+      "path": "comparison/baseline-gameview/pier-request.json",
+      "source": "gates/p2-water-looks/baseline-gameview/pier-request.json",
+      "sha256": "9a68dc3175841b2d4805c4f3db7132c97477a9bccca5fa302848435103eb9cf2",
+      "bytes": 477
+    },
+    {
+      "path": "comparison/baseline-gameview/pier.json",
+      "source": "gates/p2-water-looks/baseline-gameview/pier.json",
+      "sha256": "db8f91a74a9851f24927b441d6fe58eddcb798e18c6267e7da91aff12e8d7c3c",
+      "bytes": 445
+    },
+    {
+      "path": "comparison/baseline-gameview/pier.png",
+      "source": "gates/p2-water-looks/baseline-gameview/pier.png",
+      "sha256": "16a3ec0dd9fa9c9c28cba459061b39b4bd926595e0dc4529653307a72e6f4f40",
+      "bytes": 1980853
+    },
+    {
+      "path": "comparison/fresh-check.json",
+      "source": "gates/p2-water-looks/fresh-check.json",
+      "sha256": "db8f91a74a9851f24927b441d6fe58eddcb798e18c6267e7da91aff12e8d7c3c",
+      "bytes": 445
+    },
+    {
+      "path": "comparison/fresh-check.png",
+      "source": "gates/p2-water-looks/fresh-check.png",
+      "sha256": "2ee80205fc68a2bcffe55778f0a26c3e56b600eeaf5374df2d3cce8a7a188c26",
+      "bytes": 2223810
+    },
+    {
+      "path": "comparison/fresh-gameview/aerial.json",
+      "source": "gates/p2-water-looks/fresh-gameview/aerial.json",
+      "sha256": "2092b4ff354ea5de74986d5c0a8732efb647d9f052325f23b7b0c04d4cf765bc",
+      "bytes": 443
+    },
+    {
+      "path": "comparison/fresh-gameview/aerial.png",
+      "source": "gates/p2-water-looks/fresh-gameview/aerial.png",
+      "sha256": "8b0e68f4342ed371d4e15660d08500135b17bf1a26064c02d76ca2e45c13045c",
+      "bytes": 2382388
+    },
+    {
+      "path": "comparison/fresh-gameview/exterior.json",
+      "source": "gates/p2-water-looks/fresh-gameview/exterior.json",
+      "sha256": "cb40b39e4af261c27d57c782ebef34c511c676c997ebc05cd44f8316b6f5073a",
+      "bytes": 413
+    },
+    {
+      "path": "comparison/fresh-gameview/exterior.png",
+      "source": "gates/p2-water-looks/fresh-gameview/exterior.png",
+      "sha256": "b2f1a622f50efd47f0091255e8be66e02f7d0719c44ba6c862149dd6b3df0f5a",
+      "bytes": 1534573
+    },
+    {
+      "path": "comparison/fresh-gameview/pier.json",
+      "source": "gates/p2-water-looks/fresh-gameview/pier.json",
+      "sha256": "db8f91a74a9851f24927b441d6fe58eddcb798e18c6267e7da91aff12e8d7c3c",
+      "bytes": 445
+    },
+    {
+      "path": "comparison/fresh-gameview/pier.png",
+      "source": "gates/p2-water-looks/fresh-gameview/pier.png",
+      "sha256": "27e9b0e67b9e8cd39ac8187ef89386a2e41aed555c59c6a0de5515b60735c11f",
+      "bytes": 2186245
+    },
+    {
+      "path": "comparison/per-pixel-fog/aerial.json",
+      "source": "gates/p2-water-looks/per-pixel-fog/aerial.json",
+      "sha256": "2092b4ff354ea5de74986d5c0a8732efb647d9f052325f23b7b0c04d4cf765bc",
+      "bytes": 443
+    },
+    {
+      "path": "comparison/per-pixel-fog/aerial.png",
+      "source": "gates/p2-water-looks/per-pixel-fog/aerial.png",
+      "sha256": "c797a888895b5ec75a5f41b2a7c32f011fff81d38141a1542094637b2e88de8f",
+      "bytes": 2382998
+    },
+    {
+      "path": "comparison/per-pixel-fog/exterior.json",
+      "source": "gates/p2-water-looks/per-pixel-fog/exterior.json",
+      "sha256": "cb40b39e4af261c27d57c782ebef34c511c676c997ebc05cd44f8316b6f5073a",
+      "bytes": 413
+    },
+    {
+      "path": "comparison/per-pixel-fog/exterior.png",
+      "source": "gates/p2-water-looks/per-pixel-fog/exterior.png",
+      "sha256": "110674e2e2eb54d81317b43b044f7661d28b1fc3313418274937f1428598b103",
+      "bytes": 1535192
+    },
+    {
+      "path": "comparison/per-pixel-fog/pier.json",
+      "source": "gates/p2-water-looks/per-pixel-fog/pier.json",
+      "sha256": "db8f91a74a9851f24927b441d6fe58eddcb798e18c6267e7da91aff12e8d7c3c",
+      "bytes": 445
+    },
+    {
+      "path": "comparison/per-pixel-fog/pier.png",
+      "source": "gates/p2-water-looks/per-pixel-fog/pier.png",
+      "sha256": "253d0fc5e119b77ff8a3df5c9636d747274992f75266ba05c607873c25240fdb",
+      "bytes": 2184066
+    },
+    {
+      "path": "comparison/pier-gameview-capture.json",
+      "source": "gates/p2-water-looks/pier-gameview-capture.json",
+      "sha256": "db8f91a74a9851f24927b441d6fe58eddcb798e18c6267e7da91aff12e8d7c3c",
+      "bytes": 445
+    },
+    {
+      "path": "comparison/pier-gameview-capture.png",
+      "source": "gates/p2-water-looks/pier-gameview-capture.png",
+      "sha256": "dced42d05fcbe5e846c802797f8c1fdb99d605b8807d8ed8068f2d20545df8a2",
+      "bytes": 1979163
+    },
+    {
+      "path": "comparison/pixel-observations.json",
+      "source": "gates/p2-water-looks/pixel-observations.json",
+      "sha256": "63e3b27c0dd1629e93b600ea73143a44a5626c3212bdd35d72023ae55ac02abd",
+      "bytes": 3399
+    },
+    {
+      "path": "comparison/scope-comparison.json",
+      "source": "gates/p2-water-looks/scope-comparison.json",
+      "sha256": "b41adc30c30dbb4783c37f579c1409647aea4d2eeee68150c7facb4f27da347d",
+      "bytes": 539
+    },
+    {
+      "path": "comparison/sea-before.json",
+      "source": "gates/p2-water-looks/sea-before.json",
+      "sha256": "4ead30b0f52da8c819ce746b8c57269908405688ae8bff54a11b2df3e1827c64",
+      "bytes": 300
+    },
+    {
+      "path": "comparison/sea-properties.json",
+      "source": "gates/p2-water-looks/sea-properties.json",
+      "sha256": "ec7fcaf38d40fbe9388abeb3824e0bf649b2ae5ab17fee6aac398908d4f3b55d",
+      "bytes": 54447
+    },
+    {
+      "path": "comparison/specular-applied-slot.json",
+      "source": "gates/p2-water-looks/specular-applied-slot.json",
+      "sha256": "87e734fb39857a62f6341ce9425a3b3310446262057bc6f2855a925fc47731a9",
+      "bytes": 132
+    },
+    {
+      "path": "comparison/specular-apply.json",
+      "source": "gates/p2-water-looks/specular-apply.json",
+      "sha256": "f2e9e5d716a800f2db0a1bd45fd0f20b6e28f2bd4ce43cfc3cf49c1d3638acf3",
+      "bytes": 22
+    },
+    {
+      "path": "comparison/specular-control.json",
+      "source": "gates/p2-water-looks/specular-control.json",
+      "sha256": "7d87ecaf227e32b6e4583d9b7ff1dc227e58ed5e856709ff23cd637ca97176e5",
+      "bytes": 892
+    },
+    {
+      "path": "comparison/specular-create.json",
+      "source": "gates/p2-water-looks/specular-create.json",
+      "sha256": "30951fc6c8f83a5dbd519612c70b25371f4c2449c44fe4b01f7ce0c51cd55282",
+      "bytes": 100
+    },
+    {
+      "path": "comparison/specular-pixel-observations.json",
+      "source": "gates/p2-water-looks/specular-pixel-observations.json",
+      "sha256": "4f9ab3ce855af75c8eda1462eb1d69c3cd42076557b0c2a959a9b59b315d61f9",
+      "bytes": 1253
+    },
+    {
+      "path": "comparison/specular-restore.json",
+      "source": "gates/p2-water-looks/specular-restore.json",
+      "sha256": "f2e9e5d716a800f2db0a1bd45fd0f20b6e28f2bd4ce43cfc3cf49c1d3638acf3",
+      "bytes": 22
+    },
+    {
+      "path": "comparison/specular-save.json",
+      "source": "gates/p2-water-looks/specular-save.json",
+      "sha256": "f2e9e5d716a800f2db0a1bd45fd0f20b6e28f2bd4ce43cfc3cf49c1d3638acf3",
+      "bytes": 22
+    },
+    {
+      "path": "comparison/specular-set.json",
+      "source": "gates/p2-water-looks/specular-set.json",
+      "sha256": "3eed98a46af7be7199d06c7a2a139d9531f19a7dd098fc50dc51b204ba9e01b0",
+      "bytes": 22
+    },
+    {
+      "path": "comparison/specular-value.json",
+      "source": "gates/p2-water-looks/specular-value.json",
+      "sha256": "46dd0635867bce4751f76fedcaf7dc64e3ed7b60059f8164b11916f12ab434b4",
+      "bytes": 19
+    },
+    {
+      "path": "comparison/specular0/aerial.json",
+      "source": "gates/p2-water-looks/specular0/aerial.json",
+      "sha256": "2092b4ff354ea5de74986d5c0a8732efb647d9f052325f23b7b0c04d4cf765bc",
+      "bytes": 443
+    },
+    {
+      "path": "comparison/specular0/aerial.png",
+      "source": "gates/p2-water-looks/specular0/aerial.png",
+      "sha256": "b6374034cc8f6dcb8fd2499d7bbc9aae7630a735a6fd6d0221b0a2e39d4c758c",
+      "bytes": 2286474
+    },
+    {
+      "path": "comparison/specular0/exterior.json",
+      "source": "gates/p2-water-looks/specular0/exterior.json",
+      "sha256": "cb40b39e4af261c27d57c782ebef34c511c676c997ebc05cd44f8316b6f5073a",
+      "bytes": 413
+    },
+    {
+      "path": "comparison/specular0/exterior.png",
+      "source": "gates/p2-water-looks/specular0/exterior.png",
+      "sha256": "dddfeb5ec1ea429c87e740dacf1cb1994e60eee5ad84ed27ef30063294900456",
+      "bytes": 1335778
+    },
+    {
+      "path": "comparison/specular0/pier.json",
+      "source": "gates/p2-water-looks/specular0/pier.json",
+      "sha256": "db8f91a74a9851f24927b441d6fe58eddcb798e18c6267e7da91aff12e8d7c3c",
+      "bytes": 445
+    },
+    {
+      "path": "comparison/specular0/pier.png",
+      "source": "gates/p2-water-looks/specular0/pier.png",
+      "sha256": "aa716b41a188749ffcad7be02dc5d74f5318060f3db28d63d6d21c95035d5bec",
+      "bytes": 1910053
+    },
+    {
+      "path": "comparison/water-fog-before.json",
+      "source": "gates/p2-water-looks/water-fog-before.json",
+      "sha256": "ea76fbae2429ea462c09464dcf3c7c4b56528dee0deb39db032714a2a08911b9",
+      "bytes": 86
+    },
+    {
+      "path": "comparison/water-fog-fresh.json",
+      "source": "gates/p2-water-looks/water-fog-fresh.json",
+      "sha256": "720cd27fba62795b0391e2c5ae60ba4efb03e533746cfb61c689f969bdb0a5c1",
+      "bytes": 114
+    },
+    {
+      "path": "comparison/water-hidden/aerial.json",
+      "source": "gates/p2-water-looks/water-hidden/aerial.json",
+      "sha256": "2092b4ff354ea5de74986d5c0a8732efb647d9f052325f23b7b0c04d4cf765bc",
+      "bytes": 443
+    },
+    {
+      "path": "comparison/water-hidden/aerial.png",
+      "source": "gates/p2-water-looks/water-hidden/aerial.png",
+      "sha256": "3b89b0397e7fd5d07062662c88ea90d6dd1380c4c1ce3c51125a5dfe144ce20f",
+      "bytes": 2496771
+    },
+    {
+      "path": "comparison/water-hidden/exterior.json",
+      "source": "gates/p2-water-looks/water-hidden/exterior.json",
+      "sha256": "cb40b39e4af261c27d57c782ebef34c511c676c997ebc05cd44f8316b6f5073a",
+      "bytes": 413
+    },
+    {
+      "path": "comparison/water-hidden/exterior.png",
+      "source": "gates/p2-water-looks/water-hidden/exterior.png",
+      "sha256": "98bed4cb348a4cc46e963fb53c2525df0b50a42f5a44bd6e7fcbb5a69d7d510a",
+      "bytes": 1539057
+    },
+    {
+      "path": "comparison/water-hidden/pier.json",
+      "source": "gates/p2-water-looks/water-hidden/pier.json",
+      "sha256": "db8f91a74a9851f24927b441d6fe58eddcb798e18c6267e7da91aff12e8d7c3c",
+      "bytes": 445
+    },
+    {
+      "path": "comparison/water-hidden/pier.png",
+      "source": "gates/p2-water-looks/water-hidden/pier.png",
+      "sha256": "2352609f1fb0399698b86755a1e7c9d52250c97064e98004c22a1e42b4d464c3",
+      "bytes": 1774556
+    },
+    {
+      "path": "comparison/water-hidden-set.json",
+      "source": "gates/p2-water-looks/water-hidden-set.json",
+      "sha256": "f2e9e5d716a800f2db0a1bd45fd0f20b6e28f2bd4ce43cfc3cf49c1d3638acf3",
+      "bytes": 22
+    },
+    {
+      "path": "comparison/water-hidden-value.json",
+      "source": "gates/p2-water-looks/water-hidden-value.json",
+      "sha256": "53f5d27f5950fad52f3a31af2558a5aff19207886300a8d293b1bfde4cee0ae8",
+      "bytes": 40
+    },
+    {
+      "path": "comparison/water-parent-properties.json",
+      "source": "gates/p2-water-looks/water-parent-properties.json",
+      "sha256": "db99ad3182da087dedfa3ba100ca88a46ba6bb14966429bb86ee0cb651be3fe3",
+      "bytes": 29330
+    },
+    {
+      "path": "comparison/water-visible-before.json",
+      "source": "gates/p2-water-looks/water-visible-before.json",
+      "sha256": "bd64485067e7b792e0365cede39c8bddcbe512dd6ba19cd4c52da1ffdaef905e",
+      "bytes": 176
+    },
+    {
+      "path": "comparison/water-visible-restore.json",
+      "source": "gates/p2-water-looks/water-visible-restore.json",
+      "sha256": "f2e9e5d716a800f2db0a1bd45fd0f20b6e28f2bd4ce43cfc3cf49c1d3638acf3",
+      "bytes": 22
+    },
+    {
+      "path": "native/p2-water-probe-1/builder.json",
+      "source": "gates/mcp/p2-water-probe-1/builder.json",
+      "sha256": "25cf3c9480f63d03d9e6677105045a4792080d28363d5002d0a6a7dc115a611d",
+      "bytes": 818540
+    },
+    {
+      "path": "native/p2-water-probe-1/receipt.json",
+      "source": "gates/mcp/p2-water-probe-1/receipt.json",
+      "sha256": "f3b6bead4690d60b35461ed891c8f766ce25d09a6e87604ad26bed74dd2b9c19",
+      "bytes": 2434
+    },
+    {
+      "path": "native/p2-water-fog-1/01-list_properties.json",
+      "source": "gates/mcp/p2-water-fog-1/01-list_properties.json",
+      "sha256": "db99ad3182da087dedfa3ba100ca88a46ba6bb14966429bb86ee0cb651be3fe3",
+      "bytes": 29330
+    },
+    {
+      "path": "native/p2-water-fog-1/02-get_properties.json",
+      "source": "gates/mcp/p2-water-fog-1/02-get_properties.json",
+      "sha256": "06635bccd11b1169717b253402b70dad2cd384158f0fc35b55c87ea655e4ddee",
+      "bytes": 115
+    },
+    {
+      "path": "native/p2-water-fog-1/03-set_properties.json",
+      "source": "gates/mcp/p2-water-fog-1/03-set_properties.json",
+      "sha256": "f2e9e5d716a800f2db0a1bd45fd0f20b6e28f2bd4ce43cfc3cf49c1d3638acf3",
+      "bytes": 22
+    },
+    {
+      "path": "native/p2-water-fog-1/04-recompile.json",
+      "source": "gates/mcp/p2-water-fog-1/04-recompile.json",
+      "sha256": "3eed98a46af7be7199d06c7a2a139d9531f19a7dd098fc50dc51b204ba9e01b0",
+      "bytes": 22
+    },
+    {
+      "path": "native/p2-water-fog-1/05-save_assets.json",
+      "source": "gates/mcp/p2-water-fog-1/05-save_assets.json",
+      "sha256": "f2e9e5d716a800f2db0a1bd45fd0f20b6e28f2bd4ce43cfc3cf49c1d3638acf3",
+      "bytes": 22
+    },
+    {
+      "path": "native/p2-water-fog-1/06-get_properties.json",
+      "source": "gates/mcp/p2-water-fog-1/06-get_properties.json",
+      "sha256": "720cd27fba62795b0391e2c5ae60ba4efb03e533746cfb61c689f969bdb0a5c1",
+      "bytes": 114
+    },
+    {
+      "path": "native/p2-water-fog-1/AssetTools.json",
+      "source": "gates/mcp/p2-water-fog-1/AssetTools.json",
+      "sha256": "13cc5b611324359e2c7ed244b68c00948c14f24cbc77cd8ade1ed1081b8b3cce",
+      "bytes": 13132
+    },
+    {
+      "path": "native/p2-water-fog-1/M_Water_Island.before.uasset",
+      "source": "gates/mcp/p2-water-fog-1/M_Water_Island.before.uasset",
+      "sha256": "f02da046dcee28397f49b201464ad6b9a28ed7e0a4e53430ba2c996409a90b7a",
+      "bytes": 33324
+    },
+    {
+      "path": "native/p2-water-fog-1/MaterialTools.json",
+      "source": "gates/mcp/p2-water-fog-1/MaterialTools.json",
+      "sha256": "77227a15c156341ab294107205a855f84e5d266016af23181e897d7fc9ecb7a3",
+      "bytes": 26447
+    },
+    {
+      "path": "native/p2-water-fog-1/ObjectTools.json",
+      "source": "gates/mcp/p2-water-fog-1/ObjectTools.json",
+      "sha256": "e4a310389de604893a03ac5e57215e3624288e3ac5ba14356ca2cff876a1e569",
+      "bytes": 5711
+    },
+    {
+      "path": "native/p2-water-fog-1/result.json",
+      "source": "gates/mcp/p2-water-fog-1/result.json",
+      "sha256": "a0f6e07547c7257900b3f1cbfdb875f98165240b8c9a3f772d97c8ca9029d9de",
+      "bytes": 842
+    },
+    {
+      "path": "native/p2-water-fog-1/toolsets.txt",
+      "source": "gates/mcp/p2-water-fog-1/toolsets.txt",
+      "sha256": "ade1b3306dc86b425b4c20c1512a566985ce6cd2586188c41668806fd10d13f2",
+      "bytes": 13063
+    },
+    {
+      "path": "native/p2-water-fog-fresh-1/builder.json",
+      "source": "gates/mcp/p2-water-fog-fresh-1/builder.json",
+      "sha256": "d5e7f586460245384e44cc7ffe941ec8baddf2de753e8dbd6c7fd5a094b97c44",
+      "bytes": 818544
+    },
+    {
+      "path": "native/p2-water-fog-fresh-1/receipt.json",
+      "source": "gates/mcp/p2-water-fog-fresh-1/receipt.json",
+      "sha256": "be3ca4619496e2fe89028658e8d0bcb3f623e8197bffed333bb2e2015dfbf660",
+      "bytes": 2446
+    },
+    {
+      "path": "session/p2-water-editor-1.json",
+      "source": "gates/p2-water-editor-1.json",
+      "sha256": "9bb2266a1365eb7588b0102b240a54db8104a264d7aae41eeb925b3bb2c76706",
+      "bytes": 540
+    },
+    {
+      "path": "session/p2-water-editor-1.log",
+      "source": "gates/p2-water-editor-1.log",
+      "sha256": "3a5a9bbccfc3b557017a15113d7fd08ce83cbb060c2b4b9b48198a0352fe7969",
+      "bytes": 376590
+    },
+    {
+      "path": "session/p2-water-editor-fresh-1.json",
+      "source": "gates/p2-water-editor-fresh-1.json",
+      "sha256": "ee0854591dd2a3224b9df1768a15055bdcdf7fa9d5f581007fca63d503f33f78",
+      "bytes": 546
+    },
+    {
+      "path": "session/p2-water-editor-fresh-1.log",
+      "source": "gates/p2-water-editor-fresh-1.log",
+      "sha256": "b45ed1140326439953e9d0366a046c713b1fe8eb31f72300aa6a3415877da2bf",
+      "bytes": 324228
+    },
+    {
+      "path": "session/p2-water-slate-fresh-snapshot.json",
+      "source": "gates/p2-water-slate-fresh-snapshot.json",
+      "sha256": "32ab6aa638c8734bd99b69a40439af9b80442d87825d648a63babd8e8706117f",
+      "bytes": 24941
+    },
+    {
+      "path": "source/repair_water_fog_mcp.ps1",
+      "source": "scripts/game/repair_water_fog_mcp.ps1",
+      "sha256": "f9ab067d0b42dec3bd325120026a728eebeb6bb8fb10f8b437c6b489ac630279",
+      "bytes": 4232
+    },
+    {
+      "path": "source/water_fog.json",
+      "source": "scripts/game/water_fog.json",
+      "sha256": "8de89423cd1e6381953c69865a188eb9aa4de5e9344e139c254e20cf93d7e7a7",
+      "bytes": 464
+    },
+    {
+      "path": "diagnostic-asset/MI_Water_Specular0.uasset",
+      "source": "unreal/SeaplaneVR/Content/SeaplaneVR/Water/Look_V1/MI_Water_Specular0.uasset",
+      "sha256": "8f587231c37d153ac2bfdd4969e197dae01ad6e87a87600c79b6eea482dbf3d9",
+      "bytes": 6559
+    },
+    {
+      "path": "package/build-inputs.json",
+      "source": "gates/journey-package/build-p2-water-fog-1/build-inputs.json",
+      "sha256": "cf7f88e45a1e1d7b50db59dacf1d18e1d475bf4d2fa4a1c35020c98835950f9c",
+      "bytes": 321195
+    },
+    {
+      "path": "package/build-process.json",
+      "source": "gates/journey-package/build-p2-water-fog-1/build-process.json",
+      "sha256": "cbf114fbf16446e650e1770ef72e95068e8b0ea2ae3cfb0997da47c63f8803f3",
+      "bytes": 1022
+    },
+    {
+      "path": "package/build.log",
+      "source": "gates/journey-package/build-p2-water-fog-1/build.log",
+      "sha256": "96e8571f01324ee2808ca39d1925522c6edfcd4c13c6be66f55eeb1e0fb4cb33",
+      "bytes": 83001
+    },
+    {
+      "path": "package/build.stderr.log",
+      "source": "gates/journey-package/build-p2-water-fog-1/build.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "package/cook-response.txt",
+      "source": "gates/journey-package/build-p2-water-fog-1/cook-response.txt",
+      "sha256": "19fdcf4a370fc160156fdadaf1a5fb8cf51bf96c1e33a40d91d3ef8125112625",
+      "bytes": 345131
+    },
+    {
+      "path": "package/package.json",
+      "source": "gates/journey-package/build-p2-water-fog-1/package.json",
+      "sha256": "ed95153360b6cf3a36da9bb9f68cd8dc7315f5d4fd7a1d2dfdaf192b2d25143c",
+      "bytes": 820453
+    }
+  ]
+}

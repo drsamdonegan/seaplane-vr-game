@@ -1721,6 +1721,15 @@ Build an ocean mesh/clipmap/ring system with:
 
 Account for Forward renderer limitations instead of trying to recreate unsupported screen-space reflection behavior.
 
+For the current sparse 20 km translucent plane, enable `bComputeFogPerPixel` on
+`M_Water_Island`. Vertex fog interpolates values from distant corners across nearby lagoon
+water and washes out the depth colours. `scripts/game/water_fog.json` owns this setting;
+`repair_water_fog_mcp.ps1` applies, recompiles and saves it through Unreal MCP. The 6 September
+comparison and fresh-editor verification are in `docs/audits/2026-09-06-water-fog`.
+This fixes a rendering artifact; the square boundary, shallow-water colour, waves/parity and
+PSVR2 GPU cost still require their own acceptance. Epic documents the same
+[low-tessellation fog artifact](https://dev.epicgames.com/documentation/unreal-engine/volumetric-fog-in-unreal-engine).
+
 ### 7.4 Water query API tests
 
 Low-level tests:
