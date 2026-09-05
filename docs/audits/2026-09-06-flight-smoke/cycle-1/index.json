@@ -1,0 +1,69 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "A1AFDA2B45E7BE8DCBC7FDBD2B79E6CF",
+			"instanceName": "DANS-PC-34144",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-17.19.47",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.064887002110481262,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Smoke",
+			"fullTestPath": "SeaplaneVR.Flight.Smoke",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"A1AFDA2B45E7BE8DCBC7FDBD2B79E6CF"
+			],
+			"duration": 0.064887002110481262,
+			"dateTime": "2026.09.05-17.19.47",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(185): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-17.19.47"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "unexpected pawn in flat-water fixture: /Game/SeaplaneVR/Maps/L_FlightTest.L_FlightTest:PersistentLevel.SpectatorPawn_0",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightSmokeTest.cpp",
+					"lineNumber": 125,
+					"timestamp": "2026.09.05-17.19.47"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}
