@@ -38,6 +38,11 @@ public:
     // Call after the scene completion barrier in TG_PostPhysics. Consuming the reset ack
     // records this frame; ResumeNeutral is refused until a strictly later external frame.
     bool ReadAfterPhysics_External(uint64 ExternalFrame, SeaplanePhysicsBridge::FStepOutput& Latest);
+#if WITH_DEV_AUTOMATION_TESTS
+    // GT-only evidence drain: preserve each callback record for the execution spike.
+    // Allocates only into the caller's external array, never on the solver thread.
+    int32 ReadAllAfterPhysics_External(uint64 ExternalFrame, TArray<SeaplanePhysicsBridge::FStepOutput>& Records);
+#endif
     // Call while the synchronous scene and body are valid, outside scene locks/GC.
     // Stop publication, wait existing tasks, detach the internal body pointer, then
     // queue solver-owned unregister. Success means the component/body may finish

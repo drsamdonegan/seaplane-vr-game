@@ -261,6 +261,24 @@ bool FSeaplaneChaosAdapter::ReadAfterPhysics_External(uint64 ExternalFrame, FSte
     return bRead;
 }
 
+#if WITH_DEV_AUTOMATION_TESTS
+int32 FSeaplaneChaosAdapter::ReadAllAfterPhysics_External(uint64 ExternalFrame, TArray<FStepOutput>& Records)
+{
+    check(IsInGameThread());
+    Records.Reset();
+    if (!Buffers || Buffers->Lifetime.Stopped.load(std::memory_order_acquire)) return 0;
+    FStepOutput Output;
+    while (Buffers->Outputs.Pop(Output)) Records.Add(Output);
+    if (Records.Num())
+    {
+        if (Records.Last().CallbackSequence != Buffers->CallbacksStarted.load(std::memory_order_acquire))
+            Records.Last().Faults |= Bits(EFault::OutputOverflow);
+        ResetFence.ObserveAfterPhysics(Records.Last(), ExternalFrame);
+    }
+    return Records.Num();
+}
+#endif
+
 bool FSeaplaneChaosAdapter::BeginRetirement_External(FChaosScene& Scene, FSeaplaneRetirementTicket& OutTicket)
 {
     check(IsInGameThread());

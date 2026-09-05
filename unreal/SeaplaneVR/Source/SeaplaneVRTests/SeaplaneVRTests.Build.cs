@@ -11,11 +11,13 @@ public class SeaplaneVRTests : ModuleRules
         PrivateDependencyModuleNames.AddRange(new[]
         {
             "Core",
+            "Chaos",
             "CoreUObject",
             "Engine",
             "EnhancedInput",
             "FunctionalTesting",
             "InputCore",
+            "Json",
             "PhysicsCore",
             "Projects",
             "SeaplaneVR",
