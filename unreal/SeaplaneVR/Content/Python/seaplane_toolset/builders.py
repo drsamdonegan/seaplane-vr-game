@@ -110,7 +110,7 @@ def _inputs(operation, bundle_id):
             inputs.append(path)
     elif operation in ("make_journey_client_fixture", "audit_journey_client_fixture"):
         script = SCRIPT_ROOT / "make_journey_client_fixture.py"
-        source.extend(SCRIPT_ROOT / name for name in ("journey_boarding_profile.py", "make_journey_fixture_visual.py",
+        source.extend(SCRIPT_ROOT / name for name in ("journey_boarding_profile.py", "journey_fixture_identity.py", "make_journey_fixture_visual.py",
                       "make_journey_mooring_socket.py", "import_journey_traversal.py", "make_journey_aircraft_visual.py",
                       "import_s21.py", "import_s21_l1.py", "aircraft_import_profile.py", "aircraft_fbx_names.py"))
         profile = ROOT / "gates/journey-fixture-bindings-v2.json"
@@ -144,6 +144,19 @@ def _inputs(operation, bundle_id):
                 inputs.append(path)
         mode_key = "SEAPLANE_JOURNEY_FIXTURE_VISUAL_MODE" if visual else "SEAPLANE_JOURNEY_TRAVERSAL_MODE"
         environment = {mode_key: "AUDIT" if operation.startswith("audit_") else "APPLY"}
+    elif operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close"):
+        script = SCRIPT_ROOT / "import_cockpit_close.py"
+        contract_path = SCRIPT_ROOT / "cockpit_close_profile.py"
+        source.extend([contract_path, SCRIPT_ROOT / "import_s21.py"])
+        spec = importlib.util.spec_from_file_location("fixed_cockpit_close_profile", contract_path)
+        contract = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(contract)
+        profile = contract.validate(ROOT)
+        _require(contract.identity(profile) == "e606efa5e713dd51559f8fbbd97b3b842bc498e877e7509a4692001f1ae7e071",
+                 "Reviewed cockpit source profile changed")
+        inputs = [_inside(ROOT / name, ROOT) for name in profile["source_pins"]]
+        environment = {"SEAPLANE_COCKPIT_CLOSE_MODE": {"preflight_cockpit_close": "PREFLIGHT",
+                       "import_cockpit_close": "APPLY", "audit_cockpit_close": "AUDIT"}[operation]}
     elif operation == "audit_navigation_scene":
         script = SCRIPT_ROOT / "audit_navigation_scene.py"
         source.extend(SCRIPT_ROOT / name for name in ("foliage_material_slots.py", "build_island_level.py"))
@@ -275,6 +288,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                         else "SEAPLANE_NAV_IMPORT_EVIDENCE" if operation == "import_navigation_runtime"
                         else "SEAPLANE_WATER_SCOPE_EVIDENCE" if operation == "audit_water_scope"
                         else "SEAPLANE_NAV_SCENE_EVIDENCE" if operation == "audit_navigation_scene"
+                        else "SEAPLANE_COCKPIT_CLOSE_EVIDENCE" if operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close")
                         else "SEAPLANE_JOURNEY_TRAVERSAL_EVIDENCE" if operation in ("import_journey_traversal", "audit_journey_traversal")
                         else "SEAPLANE_JOURNEY_FIXTURE_VISUAL_EVIDENCE" if operation in ("make_journey_fixture_visual", "audit_journey_fixture_visual")
                         else "SEAPLANE_JOURNEY_FIXTURE_EVIDENCE" if operation in ("make_journey_client_fixture", "audit_journey_client_fixture")
@@ -302,12 +316,22 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                          "Navigation result identity/scope mismatch")
                 receipt.update(native_readback_status=result["status"], host_verification_required=True,
                                requested_assets=names)
+            elif operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close"):
+                allowed = {"PREFLIGHT": ["PREFLIGHT_ONLY"], "APPLY": ["ASSETS_SAVED_SUMMARY_VERIFIED", "AUDIT_NOOP_SUMMARY_VERIFIED"],
+                           "AUDIT": ["AUDIT_NOOP_SUMMARY_VERIFIED"]}[environment["SEAPLANE_COCKPIT_CLOSE_MODE"]]
+                _require(result.get("ok") is True and result.get("result") in allowed
+                         and result.get("acceptance_eligible") is False
+                         and result.get("mode") == environment["SEAPLANE_COCKPIT_CLOSE_MODE"]
+                         and result.get("destination") == "/Game/SeaplaneVR/Aircraft/CockpitClose_V1",
+                         "Cockpit close source/native summary operation did not complete")
             else:
                 _require(result.get("ok") is True and result.get("result") == "PASS", "Builder did not report PASS")
             if bundle:
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close"):
+            _require(receipt["after"] == before, "Cockpit asset operation changed the scene or left unsaved packages")
         if operation == "audit_navigation_scene":
             _require(result.get("status") == "OBSERVABLE_NAVIGATION_SCENE_AUDIT_COMPLETE"
                      and result.get("acceptance_eligible") is False and result.get("run_id") == run_id,
@@ -429,6 +453,24 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def audit_navigation_scene(run_id: str) -> str:
         """Read current L_Island actors, material consumers and foliage transforms; no mutations or geometry rerun."""
         return _run("audit_navigation_scene", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def preflight_cockpit_close(run_id: str) -> str:
+        """Exercise fixed cockpit import/material APIs on transient objects; no persistent asset creation."""
+        return _run("preflight_cockpit_close", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def import_cockpit_close(run_id: str) -> str:
+        """Import five close-cockpit meshes and eight PBR materials into a dedicated derivative folder."""
+        return _run("import_cockpit_close", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_cockpit_close(run_id: str) -> str:
+        """Read saved close-cockpit mesh and material summaries; full native corner correspondence remains open."""
+        return _run("audit_cockpit_close", run_id)
 
     @toolset_registry.tool_call
     @staticmethod
