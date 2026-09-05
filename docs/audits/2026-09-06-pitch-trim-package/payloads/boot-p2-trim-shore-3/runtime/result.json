@@ -1,0 +1,301 @@
+{
+	"schema": "journey-packaged-shore-boot-v1",
+	"run_id": "p2-trim-shore-3",
+	"input_sha256": "4ed56f84db78ec7f2d28b38ad29c8194602f80a4fd889ba3ffa75942e6b87a24",
+	"output_directory": "C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/boot-p2-trim-shore-3/runtime",
+	"pid": 27932,
+	"result": "FAIL",
+	"reason": "native deadline: required shore startup or capture observation missing",
+	"expected_map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+	"expected_game_mode": "/Script/SeaplaneVR.SeaplaneJourneyGameMode",
+	"cooked_data": true,
+	"build_configuration": "Development",
+	"command_line": " -SeaplaneJourneyBootObserver -SeaplaneJourneyBootRunId=p2-trim-shore-3 -SeaplaneJourneyBootOutput=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\boot-p2-trim-shore-3\\runtime -SeaplaneJourneyBootInputHash=4ed56f84db78ec7f2d28b38ad29c8194602f80a4fd889ba3ffa75942e6b87a24 -flat -NoHMD -windowed -ResX=1280 -ResY=720 -ForceRes -nosound -nop4 -nosplash -stdout -FullStdOutLogOutput -FORCELOGFLUSH -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\boot-p2-trim-shore-3\\runtime.log",
+	"wall_elapsed_seconds": 30.000718999654055,
+	"checks":
+	{
+		"no_map_or_diagnostic_override": true,
+		"development_cooked_standalone_process": true,
+		"explicit_rendered_flat_mode": true,
+		"standalone_game_world": true,
+		"actual_production_map_and_mode": true,
+		"world_to_meters_100": true,
+		"one_possessed_explorer_independent_aircraft_rig": true,
+		"authored_production_shore_start": true,
+		"aircraft_setup_and_mooring": true,
+		"real_focused_1280x720_viewport": false,
+		"native_supported_nonpenetrating_capsule": true,
+		"suspended_startup_full_fade": true,
+		"native_desktop_prompt": true,
+		"exact_20_actions_6_contexts_57_mappings": true,
+		"only_global100_ui200_active": true,
+		"active_flat_water_zero": true,
+		"engine_off_neutral_router": true,
+		"completed_faultfree_neutral_physics": true,
+		"observed_completed_physics_advance": false
+	},
+	"observations":
+	{
+		"map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+		"game_mode": "/Script/SeaplaneVR.SeaplaneJourneyGameMode",
+		"explorers": 1,
+		"aircraft": 1,
+		"pawns": 1,
+		"flight_models": 1,
+		"cameras": 1,
+		"motion_controllers": 4,
+		"player_starts": 1,
+		"shore_start_location_cm": [
+			7965.0001525878906,
+			-19000,
+			211.09999465942383
+		],
+		"shore_start_rotation_xyzw": [
+			0,
+			-0,
+			0.70710678118654746,
+			0.70710678118654768
+		],
+		"shore_start_forward": [
+			2.2204460492503131e-16,
+			1.0000000000000002,
+			0
+		],
+		"shore_start_right": [
+			-1.0000000000000002,
+			2.2204460492503131e-16,
+			0
+		],
+		"shore_start_up": [
+			-0,
+			0,
+			1
+		],
+		"explorer": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.VRExplorerCharacter_2147482377",
+		"aircraft_actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0",
+		"aircraft_setup_reason": "",
+		"viewport_has_focus": true,
+		"viewport_foreground": false,
+		"viewport_width": 1280,
+		"viewport_height": 720,
+		"capsule_location_cm": "X=7965.000 Y=-19000.000 Z=213.230",
+		"floor_component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_149.StaticMeshComponent0",
+		"floor_impact_normal": [
+			-0.020338093861937523,
+			0.027015790343284607,
+			0.99942809343338013
+		],
+		"walkable_floor_z": 0.70999997854232788,
+		"floor_distance_cm": 2.1500129699707031,
+		"capsule_overlap": false,
+		"movement_mode": 0,
+		"movement_tick_enabled": false,
+		"journey_state": 6,
+		"prompt_text": "Desktop: release F, hold the mouse still, then press F to begin",
+		"fade_amount": 1,
+		"input_config": "/Game/SeaplaneVR/Input/Journey/DA_JourneyInput.DA_JourneyInput",
+		"input_validation_reason": "",
+		"action_count": 20,
+		"context_count": 6,
+		"mapping_count": 57,
+		"actions": [
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_Move.IA_Move",
+				"value_type": 2
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_Turn.IA_Turn",
+				"value_type": 2
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_TeleportAim.IA_TeleportAim",
+				"value_type": 2
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_TeleportCommit.IA_TeleportCommit",
+				"value_type": 0
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_Jump.IA_Jump",
+				"value_type": 0
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_GrabLeft.IA_GrabLeft",
+				"value_type": 1
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_GrabRight.IA_GrabRight",
+				"value_type": 1
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_UseLeft.IA_UseLeft",
+				"value_type": 1
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_UseRight.IA_UseRight",
+				"value_type": 1
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_Menu.IA_Menu",
+				"value_type": 0
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_Recenter.IA_Recenter",
+				"value_type": 0
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_FlightPitchRoll.IA_FlightPitchRoll",
+				"value_type": 2
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_FlightYaw.IA_FlightYaw",
+				"value_type": 1
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_Throttle.IA_Throttle",
+				"value_type": 1
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_TrimUp.IA_TrimUp",
+				"value_type": 0
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_TrimDown.IA_TrimDown",
+				"value_type": 0
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_QuickStart.IA_QuickStart",
+				"value_type": 0
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_MoorToggle.IA_MoorToggle",
+				"value_type": 0
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_ExitVehicle.IA_ExitVehicle",
+				"value_type": 0
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IA_Reset.IA_Reset",
+				"value_type": 0
+			}
+		],
+		"contexts": [
+			"/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+			"/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+			"/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+			"/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+			"/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+			"/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug"
+		],
+		"mappings": [
+			"0|IA_GrabLeft|OculusTouch_Left_Grip_Axis|",
+			"0|IA_GrabRight|OculusTouch_Right_Grip_Axis|",
+			"0|IA_UseLeft|OculusTouch_Left_Trigger_Axis|",
+			"0|IA_UseRight|OculusTouch_Right_Trigger_Axis|",
+			"0|IA_Menu|OculusTouch_Left_Menu_Click|",
+			"0|IA_Recenter|OculusTouch_Left_Thumbstick_Click|",
+			"0|IA_UseRight|F|",
+			"0|IA_UseRight|Gamepad_FaceButton_Bottom|",
+			"0|IA_UseLeft|LeftMouseButton|",
+			"0|IA_GrabLeft|LeftShift|",
+			"0|IA_GrabRight|RightMouseButton|",
+			"0|IA_Menu|Escape|",
+			"0|IA_Menu|Gamepad_Special_Left|",
+			"0|IA_Recenter|Home|",
+			"0|IA_Recenter|Gamepad_Special_Right|",
+			"1|IA_Move|OculusTouch_Left_Thumbstick_2D|deadzone",
+			"1|IA_Turn|OculusTouch_Right_Thumbstick_2D|deadzone",
+			"1|IA_Jump|OculusTouch_Right_A_Click|",
+			"1|IA_Move|W|swizzle_y",
+			"1|IA_Move|S|negate,swizzle_y",
+			"1|IA_Move|D|",
+			"1|IA_Move|A|negate",
+			"1|IA_Move|Gamepad_Left2D|deadzone",
+			"1|IA_Turn|Gamepad_Right2D|deadzone",
+			"1|IA_Jump|SpaceBar|",
+			"1|IA_Jump|Gamepad_FaceButton_Top|",
+			"2|IA_FlightPitchRoll|OculusTouch_Right_Thumbstick_2D|deadzone,negate_y",
+			"2|IA_FlightYaw|OculusTouch_Left_Thumbstick_X|deadzone",
+			"2|IA_Throttle|OculusTouch_Left_Thumbstick_Y|deadzone",
+			"2|IA_QuickStart|OculusTouch_Right_A_Click|",
+			"2|IA_MoorToggle|OculusTouch_Left_X_Click|",
+			"2|IA_TrimUp|OculusTouch_Right_B_Click|",
+			"2|IA_TrimDown|OculusTouch_Left_Y_Click|",
+			"2|IA_ExitVehicle|OculusTouch_Right_Thumbstick_Click|",
+			"3|IA_FlightPitchRoll|Gamepad_Left2D|deadzone,negate_y",
+			"3|IA_FlightPitchRoll|W|negate,swizzle_y",
+			"3|IA_FlightPitchRoll|S|swizzle_y",
+			"3|IA_FlightPitchRoll|A|negate",
+			"3|IA_FlightPitchRoll|D|",
+			"3|IA_FlightYaw|Q|negate",
+			"3|IA_FlightYaw|E|",
+			"3|IA_FlightYaw|Gamepad_LeftShoulder|negate",
+			"3|IA_FlightYaw|Gamepad_RightShoulder|",
+			"3|IA_Throttle|Up|",
+			"3|IA_Throttle|Down|negate",
+			"3|IA_Throttle|Gamepad_RightTriggerAxis|",
+			"3|IA_Throttle|Gamepad_LeftTriggerAxis|negate",
+			"3|IA_QuickStart|I|",
+			"3|IA_QuickStart|Gamepad_FaceButton_Right|",
+			"3|IA_MoorToggle|M|",
+			"3|IA_ExitVehicle|X|",
+			"3|IA_ExitVehicle|Gamepad_FaceButton_Left|",
+			"3|IA_TrimUp|PageUp|",
+			"3|IA_TrimDown|PageDown|",
+			"4|IA_Reset|R|",
+			"4|IA_Reset|Gamepad_FaceButton_Top|",
+			"4|IA_Reset|OculusTouch_Right_B_Click|"
+		],
+		"active_contexts": [
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+				"priority": 200
+			},
+			{
+				"path": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+				"priority": 100
+			}
+		],
+		"water_provider": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:WaterSurfaceSubsystem_2147482441.DefaultFlatWater",
+		"water_provider_class": "/Script/SeaplaneVR.FlatWaterProvider",
+		"sea_level_cm": 0,
+		"engine_running": false,
+		"throttle": 0,
+		"pitch_input": 0,
+		"roll_input": 0,
+		"yaw_input": 0,
+		"physics_body_generation": "1",
+		"physics_epoch": "1",
+		"physics_sequence": "7896",
+		"physics_completed_seconds": 27.834060020744801,
+		"physics_faults": 0,
+		"physics_sleeping": true,
+		"physics_observed_generation": "0",
+		"physics_observed_epoch": "0",
+		"physics_first_sequence": "0",
+		"physics_first_completed_seconds": 0,
+		"physics_last_sequence": "0",
+		"physics_last_completed_seconds": 0,
+		"physics_distinct_samples": 0,
+		"physics_sequence_delta": "0",
+		"physics_completed_delta_seconds": 0
+	},
+	"capture":
+	{
+		"path": "C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/boot-p2-trim-shore-3/runtime/shore-startup.png",
+		"callbacks": 0,
+		"width": 0,
+		"height": 0,
+		"requested_frame": "0",
+		"callback_frame": "0",
+		"saved": false
+	},
+	"acceptance_eligible": false,
+	"boarding_proven": false,
+	"xr_controls_proven": false,
+	"walking_proven": false,
+	"prompt_pixel_legibility_proven": false,
+	"visual_quality_proven": false,
+	"unimplemented_controls": "TeleportAim, TeleportCommit, Reset"
+}

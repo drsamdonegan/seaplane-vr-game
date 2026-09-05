@@ -53,7 +53,8 @@ or counted among passing controls. A full current aggregate has not been rerun.
 
 ## Package status
 
-The prior `p2-boarding-canopy-1` package remains available but predates trim. A fresh trim
-package and startup verification are the next step; do not call the previous package
-current for this source. Full packaged PSVR2 flight/return/recovery, cruise trim stability,
+Two trim packages now exist; see [build/startup evidence and launch instructions](../2026-09-06-pitch-trim-package/README.md).
+`p2-trim-1` passes all19 scoped shore checks. The metadata-corrected `p2-trim-2` builds
+but its foreground readiness failed; startup is parked3/3. The prior `p2-boarding-canopy-1`
+remains historical. Full packaged PSVR2 flight/return/recovery, cruise trim stability,
 moving gangway acceptance, teleport/reset, AAA visuals and device performance remain open.

@@ -1,0 +1,17 @@
+JOURNEY_PACKAGE_HOST prepare-run completed
+Opening the packaged shore-readiness observer; no keys, resume, boarding or player movement are injected.
+Package observer 27932: waiting for native startup evidence.
+Package observer 27932: waiting for native startup evidence.
+Package observer 27932: waiting for native startup evidence.
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\journey_package_check.py", line 499, in <module>
+    main()
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\journey_package_check.py", line 487, in main
+    finish_run(directory)
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\journey_package_check.py", line 443, in finish_run
+    validate_native(native, launch, snapshot, row(snapshot_path)["sha256"])
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\journey_package_check.py", line 372, in validate_native
+    require(native.get("schema") == NATIVE_SCHEMA and native.get("result") == "PASS", "Wrong/nonpassing native schema")
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\journey_package_check.py", line 38, in require
+    raise ValueError(message)
+ValueError: Wrong/nonpassing native schema
