@@ -1,0 +1,852 @@
+{
+  "status": "PASS",
+  "acceptance_eligible": false,
+  "method": "128x128 bbox bins, all unique candidate pairs, exact convex SAT with1e-9 UV normalized-axis interior tolerance",
+  "shared_edge_positive_control": true,
+  "overlap_negative_control": true,
+  "separate_control": true,
+  "meshes": [
+    {
+      "mesh": "SM_NAV_Beach",
+      "npz_sha256": "d5d5bc25702284ed4eff34f71980f12b672cfa423716745f9dec0f85df466483",
+      "uv_triangles": 47441,
+      "candidate_pairs": 4545443,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Beach_LOD1",
+      "npz_sha256": "f2965d3ef970ee86e33e3ec252e1bf135a29cd9f1f1532a8b242108e8a494e96",
+      "uv_triangles": 23719,
+      "candidate_pairs": 564672,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Beach_LOD2",
+      "npz_sha256": "055ea2a8653198d2a1b220234934f45d3609aaa57fe4527b27a8ed79664f9975",
+      "uv_triangles": 11859,
+      "candidate_pairs": 193392,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Beach_LOD3",
+      "npz_sha256": "8c8b49b009cab0b8d8925b59e864fdbfa91cd7747119273e99b86ba655720d47",
+      "uv_triangles": 4743,
+      "candidate_pairs": 49184,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Cave_L",
+      "npz_sha256": "9098af72f759e0775c5ea72efcfeb5bf62bd05201ce61bcbe56ef075f53c3541",
+      "uv_triangles": 8744,
+      "candidate_pairs": 67577,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Cave_L_LOD1",
+      "npz_sha256": "c58069dddfe163c26ba24169ee4c39a284afa70f60fadf71927dff2b5ba6a415",
+      "uv_triangles": 4372,
+      "candidate_pairs": 24773,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Cave_L_LOD2",
+      "npz_sha256": "5fe497c27db0276171b1af64785d083397d90d04a0eaf5ebd1c73f2e4ffacf0a",
+      "uv_triangles": 2186,
+      "candidate_pairs": 8788,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Cave_L_LOD3",
+      "npz_sha256": "fad1f66648382499f2232ed2c943290a4bd6d179f069652cd7da4a030915b9c7",
+      "uv_triangles": 874,
+      "candidate_pairs": 3688,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Cave_R",
+      "npz_sha256": "ee00f57bb963a3763eff8d4238bab6f928ca2586bd05a848adf0765fe53ef58b",
+      "uv_triangles": 8753,
+      "candidate_pairs": 62298,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Cave_R_LOD1",
+      "npz_sha256": "286a8666f5db0df9e49e8c5e6dc545246561c076994701eeb854f5b01f46e099",
+      "uv_triangles": 4375,
+      "candidate_pairs": 22237,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Cave_R_LOD2",
+      "npz_sha256": "dfc2861fbee30dcd056247a4c9ca0bf8a007cd718f97a253862d89abe0462b08",
+      "uv_triangles": 2187,
+      "candidate_pairs": 8409,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Cave_R_LOD3",
+      "npz_sha256": "6e950acf5be61b818cae68fd1f1a5a04333944390d7bd18b7729fab66134e14e",
+      "uv_triangles": 875,
+      "candidate_pairs": 3461,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_DeepSeabed",
+      "npz_sha256": "25595eef1ee26fc26343995a713ecb5b88ca8982ac854380b1bc12c6c5d3fbc1",
+      "uv_triangles": 43825,
+      "candidate_pairs": 1010603,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_DeepSeabed_LOD1",
+      "npz_sha256": "7c0cfaad5554f84863096f4ebc66f388732f9c426863ec29de5b9dc3cb7f3e66",
+      "uv_triangles": 21911,
+      "candidate_pairs": 206201,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_DeepSeabed_LOD2",
+      "npz_sha256": "c242661f41d0cb329dcf13fcc76b1d7d8fa9fcae54f2584173bf2109ac7640aa",
+      "uv_triangles": 10955,
+      "candidate_pairs": 90396,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_DeepSeabed_LOD3",
+      "npz_sha256": "bb6c16d30bc65db2644b0b40de01355262887ec08b447ef615d191b9df0bf7b7",
+      "uv_triangles": 4381,
+      "candidate_pairs": 33035,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Dock_BeachRamp",
+      "npz_sha256": "5e40c0339fb02be5ce1ae7945652db0452c5180304f7ccac553f79408b7f2629",
+      "uv_triangles": 12,
+      "candidate_pairs": 18,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Dock_BoardingStep_Proposed",
+      "npz_sha256": "23a89711c6be8ce5d07207933ed9ffc9c6cd27acf7ec01205d089034e3173ade",
+      "uv_triangles": 12,
+      "candidate_pairs": 22,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Dock_Crossarm",
+      "npz_sha256": "380968073f6f7bc31c7eb7f27589e5072f4242fed8a68982806a3ed0d61083ab",
+      "uv_triangles": 12,
+      "candidate_pairs": 30,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Dock_HingeApron",
+      "npz_sha256": "944fc1bf06c00e2fc1ef0593bb4205ad0109e9aafcc0bca12802d01b934301e3",
+      "uv_triangles": 12,
+      "candidate_pairs": 22,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Dock_Neck",
+      "npz_sha256": "1ee18b94961b4ed9066ad6dac5a928d9e6ce493167bf1de063a7b8b20451853d",
+      "uv_triangles": 12,
+      "candidate_pairs": 30,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_EntranceCliffs",
+      "npz_sha256": "53281538bc72a214a674625900f926f46b1168abfa056ab921c942c14deb29f9",
+      "uv_triangles": 2745,
+      "candidate_pairs": 15458,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_EntranceCliffs_LOD1",
+      "npz_sha256": "91306a9087377671e9ab818a87ae8601af37565708f4d8dcb0ad907b497f3687",
+      "uv_triangles": 1371,
+      "candidate_pairs": 4758,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_EntranceCliffs_LOD2",
+      "npz_sha256": "7c25f5d76b7559a3154bcfb01b4f101e5a67c5665edac6c3f9a7258e08edebe5",
+      "uv_triangles": 685,
+      "candidate_pairs": 1855,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_EntranceCliffs_LOD3",
+      "npz_sha256": "000f1d41899b91a969596204695428f7a85db6279304140e14e889f070e6ac9b",
+      "uv_triangles": 283,
+      "candidate_pairs": 1332,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_EntranceSeabed",
+      "npz_sha256": "cce10e43a485990f1d7c42c8f8aa91e3a517e8c4b2e2db35395148ffa4271f08",
+      "uv_triangles": 16463,
+      "candidate_pairs": 204333,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_EntranceSeabed_LOD1",
+      "npz_sha256": "858634e715bae5d4690eb5cc11c36a5e55e93402be0704c83ae62221ba6f9627",
+      "uv_triangles": 8231,
+      "candidate_pairs": 77481,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_EntranceSeabed_LOD2",
+      "npz_sha256": "40133944b37a489436ff62b17a43593bf1a762e84918567ea4e9811049abe1dd",
+      "uv_triangles": 4115,
+      "candidate_pairs": 33426,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_EntranceSeabed_LOD3",
+      "npz_sha256": "a4677d01997a4b32ad6b90b4198ab351e29c97565afe35ed40d31300b96da3ef",
+      "uv_triangles": 1645,
+      "candidate_pairs": 12146,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_01",
+      "npz_sha256": "f6abd135558a92c71d1f2ceabfc7ad5d1fe4bcfb01676677c5398c26b3e1a04c",
+      "uv_triangles": 13499,
+      "candidate_pairs": 143609,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_01_LOD1",
+      "npz_sha256": "f3969fe97eac1ff8e313d56cc67c954a8ea2af2e21fba848726fcae18284551e",
+      "uv_triangles": 6749,
+      "candidate_pairs": 54720,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_01_LOD2",
+      "npz_sha256": "f7635575c2f41edfc14271816280115a8f5e2aad8dd4b73d5e359fad040c15b2",
+      "uv_triangles": 3373,
+      "candidate_pairs": 18090,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_01_LOD3",
+      "npz_sha256": "c1109ec9cf8dae5683fbea8f05b8d56839813f08635563652624023e59e36f98",
+      "uv_triangles": 1349,
+      "candidate_pairs": 6930,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_02_A",
+      "npz_sha256": "6e9f87016171331968982b2111646b6577f01d4c2230eec66b6418380cbaacfd",
+      "uv_triangles": 75451,
+      "candidate_pairs": 2630242,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_02_A_LOD1",
+      "npz_sha256": "33e16ce4da17922ee2aadb3ec1589ced7bd773bedc4cea817c95400ac8ad7873",
+      "uv_triangles": 37725,
+      "candidate_pairs": 622636,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_02_A_LOD2",
+      "npz_sha256": "43b9b1938a24978e160b8dfa21c2f6433168c4a856fd161027339b26b5776066",
+      "uv_triangles": 18861,
+      "candidate_pairs": 194889,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_02_A_LOD3",
+      "npz_sha256": "fb3b7eeb7b520185f067d8b7126fc26c87ebd28ebd3bc43a05144b5d2a70536e",
+      "uv_triangles": 7545,
+      "candidate_pairs": 45167,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_02_B",
+      "npz_sha256": "5727ea5b9d310f6dc2c7c8ccee20146ceb17222812f9528f8e8d9068582ede19",
+      "uv_triangles": 75451,
+      "candidate_pairs": 2366254,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_02_B_LOD1",
+      "npz_sha256": "478cee586ccd76d7ec1783337af425cafce03eb1a1dd8306ef23a3cf45fafb10",
+      "uv_triangles": 37725,
+      "candidate_pairs": 695336,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_02_B_LOD2",
+      "npz_sha256": "8537bce7710eac89ac68d591e33891646c0cd58c416e71afc06685d735ed736a",
+      "uv_triangles": 18861,
+      "candidate_pairs": 239439,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_02_B_LOD3",
+      "npz_sha256": "87e5d817e435fcfe26ed9c3569f2fa54a8bf5f1c133753547f750382c25c970c",
+      "uv_triangles": 7545,
+      "candidate_pairs": 58948,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_03",
+      "npz_sha256": "2ad4f470ca9d0338ecc903691de4ed1df050afe2c78644cd2c5cd228a3c53f8b",
+      "uv_triangles": 22609,
+      "candidate_pairs": 314827,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_03_LOD1",
+      "npz_sha256": "26db5820666603629a58075ea406a21b67694f420117622794fcef2f750f023b",
+      "uv_triangles": 11303,
+      "candidate_pairs": 118809,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_03_LOD2",
+      "npz_sha256": "fb989e2751e25f05ab29b35c7b3f80cf0b757c8b070de75941063d1ed2786cd5",
+      "uv_triangles": 5651,
+      "candidate_pairs": 42558,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_03_LOD3",
+      "npz_sha256": "eeec279bc1715a58475d52a4a4ecc6859fa420c4d361be211da40289432edf13",
+      "uv_triangles": 2259,
+      "candidate_pairs": 12892,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_04",
+      "npz_sha256": "6130362a815cfa0bddb12f8fe3b550f3bc1eb6e4dc79e4a08c491cf96f66f374",
+      "uv_triangles": 6494,
+      "candidate_pairs": 45884,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_04_LOD1",
+      "npz_sha256": "3f7ee9de63f32e7d32f64d5feae01c212903ff22f8d9d337c00296e0a32c813c",
+      "uv_triangles": 3246,
+      "candidate_pairs": 18380,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_04_LOD2",
+      "npz_sha256": "aaecc23e943355caac8081cf9df4145a8e749ef1b52de999d5a68b41abea2e0f",
+      "uv_triangles": 1622,
+      "candidate_pairs": 7716,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_InteriorCliff_04_LOD3",
+      "npz_sha256": "f8a03fbf8d9f38a4261c8ec660ffe18197c0bb5f8860ccd3422c33396a41a3d2",
+      "uv_triangles": 648,
+      "candidate_pairs": 4515,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_LagoonFloor",
+      "npz_sha256": "674292fa3f4f402dc5c25262f07cabf763f84ea3d59312a2f69322ede6f03c61",
+      "uv_triangles": 30461,
+      "candidate_pairs": 1697334,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_LagoonFloor_LOD1",
+      "npz_sha256": "feabce53584f9c3556557d67fc6037820993b9d177fddde07d7a046e95c27a00",
+      "uv_triangles": 15229,
+      "candidate_pairs": 191785,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_LagoonFloor_LOD2",
+      "npz_sha256": "44e1d5d63564bcf734735df9779ae237163eca01c9d4a3df6434397d45bd46f1",
+      "uv_triangles": 7615,
+      "candidate_pairs": 67147,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_LagoonFloor_LOD3",
+      "npz_sha256": "a6d65ade035b5368d9a21c414c376375fd1ffedfc32ac096c4c3949d80ce7dcb",
+      "uv_triangles": 3045,
+      "candidate_pairs": 23915,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_F_L",
+      "npz_sha256": "2740549afa4537ee0f0e94fe531198aee9127bb41a7316829218b2030bb24d89",
+      "uv_triangles": 11105,
+      "candidate_pairs": 76660,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_F_L_LOD1",
+      "npz_sha256": "268aad2179e56e542c6607bcde7e7e30fa13c11a5c39f6e0cbbfcf3eb3b3ad85",
+      "uv_triangles": 5551,
+      "candidate_pairs": 28498,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_F_L_LOD2",
+      "npz_sha256": "7071fe83397a7e7fedecbc08d450d5f5812bf0830bf1cfb13937a1317c2b42fc",
+      "uv_triangles": 2775,
+      "candidate_pairs": 10715,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_F_L_LOD3",
+      "npz_sha256": "16ed7e74ecf6f37c3ab90c073e8763d0ac18bd0f20af49daa93cac9cddde9a4e",
+      "uv_triangles": 1109,
+      "candidate_pairs": 4782,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_F_R",
+      "npz_sha256": "8b4b37aef89736dcfa161696c534cb2096875435f204f6254ce152e444dcba97",
+      "uv_triangles": 8346,
+      "candidate_pairs": 51605,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_F_R_LOD1",
+      "npz_sha256": "bceb1668a7ad24b89803c5b6cafdc11534cdfb7c0a4616ed9879c1b4e45128f5",
+      "uv_triangles": 4172,
+      "candidate_pairs": 17603,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_F_R_LOD2",
+      "npz_sha256": "f678b85e985a379ddbf9c8905edbb93e63e397c668d6922ebd04c75c9c37f0bf",
+      "uv_triangles": 2086,
+      "candidate_pairs": 7379,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_F_R_LOD3",
+      "npz_sha256": "28f869cf52aacdb1d2b13a85f5206a1c96eb0e4e1aa0775467e5cc54a8690a7f",
+      "uv_triangles": 834,
+      "candidate_pairs": 3552,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_L",
+      "npz_sha256": "d50d307a866681f19c4d55b9a7565f592de3131642fba541c5feeb374f6b0143",
+      "uv_triangles": 28038,
+      "candidate_pairs": 350485,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_L_LOD1",
+      "npz_sha256": "fc4cd9236e37869f28ab5dbff66a76661daeba92268dfd7903e343bf7b92b1e3",
+      "uv_triangles": 14018,
+      "candidate_pairs": 105727,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_L_LOD2",
+      "npz_sha256": "3a116f387af191d60bbcd4df202ab6614e980c7153eed67e55b3a4a8ed9c5bd4",
+      "uv_triangles": 7008,
+      "candidate_pairs": 31680,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_L_LOD3",
+      "npz_sha256": "09d84bd95b7b33b98aa30bc421a94bd9285b97e6effe78e47b6d99532311efd6",
+      "uv_triangles": 2802,
+      "candidate_pairs": 9893,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_R",
+      "npz_sha256": "b9cd30f728b39ece4a7b69292268f030d9842060e62b2c7df3c34a4767ecfd96",
+      "uv_triangles": 23223,
+      "candidate_pairs": 259434,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_R_LOD1",
+      "npz_sha256": "608a4e2c43eced9e3b4f0c062667f06c71a7b11cced2b9da724f38f518acc7f8",
+      "uv_triangles": 11611,
+      "candidate_pairs": 76014,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_R_LOD2",
+      "npz_sha256": "6ad64aec54bf6669e0a07a73b4831c75d8905206ade20e066586eadecf196348",
+      "uv_triangles": 5805,
+      "candidate_pairs": 23950,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_R_LOD3",
+      "npz_sha256": "c473e2a2c666686463a90f982a8699041d5fe17c66347e2526f39800d5868510",
+      "uv_triangles": 2321,
+      "candidate_pairs": 10351,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_Rear_L",
+      "npz_sha256": "c66715b857ed0366516ad0d2f8911ec1bc4edf1ba7f34f9d7265220a3df48c0a",
+      "uv_triangles": 30449,
+      "candidate_pairs": 453061,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_Rear_L_LOD1",
+      "npz_sha256": "9fcf47c3c56471df9e666ec9134e6532a04d915277805863f338ccda5a565e15",
+      "uv_triangles": 15223,
+      "candidate_pairs": 143854,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_Rear_L_LOD2",
+      "npz_sha256": "b3632bd8a9518185e31ff3c2d6af3cc8716ee35f10bed0d1d0598424bb9a392c",
+      "uv_triangles": 7611,
+      "candidate_pairs": 41321,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_Rear_L_LOD3",
+      "npz_sha256": "c507ae8684a93ca499de4da2635efbf13665cba84e6991fc9801f8a08d6d9269",
+      "uv_triangles": 3043,
+      "candidate_pairs": 14282,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_Rear_R",
+      "npz_sha256": "d711dc507b57e7b25c45ac66b0be0432176913a18e0398e7db738d5e14628c1a",
+      "uv_triangles": 42930,
+      "candidate_pairs": 754650,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_Rear_R_LOD1",
+      "npz_sha256": "1d40ea560717d616c575fa075856613bc01e29e03415db1ac72b95bb13e0b806",
+      "uv_triangles": 21464,
+      "candidate_pairs": 264287,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_Rear_R_LOD2",
+      "npz_sha256": "544bc155a29c06246d7d5c6cd906c9a0a63f1f35c83b21f37abfc8948978d2f8",
+      "uv_triangles": 10732,
+      "candidate_pairs": 72644,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterCliff_Rear_R_LOD3",
+      "npz_sha256": "e6b95e7b961c08de06187ebe2c41160190f3631efc92792c55ac71c3e8798ed2",
+      "uv_triangles": 4292,
+      "candidate_pairs": 19827,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterShelf",
+      "npz_sha256": "c7af7985e580099408ecf5d98ae09f8fe8afcc29462088a5563e9a0d4408626d",
+      "uv_triangles": 28002,
+      "candidate_pairs": 759928,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterShelf_LOD1",
+      "npz_sha256": "4b4b02b18900a4f106013047ff2d99b48aecce584dfce6be84324f5a77ce6ecb",
+      "uv_triangles": 14000,
+      "candidate_pairs": 224799,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterShelf_LOD2",
+      "npz_sha256": "2914f95428ad08f1356e250790cff1a68b70bc520236449e01db77c162b7ca87",
+      "uv_triangles": 7000,
+      "candidate_pairs": 75665,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_OuterShelf_LOD3",
+      "npz_sha256": "f44d9c6cd26633312500dc60c6aba6d08f7e0a2a0ceff2542585c5073b7e5c3f",
+      "uv_triangles": 2800,
+      "candidate_pairs": 25121,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_L",
+      "npz_sha256": "0667c4c28e503cc0abf909c504505c287c0b1146fa4a3445df5bd835b466ca67",
+      "uv_triangles": 23018,
+      "candidate_pairs": 310889,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_L_LOD1",
+      "npz_sha256": "20d4f53438bb13ca53e2d3712c6c12701493e68e2f10a7c3b32197d39df9f78f",
+      "uv_triangles": 11508,
+      "candidate_pairs": 100400,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_L_LOD2",
+      "npz_sha256": "bfafeb61f006ca515300c2acc2e7b742fdd8c953758eb60f9272cb5e1db259f2",
+      "uv_triangles": 5754,
+      "candidate_pairs": 33292,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_L_LOD3",
+      "npz_sha256": "d759f2cb60e93a61a56ca6a8383568e4656711539473b0e2492eda061245e454",
+      "uv_triangles": 2300,
+      "candidate_pairs": 9310,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_R",
+      "npz_sha256": "a39175c36f5d1151b8ab9367c9281b801cf214a11727b99dccc46170b74c932c",
+      "uv_triangles": 33582,
+      "candidate_pairs": 544484,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_R_LOD1",
+      "npz_sha256": "8934af02694fd820cc5beec80dd17669f1b4b8d20c5bc88d3bf1ad0c32330d9c",
+      "uv_triangles": 16790,
+      "candidate_pairs": 170697,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_R_LOD2",
+      "npz_sha256": "6f405f5f751347fffb6b514150e236755d925554571e6348c4ac4ff677997f5a",
+      "uv_triangles": 8394,
+      "candidate_pairs": 57194,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_R_LOD3",
+      "npz_sha256": "602ec0486a1b48bd1e542e6b7a9f7116b6a31d0fe550d37b1d4f0ca0c1678245",
+      "uv_triangles": 3358,
+      "candidate_pairs": 16231,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_Rear",
+      "npz_sha256": "3b0d2fb24b74386c1c9c86d289ebec5a1d7456fa583720fbea5f5e64dea5808c",
+      "uv_triangles": 6961,
+      "candidate_pairs": 71677,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_Rear_LOD1",
+      "npz_sha256": "02cd422fc60c3fb8faf6546c1f90b7318fe1d9457899fb43fd65fcbf1f300e20",
+      "uv_triangles": 3479,
+      "candidate_pairs": 25952,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_Rear_LOD2",
+      "npz_sha256": "7f5c9e3f603488dc3f97dc81df43f6a51a026bce96a89e795452196adfd7570d",
+      "uv_triangles": 1739,
+      "candidate_pairs": 10845,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Plateau_Rear_LOD3",
+      "npz_sha256": "77af6ad41b9a51dff23613859820668490165d955f394b3d39de566795df7fcd",
+      "uv_triangles": 695,
+      "candidate_pairs": 4467,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_RearRidge",
+      "npz_sha256": "1713d4c8fdf382fd608b06b55dbc514abeb39e1024db3551fcd2ec4abe50d230",
+      "uv_triangles": 27164,
+      "candidate_pairs": 530964,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_RearRidge_LOD1",
+      "npz_sha256": "6dbcc564cf3daf541f05b690a5107e4ccf1aa30f72bc3e4b8e89e506cfd9ac79",
+      "uv_triangles": 13582,
+      "candidate_pairs": 186928,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_RearRidge_LOD2",
+      "npz_sha256": "2a5d60e0335129d0ae5487908b789afe75ed2bfc4ef078195a6e8a0260e52bf8",
+      "uv_triangles": 6790,
+      "candidate_pairs": 64946,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_RearRidge_LOD3",
+      "npz_sha256": "c73a33b15e658efe2f96e4a0ec5ac3498ea571d3f134b6f4cf431a2cfa24c928",
+      "uv_triangles": 2716,
+      "candidate_pairs": 19758,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Support_0_L",
+      "npz_sha256": "dc86b8aeb0a1bbbb81a060638f139769b0c845f56d584878d8384c81420ccae0",
+      "uv_triangles": 12,
+      "candidate_pairs": 30,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Support_0_R",
+      "npz_sha256": "0ad95cac27f3cb3f8703e228a957803eb5fbcc7477025be0d41eec57d064f634",
+      "uv_triangles": 12,
+      "candidate_pairs": 30,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Support_1_L",
+      "npz_sha256": "589b22287c11c26d4efdd2315d18f1ad5fc6f0a072b6b00c910d1aa34abbae8e",
+      "uv_triangles": 12,
+      "candidate_pairs": 22,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Support_1_R",
+      "npz_sha256": "d8738bf97b4d8f20d38aed1809f567f73814c68d38dcad46afc069b4f8a8ee48",
+      "uv_triangles": 12,
+      "candidate_pairs": 30,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Support_2_L",
+      "npz_sha256": "fbc1323ed50a7a3a68635442e1f0691a11a97786904497439b255e94aafdaefe",
+      "uv_triangles": 12,
+      "candidate_pairs": 30,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Support_2_R",
+      "npz_sha256": "877d365c53527dc61b04ff3b414b57cd3e22b2d14a3ec94c0a318670c2421786",
+      "uv_triangles": 12,
+      "candidate_pairs": 30,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Support_3_L",
+      "npz_sha256": "57ed2c98364d22016332add2c9c4ee75fab92e62a88a35fc5554cb9bf2442a8b",
+      "uv_triangles": 12,
+      "candidate_pairs": 38,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    },
+    {
+      "mesh": "SM_NAV_Support_3_R",
+      "npz_sha256": "56db774307bc6169df2578e509943ac62035502c9074a1d69013fccff4541ccb",
+      "uv_triangles": 12,
+      "candidate_pairs": 34,
+      "overlapping_pairs": 0,
+      "first_pairs": []
+    }
+  ],
+  "elapsed_seconds": 55.436999999918044,
+  "verifier_sha256": "9c1171cb7dd0526dec0b12c63f1170b4b9434edef17d71108b66a4be6ae59b68"
+}

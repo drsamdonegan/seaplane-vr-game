@@ -1,0 +1,125 @@
+{
+  "status": "PASS_SAMPLED_SAVED_SOURCE_ROUTE",
+  "acceptance_eligible": false,
+  "saved_scene_sha256": "2aabed0fb74245bd38cca73bbb3821cd17098b7b9e6f2938d9d299b79124de56",
+  "lane": {
+    "length_m": 900,
+    "width_m": 30,
+    "points": 109861,
+    "spacing_m": 0.5,
+    "minimum_depth_m": 7.231179952919826,
+    "below6m": 0,
+    "rock_blocked_z_minus06_to12m": 0,
+    "max_depth_change_m": 1.545430450278218e-13
+  },
+  "walk": {
+    "stations": 439,
+    "footprint_points": 7463,
+    "radius_m": 0.35,
+    "path_length_m": 43.68309518948453,
+    "floor_min_m": 1.1119293735548244,
+    "floor_max_m": 1.2423726185732302,
+    "max_grade_deg": 10.396496080575439,
+    "unsupported": 0,
+    "head_blocked": 0,
+    "max_footprint_variation_m": 0.03247062644517573,
+    "max_floor_change_m": 0.0
+  },
+  "props": [
+    {
+      "mesh": "SM_NAV_Dock_BeachRamp",
+      "source_name": "DOCK_BeachRamp",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Dock_BoardingStep_Proposed",
+      "source_name": "DOCK_BoardingStep_Proposed",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Dock_Crossarm",
+      "source_name": "DOCK_Crossarm",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Dock_HingeApron",
+      "source_name": "DOCK_HingeApron",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Dock_Neck",
+      "source_name": "DOCK_Neck",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Support_0_L",
+      "source_name": "SUPPORT_0_-1",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Support_0_R",
+      "source_name": "SUPPORT_0_1",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Support_1_L",
+      "source_name": "SUPPORT_1_-1",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Support_1_R",
+      "source_name": "SUPPORT_1_1",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Support_2_L",
+      "source_name": "SUPPORT_2_-1",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Support_2_R",
+      "source_name": "SUPPORT_2_1",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Support_3_L",
+      "source_name": "SUPPORT_3_-1",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    },
+    {
+      "mesh": "SM_NAV_Support_3_R",
+      "source_name": "SUPPORT_3_1",
+      "world_vertex_error_m": 0.0,
+      "render_query_safety_geometry_identical": true
+    }
+  ],
+  "collision": {
+    "query_exact_render_surface": true,
+    "vehicle_exact_retained_coarse_surface": true,
+    "moving_dock_exact_saved_hinge_local_geometry": true
+  },
+  "inherited_motion_evidence": {
+    "file": "exports/island/island-nav-900x30-coarse-v2/motion-survey.json",
+    "sha256": "197b130aa0a7f717a87b53a4b759d0cb9c75c4f6e8ce622546a76749a19ada3b",
+    "note": "13 dock meshes preserve the prior poses and surfaces within20micrometres; this run does not repeat dynamic aircraft motion or author the runtime interlock."
+  },
+  "verifier_sha256": "4c03d828d4c64eee318c10f754c4721eaa9b0b56b8de7f4be6a5c84d1c291f33",
+  "elapsed_seconds": 3.781999999890104,
+  "limits": [
+    "Sampled XY rays and footprint only, not a continuous runtime capsule sweep",
+    "No gangway runtime interlock or aircraft entry/control proof",
+    "No new taxi-turn, takeoff or live Chaos validation"
+  ]
+}
