@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "acceptance_eligible": false,
+  "status": "HOST_PARITY_PASS",
+  "compiled_kernel": true,
+  "unreal_built": false,
+  "kernel_runtime_wired": false,
+  "case_count": 312,
+  "compared_values": 86892,
+  "longitudinal_comparisons": 54,
+  "invalid_and_invariant_controls": "PASS",
+  "mutation_controls": [
+    {
+      "name": "pitch_sign",
+      "rejected": true
+    },
+    {
+      "name": "water_pressure",
+      "rejected": true
+    }
+  ],
+  "comparison": {
+    "absolute_tolerance": 0.003,
+    "relative_tolerance": 5e-05,
+    "max_absolute_error": 1.8656555227935314,
+    "max_error_fraction_of_tolerance": 0.39346692953651247,
+    "max_aggregate_force_error_n": 0.027303230250254273,
+    "max_aggregate_torque_error_nm": 0.037723950103099924
+  },
+  "compiler": {
+    "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+    "sha256": "88c8344236a27a6e727e0a8edc49aaa2690bdc7a9464b9d18cc7abe70a9f1c0d",
+    "flags": "/std:c++17 /EHsc /W4 /WX /Od /fp:precise",
+    "executable_sha256": "cd5c5431700d59d31e8c23b5a3a740efa591ab55958963596308c6805cefeee1"
+  },
+  "fixture_sha256": "c66489ef33990bbac5de76d5e45279cb8b8f13070fb4c005e03fda6befaee072",
+  "limitations": [
+    "Independent host math transcription and standard compiler; no Unreal ABI, UHT, Chaos force pairing, solver-clock or lifetime proof.",
+    "Water snapshot supports only flat or explicitly disabled; future waves must preserve pure per-panel SampleWater boundary.",
+    "GT snapshot copier is source-reviewed/all-field-checked but awaits Unreal compilation.",
+    "Existing callback remains the only active path. Atomic adapter integration must remove its force submission.",
+    "No aircraft takeoff, collision, manual control, XR, graphics or device acceptance."
+  ],
+  "source_bindings": [
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h",
+      "sha256": "2b36362db22cdd831b37ebf8e01f08f4f4c36896b7dcb01fa9fb3863feacacf0"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneFlightKernel.h",
+      "sha256": "25ac29e873b22ff57a127b3bb0c6fb849a2ae66ed4dafc396e723400be417096"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp",
+      "sha256": "906bfe8220b04377f401c2c06ee357ebaa91f741bb7c0a94e8d7b00ad58840ac"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneFlightSnapshots.h",
+      "sha256": "75ec927dcad4ca6a8064c4d56cdaedea9ed5c9a311ecbc9ecb8c5f4d67e1e838"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightSnapshots.cpp",
+      "sha256": "8d60e145226dbbc61cf7a8669568cfa4f66b639991fa70cb9b784cbee13b9c92"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightModelComponent.cpp",
+      "sha256": "3ea4b2b0e9475aa1674fa1a4917a9dec1fe02abdeba7726a87d78a0689738d11"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/SeaplaneHydrodynamicsComponent.cpp",
+      "sha256": "7826074f292b59c6aaaee2d792371d4387e00530c6b0be313bd91c410513437f"
+    },
+    {
+      "path": "docs/audits/2026-09-05-planing-candidate/check_math.py",
+      "sha256": "c00aa23e665115c227cda7a1f88638d690a1e6cdba127f4b159790e019efb9d8"
+    },
+    {
+      "path": "docs/audits/2026-09-05-flight-kernel/check_kernel.py",
+      "sha256": "aa407b6288753a0fe50130c054386311236ba89a84202281aec56e34fa3066bf"
+    },
+    {
+      "path": "docs/audits/2026-09-05-flight-kernel/kernel_host.cpp",
+      "sha256": "892e43c58d0be3f47e018ea823c224e1218c47ae20d3868a4dcc8e69be54d9d1"
+    }
+  ]
+}
