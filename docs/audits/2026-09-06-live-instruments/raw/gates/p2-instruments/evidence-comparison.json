@@ -1,0 +1,69 @@
+{
+  "result": "SCOPED_DATA_AND_PRESERVATION_PASS",
+  "acceptance_eligible": false,
+  "saved_assets_identical": 7,
+  "map_sha256": "1124ae75d9b434a0dd13b3cbde94f808f663b3114a71d5e240ce1443c15d2212",
+  "full_fresh_world_observation_equal": true,
+  "samples": [
+    {
+      "run_id": "p2-instruments-runtime-1",
+      "completed_seconds": 2.001180622726679,
+      "readings": {
+        "airspeed_knots": 0.0,
+        "altitude_feet": 0.3827756070324129,
+        "vertical_speed_fpm": 0.0,
+        "heading_deg": 90.0,
+        "sideslip_deg": 0.0
+      },
+      "quaternion_dot_errors": {
+        "Airspeed": 0.0,
+        "Altitude": 2.220446049250313e-16,
+        "VerticalSpeed": 4.440892098500626e-16,
+        "Heading": 0.0,
+        "Sideslip": 2.220446049250313e-16
+      }
+    },
+    {
+      "run_id": "p2-instruments-runtime-2",
+      "completed_seconds": 66.06362634897232,
+      "readings": {
+        "airspeed_knots": 0.0,
+        "altitude_feet": 0.3827756070324129,
+        "vertical_speed_fpm": 0.0,
+        "heading_deg": 90.0,
+        "sideslip_deg": 0.0
+      },
+      "quaternion_dot_errors": {
+        "Airspeed": 0.0,
+        "Altitude": 2.220446049250313e-16,
+        "VerticalSpeed": 4.440892098500626e-16,
+        "Heading": 0.0,
+        "Sideslip": 2.220446049250313e-16
+      }
+    },
+    {
+      "run_id": "p2-instruments-simulated-view-1",
+      "completed_seconds": 1.9985881485044956,
+      "readings": {
+        "airspeed_knots": 0.0,
+        "altitude_feet": 0.3827756070324129,
+        "vertical_speed_fpm": 0.0,
+        "heading_deg": 90.0,
+        "sideslip_deg": 0.0
+      },
+      "quaternion_dot_errors": {
+        "Airspeed": 1.1102230246251565e-16,
+        "Altitude": 2.220446049250313e-16,
+        "VerticalSpeed": 2.220446049250313e-16,
+        "Heading": 0.0,
+        "Sideslip": 2.220446049250313e-16
+      }
+    }
+  ],
+  "visual_result": "FAIL: lower VerticalSpeed,Heading,Sideslip needles absent in native SIE captures despite visible flags and expected rotations",
+  "limits": [
+    "Moored snapshots only; no changing flight workload or headset acceptance",
+    "Import2 retains Panel and InstrumentDataFlag nearly-zero tangent warnings",
+    "The project is not packaged with these changes; previous p2-water-fog-1 package remains available"
+  ]
+}

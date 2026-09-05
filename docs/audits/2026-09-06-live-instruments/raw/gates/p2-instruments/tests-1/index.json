@@ -1,0 +1,156 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "972334D742DBD9FEB9F4B28B78F3D61D",
+			"instanceName": "DANS-PC-31676",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-20.03.54",
+	"succeeded": 5,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.087367095053195953,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "AnalogReleaseContract",
+			"fullTestPath": "SeaplaneVR.Journey.AnalogReleaseContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"972334D742DBD9FEB9F4B28B78F3D61D"
+			],
+			"duration": 0.0077829025685787201,
+			"dateTime": "2026.09.05-20.03.54",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "GangwayMath",
+			"fullTestPath": "SeaplaneVR.Journey.GangwayMath",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"972334D742DBD9FEB9F4B28B78F3D61D"
+			],
+			"duration": 0.0080157965421676636,
+			"dateTime": "2026.09.05-20.03.54",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MooringBinding",
+			"fullTestPath": "SeaplaneVR.Journey.MooringBinding",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"972334D742DBD9FEB9F4B28B78F3D61D"
+			],
+			"duration": 0.011695303022861481,
+			"dateTime": "2026.09.05-20.03.54",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MooringPolicy",
+			"fullTestPath": "SeaplaneVR.Journey.MooringPolicy",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"972334D742DBD9FEB9F4B28B78F3D61D"
+			],
+			"duration": 0.0033737979829311371,
+			"dateTime": "2026.09.05-20.03.54",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PresentationMath",
+			"fullTestPath": "SeaplaneVR.Journey.PresentationMath",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"972334D742DBD9FEB9F4B28B78F3D61D"
+			],
+			"duration": 0.048948798328638077,
+			"dateTime": "2026.09.05-20.03.54",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'positive90 moves needle from face-right to face-up' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\SeaplanePresentationMathTest.cpp",
+					"lineNumber": 69,
+					"timestamp": "2026.09.05-20.03.54"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'west heading points to left side of compass face' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\SeaplanePresentationMathTest.cpp",
+					"lineNumber": 71,
+					"timestamp": "2026.09.05-20.03.54"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected '359to001 heading crosses north by2degrees' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\SeaplanePresentationMathTest.cpp",
+					"lineNumber": 83,
+					"timestamp": "2026.09.05-20.03.54"
+				}
+			],
+			"warnings": 0,
+			"errors": 3,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SeatTransformContract",
+			"fullTestPath": "SeaplaneVR.Journey.SeatTransformContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"972334D742DBD9FEB9F4B28B78F3D61D"
+			],
+			"duration": 0.0075505003333091736,
+			"dateTime": "2026.09.05-20.03.54",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

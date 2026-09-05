@@ -1,5 +1,7 @@
 #include "Misc/AutomationTest.h"
 #include "Journey/SeaplanePresentationMath.h"
+#include "Journey/SeaplaneInstrumentMath.h"
+#include <limits>
 
 #if WITH_DEV_AUTOMATION_TESTS
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplanePresentationMathTest, "SeaplaneVR.Journey.PresentationMath",
@@ -47,6 +49,56 @@ bool FSeaplanePresentationMathTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("zero completed time cannot animate rotor"), ManyRpm == HeldRpm && ManyPhase == HeldPhase);
     AdvanceVisualRotor(0, 5, 0.8, ManyRpm, ManyPhase);
     TestTrue(TEXT("engine-off visual spool decays without reversing"), ManyRpm >= 0 && ManyRpm < 4);
+
+    // The actual dial basis and completed-publication state used by the live
+    // component. Values are independently chosen physical unit examples.
+    using namespace SeaplaneInstruments;
+    FSeaplaneFlightTelemetry T;
+    T.AirspeedMps = 51.444444f; T.AltitudeM = 304.8f;
+    T.VelocityWorldMps = FVector(51, 0, 5.08); T.HeadingDeg = -90; T.BetaDeg = 0;
+    T.bCompletedPhysicsValid = true; T.bControlsReady = false;
+    T.CompletedSimulationTimeSeconds = .01;
+    FReadings Gauges;
+    TestTrue(TEXT("finite completed flight values can drive gauges"), Read(T, Gauges));
+    TestTrue(TEXT("airspeed displays100knots"), FMath::Abs(Gauges.Values[Airspeed] - 100) < .0001);
+    TestTrue(TEXT("sea-datum altitude displays1000feet"), FMath::Abs(Gauges.Values[Altitude] - 1000) < .001);
+    TestTrue(TEXT("climb uses solved velocity, displaying1000ft/min"), FMath::Abs(Gauges.Values[VerticalSpeed] - 1000) < 1e-9);
+    TestEqual(TEXT("negative world yaw wraps to west270"), Gauges.Values[Heading], 270.0);
+    TestTrue(TEXT("positive90 moves needle from face-right to face-up"),
+        NeedleRotation(90).RotateVector(FVector::RightVector).Equals(FVector(.5, 0, FMath::Sqrt(.75)), 1e-9));
+    TestTrue(TEXT("double precision axis produces a unit needle quaternion"), FMath::Abs(NeedleRotation(225).SizeSquared() - 1) < 1e-14);
+    TestTrue(TEXT("west heading points to left side of compass face"),
+        NeedleRotation(Gauges.AnglesDeg[Heading]).RotateVector(FVector::RightVector).Equals(-FVector::RightVector, 1e-9));
+    TestTrue(TEXT("zero beta points to top of slip scale"),
+        NeedleRotation(Gauges.AnglesDeg[Sideslip]).RotateVector(FVector::RightVector).Z > .86);
+    T.AirspeedMps = 200; T.AltitudeM = -10; T.BetaDeg = 90;
+    TestTrue(TEXT("finite out-of-scale readings remain valid"), Read(T, Gauges));
+    TestEqual(TEXT("speed overscale stops at maximum tick"), Gauges.AnglesDeg[Airspeed], -45.0);
+    TestEqual(TEXT("altitude below datum stops at minimum tick"), Gauges.AnglesDeg[Altitude], 225.0);
+    TestEqual(TEXT("positive slip overscale stops at right tick"), Gauges.AnglesDeg[Sideslip], 20.0);
+    T.HeadingDeg = 359; Read(T, Gauges); const FQuat BeforeNorth = NeedleRotation(Gauges.AnglesDeg[Heading]);
+    T.HeadingDeg = 361; Read(T, Gauges);
+    TestTrue(TEXT("359to001 heading crosses north by2degrees"),
+        FMath::Abs(FMath::RadiansToDegrees(BeforeNorth.AngularDistance(NeedleRotation(Gauges.AnglesDeg[Heading]))) - 2) < 1e-7);
+
+    SeaplaneWaterSync::FCompletedPhysicsStep Step{1,1,1,1,0,.01,0,true,true};
+    FState Instruments;
+    TestTrue(TEXT("disarmed controls do not disable valid flight instruments"), Instruments.Update(T, Step, .01) == EPublication::Fresh);
+    TestTrue(TEXT("duplicate completion holds needles"), Instruments.Update(T, Step, .3) == EPublication::Hold);
+    TestTrue(TEXT("awake stalled publication becomes visibly invalid"), Instruments.Update(T, Step, .21) == EPublication::Invalid);
+    Step.CallbackSequence = Step.ObservedLatestCompletedSequence = 2;
+    Step.SimulationTimeSeconds = .01; T.CompletedSimulationTimeSeconds = .02;
+    TestTrue(TEXT("new completion restores instrument data"), Instruments.Update(T, Step, .01) == EPublication::Fresh);
+    T.bSleeping = true;
+    TestTrue(TEXT("sleeping body legitimately holds completed readings"), Instruments.Update(T, Step, 2) == EPublication::Hold);
+    Step.bSceneCompletionObserved = false;
+    TestTrue(TEXT("same sequence without scene fence never holds a valid display"), Instruments.Update(T, Step, 0) == EPublication::Invalid);
+    Step.bSceneCompletionObserved = true; Step.Epoch = 2; Step.CallbackSequence = Step.ObservedLatestCompletedSequence = 1;
+    TestTrue(TEXT("new epoch starts with current readings and no catch-up"), Instruments.Update(T, Step, .01) == EPublication::Fresh);
+    Step.Faults = 1;
+    TestTrue(TEXT("physics fault invalidates instruments"), Instruments.Update(T, Step, 0) == EPublication::Invalid);
+    Step.Faults = 0; T.VelocityWorldMps.Z = std::numeric_limits<double>::quiet_NaN();
+    TestTrue(TEXT("nonfinite climb is rejected"), Instruments.Update(T, Step, 0) == EPublication::Invalid);
     return true;
 }
 #endif

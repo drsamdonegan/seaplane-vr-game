@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import importlib.util\np='C:/Users/User/Desktop/seaplane-vr-game/scripts/game/instruments/author_panel.py'\ns=importlib.util.spec_from_file_location('instrument_author',p)\nm=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nresult=m.main()"
+  },
+  "tool": "execute_blender_code"
+}

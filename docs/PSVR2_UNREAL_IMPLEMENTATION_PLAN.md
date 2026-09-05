@@ -1559,6 +1559,25 @@ SOCKET_CameraSpectator
 
 ### 6.5 Cockpit requirements
 
+Current instrument derivative (2026-09-06): `scripts/game/instruments/panel.json` owns the
+authored scale and dial ranges. An opt-in `USeaplaneInstrumentComponent` reads validated
+contact-solved telemetry in PostUpdateWork and moves only separate NoCollision needle meshes.
+The first five channels are speed in knots (currently still-air world-speed magnitude),
+CG altitude in feet above the world's sea-zero datum, climb in ft/min from solved vertical
+velocity, wrapped world heading (+X north/+Y east), and body-velocity beta in degrees as the
+simple sideslip equivalent. Do not claim pitot/static, magnetic compass or acceleration-ball
+simulation. A future wind model must supply true air-relative speed and beta before those
+readings remain valid in wind. Needle angles stop at the printed scale endpoints.
+
+The component requires scene-completed generation/epoch/sequence/time consistency and finite
+readings. Disarmed controls still allow instruments; paused worlds hold their last display,
+sleeping bodies may hold a completed sample, and an awake producer with no fresh sample for
+0.5 seconds becomes invalid. Invalid data hides the needles and reveals a DATA INOP placard;
+only a new valid completion restores readings. Engine RPM/fuel states remain unimplemented:
+the RPM face stays INOP and the existing visual propeller spool proxy must never satisfy the
+RPM requirement. The full cockpit requirements below remain open until native runtime,
+seated eye/control clearances, actual PSVR2 readability and visual quality are verified.
+
 - complete surfaces visible within normal head movement, including footwell and panel backs;
 - no holes or backface exposure at seated eye/IPD extremes;
 - readable essential instruments: airspeed, altitude, vertical speed, RPM, heading/compass, slip indicator or simple equivalent;

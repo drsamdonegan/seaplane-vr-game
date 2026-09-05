@@ -79,6 +79,21 @@ def _snapshot():
             "dirty_packages": sorted({package.get_path_name() for package in dirty})}
 
 
+def _instrument_assets(mode, run_id, scene=False):
+    _identifier(run_id)
+    _require(not _STATE['busy'], 'Another builder is active')
+    _snapshot()
+    path = SCRIPT_ROOT / 'instruments' / ('unreal_scene.py' if scene else 'unreal_assets.py')
+    _STATE['busy'] = True
+    try:
+        spec = importlib.util.spec_from_file_location('_fixed_instrument_assets', path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.main(mode, run_id)
+    finally:
+        _STATE['busy'] = False
+
+
 def _inputs(operation, bundle_id):
     source = [Path(__file__).resolve(), Path(__file__).with_name("__init__.py").resolve(),
               PROJECT / "Content" / "Python" / "init_unreal.py"]
@@ -758,6 +773,48 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 
 @unreal.uclass()
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
+    @toolset_registry.tool_call
+    @staticmethod
+    def observe_runtime_instruments(run_id: str) -> str:
+        """Read actual PIE completed telemetry, gauge readings, needle rotations and DATA flag visibility."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        path = SCRIPT_ROOT / 'instruments' / 'observe_runtime.py'
+        spec = importlib.util.spec_from_file_location('_instrument_runtime_observer', path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.main(run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def preflight_instrument_scene(run_id: str) -> str:
+        """Read-only production aircraft and instrument assets inspection before attachment."""
+        return _instrument_assets("PREFLIGHT", run_id, True)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def apply_instrument_scene(run_id: str) -> str:
+        """Add six noncolliding dial visuals and one presenter to the production aircraft; save the map explicitly."""
+        return _instrument_assets("APPLY", run_id, True)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_instrument_scene(run_id: str) -> str:
+        """Read-only saved production instrument attachment audit. Runtime/stereo acceptance remains separate."""
+        return _instrument_assets("AUDIT", run_id, True)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def import_instrument_assets(run_id: str) -> str:
+        """Import seven fixed noncolliding instrument meshes into a new derivative folder; no scene changes."""
+        return _instrument_assets("IMPORT", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_instrument_assets(run_id: str) -> str:
+        """Read-only saved seven-mesh instrument asset audit; no runtime or visual acceptance."""
+        return _instrument_assets("AUDIT", run_id)
+
     @toolset_registry.tool_call
     @staticmethod
     def water_grazing_experiment(mode: str, run_id: str, previous_run_id: str = "", previous_sha256: str = "") -> str:

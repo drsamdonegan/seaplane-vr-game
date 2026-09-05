@@ -1,0 +1,133 @@
+{
+  "schema": "instrument-runtime-observation-v1",
+  "acceptance_eligible": false,
+  "pid": 28944,
+  "world": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1",
+  "actor": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0",
+  "ready": false,
+  "data_valid": false,
+  "error": "instrument panel owner/parent missing",
+  "readings": {
+    "airspeed_knots": 0.0,
+    "altitude_feet": 0.3827756070324129,
+    "vertical_speed_fpm": 0.0,
+    "heading_deg": 90.0,
+    "sideslip_deg": 0.0
+  },
+  "telemetry": {
+    "airspeed_mps": 0.0,
+    "altitude_m": 0.11667000502347946,
+    "heading_deg": 90.0,
+    "beta_deg": 0.0,
+    "completed_simulation_time_seconds": 195.7293688207864,
+    "completed_physics_valid": true,
+    "controls_ready": true,
+    "sleeping": true,
+    "velocity_world_mps": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "meshes": {
+    "seaplane-instrument:DataFlag": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.InstrumentDataFlag",
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "relative_cm": [
+        -2.857879638671875,
+        0.0,
+        1.6500015258789062
+      ],
+      "visible": true,
+      "hidden_in_game": false
+    },
+    "seaplane-instrument:Airspeed": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Airspeed",
+      "quaternion_xyzw": [
+        -0.8001031451916341,
+        -2.7755575615628914e-16,
+        0.4619397662558561,
+        0.3826834323640623
+      ],
+      "relative_cm": [
+        0.48460388183594105,
+        -20.500000000000004,
+        6.879356384277344
+      ],
+      "visible": false,
+      "hidden_in_game": true
+    },
+    "seaplane-instrument:Altitude": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Altitude",
+      "quaternion_xyzw": [
+        -0.8001529527919631,
+        -3.3306690738754696e-16,
+        0.4619685226873138,
+        0.3825445545088873
+      ],
+      "relative_cm": [
+        0.48460388183593395,
+        20.500000000000004,
+        6.879356384277344
+      ],
+      "visible": false,
+      "hidden_in_game": true
+    },
+    "seaplane-instrument:Heading": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Heading",
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "relative_cm": [
+        -5.71539306640625,
+        0.0,
+        -3.8593597412109375
+      ],
+      "visible": false,
+      "hidden_in_game": true
+    },
+    "seaplane-instrument:Sideslip": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Sideslip",
+      "quaternion_xyzw": [
+        0.6123724356957946,
+        -8.326672684688674e-17,
+        -0.3535533905932742,
+        0.7071067811865474
+      ],
+      "relative_cm": [
+        -5.7153930664062536,
+        20.500000000000004,
+        -3.8593597412109375
+      ],
+      "visible": false,
+      "hidden_in_game": true
+    },
+    "seaplane-instrument:VerticalSpeed": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_VerticalSpeed",
+      "quaternion_xyzw": [
+        0.612372435693037,
+        -5.551115123125783e-17,
+        -0.3535533905916819,
+        0.7071067811897318
+      ],
+      "relative_cm": [
+        -5.7153930664062464,
+        -20.500000000000004,
+        -3.8593597412109375
+      ],
+      "visible": false,
+      "hidden_in_game": true
+    }
+  },
+  "limits": [
+    "One real PIE snapshot; no flight input, player/HMD motion, cockpit visibility or full flight acceptance implied"
+  ]
+}

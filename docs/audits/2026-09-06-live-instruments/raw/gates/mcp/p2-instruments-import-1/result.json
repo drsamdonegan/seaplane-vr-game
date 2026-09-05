@@ -1,0 +1,11 @@
+{
+  "schema": "instrument-assets-v1",
+  "mode": "IMPORT",
+  "run_id": "p2-instruments-import-1",
+  "pid": 20400,
+  "result": "FAIL",
+  "acceptance_eligible": false,
+  "mutation_started": true,
+  "error": "Unexpected UV data",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\instruments\\unreal_assets.py\", line 109, in main\n    verify(mesh,row,I.common)\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\instruments\\unreal_assets.py\", line 50, in verify\n    require(mesh.get_num_tex_coords(0)==0,'Unexpected UV data')\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\instruments\\unreal_assets.py\", line 20, in require\n    if not value: raise RuntimeError(message)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Unexpected UV data\n"
+}
