@@ -4,6 +4,7 @@ from pathlib import Path
 import importlib.util
 import json
 import unittest
+from types import SimpleNamespace
 
 spec = importlib.util.spec_from_file_location("water_control", Path(__file__).with_name("water_grazing_experiment.py"))
 P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P)
@@ -58,6 +59,29 @@ class Controls(unittest.TestCase):
     def test_extra_material_slot_refuses(self):
         q = self.state(); q["actors"]["sea"]["components"][P.TARGET]["materials"].append(P.NEW)
         with self.assertRaises(ValueError): P.invariant(q)
+
+    def scalar_api(self, applied, returned):
+        class Record:
+            def __init__(self, **values): self.values = values
+            def get_editor_property(self, name): return self.values[name]
+        scalar = Record(parameter_info=Record(name="OpacityEdge"), parameter_value=.94)
+        mic = Record(scalar_parameter_values=[scalar])
+        def setter(obj, name, value):
+            if applied: scalar.values["parameter_value"] = value
+            return returned
+        api = SimpleNamespace(MaterialEditingLibrary=SimpleNamespace(
+            set_material_instance_scalar_parameter_value=setter,
+            get_material_instance_scalar_parameter_value=lambda obj,name: scalar.values["parameter_value"]))
+        return api,mic
+
+    def test_native_false_return_with_applied_value_passes(self):
+        P.write_edge(*self.scalar_api(applied=True, returned=False))
+
+    def test_false_return_without_application_refuses(self):
+        with self.assertRaises(ValueError): P.write_edge(*self.scalar_api(applied=False, returned=False))
+
+    def test_true_return_without_application_refuses(self):
+        with self.assertRaises(ValueError): P.write_edge(*self.scalar_api(applied=False, returned=True))
 
 
 if __name__ == "__main__": unittest.main()

@@ -114,15 +114,28 @@ def live_prerequisites(U, N, W, probe):
     return source
 
 
+def verify_edge(U, mic):
+    scalars = list(mic.get_editor_property("scalar_parameter_values"))
+    require(len(scalars) == 1 and str(scalars[0].get_editor_property("parameter_info").get_editor_property("name")) == "OpacityEdge"
+        and abs(float(scalars[0].get_editor_property("parameter_value")) - EDGE) < 1e-6, "Exactly one authored scalar override required")
+    require(abs(float(U.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(mic, "OpacityEdge")) - EDGE) < 1e-6,
+        "Resolved edge opacity differs")
+
+
+def write_edge(U, mic):
+    # UE5.8 MaterialEditingLibrary.cpp:1485-1494 applies the scalar and updates
+    # the instance but returns its unchanged false bResult. Use readback only.
+    U.MaterialEditingLibrary.set_material_instance_scalar_parameter_value(mic, "OpacityEdge", EDGE)
+    verify_edge(U, mic)
+
+
 def verify_mic(U, N, W, probe):
     E = U.MaterialEditingLibrary
     mic = U.load_asset(DEST)
     require(isinstance(mic, U.MaterialInstanceConstant) and mic.get_editor_property("parent").get_path_name() == SOURCE,
         "Owned child MIC must inherit unchanged original source")
     require(U.EditorAssetLibrary.get_metadata_tag(mic, "SeaplaneVR.WaterControl") == SCHEMA, "Owned MIC metadata missing")
-    scalars = list(mic.get_editor_property("scalar_parameter_values"))
-    require(len(scalars) == 1 and str(scalars[0].get_editor_property("parameter_info").get_editor_property("name")) == "OpacityEdge"
-        and abs(float(scalars[0].get_editor_property("parameter_value")) - EDGE) < 1e-6, "Exactly one authored scalar override required")
+    verify_edge(U, mic)
     require(not list(mic.get_editor_property("vector_parameter_values")) and not list(mic.get_editor_property("texture_parameter_values")), "Unexpected vector/texture override")
     expected = deepcopy(probe["materials"][SOURCE]["parameters"]); expected["scalar"]["OpacityEdge"] = EDGE
     errors, graphs, textures = [], {}, {}
@@ -192,8 +205,7 @@ def main():
             mic = U.AssetToolsHelpers.get_asset_tools().create_asset("MI_Water_Grazing60", DEST.rsplit("/",1)[0], U.MaterialInstanceConstant, U.MaterialInstanceConstantFactoryNew())
             require(mic is not None, "Owned MIC creation failed")
             U.MaterialEditingLibrary.set_material_instance_parent(mic, source)
-            require(U.MaterialEditingLibrary.set_material_instance_scalar_parameter_value(mic, "OpacityEdge", EDGE), "Scalar override rejected")
-            U.MaterialEditingLibrary.update_material_instance(mic)
+            write_edge(U, mic)
             U.EditorAssetLibrary.set_metadata_tag(mic, "SeaplaneVR.WaterControl", SCHEMA)
             report["material"] = verify_mic(U, N, W, probe)
             stats = U.MaterialEditingLibrary.get_statistics(mic)

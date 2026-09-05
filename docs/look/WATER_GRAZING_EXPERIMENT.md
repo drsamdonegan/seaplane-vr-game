@@ -50,6 +50,11 @@ script is accepted. Every receipt goes to `gates/mcp/<run_id>/builder.json`, onc
    and completed shader statistics. It freezes the live map hash and complete world
    snapshot, including all current HISM transforms. No old actor-count guard is used.
    Expected result: `WATER_EDGE_MIC_SAVED`.
+   The installed UE5.8 scalar setter applies the value and updates the instance but
+   returns an unchanged false result (`MaterialEditingLibrary.cpp:1485–1494`). The
+   recipe deliberately ignores that boolean and immediately verifies both the sole
+   authored scalar record and the resolved value. A no-op setter fails regardless
+   of its return value. No second UpdateMaterialInstance call is needed.
 3. APPLY takes the exact successful AUTHOR receipt ID/hash. Every Content package
    except this new MIC and the candidate map is frozen. It backs up the exact current
    map, assigns the single slot, compares the complete world with only that slot's
@@ -97,3 +102,5 @@ fixed completed native receipt from G without starting Unreal. It tests the actu
 eligibility, wrong lighting/reversed Fresnel inputs/nonneutral water/unknown readback,
 and rejects extra slots or masked-out collision/foliage changes. Engine authoring,
 save/reload, rollback and actual pixels remain unexecuted by this source preparation.
+Three further controls cover the actual false-return-with-application behavior and
+reject both false and true returns when the scalar was not applied.
