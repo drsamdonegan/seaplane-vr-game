@@ -144,6 +144,13 @@ def _inputs(operation, bundle_id):
                 inputs.append(path)
         mode_key = "SEAPLANE_JOURNEY_FIXTURE_VISUAL_MODE" if visual else "SEAPLANE_JOURNEY_TRAVERSAL_MODE"
         environment = {mode_key: "AUDIT" if operation.startswith("audit_") else "APPLY"}
+    elif operation == "audit_navigation_scene":
+        script = SCRIPT_ROOT / "audit_navigation_scene.py"
+        source.extend(SCRIPT_ROOT / name for name in ("foliage_material_slots.py", "build_island_level.py"))
+        inputs = [SCRIPT_ROOT / "game_tunables.json", SCRIPT_ROOT / "foliage_source_slots.json",
+                  SCRIPT_ROOT / "navigation_profiles/island_nav_runtime_v1.json",
+                  ROOT / "docs/audits/2026-09-05-navigation-import/complete/manifest.json",
+                  ROOT / "docs/audits/2026-09-05-navigation-import/complete/gates/navigation-full-correspondence.json"]
     elif operation == "audit_water_scope":
         script = SCRIPT_ROOT / "audit_water_scope.py"
         config = SCRIPT_ROOT / "game_tunables.json"
@@ -235,6 +242,8 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     names = None
     if operation == "audit_water_scope":
         environment["SEAPLANE_WATER_SCOPE_RUN_ID"] = run_id
+    if operation == "audit_navigation_scene":
+        environment["SEAPLANE_NAV_SCENE_RUN_ID"] = run_id
     if operation == "import_navigation_runtime":
         names = json.loads(navigation_assets_json)
         profile = json.loads((SCRIPT_ROOT / "navigation_profiles/island_nav_runtime_v1.json").read_text(encoding="utf-8"))
@@ -265,6 +274,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
         evidence_key = ("SEAPLANE_AIRCRAFT_IMPORT_EVIDENCE" if operation in ("import_s21_l0", "import_s21_l1")
                         else "SEAPLANE_NAV_IMPORT_EVIDENCE" if operation == "import_navigation_runtime"
                         else "SEAPLANE_WATER_SCOPE_EVIDENCE" if operation == "audit_water_scope"
+                        else "SEAPLANE_NAV_SCENE_EVIDENCE" if operation == "audit_navigation_scene"
                         else "SEAPLANE_JOURNEY_TRAVERSAL_EVIDENCE" if operation in ("import_journey_traversal", "audit_journey_traversal")
                         else "SEAPLANE_JOURNEY_FIXTURE_VISUAL_EVIDENCE" if operation in ("make_journey_fixture_visual", "audit_journey_fixture_visual")
                         else "SEAPLANE_JOURNEY_FIXTURE_EVIDENCE" if operation in ("make_journey_client_fixture", "audit_journey_client_fixture")
@@ -298,6 +308,11 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation == "audit_navigation_scene":
+            _require(result.get("status") == "OBSERVABLE_NAVIGATION_SCENE_AUDIT_COMPLETE"
+                     and result.get("acceptance_eligible") is False and result.get("run_id") == run_id,
+                     "Navigation scene audit identity/status mismatch")
+            _require(receipt["after"] == before, "Read-only navigation audit changed the editor scene")
         if operation in ("import_journey_traversal", "audit_journey_traversal", "make_journey_fixture_visual", "audit_journey_fixture_visual", "audit_water_scope", "import_navigation_runtime", "import_s21_l1", "make_journey_aircraft_visual", "make_journey_mooring_socket", "audit_journey_mooring_socket"):
             _require(all(receipt["after"][key] == before[key] for key in
                          ("world", "map", "actor_count", "selected_actors", "dirty_packages")),
@@ -408,6 +423,12 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def audit_water_scope(run_id: str) -> str:
         """Collect current observable water scope without mutation; native registration remains unverified."""
         return _run("audit_water_scope", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_navigation_scene(run_id: str) -> str:
+        """Read current L_Island actors, material consumers and foliage transforms; no mutations or geometry rerun."""
+        return _run("audit_navigation_scene", run_id)
 
     @toolset_registry.tool_call
     @staticmethod

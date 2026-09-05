@@ -1,0 +1,2300 @@
+{
+  "schema": "journey-client-fixture-v2",
+  "ok": false,
+  "result": "FAIL",
+  "acceptance_eligible": false,
+  "mode": "APPLY",
+  "map": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture",
+  "mutation_started": true,
+  "created_assets": [
+    "/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft",
+    "/Game/SeaplaneVR/Maps/L_JourneyClientFixture"
+  ],
+  "source_sha256": "77cfa8e8b7c2a6d209fab63b451528ec5cd4ddad58edfeb219da4fe659259000",
+  "limits": [
+    "Authoring/readback only: client focus, spawn, collision sweeps, seat/input loop and prompt pixels remain unverified.",
+    "Source-measured clearance is bounded to the exact frozen imported traversal and anchors.",
+    "Gangway departure flags remain false; no mooring release, production shore route, visual-quality or PSVR2 acceptance."
+  ],
+  "collision_api": {
+    "CollisionChannel.ECC_WORLD_DYNAMIC": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+    "CollisionChannel.ECC_WORLD_STATIC": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+    "CollisionChannel.ECC_PAWN": "<CollisionChannel.ECC_PAWN: 2>",
+    "CollisionChannel.ECC_VISIBILITY": "<CollisionChannel.ECC_VISIBILITY: 3>",
+    "CollisionChannel.ECC_CAMERA": "<CollisionChannel.ECC_CAMERA: 4>",
+    "CollisionResponseType.ECR_IGNORE": "<CollisionResponseType.ECR_IGNORE: 0>",
+    "CollisionResponseType.ECR_BLOCK": "<CollisionResponseType.ECR_BLOCK: 2>",
+    "CollisionEnabled.NO_COLLISION": "<CollisionEnabled.NO_COLLISION: 0>",
+    "CollisionEnabled.QUERY_ONLY": "<CollisionEnabled.QUERY_ONLY: 1>",
+    "PropertyAccessChangeNotifyMode.NEVER": "<PropertyAccessChangeNotifyMode.NEVER: 1>"
+  },
+  "bindings_sha256": "395d20b2e48a527d9e7d42b8389c9512481d7b85b72eca32fd7e0f99fc45fe6e",
+  "derived_profile": {
+    "schema": "seaplane-journey-client-fixture-v2",
+    "map": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture",
+    "blueprint": "/Game/SeaplaneVR/Fixtures/Journey/BP_S21_JourneyFixture",
+    "units": "centimetres",
+    "sea_level_cm": 0,
+    "runtime_profile": {
+      "schema_version": 1,
+      "profile_id": "s21-runtime-boarding-source-v1",
+      "status": "SOURCE_VERIFIED_NATIVE_INTEGRATION_PENDING",
+      "acceptance_eligible": false,
+      "source_blend": {
+        "path": "S21_RuntimeBoarding.blend",
+        "sha256": "a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9",
+        "bytes": 717620
+      },
+      "source_profile": {
+        "path": "source-profile.json",
+        "sha256": "77887b639b53a6e2c329a432ec97bdf759d784fa462cb6ec57b02e9351e12cc4",
+        "bytes": 29938
+      },
+      "traversal_fbx": {
+        "path": "exports/SM_S21_CockpitTraversal.fbx",
+        "sha256": "919f95ce1611f0c0b6dde0a54168185d23e85ad05e7d6715cca1d849aace5e84",
+        "bytes": 93308
+      },
+      "traversal": {
+        "owner_mesh_name": "SM_S21_CockpitTraversal",
+        "expected_ucx_names": [
+          "UCX_SM_S21_CockpitTraversal_00",
+          "UCX_SM_S21_CockpitTraversal_01",
+          "UCX_SM_S21_CockpitTraversal_02",
+          "UCX_SM_S21_CockpitTraversal_03",
+          "UCX_SM_S21_CockpitTraversal_04",
+          "UCX_SM_S21_CockpitTraversal_05",
+          "UCX_SM_S21_CockpitTraversal_06",
+          "UCX_SM_S21_CockpitTraversal_07",
+          "UCX_SM_S21_CockpitTraversal_08",
+          "UCX_SM_S21_CockpitTraversal_09",
+          "UCX_SM_S21_CockpitTraversal_10",
+          "UCX_SM_S21_CockpitTraversal_11",
+          "UCX_SM_S21_CockpitTraversal_12",
+          "UCX_SM_S21_CockpitTraversal_13",
+          "UCX_SM_S21_CockpitTraversal_14",
+          "UCX_SM_S21_CockpitTraversal_15",
+          "UCX_SM_S21_CockpitTraversal_16",
+          "UCX_SM_S21_CockpitTraversal_17",
+          "UCX_SM_S21_CockpitTraversal_18",
+          "UCX_SM_S21_CockpitTraversal_19",
+          "UCX_SM_S21_CockpitTraversal_20",
+          "UCX_SM_S21_CockpitTraversal_21",
+          "UCX_SM_S21_CockpitTraversal_22",
+          "UCX_SM_S21_CockpitTraversal_23",
+          "UCX_SM_S21_CockpitTraversal_24",
+          "UCX_SM_S21_CockpitTraversal_25"
+        ],
+        "expected_convex_count": 26,
+        "maximum_convex_vertices": 48,
+        "component_translation_cm": [
+          0,
+          0,
+          0
+        ],
+        "component_quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "component_scale": [
+          1,
+          1,
+          1
+        ],
+        "physics_reference": {
+          "source_object": "Hull",
+          "origin_source_root_cm": [
+            0.0,
+            0.0,
+            15.000000953674316
+          ],
+          "component_transform_in_physics": "identity"
+        },
+        "collision_enabled": "QueryOnly",
+        "collision_complexity": "UseSimpleAsComplex",
+        "block": [
+          "Pawn",
+          "Camera",
+          "Visibility"
+        ],
+        "all_other_channels": "Ignore",
+        "simulate_physics": false,
+        "auto_weld": false,
+        "hidden_in_game": true,
+        "generate_overlap_events": false,
+        "import_requirements": [
+          "Import reviewed existing UCX; disable auto collision generation; one convex hull per UCX object",
+          "Native readback must prove26convex elements, each expected bounds and preserved cockpit opening",
+          "Do not apply extra100scale or a second inferred axis rotation"
+        ]
+      },
+      "anchors": {
+        "seat_base_in_physics": {
+          "source_object": "BOARD_SeatBase",
+          "translation_cm": [
+            90.0,
+            -0.0,
+            9.999999046325684
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "semantic": "SeatBase"
+        },
+        "seat_eye_in_physics": {
+          "source_object": "BOARD_SeatEye",
+          "translation_cm": [
+            90.0,
+            -0.0,
+            89.99999237060547
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "semantic": "SeatEye"
+        },
+        "approach_in_physics": {
+          "source_object": "BOARD_Approach",
+          "translation_cm": [
+            299.99969482421875,
+            140.00015258789062,
+            196.33299255371094
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "semantic": "Dock standing capsule CENTER at floor1.2m+88cm, not a floor anchor"
+        },
+        "exit_left_in_physics": {
+          "source_object": "BOARD_ExitLeft",
+          "translation_cm": [
+            299.99969482421875,
+            140.00015258789062,
+            108.33300018310547
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "semantic": "Primary dock-side FLOOR point; legacy property name does not assert aircraft port side"
+        },
+        "exit_right_in_physics": {
+          "source_object": "BOARD_ExitRight",
+          "translation_cm": [
+            349.99969482421875,
+            255.00015258789062,
+            108.33300018310547
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "semantic": "Distinct dock-side inner fallback FLOOR point, not a point over open water"
+        },
+        "stick_grip_in_physics": {
+          "source_object": "BOARD_StickGrip",
+          "translation_cm": [
+            130.0,
+            -0.0,
+            58.0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "semantic": "StickGrip"
+        },
+        "throttle_grip_in_physics": {
+          "source_object": "BOARD_ThrottleGrip",
+          "translation_cm": [
+            120.00000762939453,
+            -45.0,
+            40.0
+          ],
+          "quaternion_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "semantic": "ThrottleGrip"
+        }
+      },
+      "aircraft_pose": {
+        "source_root_world_m": [
+          86.6500015258789,
+          155.6999969482422,
+          -0.033330000936985016
+        ],
+        "heading_source_deg": -90,
+        "physics_world_unreal_cm": [
+          8665.00015258789,
+          -15569.999694824219,
+          11.667000859975815
+        ],
+        "heading_unreal_yaw_deg": 90
+      },
+      "bow_mooring": {
+        "source_object": "SOCKET_Mooring",
+        "socket_name": "SOCKET_Mooring",
+        "translation_in_physics_cm": [
+          390.0,
+          -0.0,
+          4.999999046325684
+        ],
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "component_tag": "Root must bind actual imported Hull component tag; source does not invent a G tag"
+      },
+      "throttle_runtime_override": {
+        "component_source_name": "Throttle",
+        "source_geometry_unchanged": true,
+        "unreal_translation_delta_cm": [
+          0,
+          -90,
+          0
+        ],
+        "translation_in_physics_cm": [
+          120.00000762939453,
+          -45.0,
+          40.0
+        ],
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "runtime_hand": "left",
+        "baseline_source_and_BP_preserved": true
+      },
+      "stick_runtime_grip": {
+        "source_pivot_unchanged": true,
+        "pivot_in_physics_cm": [
+          130.0,
+          -0.0,
+          15.000000953674316
+        ],
+        "grip_in_physics_cm": [
+          130.0,
+          -0.0,
+          58.0
+        ],
+        "visible_top_source_cm": 75,
+        "grip_below_top_cm": 2,
+        "runtime_hand": "right"
+      },
+      "berth": {
+        "navigation_profile": {
+          "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-navigation-runtime-export\\bundle-final2\\runtime-profile.json",
+          "sha256": "7908d1c39fe4847d0f45cb2f6b6620462b8c3218b8ec26cfb498a1654c7d0c11"
+        },
+        "primary_floor_source_m": [
+          85.25,
+          152.7,
+          1.2
+        ],
+        "alternate_floor_source_m": [
+          84.1,
+          152.2,
+          1.2
+        ],
+        "near_approach_capsule_center_source_m": [
+          85.25,
+          152.7,
+          2.08
+        ],
+        "near_approach_capsule_center_unreal_cm": [
+          8525,
+          -15270,
+          208
+        ],
+        "dock_source_assets": [
+          {
+            "mesh_name": "SM_NAV_Dock_BeachRamp",
+            "geometry_name": "SM_NAV_Dock_BeachRamp",
+            "role": "render",
+            "lod0": {
+              "path": "geometry/LOD0/SM_NAV_Dock_BeachRamp.fbx",
+              "sha256": "016c57b0a348134f6788c436bdd64821feb27177f10d623bbf43622643151bba",
+              "bytes": 18220
+            },
+            "triangles": 12,
+            "bounds_local_source_m": [
+              [
+                78.6500015258789,
+                180.0,
+                0.9574030041694641
+              ],
+              [
+                80.6500015258789,
+                184.0,
+                1.2000000476837158
+              ]
+            ],
+            "placement_source_m": [
+              0,
+              0,
+              0
+            ],
+            "placement_unreal_cm": [
+              0,
+              0,
+              0
+            ],
+            "moving_with_gangway": false,
+            "material_slots": [
+              "MAT_Dock_Wood"
+            ],
+            "nanite": false,
+            "source_normal_data": {
+              "path": "normals/SM_NAV_Dock_BeachRamp.npz",
+              "sha256": "53aa953fab457660a0c43724fcdd0551d1f04099591e0766ad06fa290c7956b3",
+              "bytes": 480
+            },
+            "serialized_normal_data": {
+              "path": "fbx-normals/SM_NAV_Dock_BeachRamp.npz",
+              "sha256": "51ef3e62c2c7bad14a548417573cba4c5ade215fe4067c32aef31e30ab17a03e",
+              "bytes": 295
+            },
+            "collision": "NoCollision",
+            "lods": [
+              {
+                "level": 0,
+                "screen_size": 1,
+                "triangles": 12,
+                "path": "geometry/LOD0/SM_NAV_Dock_BeachRamp.fbx",
+                "sha256": "016c57b0a348134f6788c436bdd64821feb27177f10d623bbf43622643151bba",
+                "bytes": 18220,
+                "source_normal_data": {
+                  "path": "normals/SM_NAV_Dock_BeachRamp.npz",
+                  "sha256": "53aa953fab457660a0c43724fcdd0551d1f04099591e0766ad06fa290c7956b3",
+                  "bytes": 480
+                },
+                "serialized_normal_data": {
+                  "path": "fbx-normals/SM_NAV_Dock_BeachRamp.npz",
+                  "sha256": "51ef3e62c2c7bad14a548417573cba4c5ade215fe4067c32aef31e30ab17a03e",
+                  "bytes": 295
+                }
+              }
+            ],
+            "lightmap_coordinate_index": 1,
+            "uv1_bake_quality_accepted": false
+          },
+          {
+            "mesh_name": "SM_NAV_Dock_BoardingStep_Proposed",
+            "geometry_name": "SM_NAV_Dock_BoardingStep_Proposed",
+            "role": "render",
+            "lod0": {
+              "path": "geometry/LOD0/SM_NAV_Dock_BoardingStep_Proposed.fbx",
+              "sha256": "47577c0753f36131eae5b44b9628026a199f0664b741c39e254ad700a72b3d8a",
+              "bytes": 18060
+            },
+            "triangles": 12,
+            "bounds_local_source_m": [
+              [
+                5.099998474121094,
+                0.4499969482421875,
+                -0.40000009536743164
+              ],
+              [
+                5.400001525878906,
+                1.1500091552734375,
+                -0.20000004768371582
+              ]
+            ],
+            "placement_source_m": [
+              80.6500015258789,
+              152.1999969482422,
+              1.2000000476837158
+            ],
+            "placement_unreal_cm": [
+              8065.000152587891,
+              -15219.999694824219,
+              120.00000476837158
+            ],
+            "moving_with_gangway": true,
+            "material_slots": [
+              "MAT_Dock_Wood"
+            ],
+            "nanite": false,
+            "source_normal_data": {
+              "path": "normals/SM_NAV_Dock_BoardingStep_Proposed.npz",
+              "sha256": "91715cae37aa85db3f8f84e4cb5f85f506354331fcb3388ce76ad28dd5e68cad",
+              "bytes": 461
+            },
+            "serialized_normal_data": {
+              "path": "fbx-normals/SM_NAV_Dock_BoardingStep_Proposed.npz",
+              "sha256": "0b467581415a1f5e06a156f6a478c38639f0c7aeeafab796a96b3e8684be7ecc",
+              "bytes": 271
+            },
+            "collision": "NoCollision",
+            "lods": [
+              {
+                "level": 0,
+                "screen_size": 1,
+                "triangles": 12,
+                "path": "geometry/LOD0/SM_NAV_Dock_BoardingStep_Proposed.fbx",
+                "sha256": "47577c0753f36131eae5b44b9628026a199f0664b741c39e254ad700a72b3d8a",
+                "bytes": 18060,
+                "source_normal_data": {
+                  "path": "normals/SM_NAV_Dock_BoardingStep_Proposed.npz",
+                  "sha256": "91715cae37aa85db3f8f84e4cb5f85f506354331fcb3388ce76ad28dd5e68cad",
+                  "bytes": 461
+                },
+                "serialized_normal_data": {
+                  "path": "fbx-normals/SM_NAV_Dock_BoardingStep_Proposed.npz",
+                  "sha256": "0b467581415a1f5e06a156f6a478c38639f0c7aeeafab796a96b3e8684be7ecc",
+                  "bytes": 271
+                }
+              }
+            ],
+            "lightmap_coordinate_index": 1,
+            "uv1_bake_quality_accepted": false
+          },
+          {
+            "mesh_name": "SM_NAV_Dock_Crossarm",
+            "geometry_name": "SM_NAV_Dock_Crossarm",
+            "role": "render",
+            "lod0": {
+              "path": "geometry/LOD0/SM_NAV_Dock_Crossarm.fbx",
+              "sha256": "c607e57a5a1102c9d44447d3cdd0c68e2e2fd17cfc689a5dfb53238fed4e6ca4",
+              "bytes": 18076
+            },
+            "triangles": 12,
+            "bounds_local_source_m": [
+              [
+                -7.62939453125e-06,
+                -1.0,
+                -0.18000006675720215
+              ],
+              [
+                5.099998474121094,
+                1.0,
+                0.0
+              ]
+            ],
+            "placement_source_m": [
+              80.6500015258789,
+              152.1999969482422,
+              1.2000000476837158
+            ],
+            "placement_unreal_cm": [
+              8065.000152587891,
+              -15219.999694824219,
+              120.00000476837158
+            ],
+            "moving_with_gangway": true,
+            "material_slots": [
+              "MAT_Dock_Wood"
+            ],
+            "nanite": false,
+            "source_normal_data": {
+              "path": "normals/SM_NAV_Dock_Crossarm.npz",
+              "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+              "bytes": 452
+            },
+            "serialized_normal_data": {
+              "path": "fbx-normals/SM_NAV_Dock_Crossarm.npz",
+              "sha256": "ea762db4eb2894e06d86397a4465e90a71ccbe8457c812bd8bd9411853eb2753",
+              "bytes": 255
+            },
+            "collision": "NoCollision",
+            "lods": [
+              {
+                "level": 0,
+                "screen_size": 1,
+                "triangles": 12,
+                "path": "geometry/LOD0/SM_NAV_Dock_Crossarm.fbx",
+                "sha256": "c607e57a5a1102c9d44447d3cdd0c68e2e2fd17cfc689a5dfb53238fed4e6ca4",
+                "bytes": 18076,
+                "source_normal_data": {
+                  "path": "normals/SM_NAV_Dock_Crossarm.npz",
+                  "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+                  "bytes": 452
+                },
+                "serialized_normal_data": {
+                  "path": "fbx-normals/SM_NAV_Dock_Crossarm.npz",
+                  "sha256": "ea762db4eb2894e06d86397a4465e90a71ccbe8457c812bd8bd9411853eb2753",
+                  "bytes": 255
+                }
+              }
+            ],
+            "lightmap_coordinate_index": 1,
+            "uv1_bake_quality_accepted": false
+          },
+          {
+            "mesh_name": "SM_NAV_Dock_HingeApron",
+            "geometry_name": "SM_NAV_Dock_HingeApron",
+            "role": "render",
+            "lod0": {
+              "path": "geometry/LOD0/SM_NAV_Dock_HingeApron.fbx",
+              "sha256": "a601b48f0935b85852985535af51d2a2c5684c15f9416b97ffdd0f6fd3ee8c51",
+              "bytes": 18012
+            },
+            "triangles": 12,
+            "bounds_local_source_m": [
+              [
+                78.6500015258789,
+                151.1999969482422,
+                1.0199999809265137
+              ],
+              [
+                80.6500015258789,
+                152.1999969482422,
+                1.2000000476837158
+              ]
+            ],
+            "placement_source_m": [
+              0,
+              0,
+              0
+            ],
+            "placement_unreal_cm": [
+              0,
+              0,
+              0
+            ],
+            "moving_with_gangway": false,
+            "material_slots": [
+              "MAT_Dock_Wood"
+            ],
+            "nanite": false,
+            "source_normal_data": {
+              "path": "normals/SM_NAV_Dock_HingeApron.npz",
+              "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+              "bytes": 452
+            },
+            "serialized_normal_data": {
+              "path": "fbx-normals/SM_NAV_Dock_HingeApron.npz",
+              "sha256": "6ad49d9f383504311909a69b44351aaa749e4add387b935d13177b509b398613",
+              "bytes": 272
+            },
+            "collision": "NoCollision",
+            "lods": [
+              {
+                "level": 0,
+                "screen_size": 1,
+                "triangles": 12,
+                "path": "geometry/LOD0/SM_NAV_Dock_HingeApron.fbx",
+                "sha256": "a601b48f0935b85852985535af51d2a2c5684c15f9416b97ffdd0f6fd3ee8c51",
+                "bytes": 18012,
+                "source_normal_data": {
+                  "path": "normals/SM_NAV_Dock_HingeApron.npz",
+                  "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+                  "bytes": 452
+                },
+                "serialized_normal_data": {
+                  "path": "fbx-normals/SM_NAV_Dock_HingeApron.npz",
+                  "sha256": "6ad49d9f383504311909a69b44351aaa749e4add387b935d13177b509b398613",
+                  "bytes": 272
+                }
+              }
+            ],
+            "lightmap_coordinate_index": 1,
+            "uv1_bake_quality_accepted": false
+          },
+          {
+            "mesh_name": "SM_NAV_Dock_Neck",
+            "geometry_name": "SM_NAV_Dock_Neck",
+            "role": "render",
+            "lod0": {
+              "path": "geometry/LOD0/SM_NAV_Dock_Neck.fbx",
+              "sha256": "d74ce94012f7fa19d4beda5f044cec9bbb7b5c3201d2e5ac5b2d1ce69cb16f7d",
+              "bytes": 17868
+            },
+            "triangles": 12,
+            "bounds_local_source_m": [
+              [
+                78.6500015258789,
+                152.20001220703125,
+                1.0199999809265137
+              ],
+              [
+                80.6500015258789,
+                180.0,
+                1.2000000476837158
+              ]
+            ],
+            "placement_source_m": [
+              0,
+              0,
+              0
+            ],
+            "placement_unreal_cm": [
+              0,
+              0,
+              0
+            ],
+            "moving_with_gangway": false,
+            "material_slots": [
+              "MAT_Dock_Wood"
+            ],
+            "nanite": false,
+            "source_normal_data": {
+              "path": "normals/SM_NAV_Dock_Neck.npz",
+              "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+              "bytes": 452
+            },
+            "serialized_normal_data": {
+              "path": "fbx-normals/SM_NAV_Dock_Neck.npz",
+              "sha256": "ea762db4eb2894e06d86397a4465e90a71ccbe8457c812bd8bd9411853eb2753",
+              "bytes": 255
+            },
+            "collision": "NoCollision",
+            "lods": [
+              {
+                "level": 0,
+                "screen_size": 1,
+                "triangles": 12,
+                "path": "geometry/LOD0/SM_NAV_Dock_Neck.fbx",
+                "sha256": "d74ce94012f7fa19d4beda5f044cec9bbb7b5c3201d2e5ac5b2d1ce69cb16f7d",
+                "bytes": 17868,
+                "source_normal_data": {
+                  "path": "normals/SM_NAV_Dock_Neck.npz",
+                  "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+                  "bytes": 452
+                },
+                "serialized_normal_data": {
+                  "path": "fbx-normals/SM_NAV_Dock_Neck.npz",
+                  "sha256": "ea762db4eb2894e06d86397a4465e90a71ccbe8457c812bd8bd9411853eb2753",
+                  "bytes": 255
+                }
+              }
+            ],
+            "lightmap_coordinate_index": 1,
+            "uv1_bake_quality_accepted": false
+          }
+        ],
+        "gangway": {
+          "pivot_source_m": [
+            80.6500015258789,
+            152.1999969482422,
+            1.2000000476837158
+          ],
+          "pivot_unreal_cm": [
+            8065.000152587891,
+            -15219.999694824219,
+            120.00000476837158
+          ],
+          "render_meshes": [
+            "SM_NAV_Dock_BoardingStep_Proposed",
+            "SM_NAV_Dock_Crossarm"
+          ],
+          "board_angle_source_deg": 0,
+          "stow_angle_source_deg": -90,
+          "source_axis": "localY",
+          "stow_local_rotation_column_vector_source": [
+            [
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "stow_local_rotation_column_vector_unreal": [
+            [
+              0,
+              0,
+              -1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "mesh_vertices_are_hinge_local": true,
+          "placement_apply_once": true,
+          "required_runtime_interlock": "BOARD occupied->seated and hands clear->retract->verified STOW->release mooring/flight",
+          "runtime_status": "UNIMPLEMENTED",
+          "reject_retraction_while_occupied": true,
+          "release_flight_only_after_stow_readback": true
+        },
+        "reviewed_stowed": false,
+        "reviewed_empty": false,
+        "runtime_occupancy_retraction": "UNIMPLEMENTED"
+      },
+      "clearance": {
+        "report": {
+          "path": "clearance-verification.json",
+          "sha256": "6910e4c0debbf12b7574d12bb71afaeea350c8ee3e2b6240aced6a631346147c",
+          "bytes": 77507
+        },
+        "nominal_seated_head_clear": true,
+        "head_radius_cm": 10,
+        "hand_radius_cm": 4,
+        "standing_capsule_radius_cm": 30,
+        "standing_capsule_halfheight_cm": 88,
+        "standing_cockpit_clear": false,
+        "full_seat_adjustment_envelope_clear": false,
+        "requires_native_head_overlap_rejection_before_seat_confirmation": true,
+        "sampled_upper10cm_min_head_margin_cm": 2.0000076293945312,
+        "sampled_upper15cm_blocked_poses": 25,
+        "not_a_continuous_clamp_proof": true
+      },
+      "evidence": {
+        "export-verification.json": {
+          "path": "export-verification.json",
+          "sha256": "275f4da84e937bb0b26b76ababaa8ebbda0a5ed8256c805746b3a61a56b318d6",
+          "bytes": 6570
+        },
+        "persisted-anchor-readback-v2.json": {
+          "path": "persisted-anchor-readback-v2.json",
+          "sha256": "1d41d5fe9917ab229c78134b07a57dbe856a542e4ef2f02888c8d8ec29ab18e0",
+          "bytes": 10807
+        },
+        "preview-pilot-v2.json": {
+          "path": "preview-pilot-v2.json",
+          "sha256": "1c9c531161224a5b6843237d80ce7b39a87df6e6accb7d3d786dc8663693bf1c",
+          "bytes": 827
+        }
+      },
+      "maximum_presave_to_persisted_anchor_error_cm": 7.539987564086914e-06,
+      "protected_originals": [
+        {
+          "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-aircraft-recovery\\S21_L1_cockpit_recovered.blend",
+          "sha256": "64df3e8b44f4c0255daa853a2388f3b4dfdbb2e1d1bd9a5d46b146e7892e7e56",
+          "unchanged": true
+        },
+        {
+          "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-aircraft-recovery\\S21_L1_cockpit_recovered.fbx",
+          "sha256": "5f23a659f5fc6727c83fbb3a16496a31d657ae83c444fdc12d2b999d04d04db7",
+          "unchanged": true
+        },
+        {
+          "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-aircraft-recovery\\S21_L1_cockpit_recovered.json",
+          "sha256": "011aa7e83e517a339b115c4902b1c77b87208e56a3f028b2f08bf6517a575ef0",
+          "unchanged": true
+        }
+      ],
+      "builder_sha256": "02d0b09461304b0dccfd494fe53490ece1a4f64343211150c92a1222ea1dc465",
+      "limits": [
+        "Seat, panel, controls and cockpit lining are noncolliding visuals; this is not fully collidable interior detail",
+        "Opening preserves a seated cockpit; standing capsule and full seat adjustment need measured checks",
+        "Gangway runtime occupancy/retraction remain unimplemented; no stowed/empty pass flags",
+        "Static gauges and block controls remain visually unfinished; no live instrument claim",
+        "Source clearances do not establish cooked physics, real Sense reach, HMD calibration, mooring release, flight or AAA acceptance"
+      ]
+    },
+    "runtime_profile_sha256": "eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46",
+    "visual_relative_cm": {
+      "AileronL": [
+        -32.5,
+        -433.1250305175781,
+        119.99999904632568
+      ],
+      "AileronR": [
+        -32.5,
+        433.1250305175781,
+        119.99999904632568
+      ],
+      "CockpitWell": [
+        120.00000762939453,
+        0.0,
+        72.49999904632568
+      ],
+      "Elevator": [
+        -364.0,
+        0.0,
+        74.99999904632568
+      ],
+      "Fin": [
+        -338.0,
+        0.0,
+        134.99999904632568
+      ],
+      "FloatL": [
+        10.0,
+        -440.0,
+        -50.000000953674316
+      ],
+      "FloatR": [
+        10.0,
+        440.0,
+        -50.000000953674316
+      ],
+      "FloatStrutL": [
+        10.0,
+        -440.0,
+        34.999999046325684
+      ],
+      "FloatStrutR": [
+        10.0,
+        440.0,
+        34.999999046325684
+      ],
+      "Hull": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Nacelle": [
+        0.0,
+        0.0,
+        194.99998378753662
+      ],
+      "Panel": [
+        160.0,
+        0.0,
+        69.99999904632568
+      ],
+      "PropDisc": [
+        -10.0,
+        -0.0,
+        0.0
+      ],
+      "PropHub": [
+        -95.0,
+        0.0,
+        194.99998378753662
+      ],
+      "Pylon": [
+        0.0,
+        0.0,
+        141.49999904632568
+      ],
+      "Rudder": [
+        -371.0,
+        0.0,
+        134.99999904632568
+      ],
+      "Seat": [
+        90.0,
+        0.0,
+        9.999999046325684
+      ],
+      "Stabiliser": [
+        -337.0,
+        0.0,
+        74.99999904632568
+      ],
+      "Stick": [
+        130.0,
+        0.0,
+        37.49999523162842
+      ],
+      "StrutL1": [
+        60.000003814697266,
+        -90.0,
+        90.99999141693115
+      ],
+      "StrutL2": [
+        10.0,
+        -90.0,
+        90.99999141693115
+      ],
+      "StrutL3": [
+        -40.0,
+        -90.0,
+        90.99999141693115
+      ],
+      "StrutR1": [
+        60.000003814697266,
+        90.0,
+        90.99999141693115
+      ],
+      "StrutR2": [
+        10.0,
+        90.0,
+        90.99999141693115
+      ],
+      "StrutR3": [
+        -40.0,
+        90.0,
+        90.99999141693115
+      ],
+      "Throttle": [
+        120.00000762939453,
+        -45.0,
+        39.999999046325684
+      ],
+      "Windscreen": [
+        185.0,
+        0.0,
+        84.99999904632568
+      ],
+      "Wing": [
+        10.0,
+        0.0,
+        119.99999904632568
+      ]
+    },
+    "anchors": {
+      "seat_base_in_physics": {
+        "location_cm": [
+          90.0,
+          -0.0,
+          9.999999046325684
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "seat_eye_in_physics": {
+        "location_cm": [
+          90.0,
+          -0.0,
+          89.99999237060547
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "approach_in_physics": {
+        "location_cm": [
+          299.99969482421875,
+          140.00015258789062,
+          196.33299255371094
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "exit_left_in_physics": {
+        "location_cm": [
+          299.99969482421875,
+          140.00015258789062,
+          108.33300018310547
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "exit_right_in_physics": {
+        "location_cm": [
+          349.99969482421875,
+          255.00015258789062,
+          108.33300018310547
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "stick_grip_in_physics": {
+        "location_cm": [
+          130.0,
+          -0.0,
+          58.0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "throttle_grip_in_physics": {
+        "location_cm": [
+          120.00000762939453,
+          -45.0,
+          40.0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "aircraft_world": {
+      "location_cm": [
+        8665.00015258789,
+        -15569.999694824219,
+        11.667000859975815
+      ],
+      "rotation_deg": [
+        0,
+        90,
+        0
+      ]
+    },
+    "player_start_world": {
+      "location_cm": [
+        8525,
+        -15270,
+        208
+      ],
+      "rotation_deg": [
+        0,
+        90,
+        0
+      ]
+    },
+    "traversal": {
+      "asset": "/Game/SeaplaneVR/Aircraft/Journey/Traversal_V1/SM_S21_CockpitTraversal",
+      "relative_pose": {
+        "location_cm": [
+          0,
+          0,
+          0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_readback": {
+        "facts": {
+          "complexity": "<CollisionTraceFlag.CTF_USE_SIMPLE_AS_COMPLEX: 2>",
+          "convex_bounds": [
+            {
+              "centre_cm": [
+                -53.75,
+                -433.1250155,
+                119.182091
+              ],
+              "max_cm": [
+                -32.5,
+                -341.250031,
+                123.302376
+              ],
+              "min_cm": [
+                -75.0,
+                -525.0,
+                115.061806
+              ],
+              "size_cm": [
+                42.5,
+                183.74996900000002,
+                8.240569999999991
+              ]
+            },
+            {
+              "centre_cm": [
+                -53.75,
+                433.1250155,
+                119.182091
+              ],
+              "max_cm": [
+                -32.5,
+                525.0,
+                123.302376
+              ],
+              "min_cm": [
+                -75.0,
+                341.250031,
+                115.061806
+              ],
+              "size_cm": [
+                42.5,
+                183.74996900000002,
+                8.240569999999991
+              ]
+            },
+            {
+              "centre_cm": [
+                -382.0,
+                0.0,
+                75.0
+              ],
+              "max_cm": [
+                -364.0,
+                152.0,
+                78.0
+              ],
+              "min_cm": [
+                -400.0,
+                -152.0,
+                72.0
+              ],
+              "size_cm": [
+                36.0,
+                304.0,
+                6.0
+              ]
+            },
+            {
+              "centre_cm": [
+                -338.0,
+                0.0,
+                135.0
+              ],
+              "max_cm": [
+                -305.0,
+                4.0,
+                200.0
+              ],
+              "min_cm": [
+                -371.0,
+                -4.0,
+                70.0
+              ],
+              "size_cm": [
+                66.0,
+                8.0,
+                130.0
+              ]
+            },
+            {
+              "centre_cm": [
+                10.0,
+                -440.0,
+                -50.0
+              ],
+              "max_cm": [
+                90.0,
+                -417.5,
+                -30.0
+              ],
+              "min_cm": [
+                -70.0,
+                -462.5,
+                -70.0
+              ],
+              "size_cm": [
+                160.0,
+                45.0,
+                40.0
+              ]
+            },
+            {
+              "centre_cm": [
+                10.0,
+                440.0,
+                -50.0
+              ],
+              "max_cm": [
+                90.0,
+                462.5,
+                -30.0
+              ],
+              "min_cm": [
+                -70.0,
+                417.5,
+                -70.0
+              ],
+              "size_cm": [
+                160.0,
+                45.0,
+                40.0
+              ]
+            },
+            {
+              "centre_cm": [
+                10.0,
+                -440.0,
+                35.0
+              ],
+              "max_cm": [
+                13.0,
+                -437.0,
+                110.0
+              ],
+              "min_cm": [
+                7.0,
+                -443.0,
+                -40.0
+              ],
+              "size_cm": [
+                6.0,
+                6.0,
+                150.0
+              ]
+            },
+            {
+              "centre_cm": [
+                10.0,
+                440.0,
+                35.0
+              ],
+              "max_cm": [
+                13.0,
+                443.0,
+                110.0
+              ],
+              "min_cm": [
+                7.0,
+                437.0,
+                -40.0
+              ],
+              "size_cm": [
+                6.0,
+                6.0,
+                150.0
+              ]
+            },
+            {
+              "centre_cm": [
+                -182.5,
+                0.0,
+                0.0
+              ],
+              "max_cm": [
+                45.0,
+                60.0,
+                70.0
+              ],
+              "min_cm": [
+                -410.0,
+                -60.0,
+                -70.0
+              ],
+              "size_cm": [
+                455.0,
+                120.0,
+                140.0
+              ]
+            },
+            {
+              "centre_cm": [
+                302.5,
+                0.0,
+                1.561202999999999
+              ],
+              "max_cm": [
+                410.0,
+                58.8671,
+                67.556778
+              ],
+              "min_cm": [
+                195.0,
+                -58.8671,
+                -64.434372
+              ],
+              "size_cm": [
+                215.0,
+                117.7342,
+                131.99115
+              ]
+            },
+            {
+              "centre_cm": [
+                120.0,
+                0.0,
+                -38.0000005
+              ],
+              "max_cm": [
+                195.0,
+                58.959179,
+                -6.000001
+              ],
+              "min_cm": [
+                45.0,
+                -58.959179,
+                -70.0
+              ],
+              "size_cm": [
+                150.0,
+                117.918358,
+                63.999999
+              ]
+            },
+            {
+              "centre_cm": [
+                120.0,
+                -55.75,
+                14.420708499999998
+              ],
+              "max_cm": [
+                195.0,
+                -51.5,
+                58.210308
+              ],
+              "min_cm": [
+                45.0,
+                -60.0,
+                -29.368891
+              ],
+              "size_cm": [
+                150.0,
+                8.5,
+                87.579199
+              ]
+            },
+            {
+              "centre_cm": [
+                120.0,
+                55.75,
+                14.420708499999998
+              ],
+              "max_cm": [
+                195.0,
+                60.0,
+                58.210308
+              ],
+              "min_cm": [
+                45.0,
+                51.5,
+                -29.368891
+              ],
+              "size_cm": [
+                150.0,
+                8.5,
+                87.579199
+              ]
+            },
+            {
+              "centre_cm": [
+                0.0,
+                0.0,
+                194.999985
+              ],
+              "max_cm": [
+                80.0,
+                32.0,
+                226.999985
+              ],
+              "min_cm": [
+                -80.0,
+                -32.0,
+                162.999985
+              ],
+              "size_cm": [
+                160.0,
+                64.0,
+                64.0
+              ]
+            },
+            {
+              "centre_cm": [
+                -95.25018299999999,
+                0.0,
+                194.99998449999998
+              ],
+              "max_cm": [
+                -82.5,
+                120.0,
+                205.749176
+              ],
+              "min_cm": [
+                -108.000366,
+                -120.0,
+                184.250793
+              ],
+              "size_cm": [
+                25.500366,
+                240.0,
+                21.49838300000002
+              ]
+            },
+            {
+              "centre_cm": [
+                0.0,
+                0.0,
+                141.5
+              ],
+              "max_cm": [
+                12.0,
+                12.0,
+                165.5
+              ],
+              "min_cm": [
+                -12.0,
+                -12.0,
+                117.5
+              ],
+              "size_cm": [
+                24.0,
+                24.0,
+                48.0
+              ]
+            },
+            {
+              "centre_cm": [
+                -393.0,
+                0.0,
+                135.0
+              ],
+              "max_cm": [
+                -371.0,
+                3.0,
+                193.5
+              ],
+              "min_cm": [
+                -415.0,
+                -3.0,
+                76.5
+              ],
+              "size_cm": [
+                44.0,
+                6.0,
+                117.0
+              ]
+            },
+            {
+              "centre_cm": [
+                -337.0,
+                0.0,
+                75.0
+              ],
+              "max_cm": [
+                -310.0,
+                160.0,
+                79.0
+              ],
+              "min_cm": [
+                -364.0,
+                -160.0,
+                71.0
+              ],
+              "size_cm": [
+                54.0,
+                320.0,
+                8.0
+              ]
+            },
+            {
+              "centre_cm": [
+                60.0,
+                -90.0,
+                90.999992
+              ],
+              "max_cm": [
+                63.0,
+                -87.0,
+                111.999992
+              ],
+              "min_cm": [
+                57.0,
+                -93.0,
+                69.999992
+              ],
+              "size_cm": [
+                6.0,
+                6.0,
+                42.0
+              ]
+            },
+            {
+              "centre_cm": [
+                10.0,
+                -90.0,
+                90.999992
+              ],
+              "max_cm": [
+                13.0,
+                -87.0,
+                111.999992
+              ],
+              "min_cm": [
+                7.0,
+                -93.0,
+                69.999992
+              ],
+              "size_cm": [
+                6.0,
+                6.0,
+                42.0
+              ]
+            },
+            {
+              "centre_cm": [
+                -40.0,
+                -90.0,
+                90.999992
+              ],
+              "max_cm": [
+                -37.0,
+                -87.0,
+                111.999992
+              ],
+              "min_cm": [
+                -43.0,
+                -93.0,
+                69.999992
+              ],
+              "size_cm": [
+                6.0,
+                6.0,
+                42.0
+              ]
+            },
+            {
+              "centre_cm": [
+                60.0,
+                90.0,
+                90.999992
+              ],
+              "max_cm": [
+                63.0,
+                93.0,
+                111.999992
+              ],
+              "min_cm": [
+                57.0,
+                87.0,
+                69.999992
+              ],
+              "size_cm": [
+                6.0,
+                6.0,
+                42.0
+              ]
+            },
+            {
+              "centre_cm": [
+                10.0,
+                90.0,
+                90.999992
+              ],
+              "max_cm": [
+                13.0,
+                93.0,
+                111.999992
+              ],
+              "min_cm": [
+                7.0,
+                87.0,
+                69.999992
+              ],
+              "size_cm": [
+                6.0,
+                6.0,
+                42.0
+              ]
+            },
+            {
+              "centre_cm": [
+                -40.0,
+                90.0,
+                90.999992
+              ],
+              "max_cm": [
+                -37.0,
+                93.0,
+                111.999992
+              ],
+              "min_cm": [
+                -43.0,
+                87.0,
+                69.999992
+              ],
+              "size_cm": [
+                6.0,
+                6.0,
+                42.0
+              ]
+            },
+            {
+              "centre_cm": [
+                185.0,
+                0.0,
+                85.0
+              ],
+              "max_cm": [
+                186.5,
+                35.0,
+                102.5
+              ],
+              "min_cm": [
+                183.5,
+                -35.0,
+                67.5
+              ],
+              "size_cm": [
+                3.0,
+                70.0,
+                35.0
+              ]
+            },
+            {
+              "centre_cm": [
+                10.0,
+                0.0,
+                120.0
+              ],
+              "max_cm": [
+                95.0,
+                525.0,
+                128.0
+              ],
+              "min_cm": [
+                -75.0,
+                -525.0,
+                112.0
+              ],
+              "size_cm": [
+                170.0,
+                1050.0,
+                16.0
+              ]
+            }
+          ],
+          "convex_count": 26,
+          "non_convex_shape_counts": {
+            "box": 0,
+            "capsule": 0,
+            "level_set": 0,
+            "ml_level_set": 0,
+            "skinned_level_set": 0,
+            "skinned_triangle_mesh": 0,
+            "sphere": 0,
+            "tapered_capsule": 0
+          },
+          "simple_count": 26
+        },
+        "convex_serialized": [
+          "(VertexData=((X=-75.000000,Y=-341.250031,Z=116.835999),(X=-75.000000,Y=-341.250031,Z=117.141296),(X=-75.000000,Y=-525.000000,Z=116.835999),(X=-75.000000,Y=-525.000000,Z=117.141296),(X=-73.225807,Y=-341.250031,Z=115.061806),(X=-73.225807,Y=-525.000000,Z=115.061806),(X=-68.838913,Y=-341.250031,Z=123.302376),(X=-68.838913,Y=-525.000000,Z=123.302376),(X=-32.500000,Y=-341.250031,Z=115.061806),(X=-32.500000,Y=-341.250031,Z=123.302376),(X=-32.500000,Y=-525.000000,Z=115.061806),(X=-32.500000,Y=-525.000000,Z=123.302376)),IndexData=(0,9,8,4,0,8,6,7,9,4,2,0,11,10,9,10,8,9,11,2,10,7,11,9,7,2,11,1,7,6,1,6,0,6,9,0,3,1,2,1,0,2,3,7,1,3,2,7,5,4,10,4,8,10,5,2,4,5,10,2),ElemBox=(Min=(X=-75.000000,Y=-525.000000,Z=115.061806),Max=(X=-32.500000,Y=-341.250031,Z=123.302376),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-75.000000,Y=525.000000,Z=116.835999),(X=-75.000000,Y=525.000000,Z=117.141296),(X=-75.000000,Y=341.250031,Z=116.835999),(X=-75.000000,Y=341.250031,Z=117.141296),(X=-73.225807,Y=525.000000,Z=115.061806),(X=-73.225807,Y=341.250031,Z=115.061806),(X=-68.838913,Y=525.000000,Z=123.302376),(X=-68.838913,Y=341.250031,Z=123.302376),(X=-32.500000,Y=525.000000,Z=115.061806),(X=-32.500000,Y=525.000000,Z=123.302376),(X=-32.500000,Y=341.250031,Z=115.061806),(X=-32.500000,Y=341.250031,Z=123.302376)),IndexData=(0,9,8,4,0,8,6,7,9,4,2,0,11,10,9,10,8,9,11,2,10,7,11,9,7,2,11,1,7,6,1,6,0,6,9,0,3,1,2,1,0,2,3,7,1,3,2,7,5,4,10,4,8,10,5,2,4,5,10,2),ElemBox=(Min=(X=-75.000000,Y=341.250031,Z=115.061806),Max=(X=-32.500000,Y=525.000000,Z=123.302376),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-400.000000,Y=119.640991,Z=75.000000),(X=-400.000000,Y=-119.640991,Z=75.000000),(X=-397.000000,Y=119.640991,Z=72.000000),(X=-397.000000,Y=119.640991,Z=78.000000),(X=-397.000000,Y=-119.640991,Z=72.000000),(X=-397.000000,Y=-119.640991,Z=78.000000),(X=-367.640991,Y=152.000000,Z=75.000000),(X=-367.640991,Y=149.000000,Z=72.000000),(X=-367.640991,Y=149.000000,Z=78.000000),(X=-367.640991,Y=-149.000000,Z=72.000000),(X=-367.640991,Y=-149.000000,Z=78.000000),(X=-367.640991,Y=-152.000000,Z=75.000000),(X=-364.000000,Y=152.000000,Z=75.000000),(X=-364.000000,Y=149.000000,Z=72.000000),(X=-364.000000,Y=149.000000,Z=78.000000),(X=-364.000000,Y=-149.000000,Z=72.000000),(X=-364.000000,Y=-149.000000,Z=78.000000),(X=-364.000000,Y=-152.000000,Z=75.000000)),IndexData=(6,2,0,14,8,3,7,9,2,1,0,4,9,4,2,4,0,2,9,11,4,13,9,7,12,7,6,7,2,6,3,6,0,1,5,0,15,13,17,17,11,9,13,12,17,13,7,12,15,9,13,15,17,9,5,3,0,16,11,17,8,6,3,8,12,6,14,12,8,14,17,12,5,14,3,10,16,5,1,11,5,1,4,11,16,14,5,16,17,14,10,11,16,10,5,11),ElemBox=(Min=(X=-400.000000,Y=-152.000000,Z=72.000000),Max=(X=-364.000000,Y=152.000000,Z=78.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-371.000000,Y=3.000000,Z=70.900002),(X=-371.000000,Y=3.000000,Z=191.759995),(X=-371.000000,Y=2.100000,Z=70.000000),(X=-371.000000,Y=1.260000,Z=193.500000),(X=-371.000000,Y=-1.260000,Z=193.500000),(X=-371.000000,Y=-2.100000,Z=70.000000),(X=-371.000000,Y=-3.000000,Z=70.900002),(X=-371.000000,Y=-3.000000,Z=191.759995),(X=-370.299988,Y=3.700000,Z=70.900002),(X=-370.299988,Y=2.800000,Z=70.000000),(X=-370.299988,Y=-2.800000,Z=70.000000),(X=-370.299988,Y=-3.700000,Z=70.900002),(X=-370.000000,Y=4.000000,Z=71.199997),(X=-370.000000,Y=4.000000,Z=191.759995),(X=-370.000000,Y=-4.000000,Z=71.199997),(X=-370.000000,Y=-4.000000,Z=191.759995),(X=-365.760010,Y=4.000000,Z=196.000000),(X=-365.760010,Y=1.260000,Z=198.740005),(X=-365.760010,Y=-1.260000,Z=198.740005),(X=-365.760010,Y=-4.000000,Z=196.000000),(X=-364.500000,Y=-0.000000,Z=200.000000),(X=-341.149994,Y=-0.000000,Z=200.000000),(X=-340.990234,Y=4.000000,Z=196.000000),(X=-340.990234,Y=0.159770,Z=199.840225),(X=-340.990234,Y=-0.159770,Z=199.840225),(X=-340.990234,Y=-4.000000,Z=196.000000),(X=-322.449829,Y=4.000000,Z=71.199997),(X=-322.449829,Y=2.800000,Z=70.000000),(X=-322.449829,Y=-2.800000,Z=70.000000),(X=-322.449829,Y=-4.000000,Z=71.199997),(X=-319.850006,Y=0.200170,Z=70.000000),(X=-319.850006,Y=-0.200170,Z=70.000000),(X=-308.683807,Y=4.000000,Z=84.966019),(X=-308.683807,Y=4.000000,Z=163.693604),(X=-308.683807,Y=-4.000000,Z=84.966019),(X=-308.683807,Y=-4.000000,Z=163.693604),(X=-305.000000,Y=0.316180,Z=84.966019),(X=-305.000000,Y=0.316180,Z=163.693604),(X=-305.000000,Y=0.200170,Z=84.850006),(X=-305.000000,Y=0.159770,Z=163.850006),(X=-305.000000,Y=-0.159770,Z=163.850006),(X=-305.000000,Y=-0.200170,Z=84.850006),(X=-305.000000,Y=-0.316180,Z=84.966019),(X=-305.000000,Y=-0.316180,Z=163.693604)),IndexData=(25,19,35,19,15,35,17,16,3,32,33,37,39,37,23,34,35,14,22,33,16,38,37,41,43,40,24,9,27,2,9,26,27,36,38,32,31,38,41,27,31,2,36,37,38,36,32,37,29,14,10,28,34,29,30,27,38,27,32,38,26,32,27,26,33,32,25,35,24,16,33,26,10,2,31,5,6,2,6,3,2,0,12,8,13,16,26,1,2,3,1,13,12,12,13,26,0,1,12,8,9,2,12,9,8,12,26,9,4,7,19,11,6,10,5,10,6,5,2,10,11,14,6,11,10,14,43,24,35,7,15,19,17,18,20,17,3,18,40,41,37,23,37,33,23,22,21,23,33,22,40,21,24,39,40,37,43,41,40,29,34,14,39,21,40,39,23,21,34,43,35,42,34,41,28,29,10,28,10,31,28,41,34,28,31,41,42,43,34,42,41,43,15,14,35,15,6,14,18,19,25,18,25,21,18,21,20,25,24,21,4,19,18,17,20,21,7,6,15,7,3,6,4,3,7,4,18,3,17,22,16,17,21,22,30,31,27,30,38,31,1,16,13,1,3,16,0,2,1,0,8,2),ElemBox=(Min=(X=-371.000000,Y=-4.000000,Z=70.000000),Max=(X=-305.000000,Y=4.000000,Z=200.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-70.000000,Y=-438.200012,Z=-53.800011),(X=-70.000000,Y=-438.200012,Z=-40.298340),(X=-70.000000,Y=-438.898346,Z=-39.600002),(X=-70.000000,Y=-440.000000,Z=-55.600002),(X=-70.000000,Y=-441.101654,Z=-39.600002),(X=-70.000000,Y=-441.799988,Z=-53.800011),(X=-70.000000,Y=-441.799988,Z=-40.298340),(X=-60.400002,Y=-438.898346,Z=-30.000000),(X=-60.400002,Y=-441.101654,Z=-30.000000),(X=-55.599998,Y=-440.000000,Z=-70.000000),(X=-49.299992,Y=-417.500000,Z=-53.800011),(X=-49.299992,Y=-417.500000,Z=-40.298340),(X=-49.299992,Y=-462.500000,Z=-53.800011),(X=-49.299992,Y=-462.500000,Z=-40.298340),(X=-48.819359,Y=-417.500000,Z=-39.817711),(X=-48.819359,Y=-427.317719,Z=-30.000000),(X=-48.819359,Y=-452.682281,Z=-30.000000),(X=-48.819359,Y=-462.500000,Z=-39.817711),(X=-46.224991,Y=-417.500000,Z=-56.875011),(X=-46.224991,Y=-430.625000,Z=-70.000000),(X=-46.224991,Y=-449.375000,Z=-70.000000),(X=-46.224991,Y=-462.500000,Z=-56.875011),(X=56.724171,Y=-417.500000,Z=-56.875011),(X=56.724171,Y=-430.625000,Z=-70.000000),(X=56.724171,Y=-449.375000,Z=-70.000000),(X=56.724171,Y=-462.500000,Z=-56.875011),(X=63.599998,Y=-437.500824,Z=-70.000000),(X=63.599998,Y=-442.499176,Z=-70.000000),(X=68.287514,Y=-417.500000,Z=-45.311680),(X=68.287514,Y=-417.500000,Z=-39.817711),(X=68.287514,Y=-462.500000,Z=-45.311680),(X=68.287514,Y=-462.500000,Z=-39.817711),(X=68.735191,Y=-417.947693,Z=-39.370022),(X=68.735191,Y=-427.317719,Z=-30.000000),(X=68.735191,Y=-452.682281,Z=-30.000000),(X=68.735191,Y=-462.052307,Z=-39.370022),(X=81.199997,Y=-439.782532,Z=-30.000000),(X=81.199997,Y=-440.217468,Z=-30.000000),(X=88.288322,Y=-437.500824,Z=-45.311680),(X=88.288322,Y=-442.499176,Z=-45.311680),(X=90.000000,Y=-439.212494,Z=-43.600002),(X=90.000000,Y=-439.212494,Z=-39.370022),(X=90.000000,Y=-439.782532,Z=-38.799999),(X=90.000000,Y=-440.217468,Z=-38.799999),(X=90.000000,Y=-440.787506,Z=-43.600002),(X=90.000000,Y=-440.787506,Z=-39.370022)),IndexData=(36,15,16,9,19,20,13,17,16,4,6,13,30,31,17,27,30,25,27,39,30,39,44,30,44,31,30,37,45,43,39,40,44,38,40,39,21,9,20,25,20,24,19,24,20,29,41,28,10,29,22,12,25,17,13,12,17,25,30,17,2,8,7,33,29,15,34,36,16,16,17,31,42,41,36,37,34,45,41,43,40,43,44,40,45,44,43,45,31,44,35,31,45,34,35,45,38,28,40,28,41,40,22,28,26,26,38,39,29,32,41,33,32,29,33,15,36,22,26,23,18,22,19,26,28,38,22,23,19,23,24,19,26,24,23,27,26,39,27,24,26,27,25,24,22,29,28,18,10,22,11,10,0,3,18,9,3,9,21,18,19,9,11,29,10,14,11,15,14,29,11,14,15,29,3,0,10,5,12,13,6,5,13,8,13,16,5,1,0,1,11,0,7,8,15,8,16,15,2,7,11,7,15,11,3,5,0,3,10,18,6,1,5,4,2,6,2,1,6,2,11,1,4,8,2,4,13,8,21,25,12,21,20,25,3,12,5,3,21,12,42,43,41,42,36,43,34,31,35,34,16,31,37,36,34,37,43,36,33,41,32,33,36,41),ElemBox=(Min=(X=-70.000000,Y=-462.500000,Z=-70.000000),Max=(X=90.000000,Y=-417.500000,Z=-30.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-70.000000,Y=441.799988,Z=-53.800011),(X=-70.000000,Y=441.799988,Z=-40.298340),(X=-70.000000,Y=441.101654,Z=-39.600002),(X=-70.000000,Y=440.000000,Z=-55.600002),(X=-70.000000,Y=438.898346,Z=-39.600002),(X=-70.000000,Y=438.200012,Z=-53.800011),(X=-70.000000,Y=438.200012,Z=-40.298340),(X=-60.400002,Y=441.101654,Z=-30.000000),(X=-60.400002,Y=438.898346,Z=-30.000000),(X=-55.599998,Y=440.000000,Z=-70.000000),(X=-49.299992,Y=462.500000,Z=-53.800011),(X=-49.299992,Y=462.500000,Z=-40.298340),(X=-49.299992,Y=417.500000,Z=-53.800011),(X=-49.299992,Y=417.500000,Z=-40.298340),(X=-48.819359,Y=462.500000,Z=-39.817711),(X=-48.819359,Y=452.682281,Z=-30.000000),(X=-48.819359,Y=427.317719,Z=-30.000000),(X=-48.819359,Y=417.500000,Z=-39.817711),(X=-46.224991,Y=462.500000,Z=-56.875011),(X=-46.224991,Y=449.375000,Z=-70.000000),(X=-46.224991,Y=430.625000,Z=-70.000000),(X=-46.224991,Y=417.500000,Z=-56.875011),(X=56.724171,Y=462.500000,Z=-56.875011),(X=56.724171,Y=449.375000,Z=-70.000000),(X=56.724171,Y=430.625000,Z=-70.000000),(X=56.724171,Y=417.500000,Z=-56.875011),(X=63.599998,Y=442.499176,Z=-70.000000),(X=63.599998,Y=437.500824,Z=-70.000000),(X=68.287514,Y=462.500000,Z=-45.311680),(X=68.287514,Y=462.500000,Z=-39.817711),(X=68.287514,Y=417.500000,Z=-45.311680),(X=68.287514,Y=417.500000,Z=-39.817711),(X=68.735191,Y=462.052307,Z=-39.370022),(X=68.735191,Y=452.682281,Z=-30.000000),(X=68.735191,Y=427.317719,Z=-30.000000),(X=68.735191,Y=417.947693,Z=-39.370022),(X=81.199997,Y=440.217468,Z=-30.000000),(X=81.199997,Y=439.782532,Z=-30.000000),(X=88.288322,Y=442.499176,Z=-45.311680),(X=88.288322,Y=437.500824,Z=-45.311680),(X=90.000000,Y=440.787506,Z=-43.600002),(X=90.000000,Y=440.787506,Z=-39.370022),(X=90.000000,Y=440.217468,Z=-38.799999),(X=90.000000,Y=439.782532,Z=-38.799999),(X=90.000000,Y=439.212494,Z=-43.600002),(X=90.000000,Y=439.212494,Z=-39.370022)),IndexData=(36,15,16,9,19,20,13,17,16,4,6,13,30,31,17,27,30,25,27,39,30,39,44,30,44,31,30,37,45,43,39,40,44,38,40,39,21,9,20,25,20,24,19,24,20,29,41,28,10,29,22,12,25,17,13,12,17,25,30,17,2,8,7,33,29,15,34,36,16,16,17,31,42,41,36,37,34,45,41,43,40,43,44,40,45,44,43,45,31,44,35,31,45,34,35,45,38,28,40,28,41,40,22,28,26,26,38,39,29,32,41,33,32,29,33,15,36,22,26,23,18,22,19,26,28,38,22,23,19,23,24,19,26,24,23,27,26,39,27,24,26,27,25,24,22,29,28,18,10,22,11,10,0,3,18,9,3,9,21,18,19,9,11,29,10,14,11,15,14,29,11,14,15,29,3,0,10,5,12,13,6,5,13,8,13,16,5,1,0,1,11,0,7,8,15,8,16,15,2,7,11,7,15,11,3,5,0,3,10,18,6,1,5,4,2,6,2,1,6,2,11,1,4,8,2,4,13,8,21,25,12,21,20,25,3,12,5,3,21,12,42,43,41,42,36,43,34,31,35,34,16,31,37,36,34,37,43,36,33,41,32,33,36,41),ElemBox=(Min=(X=-70.000000,Y=417.500000,Z=-70.000000),Max=(X=90.000000,Y=462.500000,Z=-30.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=7.000000,Y=-438.757385,Z=-40.000000),(X=7.000000,Y=-438.757385,Z=110.000000),(X=7.000000,Y=-441.242615,Z=-40.000000),(X=7.000000,Y=-441.242615,Z=110.000000),(X=8.757370,Y=-437.000000,Z=-40.000000),(X=8.757370,Y=-437.000000,Z=110.000000),(X=8.757370,Y=-443.000000,Z=-40.000000),(X=8.757370,Y=-443.000000,Z=110.000000),(X=11.242630,Y=-437.000000,Z=-40.000000),(X=11.242630,Y=-437.000000,Z=110.000000),(X=11.242630,Y=-443.000000,Z=-40.000000),(X=11.242630,Y=-443.000000,Z=110.000000),(X=13.000000,Y=-438.757385,Z=-40.000000),(X=13.000000,Y=-438.757385,Z=110.000000),(X=13.000000,Y=-441.242615,Z=-40.000000),(X=13.000000,Y=-441.242615,Z=110.000000)),IndexData=(7,11,1,0,14,6,2,0,6,12,13,14,15,13,11,10,11,6,13,1,11,5,1,13,4,12,0,12,14,0,2,1,0,3,7,1,5,4,1,4,0,1,8,12,4,8,13,12,5,8,4,9,5,13,9,8,5,9,13,8,10,14,11,10,6,14,7,6,11,7,2,6,3,2,7,3,1,2,15,14,13,15,11,14),ElemBox=(Min=(X=7.000000,Y=-443.000000,Z=-40.000000),Max=(X=13.000000,Y=-437.000000,Z=110.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=7.000000,Y=441.242615,Z=-40.000000),(X=7.000000,Y=441.242615,Z=110.000000),(X=7.000000,Y=438.757385,Z=-40.000000),(X=7.000000,Y=438.757385,Z=110.000000),(X=8.757370,Y=443.000000,Z=-40.000000),(X=8.757370,Y=443.000000,Z=110.000000),(X=8.757370,Y=437.000000,Z=-40.000000),(X=8.757370,Y=437.000000,Z=110.000000),(X=11.242630,Y=443.000000,Z=-40.000000),(X=11.242630,Y=443.000000,Z=110.000000),(X=11.242630,Y=437.000000,Z=-40.000000),(X=11.242630,Y=437.000000,Z=110.000000),(X=13.000000,Y=441.242615,Z=-40.000000),(X=13.000000,Y=441.242615,Z=110.000000),(X=13.000000,Y=438.757385,Z=-40.000000),(X=13.000000,Y=438.757385,Z=110.000000)),IndexData=(7,11,1,0,14,6,2,0,6,12,13,14,15,13,11,10,11,6,13,1,11,5,1,13,4,12,0,12,14,0,2,1,0,3,7,1,5,4,1,4,0,1,8,12,4,8,13,12,5,8,4,9,5,13,9,8,5,9,13,8,10,14,11,10,6,14,7,6,11,7,2,6,3,2,7,3,1,2,15,14,13,15,11,14),ElemBox=(Min=(X=7.000000,Y=437.000000,Z=-40.000000),Max=(X=13.000000,Y=443.000000,Z=110.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-410.000000,Y=2.100000,Z=49.381241),(X=-410.000000,Y=2.100000,Z=57.540920),(X=-410.000000,Y=0.840920,Z=58.799999),(X=-410.000000,Y=0.598760,Z=47.879997),(X=-410.000000,Y=-0.598760,Z=47.879997),(X=-410.000000,Y=-0.840920,Z=58.799999),(X=-410.000000,Y=-2.100000,Z=49.381241),(X=-410.000000,Y=-2.100000,Z=57.540920),(X=-398.799988,Y=0.840920,Z=70.000000),(X=-398.799988,Y=-0.840920,Z=70.000000),(X=-359.560913,Y=52.539082,Z=57.540920),(X=-359.560913,Y=40.080002,Z=70.000000),(X=-359.560913,Y=-40.080002,Z=70.000000),(X=-359.560913,Y=-52.539082,Z=57.540920),(X=-352.100006,Y=60.000000,Z=49.381241),(X=-352.100006,Y=60.000000,Z=50.079998),(X=-352.100006,Y=-60.000000,Z=49.381241),(X=-352.100006,Y=-60.000000,Z=50.079998),(X=-292.119995,Y=0.598760,Z=-70.000000),(X=-292.119995,Y=-0.598760,Z=-70.000000),(X=-279.318756,Y=60.000000,Z=-23.400002),(X=-279.318756,Y=13.400000,Z=-70.000000),(X=-279.318756,Y=-13.400000,Z=-70.000000),(X=-279.318756,Y=-60.000000,Z=-23.400002),(X=45.000000,Y=60.000000,Z=-23.400002),(X=45.000000,Y=60.000000,Z=50.079998),(X=45.000000,Y=40.080002,Z=70.000000),(X=45.000000,Y=13.400000,Z=-70.000000),(X=45.000000,Y=-13.400000,Z=-70.000000),(X=45.000000,Y=-40.080002,Z=70.000000),(X=45.000000,Y=-60.000000,Z=-23.400002),(X=45.000000,Y=-60.000000,Z=50.079998)),IndexData=(28,24,31,5,0,4,19,18,22,8,9,11,27,28,22,30,22,28,27,24,28,15,25,20,15,0,1,23,30,16,4,22,16,3,4,0,18,27,22,14,21,3,30,31,16,30,28,31,23,22,30,23,16,22,20,24,27,26,31,24,12,5,7,6,5,4,7,6,16,6,4,16,7,5,6,17,7,16,29,12,13,29,13,31,13,17,31,17,16,31,13,7,17,13,12,7,29,26,12,29,31,26,14,20,21,14,3,0,10,25,15,11,12,26,2,1,5,1,0,5,2,11,1,9,2,5,9,12,11,9,5,12,8,2,9,8,11,2,25,24,20,25,26,24,10,15,1,10,1,11,10,26,25,10,11,26,21,18,3,18,4,3,19,4,18,19,22,4,21,27,18,21,20,27,14,15,20,14,0,15),ElemBox=(Min=(X=-410.000000,Y=-60.000000,Z=-70.000000),Max=(X=45.000000,Y=60.000000,Z=70.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=195.000000,Y=58.867100,Z=-20.109270),(X=195.000000,Y=58.867100,Z=48.431400),(X=195.000000,Y=39.741730,Z=67.556778),(X=195.000000,Y=14.542000,Z=-64.434372),(X=195.000000,Y=-14.542000,Z=-64.434372),(X=195.000000,Y=-39.741718,Z=67.556778),(X=195.000000,Y=-58.867100,Z=-20.109270),(X=195.000000,Y=-58.867100,Z=48.431400),(X=318.575500,Y=58.867100,Z=48.431400),(X=318.575500,Y=39.741730,Z=67.556778),(X=318.575500,Y=-39.741730,Z=67.556778),(X=318.575500,Y=-58.867100,Z=48.431400),(X=325.423645,Y=58.867100,Z=-20.109270),(X=325.423645,Y=14.542000,Z=-64.434372),(X=325.423645,Y=-14.542000,Z=-64.434372),(X=325.423645,Y=-58.867100,Z=-20.109270),(X=339.965637,Y=-0.000000,Z=-64.434372),(X=352.332886,Y=58.867100,Z=6.799999),(X=352.332886,Y=58.867100,Z=14.673999),(X=352.332886,Y=-58.867100,Z=6.799999),(X=352.332886,Y=-58.867100,Z=14.673999),(X=357.843231,Y=0.474000,Z=67.556778),(X=357.843231,Y=-0.474000,Z=67.556778),(X=410.000000,Y=1.200000,Z=6.799999),(X=410.000000,Y=1.200000,Z=14.673999),(X=410.000000,Y=0.474000,Z=15.399999),(X=410.000000,Y=0.000000,Z=5.599999),(X=410.000000,Y=-0.474000,Z=15.399999),(X=410.000000,Y=-1.200000,Z=6.799999),(X=410.000000,Y=-1.200000,Z=14.673999)),IndexData=(20,7,15,0,4,7,2,9,8,3,13,4,14,16,26,6,15,7,11,29,10,13,16,4,14,26,15,1,2,8,2,0,7,26,16,13,29,28,23,11,20,29,26,13,12,19,20,15,28,19,15,26,28,15,8,17,0,12,17,23,12,0,17,12,13,0,25,29,23,29,20,28,18,17,8,18,23,17,28,20,19,29,22,10,26,23,28,26,12,23,6,4,15,6,7,4,22,9,10,27,25,22,24,18,8,24,23,18,21,25,24,24,25,23,27,29,25,27,22,29,21,24,9,24,8,9,21,22,25,21,9,22,3,0,13,3,4,0,14,4,16,14,15,4,2,10,9,5,2,7,1,0,2,1,8,0,5,10,2,5,7,10,11,7,20,11,10,7),ElemBox=(Min=(X=195.000000,Y=-58.867100,Z=-64.434372),Max=(X=410.000000,Y=58.867100,Z=67.556778),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=45.000000,Y=58.959179,Z=-24.440811),(X=45.000000,Y=58.959179,Z=-6.000001),(X=45.000000,Y=13.400000,Z=-70.000000),(X=45.000000,Y=-13.400000,Z=-70.000000),(X=45.000000,Y=-58.959179,Z=-24.440811),(X=45.000000,Y=-58.959179,Z=-6.000001),(X=189.434372,Y=13.400000,Z=-70.000000),(X=189.434372,Y=-13.400000,Z=-70.000000),(X=190.576370,Y=58.959179,Z=-24.440811),(X=190.576370,Y=14.542000,Z=-68.858002),(X=190.576370,Y=-14.542000,Z=-68.858002),(X=190.576370,Y=-58.959179,Z=-24.440811),(X=193.825745,Y=-58.959179,Z=-21.191450),(X=193.825745,Y=-58.959179,Z=-6.000001),(X=193.826172,Y=58.959179,Z=-21.191021),(X=193.826172,Y=58.959179,Z=-6.000001),(X=195.000000,Y=57.785351,Z=-21.191021),(X=195.000000,Y=57.785351,Z=-6.000001),(X=195.000000,Y=14.542000,Z=-64.434372),(X=195.000000,Y=-14.542000,Z=-64.434372),(X=195.000000,Y=-57.784920,Z=-21.191450),(X=195.000000,Y=-57.784920,Z=-6.000001)),IndexData=(17,15,21,2,3,0,14,15,16,8,0,14,10,11,4,10,3,7,21,19,16,9,2,0,20,12,19,21,5,13,15,5,21,1,15,0,14,0,15,9,6,2,3,5,0,10,7,19,2,7,3,9,0,8,4,5,3,4,13,5,1,5,15,1,0,5,6,7,2,6,19,7,9,18,6,18,14,16,18,19,6,18,16,19,9,14,18,9,8,14,11,13,4,10,4,3,12,13,11,12,21,13,20,21,12,20,19,21,10,12,11,10,19,12,17,16,15,17,21,16),ElemBox=(Min=(X=45.000000,Y=-58.959179,Z=-70.000000),Max=(X=195.000000,Y=58.959179,Z=-6.000001),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=45.000000,Y=-51.500000,Z=-29.368891),(X=45.000000,Y=-51.500000,Z=58.210308),(X=45.000000,Y=-60.000000,Z=-20.868891),(X=45.000000,Y=-60.000000,Z=49.710308),(X=189.429474,Y=-51.500000,Z=-29.368891),(X=189.429474,Y=-60.000000,Z=-20.868891),(X=191.607956,Y=-51.500000,Z=58.210308),(X=191.607956,Y=-60.000000,Z=49.710308),(X=193.867096,Y=-60.000000,Z=-16.431271),(X=193.867096,Y=-60.000000,Z=47.451149),(X=195.000000,Y=-51.500000,Z=-23.798370),(X=195.000000,Y=-51.500000,Z=54.818249),(X=195.000000,Y=-58.867100,Z=-16.431271),(X=195.000000,Y=-58.867100,Z=47.451149)),IndexData=(13,11,7,0,2,1,0,1,10,5,2,0,5,7,2,3,7,1,12,5,10,4,5,0,4,10,5,4,0,10,9,8,12,13,7,9,8,5,12,8,7,5,9,7,8,11,6,7,3,2,7,3,1,2,6,1,7,6,10,1,11,10,6,11,12,10,13,12,11,13,9,12),ElemBox=(Min=(X=45.000000,Y=-60.000000,Z=-29.368891),Max=(X=195.000000,Y=-51.500000,Z=58.210308),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=45.000000,Y=60.000000,Z=-20.868891),(X=45.000000,Y=60.000000,Z=49.710308),(X=45.000000,Y=51.500000,Z=-29.368891),(X=45.000000,Y=51.500000,Z=58.210308),(X=189.438354,Y=60.000000,Z=-20.868891),(X=189.438354,Y=51.500000,Z=-29.368891),(X=191.603394,Y=60.000000,Z=49.710308),(X=191.603394,Y=51.500000,Z=58.210308),(X=193.867096,Y=60.000000,Z=-16.440151),(X=193.867096,Y=60.000000,Z=47.446598),(X=195.000000,Y=58.867100,Z=-16.440151),(X=195.000000,Y=58.867100,Z=47.446598),(X=195.000000,Y=51.500000,Z=-23.807251),(X=195.000000,Y=51.500000,Z=54.813698)),IndexData=(13,3,12,0,2,3,1,6,0,5,2,0,5,12,2,12,3,2,5,10,12,4,10,5,8,4,6,7,13,6,1,3,6,1,0,3,11,13,10,13,12,10,7,3,13,7,6,3,11,6,13,9,8,6,4,0,6,4,5,0,8,10,4,8,11,10,9,11,8,9,6,11),ElemBox=(Min=(X=45.000000,Y=51.500000,Z=-29.368891),Max=(X=195.000000,Y=60.000000,Z=58.210308),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-80.000000,Y=23.360001,Z=183.820435),(X=-80.000000,Y=23.360001,Z=206.179535),(X=-80.000000,Y=11.179540,Z=171.639984),(X=-80.000000,Y=11.179540,Z=218.359985),(X=-80.000000,Y=-11.179540,Z=171.639984),(X=-80.000000,Y=-11.179540,Z=218.359985),(X=-80.000000,Y=-23.360001,Z=183.820435),(X=-80.000000,Y=-23.360001,Z=206.179535),(X=-71.360008,Y=11.179540,Z=162.999985),(X=-71.360008,Y=11.179540,Z=226.999985),(X=-71.360008,Y=-11.179540,Z=162.999985),(X=-71.360008,Y=-11.179540,Z=226.999985),(X=-71.360001,Y=32.000000,Z=183.820435),(X=-71.360001,Y=32.000000,Z=206.179535),(X=-71.360001,Y=-32.000000,Z=183.820435),(X=-71.360001,Y=-32.000000,Z=206.179535),(X=-69.284721,Y=32.000000,Z=181.745163),(X=-69.284721,Y=32.000000,Z=208.254807),(X=-69.284721,Y=13.254830,Z=162.999985),(X=-69.284721,Y=13.254830,Z=226.999985),(X=-69.284721,Y=-13.254830,Z=162.999985),(X=-69.284721,Y=-13.254830,Z=226.999985),(X=-69.284721,Y=-32.000000,Z=181.745163),(X=-69.284721,Y=-32.000000,Z=208.254807),(X=65.486298,Y=32.000000,Z=181.745163),(X=65.486298,Y=32.000000,Z=208.254807),(X=65.486298,Y=13.254830,Z=162.999985),(X=65.486298,Y=13.254830,Z=226.999985),(X=65.486298,Y=-13.254830,Z=162.999985),(X=65.486298,Y=-13.254830,Z=226.999985),(X=65.486298,Y=-32.000000,Z=181.745163),(X=65.486298,Y=-32.000000,Z=208.254807),(X=68.800003,Y=32.000000,Z=185.058853),(X=68.800003,Y=32.000000,Z=204.941116),(X=68.800003,Y=9.941130,Z=162.999985),(X=68.800003,Y=9.941130,Z=226.999985),(X=68.800003,Y=-9.941130,Z=162.999985),(X=68.800003,Y=-9.941130,Z=226.999985),(X=68.800003,Y=-32.000000,Z=185.058853),(X=68.800003,Y=-32.000000,Z=204.941116),(X=80.000000,Y=20.799999,Z=185.058853),(X=80.000000,Y=20.799999,Z=204.941116),(X=80.000000,Y=9.941130,Z=174.199982),(X=80.000000,Y=9.941130,Z=215.799988),(X=80.000000,Y=-9.941130,Z=174.199982),(X=80.000000,Y=-9.941130,Z=215.799988),(X=80.000000,Y=-20.799999,Z=185.058853),(X=80.000000,Y=-20.799999,Z=204.941116)),IndexData=(27,17,19,6,5,0,13,1,19,8,2,18,31,29,23,21,23,29,38,46,39,47,46,43,34,36,26,27,19,29,4,2,8,20,26,36,42,36,34,32,33,40,3,1,5,15,7,6,14,15,6,15,30,23,14,22,15,28,20,36,18,26,20,25,24,17,2,0,18,2,6,0,10,4,8,8,18,20,11,21,19,21,29,19,11,5,21,3,5,11,33,43,41,33,24,25,25,17,27,41,43,40,33,35,43,45,47,43,37,43,35,35,27,29,39,46,47,31,23,30,39,37,29,37,35,29,24,26,18,32,24,33,46,40,43,44,42,46,39,47,45,39,45,37,39,29,31,45,43,37,38,39,30,39,31,30,44,46,38,28,36,38,42,40,46,32,40,42,44,36,42,44,38,36,1,0,5,12,18,0,3,19,1,9,3,11,9,19,3,9,11,19,16,24,18,12,0,1,33,25,27,33,27,35,32,42,34,33,41,40,32,26,24,32,34,26,16,17,24,12,16,18,12,17,16,13,12,1,13,17,12,13,19,17,7,5,6,7,21,5,15,21,7,15,23,21,22,30,15,22,20,30,14,20,22,14,6,20,28,30,20,28,38,30,4,6,2,4,20,6,10,20,4,10,8,20),ElemBox=(Min=(X=-80.000000,Y=-32.000000,Z=162.999985),Max=(X=80.000000,Y=32.000000,Z=226.999985),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-108.000366,Y=116.999634,Z=194.999985),(X=-108.000366,Y=116.999634,Z=195.127731),(X=-108.000366,Y=106.504593,Z=205.622772),(X=-108.000366,Y=106.376839,Z=184.377182),(X=-108.000366,Y=-106.376839,Z=205.622772),(X=-108.000366,Y=-106.504593,Z=184.377182),(X=-108.000366,Y=-116.999634,Z=194.872238),(X=-108.000366,Y=-116.999634,Z=194.999985),(X=-107.873970,Y=106.504593,Z=205.749176),(X=-107.873970,Y=106.376839,Z=184.250793),(X=-107.873970,Y=-106.376839,Z=205.749176),(X=-107.873970,Y=-106.504593,Z=184.250793),(X=-105.078941,Y=119.921059,Z=195.127731),(X=-105.078941,Y=109.299606,Z=205.749176),(X=-105.078941,Y=-109.299606,Z=184.250793),(X=-105.078941,Y=-119.921059,Z=194.872238),(X=-105.048813,Y=119.951187,Z=195.097595),(X=-105.048813,Y=109.299606,Z=205.749176),(X=-105.048813,Y=-109.299606,Z=184.250793),(X=-105.048813,Y=-119.951187,Z=194.902374),(X=-105.000000,Y=120.000000,Z=194.999985),(X=-105.000000,Y=-120.000000,Z=194.999985),(X=-104.951347,Y=119.951347,Z=194.902679),(X=-104.951347,Y=109.299461,Z=184.250793),(X=-104.951347,Y=-109.299461,Z=205.749176),(X=-104.951347,Y=-119.951347,Z=195.097290),(X=-104.921799,Y=119.921799,Z=194.873123),(X=-104.921799,Y=109.299461,Z=184.250793),(X=-104.921799,Y=-109.299461,Z=205.749176),(X=-104.921799,Y=-119.921799,Z=195.126846),(X=-86.889191,Y=91.266853,Z=184.250793),(X=-86.889191,Y=91.139999,Z=205.749176),(X=-86.889191,Y=-91.139999,Z=184.250793),(X=-86.889191,Y=-91.266853,Z=205.749176),(X=-82.500000,Y=97.500000,Z=194.873123),(X=-82.500000,Y=97.500000,Z=194.999985),(X=-82.500000,Y=91.266853,Z=188.639984),(X=-82.500000,Y=91.139999,Z=201.359985),(X=-82.500000,Y=-91.139999,Z=188.639984),(X=-82.500000,Y=-91.266853,Z=201.359985),(X=-82.500000,Y=-97.500000,Z=194.999985),(X=-82.500000,Y=-97.500000,Z=195.126846)),IndexData=(35,20,31,33,28,41,28,31,8,17,8,31,26,20,35,39,41,35,41,36,35,38,36,41,38,32,36,3,7,0,27,30,9,3,22,23,30,26,34,34,26,35,22,20,26,3,20,22,30,34,36,34,35,36,10,4,7,11,3,9,12,13,17,17,31,20,13,8,17,12,8,13,6,7,3,3,0,20,12,20,0,16,12,17,16,20,12,16,17,20,1,12,0,1,8,12,38,21,32,40,38,41,40,21,38,40,41,21,29,28,24,24,28,8,33,31,28,39,33,41,39,31,33,37,39,35,25,29,24,7,1,0,29,41,28,29,21,41,25,21,29,25,24,21,37,31,39,37,35,31,30,32,9,30,36,32,27,26,30,23,27,9,23,26,27,23,22,26,10,7,24,7,21,24,11,9,32,3,23,9,5,3,11,18,11,32,19,15,18,18,32,21,14,11,18,15,14,18,6,15,7,15,21,7,19,21,15,19,18,21,5,6,3,5,11,14,5,15,6,5,14,15,4,1,7,2,4,8,10,8,4,10,24,8,2,1,4,2,8,1),ElemBox=(Min=(X=-108.000366,Y=-120.000000,Z=184.250793),Max=(X=-82.500000,Y=120.000000,Z=205.749176),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-12.000000,Y=4.970560,Z=117.500000),(X=-12.000000,Y=4.970560,Z=165.500000),(X=-12.000000,Y=-4.970560,Z=117.500000),(X=-12.000000,Y=-4.970560,Z=165.500000),(X=-4.970560,Y=12.000000,Z=117.500000),(X=-4.970560,Y=12.000000,Z=165.500000),(X=-4.970560,Y=-12.000000,Z=117.500000),(X=-4.970560,Y=-12.000000,Z=165.500000),(X=4.970560,Y=12.000000,Z=117.500000),(X=4.970560,Y=12.000000,Z=165.500000),(X=4.970560,Y=-12.000000,Z=117.500000),(X=4.970560,Y=-12.000000,Z=165.500000),(X=12.000000,Y=4.970560,Z=117.500000),(X=12.000000,Y=4.970560,Z=165.500000),(X=12.000000,Y=-4.970560,Z=117.500000),(X=12.000000,Y=-4.970560,Z=165.500000)),IndexData=(3,11,1,0,14,6,2,0,6,12,13,14,15,13,11,10,11,6,13,1,11,5,1,13,4,12,0,12,14,0,2,1,0,3,1,2,5,4,1,4,0,1,8,12,4,8,13,12,5,8,4,9,5,13,9,8,5,9,13,8,10,14,11,10,6,14,7,3,6,3,2,6,7,11,3,7,6,11,15,14,13,15,11,14),ElemBox=(Min=(X=-12.000000,Y=-12.000000,Z=117.500000),Max=(X=12.000000,Y=12.000000,Z=165.500000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-415.000000,Y=-0.000000,Z=105.799995),(X=-415.000000,Y=-0.000000,Z=164.199997),(X=-412.000000,Y=3.000000,Z=105.799995),(X=-412.000000,Y=3.000000,Z=164.199997),(X=-412.000000,Y=-3.000000,Z=105.799995),(X=-412.000000,Y=-3.000000,Z=164.199997),(X=-385.700012,Y=3.000000,Z=79.500000),(X=-385.700012,Y=3.000000,Z=190.500000),(X=-385.700012,Y=-0.000000,Z=76.500000),(X=-385.700012,Y=-0.000000,Z=193.500000),(X=-385.700012,Y=-3.000000,Z=79.500000),(X=-385.700012,Y=-3.000000,Z=190.500000),(X=-371.000000,Y=3.000000,Z=79.500000),(X=-371.000000,Y=3.000000,Z=190.500000),(X=-371.000000,Y=-0.000000,Z=76.500000),(X=-371.000000,Y=-0.000000,Z=193.500000),(X=-371.000000,Y=-3.000000,Z=79.500000),(X=-371.000000,Y=-3.000000,Z=190.500000)),IndexData=(7,13,2,6,8,0,6,0,2,10,16,5,5,1,0,1,2,0,11,5,16,4,10,5,15,16,13,3,7,2,10,8,16,10,0,8,4,0,10,4,5,0,12,6,13,13,6,2,12,13,16,17,15,11,7,9,13,7,1,9,3,1,7,3,2,1,12,8,6,14,12,16,14,8,12,14,16,8,11,1,5,11,9,1,15,9,11,15,13,9,17,16,15,17,11,16),ElemBox=(Min=(X=-415.000000,Y=-3.000000,Z=76.500000),Max=(X=-371.000000,Y=3.000000,Z=193.500000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-364.000000,Y=153.401245,Z=74.462723),(X=-364.000000,Y=153.401245,Z=75.537277),(X=-364.000000,Y=150.938522,Z=72.000000),(X=-364.000000,Y=150.938522,Z=78.000000),(X=-364.000000,Y=-150.938522,Z=72.000000),(X=-364.000000,Y=-150.938522,Z=78.000000),(X=-364.000000,Y=-153.401245,Z=74.462723),(X=-364.000000,Y=-153.401245,Z=75.537277),(X=-363.000000,Y=150.938522,Z=71.000000),(X=-363.000000,Y=150.938522,Z=79.000000),(X=-363.000000,Y=-150.938522,Z=71.000000),(X=-363.000000,Y=-150.938522,Z=79.000000),(X=-357.938507,Y=159.462723,Z=74.462723),(X=-357.938507,Y=159.462723,Z=75.537277),(X=-357.938507,Y=156.000000,Z=71.000000),(X=-357.938507,Y=156.000000,Z=79.000000),(X=-357.938507,Y=-156.000000,Z=71.000000),(X=-357.938507,Y=-156.000000,Z=79.000000),(X=-357.938507,Y=-159.462723,Z=74.462723),(X=-357.938507,Y=-159.462723,Z=75.537277),(X=-357.401245,Y=160.000000,Z=75.000000),(X=-357.401245,Y=-160.000000,Z=75.000000),(X=-351.654297,Y=160.000000,Z=75.000000),(X=-351.654297,Y=-160.000000,Z=75.000000),(X=-351.415527,Y=159.761230,Z=74.761230),(X=-351.415527,Y=159.761230,Z=75.238770),(X=-351.415527,Y=156.000000,Z=71.000000),(X=-351.415527,Y=156.000000,Z=79.000000),(X=-351.415527,Y=-156.000000,Z=71.000000),(X=-351.415527,Y=-156.000000,Z=79.000000),(X=-351.415527,Y=-159.761230,Z=74.761230),(X=-351.415527,Y=-159.761230,Z=75.238770),(X=-313.632477,Y=118.216957,Z=71.000000),(X=-313.632477,Y=118.216957,Z=79.000000),(X=-313.632477,Y=-118.216957,Z=71.000000),(X=-313.632477,Y=-118.216957,Z=79.000000),(X=-310.000000,Y=118.345703,Z=74.761230),(X=-310.000000,Y=118.345703,Z=75.238770),(X=-310.000000,Y=118.216957,Z=74.632492),(X=-310.000000,Y=118.216957,Z=75.367508),(X=-310.000000,Y=-118.216957,Z=74.632492),(X=-310.000000,Y=-118.216957,Z=75.367508),(X=-310.000000,Y=-118.345703,Z=74.761230),(X=-310.000000,Y=-118.345703,Z=75.238770)),IndexData=(3,1,6,16,28,21,13,1,9,36,38,32,39,37,33,37,25,33,22,24,20,14,26,8,15,9,33,27,15,33,26,32,8,34,40,42,32,10,8,31,19,21,26,24,32,26,20,24,7,5,6,37,41,38,42,40,41,28,10,32,30,21,28,17,29,11,40,38,41,40,32,38,34,42,30,34,30,28,34,32,40,34,28,32,5,11,3,2,6,1,13,9,15,15,25,20,27,25,15,27,33,25,22,25,24,22,20,25,37,24,25,36,37,38,39,41,37,39,33,41,36,24,37,36,32,24,11,33,9,29,35,11,7,19,11,18,21,6,0,1,20,0,2,1,3,9,1,3,11,9,13,20,1,13,15,20,4,2,10,2,8,10,0,8,2,12,8,0,23,31,21,31,30,42,7,11,5,5,3,6,43,42,41,43,31,42,23,30,31,23,21,30,4,6,2,4,10,6,35,33,11,35,41,33,29,31,35,29,19,31,17,19,29,17,11,19,14,20,26,12,14,8,12,20,14,12,0,20,7,21,19,7,6,21,16,10,28,18,16,21,18,10,16,18,6,10,43,35,31,43,41,35),ElemBox=(Min=(X=-364.000000,Y=-160.000000,Z=71.000000),Max=(X=-310.000000,Y=160.000000,Z=79.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=57.000000,Y=-88.757362,Z=69.999992),(X=57.000000,Y=-88.757362,Z=111.999992),(X=57.000000,Y=-91.242638,Z=69.999992),(X=57.000000,Y=-91.242638,Z=111.999992),(X=58.757359,Y=-87.000000,Z=69.999992),(X=58.757359,Y=-87.000000,Z=111.999992),(X=58.757359,Y=-93.000000,Z=69.999992),(X=58.757359,Y=-93.000000,Z=111.999992),(X=61.242649,Y=-87.000000,Z=69.999992),(X=61.242649,Y=-87.000000,Z=111.999992),(X=61.242649,Y=-93.000000,Z=69.999992),(X=61.242649,Y=-93.000000,Z=111.999992),(X=63.000000,Y=-88.757362,Z=69.999992),(X=63.000000,Y=-88.757362,Z=111.999992),(X=63.000000,Y=-91.242638,Z=69.999992),(X=63.000000,Y=-91.242638,Z=111.999992)),IndexData=(7,11,1,0,14,6,2,0,6,12,8,9,15,9,11,10,11,6,9,1,11,4,9,8,4,8,0,8,14,0,12,14,8,15,11,14,2,1,0,3,7,1,5,4,1,4,0,1,5,9,4,5,1,9,10,14,11,10,6,14,7,6,11,7,2,6,3,2,7,3,1,2,13,15,12,15,14,12,13,9,15,13,12,9),ElemBox=(Min=(X=57.000000,Y=-93.000000,Z=69.999992),Max=(X=63.000000,Y=-87.000000,Z=111.999992),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=7.000000,Y=-88.757362,Z=69.999992),(X=7.000000,Y=-88.757362,Z=111.999992),(X=7.000000,Y=-91.242638,Z=69.999992),(X=7.000000,Y=-91.242638,Z=111.999992),(X=8.757360,Y=-87.000000,Z=69.999992),(X=8.757360,Y=-87.000000,Z=111.999992),(X=8.757360,Y=-93.000000,Z=69.999992),(X=8.757360,Y=-93.000000,Z=111.999992),(X=11.242640,Y=-87.000000,Z=69.999992),(X=11.242640,Y=-87.000000,Z=111.999992),(X=11.242640,Y=-93.000000,Z=69.999992),(X=11.242640,Y=-93.000000,Z=111.999992),(X=13.000000,Y=-88.757362,Z=69.999992),(X=13.000000,Y=-88.757362,Z=111.999992),(X=13.000000,Y=-91.242638,Z=69.999992),(X=13.000000,Y=-91.242638,Z=111.999992)),IndexData=(7,11,1,0,14,6,2,0,6,12,13,14,15,13,11,10,11,6,13,1,11,5,1,13,4,12,0,12,14,0,2,1,0,3,7,1,5,4,1,4,0,1,8,12,4,8,13,12,5,8,4,9,5,13,9,8,5,9,13,8,10,14,11,10,6,14,7,6,11,7,2,6,3,2,7,3,1,2,15,14,13,15,11,14),ElemBox=(Min=(X=7.000000,Y=-93.000000,Z=69.999992),Max=(X=13.000000,Y=-87.000000,Z=111.999992),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-43.000000,Y=-88.757362,Z=69.999992),(X=-43.000000,Y=-88.757362,Z=111.999992),(X=-43.000000,Y=-91.242638,Z=69.999992),(X=-43.000000,Y=-91.242638,Z=111.999992),(X=-41.242641,Y=-87.000000,Z=69.999992),(X=-41.242641,Y=-87.000000,Z=111.999992),(X=-41.242641,Y=-93.000000,Z=69.999992),(X=-41.242641,Y=-93.000000,Z=111.999992),(X=-38.757359,Y=-87.000000,Z=69.999992),(X=-38.757359,Y=-87.000000,Z=111.999992),(X=-38.757359,Y=-93.000000,Z=69.999992),(X=-38.757359,Y=-93.000000,Z=111.999992),(X=-37.000000,Y=-88.757362,Z=69.999992),(X=-37.000000,Y=-88.757362,Z=111.999992),(X=-37.000000,Y=-91.242638,Z=69.999992),(X=-37.000000,Y=-91.242638,Z=111.999992)),IndexData=(7,11,1,0,14,6,2,0,6,12,13,14,15,13,11,10,11,6,13,1,11,5,1,13,4,12,0,12,14,0,2,1,0,3,7,1,5,4,1,4,0,1,8,12,4,8,13,12,5,8,4,9,5,13,9,8,5,9,13,8,10,14,11,10,6,14,7,6,11,7,2,6,3,2,7,3,1,2,15,14,13,15,11,14),ElemBox=(Min=(X=-43.000000,Y=-93.000000,Z=69.999992),Max=(X=-37.000000,Y=-87.000000,Z=111.999992),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=57.000000,Y=91.242638,Z=69.999992),(X=57.000000,Y=91.242638,Z=111.999992),(X=57.000000,Y=88.757362,Z=69.999992),(X=57.000000,Y=88.757362,Z=111.999992),(X=58.757359,Y=93.000000,Z=69.999992),(X=58.757359,Y=93.000000,Z=111.999992),(X=58.757359,Y=87.000000,Z=69.999992),(X=58.757359,Y=87.000000,Z=111.999992),(X=61.242649,Y=93.000000,Z=69.999992),(X=61.242649,Y=93.000000,Z=111.999992),(X=61.242649,Y=87.000000,Z=69.999992),(X=61.242649,Y=87.000000,Z=111.999992),(X=63.000000,Y=91.242638,Z=69.999992),(X=63.000000,Y=91.242638,Z=111.999992),(X=63.000000,Y=88.757362,Z=69.999992),(X=63.000000,Y=88.757362,Z=111.999992)),IndexData=(10,6,14,0,8,14,6,0,14,4,5,8,9,5,13,12,13,14,5,1,13,5,0,1,9,8,5,9,13,8,2,6,7,7,6,10,11,7,10,11,10,14,3,2,7,7,13,1,11,13,7,15,11,14,15,13,11,15,14,13,4,0,5,4,8,0,12,8,13,12,14,8,2,0,6,2,1,0,3,1,2,3,7,1),ElemBox=(Min=(X=57.000000,Y=87.000000,Z=69.999992),Max=(X=63.000000,Y=93.000000,Z=111.999992),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=7.000000,Y=91.242638,Z=69.999992),(X=7.000000,Y=91.242638,Z=111.999992),(X=7.000000,Y=88.757362,Z=69.999992),(X=7.000000,Y=88.757362,Z=111.999992),(X=8.757360,Y=93.000000,Z=69.999992),(X=8.757360,Y=93.000000,Z=111.999992),(X=8.757360,Y=87.000000,Z=69.999992),(X=8.757360,Y=87.000000,Z=111.999992),(X=11.242640,Y=93.000000,Z=69.999992),(X=11.242640,Y=93.000000,Z=111.999992),(X=11.242640,Y=87.000000,Z=69.999992),(X=11.242640,Y=87.000000,Z=111.999992),(X=13.000000,Y=91.242638,Z=69.999992),(X=13.000000,Y=91.242638,Z=111.999992),(X=13.000000,Y=88.757362,Z=69.999992),(X=13.000000,Y=88.757362,Z=111.999992)),IndexData=(7,11,1,0,14,6,2,0,6,12,13,14,15,13,11,10,11,6,13,1,11,5,1,13,4,12,0,12,14,0,2,1,0,3,7,1,5,4,1,4,0,1,8,12,4,8,13,12,5,8,4,9,5,13,9,8,5,9,13,8,10,14,11,10,6,14,7,6,11,7,2,6,3,2,7,3,1,2,15,14,13,15,11,14),ElemBox=(Min=(X=7.000000,Y=87.000000,Z=69.999992),Max=(X=13.000000,Y=93.000000,Z=111.999992),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-43.000000,Y=91.242638,Z=69.999992),(X=-43.000000,Y=91.242638,Z=111.999992),(X=-43.000000,Y=88.757362,Z=69.999992),(X=-43.000000,Y=88.757362,Z=111.999992),(X=-41.242641,Y=93.000000,Z=69.999992),(X=-41.242641,Y=93.000000,Z=111.999992),(X=-41.242641,Y=87.000000,Z=69.999992),(X=-41.242641,Y=87.000000,Z=111.999992),(X=-38.757359,Y=93.000000,Z=69.999992),(X=-38.757359,Y=93.000000,Z=111.999992),(X=-38.757359,Y=87.000000,Z=69.999992),(X=-38.757359,Y=87.000000,Z=111.999992),(X=-37.000000,Y=91.242638,Z=69.999992),(X=-37.000000,Y=91.242638,Z=111.999992),(X=-37.000000,Y=88.757362,Z=69.999992),(X=-37.000000,Y=88.757362,Z=111.999992)),IndexData=(10,6,14,0,8,14,6,0,14,4,5,8,9,5,13,12,13,14,5,1,13,5,0,1,9,8,5,9,13,8,2,6,7,11,6,10,11,10,14,15,11,14,7,11,1,11,13,1,15,13,11,15,14,13,7,6,11,3,2,7,4,0,5,4,8,0,12,8,13,12,14,8,2,0,6,2,1,0,3,1,2,3,7,1),ElemBox=(Min=(X=-43.000000,Y=87.000000,Z=69.999992),Max=(X=-37.000000,Y=93.000000,Z=111.999992),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=183.500000,Y=35.000000,Z=67.500000),(X=183.500000,Y=35.000000,Z=102.500000),(X=183.500000,Y=-35.000000,Z=67.500000),(X=183.500000,Y=-35.000000,Z=102.500000),(X=186.500000,Y=35.000000,Z=67.500000),(X=186.500000,Y=35.000000,Z=102.500000),(X=186.500000,Y=-35.000000,Z=67.500000),(X=186.500000,Y=-35.000000,Z=102.500000)),IndexData=(0,1,5,7,3,2,2,1,0,4,2,0,3,1,2,3,5,1,7,5,3,4,0,5,6,4,7,4,5,7,6,2,4,6,7,2),ElemBox=(Min=(X=183.500000,Y=-35.000000,Z=67.500000),Max=(X=186.500000,Y=35.000000,Z=102.500000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)",
+          "(VertexData=((X=-75.000000,Y=480.500000,Z=116.835991),(X=-75.000000,Y=480.500000,Z=117.141296),(X=-75.000000,Y=-480.500000,Z=116.835991),(X=-75.000000,Y=-480.500000,Z=117.141296),(X=-73.142036,Y=482.357971,Z=114.978027),(X=-73.142036,Y=-482.357971,Z=114.978027),(X=-70.164009,Y=482.357971,Z=112.000000),(X=-70.164009,Y=-482.357971,Z=112.000000),(X=-68.609283,Y=486.890717,Z=123.532005),(X=-68.609283,Y=-486.890717,Z=123.532005),(X=-64.141296,Y=486.890717,Z=128.000000),(X=-64.141296,Y=-486.890717,Z=128.000000),(X=-30.500000,Y=525.000000,Z=114.978027),(X=-30.500000,Y=525.000000,Z=123.532005),(X=-30.500000,Y=-525.000000,Z=114.978027),(X=-30.500000,Y=-525.000000,Z=123.532005),(X=-27.521971,Y=525.000000,Z=112.000000),(X=-27.521971,Y=-525.000000,Z=112.000000),(X=-26.032009,Y=525.000000,Z=128.000000),(X=-26.032009,Y=-525.000000,Z=128.000000),(X=84.938019,Y=525.000000,Z=128.000000),(X=84.938019,Y=-525.000000,Z=128.000000),(X=90.544441,Y=525.000000,Z=112.000000),(X=90.544441,Y=-525.000000,Z=112.000000),(X=95.000000,Y=525.000000,Z=116.455559),(X=95.000000,Y=525.000000,Z=117.938019),(X=95.000000,Y=-525.000000,Z=116.455559),(X=95.000000,Y=-525.000000,Z=117.938019)),IndexData=(13,18,12,15,11,9,1,10,8,9,11,3,18,25,12,21,18,10,13,10,18,16,6,12,20,21,25,23,21,14,26,27,23,17,7,23,24,22,25,22,12,25,24,23,22,27,24,25,20,18,21,20,25,18,7,6,23,6,22,23,4,0,1,4,1,8,4,8,13,8,10,13,16,22,6,16,12,22,7,0,6,2,0,7,17,14,7,17,23,14,27,21,23,27,25,21,26,24,27,26,23,24,2,3,0,1,3,10,11,10,3,11,21,10,15,19,11,5,7,14,19,21,11,19,14,21,15,14,19,5,14,15,1,0,3,4,13,12,4,6,0,4,12,6,5,2,7,5,15,9,5,3,2,5,9,3),ElemBox=(Min=(X=-75.000000,Y=-525.000000,Z=112.000000),Max=(X=95.000000,Y=525.000000,Z=128.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)"
+        ]
+      }
+    },
+    "mooring": {
+      "component_tag": "seaplane-part:Hull",
+      "socket_name": "MooringSocket",
+      "in_physics": {
+        "location_cm": [
+          390.0,
+          -0.0,
+          4.999999046325684
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "reload_receipt": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1j-mooring-socket-fresh-audit-2\\builder.json"
+    },
+    "supports": [
+      {
+        "name": "COLQSMNAVDockCrossarm",
+        "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Dock_Crossarm",
+        "world_pose": {
+          "location_cm": [
+            8065.000152587891,
+            -15219.999694824219,
+            120.00000476837158
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        "role": "query",
+        "collision_facts": {
+          "complexity": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>",
+          "convex_bounds": [],
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "box": 0,
+            "capsule": 0,
+            "level_set": 0,
+            "ml_level_set": 0,
+            "skinned_level_set": 0,
+            "skinned_triangle_mesh": 0,
+            "sphere": 0,
+            "tapered_capsule": 0
+          },
+          "simple_count": 0
+        },
+        "bounds_cm": [
+          [
+            -0.000762939453125,
+            -100,
+            -18.00000762939453
+          ],
+          [
+            509.9998474121094,
+            100,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "SMNAVDockCrossarm",
+        "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_Crossarm",
+        "world_pose": {
+          "location_cm": [
+            8065.000152587891,
+            -15219.999694824219,
+            120.00000476837158
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ]
+        },
+        "role": "render",
+        "collision_facts": {
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+          "convex_bounds": [],
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "box": 0,
+            "capsule": 0,
+            "level_set": 0,
+            "ml_level_set": 0,
+            "skinned_level_set": 0,
+            "skinned_triangle_mesh": 0,
+            "sphere": 0,
+            "tapered_capsule": 0
+          },
+          "simple_count": 0
+        },
+        "bounds_cm": [
+          [
+            -0.000762939453125,
+            -100,
+            -18.00000762939453
+          ],
+          [
+            509.9998474121094,
+            100,
+            0
+          ]
+        ]
+      }
+    ],
+    "clearance_receipt": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-runtime-boarding-source-v1\\clearance-verification.json",
+    "frozen_assets": {
+      "/Game/SeaplaneVR/Aircraft/Journey/Traversal_V1/SM_S21_CockpitTraversal": "4216b5fe5338da673535f86f2ad10b21596e32e80bf34523662eb0b68ce5ba13",
+      "/Game/SeaplaneVR/Aircraft/Journey/SM_S21_JourneyHull": "50605c387ab7ae50ccfd0d40d912ec8ad9410ffa06d6ed985cbf1cd4f444cdc2",
+      "/Game/SeaplaneVR/Fixtures/Journey/BP_S21_JourneyFixture": "26c00a2553058aefaf557b2ab86ba882931f24daafcb963ade3e9ac2c2eeae5f",
+      "/Game/SeaplaneVR/Aircraft/Journey/BP_S21_Journey": "f3a38e371339b2172ce26ce3d02581be3da6b85a7360145a83e36516d6e785eb",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/AileronL_L1": "81a3cb699fbed57cd9202c54fbce8769add01c393b3041faa8f184dd2ef12fcd",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/AileronR_L1": "044a16acb2bbb990a497fd63320cf03ace851f846f41a234cf8270f346257cb1",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/CockpitWell_L1_Cockpit": "4230929c542ba9ba02819edcdbc4f52d27f9ce5e717a7854d7428f888bc4f988",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Elevator_L1_Tail": "779de84463196aa982aa150be151e2dd8a0f40825d56fb9a65d531033bdc079b",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Fin_L1_Tail": "ee34ca4c772b7e8276efbd7bc4a302175b65056e43a5cda5a6e6973a36d69dce",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/FloatL_L1": "0f6dd6a875c4750e94278dc739ea6ac439d8f39bac4da4a2fa28e6af3daa3b63",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/FloatR_L1": "e08bbadf3c870e3b03a01eae747d2fddfbb58d13dcf2ff92e641d5cb798134c2",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/FloatStrutL": "450dbdfb978974f70eeea7ff38bab1c4467d3e69431a4ff64ad9b35fa83023cd",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/FloatStrutR": "4dc1b92ebe32ff24a3eb7e8dc429b555e457091350daa3f64292ea143103514a",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Nacelle_L1": "a6307dd992a4a72f78f466c0dc4b9182dded6be8c6a710d618fa3b4a0b2c2eef",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Panel_L1_Cockpit": "d412afad79904db3411ae01449d1764f0df1d1d9aba71748ef4f021977db807c",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/PropDisc": "4b42c639a40d26fa5e1f8492b71bb69ce81c5f0657e940bbc4c6ac810f60387f",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/PropHub_L1": "3581473c3bb32b9dfbf0fc0daa73b3a05e1fa45b921d24a21c475c2d767d7d32",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Pylon": "cf42c707bb5bde2dc455d64a3597ecb26606182706edba5b1a74bacc9477c6b4",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Rudder_L1_Tail": "d0057362ecf9b2ea64fb204e39b9799aeb55103a9b32ebcbb5e341f9ed3779ef",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Seat_L1_Cockpit": "7a4adbba8e552aba0df04a5a7a623e28812ede5153fba9072de495bd27df1dbb",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Stabiliser_L1_Tail": "4f8d57ef4d3ce97b1643b64fc59dd62f2c9a17775ea363095b684d7f8ff6c688",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Stick": "c9ce80e7a96c6d1bdf65bcb1402131bc1dc9a6e1aa039da1df62fbcb0de0d692",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL1": "dfaf14075eee7eca79c408cf0a06363801065df3ed0d5aecc68f0372d773f95d",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL2": "897f93490f9bf3ff9fa44c310c400afb76bb3c4d4e09f461585eeefff25939d6",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL3": "a40e7f830b3be34ee13a9dd3ea845c9389c92878bb0e527cc85720acd2de72d6",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR1": "6a3449f50297faf119c9d3c29ed802e8fd218a61c8a73f77fa04b6543b6d755f",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR2": "b530c9572c62bcd34da0c94b5ec783f5f194c481abad1f7d20facbf5c4116802",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR3": "03a5132c5cb04af9814c8439fc79b7a7129d92a0146d9fa1cd89add52128ffb9",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Throttle": "2dbaa42349db0263bd26f850c0c30f79030074bdcedb86eae02ba7d32199c516",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Windscreen": "f986685b56f4bccd7475ef8eddde954ccf85c4b3796bf17b4323227c3ddfb051",
+      "/Game/SeaplaneVR/Aircraft/S21_L1/Wing_L1": "d0aa74074b0ffd66773cda3b94c50bd673fda5091df072b4e718cd56c20e21e9",
+      "/Game/SeaplaneVR/Input/Journey/IA_Move": "ca585dee15eee5124178046f312fb733f314eefd071eb22dabff0bda76e42b5c",
+      "/Game/SeaplaneVR/Input/Journey/IA_Turn": "812ce6eeb973664619959a430a747ceb88ef291f3672bc1e0c95c15d435b695f",
+      "/Game/SeaplaneVR/Input/Journey/IA_TeleportAim": "b5796c013bd3bcb58905b12c247ca6f95b5a03aca7cb76bca2ba33f1e514cafb",
+      "/Game/SeaplaneVR/Input/Journey/IA_TeleportCommit": "6a06b9bb0ba3f3133a33e590a587dc0c8fd23b98a35e2ecd419e71e1a634f671",
+      "/Game/SeaplaneVR/Input/Journey/IA_Jump": "febc3240e32f6499c3777d41b8174728eb9f241849416394196c3d6cc9e0f570",
+      "/Game/SeaplaneVR/Input/Journey/IA_GrabLeft": "c736ffca92209a6591f11239d8656f594a447ae07c5362853ab89d13dbf0fdac",
+      "/Game/SeaplaneVR/Input/Journey/IA_GrabRight": "e261cc4c43c9ef6a6e52e28ed1467c7c35e8737a86cd06b3abe7ac39c1c6fd85",
+      "/Game/SeaplaneVR/Input/Journey/IA_UseLeft": "fe15429e3eab304978a2e2f4071d12384bed38702625b19ba51f87a347831eb9",
+      "/Game/SeaplaneVR/Input/Journey/IA_UseRight": "0e92a5a0c2d34696d79742482636e3b08925b2d328d552df0563b4091cff65f5",
+      "/Game/SeaplaneVR/Input/Journey/IA_Menu": "21f4fa68d7e23b8e06c120be306ec7192a3bb73ebc2ef2244679bba82eaf7c6e",
+      "/Game/SeaplaneVR/Input/Journey/IA_Recenter": "54b7301a61e85db049e40612d9736dd9d8c7b4eb1e0e1fb84d213fdbb43bb6da",
+      "/Game/SeaplaneVR/Input/Journey/IA_FlightPitchRoll": "55b0cc471832690be944a231bee8329d31fde510c10057b54a5d2b2db8a402d4",
+      "/Game/SeaplaneVR/Input/Journey/IA_FlightYaw": "d10407e43b437dfcee56405821f1a2e064c156843ab3258c8367974cf57c6972",
+      "/Game/SeaplaneVR/Input/Journey/IA_Throttle": "d9ae389ce1ddb34737fdf7d711507f40321e11111b81f7f17849455e8eba956f",
+      "/Game/SeaplaneVR/Input/Journey/IA_TrimUp": "17f59e02f1ffd28fbb1413140a6ea43665a9002792df02586e5c6287a13501e3",
+      "/Game/SeaplaneVR/Input/Journey/IA_TrimDown": "f2a9e6b939e0658956ab4c85cc5708c7b7c7c3f90b63e69df0ef6264b680e639",
+      "/Game/SeaplaneVR/Input/Journey/IA_QuickStart": "b2158a325a1637ccf827078f96a316f19640759a5d76538960385d0deb1fe82b",
+      "/Game/SeaplaneVR/Input/Journey/IA_MoorToggle": "4abd9cf481fb2739b84d601372f50d6bef46877c0e5e562fcb2e7797a74eb3fe",
+      "/Game/SeaplaneVR/Input/Journey/IA_ExitVehicle": "d091d08c79f2c1c5cff6361f48dd35bed96eb83151c30a6eedb9d32bc92a7874",
+      "/Game/SeaplaneVR/Input/Journey/IA_Reset": "b409cc44aaa183914cadd497fe4206dd895639ad90325c7d112acc391ad413c8",
+      "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global": "0b435b9fca9cb9e24a393a0f02566c1868f2c90b51e30876bd5986344a848275",
+      "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot": "71938388a3af3a4f99466423e2c38d40843d5eb67f0f5695d2cecada625fedb9",
+      "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit": "2552dd6c28137c95fff9ce436d42ab7f3733c3d7524ab71469f2910132f33f76",
+      "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight": "c614314a05a5226694fb0200c19b2f0cff18ea493ed47f23f1e79be057d16e6d",
+      "/Game/SeaplaneVR/Input/Journey/IMC_UI": "ffd602d2171900018b0397ea284b22b363e347ecb551379078b9938532489171",
+      "/Game/SeaplaneVR/Input/Journey/IMC_Debug": "cf061c5364238d1834deae4b2038cbc669a7b374245d4416af680543bf16f036",
+      "/Game/SeaplaneVR/Input/Journey/DA_JourneyInput": "3416eb203d8a9922830ecb96d7414174df4646d5d19a07fe85a02fe201379620",
+      "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Dock_Crossarm": "b86d98eb7d1cd357531f20fd260f5812a04e615db1ab8915f1c4aea5e2c117d4",
+      "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_Crossarm": "aab0aedf0ac1edce2be1edbbc0114caf64f4f6b69b5982a858b2788d10018536"
+    },
+    "frozen_files": {
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-runtime-boarding-source-v1\\runtime-profile.json": "eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-runtime-boarding-source-v1\\S21_RuntimeBoarding.blend": "a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-runtime-boarding-source-v1\\source-profile.json": "77887b639b53a6e2c329a432ec97bdf759d784fa462cb6ec57b02e9351e12cc4",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-runtime-boarding-source-v1\\exports\\SM_S21_CockpitTraversal.fbx": "919f95ce1611f0c0b6dde0a54168185d23e85ad05e7d6715cca1d849aace5e84",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-runtime-boarding-source-v1\\clearance-verification.json": "6910e4c0debbf12b7574d12bb71afaeea350c8ee3e2b6240aced6a631346147c",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-runtime-boarding-source-v1\\export-verification.json": "275f4da84e937bb0b26b76ababaa8ebbda0a5ed8256c805746b3a61a56b318d6",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-runtime-boarding-source-v1\\persisted-anchor-readback-v2.json": "1d41d5fe9917ab229c78134b07a57dbe856a542e4ef2f02888c8d8ec29ab18e0",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-runtime-boarding-source-v1\\preview-pilot-v2.json": "1c9c531161224a5b6843237d80ce7b39a87df6e6accb7d3d786dc8663693bf1c",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\aircraft_profiles\\s21_boarding_traversal_v1.json": "07c7bdc57df9abd5e130099fe16cd784d8f5f6416889f6e333ef17b8fe5a78a9",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\make_journey_client_fixture.py": "77cfa8e8b7c2a6d209fab63b451528ec5cd4ddad58edfeb219da4fe659259000",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\journey_boarding_profile.py": "833b8b33f7b182adbda27ba64af7eae95c1b34e3c301254885d985e69e0bc286",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\make_journey_input.py": "2cf3ea92f540a69ca479943c50fb53b387bf25accfa5b0521d1d3bc9ba449e02",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\journey_input_profile.py": "c700d693e4bcc2f3a274eefd38eb782e4a10bf3ffd13dc0ef693f41572126dd4",
+      "D:\\CodexOffload\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVR.dll": "443a8a6ab293bff05baf8d0c46d02c7aeb7066413761a621f7c1e143faad6304",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultEngine.ini": "a699a41aee806760d36f37a6458e65a694e79bb57f017cd1ac88ffe4b7491806",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneAircraftDataAsset.h": "9c79cb4df536e8b3cd5b75e57a1a1f32dea3005fab6f52b5d4bf872044143118",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneFlightKernel.cpp": "c04c2c4fca7ec5fb3acfad3197d80a303ab8648b1a10e3832780264daec6291d",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\WaterSurfaceSubsystem.h": "801ca33a5b7be07679af452a665f505e7e11511ce42d95e9b773b375f82e7b01",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Water\\WaterSurfaceSubsystem.cpp": "76f4246fe93ebf7d30aed5c13ebccc8bb760e3c39aa64674657a3a40f995c898",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\aircraft_profiles\\journey_fixture_failed_create_2.json": "bb07010c4e27e56f68d5bb6bb2f6846eaa409afd2cff029102af39a3131ab748",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-2\\manifest.json": "598418bea816608ff2f7f67be8f4be916597bca0fe42dc84d16f3a100fdda6cb",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-2\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_JourneyClientFixture.umap": "348fbb89a0e246a7462884575663234f78b031091e0763b793d537e674e06676",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-2\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Fixtures\\Journey\\DA_JourneyFixtureAircraft.uasset": "392af3ce6972822e7baa3efb40994bb30afc02508bf641842805a5cf06afbca3",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-2\\gates\\mcp\\p1j-client-fixture-create-1\\builder-input.json": "a1149d7f1bbfa3e21627af8ecea1a766c29313e4334ab4d7609807a01797352e",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-2\\gates\\mcp\\p1j-client-fixture-create-1\\builder.json": "0af48ff5a147e6988678e32d06ff44d48c6bea66b27b3764f271adf93984679b",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-2\\gates\\mcp\\p1j-client-fixture-create-1\\receipt.json": "e61c35472ab1f5a8dc509692a37bead74afb5d6c706fed5fd206b70b1fb08745",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-2\\gates\\mcp\\p1j-client-fixture-create-2\\builder-input.json": "a1149d7f1bbfa3e21627af8ecea1a766c29313e4334ab4d7609807a01797352e",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-2\\gates\\mcp\\p1j-client-fixture-create-2\\builder.json": "2e87e686b69968cc306b9619b02a9156194e227c4a57d39823af0a1fb7d693cf",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-2\\gates\\mcp\\p1j-client-fixture-create-2\\receipt.json": "6ffdd726f856e6069ae9c50c77745ff80e400947aab3eca667be0bde46906aed",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-2\\gates\\mcp\\p1j-client-fixture-partial-inspect\\receipt.json": "787f6f498bb26c4a28b15f0cd6c4a4955006e3774307711618bd4f63621dd8f3",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\aircraft_profiles\\journey_fixture_failed_create_4.json": "7e8e2788fac1fb36d6f771a4df45225787c42b2979f23a48e7d305733ed57c13",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\manifest.json": "607d77cfd0faef297481bcef499329b010b731f0c6b9b2614cc5da40c10d1eec",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_JourneyClientFixture.umap": "3693df129b60a535f48a2ac4f5ecdbda12c249d7cce1a6d904ed04ebb2c95d5c",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Fixtures\\Journey\\DA_JourneyFixtureAircraft.uasset": "825db3d7ece81f965e11899b87f4a2c0e514788858c293db50977067c13adbb9",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\gates\\mcp\\p1j-client-fixture-create-3\\builder-input.json": "a1149d7f1bbfa3e21627af8ecea1a766c29313e4334ab4d7609807a01797352e",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\gates\\mcp\\p1j-client-fixture-create-3\\builder.json": "baf9a37e122d707f6d8a5155ea894e0d1fb8b0c2a3df2168188d1e12ea9e4147",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\gates\\mcp\\p1j-client-fixture-create-3\\receipt.json": "eadd08898995e48a717b66893d010edaf5c82ce1754684a41b0f3f59b9fbc47b",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\gates\\mcp\\p1j-client-fixture-create-4\\builder-input.json": "a1149d7f1bbfa3e21627af8ecea1a766c29313e4334ab4d7609807a01797352e",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\gates\\mcp\\p1j-client-fixture-create-4\\builder.json": "38ba33888a166df979fe9293d431bd3e856ea27c8357cceeb4ad5e17610e4656",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\gates\\mcp\\p1j-client-fixture-create-4\\receipt.json": "a5e538c3fb790896cf759de7e28770f9f43af6f02d0460658de3e713a86adb85",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\gates\\mcp\\p1j-client-fixture-partial-inspect-2\\receipt.json": "f5efbf30d6f8c931816921738274f49fad25ed52464dee57b09aa61dc3cd1c79",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\gates\\p1j-fixture-actor-find.json": "3d584d6420a8692c27f78fcbe9265fca3bd538f35310e73e8f05eec4b0e00163",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\gates\\p1j-fixture-actor-properties.json": "a27e79e5d943690a0eddf253948bd88eef0c5ee727f3eabdaf28110715b1a7ef",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-journey-client-fixture\\failed-create-4\\gates\\p1j-fixture-actor-components.json": "471be3b1262535cd173fe277bf261fa6f7dc134077508f95dc980f81d789cbd7",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1j-traversal-fresh-audit\\builder.json": "bfb1ac523a1f5e30820b15457917cff9c2dc21143c16f40a42a939380bc40f96",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\import_journey_traversal.py": "7e5794c1c3797d02e38e6c99c1ff5ac161c91858d4e0a91ed4ddac0db858e631",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\import_s21.py": "1d1109035e06d6def2d0ea1993af888cf4464bcc6ed645a00d8904e45d00c701",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1j-mooring-socket-fresh-audit-2\\builder.json": "0373dc8d7af2849992e55d803de4e2f4788bb87c58c28c87737ed4686ce17367",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\S21_L1_cockpit_recovered.blend": "64df3e8b44f4c0255daa853a2388f3b4dfdbb2e1d1bd9a5d46b146e7892e7e56",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\S21_L1_cockpit_recovered.fbx": "5f23a659f5fc6727c83fbb3a16496a31d657ae83c444fdc12d2b999d04d04db7",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\S21_L1_cockpit_recovered.json": "011aa7e83e517a339b115c4902b1c77b87208e56a3f028b2f08bf6517a575ef0",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\export-verification.json": "5bec1292eb63e7eddd249bdf1c8b01d8d32a72b8e93a74ad187daa026dfe4635",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\reopened-signatures.json": "f70e741e75d6c1a528dcd6ade85a4e88b9e1a100de0a2e29d29797d30cd27364",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\source-signatures.json": "f70e741e75d6c1a528dcd6ade85a4e88b9e1a100de0a2e29d29797d30cd27364",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\verify_recovery.py": "9aae83e4549f64409a00ba7f4014f3e005e3cee889307a08da0ee12da49afbe7",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\aircraft_fbx_names.py": "75ca197e4cf8a1e1456196f76a0c2bde71ee6aac91545cd455d73d8d2c224b7c",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\aircraft_import_profile.py": "da5650bb0672cfcd2ab4a767691e30b2728d6864a26402435f3bfc62dbfed0a3",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\aircraft_profiles\\s21_l1_recovered.json": "ac0db1d3bc4160d54ae358e22703049a551b58a1d78227c894b7ee3ad88f8711",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\import_s21_l1.py": "f9729f722f19096c671a8fc2bf85295df66f5a8cbaaa0c57f7231e9909a968d7",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\make_journey_mooring_socket.py": "1eca5b2a2dd455d8dca0b9fc7c9cdaefd1080e8e96433be1ea6c12f8406ab4bf",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1j-fixture-visual-fresh-audit\\builder.json": "9d9fd682bb793439206a3072327270db8a5334caf096ec8778e490c0269b2680",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\make_journey_aircraft_visual.py": "2ed6f720147e21c32ba4e8c5f8721c592ea436837b2da4d4e61f0195dacc54a0",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\make_journey_fixture_visual.py": "c81301359ce8747707f75d9b009ee1b6bc4d0e1fbd735b76be100cb0acace73c",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\nav-reopen-01\\builder.json": "6918fa038985465f2ab8afb9233c5c759c245d83c73abd13cc62b0d401cedbf2",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-navigation-import\\failed-nav-first-2\\SM_NAV_EntranceCliffs.uasset": "8ca15c159e8a94cb0d57936752dd97c90e271c5b1f56cbd900ce943270a7ca39",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-navigation-import\\failed-nav-first-2\\SM_NAV_EntranceCliffs_LOD0.bin": "e446ee868f2d17984cdbf0de33b3a4885c3057426e1eafab58486511d2bfb161",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-navigation-import\\failed-nav-first-2\\builder.json": "6f1523782ac23fc3343152ac678b480c21e1026a70971a2ebbb6eaa8794c6cc9",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-navigation-import\\failed-nav-first-2\\receipt.json": "f4a8094fd0aa3a01818c385f9c9c07a5c339e9ea46c7f40bad15cd2c726508e7",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\import_navigation_runtime.py": "9dfe1c3b5e08fda905a3c3f544a85a1b666cebf579d7ad59a0c0ba0957feb32d",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\navigation_import_profile.py": "eca285e1ac6e75cac7a46681d048c52922c3c97470f421371e5f3ebb25122b94",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\navigation_profiles\\island_nav_runtime_v1.json": "80609458f2186afdeadc361b0d5e57240cb8a3424464083d422b9ea7104bf42d",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\navigation_profiles\\nav_first_2_recovery.json": "41217b552e01a9838bc2f339aaac9cbda9d5eb2401bebbdfb8737ec6d752c80d",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Audit\\SeaplaneNavigationAuditLibrary.cpp": "533d1746816944cde33533755338e4e0902356b77139aab0c92993883f2566a6",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Public\\Audit\\SeaplaneNavigationAuditLibrary.h": "06d02ef29975c846e7332f866376d6ec13a927fe0239ebb136341a021e511db2",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\navigation_correspondence_nav-reopen-01.json": "f644960d73774b00687b2f5c1dcfe4e94aaf01f7dbcf32058bfafd75083db0eb",
+      "D:\\CodexOffload\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\NavigationImport\\nav-reopen-01\\COLQ_SM_NAV_Dock_Crossarm_LOD0.bin": "fd976f1dc17df094d07e389fbbb09734f0ffce220b666bf716e243fb077fad23",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\nav-reopen-10\\builder.json": "6905a0e053f8f13fc4aefc08e7d7b556918821febf03c9855ac2ffa5e9264ed8",
+      "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\navigation_correspondence_nav-reopen-10.json": "8b5b2fedbbf10c795c220d0b97acbbebeb07bc99c8baaba3a8462bcdde982b5e",
+      "D:\\CodexOffload\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\NavigationImport\\nav-reopen-10\\SM_NAV_Dock_Crossarm_LOD0.bin": "0155d2f166b6156edf9b86bfd5716d19d8e1b5dae50ef371ecdcbad4bde629e1"
+    }
+  },
+  "profile_sha256": "b2260ac34b2a4ca736cd99d995b31827ca7f3037d8355c101188f25f5c90d4b7",
+  "mooring_template": {
+    "location_cm": [
+      390.0,
+      0.0,
+      4.999999046325684
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "previous_map": "/Game/SeaplaneVR/Maps/L_Island.L_Island",
+  "preflight_water": {
+    "provider": "/Script/SeaplaneVR.FlatWaterProvider",
+    "sea_level_cm": 0.0,
+    "scope": "editor provider readback; client completed-step proof still required"
+  },
+  "defaults": {
+    "mass_kg": 1400.0,
+    "wing_area_m2": 17.850000381469727,
+    "wing_span_m": 10.5,
+    "wing_chord_m": 1.7000000476837158,
+    "air_density": 1.225000023841858,
+    "cl_alpha_per_rad": 5.0,
+    "cl_max": 1.399999976158142,
+    "cl0": 0.20000000298023224,
+    "cd0": 0.03500000014901161,
+    "induced_k": 0.05999999865889549,
+    "cy_beta": -0.5,
+    "cm0": 0.019999999552965164,
+    "cm_alpha": -0.800000011920929,
+    "cm_q": -12.0,
+    "cm_delta_e": 0.8999999761581421,
+    "cl_beta": -0.07999999821186066,
+    "cl_p": -0.44999998807907104,
+    "cl_delta_a": 0.1599999964237213,
+    "cn_beta": 0.09000000357627869,
+    "cn_r": -0.14000000059604645,
+    "cn_delta_r": 0.07999999821186066,
+    "pitch_torque_sign": -1.0,
+    "roll_torque_sign": -1.0,
+    "yaw_torque_sign": 1.0,
+    "thrust_max_n": 8000.0,
+    "thrust_falloff": 0.5,
+    "thrust_v_ref_mps": 90.0,
+    "prop_rpm_max": 1900.0,
+    "water_density": 1000.0,
+    "planing_wetting_depth_m": 0.15000000596046448,
+    "planing_skin_friction_cd": 0.004000000189989805,
+    "water_lateral_drag_multiplier": 4.0,
+    "water_reference_volume_m3": 0.6000000238418579,
+    "probe_damping_ns_per_m": 2500.0,
+    "water_linear_drag_ns_per_m": 40.0,
+    "water_quad_drag_cd_a": 0.009999999776482582,
+    "max_probe_force_n": 60000.0,
+    "max_control_deflection_deg": 20.0,
+    "hull_half_extent_m": [
+      4.099999904632568,
+      0.6000000238418579,
+      0.699999988079071
+    ],
+    "water_panels": [
+      {
+        "offset_m": [
+          -3.5875000953674316,
+          0.0,
+          0.3201200067996979
+        ],
+        "volume_m3": 0.10367999970912933,
+        "height_m": 1.0,
+        "area_m2": 0.23038999736309052,
+        "planing": false
+      },
+      {
+        "offset_m": [
+          -2.5625,
+          0.0,
+          -0.07130999863147736
+        ],
+        "volume_m3": 0.25266000628471375,
+        "height_m": 1.0,
+        "area_m2": 0.5614699721336365,
+        "planing": false
+      },
+      {
+        "offset_m": [
+          -1.537500023841858,
+          0.0,
+          -0.3274900019168854
+        ],
+        "volume_m3": 0.39528000354766846,
+        "height_m": 1.0,
+        "area_m2": 0.8783900141716003,
+        "planing": false
+      },
+      {
+        "offset_m": [
+          -0.512499988079071,
+          0.0,
+          -0.38999998569488525
+        ],
+        "volume_m3": 0.5167400240898132,
+        "height_m": 1.0,
+        "area_m2": 1.148319959640503,
+        "planing": false
+      },
+      {
+        "offset_m": [
+          0.512499988079071,
+          0.0,
+          -0.550000011920929
+        ],
+        "volume_m3": 0.5534999966621399,
+        "height_m": 1.0,
+        "area_m2": 1.2300000190734863,
+        "planing": true
+      },
+      {
+        "offset_m": [
+          1.537500023841858,
+          0.0,
+          -0.5327100157737732
+        ],
+        "volume_m3": 0.5509700179100037,
+        "height_m": 1.0,
+        "area_m2": 1.2243800163269043,
+        "planing": true
+      },
+      {
+        "offset_m": [
+          2.5625,
+          0.0,
+          -0.3912400007247925
+        ],
+        "volume_m3": 0.4750800132751465,
+        "height_m": 1.0,
+        "area_m2": 1.0557299852371216,
+        "planing": true
+      },
+      {
+        "offset_m": [
+          3.5875000953674316,
+          0.0,
+          -0.014739999547600746
+        ],
+        "volume_m3": 0.21222999691963196,
+        "height_m": 1.0,
+        "area_m2": 0.47161999344825745,
+        "planing": true
+      },
+      {
+        "offset_m": [
+          0.10000000149011612,
+          -4.400000095367432,
+          -0.550000011920929
+        ],
+        "volume_m3": 0.07999999821186066,
+        "height_m": 0.4000000059604645,
+        "area_m2": 0.44999998807907104,
+        "planing": true
+      },
+      {
+        "offset_m": [
+          0.10000000149011612,
+          4.400000095367432,
+          -0.550000011920929
+        ],
+        "volume_m3": 0.07999999821186066,
+        "height_m": 0.4000000059604645,
+        "area_m2": 0.44999998807907104,
+        "planing": true
+      }
+    ],
+    "planing_lift_curve": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        2.0,
+        0.02500000037252903
+      ],
+      [
+        4.0,
+        0.05000000074505806
+      ],
+      [
+        6.0,
+        0.07500000298023224
+      ],
+      [
+        10.0,
+        0.10999999940395355
+      ],
+      [
+        16.0,
+        0.11999999731779099
+      ]
+    ]
+  },
+  "frozen_assets": {
+    "/Game/SeaplaneVR/Aircraft/Journey/Traversal_V1/SM_S21_CockpitTraversal": "4216b5fe5338da673535f86f2ad10b21596e32e80bf34523662eb0b68ce5ba13",
+    "/Game/SeaplaneVR/Aircraft/Journey/SM_S21_JourneyHull": "50605c387ab7ae50ccfd0d40d912ec8ad9410ffa06d6ed985cbf1cd4f444cdc2",
+    "/Game/SeaplaneVR/Fixtures/Journey/BP_S21_JourneyFixture": "26c00a2553058aefaf557b2ab86ba882931f24daafcb963ade3e9ac2c2eeae5f",
+    "/Game/SeaplaneVR/Aircraft/Journey/BP_S21_Journey": "f3a38e371339b2172ce26ce3d02581be3da6b85a7360145a83e36516d6e785eb",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/AileronL_L1": "81a3cb699fbed57cd9202c54fbce8769add01c393b3041faa8f184dd2ef12fcd",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/AileronR_L1": "044a16acb2bbb990a497fd63320cf03ace851f846f41a234cf8270f346257cb1",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/CockpitWell_L1_Cockpit": "4230929c542ba9ba02819edcdbc4f52d27f9ce5e717a7854d7428f888bc4f988",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Elevator_L1_Tail": "779de84463196aa982aa150be151e2dd8a0f40825d56fb9a65d531033bdc079b",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Fin_L1_Tail": "ee34ca4c772b7e8276efbd7bc4a302175b65056e43a5cda5a6e6973a36d69dce",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/FloatL_L1": "0f6dd6a875c4750e94278dc739ea6ac439d8f39bac4da4a2fa28e6af3daa3b63",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/FloatR_L1": "e08bbadf3c870e3b03a01eae747d2fddfbb58d13dcf2ff92e641d5cb798134c2",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/FloatStrutL": "450dbdfb978974f70eeea7ff38bab1c4467d3e69431a4ff64ad9b35fa83023cd",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/FloatStrutR": "4dc1b92ebe32ff24a3eb7e8dc429b555e457091350daa3f64292ea143103514a",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Nacelle_L1": "a6307dd992a4a72f78f466c0dc4b9182dded6be8c6a710d618fa3b4a0b2c2eef",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Panel_L1_Cockpit": "d412afad79904db3411ae01449d1764f0df1d1d9aba71748ef4f021977db807c",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/PropDisc": "4b42c639a40d26fa5e1f8492b71bb69ce81c5f0657e940bbc4c6ac810f60387f",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/PropHub_L1": "3581473c3bb32b9dfbf0fc0daa73b3a05e1fa45b921d24a21c475c2d767d7d32",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Pylon": "cf42c707bb5bde2dc455d64a3597ecb26606182706edba5b1a74bacc9477c6b4",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Rudder_L1_Tail": "d0057362ecf9b2ea64fb204e39b9799aeb55103a9b32ebcbb5e341f9ed3779ef",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Seat_L1_Cockpit": "7a4adbba8e552aba0df04a5a7a623e28812ede5153fba9072de495bd27df1dbb",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Stabiliser_L1_Tail": "4f8d57ef4d3ce97b1643b64fc59dd62f2c9a17775ea363095b684d7f8ff6c688",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Stick": "c9ce80e7a96c6d1bdf65bcb1402131bc1dc9a6e1aa039da1df62fbcb0de0d692",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL1": "dfaf14075eee7eca79c408cf0a06363801065df3ed0d5aecc68f0372d773f95d",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL2": "897f93490f9bf3ff9fa44c310c400afb76bb3c4d4e09f461585eeefff25939d6",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL3": "a40e7f830b3be34ee13a9dd3ea845c9389c92878bb0e527cc85720acd2de72d6",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR1": "6a3449f50297faf119c9d3c29ed802e8fd218a61c8a73f77fa04b6543b6d755f",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR2": "b530c9572c62bcd34da0c94b5ec783f5f194c481abad1f7d20facbf5c4116802",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR3": "03a5132c5cb04af9814c8439fc79b7a7129d92a0146d9fa1cd89add52128ffb9",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Throttle": "2dbaa42349db0263bd26f850c0c30f79030074bdcedb86eae02ba7d32199c516",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Windscreen": "f986685b56f4bccd7475ef8eddde954ccf85c4b3796bf17b4323227c3ddfb051",
+    "/Game/SeaplaneVR/Aircraft/S21_L1/Wing_L1": "d0aa74074b0ffd66773cda3b94c50bd673fda5091df072b4e718cd56c20e21e9",
+    "/Game/SeaplaneVR/Input/Journey/IA_Move": "ca585dee15eee5124178046f312fb733f314eefd071eb22dabff0bda76e42b5c",
+    "/Game/SeaplaneVR/Input/Journey/IA_Turn": "812ce6eeb973664619959a430a747ceb88ef291f3672bc1e0c95c15d435b695f",
+    "/Game/SeaplaneVR/Input/Journey/IA_TeleportAim": "b5796c013bd3bcb58905b12c247ca6f95b5a03aca7cb76bca2ba33f1e514cafb",
+    "/Game/SeaplaneVR/Input/Journey/IA_TeleportCommit": "6a06b9bb0ba3f3133a33e590a587dc0c8fd23b98a35e2ecd419e71e1a634f671",
+    "/Game/SeaplaneVR/Input/Journey/IA_Jump": "febc3240e32f6499c3777d41b8174728eb9f241849416394196c3d6cc9e0f570",
+    "/Game/SeaplaneVR/Input/Journey/IA_GrabLeft": "c736ffca92209a6591f11239d8656f594a447ae07c5362853ab89d13dbf0fdac",
+    "/Game/SeaplaneVR/Input/Journey/IA_GrabRight": "e261cc4c43c9ef6a6e52e28ed1467c7c35e8737a86cd06b3abe7ac39c1c6fd85",
+    "/Game/SeaplaneVR/Input/Journey/IA_UseLeft": "fe15429e3eab304978a2e2f4071d12384bed38702625b19ba51f87a347831eb9",
+    "/Game/SeaplaneVR/Input/Journey/IA_UseRight": "0e92a5a0c2d34696d79742482636e3b08925b2d328d552df0563b4091cff65f5",
+    "/Game/SeaplaneVR/Input/Journey/IA_Menu": "21f4fa68d7e23b8e06c120be306ec7192a3bb73ebc2ef2244679bba82eaf7c6e",
+    "/Game/SeaplaneVR/Input/Journey/IA_Recenter": "54b7301a61e85db049e40612d9736dd9d8c7b4eb1e0e1fb84d213fdbb43bb6da",
+    "/Game/SeaplaneVR/Input/Journey/IA_FlightPitchRoll": "55b0cc471832690be944a231bee8329d31fde510c10057b54a5d2b2db8a402d4",
+    "/Game/SeaplaneVR/Input/Journey/IA_FlightYaw": "d10407e43b437dfcee56405821f1a2e064c156843ab3258c8367974cf57c6972",
+    "/Game/SeaplaneVR/Input/Journey/IA_Throttle": "d9ae389ce1ddb34737fdf7d711507f40321e11111b81f7f17849455e8eba956f",
+    "/Game/SeaplaneVR/Input/Journey/IA_TrimUp": "17f59e02f1ffd28fbb1413140a6ea43665a9002792df02586e5c6287a13501e3",
+    "/Game/SeaplaneVR/Input/Journey/IA_TrimDown": "f2a9e6b939e0658956ab4c85cc5708c7b7c7c3f90b63e69df0ef6264b680e639",
+    "/Game/SeaplaneVR/Input/Journey/IA_QuickStart": "b2158a325a1637ccf827078f96a316f19640759a5d76538960385d0deb1fe82b",
+    "/Game/SeaplaneVR/Input/Journey/IA_MoorToggle": "4abd9cf481fb2739b84d601372f50d6bef46877c0e5e562fcb2e7797a74eb3fe",
+    "/Game/SeaplaneVR/Input/Journey/IA_ExitVehicle": "d091d08c79f2c1c5cff6361f48dd35bed96eb83151c30a6eedb9d32bc92a7874",
+    "/Game/SeaplaneVR/Input/Journey/IA_Reset": "b409cc44aaa183914cadd497fe4206dd895639ad90325c7d112acc391ad413c8",
+    "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global": "0b435b9fca9cb9e24a393a0f02566c1868f2c90b51e30876bd5986344a848275",
+    "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot": "71938388a3af3a4f99466423e2c38d40843d5eb67f0f5695d2cecada625fedb9",
+    "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit": "2552dd6c28137c95fff9ce436d42ab7f3733c3d7524ab71469f2910132f33f76",
+    "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight": "c614314a05a5226694fb0200c19b2f0cff18ea493ed47f23f1e79be057d16e6d",
+    "/Game/SeaplaneVR/Input/Journey/IMC_UI": "ffd602d2171900018b0397ea284b22b363e347ecb551379078b9938532489171",
+    "/Game/SeaplaneVR/Input/Journey/IMC_Debug": "cf061c5364238d1834deae4b2038cbc669a7b374245d4416af680543bf16f036",
+    "/Game/SeaplaneVR/Input/Journey/DA_JourneyInput": "3416eb203d8a9922830ecb96d7414174df4646d5d19a07fe85a02fe201379620",
+    "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Dock_Crossarm": "b86d98eb7d1cd357531f20fd260f5812a04e615db1ab8915f1c4aea5e2c117d4",
+    "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_Crossarm": "aab0aedf0ac1edce2be1edbbc0114caf64f4f6b69b5982a858b2788d10018536"
+  },
+  "recovery": {
+    "action": "delete_exact_archived_blank_map_and_default_data_then_recreate",
+    "failed_creation_attempt": 4,
+    "archive_manifest_sha256": "607d77cfd0faef297481bcef499329b010b731f0c6b9b2614cc5da40c10d1eec",
+    "package_sha256": {
+      "/Game/SeaplaneVR/Maps/L_JourneyClientFixture": "3693df129b60a535f48a2ac4f5ecdbda12c249d7cce1a6d904ed04ebb2c95d5c",
+      "/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft": "825db3d7ece81f965e11899b87f4a2c0e514788858c293db50977067c13adbb9"
+    },
+    "deleted": [
+      "/Game/SeaplaneVR/Maps/L_JourneyClientFixture",
+      "/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft"
+    ]
+  },
+  "mooring_assignment": {
+    "source_component": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture.L_JourneyClientFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Hull",
+    "socket": "MooringSocket",
+    "reference_assignment_notify_mode": "NEVER",
+    "immediate_pointer_and_socket_readback": true
+  },
+  "water": {
+    "provider": "/Script/SeaplaneVR.FlatWaterProvider",
+    "sea_level_cm": 0.0,
+    "scope": "editor provider readback; client completed-step proof still required"
+  },
+  "scene": {
+    "aircraft": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture.L_JourneyClientFixture:PersistentLevel.BP_S21_JourneyFixture_C_0",
+    "player_start": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture.L_JourneyClientFixture:PersistentLevel.PlayerStart_0",
+    "support_count": 2,
+    "editor_player_count": 0,
+    "player_spawn_owner": "production JourneyGameMode at client BeginPlay"
+  },
+  "action": "created",
+  "error": "Mooring source reference changed",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\make_journey_client_fixture.py\", line 698, in main\n    verify_scene(p, report)\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\make_journey_client_fixture.py\", line 580, in verify_scene\n    require(aircraft.get_editor_property(\"mooring_socket_source\") == mooring_component(aircraft, p), \"Mooring source reference changed\")\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\make_journey_client_fixture.py\", line 40, in require\n    raise RuntimeError(message)\nRuntimeError: Mooring source reference changed\n",
+  "partial_work_requires_inspection": true
+}
