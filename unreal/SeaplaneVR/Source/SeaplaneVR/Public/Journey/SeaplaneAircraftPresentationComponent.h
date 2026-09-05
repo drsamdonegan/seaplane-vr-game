@@ -40,7 +40,8 @@ private:
         TWeakObjectPtr<UStaticMeshComponent> Component;
         TWeakObjectPtr<USceneComponent> Parent;
         FTransform Rest;
-    } Parts[PartCount];
+    };
+    FPart Parts[PartCount];
     TWeakObjectPtr<ASeaplaneJourneyAircraft> Aircraft;
     uint64 BodyGeneration = 0, Epoch = 0, CallbackSequence = 0;
     double LastCompletedSeconds = 0, PropPhaseRad = 0;
