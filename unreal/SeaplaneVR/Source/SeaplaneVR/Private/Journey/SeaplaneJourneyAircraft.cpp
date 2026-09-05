@@ -1,6 +1,7 @@
 #include "Journey/SeaplaneJourneyAircraft.h"
 
 #include "Components/BoxComponent.h"
+#include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Flight/FlightInputRouterComponent.h"
@@ -8,6 +9,9 @@
 #include "Flight/SeaplaneFlightModelComponent.h"
 #include "Flight/SeaplaneAircraftBodyComponent.h"
 #include "Journey/SeaplaneSeatMath.h"
+#include "Journey/SeaplaneMooringPolicy.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
 #include "Journey/VRExplorerCharacter.h"
 #include "PhysicsEngine/BodySetup.h"
 #include "PhysicsEngine/PhysicsConstraintComponent.h"
@@ -62,6 +66,12 @@ ASeaplaneJourneyAircraft::ASeaplaneJourneyAircraft()
     DockFixture->SetAngularSwing1Limit(ACM_Locked, 0);
     DockFixture->SetAngularSwing2Limit(ACM_Locked, 0);
     DockFixture->SetAngularTwistLimit(ACM_Locked, 0);
+    GangwayClearanceVolume = CreateDefaultSubobject<UBoxComponent>(TEXT("GangwayClearanceVolume"));
+    GangwayClearanceVolume->SetupAttachment(PhysicsBody);
+    GangwayClearanceVolume->BodyInstance.bAutoWeld = false;
+    GangwayClearanceVolume->InitBoxExtent(FVector(100,60,120));
+    GangwayClearanceVolume->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    GangwayClearanceVolume->SetHiddenInGame(true);
 }
 
 void ASeaplaneJourneyAircraft::BeginPlay()
@@ -88,6 +98,7 @@ void ASeaplaneJourneyAircraft::BeginPlay()
         DockFixture->SetWorldTransform(CompletedPhysicsWorld);
         DockFixture->SetConstrainedComponents(PhysicsBody, NAME_None, nullptr, NAME_None);
         bFixtureInstalled = DockFixture->ConstraintInstance.IsValidConstraintInstance() && !DockFixture->IsBroken();
+        if (bFixtureInstalled) { OriginalBerthWorld = CompletedPhysicsWorld; bBerthKnown = true; }
     }
     if (!IsSetupReady(Reason)) UE_LOG(LogJourneyAircraft, Error, TEXT("JOURNEY_NOT_READY %s"), *Reason);
 }
@@ -97,8 +108,13 @@ void ASeaplaneJourneyAircraft::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     // TG_PostPhysics completes after Chaos; the explorer's PostPhysics follow component
     // explicitly depends on this actor tick, not the old PrePhysics telemetry snapshot.
-    CompletedPhysicsWorld = PhysicsBody->GetComponentTransform();
-    CompletedPhysicsFrame = GFrameCounter;
+    const auto& Completed = FlightModel->GetTelemetry();
+    if (Completed.bCompletedPhysicsValid)
+    {
+        CompletedPhysicsWorld = Completed.CompletedBodyWorld;
+        CompletedPhysicsFrame = GFrameCounter;
+    }
+    else CompletedPhysicsFrame = 0; // seat follower suspends instead of accepting stale/failed physics
     if (!ControlOwner.IsValid()) Neutralize();
 }
 
@@ -187,6 +203,69 @@ void ASeaplaneJourneyAircraft::Neutralize()
 {
     InputRouter->SetPitch(0); InputRouter->SetRoll(0); InputRouter->SetYaw(0);
     InputRouter->SetThrottle(0); InputRouter->SetEngineRunning(false);
+}
+bool ASeaplaneJourneyAircraft::IsGangwayEmpty() const
+{
+    if (!bReviewedGangwayClearanceVolume || !GangwayClearanceVolume || !GetWorld()) return false;
+    const FTransform Volume = GangwayClearanceVolume->GetComponentTransform();
+    const FVector Extent = GangwayClearanceVolume->GetScaledBoxExtent();
+    if (!SeaplaneSeatMath::IsRigid(Volume) || Extent.ContainsNaN() || Extent.GetMin() <= 0) return false;
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(GangwayOccupancy),false,this);
+    FCollisionObjectQueryParams Pawns(ECC_Pawn);
+    if (GetWorld()->OverlapAnyTestByObjectType(Volume.GetLocation(),Volume.GetRotation(),Pawns,
+        FCollisionShape::MakeBox(Extent),Query)) return false;
+    // A seated capsule has collision disabled; the actual head must still stay
+    // clear of the gangway. Check each explorer head with a 15cm padded volume.
+    for (TActorIterator<AVRExplorerCharacter> It(GetWorld()); It; ++It)
+    {
+        if (!It->HMD) return false;
+        const FVector P=Volume.InverseTransformPosition(It->HMD->GetComponentLocation());
+        if (FMath::Abs(P.X)<=Extent.X+15 && FMath::Abs(P.Y)<=Extent.Y+15 && FMath::Abs(P.Z)<=Extent.Z+15) return false;
+    }
+    return true;
+}
+bool ASeaplaneJourneyAircraft::ToggleMooring(AVRExplorerCharacter* Producer, FString& Reason)
+{
+    check(IsInGameThread());
+    using namespace SeaplaneMooring;
+    FConditions C;
+    C.bSeatedOwner=Producer && ControlOwner.Get()==Producer && Producer->GetJourneyState()==EExplorerState::Seated;
+    const auto& T=FlightModel->GetTelemetry();
+    C.bCompletedControls=T.bCompletedPhysicsValid && T.bControlsReady && PhysicsBody->IsSimulatingPhysics();
+    C.bBerthKnown=bBerthKnown;
+    C.bReviewedStowedGangway=bReviewedGangwayStowed;
+    C.bGangwayEmpty=IsGangwayEmpty();
+    C.bEngineStopped=!InputRouter->IsEngineRunning(); C.Throttle=InputRouter->GetThrottle();
+    C.LinearSpeedCmS=PhysicsBody->GetPhysicsLinearVelocity().Size();
+    C.AngularSpeedDegS=PhysicsBody->GetPhysicsAngularVelocityInDegrees().Size();
+    C.TiltDegrees=FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(PhysicsBody->GetUpVector(),FVector::UpVector),-1.0,1.0)));
+    C.BerthDistanceCm=FVector::Dist(PhysicsBody->GetComponentLocation(),OriginalBerthWorld.GetLocation());
+    C.BerthHeadingErrorDeg=FRotator::NormalizeAxis(PhysicsBody->GetComponentRotation().Yaw-OriginalBerthWorld.Rotator().Yaw);
+    const bool bCapture=!bFixtureInstalled || !DockFixture->ConstraintInstance.IsValidConstraintInstance() || DockFixture->IsBroken();
+    const ERefusal Refusal=Check(C,bCapture);
+    if (Refusal!=ERefusal::None)
+    {
+        Reason=FString::Printf(TEXT("Mooring refused (%d): seated owner, completed controls, stopped level aircraft, zero throttle and reviewed stowed/empty gangway required; return also requires engine off near original berth"),static_cast<int32>(Refusal));
+        UE_LOG(LogJourneyAircraft,Warning,TEXT("JOURNEY_MOOR_REFUSED reason=%d capture=%d"),static_cast<int32>(Refusal),bCapture);
+        return false;
+    }
+    if (bCapture)
+    {
+        DockFixture->SetWorldTransform(OriginalBerthWorld);
+        DockFixture->SetConstrainedComponents(PhysicsBody,NAME_None,nullptr,NAME_None);
+        bFixtureInstalled=DockFixture->ConstraintInstance.IsValidConstraintInstance() && !DockFixture->IsBroken();
+        if (!bFixtureInstalled) { Reason=TEXT("Fixed berth capture failed"); return false; }
+    }
+    else
+    {
+        DockFixture->BreakConstraint();
+        if (!DockFixture->IsBroken()) { Reason=TEXT("Fixed berth release failed"); return false; }
+        bFixtureInstalled=false;
+    }
+    FlightModel->RequestNeutralReset();
+    Reason=bCapture ? TEXT("Moored at berth; stop engine before exit") : TEXT("Mooring released; aircraft controls remain neutral until reset acknowledgement");
+    UE_LOG(LogJourneyAircraft,Display,TEXT("JOURNEY_MOOR_CHANGED captured=%d berth_distance_cm=%.3f fixture_only=true"),bCapture,C.BerthDistanceCm);
+    return true;
 }
 void ASeaplaneJourneyAircraft::AddInputPrerequisite(AActor* ControlProducer) { FlightModel->AddTickPrerequisiteActor(ControlProducer); }
 void ASeaplaneJourneyAircraft::RemoveInputPrerequisite(AActor* ControlProducer) { FlightModel->RemoveTickPrerequisiteActor(ControlProducer); }

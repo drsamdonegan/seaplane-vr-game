@@ -438,7 +438,7 @@ bool AVRExplorerCharacter::ConfirmSittingOrResume()
     if (!InputEpoch) { Suspend(TEXT("Aircraft ownership unavailable; calibration remains under fade")); return false; }
     SeatCalibration = Head; bSeatCalibrated = true;
     SetState(EExplorerState::Seated, bFlatDevelopment
-        ? TEXT("Desktop: I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, X exit")
+        ? TEXT("Desktop: M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, X exit")
         : TEXT("Seated; grip right for stick and left for throttle"));
     FadeTo(0); return InputEpoch != 0;
 }
@@ -643,6 +643,14 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
         if (bPressed) { if (bFoot) RequestBoard(); else ConfirmSittingOrResume(); } break;
     case EJourneyAction::ExitVehicle: if (bPressed) RequestExit(); break;
     case EJourneyAction::QuickStart: if (bPressed && State == EExplorerState::Seated) bCommandEngine = !bCommandEngine; break;
+    case EJourneyAction::MoorToggle:
+        if (bPressed && State == EExplorerState::Seated && IsValid(Aircraft))
+        {
+            FString Reason;
+            Aircraft->ToggleMooring(this,Reason);
+            OnJourneyPrompt(State,Reason);
+        }
+        break;
     case EJourneyAction::Jump: if (bFoot) { if (bPressed) Jump(); else if (!bDown) StopJumping(); } break;
     case EJourneyAction::Menu: if (bPressed) Suspend(TEXT("Menu; confirm to resume")); break;
     case EJourneyAction::Recenter:

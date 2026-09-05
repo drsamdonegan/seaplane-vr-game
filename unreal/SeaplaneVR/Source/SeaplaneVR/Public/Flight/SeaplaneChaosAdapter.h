@@ -21,7 +21,7 @@ private:
     TSharedPtr<SeaplanePhysicsBridge::FBuffers, ESPMode::ThreadSafe> Buffers;
 };
 
-// Opt-in source spike. Nothing creates this adapter in the current flight component.
+// Synchronous production component adapter, also exercised by isolated solver tests.
 // One instance, one body generation, one GT producer. Frozen kernel values have no
 // UObjects; the solver callback owns a shared buffer lifetime and is freed by Chaos.
 class SEAPLANEVR_API FSeaplaneChaosAdapter

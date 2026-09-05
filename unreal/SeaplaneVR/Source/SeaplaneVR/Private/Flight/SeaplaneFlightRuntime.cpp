@@ -52,6 +52,9 @@ void USeaplaneFlightModelComponent::AddPresentationPrerequisite(AActor* Consumer
 void USeaplaneFlightModelComponent::OnUnregister()
 {
     ensure(RetirePhysics());
+    // A component re-registration must Configure again before it can own a body.
+    // Otherwise its removed pre-TermBody hook could be missing on the new run.
+    bActivationFailed = true;
     if (auto* Managed = Cast<USeaplaneAircraftBodyComponent>(Body)) Managed->BeforePhysicsStateDestroy.Remove(BodyDestroyHandle);
     Super::OnUnregister();
 }
@@ -231,6 +234,6 @@ void USeaplaneFlightModelComponent::PublishAfterPhysics()
     Telemetry.DisplacedVolumeM3 = K.DisplacedVolumeM3; Telemetry.WettedAreaM2 = K.WettedAreaM2;
     Telemetry.ClampedWaterPanels = K.ClampedPanels; Telemetry.WetProbes = K.WetProbes;
     Telemetry.Substeps = static_cast<int32>(Step.CallbackSequence);
-    Telemetry.bSleeping = Step.bBodySleeping;
+    Telemetry.bSleeping = !Body->IsAnyRigidBodyAwake();
     if (Hydro) Hydro->LastWetProbes = Telemetry.WetProbes;
 }
