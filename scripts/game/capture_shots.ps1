@@ -140,8 +140,9 @@ if ($BuildSequences) {
             "-stdout", "-FullStdOutLogOutput", "-FORCELOGFLUSH"
         )
         Write-Output "> build $sequenceName"
-        $process = Start-Process -FilePath $commandlet -ArgumentList $arguments -PassThru -NoNewWindow `
+        $process = Start-Process -FilePath $commandlet -ArgumentList $arguments -PassThru -WindowStyle Hidden `
             -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog
+        $null = $process.Handle
         if (-not $process.WaitForExit(900 * 1000)) {
             try { $process.Kill() } catch {}
             throw "TIMEOUT building $sequenceName"
@@ -314,8 +315,11 @@ foreach ($specFile in $specs) {
     $command = "$editor $($arguments -join ' ')"
     Write-Output "> capture $name via $sequenceName"
     $started = Get-Date
-    $process = Start-Process -FilePath $editor -ArgumentList $arguments -PassThru -NoNewWindow `
+    $process = Start-Process -FilePath $editor -ArgumentList $arguments -PassThru -WindowStyle Hidden `
         -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog
+    # Cache the native process handle while alive so Windows PowerShell retains
+    # the actual exit status after redirected output and process teardown.
+    $null = $process.Handle
     if (-not $process.WaitForExit(1200 * 1000)) {
         try { $process.Kill() } catch {}
         throw "TIMEOUT capturing $name; partial transaction retained at $workDir"
