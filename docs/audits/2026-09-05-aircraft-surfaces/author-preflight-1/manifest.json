@@ -1,0 +1,35 @@
+{
+  "status": "TRANSIENT_PREFLIGHT_FAILED",
+  "cycle": 1,
+  "pid": 37308,
+  "acceptance_eligible": false,
+  "persistent_material_files": {},
+  "protected_unchanged": true,
+  "reason": "Hidden MaterialProperty.MP_PIXEL_DEPTH_OFFSET is absent from Python. Failure occurred in transient graph verification before persistent creation.",
+  "payloads": [
+    {
+      "source": "gates/mcp/aircraft-surfaces-author-1/builder.json",
+      "archive": "gates/mcp/aircraft-surfaces-author-1/builder.json",
+      "sha256": "79014f1f85a41a8ff893a671bf1c50d1b1e93f4d4b01e91ece445681dcbf74a5",
+      "bytes": 4624974
+    },
+    {
+      "source": "gates/mcp/aircraft-surfaces-author-1/receipt.json",
+      "archive": "gates/mcp/aircraft-surfaces-author-1/receipt.json",
+      "sha256": "0cbaff530469809eb0499a1755114e4d3b3a07bad439e2ebee869d112efea617",
+      "bytes": 2746
+    },
+    {
+      "source": "scripts/game/aircraft_surface_materials.py",
+      "archive": "scripts/game/aircraft_surface_materials.py",
+      "sha256": "299c5e45117406e15467b5b4e0a6c81b688cef712826bcbecfefd1b842d9963f",
+      "bytes": 13028
+    },
+    {
+      "source": "scripts/game/author_production_aircraft_surfaces.py",
+      "archive": "scripts/game/author_production_aircraft_surfaces.py",
+      "sha256": "54518713741c06972395390280ba51e25386ee2c0df6b99dece7e67af898e86a",
+      "bytes": 13921
+    }
+  ]
+}
