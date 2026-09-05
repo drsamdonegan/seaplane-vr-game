@@ -1,11 +1,14 @@
 # Execution-plan audit — 5 September 2026
 
 **Current status: Pass1 remains incomplete.** Unreal is the only playable runtime;
-Blender supplies assets. The saved production island contains the navigation geometry,
-independent seaplane and detailed cockpit. Build14 and six focused Journey editor tests
-pass. The current Development package is now building through the dedicated shore-readiness
-harness; [source/build evidence](2026-09-06-journey-package/README.md) is retained. A complete shore-to-flight client journey, current package, actual PSVR2 controls,
-route frame budget and user visual approval remain unverified.
+Blender supplies assets. Build16 and all six focused Journey editor tests pass. A fresh
+Development package now passes source/cook/archive verification and all19 native shore
+startup checks: correct production world, possessed explorer/independent aircraft,
+supported floor, mooring, exact57 input mappings, neutral advancing physics and a real
+1280x720 viewport callback. [Current package and startup evidence](2026-09-06-journey-package/README.md)
+records the failures and corrections. The desktop prompt is readable; the image also
+shows34 unbuilt-lighting objects. Complete boarding/flight/return, actual PSVR2, route
+frame budget and user visual approval remain unverified.
 
 All21 foliage derivatives pass native/source correspondence and a fresh-editor audit.
 [The complete mesh checkpoint](2026-09-05-foliage-native-rollout/verified-meshes-21/manifest.json)
@@ -31,7 +34,7 @@ and was rolled back with full world semantics verified. [The comparison and roll
 are retained. Current map5a73 has the original water slot; serialization changed its hash
 from39b, so a renewed fresh scene checkpoint is required for future placement. Production
 launch/cook/test defaults and evidence consumers are now aligned in source, with110
-focused host controls passing. They do not prove a current package or runtime boot. The [live queue](../../../Seaplanes/docs/goals/GAME-STATE.md) owns next work.
+focused host controls passing. The separate native package/shore checkpoint above now supplies scoped startup proof. The [live queue](../../../Seaplanes/docs/goals/GAME-STATE.md) owns next work.
 
 Dated entries below are historical snapshots; the current status above takes precedence.
 

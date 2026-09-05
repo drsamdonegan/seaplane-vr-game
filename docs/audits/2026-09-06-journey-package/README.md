@@ -1,5 +1,29 @@
 # Current Journey package and shore startup
 
+**Latest: package and all19 native shore-readiness checks PASS.** Build16/six focused
+Journey tests pass. The current package is
+`gates/journey-package/build-startup-fix-1/archive/Windows`.
+[Package provenance](startup-fix-package1-pass/manifest.json) and
+[native boot3 evidence](shore-boot3-pass/manifest.json) are retained. PID5928 observed
+correct production startup, supported floor, suspended movement, exact57 mappings,
+mooring, neutral advancing physics, focused/foreground1280x720 viewport and one completed
+PNG callback. Root can read the initial desktop prompt.34 unbuilt-lighting objects are
+visible; this is not boarding, PSVR2, flight, performance or visual-quality acceptance.
+
+Computer Use was initialized for potential window activation, but only discovery reads
+were issued: the third run acquired foreground without an automation activation/input
+action. Its cause was not established. Both earlier failures remain archived.
+
+To open this development checkpoint manually, from the game repository:
+
+```powershell
+pwsh -NoProfile -File scripts/game/launch.ps1 -PackagedBuild 'C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-startup-fix-1/archive/Windows' -Flat
+```
+
+The public launcher itself and subsequent resume/boarding still need their own review.
+The records below describe the implementation sequence and original attempts.
+
+
 The Development package now has a separate, opt-in native shore observer. It launches
 the actual cooked game with its default production map and mode, with no map argument
 or input injection. Its scope is startup readiness; boarding, flight, headset controls,
