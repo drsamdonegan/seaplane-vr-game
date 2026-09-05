@@ -2,8 +2,9 @@
 
 **Current status: Pass1 remains incomplete.** Unreal is the only playable runtime;
 Blender supplies assets. The saved production island contains the navigation geometry,
-independent seaplane and detailed cockpit. Build12 and six focused Journey editor tests
-pass. A complete shore-to-flight client journey, current package, actual PSVR2 controls,
+independent seaplane and detailed cockpit. Build14 and six focused Journey editor tests
+pass. The current Development package is now building through the dedicated shore-readiness
+harness; [source/build evidence](2026-09-06-journey-package/README.md) is retained. A complete shore-to-flight client journey, current package, actual PSVR2 controls,
 route frame budget and user visual approval remain unverified.
 
 All21 foliage derivatives pass native/source correspondence and a fresh-editor audit.
