@@ -1,0 +1,47 @@
+UE candidate: 5.8.2 at C:\Program Files\Epic Games\UE_5.8
+UE candidate: 5.8.2 at C:\Program Files\Epic Games\UE_5.8
+ENGINE_API_AUDIT_DONE C:\Program Files\Epic Games\UE_5.8
+> C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE
+Log file: C:\Users\User\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Invalidating makefile for SeaplaneVREditor (source file added)
+UHT compiled-in object format Default
+UHT processed SeaplaneVREditor in 6.240021 seconds (5 generated files written)
+Building SeaplaneVREditor...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35228 toolchain (C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from SeaplaneVRGauntlet unity file: SeaplaneVRGauntlet.cpp
+[Adaptive Build] Excluded from SeaplaneVR unity file: SeaplaneVR.cpp, SeaplaneFlightGameMode.cpp, SeaplaneVRGameModeBase.cpp, SeaplaneNullModeSubsystem.cpp, FlightInputRouterComponent.cpp, SeaplaneAircraft.cpp, SeaplaneAircraftBodyComponent.cpp, SeaplaneChaosAdapter.cpp, SeaplaneFlightKernel.cpp, SeaplaneFlightModelComponent.cpp, SeaplaneFlightRuntime.cpp, SeaplaneFlightSnapshots.cpp, SeaplaneScriptedPilot.cpp, JourneyInputConfig.cpp, JourneyPromptPresentation.cpp, SeaplaneAircraftPresentationComponent.cpp, SeaplaneGangway.cpp, SeaplaneJourneyAircraft.cpp, SeaplaneJourneyGameMode.cpp, VRExplorerCharacter.cpp, GeneratedWaterProvider.cpp, SeaplaneHydrodynamicsComponent.cpp, WaterSurfaceSubsystem.cpp, WaterWaveFacade.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 14 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.91 GB physical, 34.28 GB/40.55 GB committed
+  UBA Storage capacity 40 GB
+[1/14] Compile [x64] Module.SeaplaneVR.cpp
+[2/14] Compile [x64] SeaplaneAircraftPresentationComponent.cpp
+[3/14] Compile [x64] SeaplaneGangway.cpp
+[4/14] Compile [x64] SeaplaneJourneyAircraft.cpp
+[5/14] Compile [x64] SeaplaneJourneyGameMode.cpp
+[6/14] Compile [x64] VRExplorerCharacter.cpp
+[7/14] Link [x64] UnrealEditor-SeaplaneVR.lib
+[8/14] Link [x64] UnrealEditor-SeaplaneVR.dll
+[9/14] Compile [x64] JourneyClientBoardingTest.cpp
+[10/14] Compile [x64] SeaplaneGangwayMathTest.cpp
+[11/14] Compile [x64] SeaplaneMooringBindingTest.cpp
+[12/14] Link [x64] UnrealEditor-SeaplaneVRTests.lib
+[13/14] Link [x64] UnrealEditor-SeaplaneVRTests.dll
+[14/14] WriteMetadata SeaplaneVREditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 519.00 seconds
+Output binary: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 530.02 seconds
+Trace written to file C:\Users\User\AppData\Local\UnrealBuildTool\Trace.uba with size 51.9kb
+EDITOR_BUILD_DONE C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject
