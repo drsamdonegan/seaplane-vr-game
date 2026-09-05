@@ -130,9 +130,17 @@ and decide whether it improves the reference look. Existing `MaterialTimber` rem
 Installed source used: `TextureFactory.h` color-space enum and factory flags;
 `Texture.h` compression/gamma/settings; `MaterialExpressionTransformPosition.h` translated-world
 to local; `MaterialExpressionTransform.h`; `HLSLMaterialTranslator.cpp:11747` geometric vertex
-normal in pixel shaders; `MaterialExpressionCustom.h`; `MaterialExpressions.cpp:2724` Coordinates
-port; `MaterialEditingLibrary.h/.cpp` graph/MI/compiler APIs. Python `PyGenUtil.cpp:1161` confirms
+normal in pixel shaders; `MaterialExpressionCustom.h`; `MaterialEditingLibrary.cpp:46–79/1203–1225`
+resolves and returns shortened public pin names. `MaterialGraphNode.cpp:602–604` maps native
+`Coordinates` to public `UVs`; the recipe reads the actual names before linking and during audit.
+`MaterialEditingLibrary.h/.cpp` supplies graph/MI/compiler APIs. Python `PyGenUtil.cpp:1161` confirms
 native bool+out-string graph readback becomes string on success/None on failure.
+
+Root's initial native preflight pass is capped after three retained failures, all before
+persistent creation. Preflight 3 confirmed the complete texture property plan with no errors,
+then exposed the public `UVs` connection-name mismatch. That source correction is prepared
+for a later explicitly opened pass; it does not authorize a fourth preflight in the capped pass.
+No DockWood_V1 PBR packages have been created and the current timber placeholder remains.
 
 Host controls are invoked with:
 

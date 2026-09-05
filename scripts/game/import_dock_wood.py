@@ -151,7 +151,7 @@ LINKS = [
     ("CameraRelativePosition", "", "LocalPosition", ""), ("GeometricNormal", "", "LocalNormal", ""),
     ("LocalPosition", "", "UV", "LocalPositionCm"), ("LocalNormal", "", "UV", "LocalNormal"),
     ("Grain", "", "UV", "DeckGrainAlongX"),
-    ("UV", "", "BaseColor", "Coordinates"), ("UV", "", "Normal", "Coordinates"), ("UV", "", "ARM", "Coordinates"),
+    ("UV", "", "BaseColor", "UVs"), ("UV", "", "Normal", "UVs"), ("UV", "", "ARM", "UVs"),
     ("Normal", "RGB", "LocalMappedNormal", "DecodedNormal"), ("LocalNormal", "", "LocalMappedNormal", "LocalNormal"),
     ("Grain", "", "LocalMappedNormal", "DeckGrainAlongX"),
     ("LocalMappedNormal", "", "WorldNormal", ""), ("WorldNormal", "", "NormalizedWorldNormal", "")]
@@ -193,6 +193,10 @@ def build_material(material, textures):
             require([str(v.get_editor_property("input_name")) for v in node.get_editor_property("inputs")] == list(CUSTOM_INPUTS[name]), "Custom input names differ")
         nodes[name] = node
     for source,output,dest,port in LINKS:
+        # MEL resolves the graph's shortened public name, not GetInputName's raw
+        # native Coordinates spelling (MaterialGraphNode.cpp:602-604 -> UVs).
+        names = list(MEL.get_material_expression_input_names(nodes[dest]))
+        require(not port or names.count(port) == 1, "native input pin missing/ambiguous: " + dest + "." + port + "; actual=" + str(names))
         require(MEL.connect_material_expressions(nodes[source], output, nodes[dest], port), "native connection failed: " + source + "->" + dest + "." + port)
     for source,output,prop in OUTPUTS:
         require(MEL.connect_material_property(nodes[source], output, getattr(unreal.MaterialProperty, prop)), "native material output failed: " + prop)
@@ -223,6 +227,8 @@ def verify_material(material, textures):
             require(not list(node.get_editor_property("additional_outputs")) and not list(node.get_editor_property("additional_defines"))
                     and not list(node.get_editor_property("include_file_paths")), "unexpected Custom extensions")
     for source,output,dest,port in LINKS:
+        names = list(MEL.get_material_expression_input_names(nodes[dest]))
+        require(not port or names.count(port) == 1, "saved graph public input pin differs: " + dest + "." + port)
         # Every pair is unique; the native API reads the actual OutputIndex used.
         got = MEL.get_input_node_output_name_for_material_expression(nodes[dest], nodes[source])
         expected_output = output or list(MEL.get_material_expression_output_names(nodes[source]))[0]
@@ -237,6 +243,7 @@ def verify_material(material, textures):
         require(MEL.get_material_property_input_node(material, prop) is None, "unexpected material output")
     require([str(n) for n in MEL.get_scalar_parameter_names(material)] == ["DeckGrainAlongX"], "unexpected material parameters")
     return {"nodes": len(nodes), "connections": len(LINKS), "outputs": OUTPUTS, "tile_cm": 150,
+            "native_public_input_names": {name: list(MEL.get_material_expression_input_names(node)) for name,node in nodes.items()},
             "tangent_space_normal": False, "absolute_world_projection": False, "texture_fetches_per_pixel": 3,
             "completed_shader_statistics": compiled_statistics(material),
             "dominant_axis_seams": "requires visual review", "shader_compile_runtime_cost": "UNVERIFIED"}
