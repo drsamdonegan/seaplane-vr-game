@@ -308,8 +308,13 @@ def bound_profile(report):
 
 
 def flat_readback(world):
-    subsystem = unreal.SubsystemBlueprintLibrary.get_world_subsystem(world, unreal.WaterSurfaceSubsystem)
-    require(subsystem is not None, "Default water subsystem unavailable")
+    # UE5.8's SubsystemBlueprintLibrary functions are BlueprintInternalUseOnly
+    # and have no Python wrapper. Inspect the unique existing world-owned
+    # instance; do not instantiate a subsystem or infer an active provider by name.
+    matches = [item for item in unreal.ObjectIterator(unreal.WaterSurfaceSubsystem)
+               if item.get_outer() == world]
+    require(len(matches) == 1, "Expected one existing water subsystem owned by the exact editor world")
+    subsystem = matches[0]
     require(hasattr(subsystem, "get_active_provider_object"), "Compile and reload the active-provider readback getter before fixture authoring")
     provider = subsystem.get_active_provider_object()
     require(isinstance(provider, unreal.FlatWaterProvider), "Fixture requires actual default flat provider")
