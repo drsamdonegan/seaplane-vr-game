@@ -1,8 +1,7 @@
-"""Fixed MCP entrypoint for a separately authored, boarding-only client fixture.
+"""Fixed MCP fixture from pinned actual boarding source and native import receipts.
 
-No frozen integration profile exists yet. Missing profile/clearance/import evidence fails
-before asset or level mutation. APPLY creates the dedicated map once; subsequent calls
-audit it. Never creates an explorer in the editor: the production game mode owns spawning.
+Missing source/import/audit evidence fails before map mutation. APPLY creates the
+dedicated map once; subsequent calls audit it. Production mode owns player spawning.
 """
 from pathlib import Path
 import hashlib
@@ -137,6 +136,7 @@ def blueprint_prerequisites(blueprint, p, importer, report):
     require(blueprint.get_editor_property("status") == unreal.BlueprintStatus.BS_UP_TO_DATE,
             "Fixture Blueprint must already compile and save")
     profile = importer.contract.validated_profile(importer.SOURCE, importer.PROFILE)
+    layout = p["visual_relative_cm"]
     load_asset("/Game/SeaplaneVR/Aircraft/Journey/BP_S21_Journey", unreal.Blueprint, p["frozen_assets"])
     subsystem = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     require(subsystem is not None, "SubobjectDataSubsystem unavailable")
@@ -171,7 +171,7 @@ def blueprint_prerequisites(blueprint, p, importer, report):
         expected_parent = parts[parent_name][0] if parent_name in parts else roots[0]
         parent = library.get_object_for_blueprint(library.get_data(library.get_parent_handle(data)), blueprint)
         require(parent == expected_parent, "Visual parent differs: " + name)
-        location = identity["local_origin_cm"] if parent_name in parts else identity["world_origin_cm"]
+        location = layout[name]
         require_pose(component.get_relative_transform(), {"location_cm": location, "rotation_deg": [0, 0, 0]}, name)
     require(p["mooring"]["component_tag"] == "seaplane-part:Hull" and p["mooring"]["socket_name"] == "MooringSocket",
             "Fixture must bind the source-derived Hull mooring socket")
@@ -198,10 +198,120 @@ def blueprint_prerequisites(blueprint, p, importer, report):
     report["mooring_template"] = pose_readback(actual)
 
 
+def bound_profile(report):
+    """Derive transforms from frozen A source; selections contain receipt paths only."""
+    selection = json.loads(PROFILE.read_text(encoding="utf-8-sig"))
+    require(selection.get("schema") == "journey-fixture-bindings-v2", "Use receipt-only fixture bindings v2")
+    spec = importlib.util.spec_from_file_location("journey_fixture_source", HERE / "journey_boarding_profile.py")
+    contract = importlib.util.module_from_spec(spec); spec.loader.exec_module(contract)
+    runtime, expected, pins = contract.validate()
+    importer = readback_helpers()
+    l1 = importer.contract.validated_profile(importer.SOURCE, importer.PROFILE)
+    frozen_files, frozen_assets = {}, {}
+
+    def bind_file(path, expected_hash=None):
+        path = Path(path)
+        if not path.is_absolute(): path = ROOT / path
+        path = path.resolve(); digest = sha(path)
+        require(expected_hash is None or digest == expected_hash, "Receipt/source bytes changed: " + str(path))
+        frozen_files[str(path)] = digest
+        return path
+
+    def receipt(path):
+        path = bind_file(path)
+        value = json.loads(path.read_text(encoding="utf-8-sig"))
+        for source, digest in value.get("source_hashes", {}).items(): bind_file(source, digest)
+        return value, str(path)
+
+    def bind_asset(package, digest=None):
+        actual = sha(package_file(package))
+        require(digest is None or digest == actual, "Asset differs from native receipt: " + package)
+        frozen_assets[package] = actual
+
+    for relative, digest in pins.items(): bind_file(contract.SOURCE / relative, digest)
+    bind_file(contract.EXPECTATIONS, contract.EXPECTATIONS_SHA)
+    for path in (Path(__file__), HERE / "journey_boarding_profile.py", HERE / "make_journey_input.py", HERE / "journey_input_profile.py",
+        ROOT / "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll",
+        ROOT / "unreal/SeaplaneVR/Config/DefaultEngine.ini",
+        ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h",
+        ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp",
+        ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaterSurfaceSubsystem.h",
+        ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/WaterSurfaceSubsystem.cpp"):
+        bind_file(path)
+    traversal, traversal_receipt = receipt(selection["traversal_audit"])
+    socket, socket_receipt = receipt(selection["socket_audit"])
+    visual, visual_receipt = receipt(selection["visual_audit"])
+    for value, schema, destination in ((traversal, "journey-traversal-import-v1", contract.ASSET),
+            (socket, "journey-mooring-socket-v1", HULL), (visual, "journey-fixture-visual-v1", BLUEPRINT)):
+        require(value.get("schema") == schema and value.get("result") == "PASS" and value.get("ok") is True
+                and value.get("mode") == "AUDIT" and value.get("idempotent_noop") is True
+                and value.get("destination") == destination, "Completed saved-asset AUDIT required: " + schema)
+    bind_asset(contract.ASSET, traversal["package_sha256"])
+    bind_asset(HULL, socket["derivative_sha256"])
+    bind_asset(BLUEPRINT, visual["package_sha256"])
+    bind_asset("/Game/SeaplaneVR/Aircraft/Journey/BP_S21_Journey")
+    for name, asset in l1["asset_names"].items():
+        if name != "Hull": bind_asset(l1["destination"] + "/" + asset)
+    spec_input = importlib.util.spec_from_file_location("fixture_input_recipe_names", HERE / "journey_input_profile.py")
+    recipe = importlib.util.module_from_spec(spec_input); spec_input.loader.exec_module(recipe)
+    for name in ["IA_" + n for n, _ in recipe.ACTIONS] + [n for _, n in recipe.CONTEXTS] + ["DA_JourneyInput"]:
+        bind_asset(recipe.PACKAGE + "/" + name)
+    # The two source-measured floor points are on this authored crossarm. Its render
+    # and query surfaces are separate assets; the query peer intentionally uses the
+    # verified NavRuntime complex surface, not the aircraft's simple-UCX policy.
+    wanted_supports = {"SM_NAV_Dock_Crossarm": "render", "COLQ_SM_NAV_Dock_Crossarm": "query"}
+    source_support = next(row for row in runtime["berth"]["dock_source_assets"] if row["mesh_name"] == "SM_NAV_Dock_Crossarm")
+    support_pose = {"location_cm": source_support["placement_unreal_cm"], "rotation_deg": [0, 0, 0]}
+    support_rows = {}
+    for selection_row in selection["navigation_receipts"]:
+        native, native_path = receipt(selection_row["native"])
+        verification, verification_path = receipt(selection_row["verification"])
+        require(verification.get("status") == "PASS_SCOPED_IMPORT_CORRESPONDENCE"
+                and verification.get("receipt_sha256") == sha(native_path), "Native navigation correspondence has not passed")
+        require(native.get("status") == "SCOPED_NATIVE_READBACK_COLLECTED_HOST_VERIFICATION_PENDING", "Failed native navigation receipt")
+        navigation_profile_path = bind_file(native["profile_file"], native["profile_sha256"])
+        navigation_profile = json.loads(navigation_profile_path.read_text(encoding="utf-8-sig"))
+        require(navigation_profile.get("bundle_profile_sha256") == runtime["berth"]["navigation_profile"]["sha256"],
+                "Native support does not use the source-measured berth bundle")
+        for name in wanted_supports.keys() & native["assets"].keys():
+            require(name in verification["assets"] and name not in support_rows, "Missing/duplicate Crossarm native verification")
+            row = native["assets"][name]
+            package = "/Game/SeaplaneVR/Island/NavRuntime_V1/" + name
+            bind_asset(package, row["package_sha256"])
+            require(len(row["readbacks"]) == 1 and row["readbacks"][0]["render_triangles"] == 12,
+                    "Crossarm source LOD/triangles differ")
+            for readback in row["readbacks"]: bind_file(readback["file"], readback["sha256"])
+            support_rows[name] = {"name": name.replace("_", ""), "asset": package, "world_pose": support_pose,
+                                  "role": wanted_supports[name], "collision_facts": row["collision"],
+                                  "bounds_cm": row["readbacks"][0]["render_bounds_cm"]}
+    require(set(support_rows) == set(wanted_supports), "Native Crossarm render + query support proof required")
+    clearance_path = contract.SOURCE / runtime["clearance"]["report"]["path"]
+    result = {"schema": "seaplane-journey-client-fixture-v2", "map": MAP, "blueprint": BLUEPRINT,
+        "units": "centimetres", "sea_level_cm": 0, "runtime_profile": runtime,
+        "runtime_profile_sha256": contract.RUNTIME_SHA, "visual_relative_cm": contract.visual_locations(runtime, l1),
+        "anchors": {name: contract.pose_from_record(value) for name, value in runtime["anchors"].items()},
+        "aircraft_world": {"location_cm": runtime["aircraft_pose"]["physics_world_unreal_cm"],
+                           "rotation_deg": [0, runtime["aircraft_pose"]["heading_unreal_yaw_deg"], 0]},
+        "player_start_world": {"location_cm": runtime["berth"]["near_approach_capsule_center_unreal_cm"],
+                               "rotation_deg": [0, runtime["aircraft_pose"]["heading_unreal_yaw_deg"], 0]},
+        "traversal": {"asset": contract.ASSET, "relative_pose": {"location_cm": [0,0,0], "rotation_deg": [0,0,0]},
+            "collision_readback": {"facts": traversal["verification"]["collision"],
+                "convex_serialized": [row["serialized"] for row in traversal["verification"]["matched_ucx"]]}},
+        "mooring": {"component_tag": "seaplane-part:Hull", "socket_name": "MooringSocket",
+                    "in_physics": {"location_cm": runtime["bow_mooring"]["translation_in_physics_cm"], "rotation_deg": [0,0,0]},
+                    "reload_receipt": socket_receipt}, "supports": list(support_rows.values()),
+        "clearance_receipt": str(clearance_path.resolve()), "frozen_assets": frozen_assets, "frozen_files": frozen_files}
+    report["bindings_sha256"] = sha(PROFILE)
+    report["derived_profile"] = result
+    report["profile_sha256"] = hashlib.sha256(json.dumps(result, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    return result
+
+
 def flat_readback(world):
     subsystem = unreal.SubsystemBlueprintLibrary.get_world_subsystem(world, unreal.WaterSurfaceSubsystem)
     require(subsystem is not None, "Default water subsystem unavailable")
-    provider = subsystem.get_editor_property("provider_object")
+    require(hasattr(subsystem, "get_active_provider_object"), "Compile and reload the active-provider readback getter before fixture authoring")
+    provider = subsystem.get_active_provider_object()
     require(isinstance(provider, unreal.FlatWaterProvider), "Fixture requires actual default flat provider")
     require(float(provider.get_editor_property("sea_level_cm")) == 0.0, "Fixture flat sea level is not zero")
     return {"provider": provider.get_class().get_path_name(), "sea_level_cm": 0.0,
@@ -212,9 +322,9 @@ def preflight(report):
     require(MODE in ("APPLY", "AUDIT"), "Unknown fixture mode")
     require(Path(unreal.Paths.project_dir()).resolve() == (ROOT / "unreal/SeaplaneVR").resolve(), "Wrong loaded project")
     require((ROOT / "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_Island.umap").is_file(), "Production map must exist before fixture mutation")
-    require(PROFILE.is_file(), "Frozen aircraft traversal/anchor integration profile is not available; no mutation")
-    p = json.loads(PROFILE.read_text(encoding="utf-8-sig"))
-    require(p.get("schema") == "seaplane-journey-client-fixture-v1", "Unsupported frozen fixture profile")
+    require(PROFILE.is_file(), "Native receipt selection file is not available; no mutation")
+    p = bound_profile(report)
+    require(p.get("schema") == "seaplane-journey-client-fixture-v2", "Unsupported derived fixture profile")
     require(p.get("map") == MAP and p.get("blueprint") == BLUEPRINT, "Fixture destinations are fixed")
     require(set(p["anchors"]) == set(ANCHORS), "All seven measured physics-relative anchors are required")
     require(p.get("units") == "centimetres" and p.get("sea_level_cm") == 0, "Fixture units/flat sea-level contract differs")
@@ -224,20 +334,18 @@ def preflight(report):
         ROOT / "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll",
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h",
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp",
+        ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaterSurfaceSubsystem.h",
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/WaterSurfaceSubsystem.cpp"]
     bound_paths = {Path(path).resolve() for path in p["frozen_files"]}
     require(all(path.resolve() in bound_paths for path in required_sources), "Compiled defaults/water/input/authoring sources are not frozen")
-    # The G integration profile binds actual imported package bytes to A's source
-    # clearance receipt. It is not a switch that invents a review from mesh presence.
+    # This is the pinned A source report, retaining its known upper/standing failures.
+    # Native traversal vertex correspondence is independently required above.
     clearance_path = p["clearance_receipt"]
     require(clearance_path in p["frozen_files"], "Clearance receipt is not hash-bound")
     clearance = json.loads(Path(clearance_path).read_text(encoding="utf-8-sig"))
-    require(clearance.get("schema") == "journey-local-clearance-v1" and clearance.get("result") == "PASS",
-            "Measured local cockpit/anchor clearance has not passed")
-    require(clearance.get("anchors") == p["anchors"] and clearance.get("traversal") == p["traversal"],
-            "Clearance proof does not describe these exact anchors and imported traversal")
-    require(all(clearance.get("checks", {}).get(name) is True for name in
-                ("open_cockpit", "seat_eye", "left_exit", "right_exit", "controls_reach")), "Incomplete measured clearance receipt")
+    require(clearance.get("head_nominal", {}).get("clear") is True
+            and clearance.get("standing_cockpit_capsule", {}).get("clear") is False,
+            "Source nominal/standing clearance facts differ")
     for value in [p["aircraft_world"], p["player_start_world"], p["traversal"]["relative_pose"],
                   p["mooring"]["in_physics"], *p["anchors"].values(), *(row["world_pose"] for row in p["supports"])]:
         pose(value)
@@ -257,9 +365,15 @@ def preflight(report):
             and "USE_COMPLEX_AS_SIMPLE" not in facts["complexity"].upper(), "Open cockpit must use measured simple convex pieces")
     support_assets = {row["name"]: load_asset(row["asset"], unreal.StaticMesh, assets) for row in p["supports"]}
     for row in p["supports"]:
-        require(collision_snapshot(support_assets[row["name"]], importer.common) == row["collision_readback"], "Support collision readback differs: " + row["name"])
-        require(row["collision_readback"]["facts"]["simple_count"] > 0
-                and "USE_COMPLEX_AS_SIMPLE" not in row["collision_readback"]["facts"]["complexity"].upper(), "Support requires actual simple collision")
+        asset = support_assets[row["name"]]
+        facts = importer.common.collision_facts(asset)
+        require(facts == row["collision_facts"] and asset.get_num_lods() == 1 and asset.get_num_triangles(0) == 12,
+                "Support native facts differ: " + row["name"])
+        bound = importer.common.mesh_bounds(asset)
+        require(max(abs(a-b) for actual,target in zip((bound["min_cm"],bound["max_cm"]),row["bounds_cm"])
+                    for a,b in zip(actual,target)) <= .02, "Support live native bounds differ")
+        require(facts["simple_count"] == 0 and (row["role"] != "query" or "USE_COMPLEX_AS_SIMPLE" in facts["complexity"].upper()),
+                "Crossarm query must retain source-bound NavRuntime complex surface")
     level = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     require(not level.is_in_play_in_editor(), "End play/simulation before fixture authoring")
     require(not unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()
@@ -268,7 +382,6 @@ def preflight(report):
     report["previous_map"] = world.get_path_name()
     report["preflight_water"] = flat_readback(world)
     report["defaults"] = defaults_snapshot(unreal.get_default_object(unreal.SeaplaneAircraftDataAsset))
-    report["profile_sha256"] = sha(PROFILE)
     report["frozen_assets"] = assets
     return p, level, blueprint, traversal, support_assets
 
@@ -289,11 +402,13 @@ def mooring_component(actor, p):
     return c
 
 
-def configure_query(component, dynamic=False):
+def configure_query(component, dynamic=False, camera=True):
     component.set_collision_enabled(unreal.CollisionEnabled.QUERY_ONLY)
     component.set_collision_object_type(unreal.CollisionChannel.WORLD_DYNAMIC if dynamic else unreal.CollisionChannel.WORLD_STATIC)
     component.set_collision_response_to_all_channels(unreal.CollisionResponse.IGNORE)
-    for channel in (unreal.CollisionChannel.PAWN, unreal.CollisionChannel.CAMERA, unreal.CollisionChannel.VISIBILITY):
+    channels = [unreal.CollisionChannel.PAWN, unreal.CollisionChannel.VISIBILITY]
+    if camera: channels.append(unreal.CollisionChannel.CAMERA)
+    for channel in channels:
         component.set_collision_response_to_channel(channel, unreal.CollisionResponse.BLOCK)
     body = component.get_editor_property("body_instance")
     body.set_editor_property("auto_weld", False)
@@ -333,20 +448,28 @@ def verify_scene(p, report):
     traversal = aircraft.get_editor_property("traversal_collision")
     require(traversal.get_editor_property("static_mesh").get_path_name().split(".")[0] == p["traversal"]["asset"], "Traversal mesh changed")
     require_pose(traversal.get_relative_transform(), p["traversal"]["relative_pose"], "Traversal local pose")
-    components = [traversal]
+    components = [(traversal, True)]
     for row in p["supports"]:
         selected = [a for a in actors if a.get_actor_label() == "JourneySupport_" + row["name"]]
         require(len(selected) == 1 and isinstance(selected[0], unreal.StaticMeshActor), "Missing/duplicate authored support")
         require_pose(selected[0].get_actor_transform(), row["world_pose"], row["name"])
         comp = selected[0].static_mesh_component
         require(comp.get_editor_property("static_mesh").get_path_name().split(".")[0] == row["asset"], "Support mesh changed")
-        components.append(comp)
-    for comp in components:
+        if row["role"] == "query":
+            components.append((comp, False))
+            require(comp.get_editor_property("hidden_in_game") and not comp.get_editor_property("visible"), "Query support must be hidden")
+            require(comp.get_collision_profile_name() == unreal.Name("IslandTraversalQuery"), "Crossarm must retain the configured navigation query profile")
+        else:
+            require(comp.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION
+                    and not comp.get_editor_property("hidden_in_game") and comp.get_editor_property("visible"), "Render support must remain visible/noncolliding")
+    for comp, camera in components:
         require(comp.get_collision_enabled() == unreal.CollisionEnabled.QUERY_ONLY
                 and not comp.get_editor_property("body_instance").get_editor_property("auto_weld")
                 and not comp.get_editor_property("body_instance").get_editor_property("simulate_physics"), "Query support/traversal body contract changed")
-        require(all(comp.get_collision_response_to_channel(channel) == unreal.CollisionResponse.BLOCK
-                    for channel in (unreal.CollisionChannel.PAWN, unreal.CollisionChannel.CAMERA)), "Query clearance channel changed")
+        require(comp.get_collision_response_to_channel(unreal.CollisionChannel.PAWN) == unreal.CollisionResponse.BLOCK,
+                "Query Pawn channel changed")
+        require(comp.get_collision_response_to_channel(unreal.CollisionChannel.CAMERA) ==
+                (unreal.CollisionResponse.BLOCK if camera else unreal.CollisionResponse.IGNORE), "Query Camera channel changed")
     actual_static = [a for a in actors if isinstance(a, unreal.StaticMeshActor)]
     require(len(actual_static) == len(p["supports"]), "Unexpected static mesh actors in isolated fixture")
     report["water"] = flat_readback(world)
@@ -356,7 +479,7 @@ def verify_scene(p, report):
 
 
 def main():
-    report = {"ok": False, "result": "FAIL", "acceptance_eligible": False, "mode": MODE,
+    report = {"schema": "journey-client-fixture-v2", "ok": False, "result": "FAIL", "acceptance_eligible": False, "mode": MODE,
               "map": MAP, "mutation_started": False, "created_assets": [], "source_sha256": sha(__file__),
               "limits": ["Authoring/readback only: client focus, spawn, collision sweeps, seat/input loop and prompt pixels remain unverified.",
                          "Source-measured clearance is bounded to the exact frozen imported traversal and anchors.",
@@ -372,7 +495,7 @@ def main():
         require(exists or MODE == "APPLY", "Fixture map absent; APPLY is required to construct it")
         if not exists:
             require(not unreal.EditorAssetLibrary.does_asset_exist(DATA) and not package_file(DATA).exists(), "Partial fixture data exists; inspect before retry")
-            require(sha(PROFILE) == report["profile_sha256"]
+            require(sha(PROFILE) == report["bindings_sha256"]
                     and all(sha(path) == digest for path, digest in p["frozen_files"].items())
                     and all(sha(package_file(package)) == digest for package, digest in p["frozen_assets"].items()),
                     "Fixture inputs changed before mutation")
@@ -418,7 +541,22 @@ def main():
                 require(actor is not None, "Could not spawn support " + row["name"])
                 actor.set_actor_label("JourneySupport_" + row["name"])
                 require(actor.static_mesh_component.set_static_mesh(supports[row["name"]]), "Support mesh assignment failed")
-                configure_query(actor.static_mesh_component)
+                component = actor.static_mesh_component
+                if row["role"] == "query":
+                    # Preserve the source navigation contract including its configured
+                    # VRHand/AircraftBody responses, not an aircraft Camera-block profile.
+                    component.set_collision_profile_name(unreal.Name("IslandTraversalQuery"), False)
+                    body = component.get_editor_property("body_instance")
+                    body.set_editor_property("auto_weld", False)
+                    body.set_editor_property("simulate_physics", False)
+                    component.set_editor_property("body_instance", body)
+                    component.set_editor_property("generate_overlap_events", False)
+                    component.set_editor_property("visible", False)
+                    component.set_editor_property("hidden_in_game", True)
+                else:
+                    component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+                    component.set_editor_property("visible", True)
+                    component.set_editor_property("hidden_in_game", False)
             start_pose = pose(p["player_start_world"])
             start = actors.spawn_actor_from_class(unreal.PlayerStart, start_pose.translation, start_pose.rotation.rotator())
             require(start is not None, "Could not spawn fixture PlayerStart")
@@ -436,7 +574,7 @@ def main():
         # not a fresh-process or playable-journey pass.
         require(level.load_level(MAP), "Saved fixture reload failed")
         verify_scene(p, report)
-        require(sha(PROFILE) == report["profile_sha256"], "Fixture profile changed during operation")
+        require(sha(PROFILE) == report["bindings_sha256"], "Fixture receipt selections changed during operation")
         require(all(sha(package_file(package)) == digest for package, digest in p["frozen_assets"].items()), "An input asset changed while authoring fixture")
         require(all(sha(path) == digest for path, digest in p["frozen_files"].items()), "A source/receipt changed while authoring fixture")
         require(protected_before is not None and sha(production) == protected_before, "Production L_Island changed or is missing")
@@ -444,7 +582,7 @@ def main():
                 and not unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages(), "Unexpected dirty packages after fixture readback")
         require(not exists or (sha(package_file(MAP)) == before_map and sha(package_file(DATA)) == before_data),
                 "Existing fixture audit changed saved bytes")
-        report.update(ok=True, result="PASS", map_sha256=sha(package_file(MAP)), data_sha256=sha(package_file(DATA)),
+        report.update(ok=True, result="PASS", idempotent_noop=exists, map_sha256=sha(package_file(MAP)), data_sha256=sha(package_file(DATA)),
                       protected_production_sha256=protected_before)
     except Exception as error:
         report.update(error=str(error), traceback=traceback.format_exc(), partial_work_requires_inspection=report["mutation_started"])

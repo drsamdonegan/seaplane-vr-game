@@ -43,28 +43,45 @@ Detailed state/input/message/physics events are saved to `Saved/Automation/Journ
 
 Separate work remains: rendered prompt/fade inspection, shore navigation, actual gangway and bow-socket mooring checks, M/I separation, departure, safe exit fallback, focus-loss recovery, full journey/flight integration and PSVR2 controls. This candidate adds no product acceptance claim. Its `ClientContext` keeps it outside editor-context policy/math runs; once other editor tests such as `Journey.PresentationMath` are integrated, their wrapper inventory must be updated explicitly rather than assuming the earlier eleven-row count.
 
-## Fixed MCP authoring recipe (source preparation only)
+## Fixed MCP authoring recipe (actual source, engine execution pending)
 
-`scripts/game/make_journey_client_fixture.py` is a new fixed entrypoint for root to register and execute through Unreal MCP. It has not run in Unreal. A's measured aircraft traversal/anchor profile and its Unreal import receipt are still pending. The recipe refuses missing prerequisites before creating data, actors or a map; it does not fabricate a collider, socket, source clearance result or near-berth coordinate.
+The fixed `scripts/game/make_journey_client_fixture.py` entrypoint now derives all seven anchors, the berth/start, visual frame and support placement from the pinned A boarding profile. It no longer accepts handwritten coordinates or a proposed clearance PASS receipt. A's nominal head/hands/exits source checks are retained with the known full-upper-adjustment and standing-cockpit failures. Native asset audits and the actual client collision tests remain necessary.
 
-Set `SEAPLANE_JOURNEY_FIXTURE_MODE=APPLY`, `SEAPLANE_JOURNEY_FIXTURE_PROFILE` to the reviewed integration JSON, and `SEAPLANE_JOURNEY_FIXTURE_EVIDENCE` to a new receipt path. Default mode is `AUDIT`. `APPLY` creates the absent dedicated map and a fixture-only data asset with the exact compiled aircraft defaults; an existing map is audited without saving. Partial work is retained and refused on retry. Saved-scene reload is included, but a separate fresh editor/client remains required. No production map, input asset, visual Blueprint or imported aircraft package is authored here.
+The compiled runtime must include `5d68d17`'s read-only `WaterSurfaceSubsystem.GetActiveProviderObject` before fixture authoring. Python cannot read the protected `ProviderObject` property directly. The recipe checks the active provider in both the current and newly loaded fixture worlds; the client test checks its own active flat provider at zero centimetres before input and throughout the probe. The getter changes no provider, clock or physics behavior. Its new UHT declaration and client assertions still require root's next build; traversal and visual recipes do not depend on it.
 
-The required Blueprint is `/Game/SeaplaneVR/Fixtures/Journey/BP_S21_JourneyFixture`, a separately compiled copy/child of the production Journey visual assembly. Its 28 parts keep the recovered source names, pivots and parents; only its Hull reference uses `/Game/SeaplaneVR/Aircraft/Journey/SM_S21_JourneyHull`. That socket derivative is authored by the separate `make_journey_mooring_socket.py` recipe and must have a successful saved, fresh-editor `AUDIT` receipt. The original `/Game/SeaplaneVR/Aircraft/Journey/BP_S21_Journey` and 32 imported L1 packages remain protected. The fixture recipe checks the actual template socket and composes its local transform with the Hull's direct physics-root-relative transform before any map mutation.
+Run root's fixed MCP recipes in this order, saving and auditing each in a fresh editor before consuming its receipt:
 
-The integration profile has schema `seaplane-journey-client-fixture-v1` and these fields:
+1. `import_journey_traversal.py`: one owner and all26 exact UCX pieces. See `JOURNEY_TRAVERSAL_IMPORT.md` for staging and environment keys.
+2. `make_journey_mooring_socket.py`: separate source-derived Hull socket; preserve32 imported L1 packages.
+3. `make_journey_fixture_visual.py`: copy the original visual BP to `/Game/SeaplaneVR/Fixtures/Journey/BP_S21_JourneyFixture`, subtract the Hull source origin from root-attached components, preserve nested PropDisc offset, and apply only the authorized left-throttle−90cm UnrealY change. Env `SEAPLANE_JOURNEY_FIXTURE_VISUAL_MODE=APPLY|AUDIT`, `SEAPLANE_JOURNEY_FIXTURE_VISUAL_EVIDENCE=<new receipt>`.
+4. Native import and host correspondence verification for `/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_Crossarm` and `COLQ_SM_NAV_Dock_Crossarm`. Both must be the exact source-measured navigation bundle. A failed bounds/correspondence report cannot support the fixture.
+5. `make_journey_client_fixture.py` with the receipt-selection JSON below. Env `SEAPLANE_JOURNEY_FIXTURE_MODE=APPLY|AUDIT` (defaultAUDIT), `SEAPLANE_JOURNEY_FIXTURE_PROFILE=<selection JSON>`, and `SEAPLANE_JOURNEY_FIXTURE_EVIDENCE=<new receipt>`.
 
-| Field | Exact contract |
-|---|---|
-| `map`, `blueprint`, `units`, `sea_level_cm` | Fixed paths above; `centimetres`; zero/default flat water. |
-| `frozen_files` | Absolute filename → SHA256 for actual source/receipts, including this recipe, input recipe/profile, compiled runtime DLL, aircraft data header, pure flight kernel and water subsystem source. |
-| `frozen_assets` | `/Game` package → SHA256 for both Blueprint packages, all 28 referenced meshes, all 27 input assets, traversal and support assets. |
-| `aircraft_world`, `player_start_world` | Measured rigid poses; `location_cm` XYZ and `rotation_deg` pitch/yaw/roll, three finite values each. No scale override. |
-| `anchors` | Exactly `seat_base_in_physics`, `seat_eye_in_physics`, `approach_in_physics`, `exit_left_in_physics`, `exit_right_in_physics`, `stick_grip_in_physics`, `throttle_grip_in_physics`, each a measured rigid pose. |
-| `traversal` | Imported asset, `relative_pose`, and `collision_readback` containing the existing import helper's `facts` plus each convex's `export_text()` under `convex_serialized`. One mesh with separate simple convex solids around the opening; no complex-as-simple. |
-| `supports` | Nonempty list of unique alphanumeric `name`, imported `asset`, `world_pose`, and actual `collision_readback`. These provide the actual supported start and exit floors. |
-| `mooring` | `component_tag=seaplane-part:Hull`, `socket_name=MooringSocket`, measured `in_physics` pose, and hash-bound `reload_receipt` from the separate socket recipe. |
-| `clearance_receipt` | Hash-bound integration receipt with schema `journey-local-clearance-v1`, `result=PASS`, exact same `anchors`/`traversal`, and measured true checks `open_cockpit`, `seat_eye`, `left_exit`, `right_exit`, `controls_reach`. This is a proposed G integration receipt; A's actual source schema need not change to match it. |
+The selection file contains only paths to real reports; these example filenames are placeholders for completed execution receipts, not created evidence:
 
-The integration receipt must preserve the actual A source/import provenance and measurements; a handwritten PASS is not clearance evidence. The authored source check covers a standing capsule radius 30/half-height 88 cm, head radius 10 cm, hand radius 4 cm and seat-eye adjustment envelope ±15/±10/±15 cm. Exit anchors describe floor points, while `ApproachReachCm` measures from the capsule center. The client still performs its own actual spawn/floor/head tests. No source report substitutes for those runtime queries.
+```json
+{
+  "schema": "journey-fixture-bindings-v2",
+  "traversal_audit": "gates/mcp/<fresh-traversal-audit>/builder.json",
+  "socket_audit": "gates/mcp/<fresh-socket-audit>/builder.json",
+  "visual_audit": "gates/mcp/<fresh-fixture-visual-audit>/builder.json",
+  "navigation_receipts": [
+    {
+      "native": "gates/mcp/<crossarm-import>/builder.json",
+      "verification": "gates/<crossarm-host-verification>.json"
+    }
+  ]
+}
+```
 
-The new fixture keeps `reviewed_gangway_stowed` and `reviewed_gangway_clearance_volume` false, so it cannot release the berth. It proves only the bounded mapped boarding/calibration sequence after a real client test passes. The eventual shore route, safe exits, gangway occupancy/STOW interlock and departure remain separate work.
+If the two Crossarm assets have separate native batches, list both receipt/verification pairs. The author requires successful modeAUDIT/no-op receipts for traversal/socket/visual and `PASS_SCOPED_IMPORT_CORRESPONDENCE` for the exact navigation assets. It binds receipt/source/binary hashes and current saved asset hashes. A fresh process is an execution-owner requirement; a JSON mode field alone does not prove a process restart.
+
+The derived profile is written in the fixture evidence. The map's provenance tag includes its complete source/asset/receipt identity. Existing maps are audited without saving; mismatched or partial work is retained and refused. `APPLY` creates only the dedicated map and a fixture-only data asset with the exact compiled runtime defaults. It never spawns an editor explorer: the production JourneyGameMode creates the one persistent player/rig in the actual client.
+
+The Hull reference frame is explicit: original sourceZ15.0000009537cm is subtracted once from root-level visual pivots; the imported traversal has identity attachment; the saved seven Hull-relative anchors are used directly. The actual Hull socket remains at `(390,0,4.9999990463)`cm, and the corrected throttle uses UnrealY−45cm. No original L1 mesh or baseline visual BP moves. The original stick pivot remains distinct from the new source-measured grip near its visible top.
+
+The Crossarm render stays visible/NoCollision. Its separate hidden COLQ component uses the configured `IslandTraversalQuery` profile and verified complex surface, including Pawn blocking and Camera ignoring. Aircraft traversal separately uses QueryOnly simple UCX with Pawn/Camera blocking. Neither query mesh is a simulated or welded child. The floor/start placements come from A's measured berth, with the approach anchor a capsule center and exit anchors floor points.
+
+`reviewed_anchors_and_cockpit_clearance` means the exact nominal seated source and matched native traversal have passed these bounded prerequisite checks; it does not claim the full adjustment envelope or standing cockpit is clear. The integrated runtime's pre-calibration collision rejection must be built and exercised. The fixture leaves both gangway stowed/clearance flags false, so the mapped boarding test remains physically moored. Production shore navigation, safe exit execution, occupancy/STOW interlock, departure, physical PSVR2 and visual-quality acceptance remain separate.
+
+This minimal scene contains the aircraft, the measured Crossarm render/query support, one start and simple daylight. Its water provider is functional flat water; it does not author the lagoon's water rendering or production island environment. Review the rendered client as a boarding fixture, then integrate the proven path into the production shore scene.
