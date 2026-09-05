@@ -1,7 +1,9 @@
 {
   "schema": "cockpit-production-assignment-plan-v1",
-  "status": "SOURCE_READY_PRODUCTION_POSE_BINDING_PENDING",
+  "status": "SOURCE_READY_BOUND_NATIVE_ROTATION_ASSIGNMENT_PENDING",
   "acceptance_eligible": false,
+  "plan_only": true,
+  "engine_operation_performed": false,
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
   "actor_tag": "navruntime:aircraft",
   "actor_class": "/Script/SeaplaneVR.SeaplaneJourneyAircraft",
@@ -243,9 +245,9 @@
     ]
   },
   "required_production_pose_binding": {
-    "map_sha256": null,
-    "audit_run_id": null,
-    "audit_sha256": null,
+    "map_sha256": "5caa67cec7c56fa7bed9e60723e364910e1fc9b8f65ce73ee21ed9bc7b210016",
+    "audit_run_id": "journey-rotation-production-fresh-audit-1",
+    "audit_sha256": "d06a0e596e9db575b286c9532a6ac431e8cd5075869e62401d41af6ed2dff0c6",
     "required_schema": "journey-rotation-repair-v1",
     "required_target": "PRODUCTION",
     "required_mode": "AUDIT",
@@ -295,6 +297,7 @@
     "gates/mcp/cockpit-close-import-1/builder.json": "8c0c88d9722824c6d221bf508f5411e6460824ddc945c58cf5c6a8f24d629b39",
     "gates/mcp/cockpit-close-fresh-audit-1/builder.json": "62750abc09e16e277b631c554c06dbd76fcfc827602680f816e243dbcdfd5fd1",
     "artifacts/aircraft/s21-runtime-boarding-source-v1/runtime-profile.json": "eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46",
+    "gates/mcp/journey-rotation-production-fresh-audit-1/builder.json": "d06a0e596e9db575b286c9532a6ac431e8cd5075869e62401d41af6ed2dff0c6",
     "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/CockpitWell.uasset": "a8a8da735b668dcd59518b6a4a915eae9e70d35815070b8f51f668fdb3ca2aa1",
     "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Dial.uasset": "a5d01e7cbd072c7d2d0f5a9d9435d66d8ee67c8f3e6327c0a8953a58e5d4225c",
     "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_GripRubber.uasset": "6c3d48d836172d2a0ec047b85b8b092dcf25bc59ba8035c3f5884fd4ee991515",
@@ -309,7 +312,5 @@
     "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/Stick.uasset": "9f3d3a7863ee58f91c72f72c06179557294ad5e79cc5f6405017cfb20955371f",
     "unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/Throttle.uasset": "1b19230808117553c49676f9f61e7f2f1ec782a0df95a9f0691a3cad9136e82c",
     "scripts/game/aircraft_profiles/s21_l1_recovered.json": "ac0db1d3bc4160d54ae358e22703049a551b58a1d78227c894b7ee3ad88f8711"
-  },
-  "plan_only": true,
-  "engine_operation_performed": false
+  }
 }

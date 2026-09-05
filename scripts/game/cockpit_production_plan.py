@@ -17,6 +17,9 @@ REOPEN_SHA = "62750abc09e16e277b631c554c06dbd76fcfc827602680f816e243dbcdfd5fd1"
 L1_PROFILE = "scripts/game/aircraft_profiles/s21_l1_recovered.json"
 RUNTIME = "artifacts/aircraft/s21-runtime-boarding-source-v1/runtime-profile.json"
 RUNTIME_SHA = "eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46"
+ROTATION_RUN = "journey-rotation-production-fresh-audit-1"
+ROTATION_SHA = "d06a0e596e9db575b286c9532a6ac431e8cd5075869e62401d41af6ed2dff0c6"
+ROTATION_MAP_SHA = "5caa67cec7c56fa7bed9e60723e364910e1fc9b8f65ce73ee21ed9bc7b210016"
 
 
 def require(value, message):
@@ -44,10 +47,17 @@ def make_plan(root=ROOT):
     profile = C.validate(root)
     require(C.identity(profile) == PROFILE_SHA, "close cockpit authored source changed")
     pins = dict(profile["source_pins"])
-    for path, expected in ((IMPORT_RECEIPT,IMPORT_SHA),(REOPEN_RECEIPT,REOPEN_SHA),(RUNTIME,RUNTIME_SHA)):
+    rotation_receipt = "gates/mcp/" + ROTATION_RUN + "/builder.json"
+    for path, expected in ((IMPORT_RECEIPT,IMPORT_SHA),(REOPEN_RECEIPT,REOPEN_SHA),(RUNTIME,RUNTIME_SHA),(rotation_receipt,ROTATION_SHA)):
         require(sha(root/path) == expected, "frozen proof changed: " + path)
         pins[path] = expected
     created, reopened, runtime = load(root/IMPORT_RECEIPT), load(root/REOPEN_RECEIPT), load(root/RUNTIME)
+    rotation = load(root / rotation_receipt)
+    require(rotation["schema"] == "journey-rotation-repair-v1" and rotation["target"] == "PRODUCTION"
+            and rotation["mode"] == "AUDIT" and rotation["ok"] is True and rotation["result"] == "PASS"
+            and rotation["acceptance_eligible"] is False and rotation["fresh_process_audit"] is True
+            and rotation["run_id"] == ROTATION_RUN and rotation["map"] == MAP
+            and rotation["map_sha256"] == ROTATION_MAP_SHA, "frozen actual production rotation proof differs")
     require(created["result"] == "ASSETS_SAVED_SUMMARY_VERIFIED" and created["mode"] == "APPLY"
             and reopened["result"] == "AUDIT_NOOP_SUMMARY_VERIFIED" and reopened["mode"] == "AUDIT"
             and created["editor_pid"] != reopened["editor_pid"], "distinct successful import/reopen required")
@@ -90,7 +100,7 @@ def make_plan(root=ROOT):
     throttle = profile["parts"]["Throttle"]["unreal_hull_origin_cm"]
     require(throttle[1] == -45 and close(throttle,runtime["anchors"]["throttle_grip_in_physics"]["translation_cm"]),
             "left throttle/grip frame differs")
-    return {"schema":"cockpit-production-assignment-plan-v1","status":"SOURCE_READY_PRODUCTION_POSE_BINDING_PENDING",
+    return {"schema":"cockpit-production-assignment-plan-v1","status":"SOURCE_READY_BOUND_NATIVE_ROTATION_ASSIGNMENT_PENDING",
         "acceptance_eligible":False,"plan_only":True,"engine_operation_performed":False,
         "map":MAP,"actor_tag":ACTOR_TAG,"actor_class":"/Script/SeaplaneVR.SeaplaneJourneyAircraft",
         "required_actor_count":1,"required_visual_count":28,"required_presenter_count":1,
@@ -103,7 +113,7 @@ def make_plan(root=ROOT):
             "stick_grip_in_physics":runtime["anchors"]["stick_grip_in_physics"],
             "throttle_grip_in_physics":runtime["anchors"]["throttle_grip_in_physics"],
             "control_component_replacement_or_reparenting":False,"second_throttle_offset_cm":[0,0,0]},
-        "required_production_pose_binding":{"map_sha256":None,"audit_run_id":None,"audit_sha256":None,
+        "required_production_pose_binding":{"map_sha256":ROTATION_MAP_SHA,"audit_run_id":ROTATION_RUN,"audit_sha256":ROTATION_SHA,
             "required_schema":"journey-rotation-repair-v1","required_target":"PRODUCTION",
             "required_mode":"AUDIT","required_fresh_process_audit":True,
             "rotation_contract":"unreal-pitch-yaw-roll-explicit-keywords-independent-axes-v1",
