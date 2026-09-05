@@ -8,8 +8,8 @@ frame budget and visual acceptance still require their own measured runs.
 Run serially from the game repository with no active Unreal editor/build/game:
 
 ```powershell
-pwsh -NoProfile -File scripts/game/build_journey_package.ps1 -RunId shore-1 -EngineRoot 'C:/Program Files/Epic Games/UE_5.8'
-pwsh -NoProfile -File scripts/game/run_journey_package_boot.ps1 -RunId shore-1 -PackageReceipt 'C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-shore-1/package.json'
+pwsh -NoProfile -File scripts/game/build_journey_package.ps1 -RunId shore-2 -EngineRoot 'C:/Program Files/Epic Games/UE_5.8'
+pwsh -NoProfile -File scripts/game/run_journey_package_boot.ps1 -RunId shore-2 -PackageReceipt 'C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-shore-2/package.json'
 ```
 
 Each run ID must be new. The build freezes current source, configuration, Content,
@@ -27,3 +27,8 @@ Current package and native startup results will be added after actual execution.
 
 ClientBoarding and foliage placement remain parked at three attempts for Pass1.
 This independent, read-only shore check does not resume either capped campaign.
+
+Package cycle1 failed before cooking: standalone compilation reports C4459 from the
+FlightChaosJourney test map constant. The [failed run](package-build1-failure/manifest.json)
+retains unchanged complete inputs and native UAT exit6. Gfbdc3b5 renames only that constant;
+editor Build15 passes. Package cycle2 follows focused validation.
