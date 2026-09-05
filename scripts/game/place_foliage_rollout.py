@@ -107,6 +107,84 @@ def blueprint_primitive_scope():
     return scope
 
 
+def live_hism(actor):
+    components = list(actor.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent))
+    c.require(len(components) == 1 and components[0].get_owner() == actor, "live HISM is not unique/owned")
+    return components[0]
+
+
+def placement_step(actor, stage, steps, previous=None):
+    component = live_hism(actor)
+    mesh = component.get_editor_property("static_mesh")
+    row = {"stage": stage, "actor": actor.get_path_name(), "component": component.get_path_name(),
+        "instance_count": int(component.get_instance_count()), "mesh": mesh.get_path_name() if mesh else None,
+        **{key:int(component.get_editor_property(key)) for key in
+            ("instancing_random_seed", "instance_start_cull_distance", "instance_end_cull_distance")}}
+    if previous is not None:
+        row["same_python_wrapper_as_write_target"] = component is previous
+    steps.append(row)  # Plain facts only; the outer finally preserves these on failure.
+    return component
+
+
+def populate_hism(actor, spec, settings, transforms, steps):
+    """Finish reconstruction-sensitive edits first; no property writes after AddInstances."""
+    def before(stage):
+        component = placement_step(actor, stage+":before", steps)
+        c.require(component.get_instance_count() == 0, "configuration requires empty live HISM")
+        return component
+    def after(stage, previous):
+        component = placement_step(actor, stage+":after", steps, previous)
+        c.require(component.get_instance_count() == 0, "configuration unexpectedly created live instances")
+        return component
+
+    # Struct property views can notify the owning component too. Modify an owned
+    # copy, then assign it once and discard every wrapper before the next write.
+    component = before("editor:body_instance")
+    body = component.get_editor_property("body_instance").copy()
+    body.set_editor_property("auto_weld", False)
+    body.set_editor_property("simulate_physics", False)
+    component.set_editor_property("body_instance", body)
+    after("editor:body_instance", component)
+    body = component = None
+    for key,value in (("cast_dynamic_shadow", settings["cast_shadow"]), ("instancing_random_seed", settings["instancing_seed"])):
+        component = before("editor:"+key)
+        component.set_editor_property(key,value)
+        after("editor:"+key,component)
+        component = None
+
+    # These reflected public setters update the current component directly.
+    operations = (("mobility", "set_mobility", (unreal.ComponentMobility.MOVABLE,)),
+        ("mesh", "set_static_mesh", (unreal.load_asset(spec["derivative_mesh_proposed"]),)),
+        ("overlaps", "set_generate_overlap_events", (False,)),
+        ("collision_profile", "set_collision_profile_name", (unreal.Name("NoCollision"),)),
+        ("collision_enabled", "set_collision_enabled", (unreal.CollisionEnabled.NO_COLLISION,)),
+        ("cast_shadow", "set_cast_shadow", (settings["cast_shadow"],)),
+        ("visible", "set_visibility", (True,)), ("hidden_in_game", "set_hidden_in_game", (False,)),
+        ("main_pass", "set_render_in_main_pass", (True,)),
+        ("cull", "set_cull_distances", (settings["start_cull_distance_cm"],settings["end_cull_distance_cm"])))
+    for stage,method,args in operations:
+        component = before("public:"+stage)
+        getattr(component,method)(*args)
+        after("public:"+stage,component)
+        component = None
+    mesh = live_hism(actor).get_editor_property("static_mesh")
+    c.require(mesh is not None and mesh.get_path_name() == spec["derivative_mesh_proposed"], "live prototype missing after configuration")
+    for index,slot in enumerate(mesh.get_editor_property("static_materials")):
+        name = str(slot.get_editor_property("imported_material_slot_name"))
+        c.require(name in spec["material_mapping"], "unexpected HISM material slot")
+        component = before("public:material"+str(index))
+        component.set_material(index,unreal.load_asset(spec["material_mapping"][name]))
+        after("public:material"+str(index),component)
+        component = None
+    component = before("add_instances")
+    c.require(component.get_editor_property("instancing_random_seed") == settings["instancing_seed"]
+        and component.get_editor_property("instance_start_cull_distance") == settings["start_cull_distance_cm"]
+        and component.get_editor_property("instance_end_cull_distance") == settings["end_cull_distance_cm"], "live seed/cull configuration did not persist")
+    component.add_instances(transforms, False, True, False)
+    current = placement_step(actor,"add_instances:after",steps,component)
+    c.require(current.get_instance_count() == len(transforms), "live HISM silently dropped instances immediately after addition")
+
+
 def inspect_actor(actor, spec, expected, settings):
     c.require(actor.get_actor_label() == spec["actor_label_proposed"]
         and [str(v) for v in actor.get_editor_property("tags")] == [spec["actor_tag_proposed"]]
@@ -175,7 +253,7 @@ def main(mode=None, run_id=None, previous_run_id=None, mesh_audit_run_id=None, s
     c.require(not directory.exists(), "preserve prior/partial placement")
     directory.mkdir(parents=True)
     report = {"schema": "foliage-placement-v1", "run_id": run_id, "mode": mode, "editor_pid": os.getpid(),
-        "previous_run_id": previous_run_id, "status": "FAIL", "ok": False, "acceptance_eligible": False, "rows": []}
+        "previous_run_id": previous_run_id, "status": "FAIL", "ok": False, "acceptance_eligible": False, "rows": [], "construction_steps": {}}
     map_file = ROOT / "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap"
     try:
         contract = c.profile(ROOT)
@@ -240,32 +318,16 @@ def main(mode=None, run_id=None, previous_run_id=None, mesh_audit_run_id=None, s
                 actor.set_editor_property("tags", [unreal.Name(spec["actor_tag_proposed"])])
                 actor.set_editor_property("hidden", False)
                 actor.set_folder_path(unreal.Name("SeaplaneVR/Navigation/Vegetation"))
-                components = list(actor.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent))
-                c.require(len(components) == 1 and components[0].get_instance_count() == 0, "new HISM is not empty/unique")
-                component = components[0]
-                component.set_static_mesh(unreal.load_asset(spec["derivative_mesh_proposed"]))
-                component.set_editor_property("instancing_random_seed", settings["instancing_seed"])
                 transforms = [unreal.Transform(unreal.Vector(*p[1]), unreal.Quat(*p[2]).rotator(), unreal.Vector(1,1,1)) for p in expected_poses[spec["prototype"]]]
-                component.add_instances(transforms, False, True, False)
-                # Inherited BP properties are assigned after instance addition.
-                for key,value in {"cast_shadow": settings["cast_shadow"], "cast_dynamic_shadow": settings["cast_shadow"],
-                    "visible": True, "hidden_in_game": False, "render_in_main_pass": True, "generate_overlap_events": False}.items():
-                    component.set_editor_property(key,value)
-                component.set_mobility(unreal.ComponentMobility.MOVABLE)
-                component.set_collision_profile_name(unreal.Name("NoCollision"))
-                component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
-                body = component.get_editor_property("body_instance")
-                body.set_editor_property("auto_weld", False)
-                body.set_editor_property("simulate_physics", False)
-                component.set_editor_property("body_instance", body)
-                component.set_cull_distances(settings["start_cull_distance_cm"], settings["end_cull_distance_cm"])
-                for i,slot in enumerate(component.get_editor_property("static_mesh").get_editor_property("static_materials")):
-                    name = str(slot.get_editor_property("imported_material_slot_name"))
-                    c.require(name in spec["material_mapping"], "unexpected HISM material slot")
-                    component.set_material(i,unreal.load_asset(spec["material_mapping"][name]))
+                steps = report["construction_steps"][spec["prototype"]] = []
+                populate_hism(actor,spec,settings,transforms,steps)
                 found[spec["prototype"]] = [actor]
                 report["rows"].append(inspect_actor(actor,spec,expected_poses[spec["prototype"]],settings))
                 (directory / "receipt.json").write_bytes(c.encoded(report))
+            # Reacquire all actual actors' components after the full batch; no
+            # earlier successful row may stand in for current live instance data.
+            report["rows"] = [inspect_actor(found[s["prototype"]][0],s,expected_poses[s["prototype"]],settings)
+                              for s in contract["plan"]["prototypes"]]
         elif mode == "AUDIT":
             for spec in contract["plan"]["prototypes"]:
                 report["rows"].append(inspect_actor(found[spec["prototype"]][0],spec,expected_poses[spec["prototype"]],settings))
