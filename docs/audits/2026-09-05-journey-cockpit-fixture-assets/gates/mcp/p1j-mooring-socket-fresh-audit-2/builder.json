@@ -1,0 +1,634 @@
+{
+  "acceptance_eligible": false,
+  "action": "audit_existing_noop",
+  "derivative_file_after_sha256": "50605c387ab7ae50ccfd0d40d912ec8ad9410ffa06d6ed985cbf1cd4f444cdc2",
+  "derivative_sha256": "50605c387ab7ae50ccfd0d40d912ec8ad9410ffa06d6ed985cbf1cd4f444cdc2",
+  "derived_socket": {
+    "location_cm": [
+      390.0,
+      0.0,
+      4.999999046325684
+    ],
+    "name": "MooringSocket",
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "tag": "journey-mooring-socket-v1"
+  },
+  "destination": "/Game/SeaplaneVR/Aircraft/Journey/SM_S21_JourneyHull",
+  "dirty_packages_after": [],
+  "idempotent_noop": true,
+  "limitations": [
+    "Socket-only authoring; no Blueprint, actor or map edits.",
+    "Inherited solid Hull UCX is preserved; it is not an open cockpit traversal collider.",
+    "Fresh-editor reload AUDIT, live bow transform, boarding, departure, PSVR2 and visual quality remain unverified."
+  ],
+  "mode": "AUDIT",
+  "mutation_started": false,
+  "ok": true,
+  "original_32_packages_unchanged": true,
+  "original_files_after": [
+    {
+      "relative": "AileronL_L1.uasset",
+      "sha256": "81a3cb699fbed57cd9202c54fbce8769add01c393b3041faa8f184dd2ef12fcd",
+      "size": 76759
+    },
+    {
+      "relative": "AileronR_L1.uasset",
+      "sha256": "044a16acb2bbb990a497fd63320cf03ace851f846f41a234cf8270f346257cb1",
+      "size": 76759
+    },
+    {
+      "relative": "CockpitWell_L1_Cockpit.uasset",
+      "sha256": "4230929c542ba9ba02819edcdbc4f52d27f9ce5e717a7854d7428f888bc4f988",
+      "size": 138902
+    },
+    {
+      "relative": "Elevator_L1_Tail.uasset",
+      "sha256": "779de84463196aa982aa150be151e2dd8a0f40825d56fb9a65d531033bdc079b",
+      "size": 133535
+    },
+    {
+      "relative": "Fin_L1_Tail.uasset",
+      "sha256": "ee34ca4c772b7e8276efbd7bc4a302175b65056e43a5cda5a6e6973a36d69dce",
+      "size": 132598
+    },
+    {
+      "relative": "FloatL_L1.uasset",
+      "sha256": "0f6dd6a875c4750e94278dc739ea6ac439d8f39bac4da4a2fa28e6af3daa3b63",
+      "size": 124026
+    },
+    {
+      "relative": "FloatR_L1.uasset",
+      "sha256": "e08bbadf3c870e3b03a01eae747d2fddfbb58d13dcf2ff92e641d5cb798134c2",
+      "size": 124026
+    },
+    {
+      "relative": "FloatStrutL.uasset",
+      "sha256": "450dbdfb978974f70eeea7ff38bab1c4467d3e69431a4ff64ad9b35fa83023cd",
+      "size": 75675
+    },
+    {
+      "relative": "FloatStrutR.uasset",
+      "sha256": "4dc1b92ebe32ff24a3eb7e8dc429b555e457091350daa3f64292ea143103514a",
+      "size": 75675
+    },
+    {
+      "relative": "Hull_L1.uasset",
+      "sha256": "764b605cd881eae9ec87f05cc5b8eea5aa29d251b4c5ffda63a52a4234d1b1dd",
+      "size": 221679
+    },
+    {
+      "relative": "M_S21_Glass.uasset",
+      "sha256": "74728978a8e4b08dd524653c2460a17f3430c13478abb89529b850380a28adb2",
+      "size": 62515
+    },
+    {
+      "relative": "M_S21_Metal.uasset",
+      "sha256": "c90a54530d7dce7c5b9c06f828ba800d6352bcf46a1854dbe66a691bd28b635c",
+      "size": 63464
+    },
+    {
+      "relative": "M_S21_Paint.uasset",
+      "sha256": "58e1c0c9ed03a7857aa386f7f5120dc956c612d19c89ce52e4e554f6cebeab42",
+      "size": 63464
+    },
+    {
+      "relative": "M_S21_Wood.uasset",
+      "sha256": "c21317dca6d35a2463026c61d80e9a2a0fa2e0f644066b5ed930b2045994deca",
+      "size": 63447
+    },
+    {
+      "relative": "Nacelle_L1.uasset",
+      "sha256": "a6307dd992a4a72f78f466c0dc4b9182dded6be8c6a710d618fa3b4a0b2c2eef",
+      "size": 90115
+    },
+    {
+      "relative": "Panel_L1_Cockpit.uasset",
+      "sha256": "d412afad79904db3411ae01449d1764f0df1d1d9aba71748ef4f021977db807c",
+      "size": 171818
+    },
+    {
+      "relative": "PropDisc.uasset",
+      "sha256": "4b42c639a40d26fa5e1f8492b71bb69ce81c5f0657e940bbc4c6ac810f60387f",
+      "size": 75854
+    },
+    {
+      "relative": "PropHub_L1.uasset",
+      "sha256": "3581473c3bb32b9dfbf0fc0daa73b3a05e1fa45b921d24a21c475c2d767d7d32",
+      "size": 138618
+    },
+    {
+      "relative": "Pylon.uasset",
+      "sha256": "cf42c707bb5bde2dc455d64a3597ecb26606182706edba5b1a74bacc9477c6b4",
+      "size": 76000
+    },
+    {
+      "relative": "Rudder_L1_Tail.uasset",
+      "sha256": "d0057362ecf9b2ea64fb204e39b9799aeb55103a9b32ebcbb5e341f9ed3779ef",
+      "size": 136453
+    },
+    {
+      "relative": "Seat_L1_Cockpit.uasset",
+      "sha256": "7a4adbba8e552aba0df04a5a7a623e28812ede5153fba9072de495bd27df1dbb",
+      "size": 126691
+    },
+    {
+      "relative": "Stabiliser_L1_Tail.uasset",
+      "sha256": "4f8d57ef4d3ce97b1643b64fc59dd62f2c9a17775ea363095b684d7f8ff6c688",
+      "size": 135191
+    },
+    {
+      "relative": "Stick.uasset",
+      "sha256": "c9ce80e7a96c6d1bdf65bcb1402131bc1dc9a6e1aa039da1df62fbcb0de0d692",
+      "size": 74951
+    },
+    {
+      "relative": "StrutL1.uasset",
+      "sha256": "dfaf14075eee7eca79c408cf0a06363801065df3ed0d5aecc68f0372d773f95d",
+      "size": 75862
+    },
+    {
+      "relative": "StrutL2.uasset",
+      "sha256": "897f93490f9bf3ff9fa44c310c400afb76bb3c4d4e09f461585eeefff25939d6",
+      "size": 75862
+    },
+    {
+      "relative": "StrutL3.uasset",
+      "sha256": "a40e7f830b3be34ee13a9dd3ea845c9389c92878bb0e527cc85720acd2de72d6",
+      "size": 75862
+    },
+    {
+      "relative": "StrutR1.uasset",
+      "sha256": "6a3449f50297faf119c9d3c29ed802e8fd218a61c8a73f77fa04b6543b6d755f",
+      "size": 75862
+    },
+    {
+      "relative": "StrutR2.uasset",
+      "sha256": "b530c9572c62bcd34da0c94b5ec783f5f194c481abad1f7d20facbf5c4116802",
+      "size": 75862
+    },
+    {
+      "relative": "StrutR3.uasset",
+      "sha256": "03a5132c5cb04af9814c8439fc79b7a7129d92a0146d9fa1cd89add52128ffb9",
+      "size": 75862
+    },
+    {
+      "relative": "Throttle.uasset",
+      "sha256": "2dbaa42349db0263bd26f850c0c30f79030074bdcedb86eae02ba7d32199c516",
+      "size": 74916
+    },
+    {
+      "relative": "Windscreen.uasset",
+      "sha256": "f986685b56f4bccd7475ef8eddde954ccf85c4b3796bf17b4323227c3ddfb051",
+      "size": 74682
+    },
+    {
+      "relative": "Wing_L1.uasset",
+      "sha256": "d0aa74074b0ffd66773cda3b94c50bd673fda5091df072b4e718cd56c20e21e9",
+      "size": 85053
+    }
+  ],
+  "original_files_before": [
+    {
+      "relative": "AileronL_L1.uasset",
+      "sha256": "81a3cb699fbed57cd9202c54fbce8769add01c393b3041faa8f184dd2ef12fcd",
+      "size": 76759
+    },
+    {
+      "relative": "AileronR_L1.uasset",
+      "sha256": "044a16acb2bbb990a497fd63320cf03ace851f846f41a234cf8270f346257cb1",
+      "size": 76759
+    },
+    {
+      "relative": "CockpitWell_L1_Cockpit.uasset",
+      "sha256": "4230929c542ba9ba02819edcdbc4f52d27f9ce5e717a7854d7428f888bc4f988",
+      "size": 138902
+    },
+    {
+      "relative": "Elevator_L1_Tail.uasset",
+      "sha256": "779de84463196aa982aa150be151e2dd8a0f40825d56fb9a65d531033bdc079b",
+      "size": 133535
+    },
+    {
+      "relative": "Fin_L1_Tail.uasset",
+      "sha256": "ee34ca4c772b7e8276efbd7bc4a302175b65056e43a5cda5a6e6973a36d69dce",
+      "size": 132598
+    },
+    {
+      "relative": "FloatL_L1.uasset",
+      "sha256": "0f6dd6a875c4750e94278dc739ea6ac439d8f39bac4da4a2fa28e6af3daa3b63",
+      "size": 124026
+    },
+    {
+      "relative": "FloatR_L1.uasset",
+      "sha256": "e08bbadf3c870e3b03a01eae747d2fddfbb58d13dcf2ff92e641d5cb798134c2",
+      "size": 124026
+    },
+    {
+      "relative": "FloatStrutL.uasset",
+      "sha256": "450dbdfb978974f70eeea7ff38bab1c4467d3e69431a4ff64ad9b35fa83023cd",
+      "size": 75675
+    },
+    {
+      "relative": "FloatStrutR.uasset",
+      "sha256": "4dc1b92ebe32ff24a3eb7e8dc429b555e457091350daa3f64292ea143103514a",
+      "size": 75675
+    },
+    {
+      "relative": "Hull_L1.uasset",
+      "sha256": "764b605cd881eae9ec87f05cc5b8eea5aa29d251b4c5ffda63a52a4234d1b1dd",
+      "size": 221679
+    },
+    {
+      "relative": "M_S21_Glass.uasset",
+      "sha256": "74728978a8e4b08dd524653c2460a17f3430c13478abb89529b850380a28adb2",
+      "size": 62515
+    },
+    {
+      "relative": "M_S21_Metal.uasset",
+      "sha256": "c90a54530d7dce7c5b9c06f828ba800d6352bcf46a1854dbe66a691bd28b635c",
+      "size": 63464
+    },
+    {
+      "relative": "M_S21_Paint.uasset",
+      "sha256": "58e1c0c9ed03a7857aa386f7f5120dc956c612d19c89ce52e4e554f6cebeab42",
+      "size": 63464
+    },
+    {
+      "relative": "M_S21_Wood.uasset",
+      "sha256": "c21317dca6d35a2463026c61d80e9a2a0fa2e0f644066b5ed930b2045994deca",
+      "size": 63447
+    },
+    {
+      "relative": "Nacelle_L1.uasset",
+      "sha256": "a6307dd992a4a72f78f466c0dc4b9182dded6be8c6a710d618fa3b4a0b2c2eef",
+      "size": 90115
+    },
+    {
+      "relative": "Panel_L1_Cockpit.uasset",
+      "sha256": "d412afad79904db3411ae01449d1764f0df1d1d9aba71748ef4f021977db807c",
+      "size": 171818
+    },
+    {
+      "relative": "PropDisc.uasset",
+      "sha256": "4b42c639a40d26fa5e1f8492b71bb69ce81c5f0657e940bbc4c6ac810f60387f",
+      "size": 75854
+    },
+    {
+      "relative": "PropHub_L1.uasset",
+      "sha256": "3581473c3bb32b9dfbf0fc0daa73b3a05e1fa45b921d24a21c475c2d767d7d32",
+      "size": 138618
+    },
+    {
+      "relative": "Pylon.uasset",
+      "sha256": "cf42c707bb5bde2dc455d64a3597ecb26606182706edba5b1a74bacc9477c6b4",
+      "size": 76000
+    },
+    {
+      "relative": "Rudder_L1_Tail.uasset",
+      "sha256": "d0057362ecf9b2ea64fb204e39b9799aeb55103a9b32ebcbb5e341f9ed3779ef",
+      "size": 136453
+    },
+    {
+      "relative": "Seat_L1_Cockpit.uasset",
+      "sha256": "7a4adbba8e552aba0df04a5a7a623e28812ede5153fba9072de495bd27df1dbb",
+      "size": 126691
+    },
+    {
+      "relative": "Stabiliser_L1_Tail.uasset",
+      "sha256": "4f8d57ef4d3ce97b1643b64fc59dd62f2c9a17775ea363095b684d7f8ff6c688",
+      "size": 135191
+    },
+    {
+      "relative": "Stick.uasset",
+      "sha256": "c9ce80e7a96c6d1bdf65bcb1402131bc1dc9a6e1aa039da1df62fbcb0de0d692",
+      "size": 74951
+    },
+    {
+      "relative": "StrutL1.uasset",
+      "sha256": "dfaf14075eee7eca79c408cf0a06363801065df3ed0d5aecc68f0372d773f95d",
+      "size": 75862
+    },
+    {
+      "relative": "StrutL2.uasset",
+      "sha256": "897f93490f9bf3ff9fa44c310c400afb76bb3c4d4e09f461585eeefff25939d6",
+      "size": 75862
+    },
+    {
+      "relative": "StrutL3.uasset",
+      "sha256": "a40e7f830b3be34ee13a9dd3ea845c9389c92878bb0e527cc85720acd2de72d6",
+      "size": 75862
+    },
+    {
+      "relative": "StrutR1.uasset",
+      "sha256": "6a3449f50297faf119c9d3c29ed802e8fd218a61c8a73f77fa04b6543b6d755f",
+      "size": 75862
+    },
+    {
+      "relative": "StrutR2.uasset",
+      "sha256": "b530c9572c62bcd34da0c94b5ec783f5f194c481abad1f7d20facbf5c4116802",
+      "size": 75862
+    },
+    {
+      "relative": "StrutR3.uasset",
+      "sha256": "03a5132c5cb04af9814c8439fc79b7a7129d92a0146d9fa1cd89add52128ffb9",
+      "size": 75862
+    },
+    {
+      "relative": "Throttle.uasset",
+      "sha256": "2dbaa42349db0263bd26f850c0c30f79030074bdcedb86eae02ba7d32199c516",
+      "size": 74916
+    },
+    {
+      "relative": "Windscreen.uasset",
+      "sha256": "f986685b56f4bccd7475ef8eddde954ccf85c4b3796bf17b4323227c3ddfb051",
+      "size": 74682
+    },
+    {
+      "relative": "Wing_L1.uasset",
+      "sha256": "d0aa74074b0ffd66773cda3b94c50bd673fda5091df072b4e718cd56c20e21e9",
+      "size": 85053
+    }
+  ],
+  "protected_after": {
+    "unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Aircraft\\Journey\\BP_S21_Journey.uasset": "f3a38e371339b2172ce26ce3d02581be3da6b85a7360145a83e36516d6e785eb",
+    "unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f"
+  },
+  "protected_before": {
+    "unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Aircraft\\Journey\\BP_S21_Journey.uasset": "f3a38e371339b2172ce26ce3d02581be3da6b85a7360145a83e36516d6e785eb",
+    "unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f"
+  },
+  "result": "PASS",
+  "schema": "journey-mooring-socket-v1",
+  "socket_construction": "NewObject + AddSocket, not an importer. UE5.8 StaticMesh.cpp:10717 constructor initializes bSocketCreatedAtImport=false; this internal flag is not Python-readback evidence.",
+  "source_asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Hull_L1.Hull_L1",
+  "source_hashes": {
+    "artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\S21_L1_cockpit_recovered.blend": "64df3e8b44f4c0255daa853a2388f3b4dfdbb2e1d1bd9a5d46b146e7892e7e56",
+    "artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\S21_L1_cockpit_recovered.fbx": "5f23a659f5fc6727c83fbb3a16496a31d657ae83c444fdc12d2b999d04d04db7",
+    "artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\S21_L1_cockpit_recovered.json": "011aa7e83e517a339b115c4902b1c77b87208e56a3f028b2f08bf6517a575ef0",
+    "artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\export-verification.json": "5bec1292eb63e7eddd249bdf1c8b01d8d32a72b8e93a74ad187daa026dfe4635",
+    "artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\reopened-signatures.json": "f70e741e75d6c1a528dcd6ade85a4e88b9e1a100de0a2e29d29797d30cd27364",
+    "artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\source-signatures.json": "f70e741e75d6c1a528dcd6ade85a4e88b9e1a100de0a2e29d29797d30cd27364",
+    "artifacts\\aircraft\\S21-L1-recovered-12234a1-v1\\verify_recovery.py": "9aae83e4549f64409a00ba7f4014f3e005e3cee889307a08da0ee12da49afbe7",
+    "scripts\\game\\aircraft_fbx_names.py": "75ca197e4cf8a1e1456196f76a0c2bde71ee6aac91545cd455d73d8d2c224b7c",
+    "scripts\\game\\aircraft_import_profile.py": "da5650bb0672cfcd2ab4a767691e30b2728d6864a26402435f3bfc62dbfed0a3",
+    "scripts\\game\\aircraft_profiles\\s21_l1_recovered.json": "ac0db1d3bc4160d54ae358e22703049a551b58a1d78227c894b7ee3ad88f8711",
+    "scripts\\game\\import_s21.py": "1d1109035e06d6def2d0ea1993af888cf4464bcc6ed645a00d8904e45d00c701",
+    "scripts\\game\\import_s21_l1.py": "f9729f722f19096c671a8fc2bf85295df66f5a8cbaaa0c57f7231e9909a968d7",
+    "scripts\\game\\make_journey_mooring_socket.py": "1eca5b2a2dd455d8dca0b9fc7c9cdaefd1080e8e96433be1ea6c12f8406ab4bf"
+  },
+  "source_identities": {
+    "Hull": {
+      "local_origin_cm": [
+        0.0,
+        -0.0,
+        15.000000953674316
+      ],
+      "parent": "S21_Root",
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "MESH",
+      "world_origin_cm": [
+        0.0,
+        0.0,
+        15.000000953674316
+      ]
+    },
+    "SOCKET_Mooring": {
+      "local_origin_cm": [
+        390.0,
+        -0.0,
+        20.0
+      ],
+      "parent": "S21_Root",
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "EMPTY",
+      "world_origin_cm": [
+        390.0,
+        0.0,
+        20.0
+      ]
+    }
+  },
+  "source_mesh_readback": {
+    "bounds": {
+      "centre_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_cm": [
+        410.0,
+        60.0,
+        70.0
+      ],
+      "min_cm": [
+        -410.0,
+        -60.0,
+        -70.0
+      ],
+      "size_cm": [
+        820.0,
+        120.0,
+        140.0
+      ]
+    },
+    "collision": {
+      "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+      "convex_bounds": [
+        {
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_cm": [
+            410.0,
+            60.000004,
+            70.0
+          ],
+          "min_cm": [
+            -410.0,
+            -60.000004,
+            -70.0
+          ],
+          "size_cm": [
+            820.0,
+            120.000008,
+            140.0
+          ]
+        }
+      ],
+      "convex_count": 1,
+      "non_convex_shape_counts": {
+        "box": 0,
+        "capsule": 0,
+        "level_set": 0,
+        "ml_level_set": 0,
+        "skinned_level_set": 0,
+        "skinned_triangle_mesh": 0,
+        "sphere": 0,
+        "tapered_capsule": 0
+      },
+      "simple_count": 1
+    },
+    "convex_serialized": [
+      "(VertexData=((X=-410.000000,Y=60.000004,Z=-70.000000),(X=-410.000000,Y=60.000004,Z=70.000000),(X=-410.000000,Y=-60.000004,Z=-70.000000),(X=-410.000000,Y=-60.000004,Z=70.000000),(X=410.000000,Y=60.000004,Z=-70.000000),(X=410.000000,Y=60.000004,Z=70.000000),(X=410.000000,Y=-60.000004,Z=-70.000000),(X=410.000000,Y=-60.000004,Z=70.000000)),IndexData=(5,4,1,0,3,1,0,1,4,2,0,4,7,5,3,5,1,3,7,4,5,6,2,4,2,3,0,2,7,3,6,7,2,6,4,7),ElemBox=(Min=(X=-410.000000,Y=-60.000004,Z=-70.000000),Max=(X=410.000000,Y=60.000004,Z=70.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)"
+    ],
+    "import_sources": [
+      "c:\\users\\user\\desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-l1-recovered-12234a1-v1\\s21_l1_cockpit_recovered.fbx"
+    ],
+    "lod_count": 1,
+    "materials": [
+      {
+        "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint",
+        "slot_name": "M_S21_Paint"
+      }
+    ],
+    "nanite": false,
+    "section_slots": [
+      0
+    ],
+    "sections": 1,
+    "triangles": 7832
+  },
+  "verification": {
+    "mesh": {
+      "bounds": {
+        "centre_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_cm": [
+          410.0,
+          60.0,
+          70.0
+        ],
+        "min_cm": [
+          -410.0,
+          -60.0,
+          -70.0
+        ],
+        "size_cm": [
+          820.0,
+          120.0,
+          140.0
+        ]
+      },
+      "collision": {
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+        "convex_bounds": [
+          {
+            "centre_cm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_cm": [
+              410.0,
+              60.000004,
+              70.0
+            ],
+            "min_cm": [
+              -410.0,
+              -60.000004,
+              -70.0
+            ],
+            "size_cm": [
+              820.0,
+              120.000008,
+              140.0
+            ]
+          }
+        ],
+        "convex_count": 1,
+        "non_convex_shape_counts": {
+          "box": 0,
+          "capsule": 0,
+          "level_set": 0,
+          "ml_level_set": 0,
+          "skinned_level_set": 0,
+          "skinned_triangle_mesh": 0,
+          "sphere": 0,
+          "tapered_capsule": 0
+        },
+        "simple_count": 1
+      },
+      "convex_serialized": [
+        "(VertexData=((X=-410.000000,Y=60.000004,Z=-70.000000),(X=-410.000000,Y=60.000004,Z=70.000000),(X=-410.000000,Y=-60.000004,Z=-70.000000),(X=-410.000000,Y=-60.000004,Z=70.000000),(X=410.000000,Y=60.000004,Z=-70.000000),(X=410.000000,Y=60.000004,Z=70.000000),(X=410.000000,Y=-60.000004,Z=-70.000000),(X=410.000000,Y=-60.000004,Z=70.000000)),IndexData=(5,4,1,0,3,1,0,1,4,2,0,4,7,5,3,5,1,3,7,4,5,6,2,4,2,3,0,2,7,3,6,7,2,6,4,7),ElemBox=(Min=(X=-410.000000,Y=-60.000004,Z=-70.000000),Max=(X=410.000000,Y=60.000004,Z=70.000000),IsValid=True),Transform=(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000)),RestOffset=0.000000,bIsGenerated=False,Name=\"\",bContributeToMass=True,CollisionEnabled=QueryAndPhysics)"
+      ],
+      "import_sources": [
+        "c:\\users\\user\\desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-l1-recovered-12234a1-v1\\s21_l1_cockpit_recovered.fbx"
+      ],
+      "lod_count": 1,
+      "materials": [
+        {
+          "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint",
+          "slot_name": "M_S21_Paint"
+        }
+      ],
+      "nanite": false,
+      "section_slots": [
+        0
+      ],
+      "sections": 1,
+      "triangles": 7832
+    },
+    "metadata": {
+      "SeaplaneVR.JourneySocketInputsSha256": "2d48617c01a772173512a1c2abc7fb40fc5ab90bed9685f9af6aa98f90330ea2",
+      "SeaplaneVR.JourneySocketOriginalInventorySha256": "42785a87c681438d28da667ccc81be22ae5c64b93e5113d7f69e98b79350cf6f",
+      "SeaplaneVR.JourneySocketProfileSha256": "ac0db1d3bc4160d54ae358e22703049a551b58a1d78227c894b7ee3ad88f8711",
+      "SeaplaneVR.JourneySocketSchema": "journey-mooring-socket-v1",
+      "SeaplaneVR.JourneySocketSourceAsset": "/Game/SeaplaneVR/Aircraft/S21_L1/Hull_L1.Hull_L1",
+      "SeaplaneVR.JourneySocketSourcePackageSha256": "764b605cd881eae9ec87f05cc5b8eea5aa29d251b4c5ffda63a52a4234d1b1dd",
+      "SeaplaneVR.JourneySocketTransformSha256": "c1ec8be20fbb5701011bd08a87b53e602c2efa4ae5c59b8e1a14d6845f61368a"
+    },
+    "sockets": [
+      {
+        "location_cm": [
+          390.0,
+          0.0,
+          4.999999046325684
+        ],
+        "name": "MooringSocket",
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "journey-mooring-socket-v1"
+      }
+    ]
+  }
+}

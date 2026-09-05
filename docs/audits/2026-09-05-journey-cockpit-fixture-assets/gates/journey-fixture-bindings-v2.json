@@ -1,0 +1,16 @@
+{
+  "schema": "journey-fixture-bindings-v2",
+  "traversal_audit": "gates/mcp/p1j-traversal-fresh-audit/builder.json",
+  "socket_audit": "gates/mcp/p1j-mooring-socket-fresh-audit-2/builder.json",
+  "visual_audit": "gates/mcp/p1j-fixture-visual-fresh-audit/builder.json",
+  "navigation_receipts": [
+    {
+      "native": "gates/mcp/nav-reopen-01/builder.json",
+      "verification": "gates/navigation_correspondence_nav-reopen-01.json"
+    },
+    {
+      "native": "gates/mcp/nav-reopen-10/builder.json",
+      "verification": "gates/navigation_correspondence_nav-reopen-10.json"
+    }
+  ]
+}
