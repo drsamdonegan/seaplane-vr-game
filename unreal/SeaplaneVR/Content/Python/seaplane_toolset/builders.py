@@ -170,6 +170,14 @@ def _inputs(operation, bundle_id):
                 inputs.append(path)
         mode_key = "SEAPLANE_JOURNEY_FIXTURE_VISUAL_MODE" if visual else "SEAPLANE_JOURNEY_TRAVERSAL_MODE"
         environment = {mode_key: "AUDIT" if operation.startswith("audit_") else "APPLY"}
+    elif operation in ("author_aircraft_surfaces", "apply_aircraft_surfaces", "audit_aircraft_surfaces"):
+        script = SCRIPT_ROOT / "author_production_aircraft_surfaces.py"
+        source.extend(SCRIPT_ROOT / name for name in ("aircraft_surface_materials.py", "assign_production_cockpit.py",
+                      "recover_production_cockpit.py", "cockpit_production_plan.py", "make_navigation_scene.py"))
+        inputs = [ROOT / "gates/mcp/cockpit-instance-recovery-1/builder.json",
+                  ROOT / "docs/vr/cockpit_production_plan.json", SCRIPT_ROOT / "aircraft_profiles/s21_l1_recovered.json"]
+        environment = {"SEAPLANE_AIRCRAFT_SURFACES_MODE": {"author_aircraft_surfaces": "AUTHOR",
+                       "apply_aircraft_surfaces": "APPLY", "audit_aircraft_surfaces": "AUDIT"}[operation]}
     elif operation == "recover_production_cockpit":
         script = SCRIPT_ROOT / "recover_production_cockpit.py"
         source.extend(SCRIPT_ROOT / name for name in ("assign_production_cockpit.py", "cockpit_production_plan.py",
@@ -374,6 +382,16 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
              "Save or explicitly resolve dirty packages before running a builder")
     script, source, inputs, environment, bundle = _inputs(operation, bundle_id)
     names = None
+    if operation in ("author_aircraft_surfaces", "apply_aircraft_surfaces", "audit_aircraft_surfaces"):
+        has_previous = operation != "author_aircraft_surfaces"
+        _require(bool(cockpit_previous_run_id) == has_previous and bool(cockpit_previous_sha256) == has_previous,
+                 "Surface APPLY/AUDIT require exact successful predecessor")
+        if has_previous:
+            _identifier(cockpit_previous_run_id)
+            _require(re.fullmatch(r"[0-9a-f]{64}", cockpit_previous_sha256) is not None, "Exact predecessor SHA256 required")
+        environment.update(SEAPLANE_AIRCRAFT_SURFACES_RUN_ID=run_id,
+                           SEAPLANE_AIRCRAFT_SURFACES_PREVIOUS_RUN_ID=cockpit_previous_run_id,
+                           SEAPLANE_AIRCRAFT_SURFACES_PREVIOUS_SHA256=cockpit_previous_sha256)
     if operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
         _require(len(run_id) <= 40 and bool(foliage_previous_run_id) == (operation != "preflight_foliage_pilot"),
                  "Foliage pilot ID length/prior stage mismatch")
@@ -491,6 +509,17 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                          "Navigation result identity/scope mismatch")
                 receipt.update(native_readback_status=result["status"], host_verification_required=True,
                                requested_assets=names)
+            elif operation in ("author_aircraft_surfaces", "apply_aircraft_surfaces", "audit_aircraft_surfaces"):
+                expected = {"AUTHOR": "MATERIALS_SAVED_SHADER_VERIFIED", "APPLY": "SAVED_TEN_OVERRIDES_VERIFIED",
+                            "AUDIT": "FRESH_TEN_OVERRIDES_VERIFIED"}[environment["SEAPLANE_AIRCRAFT_SURFACES_MODE"]]
+                _require(result.get("schema") == "production-aircraft-surfaces-v1" and result.get("run_id") == run_id
+                         and result.get("mode") == environment["SEAPLANE_AIRCRAFT_SURFACES_MODE"]
+                         and result.get("pid") == os.getpid() and result.get("ok") is True
+                         and result.get("result") == expected and result.get("acceptance_eligible") is False
+                         and result.get("map") == "/Game/SeaplaneVR/Maps/L_IslandJourney_V1"
+                         and result.get("protected_unchanged") is True and result.get("source_inputs_unchanged") is True
+                         and len(result.get("component_paths", {})) == 10 and len(result.get("material_files", {})) == 2,
+                         "Fixed aircraft surfaces operation did not verify")
             elif operation == "recover_production_cockpit":
                 _require(result.get("schema") == "production-cockpit-crash-recovery-v1" and result.get("run_id") == run_id
                          and result.get("mode") == "RECOVERY_AUDIT" and result.get("pid") == os.getpid()
@@ -525,6 +554,11 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation in ("author_aircraft_surfaces", "apply_aircraft_surfaces", "audit_aircraft_surfaces"):
+            _require(receipt["after"] == before and receipt["after"]["map"] == result["map"],
+                     "Aircraft surfaces changed scene inventory/selection or left unsaved packages")
+            if operation == "audit_aircraft_surfaces":
+                _require(result.get("fresh_process_audit") is True, "Surface audit reused its assignment process")
         if operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
             _require(receipt["after"] == before, "Foliage prototype import changed scene or left unsaved packages")
         if operation == "recover_production_cockpit":
@@ -759,6 +793,26 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def assign_production_cockpit(run_id: str) -> str:
         """Assign five imported close-cockpit meshes to the fixed production aircraft's existing components."""
         return _run("assign_production_cockpit", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def author_aircraft_surfaces(run_id: str) -> str:
+        """Create and compile exactly two derivative paint/glass materials; preserve the recovered production world."""
+        return _run("author_aircraft_surfaces", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def apply_aircraft_surfaces(run_id: str, previous_run_id: str, previous_sha256: str) -> str:
+        """Apply exactly ten material overrides to the recovered production aircraft, save and reload."""
+        return _run("apply_aircraft_surfaces", run_id,
+                    cockpit_previous_run_id=previous_run_id, cockpit_previous_sha256=previous_sha256)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_aircraft_surfaces(run_id: str, previous_run_id: str, previous_sha256: str) -> str:
+        """Verify the exact saved ten surface overrides and protected world in a fresh editor."""
+        return _run("audit_aircraft_surfaces", run_id,
+                    cockpit_previous_run_id=previous_run_id, cockpit_previous_sha256=previous_sha256)
 
     @toolset_registry.tool_call
     @staticmethod
