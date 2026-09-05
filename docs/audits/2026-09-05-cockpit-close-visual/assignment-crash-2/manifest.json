@@ -1,0 +1,62 @@
+{
+  "actual_assignment_mutations": 1,
+  "source_commit": "663b2f1",
+  "wrapper_status": "RUNNING",
+  "status": "FAIL_CRASH_DURING_RELOAD_AFTER_MAP_SAVE",
+  "native_preflight_refusals": 1,
+  "builder_receipt_missing": true,
+  "payloads": [
+    {
+      "source": "gates/mcp/cockpit-instance-assign-1/builder.json",
+      "bytes": 19215,
+      "archive": "gates/mcp/cockpit-instance-assign-1/builder.json",
+      "sha256": "e759a7bbfbdbfe29f75dfec39d1f795fe68760ae02c18d31b929461a8807c2f7"
+    },
+    {
+      "source": "gates/mcp/cockpit-instance-assign-1/receipt.json",
+      "bytes": 2467,
+      "archive": "gates/mcp/cockpit-instance-assign-1/receipt.json",
+      "sha256": "a4b2be2f5690e5feb870c56be55383cd4b25d65741e749ffb4fe3c0a9bfc8c94"
+    },
+    {
+      "source": "gates/mcp/cockpit-instance-assign-2/receipt.json",
+      "bytes": 2111,
+      "archive": "gates/mcp/cockpit-instance-assign-2/receipt.json",
+      "sha256": "8846a8b9fe23594eb18930e9839bc66911ad54354d0fd58eb6cfaa4e84090e73"
+    },
+    {
+      "source": "gates/mcp/cockpit-instance-assign-2/before-production.umap",
+      "bytes": 2045803,
+      "archive": "gates/mcp/cockpit-instance-assign-2/before-production.umap",
+      "sha256": "5caa67cec7c56fa7bed9e60723e364910e1fc9b8f65ce73ee21ed9bc7b210016"
+    },
+    {
+      "source": "gates/cockpit-instance-editor-1.log",
+      "bytes": 334133,
+      "archive": "gates/cockpit-instance-editor-1.log",
+      "sha256": "7233fd18bd00f87b62ad5fa7a08f0d3b9b3eccdd63c16212ed2afd47a78eaf69"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap",
+      "bytes": 2046816,
+      "archive": "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap",
+      "sha256": "eb46bbab852fc292587628ba05d1e815b0790acbb77cdfdca7876da8d6cda263"
+    },
+    {
+      "source": "scripts/game/assign_production_cockpit.py",
+      "bytes": 18849,
+      "archive": "scripts/game/assign_production_cockpit.py",
+      "sha256": "28fd17990d61419c601c9552c2386ecd4dd234b082457fbfd88c44bfe8cc9a4a"
+    },
+    {
+      "source": "docs/vr/cockpit_production_plan.json",
+      "bytes": 13122,
+      "archive": "docs/vr/cockpit_production_plan.json",
+      "sha256": "97dc272ef1f3fd5670c3627d59a52cefddc05df067e2dbda742477f9520b9f0f"
+    }
+  ],
+  "acceptance_eligible": false,
+  "saved_map_sha256": "eb46bbab852fc292587628ba05d1e815b0790acbb77cdfdca7876da8d6cda263",
+  "pid": 34840,
+  "finding": "World memory leak: FPyReferenceCollector holds target Package at reload. Python dirty-package local is the source-supported cause; saved candidate is not yet verified."
+}

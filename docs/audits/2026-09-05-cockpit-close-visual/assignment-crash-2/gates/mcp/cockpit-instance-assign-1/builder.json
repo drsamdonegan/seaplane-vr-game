@@ -1,0 +1,641 @@
+{
+  "schema": "production-cockpit-instance-v1",
+  "mode": "APPLY",
+  "run_id": "cockpit-instance-assign-1",
+  "pid": 34840,
+  "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+  "ok": false,
+  "result": "FAIL",
+  "acceptance_eligible": false,
+  "mutation_started": false,
+  "limits": [
+    "Editor reference/persistence proof only; rendered clearance, control travel, client/PSVR2 and visual quality remain UNVERIFIED.",
+    "Static gauges/switches remain decoration; no new physical clearance review is granted."
+  ],
+  "plan_sha256": "97dc272ef1f3fd5670c3627d59a52cefddc05df067e2dbda742477f9520b9f0f",
+  "before_map_sha256": "5caa67cec7c56fa7bed9e60723e364910e1fc9b8f65ce73ee21ed9bc7b210016",
+  "rotation_audit_run_id": "journey-rotation-production-fresh-audit-1",
+  "rotation_audit_sha256": "d06a0e596e9db575b286c9532a6ac431e8cd5075869e62401d41af6ed2dff0c6",
+  "materials": {
+    "PanelPaint": {
+      "BaseColor": [
+        0.012000000104308128,
+        0.019999999552965164,
+        0.023000000044703484,
+        1.0
+      ],
+      "Metallic": [
+        0.11999999731779099
+      ],
+      "Roughness": [
+        0.46000000834465027
+      ],
+      "generated_grain_and_bump": "not implemented; source parameters retained in profile",
+      "completed_shader_statistics": {
+        "num_vertex_shader_instructions": 354,
+        "num_pixel_shader_instructions": 1239,
+        "num_samplers": 5
+      }
+    },
+    "InteriorPaint": {
+      "BaseColor": [
+        0.04500000178813934,
+        0.0729999989271164,
+        0.04600000008940697,
+        1.0
+      ],
+      "Metallic": [
+        0.11999999731779099
+      ],
+      "Roughness": [
+        0.49000000953674316
+      ],
+      "generated_grain_and_bump": "not implemented; source parameters retained in profile",
+      "completed_shader_statistics": {
+        "num_vertex_shader_instructions": 354,
+        "num_pixel_shader_instructions": 1239,
+        "num_samplers": 5
+      }
+    },
+    "Leather": {
+      "BaseColor": [
+        0.05299999937415123,
+        0.017999999225139618,
+        0.00800000037997961,
+        1.0
+      ],
+      "Metallic": [
+        0.0
+      ],
+      "Roughness": [
+        0.7599999904632568
+      ],
+      "generated_grain_and_bump": "not implemented; source parameters retained in profile",
+      "completed_shader_statistics": {
+        "num_vertex_shader_instructions": 354,
+        "num_pixel_shader_instructions": 1239,
+        "num_samplers": 5
+      }
+    },
+    "Steel": {
+      "BaseColor": [
+        0.3400000035762787,
+        0.3799999952316284,
+        0.4000000059604645,
+        1.0
+      ],
+      "Metallic": [
+        1.0
+      ],
+      "Roughness": [
+        0.23999999463558197
+      ],
+      "generated_grain_and_bump": "not implemented; source parameters retained in profile",
+      "completed_shader_statistics": {
+        "num_vertex_shader_instructions": 354,
+        "num_pixel_shader_instructions": 1239,
+        "num_samplers": 5
+      }
+    },
+    "Dial": {
+      "BaseColor": [
+        0.00800000037997961,
+        0.010999999940395355,
+        0.008999999612569809,
+        1.0
+      ],
+      "Metallic": [
+        0.0
+      ],
+      "Roughness": [
+        0.6000000238418579
+      ],
+      "generated_grain_and_bump": "not implemented; source parameters retained in profile",
+      "completed_shader_statistics": {
+        "num_vertex_shader_instructions": 354,
+        "num_pixel_shader_instructions": 1239,
+        "num_samplers": 5
+      }
+    },
+    "Markings": {
+      "BaseColor": [
+        0.7400000095367432,
+        0.699999988079071,
+        0.5699999928474426,
+        1.0
+      ],
+      "Metallic": [
+        0.0
+      ],
+      "Roughness": [
+        0.550000011920929
+      ],
+      "generated_grain_and_bump": "not implemented; source parameters retained in profile",
+      "completed_shader_statistics": {
+        "num_vertex_shader_instructions": 354,
+        "num_pixel_shader_instructions": 1239,
+        "num_samplers": 5
+      }
+    },
+    "Red": {
+      "BaseColor": [
+        0.6499999761581421,
+        0.02500000037252903,
+        0.008999999612569809,
+        1.0
+      ],
+      "Metallic": [
+        0.0
+      ],
+      "Roughness": [
+        0.36000001430511475
+      ],
+      "generated_grain_and_bump": "not implemented; source parameters retained in profile",
+      "completed_shader_statistics": {
+        "num_vertex_shader_instructions": 354,
+        "num_pixel_shader_instructions": 1239,
+        "num_samplers": 5
+      }
+    },
+    "GripRubber": {
+      "BaseColor": [
+        0.012000000104308128,
+        0.014999999664723873,
+        0.013000000268220901,
+        1.0
+      ],
+      "Metallic": [
+        0.0
+      ],
+      "Roughness": [
+        0.6299999952316284
+      ],
+      "generated_grain_and_bump": "not implemented; source parameters retained in profile",
+      "completed_shader_statistics": {
+        "num_vertex_shader_instructions": 354,
+        "num_pixel_shader_instructions": 1239,
+        "num_samplers": 5
+      }
+    }
+  },
+  "meshes": {
+    "Stick": {
+      "native_summary": {
+        "path": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/Stick.Stick",
+        "lods": 1,
+        "triangles": 1736,
+        "uv_channels": 1,
+        "nanite": false,
+        "bounds_cm": [
+          [
+            -3.299999952316284,
+            -3.299999952316284,
+            -22.699996948242188
+          ],
+          [
+            3.299999952316284,
+            3.299999952316284,
+            25.425003051757812
+          ]
+        ],
+        "simple_count": 0,
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+        "slots": [
+          {
+            "slot_name": "M_Cockpit_Steel",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Steel.M_Cockpit_Steel"
+          },
+          {
+            "slot_name": "M_Cockpit_GripRubber",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_GripRubber.M_Cockpit_GripRubber"
+          },
+          {
+            "slot_name": "M_Cockpit_Red",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Red.M_Cockpit_Red"
+          }
+        ],
+        "sections": [
+          {
+            "index": 0,
+            "slot_name": "M_Cockpit_Steel",
+            "collision": false
+          },
+          {
+            "index": 1,
+            "slot_name": "M_Cockpit_GripRubber",
+            "collision": false
+          },
+          {
+            "index": 2,
+            "slot_name": "M_Cockpit_Red",
+            "collision": false
+          }
+        ]
+      },
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "source_root_origin_cm": [
+        130.0,
+        0.0,
+        52.499996185302734
+      ],
+      "unreal_root_origin_cm": [
+        130.0,
+        -0.0,
+        52.499996185302734
+      ],
+      "unreal_hull_origin_cm": [
+        130.0,
+        -0.0,
+        37.49999523162842
+      ],
+      "placement_performed": false,
+      "exact_native_corner_normal_topology_and_per_role_triangle_correspondence": "UNVERIFIED"
+    },
+    "Throttle": {
+      "native_summary": {
+        "path": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/Throttle.Throttle",
+        "lods": 1,
+        "triangles": 392,
+        "uv_channels": 1,
+        "nanite": false,
+        "bounds_cm": [
+          [
+            -3.5,
+            -2.0999999046325684,
+            -11.447583198547363
+          ],
+          [
+            3.5,
+            2.0999999046325684,
+            2.375
+          ]
+        ],
+        "simple_count": 0,
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+        "slots": [
+          {
+            "slot_name": "M_Cockpit_Steel",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Steel.M_Cockpit_Steel"
+          },
+          {
+            "slot_name": "M_Cockpit_GripRubber",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_GripRubber.M_Cockpit_GripRubber"
+          }
+        ],
+        "sections": [
+          {
+            "index": 0,
+            "slot_name": "M_Cockpit_Steel",
+            "collision": false
+          },
+          {
+            "index": 1,
+            "slot_name": "M_Cockpit_GripRubber",
+            "collision": false
+          }
+        ]
+      },
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "source_root_origin_cm": [
+        120.00000762939453,
+        45.0,
+        55.0
+      ],
+      "unreal_root_origin_cm": [
+        120.00000762939453,
+        -45.0,
+        55.0
+      ],
+      "unreal_hull_origin_cm": [
+        120.00000762939453,
+        -45.0,
+        39.999999046325684
+      ],
+      "placement_performed": false,
+      "exact_native_corner_normal_topology_and_per_role_triangle_correspondence": "UNVERIFIED"
+    },
+    "Panel": {
+      "native_summary": {
+        "path": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/Panel.Panel",
+        "lods": 1,
+        "triangles": 9697,
+        "uv_channels": 1,
+        "nanite": false,
+        "bounds_cm": [
+          [
+            -8.182432174682617,
+            -48.19015884399414,
+            -31.950000762939453
+          ],
+          [
+            8.182432174682617,
+            48.19015884399414,
+            13.21528148651123
+          ]
+        ],
+        "simple_count": 0,
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+        "slots": [
+          {
+            "slot_name": "M_Cockpit_PanelPaint",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_PanelPaint.M_Cockpit_PanelPaint"
+          },
+          {
+            "slot_name": "M_Cockpit_Steel",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Steel.M_Cockpit_Steel"
+          },
+          {
+            "slot_name": "M_Cockpit_Dial",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Dial.M_Cockpit_Dial"
+          },
+          {
+            "slot_name": "M_Cockpit_Markings",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Markings.M_Cockpit_Markings"
+          },
+          {
+            "slot_name": "M_Cockpit_Red",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Red.M_Cockpit_Red"
+          }
+        ],
+        "sections": [
+          {
+            "index": 0,
+            "slot_name": "M_Cockpit_PanelPaint",
+            "collision": false
+          },
+          {
+            "index": 1,
+            "slot_name": "M_Cockpit_Steel",
+            "collision": false
+          },
+          {
+            "index": 2,
+            "slot_name": "M_Cockpit_Dial",
+            "collision": false
+          },
+          {
+            "index": 3,
+            "slot_name": "M_Cockpit_Markings",
+            "collision": false
+          },
+          {
+            "index": 4,
+            "slot_name": "M_Cockpit_Red",
+            "collision": false
+          }
+        ]
+      },
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "source_root_origin_cm": [
+        160.0,
+        0.0,
+        85.0
+      ],
+      "unreal_root_origin_cm": [
+        160.0,
+        -0.0,
+        85.0
+      ],
+      "unreal_hull_origin_cm": [
+        160.0,
+        -0.0,
+        69.99999904632568
+      ],
+      "placement_performed": false,
+      "exact_native_corner_normal_topology_and_per_role_triangle_correspondence": "UNVERIFIED"
+    },
+    "CockpitWell": {
+      "native_summary": {
+        "path": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/CockpitWell.CockpitWell",
+        "lods": 1,
+        "triangles": 13328,
+        "uv_channels": 1,
+        "nanite": false,
+        "bounds_cm": [
+          [
+            -72.49998474121094,
+            -54.4999885559082,
+            -77.5
+          ],
+          [
+            72.49998474121094,
+            54.4999885559082,
+            -3.2534420490264893
+          ]
+        ],
+        "simple_count": 0,
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+        "slots": [
+          {
+            "slot_name": "M_Cockpit_InteriorPaint",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_InteriorPaint.M_Cockpit_InteriorPaint"
+          },
+          {
+            "slot_name": "M_Cockpit_Leather",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Leather.M_Cockpit_Leather"
+          },
+          {
+            "slot_name": "M_Cockpit_Steel",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Steel.M_Cockpit_Steel"
+          },
+          {
+            "slot_name": "M_Cockpit_Dial",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Dial.M_Cockpit_Dial"
+          },
+          {
+            "slot_name": "M_Cockpit_Markings",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Markings.M_Cockpit_Markings"
+          }
+        ],
+        "sections": [
+          {
+            "index": 0,
+            "slot_name": "M_Cockpit_InteriorPaint",
+            "collision": false
+          },
+          {
+            "index": 1,
+            "slot_name": "M_Cockpit_Leather",
+            "collision": false
+          },
+          {
+            "index": 2,
+            "slot_name": "M_Cockpit_Steel",
+            "collision": false
+          },
+          {
+            "index": 3,
+            "slot_name": "M_Cockpit_Dial",
+            "collision": false
+          },
+          {
+            "index": 4,
+            "slot_name": "M_Cockpit_Markings",
+            "collision": false
+          }
+        ]
+      },
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "source_root_origin_cm": [
+        120.00000762939453,
+        0.0,
+        87.5
+      ],
+      "unreal_root_origin_cm": [
+        120.00000762939453,
+        -0.0,
+        87.5
+      ],
+      "unreal_hull_origin_cm": [
+        120.00000762939453,
+        -0.0,
+        72.49999904632568
+      ],
+      "placement_performed": false,
+      "exact_native_corner_normal_topology_and_per_role_triangle_correspondence": "UNVERIFIED"
+    },
+    "Seat": {
+      "native_summary": {
+        "path": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/Seat.Seat",
+        "lods": 1,
+        "triangles": 3512,
+        "uv_channels": 1,
+        "nanite": false,
+        "bounds_cm": [
+          [
+            -28.009706497192383,
+            -22.5,
+            -14.0
+          ],
+          [
+            22.999998092651367,
+            22.5,
+            48.90779113769531
+          ]
+        ],
+        "simple_count": 0,
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>",
+        "slots": [
+          {
+            "slot_name": "M_Cockpit_Leather",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Leather.M_Cockpit_Leather"
+          },
+          {
+            "slot_name": "M_Cockpit_Steel",
+            "material": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_Steel.M_Cockpit_Steel"
+          }
+        ],
+        "sections": [
+          {
+            "index": 0,
+            "slot_name": "M_Cockpit_Leather",
+            "collision": false
+          },
+          {
+            "index": 1,
+            "slot_name": "M_Cockpit_Steel",
+            "collision": false
+          }
+        ]
+      },
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+      },
+      "source_root_origin_cm": [
+        90.0,
+        0.0,
+        25.0
+      ],
+      "unreal_root_origin_cm": [
+        90.0,
+        -0.0,
+        25.0
+      ],
+      "unreal_hull_origin_cm": [
+        90.0,
+        -0.0,
+        9.999999046325684
+      ],
+      "placement_performed": false,
+      "exact_native_corner_normal_topology_and_per_role_triangle_correspondence": "UNVERIFIED"
+    }
+  },
+  "error": "Visual nonphysical/visibility contract differs",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\assign_production_cockpit.py\", line 214, in main\n    aircraft, paths, core = verify_target(unreal, N, F, plan, rotation, mode == \"AUDIT\")\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\assign_production_cockpit.py\", line 144, in verify_target\n    require(c.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\cockpit_production_plan.py\", line 27, in require\n    raise ValueError(message)\nValueError: Visual nonphysical/visibility contract differs\n",
+  "partial_work_requires_inspection": false,
+  "protected_unchanged": true,
+  "source_inputs_unchanged": true
+}
