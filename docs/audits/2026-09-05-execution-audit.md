@@ -1,5 +1,17 @@
 # Execution-plan audit — 5 September 2026
 
+**20:38 current checkpoint:** The retained fixture and full production island now
+have corrected aircraft/Start rotations, independently verified native axes and
+successful fresh-editor persistence. Fixture Start also has a measured2cm margin.
+Rendered boarding cycle2 now spawns the possessed explorer; it fails at the mapped
+F resume transition before boarding. Its exit255 and unchanged inputs are captured
+cleanly. The earlier spawn blocker is fixed, while full gameplay remains unverified.
+The actual production dock viewport shows coarse gray aircraft, placeholder timber,
+pale water and unfinished vegetation: it plainly does not meet the reference target.
+Production evidence: [rotation repair](2026-09-05-navigation-scene/rotation-repair/manifest.json).
+Improved cockpit meshes are imported but not yet assigned. Package, full shore-to-flight
+loop, frame budget, PSVR2 controls and user visual acceptance remain open.
+
 **20:01 correction:** Native scene properties prove the saved fixture and production
 candidate put the aircraft/player start at pitch90 rather than intended yaw90.
 A positional Rotator constructor permuted angles; its own round-trip check missed
