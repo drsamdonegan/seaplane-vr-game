@@ -24,8 +24,11 @@ Actual view/sample allocation, motion, stereo and frame-budget acceptance remain
 
 The rendered ClientBoarding campaign is parked at3/3. Its diagnosed initial movement
 correction is compiled but has not been measured in another client run. Water, cliffs,
-dock and vegetation still fall below the reference target. A single grazing-opacity
-water experiment is prepared; native execution follows the forest checkpoint. Production
+dock and vegetation still fall below the reference target. The single grazing-opacity
+water experiment ran, made the shallow floor brighter without useful colour/depth gain,
+and was rolled back with full world semantics verified. [The comparison and rollback](2026-09-05-water-grazing-control/native-cycle-1/manifest.json)
+are retained. Current map5a73 has the original water slot; serialization changed its hash
+from39b, so a renewed fresh scene checkpoint is required for future placement. Production
 launch/cook/test defaults and evidence consumers are now aligned in source, with110
 focused host controls passing. They do not prove a current package or runtime boot. The [live queue](../../../Seaplanes/docs/goals/GAME-STATE.md) owns next work.
 
