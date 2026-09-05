@@ -29,6 +29,9 @@ $expectedFilter = "SeaplaneVR"
 $expectedTests = @(
     "SeaplaneVR.Audit.UsedMaterialsBridge",
     "SeaplaneVR.Content.RequiredMaps",
+    "SeaplaneVR.Diagnostics.NullModes.ConfigContract",
+    "SeaplaneVR.Diagnostics.NullModes.HashContract",
+    "SeaplaneVR.Diagnostics.NullModes.ScopeContract",
     "SeaplaneVR.Input.Pass0Contract",
     "SeaplaneVR.Smoke.ModuleLoad",
     "SeaplaneVR.Smoke.RendererBaseline",
@@ -66,6 +69,7 @@ $gameTargetSource = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVR.Tar
 $editorTargetSource = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVREditor.Target.cs"
 $editorBuildReceipt = Join-Path $gameRoot "unreal\SeaplaneVR\Binaries\Win64\SeaplaneVREditor.target"
 $sourceAudit = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Audit\SeaplaneAuditLibrary.cpp"
+$sourceNullModes = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Diagnostics\NullModeTest.cpp"
 $sourceInput = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Input\InputContractTest.cpp"
 $sourceCore = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\SeaplaneVRTests.cpp"
 $sourceWater = Join-Path $gameRoot "unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Water\WaterProviderTest.cpp"
@@ -78,7 +82,7 @@ New-Item -ItemType Directory -Force -Path $reportDir | Out-Null
 $requiredInputs = @($requiredTestsPath,$configPath,$snapshotHarness,$buildProvenance,$projectPath,$editor,$testModule,$runtimeModule,
     $diagnosticsModule,$gauntletModule,$gauntletDescriptor,$projectModulesManifest,$gauntletModulesManifest,
     $gameTargetSource,$editorTargetSource,$editorBuildReceipt,
-    $sourceAudit,$sourceInput,$sourceCore,$sourceWater)
+    $sourceAudit,$sourceNullModes,$sourceInput,$sourceCore,$sourceWater)
 $missingInputs = @($requiredInputs | Where-Object { -not (Test-Path -LiteralPath $_ -PathType Leaf) })
 $boundInputPaths = @()
 $prelaunchInputs = [ordered]@{
@@ -123,7 +127,7 @@ if ($missingInputs.Count -eq 0) {
         $prelaunchInputs.editor_target_source = New-FileRow $editorTargetSource
         $prelaunchInputs.editor_build_receipt = New-FileRow $editorBuildReceipt
         $prelaunchInputs.editor = New-FileRow $editor
-        $prelaunchInputs.test_sources = @(@($sourceAudit,$sourceInput,$sourceCore,$sourceWater) |
+        $prelaunchInputs.test_sources = @(@($sourceAudit,$sourceNullModes,$sourceInput,$sourceCore,$sourceWater) |
             ForEach-Object { New-FileRow $_ })
         $prelaunchInputs.bound_inputs = @($boundInputPaths | ForEach-Object { New-FileRow $_ })
     } catch { $snapshotError = $_.Exception.Message }
@@ -197,10 +201,19 @@ if (Test-FileFresh $indexPath $startedUtc) {
         $identitySetExact = $actualTests.Count -eq $expectedTests.Count -and
             @($expectedTests | Where-Object { $actualTests -cnotcontains $_ }).Count -eq 0 -and
             @($actualTests | Where-Object { $expectedTests -cnotcontains $_ }).Count -eq 0
-        $reportTerminal = @($tests | Where-Object { $_.state -match "^(NotRun|Skipped|InProcess|)$" }).Count -eq 0
-        $terminalCount = [int]$reportObject.succeeded + [int]$reportObject.succeededWithWarnings +
-            [int]$reportObject.failed + [int]$reportObject.notRun
-        $reportCountsConsistent = $terminalCount -eq $tests.Count -and [int]$reportObject.notRun -eq 0
+        $reportTerminal = @($tests | Where-Object {
+            @("Success", "Fail") -cnotcontains $_.state
+        }).Count -eq 0
+        $reportCountsConsistent =
+            [int]$reportObject.succeeded -eq @($tests | Where-Object {
+                $_.state -ceq "Success" -and $_.warnings -eq 0
+            }).Count -and
+            [int]$reportObject.succeededWithWarnings -eq @($tests | Where-Object {
+                $_.state -ceq "Success" -and $_.warnings -gt 0
+            }).Count -and
+            [int]$reportObject.failed -eq @($tests | Where-Object { $_.state -ceq "Fail" }).Count -and
+            [int]$reportObject.notRun -eq @($tests | Where-Object { $_.state -ceq "NotRun" }).Count -and
+            [int]$reportObject.inProcess -eq @($tests | Where-Object { $_.state -ceq "InProcess" }).Count
     } catch {
         $launchError = $(if ($launchError) { "$launchError; invalid report: $($_.Exception.Message)" } else {
             "invalid report: $($_.Exception.Message)"

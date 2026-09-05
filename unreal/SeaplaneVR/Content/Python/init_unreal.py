@@ -1,0 +1,23 @@
+"""Register reviewed project tools only in an interactive Unreal editor."""
+import re
+import unreal
+
+
+def _register_seaplane_tools():
+    try:
+        command = unreal.SystemLibrary.get_command_line()
+        if not unreal.is_editor() or re.search(r"(?i)(?:^|\s)-(?:game(?:\s|$)|run(?:=|\s))", command):
+            return
+        registry = getattr(unreal, "ToolsetRegistry", None)
+        if registry is None or not registry.is_available():
+            unreal.log("Seaplane tools skipped: ToolsetRegistry unavailable")
+            return
+        from seaplane_toolset.builders import SeaplaneBuilderTools
+        if not registry.is_toolset_class_registered(SeaplaneBuilderTools):
+            registry.register_toolset_class(SeaplaneBuilderTools)
+        unreal.log("SeaplaneBuilderTools registered")
+    except Exception as error:
+        unreal.log_warning("Seaplane tools unavailable: " + str(error))
+
+
+_register_seaplane_tools()

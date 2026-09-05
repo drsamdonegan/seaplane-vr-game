@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_kind": "pre_correction_suite_attempt",
+  "acceptance_eligible": false,
+  "original_timing_file": "timing.original.json",
+  "attempt_wall_duration_seconds": 466.0641918,
+  "command": "scripts/game/run_gates.ps1 -NoUba",
+  "exit_code": 3,
+  "skip_flags_requested": [],
+  "all_required_stages_executed": false,
+  "performance_capture_executed": false,
+  "performance_stage_outcome": "REFUSED_BEFORE_CAPTURE",
+  "performance_refusal_reason": "Background GPU utilisation median 18% exceeds 10% admission limit.",
+  "accepted_performance_timings": false,
+  "completed_full_suite_timing_accepted": false,
+  "original_required_stages_skipped_false_is_not_proof_all_stages_ran": true,
+  "observed_skipped_gate_identities": [
+    "WORLD.collision",
+    "G-VISUAL",
+    "G-JOURNEY"
+  ],
+  "historical_metrics_not_accepted": [
+    {
+      "gate": "PERF.game.median",
+      "state": "PASS",
+      "value": "0.865 ms",
+      "need": "<= 5.95 ms",
+      "note": "p95 1.188 p99 1.464 (P0.A2 denominator run 2 of 2)"
+    },
+    {
+      "gate": "PERF.gpu.median",
+      "state": "FAIL",
+      "value": "20.907 ms",
+      "need": "<= 8.07 ms",
+      "note": "p95 22.206 p99 22.364 (P0.A2 denominator run 2 of 2)"
+    },
+    {
+      "gate": "PERF.render.median",
+      "state": "FAIL",
+      "value": "19.536 ms",
+      "need": "<= 5.95 ms",
+      "note": "p95 20.508 p99 38.738 (P0.A2 denominator run 2 of 2)"
+    },
+    {
+      "gate": "PERF.frame.p99",
+      "state": "FAIL",
+      "value": "22.595 ms",
+      "need": "<= 9.44 ms",
+      "note": "spec: p99 < 11.11 ms on device"
+    }
+  ],
+  "correction": "The consumer reused historical P0.A2 metrics after current PERF.run was refused. PERF.game.median PASS is false for this attempt; all four numerical PERF rows lack current accepted evidence. Raw rows are retained unchanged."
+}

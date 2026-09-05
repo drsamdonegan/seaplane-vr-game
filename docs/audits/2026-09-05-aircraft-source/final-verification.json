@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "verified_utc": "2026-09-04T23:06:57.647968+00:00",
+  "method": "Independent standalone-Python parse of persisted FBX binaries using installed Blender 5.2 io_scene_fbx; no engine or MCP invocation. Comparisons use explicit Model IDs for hierarchy/material connections.",
+  "scope": "Source repair audit after unit conversion, Hull assignment, smoothing export, and corrective shader-input synchronization. Passing source checks does not establish Unreal import or product acceptance.",
+  "provenance": {
+    "final_fbx": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\S21_L0.fbx",
+      "sha256": "9442750fffdfd1cd98f1bf2afb04ae28fda7d4f117ed9bce18797438c93afc7c",
+      "bytes": 104604
+    },
+    "final_sidecar": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\S21_L0.json",
+      "sha256": "d06e012c78dd5092eb1b3a132a6c0c9d7e5a607e6ab05acf355f9dbcc34faa25",
+      "bytes": 3638
+    },
+    "final_blend": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\S21_L0.blend",
+      "sha256": "d9c2bd8c47889357ddcce8771087ee4cd9fafecf007d3c91919fb142b9eac695",
+      "bytes": 105336
+    },
+    "current_builder": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\scripts\\aircraft\\build_s21.py",
+      "sha256": "a792a86bacf87e6bba43841241237969e3cdc284943d1de89e8b71ac3658b9c0",
+      "bytes": 12372
+    },
+    "current_params": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\scripts\\aircraft\\s21_params.json",
+      "sha256": "7ed8b882d0d4782ec5255f13ba5be6a280ff789083a88fbd799aa8cfa1feaead",
+      "bytes": 2103
+    },
+    "original_fbx": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\exports\\aircraft\\S21_L0.fbx",
+      "sha256": "9746d0b192dd790a3458589e59bc4b29160480a75c04411dff982ee56473c565",
+      "bytes": 91596
+    },
+    "original_sidecar": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\exports\\aircraft\\S21_L0.json",
+      "sha256": "d06e012c78dd5092eb1b3a132a6c0c9d7e5a607e6ab05acf355f9dbcc34faa25",
+      "bytes": 3638
+    },
+    "unit_fbx": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\unit-cycle\\S21_L0.fbx",
+      "sha256": "23a512dc826a3bf37a1a302460b483a31d4034b8c01a29d4fe8ec63b10a53f05",
+      "bytes": 91852
+    },
+    "unit_builder": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\unit-cycle\\build_s21.py",
+      "sha256": "b4fb485b12f5dbafc0e4521f786980341e16940620fea5f89f5bde7c91d81782",
+      "bytes": 11918
+    },
+    "unit_verification": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\unit-cycle\\unit-verification.json",
+      "sha256": "672b75679ffebd3d7e1ee6a2b0ca745c685b227bc7282d3d07e7d44140116676",
+      "bytes": 14875
+    },
+    "red_fbx": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\red-cycle\\S21_L0.fbx",
+      "sha256": "e484ca0194264790d35e9732e19d7df1352ee663a20a3e6b3568764f71a2bd3a",
+      "bytes": 91852
+    },
+    "red_builder": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\red-cycle\\build_s21.py",
+      "sha256": "7b9f58ea9bd499e6b7ecd1d3d4fb5f43b67794f6cbdf8ed6ccbf4be8ae00237c",
+      "bytes": 11918
+    },
+    "parser_source": {
+      "path": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_fbx\\parse_fbx.py",
+      "sha256": "96fe3f11b5c9b2950d9c434857e3b0db1a1b558510e2ad360b767643a69c2047",
+      "bytes": 11409
+    },
+    "exporter_source": {
+      "path": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_fbx\\export_fbx_bin.py",
+      "sha256": "8fd324e4ee0d25cc89cd53507b0f93c057b17b699601ac90f81085d5be09e44a",
+      "bytes": 193168
+    }
+  },
+  "checks": [
+    {
+      "property": "unit_metadata_cm",
+      "result": "PASS",
+      "actual": {
+        "UnitScaleFactor": 0.9999999776482582,
+        "OriginalUnitScaleFactor": 0.9999999776482582
+      },
+      "expected": 1,
+      "tolerance": 1e-06,
+      "note": "Blender float32 scene scale roundoff retained in raw FBX value."
+    },
+    {
+      "property": "metre_sidecar_byte_identical_to_original_and_both_prior_cycles",
+      "result": "PASS",
+      "span_m": 10.5,
+      "assembled_length_m": 8.25
+    },
+    {
+      "property": "exact_source_topology_inventory",
+      "result": "PASS",
+      "geometry_count": 33,
+      "render_mesh_count": 28,
+      "UCX_count": 5
+    },
+    {
+      "property": "all_mesh_vertices_and_topology_unchanged_since_unit_cycle",
+      "result": "PASS"
+    },
+    {
+      "property": "all_vertices_100x_original",
+      "result": "PASS",
+      "maximum_absolute_error_cm": 9.5367431640625e-06,
+      "tolerance_cm": 0.001
+    },
+    {
+      "property": "Hull_local_bounds_cm",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -410.0,
+          410.0
+        ],
+        [
+          -60.000003814697266,
+          60.000003814697266
+        ],
+        [
+          -70.0,
+          70.0
+        ]
+      ],
+      "expected_cm": [
+        [
+          -410,
+          410
+        ],
+        [
+          -60,
+          60
+        ],
+        [
+          -70,
+          70
+        ]
+      ]
+    },
+    {
+      "property": "Wing_local_bounds_cm",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -85.0,
+          85.0
+        ],
+        [
+          -525.0,
+          525.0
+        ],
+        [
+          -8.0,
+          8.0
+        ]
+      ],
+      "expected_cm": [
+        [
+          -85,
+          85
+        ],
+        [
+          -525,
+          525
+        ],
+        [
+          -8,
+          8
+        ]
+      ]
+    },
+    {
+      "property": "Hull_UCX_matches_render_bounds",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -410.0,
+          410.0
+        ],
+        [
+          -60.000003814697266,
+          60.000003814697266
+        ],
+        [
+          -70.0,
+          70.0
+        ]
+      ]
+    },
+    {
+      "property": "Wing_UCX_matches_render_bounds",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -85.0,
+          85.0
+        ],
+        [
+          -525.0,
+          525.0
+        ],
+        [
+          -8.0,
+          8.0
+        ]
+      ]
+    },
+    {
+      "property": "FloatL_UCX_matches_render_bounds",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -80.0,
+          80.0
+        ],
+        [
+          -22.5,
+          22.5
+        ],
+        [
+          -20.0,
+          20.0
+        ]
+      ]
+    },
+    {
+      "property": "FloatR_UCX_matches_render_bounds",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -80.0,
+          80.0
+        ],
+        [
+          -22.5,
+          22.5
+        ],
+        [
+          -20.0,
+          20.0
+        ]
+      ]
+    },
+    {
+      "property": "Nacelle_UCX_matches_render_bounds",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -80.0,
+          80.0
+        ],
+        [
+          -32.0,
+          32.0
+        ],
+        [
+          -32.0,
+          32.0
+        ]
+      ]
+    },
+    {
+      "property": "all_local_translations_100x_original",
+      "result": "PASS"
+    },
+    {
+      "property": "rotations_scales_and_parent_graph_preserved",
+      "result": "PASS"
+    },
+    {
+      "property": "AileronL_hinge_origin_and_local_x_zero",
+      "result": "PASS",
+      "translation_cm": [
+        -32.5,
+        433.1250305175781,
+        135.0
+      ],
+      "expected_sidecar_cm": [
+        -32.5,
+        433.13,
+        135.0
+      ],
+      "local_x_bounds_cm": [
+        -42.5,
+        0.0
+      ],
+      "parent": "S21_Root"
+    },
+    {
+      "property": "AileronR_hinge_origin_and_local_x_zero",
+      "result": "PASS",
+      "translation_cm": [
+        -32.5,
+        -433.1250305175781,
+        135.0
+      ],
+      "expected_sidecar_cm": [
+        -32.5,
+        -433.13,
+        135.0
+      ],
+      "local_x_bounds_cm": [
+        -42.5,
+        0.0
+      ],
+      "parent": "S21_Root"
+    },
+    {
+      "property": "Elevator_hinge_origin_and_local_x_zero",
+      "result": "PASS",
+      "translation_cm": [
+        -364.0,
+        0.0,
+        90.0
+      ],
+      "expected_sidecar_cm": [
+        -364.0,
+        0.0,
+        90.0
+      ],
+      "local_x_bounds_cm": [
+        -36.0,
+        0.0
+      ],
+      "parent": "S21_Root"
+    },
+    {
+      "property": "Rudder_hinge_origin_and_local_x_zero",
+      "result": "PASS",
+      "translation_cm": [
+        -371.0,
+        0.0,
+        150.0
+      ],
+      "expected_sidecar_cm": [
+        -371.0,
+        0.0,
+        150.0
+      ],
+      "local_x_bounds_cm": [
+        -44.0,
+        0.0
+      ],
+      "parent": "S21_Root"
+    },
+    {
+      "property": "nested_PropDisc_offset",
+      "result": "PASS",
+      "parent": "PropHub",
+      "local_translation_cm": [
+        -10.0,
+        0.0,
+        0.0
+      ],
+      "combined_translation_cm": [
+        -105.0,
+        0.0,
+        209.99998474121094
+      ]
+    },
+    {
+      "property": "exact_four_materials",
+      "result": "PASS",
+      "actual": [
+        "M_S21_Glass",
+        "M_S21_Metal",
+        "M_S21_Paint",
+        "M_S21_Wood"
+      ]
+    },
+    {
+      "property": "Hull_connected_to_Paint",
+      "result": "PASS",
+      "actual": [
+        "M_S21_Paint"
+      ],
+      "unit_cycle": [
+        "M_S21_Wood"
+      ]
+    },
+    {
+      "property": "only_Hull_material_assignment_changed_since_unit_cycle",
+      "result": "PASS"
+    },
+    {
+      "property": "all_33_geometries_have_valid_face_smoothing_layer",
+      "result": "PASS",
+      "actual": {
+        "AileronL": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "AileronR": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "CockpitWell": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "Elevator": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "Fin": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "FloatL": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "FloatR": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "FloatStrutL": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 18,
+          "polygon_count": 18
+        },
+        "FloatStrutR": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 18,
+          "polygon_count": 18
+        },
+        "Hull": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "Nacelle": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 22,
+          "polygon_count": 22
+        },
+        "Panel": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "PropDisc": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 34,
+          "polygon_count": 34
+        },
+        "PropHub": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 18,
+          "polygon_count": 18
+        },
+        "Pylon": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 18,
+          "polygon_count": 18
+        },
+        "Rudder": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "Seat": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "Stabiliser": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "Stick": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "StrutL1": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 18,
+          "polygon_count": 18
+        },
+        "StrutL2": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 18,
+          "polygon_count": 18
+        },
+        "StrutL3": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 18,
+          "polygon_count": 18
+        },
+        "StrutR1": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 18,
+          "polygon_count": 18
+        },
+        "StrutR2": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 18,
+          "polygon_count": 18
+        },
+        "StrutR3": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 18,
+          "polygon_count": 18
+        },
+        "Throttle": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "UCX_FloatL": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "UCX_FloatR": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "UCX_Hull": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "UCX_Nacelle": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "UCX_Wing": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "Windscreen": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        },
+        "Wing": {
+          "mapping": "ByPolygon",
+          "reference": "Direct",
+          "value_count": 6,
+          "polygon_count": 6
+        }
+      }
+    },
+    {
+      "property": "exported_Paint_diffuse_matches_configured_red",
+      "result": "PASS",
+      "actual": [
+        0.7200000286102295,
+        0.05000000074505806,
+        0.029999999329447746
+      ],
+      "expected": [
+        0.72,
+        0.05,
+        0.03
+      ],
+      "note": "Installed FBX exporter reads Principled BSDF Base Color; the corrective shader-input sync now reaches persisted FBX shading."
+    },
+    {
+      "property": "post_red_source_delta_only_smoothing_and_shader_input_sync",
+      "result": "PASS",
+      "details": "Exact text comparison against preserved red-cycle builder: OFF to FACE plus Base Color/Alpha synchronization block; no geometry or assignment changes."
+    },
+    {
+      "property": "M_S21_Paint_exported_colour_and_alpha",
+      "result": "PASS",
+      "actual_diffuse": [
+        0.7200000286102295,
+        0.05000000074505806,
+        0.029999999329447746
+      ],
+      "expected_diffuse": [
+        0.72,
+        0.05,
+        0.03
+      ],
+      "actual_opacity": 1.0,
+      "expected_opacity": 1.0,
+      "tolerance": 1e-05
+    },
+    {
+      "property": "M_S21_Metal_exported_colour_and_alpha",
+      "result": "PASS",
+      "actual_diffuse": [
+        0.3499999940395355,
+        0.36000001430511475,
+        0.3799999952316284
+      ],
+      "expected_diffuse": [
+        0.35,
+        0.36,
+        0.38
+      ],
+      "actual_opacity": 1.0,
+      "expected_opacity": 1.0,
+      "tolerance": 1e-05
+    },
+    {
+      "property": "M_S21_Wood_exported_colour_and_alpha",
+      "result": "PASS",
+      "actual_diffuse": [
+        0.41999998688697815,
+        0.27000001072883606,
+        0.12999999523162842
+      ],
+      "expected_diffuse": [
+        0.42,
+        0.27,
+        0.13
+      ],
+      "actual_opacity": 1.0,
+      "expected_opacity": 1.0,
+      "tolerance": 1e-05
+    },
+    {
+      "property": "M_S21_Glass_exported_colour_and_alpha",
+      "result": "PASS",
+      "actual_diffuse": [
+        0.699999988079071,
+        0.8500000238418579,
+        0.949999988079071
+      ],
+      "expected_diffuse": [
+        0.7,
+        0.85,
+        0.95
+      ],
+      "actual_opacity": 0.30000001192092896,
+      "expected_opacity": 0.3,
+      "tolerance": 1e-05
+    }
+  ],
+  "counts": {
+    "pass": 29,
+    "fail": 0
+  },
+  "unverified": [
+    "UE import and byte-stable fresh-process reload proof",
+    "Actual material appearance and shader compilation in Unreal",
+    "In-game aircraft assembly, collisions, control pivots and visual quality",
+    "L1 aircraft geometry and cockpit quality; current assets remain primitive blockout",
+    "PSVR2 interaction and complete game journey"
+  ],
+  "blockers": [],
+  "resolved_findings": [
+    {
+      "finding": "FBX material shading stayed grey despite correct viewport colour and Hull-to-Paint assignment.",
+      "root_cause": "Blender 5.2 FBX export reads Principled BSDF Base Color/Alpha rather than Material.diffuse_color.",
+      "correction": "Synchronize existing authored diffuse_color RGBA into each material Principled Base Color/Alpha before export.",
+      "evidence": "The preserved red-cycle FBX has all four DiffuseColor values approximately 0.8; the current FBX carries the intended distinct authored colours and glass alpha."
+    }
+  ],
+  "all_source_bindings_rechecked_before_finalization": true
+}

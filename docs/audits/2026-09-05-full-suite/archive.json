@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "status": "ARCHIVED_PRE_CORRECTION_NOT_ACCEPTED",
+  "acceptance_eligible": false,
+  "attempt_started_at": "2026-09-05T11:45:32.1865183+10:00",
+  "attempt_completed_at": "2026-09-05T11:53:18.2507101+10:00",
+  "counts_as_reported": {
+    "total": 106,
+    "PASS": 71,
+    "FAIL": 32,
+    "SKIP": 3
+  },
+  "gate_identities_complete": [
+    "ENV.ue.editor",
+    "ENV.ue.cmd",
+    "ENV.ue.version",
+    "ENV.project",
+    "ENV.blender",
+    "ENV.seaplanes",
+    "ENV.python.numpy.pil",
+    "ENV.git.lfs",
+    "ENV.openxr.steamvr",
+    "ENV.ue.no_other_editor",
+    "ENV.git.seaplane-vr-game",
+    "ENV.git.Seaplanes",
+    "BUILD.run",
+    "TEST.coverage",
+    "TEST.SeaplaneVR.Audit.UsedMaterialsBridge",
+    "TEST.SeaplaneVR.Content.RequiredMaps",
+    "TEST.SeaplaneVR.Diagnostics.NullModes.ConfigContract",
+    "TEST.SeaplaneVR.Diagnostics.NullModes.HashContract",
+    "TEST.SeaplaneVR.Diagnostics.NullModes.ScopeContract",
+    "TEST.SeaplaneVR.Input.Pass0Contract",
+    "TEST.SeaplaneVR.Smoke.ModuleLoad",
+    "TEST.SeaplaneVR.Smoke.RendererBaseline",
+    "TEST.SeaplaneVR.Smoke.XRPluginPolicy",
+    "TEST.SeaplaneVR.Water.FlatProvider",
+    "TEST.SeaplaneVR.Flight.Smoke",
+    "FLIGHT.smoke",
+    "TEST.SeaplaneVR.Input.Pass0Replay",
+    "TEST.SeaplaneVR.Smoke.ChaosLifetime",
+    "LOOK.capture",
+    "LOOK.manifest",
+    "LOOK.shot_stats",
+    "LOOK.ue01-cove-from-water :: file was written",
+    "LOOK.ue01-cove-from-water :: no black frames",
+    "LOOK.ue01-cove-from-water :: no broken materials",
+    "LOOK.ue01-cove-from-water :: no blown highlights",
+    "LOOK.ue01-cove-from-water :: frame shows its subject",
+    "LOOK.ue01-cove-from-water :: sunlight present, not blown [rule 4]",
+    "LOOK.ue01-cove-from-water :: water ladder reaches green [rule 5]",
+    "LOOK.ue01-cove-from-water :: shade keeps its hue [rule 3]",
+    "LOOK.ue01-cove-from-water :: sunlit rock is warm [rule 1]",
+    "LOOK.ue01-cove-from-water :: surfaces carry texture [rule 9]",
+    "LOOK.ue01-cove-from-water :: water carries texture [rule 9b]",
+    "LOOK.ue01-cove-from-water :: rock carries texture [rule 9c]",
+    "LOOK.ue01-cove-from-water :: saturation lives in the water [rule 5]",
+    "LOOK.ue01-cove-from-water :: wall pair: brighter face",
+    "LOOK.ue01-cove-from-water :: wall pair: dimmer face",
+    "LOOK.ue01-cove-from-water :: rock carries a sunlit tail [rule 1b]",
+    "LOOK.ue01-cove-from-water :: wall pair: bright:dim ratio",
+    "LOOK.ue01-cove-from-water :: not banded [wall_shade]",
+    "LOOK.ue01-cove-from-water :: not banded [wall_lit]",
+    "LOOK.ue01-cove-from-water :: tonal range matches its reference",
+    "LOOK.ue02-island-from-sea :: file was written",
+    "LOOK.ue02-island-from-sea :: no black frames",
+    "LOOK.ue02-island-from-sea :: no broken materials",
+    "LOOK.ue02-island-from-sea :: no blown highlights",
+    "LOOK.ue02-island-from-sea :: sunlight present, not blown [rule 4]",
+    "LOOK.ue02-island-from-sea :: water ladder reaches green [rule 5]",
+    "LOOK.ue02-island-from-sea :: shade keeps its hue [rule 3]",
+    "LOOK.ue02-island-from-sea :: sunlit rock is warm [rule 1]",
+    "LOOK.ue02-island-from-sea :: surfaces carry texture [rule 9]",
+    "LOOK.ue02-island-from-sea :: water carries texture [rule 9b]",
+    "LOOK.ue02-island-from-sea :: rock carries texture [rule 9c]",
+    "LOOK.ue02-island-from-sea :: saturation lives in the water [rule 5]",
+    "LOOK.ue02-island-from-sea :: rock carries a sunlit tail [rule 1b]",
+    "LOOK.ue02-island-from-sea :: tonal range matches its reference",
+    "LOOK.ue03-aerial-into-cove :: file was written",
+    "LOOK.ue03-aerial-into-cove :: no black frames",
+    "LOOK.ue03-aerial-into-cove :: no broken materials",
+    "LOOK.ue03-aerial-into-cove :: no blown highlights",
+    "LOOK.ue03-aerial-into-cove :: frame shows its subject",
+    "LOOK.ue03-aerial-into-cove :: sunlight present, not blown [rule 4]",
+    "LOOK.ue03-aerial-into-cove :: water ladder reaches green [rule 5]",
+    "LOOK.ue03-aerial-into-cove :: shade keeps its hue [rule 3]",
+    "LOOK.ue03-aerial-into-cove :: sunlit rock is warm [rule 1]",
+    "LOOK.ue03-aerial-into-cove :: surfaces carry texture [rule 9]",
+    "LOOK.ue03-aerial-into-cove :: water carries texture [rule 9b]",
+    "LOOK.ue03-aerial-into-cove :: rock carries texture [rule 9c]",
+    "LOOK.ue03-aerial-into-cove :: channel is a sill, not a fjord [channel.md]",
+    "LOOK.ue03-aerial-into-cove :: saturation lives in the water [rule 5]",
+    "LOOK.ue03-aerial-into-cove :: wall pair: brighter face",
+    "LOOK.ue03-aerial-into-cove :: wall pair: dimmer face",
+    "LOOK.ue03-aerial-into-cove :: rock carries a sunlit tail [rule 1b]",
+    "LOOK.ue03-aerial-into-cove :: wall pair: bright:dim ratio",
+    "LOOK.ue03-aerial-into-cove :: not banded [wall_lit]",
+    "LOOK.ue03-aerial-into-cove :: not banded [wall_shade]",
+    "LOOK.ue03-aerial-into-cove :: tonal range matches its reference",
+    "LOOK.capture_age",
+    "PERF.run",
+    "PERF.game.median",
+    "PERF.gpu.median",
+    "PERF.render.median",
+    "PERF.frame.p99",
+    "INPUT.contract",
+    "INPUT.replay",
+    "VR.pair",
+    "LOOP.packaged",
+    "BUILD.provenance",
+    "WORLD.build",
+    "WORLD.collision",
+    "WATER.mpc",
+    "AIRCRAFT.import",
+    "LEVEL.audit",
+    "SURFACE.audit",
+    "FOLIAGE.audit",
+    "G-VISUAL",
+    "G-JOURNEY"
+  ],
+  "look_counts": {
+    "total": 55,
+    "PASS": 34,
+    "FAIL": 21
+  },
+  "look_per_shot": {
+    "ue01-cove-from-water": {
+      "PASS": 15,
+      "FAIL": 5
+    },
+    "ue02-island-from-sea": {
+      "PASS": 8,
+      "FAIL": 6
+    },
+    "ue03-aerial-into-cove": {
+      "PASS": 11,
+      "FAIL": 10
+    }
+  },
+  "automation_counts": {
+    "total": 13,
+    "PASS": 12,
+    "FAIL": 1,
+    "coverage_result": "PASS",
+    "product_result": "FAIL"
+  },
+  "automation_failed_identity": "SeaplaneVR.Flight.Smoke",
+  "execution_semantics": "execution-semantics.json",
+  "original_files": [
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\latest.json",
+      "archive_path": "latest.pre-correction.json",
+      "sha256": "1b32380b3dd1b130c06fbb68b64a32baa309c52461335faeb6b324586581df6b",
+      "bytes": 25872,
+      "source_mtime_utc_ns": 1788573198249667200
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1a1-full-suite-timing.json",
+      "archive_path": "timing.original.json",
+      "sha256": "97d7ded007aeec78910a9f75e68e99013eaf0d4f0493929ab9ea5eba8992cfee",
+      "bytes": 249,
+      "source_mtime_utc_ns": 1788573198253670900
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1a1-full-suite-after-null.log",
+      "archive_path": "full-suite.log",
+      "sha256": "bbab4e96423a7a20e4ed472ebcdab0c75e521294285c345f288a6b60cdffd57e",
+      "bytes": 28251,
+      "source_mtime_utc_ns": 1788573198249667200
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\look.current.json",
+      "archive_path": "look.current.json",
+      "sha256": "67a8a04e27a61533701ff3fd3c488817be249ffb3f2ccdd40297b7dfa3caafd5",
+      "bytes": 10730,
+      "source_mtime_utc_ns": 1788573187877496200
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\renders\\game\\_manifest.json",
+      "archive_path": "shots/_manifest.json",
+      "sha256": "08936ce6c59c458b16e80b133f397a673bd3c787309b4f7c7b9ae2a494a85e9a",
+      "bytes": 359047,
+      "source_mtime_utc_ns": 1788573183576123600
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\test_coverage.json",
+      "archive_path": "test_coverage.json",
+      "sha256": "e0cf9dc070e1c3826c686dac4eac8b37de43f3a87d9574176562d012467a2701",
+      "bytes": 1083049,
+      "source_mtime_utc_ns": 1788572952454954300
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\test_build_provenance.json",
+      "archive_path": "test_build_provenance.json",
+      "sha256": "05a16233bdad9701a38c0df72984fd7a42b0160c92305370f917a9aeeb79c036",
+      "bytes": 14919,
+      "source_mtime_utc_ns": 1788572738030989000
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\required_tests.json",
+      "archive_path": "required_tests.json",
+      "sha256": "b42b64b333fdb74f06e8b82d79dd08761f78498024ea474c2bb83c12d99ccdeb",
+      "bytes": 8958,
+      "source_mtime_utc_ns": 1788568806943630200
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\perf\\latest.json",
+      "archive_path": "perf.latest.historical-rejected.json",
+      "sha256": "40cb2f7cad1d38183614c30938ec9da432b794710faea39fd72c1d05f7910a91",
+      "bytes": 18098,
+      "source_mtime_utc_ns": 1788553816533664700
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\renders\\game\\ue01-cove-from-water.png",
+      "archive_path": "shots/ue01-cove-from-water.png",
+      "sha256": "6da404b2536b1da7d7f0b9da3248afca0d22502f9b0556c762c60072fefb1c37",
+      "bytes": 3996389,
+      "source_mtime_utc_ns": 1788573026950018600
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\renders\\game\\ue02-island-from-sea.png",
+      "archive_path": "shots/ue02-island-from-sea.png",
+      "sha256": "28c19a2e0378a31d9ec8f19f132659fff6049903941c13638c53e5a218df2edd",
+      "bytes": 3465097,
+      "source_mtime_utc_ns": 1788573100139995000
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\renders\\game\\ue03-aerial-into-cove.png",
+      "archive_path": "shots/ue03-aerial-into-cove.png",
+      "sha256": "cbb0e47c91974f64d55e4de3f0892fc7775486942253931dde60a3fc45fb8b04",
+      "bytes": 3144588,
+      "source_mtime_utc_ns": 1788573175303886300
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\editor_tests\\editor.json",
+      "archive_path": "tests/editor-editor/evidence.json",
+      "sha256": "8c0995fa59bad3048a4bab89fc9e61fe47faa73baeba06b8fffa23c76f9be028",
+      "bytes": 258304,
+      "source_mtime_utc_ns": 1788572772271499700
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\editor_tests\\editor.stdout.log",
+      "archive_path": "tests/editor-editor/log.log",
+      "sha256": "73646d57dcceac6d990cd28b4429c374b230589f1bd2c611ef8d24f2e88d6ba0",
+      "bytes": 316313,
+      "source_mtime_utc_ns": 1788572770266030900
+    },
+    {
+      "source_path": "D:\\CodexOffload\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\AutomationReports\\editor_tests\\editor\\index.json",
+      "archive_path": "tests/editor-editor/report.json",
+      "sha256": "775abfe30911dae6ceacfcfcdc64433ff8cbb25a14893d91694100db9b0cc63a",
+      "bytes": 4464,
+      "source_mtime_utc_ns": 1788572770260025500
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\editor_tests\\editor.stderr.log",
+      "archive_path": "tests/editor-editor/stderr_log.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4",
+      "bytes": 138,
+      "source_mtime_utc_ns": 1788572742235800800
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\client_tests\\flight_smoke.json",
+      "archive_path": "tests/client-flight_smoke/evidence.json",
+      "sha256": "f36ba247d28f12e6129bc051db9b12d723c8be0ebb7b4c468e59fcca0011c61b",
+      "bytes": 256027,
+      "source_mtime_utc_ns": 1788572863253582800
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\client_tests\\flight_smoke.stdout.log",
+      "archive_path": "tests/client-flight_smoke/log.log",
+      "sha256": "b06d71d6bf40ba1f979734b56522ff6944463483154cd0b35778b9912e1fa11e",
+      "bytes": 224545,
+      "source_mtime_utc_ns": 1788572861416917400
+    },
+    {
+      "source_path": "D:\\CodexOffload\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\AutomationReports\\client_tests\\flight_smoke\\index.json",
+      "archive_path": "tests/client-flight_smoke/report.json",
+      "sha256": "c2a1baeab981c638bf081f31a6a1b5b0efa3ba3b0c2e5838509e1b7d95493ba0",
+      "bytes": 10336,
+      "source_mtime_utc_ns": 1788572861414915500
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\client_tests\\flight_smoke.stderr.log",
+      "archive_path": "tests/client-flight_smoke/stderr_log.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4",
+      "bytes": 138,
+      "source_mtime_utc_ns": 1788572776037442400
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\client_tests\\flight_smoke.trajectory.csv",
+      "archive_path": "tests/client-flight_smoke/trajectory.csv",
+      "sha256": "3afb9a57385656430129e31b2ec7f01f99e236751a626c8a35e49c7127924620",
+      "bytes": 5757,
+      "source_mtime_utc_ns": 1788572861411913100
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\client_tests\\input_pass0_replay.json",
+      "archive_path": "tests/client-input_pass0_replay/evidence.json",
+      "sha256": "3ae246cbd6d16030909dea26d555fa00a672fa4c518ab8cbbf5e31472d60a998",
+      "bytes": 255851,
+      "source_mtime_utc_ns": 1788572895571389400
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\client_tests\\input_pass0_replay.stdout.log",
+      "archive_path": "tests/client-input_pass0_replay/log.log",
+      "sha256": "943e45fa0532122caceca3a3e165f48ef096957936b3e202e72d3d6647c95375",
+      "bytes": 217319,
+      "source_mtime_utc_ns": 1788572893706699500
+    },
+    {
+      "source_path": "D:\\CodexOffload\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\AutomationReports\\client_tests\\input_pass0_replay\\index.json",
+      "archive_path": "tests/client-input_pass0_replay/report.json",
+      "sha256": "11b15f59166aad6e3be3dc91f090640643a7b172af481b699fb122ee46450e5c",
+      "bytes": 1451,
+      "source_mtime_utc_ns": 1788572893706699500
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\client_tests\\input_pass0_replay.stderr.log",
+      "archive_path": "tests/client-input_pass0_replay/stderr_log.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4",
+      "bytes": 138,
+      "source_mtime_utc_ns": 1788572868361753200
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\client_tests\\smoke_chaos_lifetime.json",
+      "archive_path": "tests/client-smoke_chaos_lifetime/evidence.json",
+      "sha256": "ec941cd3f8947d95404ebcaf3d03b06b309345c5d19a16de38c9d1c501b2f85f",
+      "bytes": 255874,
+      "source_mtime_utc_ns": 1788572928593255100
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\client_tests\\smoke_chaos_lifetime.stdout.log",
+      "archive_path": "tests/client-smoke_chaos_lifetime/log.log",
+      "sha256": "60c8c6fba64aefd04b920e88e2d0c2ce51fa04ede22768c8116678b562445d20",
+      "bytes": 216012,
+      "source_mtime_utc_ns": 1788572926344678400
+    },
+    {
+      "source_path": "D:\\CodexOffload\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\AutomationReports\\client_tests\\smoke_chaos_lifetime\\index.json",
+      "archive_path": "tests/client-smoke_chaos_lifetime/report.json",
+      "sha256": "a451959eed3bda67150c555d194c6832407b4c163444a6f15e2fc9bda23269a0",
+      "bytes": 1089,
+      "source_mtime_utc_ns": 1788572926343677500
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\client_tests\\smoke_chaos_lifetime.stderr.log",
+      "archive_path": "tests/client-smoke_chaos_lifetime/stderr_log.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4",
+      "bytes": 138,
+      "source_mtime_utc_ns": 1788572900339549400
+    }
+  ],
+  "separate_evidence": [
+    {
+      "audit": "../2026-09-05-null-mode-diagnostics.md",
+      "scope": "15 diagnostic screenshots and separate physics-kinematic functional probe; not canonical LOOK/PERF acceptance"
+    },
+    {
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\level_audit.json",
+      "sha256": "4bb5a1fa3e07a335747e31442c2d14f209247304ebd563238d806af87dcd4dbb",
+      "scope": "current level inventory only; separate from this suite result"
+    }
+  ],
+  "archive_metadata": [
+    {
+      "path": ".gitattributes",
+      "sha256": "df2b798c5153fd4fe45c8be1aca70881339d4ba4bf45932c5b38697cc6e92919",
+      "bytes": 50
+    },
+    {
+      "path": "execution-semantics.json",
+      "sha256": "12db552c2b0b51c1be1ac8d5603dc3f4d57f365aed5883e44d735400aa4e652a",
+      "bytes": 1905
+    },
+    {
+      "path": "gate-rows.md",
+      "sha256": "15dd3b65bb5a5d4c544c4b287732e06f0d3480236420d0c3297df12a5c49d18c",
+      "bytes": 16654
+    }
+  ]
+}

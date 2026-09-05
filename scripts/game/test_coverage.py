@@ -6,7 +6,7 @@ whether each report was produced by the requested editor/client invocation and i
 still bound to the current harness, project, binaries, source, and map.  This tool
 checks both layers and deliberately keeps these two questions separate:
 
-* ``evidence_complete`` / ``coverage_result``: did all ten named tests run in the
+* ``evidence_complete`` / ``coverage_result``: did all thirteen named tests run in the
   required context with current, exact evidence?
 * ``product_result``: did those tests pass?  A current failing Flight.Smoke report
   is complete coverage and a truthful product failure.
@@ -35,6 +35,11 @@ EVIDENCE_SCHEMA_VERSION = 3
 MANIFEST_SCHEMA_VERSION = 1
 SUITE_NAME = "SeaplaneVR.P1.A1.RequiredAutomation"
 BUILD_PROVENANCE_SCHEMA_VERSION = 1
+BUILD_INPUT_SNAPSHOT_SCHEMA_VERSION = 1
+BUILD_INPUT_SNAPSHOT_PATH = "gates/test_build_inputs.pending.json"
+
+UE_AUTOMATION_STATES = frozenset({"NotRun", "InProcess", "Fail", "Success", "Skipped"})
+COVERAGE_COMPLETE_AUTOMATION_STATES = frozenset({"Fail", "Success"})
 
 BUILD_HARNESS_PATHS = {
     "build_harness": "unreal/SeaplaneVR/BuildScripts/BuildEditor.ps1",
@@ -62,6 +67,9 @@ BUILD_SOURCE_GROUP_KEYS = (
 EDITOR_TESTS: tuple[tuple[str, str], ...] = (
     ("SeaplaneVR.Audit.UsedMaterialsBridge", "audit"),
     ("SeaplaneVR.Content.RequiredMaps", "scaffold"),
+    ("SeaplaneVR.Diagnostics.NullModes.ConfigContract", "null_modes"),
+    ("SeaplaneVR.Diagnostics.NullModes.HashContract", "null_modes"),
+    ("SeaplaneVR.Diagnostics.NullModes.ScopeContract", "null_modes"),
     ("SeaplaneVR.Input.Pass0Contract", "input"),
     ("SeaplaneVR.Smoke.ModuleLoad", "scaffold"),
     ("SeaplaneVR.Smoke.RendererBaseline", "scaffold"),
@@ -71,6 +79,7 @@ EDITOR_TESTS: tuple[tuple[str, str], ...] = (
 
 EDITOR_SOURCE_PATHS = {
     "audit": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneAuditLibrary.cpp",
+    "null_modes": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Diagnostics/NullModeTest.cpp",
     "input": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Input/InputContractTest.cpp",
     "scaffold": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/SeaplaneVRTests.cpp",
     "water": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Water/WaterProviderTest.cpp",
@@ -338,7 +347,9 @@ def validate_manifest(manifest: Any) -> dict[str, Any]:
 
     sources = editor.get("test_sources")
     if not isinstance(sources, list) or len(sources) != len(EDITOR_SOURCE_PATHS):
-        raise CoverageConfigError("editor.test_sources must contain exactly four entries")
+        raise CoverageConfigError(
+            f"editor.test_sources must contain exactly {len(EDITOR_SOURCE_PATHS)} entries"
+        )
     source_by_key: dict[str, dict[str, Any]] = {}
     for index, source in enumerate(sources):
         if not isinstance(source, dict) or not isinstance(source.get("key"), str):
@@ -732,6 +743,147 @@ def _build_provenance_static_paths(
     }
 
 
+def _validate_build_input_rows(
+    value: Any,
+    game_root: Path,
+    engine_root: Path,
+    manifest: dict[str, Any],
+    label: str,
+    errors: list[str],
+) -> None:
+    static_paths = _build_provenance_static_paths(game_root, engine_root, manifest)
+    expected_fields = set(static_paths) | {"source_inventory"}
+    if not isinstance(value, dict) or set(value) != expected_fields:
+        errors.append(f"{label} key inventory is not exact")
+        return
+    for key, path in static_paths.items():
+        _validate_artifact_row(value.get(key), path, f"{label}.{key}", errors)
+    _validate_artifact_rows(
+        value.get("source_inventory"),
+        _build_source_paths(game_root, engine_root, manifest),
+        f"{label}.source_inventory",
+        errors,
+    )
+
+
+def _current_build_input_rows(
+    game_root: Path,
+    engine_root: Path,
+    manifest: dict[str, Any],
+) -> dict[str, Any]:
+    static_paths = _build_provenance_static_paths(game_root, engine_root, manifest)
+    source_paths = _build_source_paths(game_root, engine_root, manifest)
+    missing = [
+        path for path in [*static_paths.values(), *source_paths] if not path.is_file()
+    ]
+    if missing:
+        raise CoverageConfigError(
+            "cannot snapshot build inputs; missing files: "
+            + ", ".join(str(path) for path in missing)
+        )
+    return {
+        **{key: artifact(path) for key, path in static_paths.items()},
+        "source_inventory": [artifact(path) for path in source_paths],
+    }
+
+
+def _load_canonical_build_context(
+    game_root: Path,
+    manifest_path: Path,
+) -> tuple[dict[str, Any], Path]:
+    manifest = validate_manifest(load_json(manifest_path))
+    engine_root = _load_engine_root(game_root, manifest)
+    canonical_manifest = _resolve_spec(
+        game_root, engine_root, manifest["common_inputs"]["required_tests"]
+    )
+    if not _same_path(manifest_path, canonical_manifest):
+        raise CoverageConfigError(
+            f"manifest must be loaded from its canonical path: {canonical_manifest}"
+        )
+    return manifest, engine_root
+
+
+def validate_build_input_snapshot(
+    game_root: Path,
+    engine_root: Path,
+    manifest: dict[str, Any],
+    snapshot_path: Path,
+    errors: list[str],
+) -> dict[str, Any] | None:
+    canonical_snapshot = _game_path(game_root, BUILD_INPUT_SNAPSHOT_PATH)
+    if not _same_path(snapshot_path, canonical_snapshot):
+        errors.append(
+            f"pre-build input snapshot path is not canonical: {snapshot_path}"
+        )
+        return None
+    if not snapshot_path.is_file():
+        errors.append(f"pre-build input snapshot is missing: {snapshot_path}")
+        return None
+    try:
+        snapshot = load_json(snapshot_path)
+    except CoverageConfigError as exc:
+        errors.append(str(exc))
+        return None
+    expected_top_fields = {"schema_version", "suite", "generated_utc", "inputs"}
+    if not isinstance(snapshot, dict) or set(snapshot) != expected_top_fields:
+        errors.append("pre-build input snapshot top-level fields are not exact")
+        return snapshot if isinstance(snapshot, dict) else None
+    if (
+        not _is_int(snapshot.get("schema_version"))
+        or snapshot["schema_version"] != BUILD_INPUT_SNAPSHOT_SCHEMA_VERSION
+    ):
+        errors.append("pre-build input snapshot schema_version must be integer 1")
+    if snapshot.get("suite") != SUITE_NAME:
+        errors.append("pre-build input snapshot suite is not exact")
+    _parse_iso_utc(
+        snapshot.get("generated_utc"),
+        "prebuild_snapshot.generated_utc",
+        errors,
+    )
+    _validate_build_input_rows(
+        snapshot.get("inputs"),
+        game_root,
+        engine_root,
+        manifest,
+        "prebuild_snapshot.inputs",
+        errors,
+    )
+    return snapshot
+
+
+def write_build_input_snapshot(
+    game_root: Path,
+    manifest_path: Path,
+    snapshot_path: Path | None = None,
+) -> Path:
+    manifest, engine_root = _load_canonical_build_context(game_root, manifest_path)
+    canonical_snapshot = _game_path(game_root, BUILD_INPUT_SNAPSHOT_PATH)
+    target = snapshot_path.resolve(strict=False) if snapshot_path else canonical_snapshot
+    if not _same_path(target, canonical_snapshot):
+        raise CoverageConfigError(
+            f"pre-build input snapshot path must be canonical: {canonical_snapshot}"
+        )
+    target.unlink(missing_ok=True)
+    payload = {
+        "schema_version": BUILD_INPUT_SNAPSHOT_SCHEMA_VERSION,
+        "suite": SUITE_NAME,
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "inputs": _current_build_input_rows(game_root, engine_root, manifest),
+    }
+    write_json(target, payload)
+    verification_errors: list[str] = []
+    validate_build_input_snapshot(
+        game_root, engine_root, manifest, target, verification_errors
+    )
+    if verification_errors:
+        target.unlink(missing_ok=True)
+        raise CoverageConfigError(
+            "new pre-build input snapshot failed self-verification: "
+            + "; ".join(verification_errors)
+        )
+    return target
+
+
 def validate_build_provenance(
     game_root: Path,
     engine_root: Path,
@@ -769,22 +921,14 @@ def validate_build_provenance(
         errors.append("build provenance suite/result is not the exact PASS contract")
     _parse_iso_utc(stamp.get("generated_utc"), "build_provenance.generated_utc", errors)
 
-    inputs = stamp.get("inputs")
-    static_paths = _build_provenance_static_paths(game_root, engine_root, manifest)
-    expected_input_fields = set(static_paths) | {"source_inventory"}
-    if not isinstance(inputs, dict) or set(inputs) != expected_input_fields:
-        errors.append("build provenance input-key inventory is not exact")
-    else:
-        for key, path in static_paths.items():
-            _validate_artifact_row(
-                inputs.get(key), path, f"build_provenance.inputs.{key}", errors
-            )
-        _validate_artifact_rows(
-            inputs.get("source_inventory"),
-            _build_source_paths(game_root, engine_root, manifest),
-            "build_provenance.inputs.source_inventory",
-            errors,
-        )
+    _validate_build_input_rows(
+        stamp.get("inputs"),
+        game_root,
+        engine_root,
+        manifest,
+        "build_provenance.inputs",
+        errors,
+    )
 
     products = stamp.get("products")
     if not isinstance(products, dict) or set(products) != set(BUILD_PRODUCT_KEYS):
@@ -803,27 +947,32 @@ def validate_build_provenance(
 def write_build_provenance(
     game_root: Path,
     manifest_path: Path,
+    prebuild_snapshot_path: Path,
 ) -> Path:
-    manifest = validate_manifest(load_json(manifest_path))
-    engine_root = _load_engine_root(game_root, manifest)
-    canonical_manifest = _resolve_spec(
-        game_root, engine_root, manifest["common_inputs"]["required_tests"]
+    manifest, engine_root = _load_canonical_build_context(game_root, manifest_path)
+    stamp_path = _resolve_spec(
+        game_root, engine_root, manifest["common_inputs"]["build_provenance"]
     )
-    if not _same_path(manifest_path, canonical_manifest):
+    # A failed post-build check must never leave an older trusted stamp behind.
+    stamp_path.unlink(missing_ok=True)
+    snapshot_errors: list[str] = []
+    snapshot = validate_build_input_snapshot(
+        game_root,
+        engine_root,
+        manifest,
+        prebuild_snapshot_path,
+        snapshot_errors,
+    )
+    if snapshot_errors or snapshot is None:
         raise CoverageConfigError(
-            f"manifest must be loaded from its canonical path: {canonical_manifest}"
+            "build inputs changed after the pre-build snapshot: "
+            + "; ".join(snapshot_errors or ["snapshot is unavailable"])
         )
-    static_paths = _build_provenance_static_paths(game_root, engine_root, manifest)
-    source_paths = _build_source_paths(game_root, engine_root, manifest)
     product_paths = {
         key: _resolve_spec(game_root, engine_root, manifest["common_inputs"][key])
         for key in BUILD_PRODUCT_KEYS
     }
-    missing = [
-        path
-        for path in [*static_paths.values(), *source_paths, *product_paths.values()]
-        if not path.is_file()
-    ]
+    missing = [path for path in product_paths.values() if not path.is_file()]
     if missing:
         raise CoverageConfigError(
             "cannot stamp build provenance; missing files: "
@@ -834,15 +983,24 @@ def write_build_provenance(
         "suite": SUITE_NAME,
         "result": "PASS",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "inputs": {
-            **{key: artifact(path) for key, path in static_paths.items()},
-            "source_inventory": [artifact(path) for path in source_paths],
-        },
+        # Preserve the exact pre-build rows. Never replace them with a post-build snapshot.
+        "inputs": snapshot["inputs"],
         "products": {key: artifact(path) for key, path in product_paths.items()},
     }
-    stamp_path = _resolve_spec(
-        game_root, engine_root, manifest["common_inputs"]["build_provenance"]
+    # Recheck after hashing products, closing the build-to-stamp mutation window.
+    snapshot_errors = []
+    validate_build_input_snapshot(
+        game_root,
+        engine_root,
+        manifest,
+        prebuild_snapshot_path,
+        snapshot_errors,
     )
+    if snapshot_errors:
+        raise CoverageConfigError(
+            "build inputs changed while stamping products: "
+            + "; ".join(snapshot_errors)
+        )
     write_json(stamp_path, payload)
     verification_errors: list[str] = []
     validate_build_provenance(game_root, engine_root, manifest, verification_errors)
@@ -1045,8 +1203,10 @@ def _test_rows(
         state = row.get("state")
         warnings = row.get("warnings")
         row_errors = row.get("errors")
-        if not isinstance(state, str) or not state:
-            errors.append(f"{label}[{index}].state is missing")
+        if not isinstance(state, str) or state not in UE_AUTOMATION_STATES:
+            errors.append(
+                f"{label}[{index}].state is not a recognized Unreal automation state: {state!r}"
+            )
         if not _is_int(warnings) or warnings < 0:
             errors.append(f"{label}[{index}].warnings is not a nonnegative integer")
         if not _is_int(row_errors) or row_errors < 0:
@@ -1082,6 +1242,17 @@ def _validate_report(
             f"missing={sorted(required_names - actual_names)}, "
             f"unexpected={sorted(actual_names - required_names)}"
         )
+    incomplete_states = sorted(
+        {
+            row["state"]
+            for row in rows.values()
+            if row["state"] not in COVERAGE_COMPLETE_AUTOMATION_STATES
+        }
+    )
+    if incomplete_states:
+        errors.append(
+            f"report contains non-complete automation states: {incomplete_states}"
+        )
 
     counters: dict[str, int] = {}
     for key in ("succeeded", "succeededWithWarnings", "failed", "notRun", "inProcess"):
@@ -1091,7 +1262,8 @@ def _validate_report(
         else:
             counters[key] = value
     if len(counters) == 5:
-        if sum(counters.values()) != len(rows):
+        skipped = sum(1 for row in rows.values() if row["state"] == "Skipped")
+        if sum(counters.values()) + skipped != len(rows):
             errors.append("report summary counters do not equal the test inventory")
         if counters["notRun"] != 0 or counters["inProcess"] != 0:
             errors.append("report is incomplete (notRun/inProcess is nonzero)")
@@ -1105,13 +1277,11 @@ def _validate_report(
             for row in rows.values()
             if row["state"] == "Success" and row["warnings"] > 0
         )
-        not_run = sum(
-            1 for row in rows.values() if row["state"] in {"NotRun", "Skipped"}
-        )
+        not_run = sum(1 for row in rows.values() if row["state"] == "NotRun")
         in_process = sum(
             1 for row in rows.values() if row["state"] == "InProcess"
         )
-        failed = len(rows) - succeeded - succeeded_with_warnings - not_run - in_process
+        failed = sum(1 for row in rows.values() if row["state"] == "Fail")
         expected_counters = {
             "succeeded": succeeded,
             "succeededWithWarnings": succeeded_with_warnings,
@@ -1462,7 +1632,9 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--game-root", type=Path, default=default_root)
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--prebuild-snapshot", type=Path)
     action = parser.add_mutually_exclusive_group()
+    action.add_argument("--write-build-input-snapshot", action="store_true")
     action.add_argument("--write-build-provenance", action="store_true")
     action.add_argument("--validate-build-provenance", action="store_true")
     args = parser.parse_args(list(argv) if argv is not None else None)
@@ -1478,9 +1650,34 @@ def main(argv: Iterable[str] | None = None) -> int:
         if args.out
         else game_root / "gates/test_coverage.json"
     )
-    if args.write_build_provenance:
+    prebuild_snapshot_path = (
+        args.prebuild_snapshot.resolve()
+        if args.prebuild_snapshot
+        else game_root / BUILD_INPUT_SNAPSHOT_PATH
+    )
+    if args.write_build_input_snapshot:
         try:
-            stamp_path = write_build_provenance(game_root, manifest_path)
+            snapshot_path = write_build_input_snapshot(
+                game_root, manifest_path, prebuild_snapshot_path
+            )
+        except CoverageConfigError as exc:
+            print(f"TEST_BUILD_INPUT_SNAPSHOT_ERROR {exc}", file=sys.stderr)
+            return 2
+        print(
+            f"TEST_BUILD_INPUT_SNAPSHOT PASS {snapshot_path} {sha256(snapshot_path)}"
+        )
+        return 0
+    if args.write_build_provenance:
+        if args.prebuild_snapshot is None:
+            print(
+                "TEST_BUILD_PROVENANCE_ERROR --prebuild-snapshot is required when writing build provenance",
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            stamp_path = write_build_provenance(
+                game_root, manifest_path, prebuild_snapshot_path
+            )
         except CoverageConfigError as exc:
             print(f"TEST_BUILD_PROVENANCE_ERROR {exc}", file=sys.stderr)
             return 2

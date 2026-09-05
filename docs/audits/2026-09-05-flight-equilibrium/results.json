@@ -1,0 +1,540 @@
+{
+  "acceptance_eligible": false,
+  "analysis_kind": "host_only_steady_state_reconstruction",
+  "analytical_constraints": {
+    "lift_limits": [
+      {
+        "CL_required_wing_only": 2.859368792677609,
+        "CLmax_lift_n": 6724.4211552000015,
+        "alpha_required_deg_unclamped": 30.47412159784564,
+        "speed_mps": 20.96
+      },
+      {
+        "CL_required_wing_only": 1.3957583033213286,
+        "CLmax_lift_n": 13775.7375,
+        "alpha_required_deg_unclamped": 13.702380819607251,
+        "speed_mps": 30
+      },
+      {
+        "CL_required_wing_only": 0.7851140456182473,
+        "CLmax_lift_n": 24490.199999999997,
+        "alpha_required_deg_unclamped": 6.7049130695501375,
+        "speed_mps": 40
+      }
+    ],
+    "small_angle_heave_free_hydro_pitch_stiffness_nm_rad": 128432.52,
+    "weight_n": 13734.0,
+    "wing_only_CLmax_stall_mps": 29.954518774172996
+  },
+  "analytical_predictions_not_engine_tests": {
+    "baseline_reconstruction": {
+      "PitchTorqueSign": 1.0,
+      "WaterQuadDragCdA": 0.01,
+      "input_pitch": 0.35,
+      "steady_state": {
+        "CL": 0.10264748783741913,
+        "aero_torque_y_nm": 1187.860451290528,
+        "air_drag_n": 171.08033509583885,
+        "body_z_m": -0.014456277614821267,
+        "buoyancy_n": 13378.781062972661,
+        "hydro_torque_y_nm": -1187.8604512934576,
+        "immersions": [
+          0.6344414083555195,
+          0.5059442115511886,
+          0.566298955504738,
+          0.566298955504738
+        ],
+        "lift_n": 492.8399409661754,
+        "net_torque_y_nm": -2.929482434410602e-09,
+        "net_x_n": 9.38598532229662e-09,
+        "pitch_deg": -1.11557761438238,
+        "speed_mps": 20.955915045855818,
+        "thrust_n": 7068.625997961964,
+        "valid_branch": true,
+        "water_drag_n": 6896.205845483377
+      }
+    },
+    "sign_and_full_elevator_prediction": {
+      "PitchTorqueSign": -1,
+      "WaterQuadDragCdA": 0.01,
+      "input_pitch": 1,
+      "steady_state": {
+        "CL": 0.26546488320953116,
+        "aero_torque_y_nm": -2888.5473326462243,
+        "air_drag_n": 205.92429840259402,
+        "body_z_m": 0.02709635210959349,
+        "buoyancy_n": 12248.483139805065,
+        "hydro_torque_y_nm": 2888.5473326462234,
+        "immersions": [
+          0.47572313716743864,
+          0.5621343141003685,
+          0.5215472461470226,
+          0.5215472461470226
+        ],
+        "lift_n": 1393.526485902461,
+        "net_torque_y_nm": -9.094947017729282e-13,
+        "net_x_n": 2.7284841053187847e-12,
+        "pitch_deg": 0.7501723028445961,
+        "speed_mps": 21.91199486803177,
+        "thrust_n": 7026.13356142081,
+        "valid_branch": true,
+        "water_drag_n": 6819.607040504192
+      }
+    },
+    "sign_and_half_quadratic_drag_prediction": {
+      "PitchTorqueSign": -1,
+      "WaterQuadDragCdA": 0.005,
+      "input_pitch": 0.35,
+      "steady_state": {
+        "CL": 0.2308790700892338,
+        "aero_torque_y_nm": -1933.8119362672378,
+        "air_drag_n": 347.57377890862017,
+        "body_z_m": 0.0564123999230427,
+        "buoyancy_n": 11591.69902316977,
+        "hydro_torque_y_nm": 1933.8119362672305,
+        "immersions": [
+          0.4713443222889545,
+          0.5121044357025246,
+          0.49295953394766595,
+          0.49295953394766595
+        ],
+        "lift_n": 2100.8131928406287,
+        "net_torque_y_nm": -7.275957614183426e-12,
+        "net_x_n": 1.8189894035458565e-12,
+        "pitch_deg": 0.35384807828035086,
+        "speed_mps": 28.848901377081667,
+        "thrust_n": 6717.826605463037,
+        "valid_branch": true,
+        "water_drag_n": 6370.124715728263
+      }
+    },
+    "sign_only_prediction": {
+      "PitchTorqueSign": -1,
+      "WaterQuadDragCdA": 0.01,
+      "input_pitch": 0.35,
+      "steady_state": {
+        "CL": 0.1957800360510758,
+        "aero_torque_y_nm": -1119.7753223008851,
+        "air_drag_n": 188.07986641864863,
+        "body_z_m": 0.008512629817495565,
+        "buoyancy_n": 12752.748224342015,
+        "hydro_torque_y_nm": 1119.7753223069112,
+        "immersions": [
+          0.5445255479759707,
+          0.5389551962247066,
+          0.5415715735624216,
+          0.5415715735624216
+        ],
+        "lift_n": 987.1981496047598,
+        "net_torque_y_nm": 6.026084520271979e-09,
+        "net_x_n": -2.222623152192682e-08,
+        "pitch_deg": -0.04835722479414365,
+        "speed_mps": 21.47562478520473,
+        "thrust_n": 7045.527787324234,
+        "valid_branch": true,
+        "water_drag_n": 6857.445411579295
+      }
+    }
+  },
+  "clock_source_and_inference": {
+    "callback_count_times_min_delta_is_proxy_not_measured_sim_time": true,
+    "edge_brackets": [
+      {
+        "callback_count_times_min_dt": 2.2465,
+        "wall_t": 1.5
+      },
+      {
+        "callback_count_times_min_dt": 3.06,
+        "wall_t": 2.0
+      },
+      {
+        "callback_count_times_min_dt": 11.838000000000001,
+        "wall_t": 7.5
+      },
+      {
+        "callback_count_times_min_dt": 12.603,
+        "wall_t": 8.0
+      },
+      {
+        "callback_count_times_min_dt": 44.357,
+        "wall_t": 27.5
+      },
+      {
+        "callback_count_times_min_dt": 45.173500000000004,
+        "wall_t": 28.0
+      },
+      {
+        "callback_count_times_min_dt": 96.38,
+        "wall_t": 59.5
+      }
+    ],
+    "engine_default_min_world_delta_s": 0.0005,
+    "measured_csv_t_clock": "FPlatformTime wall clock",
+    "pilot_clock": "sum of world DeltaTime"
+  },
+  "coverage": {
+    "coverage_result": "PASS",
+    "generated_utc": "2026-09-05T01:14:15.002684+00:00",
+    "product_result": "FAIL",
+    "required_test_count": 13
+  },
+  "defaults": {
+    "AirDensity": 1.225,
+    "CD0": 0.035,
+    "CL0": 0.2,
+    "CLAlphaPerRad": 5.0,
+    "CLMax": 1.4,
+    "CYBeta": -0.5,
+    "ClBeta": -0.08,
+    "ClDeltaA": 0.16,
+    "ClP": -0.45,
+    "Cm0": 0.02,
+    "CmAlpha": -0.8,
+    "CmDeltaE": 0.9,
+    "CmQ": -12.0,
+    "CnBeta": 0.09,
+    "CnDeltaR": 0.08,
+    "CnR": -0.14,
+    "InducedK": 0.06,
+    "MassKg": 1400.0,
+    "MaxControlDeflectionDeg": 20.0,
+    "MaxProbeForceN": 60000.0,
+    "PitchTorqueSign": 1.0,
+    "ProbeDampingNsPerM": 2500.0,
+    "ProbeHeightM": 1.0,
+    "ProbeVolumeM3": 0.6,
+    "PropRpmMax": 1900.0,
+    "RollTorqueSign": 1.0,
+    "ThrustFalloff": 0.5,
+    "ThrustMaxN": 8000.0,
+    "ThrustVRefMps": 90.0,
+    "WaterDensity": 1000.0,
+    "WaterLinearDragNsPerM": 40.0,
+    "WaterQuadDragCdA": 0.01,
+    "WingAreaM2": 17.85,
+    "WingChordM": 1.7,
+    "WingSpanM": 10.5,
+    "YawTorqueSign": 1.0
+  },
+  "engine_build": {
+    "BranchName": "++UE5+Release-5.8",
+    "Changelist": 56702186,
+    "CompatibleChangelist": 55116800,
+    "IsLicenseeVersion": 0,
+    "IsPromotedBuild": 1,
+    "MajorVersion": 5,
+    "MinorVersion": 8,
+    "PatchVersion": 2
+  },
+  "limitations": [
+    "Steady-state root is not a stability or transient flight proof.",
+    "Flat water, zero angular/vertical rates, zero COM offset and no external contact assumed.",
+    "Only roots with four partial immersions and unclamped probe forces are accepted.",
+    "Input values and simulation time are not in current CSV; edge timing is inferred.",
+    "Per-substep callback frequency/lifetime remains unverified by this calculation.",
+    "No flight acceptance threshold, source coefficient or runtime artifact was changed."
+  ],
+  "probe_offsets_m": [
+    [
+      3.6,
+      0.0,
+      -0.55
+    ],
+    [
+      -3.0,
+      0.0,
+      -0.55
+    ],
+    [
+      0.1,
+      -4.4,
+      -0.55
+    ],
+    [
+      0.1,
+      4.4,
+      -0.55
+    ]
+  ],
+  "reconstruction_minus_csv": {
+    "lift_n": -0.1600590338246093,
+    "pitch_deg": 0.004422385617620206,
+    "speed_mps": -0.004084954144182973,
+    "thrust_n": 0.6259979619635487
+  },
+  "run_attempt": {
+    "completed_utc": "2026-09-05T01:12:59.6959502Z",
+    "context": "client",
+    "filter": "SeaplaneVR.Flight.Smoke",
+    "key": "flight_smoke",
+    "map": "/Game/SeaplaneVR/Maps/L_FlightTest",
+    "nonce": "2a224a6d-97b9-45a0-9fd5-802d81293706",
+    "started_utc": "2026-09-05T01:11:32.5297919Z"
+  },
+  "runtime_observations": {
+    "csv_maxima": {
+      "alt_m": 1.05,
+      "pitch_deg": 1.3,
+      "speed_mps": 20.96
+    },
+    "maxima_are_sampled_not_test_accumulator": true,
+    "plateau_mean": {
+      "alpha_deg": -1.12,
+      "alt_m": -0.01,
+      "lift_n": 493.0,
+      "pitch_deg": -1.12,
+      "roll_deg": 0.0,
+      "speed_mps": 20.96,
+      "substeps": 67527.44,
+      "thrust_n": 7068.0,
+      "wet_probes": 4.0
+    },
+    "plateau_samples": 25,
+    "plateau_wall_interval_s": [
+      15,
+      27
+    ],
+    "rows_around_input_edges": [
+      {
+        "alpha_deg": 0.0,
+        "alt_m": 1.05,
+        "lift_n": 0.0,
+        "pitch_deg": 0.0,
+        "roll_deg": -0.0,
+        "speed_mps": 0.0,
+        "substeps": 4493.0,
+        "t": 1.5,
+        "thrust_n": 0.0,
+        "wet_probes": 0.0
+      },
+      {
+        "alpha_deg": 0.0,
+        "alt_m": 1.05,
+        "lift_n": 0.0,
+        "pitch_deg": -1.11,
+        "roll_deg": -0.0,
+        "speed_mps": 0.11,
+        "substeps": 6120.0,
+        "t": 2.0,
+        "thrust_n": 7995.0,
+        "wet_probes": 0.0
+      },
+      {
+        "alpha_deg": -0.43,
+        "alt_m": -0.0,
+        "lift_n": 710.0,
+        "pitch_deg": -0.43,
+        "roll_deg": 0.0,
+        "speed_mps": 19.99,
+        "substeps": 23676.0,
+        "t": 7.5,
+        "thrust_n": 7112.0,
+        "wet_probes": 4.0
+      },
+      {
+        "alpha_deg": -0.81,
+        "alt_m": -0.01,
+        "lift_n": 584.0,
+        "pitch_deg": -0.83,
+        "roll_deg": 0.0,
+        "speed_mps": 20.33,
+        "substeps": 25206.0,
+        "t": 8.0,
+        "thrust_n": 7096.0,
+        "wet_probes": 4.0
+      },
+      {
+        "alpha_deg": -1.12,
+        "alt_m": -0.01,
+        "lift_n": 493.0,
+        "pitch_deg": -1.12,
+        "roll_deg": -0.0,
+        "speed_mps": 20.96,
+        "substeps": 88714.0,
+        "t": 27.5,
+        "thrust_n": 7068.0,
+        "wet_probes": 4.0
+      },
+      {
+        "alpha_deg": -0.95,
+        "alt_m": -0.01,
+        "lift_n": 481.0,
+        "pitch_deg": -0.93,
+        "roll_deg": -0.0,
+        "speed_mps": 19.36,
+        "substeps": 90347.0,
+        "t": 28.0,
+        "thrust_n": 0.0,
+        "wet_probes": 4.0
+      }
+    ],
+    "test_results": [
+      {
+        "duration_seconds": 60.066314697265625,
+        "errors": 3,
+        "path": "SeaplaneVR.Flight.Smoke",
+        "state": "Fail",
+        "warnings": 0
+      }
+    ]
+  },
+  "runtime_product_result": "FAIL",
+  "schema_version": 1,
+  "source_bindings": [
+    {
+      "bytes": 8228,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneFlightModelComponent.cpp",
+      "sha256": "b72c455a9f448b8f2d325a0f94327cb9bff3175015246ef25ed45e0c2479ac11"
+    },
+    {
+      "bytes": 2806,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Water\\SeaplaneHydrodynamicsComponent.cpp",
+      "sha256": "98b6c41266e88049bc8f788b36e7a9bf68459f4817cafa682aa42bfc93add731"
+    },
+    {
+      "bytes": 3214,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneScriptedPilot.cpp",
+      "sha256": "c7e5097254c26d98be3a482b1f1661b3ee2e2bab6f3b66265304b550fbc59fda"
+    },
+    {
+      "bytes": 7292,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightSmokeTest.cpp",
+      "sha256": "cb860db1e0569fc51ef6c57ed71847ff00bd997b80e760ffdbc5a05cb26eed06"
+    },
+    {
+      "bytes": 6188,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneAircraftDataAsset.h",
+      "sha256": "0e500eed2754ad186c8eea2bb2d2e47c2d69200bf03f2c4c13fe7aea07a7d3f9"
+    },
+    {
+      "bytes": 17102,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneAircraft.cpp",
+      "sha256": "40e6566303e3dda8e2eb81180c297a805e789424361e545ea01f77b389a44e38"
+    },
+    {
+      "bytes": 47,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\FlightInputRouterComponent.cpp",
+      "sha256": "64011fb5c7acfdb290132d1eff6a7aafd86a718d3be8ceaba66bcbbe8b0d57d0"
+    },
+    {
+      "bytes": 1647,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Water\\WaterSurfaceSubsystem.cpp",
+      "sha256": "0109afe74615a131e00a0dbaf21fc5c606c9c118c7c2f16b1807b4bdb3448232"
+    },
+    {
+      "bytes": 692,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\FlatWaterProvider.h",
+      "sha256": "1dd91cdec87dbc393a048c0542dc0576d605077256300c408aa7c03e8e61aa14"
+    },
+    {
+      "bytes": 247,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultEditor.ini",
+      "sha256": "2e2699d5890877775962f74e8afe44b296de2de99846b127e85c41e0475c9d0f"
+    },
+    {
+      "bytes": 152,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultEditorPerProjectUserSettings.ini",
+      "sha256": "fca4a554f7d32ae3d6404e0d6b0914c634325e731e5ddded22ade52b123c2927"
+    },
+    {
+      "bytes": 4305,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultEngine.ini",
+      "sha256": "a699a41aee806760d36f37a6458e65a694e79bb57f017cd1ac88ffe4b7491806"
+    },
+    {
+      "bytes": 1889,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultGame.ini",
+      "sha256": "ab87fdcafd3f96ea9e83b9731031fe6dff63b5138c6196340f62c36d760275aa"
+    },
+    {
+      "bytes": 435,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultInput.ini",
+      "sha256": "259132c67f0b8b1be7ad5c1641410ead1dc9c74b7dd6744a410b7e76110a14dd"
+    },
+    {
+      "bytes": 560,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultScalability.ini",
+      "sha256": "a69ab153395b47a876e1f93cf8e6b1b8259033bed727c64289c429f213e1db0b"
+    },
+    {
+      "bytes": 542208,
+      "path": "D:\\CodexOffload\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVR.dll",
+      "sha256": "fb7aaff56da8149a77659c5bd146316e59147ff107cca8ac8f6ec74576fd273d"
+    },
+    {
+      "bytes": 223744,
+      "path": "D:\\CodexOffload\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVRTests.dll",
+      "sha256": "67abfad782c5e8ebd3debcdf11936c44f058d4461c7468083ea9d3dc045d6655"
+    },
+    {
+      "bytes": 8484,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_FlightTest.umap",
+      "sha256": "50cdd0a1b05562495e1443b8890f70f3e88be2c7d4a17f48f9588c3ca3206caf"
+    },
+    {
+      "bytes": 8958,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\required_tests.json",
+      "sha256": "b42b64b333fdb74f06e8b82d79dd08761f78498024ea474c2bb83c12d99ccdeb"
+    },
+    {
+      "bytes": 14919,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\test_build_provenance.json",
+      "sha256": "e85bd02c2cddb9320e83710ce938299b2d7f70932927c0861c7ddc8067eb31b6"
+    },
+    {
+      "bytes": 14920,
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Config\\BaseGame.ini",
+      "sha256": "06858ae09bd542986ef22a728bc318d936e2bf1b8045403009178531930f2613"
+    },
+    {
+      "bytes": 215,
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Build\\Build.version",
+      "sha256": "ff99fc3dd98e7c7fd2f5700334bc792dfb7baced3828cdee32940bb69581a6a4"
+    },
+    {
+      "bytes": 40791,
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Engine\\Private\\WorldSettings.cpp",
+      "sha256": "369d493182f021fea52b2edfd4aba4341b9c9e2bd25e94bc14dd4eb6dbb6b5ed"
+    },
+    {
+      "bytes": 28390,
+      "path": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Source\\Runtime\\Core\\Public\\Math\\Rotator.h",
+      "sha256": "368f7de956314405e51cec2c118ff575c6b9bdc2e239bc47e0eb0b635811a495"
+    },
+    {
+      "bytes": 13460,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-flight-equilibrium\\analyze.py",
+      "sha256": "326ba923b34dd851464d977a7eab5beeea40bb523200d726054b620e77db27f7"
+    },
+    {
+      "bytes": 414,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\env.json",
+      "sha256": "173a239c3b36ef111464808c81bc36e87eb67e31afb2609399507c85cf7b777b"
+    },
+    {
+      "bytes": 1083049,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\test_coverage.json",
+      "sha256": "693124d54468eba5ba23d2094a78f9cf211dbbc414b4dfe4b0c6b5ab446a1d63"
+    },
+    {
+      "bytes": 256027,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\client_tests\\flight_smoke.json",
+      "sha256": "bdaa71d8fd842959d0dbec220479585cbb3fedaf9e7511b0d8d71da42cb69ad2"
+    },
+    {
+      "bytes": 10692,
+      "path": "D:\\CodexOffload\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\AutomationReports\\client_tests\\flight_smoke\\index.json",
+      "sha256": "120583ac27702255136e863d74b811618dc63293a3260dd442853f30c9619ae3"
+    },
+    {
+      "bytes": 224846,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\client_tests\\flight_smoke.stdout.log",
+      "sha256": "546b83396a692a8cc2abccc859196bdd7e59599350e0d4a69d134e660852c159"
+    },
+    {
+      "bytes": 5784,
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\client_tests\\flight_smoke.trajectory.csv",
+      "sha256": "5e57fe296d18a7e8378b1f4ef77b56d875ccc2c43276be5a2e408ca5cf1770da"
+    }
+  ]
+}

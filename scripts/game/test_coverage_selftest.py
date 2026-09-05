@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import os
+import re
 import shutil
 import tempfile
 from typing import Any, Callable
@@ -180,6 +181,13 @@ class Fixture:
             if spec["key"] == "project_content":
                 write_text(root / "SeaplaneVR/Input/FixtureInput.uasset", "fixture input asset\n")
 
+        self.build_input_snapshot_path = self.game_path(
+            coverage.BUILD_INPUT_SNAPSHOT_PATH
+        )
+        coverage.write_build_input_snapshot(
+            self.root, self.manifest_path, self.build_input_snapshot_path
+        )
+
         receipt_path = coverage._resolve_spec(
             self.root,
             self.engine_root,
@@ -249,7 +257,9 @@ class Fixture:
                 self.root, self.engine_root, self.manifest["common_inputs"][key]
             )
             path.touch()
-        coverage.write_build_provenance(self.root, self.manifest_path)
+        coverage.write_build_provenance(
+            self.root, self.manifest_path, self.build_input_snapshot_path
+        )
 
     def _create_all_evidence(self) -> None:
         editor_names = [name for name, _ in coverage.EDITOR_TESTS]
@@ -354,7 +364,14 @@ def assert_case(
             "PASS" if evidence_complete else "FAIL"
         ), result
         assert result["product_result"] == product_result, result
-        assert len(result["tests"]) == 10, result
+        assert len(result["tests"]) == 13, result
+        assert sum(row["context"] == "editor" for row in result["tests"]) == 10, result
+        assert sum(row["context"] == "client" for row in result["tests"]) == 3, result
+        assert {
+            "SeaplaneVR.Diagnostics.NullModes.ConfigContract",
+            "SeaplaneVR.Diagnostics.NullModes.HashContract",
+            "SeaplaneVR.Diagnostics.NullModes.ScopeContract",
+        } <= {row["name"] for row in result["tests"] if row["context"] == "editor"}, result
         if error_fragment is not None:
             joined = "\n".join(result["errors"])
             assert error_fragment in joined, joined
@@ -372,8 +389,9 @@ def zero_editor_inventory(fixture: Fixture) -> None:
 
 
 def partial_editor_inventory(fixture: Fixture) -> None:
-    names = [name for name, _ in coverage.EDITOR_TESTS]
-    fixture.rewrite_entry("editor", names[:-1])
+    names = [name for name, _ in coverage.EDITOR_TESTS
+             if name != "SeaplaneVR.Diagnostics.NullModes.ConfigContract"]
+    fixture.rewrite_entry("editor", names)
 
 
 def replay_as_flight(fixture: Fixture) -> None:
@@ -430,6 +448,101 @@ def current_failing_flight(fixture: Fixture) -> None:
     value = fixture.evidence("flight_smoke")
     value["process"]["exit_code"] = 255
     fixture.write_evidence("flight_smoke", value)
+
+
+def rewrite_flight_report_state(
+    fixture: Fixture,
+    state: str,
+    counters: dict[str, int],
+) -> None:
+    entry = fixture.entries["flight_smoke"]
+    report_path = fixture.game_path(entry["report"])
+    report = coverage.load_json(report_path)
+    report["tests"][0]["state"] = state
+    report["tests"][0]["warnings"] = 0
+    report["tests"][0]["errors"] = 1 if state not in {"Success", "Skipped"} else 0
+    for key, value in counters.items():
+        report[key] = value
+    write_json(report_path, report)
+    evidence = fixture.evidence("flight_smoke")
+    evidence["report"] = coverage.artifact(report_path)
+    evidence["tests"] = projected_tests(report)
+    product_pass = state == "Success"
+    evidence["result"] = "PASS" if product_pass else "FAIL"
+    evidence["ok"] = product_pass
+    evidence["process"]["exit_code"] = 0 if product_pass else 255
+    fixture.write_evidence("flight_smoke", evidence)
+
+
+def unknown_terminal_state(fixture: Fixture) -> None:
+    rewrite_flight_report_state(
+        fixture,
+        "BogusTerminal",
+        {
+            "succeeded": 0,
+            "succeededWithWarnings": 0,
+            "failed": 1,
+            "notRun": 0,
+            "inProcess": 0,
+        },
+    )
+
+
+def skipped_flight(fixture: Fixture) -> None:
+    # UE deliberately includes Skipped in none of the five summary buckets.
+    rewrite_flight_report_state(
+        fixture,
+        "Skipped",
+        {
+            "succeeded": 0,
+            "succeededWithWarnings": 0,
+            "failed": 0,
+            "notRun": 0,
+            "inProcess": 0,
+        },
+    )
+
+
+def forged_in_process_counter(fixture: Fixture) -> None:
+    entry = fixture.entries["flight_smoke"]
+    report_path = fixture.game_path(entry["report"])
+    report = coverage.load_json(report_path)
+    report["succeeded"] = 0
+    report["inProcess"] = 1
+    write_json(report_path, report)
+    evidence = fixture.evidence("flight_smoke")
+    evidence["report"] = coverage.artifact(report_path)
+    fixture.write_evidence("flight_smoke", evidence)
+
+
+def assert_build_input_mutation_rejected() -> None:
+    with Fixture() as fixture:
+        coverage.write_build_input_snapshot(
+            fixture.root,
+            fixture.manifest_path,
+            fixture.build_input_snapshot_path,
+        )
+        source = bound_root(fixture, "runtime_source") / "Fixture.h"
+        original_times = (source.stat().st_atime_ns, source.stat().st_mtime_ns)
+        with source.open("a", encoding="utf-8", newline="\n") as stream:
+            stream.write("changed after compiler consumed the old bytes\n")
+        os.utime(source, ns=original_times)
+        try:
+            coverage.write_build_provenance(
+                fixture.root,
+                fixture.manifest_path,
+                fixture.build_input_snapshot_path,
+            )
+        except coverage.CoverageConfigError as exc:
+            assert "prebuild_snapshot.inputs.source_inventory[Fixture.h] sha256 is stale" in str(exc), exc
+        else:
+            raise AssertionError("post-build writer accepted mutated build input")
+        stamp_path = coverage._resolve_spec(
+            fixture.root,
+            fixture.engine_root,
+            fixture.manifest["common_inputs"]["build_provenance"],
+        )
+        assert not stamp_path.exists(), "failed stamp attempt left trusted provenance behind"
 
 
 def bound_root(fixture: Fixture, key: str) -> Path:
@@ -498,7 +611,37 @@ def failed_flight_without_trajectory(fixture: Fixture) -> None:
     fixture.write_evidence("flight_smoke", value)
 
 
+def assert_host_inventories(overrides: dict[str, str] | None = None) -> None:
+    """Keep independent PowerShell preflights aligned with the canonical exact identities."""
+    editor_names = tuple(name for name, _ in coverage.EDITOR_TESTS)
+    all_names = editor_names + tuple(row["name"] for row in coverage.CLIENT_TESTS)
+    texts = {}
+    for filename, variable, expected in (
+        ("run_test_coverage.ps1", "expectedEditorTests", editor_names),
+        ("run_editor_tests.ps1", "expectedTests", editor_names),
+        ("run_gates.ps1", "expectedTests", all_names),
+    ):
+        text = (overrides or {}).get(filename, (SCRIPT_DIR / filename).read_text(encoding="utf-8-sig"))
+        texts[filename] = text
+        block = re.search(r"\$" + variable + r"\s*=\s*@\((.*?)\r?\n\)", text, re.S)
+        assert block, f"{filename}: missing exact inventory array"
+        assert tuple(re.findall(r'"(SeaplaneVR\.[^"\r\n]+)"', block[1])) == expected, filename
+    counts = dict(re.findall(r"@\(\$manifest\.(editor\.tests|clients)\)\.Count\s+-ne\s+(\d+)", texts["run_test_coverage.ps1"]))
+    assert counts == {"editor.tests": "10", "clients": "3"}, counts
+    assert re.search(r"\$coverageArtifact\.required_test_count\s+-ne\s+13\b", texts["run_gates.ps1"])
+
+
 def main() -> int:
+    assert_host_inventories()
+    old_preflight = (SCRIPT_DIR / "run_test_coverage.ps1").read_text(encoding="utf-8-sig").replace(
+        "@($manifest.editor.tests).Count -ne 10", "@($manifest.editor.tests).Count -ne 7")
+    try:
+        assert_host_inventories({"run_test_coverage.ps1": old_preflight})
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("obsolete seven-editor launcher preflight was accepted")
+    print("PASS host inventories and obsolete seven-editor preflight rejection")
     cases = [
         ("complete all-pass inventory", None, True, "PASS", None),
         (
@@ -507,6 +650,27 @@ def main() -> int:
             True,
             "FAIL",
             None,
+        ),
+        (
+            "unknown automation state cannot masquerade as terminal failure",
+            unknown_terminal_state,
+            False,
+            "UNVERIFIED",
+            "state is not a recognized Unreal automation state: 'BogusTerminal'",
+        ),
+        (
+            "skipped test is not executed coverage",
+            skipped_flight,
+            False,
+            "UNVERIFIED",
+            "report contains non-complete automation states: ['Skipped']",
+        ),
+        (
+            "forged inProcess summary counter is rejected",
+            forged_in_process_counter,
+            False,
+            "UNVERIFIED",
+            "report is incomplete (notRun/inProcess is nonzero)",
         ),
         (
             "omitted Flight.Smoke evidence",
@@ -629,6 +793,12 @@ def main() -> int:
         ),
     ]
     failures: list[str] = []
+    try:
+        assert_build_input_mutation_rejected()
+        print("PASS build mutation between snapshot and stamp is rejected")
+    except Exception as exc:
+        failures.append(f"build mutation between snapshot and stamp is rejected: {exc}")
+        print(f"FAIL build mutation between snapshot and stamp is rejected: {exc}")
     for name, mutate, evidence_complete, product_result, fragment in cases:
         try:
             assert_case(
@@ -642,9 +812,12 @@ def main() -> int:
             failures.append(f"{name}: {exc}")
             print(f"FAIL {name}: {exc}")
     if failures:
-        print(f"TEST_COVERAGE_SELFTEST FAIL {len(cases) - len(failures)}/{len(cases)}")
+        print(
+            f"TEST_COVERAGE_SELFTEST FAIL "
+            f"{len(cases) + 1 - len(failures)}/{len(cases) + 1}"
+        )
         return 1
-    print(f"TEST_COVERAGE_SELFTEST PASS {len(cases)}/{len(cases)}")
+    print(f"TEST_COVERAGE_SELFTEST PASS {len(cases) + 1}/{len(cases) + 1}")
     return 0
 
 

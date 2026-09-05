@@ -1,6 +1,9 @@
 # PSVR2 PC Seaplane VR — implementation and verification plan
 
-Status: implementation plan; no runnable Unreal game exists yet
+Status (2026-09-05): runtime engineering contract; Unreal prototype/scaffold and a diagnostic
+package exist, but the complete playable PSVR2 journey is not verified. Live status:
+[GAME-STATE](../../Seaplanes/docs/goals/GAME-STATE.md). Audit:
+[2026-09-05 execution audit](audits/2026-09-05-execution-audit.md).
 
 Runtime target candidate: Windows 11, Unreal Engine 5.8.2, SteamVR OpenXR, PlayStation VR2 on PC; the final engine pin is made only after the packaged headset smoke gate
 
@@ -12,7 +15,29 @@ Primary experience: walk around the lagoon, board the seaplane, taxi to open wat
 
 ## 1. How to use this document
 
-This is the execution contract for an AI coding agent. Work in phase order. Do not start a dependent phase until its exit gate is evidenced. Each phase specifies:
+This is the **runtime contract**, not the current execution order. Authority is split:
+
+- [GAME-PLAN](../../Seaplanes/docs/goals/GAME-PLAN.md): product outcome, eleven tracks, gates,
+  pass exits and stop condition.
+- [GAME-RUNBOOK](../../Seaplanes/docs/goals/GAME-RUNBOOK.md): exact order, commands,
+  verification, cycle caps and fallbacks; supersedes this document's old phase order.
+- [GAME-STATE](../../Seaplanes/docs/goals/GAME-STATE.md): live queue, ownership, best-known-good,
+  parked work and blockers.
+- This document: physics, water, XR, input, packaging and test behaviour. Numbered phases
+  below group system requirements; read the sections needed by the active runbook item.
+
+The 2026-09-05 user goal makes beach/pier locomotion, boarding, seated calibration and Sense
+cockpit controls mandatory in P1.I/J. The aircraft-owned Pass 0 test rig must migrate to the
+persistent explorer contract below. A seated diagnostic start cannot pass the user journey.
+The [seven new references](reference/style-2026-09-05/README.md) are style/rough-shape
+direction, not island-scale measurements. Change island/lagoon/exit dimensions for quality,
+physical clearance and a measured lagoon departure; keep player/aircraft units consistent.
+The user confirmed on 2026-09-05 that Unreal is the only playable runtime. Blender may be used
+for assets; Unity is not required. Use Blender MCP and Unreal MCP for asset/scene changes,
+with deterministic saved sources and the existing build/test contracts retained.
+
+Optional features in this large spec remain subject to GAME-PLAN's product scope. Each system
+section specifies:
 
 - the outcome;
 - exact implementation work;
@@ -22,7 +47,7 @@ This is the execution contract for an AI coding agent. Work in phase order. Do n
 - measurable exit criteria;
 - evidence that must be recorded.
 
-The agent must maintain `docs/vr/STATUS.md` during implementation. For every gate, record:
+Maintain GAME-STATE during implementation; docs/vr/STATUS.md is an orientation pointer, not another queue. For every gate, record:
 
 1. commit SHA;
 2. Unreal version and build configuration;
@@ -47,7 +72,11 @@ The plan targets native 90 Hz first. PSVR2 has a 90/120 Hz display; 120 Hz is an
 
 ---
 
-## 3. Repository truth that must shape the implementation
+## 3. Historical pre-implementation audit (not current status)
+
+The following observations describe the original starting point. The current .uproject,
+modules, map, test assets and diagnostic build now exist. Use GAME-STATE and the dated audit
+for current readiness; do not interpret §3.2's original absence list as today's inventory.
 
 ### 3.1 What exists
 
@@ -104,7 +133,7 @@ The current aircraft is one joined static mesh with:
 - thousands of disconnected islands and extensive non-manifold topology, making automatic loose-part separation unsuitable for final control surfaces;
 - no recorded distribution license or attribution.
 
-The plane shown in some Blender reference shots is scaled to 0.73 for composition. Gameplay must use scale 1.0: exactly 1150 Unreal units across the wings at `WorldToMeters = 100`.
+The old reference aircraft was 11.5 m wide and sometimes rendered at scale 0.73. Accepted D-G6 now uses a scripted S.21 with a 10.5 m target span: validate 1050 uu against its source manifest/data asset at WorldToMeters=100. Do not apply the historical 1150 uu reference-mesh assertion to the replacement asset. The 2026-09-05 audit measured an invalid 10.5 uu import.
 
 Create a non-destructive gameplay derivative. Never build final physics, interaction, or pivots around the joined render mesh.
 
@@ -191,13 +220,13 @@ A first-time player can, without taking off the headset:
 
 1. launch a packaged build from SteamVR;
 2. calibrate standing or seated height and choose dominant hand/comfort preset;
-3. look around a stable tropical lagoon at correct real-world scale;
+3. look around a high-quality lagoon with consistent player/aircraft scale and an art-directed island layout;
 4. walk, teleport, snap/smooth turn, optionally jump, and wade near shore;
 5. see tracked hands and interact reliably with world objects;
 6. approach the seaplane and understand how to board;
 7. use a short fade-assisted climb/seat transition without world shift;
 8. start the engine using cockpit controls or a clearly labeled quick-start option;
-9. taxi, steer, feel waves, pass through the entrance, and accelerate onto the step;
+9. taxi, steer, feel waves and accelerate onto the step along the measured lagoon departure corridor;
 10. take off, trim, bank, climb, stall and recover, and fly a circuit;
 11. experience coherent engine, propeller, wind, water, stall, and impact audio/VFX;
 12. land on water, slow, taxi back, moor, shut down, and exit;
@@ -354,7 +383,7 @@ These criteria are intentionally different: percentiles describe the whole route
 - One Chaos rigid body for the aircraft physics root.
 - Render mesh hierarchy is separate from collision/physics primitives.
 - Force-and-moment flight model in C++, data-driven through Unreal Data Assets.
-- Production simulation uses synchronous Chaos substepping (`bTickPhysicsAsync = false`) and `FBodyInstance::AddCustomPhysics(FCalculateCustomPhysics&)`; UE calls that delegate for every substep. This avoids depending on an experimental or version-sensitive async solver integration for one aircraft while still making forces render-frame-rate independent.
+- Production simulation uses synchronous Chaos substepping (`bTickPhysicsAsync = false`) with a verified integration-substep callback. **Engine-source correction, 2026-09-05:** installed UE 5.8.2 invokes `AddCustomPhysics` immediately with the scene frame delta; it does not provide the previously claimed per-substep callback. P1.H must measure and select the engine adapter before tuning. `TSimCallbackObject` with `PreIntegrate` is a source-supported candidate, not an accepted implementation. See [execution-path audit](audits/2026-09-05-chaos-execution-path.md).
 - The custom-physics delegate consumes immutable POD snapshots only and never dereferences a `UObject`, Data Asset, controller, world subsystem, or mutable game-thread container. Section 9.4 defines the buffers, tick groups, edge queue, output handoff, and hitch policy.
 - Shared `IWaterSurfaceProvider` for material/wave parameters and hydrodynamics.
 - SI units inside solver math; convert to/from Unreal centimetres only at boundaries.
@@ -678,13 +707,32 @@ State changes are event-driven and logged. Do not infer tutorial progress from U
 
 ### 9.4 Physics execution and data-flow contract
 
-Use the synchronous Chaos substep path selected in section 7.3. `USeaplaneFlightModelComponent` allocates and lifetime-manages one non-`UObject` `FSeaplanePhysicsBridgeState`; the bridge owns `FCalculateCustomPhysics`, bound with `BindRaw`/a static thunk to the bridge—not `BindUObject`, a component member callback, or a lambda that dereferences the component. The component may register that delegate on the one `PhysicsRoot` `FBodyInstance` from its game-thread `TG_PrePhysics` tick, but the invoked target is exclusively the plain bridge.
+Use the synchronous Chaos integration-substep path selected by the measured section 7.3 spike.
+Do not use `AddCustomPhysics` registration count as substep evidence: installed UE 5.8.2 calls
+it immediately with `MDeltaTime`. `OnPreSimulate_Internal` alone is also not a guaranteed
+integration-substep boundary. Measure the `PreIntegrate` candidate against actual solver
+integration count and delta at 60/90/120 Hz and under a hitch; freeze the adapter only after
+that regression passes. See the [source audit](audits/2026-09-05-chaos-execution-path.md).
+
+`USeaplaneFlightModelComponent` lifetime-manages one non-`UObject`
+`FSeaplanePhysicsBridgeState`; a narrow engine adapter owns registration and body-generation
+handles. The invoked target consumes only the plain bridge, never `BindUObject`, a component
+member callback or a lambda that dereferences the component. The game thread publishes inputs
+in `TG_PrePhysics`; the selected solver hook owns integration-boundary execution. Solver-owned
+callback allocation/retirement must use its documented register/unregister protocol. A raw
+pointer returned by the solver must not be deleted by the component.
 
 `FSeaplanePhysicsBridgeState` owns all persistent mutable solver state used between substeps: engine mode/RPM/spool, trim and rate-limited deflections, stall/filter hysteresis, contact regime, integrator/filter history, simulation time, input epoch/last consumed edge, fixed-capacity contact data, and diagnostic counters. Only the custom-physics callback mutates that state while simulation is active. The game thread observes copies in output records and requests reset through an edge; it never reaches into live solver state. The bridge contains no `UObject`, reflected pointer, world reference, dynamic delegate, or storage that reallocates in the callback.
 
 Project physics uses `bTickPhysicsAsync = false`, substepping on, initial `MaxSubstepDeltaTime = 1/180 s`, and initial `MaxSubsteps = 4`; this is a maximum variable substep duration, not a promise of a fixed 180 Hz step. Phase 8 records actual callback deltas at 60/90/120 Hz and under hitches, then freezes the settings. Do not implement the production solver in `AsyncPhysicsTickComponent`: UE 5.8's documented behavior can impose a game/physics-thread synchronization point. A future true-async migration is a separate measured work package, not an invisible implementation change.
 
-Teardown is fenced. `EndPlay`, body recreation, map unload, and recovery first stop new delegate registration on the game thread; issue the selected-engine `FPhysicsCommand::ExecuteWrite`/physics-scene write command that marks the bridge inactive; wait for the scene's documented post-physics/completion barrier and assert the bridge's in-flight callback count is zero; only then destroy the bridge/body/component. Spike and lock the exact UE API in Phase 1. Never free the raw delegate target from an Actor/component destructor while a physics frame may still reference it.
+Teardown is fenced. `EndPlay`, body recreation, map unload and recovery stop input publication,
+deactivate through the selected synchronized engine path, unregister the callback through its
+owner, and wait for completion/retirement acknowledgement plus zero in-flight callbacks before
+destroying bridge/body/component. Release scene write locks before waiting for scene tasks.
+An empty `ExecuteWrite` and an atomic flag alone do not prove queued callback retirement.
+Spike and lock the exact UE API in P1.H; repeatedly stress teardown and body recreation under
+substep load. Never free a callback target while the solver can still invoke it.
 
 Data flow is explicit:
 
@@ -739,7 +787,7 @@ Only the state owner adds/removes contexts. Assert that mutually exclusive conte
 
 ### 10.2 Semantic actions
 
-Minimum set:
+Minimum set: 20 separate Input Action assets (left/right and up/down entries expanded).
 
 ```text
 IA_Move                 Axis2D
@@ -747,14 +795,17 @@ IA_Turn                 Axis2D
 IA_TeleportAim          Axis2D
 IA_TeleportCommit       Boolean
 IA_Jump                 Boolean
-IA_GrabLeft/Right       Axis1D
-IA_UseLeft/Right        Axis1D
+IA_GrabLeft             Axis1D
+IA_GrabRight            Axis1D
+IA_UseLeft              Axis1D
+IA_UseRight             Axis1D
 IA_Menu                 Boolean
 IA_Recenter             Boolean
 IA_FlightPitchRoll      Axis2D
 IA_FlightYaw            Axis1D
 IA_Throttle             Axis1D
-IA_TrimUp/Down          Boolean
+IA_TrimUp               Boolean
+IA_TrimDown             Boolean
 IA_QuickStart           Boolean
 IA_MoorToggle           Boolean
 IA_ExitVehicle          Boolean
@@ -1036,7 +1087,7 @@ Add initial tests:
 - packaged executable exists and starts in non-VR desktop smoke mode.
 - the cooked Development package discovers and completes `SeaplaneVR.Smoke` through `UE.TargetAutomation`;
 - the Shipping package contains none of the test module/controller or development-only maps not explicitly required for manual diagnostics.
-- a one-body Chaos API spike proves `AddCustomPhysics` callback lifetime fencing and the exact scene-write/readback path for explicit mass, COM, principal-axis inertia, inertia-conditioning disable, and a pre-created constraint activate/break cycle; keep this spike as a regression test.
+- a one-body Chaos API spike proves the selected integration-substep callback's actual frequency/delta and lifetime fencing, plus the exact scene-write/readback path for explicit mass, COM, principal-axis inertia, inertia-conditioning disable, and a pre-created constraint activate/break cycle; keep this spike as a regression test. `AddCustomPhysics` is only the rejected frequency baseline on UE 5.8.2.
 
 ### Exit gate `G1_PROJECT_BASELINE`
 
@@ -1770,7 +1821,7 @@ No audio/VFX is required to pass this phase, but expose continuous normalized pa
 
 ### 8.7 Physics stepping
 
-- use the section 9.4 `FBodyInstance::AddCustomPhysics` execution/data-flow contract, initially 1/180 s and four maximum substeps, then record the measured/frozen values;
+- use the measured integration-substep adapter and POD data-flow contract from section 9.4, initially 1/180 s and four maximum substeps, then record the measured/frozen values;
 - calculate and apply forces only in that substep callback;
 - do not multiply already integrated impulses by rendered-frame delta;
 - read/present only complete PostPhysics output snapshots and interpolate presentation values only as needed;
@@ -3048,7 +3099,7 @@ These links support platform/engine constraints. Re-check them when implementati
 - [VR performance testing](https://dev.epicgames.com/documentation/unreal-engine/vr-performance-testing-in-unreal-engine)
 - [Unreal Insights](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine)
 - [Physics substepping](https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-sub-stepping-in-unreal-engine)
-- [`FBodyInstance::AddCustomPhysics` substep callback](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FBodyInstance/AddCustomPhysics)
+- [`FBodyInstance::AddCustomPhysics` API reference](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FBodyInstance/AddCustomPhysics) — installed UE 5.8.2 source audit rejects this as the required integration-substep hook.
 - [`FChaosEngineInterface` mass/COM/inertia/conditioning operations](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/PhysicsCore/FChaosEngineInterface)
 - [`FBodyInstance::GetBodyInertiaTensor` and body API](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/FBodyInstance)
 - [Physics Constraint Component guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-constraint-component-user-guide-in-unreal-engine)

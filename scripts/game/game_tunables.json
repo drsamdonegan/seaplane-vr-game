@@ -71,5 +71,68 @@
     "color_gamma": [1.0, 1.0, 1.0, 1.0],
     "color_gain": [1.0, 1.0, 1.0, 1.0]
   },
+  "diagnostics": {
+    "null_modes": {
+      "schema_version": 1,
+      "default_mode": "disabled",
+      "acceptance_eligible": false,
+      "scope_audit": "gates/level_audit.json",
+      "scope_audit_sha256": "4BB5A1FA3E07A335747E31442C2D14F209247304EBD563238D806AF87DCD4DBB",
+      "expected_map": "/Game/SeaplaneVR/Maps/L_Island",
+      "modes": {
+        "disabled": { "expected_components": 0, "expected_instances": 0 },
+        "water_hidden": {
+          "expected_components": 3,
+          "expected_instances": 0,
+          "material_paths": [
+            "/Game/SeaplaneVR/Environment/Materials/MI_Water_Island.MI_Water_Island",
+            "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean",
+            "/Game/SeaplaneVR/Environment/Materials/MI_Foam_Island.MI_Foam_Island"
+          ]
+        },
+        "vegetation_hidden": {
+          "expected_components": 32,
+          "expected_instances": 7624,
+          "mesh_paths": [
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_broadleaf_rim_00.Foliage_Sources_SM_Veg_broadleaf_rim_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_00.Foliage_Sources_SM_Veg_fern_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_01.Foliage_Sources_SM_Veg_fern_01",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_02.Foliage_Sources_SM_Veg_fern_02",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_groundcover_00.Foliage_Sources_SM_Veg_groundcover_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_groundcover_01.Foliage_Sources_SM_Veg_groundcover_01",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_moss_00.Foliage_Sources_SM_Veg_moss_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_moss_01.Foliage_Sources_SM_Veg_moss_01",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_00.Foliage_Sources_SM_Veg_shrub_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_01.Foliage_Sources_SM_Veg_shrub_01",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_02.Foliage_Sources_SM_Veg_shrub_02",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_small_tree_00.Foliage_Sources_SM_Veg_small_tree_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_small_tree_01.Foliage_Sources_SM_Veg_small_tree_01",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_small_tree_02.Foliage_Sources_SM_Veg_small_tree_02",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_vine_00.Foliage_Sources_SM_Veg_vine_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_vine_01.Foliage_Sources_SM_Veg_vine_01",
+            "/Game/SeaplaneVR/Environment/Trees/SM_Pine_A.SM_Pine_A",
+            "/Game/SeaplaneVR/Environment/Trees/SM_Pine_B.SM_Pine_B",
+            "/Game/SeaplaneVR/Environment/Trees/SM_Pine_C.SM_Pine_C",
+            "/Game/SeaplaneVR/Environment/Trees/SM_Pine_D.SM_Pine_D"
+          ]
+        },
+        "rock_unlit": {
+          "expected_components": 16,
+          "expected_instances": 0,
+          "material_paths": ["/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"],
+          "replacement_material": "/Game/SeaplaneVR/Diagnostics/Materials/MI_NullRockUnlit.MI_NullRockUnlit"
+        },
+        "flat_water": {
+          "expected_components": 1,
+          "expected_instances": 0,
+          "material_paths": ["/Game/SeaplaneVR/Environment/Materials/MI_Water_Island.MI_Water_Island"],
+          "replacement_material": "/Game/SeaplaneVR/Diagnostics/Materials/MI_NullWaterFlat.MI_NullWaterFlat",
+          "water_mpc": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "sea_level_cm": 0.0
+        },
+        "physics_kinematic": { "expected_components": 1, "expected_instances": 0 }
+      }
+    }
+  },
   "_sun_convention": "sun_math.py: yaw = bearing + 90, pitch = -elevation; bearing = where the light comes FROM"
 }

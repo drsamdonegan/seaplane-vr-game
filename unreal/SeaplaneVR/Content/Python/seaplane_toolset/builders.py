@@ -1,0 +1,220 @@
+"""Fixed reviewed entry points; no caller-supplied code, script paths or environment.
+
+Builder success is evidence for that operation, not visual/gameplay acceptance.
+Cleanup and build require separate editor lifetimes. This module never exits the editor,
+changes tool sandbox settings, or saves anything beyond the named builder's own behavior.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+from datetime import datetime, timezone
+
+import unreal
+import toolset_registry
+from . import _STATE
+
+PROJECT = Path(__file__).resolve().parents[3]
+ROOT = PROJECT.parents[1]
+RUNS = ROOT / "gates" / "mcp"
+SCRIPT_ROOT = ROOT / "scripts" / "game"
+MAP = "/Game/SeaplaneVR/Maps/L_Island"
+
+
+def _require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def _identifier(value):
+    _require(isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", value),
+             "Expected a 1-80 character ASCII identifier (letters, digits, underscore, hyphen)")
+    return value
+
+
+def _inside(path, root, exists=True):
+    path = path.resolve(strict=exists)
+    _require(path.is_relative_to(root.resolve()) and path != root.resolve(), "Path escaped its fixed root")
+    return path
+
+
+def _hash(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _hashes(paths):
+    return {str(path.relative_to(ROOT)): _hash(path) for path in sorted(set(paths))}
+
+
+def _write(path, payload):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def _snapshot():
+    _require(unreal.is_editor(), "An interactive editor is required")
+    actual = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
+    _require(actual == PROJECT, "Loaded project does not match this toolset")
+    editor = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+    _require(editor is not None and editor.get_game_world() is None, "Stop PIE/game before calling this tool")
+    world = editor.get_editor_world()
+    _require(world is not None, "No editor world is loaded")
+    actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    dirty = (list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages())
+             + list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()))
+    return {"project": str(PROJECT), "world": world.get_path_name(),
+            "map": world.get_outermost().get_path_name(),
+            "actor_count": len(actors.get_all_level_actors()),
+            "selected_actors": sorted(actor.get_path_name() for actor in actors.get_selected_level_actors()),
+            "dirty_packages": sorted({package.get_path_name() for package in dirty})}
+
+
+def _inputs(operation, bundle_id):
+    source = [Path(__file__).resolve(), Path(__file__).with_name("__init__.py").resolve(),
+              PROJECT / "Content" / "Python" / "init_unreal.py"]
+    inputs, environment, bundle = [], {}, None
+    if operation == "inspect_editor":
+        return None, source, inputs, environment, bundle
+    if operation == "import_s21_l0":
+        script = SCRIPT_ROOT / "import_s21.py"
+        source.append(ROOT / "scripts" / "aircraft" / "build_s21.py")
+        inputs = [ROOT / "exports" / "aircraft" / name for name in ("S21_L0.fbx", "S21_L0.json")]
+        inputs.append(ROOT / "scripts" / "aircraft" / "s21_params.json")
+    else:
+        script = SCRIPT_ROOT / "build_island_level.py"
+        bundle = _inside(ROOT / "artifacts" / "island" / _identifier(bundle_id), ROOT / "artifacts" / "island")
+        manifest = bundle / "manifest.json"
+        inputs = [manifest, bundle / "SHA256SUMS"]
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        _require(data.get("build_id") == bundle_id, "Bundle ID does not match its manifest")
+        for relative, expected in data["artifact_hashes"].items():
+            artifact = _inside(bundle / relative, bundle)
+            _require(_hash(artifact) == expected, "Bundle artifact hash mismatch: " + relative)
+            inputs.append(artifact)
+        resolver = SCRIPT_ROOT / "import_result_resolution.py"
+        if resolver.exists():
+            source.append(resolver)
+        environment = {"SEAPLANE_WORLD_PHASE": operation.removesuffix("_island"),
+                       "SEAPLANE_ISLAND_BUNDLE": str(bundle)}
+    source.append(script)
+    return script, [_inside(path, ROOT) for path in source], [_inside(path, ROOT) for path in inputs], environment, bundle
+
+
+def _cleanup_receipt(run_id, expected_hash, source_hashes, input_hashes, bundle_id):
+    _require(re.fullmatch(r"[a-fA-F0-9]{64}", expected_hash), "Expected cleanup receipt SHA256")
+    path = _inside(RUNS / _identifier(run_id) / "receipt.json", RUNS)
+    _require(_hash(path) == expected_hash.lower(), "Cleanup receipt hash mismatch")
+    receipt = json.loads(path.read_text(encoding="utf-8"))
+    _require(receipt.get("status") == "PASS" and receipt.get("operation") == "cleanup_island"
+             and receipt.get("run_id") == run_id, "A successful matching cleanup receipt is required")
+    _require(receipt.get("pid") != os.getpid() and receipt.get("session_id") != _STATE["session_id"],
+             "Build requires a fresh editor process after cleanup")
+    _require(receipt.get("source_hashes") == source_hashes and receipt.get("input_hashes") == input_hashes
+             and receipt.get("bundle_id") == bundle_id, "Builder/bundle changed since cleanup")
+    raw = _inside(path.parent / "builder.json", path.parent)
+    _require(_hash(raw) == receipt.get("builder_result_sha256"), "Cleanup builder evidence changed")
+    return {"run_id": run_id, "receipt_sha256": expected_hash.lower()}
+
+
+def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256=""):
+    _identifier(run_id)
+    _require(not _STATE["busy"], "A Seaplane tool call is already running")
+    _require(operation != "build_island" or not _STATE["cleanup_started"],
+             "Restart the editor after cleanup before building")
+    before = _snapshot()
+    _require(operation == "inspect_editor" or not before["dirty_packages"],
+             "Save or explicitly resolve dirty packages before running a builder")
+    script, source, inputs, environment, bundle = _inputs(operation, bundle_id)
+    source_hashes, input_hashes = _hashes(source), _hashes(inputs)
+    cleanup = (_cleanup_receipt(cleanup_run_id, cleanup_receipt_sha256, source_hashes, input_hashes, bundle_id)
+               if operation == "build_island" else None)
+    directory = _inside(RUNS / run_id, ROOT, exists=False)
+    directory.mkdir(parents=True, exist_ok=False)
+    receipt_path, raw = directory / "receipt.json", directory / "builder.json"
+    receipt = {"schema_version": 1, "operation": operation, "run_id": run_id,
+               "pid": os.getpid(), "session_id": _STATE["session_id"], "status": "RUNNING",
+               "started_utc": datetime.now(timezone.utc).isoformat(), "acceptance_eligible": False,
+               "bundle_id": bundle_id, "bundle_path": str(bundle) if bundle else None,
+               "source_hashes": source_hashes, "input_hashes": input_hashes, "before": before,
+               "cleanup": cleanup, "receipt_path": str(receipt_path)}
+    _write(receipt_path, receipt)
+    if script:
+        evidence_key = ("SEAPLANE_AIRCRAFT_IMPORT_EVIDENCE" if operation == "import_s21_l0"
+                        else "SEAPLANE_WORLD_EVIDENCE")
+        environment[evidence_key] = str(raw)
+    previous = {key: os.environ.get(key) for key in environment}
+    _STATE["busy"] = True
+    try:
+        if operation == "cleanup_island":
+            _STATE["cleanup_started"] = True  # Failed/partial cleanup also requires restart.
+        os.environ.update(environment)
+        if script:
+            runpy.run_path(str(script), run_name="__seaplane_mcp_builder__")
+            result = json.loads(raw.read_text(encoding="utf-8"))
+            _require(result.get("ok") is True and result.get("result") == "PASS", "Builder did not report PASS")
+            if bundle:
+                _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
+                         and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
+        receipt["after"] = _snapshot()
+        _require(_hashes(source) == source_hashes and _hashes(inputs) == input_hashes,
+                 "Source or input files changed during the operation")
+        if bundle:
+            _require(receipt["after"]["map"] == MAP, "Builder did not leave L_Island loaded")
+        receipt["status"] = "PASS"
+    except Exception as error:
+        receipt.update(status="FAIL", error=f"{type(error).__name__}: {error}")
+        raise RuntimeError(f"{error}; evidence: {receipt_path}") from error
+    finally:
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+        _STATE["busy"] = False
+        if raw.is_file():
+            receipt.update(builder_result_path=str(raw), builder_result_sha256=_hash(raw))
+        receipt["completed_utc"] = datetime.now(timezone.utc).isoformat()
+        _write(receipt_path, receipt)
+    return json.dumps({"receipt": receipt, "receipt_sha256": _hash(receipt_path)}, sort_keys=True)
+
+
+@unreal.uclass()
+class SeaplaneBuilderTools(unreal.ToolsetDefinition):
+    """Fixed SeaplaneVR builders with source-bound receipts; inspect before mutation."""
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def inspect_editor(run_id: str) -> str:
+        """Read current map, selected actor paths and dirty packages into a fresh run receipt."""
+        return _run("inspect_editor", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def preflight_island(run_id: str, bundle_id: str) -> str:
+        """Run the reviewed island preflight for a checked-in bundle ID; return receipt JSON."""
+        return _run("preflight_island", run_id, bundle_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def cleanup_island(run_id: str, bundle_id: str) -> str:
+        """Run reviewed generated-actor cleanup. Restart the editor before building afterward."""
+        return _run("cleanup_island", run_id, bundle_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def build_island(run_id: str, bundle_id: str, cleanup_run_id: str, cleanup_receipt_sha256: str) -> str:
+        """Build the same bundle using a hash-bound cleanup receipt from a different editor process."""
+        return _run("build_island", run_id, bundle_id, cleanup_run_id, cleanup_receipt_sha256)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def import_s21_l0(run_id: str) -> str:
+        """Import/verify the fixed S21_L0 source. Fresh-process no-op verification remains required."""
+        return _run("import_s21_l0", run_id)

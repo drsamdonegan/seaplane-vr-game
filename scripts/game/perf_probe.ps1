@@ -10,6 +10,8 @@ param(
     [int]$ResY = 2040,
     [string]$Map = "/Game/SeaplaneVR/Maps/L_Island",
     [string]$Label = "",
+    [ValidateSet("disabled", "water_hidden", "vegetation_hidden", "rock_unlit", "flat_water", "physics_kinematic")]
+    [string]$DiagnosticMode = "",
     [switch]$AllowBusyGpu
 )
 $ErrorActionPreference = "Stop"
@@ -18,6 +20,10 @@ $gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
 $config = Get-Content (Join-Path $here "env.json") -Raw | ConvertFrom-Json
 
 if ($Packaged -and -not $PSBoundParameters.ContainsKey("Mode")) { $Mode = "autofly" }
+if ($DiagnosticMode -and ($Map -cne "/Game/SeaplaneVR/Maps/L_Island" -or
+    ($DiagnosticMode -eq "physics_kinematic" -and $Mode -ne "autofly"))) {
+    throw "Null diagnostics require L_Island; physics_kinematic requires -Mode autofly."
+}
 if ($Frames -le 300) { Write-Output "REFUSED: Frames must exceed the 300-frame warm-up"; exit 3 }
 if ($ResX -ne 4000 -or $ResY -ne 2040) {
     Write-Output "REFUSED: P0.A2 denominator is fixed at 4000x2040"
@@ -136,6 +142,21 @@ $sequenceHashBefore = (Get-FileHash -Algorithm SHA256 -LiteralPath $sequenceFile
 $specHashBefore = (Get-FileHash -Algorithm SHA256 -LiteralPath $specFile).Hash
 
 $outDir = Join-Path $gameRoot "perf"
+$nullRun = $null
+if ($DiagnosticMode) {
+    . (Join-Path $here "null_modes.ps1")
+    $runtimeInputs = @($MyInvocation.MyCommand.Path, $exe, (Join-Path $here "perf_summarise.py"))
+    if ($Packaged) {
+        $runtimeInputs += @(Get-ChildItem -LiteralPath $packageRoot -Recurse -File |
+            Where-Object Extension -In @('.exe', '.pak', '.utoc', '.ucas') | ForEach-Object FullName)
+    } else {
+        $runtimeInputs += Join-Path $gameRoot "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll"
+    }
+    $nullRun = New-SeaplaneNullRun -GameRoot $gameRoot -Mode $DiagnosticMode -Purpose "perf" -Sources $runtimeInputs
+    $outDir = Join-Path $nullRun.directory "perf"
+    $launchArgs += @(Get-SeaplaneNullArguments $nullRun)
+    $launchArgs += "-FORCELOGFLUSH"
+}
 $logDir = Join-Path $outDir "logs"
 New-Item -ItemType Directory -Force -Path $outDir, $logDir | Out-Null
 $stamp = Get-Date -Format "yyyyMMdd-HHmmssfff"
@@ -211,6 +232,9 @@ if ($null -eq $exitCode -or $exitCode -ne 0) {
     exit 1
 }
 
+$nullAck = $null
+if ($nullRun) { $nullAck = Complete-SeaplaneNullRun -Run $nullRun -LogPaths @($stdoutLog, $stderrLog) }
+
 $newCsvs = @(Get-ProfileCsvs | Where-Object {
     -not $before.ContainsKey($_.FullName) -and $_.LastWriteTime -ge $started.AddSeconds(-2)
 } | Sort-Object LastWriteTime -Descending)
@@ -247,16 +271,36 @@ $summaryArgs = @(
 if ($null -ne $backgroundGpuPercent) {
     $summaryArgs += @("--background-gpu-percent", "$backgroundGpuPercent")
 }
-if ($Mode -ne "static") { $summaryArgs += "--require-motion" }
-& $config.python @summaryArgs
+if ($Mode -ne "static" -and $DiagnosticMode -ne "physics_kinematic") { $summaryArgs += "--require-motion" }
+if ($nullRun) { & $config.python @summaryArgs | Out-Null }
+else { & $config.python @summaryArgs }
 $summaryExit = $LASTEXITCODE
 if (-not (Test-Path -LiteralPath $summary)) {
     Write-Output "FAILED: summariser did not produce fresh output"
     exit 1
 }
-Copy-Item -LiteralPath $summary -Destination $latest
+if ($nullRun) {
+    $diagnosticSummary = Get-Content -LiteralPath $summary -Raw | ConvertFrom-Json
+    $diagnosticSummary | Add-Member -NotePropertyName acceptance_eligible -NotePropertyValue $false
+    $diagnosticSummary | Add-Member -NotePropertyName diagnostic -NotePropertyValue @{
+        mode = $DiagnosticMode; run_id = $nullRun.run_id; config_sha256 = $nullRun.config_sha256
+        acknowledgement = (Join-Path $nullRun.directory "acknowledgement.json"); status = $nullAck.status
+    }
+    if ($DiagnosticMode -eq "physics_kinematic") {
+        try {
+            $diagnosticSummary.diagnostic.stationary_camera = Assert-SeaplaneNullStationaryCamera `
+                -CameraPath $diagnosticSummary.camera_path -ExpectedSamples ($Frames - 300)
+        } catch {
+            $summaryExit = 1
+            $diagnosticSummary.errors = @($diagnosticSummary.errors) + $_.Exception.Message
+        }
+    }
+    $diagnosticSummary.status = if ($summaryExit -eq 0) { "DIAGNOSTIC_COMPLETE" } else { "DIAGNOSTIC_FAILED" }
+    Write-SeaplaneNullJson $diagnosticSummary $summary
+} else { Copy-Item -LiteralPath $summary -Destination $latest }
 if ($summaryExit -ne 0) {
     Write-Output "FAILED: capture summary rejected; evidence retained at $summary"
     exit $summaryExit
 }
-Write-Output "PERF_DONE $latest"
+if ($nullRun) { Write-Output "NULL_DIAGNOSTIC_PERF_DONE $summary acceptance_eligible=false" }
+else { Write-Output "PERF_DONE $latest" }

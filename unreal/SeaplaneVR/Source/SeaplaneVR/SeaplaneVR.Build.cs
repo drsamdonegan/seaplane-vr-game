@@ -6,6 +6,7 @@ public class SeaplaneVR : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         CppStandard = CppStandardVersion.Cpp20;
+        AddEngineThirdPartyPrivateStaticDependencies(Target, "OpenSSL");
 
         PublicDependencyModuleNames.AddRange(new[]
         {

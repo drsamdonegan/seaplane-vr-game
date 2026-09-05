@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "verified_utc": "2026-09-04T22:55:59.520756+00:00",
+  "method": "Read existing FBX binaries with the installed Blender 5.2 io_scene_fbx parser under standalone Python; no Blender/Unreal/MCP execution. Units and transforms are FBX source coordinates, not an Unreal import claim.",
+  "scope": "Source-only unit correction; actual Unreal import and reload proof remain required. Hull paint and smoothing remain unchanged.",
+  "provenance": {
+    "old_fbx": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\exports\\aircraft\\S21_L0.fbx",
+      "sha256": "9746d0b192dd790a3458589e59bc4b29160480a75c04411dff982ee56473c565",
+      "bytes": 91596
+    },
+    "new_fbx": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\S21_L0.fbx",
+      "sha256": "23a512dc826a3bf37a1a302460b483a31d4034b8c01a29d4fe8ec63b10a53f05",
+      "bytes": 91852
+    },
+    "old_sidecar": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\exports\\aircraft\\S21_L0.json",
+      "sha256": "d06e012c78dd5092eb1b3a132a6c0c9d7e5a607e6ab05acf355f9dbcc34faa25",
+      "bytes": 3638
+    },
+    "new_sidecar": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\S21_L0.json",
+      "sha256": "d06e012c78dd5092eb1b3a132a6c0c9d7e5a607e6ab05acf355f9dbcc34faa25",
+      "bytes": 3638
+    },
+    "new_blend": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\S21_L0.blend",
+      "sha256": "4faad8eda2c2ec193edbd893241fc0e16761c8237ceaa1bea8b85b4e3b238d09",
+      "bytes": 105305
+    },
+    "old_builder": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\aircraft\\build_s21.py",
+      "sha256": "5c65ae89994ef897c63c4fbb0f88465dc92ef72b4ec34c6af67f77f9f97381dd",
+      "bytes": 11012
+    },
+    "new_builder": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\scripts\\aircraft\\build_s21.py",
+      "sha256": "b4fb485b12f5dbafc0e4521f786980341e16940620fea5f89f5bde7c91d81782",
+      "bytes": 11918
+    },
+    "parser_source": {
+      "path": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_fbx\\parse_fbx.py",
+      "sha256": "96fe3f11b5c9b2950d9c434857e3b0db1a1b558510e2ad360b767643a69c2047",
+      "bytes": 11409
+    },
+    "parser_data_types": {
+      "path": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_fbx\\data_types.py",
+      "sha256": "24328144f5b60338b1b47cc47ff76e8aee5c97c89ca4a419482978bb961f18fa",
+      "bytes": 1726
+    },
+    "parser_threading": {
+      "path": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_fbx\\fbx_utils_threading.py",
+      "sha256": "469262ab602b44119b4e7f0e2a7fe97e13f957000e239f3e5713a1c3c12f55e3",
+      "bytes": 11779
+    }
+  },
+  "checks": [
+    {
+      "property": "fbx_unit_metadata_centimetres",
+      "result": "PASS",
+      "previous": {
+        "UnitScaleFactor": 100.0,
+        "OriginalUnitScaleFactor": 100.0
+      },
+      "actual": {
+        "UnitScaleFactor": 0.9999999776482582,
+        "OriginalUnitScaleFactor": 0.9999999776482582
+      },
+      "expected": {
+        "UnitScaleFactor": 1.0,
+        "OriginalUnitScaleFactor": 1.0
+      },
+      "tolerance": 1e-06,
+      "maximum_error": 2.2351741790771484e-08,
+      "note": "Blender stores scale_length as float32; 0.01 serializes as a unit factor of 0.9999999776482582."
+    },
+    {
+      "property": "metre_sidecar_semantically_unchanged",
+      "result": "PASS",
+      "span_m": 10.5,
+      "assembled_length_m": 8.25,
+      "bounds_m": {
+        "x": [
+          -4.15,
+          4.1
+        ],
+        "y": [
+          -5.25,
+          5.25
+        ],
+        "z": [
+          -0.55,
+          3.3
+        ]
+      }
+    },
+    {
+      "property": "metre_sidecar_byte_unchanged",
+      "result": "PASS"
+    },
+    {
+      "property": "mesh_and_model_names_unchanged",
+      "result": "PASS",
+      "mesh_count": 33,
+      "render_mesh_count": 28,
+      "model_count": 45
+    },
+    {
+      "property": "all_local_vertices_scaled_exactly_100_with_float_tolerance",
+      "result": "PASS",
+      "tolerance_cm": 0.001,
+      "max_absolute_errors_cm": {
+        "AileronL": 1.1920928955078125e-06,
+        "AileronR": 1.1920928955078125e-06,
+        "CockpitWell": 1.1920928955078125e-06,
+        "Elevator": 1.9073486328125e-06,
+        "Fin": 2.384185791015625e-06,
+        "FloatL": 1.1920928955078125e-06,
+        "FloatR": 1.1920928955078125e-06,
+        "FloatStrutL": 1.1920928955078125e-07,
+        "FloatStrutR": 1.1920928955078125e-07,
+        "Hull": 9.5367431640625e-06,
+        "Nacelle": 1.1920928955078125e-06,
+        "Panel": 7.152557373046875e-07,
+        "PropDisc": 2.86102294921875e-06,
+        "PropHub": 2.086162567138672e-07,
+        "Pylon": 5.364418029785156e-07,
+        "Rudder": 1.6689300537109375e-06,
+        "Seat": 5.960464477539062e-07,
+        "Stabiliser": 2.384185791015625e-06,
+        "Stick": 5.960464477539062e-07,
+        "StrutL1": 6.556510925292969e-07,
+        "StrutL2": 6.556510925292969e-07,
+        "StrutL3": 6.556510925292969e-07,
+        "StrutR1": 6.556510925292969e-07,
+        "StrutR2": 6.556510925292969e-07,
+        "StrutR3": 6.556510925292969e-07,
+        "Throttle": 1.7881393432617188e-07,
+        "UCX_FloatL": 1.1920928955078125e-06,
+        "UCX_FloatR": 1.1920928955078125e-06,
+        "UCX_Hull": 9.5367431640625e-06,
+        "UCX_Nacelle": 1.1920928955078125e-06,
+        "UCX_Wing": 2.384185791015625e-06,
+        "Windscreen": 5.960464477539062e-07,
+        "Wing": 2.384185791015625e-06
+      }
+    },
+    {
+      "property": "Hull_local_bounds_cm",
+      "result": "PASS",
+      "previous_m": [
+        [
+          -4.099999904632568,
+          4.099999904632568
+        ],
+        [
+          -0.6000000238418579,
+          0.6000000238418579
+        ],
+        [
+          -0.699999988079071,
+          0.699999988079071
+        ]
+      ],
+      "actual_cm": [
+        [
+          -410.0,
+          410.0
+        ],
+        [
+          -60.000003814697266,
+          60.000003814697266
+        ],
+        [
+          -70.0,
+          70.0
+        ]
+      ],
+      "expected_cm": [
+        [
+          -410,
+          410
+        ],
+        [
+          -60,
+          60
+        ],
+        [
+          -70,
+          70
+        ]
+      ]
+    },
+    {
+      "property": "Wing_local_bounds_cm",
+      "result": "PASS",
+      "previous_m": [
+        [
+          -0.8500000238418579,
+          0.8500000238418579
+        ],
+        [
+          -5.25,
+          5.25
+        ],
+        [
+          -0.07999999821186066,
+          0.07999999821186066
+        ]
+      ],
+      "actual_cm": [
+        [
+          -85.0,
+          85.0
+        ],
+        [
+          -525.0,
+          525.0
+        ],
+        [
+          -8.0,
+          8.0
+        ]
+      ],
+      "expected_cm": [
+        [
+          -85,
+          85
+        ],
+        [
+          -525,
+          525
+        ],
+        [
+          -8,
+          8
+        ]
+      ]
+    },
+    {
+      "property": "UCX_Hull_local_bounds_cm",
+      "result": "PASS",
+      "previous_m": [
+        [
+          -4.099999904632568,
+          4.099999904632568
+        ],
+        [
+          -0.6000000238418579,
+          0.6000000238418579
+        ],
+        [
+          -0.699999988079071,
+          0.699999988079071
+        ]
+      ],
+      "actual_cm": [
+        [
+          -410.0,
+          410.0
+        ],
+        [
+          -60.000003814697266,
+          60.000003814697266
+        ],
+        [
+          -70.0,
+          70.0
+        ]
+      ],
+      "expected_cm": [
+        [
+          -410,
+          410
+        ],
+        [
+          -60,
+          60
+        ],
+        [
+          -70,
+          70
+        ]
+      ]
+    },
+    {
+      "property": "UCX_Wing_local_bounds_cm",
+      "result": "PASS",
+      "previous_m": [
+        [
+          -0.8500000238418579,
+          0.8500000238418579
+        ],
+        [
+          -5.25,
+          5.25
+        ],
+        [
+          -0.07999999821186066,
+          0.07999999821186066
+        ]
+      ],
+      "actual_cm": [
+        [
+          -85.0,
+          85.0
+        ],
+        [
+          -525.0,
+          525.0
+        ],
+        [
+          -8.0,
+          8.0
+        ]
+      ],
+      "expected_cm": [
+        [
+          -85,
+          85
+        ],
+        [
+          -525,
+          525
+        ],
+        [
+          -8,
+          8
+        ]
+      ]
+    },
+    {
+      "property": "Hull_UCX_matches_render_local_bounds",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -410.0,
+          410.0
+        ],
+        [
+          -60.000003814697266,
+          60.000003814697266
+        ],
+        [
+          -70.0,
+          70.0
+        ]
+      ]
+    },
+    {
+      "property": "Wing_UCX_matches_render_local_bounds",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -85.0,
+          85.0
+        ],
+        [
+          -525.0,
+          525.0
+        ],
+        [
+          -8.0,
+          8.0
+        ]
+      ]
+    },
+    {
+      "property": "FloatL_UCX_matches_render_local_bounds",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -80.0,
+          80.0
+        ],
+        [
+          -22.5,
+          22.5
+        ],
+        [
+          -20.0,
+          20.0
+        ]
+      ]
+    },
+    {
+      "property": "FloatR_UCX_matches_render_local_bounds",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -80.0,
+          80.0
+        ],
+        [
+          -22.5,
+          22.5
+        ],
+        [
+          -20.0,
+          20.0
+        ]
+      ]
+    },
+    {
+      "property": "Nacelle_UCX_matches_render_local_bounds",
+      "result": "PASS",
+      "actual_cm": [
+        [
+          -80.0,
+          80.0
+        ],
+        [
+          -32.0,
+          32.0
+        ],
+        [
+          -32.0,
+          32.0
+        ]
+      ]
+    },
+    {
+      "property": "all_object_local_translations_scaled_100",
+      "result": "PASS",
+      "maximum_error_cm": 1.1444091796875e-05
+    },
+    {
+      "property": "all_object_rotations_and_scales_unchanged",
+      "result": "PASS"
+    },
+    {
+      "property": "all_parent_relationships_unchanged",
+      "result": "PASS",
+      "actual_model_parent_graph": {
+        "AileronL": "S21_Root",
+        "AileronR": "S21_Root",
+        "CockpitWell": "S21_Root",
+        "Elevator": "S21_Root",
+        "Fin": "S21_Root",
+        "FloatL": "S21_Root",
+        "FloatR": "S21_Root",
+        "FloatStrutL": "S21_Root",
+        "FloatStrutR": "S21_Root",
+        "Hull": "S21_Root",
+        "Nacelle": "S21_Root",
+        "PROBE_Bow": "S21_Root",
+        "PROBE_FloatL": "S21_Root",
+        "PROBE_FloatR": "S21_Root",
+        "PROBE_Stern": "S21_Root",
+        "Panel": "S21_Root",
+        "PropDisc": "PropHub",
+        "PropHub": "S21_Root",
+        "Pylon": "S21_Root",
+        "Rudder": "S21_Root",
+        "S21_Root": "<scene>",
+        "SOCKET_Exhaust": "S21_Root",
+        "SOCKET_Eye": "S21_Root",
+        "SOCKET_Mooring": "S21_Root",
+        "SOCKET_Prop": "S21_Root",
+        "SOCKET_Seat": "S21_Root",
+        "SOCKET_Stick": "S21_Root",
+        "SOCKET_Throttle": "S21_Root",
+        "Seat": "S21_Root",
+        "Stabiliser": "S21_Root",
+        "Stick": "S21_Root",
+        "StrutL1": "S21_Root",
+        "StrutL2": "S21_Root",
+        "StrutL3": "S21_Root",
+        "StrutR1": "S21_Root",
+        "StrutR2": "S21_Root",
+        "StrutR3": "S21_Root",
+        "Throttle": "S21_Root",
+        "UCX_FloatL": "S21_Root",
+        "UCX_FloatR": "S21_Root",
+        "UCX_Hull": "S21_Root",
+        "UCX_Nacelle": "S21_Root",
+        "UCX_Wing": "S21_Root",
+        "Windscreen": "S21_Root",
+        "Wing": "S21_Root"
+      }
+    },
+    {
+      "property": "AileronL_hinge_origin_and_local_x_zero",
+      "result": "PASS",
+      "translation_cm": [
+        -32.5,
+        433.1250305175781,
+        135.0
+      ],
+      "expected_from_metre_report_cm": [
+        -32.5,
+        433.13,
+        135.0
+      ],
+      "local_x_bounds_cm": [
+        -42.5,
+        0.0
+      ],
+      "parent": "S21_Root"
+    },
+    {
+      "property": "AileronR_hinge_origin_and_local_x_zero",
+      "result": "PASS",
+      "translation_cm": [
+        -32.5,
+        -433.1250305175781,
+        135.0
+      ],
+      "expected_from_metre_report_cm": [
+        -32.5,
+        -433.13,
+        135.0
+      ],
+      "local_x_bounds_cm": [
+        -42.5,
+        0.0
+      ],
+      "parent": "S21_Root"
+    },
+    {
+      "property": "Elevator_hinge_origin_and_local_x_zero",
+      "result": "PASS",
+      "translation_cm": [
+        -364.0,
+        0.0,
+        90.0
+      ],
+      "expected_from_metre_report_cm": [
+        -364.0,
+        0.0,
+        90.0
+      ],
+      "local_x_bounds_cm": [
+        -36.0,
+        0.0
+      ],
+      "parent": "S21_Root"
+    },
+    {
+      "property": "Rudder_hinge_origin_and_local_x_zero",
+      "result": "PASS",
+      "translation_cm": [
+        -371.0,
+        0.0,
+        150.0
+      ],
+      "expected_from_metre_report_cm": [
+        -371.0,
+        0.0,
+        150.0
+      ],
+      "local_x_bounds_cm": [
+        -44.0,
+        0.0
+      ],
+      "parent": "S21_Root"
+    },
+    {
+      "property": "nested_PropDisc_offset_and_world_origin",
+      "result": "PASS",
+      "parent": "PropHub",
+      "local_translation_cm": [
+        -10.0,
+        0.0,
+        0.0
+      ],
+      "hub_translation_cm": [
+        -95.0,
+        0.0,
+        209.99998474121094
+      ],
+      "combined_translation_cm": [
+        -105.0,
+        0.0,
+        209.99998474121094
+      ],
+      "sidecar_origin_m": [
+        -1.05,
+        0.0,
+        2.1
+      ]
+    },
+    {
+      "property": "smoothing_state_unchanged_for_unit_only_cycle",
+      "result": "PASS",
+      "note": "No smoothing layers expected until the separately measured smoothing correction."
+    }
+  ],
+  "counts": {
+    "pass": 23,
+    "fail": 0
+  },
+  "verification_notes": [
+    "Unit metadata uses 1e-6 tolerance for Blender float32 scene-unit roundoff.",
+    "Parent graph is resolved only through FBX Model IDs; Geometry IDs share display names but are excluded."
+  ]
+}

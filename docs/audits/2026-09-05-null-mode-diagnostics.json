@@ -1,0 +1,1250 @@
+{
+  "schema_version": 1,
+  "kind": "historical_diagnostic_summary",
+  "acceptance_eligible": false,
+  "captures": [
+    {
+      "capture_id": "capture-6765e98d3f964396bd3329fe91706435",
+      "mode": "disabled",
+      "manifest": {
+        "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shots/_manifest.json",
+        "sha256": "237d217b03f0ee480b2c3b83fc28712eaf56b4bdd159f50d4bdddbab5bf9c034"
+      },
+      "status": "DIAGNOSTIC_COMPLETE",
+      "acceptance_eligible": false,
+      "completed_at": "2026-09-05T01:18:59.9028977Z",
+      "content_sha256": "2A574DE0C960BCAF90EF1C01FBCCB46D7B61430762BA0DD2C2CB735B0585BD02",
+      "settings": {
+        "height": 1080,
+        "antialiasing": "MSAA",
+        "auto_exposure": false,
+        "msaa": 4,
+        "hmd": false,
+        "width": 1920
+      },
+      "sources": {
+        "engine_ini_sha256": "A699A41AEE806760D36F37A6458E65A694E79BB57F017CD1AC88FFE4B7491806",
+        "rhi": "D3D11 SM5",
+        "shots_sha256": "7CA300BB6CF853D3DC1E52CE8A3A57C9B1073027BA9B4B27092CBDE8F6F46EC0",
+        "game_tunables_sha256": "0B9F04D0D41DF9DF68B00028EE1077664B0248B3FCD03695C19E3A4BB4E2DFE0",
+        "capture_script_sha256": "AD2E81C057D36A2DFD05CF05518BC0FBE4DCC45E42A53ACF95E6DF4B54A6BD3B",
+        "shot_stats_sha256": "BD4F320B6D0491B4B7D2D9BB492BD5283844C341C6081E194BCB89201C96AF55",
+        "engine": "5.8.2"
+      },
+      "baseline_comparison": {},
+      "shots": [
+        {
+          "name": "ue01-cove-from-water",
+          "png_sha256": "6da404b2536b1da7d7f0b9da3248afca0d22502f9b0556c762c60072fefb1c37",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-f5b7b9e8caf2465e9fabacd4cb8b1ee8/acknowledgement.json",
+            "sha256": "b161dd4e5ab515abe6084d878f768f98014a45ec9549825271dcd28d48827d66"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 0,
+              "applied_components": 0,
+              "component_records": 0,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 161,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 0
+        },
+        {
+          "name": "ue02-island-from-sea",
+          "png_sha256": "8e0e725b26c6509d54309b0ecf37a6cb3bee59171ae03d7de8fcb9b18ac27c29",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-6b1c1388e6404afbb6410a73e0cf8463/acknowledgement.json",
+            "sha256": "3ef9f9221b7b299993e688f1f6be0733519c78bb45651b92bd18773ab5c6e637"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 0,
+              "applied_components": 0,
+              "component_records": 0,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 161,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 0
+        },
+        {
+          "name": "ue03-aerial-into-cove",
+          "png_sha256": "cbb0e47c91974f64d55e4de3f0892fc7775486942253931dde60a3fc45fb8b04",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-3011d4ea817f4116aef007aaa596a926/acknowledgement.json",
+            "sha256": "45214de027a6fca10ba57bf8af716273e6e089938d23b63155c4ed366e3ebe5f"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 0,
+              "applied_components": 0,
+              "component_records": 0,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 161,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 0
+        }
+      ]
+    },
+    {
+      "capture_id": "capture-98f0eb425b974d9cb173b087ed80ad6c",
+      "mode": "water_hidden",
+      "manifest": {
+        "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shots/_manifest.json",
+        "sha256": "614709632798796c364daaa5aa416a52344358913afeef18319b91e9962f8884"
+      },
+      "status": "DIAGNOSTIC_COMPLETE",
+      "acceptance_eligible": false,
+      "completed_at": "2026-09-05T01:23:01.8914759Z",
+      "content_sha256": "2A574DE0C960BCAF90EF1C01FBCCB46D7B61430762BA0DD2C2CB735B0585BD02",
+      "settings": {
+        "width": 1920,
+        "height": 1080,
+        "msaa": 4,
+        "hmd": false,
+        "antialiasing": "MSAA",
+        "auto_exposure": false
+      },
+      "sources": {
+        "rhi": "D3D11 SM5",
+        "shots_sha256": "7CA300BB6CF853D3DC1E52CE8A3A57C9B1073027BA9B4B27092CBDE8F6F46EC0",
+        "game_tunables_sha256": "0B9F04D0D41DF9DF68B00028EE1077664B0248B3FCD03695C19E3A4BB4E2DFE0",
+        "engine": "5.8.2",
+        "engine_ini_sha256": "A699A41AEE806760D36F37A6458E65A694E79BB57F017CD1AC88FFE4B7491806",
+        "capture_script_sha256": "AD2E81C057D36A2DFD05CF05518BC0FBE4DCC45E42A53ACF95E6DF4B54A6BD3B",
+        "shot_stats_sha256": "BD4F320B6D0491B4B7D2D9BB492BD5283844C341C6081E194BCB89201C96AF55"
+      },
+      "baseline_comparison": {
+        "same_content_identity": true,
+        "same_settings": true,
+        "same_sources": true
+      },
+      "shots": [
+        {
+          "name": "ue01-cove-from-water",
+          "png_sha256": "143e35677a326e68b40edd6c2f8c8dd91b29003a6c194ae5c2f9193765a6adf7",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-e6dd6e51c5774536b6b5614a5157c9e0/acknowledgement.json",
+            "sha256": "d33677709df845f7a9721150695bc16d0848e854e0e212b793c50fa230697194"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 3,
+              "applied_components": 3,
+              "component_records": 3,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 158,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 3,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 15.988889,
+            "rms_channel_difference_0_255": 34.40763,
+            "pixels_any_channel_changed_percent": 82.617863,
+            "pixels_any_channel_delta_gt_8_percent": 27.231723
+          }
+        },
+        {
+          "name": "ue02-island-from-sea",
+          "png_sha256": "682a87f306133467837b6db4c16eb7867caae6cf2c190e8285f57d429bd0c1a5",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-099b912977f94c4a98339dd75ef8de91/acknowledgement.json",
+            "sha256": "a880ecb886228307ca07ad2346e81c0c1c986ec737ecb40f74f1acd6c1345ed1"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 3,
+              "applied_components": 3,
+              "component_records": 3,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 158,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 3,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 28.549087,
+            "rms_channel_difference_0_255": 38.376637,
+            "pixels_any_channel_changed_percent": 94.856481,
+            "pixels_any_channel_delta_gt_8_percent": 69.281154
+          }
+        },
+        {
+          "name": "ue03-aerial-into-cove",
+          "png_sha256": "84a8337f304286d661f1070ce43a6b9142c17cfee9ec15567aa4c0f3526772b8",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-64a038b9a4e140518d80242eee42eb8a/acknowledgement.json",
+            "sha256": "6db69027413b3304ea2e82d609f81797912dfec33b640925e71a8a24946b9548"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 3,
+              "applied_components": 3,
+              "component_records": 3,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 158,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 3,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 46.903928,
+            "rms_channel_difference_0_255": 61.892375,
+            "pixels_any_channel_changed_percent": 92.379099,
+            "pixels_any_channel_delta_gt_8_percent": 75.140046
+          }
+        }
+      ]
+    },
+    {
+      "capture_id": "capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b",
+      "mode": "vegetation_hidden",
+      "manifest": {
+        "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shots/_manifest.json",
+        "sha256": "8c1a00b1bb6c22558928a4c41d1c87b60d059c95ecddd3560bbe843c57703ed2"
+      },
+      "status": "DIAGNOSTIC_COMPLETE",
+      "acceptance_eligible": false,
+      "completed_at": "2026-09-05T01:26:58.8508925Z",
+      "content_sha256": "2A574DE0C960BCAF90EF1C01FBCCB46D7B61430762BA0DD2C2CB735B0585BD02",
+      "settings": {
+        "msaa": 4,
+        "antialiasing": "MSAA",
+        "hmd": false,
+        "width": 1920,
+        "auto_exposure": false,
+        "height": 1080
+      },
+      "sources": {
+        "engine": "5.8.2",
+        "game_tunables_sha256": "0B9F04D0D41DF9DF68B00028EE1077664B0248B3FCD03695C19E3A4BB4E2DFE0",
+        "rhi": "D3D11 SM5",
+        "shot_stats_sha256": "BD4F320B6D0491B4B7D2D9BB492BD5283844C341C6081E194BCB89201C96AF55",
+        "shots_sha256": "7CA300BB6CF853D3DC1E52CE8A3A57C9B1073027BA9B4B27092CBDE8F6F46EC0",
+        "engine_ini_sha256": "A699A41AEE806760D36F37A6458E65A694E79BB57F017CD1AC88FFE4B7491806",
+        "capture_script_sha256": "AD2E81C057D36A2DFD05CF05518BC0FBE4DCC45E42A53ACF95E6DF4B54A6BD3B"
+      },
+      "baseline_comparison": {
+        "same_content_identity": true,
+        "same_settings": true,
+        "same_sources": true
+      },
+      "shots": [
+        {
+          "name": "ue01-cove-from-water",
+          "png_sha256": "2c43f39d277aa424c644c0824321a8dd86702defb32d2ed67883b1531c398be8",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-94577a56935d404295c115db436ac435/acknowledgement.json",
+            "sha256": "1e9ecf62579e41930cdd6f6ae71503d912b6f27c8d24ebdf23cb18032c5cd78e"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 32,
+              "applied_components": 32,
+              "component_records": 32,
+              "expected_instances": 7624,
+              "applied_instances": 7624,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 129,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 32,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 26.528778,
+            "rms_channel_difference_0_255": 66.223568,
+            "pixels_any_channel_changed_percent": 31.444878,
+            "pixels_any_channel_delta_gt_8_percent": 19.598765
+          }
+        },
+        {
+          "name": "ue02-island-from-sea",
+          "png_sha256": "9aa8f0f6405cca5815a2de973407ab779ddd882b647474492b19dd8f4cdce503",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-b1cefe62ddea43ea8a0f3a6832eaf5c8/acknowledgement.json",
+            "sha256": "3229bfda4d8b7b4559e3b61c93ec590501959795b1b6d575e6129a6e65aac069"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 32,
+              "applied_components": 32,
+              "component_records": 32,
+              "expected_instances": 7624,
+              "applied_instances": 7624,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 129,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 32,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 18.518694,
+            "rms_channel_difference_0_255": 46.724959,
+            "pixels_any_channel_changed_percent": 30.263503,
+            "pixels_any_channel_delta_gt_8_percent": 21.584008
+          }
+        },
+        {
+          "name": "ue03-aerial-into-cove",
+          "png_sha256": "c899d2f8469d553372bdf89afab46523a5c76cb3acef5b9f571f42a164c8b808",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-fc29372ddb224ec8abf39d25b40dbcdb/acknowledgement.json",
+            "sha256": "78b87218851b1a28e2e42a0152ae91093c53eb25ae1dbe980f02bb7b9a1abb34"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 32,
+              "applied_components": 32,
+              "component_records": 32,
+              "expected_instances": 7624,
+              "applied_instances": 7624,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 129,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 32,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 0.049267,
+            "rms_channel_difference_0_255": 2.68066,
+            "pixels_any_channel_changed_percent": 0.075714,
+            "pixels_any_channel_delta_gt_8_percent": 0.041667
+          }
+        }
+      ]
+    },
+    {
+      "capture_id": "capture-d698d976a9804e2caf92bcbb9624ec0a",
+      "mode": "rock_unlit",
+      "manifest": {
+        "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shots/_manifest.json",
+        "sha256": "0ceadf15070b7c52521ebbe4ff7c58a677b9481fab587a7f6202df81574af8e3"
+      },
+      "status": "DIAGNOSTIC_COMPLETE",
+      "acceptance_eligible": false,
+      "completed_at": "2026-09-05T01:31:00.8509281Z",
+      "content_sha256": "2A574DE0C960BCAF90EF1C01FBCCB46D7B61430762BA0DD2C2CB735B0585BD02",
+      "settings": {
+        "antialiasing": "MSAA",
+        "width": 1920,
+        "height": 1080,
+        "auto_exposure": false,
+        "msaa": 4,
+        "hmd": false
+      },
+      "sources": {
+        "engine": "5.8.2",
+        "shots_sha256": "7CA300BB6CF853D3DC1E52CE8A3A57C9B1073027BA9B4B27092CBDE8F6F46EC0",
+        "engine_ini_sha256": "A699A41AEE806760D36F37A6458E65A694E79BB57F017CD1AC88FFE4B7491806",
+        "shot_stats_sha256": "BD4F320B6D0491B4B7D2D9BB492BD5283844C341C6081E194BCB89201C96AF55",
+        "capture_script_sha256": "AD2E81C057D36A2DFD05CF05518BC0FBE4DCC45E42A53ACF95E6DF4B54A6BD3B",
+        "rhi": "D3D11 SM5",
+        "game_tunables_sha256": "0B9F04D0D41DF9DF68B00028EE1077664B0248B3FCD03695C19E3A4BB4E2DFE0"
+      },
+      "baseline_comparison": {
+        "same_content_identity": true,
+        "same_settings": true,
+        "same_sources": true
+      },
+      "shots": [
+        {
+          "name": "ue01-cove-from-water",
+          "png_sha256": "9ecf9ba74f255e19472918d2c92ae0f3e33993b3b6233fccbd3bfc6324ef602b",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-5ae18cf0a43a499dac12f8329b05e3fb/acknowledgement.json",
+            "sha256": "a0caaa5bc3a35d3321d3c3282c1b4833e8c753e074c4065c35275362f7a15bd8"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 16,
+              "applied_components": 16,
+              "component_records": 16,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 145,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 16,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 15.52712,
+            "rms_channel_difference_0_255": 30.22507,
+            "pixels_any_channel_changed_percent": 50.954861,
+            "pixels_any_channel_delta_gt_8_percent": 37.660108
+          }
+        },
+        {
+          "name": "ue02-island-from-sea",
+          "png_sha256": "1fffe951b00f6df4cc8e565486f55102f8ecc3b79ddc1d015bb18c94c215b8bb",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-2f07069946524e04b4a0df7598c6ac09/acknowledgement.json",
+            "sha256": "bc20d41f1a399cbbcf57bd4e2cea14715cf48d280c6d57bf1d3bcbb6c9977275"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 16,
+              "applied_components": 16,
+              "component_records": 16,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 145,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 16,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 5.17492,
+            "rms_channel_difference_0_255": 17.895378,
+            "pixels_any_channel_changed_percent": 20.803482,
+            "pixels_any_channel_delta_gt_8_percent": 10.608796
+          }
+        },
+        {
+          "name": "ue03-aerial-into-cove",
+          "png_sha256": "e567a9a4482019076760354a40a25f589bcb076c17628c3edb41a9f3d23cb87a",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-2e5034e95a664d3494b5d31b09f5c666/acknowledgement.json",
+            "sha256": "91ff1677697dd92b232756e59e3ab40c40ae12af6a3eed75705263e95185ae0f"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 16,
+              "applied_components": 16,
+              "component_records": 16,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 145,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 16,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 6.003866,
+            "rms_channel_difference_0_255": 17.237127,
+            "pixels_any_channel_changed_percent": 25.190442,
+            "pixels_any_channel_delta_gt_8_percent": 21.122541
+          }
+        }
+      ]
+    },
+    {
+      "capture_id": "capture-b0ff4058694e4e9eb5ef0f86d7f93692",
+      "mode": "flat_water",
+      "manifest": {
+        "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shots/_manifest.json",
+        "sha256": "397649cec2cd4b77791230dc2644c41ac5858349cc1b7a85f632702c2bdf9415"
+      },
+      "status": "DIAGNOSTIC_COMPLETE",
+      "acceptance_eligible": false,
+      "completed_at": "2026-09-05T01:35:20.9499931Z",
+      "content_sha256": "2A574DE0C960BCAF90EF1C01FBCCB46D7B61430762BA0DD2C2CB735B0585BD02",
+      "settings": {
+        "msaa": 4,
+        "antialiasing": "MSAA",
+        "hmd": false,
+        "height": 1080,
+        "width": 1920,
+        "auto_exposure": false
+      },
+      "sources": {
+        "capture_script_sha256": "AD2E81C057D36A2DFD05CF05518BC0FBE4DCC45E42A53ACF95E6DF4B54A6BD3B",
+        "shots_sha256": "7CA300BB6CF853D3DC1E52CE8A3A57C9B1073027BA9B4B27092CBDE8F6F46EC0",
+        "game_tunables_sha256": "0B9F04D0D41DF9DF68B00028EE1077664B0248B3FCD03695C19E3A4BB4E2DFE0",
+        "engine_ini_sha256": "A699A41AEE806760D36F37A6458E65A694E79BB57F017CD1AC88FFE4B7491806",
+        "shot_stats_sha256": "BD4F320B6D0491B4B7D2D9BB492BD5283844C341C6081E194BCB89201C96AF55",
+        "rhi": "D3D11 SM5",
+        "engine": "5.8.2"
+      },
+      "baseline_comparison": {
+        "same_content_identity": true,
+        "same_settings": true,
+        "same_sources": true
+      },
+      "shots": [
+        {
+          "name": "ue01-cove-from-water",
+          "png_sha256": "bb1793a845ffbb47a3752ba3cc1614f5c3d0a25b095929c4be58c0091ebc30c9",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-15bbe1fd12ad4f929765fc3ed0a8e3df/acknowledgement.json",
+            "sha256": "1e470fe95df730a46f1c87504c7f0152ecbe7c66893552b87d1768b87d81629b"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 1,
+              "applied_components": 1,
+              "component_records": 1,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 160,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 1,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 0.703929,
+            "rms_channel_difference_0_255": 2.214704,
+            "pixels_any_channel_changed_percent": 25.256414,
+            "pixels_any_channel_delta_gt_8_percent": 3.804929
+          }
+        },
+        {
+          "name": "ue02-island-from-sea",
+          "png_sha256": "cbc710f09aab935f2d08ada7e90163d897d8d434e2a67869c6be2720aa6543eb",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-50053751c19e44728fc025fdddb87a45/acknowledgement.json",
+            "sha256": "7f0ee5b6e8b3dafe0786f022e69c88d0c4a3ce279c82a845e0c1f58914f9f3bc"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 1,
+              "applied_components": 1,
+              "component_records": 1,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 160,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 1,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 0.431073,
+            "rms_channel_difference_0_255": 0.962344,
+            "pixels_any_channel_changed_percent": 45.695312,
+            "pixels_any_channel_delta_gt_8_percent": 0.028983
+          }
+        },
+        {
+          "name": "ue03-aerial-into-cove",
+          "png_sha256": "8b9522547523c8d44294cf5e5d0240b29aa4fa3ea3c06c29c1e3ada8ce62f6ae",
+          "size": [
+            1920,
+            1080
+          ],
+          "frames": 15,
+          "selected_frame": "f.0014.png",
+          "acknowledgement": {
+            "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-3ecc41262f1d492796e9243f6d8673c7/acknowledgement.json",
+            "sha256": "f16a929b09eb544d0b3184351fea58cea0076c85d8954423fe14bd4882044590"
+          },
+          "host_status": "DIAGNOSTIC_COMPLETE",
+          "runtime_acks": [
+            {
+              "status": "PASS",
+              "expected_components": 1,
+              "applied_components": 1,
+              "component_records": 1,
+              "expected_instances": 0,
+              "applied_instances": 0,
+              "comparison_batches": 1,
+              "component_comparisons": 161,
+              "unselected_component_comparisons": 160,
+              "out_of_scope_changes": 0
+            }
+          ],
+          "component_record_count": 1,
+          "difference_from_disabled": {
+            "mean_absolute_channel_difference_0_255": 1.641967,
+            "rms_channel_difference_0_255": 10.008431,
+            "pixels_any_channel_changed_percent": 51.830584,
+            "pixels_any_channel_delta_gt_8_percent": 2.713397
+          }
+        }
+      ]
+    }
+  ],
+  "physics": {
+    "summary": {
+      "path": "diagnostics/null-modes/perf-a7e269149d2f46e18ab9d8beda704838/perf/summary-20260905-113809521.json",
+      "sha256": "0b88a2e0c90d55385d544db3126e2cd65bf2788f19720bdb4ebb39dca2fb1da9"
+    },
+    "status": "DIAGNOSTIC_COMPLETE",
+    "acceptance_eligible": false,
+    "mode": "physics_kinematic",
+    "frames": {
+      "core_numeric": 900,
+      "raw": 900,
+      "requested": 900,
+      "used": 600,
+      "warmup_dropped": 300
+    },
+    "stationary_camera": {
+      "samples": 600,
+      "tolerance_cm_per_axis": 1.0,
+      "stationary_verified": true,
+      "max_span_cm": 0.0
+    },
+    "background_gpu_percent": 23,
+    "timing_eligible_for_performance_acceptance": false,
+    "timing_exclusion": "Explicit AllowBusyGpu functional run after default guard refusal; no performance gate or timing comparison.",
+    "acknowledgement": {
+      "path": "diagnostics/null-modes/perf-a7e269149d2f46e18ab9d8beda704838/acknowledgement.json",
+      "sha256": "2497b6a6363dea2f5dd3e203cd96fba84fc888153109cf5c8c1c164dc5ba5bfa"
+    },
+    "runtime_acks": [
+      {
+        "status": "PASS",
+        "expected_components": 1,
+        "applied_components": 1,
+        "component_records": 1,
+        "component_comparisons": 173,
+        "unselected_component_comparisons": 172,
+        "out_of_scope_changes": 0
+      }
+    ],
+    "observed_physics_changes": [
+      {
+        "component": "/Game/SeaplaneVR/Maps/L_Island.L_Island:PersistentLevel.SeaplaneAircraft_0.PhysicsBody",
+        "simulating_before": true,
+        "simulating_after": false
+      }
+    ]
+  },
+  "evidence_files": [
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/logs/capture-LS_Shot_ue01_cove_from_water-20260905-112317038.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/logs/capture-LS_Shot_ue01_cove_from_water-20260905-112317038.stdout.log",
+      "sha256": "83de071ab4f54f4ad72e7a7f9d0e2c11002cf9ae8e7896163105676aba1f3359"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/logs/capture-LS_Shot_ue02_island_from_sea-20260905-112317038.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/logs/capture-LS_Shot_ue02_island_from_sea-20260905-112317038.stdout.log",
+      "sha256": "0211ce7bcd3bba7921a7a6650393f6823e532b42e62303e213e80959bd6faa09"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-112317038.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-112317038.stdout.log",
+      "sha256": "6db089d8b63d5bdb1ca95c3cbce7d026defc4ac11d074b3cd7952ca7cd83a8cf"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/request.json",
+      "sha256": "f787bc0c19f545194c06b65ebf8b78af93f4c544e42e2f2dbe4524b17cf99055"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/runtime-config.json",
+      "sha256": "8bf3440bb74f69e14f1a59d1cd310c6896df4ea4d4adc953b561ae8b3ea0d888"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-94577a56935d404295c115db436ac435/acknowledgement.json",
+      "sha256": "1e9ecf62579e41930cdd6f6ae71503d912b6f27c8d24ebdf23cb18032c5cd78e"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-94577a56935d404295c115db436ac435/request.json",
+      "sha256": "ad1e03623ef19e178029bb57394ec3ed578d75ef4a314ca31d3e859bc8e628c0"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-94577a56935d404295c115db436ac435/runtime-config.json",
+      "sha256": "8bf3440bb74f69e14f1a59d1cd310c6896df4ea4d4adc953b561ae8b3ea0d888"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-b1cefe62ddea43ea8a0f3a6832eaf5c8/acknowledgement.json",
+      "sha256": "3229bfda4d8b7b4559e3b61c93ec590501959795b1b6d575e6129a6e65aac069"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-b1cefe62ddea43ea8a0f3a6832eaf5c8/request.json",
+      "sha256": "954f272d61f50e1432d54a6f0a55aaeb78a73b2b709ba1dbb9e0f3bfa451a047"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-b1cefe62ddea43ea8a0f3a6832eaf5c8/runtime-config.json",
+      "sha256": "8bf3440bb74f69e14f1a59d1cd310c6896df4ea4d4adc953b561ae8b3ea0d888"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-fc29372ddb224ec8abf39d25b40dbcdb/acknowledgement.json",
+      "sha256": "78b87218851b1a28e2e42a0152ae91093c53eb25ae1dbe980f02bb7b9a1abb34"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-fc29372ddb224ec8abf39d25b40dbcdb/request.json",
+      "sha256": "a9fda70d7df45a2f6f9d60355855aed1f69c7bd4acf1ef6c1e57a16b911eda2d"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shot-fc29372ddb224ec8abf39d25b40dbcdb/runtime-config.json",
+      "sha256": "8bf3440bb74f69e14f1a59d1cd310c6896df4ea4d4adc953b561ae8b3ea0d888"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shots/_manifest.json",
+      "sha256": "8c1a00b1bb6c22558928a4c41d1c87b60d059c95ecddd3560bbe843c57703ed2"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shots/ue01-cove-from-water.png",
+      "sha256": "2c43f39d277aa424c644c0824321a8dd86702defb32d2ed67883b1531c398be8"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shots/ue02-island-from-sea.png",
+      "sha256": "9aa8f0f6405cca5815a2de973407ab779ddd882b647474492b19dd8f4cdce503"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-00d5c2b56ac04c9fb7fb76d1cf5a7f0b/shots/ue03-aerial-into-cove.png",
+      "sha256": "c899d2f8469d553372bdf89afab46523a5c76cb3acef5b9f571f42a164c8b808"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-3f370e7ece7d4dfe8c344217ca990692/shot-8acca7996c164a0a85ecbb3150a1f694/acknowledgement.json",
+      "sha256": "9dbc3d33fcde327ddefa7d4e7b33a815aecb7668ec8dd50cf75a31ba8fbf49ed"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/logs/capture-LS_Shot_ue01_cove_from_water-20260905-111507512.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/logs/capture-LS_Shot_ue01_cove_from_water-20260905-111507512.stdout.log",
+      "sha256": "d367c57ed2bb8705dcce1afc942f3536a7c918f30e2b683878b88d93c697cfdd"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/logs/capture-LS_Shot_ue02_island_from_sea-20260905-111507512.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/logs/capture-LS_Shot_ue02_island_from_sea-20260905-111507512.stdout.log",
+      "sha256": "68d9bdcac837a66e7daab7871f3e3eef92806c82a2917420cc253f748d2e5108"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-111507512.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-111507512.stdout.log",
+      "sha256": "c86503fe4565520d9e6376d10070d8315809243b91033e22a9fdd8bd019661a8"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/request.json",
+      "sha256": "1754b00d78be196297a74e6f112cb7b04d49eb022e42d322ffa80958e8bf0128"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/runtime-config.json",
+      "sha256": "334da63890d0eaef166912321944c85bac2bb348281f84e418cd8bb31d336c2c"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-3011d4ea817f4116aef007aaa596a926/acknowledgement.json",
+      "sha256": "45214de027a6fca10ba57bf8af716273e6e089938d23b63155c4ed366e3ebe5f"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-3011d4ea817f4116aef007aaa596a926/request.json",
+      "sha256": "7c941bd6266946c7e75f21e59a33fef13f95e01c96131fa5700c7c8f1aeab5b6"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-3011d4ea817f4116aef007aaa596a926/runtime-config.json",
+      "sha256": "334da63890d0eaef166912321944c85bac2bb348281f84e418cd8bb31d336c2c"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-6b1c1388e6404afbb6410a73e0cf8463/acknowledgement.json",
+      "sha256": "3ef9f9221b7b299993e688f1f6be0733519c78bb45651b92bd18773ab5c6e637"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-6b1c1388e6404afbb6410a73e0cf8463/request.json",
+      "sha256": "c6895ba07856417936e1f7d744f0ed0031962d9674498a4a3d9e269b90f99067"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-6b1c1388e6404afbb6410a73e0cf8463/runtime-config.json",
+      "sha256": "334da63890d0eaef166912321944c85bac2bb348281f84e418cd8bb31d336c2c"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-f5b7b9e8caf2465e9fabacd4cb8b1ee8/acknowledgement.json",
+      "sha256": "b161dd4e5ab515abe6084d878f768f98014a45ec9549825271dcd28d48827d66"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-f5b7b9e8caf2465e9fabacd4cb8b1ee8/request.json",
+      "sha256": "119cf15b4f3ad7f29d382b793293e0e0253980eda6d690d53b85c62342d3c1f5"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shot-f5b7b9e8caf2465e9fabacd4cb8b1ee8/runtime-config.json",
+      "sha256": "334da63890d0eaef166912321944c85bac2bb348281f84e418cd8bb31d336c2c"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shots/_manifest.json",
+      "sha256": "237d217b03f0ee480b2c3b83fc28712eaf56b4bdd159f50d4bdddbab5bf9c034"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shots/ue01-cove-from-water.png",
+      "sha256": "6da404b2536b1da7d7f0b9da3248afca0d22502f9b0556c762c60072fefb1c37"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shots/ue02-island-from-sea.png",
+      "sha256": "8e0e725b26c6509d54309b0ecf37a6cb3bee59171ae03d7de8fcb9b18ac27c29"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-6765e98d3f964396bd3329fe91706435/shots/ue03-aerial-into-cove.png",
+      "sha256": "cbb0e47c91974f64d55e4de3f0892fc7775486942253931dde60a3fc45fb8b04"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/logs/capture-LS_Shot_ue01_cove_from_water-20260905-111917219.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/logs/capture-LS_Shot_ue01_cove_from_water-20260905-111917219.stdout.log",
+      "sha256": "b98a1a64f8299f8ad0fcd982dbaa4983100dfd70bb68f888b321c20a0e025d29"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/logs/capture-LS_Shot_ue02_island_from_sea-20260905-111917219.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/logs/capture-LS_Shot_ue02_island_from_sea-20260905-111917219.stdout.log",
+      "sha256": "6588cfe4ec8f0fd35beec89bfd4e797d48d88b755e8573a5644a9827bf26e40b"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-111917219.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-111917219.stdout.log",
+      "sha256": "d14f94dc87985e529751bb18225ee879d0b329f0e80428191757c73d8d4729f6"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/request.json",
+      "sha256": "ff4277c2eb54616057b069297be69d9aafdf254d05507c0923da881049e626d5"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/runtime-config.json",
+      "sha256": "ed73ab22f9f2a753679919c08d803a3baeedde65a2d81d2e6985379030a42e59"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-099b912977f94c4a98339dd75ef8de91/acknowledgement.json",
+      "sha256": "a880ecb886228307ca07ad2346e81c0c1c986ec737ecb40f74f1acd6c1345ed1"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-099b912977f94c4a98339dd75ef8de91/request.json",
+      "sha256": "a0e9d576aed27e5d5d047157965bc49f07d113ff5114512e8aab4edb14a0c5a4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-099b912977f94c4a98339dd75ef8de91/runtime-config.json",
+      "sha256": "ed73ab22f9f2a753679919c08d803a3baeedde65a2d81d2e6985379030a42e59"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-64a038b9a4e140518d80242eee42eb8a/acknowledgement.json",
+      "sha256": "6db69027413b3304ea2e82d609f81797912dfec33b640925e71a8a24946b9548"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-64a038b9a4e140518d80242eee42eb8a/request.json",
+      "sha256": "a381dfc682ab0bc43f14385ef2243fe675ab277e75748c3d51c75fa4358159dc"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-64a038b9a4e140518d80242eee42eb8a/runtime-config.json",
+      "sha256": "ed73ab22f9f2a753679919c08d803a3baeedde65a2d81d2e6985379030a42e59"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-e6dd6e51c5774536b6b5614a5157c9e0/acknowledgement.json",
+      "sha256": "d33677709df845f7a9721150695bc16d0848e854e0e212b793c50fa230697194"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-e6dd6e51c5774536b6b5614a5157c9e0/request.json",
+      "sha256": "eff9c9807b241ff25d80ff9d0695abdbf727349318c3c2d0a681e7150b0e783c"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shot-e6dd6e51c5774536b6b5614a5157c9e0/runtime-config.json",
+      "sha256": "ed73ab22f9f2a753679919c08d803a3baeedde65a2d81d2e6985379030a42e59"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shots/_manifest.json",
+      "sha256": "614709632798796c364daaa5aa416a52344358913afeef18319b91e9962f8884"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shots/ue01-cove-from-water.png",
+      "sha256": "143e35677a326e68b40edd6c2f8c8dd91b29003a6c194ae5c2f9193765a6adf7"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shots/ue02-island-from-sea.png",
+      "sha256": "682a87f306133467837b6db4c16eb7867caae6cf2c190e8285f57d429bd0c1a5"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-98f0eb425b974d9cb173b087ed80ad6c/shots/ue03-aerial-into-cove.png",
+      "sha256": "84a8337f304286d661f1070ce43a6b9142c17cfee9ec15567aa4c0f3526772b8"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/logs/capture-LS_Shot_ue01_cove_from_water-20260905-113138983.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/logs/capture-LS_Shot_ue01_cove_from_water-20260905-113138983.stdout.log",
+      "sha256": "4748a7b9ca826a82cbc7a3d1b27551d1e86b6eda6e75994887d788c1840af178"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/logs/capture-LS_Shot_ue02_island_from_sea-20260905-113138983.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/logs/capture-LS_Shot_ue02_island_from_sea-20260905-113138983.stdout.log",
+      "sha256": "d472ae2f8ef24702cf58b2d0d5bc61c03752801407588487d4a907fd5a6540bf"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-113138983.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-113138983.stdout.log",
+      "sha256": "03587b613d0f1d6c4277a2ee4925aa9065ddcd26c6ff7b7479e80b92eecb434f"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/request.json",
+      "sha256": "1ba621b2c8b4da475367d03bff607de0b6dd81981d9af46b8372ce6c4b99401d"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/runtime-config.json",
+      "sha256": "40bc590f62b5155798b183428fa3fe11dea39fa0e12c9b3967803d9c8a3fbd9d"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-15bbe1fd12ad4f929765fc3ed0a8e3df/acknowledgement.json",
+      "sha256": "1e470fe95df730a46f1c87504c7f0152ecbe7c66893552b87d1768b87d81629b"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-15bbe1fd12ad4f929765fc3ed0a8e3df/request.json",
+      "sha256": "89cf4660804d1588237ead396ff0d7d367bdaa4b119ad4ecebfea12a7c546b55"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-15bbe1fd12ad4f929765fc3ed0a8e3df/runtime-config.json",
+      "sha256": "40bc590f62b5155798b183428fa3fe11dea39fa0e12c9b3967803d9c8a3fbd9d"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-3ecc41262f1d492796e9243f6d8673c7/acknowledgement.json",
+      "sha256": "f16a929b09eb544d0b3184351fea58cea0076c85d8954423fe14bd4882044590"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-3ecc41262f1d492796e9243f6d8673c7/request.json",
+      "sha256": "cf89b8f3db6d57fc2d8047abeb9f33314979be4ff418ecf4f1cfe218f6377ce8"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-3ecc41262f1d492796e9243f6d8673c7/runtime-config.json",
+      "sha256": "40bc590f62b5155798b183428fa3fe11dea39fa0e12c9b3967803d9c8a3fbd9d"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-50053751c19e44728fc025fdddb87a45/acknowledgement.json",
+      "sha256": "7f0ee5b6e8b3dafe0786f022e69c88d0c4a3ce279c82a845e0c1f58914f9f3bc"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-50053751c19e44728fc025fdddb87a45/request.json",
+      "sha256": "d180d601f83a6875cfc0270c69c0ec22f91ea0915a66176a7396df602e20d341"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shot-50053751c19e44728fc025fdddb87a45/runtime-config.json",
+      "sha256": "40bc590f62b5155798b183428fa3fe11dea39fa0e12c9b3967803d9c8a3fbd9d"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shots/_manifest.json",
+      "sha256": "397649cec2cd4b77791230dc2644c41ac5858349cc1b7a85f632702c2bdf9415"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shots/ue01-cove-from-water.png",
+      "sha256": "bb1793a845ffbb47a3752ba3cc1614f5c3d0a25b095929c4be58c0091ebc30c9"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shots/ue02-island-from-sea.png",
+      "sha256": "cbc710f09aab935f2d08ada7e90163d897d8d434e2a67869c6be2720aa6543eb"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-b0ff4058694e4e9eb5ef0f86d7f93692/shots/ue03-aerial-into-cove.png",
+      "sha256": "8b9522547523c8d44294cf5e5d0240b29aa4fa3ea3c06c29c1e3ada8ce62f6ae"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/logs/capture-LS_Shot_ue01_cove_from_water-20260905-112721488.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/logs/capture-LS_Shot_ue01_cove_from_water-20260905-112721488.stdout.log",
+      "sha256": "6f237ededc006220ea1612eeca8bcda1f4c3a154b5ec7973ccc79af68d9681c8"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/logs/capture-LS_Shot_ue02_island_from_sea-20260905-112721488.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/logs/capture-LS_Shot_ue02_island_from_sea-20260905-112721488.stdout.log",
+      "sha256": "fddfdddfe2bd45390e0d2c55b42263f491ccb871bac2ff0e0aad38306a7398f7"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-112721488.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-112721488.stdout.log",
+      "sha256": "3dde529fa6df86488b1dd9a97fde9644554d4d20e2c15365bb5cfed989955263"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/request.json",
+      "sha256": "4294d702576adc4021cad7caed83ea881393adc5a8c7cda2bdb5710c9cb6d47e"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/runtime-config.json",
+      "sha256": "c755993f8b8ccddc51a2178a32968ed774121c741b992c4a12518649f7a1fdc9"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-2e5034e95a664d3494b5d31b09f5c666/acknowledgement.json",
+      "sha256": "91ff1677697dd92b232756e59e3ab40c40ae12af6a3eed75705263e95185ae0f"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-2e5034e95a664d3494b5d31b09f5c666/request.json",
+      "sha256": "2751bf8e1c6f2e20043d3f297f9bc611459351e7ac2949441b5ac9c8f2095609"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-2e5034e95a664d3494b5d31b09f5c666/runtime-config.json",
+      "sha256": "c755993f8b8ccddc51a2178a32968ed774121c741b992c4a12518649f7a1fdc9"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-2f07069946524e04b4a0df7598c6ac09/acknowledgement.json",
+      "sha256": "bc20d41f1a399cbbcf57bd4e2cea14715cf48d280c6d57bf1d3bcbb6c9977275"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-2f07069946524e04b4a0df7598c6ac09/request.json",
+      "sha256": "dcd7896d911a6b83f0acb1c1537a8d29783089873414105232e44c2b2bac7552"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-2f07069946524e04b4a0df7598c6ac09/runtime-config.json",
+      "sha256": "c755993f8b8ccddc51a2178a32968ed774121c741b992c4a12518649f7a1fdc9"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-5ae18cf0a43a499dac12f8329b05e3fb/acknowledgement.json",
+      "sha256": "a0caaa5bc3a35d3321d3c3282c1b4833e8c753e074c4065c35275362f7a15bd8"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-5ae18cf0a43a499dac12f8329b05e3fb/request.json",
+      "sha256": "ea9e79858f05b322b21d415b2284b01ea01928e945726638e2f8a6b506a36761"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shot-5ae18cf0a43a499dac12f8329b05e3fb/runtime-config.json",
+      "sha256": "c755993f8b8ccddc51a2178a32968ed774121c741b992c4a12518649f7a1fdc9"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shots/_manifest.json",
+      "sha256": "0ceadf15070b7c52521ebbe4ff7c58a677b9481fab587a7f6202df81574af8e3"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shots/ue01-cove-from-water.png",
+      "sha256": "9ecf9ba74f255e19472918d2c92ae0f3e33993b3b6233fccbd3bfc6324ef602b"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shots/ue02-island-from-sea.png",
+      "sha256": "1fffe951b00f6df4cc8e565486f55102f8ecc3b79ddc1d015bb18c94c215b8bb"
+    },
+    {
+      "path": "diagnostics/null-modes/capture-d698d976a9804e2caf92bcbb9624ec0a/shots/ue03-aerial-into-cove.png",
+      "sha256": "e567a9a4482019076760354a40a25f589bcb076c17628c3edb41a9f3d23cb87a"
+    },
+    {
+      "path": "diagnostics/null-modes/perf-a7e269149d2f46e18ab9d8beda704838/acknowledgement.json",
+      "sha256": "2497b6a6363dea2f5dd3e203cd96fba84fc888153109cf5c8c1c164dc5ba5bfa"
+    },
+    {
+      "path": "diagnostics/null-modes/perf-a7e269149d2f46e18ab9d8beda704838/perf/capture-20260905-113809521.csv",
+      "sha256": "f0cac76713a8285a0e17fb6cfd8621cec736c1d7face4e5d258e383ec9525562"
+    },
+    {
+      "path": "diagnostics/null-modes/perf-a7e269149d2f46e18ab9d8beda704838/perf/logs/probe-20260905-113809521.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4"
+    },
+    {
+      "path": "diagnostics/null-modes/perf-a7e269149d2f46e18ab9d8beda704838/perf/logs/probe-20260905-113809521.stdout.log",
+      "sha256": "ccd98baab2fa5f2ed0aa4f9cd415b3bf08b273d7dbdf504d08d16e75aaf15a34"
+    },
+    {
+      "path": "diagnostics/null-modes/perf-a7e269149d2f46e18ab9d8beda704838/perf/summary-20260905-113809521.json",
+      "sha256": "0b88a2e0c90d55385d544db3126e2cd65bf2788f19720bdb4ebb39dca2fb1da9"
+    },
+    {
+      "path": "diagnostics/null-modes/perf-a7e269149d2f46e18ab9d8beda704838/request.json",
+      "sha256": "6829ba71d8cc6bbd75a1c4700737d4299b7606da361396db78cba2cf3c27d2fe"
+    },
+    {
+      "path": "diagnostics/null-modes/perf-a7e269149d2f46e18ab9d8beda704838/runtime-config.json",
+      "sha256": "ef03b1f620e21255aa9556ec26ebf8f8452e1caec1b4fd57783e667652f98de1"
+    },
+    {
+      "path": "docs/audits/2026-09-05-null-mode-diagnostics/game_tunables.json",
+      "sha256": "0b9f04d0d41df9df68b00028ee1077664b0248b3fcd03695c19e3a4bb4e2dfe0"
+    },
+    {
+      "path": "docs/audits/2026-09-05-test-coverage-13/editor/report.json",
+      "sha256": "860b30c34c2322e8d3b7fd3ba2ef314bd080cc27dedeaf88784fb851aba9c187"
+    },
+    {
+      "path": "gates/mcp/p1a_null_material_reload_20260905/receipt.json",
+      "sha256": "a12886ff24d22565bd771f1e099cc4280f6f46f33118a176b6f44682714d08b2"
+    },
+    {
+      "path": "gates/null_materials.json",
+      "sha256": "5aff57aa660239b9e8d575f6d8e1694fef7d670101e9dfcb4db8f1cf6efc50b5"
+    },
+    {
+      "path": "gates/null_materials_reload.json",
+      "sha256": "afdde783b1091d59502f65db280edb44c03fc87d30b0a1ef0703491b987ac743"
+    },
+    {
+      "path": "gates/p1a1-null-physics-perf-busy.log",
+      "sha256": "36447327defbb5c5b3ab6b4e2c01cb6e8e4133ce8fda5d9dd2b319724490d192"
+    },
+    {
+      "path": "gates/p1a1-null-physics-perf.log",
+      "sha256": "cc398c039218644394fb11232fe89cdc7f727c7f67de99734c71c6b40a676239"
+    },
+    {
+      "path": "scripts/game/null_modes.ps1",
+      "sha256": "80e16dd1b60e3b9116a31a0af820657f40ba08cb92f32f3b746beb16576b402e"
+    },
+    {
+      "path": "scripts/game/null_modes_selftest.ps1",
+      "sha256": "7c07943965676b7dc223a316c4bc842d2375490062c67954c1f4bc8d4688ec09"
+    }
+  ],
+  "limitations": [
+    "Summarizes accepted host receipts; does not rerun their full validators.",
+    "Full-frame RGB differences are descriptive and have no pass threshold.",
+    "Separate runtime processes may differ in time-dependent rendering and simulation.",
+    "No repeated disabled control or region mask: perfect pixel isolation is unproven.",
+    "No visual quality, performance, flight, package or PSVR2 acceptance is implied.",
+    "Hashes bind this checkpoint; later source or artifact changes need new evidence."
+  ]
+}

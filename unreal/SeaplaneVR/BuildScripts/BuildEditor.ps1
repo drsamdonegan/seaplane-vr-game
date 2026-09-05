@@ -1,7 +1,8 @@
 param(
     [string]$EngineRoot = "",
     [ValidateSet("Development", "DebugGame")][string]$Configuration = "Development",
-    [switch]$Clean
+    [switch]$Clean,
+    [switch]$NoUba
 )
 
 . (Join-Path $PSScriptRoot "Common.ps1")
@@ -19,6 +20,7 @@ $BuildArguments = @(
     "-WaitMutex",
     "-NoHotReloadFromIDE"
 )
+if ($NoUba) { $BuildArguments += "-NoUBA" }
 if ($Clean) {
     Invoke-SeaplaneNative -Executable $BuildBat -Arguments ($BuildArguments + @("-clean"))
     Write-Host "EDITOR_CLEAN_DONE $Project"

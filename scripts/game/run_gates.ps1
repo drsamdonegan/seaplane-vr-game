@@ -8,8 +8,9 @@
 param(
     [switch]$SkipBuild,      # skip BuildEditor + automation tests
     [switch]$SkipCapture,    # skip capture_shots (use existing renders\game)
-    [switch]$SkipPerf,       # skip perf_probe (use existing perf\latest.json)
-    [switch]$Packaged        # perf on the packaged exe
+    [switch]$SkipPerf,       # skip perf_probe; cached values remain historical without current input proof
+    [switch]$Packaged,       # perf on the packaged exe
+    [switch]$NoUba          # measured local compiler fallback; disables UBA detouring
 )
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
@@ -17,6 +18,7 @@ $env = $null
 $gatesDir = Join-Path $gameRoot "gates"
 $gates = @()
 $expectedLookGates = @()
+$perfProxy = 0.85
 function Gate($name, $state, $value, $need, $note) {
     $script:gates += [pscustomobject]@{ gate = $name; state = $state; value = "$value"; need = "$need"; note = "$note" }
 }
@@ -32,9 +34,71 @@ function IsTrueBoolean($value) {
 function IsJsonInteger($value) {
     return (($value -is [System.Int32]) -or ($value -is [System.Int64]))
 }
+function Get-PerfField($Object, [string]$Name) {
+    if ($null -eq $Object) { return $null }
+    $property = $Object.PSObject.Properties[$Name]
+    if ($null -eq $property) { return $null }
+    return $property.Value
+}
+function Get-PerfMetricGateRows($Summary, [bool]$RunAttempted = $false, $ChildExit = $null,
+                              [bool]$SummaryFresh = $false, [bool]$Skipped = $false,
+                              [string]$UnavailableReason = "current performance run unavailable",
+                              [double]$Proxy = 0.85) {
+    $ready = $false
+    $reason = $UnavailableReason
+    if ($Skipped) {
+        # perf_probe's cached schema has no complete runtime/source/config input binding.
+        # A file timestamp or an old PASS cannot establish current evidence on -SkipPerf.
+        $reason = "-SkipPerf; cached summary has no verified current runtime/source/config input binding"
+    } elseif ($RunAttempted) {
+        if ($null -eq $ChildExit -or $ChildExit -ne 0) {
+            $reason = "current perf_probe failed/refused (exit $ChildExit); $UnavailableReason"
+        } elseif (-not $SummaryFresh) {
+            $reason = "current perf_probe produced no fresh readable summary; $UnavailableReason"
+        } elseif ((Get-PerfField $Summary 'status') -cne 'PASS' -or
+                  $null -ne (Get-PerfField $Summary 'diagnostic') -or
+                  (Get-PerfField $Summary 'acceptance_eligible') -eq $false -or
+                  @((Get-PerfField $Summary 'errors') | Where-Object { $null -ne $_ }).Count -gt 0) {
+            $reason = "current summary is failed, diagnostic, ineligible or malformed"
+        } else { $ready = $true; $reason = "current successful perf_probe with fresh PASS summary" }
+    }
+    $metrics = @(
+        @('PERF.game.median', 'game', 'median', 7.0),
+        @('PERF.render.median', 'render', 'median', 7.0),
+        @('PERF.gpu.median', 'gpu', 'median', 9.5),
+        @('PERF.frame.p99', 'frame', 'p99', 11.11)
+    )
+    $rows = @()
+    foreach ($metric in $metrics) {
+        $measurement = Get-PerfField (Get-PerfField $Summary 'ms') $metric[1]
+        $number = Get-PerfField $measurement $metric[2]
+        $need = [math]::Round($metric[3] * $Proxy, 2)
+        $state = 'SKIP'; $value = 'UNVERIFIED'; $note = $reason
+        $numeric = ($number -is [int] -or $number -is [long] -or $number -is [single] -or
+                    $number -is [double] -or $number -is [decimal])
+        $valid = $numeric -and -not [double]::IsNaN([double]$number) -and
+                 -not [double]::IsInfinity([double]$number) -and [double]$number -ge 0 -and
+                 (Get-PerfField $measurement 'missing') -ne $true
+        if ($ready -and $valid) {
+            $state = if ($number -le $need) { 'PASS' } else { 'FAIL' }
+            $value = "$number ms"
+            $note = "p95 $(Get-PerfField $measurement 'p95') p99 $(Get-PerfField $measurement 'p99') ($(Get-PerfField $Summary 'label'))"
+            if ($metric[0] -eq 'PERF.frame.p99') { $note = 'spec: p99 < 11.11 ms on device' }
+        } elseif ($ready) {
+            $note = 'current summary metric missing or not a finite nonnegative JSON number'
+        } elseif ($null -ne $number) {
+            $note += "; historical only: $($metric[1]).$($metric[2])=$number ms ($(Get-PerfField $Summary 'label')); excluded from acceptance"
+        }
+        $rows += [pscustomobject]@{ gate = $metric[0]; state = $state; value = $value; need = "<= $need ms"; note = $note }
+    }
+    return [pscustomobject]@{ ready = $ready; reason = $reason; rows = $rows }
+}
 $expectedTests = @(
     [pscustomobject]@{ name = "SeaplaneVR.Audit.UsedMaterialsBridge"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Content.RequiredMaps"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Diagnostics.NullModes.ConfigContract"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Diagnostics.NullModes.HashContract"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Diagnostics.NullModes.ScopeContract"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Input.Pass0Contract"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Smoke.ModuleLoad"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Smoke.RendererBaseline"; context = "editor"; key = "editor" },
@@ -78,8 +142,10 @@ if ($SkipBuild) {
 } elseif (EditorBusy) {
     Gate "BUILD.run" "SKIP" "" "" "another UnrealEditor is running; not launching a second one"
 } else {
+    $coverageArgs = @()
+    if ($NoUba) { $coverageArgs += "-NoUba" }
     $coverageOutput = @(& $shellExe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `
-        (Join-Path $here "run_test_coverage.ps1") 2>&1)
+        (Join-Path $here "run_test_coverage.ps1") @coverageArgs 2>&1)
     $coverageInvocationExit = $LASTEXITCODE
     $buildMarkers = @($coverageOutput | ForEach-Object { "$_" } |
         Where-Object { $_ -match '^TEST_COVERAGE_BUILD exit=\d+ mode=(clean|incremental) provenance_exit=\d+$' })
@@ -142,8 +208,8 @@ if (Test-Path -LiteralPath $coveragePath -PathType Leaf) {
             $coverageArtifact.suite -cne "SeaplaneVR.P1.A1.RequiredAutomation") {
             $coverageIntegrityErrors += "not the schema-3 P1.A1 coverage composite"
         }
-        if ($coverageArtifact.required_test_count -ne 10 -or $coverageTests.Count -ne 10) {
-            $coverageIntegrityErrors += "required inventory is not exactly 10 tests"
+        if ($coverageArtifact.required_test_count -ne 13 -or $coverageTests.Count -ne 13) {
+            $coverageIntegrityErrors += "required inventory is not exactly 13 tests"
         }
         if (-not (EvidenceHashIsCurrent $coverageArtifact.manifest) -or
             [System.IO.Path]::GetFullPath("$($coverageArtifact.manifest.path)") -ine
@@ -209,9 +275,9 @@ if ($null -ne $coverageInvocationExit -and $coverageInvocationExit -ne 0) {
     $coverageStateErrors += "coverage orchestration exited $coverageInvocationExit"
 }
 $coverageState = if ($coverageStateErrors.Count -eq 0) { "PASS" } else { "FAIL" }
-Gate "TEST.coverage" $coverageState "$($coverageTests.Count)/10 named tests" "10/10 current" `
+Gate "TEST.coverage" $coverageState "$($coverageTests.Count)/13 named tests" "13/13 current" `
     $(if ($coverageStateErrors.Count -eq 0) {
-        "seven editor/common plus three exact client-context runs; product result $($coverageArtifact.product_result)"
+        "ten editor/common plus three exact client-context runs; product result $($coverageArtifact.product_result)"
     } else { $coverageStateErrors -join "; " })
 
 foreach ($expected in $expectedTests) {
@@ -341,8 +407,15 @@ Gate "LOOK.capture_age" $lookAgeState $lookAgeValue $lookAgeNeed $lookAgeNote
 
 # ---- 4. perf (G-PERF): emulated-stereo proxy vs GAME-PLAN section 5.K budget at 85% ----------
 $perfJson = Join-Path $gameRoot "perf\latest.json"
+$perfAttempted = $false
+$perfExit = $null
+$perfStartedUtc = $null
+$perfUnavailableReason = "current performance run unavailable"
 if (-not $SkipPerf) {
-    if (EditorBusy) { Gate "PERF.run" "SKIP" "" "" "another UnrealEditor is running" }
+    if (EditorBusy) {
+        $perfUnavailableReason = "another UnrealEditor is running"
+        Gate "PERF.run" "SKIP" "" "" $perfUnavailableReason
+    }
     else {
         # perf_probe intentionally uses `exit 3` for a refused launch. Run it in a child shell so
         # that refusal cannot terminate this gate runner before the complete report is written.
@@ -351,42 +424,30 @@ if (-not $SkipPerf) {
         $perfStartedUtc = [DateTime]::UtcNow
         $shellExe = (Get-Process -Id $PID).Path
         $perfScript = Join-Path $here "perf_probe.ps1"
+        $perfAttempted = $true
         $perfOutput = @(& $shellExe -NoProfile -NonInteractive -File $perfScript @pa 2>&1)
         $perfExit = $LASTEXITCODE
-        $perfFreshPass = $false
-        if ($perfExit -eq 0 -and (Test-Path -LiteralPath $perfJson -PathType Leaf) -and
-            (Get-Item -LiteralPath $perfJson).LastWriteTimeUtc -ge $perfStartedUtc) {
-            try {
-                $freshPerf = Get-Content -LiteralPath $perfJson -Raw | ConvertFrom-Json
-                $perfFreshPass = ($freshPerf.status -eq "PASS")
-            } catch { $perfFreshPass = $false }
-        }
-        if ($perfFreshPass) {
-            Gate "PERF.run" "PASS" "exit $perfExit" "fresh PASS summary" "perf_probe.ps1 completed"
-        } else {
-            $perfLastLine = @($perfOutput | ForEach-Object { "$_" } | Where-Object { $_.Trim() }) |
-                Select-Object -Last 1
-            Gate "PERF.run" "FAIL" "exit $perfExit" "fresh PASS summary" $perfLastLine
-        }
+        $perfUnavailableReason = [string](@($perfOutput | ForEach-Object { "$_" } | Where-Object { $_.Trim() }) |
+            Select-Object -Last 1)
     }
 } else { Gate "PERF.run" "SKIP" "" "" "-SkipPerf" }
-if (Test-Path $perfJson) {
-    $pf = Get-Content $perfJson -Raw | ConvertFrom-Json
-    $budget = @{ game = 7.0; render = 7.0; gpu = 9.5 }        # medians, ms, from the spec section 6.5
-    $proxy = 0.85                                              # emulation under-reports; calibrated at track A L2
-    $cal = Join-Path $gameRoot "perf\calibration.json"
-    if (Test-Path $cal) { $proxy = (Get-Content $cal -Raw | ConvertFrom-Json).proxy_factor }
-    foreach ($k in $budget.Keys) {
-        $m = $pf.ms.$k
-        if ($null -eq $m -or $m.missing) { Gate "PERF.$k.median" "SKIP" "" "" "column missing in CSV" ; continue }
-        $need = [math]::Round($budget[$k] * $proxy, 2)
-        Gate "PERF.$k.median" $(if ($m.median -le $need) { "PASS" } else { "FAIL" }) "$($m.median) ms" "<= $need ms" ("p95 " + $m.p95 + " p99 " + $m.p99 + " (" + $pf.label + ")")
-    }
-    $fr = $pf.ms.frame
-    if ($fr -and -not $fr.missing) {
-        Gate "PERF.frame.p99" $(if ($fr.p99 -le [math]::Round(11.11 * $proxy, 2)) { "PASS" } else { "FAIL" }) "$($fr.p99) ms" ("<= " + [math]::Round(11.11 * $proxy, 2) + " ms") "spec: p99 < 11.11 ms on device"
-    }
-} else { Gate "PERF.latest" "SKIP" "" "" "no perf\latest.json yet (P0.A2)" }
+$pf = $null
+$perfSummaryFresh = $false
+if (Test-Path -LiteralPath $perfJson -PathType Leaf) {
+    try {
+        $pf = Get-Content -LiteralPath $perfJson -Raw | ConvertFrom-Json
+        $perfSummaryFresh = $perfAttempted -and (Get-Item -LiteralPath $perfJson).LastWriteTimeUtc -ge $perfStartedUtc
+    } catch { $perfUnavailableReason += "; summary could not be parsed" }
+} else { $perfUnavailableReason += "; no perf\latest.json" }
+$cal = Join-Path $gameRoot "perf\calibration.json"
+if (Test-Path $cal) { $perfProxy = (Get-Content $cal -Raw | ConvertFrom-Json).proxy_factor }
+$perfDecision = Get-PerfMetricGateRows -Summary $pf -RunAttempted $perfAttempted -ChildExit $perfExit `
+    -SummaryFresh $perfSummaryFresh -Skipped ([bool]$SkipPerf) -UnavailableReason $perfUnavailableReason -Proxy $perfProxy
+if ($perfAttempted) {
+    Gate "PERF.run" $(if ($perfDecision.ready) { "PASS" } else { "FAIL" }) "exit $perfExit" `
+        "fresh eligible PASS summary" $perfDecision.reason
+}
+foreach ($row in $perfDecision.rows) { Gate $row.gate $row.state $row.value $row.need $row.note }
 
 # ---- 5. G-VR-0: strict generated input/replay and rendered stereo composites -------------------
 $inputContractPath = Join-Path $gatesDir "input_contract.json"
@@ -916,6 +977,23 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
 } catch {
     Gate "RUNNER.error" "FAIL" "" "complete gate traversal" $_.Exception.Message
 } finally {
+    # Preserve all four numeric identities even if an earlier stage or malformed file aborted traversal.
+    $perfFallback = Get-PerfMetricGateRows -UnavailableReason "runner stopped before current performance evidence was verified" -Proxy $perfProxy
+    foreach ($row in $perfFallback.rows) {
+        if (@($gates | Where-Object { $_.gate -eq $row.gate }).Count -eq 0) {
+            Gate $row.gate $row.state $row.value $row.need $row.note
+        }
+    }
+    # Product acceptance is not implied by test counts, graded stills or a successful cook.
+    # P1.I/J and the final visual/device review must replace these explicit pending rows.
+    if (@($gates | Where-Object { $_.gate -eq "G-VISUAL" }).Count -eq 0) {
+        Gate "G-VISUAL" "SKIP" "UNVERIFIED" "current route/stereo visual review and user acceptance" `
+            "Formal current review pending; inspected historical diagnostics remain below target. See docs/audits/2026-09-05-execution-audit.md."
+    }
+    if (@($gates | Where-Object { $_.gate -eq "G-JOURNEY" }).Count -eq 0) {
+        Gate "G-JOURNEY" "SKIP" "UNVERIFIED" "three integrations plus current packaged PSVR2/Sense journey" `
+            "Shore/boarding/physical Sense controls remain incomplete; no packaged headset journey is evidenced. See GAME-PLAN and runtime spec."
+    }
     if ($expectedLookGates.Count -eq 55) {
         $gates = @(Complete-LookGateInventory -Catalogue $expectedLookGates -Rows $gates)
     } else {
@@ -923,7 +1001,7 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
             "LOOK catalogue could not be loaded; report inventory is incomplete"
     }
     if (@($gates | Where-Object { $_.gate -eq "TEST.coverage" }).Count -eq 0) {
-        Gate "TEST.coverage" "FAIL" "runner aborted" "10/10 current" `
+        Gate "TEST.coverage" "FAIL" "runner aborted" "13/13 current" `
             "run_gates stopped before exact Automation coverage could be evaluated"
     }
     foreach ($expected in $expectedTests) {

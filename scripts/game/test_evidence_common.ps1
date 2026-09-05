@@ -1,6 +1,26 @@
 # Shared fail-closed input snapshot helpers for the P1.A1 Automation launchers.
 # The caller must define $gameRoot before dot-sourcing this file.
 
+function Invoke-NativeCapture([string]$Executable, [string[]]$Arguments = @()) {
+    # Windows PowerShell 5.1 promotes redirected native stderr to NativeCommandError when
+    # the caller uses Stop. Expected nonzero validator/test exits must remain inspectable.
+    $previousErrorAction = $ErrorActionPreference
+    $captured = @()
+    $nativeExit = $null
+    try {
+        $ErrorActionPreference = "Continue"
+        $captured = @(& $Executable @Arguments 2>&1)
+        $nativeExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previousErrorAction
+    }
+    if ($null -eq $nativeExit) { throw "Native command produced no exit code: $Executable" }
+    return [pscustomobject]@{
+        exit_code = [int]$nativeExit
+        output = @($captured | ForEach-Object { "$_" })
+    }
+}
+
 function Get-Sha256Shared([string]$Path) {
     $stream = [System.IO.File]::Open($Path, [System.IO.FileMode]::Open,
         [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)

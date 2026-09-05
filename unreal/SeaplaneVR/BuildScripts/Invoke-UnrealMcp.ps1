@@ -69,8 +69,11 @@ $body = @{
 } | ConvertTo-Json -Depth 30 -Compress
 $response = Invoke-RestMethod -Uri $Endpoint -Method Post `
     -Headers $sessionHeaders -ContentType "application/json" -Body $body
-if ($null -ne $response.error) {
+if ($null -ne $response.PSObject.Properties['error'] -and $null -ne $response.error) {
     throw ($response.error | ConvertTo-Json -Depth 10 -Compress)
+}
+if ($null -ne $response.result.PSObject.Properties['isError'] -and $response.result.isError) {
+    throw ($response.result | ConvertTo-Json -Depth 30 -Compress)
 }
 foreach ($content in @($response.result.content)) {
     if ($content.type -eq "text") {

@@ -1,0 +1,119 @@
+UE candidate: 5.8.2 at C:\Program Files\Epic Games\UE_5.8
+UE candidate: 5.8.2 at C:\Program Files\Epic Games\UE_5.8
+ENGINE_API_AUDIT_DONE C:\Program Files\Epic Games\UE_5.8
+> C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA -clean
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA -clean
+Cleaning SeaplaneVREditor binaries...
+Trace written to file C:\Users\User\AppData\Local\UnrealBuildTool\Trace.uba with size 618b
+EDITOR_CLEAN_DONE C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject
+> C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA
+Log file: C:\Users\User\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+Creating makefile for SeaplaneVREditor (no existing makefile)
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Building SeaplaneVREditor...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35228 toolchain (C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from SeaplaneVRGauntlet unity file: SeaplaneVRGauntlet.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 40 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.91 GB physical, 31.5 GB/40.55 GB committed
+  UBA Storage capacity 40 GB
+[1/40] Compile Resource [x64] Default.rc2 [NoUba]
+[2/40] Compile Resource [x64] Default.rc2 [NoUba]
+[3/40] Compile Resource [x64] Default.rc2 [NoUba]
+[4/40] Compile Resource [x64] Default.rc2 [NoUba]
+[5/40] Compile [x64] SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.cpp [NoUba]
+[6/40] Compile [x64] PerModuleInline.gen.cpp [NoUba]
+[7/40] Compile [x64] SeaplaneVROpenXRDiagnostics.cpp [NoUba]
+[8/40] Link [x64] UnrealEditor-SeaplaneVROpenXRDiagnostics.lib [NoUba]
+[9/40] Compile [x64] FlightInputRouterComponent.cpp [NoUba]
+[10/40] Compile [x64] Module.SeaplaneVR.gen.cpp [NoUba]
+[11/40] Compile [x64] PerModuleInline.gen.cpp [NoUba]
+[12/40] Compile [x64] SeaplaneAircraft.cpp [NoUba]
+[13/40] Compile [x64] SeaplaneFlightGameMode.cpp [NoUba]
+[14/40] Compile [x64] SeaplaneFlightModelComponent.cpp [NoUba]
+[15/40] Compile [x64] SeaplaneHydrodynamicsComponent.cpp [NoUba]
+[16/40] Compile [x64] SeaplaneNullModeSubsystem.cpp [NoUba]
+[17/40] Compile [x64] SeaplaneScriptedPilot.cpp [NoUba]
+[18/40] Compile [x64] SeaplaneVR.cpp [NoUba]
+[19/40] Compile [x64] SeaplaneVRGameModeBase.cpp [NoUba]
+[20/40] Compile [x64] WaterSurfaceSubsystem.cpp [NoUba]
+[21/40] Link [x64] UnrealEditor-SeaplaneVR.lib [NoUba]
+[22/40] Compile [x64] FlightSmokeTest.cpp [NoUba]
+[23/40] Compile [x64] InputContractTest.cpp [NoUba]
+[24/40] Compile [x64] Module.SeaplaneVRTests.gen.cpp [NoUba]
+[25/40] Compile [x64] NullModeTest.cpp [NoUba]
+[26/40] Compile [x64] PerModuleInline.gen.cpp [NoUba]
+[27/40] Compile [x64] SeaplaneAuditLibrary.cpp [NoUba]
+[28/40] Compile [x64] SeaplaneChaosRegressionProbe.cpp [NoUba]
+[29/40] Compile [x64] SeaplaneChaosRegressionTest.cpp [NoUba]
+[30/40] Compile [x64] SeaplaneVRTests.cpp [NoUba]
+[31/40] Compile [x64] WaterProviderTest.cpp [NoUba]
+[32/40] Link [x64] UnrealEditor-SeaplaneVRTests.lib [NoUba]
+[33/40] Compile [x64] Module.SeaplaneVRGauntlet.cpp [NoUba]
+[34/40] Compile [x64] SeaplaneVRGauntlet.cpp [NoUba]
+[35/40] Link [x64] UnrealEditor-SeaplaneVRGauntlet.lib [NoUba]
+[36/40] Link [x64] UnrealEditor-SeaplaneVRGauntlet.dll [NoUba]
+[37/40] Link [x64] UnrealEditor-SeaplaneVRTests.dll [NoUba]
+[38/40] Link [x64] UnrealEditor-SeaplaneVROpenXRDiagnostics.dll [NoUba]
+[39/40] Link [x64] UnrealEditor-SeaplaneVR.dll [NoUba]
+[40/40] WriteMetadata SeaplaneVREditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 93.89 seconds
+Output binary: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 104.37 seconds
+Trace written to file C:\Users\User\AppData\Local\UnrealBuildTool\Trace.uba with size 16.7kb
+EDITOR_BUILD_DONE C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject
+TEST_BUILD_PROVENANCE PASS C:\Users\User\Desktop\seaplane-vr-game\gates\test_build_provenance.json e85bd02c2cddb9320e83710ce938299b2d7f70932927c0861c7ddc8067eb31b6
+TEST_COVERAGE_BUILD exit=0 mode=clean provenance_exit=0
+> C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject" -unattended -nop4 -NullRHI -nosplash -stdout -FullStdOutLogOutput -ExecCmds="Automation RunTests SeaplaneVR;Quit" -ReportExportPath="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\AutomationReports\editor_tests\editor" -TestExit="Automation Test Queue Empty" -log
+EDITOR_TEST_EVIDENCE PASS SeaplaneVR C:\Users\User\Desktop\seaplane-vr-game\gates\editor_tests\editor.json
+  Success  SeaplaneVR.Audit.UsedMaterialsBridge errors=0 warnings=0
+  Success  SeaplaneVR.Content.RequiredMaps errors=0 warnings=0
+  Success  SeaplaneVR.Diagnostics.NullModes.ConfigContract errors=0 warnings=0
+  Success  SeaplaneVR.Diagnostics.NullModes.HashContract errors=0 warnings=0
+  Success  SeaplaneVR.Diagnostics.NullModes.ScopeContract errors=0 warnings=0
+  Success  SeaplaneVR.Input.Pass0Contract errors=0 warnings=0
+  Success  SeaplaneVR.Smoke.ModuleLoad errors=0 warnings=0
+  Success  SeaplaneVR.Smoke.RendererBaseline errors=0 warnings=0
+  Success  SeaplaneVR.Smoke.XRPluginPolicy errors=0 warnings=0
+  Success  SeaplaneVR.Water.FlatProvider errors=0 warnings=0
+TEST_COVERAGE_EDITOR exit=0
+> C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject" /Game/SeaplaneVR/Maps/L_FlightTest -game -unattended -nop4 -nosplash -nosound -stdout -FullStdOutLogOutput -ExecCmds="Automation RunTests SeaplaneVR.Flight.Smoke;Quit" -ReportExportPath="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\AutomationReports\client_tests\flight_smoke" -TestExit="Automation Test Queue Empty" -log -NullRHI
+CLIENT_TEST_EVIDENCE FAIL SeaplaneVR.Flight.Smoke C:\Users\User\Desktop\seaplane-vr-game\gates\client_tests\flight_smoke.json
+  Fail     SeaplaneVR.Flight.Smoke errors=3 warnings=0
+TEST_COVERAGE_CLIENT flight_smoke exit=1
+> C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject" /Game/SeaplaneVR/Maps/L_FlightTest -game -unattended -nop4 -nosplash -nosound -stdout -FullStdOutLogOutput -ExecCmds="Automation RunTests SeaplaneVR.Input.Pass0Replay;Quit" -ReportExportPath="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\AutomationReports\client_tests\input_pass0_replay" -TestExit="Automation Test Queue Empty" -log -NullRHI
+CLIENT_TEST_EVIDENCE PASS SeaplaneVR.Input.Pass0Replay C:\Users\User\Desktop\seaplane-vr-game\gates\client_tests\input_pass0_replay.json
+  Success  SeaplaneVR.Input.Pass0Replay errors=0 warnings=0
+TEST_COVERAGE_CLIENT input_pass0_replay exit=0
+> C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject" /Game/SeaplaneVR/Maps/L_FlightTest -game -unattended -nop4 -nosplash -nosound -stdout -FullStdOutLogOutput -ExecCmds="Automation RunTests SeaplaneVR.Smoke.ChaosLifetime;Quit" -ReportExportPath="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\AutomationReports\client_tests\smoke_chaos_lifetime" -TestExit="Automation Test Queue Empty" -log -NullRHI
+CLIENT_TEST_EVIDENCE PASS SeaplaneVR.Smoke.ChaosLifetime C:\Users\User\Desktop\seaplane-vr-game\gates\client_tests\smoke_chaos_lifetime.json
+  Success  SeaplaneVR.Smoke.ChaosLifetime errors=0 warnings=0
+TEST_COVERAGE_CLIENT smoke_chaos_lifetime exit=0
+TEST_COVERAGE coverage=PASS product=FAIL required=13
+  editor Success      SeaplaneVR.Audit.UsedMaterialsBridge (editor)
+  editor Success      SeaplaneVR.Content.RequiredMaps (editor)
+  editor Success      SeaplaneVR.Diagnostics.NullModes.ConfigContract (editor)
+  editor Success      SeaplaneVR.Diagnostics.NullModes.HashContract (editor)
+  editor Success      SeaplaneVR.Diagnostics.NullModes.ScopeContract (editor)
+  editor Success      SeaplaneVR.Input.Pass0Contract (editor)
+  editor Success      SeaplaneVR.Smoke.ModuleLoad (editor)
+  editor Success      SeaplaneVR.Smoke.RendererBaseline (editor)
+  editor Success      SeaplaneVR.Smoke.XRPluginPolicy (editor)
+  editor Success      SeaplaneVR.Water.FlatProvider (editor)
+  client Fail         SeaplaneVR.Flight.Smoke (flight_smoke)
+  client Success      SeaplaneVR.Input.Pass0Replay (input_pass0_replay)
+  client Success      SeaplaneVR.Smoke.ChaosLifetime (smoke_chaos_lifetime)
+TEST_COVERAGE_EVIDENCE C:\Users\User\Desktop\seaplane-vr-game\gates\test_coverage.json 693124d54468eba5ba23d2094a78f9cf211dbbc414b4dfe4b0c6b5ab446a1d63
+TEST_COVERAGE_COMPOSITE exit=0 path=C:\Users\User\Desktop\seaplane-vr-game\gates\test_coverage.json

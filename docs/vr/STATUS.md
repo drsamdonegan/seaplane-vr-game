@@ -1,5 +1,18 @@
 # VR implementation status
 
+## Current pointer — 2026-09-05
+
+Live queue: [GAME-STATE](../../../Seaplanes/docs/goals/GAME-STATE.md).
+Current order: [GAME-RUNBOOK](../../../Seaplanes/docs/goals/GAME-RUNBOOK.md).
+Evidence review: [execution audit](../audits/2026-09-05-execution-audit.md).
+Pass 1 has begun; world/aircraft/flight/package/performance still carry parked Pass 0 causes.
+The complete PSVR2 shore-to-flight experience and target visual quality are not verified.
+The 07:05 whole-suite snapshot is 60 PASS / 32 FAIL / 1 SKIP / 1 INFO, with known
+freshness/context-coverage limitations. Later individual tests do not replace that snapshot.
+Use the runtime spec for system contracts, not the old phase order or gate progression below.
+
+## Historical status — 2026-08-29
+
 Last updated: 2026-08-29, Australia/Sydney.
 
 Current gate: `G2_PSVR2_OPENXR` — **implementation can proceed; physical headset qualification is pending because the HMD is currently disconnected**.
@@ -61,7 +74,7 @@ items. Runtime scripts target only their declared generated artifact directory.
 | G0 Source truth | Passed | Current immutable artifact `island-6a94452fb58f8072`; 43 hashes validated; 22 sectors; 3,437,477 render triangles; single-world sheet reviewed |
 | G1 Packaged shell | Passed | UE 5.8.2 build; 4/4 editor tests; 4/4 packaged tests including Chaos lifetime; D3D11/SM5 packaged launch exited cleanly; manual review found zero project-owned warnings/errors |
 | G2 PSVR2 OpenXR | In progress / hardware pending | SteamVR 2.16.7 is the active OpenXR runtime and both Sense controllers are present; the PS VR2 HMD is disconnected, so stereo/pose/input/haptic proof still requires a connected headset |
-| G3–G17 | Not started | Follow the implementation plan in order |
+| G3–G17 (historical snapshot) | Not started as of 2026-08-29 | Current work follows GAME-RUNBOOK; see GAME-STATE |
 
 ## Current external gate blockers
 

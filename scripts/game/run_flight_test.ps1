@@ -244,10 +244,17 @@ if (Test-FileFresh $indexPath $startedUtc) {
             }
         })
         $reportExact = $tests.Count -eq 1 -and $tests[0].path -ceq $Filter
-        $reportTerminal = $reportExact -and $tests[0].state -notmatch "^(NotRun|Skipped|InProcess|)$"
-        $terminalCount = [int]$reportObject.succeeded + [int]$reportObject.succeededWithWarnings +
-            [int]$reportObject.failed + [int]$reportObject.notRun
-        $reportCountsConsistent = $terminalCount -eq $tests.Count -and [int]$reportObject.notRun -eq 0
+        $reportTerminal = $reportExact -and @("Success", "Fail") -ccontains $tests[0].state
+        $reportCountsConsistent =
+            [int]$reportObject.succeeded -eq @($tests | Where-Object {
+                $_.state -ceq "Success" -and $_.warnings -eq 0
+            }).Count -and
+            [int]$reportObject.succeededWithWarnings -eq @($tests | Where-Object {
+                $_.state -ceq "Success" -and $_.warnings -gt 0
+            }).Count -and
+            [int]$reportObject.failed -eq @($tests | Where-Object { $_.state -ceq "Fail" }).Count -and
+            [int]$reportObject.notRun -eq @($tests | Where-Object { $_.state -ceq "NotRun" }).Count -and
+            [int]$reportObject.inProcess -eq @($tests | Where-Object { $_.state -ceq "InProcess" }).Count
     } catch {
         $launchError = $(if ($launchError) { "$launchError; invalid report: $($_.Exception.Message)" } else {
             "invalid report: $($_.Exception.Message)"

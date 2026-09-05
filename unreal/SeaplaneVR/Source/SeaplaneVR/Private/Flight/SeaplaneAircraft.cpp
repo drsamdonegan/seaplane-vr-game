@@ -4,10 +4,12 @@
 #include "Components/BoxComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Diagnostics/SeaplaneNullModeSubsystem.h"
 #include "UObject/ConstructorHelpers.h"
 #include "Engine/Engine.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/World.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Flight/FlightInputRouterComponent.h"
@@ -160,6 +162,10 @@ void ASeaplaneAircraft::BeginPlay()
     ConfigureSeatedTracking();
     FlightModel->Configure(PhysicsBody, Data, InputRouter, Hydro);
     ScriptedPilot->SetTarget(InputRouter);
+    if (USeaplaneNullModeSubsystem* NullModes = GetWorld()->GetSubsystem<USeaplaneNullModeSubsystem>())
+    {
+        NullModes->ApplyToAircraft(*this);
+    }
 
     FString AutoFlyPath;
     if (FParse::Value(FCommandLine::Get(), TEXT("AutoFly="), AutoFlyPath) || FParse::Param(FCommandLine::Get(), TEXT("AutoFly")))

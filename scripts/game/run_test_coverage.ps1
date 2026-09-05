@@ -2,6 +2,7 @@
 param(
     [switch]$SkipBuild,
     [switch]$ValidateOnly,
+    [switch]$NoUba,
     [int]$TimeoutSec = 900
 )
 
@@ -13,16 +14,18 @@ $gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
 $manifestPath = Join-Path $here "required_tests.json"
 $validatorPath = Join-Path $here "test_coverage.py"
 $configPath = Join-Path $here "env.json"
+$snapshotHarnessPath = Join-Path $here "test_evidence_common.ps1"
 $outputPath = Join-Path $gameRoot "gates\test_coverage.json"
 $buildProvenancePath = Join-Path $gameRoot "gates\test_build_provenance.json"
+$buildInputSnapshotPath = Join-Path $gameRoot "gates\test_build_inputs.pending.json"
 $shellExe = (Get-Process -Id $PID).Path
 Remove-Item -LiteralPath $outputPath -Force -ErrorAction SilentlyContinue
 
 function Invoke-OwnedScript([string]$ScriptPath, [string[]]$Arguments) {
-    $captured = @(& $shellExe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $ScriptPath @Arguments 2>&1)
-    $childExit = $LASTEXITCODE
-    foreach ($line in $captured) { Write-Host "$line" }
-    return [pscustomobject]@{ exit_code = [int]$childExit; output = @($captured | ForEach-Object { "$_" }) }
+    $child = Invoke-NativeCapture $shellExe `
+        (@("-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", $ScriptPath) + $Arguments)
+    foreach ($line in $child.output) { Write-Host "$line" }
+    return $child
 }
 
 function Resolve-OwnedPath([string]$RelativePath) {
@@ -37,10 +40,11 @@ function Resolve-OwnedPath([string]$RelativePath) {
 
 if ($TimeoutSec -lt 30 -or $TimeoutSec -gt 1800) { throw "TimeoutSec must be between 30 and 1800 seconds." }
 foreach ($required in @($manifestPath,$validatorPath,$configPath,
-        (Join-Path $here "test_evidence_common.ps1"),(Join-Path $here "run_editor_tests.ps1"),
+        $snapshotHarnessPath,(Join-Path $here "run_editor_tests.ps1"),
         (Join-Path $here "run_flight_test.ps1"))) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) { throw "Required coverage input is missing: $required" }
 }
+. $snapshotHarnessPath
 
 $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
 $config = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
@@ -66,6 +70,9 @@ $expectedClients = @(
 $expectedEditorTests = @(
     "SeaplaneVR.Audit.UsedMaterialsBridge",
     "SeaplaneVR.Content.RequiredMaps",
+    "SeaplaneVR.Diagnostics.NullModes.ConfigContract",
+    "SeaplaneVR.Diagnostics.NullModes.HashContract",
+    "SeaplaneVR.Diagnostics.NullModes.ScopeContract",
     "SeaplaneVR.Input.Pass0Contract",
     "SeaplaneVR.Smoke.ModuleLoad",
     "SeaplaneVR.Smoke.RendererBaseline",
@@ -74,8 +81,8 @@ $expectedEditorTests = @(
 )
 if ([int]$manifest.schema_version -ne 1 -or "$($manifest.editor.filter)" -cne "SeaplaneVR" -or
     "$($manifest.editor.evidence)" -cne "gates/editor_tests/editor.json" -or
-    @($manifest.editor.tests).Count -ne 7 -or @($manifest.clients).Count -ne 3) {
-    throw "required_tests.json does not contain the exact P1.A1 7-editor/3-client contract"
+    @($manifest.editor.tests).Count -ne 10 -or @($manifest.clients).Count -ne 3) {
+    throw "required_tests.json does not contain the exact P1.A1 10-editor/3-client contract"
 }
 for ($index = 0; $index -lt $expectedEditorTests.Count; $index++) {
     if ("$($manifest.editor.tests[$index].name)" -cne $expectedEditorTests[$index]) {
@@ -91,9 +98,10 @@ foreach ($expectedClient in $expectedClients) {
 }
 
 if (-not $ValidateOnly) {
-    $provenanceCheckOutput = @(& $configPython $validatorPath --game-root $gameRoot `
-        --manifest $manifestPath --validate-build-provenance 2>&1)
-    $provenanceCheckExit = $LASTEXITCODE
+    $provenanceCheck = Invoke-NativeCapture $configPython @($validatorPath, "--game-root", $gameRoot,
+        "--manifest", $manifestPath, "--validate-build-provenance")
+    $provenanceCheckOutput = $provenanceCheck.output
+    $provenanceCheckExit = $provenanceCheck.exit_code
     if ($provenanceCheckExit -eq 2) {
         throw "required_tests.json or build-provenance configuration is invalid: $($provenanceCheckOutput -join '; ')"
     }
@@ -109,23 +117,51 @@ if (-not $ValidateOnly) {
     if (-not $SkipBuild) {
         $engineRoot = Split-Path "$($config.ue)" -Parent
         $buildArguments = @("-EngineRoot", $engineRoot)
-        $buildMode = "incremental"
-        if (-not $provenanceCurrent) {
-            $buildArguments += "-Clean"
-            $buildMode = "clean"
-        }
-        Remove-Item -LiteralPath $buildProvenancePath -Force -ErrorAction SilentlyContinue
-        $build = Invoke-OwnedScript (Join-Path $gameRoot "unreal\SeaplaneVR\BuildScripts\BuildEditor.ps1") `
-            $buildArguments
+        if ($NoUba) { $buildArguments += "-NoUba" }
+        $buildMode = "clean"
+        $buildExit = 3
         $stampExit = 3
-        if ($build.exit_code -eq 0) {
-            $stampOutput = @(& $configPython $validatorPath --game-root $gameRoot `
-                --manifest $manifestPath --write-build-provenance 2>&1)
-            $stampExit = $LASTEXITCODE
-            foreach ($line in $stampOutput) { Write-Output "$line" }
+        Remove-Item -LiteralPath $buildInputSnapshotPath -Force -ErrorAction SilentlyContinue
+        try {
+            $snapshot = Invoke-NativeCapture $configPython @($validatorPath, "--game-root", $gameRoot,
+                "--manifest", $manifestPath, "--write-build-input-snapshot",
+                "--prebuild-snapshot", $buildInputSnapshotPath)
+            foreach ($line in $snapshot.output) { Write-Output "$line" }
+            if ($snapshot.exit_code -eq 0) {
+                # Revalidate the old stamp against the just-snapshotted bytes. If anything changed
+                # since the initial preflight, force a clean build before trusting new products.
+                $atBuildCheck = Invoke-NativeCapture $configPython @($validatorPath, "--game-root", $gameRoot,
+                    "--manifest", $manifestPath, "--validate-build-provenance")
+                if ($atBuildCheck.exit_code -eq 0) {
+                    $buildMode = "incremental"
+                } else {
+                    $buildArguments += "-Clean"
+                    $buildMode = "clean"
+                }
+                if ($atBuildCheck.exit_code -eq 2) {
+                    foreach ($line in $atBuildCheck.output) { Write-Output "$line" }
+                    $stampExit = 2
+                } else {
+                    Remove-Item -LiteralPath $buildProvenancePath -Force -ErrorAction SilentlyContinue
+                    $build = Invoke-OwnedScript (Join-Path $gameRoot "unreal\SeaplaneVR\BuildScripts\BuildEditor.ps1") `
+                        $buildArguments
+                    $buildExit = $build.exit_code
+                    if ($build.exit_code -eq 0) {
+                        $stamp = Invoke-NativeCapture $configPython @($validatorPath, "--game-root", $gameRoot,
+                            "--manifest", $manifestPath, "--write-build-provenance",
+                            "--prebuild-snapshot", $buildInputSnapshotPath)
+                        $stampExit = $stamp.exit_code
+                        foreach ($line in $stamp.output) { Write-Output "$line" }
+                    }
+                }
+            } else {
+                $stampExit = $snapshot.exit_code
+            }
+        } finally {
+            Remove-Item -LiteralPath $buildInputSnapshotPath -Force -ErrorAction SilentlyContinue
         }
-        $buildReady = $build.exit_code -eq 0 -and $stampExit -eq 0
-        Write-Output "TEST_COVERAGE_BUILD exit=$($build.exit_code) mode=$buildMode provenance_exit=$stampExit"
+        $buildReady = $buildExit -eq 0 -and $stampExit -eq 0
+        Write-Output "TEST_COVERAGE_BUILD exit=$buildExit mode=$buildMode provenance_exit=$stampExit"
     } else {
         $buildReady = $provenanceCurrent
         Write-Output "TEST_COVERAGE_BUILD exit=$(if ($buildReady) { 0 } else { 3 }) mode=skip provenance_exit=$provenanceCheckExit"
@@ -148,9 +184,10 @@ if (-not $ValidateOnly) {
 
 $validatorStartedUtc = [DateTime]::UtcNow
 Remove-Item -LiteralPath $outputPath -Force -ErrorAction SilentlyContinue
-$validatorOutput = @(& $configPython $validatorPath --game-root $gameRoot `
-    --manifest $manifestPath --out $outputPath 2>&1)
-$validatorExit = $LASTEXITCODE
+$validator = Invoke-NativeCapture $configPython @($validatorPath, "--game-root", $gameRoot,
+    "--manifest", $manifestPath, "--out", $outputPath)
+$validatorOutput = $validator.output
+$validatorExit = $validator.exit_code
 foreach ($line in $validatorOutput) { Write-Output "$line" }
 $markerValid = $false
 if (Test-Path -LiteralPath $outputPath -PathType Leaf) {

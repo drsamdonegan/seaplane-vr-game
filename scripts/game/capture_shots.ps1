@@ -3,7 +3,9 @@
 # The three outputs are one transaction: old captures remain untouched unless every new shot
 # completes, validates as 1920x1080, and its log is clean. -BuildSequences regenerates the
 # camera assets; -Force explicitly replaces an already-fresh set.
-param([switch]$BuildSequences, [switch]$Force)
+param([switch]$BuildSequences, [switch]$Force,
+      [ValidateSet("disabled", "water_hidden", "vegetation_hidden", "rock_unlit", "flat_water", "physics_kinematic")]
+      [string]$DiagnosticMode = "")
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
@@ -21,6 +23,19 @@ if (-not (Test-Path -LiteralPath $config.proj -PathType Leaf) -or
 }
 $outDir = Join-Path $gameRoot "renders\game"
 $logDir = Join-Path $here "logs"
+$nullBatch = $null
+if ($DiagnosticMode) {
+    if ($BuildSequences) { throw "Build canonical camera sequences separately before a diagnostic capture." }
+    if ($DiagnosticMode -eq "physics_kinematic") {
+        throw "Cinematic capture has no aircraft; use launch or autofly perf for physics_kinematic."
+    }
+    . (Join-Path $here "null_modes.ps1")
+    $nullBatch = New-SeaplaneNullRun -GameRoot $gameRoot -Mode $DiagnosticMode -Purpose "capture" `
+        -Sources @($MyInvocation.MyCommand.Path, $editor,
+                   (Join-Path $gameRoot "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll"))
+    $outDir = Join-Path $nullBatch.directory "shots"
+    $logDir = Join-Path $nullBatch.directory "logs"
+}
 New-Item -ItemType Directory -Force -Path $outDir, $logDir | Out-Null
 
 function Get-FileBinding([string]$Label, [string]$Path) {
@@ -101,6 +116,7 @@ if (-not $actorProof) {
 }
 
 & $config.python (Join-Path $here "make_shot_specs.py") | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Shot spec generation failed (exit $LASTEXITCODE)." }
 $specs = @(Get-ChildItem (Join-Path $here "specs") -Filter "LS_Shot_*.json" | Sort-Object Name)
 if ($specs.Count -ne 3) {
     Write-Output "REFUSED: expected exactly three generated shot specs, found $($specs.Count)"
@@ -149,9 +165,9 @@ if ($BuildSequences) {
     }
 }
 
+# Generated specs encode the complete camera/exposure inputs and retain mtime when unchanged.
+# Raw shots/tunables remain bound in contentInputs below, including diagnostic-only edits.
 $sequenceInputs = @(
-    Get-Item -LiteralPath $shotsPath
-    Get-Item -LiteralPath $tunablesPath
     Get-Item -LiteralPath (Join-Path $here "make_shot_specs.py")
     Get-Item -LiteralPath (Join-Path $gameRoot "tools\unreal_art\mkseq.py")
 ) + $specs
@@ -261,6 +277,10 @@ $manifest = @{
     pre_capture_actor_proof = $actorProof
     shots = @{}
 }
+if ($nullBatch) {
+    $manifest.acceptance_eligible = $false
+    $manifest.diagnostic = @{ mode = $DiagnosticMode; run_id = $nullBatch.run_id; request = $nullBatch }
+}
 
 foreach ($specFile in $specs) {
     $spec = Get-Content $specFile.FullName -Raw | ConvertFrom-Json
@@ -285,6 +305,12 @@ foreach ($specFile in $specs) {
         "-ResX=$width", "-ResY=$height", "-ForceRes", "-windowed", "-NoVSync", "-nosplash", "-nopause",
         "-log", "-stdout", "-FullStdOutLogOutput", "-FORCELOGFLUSH"
     )
+    $nullRun = $null
+    if ($nullBatch) {
+        $nullRun = New-SeaplaneNullRun -GameRoot $gameRoot -Mode $DiagnosticMode -Purpose "shot" `
+            -ParentDirectory $nullBatch.directory -Sources @($contentInputs | ForEach-Object path)
+        $arguments += @(Get-SeaplaneNullArguments $nullRun)
+    }
     $command = "$editor $($arguments -join ' ')"
     Write-Output "> capture $name via $sequenceName"
     $started = Get-Date
@@ -297,9 +323,13 @@ foreach ($specFile in $specs) {
     $process.WaitForExit()
     $process.Refresh()
     $exitCode = $process.ExitCode
-    if (($null -ne $exitCode -and $exitCode -ne 0) -or
+    $nullAck = $null
+    if (($null -eq $exitCode -or $exitCode -isnot [int] -or $exitCode -ne 0) -or
         (Select-String -LiteralPath $stdoutLog,$stderrLog -Pattern "Fatal error:|Assertion failed:|Ensure condition failed|Blueprint Runtime Error|LogBlueprint: Error|LogPython: Error|Traceback|Failed to load.*(asset|package)|Can't find file|Missing.*(asset|shader)|Missing cached shader map|Failed to compile Material|\bNaN\b|\bInf\b|Command not recognized|Out of video memory|DXGI_ERROR_DEVICE" -Quiet)) {
         throw "renderer/log failure for $name (exit $exitCode); old captures remain untouched; inspect $stdoutLog and $stderrLog"
+    }
+    if ($nullRun) {
+        $nullAck = Complete-SeaplaneNullRun -Run $nullRun -LogPaths @($stdoutLog, $stderrLog)
     }
     $frames = @(Get-ChildItem -LiteralPath $frameDir -Filter "*.png" -File | Sort-Object Name)
     if ($frames.Count -ne [int]$spec.hold) {
@@ -331,6 +361,13 @@ foreach ($specFile in $specs) {
         sequence_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $sequenceAsset).Hash
         png_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $candidate).Hash
         reference_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $config.seaplanes "docs\reference\ideal\$($shots.shots.$name.ref_file)")).Hash
+    }
+    if ($nullRun) {
+        $manifest.shots[$name].diagnostic = @{
+            run_id = $nullRun.run_id; config_sha256 = $nullRun.config_sha256
+            acknowledgement = (Join-Path $nullRun.directory "acknowledgement.json")
+            status = $nullAck.status; acceptance_eligible = $false
+        }
     }
 }
 
@@ -369,6 +406,7 @@ if (Compare-Object $expectedPngNames $publishedPngNames) {
     throw "published PNG inventory is not the exact configured shot set"
 }
 $manifest.status = "PASS"
+if ($nullBatch) { $manifest.status = "DIAGNOSTIC_COMPLETE" }
 $manifest.completed_at = (Get-Date).ToUniversalTime().ToString("o")
 $manifest.git = @{
     game = (& git -C $gameRoot rev-parse HEAD)
@@ -387,4 +425,5 @@ $manifest.sources = @{
 }
 $manifestPath = Join-Path $outDir "_manifest.json"
 $manifest | ConvertTo-Json -Depth 7 | Set-Content -LiteralPath $manifestPath -Encoding utf8
-Write-Output "CAPTURE_DONE $outDir"
+if ($nullBatch) { Write-Output "NULL_DIAGNOSTIC_CAPTURE_DONE $outDir acceptance_eligible=false" }
+else { Write-Output "CAPTURE_DONE $outDir" }

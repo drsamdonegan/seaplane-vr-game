@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "result": "FAIL",
+  "scope": "Pre-shader diagnostic reconstructed from the preserved red-cycle FBX, which had Hull assigned to Paint but had not yet enabled smoothing. The subsequent smoothing-only grey observation also exists in the tool transcript; that intermediate FBX was not separately archived.",
+  "provenance": {
+    "fbx": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\red-cycle\\S21_L0.fbx",
+      "sha256": "e484ca0194264790d35e9732e19d7df1352ee663a20a3e6b3568764f71a2bd3a",
+      "bytes": 91852
+    },
+    "builder": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\exports\\aircraft\\red-cycle\\build_s21.py",
+      "sha256": "7b9f58ea9bd499e6b7ecd1d3d4fb5f43b67794f6cbdf8ed6ccbf4be8ae00237c",
+      "bytes": 11918
+    },
+    "parser": {
+      "path": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\io_scene_fbx\\parse_fbx.py",
+      "sha256": "96fe3f11b5c9b2950d9c434857e3b0db1a1b558510e2ad360b767643a69c2047",
+      "bytes": 11409
+    }
+  },
+  "finding": "Material assignment alone did not carry intended colours into FBX.",
+  "actual_material_properties": {
+    "M_S21_Paint": {
+      "DiffuseColor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929
+      ]
+    },
+    "M_S21_Metal": {
+      "DiffuseColor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929
+      ]
+    },
+    "M_S21_Glass": {
+      "DiffuseColor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929
+      ]
+    },
+    "M_S21_Wood": {
+      "DiffuseColor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929
+      ]
+    }
+  },
+  "expected_paint_diffuse": [
+    0.72,
+    0.05,
+    0.03
+  ],
+  "resolved_by_final_fbx_sha256": "9442750fffdfd1cd98f1bf2afb04ae28fda7d4f117ed9bce18797438c93afc7c"
+}

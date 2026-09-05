@@ -1,0 +1,343 @@
+{
+  "actor_evidence": {
+    "actors": [
+      {
+        "auto_play": true,
+        "label": "PerfFlythrough",
+        "loop_count": -1,
+        "sequence": "/Game/SeaplaneVR/Cinematics/LS_IslandFlythrough.LS_IslandFlythrough"
+      }
+    ],
+    "artifacts": {
+      "map": {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap",
+        "sha256": "108e69180a14c95b4d9a9cddd6b2a7cf85497815688ef822b801b5531413639f"
+      },
+      "sequence": {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Cinematics\\LS_IslandFlythrough.uasset",
+        "sha256": "7441bc2e287c319712b0a510b8a2b41ba7596b754acb52e687bfc7e75fb8d759"
+      },
+      "spec": {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\unreal_art\\spec_fly.json",
+        "sha256": "04635a6c24b59d956a922b9a49410c94f7067f924cbbc0a2a6be177a7eedb6cf"
+      }
+    },
+    "expected_sequence": "/Game/SeaplaneVR/Cinematics/LS_IslandFlythrough.LS_IslandFlythrough",
+    "level_actor_count": 163,
+    "ok": true,
+    "save_returned": true,
+    "sequence_timing": {
+      "display_rate_denominator": 1,
+      "display_rate_numerator": 60,
+      "duration_frames": 3600,
+      "duration_seconds": 60.0
+    },
+    "verified_count": 1
+  },
+  "artifacts": {
+    "actor_evidence": {
+      "bytes": 1269,
+      "mtime_utc": "2026-09-04T20:25:01+00:00",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\perf_actor.json",
+      "sha256": "9a5f2fed6ab3840e7678eb3631df67baed5170ed9ced04a7dfd1dd518d759e9f"
+    },
+    "csv": {
+      "bytes": 9425692,
+      "mtime_utc": "2026-09-04T20:30:13+00:00",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\perf\\capture-20260905-062757193.csv",
+      "sha256": "6a6b19619f6936b65c5311f29717d2d034da404cadfdc0ea253511a5a872db1c"
+    },
+    "map": {
+      "bytes": 1753378,
+      "mtime_utc": "2026-09-04T20:25:00+00:00",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap",
+      "sha256": "108e69180a14c95b4d9a9cddd6b2a7cf85497815688ef822b801b5531413639f"
+    },
+    "sequence": {
+      "bytes": 14923,
+      "mtime_utc": "2026-09-04T09:09:00+00:00",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Cinematics\\LS_IslandFlythrough.uasset",
+      "sha256": "7441bc2e287c319712b0a510b8a2b41ba7596b754acb52e687bfc7e75fb8d759"
+    },
+    "spec": {
+      "bytes": 720,
+      "mtime_utc": "2026-09-04T09:01:13+00:00",
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\unreal_art\\spec_fly.json",
+      "sha256": "04635a6c24b59d956a922b9a49410c94f7067f924cbbc0a2a6be177a7eedb6cf"
+    }
+  },
+  "background_gpu_percent": 0,
+  "camera_path": {
+    "available": true,
+    "axes": {
+      "x": {
+        "max_cm": 6996.946,
+        "min_cm": -17999.279,
+        "span_cm": 24996.226
+      },
+      "y": {
+        "max_cm": 29999.588,
+        "min_cm": -4001.872,
+        "span_cm": 34001.46
+      },
+      "z": {
+        "max_cm": 17999.998,
+        "min_cm": 450.002,
+        "span_cm": 17549.997
+      }
+    },
+    "max_span_cm": 34001.46,
+    "motion_verified": true,
+    "samples": 5100
+  },
+  "captured_at": "2026-09-04T20:30:16+00:00",
+  "columns_found": {
+    "frame": "FrameTime",
+    "game": "GameThreadTime",
+    "gpu": "GPUTime",
+    "render": "RenderThreadTime",
+    "rhi": "RHIThreadTime"
+  },
+  "command": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject\" /Game/SeaplaneVR/Maps/L_Island -game -emulatestereo -ResX=4000 -ResY=2040 -ForceRes -windowed -novsync -nosound -NoLoadingScreen -NoScreenMessages -unattended -nosplash -nopause -log -stdout -FullStdOutLogOutput -csvCaptureFrames=5400 -csvGpuStats -csvMetadata=seaplaneprobeid=9ccd7c3fb5b44baa91b776184a4c7745 -ExitAfterCsvProfiling",
+  "emulated": true,
+  "errors": [],
+  "frames": {
+    "core_numeric": 5400,
+    "raw": 5400,
+    "requested": 5400,
+    "used": 5100,
+    "warmup_dropped": 300
+  },
+  "git": {
+    "Seaplanes": {
+      "commit": "275700cedbb2c4728e2e12d12dbb4667d30b3289",
+      "dirty": true,
+      "dirty_paths": [
+        " M docs/goals/GAME-STATE.md"
+      ]
+    },
+    "seaplane-vr-game": {
+      "commit": "4d6ff1f1f7afab95e8e8d42497759ed993d1808a",
+      "dirty": true,
+      "dirty_paths": [
+        " M scripts/game/README.md",
+        " M scripts/game/make_water_mpc.py",
+        " M scripts/game/perf_probe.ps1",
+        " M scripts/game/perf_summarise.py",
+        " M tools/unreal_art/grade_log.json",
+        " M unreal/SeaplaneVR/Content/SeaplaneVR/Cinematics/LS_IslandFlythrough.uasset",
+        " M unreal/SeaplaneVR/Content/SeaplaneVR/Environment/Materials/M_Water_Island.uasset",
+        " M unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_Island.umap",
+        "?? .codex/",
+        "?? backups/",
+        "?? exports/foliage/t3_reference_trees.csv",
+        "?? renders/game/",
+        "?? renders/proof_2026-08-29/CAM_REF_06_ISLAND_AERIAL.png",
+        "?? renders/proof_2026-08-29/UNREAL_FINAL_OBLIQUE.png",
+        "?? renders/proof_2026-08-29/UNREAL_FINAL_TOPDOWN.png",
+        "?? renders/proof_2026-08-29/render_log.json",
+        "?? renders/proof_2026-08-29/sky_material.png",
+        "?? renders/proof_2026-08-29/unreal_latest_island_pass1.png",
+        "?? renders/proof_2026-08-29/unreal_latest_island_pass2.png",
+        "?? renders/proof_2026-08-29/unreal_latest_island_pass3.png",
+        "?? renders/reference_vs_render.png",
+        "?? renders/reference_vs_render_AAA.png",
+        "?? renders/reference_vs_render_final.png",
+        "?? renders/reference_vs_render_hires.png",
+        "?? renders/reference_vs_render_v2.png",
+        "?? renders/reference_vs_render_v3.png",
+        "?? scripts/game/audit_collision_roles.ps1",
+        "?? scripts/game/audit_collision_roles.py",
+        "?? scripts/game/repair_collision_roles.ps1",
+        "?? scripts/game/repair_collision_roles.py",
+        "?? scripts/game/repair_foliage_collision.ps1",
+        "?? scripts/game/repair_foliage_collision.py",
+        "?? scripts/game/repair_water_collision.ps1",
+        "?? scripts/game/repair_water_collision.py",
+        "?? scripts/game/specs/",
+        "?? textures/generated/",
+        "?? tools/unreal_art/g_sk085.json",
+        "?? tools/unreal_art/g_sk115.json",
+        "?? unreal/SeaplaneVR/Build/",
+        "?? unreal/SeaplaneVR/Config/DefaultEditorPerProjectUserSettings.ini",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Cinematics/",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/Real/",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_ShoreRock_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_ShoreRock_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_ShoreRock_02.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_ShoreRock_03.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_ShoreRock_04.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_a_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_a_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_a_02.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_a_03.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_a_04.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_a_05.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_b_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_b_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_b_02.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_b_03.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_b_04.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_b_05.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_rim_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_rim_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_rim_02.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_rim_03.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_rim_04.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_broadleaf_rim_05.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_driftwood_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_driftwood_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_fern_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_fern_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_fern_02.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_groundcover_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_groundcover_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_moss_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_moss_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_shrub_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_shrub_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_shrub_02.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_small_tree_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_small_tree_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_small_tree_02.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_vine_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_vine_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Foliage/SM_Veg_vine_02.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Geometry/Reference/",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Hero/",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_02.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_03.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_04.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_05.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_06.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_07.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_08.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_09.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_10.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_11.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_12.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Plank_13.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Post_00_L.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Post_00_R.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Post_01_L.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Post_01_R.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Post_02_L.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Post_02_R.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Post_03_L.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLQ_SM_Pier_Post_03_R.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/COLV_LagoonPier.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_BeachTent.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_BeachTent_Entrance.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_BeachUmbrella_Canopy.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_BeachUmbrella_Pole.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_00.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_01.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_02.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_03.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_04.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_05.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_06.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_07.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_08.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_09.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_10.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_11.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_12.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Plank_13.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Post_00_L.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Post_00_R.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Post_01_L.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Post_01_R.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Post_02_L.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Post_02_R.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Post_03_L.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Props/SM_Pier_Post_03_R.uasset",
+        "?? unreal/SeaplaneVR/Content/Generated/Island/Sectors/",
+        "?? unreal/SeaplaneVR/Content/Generated/UnityIsland/",
+        "?? unreal/SeaplaneVR/Content/SeaplaneVR/Aircraft/S21/",
+        "?? unreal/SeaplaneVR/Content/SeaplaneVR/Cinematics/LS_Shot_ue01_cove_from_water.uasset",
+        "?? unreal/SeaplaneVR/Content/SeaplaneVR/Cinematics/LS_Shot_ue02_island_from_sea.uasset",
+        "?? unreal/SeaplaneVR/Content/SeaplaneVR/Cinematics/LS_Shot_ue03_aerial_into_cove.uasset",
+        "?? unreal/SeaplaneVR/Content/SeaplaneVR/Water/MPC_Water.uasset"
+      ]
+    }
+  },
+  "label": "P0.A2 denominator run 2 of 2",
+  "level_actor_count": {
+    "column": "ActorCount/TotalActorCount",
+    "max": 183.0,
+    "median": 183.0,
+    "min": 182.0,
+    "n": 5100
+  },
+  "metadata": {
+    "buildversion": "++UE5+Release-5.8-CL-56702186",
+    "captureduration": "135.900742",
+    "commandline": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_Island -game -emulatestereo -ResX=4000 -ResY=2040 -ForceRes -windowed -novsync -nosound -NoLoadingScreen -NoScreenMessages -unattended -nosplash -nopause -log -stdout -FullStdOutLogOutput -csvCaptureFrames=5400 -csvGpuStats -csvMetadata=seaplaneprobeid=9ccd7c3fb5b44baa91b776184a4c7745 -ExitAfterCsvProfiling",
+    "config": "Development",
+    "csvmaxfilebytesreached": "0",
+    "deviceprofile": "WindowsEditor",
+    "engineversion": "5.8.2-56702186+++UE5+Release-5.8",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "gpudriver": "560.94",
+    "hasheaderrowatend": "1",
+    "platform": "Windows",
+    "rhifeaturelevel": "SM5",
+    "rhiname": "D3D11",
+    "seaplaneprobeid": "9ccd7c3fb5b44baa91b776184a4c7745",
+    "shaderplatform": "PCD3D_SM5",
+    "systemresolution.resx": "4000",
+    "systemresolution.resy": "2040",
+    "verbatimrhiname": "D3D11",
+    "vsyncenabled": "0"
+  },
+  "mode": "sequence",
+  "ms": {
+    "frame": {
+      "max": 23.256,
+      "median": 20.925,
+      "n": 5100,
+      "p95": 22.273,
+      "p99": 22.595
+    },
+    "game": {
+      "max": 18.718,
+      "median": 0.865,
+      "n": 5100,
+      "p95": 1.188,
+      "p99": 1.464
+    },
+    "gpu": {
+      "max": 23.184,
+      "median": 20.907,
+      "n": 5100,
+      "p95": 22.206,
+      "p99": 22.364
+    },
+    "render": {
+      "max": 40.07,
+      "median": 19.536,
+      "n": 5100,
+      "p95": 20.508,
+      "p99": 38.738
+    },
+    "rhi": {
+      "max": 20.61,
+      "median": 18.354,
+      "n": 5100,
+      "p95": 19.814,
+      "p99": 20.024
+    }
+  },
+  "resolution": {
+    "height": 2040,
+    "metadata_height": 2040,
+    "metadata_width": 4000,
+    "per_eye_height": 2040,
+    "per_eye_width": 2000,
+    "width": 4000
+  },
+  "status": "PASS"
+}
