@@ -199,7 +199,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
-        if operation in ("import_s21_l1", "make_journey_aircraft_visual"):
+        if operation in ("import_s21_l1", "make_journey_aircraft_visual", "make_journey_mooring_socket", "audit_journey_mooring_socket"):
             _require(all(receipt["after"][key] == before[key] for key in
                          ("world", "map", "actor_count", "selected_actors", "dirty_packages")),
                      "L1 asset import changed the editor scene or left unsaved packages")
