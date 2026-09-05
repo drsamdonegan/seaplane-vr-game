@@ -1,0 +1,39 @@
+{
+  "schema": "foliage-placement-primitive-controls-v1",
+  "status": "HOST_POLICY_CONTROLS_PASS",
+  "acceptance_eligible": false,
+  "count": 25,
+  "checks": [
+    "exact root-owned native billboard flags",
+    "one runtime HISM template allowed",
+    "one HISM plus measured inert sprite allowed",
+    "classification independent of enumeration order",
+    "missing runtime HISM",
+    "empty primitive scope",
+    "second runtime HISM",
+    "editor-only HISM is not a runtime renderer",
+    "extra runtime static mesh",
+    "hidden editor mesh is not approved billboard",
+    "second editor decoration",
+    "duplicate primitive path",
+    "unapproved billboard is_editor_only",
+    "unapproved billboard hidden_in_game",
+    "unapproved billboard visible",
+    "unapproved billboard generate_overlap_events",
+    "unapproved billboard render_in_main_pass",
+    "unapproved billboard cast_shadow",
+    "unapproved billboard no_collision",
+    "unapproved billboard simulating_physics",
+    "unapproved billboard body_simulate_physics",
+    "unapproved billboard auto_weld",
+    "colliding profile",
+    "unknown editor-only state fails closed",
+    "placement source parses without engine import"
+  ],
+  "measured_billboard_properties_sha256": "e020ca038a71902ced8f8b0dab4b72ef9f4e5b67d8d8535445a35eee81219ab6",
+  "source_sha256": {
+    "foliage_placement_primitives_selftest.py": "0dd845c535a06f70fef16347b1958d68c02eea308f1a7ccf18a069a16344106f",
+    "place_foliage_rollout.py": "35b0844b721507585a414cc039b2ed902ab63d37a62a02bcc0f4250b1bb295f8"
+  },
+  "limits": "Native flags were read by root; host scopes are synthetic. No Blueprint-template API, spawn, placement, save/reload or HISM runtime call performed here."
+}

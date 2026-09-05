@@ -1,0 +1,17 @@
+# Placement cycle2: runtime primitive classification
+
+Root's APPLY1 in PID15664 stopped after spawning the first HISM actor, before saving the map. Its receipt SHA256 is `34ea517a35eed93dec8e1bc08e6460d6a25abfe7605da5e5a75dbf9152a12c1b`; the saved map remained `39b119da5dc841857a152f7e121b3873b39318e12b90f4ca25d44488941a1ff6`. The failed predicate incorrectly required the total primitive count to equal the HISM count. Root inspected the additional `BillboardComponent_3` as editor-only, hidden in game, visible in editor, main-pass enabled, with no overlap generation, no shadows, NoCollision and no simulation/auto-weld. The exact native property output is preserved in `billboard-properties.json`, SHA256 `e020ca038a71902ced8f8b0dab4b72ef9f4e5b67d8d8535445a35eee81219ab6`.
+
+`place_foliage_rollout.py` now requires exactly one non-editor-only `HierarchicalInstancedStaticMeshComponent`. It allows zero or one additional component only if its exact class is `BillboardComponent` and all the observed inert-editor flags match. Unknown classes, extra runtime primitives, additional sprites/HISMs, missing flags, collision, simulation and visibility in game fail closed. It records the actual allowed editor decoration separately from the one runtime renderer; no actor, instance, transform, mesh or collision is changed by classification.
+
+The same classifier reads the retained Blueprint's component templates in PREFLIGHT, before scene mutation, via the installed `SubobjectDataSubsystem.k2_gather_subobject_data_for_blueprint` and `SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint` route already used by the project. It runs again immediately after each actor spawn, before any mesh/instance/material assignment, and during complete APPLY/AUDIT inspection. Blueprint template evidence is explicitly limited: Unreal creates editor sprites dynamically, so a template check is not claimed as proof of a future spawned sprite.
+
+Installed source evidence:
+
+- `Engine/Source/Runtime/Engine/Classes/Components/ActorComponent.h:342–344`: `bIsEditorOnly` is an editor-visible property and excludes the component from non-editor builds.
+- `Engine/Source/Runtime/Engine/Private/Components/SceneComponent.cpp:894–921`: editor-world sprite creation uses `UBillboardComponent`, `NAME_None`, transient flags and `SetIsVisualizationComponent(true)` before registration.
+- `Engine/Source/Editor/SubobjectDataInterface/Public/SubobjectDataSubsystem.h:187` and `SubobjectDataBlueprintFunctionLibrary.h`: supported Blueprint-callable template gathering/data/object access. The existing `make_journey_aircraft_visual.py::subobjects` uses this exact interface.
+
+Only placement code and this separate host test/evidence change. The accepted 21 mesh derivatives, import/profile/verifier/native producers and their fresh audit remain unchanged. The old failed placement and the map archive remain historical evidence. Root must discard the unsaved failed actor by closing its owned editor, then run new placement PREFLIGHT → APPLY → fresh AUDIT against the original saved map. This correction does not append to or clean up the failed live scene.
+
+Run `python -B scripts/game/foliage_placement_primitives_selftest.py` for the bounded policy controls. These use root's measured flag values in synthetic component inventories; they do not call Unreal, prove the template getter at runtime, place foliage, or claim visuals/performance. The final result and exact placement/test source identities are in `host-controls.json`.

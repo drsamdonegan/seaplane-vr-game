@@ -49,6 +49,64 @@ def observed_pose(value):
     return [float(p.x),float(p.y),float(p.z),float(q.x),float(q.y),float(q.z),float(q.w),float(s.x),float(s.y),float(s.z)]
 
 
+def classify_primitives(rows):
+    """Exactly one runtime HISM; at most one proven inert editor billboard."""
+    c.require(len({r["path"] for r in rows}) == len(rows), "duplicate primitive identity")
+    hisms = [r for r in rows if r["class"] == "/Script/Engine.HierarchicalInstancedStaticMeshComponent"]
+    c.require(len(hisms) == 1 and hisms[0]["is_editor_only"] is False, "exactly one runtime HISM required")
+    decorations = [r for r in rows if r is not hisms[0]]
+    c.require(len(decorations) <= 1, "unexpected extra primitive inventory")
+    wanted = {"is_editor_only": True, "hidden_in_game": True, "visible": True,
+        "generate_overlap_events": False, "render_in_main_pass": True, "cast_shadow": False,
+        "collision_profile": "NoCollision", "no_collision": True, "simulating_physics": False,
+        "body_simulate_physics": False, "auto_weld": False}
+    for row in decorations:
+        c.require(row["class"] == "/Script/Engine.BillboardComponent"
+            and {key:row[key] for key in wanted} == wanted, "extra primitive is not the verified inert editor billboard")
+    return {"runtime_hism": hisms[0]["path"], "editor_decorations": decorations,
+            "runtime_primitive_count": 1, "editor_decoration_count": len(decorations)}
+
+
+def primitive_rows(components):
+    result = []
+    for component in components:
+        row = {"path": component.get_path_name(), "class": component.get_class().get_path_name(),
+               "is_editor_only": bool(component.get_editor_property("is_editor_only"))}
+        if row["class"] != "/Script/Engine.BillboardComponent":
+            result.append(row)
+            continue  # HISM runtime settings have their separate complete readback.
+        body = component.get_editor_property("body_instance")
+        row.update({**{key:bool(component.get_editor_property(key)) for key in ("hidden_in_game", "visible",
+                "generate_overlap_events", "render_in_main_pass", "cast_shadow")},
+            "collision_profile": str(component.get_collision_profile_name()),
+            "no_collision": component.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION,
+            "simulating_physics": bool(component.is_simulating_physics()),
+            "body_simulate_physics": bool(body.get_editor_property("simulate_physics")),
+            "auto_weld": bool(body.get_editor_property("auto_weld"))})
+        result.append(row)
+    return result
+
+
+def actor_primitive_scope(actor):
+    return classify_primitives(primitive_rows(list(actor.get_components_by_class(unreal.PrimitiveComponent))))
+
+
+def blueprint_primitive_scope():
+    """Read supported SCS templates; editor-created sprites require spawned readback."""
+    blueprint = unreal.load_asset(c.BP)
+    c.require(isinstance(blueprint, unreal.Blueprint), "retained HISM Blueprint asset unavailable")
+    subsystem = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    library = unreal.SubobjectDataBlueprintFunctionLibrary
+    components = {}
+    for handle in subsystem.k2_gather_subobject_data_for_blueprint(blueprint):
+        obj = library.get_object_for_blueprint(library.get_data(handle), blueprint)
+        if isinstance(obj, unreal.PrimitiveComponent):
+            components[obj.get_path_name()] = obj
+    scope = classify_primitives(primitive_rows(list(components.values())))
+    scope["scope"] = "Blueprint templates only; transient editor sprites verified on each spawned actor"
+    return scope
+
+
 def inspect_actor(actor, spec, expected, settings):
     c.require(actor.get_actor_label() == spec["actor_label_proposed"]
         and [str(v) for v in actor.get_editor_property("tags")] == [spec["actor_tag_proposed"]]
@@ -56,8 +114,8 @@ def inspect_actor(actor, spec, expected, settings):
     identity = ["identity", [0.,0.,0.], [0.,0.,0.,1.], [1.,1.,1.]]
     c.verify_pose(observed_pose(actor.get_actor_transform()), identity)
     components = list(actor.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent))
-    primitives = list(actor.get_components_by_class(unreal.PrimitiveComponent))
-    c.require(len(components) == len(primitives) == 1, "exactly one render primitive/HISM per actor required")
+    primitive_scope = actor_primitive_scope(actor)
+    c.require(len(components) == 1 and components[0].get_path_name() == primitive_scope["runtime_hism"], "runtime HISM identity differs")
     component = components[0]
     c.verify_pose(observed_pose(component.get_world_transform()), identity)
     c.require(component.get_editor_property("static_mesh").get_path_name() == spec["derivative_mesh_proposed"], "wrong HISM prototype")
@@ -94,7 +152,8 @@ def inspect_actor(actor, spec, expected, settings):
         "completed native HISM tree proof failed: " + str(tree.get("error")))
     return {"prototype": spec["prototype"], "actor": actor.get_path_name(), "component": component.get_path_name(),
         "instance_count": count, "csv_sha256": spec["csv"]["sha256"], "expected_world_poses_digest": spec["expected_world_poses_digest"],
-        "actual_world_poses": actual, "settings": properties, "materials": materials, "native_tree": tree}
+        "actual_world_poses": actual, "settings": properties, "materials": materials, "native_tree": tree,
+        "primitive_scope": primitive_scope}
 
 
 def preserve(nav, before, after, additions):
@@ -161,6 +220,9 @@ def main(mode=None, run_id=None, previous_run_id=None, mesh_audit_run_id=None, s
             report["previous_receipt_sha256"] = c.sha(prior_file)
         blueprint = unreal.EditorAssetLibrary.load_blueprint_class(c.BP)
         c.require(blueprint is not None, "retained BP_VegHISM unavailable")
+        report["blueprint_primitive_scope"] = blueprint_primitive_scope()
+        if previous:
+            nav.C.equal(report["blueprint_primitive_scope"], previous["blueprint_primitive_scope"], "unchanged Blueprint primitive template scope")
         expected_poses = {r["prototype"]: c.poses(ROOT, r) for r in contract["plan"]["prototypes"]}
         for spec in contract["plan"]["prototypes"]:
             c.require(unreal.load_asset(spec["derivative_mesh_proposed"]) is not None, "audited prototype missing")
@@ -173,6 +235,7 @@ def main(mode=None, run_id=None, previous_run_id=None, mesh_audit_run_id=None, s
             for spec in contract["plan"]["prototypes"]:
                 actor = subsystem.spawn_actor_from_class(blueprint, unreal.Vector(0,0,0), unreal.Rotator(pitch=0,yaw=0,roll=0))
                 c.require(actor is not None and actor.get_class() == blueprint, "HISM spawn/class failed")
+                actor_primitive_scope(actor)  # Fail before any instance/mesh/material assignment.
                 actor.set_actor_label(spec["actor_label_proposed"])
                 actor.set_editor_property("tags", [unreal.Name(spec["actor_tag_proposed"])])
                 actor.set_editor_property("hidden", False)
