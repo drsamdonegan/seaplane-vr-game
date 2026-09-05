@@ -1,6 +1,17 @@
 # Execution-plan audit — 5 September 2026
 
-**18:48 current execution update:** Unreal is the only runtime. All107 new island
+**19:40 current execution update:** Unreal is the only runtime. Build9 and both
+native MooringBinding/GangwayMath tests pass. The retained boarding fixture now
+passes strict save/reload and a fresh-process AUDIT: current-owned Hull resolution,
+persistent noncolliding dock render, unchanged data and stable authored identity.
+The first rendered ClientBoarding attempt ran but failed at player spawn: the
+production GameMode reports no clear supported capsule at PlayerStart. It does
+not establish boarding or input success. Raw native failure is retained; a separate
+launcher output-file sharing failure also prevented its final verification receipt.
+Production island assembly, actual moving gangway, current package, visual quality
+and PSVR2 acceptance remain open. The Pass1 queue owns live status.
+
+**18:48 historical execution update:** Unreal is the only runtime. All107 new island
 meshes and aircraft/cockpit prerequisites pass native import and fresh-editor checks.
 The integrated physics completed an isolated takeoff/circuit/engine-off landing;
 persistent explorer/input/boarding code builds. The complete boarding fixture now
