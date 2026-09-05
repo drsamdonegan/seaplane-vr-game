@@ -88,6 +88,10 @@ def _inputs(operation, bundle_id):
         source.append(ROOT / "scripts" / "aircraft" / "build_s21.py")
         inputs = [ROOT / "exports" / "aircraft" / name for name in ("S21_L0.fbx", "S21_L0.json")]
         inputs.append(ROOT / "scripts" / "aircraft" / "s21_params.json")
+    elif operation in ("make_journey_input", "audit_journey_input"):
+        script = SCRIPT_ROOT / "make_journey_input.py"
+        source.append(SCRIPT_ROOT / "journey_input_profile.py")
+        environment = {"SEAPLANE_JOURNEY_INPUT_MODE": "APPLY" if operation == "make_journey_input" else "AUDIT"}
     elif operation == "restore_lighting":
         script = SCRIPT_ROOT / "apply_lighting.py"
         source.append(ROOT / "scripts" / "unity_bridge" / "sun_math.py")
@@ -158,6 +162,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     _write(receipt_path, receipt)
     if script:
         evidence_key = ("SEAPLANE_AIRCRAFT_IMPORT_EVIDENCE" if operation == "import_s21_l0"
+                        else "SEAPLANE_JOURNEY_INPUT_EVIDENCE" if operation in ("make_journey_input", "audit_journey_input")
                         else "SEAPLANE_LIGHTING_EVIDENCE" if operation == "restore_lighting"
                         else "SEAPLANE_WORLD_EVIDENCE")
         environment[evidence_key] = str(raw)
@@ -262,3 +267,15 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def import_s21_l0(run_id: str) -> str:
         """Import/verify the fixed S21_L0 source. Fresh-process no-op verification remains required."""
         return _run("import_s21_l0", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def make_journey_input(run_id: str) -> str:
+        """Create the fixed journey input asset set or audit an already complete set; device acceptance is separate."""
+        return _run("make_journey_input", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_journey_input(run_id: str) -> str:
+        """Read-only verification of the fixed journey actions, contexts, modifiers and config references."""
+        return _run("audit_journey_input", run_id)
