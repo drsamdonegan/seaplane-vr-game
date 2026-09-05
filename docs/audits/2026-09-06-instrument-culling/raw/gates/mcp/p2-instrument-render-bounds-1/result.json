@@ -1,0 +1,451 @@
+{
+  "schema": "instrument-runtime-observation-v1",
+  "acceptance_eligible": false,
+  "pid": 24352,
+  "world": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1",
+  "actor": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0",
+  "ready": true,
+  "data_valid": true,
+  "error": "",
+  "readings": {
+    "airspeed_knots": 0.0,
+    "altitude_feet": 0.3827756070324129,
+    "vertical_speed_fpm": 0.0,
+    "heading_deg": 90.0,
+    "sideslip_deg": 0.0
+  },
+  "telemetry": {
+    "airspeed_mps": 0.0,
+    "altitude_m": 0.11667000502347946,
+    "heading_deg": 90.0,
+    "beta_deg": 0.0,
+    "completed_simulation_time_seconds": 189.9788889959455,
+    "completed_physics_valid": true,
+    "controls_ready": true,
+    "sleeping": true,
+    "velocity_world_mps": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "meshes": {
+    "seaplane-instrument:DataFlag": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.InstrumentDataFlag",
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "relative_cm": [
+        -2.857879638671875,
+        0.0,
+        1.6500015258789062
+      ],
+      "visible": false,
+      "hidden_in_game": true,
+      "world_transform": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        "location_cm": [
+          8665.00015258789,
+          -15412.85757446289,
+          83.3170014321804
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent_world_transform": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        "location_cm": [
+          8665.00015258789,
+          -15409.999694824219,
+          81.6669999063015
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Panel",
+      "absolute_location": false,
+      "absolute_rotation": false,
+      "absolute_scale": false,
+      "bounds": {
+        "origin": [
+          8665.00015258789,
+          -15412.85757446289,
+          83.3170014321804
+        ],
+        "extent": [
+          6.400000095367433,
+          0.4933012723922745,
+          0.8044227957725525
+        ],
+        "sphere_radius": 6.463164806365967
+      }
+    },
+    "seaplane-instrument:Airspeed": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Airspeed",
+      "quaternion_xyzw": [
+        -0.8001031451912997,
+        -5.551115123125783e-17,
+        0.46193976625566324,
+        0.38268343236499414
+      ],
+      "relative_cm": [
+        0.48460388183594105,
+        -20.500000000000004,
+        6.879356384277344
+      ],
+      "visible": true,
+      "hidden_in_game": false,
+      "world_transform": {
+        "quaternion_xyzw": [
+          -0.5657583596134529,
+          -0.5657583596134528,
+          0.5972387912921391,
+          -0.056042691146077184
+        ],
+        "location_cm": [
+          8685.50015258789,
+          -15409.515090942383,
+          88.54635629057884
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent_world_transform": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        "location_cm": [
+          8665.00015258789,
+          -15409.999694824219,
+          81.6669999063015
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Panel",
+      "absolute_location": false,
+      "absolute_rotation": false,
+      "absolute_scale": false,
+      "bounds": {
+        "origin": [
+          8686.574954923954,
+          -15410.052492110415,
+          87.61555016350127
+        ],
+        "extent": [
+          1.562925862562434,
+          0.835450699667922,
+          1.3622834994902941
+        ],
+        "sphere_radius": 2.1211376190185547
+      }
+    },
+    "seaplane-instrument:Altitude": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Altitude",
+      "quaternion_xyzw": [
+        -0.800152952791963,
+        -2.498001805406602e-16,
+        0.46196852268731387,
+        0.3825445545088875
+      ],
+      "relative_cm": [
+        0.48460388183593395,
+        20.500000000000004,
+        6.879356384277344
+      ],
+      "visible": true,
+      "hidden_in_game": false,
+      "world_transform": {
+        "quaternion_xyzw": [
+          -0.5657935789056363,
+          -0.5657935789056366,
+          0.5971609236861524,
+          -0.05616122648770977
+        ],
+        "location_cm": [
+          8644.50015258789,
+          -15409.515090942383,
+          88.54635629057884
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent_world_transform": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        "location_cm": [
+          8665.00015258789,
+          -15409.999694824219,
+          81.6669999063015
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Panel",
+      "absolute_location": false,
+      "absolute_rotation": false,
+      "absolute_scale": false,
+      "bounds": {
+        "origin": [
+          8645.575277994558,
+          -15410.052330526543,
+          87.61583003497724
+        ],
+        "extent": [
+          1.5633572600088672,
+          0.835228520884628,
+          1.3619097760113443
+        ],
+        "sphere_radius": 2.1211376190185547
+      }
+    },
+    "seaplane-instrument:Heading": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Heading",
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "relative_cm": [
+        -5.71539306640625,
+        0.0,
+        -3.8593597412109375
+      ],
+      "visible": true,
+      "hidden_in_game": false,
+      "world_transform": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        "location_cm": [
+          8665.00015258789,
+          -15415.715087890625,
+          77.80764016509056
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent_world_transform": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        "location_cm": [
+          8665.00015258789,
+          -15409.999694824219,
+          81.6669999063015
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Panel",
+      "absolute_location": false,
+      "absolute_rotation": false,
+      "absolute_scale": false,
+      "bounds": {
+        "origin": [
+          8663.48015254736,
+          -15415.715087890625,
+          77.80764016509056
+        ],
+        "extent": [
+          2.120000064373017,
+          0.06031088531017352,
+          0.06946152448654175
+        ],
+        "sphere_radius": 2.1211376190185547
+      }
+    },
+    "seaplane-instrument:Sideslip": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Sideslip",
+      "quaternion_xyzw": [
+        0.6123724356957946,
+        2.7755575615628914e-16,
+        -0.35355339059327384,
+        0.7071067811865476
+      ],
+      "relative_cm": [
+        -5.7153930664062536,
+        20.500000000000004,
+        -3.8593597412109375
+      ],
+      "visible": true,
+      "hidden_in_game": false,
+      "world_transform": {
+        "quaternion_xyzw": [
+          0.43301270189221924,
+          0.4330127018922195,
+          0.2499999999999999,
+          0.7500000000000002
+        ],
+        "location_cm": [
+          8644.50015258789,
+          -15415.715087890625,
+          77.80764016509056
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent_world_transform": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        "location_cm": [
+          8665.00015258789,
+          -15409.999694824219,
+          81.6669999063015
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Panel",
+      "absolute_location": false,
+      "absolute_rotation": false,
+      "absolute_scale": false,
+      "bounds": {
+        "origin": [
+          8644.50015258789,
+          -15414.95508787036,
+          79.12399881394393
+        ],
+        "extent": [
+          0.09031088744602687,
+          1.1353109185646084,
+          1.8794546722949828
+        ],
+        "sphere_radius": 2.1211376190185547
+      }
+    },
+    "seaplane-instrument:VerticalSpeed": {
+      "path": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_VerticalSpeed",
+      "quaternion_xyzw": [
+        0.6123724356955387,
+        -2.7755575615628914e-17,
+        -0.3535533905931263,
+        0.7071067811868434
+      ],
+      "relative_cm": [
+        -5.7153930664062464,
+        -20.500000000000004,
+        -3.8593597412109375
+      ],
+      "visible": true,
+      "hidden_in_game": false,
+      "world_transform": {
+        "quaternion_xyzw": [
+          0.4330127018920385,
+          0.4330127018920384,
+          0.2500000000003134,
+          0.750000000000105
+        ],
+        "location_cm": [
+          8685.50015258789,
+          -15415.715087890625,
+          77.80764016509056
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent_world_transform": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.7071067811865475,
+          0.7071067811865477
+        ],
+        "location_cm": [
+          8665.00015258789,
+          -15409.999694824219,
+          81.6669999063015
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "parent": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Panel",
+      "absolute_location": false,
+      "absolute_rotation": false,
+      "absolute_scale": false,
+      "bounds": {
+        "origin": [
+          8685.500152587889,
+          -15414.95508787036,
+          79.12399881394393
+        ],
+        "extent": [
+          0.09031088744779875,
+          1.135310918564595,
+          1.8794546722950056
+        ],
+        "sphere_radius": 2.1211376190185547
+      }
+    }
+  },
+  "limits": [
+    "One real PIE snapshot; no flight input, player/HMD motion, cockpit visibility or full flight acceptance implied"
+  ]
+}

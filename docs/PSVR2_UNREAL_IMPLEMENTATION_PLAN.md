@@ -1578,6 +1578,15 @@ the RPM face stays INOP and the existing visual propeller spool proxy must never
 RPM requirement. The full cockpit requirements below remain open until native runtime,
 seated eye/control clearances, actual PSVR2 readability and visual quality are verified.
 
+The instrument meshes share their owning Panel's culling bounds at BeginPlay. First verify
+that the full360-degree envelope of every needle and the static DATA placard are contained
+in the Panel's own mesh bounds; reject an invalid enclosure. Then update the six child
+bounds/render transforms. This fixes observed D3D11 hardware-query over-culling of thin
+needles by nearby cockpit parts. Global occlusion culling stays enabled. The check does not
+replace depth testing, mesh placement, moving-range tests or actual stereo visibility.
+See `docs/audits/2026-09-06-instrument-culling/README.md` for restored negative controls and
+native close/seat-eye/angled captures. The saved scene remains map1124ae75.
+
 - complete surfaces visible within normal head movement, including footwell and panel backs;
 - no holes or backface exposure at seated eye/IPD extremes;
 - readable essential instruments: airspeed, altitude, vertical speed, RPM, heading/compass, slip indicator or simple equivalent;

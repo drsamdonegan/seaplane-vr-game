@@ -1,5 +1,9 @@
 # Live cockpit instruments — partial checkpoint, 6 September 2026
 
+**Later checkpoint:** the missing lower needles are resolved by the local culling-bounds
+correction documented in [instrument culling](../2026-09-06-instrument-culling/README.md).
+The failures and original source below remain the record of this earlier checkpoint.
+
 The production aircraft now has a six-dial panel, five telemetry-driven needle components
 and an invalid-data placard. The C++ build, six focused Journey tests, saved assets, fresh
 editor reload and moored runtime data checks pass. **The visual result fails:** only the

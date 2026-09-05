@@ -35,6 +35,7 @@ private:
     FTransform Rest[SeaplaneInstruments::Count];
     SeaplaneInstruments::FState State;
     bool ValidateParts(FString& Reason) const;
+    bool ConfigurePanelBounds(FString& Reason);
     void SetDataVisible(bool bValid);
     void Fail(const FString& Reason);
 };

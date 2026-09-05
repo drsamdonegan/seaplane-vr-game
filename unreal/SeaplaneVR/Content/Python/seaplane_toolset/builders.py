@@ -775,6 +775,18 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def probe_instrument_render(mode: str, run_id: str) -> str:
+        """Production PIE only: bounded visual/occlusion nulls and explicit restores, or capability inspection. Never saves assets."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        path = SCRIPT_ROOT / 'instruments' / 'probe_render.py'
+        spec = importlib.util.spec_from_file_location('_instrument_render_probe', path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.main(mode, run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
     def observe_runtime_instruments(run_id: str) -> str:
         """Read actual PIE completed telemetry, gauge readings, needle rotations and DATA flag visibility."""
         _identifier(run_id)

@@ -67,6 +67,21 @@ bool FSeaplanePresentationMathTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("positive90 moves needle from face-right to face-up"),
         NeedleRotation(90).RotateVector(FVector::RightVector).Equals(FVector(.5, 0, FMath::Sqrt(.75)), 1e-9));
     TestTrue(TEXT("double precision axis produces a unit needle quaternion"), FMath::Abs(NeedleRotation(225).SizeSquared() - 1) < 1e-14);
+    const FBox Circle = NeedleSweepBounds(FBox(FVector(0,3,0), FVector(0,3,0)), FTransform::Identity);
+    TestTrue(TEXT("full needle sweep has the expected tilted circle extents"),
+        Circle.GetCenter().IsNearlyZero(1e-9) && Circle.GetExtent().Equals(FVector(1.5,3,1.5*FMath::Sqrt(3.0)),1e-9));
+    const FBox AsymmetricNeedle(FVector(-.061,-.6,-.070), FVector(.061,3.64,.070));
+    const FBox Envelope = NeedleSweepBounds(AsymmetricNeedle, Rest);
+    bool bEnclosesAll = true;
+    for (int32 Angle = 0; Angle < 360; ++Angle)
+        for (int32 Corner = 0; Corner < 8; ++Corner)
+        {
+            const FVector V((Corner&1) ? AsymmetricNeedle.Max.X : AsymmetricNeedle.Min.X,
+                (Corner&2) ? AsymmetricNeedle.Max.Y : AsymmetricNeedle.Min.Y,
+                (Corner&4) ? AsymmetricNeedle.Max.Z : AsymmetricNeedle.Min.Z);
+            bEnclosesAll &= Envelope.ExpandBy(1e-9).IsInsideOrOn(Rest.TransformPosition(NeedleRotation(Angle).RotateVector(V)));
+        }
+    TestTrue(TEXT("sweep envelope contains every actual rotated corner under a nontrivial rest pose"), bEnclosesAll);
     TestTrue(TEXT("west heading points to left side of compass face"),
         NeedleRotation(Gauges.AnglesDeg[Heading]).RotateVector(FVector::RightVector).Equals(-FVector::RightVector, 1e-9));
     TestTrue(TEXT("zero beta points to top of slip scale"),

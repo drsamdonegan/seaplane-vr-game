@@ -38,11 +38,35 @@ inline bool Read(const FSeaplaneFlightTelemetry& T, FReadings& Out)
     return true;
 }
 
+inline FVector NeedleAxis() { return FVector(FMath::Sqrt(0.75), 0, -0.5); }
+
 inline FQuat NeedleRotation(double FaceAngleDeg)
 {
     // Source +Y is reflected on import. The UE face basis is right=+Y,
     // up=(sin30,0,cos30); this axis moves right towards up for a positive angle.
-    return FQuat(FVector(FMath::Sqrt(0.75), 0, -0.5), FMath::DegreesToRadians(FaceAngleDeg));
+    return FQuat(NeedleAxis(), FMath::DegreesToRadians(FaceAngleDeg));
+}
+
+// Conservative panel-local envelope of the whole needle box over a full turn.
+// Rest must have unit scale, as required by the nonphysical part contract.
+inline FBox NeedleSweepBounds(const FBox& LocalBox, const FTransform& Rest)
+{
+    FBox Result(ForceInit);
+    const FVector Axis = Rest.GetRotation().RotateVector(NeedleAxis());
+    for (int32 Corner = 0; Corner < 8; ++Corner)
+    {
+        const FVector V((Corner & 1) ? LocalBox.Max.X : LocalBox.Min.X,
+            (Corner & 2) ? LocalBox.Max.Y : LocalBox.Min.Y,
+            (Corner & 4) ? LocalBox.Max.Z : LocalBox.Min.Z);
+        const double Along = FVector::DotProduct(V, NeedleAxis());
+        const double Radius = (V - NeedleAxis() * Along).Size();
+        const FVector Centre = Rest.GetTranslation() + Axis * Along;
+        const FVector Extent(Radius * FMath::Sqrt(FMath::Max(0.0, 1 - Axis.X * Axis.X)),
+            Radius * FMath::Sqrt(FMath::Max(0.0, 1 - Axis.Y * Axis.Y)),
+            Radius * FMath::Sqrt(FMath::Max(0.0, 1 - Axis.Z * Axis.Z)));
+        Result += Centre - Extent; Result += Centre + Extent;
+    }
+    return Result;
 }
 
 enum class EPublication : uint8 { Fresh, Hold, Invalid };

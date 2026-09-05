@@ -1,0 +1,36 @@
+{
+  "result": "SCOPED_OCCLUSION_FIX_EVIDENCE_PASS",
+  "whole_game_acceptance": false,
+  "saved_world_unchanged": true,
+  "saved_asset_hashes_unchanged": 8,
+  "runtime_bound_sharing_verified": 6,
+  "global_occlusion_queries": true,
+  "native_journey_tests_passed": 6,
+  "manual_pixel_review": {
+    "baseline.png": "FAIL lower three needles absent",
+    "hidden-panel.png": "FAIL lower three absent; presenter remains valid",
+    "isolated.png": "All five present",
+    "hidden-well.png": "Only sideslip recovered among lower three",
+    "occlusion-off.png": "All five present with aircraft intact",
+    "restored.png": "FAIL lower three absent again",
+    "fixed-close.png": "All five present, default culling enabled",
+    "fixed-eye.png": "All five present; lettering still too small/broken for acceptance",
+    "fixed-side.png": "All five present; no actual stereo test",
+    "game-eye.png": "All five present in explicit Game View; lettering/environment quality still fails",
+    "game-close.png": "All five present in explicit Game View"
+  },
+  "package": {
+    "run_id": "p2-instruments-1",
+    "build_cook_archive": "PASS",
+    "files": 51,
+    "bytes": 1607180158,
+    "all_seven_instrument_meshes_cooked": true,
+    "startup": "NOT_RUN; existing campaign PARKED3/3"
+  },
+  "limits": [
+    "Native SIE diagnostic camera, not boarded-player or HMD capture",
+    "No in-flight range/lagoon journey acceptance",
+    "Cockpit lettering/material quality and Panel/placard tangent warnings remain open",
+    "Native exact mesh/tangent readback not collected; optional libraries unavailable"
+  ]
+}

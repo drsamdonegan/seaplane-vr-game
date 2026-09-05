@@ -1,6 +1,7 @@
 #include "Journey/SeaplaneInstrumentComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "Journey/SeaplaneJourneyAircraft.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogSeaplaneInstruments, Log, All);
@@ -38,6 +39,35 @@ void USeaplaneInstrumentComponent::SetDataVisible(bool bValid)
     for (auto& Needle : Needles)
         if (Needle.IsValid()) { Needle->SetVisibility(bValid, false); Needle->SetHiddenInGame(!bValid, false); }
     if (DataFlag.IsValid()) { DataFlag->SetVisibility(!bValid, false); DataFlag->SetHiddenInGame(bValid, false); }
+}
+
+bool USeaplaneInstrumentComponent::ConfigurePanelBounds(FString& Reason)
+{
+    // Thin independent query boxes were falsely occluded by nearby cockpit
+    // geometry on D3D11. All dial parts live within the panel, so cull them as
+    // one panel-sized group. Do not disable global culling or enlarge the world.
+    if (Panel->bUseAttachParentBound)
+    { Reason = TEXT("instrument Panel must own its bounds"); return false; }
+    const FBox PanelBox = Panel->GetStaticMesh()->GetBoundingBox();
+    auto Enclosed = [&PanelBox](const FBox& Box)
+    {
+        return Box.IsValid && !Box.Min.ContainsNaN() && !Box.Max.ContainsNaN()
+            && PanelBox.IsInsideOrOn(Box.Min) && PanelBox.IsInsideOrOn(Box.Max);
+    };
+    for (uint8 I = 0; I < SeaplaneInstruments::Count; ++I)
+        if (!Enclosed(SeaplaneInstruments::NeedleSweepBounds(Needles[I]->GetStaticMesh()->GetBoundingBox(), Rest[I])))
+        { Reason = TEXT("full needle sweep escapes Panel bounds"); return false; }
+    if (!Enclosed(DataFlag->GetStaticMesh()->GetBoundingBox().TransformBy(DataFlag->GetRelativeTransform())))
+    { Reason = TEXT("DATA placard escapes Panel bounds"); return false; }
+    auto Share = [](UStaticMeshComponent* C)
+    {
+        C->bUseAttachParentBound = true;
+        C->UpdateBounds();
+        C->MarkRenderTransformDirty();
+    };
+    for (auto& Needle : Needles) Share(Needle.Get());
+    Share(DataFlag.Get());
+    return true;
 }
 
 void USeaplaneInstrumentComponent::Fail(const FString& Reason)
@@ -79,6 +109,7 @@ void USeaplaneInstrumentComponent::BeginPlay()
     }
     FString Reason;
     if (!ValidateParts(Reason)) { Fail(Reason); return; }
+    if (!ConfigurePanelBounds(Reason)) { Fail(Reason); return; }
     SetDataVisible(false);
     AddTickPrerequisiteActor(GetOwner());
     bInstrumentsReady = true;
