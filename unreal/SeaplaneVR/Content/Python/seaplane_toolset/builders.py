@@ -108,6 +108,16 @@ def _inputs(operation, bundle_id):
             path = _inside(folder / name, folder)
             _require(_hash(path) == expected, "Frozen navigation input changed: " + name)
             inputs.append(path)
+    elif operation in ("make_journey_client_fixture", "audit_journey_client_fixture"):
+        script = SCRIPT_ROOT / "make_journey_client_fixture.py"
+        source.extend(SCRIPT_ROOT / name for name in ("journey_boarding_profile.py", "make_journey_fixture_visual.py",
+                      "make_journey_mooring_socket.py", "import_journey_traversal.py", "make_journey_aircraft_visual.py",
+                      "import_s21.py", "import_s21_l1.py", "aircraft_import_profile.py", "aircraft_fbx_names.py"))
+        profile = ROOT / "gates/journey-fixture-bindings-v2.json"
+        inputs = [profile, SCRIPT_ROOT / "aircraft_profiles/s21_boarding_traversal_v1.json",
+                  SCRIPT_ROOT / "aircraft_profiles/s21_l1_recovered.json"]
+        environment = {"SEAPLANE_JOURNEY_FIXTURE_MODE": "AUDIT" if operation.startswith("audit_") else "APPLY",
+                       "SEAPLANE_JOURNEY_FIXTURE_PROFILE": str(profile)}
     elif operation in ("import_journey_traversal", "audit_journey_traversal", "make_journey_fixture_visual", "audit_journey_fixture_visual"):
         visual = operation in ("make_journey_fixture_visual", "audit_journey_fixture_visual")
         script = SCRIPT_ROOT / ("make_journey_fixture_visual.py" if visual else "import_journey_traversal.py")
@@ -257,6 +267,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                         else "SEAPLANE_WATER_SCOPE_EVIDENCE" if operation == "audit_water_scope"
                         else "SEAPLANE_JOURNEY_TRAVERSAL_EVIDENCE" if operation in ("import_journey_traversal", "audit_journey_traversal")
                         else "SEAPLANE_JOURNEY_FIXTURE_VISUAL_EVIDENCE" if operation in ("make_journey_fixture_visual", "audit_journey_fixture_visual")
+                        else "SEAPLANE_JOURNEY_FIXTURE_EVIDENCE" if operation in ("make_journey_client_fixture", "audit_journey_client_fixture")
                         else "SEAPLANE_JOURNEY_VISUAL_EVIDENCE" if operation == "make_journey_aircraft_visual"
                         else "SEAPLANE_JOURNEY_MOORING_EVIDENCE" if operation in ("make_journey_mooring_socket", "audit_journey_mooring_socket")
                         else "SEAPLANE_JOURNEY_INPUT_EVIDENCE" if operation in ("make_journey_input", "audit_journey_input")
@@ -298,6 +309,9 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                      and _hash(native_path) == native_binding["sha256"], "Compiled native library changed during operation")
         if bundle or operation == "restore_lighting":
             _require(receipt["after"]["map"] == MAP, "Builder did not leave L_Island loaded")
+        if operation in ("make_journey_client_fixture", "audit_journey_client_fixture"):
+            _require(receipt["after"]["map"] == "/Game/SeaplaneVR/Maps/L_JourneyClientFixture"
+                     and not receipt["after"]["dirty_packages"], "Fixture must leave its dedicated map loaded and saved")
         receipt["status"] = ("SCOPED_NATIVE_READBACK_COLLECTED_HOST_VERIFICATION_PENDING"
                              if operation == "import_navigation_runtime" else "PASS")
     except Exception as error:
@@ -418,6 +432,18 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def audit_journey_fixture_visual(run_id: str) -> str:
         """Read-only saved visual derivative verification; no map or boarding clearance flags."""
         return _run("audit_journey_fixture_visual", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def make_journey_client_fixture(run_id: str) -> str:
+        """Author the dedicated boarding fixture from fixed verified source and native receipt selections."""
+        return _run("make_journey_client_fixture", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_journey_client_fixture(run_id: str) -> str:
+        """Audit the dedicated saved boarding fixture; actual client execution remains required."""
+        return _run("audit_journey_client_fixture", run_id)
 
     @toolset_registry.tool_call
     @staticmethod
