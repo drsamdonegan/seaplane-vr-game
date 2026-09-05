@@ -210,7 +210,10 @@ $contentInputs = @(
     Get-FileBinding "water_mpc_builder" (Join-Path $here "make_water_mpc.py")
 )
 $contentRoot = Join-Path $gameRoot "unreal\SeaplaneVR\Content"
-$contentFiles = @(Get-ChildItem -LiteralPath $contentRoot -Recurse -File | Sort-Object FullName)
+# Python writes bytecode on module import; bind the authored .py sources, assets
+# and other content, not regenerated interpreter caches.
+$contentFiles = @(Get-ChildItem -LiteralPath $contentRoot -Recurse -File |
+    Where-Object { $_.Extension -notin @('.pyc', '.pyo') } | Sort-Object FullName)
 if ($contentFiles.Count -eq 0) { throw "no Unreal content files found under $contentRoot" }
 foreach ($contentFile in $contentFiles) {
     $relative = $contentFile.FullName.Substring($contentRoot.Length).TrimStart("\").Replace("\", "/")
@@ -236,7 +239,7 @@ foreach ($shotName in @($shots.shots.PSObject.Properties.Name | Sort-Object)) {
 $contentFingerprint = Get-ContentFingerprint "$($bundleManifest.build_id)" $contentInputs
 
 $sourceFiles = @(
-    Get-ChildItem (Join-Path $gameRoot "unreal\SeaplaneVR\Content") -Recurse -File -ErrorAction SilentlyContinue
+    $contentFiles
     Get-ChildItem (Join-Path $gameRoot "unreal\SeaplaneVR\Config") -Recurse -File -ErrorAction SilentlyContinue
     Get-Item -LiteralPath $shotsPath
 )
