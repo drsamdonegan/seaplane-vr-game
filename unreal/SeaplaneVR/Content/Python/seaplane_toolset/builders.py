@@ -83,7 +83,24 @@ def _inputs(operation, bundle_id):
     inputs, environment, bundle = [], {}, None
     if operation == "inspect_editor":
         return None, source, inputs, environment, bundle
-    if operation == "import_s21_l0":
+    if operation == "import_navigation_runtime":
+        script = SCRIPT_ROOT / "import_navigation_runtime.py"
+        native = PROJECT / "Source" / "SeaplaneVRTests"
+        source.extend([SCRIPT_ROOT / "navigation_import_profile.py", SCRIPT_ROOT / "import_s21.py",
+                       native / "Private/Audit/SeaplaneNavigationAuditLibrary.cpp",
+                       native / "Public/Audit/SeaplaneNavigationAuditLibrary.h",
+                       native / "SeaplaneVRTests.Build.cs"])
+        profile = SCRIPT_ROOT / "navigation_profiles/island_nav_runtime_v1.json"
+        _require(_hash(profile) == "80609458f2186afdeadc361b0d5e57240cb8a3424464083d422b9ea7104bf42d",
+                 "Navigation import profile changed")
+        data = json.loads(profile.read_text(encoding="utf-8"))
+        folder = ROOT / "artifacts/navigation/island-nav-900x30-runtime-v1"
+        inputs = [profile, PROJECT / "Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll"]
+        for name, expected in data["source_pins"].items():
+            path = _inside(folder / name, folder)
+            _require(_hash(path) == expected, "Frozen navigation input changed: " + name)
+            inputs.append(path)
+    elif operation == "import_s21_l0":
         script = SCRIPT_ROOT / "import_s21.py"
         source.append(ROOT / "scripts" / "aircraft" / "build_s21.py")
         inputs = [ROOT / "exports" / "aircraft" / name for name in ("S21_L0.fbx", "S21_L0.json")]
@@ -155,7 +172,7 @@ def _cleanup_receipt(run_id, expected_hash, source_hashes, input_hashes, bundle_
     return {"run_id": run_id, "receipt_sha256": expected_hash.lower()}
 
 
-def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256=""):
+def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256="", navigation_assets_json=""):
     _identifier(run_id)
     _require(not _STATE["busy"], "A Seaplane tool call is already running")
     _require(operation != "build_island" or not _STATE["cleanup_started"],
@@ -164,6 +181,14 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     _require(operation == "inspect_editor" or not before["dirty_packages"],
              "Save or explicitly resolve dirty packages before running a builder")
     script, source, inputs, environment, bundle = _inputs(operation, bundle_id)
+    names = None
+    if operation == "import_navigation_runtime":
+        names = json.loads(navigation_assets_json)
+        profile = json.loads((SCRIPT_ROOT / "navigation_profiles/island_nav_runtime_v1.json").read_text(encoding="utf-8"))
+        _require(isinstance(names, list) and 1 <= len(names) <= 8
+                 and all(isinstance(name, str) and name in profile["assets"] for name in names)
+                 and len(set(names)) == len(names), "Expected 1-8 unique canonical navigation asset names")
+        environment.update(SEAPLANE_NAV_IMPORT_ASSETS_JSON=json.dumps(names), SEAPLANE_NAV_IMPORT_RUN_ID=run_id)
     source_hashes, input_hashes = _hashes(source), _hashes(inputs)
     cleanup = (_cleanup_receipt(cleanup_run_id, cleanup_receipt_sha256, source_hashes, input_hashes, bundle_id)
                if operation == "build_island" else None)
@@ -179,6 +204,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     _write(receipt_path, receipt)
     if script:
         evidence_key = ("SEAPLANE_AIRCRAFT_IMPORT_EVIDENCE" if operation in ("import_s21_l0", "import_s21_l1")
+                        else "SEAPLANE_NAV_IMPORT_EVIDENCE" if operation == "import_navigation_runtime"
                         else "SEAPLANE_JOURNEY_VISUAL_EVIDENCE" if operation == "make_journey_aircraft_visual"
                         else "SEAPLANE_JOURNEY_MOORING_EVIDENCE" if operation in ("make_journey_mooring_socket", "audit_journey_mooring_socket")
                         else "SEAPLANE_JOURNEY_INPUT_EVIDENCE" if operation in ("make_journey_input", "audit_journey_input")
@@ -194,12 +220,22 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
         if script:
             runpy.run_path(str(script), run_name="__seaplane_mcp_builder__")
             result = json.loads(raw.read_text(encoding="utf-8"))
-            _require(result.get("ok") is True and result.get("result") == "PASS", "Builder did not report PASS")
+            if operation == "import_navigation_runtime":
+                _require(result.get("status") == "SCOPED_NATIVE_READBACK_COLLECTED_HOST_VERIFICATION_PENDING",
+                         "Navigation native readback did not complete")
+                _require(result.get("acceptance_eligible") is False and result.get("run_id") == run_id
+                         and result.get("destination") == "/Game/SeaplaneVR/Island/NavRuntime_V1"
+                         and result.get("requested_assets") == names and set(result.get("assets", {})) == set(names),
+                         "Navigation result identity/scope mismatch")
+                receipt.update(native_readback_status=result["status"], host_verification_required=True,
+                               requested_assets=names)
+            else:
+                _require(result.get("ok") is True and result.get("result") == "PASS", "Builder did not report PASS")
             if bundle:
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
-        if operation in ("import_s21_l1", "make_journey_aircraft_visual", "make_journey_mooring_socket", "audit_journey_mooring_socket"):
+        if operation in ("import_navigation_runtime", "import_s21_l1", "make_journey_aircraft_visual", "make_journey_mooring_socket", "audit_journey_mooring_socket"):
             _require(all(receipt["after"][key] == before[key] for key in
                          ("world", "map", "actor_count", "selected_actors", "dirty_packages")),
                      "L1 asset import changed the editor scene or left unsaved packages")
@@ -207,7 +243,8 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                  "Source or input files changed during the operation")
         if bundle or operation == "restore_lighting":
             _require(receipt["after"]["map"] == MAP, "Builder did not leave L_Island loaded")
-        receipt["status"] = "PASS"
+        receipt["status"] = ("SCOPED_NATIVE_READBACK_COLLECTED_HOST_VERIFICATION_PENDING"
+                             if operation == "import_navigation_runtime" else "PASS")
     except Exception as error:
         receipt.update(status="FAIL", error=f"{type(error).__name__}: {error}")
         raise RuntimeError(f"{error}; evidence: {receipt_path}") from error
@@ -290,6 +327,12 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def import_s21_l1(run_id: str) -> str:
         """Import the fixed recovered L1 profile into S21_L1; source proof only. Restart and repeat for no-op verification."""
         return _run("import_s21_l1", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def import_navigation_runtime(run_id: str, asset_names_json: str) -> str:
+        """Import/audit 1-8 fixed-profile navigation meshes; independent host comparison remains required."""
+        return _run("import_navigation_runtime", run_id, navigation_assets_json=asset_names_json)
 
     @toolset_registry.tool_call
     @staticmethod
