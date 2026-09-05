@@ -50,6 +50,7 @@ PROJECT_DIR = os.path.abspath(
     unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))
 GAME_ROOT = os.path.abspath(os.path.join(PROJECT_DIR, "..", ".."))
 IMPORT_RESOLVER_PATH = os.path.join(GAME_ROOT, "scripts", "game", "import_result_resolution.py")
+FOLIAGE_SLOT_RESOLVER_PATH = os.path.join(GAME_ROOT, "scripts", "game", "foliage_material_slots.py")
 # Keep completed/failed import observations if a later stage raises. Never put UObjects here.
 IMPORT_RUNS: list[dict] = []
 DEFAULT_BUNDLE = os.path.join(GAME_ROOT, "artifacts", "island", DEFAULT_BUILD_ID)
@@ -828,17 +829,6 @@ def transform_signature(position_cm: tuple[float, float, float], quat: tuple[flo
     return ",".join("%.8f" % value for value in values)
 
 
-def foliage_materials(mesh_name: str, leaf, bark, needle, rock) -> list:
-    lower = mesh_name.lower()
-    if "shorerock" in lower:
-        return [rock]
-    if "driftwood" in lower:
-        return [bark]
-    if "small_tree" in lower or "broadleaf" in lower:
-        return [bark, needle if "rim" in lower else leaf]
-    return [leaf]
-
-
 def build_foliage(manifest: dict, resolved: dict[str, tuple[str, object]]) -> tuple[list[dict], int]:
     blueprint_class = unreal.EditorAssetLibrary.load_blueprint_class(BP_VEG)
     if blueprint_class is None:
@@ -850,10 +840,17 @@ def build_foliage(manifest: dict, resolved: dict[str, tuple[str, object]]) -> tu
             fail("foliage prototype did not preload: " + expected)
         unreal.EditorAssetLibrary.load_asset(path)
 
-    leaf = material("MI_Leaves_Mid")
-    bark = material("MI_Bark_Island")
-    needle = material("MI_Needle_Card")
-    rock = material("MI_Rock_Island")
+    slot_spec = importlib.util.spec_from_file_location("seaplane_foliage_source_slots", FOLIAGE_SLOT_RESOLVER_PATH)
+    slot_resolver = importlib.util.module_from_spec(slot_spec)
+    slot_spec.loader.exec_module(slot_resolver)
+    material_plans = {}
+    material_assets = {}
+    for name, (_, mesh) in sorted(resolved.items()):
+        material_plans[name] = slot_resolver.mesh_slot_plan(name, mesh)
+        for row in material_plans[name]:
+            material_assets[row["target"]] = unreal.EditorAssetLibrary.load_asset(row["target"])
+            if material_assets[row["target"]] is None:
+                fail("source-slot target material is missing: " + row["target"])
     by_prefix: dict[str, list[str]] = {}
     source_names = sorted(resolved)
     for placement, record in sorted(manifest["placements"].items()):
@@ -913,8 +910,11 @@ def build_foliage(manifest: dict, resolved: dict[str, tuple[str, object]]) -> tu
                 slots = int(component.get_num_materials())
             if slots <= 0:
                 fail("preloaded HISM still has zero material slots: " + path)
-            mats = foliage_materials(variant, leaf, bark, needle, rock)
-            assign_materials(component, mats)
+            material_plan = material_plans[variant]
+            if int(component.get_num_materials()) != len(material_plan):
+                fail("foliage source/material slot count differs: " + variant)
+            for item in material_plan:
+                component.set_material(item["index"], material_assets[item["target"]])
             transforms = [entry[0] for entry in rows]
             try:
                 component.add_instances(transforms, False, True, False)

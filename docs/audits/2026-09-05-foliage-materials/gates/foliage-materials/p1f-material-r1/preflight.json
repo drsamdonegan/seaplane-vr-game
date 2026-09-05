@@ -1,0 +1,21 @@
+{
+  "acceptance_eligible": false,
+  "error": "CollisionResponse: Failed to find property 'response_to_channels' for attribute 'response_to_channels' on 'CollisionResponse'",
+  "input_sha256": {
+    "artifacts\\island\\island-6a94452fb58f8072\\foliage_meshes\\Foliage_Sources.fbx": "c375180e56a1e935f7ef82ee5e4e4e3de07b202aa5bd1773ff4748707ecc06a9",
+    "artifacts\\island\\island-6a94452fb58f8072\\manifest.json": "9d1cf418f373f8f6630a8f61fb94535032c0489ddbb1e346736d147b74125559",
+    "scripts\\game\\foliage_material_slots.py": "ffb4c50dfc2e0ed6ae4e5388dbe6af7a3e24b3a9a4641ed3668258c862991aea",
+    "scripts\\game\\repair_foliage_materials.py": "6eec6b7af37ea3d18a6f006baa4f31a31e4aeb5986105387a0e6f47f89b25d5a"
+  },
+  "map": "/Game/SeaplaneVR/Maps/L_Island",
+  "map_sha256_before": "b78932f894d888b6883484d8ecf608081b91447fef2e0abce6700a0e31ff76f8",
+  "mode": "preflight",
+  "observed_fields": "snapshot() fields only",
+  "pid": 18692,
+  "result": "FAIL",
+  "run_id": "p1f-material-r1",
+  "save_called": false,
+  "save_result": null,
+  "schema_version": 1,
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\repair_foliage_materials.py\", line 187, in run\n    before, refs = snapshot(unreal)\n                   ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\repair_foliage_materials.py\", line 90, in snapshot\n    \"collision_responses\").get_editor_property(\"response_to_channels\").export_text(),\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nException: CollisionResponse: Failed to find property 'response_to_channels' for attribute 'response_to_channels' on 'CollisionResponse'\n"
+}

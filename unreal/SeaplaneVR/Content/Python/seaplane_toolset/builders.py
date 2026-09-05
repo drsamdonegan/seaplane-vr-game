@@ -5,6 +5,7 @@ Cleanup and build require separate editor lifetimes. This module never exits the
 changes tool sandbox settings, or saves anything beyond the named builder's own behavior.
 """
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -107,6 +108,10 @@ def _inputs(operation, bundle_id):
         resolver = SCRIPT_ROOT / "import_result_resolution.py"
         if resolver.exists():
             source.append(resolver)
+        foliage_slots = SCRIPT_ROOT / "foliage_material_slots.py"
+        if foliage_slots.exists():
+            source.append(foliage_slots)
+            inputs.append(SCRIPT_ROOT / "foliage_source_slots.json")
         environment = {"SEAPLANE_WORLD_PHASE": operation.removesuffix("_island"),
                        "SEAPLANE_ISLAND_BUNDLE": str(bundle)}
     source.append(script)
@@ -201,6 +206,26 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def inspect_editor(run_id: str) -> str:
         """Read current map, selected actor paths and dirty packages into a fresh run receipt."""
         return _run("inspect_editor", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def repair_foliage_materials(mode: str, run_id: str, expected_map_sha256: str) -> str:
+        """Fixed named-slot material repair: preflight/apply/verify; verify requires a new editor PID. No imports."""
+        _require(not _STATE["busy"], "A Seaplane tool call is already running")
+        _snapshot()
+        _STATE["busy"] = True
+        try:
+            path = _inside(SCRIPT_ROOT / "repair_foliage_materials.py", ROOT)
+            spec = importlib.util.spec_from_file_location("seaplane_foliage_material_repair", path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            result = module.run(mode, run_id, expected_map_sha256)
+            return json.dumps({"result": result["result"], "mode": mode,
+                               "receipt": str(ROOT / "gates" / "foliage-materials" / run_id / (mode + ".json")),
+                               "map_sha256_after": result["map_sha256_after"],
+                               "components_needing_change": len(result["components_needing_change"])})
+        finally:
+            _STATE["busy"] = False
 
     @toolset_registry.tool_call
     @staticmethod
