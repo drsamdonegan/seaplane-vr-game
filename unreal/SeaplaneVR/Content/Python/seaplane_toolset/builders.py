@@ -168,6 +168,19 @@ def _inputs(operation, bundle_id):
         environment = {"SEAPLANE_NAV_WORLD_STAGE": {"copy_navigation_world": "COPY",
                        "assemble_navigation_world": "ASSEMBLE", "audit_navigation_world": "AUDIT"}[operation],
                        "SEAPLANE_NAV_WORLD_FIXTURE_RUN_ID": "p1j-repaired-fixture-fresh-audit-1"}
+    elif operation in ("preflight_dock_wood", "import_dock_wood", "audit_dock_wood"):
+        script = SCRIPT_ROOT / "import_dock_wood.py"
+        contract_path = SCRIPT_ROOT / "dock_wood_profile.py"
+        source.append(contract_path)
+        spec = importlib.util.spec_from_file_location("fixed_dock_wood_profile", contract_path)
+        contract = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(contract)
+        profile = contract.validate(ROOT)
+        _require(contract.identity(profile) == "607016bca7ae827aff6b42cf315234bcea4aaca6c35880969dad9543d568bcd5",
+                 "Reviewed dock wood source profile changed")
+        inputs = [_inside(ROOT / name, ROOT) for name in profile["source_pins"]]
+        environment = {"SEAPLANE_DOCK_WOOD_MODE": {"preflight_dock_wood": "PREFLIGHT",
+                       "import_dock_wood": "APPLY", "audit_dock_wood": "AUDIT"}[operation]}
     elif operation == "audit_navigation_scene":
         script = SCRIPT_ROOT / "audit_navigation_scene.py"
         source.extend(SCRIPT_ROOT / name for name in ("foliage_material_slots.py", "build_island_level.py"))
@@ -254,6 +267,63 @@ def _cleanup_receipt(run_id, expected_hash, source_hashes, input_hashes, bundle_
     return {"run_id": run_id, "receipt_sha256": expected_hash.lower()}
 
 
+def _dock_wood_result(result, mode, input_hashes):
+    """Validate this operation's fresh receipt and saved bytes, never material assignment."""
+    destination = "/Game/SeaplaneVR/Materials/DockWood_V1"
+    names = {"T_DockWood_BaseColor", "T_DockWood_Normal", "T_DockWood_ARM",
+             "M_DockWood_V1", "MI_DockWood_Gangway"}
+    allowed = {"PREFLIGHT": ["PREFLIGHT_ONLY"],
+               "APPLY": ["ASSETS_SAVED_GRAPH_VERIFIED", "AUDIT_NOOP_GRAPH_VERIFIED"],
+               "AUDIT": ["AUDIT_NOOP_GRAPH_VERIFIED"]}[mode]
+    profile = result.get("authored_profile", {})
+    profile_sha = hashlib.sha256(json.dumps(profile, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    _require(result.get("ok") is True and result.get("result") in allowed
+             and result.get("mode") == mode and result.get("editor_pid") == os.getpid()
+             and result.get("schema") == "dock-wood-local-projection-v1"
+             and result.get("authored_sha256") == profile_sha
+             == "607016bca7ae827aff6b42cf315234bcea4aaca6c35880969dad9543d568bcd5"
+             and profile.get("destination") == destination, "Dock wood result identity/status mismatch")
+    _require(result.get("acceptance_eligible") is False and result.get("scene_assignment_performed") is False
+             and result.get("source_inputs_unchanged") is True and result.get("dirty_after") == []
+             and result.get("protected_before") and result.get("protected_after") == result["protected_before"],
+             "Dock wood changed protected content, assigned materials or left incomplete evidence")
+    normalized_inputs = {name.replace("\\", "/"): digest for name, digest in input_hashes.items()}
+    _require(profile.get("source_pins") == normalized_inputs
+             and all(result.get("source_hashes", {}).get(name) == digest for name, digest in normalized_inputs.items()),
+             "Dock wood source bindings differ from this operation")
+    # Independently rehash every script/native dependency recorded by the fixed recipe.
+    # DLLs may resolve through the project's established Binaries storage junction.
+    for name, digest in result.get("source_hashes", {}).items():
+        path = ROOT / name
+        _require(not Path(name).is_absolute() and ".." not in Path(name).parts
+                 and path.is_file() and _hash(path) == digest, "Dock wood dependency changed: " + name)
+    _require("unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll" in result.get("source_hashes", {}),
+             "Dock wood native runtime binding is missing")
+    final, registry, previous = result.get("final_files", {}), result.get("final_registry", []), result.get("pre_files")
+    directory = PROJECT / "Content/SeaplaneVR/Materials/DockWood_V1"
+    actual = {p.relative_to(directory).as_posix(): _hash(p) for p in directory.rglob("*") if p.is_file()}
+    _require(final == actual and len(registry) == len(set(registry)), "Dock wood saved-byte readback differs")
+    expected_files, expected_registry = {n + ".uasset" for n in names}, {destination + "/" + n for n in names}
+    if mode == "PREFLIGHT":
+        _require(result.get("mutation_started") is False and final == previous
+                 and ((not final and not registry) or (set(final) == expected_files and set(registry) == expected_registry)),
+                 "Dock wood preflight mutated assets or has an unexpected destination")
+    else:
+        _require(set(final) == expected_files and set(registry) == expected_registry,
+                 "Dock wood requires exactly the three textures, master and gangway instance")
+        created = result["result"] == "ASSETS_SAVED_GRAPH_VERIFIED"
+        _require((created and mode == "APPLY" and previous == {} and result.get("mutation_started") is True)
+                 or (not created and result.get("mutation_started") is False and previous == final),
+                 "Dock wood save/no-op behavior does not match the requested mode")
+        _require(set(result.get("textures", {})) == {"BaseColor", "Normal", "ARM"}
+                 and all(row.get("size") == [4096, 4096] for row in result["textures"].values())
+                 and result.get("material", {}).get("tangent_space_normal") is False
+                 and result.get("material", {}).get("absolute_world_projection") is False
+                 and result.get("gangway_instance", {}).get("parent") == destination + "/M_DockWood_V1.M_DockWood_V1"
+                 and result.get("gangway_instance", {}).get("DeckGrainAlongX") == 0.0,
+                 "Dock wood native texture/space/instance readback is missing or differs")
+
+
 def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256="", navigation_assets_json="", navigation_previous_run_id=""):
     _identifier(run_id)
     _require(not _STATE["busy"], "A Seaplane tool call is already running")
@@ -306,6 +376,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                         else "SEAPLANE_NAV_SCENE_EVIDENCE" if operation == "audit_navigation_scene"
                         else "SEAPLANE_NAV_WORLD_EVIDENCE" if operation in ("copy_navigation_world", "assemble_navigation_world", "audit_navigation_world")
                         else "SEAPLANE_COCKPIT_CLOSE_EVIDENCE" if operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close")
+                        else "SEAPLANE_DOCK_WOOD_EVIDENCE" if operation in ("preflight_dock_wood", "import_dock_wood", "audit_dock_wood")
                         else "SEAPLANE_JOURNEY_TRAVERSAL_EVIDENCE" if operation in ("import_journey_traversal", "audit_journey_traversal")
                         else "SEAPLANE_JOURNEY_FIXTURE_VISUAL_EVIDENCE" if operation in ("make_journey_fixture_visual", "audit_journey_fixture_visual")
                         else "SEAPLANE_JOURNEY_FIXTURE_EVIDENCE" if operation in ("make_journey_client_fixture", "audit_journey_client_fixture", "repair_journey_fixture_render")
@@ -341,6 +412,8 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                          and result.get("mode") == environment["SEAPLANE_COCKPIT_CLOSE_MODE"]
                          and result.get("destination") == "/Game/SeaplaneVR/Aircraft/CockpitClose_V1",
                          "Cockpit close source/native summary operation did not complete")
+            elif operation in ("preflight_dock_wood", "import_dock_wood", "audit_dock_wood"):
+                _dock_wood_result(result, environment["SEAPLANE_DOCK_WOOD_MODE"], input_hashes)
             else:
                 _require(result.get("ok") is True and result.get("result") == "PASS", "Builder did not report PASS")
             if bundle:
@@ -362,6 +435,8 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                          "Read-only navigation world audit changed editor state or reused predecessor process")
         if operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close"):
             _require(receipt["after"] == before, "Cockpit asset operation changed the scene or left unsaved packages")
+        if operation in ("preflight_dock_wood", "import_dock_wood", "audit_dock_wood"):
+            _require(receipt["after"] == before, "Dock wood asset operation changed the scene or left unsaved packages")
         if operation == "audit_navigation_scene":
             _require(result.get("status") == "OBSERVABLE_NAVIGATION_SCENE_AUDIT_COMPLETE"
                      and result.get("acceptance_eligible") is False and result.get("run_id") == run_id,
@@ -519,6 +594,24 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def audit_cockpit_close(run_id: str) -> str:
         """Read saved close-cockpit mesh and material summaries; full native corner correspondence remains open."""
         return _run("audit_cockpit_close", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def preflight_dock_wood(run_id: str) -> str:
+        """Exercise the fixed five-package wood recipe on transient objects; no imports or scene assignment."""
+        return _run("preflight_dock_wood", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def import_dock_wood(run_id: str) -> str:
+        """Import three pinned 4K textures, local-projection master and gangway instance; no scene assignment."""
+        return _run("import_dock_wood", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_dock_wood(run_id: str) -> str:
+        """Verify the five saved wood packages and native graph. Compare receipts across a fresh editor restart."""
+        return _run("audit_dock_wood", run_id)
 
     @toolset_registry.tool_call
     @staticmethod
