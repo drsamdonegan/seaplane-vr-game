@@ -51,7 +51,9 @@ def hit_record(unreal, value):
     # it does not return (bool, hit). BreakHitResult is void with18 outputs.
     if value is None: return {"blocking_hit":False,"hit":None}
     require(isinstance(value,unreal.HitResult),"Unexpected native trace result wrapper")
-    parts = unreal.GameplayStatics.break_hit_result(value)
+    # HasNativeBreak routes the struct's Python to_tuple() through the native
+    # BreakHitResult UFUNCTION; it is not separately exported on GameplayStatics.
+    parts = value.to_tuple()
     require(isinstance(parts,tuple) and len(parts)==18,"Installed18-field BreakHitResult contract differs")
     keys = ("blocking_hit","initial_overlap","time","distance_cm","location_cm","impact_point_cm","normal","impact_normal",
             "physical_material","actor","component","hit_bone_name","bone_name","item","element_index","face_index","trace_start_cm","trace_end_cm")
