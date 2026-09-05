@@ -1,0 +1,1101 @@
+{
+  "schema_version": 1,
+  "status": "SAVED_REOPENED_SOURCE_CANDIDATE",
+  "acceptance_eligible": false,
+  "source_blend": {
+    "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-aircraft-recovery\\S21_L1_cockpit_recovered.blend",
+    "sha256": "64df3e8b44f4c0255daa853a2388f3b4dfdbb2e1d1bd9a5d46b146e7892e7e56"
+  },
+  "source_navigation_profile": {
+    "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-navigation-runtime-export\\bundle-final2\\runtime-profile.json",
+    "sha256": "7908d1c39fe4847d0f45cb2f6b6620462b8c3218b8ec26cfb498a1654c7d0c11"
+  },
+  "blend": {
+    "path": "S21_RuntimeBoarding.blend",
+    "sha256": "a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9"
+  },
+  "builder_sha256": "7197663afcf18ef45e7ccd3ac3e9feee4e4ce2b02ae3ba0839f4a6de5ad4a272",
+  "physics_reference": {
+    "source_object": "Hull",
+    "origin_source_root_cm": [
+      0.0,
+      0.0,
+      15.000000953674316
+    ],
+    "component_transform_in_physics": "identity"
+  },
+  "aircraft_pose": {
+    "source_root_world_m": [
+      86.6500015258789,
+      155.6999969482422,
+      -0.033330000936985016
+    ],
+    "heading_source_deg": -90,
+    "physics_world_unreal_cm": [
+      8665.00015258789,
+      -15569.999694824219,
+      11.667000859975815
+    ],
+    "heading_unreal_yaw_deg": 90
+  },
+  "collider": {
+    "owner": "SM_S21_CockpitTraversal",
+    "pieces": [
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_00",
+        "source_mesh": "AileronL",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_01",
+        "source_mesh": "AileronR",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_02",
+        "source_mesh": "Elevator",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_03",
+        "source_mesh": "Fin",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_04",
+        "source_mesh": "FloatL",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_05",
+        "source_mesh": "FloatR",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_06",
+        "source_mesh": "FloatStrutL",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_07",
+        "source_mesh": "FloatStrutR",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_08",
+        "source_mesh": "Hull",
+        "partition": "aft",
+        "clip_planes_source_cm": [
+          [
+            0,
+            45,
+            -1
+          ]
+        ]
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_09",
+        "source_mesh": "Hull",
+        "partition": "fore",
+        "clip_planes_source_cm": [
+          [
+            0,
+            195,
+            1
+          ]
+        ]
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_10",
+        "source_mesh": "Hull",
+        "partition": "floor",
+        "clip_planes_source_cm": [
+          [
+            0,
+            45,
+            1
+          ],
+          [
+            0,
+            195,
+            -1
+          ],
+          [
+            2,
+            9,
+            -1
+          ]
+        ]
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_11",
+        "source_mesh": "Hull",
+        "partition": "left_shell",
+        "clip_planes_source_cm": [
+          [
+            0,
+            45,
+            1
+          ],
+          [
+            0,
+            195,
+            -1
+          ],
+          [
+            1,
+            51.5,
+            1
+          ]
+        ]
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_12",
+        "source_mesh": "Hull",
+        "partition": "right_shell",
+        "clip_planes_source_cm": [
+          [
+            0,
+            45,
+            1
+          ],
+          [
+            0,
+            195,
+            -1
+          ],
+          [
+            1,
+            -51.5,
+            -1
+          ]
+        ]
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_13",
+        "source_mesh": "Nacelle",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_14",
+        "source_mesh": "PropHub",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_15",
+        "source_mesh": "Pylon",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_16",
+        "source_mesh": "Rudder",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_17",
+        "source_mesh": "Stabiliser",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_18",
+        "source_mesh": "StrutL1",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_19",
+        "source_mesh": "StrutL2",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_20",
+        "source_mesh": "StrutL3",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_21",
+        "source_mesh": "StrutR1",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_22",
+        "source_mesh": "StrutR2",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_23",
+        "source_mesh": "StrutR3",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_24",
+        "source_mesh": "Windscreen",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      },
+      {
+        "object": "UCX_SM_S21_CockpitTraversal_25",
+        "source_mesh": "Wing",
+        "partition": "whole",
+        "clip_planes_source_cm": []
+      }
+    ],
+    "enabled": "QueryOnly",
+    "block": [
+      "Pawn",
+      "Camera",
+      "Visibility"
+    ],
+    "simulate": false,
+    "auto_weld": false,
+    "complexity": "UseSimpleAsComplex",
+    "excluded_visuals": [
+      "CockpitWell",
+      "Panel",
+      "PropDisc",
+      "Seat",
+      "Stick",
+      "Throttle"
+    ],
+    "approximation": "Per-part conservative26-plane kDOP; Hull partitioned outside cockpit void; eachpiece<=64vertices"
+  },
+  "anchors": {
+    "SeatBase": {
+      "object": "BOARD_SeatBase",
+      "source_root_cm": [
+        90.0,
+        0.0,
+        25.0
+      ],
+      "source_root_m": [
+        0.8999999761581421,
+        0.0,
+        0.25
+      ],
+      "unreal_in_physics_cm": [
+        90.0,
+        -0.0,
+        9.999999046325684
+      ],
+      "world_source_m": [
+        86.6500015258789,
+        154.79999697208405,
+        0.21666999906301498
+      ],
+      "rotation_in_physics_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "SeatEye": {
+      "object": "BOARD_SeatEye",
+      "source_root_cm": [
+        90.0,
+        0.0,
+        104.99999237060547
+      ],
+      "source_root_m": [
+        0.8999999761581421,
+        0.0,
+        1.0499999523162842
+      ],
+      "unreal_in_physics_cm": [
+        90.0,
+        -0.0,
+        89.99999141693115
+      ],
+      "world_source_m": [
+        86.6500015258789,
+        154.79999697208405,
+        1.0166699513792992
+      ],
+      "rotation_in_physics_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "StickGrip": {
+      "object": "BOARD_StickGrip",
+      "source_root_cm": [
+        130.0,
+        0.0,
+        73.0
+      ],
+      "source_root_m": [
+        1.3,
+        0.0,
+        0.73
+      ],
+      "unreal_in_physics_cm": [
+        130.0,
+        -0.0,
+        57.999999046325684
+      ],
+      "world_source_m": [
+        86.6500015258789,
+        154.39999694824218,
+        0.696669999063015
+      ],
+      "rotation_in_physics_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "ThrottleGrip": {
+      "object": "BOARD_ThrottleGrip",
+      "source_root_cm": [
+        120.00000762939453,
+        45.0,
+        55.0
+      ],
+      "source_root_m": [
+        1.2000000476837158,
+        0.44999998807907104,
+        0.550000011920929
+      ],
+      "unreal_in_physics_cm": [
+        120.00000762939453,
+        -45.0,
+        39.999999046325684
+      ],
+      "world_source_m": [
+        87.10000151395798,
+        154.49999690055847,
+        0.5166700109839439
+      ],
+      "rotation_in_physics_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "Approach": {
+      "object": "BOARD_Approach",
+      "source_root_cm": [
+        299.9996948242199,
+        -140.00015258789065,
+        211.3330000936985
+      ],
+      "source_root_m": [
+        2.999996948242199,
+        -1.4000015258789065,
+        2.113330000936985
+      ],
+      "unreal_in_physics_cm": [
+        299.9996948242199,
+        140.00015258789065,
+        196.33299914002419
+      ],
+      "world_source_m": [
+        85.25,
+        152.7,
+        2.08
+      ],
+      "rotation_in_physics_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "ExitLeft": {
+      "object": "BOARD_ExitLeft",
+      "source_root_cm": [
+        299.9996948242199,
+        -140.00015258789065,
+        123.3330000936985
+      ],
+      "source_root_m": [
+        2.999996948242199,
+        -1.4000015258789065,
+        1.233330000936985
+      ],
+      "unreal_in_physics_cm": [
+        299.9996948242199,
+        140.00015258789065,
+        108.33299914002419
+      ],
+      "world_source_m": [
+        85.25,
+        152.7,
+        1.2
+      ],
+      "rotation_in_physics_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "ExitRight": {
+      "object": "BOARD_ExitRight",
+      "source_root_cm": [
+        349.9996948242199,
+        -255.0001525878912,
+        123.3330000936985
+      ],
+      "source_root_m": [
+        3.499996948242199,
+        -2.550001525878912,
+        1.233330000936985
+      ],
+      "unreal_in_physics_cm": [
+        349.9996948242199,
+        255.0001525878912,
+        108.33299914002419
+      ],
+      "world_source_m": [
+        84.1,
+        152.2,
+        1.2
+      ],
+      "rotation_in_physics_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "records": {
+    "Hull": {
+      "path": "persisted/Hull.npz",
+      "sha256": "efedf0f346cfe436b8c60f6888de491f0b44d455d890ab4f97a30299aa42b870",
+      "vertices": 3918,
+      "triangles": 7832
+    },
+    "CockpitWell": {
+      "path": "persisted/CockpitWell.npz",
+      "sha256": "eb284e4f8df47b95d55e8a4ee20fc5c0db553ef6a7f0256b28494330a67c3443",
+      "vertices": 1730,
+      "triangles": 3440
+    },
+    "Seat": {
+      "path": "persisted/Seat.npz",
+      "sha256": "5e2a9f64d24b2b9922b0cc7d472581daf020abaae5c77306625402129a552795",
+      "vertices": 1728,
+      "triangles": 3432
+    },
+    "Panel": {
+      "path": "persisted/Panel.npz",
+      "sha256": "43c21c9a484046b0eb3d8208ed912ea123268e485dedcbf959e59a9461a5d630",
+      "vertices": 3456,
+      "triangles": 6108
+    },
+    "Stick": {
+      "path": "persisted/Stick.npz",
+      "sha256": "504bbd2717bc319be9414f36287845c7a71124891c41c2becd932f99ace64ed8",
+      "vertices": 8,
+      "triangles": 12
+    },
+    "Throttle": {
+      "path": "persisted/Throttle.npz",
+      "sha256": "04151b70567195c1acc23faf9038358eaf2b49cf57a25a1e5853e624e33ba93e",
+      "vertices": 8,
+      "triangles": 12
+    },
+    "Windscreen": {
+      "path": "persisted/Windscreen.npz",
+      "sha256": "3514a0751698887df3dde6d2daa9a73ecdfffe41b9a703d47866a53df49a3d3a",
+      "vertices": 8,
+      "triangles": 12
+    },
+    "Wing": {
+      "path": "persisted/Wing.npz",
+      "sha256": "c193f541ae50413ee75edfc97d626839ec703ff7cece5dc2bf1db64634d2fc5b",
+      "vertices": 328,
+      "triangles": 652
+    },
+    "StrutL1": {
+      "path": "persisted/StrutL1.npz",
+      "sha256": "302063768bd48397298b9450b134572ec140995fca8220b5186b611e1dcabc17",
+      "vertices": 32,
+      "triangles": 60
+    },
+    "StrutL2": {
+      "path": "persisted/StrutL2.npz",
+      "sha256": "65e2c65ca1a32582be489e2a57963e6046eb1122c50bd3dd3bca5b084dfa4a02",
+      "vertices": 32,
+      "triangles": 60
+    },
+    "StrutL3": {
+      "path": "persisted/StrutL3.npz",
+      "sha256": "b40185ffe6009e31ba978ee0ab70a512e55e01afd74557f23d0527bdc43cf113",
+      "vertices": 32,
+      "triangles": 60
+    },
+    "StrutR1": {
+      "path": "persisted/StrutR1.npz",
+      "sha256": "e95d68e7542262e69e8fa49f2b1262ac58f2931ce2932767988d3e48ee092b7e",
+      "vertices": 32,
+      "triangles": 60
+    },
+    "StrutR2": {
+      "path": "persisted/StrutR2.npz",
+      "sha256": "0548aa7716654815016e36c44df03b016ecc6324f5affea94b95366b10d1267e",
+      "vertices": 32,
+      "triangles": 60
+    },
+    "StrutR3": {
+      "path": "persisted/StrutR3.npz",
+      "sha256": "3cf25634f37d2d1fa707f00345b25c651439016ece6e6af40b502bbb485a6c43",
+      "vertices": 32,
+      "triangles": 60
+    },
+    "AileronL": {
+      "path": "persisted/AileronL.npz",
+      "sha256": "63181f217d19afa3085a153794d118c40d84cc90fd8bbb49ca7ea03010159bbe",
+      "vertices": 70,
+      "triangles": 136
+    },
+    "AileronR": {
+      "path": "persisted/AileronR.npz",
+      "sha256": "e79db33703043d7c1ebe39ce277a3e74df1cf3fc226b5412963add0110626301",
+      "vertices": 70,
+      "triangles": 136
+    },
+    "Nacelle": {
+      "path": "persisted/Nacelle.npz",
+      "sha256": "73c8885a6b8aa988e7490c42fe91dda80a346a3c88cf402715a94e09f20bb436",
+      "vertices": 384,
+      "triangles": 764
+    },
+    "Pylon": {
+      "path": "persisted/Pylon.npz",
+      "sha256": "39e1562b0c092b42525abcab6bf8e0723b70b00f9b44184c3551355321cdd213",
+      "vertices": 32,
+      "triangles": 60
+    },
+    "PropHub": {
+      "path": "persisted/PropHub.npz",
+      "sha256": "37e4032799e96157d833fc6406341159f0f7028a307e96b799b50e3249985c6b",
+      "vertices": 1782,
+      "triangles": 3552
+    },
+    "PropDisc": {
+      "path": "persisted/PropDisc.npz",
+      "sha256": "7c07d5d6aef57a95b816df4f8a36ccc49cca48c4f4baa82618ed6c4e58c51946",
+      "vertices": 64,
+      "triangles": 124
+    },
+    "FloatL": {
+      "path": "persisted/FloatL.npz",
+      "sha256": "07472af4e16aff8ef63b2985d66b56bdd7976c1bc9e5dfe3578f6217d7fdd7a4",
+      "vertices": 1232,
+      "triangles": 2460
+    },
+    "FloatStrutL": {
+      "path": "persisted/FloatStrutL.npz",
+      "sha256": "b72743ed84e46f10d39a64fa8d03966915e74375760d99586ec802557cb97cf5",
+      "vertices": 32,
+      "triangles": 60
+    },
+    "FloatR": {
+      "path": "persisted/FloatR.npz",
+      "sha256": "5e9221e1c865781ba8a78fb4e999ce34d9b0fdad6a8ab3d77014af8e27b9b1ee",
+      "vertices": 1232,
+      "triangles": 2460
+    },
+    "FloatStrutR": {
+      "path": "persisted/FloatStrutR.npz",
+      "sha256": "258e65ec1b21e8f2bf85c1e0df6f7acab876235e894808823970c50f3869de50",
+      "vertices": 32,
+      "triangles": 60
+    },
+    "Fin": {
+      "path": "persisted/Fin.npz",
+      "sha256": "14dbef74c352b5e25e6257dd01aab8edafd34a6edf031b37c49e7844c85c75c0",
+      "vertices": 2059,
+      "triangles": 4114
+    },
+    "Rudder": {
+      "path": "persisted/Rudder.npz",
+      "sha256": "5ab3eef0848b36e162e3ee004ca651b119c3559170b8b0ac126c0f6f59a31372",
+      "vertices": 2011,
+      "triangles": 4018
+    },
+    "Stabiliser": {
+      "path": "persisted/Stabiliser.npz",
+      "sha256": "3fa6214daae74e9fba386d94160ad59efc05954d61c34c7d254c931a63d0c0bc",
+      "vertices": 2011,
+      "triangles": 4018
+    },
+    "Elevator": {
+      "path": "persisted/Elevator.npz",
+      "sha256": "a63380f82008c1606aa84d003a0ef7bbb757ca8dadbad4ebf560edfa52ce86fc",
+      "vertices": 2011,
+      "triangles": 4018
+    },
+    "UCX_Hull": {
+      "path": "persisted/UCX_Hull.npz",
+      "sha256": "a0a24514f4b6cdf541bfd1fc00baae6bee153b9398a89a6df850d0242a8c011b",
+      "vertices": 8,
+      "triangles": 12
+    },
+    "UCX_Wing": {
+      "path": "persisted/UCX_Wing.npz",
+      "sha256": "630ac69d33c8a51d1e042708da95070fc65ebbd3269f2b44c14fea88b0780526",
+      "vertices": 8,
+      "triangles": 12
+    },
+    "UCX_FloatL": {
+      "path": "persisted/UCX_FloatL.npz",
+      "sha256": "9d7a6324fed8de4e271d80e1a37bdc5767cca14f452f1cfa30b864eab8aa843a",
+      "vertices": 8,
+      "triangles": 12
+    },
+    "UCX_FloatR": {
+      "path": "persisted/UCX_FloatR.npz",
+      "sha256": "a2e979f7a80da95cce6ece6780f08ba42d2684efc9b73fe80c661a12230a0e50",
+      "vertices": 8,
+      "triangles": 12
+    },
+    "UCX_Nacelle": {
+      "path": "persisted/UCX_Nacelle.npz",
+      "sha256": "0303a68d340657896e19dc7af6e9039f4d9a25394eaf1321e87c192a59e55acc",
+      "vertices": 8,
+      "triangles": 12
+    },
+    "UCX_SM_S21_CockpitTraversal_00": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_00.npz",
+      "sha256": "1407c3600e8bc6330ec338a378960647fe4d143a53cf8ca10e71d0695b74a184",
+      "vertices": 12,
+      "triangles": 20
+    },
+    "UCX_SM_S21_CockpitTraversal_01": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_01.npz",
+      "sha256": "8b371544e5d3881fd13acf92aada3a6f5d4629c2c7e04fa6e475a9bdd6e3927d",
+      "vertices": 12,
+      "triangles": 20
+    },
+    "UCX_SM_S21_CockpitTraversal_02": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_02.npz",
+      "sha256": "20ed6f60a42d0cc208f4dc37582ff811727668c3cdde44ce248de56760391840",
+      "vertices": 18,
+      "triangles": 32
+    },
+    "UCX_SM_S21_CockpitTraversal_03": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_03.npz",
+      "sha256": "e1849b9c64d60809a0e9d18c4359dd2c7fd4ec58271aeefe7e23eb8c4e4c5762",
+      "vertices": 44,
+      "triangles": 84
+    },
+    "UCX_SM_S21_CockpitTraversal_04": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_04.npz",
+      "sha256": "778984e18ae619f47791ecba19c6c1f49da7f921ce552db07fe4623331947a4e",
+      "vertices": 46,
+      "triangles": 88
+    },
+    "UCX_SM_S21_CockpitTraversal_05": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_05.npz",
+      "sha256": "89f8b937f7e4a5e00aa26c3471ed5b16bb9984d8ca5d528288ab9cd72708d175",
+      "vertices": 46,
+      "triangles": 88
+    },
+    "UCX_SM_S21_CockpitTraversal_06": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_06.npz",
+      "sha256": "9e5b6c01fd3c1c888c8facefa2540bde0b348f0cadd45b08abbf829afbe39fc7",
+      "vertices": 16,
+      "triangles": 28
+    },
+    "UCX_SM_S21_CockpitTraversal_07": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_07.npz",
+      "sha256": "578bb0cf2d3d50e1ea0c84c24eee53688769dbfa8b6c5824f7811f77e9637bd4",
+      "vertices": 16,
+      "triangles": 28
+    },
+    "UCX_SM_S21_CockpitTraversal_08": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_08.npz",
+      "sha256": "d6f74ea4c824c2ffeb3de43d48169f609099c9302ac62a0d66fd8edc3ec59c6a",
+      "vertices": 32,
+      "triangles": 60
+    },
+    "UCX_SM_S21_CockpitTraversal_09": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_09.npz",
+      "sha256": "ab9e902215a8472a7aea6d6465ace088d51aeda820bbb9c8d8c3ccc7bb23b9f9",
+      "vertices": 30,
+      "triangles": 56
+    },
+    "UCX_SM_S21_CockpitTraversal_10": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_10.npz",
+      "sha256": "1a15f3f823209de10cb74d1f450b51ebe68295dc3beadb8976474f35aca130de",
+      "vertices": 22,
+      "triangles": 40
+    },
+    "UCX_SM_S21_CockpitTraversal_11": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_11.npz",
+      "sha256": "00abbfced79e91b2caee6e7ebbea60b27eb6c20f70762e30afacace5ed29a6eb",
+      "vertices": 14,
+      "triangles": 24
+    },
+    "UCX_SM_S21_CockpitTraversal_12": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_12.npz",
+      "sha256": "48fda60b105f0d15f568c99e6a188096020222fc27fe466538ac276bb5c961d1",
+      "vertices": 14,
+      "triangles": 24
+    },
+    "UCX_SM_S21_CockpitTraversal_13": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_13.npz",
+      "sha256": "56e6391402603568a99e47452e8d872882d0afdd1c9f7f8bb534295e1b038a5e",
+      "vertices": 48,
+      "triangles": 92
+    },
+    "UCX_SM_S21_CockpitTraversal_14": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_14.npz",
+      "sha256": "af5aa91cf2352ff987a2e99d9008b7b2008f524793cd56f450fafe85d1a769b2",
+      "vertices": 42,
+      "triangles": 80
+    },
+    "UCX_SM_S21_CockpitTraversal_15": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_15.npz",
+      "sha256": "5c8c033a67b2d8eb09a017da62427b84af8298ca29fb5a9538b9f7df8e1a3c82",
+      "vertices": 16,
+      "triangles": 28
+    },
+    "UCX_SM_S21_CockpitTraversal_16": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_16.npz",
+      "sha256": "ec55aa150b1d9ef1ce00e69026e36047fae53a3cb1a15299b95217e8dab8a428",
+      "vertices": 18,
+      "triangles": 32
+    },
+    "UCX_SM_S21_CockpitTraversal_17": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_17.npz",
+      "sha256": "6ae9e77a7d1fae79bba7d671a306b7e0ee14d04bb2d83a1dc5519c54284a56ec",
+      "vertices": 44,
+      "triangles": 84
+    },
+    "UCX_SM_S21_CockpitTraversal_18": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_18.npz",
+      "sha256": "0f0d792e752eb0552222fdd1d37ecd5d4de4712166df1b705ff3da760fc2bdea",
+      "vertices": 16,
+      "triangles": 28
+    },
+    "UCX_SM_S21_CockpitTraversal_19": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_19.npz",
+      "sha256": "1dfe0de34ce3129ddb5c1795aa5122c78a7c4a40603359aa56e89c8e44fe9319",
+      "vertices": 16,
+      "triangles": 28
+    },
+    "UCX_SM_S21_CockpitTraversal_20": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_20.npz",
+      "sha256": "1de7e9ccc25ff9e92573fabd941e64a6378246de7fe9bf62413a7d62a44c2af1",
+      "vertices": 16,
+      "triangles": 28
+    },
+    "UCX_SM_S21_CockpitTraversal_21": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_21.npz",
+      "sha256": "d974a4c2b7e0291ad9f8a18b9e42ea5e0d70475d60c0cc3661fc25eeef92be45",
+      "vertices": 16,
+      "triangles": 28
+    },
+    "UCX_SM_S21_CockpitTraversal_22": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_22.npz",
+      "sha256": "a9ec3d99041d6df4ea03593828252634ebf9a97e5930c852d3e7f8930568a973",
+      "vertices": 16,
+      "triangles": 28
+    },
+    "UCX_SM_S21_CockpitTraversal_23": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_23.npz",
+      "sha256": "50696febc0d64ba7b1346a076ec2fecbb7b9ddb22b1c55058957ef4408f20dcf",
+      "vertices": 16,
+      "triangles": 28
+    },
+    "UCX_SM_S21_CockpitTraversal_24": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_24.npz",
+      "sha256": "3fe166a03473b6beb9da07fc28850093a50014452e2ad56f6b60535d1344c201",
+      "vertices": 8,
+      "triangles": 12
+    },
+    "UCX_SM_S21_CockpitTraversal_25": {
+      "path": "persisted/UCX_SM_S21_CockpitTraversal_25.npz",
+      "sha256": "f8743b312e336eb8fe8381f1f286b89be727a4d2554997c5f90d4eda70f1395c",
+      "vertices": 28,
+      "triangles": 52
+    },
+    "SM_S21_CockpitTraversal": {
+      "path": "persisted/SM_S21_CockpitTraversal.npz",
+      "sha256": "132c7183840e07dbc2fa308ab575709806f37f14c75d7dca446cec8214cfca50",
+      "vertices": 622,
+      "triangles": 1140
+    }
+  },
+  "original_objects_unchanged_except_throttle": {
+    "S21_Root": true,
+    "Hull": true,
+    "CockpitWell": true,
+    "Seat": true,
+    "Panel": true,
+    "Stick": true,
+    "Windscreen": true,
+    "Wing": true,
+    "StrutL1": true,
+    "StrutL2": true,
+    "StrutL3": true,
+    "StrutR1": true,
+    "StrutR2": true,
+    "StrutR3": true,
+    "AileronL": true,
+    "AileronR": true,
+    "Nacelle": true,
+    "Pylon": true,
+    "PropHub": true,
+    "PropDisc": true,
+    "FloatL": true,
+    "FloatStrutL": true,
+    "FloatR": true,
+    "FloatStrutR": true,
+    "Fin": true,
+    "Rudder": true,
+    "Stabiliser": true,
+    "Elevator": true,
+    "SOCKET_Seat": true,
+    "SOCKET_Eye": true,
+    "SOCKET_Prop": true,
+    "SOCKET_Exhaust": true,
+    "SOCKET_Stick": true,
+    "SOCKET_Mooring": true,
+    "PROBE_Bow": true,
+    "PROBE_Stern": true,
+    "PROBE_FloatL": true,
+    "PROBE_FloatR": true,
+    "UCX_Hull": true,
+    "UCX_Wing": true,
+    "UCX_FloatL": true,
+    "UCX_FloatR": true,
+    "UCX_Nacelle": true
+  },
+  "throttle_correction": {
+    "objects": [
+      "Throttle",
+      "SOCKET_Throttle"
+    ],
+    "before_source_y_cm": -45,
+    "after_source_y_cm": 45,
+    "unreal_delta_cm": [
+      0,
+      -90,
+      0
+    ],
+    "geometry_unchanged": true,
+    "runtime_hand": "left",
+    "source_signature_after": {
+      "Throttle": {
+        "matrix_world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            120.00000762939453
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            45.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            55.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "vertices": [
+          [
+            -7.500000476837158,
+            -2.0,
+            -5.0
+          ],
+          [
+            -7.500000476837158,
+            -2.0,
+            5.0
+          ],
+          [
+            -7.500000476837158,
+            2.0,
+            -5.0
+          ],
+          [
+            -7.500000476837158,
+            2.0,
+            5.0
+          ],
+          [
+            7.500000476837158,
+            -2.0,
+            -5.0
+          ],
+          [
+            7.500000476837158,
+            -2.0,
+            5.0
+          ],
+          [
+            7.500000476837158,
+            2.0,
+            -5.0
+          ],
+          [
+            7.500000476837158,
+            2.0,
+            5.0
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            4,
+            6,
+            7,
+            5
+          ],
+          [
+            0,
+            4,
+            5,
+            1
+          ],
+          [
+            2,
+            3,
+            7,
+            6
+          ],
+          [
+            0,
+            2,
+            6,
+            4
+          ],
+          [
+            1,
+            5,
+            7,
+            3
+          ]
+        ],
+        "materials": [
+          "M_S21_Metal"
+        ]
+      },
+      "SOCKET_Throttle": {
+        "matrix_world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            120.00000762939453
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            45.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            55.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "vertices": null,
+        "faces": null,
+        "materials": null
+      }
+    }
+  },
+  "control_notes": {
+    "stick_grip": "130,0,73 source cm: 2cm below visible75cm top; original30cm pivot retained",
+    "throttle_grip": "Visibly moved lever centre; original recovered files unchanged"
+  },
+  "exit_notes": {
+    "ExitLeft": "Primary dock-side FLOOR point; legacy property name does not assert aircraft port side",
+    "ExitRight": "Distinct dock-side inner fallback FLOOR point, not a point over open water",
+    "Approach": "Dock standing capsule CENTER at floor1.2m+88cm, not a floor anchor"
+  },
+  "query_notes": [
+    "Seat, panel, controls and cockpit lining are noncolliding visuals; this is not fully collidable interior detail",
+    "Opening preserves a seated cockpit; standing capsule and full seat adjustment need measured checks",
+    "Gangway runtime occupancy/retraction remain unimplemented; no stowed/empty pass flags"
+  ],
+  "recovered_source_unchanged": true
+}
