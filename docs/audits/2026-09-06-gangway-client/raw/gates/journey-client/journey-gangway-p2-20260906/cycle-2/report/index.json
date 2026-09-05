@@ -1,0 +1,69 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "04049817485B9C6F67108081B281EEE0",
+			"instanceName": "DANS-PC-1064",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-22.18.32",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 8.2823972702026367,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClientGangway",
+			"fullTestPath": "SeaplaneVR.Journey.ClientGangway",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"04049817485B9C6F67108081B281EEE0"
+			],
+			"duration": 8.2823972702026367,
+			"dateTime": "2026.09.05-22.18.24",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "fresh mapped raise did not physically move the clear gangway",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\JourneyClientBoardingTest.cpp",
+					"lineNumber": 291,
+					"timestamp": "2026.09.05-22.18.32"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "JOURNEY_GANGWAY_COMPLETE result=FAIL evidence=C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Automation/JourneyClientGangway/journey-gangway-p2-20260906-c2",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-22.18.32"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}

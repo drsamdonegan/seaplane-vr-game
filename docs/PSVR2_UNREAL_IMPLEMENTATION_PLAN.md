@@ -2155,6 +2155,20 @@ Do not directly apply controller orientation to the aircraft.
 
 ### 10.6 Automated tests
 
+The physical gangway requires its separate rendered `SeaplaneVR.Journey.ClientGangway`
+campaign. The dedicated populated `L_JourneyGangwayFixture` changes only the copied
+PlayerStart; it cannot stand in for the production shore walk. Verify the real mapped
+UseLeft release/press, inserted obstruction refusal, all six scene/four native collision
+poses, and actual focus-loss stop. Unknown raw Axis1D sources do not prove release;
+test setup must send a public release event before the first press. Full STOW, mooring
+release/capture and departure/return remain additional required behaviour.
+
+The [gangway audit](audits/2026-09-06-gangway-client/README.md) records a current
+step/aircraft-box intersection that prevents raising. A clearance derivative must preserve
+the walking surface and use corresponding render/query/vehicle geometry. The aircraft,
+world and occupants must remain included in collision checks; an actor-name exemption or
+a looser acceptance threshold is not a repair.
+
 - every player transition edge and invalid rejection;
 - 100 repeated board/exit cycles with simulated tracking offsets, no transform drift above 1 mm/0.05 degrees at reference point;
 - equation tests over translated/rotated/banked aircraft and non-zero calibration poses prove `T_WHead = T_WP * T_PEye * inverse(T_TH0) * T_TH`, including controller composition and one—not two—applications of the tracked pose;

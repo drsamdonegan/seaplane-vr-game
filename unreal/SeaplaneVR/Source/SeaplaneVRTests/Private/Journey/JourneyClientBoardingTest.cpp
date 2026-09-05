@@ -166,6 +166,19 @@ struct FBoardingProbe
             }
             Row->SetBoolField(TEXT("mapped_use_right_sources_released"), Explorer->InputConfig->AreBoundKeysReleased(
                 Controller->PlayerInput, EJourneyAction::UseRight, Explorer->GripReleaseThreshold));
+            if (bGangwayProbe)
+            {
+                const FKeyState* MouseState = Controller->PlayerInput->GetKeyState(EKeys::LeftMouseButton);
+                Row->SetBoolField(TEXT("left_mouse_raw_state_known"), MouseState != nullptr);
+                if (MouseState)
+                {
+                    Row->SetBoolField(TEXT("left_mouse_raw_down"), MouseState->bDown);
+                    Row->SetBoolField(TEXT("left_mouse_raw_just_flushed"), MouseState->bWasJustFlushed);
+                    Row->SetStringField(TEXT("left_mouse_raw_value"), MouseState->RawValue.ToString());
+                }
+                Row->SetBoolField(TEXT("mapped_use_left_sources_released"), Explorer->InputConfig->AreBoundKeysReleased(
+                    Controller->PlayerInput, EJourneyAction::UseLeft, Explorer->GripReleaseThreshold));
+            }
             Row->SetNumberField(TEXT("initial_release_frame"), static_cast<double>(InitialReleaseFrame));
             // Observations of the real HMD-relative transform and elapsed times,
             // not a read or modification of the explorer's private stability state.
@@ -420,6 +433,7 @@ bool FRunJourneyClientBoarding::Update()
         // to accept a new press; never write KeyState or bypass the action route.
         State->Key(EKeys::F, false);
         State->Key(EKeys::PageUp, false); State->Key(EKeys::PageDown, false);
+        if (State->bGangwayProbe) State->Key(EKeys::LeftMouseButton, false);
         State->InitialReleaseFrame = GFrameCounter;
         State->InitialViewAnchor = State->Explorer->HMD->GetRelativeTransform();
         State->InitialStableWall = Now;
@@ -489,6 +503,8 @@ bool FRunJourneyClientBoarding::Update()
             || ReleasedF->RawValue.Size() > Explorer->GripReleaseThreshold
             || !Explorer->InputConfig->AreBoundKeysReleased(PC->PlayerInput, EJourneyAction::UseRight, Explorer->GripReleaseThreshold))
             break;
+        if (State->bGangwayProbe && !Explorer->InputConfig->AreBoundKeysReleased(
+            PC->PlayerInput, EJourneyAction::UseLeft, Explorer->GripReleaseThreshold)) break;
         State->Record(TEXT("initial_raw_release_and_observed_stability_verified_before_new_press"));
         State->Key(EKeys::F, true);
         State->Advance(EBoardingProbe::ResumeHeld, TEXT("resume_press_hold"));

@@ -1,0 +1,71 @@
+{
+  "result": "CURRENT_STEP_HULL_INTERSECTION_CONFIRMED",
+  "whole_game_acceptance": false,
+  "native_geometry_probe": "gates/mcp/p2-gangway-runtime-geometry-1/result.json",
+  "body_bounds_in_hinge_frame_cm": [
+    [
+      539.9999976158142,
+      -759.9999904632568,
+      -178.33300271630287
+    ],
+    [
+      660.0000023841858,
+      59.999990463256836,
+      -38.33300510048866
+    ]
+  ],
+  "step_bounds_cm": [
+    [
+      509.9998474121094,
+      -115.00091552734375,
+      -40.00000762939453
+    ],
+    [
+      540.0001220703125,
+      -44.99969482421875,
+      -20.000003814697266
+    ]
+  ],
+  "witness": {
+    "raise_degrees": 0.1,
+    "step_point_cm": [
+      540.0001220703125,
+      -80.00030517578125,
+      -40.00000762939453
+    ],
+    "body_local_point_cm": [
+      269.9996948242188,
+      59.93088724874549,
+      69.27553473311922
+    ],
+    "strict_interior_margins_cm": [
+      140.00029563903803,
+      0.06911513544029901,
+      0.724464074787889
+    ]
+  },
+  "proposed_unapplied_derivative": {
+    "change": "Raise only underside by4cm; preserve step top and XY footprint",
+    "bounds_cm": [
+      [
+        509.9998474121094,
+        -115.00091552734375,
+        -36.00000762939453
+      ],
+      [
+        540.0001220703125,
+        -44.99969482421875,
+        -20.000003814697266
+      ]
+    ],
+    "underside_hull_top_gap_cm": 2.3329974710941315,
+    "min_native_conservative_arc_box_vertical_gap_cm": 2.1319582140040936,
+    "authored_or_imported": false,
+    "full_world_motion_or_headset_verified": false
+  },
+  "limits": [
+    "Actual collider dimensions and poses; source rectangular step interpretation",
+    "Proposal requires Blender MCP source derivative and matching Unreal render/query/vehicle assets",
+    "World/hand/head clearance, full motion, stow/unmoor and return remain unproved"
+  ]
+}

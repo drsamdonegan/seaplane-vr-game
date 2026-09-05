@@ -90,9 +90,19 @@ function Assert-JourneyNativeLogClean([string]$Text) {
     Assert-JourneyEvidence ($Text -notmatch '(?im)(Fatal error:|Assertion failed:|Ensure condition failed:|Log[^\r\n]*:\s*Error:|Log[^\r\n]*:\s*Fatal:)') 'Native error/assertion log present'
 }
 
-function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeExit, [int]$OwnedPid, [string]$ExpectedDirectory) {
+function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeExit, [int]$OwnedPid, [string]$ExpectedDirectory, [switch]$Gangway) {
     $identity = 'SeaplaneVR.Journey.ClientBoarding'
     $map = '/Game/SeaplaneVR/Maps/L_JourneyClientFixture'
+    $durationLimit = 45
+    $terminalEvent = 'PASS_mapped_boarding_trim_both_directions_cancel_hold_context_reset_and_rearm'
+    $completionMarker = 'JOURNEY_CLIENT_COMPLETE'
+    if ($Gangway) {
+        $identity = 'SeaplaneVR.Journey.ClientGangway'
+        $map = '/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture'
+        $durationLimit = 60
+        $terminalEvent = 'PASS_real_obstruction_refusal_raise_and_actual_focus_stop_moored; window_not_restored'
+        $completionMarker = 'JOURNEY_GANGWAY_COMPLETE'
+    }
     Assert-JourneyEvidence ($null -ne $NativeExit -and $NativeExit -is [int] -and $NativeExit -eq 0 -and $OwnedPid -gt 0) 'Successful native process exit/PID missing'
     Assert-JourneyFields $Index @('tests','succeeded','succeededWithWarnings','failed','notRun','inProcess')
     $tests = @($Index.tests)
@@ -103,7 +113,7 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
     foreach ($name in @('warnings','errors')) {
         Assert-JourneyEvidence ($row.$name -is [int] -or $row.$name -is [long]) "Nonintegral Automation $name"
     }
-    Assert-JourneyEvidence ($row.errors -eq 0 -and $row.warnings -ge 0 -and [double]$row.duration -gt 0 -and [double]$row.duration -le 46) 'Automation errors/duration invalid'
+    Assert-JourneyEvidence ($row.errors -eq 0 -and $row.warnings -ge 0 -and [double]$row.duration -gt 0 -and [double]$row.duration -le ($durationLimit+1)) 'Automation errors/duration invalid'
     foreach ($name in @('succeeded','succeededWithWarnings','failed','notRun','inProcess')) {
         Assert-JourneyEvidence (($Index.$name -is [int] -or $Index.$name -is [long]) -and $Index.$name -ge 0) "Invalid Automation count: $name"
     }
@@ -118,7 +128,7 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
         'whole_game_acceptance','physical_keyboard_or_psvr2_proof','prompt_pixel_or_headset_legibility_proof','shore_navigation_or_moor_exit_loop_proof')
     Assert-JourneyEvidence ($Client.test -ceq $identity -and $Client.map -ceq $map -and $Client.result -ceq 'PASS' -and
         $Client.failure -ceq '' -and ($Client.pid -is [int] -or $Client.pid -is [long]) -and
-        $Client.pid -eq $OwnedPid -and [double]$Client.wall_elapsed_s -gt 0 -and [double]$Client.wall_elapsed_s -le 45) 'Client result identity/PID/outcome differs'
+        $Client.pid -eq $OwnedPid -and [double]$Client.wall_elapsed_s -gt 0 -and [double]$Client.wall_elapsed_s -le $durationLimit) 'Client result identity/PID/outcome differs'
     foreach ($name in @('whole_game_acceptance','physical_keyboard_or_psvr2_proof','prompt_pixel_or_headset_legibility_proof','shore_navigation_or_moor_exit_loop_proof')) {
         Assert-JourneyEvidence ($Client.$name -is [bool] -and -not $Client.$name) "Unexpected broader acceptance claim: $name"
     }
@@ -126,12 +136,19 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
     Assert-JourneyEvidence ($events.Count -gt 1) 'Client event proof missing'
     $names = @($events | ForEach-Object { Assert-JourneyFields $_ @('event'); $_.event })
     Assert-JourneyEvidence ($names -ccontains 'active_flat_water_provider_zero_cm_verified' -and
-        $names[-1] -ceq 'PASS_mapped_boarding_trim_both_directions_cancel_hold_context_reset_and_rearm') 'Actual water/terminal boarding proof absent'
+        $names[-1] -ceq $terminalEvent) 'Actual water/terminal boarding proof absent'
+    if ($Gangway) {
+        foreach ($required in @('actual_six_part_BOARD_mechanism_and_mapping_ready',
+            'obstruction_refusal_verified_owned_control_removed',
+            'actual_focus_loss_suspended_owner_stopped_mechanism_observed')) {
+            Assert-JourneyEvidence ($names -ccontains $required) "Missing actual gangway event: $required"
+        }
+    }
     $completed = [regex]::Matches($Log, 'LogAutomationController:.*Test Completed\. Result=\{([^}]+)\} Name=\{[^}]+\} Path=\{([^}]+)\}')
     Assert-JourneyEvidence ($completed.Count -eq 1 -and $completed[0].Groups[1].Value -ceq 'Success' -and
         $completed[0].Groups[2].Value -ceq $identity) 'Native log exact Automation completion missing/substituted'
     Assert-JourneyEvidence ($Log -match '\*\*\*\* TEST COMPLETE\. EXIT CODE: 0 \*\*\*\*') 'Native Automation exit marker missing'
-    $marker = [regex]::Matches($Log, '(?m)^.*JOURNEY_CLIENT_COMPLETE result=(PASS|FAIL) evidence=([^\r\n]+)')
+    $marker = [regex]::Matches($Log, ('(?m)^.*'+$completionMarker+' result=(PASS|FAIL) evidence=([^\r\n]+)'))
     Assert-JourneyEvidence ($marker.Count -ge 1) 'Client completion log missing'
     foreach ($match in $marker) {
         Assert-JourneyEvidence ($match.Groups[1].Value -ceq 'PASS' -and

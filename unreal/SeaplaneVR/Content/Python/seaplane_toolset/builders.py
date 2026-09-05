@@ -775,6 +775,36 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def probe_gangway_clearance(run_id: str) -> str:
+        """Read actual moored PIE physics-box and gangway geometry in the dedicated fixture; never mutates or saves."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_probe_gangway_clearance', SCRIPT_ROOT / 'probe_gangway_clearance.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def journey_gangway_fixture(mode: str, run_id: str) -> str:
+        """PREFLIGHT, CREATE or fresh AUDIT of a separate populated gangway fixture; production map stays unchanged."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_journey_gangway_fixture', SCRIPT_ROOT / 'journey_gangway_fixture.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def instrument_lettering(mode: str, run_id: str) -> str:
         """Fixed Panel lettering derivative: inspect/import, apply, fresh audit or explicit rollback; preserves other scene state."""
         _identifier(run_id)
