@@ -1,7 +1,9 @@
 # Chaos command bridge source spike — 2026-09-05
 
-Later execution evidence: the combined sources compile, but the measured adapter
-spike remains failed/unaccepted; see the [bounded build/test checkpoint](2026-09-05-chaos-adapter-build/README.md).
+Later execution evidence: the awake synchronous adapter spike passes; see the
+[measured correction checkpoint](2026-09-05-chaos-adapter-awake/README.md). The
+[earlier sleeping-body failure](2026-09-05-chaos-adapter-build/README.md) remains an
+explicit production integration gap. The live component is not activated.
 The design and authored-only status below describe the earlier source checkpoint.
 
 This is an inactive source candidate in the isolated boarding worktree, based on

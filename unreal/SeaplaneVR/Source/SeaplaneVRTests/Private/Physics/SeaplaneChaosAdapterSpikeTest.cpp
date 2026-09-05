@@ -16,6 +16,8 @@
 #include "Misc/SecureHash.h"
 #include "Modules/ModuleManager.h"
 #include "Physics/Experimental/PhysScene_Chaos.h"
+#include "Physics/Experimental/PhysInterface_Chaos.h"
+#include "PhysicsProxy/SingleParticlePhysicsProxy.h"
 #include "PhysicsEngine/BodyInstance.h"
 #include "PhysicsEngine/PhysicsSettings.h"
 #include "Serialization/JsonSerializer.h"
@@ -123,6 +125,17 @@ public:
     {
         Body->SetEnableGravity(false); Body->SetLinearDamping(0); Body->SetAngularDamping(0);
         Body->SetSimulatePhysics(true); Body->SetMassOverrideInKg(NAME_None, TestMassKg, true);
+        // A dry zero-gravity timing fixture must not sleep during its neutral reset.
+        // This setting is isolated to the test body; production sleep/wake remains
+        // unsupported and the earlier sleeping-body failure is preserved separately.
+        bool bNeverSleep = false;
+        const bool bSetSleep = FPhysicsCommand::ExecuteWrite(Body->GetBodyInstance()->ActorHandle,
+            [&](const FPhysicsActorHandle& PhysicsHandle)
+            {
+                PhysicsHandle->GetGameThreadAPI().SetSleepType(Chaos::ESleepType::NeverSleep);
+                bNeverSleep = PhysicsHandle->GetGameThreadAPI().SleepType() == Chaos::ESleepType::NeverSleep;
+            });
+        Test.TestTrue(TEXT("Dry timing fixture explicitly reads back NeverSleep"), bSetSleep && bNeverSleep);
         Body->SetPhysicsLinearVelocity(FVector::ZeroVector);
         Body->SetPhysicsAngularVelocityInRadians(FVector::ZeroVector);
         Body->WakeAllRigidBodies();
@@ -226,6 +239,7 @@ TSharedRef<FJsonObject> RunCase(FAutomationTestBase& Test, float Hz, bool bHitch
     }
     Case->SetNumberField(TEXT("max_step_seconds"), Probe.MaxStep);
     Case->SetNumberField(TEXT("max_substeps"), Probe.MaxSteps);
+    Case->SetStringField(TEXT("fixture_sleep_type"), TEXT("NeverSleep"));
     const FVector InitialVelocity = Probe.Body->GetPhysicsLinearVelocity();
     double IntegratedTime = 0, ExpectedTime = 0;
     double ExpectedPositionX = Probe.Body->GetComponentLocation().X, ExpectedVelocityX = InitialVelocity.X;
@@ -355,7 +369,7 @@ bool FSeaplaneChaosAdapterExecutionTest::RunTest(const FString& Parameters)
     Report->SetStringField(TEXT("test"), TEXT("SeaplaneVR.Physics.AdapterExecution"));
     Report->SetStringField(TEXT("engine"), FEngineVersion::Current().ToString());
     Report->SetStringField(TEXT("scope"), TEXT("Isolated real physics scene; explicit frame intervals; inactive flight adapter spike"));
-    Report->SetStringField(TEXT("limitations"), TEXT("No live FlightModel activation, rendered frame pacing, torque impulse, allocation trace, headset or production map acceptance. Source SHA1/current module hashes require a matching build receipt."));
+    Report->SetStringField(TEXT("limitations"), TEXT("NeverSleep dry timing fixture only; production sleeping-body activation remains unsupported. No live FlightModel activation, rendered frame pacing, torque impulse, allocation trace, headset or production map acceptance. Source SHA1/current module hashes require a matching build receipt."));
     const auto Before = SourceIdentity();
     Report->SetObjectField(TEXT("source_and_modules_sha1_before"), Before);
     for (const auto& Pair : Before->Values)
