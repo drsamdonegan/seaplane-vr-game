@@ -155,6 +155,12 @@ def _inputs(operation, bundle_id):
                 inputs.append(path)
         mode_key = "SEAPLANE_JOURNEY_FIXTURE_VISUAL_MODE" if visual else "SEAPLANE_JOURNEY_TRAVERSAL_MODE"
         environment = {mode_key: "AUDIT" if operation.startswith("audit_") else "APPLY"}
+    elif operation == "recover_production_cockpit":
+        script = SCRIPT_ROOT / "recover_production_cockpit.py"
+        source.extend(SCRIPT_ROOT / name for name in ("assign_production_cockpit.py", "cockpit_production_plan.py",
+                      "make_navigation_scene.py", "make_journey_client_fixture.py"))
+        inputs = [ROOT / "docs/vr/cockpit_production_plan.json",
+                  ROOT / "docs/audits/2026-09-05-cockpit-close-visual/assignment-crash-2/manifest.json"]
     elif operation in ("assign_production_cockpit", "audit_production_cockpit"):
         script = SCRIPT_ROOT / "assign_production_cockpit.py"
         source.extend(SCRIPT_ROOT / name for name in ("cockpit_production_plan.py", "import_cockpit_close.py",
@@ -353,6 +359,8 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
              "Save or explicitly resolve dirty packages before running a builder")
     script, source, inputs, environment, bundle = _inputs(operation, bundle_id)
     names = None
+    if operation == "recover_production_cockpit":
+        environment["SEAPLANE_COCKPIT_RECOVERY_RUN_ID"] = run_id
     if operation in ("assign_production_cockpit", "audit_production_cockpit"):
         auditing = operation == "audit_production_cockpit"
         _require(bool(cockpit_previous_run_id) == auditing and bool(cockpit_previous_sha256) == auditing,
@@ -446,6 +454,15 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                          "Navigation result identity/scope mismatch")
                 receipt.update(native_readback_status=result["status"], host_verification_required=True,
                                requested_assets=names)
+            elif operation == "recover_production_cockpit":
+                _require(result.get("schema") == "production-cockpit-crash-recovery-v1" and result.get("run_id") == run_id
+                         and result.get("mode") == "RECOVERY_AUDIT" and result.get("pid") == os.getpid()
+                         and result.get("ok") is True and result.get("result") == "RETAINED_CANDIDATE_NATIVE_CONTRACTS_VERIFIED"
+                         and result.get("acceptance_eligible") is False and result.get("mutation_started") is False
+                         and result.get("predecessor_success") is False and result.get("fresh_process_audit") is True
+                         and result.get("level_reload_performed") is False and result.get("protected_unchanged") is True
+                         and result.get("source_inputs_unchanged") is True,
+                         "Retained cockpit candidate recovery did not verify")
             elif operation in ("assign_production_cockpit", "audit_production_cockpit"):
                 expected_result = "SAVED_FIVE_REFERENCES_VERIFIED" if operation == "assign_production_cockpit" else "FRESH_FIVE_REFERENCES_VERIFIED"
                 _require(result.get("ok") is True and result.get("result") == expected_result
@@ -471,6 +488,9 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation == "recover_production_cockpit":
+            _require(receipt["after"] == before and receipt["after"]["map"] == "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+                     "Read-only cockpit recovery changed editor state")
         if operation in ("assign_production_cockpit", "audit_production_cockpit"):
             _require(receipt["after"] == before and receipt["after"]["map"] == result["map"],
                      "Cockpit reference assignment changed scene inventory/selection or left unsaved packages")
@@ -682,6 +702,12 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def assign_production_cockpit(run_id: str) -> str:
         """Assign five imported close-cockpit meshes to the fixed production aircraft's existing components."""
         return _run("assign_production_cockpit", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def recover_production_cockpit(run_id: str) -> str:
+        """Verify only the exact saved cockpit candidate after its archived reload crash; no reload or mutation."""
+        return _run("recover_production_cockpit", run_id)
 
     @toolset_registry.tool_call
     @staticmethod
