@@ -64,11 +64,11 @@ public:
     FTransform GetCompletedPhysicsWorld() const { return CompletedPhysicsWorld; }
     uint64 GetCompletedPhysicsFrame() const { return CompletedPhysicsFrame; }
     FVector ApproachWorld() const;
-    uint64 ClaimControls(AVRExplorerCharacter* Owner);
-    void ReleaseControls(AVRExplorerCharacter* Owner);
-    bool SubmitControls(AVRExplorerCharacter* Owner, const FJourneyControlFrame& Frame);
-    void AddInputPrerequisite(AActor* Owner);
-    void RemoveInputPrerequisite(AActor* Owner);
+    uint64 ClaimControls(AVRExplorerCharacter* ControlProducer);
+    void ReleaseControls(AVRExplorerCharacter* ControlProducer);
+    bool SubmitControls(AVRExplorerCharacter* ControlProducer, const FJourneyControlFrame& Frame);
+    void AddInputPrerequisite(AActor* ControlProducer);
+    void RemoveInputPrerequisite(AActor* ControlProducer);
 
 private:
     void Neutralize();

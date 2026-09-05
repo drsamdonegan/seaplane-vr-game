@@ -146,29 +146,29 @@ FVector ASeaplaneJourneyAircraft::ApproachWorld() const
     return SeaplaneSeatMath::Compose(PhysicsBody->GetComponentTransform(), ApproachInPhysics).GetLocation();
 }
 
-uint64 ASeaplaneJourneyAircraft::ClaimControls(AVRExplorerCharacter* Owner)
+uint64 ASeaplaneJourneyAircraft::ClaimControls(AVRExplorerCharacter* ControlProducer)
 {
     check(IsInGameThread());
-    if (!Owner || (ControlOwner.IsValid() && ControlOwner.Get() != Owner)) return 0;
-    ControlOwner = Owner;
+    if (!ControlProducer || (ControlOwner.IsValid() && ControlOwner.Get() != ControlProducer)) return 0;
+    ControlOwner = ControlProducer;
     ++ControlEpoch;
     LastSequence = 0;
     Neutralize();
     return ControlEpoch;
 }
-void ASeaplaneJourneyAircraft::ReleaseControls(AVRExplorerCharacter* Owner)
+void ASeaplaneJourneyAircraft::ReleaseControls(AVRExplorerCharacter* ControlProducer)
 {
     check(IsInGameThread());
-    if (ControlOwner.Get() != Owner) return;
+    if (ControlOwner.Get() != ControlProducer) return;
     ++ControlEpoch;
     LastSequence = 0;
     ControlOwner.Reset();
     Neutralize();
 }
-bool ASeaplaneJourneyAircraft::SubmitControls(AVRExplorerCharacter* Owner, const FJourneyControlFrame& Frame)
+bool ASeaplaneJourneyAircraft::SubmitControls(AVRExplorerCharacter* ControlProducer, const FJourneyControlFrame& Frame)
 {
     check(IsInGameThread());
-    if (ControlOwner.Get() != Owner || !Owner || Frame.Epoch != ControlEpoch
+    if (ControlOwner.Get() != ControlProducer || !ControlProducer || Frame.Epoch != ControlEpoch
         || Frame.Sequence <= LastSequence || !FMath::IsFinite(Frame.Pitch) || !FMath::IsFinite(Frame.Roll)
         || !FMath::IsFinite(Frame.Yaw) || !FMath::IsFinite(Frame.Throttle)) return false;
     LastSequence = Frame.Sequence;
@@ -184,5 +184,5 @@ void ASeaplaneJourneyAircraft::Neutralize()
     InputRouter->SetPitch(0); InputRouter->SetRoll(0); InputRouter->SetYaw(0);
     InputRouter->SetThrottle(0); InputRouter->SetEngineRunning(false);
 }
-void ASeaplaneJourneyAircraft::AddInputPrerequisite(AActor* Owner) { FlightModel->AddTickPrerequisiteActor(Owner); }
-void ASeaplaneJourneyAircraft::RemoveInputPrerequisite(AActor* Owner) { FlightModel->RemoveTickPrerequisiteActor(Owner); }
+void ASeaplaneJourneyAircraft::AddInputPrerequisite(AActor* ControlProducer) { FlightModel->AddTickPrerequisiteActor(ControlProducer); }
+void ASeaplaneJourneyAircraft::RemoveInputPrerequisite(AActor* ControlProducer) { FlightModel->RemoveTickPrerequisiteActor(ControlProducer); }

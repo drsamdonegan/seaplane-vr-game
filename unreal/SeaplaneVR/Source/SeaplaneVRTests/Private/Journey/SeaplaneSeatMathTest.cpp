@@ -5,6 +5,7 @@
 #include "GameFramework/PlayerInput.h"
 #include "InputAction.h"
 #include "InputMappingContext.h"
+#include "InputKeyEventArgs.h"
 #include "KeyState.h"
 #include "Misc/AutomationTest.h"
 
@@ -81,7 +82,12 @@ bool FSeaplaneJourneyAnalogReleaseTest::RunTest(const FString& Parameters)
     UPlayerInput* PlayerInput = NewObject<UPlayerInput>();
     TestFalse(TEXT("Absent source is not proof of physical release"),
         Config->AreBoundKeysReleased(PlayerInput, EJourneyAction::UseRight, 0.25f));
-    FKeyState& Key = PlayerInput->GetKeyStateMap().Add(EKeys::Gamepad_RightTriggerAxis);
+    // Create the native key through the public simulated-input API; the key-state map
+    // itself is protected in UE 5.8. GetKeyState provides mutable fixture readback.
+    PlayerInput->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::Gamepad_RightTriggerAxis, IE_Axis, 1.0f));
+    FKeyState* KeyState = PlayerInput->GetKeyState(EKeys::Gamepad_RightTriggerAxis);
+    if (!TestNotNull(TEXT("Simulated input creates native key state"), KeyState)) return false;
+    FKeyState& Key = *KeyState;
     Key.RawValue = FVector(1, 0, 0);
     Key.Value = FVector::ZeroVector; // A canceled/consumed action can report zero while raw key is held.
     TestFalse(TEXT("Processed zero cannot re-arm held Axis1D use"),

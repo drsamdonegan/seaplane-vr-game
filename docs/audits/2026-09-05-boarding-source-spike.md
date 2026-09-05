@@ -1,7 +1,7 @@
 # P1.I isolated shore / boarding source spike
 
-Status: **source candidate only; no C++/UHT build, Unreal execution, asset mutation or product
-gate pass**. Prepared in `C:/Users/User/Desktop/seaplane-vr-boarding-spike`, branch
+Status: **isolated UE 5.8.2 editor-target build PASS; two focused automation tests PASS; no
+asset mutation or product gate pass**. Prepared in `C:/Users/User/Desktop/seaplane-vr-boarding-spike`, branch
 `codex/p1i-boarding-source`, from `259744d040dcb7f12b0ea7742f9ca8dabb9751ed`.
 The main G checkout, asset A worktree and route worktree were not edited by this task.
 
@@ -20,7 +20,7 @@ shape guidance; this work does not introduce an island scale requirement.
 | `USeaplaneSeatFollowComponent` / `SeaplaneSeatMath` | Explicit PostPhysics aircraft tick prerequisite; unit-scale seat/base/eye transforms use the documented Unreal multiplication order. There is no scene attachment or second vehicle anchor. |
 | `JourneyInputConfig` | Exact 20 semantic action names and types, six context identities and a Reset Hold trigger required. The explorer owns context changes, keeps on-foot/cockpit exclusive, and removes its bindings/contexts on teardown. No Sense keys are invented. |
 | `SeaplaneJourneyGameMode` | Opt-in map-owned mode. Defers readiness until map actors finish BeginPlay; refuses legacy aircraft pawns, duplicate explorers, absent independent aircraft, incomplete input configuration and unsupported PlayerStart capsule. Does not change the default map/game mode or existing diagnostic test URLs. |
-| `SeaplaneSeatMathTest.cpp` | Proposed `SeaplaneVR.Journey.SeatTransformContract` and `SeaplaneVR.Journey.AnalogReleaseContract` automation: translated/banked aircraft, nonzero HMD and both controller poses, wrong-order negative fixture, reference reset, rigid-transform rejection, repeated solve drift and raw analog release guards. **Authored, not executed; not added to required_tests.json.** |
+| `SeaplaneSeatMathTest.cpp` | `SeaplaneVR.Journey.SeatTransformContract` and `SeaplaneVR.Journey.AnalogReleaseContract` automation: translated/banked aircraft, nonzero HMD and both controller poses, wrong-order negative fixture, reference reset, rigid-transform rejection, repeated solve drift and raw analog release guards. **Both PASS in isolated NullRHI editor automation; not added to required_tests.json.** |
 
 Approach → Boarding fades out and saves on-foot movement, collision and floor basis. Boarding
 requires a valid reviewed setup, a live fixed-world dock constraint, speed ≤20 cm/s, angular
@@ -88,7 +88,8 @@ Author/inspect through serial Unreal MCP under the engine owner:
 
 ## Explicit gaps before P1.I / G-JOURNEY acceptance
 
-- No Unreal compilation or execution yet. Tick ordering, Blueprint readiness, constraint
+- The editor target compiled and linked on build cycle 2/3; both focused automation tests passed.
+  Tick ordering, Blueprint readiness, constraint
   initialization, floor/collision, input asset mappings and actual camera/controller late
   update require engine tests. The source report cannot certify any of them.
 - This is single-player, HMD-required and dock-fixture-only. The source has no unmoor/re-moor
@@ -126,8 +127,10 @@ the candidate sources, checker, proposed automation and preserved inputs.
 
 Installed UE 5.8 headers/implementation were read for FTransform composition, current HMD
 pose/origin/focus APIs, Grip/Aim controller tracking, input binding removal/context options,
-constraint validity and game-mode startup. No engine executable was invoked. These are
-source-level checks, not C++ compilation, runtime or headset proof. No product gate is promoted.
+constraint validity and game-mode startup. The host report is source-level evidence only.
+A subsequent authorized isolated build and two focused automation tests passed, as recorded in
+[the build audit](2026-09-05-boarding-build/audit.md). Live journey and headset proof remain absent.
+No product gate is promoted.
 
 ## UE 5.8 source self-review
 

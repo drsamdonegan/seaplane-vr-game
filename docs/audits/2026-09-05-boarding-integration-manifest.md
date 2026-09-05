@@ -1,6 +1,7 @@
 # Boarding source candidate integration manifest
 
-Source only, **UNVERIFIED in Unreal**. Worktree: `C:/Users/User/Desktop/seaplane-vr-boarding-spike`;
+Source candidate, **editor-target build and two focused tests PASS; live journey UNVERIFIED**.
+Worktree: `C:/Users/User/Desktop/seaplane-vr-boarding-spike`;
 branch: `codex/p1i-boarding-source`; base: `259744d040dcb7f12b0ea7742f9ca8dabb9751ed`.
 The original candidate is `4e5d2514bf94f55207b105abdb2da0ebf0dd85bd`; subsequent self-review
 fixes stay on that branch. No main-tree source, content, default mode or required test manifest
@@ -20,7 +21,7 @@ was changed. This manifest supplements the original 13-file payload below.
 | `unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneJourneyGameMode.h` | Opt-in game-mode API |
 | `unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneSeatMath.h` | Pure rigid-transform seat / reference-reset calculations |
 | `unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/VRExplorerCharacter.h` | Explorer state, one HMD/Grip/Aim rig and calibration API |
-| `unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneSeatMathTest.cpp` | Two proposed focused automation identities; authored, not run |
+| `unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneSeatMathTest.cpp` | Two focused automation identities, both PASS in isolated NullRHI editor context |
 
 ## Build and source dependencies
 
@@ -31,15 +32,18 @@ was changed. This manifest supplements the original 13-file payload below.
   the candidate is based on the commit above, not a claim of compatibility with future changes.
 - Current runtime/test Build.cs files already declare the required Engine, InputCore,
   EnhancedInput, HeadMountedDisplay/XRBase and PhysicsCore dependencies. No module dependency
-  edit was identified by the installed-header review. UHT/compiler verification remains pending.
-- An isolated editor build must materialize `BuildScripts/` and the tracked
+  edit was needed; the isolated UE 5.8.2 editor-target build passed on cycle 2/3. Runtime
+  verification remains pending; see [build evidence](2026-09-05-boarding-build/audit.md).
+- An isolated editor build must materialize `unreal/SeaplaneVR/BuildScripts/` and the tracked
   `unreal/SeaplaneVR/Plugins/SeaplaneVRGauntlet/` from the same base: the sparse B checkout
-  currently omits them, and the project enables that plugin. Use installed UE 5.8 and the
+  initially omitted them; both were materialized from the unchanged base for the authorized
+  isolated build. The project enables that plugin. Use installed UE 5.8 and the
   `SeaplaneVREditor` target. Do not run the inherited capture/build harness with G-bound
   `env.json` paths or share G's active binaries/output while the engine owner is rendering.
 - Preserve existing production/diagnostic source and tests. Add
   `SeaplaneVR.Journey.SeatTransformContract` and `SeaplaneVR.Journey.AnalogReleaseContract`
-  to required coverage only after they compile, are discovered and execute successfully.
+  to main required coverage only after deliberate integration and current main-tree execution.
+  They compiled, were discovered and passed in B; its success does not change G's inventory.
 
 ## Asset and runtime dependencies
 

@@ -1,0 +1,107 @@
+UE candidate: 5.8.2 at C:\Program Files\Epic Games\UE_5.8
+UE candidate: 5.8.2 at C:\Program Files\Epic Games\UE_5.8
+ENGINE_API_AUDIT_DONE C:\Program Files\Epic Games\UE_5.8
+> C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA
+Log file: C:\Users\User\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+Creating makefile for SeaplaneVREditor (no existing makefile)
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+UHT compiled-in object format Default
+Building SeaplaneVREditor...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35228 toolchain (C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from SeaplaneVRGauntlet unity file: SeaplaneVRGauntlet.cpp
+[Adaptive Build] Excluded from SeaplaneVR unity file: SeaplaneVR.cpp, SeaplaneFlightGameMode.cpp, SeaplaneVRGameModeBase.cpp, SeaplaneNullModeSubsystem.cpp, FlightInputRouterComponent.cpp, SeaplaneAircraft.cpp, SeaplaneFlightModelComponent.cpp, SeaplaneScriptedPilot.cpp, JourneyInputConfig.cpp, SeaplaneJourneyAircraft.cpp, SeaplaneJourneyGameMode.cpp, VRExplorerCharacter.cpp, SeaplaneHydrodynamicsComponent.cpp, WaterSurfaceSubsystem.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 44 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.91 GB physical, 32.04 GB/40.55 GB committed
+  UBA Storage capacity 40 GB
+[1/44] Compile Resource [x64] Default.rc2 [NoUba]
+[2/44] Compile Resource [x64] Default.rc2 [NoUba]
+[3/44] Compile Resource [x64] Default.rc2 [NoUba]
+[4/44] Compile Resource [x64] Default.rc2 [NoUba]
+[5/44] Compile [x64] SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.cpp [NoUba]
+[6/44] Compile [x64] PerModuleInline.gen.cpp [NoUba]
+[7/44] Compile [x64] SeaplaneVROpenXRDiagnostics.cpp [NoUba]
+[8/44] Link [x64] UnrealEditor-SeaplaneVROpenXRDiagnostics.lib [NoUba]
+[9/44] Compile [x64] FlightInputRouterComponent.cpp [NoUba]
+[10/44] Compile [x64] JourneyInputConfig.cpp [NoUba]
+[11/44] Compile [x64] Module.SeaplaneVR.cpp [NoUba]
+[12/44] Compile [x64] SeaplaneAircraft.cpp [NoUba]
+[13/44] Compile [x64] SeaplaneFlightGameMode.cpp [NoUba]
+[14/44] Compile [x64] SeaplaneFlightModelComponent.cpp [NoUba]
+[15/44] Compile [x64] SeaplaneHydrodynamicsComponent.cpp [NoUba]
+[16/44] Compile [x64] SeaplaneJourneyAircraft.cpp [NoUba]
+C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Journey\SeaplaneJourneyAircraft.cpp(149,70): error C4458: declaration of 'Owner' hides class member
+uint64 ASeaplaneJourneyAircraft::ClaimControls(AVRExplorerCharacter* Owner)
+                                                                     ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\Actor.h(839,21): note: see declaration of 'AActor::Owner'
+	TObjectPtr<AActor> Owner;
+	                   ^
+C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Journey\SeaplaneJourneyAircraft.cpp(159,70): error C4458: declaration of 'Owner' hides class member
+void ASeaplaneJourneyAircraft::ReleaseControls(AVRExplorerCharacter* Owner)
+                                                                     ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\Actor.h(839,21): note: see declaration of 'AActor::Owner'
+	TObjectPtr<AActor> Owner;
+	                   ^
+C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Journey\SeaplaneJourneyAircraft.cpp(168,69): error C4458: declaration of 'Owner' hides class member
+bool ASeaplaneJourneyAircraft::SubmitControls(AVRExplorerCharacter* Owner, const FJourneyControlFrame& Frame)
+                                                                    ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\Actor.h(839,21): note: see declaration of 'AActor::Owner'
+	TObjectPtr<AActor> Owner;
+	                   ^
+C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Journey\SeaplaneJourneyAircraft.cpp(187,61): error C4458: declaration of 'Owner' hides class member
+void ASeaplaneJourneyAircraft::AddInputPrerequisite(AActor* Owner) { FlightModel->AddTickPrerequisiteActor(Owner); }
+                                                            ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\Actor.h(839,21): note: see declaration of 'AActor::Owner'
+	TObjectPtr<AActor> Owner;
+	                   ^
+C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Journey\SeaplaneJourneyAircraft.cpp(188,64): error C4458: declaration of 'Owner' hides class member
+void ASeaplaneJourneyAircraft::RemoveInputPrerequisite(AActor* Owner) { FlightModel->RemoveTickPrerequisiteActor(Owner); }
+                                                               ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\Actor.h(839,21): note: see declaration of 'AActor::Owner'
+	TObjectPtr<AActor> Owner;
+	                   ^
+[17/44] Compile [x64] SeaplaneJourneyGameMode.cpp [NoUba]
+[18/44] Compile [x64] SeaplaneNullModeSubsystem.cpp [NoUba]
+[19/44] Compile [x64] SeaplaneScriptedPilot.cpp [NoUba]
+[20/44] Compile [x64] SeaplaneVR.cpp [NoUba]
+[21/44] Compile [x64] SeaplaneVRGameModeBase.cpp [NoUba]
+[22/44] Compile [x64] VRExplorerCharacter.cpp [NoUba]
+[23/44] Compile [x64] WaterSurfaceSubsystem.cpp [NoUba]
+[24/44] Compile [x64] FlightSmokeTest.cpp [NoUba]
+[25/44] Compile [x64] InputContractTest.cpp [NoUba]
+[26/44] Compile [x64] Module.SeaplaneVRTests.gen.cpp [NoUba]
+[27/44] Compile [x64] NullModeTest.cpp [NoUba]
+[28/44] Compile [x64] PerModuleInline.gen.cpp [NoUba]
+[29/44] Compile [x64] SeaplaneAuditLibrary.cpp [NoUba]
+[30/44] Compile [x64] SeaplaneChaosRegressionProbe.cpp [NoUba]
+[31/44] Compile [x64] SeaplaneChaosRegressionTest.cpp [NoUba]
+[32/44] Compile [x64] SeaplaneSeatMathTest.cpp [NoUba]
+C:\Users\User\Desktop\seaplane-vr-boarding-spike\unreal\SeaplaneVR\Source\SeaplaneVRTests\Private\Journey\SeaplaneSeatMathTest.cpp(84,35): error C2248: 'UPlayerInput::GetKeyStateMap': cannot access protected member declared in class 'UPlayerInput'
+    FKeyState& Key = PlayerInput->GetKeyStateMap().Add(EKeys::Gamepad_RightTriggerAxis);
+                                  ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\PlayerInput.h(808,25): note: see declaration of 'UPlayerInput::GetKeyStateMap'
+	TMap<FKey, FKeyState>& GetKeyStateMap()
+	                       ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\PlayerInput.h(432,7): note: see declaration of 'UPlayerInput'
+class UPlayerInput : public UObject
+      ^
+[33/44] Compile [x64] SeaplaneVRTests.cpp [NoUba]
+[34/44] Compile [x64] WaterProviderTest.cpp [NoUba]
+[35/44] Compile [x64] Module.SeaplaneVRGauntlet.cpp [NoUba]
+[36/44] Compile [x64] SeaplaneVRGauntlet.cpp [NoUba]
+[37/44] Link [x64] UnrealEditor-SeaplaneVRGauntlet.lib [NoUba]
+[38/44] Link [x64] UnrealEditor-SeaplaneVROpenXRDiagnostics.dll [NoUba]
+[39/44] Link [x64] UnrealEditor-SeaplaneVRGauntlet.dll [NoUba]
+Total time in Unreal Build Accelerator local executor: 99.76 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 116.46 seconds
+Trace written to file C:\Users\User\AppData\Local\UnrealBuildTool\Trace.uba with size 20.1kb
