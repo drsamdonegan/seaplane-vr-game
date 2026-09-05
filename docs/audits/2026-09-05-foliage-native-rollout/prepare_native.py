@@ -35,10 +35,10 @@ cpp = cpp.replace('#include "Engine/StaticMesh.h"', '#include "Engine/StaticMesh
 cpp = cpp.replace("static FString ExportMeshReadback(", declaration + "\nstatic FString ExportMeshReadback(")
 start = cpp.index("    const bool bOriginal = MeshPath")
 end = cpp.index("    if (!(bOriginal || bDerivative))", start)
-cpp = cpp[:start] + """    const FString Name = Mesh->GetName();
-    if (FoliageIndex(Name) == INDEX_NONE) return Fail(TEXT("unknown frozen prototype"));
-    const bool bOriginal = MeshPath == TEXT("/Game/Generated/Island/Foliage/") + Name + TEXT(".") + Name;
-    const bool bDerivative = MeshPath == TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/") + Name + TEXT(".") + Name;
+cpp = cpp[:start] + """    const FString PrototypeName = Mesh->GetName();
+    if (FoliageIndex(PrototypeName) == INDEX_NONE) return Fail(TEXT("unknown frozen prototype"));
+    const bool bOriginal = MeshPath == TEXT("/Game/Generated/Island/Foliage/") + PrototypeName + TEXT(".") + PrototypeName;
+    const bool bDerivative = MeshPath == TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/") + PrototypeName + TEXT(".") + PrototypeName;
 """ + cpp[end:]
 cpp += """
 FString USeaplaneFoliagePilotAuditLibrary::InspectFoliageHism(UHierarchicalInstancedStaticMeshComponent* Component)
