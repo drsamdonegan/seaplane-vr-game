@@ -628,12 +628,19 @@ def verify_scene(p, report, allow_exact_archived_render=False):
                     "Render support must remain visible")
             body = comp.get_editor_property("body_instance")
             if allow_exact_archived_render:
+                report["render_repair_observation"] = {"component": comp.get_path_name(), "asset": row["asset"],
+                    "enabled": str(comp.get_collision_enabled()), "profile": str(comp.get_collision_profile_name()),
+                    "auto_weld": bool(body.get_editor_property("auto_weld")),
+                    "simulate_physics": bool(body.get_editor_property("simulate_physics")),
+                    "map_sha256": sha(package_file(MAP)), "data_sha256": sha(package_file(DATA))}
                 require(MODE == "REPAIR_RENDER" and sha(package_file(MAP)) == identity.MAP_SHA
                         and sha(package_file(DATA)) == identity.DATA_SHA
                         and comp.get_path_name() == MAP + ".L_JourneyClientFixture:PersistentLevel.StaticMeshActor_1.StaticMeshComponent0"
                         and row["asset"] == "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_Crossarm"
                         and comp.get_collision_enabled() == unreal.CollisionEnabled.QUERY_AND_PHYSICS
-                        and comp.get_collision_profile_name() == unreal.Name("Custom")
+                        # The saved raw BodyInstance is Custom, but the mesh default is
+                        # still inherited: the effective native getter returns BlockAll.
+                        and comp.get_collision_profile_name() == unreal.Name("BlockAll")
                         and body.get_editor_property("auto_weld") and not body.get_editor_property("simulate_physics"),
                         "Repair requires the exact observed saved render-profile defect")
             else:
@@ -683,6 +690,10 @@ def main():
             actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
             render = [a for a in actors if a.get_actor_label() == "JourneySupport_SMNAVDockCrossarm"]
             require(len(render) == 1, "Repair support selection changed")
+            require(sha(PROFILE) == report["bindings_sha256"]
+                    and all(sha(path) == digest for path, digest in p["frozen_files"].items())
+                    and all(sha(package_file(package)) == digest for package, digest in p["frozen_assets"].items()),
+                    "Fixture inputs changed before saved component repair")
             report["mutation_started"] = True
             report["repair"] = {"action": "persist_one_render_profile_and_migrate_identity_tag", "before_map_sha256": before_map,
                                 "before_data_sha256": before_data, "component": render[0].static_mesh_component.get_path_name(),
