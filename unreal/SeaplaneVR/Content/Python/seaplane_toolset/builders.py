@@ -22,7 +22,7 @@ ROOT = PROJECT.parents[1]
 RUNS = ROOT / "gates" / "mcp"
 SCRIPT_ROOT = ROOT / "scripts" / "game"
 MAP = "/Game/SeaplaneVR/Maps/L_Island"
-FOLIAGE_ROLLOUT = ("preflight_foliage_rollout", "import_foliage_rollout", "audit_foliage_rollout")
+FOLIAGE_ROLLOUT = ("preflight_foliage_rollout", "import_foliage_rollout", "audit_foliage_rollout", "recover_foliage_rollout")
 FOLIAGE_PLACEMENT = ("preflight_foliage_placement", "apply_foliage_placement", "audit_foliage_placement")
 
 
@@ -95,6 +95,7 @@ def _inputs(operation, bundle_id):
         profile = contract.profile(ROOT)
         source.extend(SCRIPT_ROOT / (name + ".py") for name in (
             "foliage_rollout_profile", "import_foliage_rollout", "verify_foliage_rollout", "foliage_rollout_selftest",
+            "foliage_rollout_recovery", "make_foliage_triangle_bounds",
             "foliage_pilot_profile", "import_foliage_pilot", "verify_foliage_pilot", "verify_navigation_import",
             "import_s21", "assign_production_cockpit", "cockpit_production_plan", "make_navigation_scene",
             "navigation_scene_contract", "audit_navigation_scene"))
@@ -103,7 +104,7 @@ def _inputs(operation, bundle_id):
         if placement:
             inputs.append(SCRIPT_ROOT / "game_tunables.json")
         prefix = "SEAPLANE_FOLIAGE_PLACEMENT" if placement else "SEAPLANE_FOLIAGE_ROLLOUT"
-        environment[prefix + "_MODE"] = ("PREFLIGHT" if operation.startswith("preflight_") else
+        environment[prefix + "_MODE"] = ("RECOVER" if operation == "recover_foliage_rollout" else "PREFLIGHT" if operation.startswith("preflight_") else
                                          "AUDIT" if operation.startswith("audit_") else "APPLY" if placement else "IMPORT")
     elif operation in ("preflight_foliage_pilot", "import_foliage_pilot", "audit_foliage_pilot"):
         script = SCRIPT_ROOT / "import_foliage_pilot.py"
@@ -543,7 +544,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 prefix = "SEAPLANE_FOLIAGE_PLACEMENT" if placement else "SEAPLANE_FOLIAGE_ROLLOUT"
                 mode = environment[prefix + "_MODE"]
                 expected = ({"PREFLIGHT": "PREFLIGHT_ONLY", "APPLY": "SAVED_PLACEMENT_VERIFIED", "AUDIT": "FRESH_PLACEMENT_VERIFIED"}
-                            if placement else {"PREFLIGHT": "PREFLIGHT_ONLY", "IMPORT": "NATIVE_COLLECTED_HOST_PENDING", "AUDIT": "FRESH_NATIVE_COLLECTED_HOST_PENDING"})[mode]
+                            if placement else {"PREFLIGHT": "PREFLIGHT_ONLY", "IMPORT": "NATIVE_COLLECTED_HOST_PENDING", "RECOVER": "NATIVE_COLLECTED_HOST_PENDING", "AUDIT": "FRESH_NATIVE_COLLECTED_HOST_PENDING"})[mode]
                 _require(result.get("ok") is True and result.get("status") == expected
                          and result.get("schema") == ("foliage-placement-v1" if placement else "foliage-rollout-v1")
                          and result.get("acceptance_eligible") is False and result.get("mode") == mode
@@ -727,6 +728,12 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 
 @unreal.uclass()
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
+    @toolset_registry.tool_call
+    @staticmethod
+    def recover_foliage_rollout(run_id: str, previous_run_id: str) -> str:
+        """Revalidate exact saved16 from preserved cycle1, then create only five absent trees; fresh editor required."""
+        return _run("recover_foliage_rollout", run_id, foliage_previous_run_id=previous_run_id)
+
     @toolset_registry.tool_call
     @staticmethod
     def probe_production_water(run_id: str) -> str:
