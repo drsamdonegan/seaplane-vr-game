@@ -1,5 +1,14 @@
 # Execution-plan audit — 5 September 2026
 
+**20:01 correction:** Native scene properties prove the saved fixture and production
+candidate put the aircraft/player start at pitch90 rather than intended yaw90.
+A positional Rotator constructor permuted angles; its own round-trip check missed
+that error. Earlier saved fixture PASS cannot establish orientation or readiness.
+Persistence of collision settings and current-owned Hull resolution remain separate
+observed facts. The named-angle/independent-axis correction and retained-map repairs
+are in progress. First rendered boarding still fails supported spawn; no gameplay,
+AAA, package or headset milestone has passed.
+
 **19:40 current execution update:** Unreal is the only runtime. Build9 and both
 native MooringBinding/GangwayMath tests pass. The retained boarding fixture now
 passes strict save/reload and a fresh-process AUDIT: current-owned Hull resolution,
