@@ -1,0 +1,326 @@
+[
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "file was written",
+  "pass": true,
+  "detail": "every PNG must exceed 20 KB"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "no black frames",
+  "pass": true,
+  "detail": "frame luma mean must be >= 8 and p95 >= 25; a black render passes every byte check"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "no broken materials",
+  "pass": true,
+  "detail": "zero magenta pixels"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "no blown highlights",
+  "pass": true,
+  "detail": "at most 0.2% of pixels may have all three channels >= 250"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "frame shows its subject",
+  "pass": false,
+  "detail": "water is 27.2% of frame, must be 30.0-72.0% (ideal-02's own share)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "sunlight present, not blown [rule 4]",
+  "pass": false,
+  "detail": "11.22% of frame above V0.90; needs 1.48-4.45% (0.5-1.5x ideal-02's own 2.97%)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "water ladder reaches green [rule 5]",
+  "pass": false,
+  "detail": "1.87% of frame is water with G>B; needs >= 3.03% (half of ideal-02's own 6.06%)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "shade keeps its hue [rule 3]",
+  "pass": true,
+  "detail": "median shaded-rock saturation 0.425 must be >= 0.08 (grey shade is the signature failure)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "sunlit rock is warm [rule 1]",
+  "pass": true,
+  "detail": "median lit-rock R-G is 25.0; lit limestone must stay warm (>= 1.0, and never go blue). References measure 1.0 / 5.0 / 23.0"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "surfaces carry texture [rule 9]",
+  "pass": true,
+  "detail": "median 18px-block luma std is 14.20; needs >= 7.8 (ideal-02 re-lit at a 2.0x light ratio)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "water carries texture [rule 9b]",
+  "pass": true,
+  "detail": "water-region 16px-block te is 8.72; needs >= 7.0 (ideal-02 re-lit, water)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "rock carries texture [rule 9c]",
+  "pass": true,
+  "detail": "rock-region 16px-block te is 17.99; needs >= 8.4 (ideal-02 re-lit, rock)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "saturation lives in the water [rule 5]",
+  "pass": false,
+  "detail": "only 4% of highly-saturated pixels are water; rock/sky must stay S<=0.25"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "wall pair: brighter face",
+  "pass": true,
+  "detail": "brighter wall face luma 102.4 must be 88-147 (ideal-02's brighter face measures 117.4)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "wall pair: dimmer face",
+  "pass": true,
+  "detail": "dimmer wall face luma 81.2 must be 57-95 (ideal-02's dimmer face measures 75.8)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "rock carries a sunlit tail [rule 1b]",
+  "pass": false,
+  "detail": "rock luma p90 is 126.5; needs >= 142.3 (0.75x ideal-02's own 189.7) -- some of the rock must actually be in sunlight"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "wall pair: bright:dim ratio",
+  "pass": true,
+  "detail": "1.26 must be 1.25-2.10 (one face modelled, not two clones; ideal-02 measures 1.55)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "not banded [wall_shade]",
+  "pass": false,
+  "detail": "peak power share 0.418 must be < 0.30 (period 57.5 px)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "not banded [wall_lit]",
+  "pass": false,
+  "detail": "peak power share 0.3542 must be < 0.30 (period 57.7 px)"
+ },
+ {
+  "shot": "ue01-cove-from-water",
+  "gate": "tonal range matches its reference",
+  "pass": false,
+  "detail": "contrast 64.59:1 must be 5.44-9.06 (ideal-02 measures its own)"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "file was written",
+  "pass": true,
+  "detail": "every PNG must exceed 20 KB"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "no black frames",
+  "pass": true,
+  "detail": "frame luma mean must be >= 8 and p95 >= 25; a black render passes every byte check"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "no broken materials",
+  "pass": true,
+  "detail": "zero magenta pixels"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "no blown highlights",
+  "pass": true,
+  "detail": "at most 0.2% of pixels may have all three channels >= 250"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "sunlight present, not blown [rule 4]",
+  "pass": false,
+  "detail": "0.00% of frame above V0.90; needs 4.47-13.41% (0.5-1.5x ideal-01's own 8.94%)"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "water ladder reaches green [rule 5]",
+  "pass": false,
+  "detail": "0.29% of frame is water with G>B; needs >= 0.36% (half of ideal-01's own 0.72%)"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "shade keeps its hue [rule 3]",
+  "pass": true,
+  "detail": "median shaded-rock saturation 0.220 must be >= 0.08 (grey shade is the signature failure)"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "sunlit rock is warm [rule 1]",
+  "pass": true,
+  "detail": "median lit-rock R-G is 17.0; lit limestone must stay warm (>= 1.0, and never go blue). References measure 1.0 / 5.0 / 23.0"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "surfaces carry texture [rule 9]",
+  "pass": false,
+  "detail": "median 18px-block luma std is 1.73; needs >= 6.9 (ideal-01 re-lit at a 2.0x light ratio)"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "water carries texture [rule 9b]",
+  "pass": false,
+  "detail": "water-region 16px-block te is 2.51; needs >= 6.5 (ideal-01 re-lit, water)"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "rock carries texture [rule 9c]",
+  "pass": true,
+  "detail": "rock-region 16px-block te is 23.18; needs >= 8.0 (ideal-01 re-lit, rock)"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "rock carries a sunlit tail [rule 1b]",
+  "pass": false,
+  "detail": "rock luma p90 is 129.6; needs >= 161.1 (0.75x ideal-01's own 214.8) -- some of the rock must actually be in sunlight"
+ },
+ {
+  "shot": "ue02-island-from-sea",
+  "gate": "tonal range matches its reference",
+  "pass": false,
+  "detail": "contrast 2.70:1 must be 7.37-12.29 (ideal-01 measures its own)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "file was written",
+  "pass": true,
+  "detail": "every PNG must exceed 20 KB"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "no black frames",
+  "pass": true,
+  "detail": "frame luma mean must be >= 8 and p95 >= 25; a black render passes every byte check"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "no broken materials",
+  "pass": true,
+  "detail": "zero magenta pixels"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "no blown highlights",
+  "pass": true,
+  "detail": "at most 0.2% of pixels may have all three channels >= 250"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "frame shows its subject",
+  "pass": true,
+  "detail": "water is 54.0% of frame, must be 48.5-80.9% (ideal-04's own share)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "sunlight present, not blown [rule 4]",
+  "pass": false,
+  "detail": "1.99% of frame above V0.90; needs 2.42-7.25% (0.5-1.5x ideal-04's own 4.83%)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "water ladder reaches green [rule 5]",
+  "pass": false,
+  "detail": "0.42% of frame is water with G>B; needs >= 9.40% (half of ideal-04's own 18.80%)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "shade keeps its hue [rule 3]",
+  "pass": true,
+  "detail": "median shaded-rock saturation 0.429 must be >= 0.08 (grey shade is the signature failure)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "sunlit rock is warm [rule 1]",
+  "pass": true,
+  "detail": "median lit-rock R-G is 25.0; lit limestone must stay warm (>= 1.0, and never go blue). References measure 1.0 / 5.0 / 23.0"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "surfaces carry texture [rule 9]",
+  "pass": true,
+  "detail": "median 18px-block luma std is 10.79; needs >= 9.2 (ideal-04 re-lit at a 2.0x light ratio)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "water carries texture [rule 9b]",
+  "pass": false,
+  "detail": "water-region 16px-block te is 7.86; needs >= 8.7 (ideal-04 re-lit, water)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "rock carries texture [rule 9c]",
+  "pass": true,
+  "detail": "rock-region 16px-block te is 14.31; needs >= 10.8 (ideal-04 re-lit, rock)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "channel is a sill, not a fjord [channel.md]",
+  "pass": false,
+  "detail": "0% of channel water has G>=B (median G-B -21); needs >= 13% -- ideal-04's reach is teal #1ba29a over a shallow sill, ours renders navy when the slot is cut too deep"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "saturation lives in the water [rule 5]",
+  "pass": false,
+  "detail": "only 1% of highly-saturated pixels are water; rock/sky must stay S<=0.25"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "wall pair: brighter face",
+  "pass": false,
+  "detail": "brighter wall face luma 156.4 must be 84-141 (ideal-04's brighter face measures 112.5)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "wall pair: dimmer face",
+  "pass": true,
+  "detail": "dimmer wall face luma 84.2 must be 59-98 (ideal-04's dimmer face measures 78.6)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "rock carries a sunlit tail [rule 1b]",
+  "pass": true,
+  "detail": "rock luma p90 is 157.6; needs >= 156.8 (0.75x ideal-04's own 209.0) -- some of the rock must actually be in sunlight"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "wall pair: bright:dim ratio",
+  "pass": true,
+  "detail": "1.86 must be 1.25-2.10 (one face modelled, not two clones; ideal-02 measures 1.55)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "not banded [wall_lit]",
+  "pass": false,
+  "detail": "peak power share 0.3914 must be < 0.30 (period 46.0 px)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "not banded [wall_shade]",
+  "pass": true,
+  "detail": "peak power share 0.1636 must be < 0.30 (period 34.8 px)"
+ },
+ {
+  "shot": "ue03-aerial-into-cove",
+  "gate": "tonal range matches its reference",
+  "pass": false,
+  "detail": "contrast 16.45:1 must be 5.06-8.43 (ideal-04 measures its own)"
+ }
+]
