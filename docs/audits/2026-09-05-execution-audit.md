@@ -1,35 +1,35 @@
 # Execution-plan audit — 5 September 2026
 
-**Current foliage checkpoint:** All21 tree derivatives now pass native/source correspondence
-and a fresh-editor audit. [The complete mesh checkpoint](2026-09-05-foliage-native-rollout/verified-meshes-21/manifest.json)
-retains the assets and raw evidence. The first scene-placement attempt stopped on an
-editor-only billboard classification and was discarded without changing the saved map.
-A placement-only correction is ready; forest appearance and performance remain unproved.
+**Current status: Pass1 remains incomplete.** Unreal is the only playable runtime;
+Blender supplies assets. The saved production island contains the navigation geometry,
+independent seaplane and detailed cockpit. Build12 and six focused Journey editor tests
+pass. A complete shore-to-flight client journey, current package, actual PSVR2 controls,
+route frame budget and user visual approval remain unverified.
 
-**Current rendering correction:** The registered MSAA selection now replaces an obsolete
-configuration key. Matched cockpit views show substantially clearer labels and dial
-numerals; [native settings and image evidence](2026-09-05-msaa-selection/native-cycle-1/manifest.json)
-are retained. This is a visual improvement, not headset or frame-budget acceptance.
-The foliage bounds failure is traced to unused source control points, with actual
-triangles preserved; a bounded continuation is being prepared. Native water observations
-are complete and support one subsequent grazing-opacity experiment.
+All21 foliage derivatives pass native/source correspondence and a fresh-editor audit.
+[The complete mesh checkpoint](2026-09-05-foliage-native-rollout/verified-meshes-21/manifest.json)
+retains their assets and evidence. Placement has used2/3 cycles: an editor Billboard
+classification failure, then a live HISM emptied during reconstruction-sensitive edits.
+Both unsaved candidates were discarded. [Cycle2 raw readback and saved-byte verification](2026-09-05-foliage-native-rollout/placement-failure-2/manifest.json)
+confirm map39b and all1033 protected Content packages unchanged. A reviewed placement-only
+correction adds instances last and checks the actual live component. Forest appearance,
+culling and performance are still unproved.
 
-**Current checkpoint — fresh aircraft surfaces:** Build12 and all six focused Journey
-editor contract tests pass. The saved production map now retains explicit red paint and
-clearer glass across ten aircraft material overrides, independently verified in a fresh
-editor. [Exact receipts and matched images](2026-09-05-aircraft-surfaces/verified-surfaces-1/manifest.json)
-are retained. The clean before image was already coral-red; earlier grey screenshots did
-not prove missing source colour. The first foliage prototype is verified. Full preflight passed; the batch saved15 more
-derivatives then stopped on a lower-LOD bounds mismatch in rim04. The partial results
-and raw evidence are preserved. Recovery and all21 fresh native/source checks precede
-forest placement.
+Explicit red paint and clearer glass now persist across ten aircraft material overrides,
+[verified in a fresh editor](2026-09-05-aircraft-surfaces/verified-surfaces-1/manifest.json).
+The clean earlier image was already coral-red; old grey screenshots did not prove lost
+source colour. The corrected registered MSAA selection makes cockpit labels and dial
+numerals substantially clearer in [matched native captures](2026-09-05-msaa-selection/native-cycle-1/manifest.json).
+Actual view/sample allocation, motion, stereo and frame-budget acceptance remain open.
 
-The rendered boarding campaign remains parked after three attempts, though its diagnosed
-initial movement correction is now compiled. No complete shore-to-flight client or PSVR2
-journey is proved. Water, cliffs, dock and vegetation still fall below the reference target;
-current packaging, complete-route frame timing and user visual approval remain open.
-Dated entries below are historical snapshots, not the current work order.
+The rendered ClientBoarding campaign is parked at3/3. Its diagnosed initial movement
+correction is compiled but has not been measured in another client run. Water, cliffs,
+dock and vegetation still fall below the reference target. A single grazing-opacity
+water experiment is prepared; native execution follows the forest checkpoint. Production
+launch/cook/test-default and evidence-consumer alignment is under review, not a package
+or runtime pass. The [live queue](../../../Seaplanes/docs/goals/GAME-STATE.md) owns next work.
 
+Dated entries below are historical snapshots; the current status above takes precedence.
 
 **21:23 current checkpoint:** Production island placement and the five detailed
 cockpit replacements persist in a fresh editor. The cockpit recovery verified all
