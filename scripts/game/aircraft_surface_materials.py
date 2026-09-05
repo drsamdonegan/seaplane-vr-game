@@ -19,6 +19,8 @@ MATERIALS = {
     "RedPaint": {"BaseColor": [.60, .006, .009], "Metallic": 0., "Roughness": .26, "Specular": .5},
     "ClearGlass": {"BaseColor": [.02, .035, .045], "Metallic": 0., "Roughness": .08, "Specular": .5, "Opacity": .06},
 }
+FORBIDDEN_PROPERTIES = ("MP_EMISSIVE_COLOR", "MP_NORMAL", "MP_WORLD_POSITION_OFFSET", "MP_OPACITY_MASK",
+                        "MP_REFRACTION", "MP_SUBSURFACE_COLOR")
 
 
 def require(value, message):
@@ -80,6 +82,15 @@ def inputs(U):
         ("Specular", "MP_SPECULAR"), ("Opacity", "MP_OPACITY"))}
 
 
+def enum_preflight(U):
+    # Resolve every enum used by either material before any graph is created.
+    # SceneTypes.h marks MP_PixelDepthOffset Hidden; numeric enum casts cannot
+    # recover it because PyWrapperEnum only casts entries exported to Python.
+    inputs(U)
+    for role in MATERIALS: properties(U, role)
+    for name in FORBIDDEN_PROPERTIES: getattr(U.MaterialProperty, name)
+
+
 def verify_material(U, material, role):
     require(isinstance(material, U.Material), "Owned root Material required")
     E = U.MaterialEditingLibrary
@@ -102,10 +113,20 @@ def verify_material(U, material, role):
         wanted = value + [1.] if name == "BaseColor" else [value]
         require(len(actual) == len(wanted) and max(abs(a-b) for a,b in zip(actual,wanted)) < 1e-6, "Material value differs")
         result[name] = actual
-    for key in ("MP_EMISSIVE_COLOR", "MP_NORMAL", "MP_WORLD_POSITION_OFFSET", "MP_OPACITY_MASK", "MP_REFRACTION",
-                "MP_PIXEL_DEPTH_OFFSET", "MP_SUBSURFACE_COLOR"):
+    for key in FORBIDDEN_PROPERTIES:
         require(E.get_material_property_input_node(material, getattr(U.MaterialProperty, key)) is None, "Unexpected shader output: " + key)
     if role == "RedPaint": require(E.get_material_property_input_node(material, U.MaterialProperty.MP_OPACITY) is None, "Unexpected paint opacity")
+    # This is a construction/persistence proof, NOT a queried hidden input.
+    # Fresh FExpressionInput/FMaterialInput initialize nullptr/UseConstant=0/0;
+    # build_material connects only inputs(U)'s five visible properties. The fixed
+    # wrapper must bind the AUTHOR source and exact saved material bytes before
+    # APPLY/AUDIT. Exact node counts alone cannot exclude a hidden extra edge in
+    # an arbitrary material, so this helper is not standalone provenance proof.
+    result["pixel_depth_offset_absence"] = {
+        "native_input_query_performed": False,
+        "method": "fresh_fixed_graph_construction_plus_author_saved_package_hash",
+        "fresh_input_default": {"expression": None, "use_constant": False, "constant": 0.0},
+        "requires_matching_author_package_bytes": True}
     stats = E.get_statistics(material)  # Installed UE implementation waits for compilation.
     result["shader_statistics"] = {k: int(stats.get_editor_property(k)) for k in
         ("num_vertex_shader_instructions", "num_pixel_shader_instructions", "num_samplers")}
@@ -138,6 +159,7 @@ def create_materials(U):
     require(not destination.exists() or not any(destination.rglob("*")), "Retained destination files require inspection")
     require(not list(U.EditorAssetLibrary.list_assets(DEST, True, False)), "Surface destination must be empty; inspect retained partials")
     # Check enum/property/graph compatibility before the first persistent change.
+    enum_preflight(U)
     for role in MATERIALS: build_material(U, U.new_object(U.Material), role)
     result = {}
     for role in MATERIALS:
