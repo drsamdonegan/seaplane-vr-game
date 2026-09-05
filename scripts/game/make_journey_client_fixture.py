@@ -23,7 +23,7 @@ INPUT = "/Game/SeaplaneVR/Input/Journey/DA_JourneyInput"
 PROFILE = Path(os.environ.get("SEAPLANE_JOURNEY_FIXTURE_PROFILE", ROOT / "artifacts/aircraft/journey-fixture-profile.json"))
 MODE = os.environ.get("SEAPLANE_JOURNEY_FIXTURE_MODE", "AUDIT").upper()
 EVIDENCE = Path(os.environ.get("SEAPLANE_JOURNEY_FIXTURE_EVIDENCE", ROOT / "gates/journey_fixture.json"))
-RECOVERY_PLAN = HERE / "aircraft_profiles/journey_fixture_failed_create_2.json"
+RECOVERY_PLANS = {attempt: HERE / ("aircraft_profiles/journey_fixture_failed_create_%d.json" % attempt) for attempt in (2, 4)}
 ANCHORS = ("seat_base_in_physics", "seat_eye_in_physics", "approach_in_physics", "exit_left_in_physics",
            "exit_right_in_physics", "stick_grip_in_physics", "throttle_grip_in_physics")
 SCALARS = ("mass_kg", "wing_area_m2", "wing_span_m", "wing_chord_m", "air_density", "cl_alpha_per_rad",
@@ -54,7 +54,8 @@ def collision_api_preflight():
     # PyGenUtil preserves those entry prefixes while converting to upper snake case.
     expected = {"CollisionChannel": ("ECC_WORLD_DYNAMIC", "ECC_WORLD_STATIC", "ECC_PAWN", "ECC_VISIBILITY", "ECC_CAMERA"),
                 "CollisionResponseType": ("ECR_IGNORE", "ECR_BLOCK"),
-                "CollisionEnabled": ("NO_COLLISION", "QUERY_ONLY")}
+                "CollisionEnabled": ("NO_COLLISION", "QUERY_ONLY"),
+                "PropertyAccessChangeNotifyMode": ("NEVER",)}
     result = {}
     for type_name, members in expected.items():
         enum_type = getattr(unreal, type_name, None)
@@ -65,16 +66,18 @@ def collision_api_preflight():
     return result
 
 
-def recovery_archive():
-    plan = json.loads(RECOVERY_PLAN.read_text(encoding="utf-8-sig"))
-    require(plan["schema"] == "journey-fixture-failed-create-2-recovery-v1"
+def recovery_archive(attempt):
+    require(attempt in RECOVERY_PLANS, "Only the two exact archived failure pairs may be recovered")
+    plan_path = RECOVERY_PLANS[attempt]
+    plan = json.loads(plan_path.read_text(encoding="utf-8-sig"))
+    require(plan["schema"] == "journey-fixture-failed-create-%d-recovery-v1" % attempt
             and plan["packages"] == [MAP, DATA], "Recovery may only target the exact blank fixture map/data pair")
-    archive = ROOT / "docs/audits/2026-09-05-journey-client-fixture/failed-create-2"
+    archive = ROOT / ("docs/audits/2026-09-05-journey-client-fixture/failed-create-%d" % attempt)
     manifest_path = archive / "manifest.json"
     require(sha(manifest_path) == plan["archive_manifest_sha256"], "Fixture recovery archive manifest changed")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
     require(manifest["schema"] == "fixture-partial-archive-v1", "Wrong recovery archive schema")
-    files, records = [RECOVERY_PLAN, manifest_path], {}
+    files, records = [plan_path, manifest_path], {}
     for row in manifest["payloads"]:
         path = (ROOT / row["archive"]).resolve()
         require(path.is_relative_to(archive.resolve()) and row["source"] not in records,
@@ -85,22 +88,29 @@ def recovery_archive():
     for package in plan["packages"]:
         relative = package_file(package).relative_to(ROOT).as_posix()
         require(relative in records and records[relative]["sha256"] == plan["package_sha256"][package], "Recovery target is not the archived pair")
-    failure_key = "gates/mcp/p1j-client-fixture-create-2/builder.json"
+    failure_key = "gates/mcp/p1j-client-fixture-create-%d/builder.json" % attempt
     failure = json.loads((ROOT / records[failure_key]["archive"]).read_text(encoding="utf-8-sig"))
     require(failure["schema"] == "journey-client-fixture-v2" and failure["result"] == "FAIL" and failure["ok"] is False
             and failure["mode"] == "APPLY" and failure["mutation_started"] is True
             and failure["created_assets"] == [DATA, MAP]
-            and failure["error"] == "type object 'CollisionChannel' has no attribute 'WORLD_DYNAMIC'",
+            and failure["error"] == {2: "type object 'CollisionChannel' has no attribute 'WORLD_DYNAMIC'",
+                                     4: "Mooring source reference changed"}[attempt],
             "Recovery archive does not describe the exact known failed creation")
     return plan, files
 
 
 def recover_archived_blank_fixture(report, profile):
-    plan, files = recovery_archive()
-    targets = plan["packages"]
     # Different bytes follow normal read-only verification, never this recovery.
-    if MODE != "APPLY" or not all(package_file(p).is_file() and sha(package_file(p)) == plan["package_sha256"][p] for p in targets):
+    if MODE != "APPLY":
         return
+    candidates = [(attempt, *recovery_archive(attempt)) for attempt in RECOVERY_PLANS]
+    matched = [(attempt, plan, files) for attempt, plan, files in candidates
+               if all(package_file(p).is_file() and sha(package_file(p)) == plan["package_sha256"][p] for p in plan["packages"])]
+    require(len(matched) <= 1, "Ambiguous archived recovery pair")
+    if not matched:
+        return
+    attempt, plan, files = matched[0]
+    targets = plan["packages"]
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     require(world.get_path_name() == "/Game/SeaplaneVR/Maps/L_Island.L_Island", "Recover only from the clean production map")
     require(not unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()
@@ -120,7 +130,7 @@ def recover_archived_blank_fixture(report, profile):
             and all(sha(package_file(package)) == digest for package, digest in profile["frozen_assets"].items()),
             "Fixture inputs changed before checked recovery")
     report["recovery"] = {"action": "delete_exact_archived_blank_map_and_default_data_then_recreate",
-        "archive_manifest_sha256": plan["archive_manifest_sha256"], "package_sha256": plan["package_sha256"], "deleted": []}
+        "failed_creation_attempt": attempt, "archive_manifest_sha256": plan["archive_manifest_sha256"], "package_sha256": plan["package_sha256"], "deleted": []}
     report["mutation_started"] = True
     for package in targets:
         require(sha(package_file(package)) == plan["package_sha256"][package]
@@ -325,8 +335,9 @@ def bound_profile(report):
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaterSurfaceSubsystem.h",
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/WaterSurfaceSubsystem.cpp"):
         bind_file(path)
-    for path in recovery_archive()[1]:
-        bind_file(path)
+    for attempt in RECOVERY_PLANS:
+        for path in recovery_archive(attempt)[1]:
+            bind_file(path)
     traversal, traversal_receipt = receipt(selection["traversal_audit"])
     socket, socket_receipt = receipt(selection["socket_audit"])
     visual, visual_receipt = receipt(selection["visual_audit"])
@@ -512,6 +523,35 @@ def configure_query(component, dynamic=False, camera=True):
     component.set_editor_property("generate_overlap_events", False)
 
 
+def configure_aircraft(aircraft, data, p, traversal_mesh):
+    # Actor property notifications may reconstruct SCS components. Complete all
+    # scalar/transform settings before obtaining any component handles.
+    aircraft.set_editor_property("data", data)
+    for name in ANCHORS:
+        aircraft.set_editor_property(name, pose(p["anchors"][name]))
+    for name, value in (("reviewed_anchors_and_cockpit_clearance", True), ("start_with_dock_fixture", True),
+                        ("reviewed_gangway_stowed", False), ("reviewed_gangway_clearance_volume", False),
+                        ("mooring_socket_name", p["mooring"]["socket_name"]),
+                        ("mooring_socket_in_physics", pose(p["mooring"]["in_physics"])), ("reviewed_mooring_socket", True)):
+        aircraft.set_editor_property(name, value)
+    collider = aircraft.get_editor_property("traversal_collision")
+    require(collider.set_static_mesh(traversal_mesh), "Traversal mesh assignment failed")
+    collider.set_relative_transform(pose(p["traversal"]["relative_pose"]), False, True)
+    configure_query(collider, dynamic=True)
+    # Re-fetch the final canonical Hull after every actor/component edit. This
+    # reference assignment must not itself rerun construction scripts.
+    source = mooring_component(aircraft, p)
+    require(source.get_name() == "Hull", "Expected current canonical Hull component")
+    aircraft.set_editor_property("mooring_socket_source", source, notify_mode=unreal.PropertyAccessChangeNotifyMode.NEVER)
+    require(aircraft.get_editor_property("mooring_socket_source") == source == mooring_component(aircraft, p),
+            "Final mooring reference/socket readback differs")
+    require(aircraft.get_editor_property("traversal_collision") == collider
+            and collider.get_editor_property("static_mesh") == traversal_mesh, "Traversal component changed during final mooring assignment")
+    require_pose(collider.get_relative_transform(), p["traversal"]["relative_pose"], "Final traversal local pose")
+    return {"source_component": source.get_path_name(), "socket": p["mooring"]["socket_name"],
+            "reference_assignment_notify_mode": "NEVER", "immediate_pointer_and_socket_readback": True}
+
+
 def verify_scene(p, report):
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     require(world.get_outermost().get_name() == MAP, "Fixture world mismatch")
@@ -616,21 +656,7 @@ def main():
             aircraft = actors.spawn_actor_from_class(aircraft_class, transform.translation, transform.rotation.rotator())
             require(aircraft is not None, "Could not spawn saved Journey Blueprint")
             aircraft.set_actor_label("JourneyClientAircraft")
-            aircraft.set_editor_property("data", data)
-            for name in ANCHORS:
-                aircraft.set_editor_property(name, pose(p["anchors"][name]))
-            aircraft.set_editor_property("reviewed_anchors_and_cockpit_clearance", True)
-            aircraft.set_editor_property("start_with_dock_fixture", True)
-            aircraft.set_editor_property("reviewed_gangway_stowed", False)
-            aircraft.set_editor_property("reviewed_gangway_clearance_volume", False)
-            collider = aircraft.get_editor_property("traversal_collision")
-            require(collider.set_static_mesh(traversal_mesh), "Traversal mesh assignment failed")
-            collider.set_relative_transform(pose(p["traversal"]["relative_pose"]), False, True)
-            configure_query(collider, dynamic=True)
-            aircraft.set_editor_property("mooring_socket_name", p["mooring"]["socket_name"])
-            aircraft.set_editor_property("mooring_socket_in_physics", pose(p["mooring"]["in_physics"]))
-            aircraft.set_editor_property("mooring_socket_source", mooring_component(aircraft, p))
-            aircraft.set_editor_property("reviewed_mooring_socket", True)
+            report["mooring_assignment"] = configure_aircraft(aircraft, data, p, traversal_mesh)
             for row in p["supports"]:
                 support_pose = pose(row["world_pose"])
                 actor = actors.spawn_actor_from_class(unreal.StaticMeshActor, support_pose.translation, support_pose.rotation.rotator())
