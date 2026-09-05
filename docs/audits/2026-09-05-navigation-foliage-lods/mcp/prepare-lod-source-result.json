@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 5, in <module>\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-assets-mcp\\\\docs\\\\audits\\\\2026-09-05-navigation-foliage-lods\\\\author_lods.py\\\", line 25, in prepare\\n    bpy.ops.wm.read_factory_settings(use_empty=True);scene=bpy.context.scene;scene.name='Retained_Navigation_Foliage_LODs';scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\weak_sandbox.py\\\", line 127, in _blocked\\n    raise RuntimeError(\\n    ...<3 lines>...\\n    )\\nRuntimeError: Operator 'bpy.ops.wm.read_factory_settings(use_empty=True)' is not allowed in LLM-generated code: Resets all user preferences and startup file, use bpy.ops.wm.read_homefile() or bpy.ops.wm.read_homefile(use_empty=True, use_factory_startup=True) instead\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 5, in <module>\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-navigation-foliage-lods\\author_lods.py\", line 25, in prepare\n    bpy.ops.wm.read_factory_settings(use_empty=True);scene=bpy.context.scene;scene.name='Retained_Navigation_Foliage_LODs';scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\weak_sandbox.py\", line 127, in _blocked\n    raise RuntimeError(\n    ...<3 lines>...\n    )\nRuntimeError: Operator 'bpy.ops.wm.read_factory_settings(use_empty=True)' is not allowed in LLM-generated code: Resets all user preferences and startup file, use bpy.ops.wm.read_homefile() or bpy.ops.wm.read_homefile(use_empty=True, use_factory_startup=True) instead\n"
+  },
+  "isError": false
+}

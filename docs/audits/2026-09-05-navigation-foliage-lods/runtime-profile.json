@@ -1,0 +1,3422 @@
+{
+  "schema": 1,
+  "profile_id": "retained-navigation-foliage-lods-v1",
+  "status": "RETAINED_SOURCE_LOD_CANDIDATE",
+  "acceptance_eligible": false,
+  "selected_cycle": 2,
+  "source_blend": "cycle-2/RetainedFoliage_LODs.blend",
+  "source_blend_sha256": "cd76d3aa0aec85c6c0c980fc9a959537a7e9d2223a6de5b925bb602105a8cbcb",
+  "placement_profile": "../2026-09-05-navigation-foliage/runtime-profile.json",
+  "placement_profile_sha256": "04af09063cc57c1de7de95e0381dd1d598ad003a919c9ae85eead6797ba943e1",
+  "placement_blend_sha256": "9b33bc0b83a61b5175c6877dbc5e07290c837d75446ef65377de7ae6446dfafc",
+  "verification": "cycle-2/export-verification.json",
+  "verification_sha256": "20f896a60cd18adffe5e5c85d2d0647032ef0dfb68f3902c6cc92f58db931bcf",
+  "silhouette_measurement": "cycle-2/silhouette-measurement.json",
+  "silhouette_measurement_sha256": "d500f906ae031cc472e1c812a4e029fd94752e9c5c84293c36dc447ca1e202f1",
+  "prototype_count": 21,
+  "lower_lod_fbx_count": 63,
+  "prototypes": [
+    {
+      "id": "SM_Veg_broadleaf_a_00",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_00.SM_Veg_broadleaf_a_00",
+      "existing_package_sha256_before_lod_import": "45ff08b44b0e3004c9bde8f9741e1ddb25b388fd352f35ded6acff3f536ac465",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_a_00",
+      "placement_count": 1241,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_a_00_LOD0.npz",
+      "source_lod0_arrays_sha256": "d47a39da53190095ca30ad1d3b860971c46e2a5f607b4e50f2ff5e293bd18318",
+      "lod0_triangles": 5814,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -3.2620420455932617,
+          -3.4441380500793457,
+          -0.013599580153822899
+        ],
+        [
+          3.94142746925354,
+          3.148331880569458,
+          6.067289352416992
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -326.2042045593262,
+          -314.8331880569458,
+          -1.3599580153822899
+        ],
+        [
+          394.142746925354,
+          344.41380500793457,
+          606.7289352416992
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_a_00.fbx",
+          "fbx_sha256": "e503c49c19ad4ad778a6d10436a3511b17e9eeb490f5c1ee6b878eac43eab130",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_00_LOD1.npz",
+          "source_arrays_sha256": "c94b430b79b94f6c34041463518c5ea90fec7d779059c11c5e6039be76c68ec1",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_00_LOD1.npz",
+          "serialized_arrays_sha256": "1b03738f43fbbde9c06c6226405f845965913ba835f708453e32f7760d1811c0",
+          "triangles": 2396,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -325.0716857910156,
+              -313.6755676269531,
+              -1.3599580526351929
+            ],
+            [
+              392.0608215332031,
+              341.42010498046875,
+              606.7289428710938
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.03775930404663086,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_a_00.fbx",
+          "fbx_sha256": "65d2345f116df3ffeb17d9b27011bcd7493b041c42918346e165b7c35a4984fa",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_00_LOD2.npz",
+          "source_arrays_sha256": "ff7e8b7669dffd57b5c3fcf061e390d506e4bcb443af4244586e1e75daf98039",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_00_LOD2.npz",
+          "serialized_arrays_sha256": "ac124a14cb70f6f6ac479263edd8ab4a104d3e58346c84fc94d278d783ba0155",
+          "triangles": 1572,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -326.2041931152344,
+              -314.83319091796875,
+              -1.3599580526351929
+            ],
+            [
+              394.14276123046875,
+              344.413818359375,
+              602.9530029296875
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_a_00.fbx",
+          "fbx_sha256": "e8b6fee149f1306e2340a0a37d97c9e20121f96ab3b4feba4dd8e1db299cfa3d",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_00_LOD3.npz",
+          "source_arrays_sha256": "17e811407e4cf77b4d3dade9a0b87c69cb2948f5708d19dc5e8a166f0901e52a",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_00_LOD3.npz",
+          "serialized_arrays_sha256": "2401de0e023f2c5f09d1c7eeb3d25687b3b08ac15f7ada51dd358bcaba85e633",
+          "triangles": 330,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -326.2041931152344,
+              -314.83319091796875,
+              -1.3599580526351929
+            ],
+            [
+              394.14276123046875,
+              344.413818359375,
+              602.9530029296875
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_a_01",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_01.SM_Veg_broadleaf_a_01",
+      "existing_package_sha256_before_lod_import": "82c3443ce51796b2ccded20d3bde941c02a8f1d39f7b731bd4f67d64eeb85d97",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_a_01",
+      "placement_count": 1311,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_a_01_LOD0.npz",
+      "source_lod0_arrays_sha256": "cc735c84e62385a9b557cd4af3208245295380faf66fba5ba3c623b522bf6449",
+      "lod0_triangles": 5932,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -3.2770512104034424,
+          -3.3655714988708496,
+          -0.044069863855838776
+        ],
+        [
+          3.3427436351776123,
+          3.4520978927612305,
+          6.098145961761475
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -327.70512104034424,
+          -345.20978927612305,
+          -4.406986385583878
+        ],
+        [
+          334.27436351776123,
+          336.55714988708496,
+          609.8145961761475
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_a_01.fbx",
+          "fbx_sha256": "e16077958b8bbedeb45b9610b992c23031d7751d55b3bc5db25083830afceead",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_01_LOD1.npz",
+          "source_arrays_sha256": "43af4d697f24a10180604e82ac6dabcb1cea1c6be09b59bcc581babfcda6c7ae",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_01_LOD1.npz",
+          "serialized_arrays_sha256": "eb1add323cd2611097912d52d558512462b9dab898a512778597e159b94a33f6",
+          "triangles": 2432,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -319.0863952636719,
+              -336.2691345214844,
+              -4.406986236572266
+            ],
+            [
+              332.5391845703125,
+              336.5571594238281,
+              609.8145751953125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.021291732788085938,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_a_01.fbx",
+          "fbx_sha256": "7722addf77c2c9662f9015a76fdac6c5b6eaab076f1a443e6617f801c24be0c2",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_01_LOD2.npz",
+          "source_arrays_sha256": "17ffafc669d99124812b4977cbe0198972b4596b849b9e5b6e481ba751d6cae4",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_01_LOD2.npz",
+          "serialized_arrays_sha256": "8d0e436ebc60450245b274333cb3520d1c4583173afab4d96f9b9a691ad2d056",
+          "triangles": 1580,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -327.7051086425781,
+              -345.20977783203125,
+              -4.406986236572266
+            ],
+            [
+              334.27435302734375,
+              336.5571594238281,
+              607.6854248046875
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_a_01.fbx",
+          "fbx_sha256": "a376cf3361e5cf4b644c8388da0ca28a54396cc4bab7b078f56ab130dc112d8f",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_01_LOD3.npz",
+          "source_arrays_sha256": "4b55de64274c40b52b6ad8aff5c4ac3e138a05557b8c2caafb42009df994901c",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_01_LOD3.npz",
+          "serialized_arrays_sha256": "31458156f01238f5cd9d4c0a52e2326c25a429adf9061631c5aae5e58cde25c2",
+          "triangles": 314,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -327.7051086425781,
+              -345.20977783203125,
+              -4.406986236572266
+            ],
+            [
+              334.27435302734375,
+              336.5571594238281,
+              607.6854248046875
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_a_02",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_02.SM_Veg_broadleaf_a_02",
+      "existing_package_sha256_before_lod_import": "46f2797eed8138a701d43062def532262e17b977b0785b0ab1384226b6d25f66",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_a_02",
+      "placement_count": 1294,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_a_02_LOD0.npz",
+      "source_lod0_arrays_sha256": "b642fbea0517b6dc9148c5e4be45a9f5974659fad6f88f49441bdea9a93e08ba",
+      "lod0_triangles": 5910,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -3.0069775581359863,
+          -2.4208836555480957,
+          -0.03582192212343216
+        ],
+        [
+          2.433134078979492,
+          2.666579246520996,
+          4.673501014709473
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -300.69775581359863,
+          -266.6579246520996,
+          -3.582192212343216
+        ],
+        [
+          243.31340789794922,
+          242.08836555480957,
+          467.35010147094727
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_a_02.fbx",
+          "fbx_sha256": "fae58d85ce5622e63163508a12df74e5067aaf23fae284fb2dfffae6cfde0223",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_02_LOD1.npz",
+          "source_arrays_sha256": "34d69d1623f47be67309c2d49ec78dcc877ffd0e01ce82addf1d958dfc83acee",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_02_LOD1.npz",
+          "serialized_arrays_sha256": "057082e489ae760019740ab5ae0da083476088fe50b89e79290aef8f228f3727",
+          "triangles": 2434,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -300.69775390625,
+              -265.92620849609375,
+              -3.5821921825408936
+            ],
+            [
+              243.31341552734375,
+              242.08836364746094,
+              467.35009765625
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.03308606147766113,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_a_02.fbx",
+          "fbx_sha256": "af33bfbbe94a4037d5b68ade51018b9145625fbd3940b9d0785d3b40eaeec693",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_02_LOD2.npz",
+          "source_arrays_sha256": "d37bd21203341c98b4c3dba088cca8727dd3cf62ca98f2e53e32284048547806",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_02_LOD2.npz",
+          "serialized_arrays_sha256": "7bf8b25a0329b6b54ee2b42a5de21287b2d255ca26210437bf522508aeabfd41",
+          "triangles": 1566,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -300.1634216308594,
+              -266.6579284667969,
+              -3.5821921825408936
+            ],
+            [
+              241.50877380371094,
+              238.77975463867188,
+              466.64996337890625
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_a_02.fbx",
+          "fbx_sha256": "81c0904509aeec9797a6dd2f420376d36936129e56a46a185f47633f9653afed",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_02_LOD3.npz",
+          "source_arrays_sha256": "3cde504fa10574d2f130132f310aeae2c0a3cd82e4b85dd5d68df2ca72d0e886",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_02_LOD3.npz",
+          "serialized_arrays_sha256": "591375ebef4fe36a8dbe4d84c79db6d711adbe59259826507582df090da310ef",
+          "triangles": 326,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -300.1634216308594,
+              -266.6579284667969,
+              -3.5821921825408936
+            ],
+            [
+              241.50877380371094,
+              238.77975463867188,
+              466.64996337890625
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_a_03",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_03.SM_Veg_broadleaf_a_03",
+      "existing_package_sha256_before_lod_import": "7accfc006bc3cbe06ca5723858116b6581e2bd2b406fc0d740e7d0bf5fdcf563",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_a_03",
+      "placement_count": 1301,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_a_03_LOD0.npz",
+      "source_lod0_arrays_sha256": "e8685f8c30658a077e56457dbe7e6cfd152b44432fa93f09b700a9b1214247dd",
+      "lod0_triangles": 5700,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -3.258192539215088,
+          -3.0218584537506104,
+          -0.04929842799901962
+        ],
+        [
+          2.8434605598449707,
+          2.961254835128784,
+          5.104296684265137
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -325.8192539215088,
+          -296.1254835128784,
+          -4.929842799901962
+        ],
+        [
+          284.34605598449707,
+          302.18584537506104,
+          510.4296684265137
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_a_03.fbx",
+          "fbx_sha256": "ef566203f8c63c9f4fafbc2f3de042b3797e54dd6ffe551d18a6347434f1b6d5",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_03",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_03_LOD1.npz",
+          "source_arrays_sha256": "29c3425b310db685fbc29f1342445926b2afc09c865bca408a2cb26a54ada7fd",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_03_LOD1.npz",
+          "serialized_arrays_sha256": "a89114f4ca568802a79cae76610fa71d5d989c01414bf100a17fbf6ec0738d02",
+          "triangles": 2349,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -325.8192443847656,
+              -287.8553771972656,
+              -4.929842948913574
+            ],
+            [
+              284.3460693359375,
+              302.18585205078125,
+              499.3203125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.044245243072509766,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_a_03.fbx",
+          "fbx_sha256": "1b1a07abcfacf128bd36942096a82aabc3db41311759dacdd86c0e36de4178e3",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_03",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_03_LOD2.npz",
+          "source_arrays_sha256": "4c48e00211ad2e9bdb66c6a27638de536141f8a40cb8a9df6beb0de16203edf8",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_03_LOD2.npz",
+          "serialized_arrays_sha256": "7a111eee95995775dfe378eec6bba10db006ea5c9aa4d0dcdf92e98ce4ad3541",
+          "triangles": 1520,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -323.5693359375,
+              -296.12548828125,
+              -4.929842948913574
+            ],
+            [
+              279.9215393066406,
+              300.2269592285156,
+              510.4296569824219
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_a_03.fbx",
+          "fbx_sha256": "ccff2ce2d836a78c957f90ec570bb0731b9d0e8eaf1b7101e6b9830f67d37355",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_03",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_03_LOD3.npz",
+          "source_arrays_sha256": "5cad3f03741f20bf8eb92d914d8646784824423a92dcfc2a746533f04b1099d1",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_03_LOD3.npz",
+          "serialized_arrays_sha256": "0fa956502e3aedf1f12d07f6a0840f52d577e5275fca2ebc9d16e026f78b0069",
+          "triangles": 330,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -323.5693359375,
+              -296.12548828125,
+              -4.929842948913574
+            ],
+            [
+              279.9215393066406,
+              300.2269592285156,
+              510.4296569824219
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_a_04",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_04.SM_Veg_broadleaf_a_04",
+      "existing_package_sha256_before_lod_import": "8f17e4cdb23ca2f3ab4a6c749475100491a9f7495f6b407cf3e0b889a3cec413",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_a_04",
+      "placement_count": 1314,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_a_04_LOD0.npz",
+      "source_lod0_arrays_sha256": "7380b6914e74ddf60b6eae5ab2e6bb94cf489c27078580e8f4de9d4772f0d7b9",
+      "lod0_triangles": 6136,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -3.4319231510162354,
+          -3.0964572429656982,
+          -0.04063829034566879
+        ],
+        [
+          3.3115625381469727,
+          2.844634532928467,
+          5.161747455596924
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -343.19231510162354,
+          -284.4634532928467,
+          -4.063829034566879
+        ],
+        [
+          331.15625381469727,
+          309.6457242965698,
+          516.1747455596924
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_a_04.fbx",
+          "fbx_sha256": "cd38c26b5f974c620a00c70251aab6431a55cad9d57d76a5c6f2face38a86113",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_04",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_04_LOD1.npz",
+          "source_arrays_sha256": "e9bcc0d55d631bb7f926270737d10146763c0c2e26d0a12cc373d02acd95aa0e",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_04_LOD1.npz",
+          "serialized_arrays_sha256": "37fc7b7d9fc481b3c6b95eb6ed6bebac9ee5824b0fbafb5abc83ef755b4ebcd1",
+          "triangles": 2514,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -343.19232177734375,
+              -283.15948486328125,
+              -4.063828945159912
+            ],
+            [
+              331.15625,
+              309.6457214355469,
+              514.2149047851562
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.05450153350830078,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_a_04.fbx",
+          "fbx_sha256": "019758a857f2069a91b0f0c1c85bd504b98b6eb0f12e9a9ff2c97f3eec23822c",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_04",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_04_LOD2.npz",
+          "source_arrays_sha256": "2c2188cc417777f618633545c09ce530ca47a83f861259c6e60f77adee28a9f2",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_04_LOD2.npz",
+          "serialized_arrays_sha256": "a7cc9e324f0a15a7d20a98eba12d9f4a4b793920706f6481f6e07273f5add6e0",
+          "triangles": 1650,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -343.19232177734375,
+              -284.46343994140625,
+              -4.063828945159912
+            ],
+            [
+              328.0352478027344,
+              304.195556640625,
+              516.1747436523438
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_a_04.fbx",
+          "fbx_sha256": "2c064b27f54239b281d5058c80c9e6070db8bd8d87cbe9113ff0a3fd6397120f",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_04",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_04_LOD3.npz",
+          "source_arrays_sha256": "17a4fa33f5c4a39c2b4f61b7e8eec6a5d1bd3435767b4bb9e12555b1c9a556d4",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_04_LOD3.npz",
+          "serialized_arrays_sha256": "a4c25bfa815cada3d64c7aa924c124fd4d5d1f63612b7dc5c4e17ad5989ff7eb",
+          "triangles": 304,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -343.19232177734375,
+              -284.46343994140625,
+              -4.063828945159912
+            ],
+            [
+              328.0352478027344,
+              304.195556640625,
+              516.1747436523438
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_a_05",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_a_05.SM_Veg_broadleaf_a_05",
+      "existing_package_sha256_before_lod_import": "6f7f4a4f103148c309216e592b9adbd246b5be30e8525bb7d69077b9b359b268",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_a_05",
+      "placement_count": 1327,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_a_05_LOD0.npz",
+      "source_lod0_arrays_sha256": "b05cfbbc43147bba043583594a04a4e2180b09287f19a261a796dfefb0f2431c",
+      "lod0_triangles": 5898,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -3.217404365539551,
+          -3.118532657623291,
+          -0.030969077721238136
+        ],
+        [
+          3.3411917686462402,
+          3.2468931674957275,
+          5.106269836425781
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -321.7404365539551,
+          -324.68931674957275,
+          -3.0969077721238136
+        ],
+        [
+          334.119176864624,
+          311.8532657623291,
+          510.6269836425781
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_a_05.fbx",
+          "fbx_sha256": "ba8c43d71ce960b6e15b9f665e146f4e435d0361d1afe1112181089be571f786",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_05",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_05_LOD1.npz",
+          "source_arrays_sha256": "63ff679b47de51baf2c6d43ff09533a254c8e77a2f1937e1affa5d35018151c7",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_05_LOD1.npz",
+          "serialized_arrays_sha256": "7faecdf98baafcc323445494b406d8e88afe8818320aeda3e4b0f219bba72b66",
+          "triangles": 2418,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -320.84075927734375,
+              -321.6598205566406,
+              -3.0969078540802
+            ],
+            [
+              332.6506042480469,
+              311.853271484375,
+              510.6269836425781
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_a_05.fbx",
+          "fbx_sha256": "7679167bfe0a885e1befffe5e14487f857bc58c83dfe9dc87041a031d5b34f3e",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_05",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_05_LOD2.npz",
+          "source_arrays_sha256": "b8b14c2abf93708cf328b579f852686925129a7b1bb50810127655e7bb092cbd",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_05_LOD2.npz",
+          "serialized_arrays_sha256": "86bb11644006fdb7de6be7ed9a8c393e08cc282ff8a370fa01b74d96b24a0528",
+          "triangles": 1548,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -321.7404479980469,
+              -324.6893310546875,
+              -3.0969078540802
+            ],
+            [
+              334.1191711425781,
+              311.853271484375,
+              510.6269836425781
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_a_05.fbx",
+          "fbx_sha256": "f880f56983781355d95e78187ca5d00bd87579e72aca0690c0af2c327d3b75b3",
+          "canonical_model_geometry": "SM_Veg_broadleaf_a_05",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_a_05_LOD3.npz",
+          "source_arrays_sha256": "907b64890a27aa4fd8f691131c962095bc9fb8d3e5371ff42850be1c18511e17",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_a_05_LOD3.npz",
+          "serialized_arrays_sha256": "fc72d2abbb4c802c5be0a07e57607dbe3b07bee05df098e2febb2bfed4f62bc1",
+          "triangles": 304,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -321.7404479980469,
+              -324.6893310546875,
+              -3.0969078540802
+            ],
+            [
+              334.1191711425781,
+              311.853271484375,
+              510.6269836425781
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_b_00",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_00.SM_Veg_broadleaf_b_00",
+      "existing_package_sha256_before_lod_import": "4ae2a135abf8984c95cb4549fb9a6ea425a575234915951c4a59ae199f006b5c",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_b_00",
+      "placement_count": 1117,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_b_00_LOD0.npz",
+      "source_lod0_arrays_sha256": "3ee9e55bcb55116e3995ba84b94bf686850f2d4519f9baec7b1fb82c108abb5c",
+      "lod0_triangles": 5156,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -3.08274507522583,
+          -2.7727763652801514,
+          -0.04001912474632263
+        ],
+        [
+          2.064094305038452,
+          2.747070550918579,
+          4.627975940704346
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -308.274507522583,
+          -274.7070550918579,
+          -4.001912474632263
+        ],
+        [
+          206.40943050384521,
+          277.27763652801514,
+          462.79759407043457
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_b_00.fbx",
+          "fbx_sha256": "e33f62e84cfdc2f56c9ceee9bbe2cd236e8e6f83e9c360bf56985392bd31d8e1",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_00_LOD1.npz",
+          "source_arrays_sha256": "2c9cc86b220b82ee1df98871e07dcbe28798e68add6ee6ffa3ba58e6b9bcd7f8",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_00_LOD1.npz",
+          "serialized_arrays_sha256": "76376b3237ac999f9e22491db1195f6ac250139fa04f2a2e01ddb181e75d3138",
+          "triangles": 2110,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -303.765380859375,
+              -274.7070617675781,
+              -4.001912593841553
+            ],
+            [
+              203.12905883789062,
+              277.27764892578125,
+              462.61480712890625
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.03161787986755371,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_b_00.fbx",
+          "fbx_sha256": "0c801dd239d6e1a74a0aaccd24c021e78b30e80985a1915cc4121027af6c191b",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_00_LOD2.npz",
+          "source_arrays_sha256": "9b221fa76b326d4ec3b32866525feadf55db8a0311398a9df4f6d19a372a88c6",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_00_LOD2.npz",
+          "serialized_arrays_sha256": "173dbd9827990fc0c064d4ad281c1ebe7290d93fdd33731835d072760ce5007d",
+          "triangles": 1336,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -308.2745056152344,
+              -271.5452575683594,
+              -4.001912593841553
+            ],
+            [
+              206.409423828125,
+              276.1435852050781,
+              462.797607421875
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_b_00.fbx",
+          "fbx_sha256": "277b1cc347960fafb0785d59fcc54fbfb9f52b4b3039020bedcdb78e00e6bac5",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_00_LOD3.npz",
+          "source_arrays_sha256": "89034ffe6b92f8f889c0e237a2554114ca44bf9626421f1ff205905dc8e0288a",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_00_LOD3.npz",
+          "serialized_arrays_sha256": "ee0b7d6ed46755a8b995d3ddb14c9e9e5284a8c710598fe177c08a1ea0093d13",
+          "triangles": 288,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -308.2745056152344,
+              -271.5452575683594,
+              -4.001912593841553
+            ],
+            [
+              206.409423828125,
+              276.1435852050781,
+              462.797607421875
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_b_01",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_01.SM_Veg_broadleaf_b_01",
+      "existing_package_sha256_before_lod_import": "7d5a26d0bbbf95700141728800814d6b940ab062a485b80c9da2fe94b4f87ae4",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_b_01",
+      "placement_count": 1118,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_b_01_LOD0.npz",
+      "source_lod0_arrays_sha256": "a733f555f592bbd772b6455c9576aadc10c8b0cfc752d89a1a44f154ad1b5ce4",
+      "lod0_triangles": 5078,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -2.5794544219970703,
+          -3.194365978240967,
+          -0.03199191391468048
+        ],
+        [
+          2.553006172180176,
+          2.2674591541290283,
+          4.444809913635254
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -257.94544219970703,
+          -226.74591541290283,
+          -3.199191391468048
+        ],
+        [
+          255.30061721801758,
+          319.4365978240967,
+          444.4809913635254
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_b_01.fbx",
+          "fbx_sha256": "0a35cb58950be8ef3e887f83405c3b23e178c678c3daaf68512185807753586b",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_01_LOD1.npz",
+          "source_arrays_sha256": "9679aa4beb0244e9a21dc0f2a873387d77099abdea4bac1853e0e2efe7e1ef8f",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_01_LOD1.npz",
+          "serialized_arrays_sha256": "55699b25c2b16d55f22cfffee1450b3a39d7b5224206417cec4da06b823cbaa7",
+          "triangles": 2102,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -257.9454345703125,
+              -215.8437042236328,
+              -3.1991913318634033
+            ],
+            [
+              251.85757446289062,
+              313.9779357910156,
+              444.4809875488281
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.05189704895019531,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_b_01.fbx",
+          "fbx_sha256": "fa026ecbfd9baa1f0dfcc6a6d86316cbd8ebd51ff750dfef8bd642653a610e24",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_01_LOD2.npz",
+          "source_arrays_sha256": "1e3cbd93568e39323051665e930c071dde8ec77ea250c801ed7ad1fb75c104fc",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_01_LOD2.npz",
+          "serialized_arrays_sha256": "8f3504e014c399f39dd5ea44791d0982429b47e036d84471b1c4ea1561bba673",
+          "triangles": 1354,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -256.7452697753906,
+              -226.74591064453125,
+              -3.1991913318634033
+            ],
+            [
+              255.3006134033203,
+              319.43658447265625,
+              439.2912902832031
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_b_01.fbx",
+          "fbx_sha256": "3566b0400d8c427bde9d27928c4be506073070a1fe4d7f199e8aee68321108e1",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_01_LOD3.npz",
+          "source_arrays_sha256": "2df57861353664242ecebcbf5d170a079ce1f7caa5f927a52f8eef711d4eb3a3",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_01_LOD3.npz",
+          "serialized_arrays_sha256": "6b55a36f62db58c9655d22a884f3b7fe211b8fceb5e494c1485fb6714ca6a173",
+          "triangles": 330,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -256.7452697753906,
+              -226.74591064453125,
+              -3.1991913318634033
+            ],
+            [
+              255.3006134033203,
+              319.43658447265625,
+              439.2912902832031
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_b_02",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_02.SM_Veg_broadleaf_b_02",
+      "existing_package_sha256_before_lod_import": "390a18280289bd8d7ef7a40c5dbe1abba2f818fcc1b92f068e09084fa4c2b13f",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_b_02",
+      "placement_count": 1150,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_b_02_LOD0.npz",
+      "source_lod0_arrays_sha256": "dc775da03a0e409fe4670158e0c364e7d9eaf1a701f5cbc812558e61ecccf4a6",
+      "lod0_triangles": 5046,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -2.976259231567383,
+          -2.6383862495422363,
+          -0.040696606040000916
+        ],
+        [
+          2.679750919342041,
+          2.1393489837646484,
+          4.150193691253662
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -297.6259231567383,
+          -213.93489837646484,
+          -4.0696606040000916
+        ],
+        [
+          267.9750919342041,
+          263.83862495422363,
+          415.0193691253662
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_b_02.fbx",
+          "fbx_sha256": "64e5e2eaa18e5a966cd48e849cdab8ecb005f7feedd45cc2e6dae10b6953bd7e",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_02_LOD1.npz",
+          "source_arrays_sha256": "e2b57cb621d3ad984bad489ecabaf8cd0bb88f190f98927a020f9e72cd441dbd",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_02_LOD1.npz",
+          "serialized_arrays_sha256": "936c7c166e7525293dc0dc780e9e291430fbf88d4de339fb9d146919aed6fa3b",
+          "triangles": 2088,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -294.21282958984375,
+              -213.93490600585938,
+              -4.069660663604736
+            ],
+            [
+              267.97509765625,
+              263.8261413574219,
+              415.0193786621094
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.008306026458740234,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_b_02.fbx",
+          "fbx_sha256": "258c8657531b5bd97c7226210c6c09fcf637d9a78c546a72774093eb6e566985",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_02_LOD2.npz",
+          "source_arrays_sha256": "b5f7c3de6f6de4edf2eef6b390181a5f8f16b9e80399fd0dee88dea43c26db21",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_02_LOD2.npz",
+          "serialized_arrays_sha256": "6b79a4753d015236148b712c46730cabc8c2647a7b8d17f45d810cf2c2a5c82f",
+          "triangles": 1344,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -297.62591552734375,
+              -213.84815979003906,
+              -4.069660663604736
+            ],
+            [
+              267.97509765625,
+              263.838623046875,
+              414.18878173828125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_b_02.fbx",
+          "fbx_sha256": "b0727028383b74ca1b377a099127d66745112f135ca18f5f1d9ccbd90ba4b89b",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_02_LOD3.npz",
+          "source_arrays_sha256": "019ea45767d4dab71fe815b3b634151a178f68df2545725b81de417a49a8c58c",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_02_LOD3.npz",
+          "serialized_arrays_sha256": "5fbd8641c914437a992a5ebb7f1830a5ec2a09b18aa30374cb26f8f4507153b5",
+          "triangles": 338,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -297.62591552734375,
+              -213.84815979003906,
+              -4.069660663604736
+            ],
+            [
+              267.97509765625,
+              263.838623046875,
+              414.18878173828125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_b_03",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_03.SM_Veg_broadleaf_b_03",
+      "existing_package_sha256_before_lod_import": "6a564318f3883d0fd162fb998c6f7beacb4cf84f437dfcf0efca2a9d648c2e70",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_b_03",
+      "placement_count": 1111,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_b_03_LOD0.npz",
+      "source_lod0_arrays_sha256": "05cad90c583c2e632a860d6d25b300e057a86d82561552d47813a1995d78a572",
+      "lod0_triangles": 5032,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -2.5010147094726562,
+          -2.3706369400024414,
+          -0.028921611607074738
+        ],
+        [
+          2.218775987625122,
+          2.1563632488250732,
+          3.8824353218078613
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -250.10147094726562,
+          -215.63632488250732,
+          -2.8921611607074738
+        ],
+        [
+          221.8775987625122,
+          237.06369400024414,
+          388.24353218078613
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_b_03.fbx",
+          "fbx_sha256": "f8fe2c84a6d5f2f90f1782e82c2976cc825be62d931bb387443e197f875cbb61",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_03",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_03_LOD1.npz",
+          "source_arrays_sha256": "381089f9e03148f4356f1d3f9a108baf1219875ff6158e2bc8b203e87a029129",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_03_LOD1.npz",
+          "serialized_arrays_sha256": "ffa1e0be0b2df327a96266ca1d4ae796a2d6d544f54c5730b366ecdbacf0dce3",
+          "triangles": 2072,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -246.10337829589844,
+              -215.63632202148438,
+              -2.8921611309051514
+            ],
+            [
+              221.1722869873047,
+              235.31289672851562,
+              386.7934265136719
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.005818605422973633,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_b_03.fbx",
+          "fbx_sha256": "fdff41fcbb0c451c3a1a956087ccd2edb5503f9d257eb036f7fa857689bfa85d",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_03",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_03_LOD2.npz",
+          "source_arrays_sha256": "5b9a798648f5400c8a537054f29366c74e29aba51ebcbcc8d4467c72df5697ee",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_03_LOD2.npz",
+          "serialized_arrays_sha256": "d40128b0dc62002348c87135b925058d1c0f180bad8d119799d2babe1f89b049",
+          "triangles": 1318,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -250.10147094726562,
+              -215.05445861816406,
+              -2.8921611309051514
+            ],
+            [
+              221.87759399414062,
+              237.06369018554688,
+              388.2435302734375
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_b_03.fbx",
+          "fbx_sha256": "56c9eccb3bdf1f4ea45b7f7636a6c4aa0c1b87900a5cd8379777e4b0bb96cdd9",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_03",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_03_LOD3.npz",
+          "source_arrays_sha256": "64639545a2b527aa5d70d44a6a864e53d8c43376a889a8cf83924e9363b2d799",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_03_LOD3.npz",
+          "serialized_arrays_sha256": "60ce2d1173d62e45e78d9b15551015d7439a2a4576dc2024808c8702145cb352",
+          "triangles": 302,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -250.10147094726562,
+              -215.05445861816406,
+              -2.8921611309051514
+            ],
+            [
+              221.87759399414062,
+              237.06369018554688,
+              388.2435302734375
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_b_04",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_04.SM_Veg_broadleaf_b_04",
+      "existing_package_sha256_before_lod_import": "05ab57f2c9375a6a9918f270561246e5e358a2d6e658cda2c4ea0d5339576b97",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_b_04",
+      "placement_count": 1110,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_b_04_LOD0.npz",
+      "source_lod0_arrays_sha256": "d999176a6cbc51168a000a09ed747bbfe7d159d934b701483711c654eaa85055",
+      "lod0_triangles": 5302,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -1.960092306137085,
+          -1.981852650642395,
+          -0.03496790677309036
+        ],
+        [
+          2.590644359588623,
+          2.172295093536377,
+          3.787036418914795
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -196.0092306137085,
+          -217.2295093536377,
+          -3.4967906773090363
+        ],
+        [
+          259.0644359588623,
+          198.1852650642395,
+          378.7036418914795
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_b_04.fbx",
+          "fbx_sha256": "4b21780139177905d8847dd970ecc9f1110a5d9249d877e129ce189be0baf75c",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_04",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_04_LOD1.npz",
+          "source_arrays_sha256": "8034b2170e3e1a540c790e803ae69bb5784ab5431dc635f288f96a212134d957",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_04_LOD1.npz",
+          "serialized_arrays_sha256": "6f28ce5e0320699191c93d2740db857d501cfd9d2519669d63e5b47e22ca692a",
+          "triangles": 2191,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -193.88356018066406,
+              -214.016845703125,
+              -3.496790647506714
+            ],
+            [
+              250.53207397460938,
+              195.06248474121094,
+              378.7036437988281
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.014680862426757812,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_b_04.fbx",
+          "fbx_sha256": "93692de86c75b8368a6c4fc9c7b7cb3c7bce819e3d08b4f8fdd162f4118d9ce3",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_04",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_04_LOD2.npz",
+          "source_arrays_sha256": "6402bddfa5673b2c057b0dee530060750459b163c97dfbe782661ba90a8b9162",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_04_LOD2.npz",
+          "serialized_arrays_sha256": "7eac37dbc2139b26cbe01fd871d7a80fdc93fe42d486f53d001c1166142c49cc",
+          "triangles": 1404,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -196.0092315673828,
+              -217.22950744628906,
+              -3.496790647506714
+            ],
+            [
+              259.0644226074219,
+              198.18527221679688,
+              377.2355651855469
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_b_04.fbx",
+          "fbx_sha256": "1bff608604549a364c5305a1f2bd6c8cf11f7a04a816a416e6288a388f20e374",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_04",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_04_LOD3.npz",
+          "source_arrays_sha256": "f71e05392415a44840a3caf589b8783399d918b01f80e33f829afc8b6ad025f0",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_04_LOD3.npz",
+          "serialized_arrays_sha256": "e6172a9b48c2ed618d93490a66bd5b57b65e313554b3c260fad06453cfb3a8c9",
+          "triangles": 326,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -196.0092315673828,
+              -217.22950744628906,
+              -3.496790647506714
+            ],
+            [
+              259.0644226074219,
+              198.18527221679688,
+              377.2355651855469
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_b_05",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_b_05.SM_Veg_broadleaf_b_05",
+      "existing_package_sha256_before_lod_import": "6d5d983ede5ddca352fb5e3f3db6b5b8090bdc30e77a6837a99077719ab1380e",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_b_05",
+      "placement_count": 1079,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_b_05_LOD0.npz",
+      "source_lod0_arrays_sha256": "6772a2f6bd9d2d57a93d591933066ca916bc61c4553eb4251f4ff42f1ea46517",
+      "lod0_triangles": 5066,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -2.314831495285034,
+          -2.1151139736175537,
+          -0.036504656076431274
+        ],
+        [
+          2.629446268081665,
+          2.5735535621643066,
+          4.074173450469971
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -231.48314952850342,
+          -257.35535621643066,
+          -3.6504656076431274
+        ],
+        [
+          262.9446268081665,
+          211.51139736175537,
+          407.41734504699707
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_b_05.fbx",
+          "fbx_sha256": "c2e0aec3882d0585485e48e45c661aee296649614ad1011446fe467008c2b922",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_05",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_05_LOD1.npz",
+          "source_arrays_sha256": "a2192a7f51df29ec8f80a3df747cf1a276c06649de9bdf95a0d88d7daf4200b5",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_05_LOD1.npz",
+          "serialized_arrays_sha256": "2a8235a02b985ed93270dc6237416ae617d944d868f96942f45d3390962189bf",
+          "triangles": 2075,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -231.483154296875,
+              -246.3940887451172,
+              -3.650465488433838
+            ],
+            [
+              257.6356506347656,
+              209.3726348876953,
+              403.5973205566406
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.02552056312561035,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_b_05.fbx",
+          "fbx_sha256": "4266409a874744ce3215251269ea72d95cb2a863f457089191fa4020460f0f64",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_05",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_05_LOD2.npz",
+          "source_arrays_sha256": "13e832396a7052948d6ca30d3e4feef7dd79a6cfe4621061962caaf0a19ee99d",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_05_LOD2.npz",
+          "serialized_arrays_sha256": "a0d5c8505038c6ed3f60ddaf7f4d3fb7cd9b191a25b8ddc94cb0c62e2cc8ab2a",
+          "triangles": 1324,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -228.93109130859375,
+              -257.3553466796875,
+              -3.650465488433838
+            ],
+            [
+              262.94464111328125,
+              211.5113983154297,
+              407.4173583984375
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_b_05.fbx",
+          "fbx_sha256": "0db1dc72f12c27e9556cd8528f201016ec0d2f7a90578af241f73686a273465c",
+          "canonical_model_geometry": "SM_Veg_broadleaf_b_05",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_b_05_LOD3.npz",
+          "source_arrays_sha256": "5996a7d8acc652f76df6b9467f113def0dd00653f5442353ffead24950517c5f",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_b_05_LOD3.npz",
+          "serialized_arrays_sha256": "4726294216d9de86e1911e043d10b03d2cfd47cd055e34890febf02227f0bbec",
+          "triangles": 294,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -228.93109130859375,
+              -257.3553466796875,
+              -3.650465488433838
+            ],
+            [
+              262.94464111328125,
+              211.5113983154297,
+              407.4173583984375
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_rim_00",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_00.SM_Veg_broadleaf_rim_00",
+      "existing_package_sha256_before_lod_import": "d1d79a35643061d334dca783f3fb8a542bf7d4d0fc689a00a496c411f56927ed",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_rim_00",
+      "placement_count": 437,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_rim_00_LOD0.npz",
+      "source_lod0_arrays_sha256": "914e90bc94948eabc2ee1af1dbfce0db919996aa5765f11c64dbf9161d52fa03",
+      "lod0_triangles": 5646,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -1.9691725969314575,
+          -2.78389310836792,
+          -0.02604595012962818
+        ],
+        [
+          2.578601598739624,
+          2.7896344661712646,
+          4.711671352386475
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -196.91725969314575,
+          -278.96344661712646,
+          -2.604595012962818
+        ],
+        [
+          257.8601598739624,
+          278.389310836792,
+          471.16713523864746
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_rim_00.fbx",
+          "fbx_sha256": "7f7ad8130d0ad667e5c69e88a7f13085111b87a94797809760e8b6cfc52460b2",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_00_LOD1.npz",
+          "source_arrays_sha256": "7e54ea6f7fc277f8073c523a46f4ef262600517c853e0d461790f2d918225e9b",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_00_LOD1.npz",
+          "serialized_arrays_sha256": "8946e63562266fdb67ff295bd459458336f2091da33de431444b678f77b3474f",
+          "triangles": 2318,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -194.92977905273438,
+              -271.782958984375,
+              -2.6045949459075928
+            ],
+            [
+              255.94134521484375,
+              267.58837890625,
+              469.8138122558594
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_rim_00.fbx",
+          "fbx_sha256": "a830ef35c30f3d442f72f8e2453c887a224f8d61497a364f9a28ceb02bf923c6",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_00_LOD2.npz",
+          "source_arrays_sha256": "ab560a09fe7170aa74236547a406111d5e0fbc9328af64c9914dbcc5a4fa47c8",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_00_LOD2.npz",
+          "serialized_arrays_sha256": "8c66d20cf5153fa7446e5734c725d79bd6d585a14c208440273ab56305c55db5",
+          "triangles": 1486,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -196.91726684570312,
+              -278.96343994140625,
+              -2.6045949459075928
+            ],
+            [
+              257.86016845703125,
+              278.3893127441406,
+              471.1671447753906
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_rim_00.fbx",
+          "fbx_sha256": "9e5a694103d6bf5969426e1eaafac7cf136ffc7f529f256b980ba8d0b34fa8c3",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_00_LOD3.npz",
+          "source_arrays_sha256": "cf42bbb884bcf9e1f956ead92c3f72ea53f3463726dbe2f08717399ea2bcef1c",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_00_LOD3.npz",
+          "serialized_arrays_sha256": "a9c545def607e4b48ad0fb22a7483a9fccef4d07574407175a8cd8335f2aaeed",
+          "triangles": 308,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -196.91726684570312,
+              -278.96343994140625,
+              -2.6045949459075928
+            ],
+            [
+              257.86016845703125,
+              278.3893127441406,
+              471.1671447753906
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_rim_01",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_01.SM_Veg_broadleaf_rim_01",
+      "existing_package_sha256_before_lod_import": "2690149f9dde5d8b96ab630eb7a745f372f989046b626ab8f97757ea5ba96978",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_rim_01",
+      "placement_count": 436,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_rim_01_LOD0.npz",
+      "source_lod0_arrays_sha256": "f82a92876d38f30b54ed860a816246063176a325997042681936b8c262fda95c",
+      "lod0_triangles": 5728,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -2.7392284870147705,
+          -2.3935606479644775,
+          -0.04419727250933647
+        ],
+        [
+          2.7158796787261963,
+          2.450148344039917,
+          4.608790397644043
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -273.92284870147705,
+          -245.0148344039917,
+          -4.419727250933647
+        ],
+        [
+          271.58796787261963,
+          239.35606479644775,
+          460.8790397644043
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_rim_01.fbx",
+          "fbx_sha256": "87856ba1b035434a47a7b2ca4d865a8e76454f025364b93c0c5cf2d8d0b6e423",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_01_LOD1.npz",
+          "source_arrays_sha256": "ed49bcaf761b9d599e6b9663f0d1dc4ebf1fe6092b542a5dbfe31ce013defb14",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_01_LOD1.npz",
+          "serialized_arrays_sha256": "008526a1429c6333626994942d952083091134222f2bb8ce58618f3d17df4dfa",
+          "triangles": 2339,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -269.8014831542969,
+              -242.28660583496094,
+              -4.419727325439453
+            ],
+            [
+              267.56182861328125,
+              239.20407104492188,
+              460.8790283203125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_rim_01.fbx",
+          "fbx_sha256": "67bfc50826cc2d12c52a5106ecc081381a71d4dac8d776ed1368801453494d43",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_01_LOD2.npz",
+          "source_arrays_sha256": "f25bcc4b3440cb6f5a08f2d16fbdf4e4d8f381d45dbb396c2a9c231a4bc2e353",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_01_LOD2.npz",
+          "serialized_arrays_sha256": "3d653ebf1d10225e44288d540e34a4fd6b23f951c9d27542858cb9052da6b80e",
+          "triangles": 1496,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -273.9228515625,
+              -245.01483154296875,
+              -4.419727325439453
+            ],
+            [
+              271.5879821777344,
+              239.35606384277344,
+              459.4107971191406
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_rim_01.fbx",
+          "fbx_sha256": "71c26c25ece6b0bc8b238f535ac6179ff3f679f742c3f07594b1c238a0352589",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_01_LOD3.npz",
+          "source_arrays_sha256": "1e04381dea25b01dc15532faa05348b68e71a56686fbcf674013464cd4a1e496",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_01_LOD3.npz",
+          "serialized_arrays_sha256": "ff5f5050ea7fffda432ff63f293d703148602086b3c07bcd36cf600e0eac160c",
+          "triangles": 306,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -273.9228515625,
+              -245.01483154296875,
+              -4.419727325439453
+            ],
+            [
+              271.5879821777344,
+              239.35606384277344,
+              460.8790283203125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_rim_02",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_02.SM_Veg_broadleaf_rim_02",
+      "existing_package_sha256_before_lod_import": "747dd2376c75d859879fd392c1c4858832d440b3d80d896c95e72133cdc9dec8",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_rim_02",
+      "placement_count": 424,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_rim_02_LOD0.npz",
+      "source_lod0_arrays_sha256": "6c8976245aeeec0b4334bbcc4a2e923642118523d5b12407965c05d614e1b879",
+      "lod0_triangles": 5708,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -2.5976614952087402,
+          -2.447960615158081,
+          -0.00950978510081768
+        ],
+        [
+          2.131528377532959,
+          2.4501593112945557,
+          4.501547336578369
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -259.766149520874,
+          -245.01593112945557,
+          -0.950978510081768
+        ],
+        [
+          213.1528377532959,
+          244.7960615158081,
+          450.1547336578369
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_rim_02.fbx",
+          "fbx_sha256": "109aa927f5b471e2b2f9dfaa562958bc31511d6142f351a6fd1394732d8009f2",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_02_LOD1.npz",
+          "source_arrays_sha256": "a1f073dbe7954a699e589eaa924f1b3a7fdd603677681c6258c71a507b5a627e",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_02_LOD1.npz",
+          "serialized_arrays_sha256": "82c6f21dca060b77bd020de661435988a6ffb796cad72595dae89f6ed2ae26e6",
+          "triangles": 2342,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -258.188232421875,
+              -244.31475830078125,
+              -0.9509785175323486
+            ],
+            [
+              209.65829467773438,
+              244.7960662841797,
+              448.9396667480469
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.019189834594726562,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_rim_02.fbx",
+          "fbx_sha256": "cd6eb8e084f75d1eeb25ba488a2129962c92384248f3f62ab6e78850e696d64f",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_02_LOD2.npz",
+          "source_arrays_sha256": "dd30ea147f098132f8f4120529d4dc19f6bbf047dae6e3889ba22041f7aade1b",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_02_LOD2.npz",
+          "serialized_arrays_sha256": "f08339d083d60437866fd239d09adb62b99e8894e150eef39f87dd0dca9ce4ba",
+          "triangles": 1508,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -259.7661437988281,
+              -245.01593017578125,
+              -0.9509785175323486
+            ],
+            [
+              213.15283203125,
+              242.8770751953125,
+              450.15472412109375
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_rim_02.fbx",
+          "fbx_sha256": "01966421fc7d3875573311421a0415023c9d01a3787fdb5c757b1e350ba55e22",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_02_LOD3.npz",
+          "source_arrays_sha256": "e1d88232e01c11e57be1d8c51615b846f5ed549a36278f49d173c89df7bfcaaa",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_02_LOD3.npz",
+          "serialized_arrays_sha256": "a98f34b7935595c4b7e0296eef1f0c428f03f2a97cf769b8ed674d9f81286a03",
+          "triangles": 310,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -259.7661437988281,
+              -245.01593017578125,
+              -0.9509785175323486
+            ],
+            [
+              213.15283203125,
+              242.8770751953125,
+              450.15472412109375
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_rim_03",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_03.SM_Veg_broadleaf_rim_03",
+      "existing_package_sha256_before_lod_import": "73c1a3739a5068961afa269f1f1fd8d9ea2cfc9304fbc5c2610afcaf29eb5eb8",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_rim_03",
+      "placement_count": 429,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_rim_03_LOD0.npz",
+      "source_lod0_arrays_sha256": "cdfa9eb3fa68de0b92cc095397ddb425561da06bb2a02003af32ccd5feca09ae",
+      "lod0_triangles": 5746,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -3.6792075634002686,
+          -3.080204486846924,
+          -0.04344072565436363
+        ],
+        [
+          2.7095930576324463,
+          2.852409601211548,
+          5.610090255737305
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -367.92075634002686,
+          -285.2409601211548,
+          -4.344072565436363
+        ],
+        [
+          270.95930576324463,
+          308.0204486846924,
+          561.0090255737305
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_rim_03.fbx",
+          "fbx_sha256": "5be128dd7c477cc6d336a967f5849642d7cc6f25d989bbf8f832111420af3a49",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_03",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_03_LOD1.npz",
+          "source_arrays_sha256": "7cfc714b9e62d9012e5a15d73214764f2ab83df3e168993c206cdba706c00f1a",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_03_LOD1.npz",
+          "serialized_arrays_sha256": "6275364335ad6735c501888636d1afd7e8c0ff75b05269d233d19103aa79a6ac",
+          "triangles": 2347,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -367.9207458496094,
+              -281.46002197265625,
+              -4.344072341918945
+            ],
+            [
+              268.04864501953125,
+              303.39642333984375,
+              558.999755859375
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.03087449073791504,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_rim_03.fbx",
+          "fbx_sha256": "cf94a4b20a4e382bf0f392173a0cdfb2ae5f54061c6044e22c49a382213e53b4",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_03",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_03_LOD2.npz",
+          "source_arrays_sha256": "a4f0392a179fa0b5ac7969832d585584b56d1b3501735e0e18596bd1adc2173d",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_03_LOD2.npz",
+          "serialized_arrays_sha256": "54be19ecb2c0700cd0f50706ec1882231617bacbcd93c77678b1a738769b38f5",
+          "triangles": 1528,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -364.83331298828125,
+              -285.240966796875,
+              -4.344072341918945
+            ],
+            [
+              270.9593200683594,
+              308.02044677734375,
+              561.009033203125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_rim_03.fbx",
+          "fbx_sha256": "c86ca55656a16c589b9ff5d870ba0461938719b6db2cccaa1b3d53002338260a",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_03",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_03_LOD3.npz",
+          "source_arrays_sha256": "4eabbf2e42658ab44394f330f3d11a78655eac9bf809da676f8cb2a8589c0b34",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_03_LOD3.npz",
+          "serialized_arrays_sha256": "1c2d42419d9bd578f002204412b434cb0c597555835861a35b0924ff79f61162",
+          "triangles": 284,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -364.83331298828125,
+              -285.240966796875,
+              -4.344072341918945
+            ],
+            [
+              270.9593200683594,
+              308.02044677734375,
+              561.009033203125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_rim_04",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_04.SM_Veg_broadleaf_rim_04",
+      "existing_package_sha256_before_lod_import": "24424bc2f689772398e339d67f4754eb5aae3f55b88c287de9207ef53931ac1e",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_rim_04",
+      "placement_count": 459,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_rim_04_LOD0.npz",
+      "source_lod0_arrays_sha256": "4912720a777c5b6b9f0b92e4491247180dc8fab90485efa216e1b4cf2ddc2680",
+      "lod0_triangles": 5756,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -2.9075772762298584,
+          -3.063674211502075,
+          -0.027062859386205673
+        ],
+        [
+          2.9309396743774414,
+          3.087266683578491,
+          5.1600775718688965
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -290.75772762298584,
+          -308.7266683578491,
+          -2.7062859386205673
+        ],
+        [
+          293.09396743774414,
+          306.3674211502075,
+          516.0077571868896
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_rim_04.fbx",
+          "fbx_sha256": "6c007299548a36abc0a0b3a809dcadb45f20e8f2e0571d4dff7701033edbaec2",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_04",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_04_LOD1.npz",
+          "source_arrays_sha256": "c828be09913d47971f45ddce72017f4b5d91b25536ba4b18b1c6a8c57520f821",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_04_LOD1.npz",
+          "serialized_arrays_sha256": "03d69d27c696b7db208f4db4f8fad3b0e9b6588c96f3bc3d135210956d0de85d",
+          "triangles": 2351,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -289.017333984375,
+              -308.7266540527344,
+              -2.7062859535217285
+            ],
+            [
+              293.0939636230469,
+              300.6813659667969,
+              516.0077514648438
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.030799388885498047,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_rim_04.fbx",
+          "fbx_sha256": "91062fcec297e76f878968fbabe8bdd6b18105b93237114a3cd4b121c06dbece",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_04",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_04_LOD2.npz",
+          "source_arrays_sha256": "6dd22d28ec599af94b341f72e2133086b7a26c9f56b013d98c4e755e55f6660a",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_04_LOD2.npz",
+          "serialized_arrays_sha256": "63a05e7e2f6ddde7ffd6a8ff08fef344c2fb750fb000e823a6cb0fcc13865352",
+          "triangles": 1500,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -290.7577209472656,
+              -305.646728515625,
+              -2.7062859535217285
+            ],
+            [
+              290.3771057128906,
+              306.367431640625,
+              514.5996704101562
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_rim_04.fbx",
+          "fbx_sha256": "e16d2c42cd253644eca45f57ff99d86bb7b5420b378910c5a0b698e1bed5e432",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_04",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_04_LOD3.npz",
+          "source_arrays_sha256": "0fd24285700c422b8aa03232b2229802338a09c643b2f51344b98309db7b53cb",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_04_LOD3.npz",
+          "serialized_arrays_sha256": "7479affa1a067ced1b24b12ef70b214a39e9ccf56dba6d14f85f69bde54530f0",
+          "triangles": 290,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -290.7577209472656,
+              -305.646728515625,
+              -2.7062859535217285
+            ],
+            [
+              290.3771057128906,
+              306.367431640625,
+              514.5996704101562
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_broadleaf_rim_05",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_broadleaf_rim_05.SM_Veg_broadleaf_rim_05",
+      "existing_package_sha256_before_lod_import": "88fcd6750afe363413c1e083119d6db54d527e1bb895b886a3fefd93599bb91b",
+      "placement_batch_id": "navveg:SM_Veg_broadleaf_rim_05",
+      "placement_count": 445,
+      "source_lod0_arrays": "cycle-2/SM_Veg_broadleaf_rim_05_LOD0.npz",
+      "source_lod0_arrays_sha256": "3b764679a62e5a815c712a31c8f06567d6538f1e90eb1b269abff400aa43cd3f",
+      "lod0_triangles": 5614,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -2.8751578330993652,
+          -3.332550525665283,
+          -0.039155639708042145
+        ],
+        [
+          3.183539628982544,
+          3.1317861080169678,
+          5.508986473083496
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -287.5157833099365,
+          -313.1786108016968,
+          -3.9155639708042145
+        ],
+        [
+          318.3539628982544,
+          333.2550525665283,
+          550.8986473083496
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_broadleaf_rim_05.fbx",
+          "fbx_sha256": "efdb5be93e5f88c1b89050a9877063f3a10704ee5fe5b5e80425ba3c76e3e5b0",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_05",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_05_LOD1.npz",
+          "source_arrays_sha256": "832872214623bddda4a3105b3dc87cd129551968ebb192e546e9ac7face58948",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_05_LOD1.npz",
+          "serialized_arrays_sha256": "688b4abda4bd903a9c50ff5eb1afee66554c3904c5f56524c000b9bd664bb168",
+          "triangles": 2316,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -274.533935546875,
+              -306.84503173828125,
+              -3.9155640602111816
+            ],
+            [
+              318.3539733886719,
+              331.71697998046875,
+              550.8986206054688
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_broadleaf_rim_05.fbx",
+          "fbx_sha256": "a8a314ca36c18558b98664a8d4b052372e19958d8a4708dd76a4279badb8590e",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_05",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_05_LOD2.npz",
+          "source_arrays_sha256": "c0b3e48f8af04dd7577c15f967e7282da65461ff654add91cf923705658077f9",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_05_LOD2.npz",
+          "serialized_arrays_sha256": "05c024b1a19de224d957fa4b047f296548003d618e4fc4895ab2a8d85b8cda7b",
+          "triangles": 1506,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -287.5157775878906,
+              -313.1786193847656,
+              -3.9155640602111816
+            ],
+            [
+              318.3539733886719,
+              333.25506591796875,
+              550.8986206054688
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_broadleaf_rim_05.fbx",
+          "fbx_sha256": "29dd9d92cf179149181007785848f4ab57228992258e42c1e57ec66472ca0aa8",
+          "canonical_model_geometry": "SM_Veg_broadleaf_rim_05",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_broadleaf_rim_05_LOD3.npz",
+          "source_arrays_sha256": "e4d4cbcb63fc4fdfa49b0764d306fed659b53e83b7dbd60c947be5209942a39f",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_broadleaf_rim_05_LOD3.npz",
+          "serialized_arrays_sha256": "8c6be9412ccd8514ef6e640c61c8282f3d2efb68fe7222d2aff5ae3034a7d870",
+          "triangles": 336,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -287.5157775878906,
+              -313.1786193847656,
+              -3.9155640602111816
+            ],
+            [
+              318.3539733886719,
+              333.25506591796875,
+              550.8986206054688
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_small_tree_00",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_00.SM_Veg_small_tree_00",
+      "existing_package_sha256_before_lod_import": "214c89787d5b6ed2a1d92b54bfb2f6966473350012f46894ac8d0955cb8ba4e7",
+      "placement_batch_id": "navveg:SM_Veg_small_tree_00",
+      "placement_count": 419,
+      "source_lod0_arrays": "cycle-2/SM_Veg_small_tree_00_LOD0.npz",
+      "source_lod0_arrays_sha256": "163f669a8204997cf0ea8ca86d6682d6ad3087e19bc03c17725233e9378fe8b9",
+      "lod0_triangles": 3014,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -1.7900350093841553,
+          -2.3734500408172607,
+          -0.05330607295036316
+        ],
+        [
+          2.5284581184387207,
+          1.8687326908111572,
+          3.88409423828125
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -179.00350093841553,
+          -186.87326908111572,
+          -5.330607295036316
+        ],
+        [
+          252.84581184387207,
+          237.34500408172607,
+          388.409423828125
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_small_tree_00.fbx",
+          "fbx_sha256": "f92eb6ec5ae9a91106f453e01d133df0b90ba7fa49968718efc7e1083c0b137a",
+          "canonical_model_geometry": "SM_Veg_small_tree_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_small_tree_00_LOD1.npz",
+          "source_arrays_sha256": "a1f8f031e1013bc670405f6f44d3eeb833d175f569e73017050098b5a4c92675",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_small_tree_00_LOD1.npz",
+          "serialized_arrays_sha256": "f80fe099fcdfebb270b419f04311536de9a28fb7cac3c09197bbc4799c4ddf42",
+          "triangles": 1264,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -171.23524475097656,
+              -186.87327575683594,
+              -5.3306074142456055
+            ],
+            [
+              251.07984924316406,
+              231.51150512695312,
+              388.409423828125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.006947875022888184,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_small_tree_00.fbx",
+          "fbx_sha256": "d24f25f01267fa2cbe916ee8a07391b84f5c207d28dde0863c98fdb44a94abdd",
+          "canonical_model_geometry": "SM_Veg_small_tree_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_small_tree_00_LOD2.npz",
+          "source_arrays_sha256": "8cb0a4e7b7be5d27df88c1c0c416e576eb81f9f555fc4adda4e86bc26d80a490",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_small_tree_00_LOD2.npz",
+          "serialized_arrays_sha256": "54209e91f00aa5b62fd6dfff0f5a348b6839b724601a02196e0090ecfe44102a",
+          "triangles": 840,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -179.0034942626953,
+              -186.17848205566406,
+              -5.3306074142456055
+            ],
+            [
+              252.84580993652344,
+              237.34500122070312,
+              388.409423828125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_small_tree_00.fbx",
+          "fbx_sha256": "7520ceb5db51b6b7b55b5a681ef3ad5c3518a26c11c258e4176da5ee62dfdf2a",
+          "canonical_model_geometry": "SM_Veg_small_tree_00",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_small_tree_00_LOD3.npz",
+          "source_arrays_sha256": "3d204192d713f2abe9fd07a5a3db43f13b09b3f0da376a43b731a330125d3ba1",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_small_tree_00_LOD3.npz",
+          "serialized_arrays_sha256": "b3d6436a4067d010db01cd637e98ef8036d01ae8304d33c441d0135559d14f65",
+          "triangles": 222,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -179.0034942626953,
+              -186.17848205566406,
+              -5.3306074142456055
+            ],
+            [
+              252.84580993652344,
+              237.34500122070312,
+              388.409423828125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_small_tree_01",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_01.SM_Veg_small_tree_01",
+      "existing_package_sha256_before_lod_import": "fa68fd81d5cc209bcea890c53bb881081df6746c9aa6fa4969ac3764754c4eca",
+      "placement_batch_id": "navveg:SM_Veg_small_tree_01",
+      "placement_count": 440,
+      "source_lod0_arrays": "cycle-2/SM_Veg_small_tree_01_LOD0.npz",
+      "source_lod0_arrays_sha256": "cdb5080146bc64ddd2a215eeb91e399b7a09cb63b0aab655f41a8518af78d1a2",
+      "lod0_triangles": 2836,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -1.7046716213226318,
+          -1.724544882774353,
+          -0.014491516165435314
+        ],
+        [
+          1.7148915529251099,
+          2.2536611557006836,
+          4.050631523132324
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -170.46716213226318,
+          -225.36611557006836,
+          -1.4491516165435314
+        ],
+        [
+          171.489155292511,
+          172.4544882774353,
+          405.0631523132324
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_small_tree_01.fbx",
+          "fbx_sha256": "eb063c1c6023401cabad46849c509a3f14be541fc33d249ddf8d7474672f5e58",
+          "canonical_model_geometry": "SM_Veg_small_tree_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_small_tree_01_LOD1.npz",
+          "source_arrays_sha256": "b54c208d537c5790aec850fa5ca18ad06d8817f85c1681a4675ef55d7cc5f115",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_small_tree_01_LOD1.npz",
+          "serialized_arrays_sha256": "aab198714983973993f9346fe906a0cd82205af3252cd318cf2fa4a687e47f77",
+          "triangles": 1182,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -162.8047637939453,
+              -222.0054931640625,
+              -1.449151635169983
+            ],
+            [
+              171.3406219482422,
+              172.45448303222656,
+              395.6330261230469
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.007056593894958496,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_small_tree_01.fbx",
+          "fbx_sha256": "b918492f1c4b735435173a33e7010ce8c24d752b0141273693728d1f11a3fa6b",
+          "canonical_model_geometry": "SM_Veg_small_tree_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_small_tree_01_LOD2.npz",
+          "source_arrays_sha256": "930c7f95c962c74e42eed601a83e87f56afcbd4633fb10ed996eb12229be4d4f",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_small_tree_01_LOD2.npz",
+          "serialized_arrays_sha256": "f33ee6e98d19bb099ebeddb1bf9342d7a5f1afccc7d34984310b78a7fd4215f4",
+          "triangles": 752,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -170.4671630859375,
+              -225.36611938476562,
+              -1.449151635169983
+            ],
+            [
+              171.48915100097656,
+              171.7488250732422,
+              405.0631408691406
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_small_tree_01.fbx",
+          "fbx_sha256": "f96fcf5310bbb7ee8783efb626e930436e6ce14140afa308117c79bd5c016cce",
+          "canonical_model_geometry": "SM_Veg_small_tree_01",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_small_tree_01_LOD3.npz",
+          "source_arrays_sha256": "ba2375403399edf7a5e0ebe7fb0ed8738f25f16e37e1eb90cb641f8dc1135f88",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_small_tree_01_LOD3.npz",
+          "serialized_arrays_sha256": "bbce77887a39830b6db8fd97fa383c86fdf1c7e609590cd4225d49c1cf782c78",
+          "triangles": 210,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Mid",
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Leaf_Broadleaf_Mid"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -170.4671630859375,
+              -225.36611938476562,
+              -1.449151635169983
+            ],
+            [
+              171.48915100097656,
+              171.7488250732422,
+              405.0631408691406
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    },
+    {
+      "id": "SM_Veg_small_tree_02",
+      "existing_native_mesh": "/Game/Generated/Island/Foliage/SM_Veg_small_tree_02.SM_Veg_small_tree_02",
+      "existing_package_sha256_before_lod_import": "122e86e3b9127d6488285a1acd1362a6544d160beafef50840ec21cca3ec1a2a",
+      "placement_batch_id": "navveg:SM_Veg_small_tree_02",
+      "placement_count": 405,
+      "source_lod0_arrays": "cycle-2/SM_Veg_small_tree_02_LOD0.npz",
+      "source_lod0_arrays_sha256": "b0079c521a5585fcce2e7401eaf91696c635e985714dea9dabf1241c9ecf3902",
+      "lod0_triangles": 2906,
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      },
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "all_lod_union_bounds_source_m": [
+        [
+          -2.098100185394287,
+          -1.5647752285003662,
+          -0.02198033779859543
+        ],
+        [
+          1.6938409805297852,
+          1.7761350870132446,
+          3.556993007659912
+        ]
+      ],
+      "all_lod_union_bounds_unreal_cm": [
+        [
+          -209.8100185394287,
+          -177.61350870132446,
+          -2.198033779859543
+        ],
+        [
+          169.38409805297852,
+          156.47752285003662,
+          355.6993007659912
+        ]
+      ],
+      "lods": [
+        {
+          "lod": 1,
+          "fbx": "cycle-2/fbx/LOD1/SM_Veg_small_tree_02.fbx",
+          "fbx_sha256": "40f7a996006b2008beb2666a556a0ea3a580f5d4128e0f60bda96431f46bfffa",
+          "canonical_model_geometry": "SM_Veg_small_tree_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_small_tree_02_LOD1.npz",
+          "source_arrays_sha256": "f60f515e9e4ca1506bb7a3406a4383a1d6d3fcc0556c9f2f6685a23b506261cb",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_small_tree_02_LOD1.npz",
+          "serialized_arrays_sha256": "5b038b115f148fc80a91db00ff7ca84ceca15d113f9db7432bc9be8889008be2",
+          "triangles": 1221,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -209.8100128173828,
+              -177.61351013183594,
+              -2.1980338096618652
+            ],
+            [
+              166.53176879882812,
+              154.52853393554688,
+              354.3564453125
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 2,
+          "fbx": "cycle-2/fbx/LOD2/SM_Veg_small_tree_02.fbx",
+          "fbx_sha256": "d894b26474fe6dd7b9261cac14014dfd9043f12d8ec078bb96e93c60ed009929",
+          "canonical_model_geometry": "SM_Veg_small_tree_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_small_tree_02_LOD2.npz",
+          "source_arrays_sha256": "85a4bbaa05c82d719e6a720236baed606e0ba84b975311b1a0c9252a60f2a3bc",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_small_tree_02_LOD2.npz",
+          "serialized_arrays_sha256": "783754f6aef4fd1828ca186e56698b0632ffcc059119712671e99b6070f48859",
+          "triangles": 800,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -209.8100128173828,
+              -177.61351013183594,
+              -2.1980338096618652
+            ],
+            [
+              169.38409423828125,
+              156.47752380371094,
+              355.6993103027344
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        },
+        {
+          "lod": 3,
+          "fbx": "cycle-2/fbx/LOD3/SM_Veg_small_tree_02.fbx",
+          "fbx_sha256": "a5a3b707795a7734fc396f0bb277f648c07c0e3d26ee329f3764c6736ea752fb",
+          "canonical_model_geometry": "SM_Veg_small_tree_02",
+          "model_transform": "identity",
+          "source_arrays": "cycle-2/SM_Veg_small_tree_02_LOD3.npz",
+          "source_arrays_sha256": "a2fdb29589fd846b97791cc0ca70abb4dc5d0300dbb428679d339f939af6b327",
+          "serialized_arrays": "cycle-2/serialized/SM_Veg_small_tree_02_LOD3.npz",
+          "serialized_arrays_sha256": "7c6c376e8c84a551eeb449a757768a85e49b525aaa60d58efd22e0e2077a2b4e",
+          "triangles": 214,
+          "material_slots": [
+            "MAT_Leaf_Broadleaf_Dark",
+            "MAT_Bark"
+          ],
+          "used_material_slots": [
+            "MAT_Bark",
+            "MAT_Leaf_Broadleaf_Dark"
+          ],
+          "bounds_unreal_cm": [
+            [
+              -209.8100128173828,
+              -177.61351013183594,
+              -2.1980338096618652
+            ],
+            [
+              169.38409423828125,
+              156.47752380371094,
+              355.6993103027344
+            ]
+          ],
+          "source_aabb_outward_drift_m": 0.0,
+          "uv_channels": 0,
+          "collision": null,
+          "nanite": false
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "image": "cycle-2/grid-0.png",
+      "sha256": "fe610d4bec72c144473534456b5bcb2139efc04bc0820255e7ad460f83c2d3f8",
+      "inspected": true
+    },
+    {
+      "image": "cycle-2/grid-45.png",
+      "sha256": "94d544bac055fa5445b327f87a9ace50d6d595de50afbe5b1cf1cfd85d98a3e6",
+      "inspected": true
+    }
+  ],
+  "lod0_policy": "No LOD0 FBX delivered or reexported. Preserve exact current LOD0 geometry/material data; use a reviewed native derivative and leave the pinned original packages unchanged.",
+  "import_space": "FBX vertices are source-local cm, X forward/Y left/Z up; reflect Y exactly once for Unreal. No100x conversion, actor offset or prototype scaling at import.",
+  "fbx_header_axes": {
+    "UpAxis": 2,
+    "UpAxisSign": 1,
+    "FrontAxis": 0,
+    "FrontAxisSign": -1,
+    "CoordAxis": 1,
+    "CoordAxisSign": -1
+  },
+  "fbx_unit_scale_factor": "float32-derived1.0 within1e-6",
+  "runtime_collision": "NoCollision; lower LODs contain no UCX or collision mesh",
+  "triangle_instances_by_uniform_lod": {
+    "0": 98803764,
+    "1": 40647119,
+    "2": 26213522,
+    "3": 5645172
+  },
+  "used_material_sections_by_uniform_lod": {
+    "0": 63,
+    "1": 63,
+    "2": 63,
+    "3": 61
+  },
+  "maximum_lod1_outward_bound_drift_m": 0.05450153350830078,
+  "runtime_requirements": [
+    "Read back all imported LOD vertices/normals/material sections against the supplied actual serialized arrays",
+    "Verify native bounds contain the all-LOD union; preserved collapse LOD1 can extend up to5.46cm beyondLOD0",
+    "Configure and measure LOD switching/culling in the actual scene; source triangle sums are not drawcalls or frame time",
+    "LOD3 grouped hulls are far-only candidates: internal gaps fill and close-up surfaces are blocky; begin review at<=1percent projected screen size",
+    "No billboard accepted. Distant fade/cull and stereo motion/transition checks remain required; do not promote source proof to VR acceptance"
+  ]
+}
