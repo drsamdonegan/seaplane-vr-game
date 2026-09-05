@@ -23,7 +23,9 @@ The capture manifest validates, but the standalone legacy look output contains o
 consumer must reject this as incomplete; no complete look-suite pass is claimed. All returned
 rows were read, and the missing row was identified by comparison with the previous catalogue.
 Image inspection, rather than this incomplete numeric output, establishes the roughness fix.
-Fresh-editor graph readback remains due at the next material inspection.
+Fresh-editor graph readback subsequently passed in PID 18692: MP_Roughness still connects
+to ScalarParameter_13 and the effective RockDryRoughness is 0.81999999. The connection
+receipt is retained in the following [texture checkpoint](../2026-09-05-rock-textures/README.md).
 
 The [archive manifest](archive-manifest.json) binds the MCP call records, result, three PNGs,
 capture manifest/log and whole look output. Each payload was copied and verified byte-for-byte.

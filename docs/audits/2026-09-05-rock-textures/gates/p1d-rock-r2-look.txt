@@ -1,0 +1,53 @@
+CAPTURE_MANIFEST_PASS 2F3E383712F61A98C89C96E8A745383E288BBBE61FAF6A21032D480EA391F921
+
+ue01-cove-from-water  1920x1080  3888 KB
+  luma mean   76.3   p05    2.0   p95  184.2   contrast 91.91:1
+  clipped 0.000%   magenta 0.000%
+  wall_lit      luma  100.3  rgb [85.2, 103.5, 112.7]  sat  36.8
+  wall_shade    luma   65.0  rgb [76.4, 62.9, 53.0]  sat  23.5
+  overhang      luma  189.3  rgb [135.3, 200.6, 236.1]  sat 100.8
+  pool_shelf    luma  146.2  rgb [126.3, 149.3, 173.2]  sat  54.9
+  banding[wall_shade] peak share 0.2710 period 34.5 px
+  banding[wall_lit] peak share 0.1140 period 38.4 px
+
+ue02-island-from-sea  1920x1080  2424 KB
+  luma mean  146.7   p05   66.3   p95  191.4   contrast 2.89:1
+  clipped 0.000%   magenta 0.000%
+  canopy        luma   83.0  rgb [87.1, 82.5, 75.8]  sat  20.6
+  sea_open      luma  130.1  rgb [103.7, 133.5, 173.4]  sat  69.7
+  cliff_lit     luma  104.0  rgb [94.2, 105.3, 119.2]  sat  31.4
+  sky           luma  186.4  rgb [161.8, 190.7, 215.4]  sat  53.6
+
+ue03-aerial-into-cove  1920x1080  3507 KB
+  luma mean   97.7   p05    6.9   p95  172.2   contrast 24.81:1
+  clipped 0.090%   magenta 0.000%
+  wall_lit      luma   80.9  rgb [72.0, 81.8, 98.0]  sat  27.8
+  wall_shade    luma  154.9  rgb [145.3, 156.2, 169.6]  sat  26.0
+  pool_centre   luma  138.2  rgb [133.7, 137.5, 157.4]  sat  66.7
+  canopy        luma   41.1  rgb [45.6, 40.1, 37.6]  sat  12.1
+  sea_open      luma   34.6  rgb [27.5, 35.0, 51.8]  sat  25.3
+  banding[wall_lit] peak share 0.5917 period 46.0 px
+  banding[wall_shade] peak share 0.2063 period 37.8 px
+
+--- gates ---
+  FAIL  ue01-cove-from-water               sunlight present, not blown [rule 4] 11.22% of frame above V0.90; needs 1.48-4.45% (0.5-1.5x ideal-02's own 2.97%)
+  FAIL  ue01-cove-from-water               water ladder reaches green [rule 5] 1.89% of frame is water with G>B; needs >= 3.03% (half of ideal-02's own 6.06%)
+  FAIL  ue01-cove-from-water               saturation lives in the water [rule 5] only 41% of highly-saturated pixels are water; rock/sky must stay S<=0.25
+  FAIL  ue01-cove-from-water               rock carries a sunlit tail [rule 1b] rock luma p90 is 102.7; needs >= 142.3 (0.75x ideal-02's own 189.7) -- some of the rock must actually be in sunlight
+  FAIL  ue01-cove-from-water               tonal range matches its reference contrast 91.91:1 must be 5.44-9.06 (ideal-02 measures its own)
+  FAIL  ue02-island-from-sea               sunlight present, not blown [rule 4] 0.00% of frame above V0.90; needs 4.47-13.41% (0.5-1.5x ideal-01's own 8.94%)
+  FAIL  ue02-island-from-sea               water ladder reaches green [rule 5] 0.30% of frame is water with G>B; needs >= 0.36% (half of ideal-01's own 0.72%)
+  FAIL  ue02-island-from-sea               surfaces carry texture [rule 9] median 18px-block luma std is 1.73; needs >= 6.9 (ideal-01 re-lit at a 2.0x light ratio)
+  FAIL  ue02-island-from-sea               water carries texture [rule 9b] water-region 16px-block te is 2.52; needs >= 6.5 (ideal-01 re-lit, water)
+  FAIL  ue02-island-from-sea               rock carries a sunlit tail [rule 1b] rock luma p90 is 128.9; needs >= 161.1 (0.75x ideal-01's own 214.8) -- some of the rock must actually be in sunlight
+  FAIL  ue02-island-from-sea               tonal range matches its reference contrast 2.89:1 must be 7.37-12.29 (ideal-01 measures its own)
+  FAIL  ue03-aerial-into-cove              sunlight present, not blown [rule 4] 1.99% of frame above V0.90; needs 2.42-7.25% (0.5-1.5x ideal-04's own 4.83%)
+  FAIL  ue03-aerial-into-cove              water ladder reaches green [rule 5] 0.42% of frame is water with G>B; needs >= 9.40% (half of ideal-04's own 18.80%)
+  FAIL  ue03-aerial-into-cove              water carries texture [rule 9b] water-region 16px-block te is 7.53; needs >= 8.7 (ideal-04 re-lit, water)
+  FAIL  ue03-aerial-into-cove              channel is a sill, not a fjord [channel.md] 0% of channel water has G>=B (median G-B -26); needs >= 13% -- ideal-04's reach is teal #1ba29a over a shallow sill, ours renders navy when the slot is cut too deep
+  FAIL  ue03-aerial-into-cove              saturation lives in the water [rule 5] only 39% of highly-saturated pixels are water; rock/sky must stay S<=0.25
+  FAIL  ue03-aerial-into-cove              wall pair: brighter face     brighter wall face luma 154.9 must be 84-141 (ideal-04's brighter face measures 112.5)
+  FAIL  ue03-aerial-into-cove              not banded [wall_lit]        peak power share 0.5917 must be < 0.30 (period 46.0 px)
+  FAIL  ue03-aerial-into-cove              tonal range matches its reference contrast 24.81:1 must be 5.06-8.43 (ideal-04 measures its own)
+
+  19 gate(s) failing
