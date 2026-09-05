@@ -5,9 +5,10 @@ editor contract tests pass. The saved production map now retains explicit red pa
 clearer glass across ten aircraft material overrides, independently verified in a fresh
 editor. [Exact receipts and matched images](2026-09-05-aircraft-surfaces/verified-surfaces-1/manifest.json)
 are retained. The clean before image was already coral-red; earlier grey screenshots did
-not prove missing source colour. The first foliage prototype is verified and the remaining
-20 are now importing after a successful full preflight. Forest placement follows their
-fresh native/source checks.
+not prove missing source colour. The first foliage prototype is verified. Full preflight passed; the batch saved15 more
+derivatives then stopped on a lower-LOD bounds mismatch in rim04. The partial results
+and raw evidence are preserved. Recovery and all21 fresh native/source checks precede
+forest placement.
 
 The rendered boarding campaign remains parked after three attempts, though its diagnosed
 initial movement correction is now compiled. No complete shore-to-flight client or PSVR2
