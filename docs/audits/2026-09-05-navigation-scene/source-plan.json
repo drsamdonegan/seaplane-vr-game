@@ -1,0 +1,9321 @@
+{
+  "acceptance_eligible": false,
+  "aircraft": {
+    "anchors": {
+      "approach_in_physics": {
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "semantic": "Dock standing capsule CENTER at floor1.2m+88cm, not a floor anchor",
+        "source_object": "BOARD_Approach",
+        "translation_cm": [
+          299.99969482421875,
+          140.00015258789062,
+          196.33299255371094
+        ]
+      },
+      "exit_left_in_physics": {
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "semantic": "Primary dock-side FLOOR point; legacy property name does not assert aircraft port side",
+        "source_object": "BOARD_ExitLeft",
+        "translation_cm": [
+          299.99969482421875,
+          140.00015258789062,
+          108.33300018310547
+        ]
+      },
+      "exit_right_in_physics": {
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "semantic": "Distinct dock-side inner fallback FLOOR point, not a point over open water",
+        "source_object": "BOARD_ExitRight",
+        "translation_cm": [
+          349.99969482421875,
+          255.00015258789062,
+          108.33300018310547
+        ]
+      },
+      "seat_base_in_physics": {
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "semantic": "SeatBase",
+        "source_object": "BOARD_SeatBase",
+        "translation_cm": [
+          90.0,
+          -0.0,
+          9.999999046325684
+        ]
+      },
+      "seat_eye_in_physics": {
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "semantic": "SeatEye",
+        "source_object": "BOARD_SeatEye",
+        "translation_cm": [
+          90.0,
+          -0.0,
+          89.99999237060547
+        ]
+      },
+      "stick_grip_in_physics": {
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "semantic": "StickGrip",
+        "source_object": "BOARD_StickGrip",
+        "translation_cm": [
+          130.0,
+          -0.0,
+          58.0
+        ]
+      },
+      "throttle_grip_in_physics": {
+        "quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "semantic": "ThrottleGrip",
+        "source_object": "BOARD_ThrottleGrip",
+        "translation_cm": [
+          120.00000762939453,
+          -45.0,
+          40.0
+        ]
+      }
+    },
+    "gangway_start": "BOARD",
+    "release_initially_blocked": true,
+    "reuse_reviewed_visual_traversal_and_mooring_receipts": true,
+    "start_moored": true,
+    "world_pose": {
+      "heading_source_deg": -90,
+      "heading_unreal_yaw_deg": 90,
+      "physics_world_unreal_cm": [
+        8665.00015258789,
+        -15569.999694824219,
+        11.667000859975815
+      ],
+      "source_root_world_m": [
+        86.6500015258789,
+        155.6999969482422,
+        -0.033330000936985016
+      ]
+    }
+  },
+  "candidate_map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+  "default_map_change": false,
+  "departure_lane": {
+    "end_source_m": [
+      0.0,
+      -767.2566528320312,
+      0.0
+    ],
+    "length_m": 900,
+    "measured_min_depth_m": 7.231179952919826,
+    "required_depth_m": 6,
+    "start_source_m": [
+      0.0,
+      132.7433624267578,
+      0.0
+    ],
+    "width_m": 30
+  },
+  "expected_counts": {
+    "aircraft_safety": 35,
+    "gangway_actors": 1,
+    "mesh_components": 107,
+    "render": 36,
+    "static_actors": 101,
+    "traversal_query": 36
+  },
+  "gangway_actor": {
+    "actor_tag": "navruntime:gangway",
+    "bidirectional_binding": {
+      "aircraft.Gangway": "GangwayActor",
+      "gangway.Aircraft": "JourneyAircraft"
+    },
+    "board_rotation_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "class": "/Script/SeaplaneVR.SeaplaneGangway",
+    "components": [
+      {
+        "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Dock_BoardingStep_Proposed",
+        "attach_parent": "MovingRoot",
+        "board_world_bounds_cm": [
+          [
+            8575.0,
+            -15335.000610351562,
+            79.99999523162842
+          ],
+          [
+            8605.000305175781,
+            -15264.999389648438,
+            100.0
+          ]
+        ],
+        "collision": {
+          "block": [
+            "Pawn",
+            "Visibility",
+            "VRHand"
+          ],
+          "complexity": "UseComplexAsSimple",
+          "enabled": "QueryOnly",
+          "hidden": true,
+          "ignore": [
+            "Camera",
+            "PhysicsBody",
+            "AircraftBody"
+          ],
+          "simulate_physics": false
+        },
+        "component_tag": "navruntime-part:COLQ_SM_NAV_Dock_BoardingStep_Proposed",
+        "lod_count": 1,
+        "material_bindings": {},
+        "mesh": "COLQ_SM_NAV_Dock_BoardingStep_Proposed",
+        "mobility": "Movable",
+        "native_component": "BoardingStepQuery",
+        "relative_location_cm": [
+          0,
+          0,
+          0
+        ],
+        "relative_rotation_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "role": "traversal_query",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "stow_world_bounds_cm": [
+          [
+            8085.000157356262,
+            -15335.000610351562,
+            629.999852180481
+          ],
+          [
+            8105.000162124634,
+            -15264.999389648438,
+            660.0001573562622
+          ]
+        ]
+      },
+      {
+        "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Dock_Crossarm",
+        "attach_parent": "MovingRoot",
+        "board_world_bounds_cm": [
+          [
+            8064.9993896484375,
+            -15319.999694824219,
+            101.99999809265137
+          ],
+          [
+            8575.0,
+            -15119.999694824219,
+            120.00000476837158
+          ]
+        ],
+        "collision": {
+          "block": [
+            "Pawn",
+            "Visibility",
+            "VRHand"
+          ],
+          "complexity": "UseComplexAsSimple",
+          "enabled": "QueryOnly",
+          "hidden": true,
+          "ignore": [
+            "Camera",
+            "PhysicsBody",
+            "AircraftBody"
+          ],
+          "simulate_physics": false
+        },
+        "component_tag": "navruntime-part:COLQ_SM_NAV_Dock_Crossarm",
+        "lod_count": 1,
+        "material_bindings": {},
+        "mesh": "COLQ_SM_NAV_Dock_Crossarm",
+        "mobility": "Movable",
+        "native_component": "CrossarmQuery",
+        "relative_location_cm": [
+          0,
+          0,
+          0
+        ],
+        "relative_rotation_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "role": "traversal_query",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "stow_world_bounds_cm": [
+          [
+            8065.000152587891,
+            -15319.999694824219,
+            119.99924182891846
+          ],
+          [
+            8083.000159263611,
+            -15119.999694824219,
+            629.999852180481
+          ]
+        ]
+      },
+      {
+        "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Dock_BoardingStep_Proposed",
+        "attach_parent": "MovingRoot",
+        "board_world_bounds_cm": [
+          [
+            8575.0,
+            -15335.000610351562,
+            79.99999523162842
+          ],
+          [
+            8605.000305175781,
+            -15264.999389648438,
+            100.0
+          ]
+        ],
+        "collision": {
+          "block": [
+            "PhysicsBody",
+            "AircraftBody"
+          ],
+          "complexity": "UseComplexAsSimple",
+          "enabled": "QueryAndPhysics",
+          "hidden": true,
+          "ignore": [
+            "Pawn",
+            "Visibility",
+            "Camera",
+            "VRHand"
+          ],
+          "simulate_physics": false
+        },
+        "component_tag": "navruntime-part:COLV_SM_NAV_Dock_BoardingStep_Proposed",
+        "lod_count": 1,
+        "material_bindings": {},
+        "mesh": "COLV_SM_NAV_Dock_BoardingStep_Proposed",
+        "mobility": "Movable",
+        "native_component": "BoardingStepVehicle",
+        "relative_location_cm": [
+          0,
+          0,
+          0
+        ],
+        "relative_rotation_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "role": "aircraft_safety",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "stow_world_bounds_cm": [
+          [
+            8085.000157356262,
+            -15335.000610351562,
+            629.999852180481
+          ],
+          [
+            8105.000162124634,
+            -15264.999389648438,
+            660.0001573562622
+          ]
+        ]
+      },
+      {
+        "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Dock_Crossarm",
+        "attach_parent": "MovingRoot",
+        "board_world_bounds_cm": [
+          [
+            8064.9993896484375,
+            -15319.999694824219,
+            101.99999809265137
+          ],
+          [
+            8575.0,
+            -15119.999694824219,
+            120.00000476837158
+          ]
+        ],
+        "collision": {
+          "block": [
+            "PhysicsBody",
+            "AircraftBody"
+          ],
+          "complexity": "UseComplexAsSimple",
+          "enabled": "QueryAndPhysics",
+          "hidden": true,
+          "ignore": [
+            "Pawn",
+            "Visibility",
+            "Camera",
+            "VRHand"
+          ],
+          "simulate_physics": false
+        },
+        "component_tag": "navruntime-part:COLV_SM_NAV_Dock_Crossarm",
+        "lod_count": 1,
+        "material_bindings": {},
+        "mesh": "COLV_SM_NAV_Dock_Crossarm",
+        "mobility": "Movable",
+        "native_component": "CrossarmVehicle",
+        "relative_location_cm": [
+          0,
+          0,
+          0
+        ],
+        "relative_rotation_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "role": "aircraft_safety",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "stow_world_bounds_cm": [
+          [
+            8065.000152587891,
+            -15319.999694824219,
+            119.99924182891846
+          ],
+          [
+            8083.000159263611,
+            -15119.999694824219,
+            629.999852180481
+          ]
+        ]
+      },
+      {
+        "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_BoardingStep_Proposed",
+        "attach_parent": "MovingRoot",
+        "board_world_bounds_cm": [
+          [
+            8575.0,
+            -15335.000610351562,
+            79.99999523162842
+          ],
+          [
+            8605.000305175781,
+            -15264.999389648438,
+            100.0
+          ]
+        ],
+        "collision": {
+          "enabled": "NoCollision"
+        },
+        "component_tag": "navruntime-part:SM_NAV_Dock_BoardingStep_Proposed",
+        "lod_count": 1,
+        "material_bindings": {
+          "MAT_Dock_Wood": null
+        },
+        "mesh": "SM_NAV_Dock_BoardingStep_Proposed",
+        "mobility": "Movable",
+        "native_component": "BoardingStepRender",
+        "relative_location_cm": [
+          0,
+          0,
+          0
+        ],
+        "relative_rotation_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "role": "render",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "stow_world_bounds_cm": [
+          [
+            8085.000157356262,
+            -15335.000610351562,
+            629.999852180481
+          ],
+          [
+            8105.000162124634,
+            -15264.999389648438,
+            660.0001573562622
+          ]
+        ]
+      },
+      {
+        "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_Crossarm",
+        "attach_parent": "MovingRoot",
+        "board_world_bounds_cm": [
+          [
+            8064.9993896484375,
+            -15319.999694824219,
+            101.99999809265137
+          ],
+          [
+            8575.0,
+            -15119.999694824219,
+            120.00000476837158
+          ]
+        ],
+        "collision": {
+          "enabled": "NoCollision"
+        },
+        "component_tag": "navruntime-part:SM_NAV_Dock_Crossarm",
+        "lod_count": 1,
+        "material_bindings": {
+          "MAT_Dock_Wood": null
+        },
+        "mesh": "SM_NAV_Dock_Crossarm",
+        "mobility": "Movable",
+        "native_component": "CrossarmRender",
+        "relative_location_cm": [
+          0,
+          0,
+          0
+        ],
+        "relative_rotation_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "role": "render",
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "stow_world_bounds_cm": [
+          [
+            8065.000152587891,
+            -15319.999694824219,
+            119.99924182891846
+          ],
+          [
+            8083.000159263611,
+            -15119.999694824219,
+            629.999852180481
+          ]
+        ]
+      }
+    ],
+    "editor_boolean_cannot_authorize_release": true,
+    "moving_root": "MovingRoot",
+    "release_requires_runtime_stow_and_empty_readback": true,
+    "root_component": "HingeRoot",
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "stow_rotation_matrix": [
+      [
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "world_location_cm": [
+      8065.000152587891,
+      -15219.999694824219,
+      120.00000476837158
+    ],
+    "world_rotation_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "material_roles": {
+    "MAT_Dock_Wood": null,
+    "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island",
+    "MAT_Sand_Seabed": "/Game/SeaplaneVR/Environment/Materials/MI_Sand_Island.MI_Sand_Island"
+  },
+  "preservation": {
+    "clone_before_actor_changes": true,
+    "expected_old_tag_counts": {
+      "gen:colq": 44,
+      "gen:colv": 3,
+      "gen:prop": 26,
+      "gen:sector": 22,
+      "gen:veg": 41
+    },
+    "forbid_old_build_island_cleanup_or_build": true,
+    "preserve_tag_counts": {
+      "gen:sea": 2
+    },
+    "preserve_unselected_actors_material_assets_and_package_hashes": true,
+    "retired_actor_total": 136,
+    "retirement_requires_exact_audited_actor_paths_meshes_and_tags": true,
+    "source_map_bytes_unchanged": true
+  },
+  "schema": "navigation-scene-source-candidate-v1",
+  "shore_route": {
+    "deck_top_m": 1.2,
+    "polyline_length_m": 43.68309518948454,
+    "safe_wait_foot_source_m": [
+      79.65,
+      155,
+      1.2
+    ],
+    "safe_wait_foot_unreal_cm": [
+      7965.000000000001,
+      -15500.0,
+      120.0
+    ],
+    "waypoints_source_m": [
+      [
+        79.65,
+        190
+      ],
+      [
+        79.65,
+        184
+      ],
+      [
+        79.65,
+        152.2
+      ],
+      [
+        84.95,
+        152.2
+      ],
+      [
+        85.25,
+        152.7
+      ]
+    ]
+  },
+  "shore_spawn": {
+    "actual_floor_and_capsule_sweep_required": true,
+    "capsule_center_cm": [
+      7965.000152587891,
+      -19000.0,
+      211.09999465942383
+    ],
+    "capsule_halfheight_cm": 88,
+    "floor_marker_cm": [
+      7965.000152587891,
+      -19000.0,
+      123.09999465942383
+    ],
+    "yaw_deg": 90.0
+  },
+  "source_map": "/Game/SeaplaneVR/Maps/L_Island",
+  "source_sha256": {
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\s21-runtime-boarding-source-v1\\runtime-profile.json": "eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\navigation\\island-nav-900x30-runtime-v1\\runtime-profile.json": "7908d1c39fe4847d0f45cb2f6b6620462b8c3218b8ec26cfb498a1654c7d0c11",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-route-audit\\scripts\\game\\navigation_import_profile.py": "256dd2205beabe8e0dd52615fce020114aa517eeb9db2641302145fc9658b0be",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-route-audit\\scripts\\game\\navigation_profiles\\island_nav_runtime_v1.json": "80609458f2186afdeadc361b0d5e57240cb8a3424464083d422b9ea7104bf42d",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-route-audit\\scripts\\game\\navigation_scene_profile.py": "ad8d2d800b85c794b433e5756cce2d5dc433a312d0634d813960a6589a55ab9c"
+  },
+  "static_actors": [
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Beach",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Beach",
+      "board_world_bounds_cm": [
+        [
+          -19200.0,
+          -24700.0,
+          -356.71331882476807
+        ],
+        [
+          19200.0,
+          7400.0,
+          152.23695039749146
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Beach",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Beach",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Cave_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Cave_L",
+      "board_world_bounds_cm": [
+        [
+          -14800.0,
+          7000.0,
+          -4144.599914550781
+        ],
+        [
+          -2924.822998046875,
+          36367.779541015625,
+          3317.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Cave_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Cave_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Cave_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Cave_R",
+      "board_world_bounds_cm": [
+        [
+          3167.2119140625,
+          7000.0,
+          -4144.599914550781
+        ],
+        [
+          15200.0,
+          32260.366821289062,
+          3017.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Cave_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Cave_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_DeepSeabed",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_DeepSeabed",
+      "board_world_bounds_cm": [
+        [
+          -120000.0,
+          -123200.0,
+          -4567.622375488281
+        ],
+        [
+          120000.0,
+          116800.0,
+          -129.56119775772095
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_DeepSeabed",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_DeepSeabed",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Dock_BeachRamp",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Dock_BeachRamp",
+      "board_world_bounds_cm": [
+        [
+          7865.000152587891,
+          -18400.0,
+          95.74030041694641
+        ],
+        [
+          8065.000152587891,
+          -18000.0,
+          120.00000476837158
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Dock_BeachRamp",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Dock_BeachRamp",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Dock_HingeApron",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Dock_HingeApron",
+      "board_world_bounds_cm": [
+        [
+          7865.000152587891,
+          -15219.999694824219,
+          101.99999809265137
+        ],
+        [
+          8065.000152587891,
+          -15119.999694824219,
+          120.00000476837158
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Dock_HingeApron",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Dock_HingeApron",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Dock_Neck",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Dock_Neck",
+      "board_world_bounds_cm": [
+        [
+          7865.000152587891,
+          -18000.0,
+          101.99999809265137
+        ],
+        [
+          8065.000152587891,
+          -15220.001220703125,
+          120.00000476837158
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Dock_Neck",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Dock_Neck",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_EntranceCliffs",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_EntranceCliffs",
+      "board_world_bounds_cm": [
+        [
+          -12400.0,
+          25424.623107910156,
+          1067.8001403808594
+        ],
+        [
+          12200.0,
+          36400.0,
+          3899.4056701660156
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_EntranceCliffs",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_EntranceCliffs",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_EntranceSeabed",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_EntranceSeabed",
+      "board_world_bounds_cm": [
+        [
+          -10800.0,
+          5400.0,
+          -1347.1562385559082
+        ],
+        [
+          10800.0,
+          46400.0,
+          -136.79989576339722
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_EntranceSeabed",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_EntranceSeabed",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_InteriorCliff_01",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_InteriorCliff_01",
+      "board_world_bounds_cm": [
+        [
+          5587.213134765625,
+          -8002.08740234375,
+          -4229.498672485352
+        ],
+        [
+          24200.0,
+          11200.0,
+          4899.470901489258
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_InteriorCliff_01",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_InteriorCliff_01",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_InteriorCliff_02_A",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_InteriorCliff_02_A",
+      "board_world_bounds_cm": [
+        [
+          -141.909921169281,
+          -31100.0,
+          -4242.402267456055
+        ],
+        [
+          9950.850677490234,
+          -17813.926696777344,
+          4588.823699951172
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_InteriorCliff_02_A",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_InteriorCliff_02_A",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_InteriorCliff_02_B",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_InteriorCliff_02_B",
+      "board_world_bounds_cm": [
+        [
+          9800.0,
+          -31400.0,
+          -4242.792510986328
+        ],
+        [
+          25400.0,
+          -7998.773956298828,
+          4899.470901489258
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_InteriorCliff_02_B",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_InteriorCliff_02_B",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_InteriorCliff_03",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_InteriorCliff_03",
+      "board_world_bounds_cm": [
+        [
+          -23800.0,
+          -29000.140380859375,
+          -4242.695617675781
+        ],
+        [
+          200.81403255462646,
+          -8000.0,
+          4914.02702331543
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_InteriorCliff_03",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_InteriorCliff_03",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_InteriorCliff_04",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_InteriorCliff_04",
+      "board_world_bounds_cm": [
+        [
+          -23800.0,
+          -8000.0,
+          -4144.599914550781
+        ],
+        [
+          -5278.424072265625,
+          11200.0,
+          3726.3763427734375
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_InteriorCliff_04",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_InteriorCliff_04",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_LagoonFloor",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_LagoonFloor",
+      "board_world_bounds_cm": [
+        [
+          -14400.0,
+          -19800.062561035156,
+          -2272.1887588500977
+        ],
+        [
+          12000.041198730469,
+          7800.0,
+          -163.9176607131958
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_LagoonFloor",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_LagoonFloor",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_OuterCliff_F_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_OuterCliff_F_L",
+      "board_world_bounds_cm": [
+        [
+          -35200.0,
+          11200.0,
+          -4144.599914550781
+        ],
+        [
+          -11800.0,
+          39657.82165527344,
+          2567.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_OuterCliff_F_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_OuterCliff_F_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_OuterCliff_F_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_OuterCliff_F_R",
+      "board_world_bounds_cm": [
+        [
+          11600.0,
+          11200.0,
+          -4144.599914550781
+        ],
+        [
+          32000.0,
+          31600.0,
+          3017.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_OuterCliff_F_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_OuterCliff_F_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_OuterCliff_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_OuterCliff_L",
+      "board_world_bounds_cm": [
+        [
+          -48617.04406738281,
+          -18800.0,
+          -4144.599914550781
+        ],
+        [
+          -14800.0,
+          31932.037353515625,
+          2417.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_OuterCliff_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_OuterCliff_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_OuterCliff_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_OuterCliff_R",
+      "board_world_bounds_cm": [
+        [
+          14600.0,
+          -22400.0,
+          -4144.599914550781
+        ],
+        [
+          53203.67431640625,
+          28587.005615234375,
+          2567.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_OuterCliff_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_OuterCliff_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_OuterCliff_Rear_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_OuterCliff_Rear_L",
+      "board_world_bounds_cm": [
+        [
+          -43077.142333984375,
+          -73922.55859375,
+          -4236.347961425781
+        ],
+        [
+          200.0394105911255,
+          -11600.0,
+          3017.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_OuterCliff_Rear_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_OuterCliff_Rear_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_OuterCliff_Rear_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_OuterCliff_Rear_R",
+      "board_world_bounds_cm": [
+        [
+          -106.39057159423828,
+          -81340.9423828125,
+          -4182.950210571289
+        ],
+        [
+          53156.8603515625,
+          -12200.0,
+          3167.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_OuterCliff_Rear_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_OuterCliff_Rear_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_OuterShelf",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_OuterShelf",
+      "board_world_bounds_cm": [
+        [
+          -52800.0,
+          -56000.0,
+          -1636.4629745483398
+        ],
+        [
+          52800.0,
+          49725.66223144531,
+          142.19592809677124
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_OuterShelf",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_OuterShelf",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Plateau_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Plateau_L",
+      "board_world_bounds_cm": [
+        [
+          -48507.18078613281,
+          -63976.46484375,
+          2117.8001403808594
+        ],
+        [
+          -7000.0,
+          38282.98645019531,
+          4137.662506103516
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Plateau_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Plateau_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Plateau_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Plateau_R",
+      "board_world_bounds_cm": [
+        [
+          6853.173828125,
+          -81168.93310546875,
+          2117.8001403808594
+        ],
+        [
+          53116.76025390625,
+          31120.7275390625,
+          6264.325714111328
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Plateau_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Plateau_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Plateau_Rear",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Plateau_Rear",
+      "board_world_bounds_cm": [
+        [
+          -7600.0,
+          -77600.0,
+          2117.8001403808594
+        ],
+        [
+          7400.0,
+          -27800.0,
+          5342.327117919922
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Plateau_Rear",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Plateau_Rear",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_RearRidge",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_RearRidge",
+      "board_world_bounds_cm": [
+        [
+          3199.8720169067383,
+          -43400.0,
+          3463.185501098633
+        ],
+        [
+          32485.321044921875,
+          -14119.425964355469,
+          5407.798004150391
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_RearRidge",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_RearRidge",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Support_0_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Support_0_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -15508.000183105469,
+          -551.4455318450928
+        ],
+        [
+          7901.000213623047,
+          -15491.999816894531,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Support_0_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Support_0_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Support_0_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Support_0_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -15508.000183105469,
+          -527.9408931732178
+        ],
+        [
+          8045.000457763672,
+          -15491.999816894531,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Support_0_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Support_0_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Support_1_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Support_1_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -16308.000183105469,
+          -341.8435573577881
+        ],
+        [
+          7901.000213623047,
+          -16291.999816894531,
+          102.00001001358032
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Support_1_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Support_1_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Support_1_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Support_1_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -16308.000183105469,
+          -357.8538417816162
+        ],
+        [
+          8045.000457763672,
+          -16291.999816894531,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Support_1_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Support_1_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Support_2_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Support_2_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -17108.00018310547,
+          -69.4251298904419
+        ],
+        [
+          7901.000213623047,
+          -17091.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Support_2_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Support_2_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Support_2_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Support_2_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -17108.00018310547,
+          -73.25100302696228
+        ],
+        [
+          8045.000457763672,
+          -17091.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Support_2_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Support_2_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Support_3_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Support_3_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -17808.00018310547,
+          40.6083345413208
+        ],
+        [
+          7901.000213623047,
+          -17791.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Support_3_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Support_3_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLQ_SM_NAV_Support_3_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Support_3_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -17808.00018310547,
+          40.27047157287598
+        ],
+        [
+          8045.000457763672,
+          -17791.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "Pawn",
+          "Visibility",
+          "VRHand"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryOnly",
+        "hidden": true,
+        "ignore": [
+          "Camera",
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLQ_SM_NAV_Support_3_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLQ_SM_NAV_Support_3_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "traversal_query",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Beach",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Beach",
+      "board_world_bounds_cm": [
+        [
+          -19200.0,
+          -25600.0,
+          -356.71331882476807
+        ],
+        [
+          19200.0,
+          7400.0,
+          150.83621740341187
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Beach",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Beach",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Cave_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Cave_L",
+      "board_world_bounds_cm": [
+        [
+          -14800.0,
+          7000.0,
+          -4144.599914550781
+        ],
+        [
+          -2924.822998046875,
+          36367.779541015625,
+          3317.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Cave_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Cave_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Cave_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Cave_R",
+      "board_world_bounds_cm": [
+        [
+          3167.2119140625,
+          7000.0,
+          -4144.599914550781
+        ],
+        [
+          15200.0,
+          32260.366821289062,
+          3017.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Cave_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Cave_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_DeepSeabed",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_DeepSeabed",
+      "board_world_bounds_cm": [
+        [
+          -120000.0,
+          -123200.0,
+          -4567.622375488281
+        ],
+        [
+          120000.0,
+          116800.0,
+          -129.56119775772095
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_DeepSeabed",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_DeepSeabed",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Dock_BeachRamp",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Dock_BeachRamp",
+      "board_world_bounds_cm": [
+        [
+          7865.000152587891,
+          -18400.0,
+          95.74030041694641
+        ],
+        [
+          8065.000152587891,
+          -18000.0,
+          120.00000476837158
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Dock_BeachRamp",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Dock_BeachRamp",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Dock_HingeApron",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Dock_HingeApron",
+      "board_world_bounds_cm": [
+        [
+          7865.000152587891,
+          -15219.999694824219,
+          101.99999809265137
+        ],
+        [
+          8065.000152587891,
+          -15119.999694824219,
+          120.00000476837158
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Dock_HingeApron",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Dock_HingeApron",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Dock_Neck",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Dock_Neck",
+      "board_world_bounds_cm": [
+        [
+          7865.000152587891,
+          -18000.0,
+          101.99999809265137
+        ],
+        [
+          8065.000152587891,
+          -15220.001220703125,
+          120.00000476837158
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Dock_Neck",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Dock_Neck",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_EntranceCliffs",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_EntranceCliffs",
+      "board_world_bounds_cm": [
+        [
+          -12400.0,
+          25424.623107910156,
+          1067.8001403808594
+        ],
+        [
+          12200.0,
+          36400.0,
+          3899.4056701660156
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_EntranceCliffs",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_EntranceCliffs",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_EntranceSeabed",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_EntranceSeabed",
+      "board_world_bounds_cm": [
+        [
+          -10800.0,
+          5400.0,
+          -1347.1562385559082
+        ],
+        [
+          10800.0,
+          46400.0,
+          -136.79989576339722
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_EntranceSeabed",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_EntranceSeabed",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_InteriorCliff_01",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_InteriorCliff_01",
+      "board_world_bounds_cm": [
+        [
+          5587.213134765625,
+          -8000.0,
+          -4227.982711791992
+        ],
+        [
+          24200.0,
+          11200.0,
+          4898.873138427734
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_InteriorCliff_01",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_InteriorCliff_01",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_InteriorCliff_02",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_InteriorCliff_02",
+      "board_world_bounds_cm": [
+        [
+          -389.92919921875,
+          -31400.0,
+          -4236.024856567383
+        ],
+        [
+          25400.0,
+          -8000.0,
+          4898.873138427734
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_InteriorCliff_02",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_InteriorCliff_02",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_InteriorCliff_03",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_InteriorCliff_03",
+      "board_world_bounds_cm": [
+        [
+          -23800.0,
+          -29000.0,
+          -4236.024856567383
+        ],
+        [
+          200.0,
+          -8000.0,
+          4951.646423339844
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_InteriorCliff_03",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_InteriorCliff_03",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_InteriorCliff_04",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_InteriorCliff_04",
+      "board_world_bounds_cm": [
+        [
+          -23800.0,
+          -8000.0,
+          -4144.599914550781
+        ],
+        [
+          -5278.424072265625,
+          11200.0,
+          3726.3763427734375
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_InteriorCliff_04",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_InteriorCliff_04",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_LagoonFloor",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_LagoonFloor",
+      "board_world_bounds_cm": [
+        [
+          -14400.0,
+          -19800.0,
+          -2272.1887588500977
+        ],
+        [
+          12000.0,
+          7800.0,
+          -137.18526363372803
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_LagoonFloor",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_LagoonFloor",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_OuterCliff_F_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_OuterCliff_F_L",
+      "board_world_bounds_cm": [
+        [
+          -35200.0,
+          11200.0,
+          -4144.599914550781
+        ],
+        [
+          -11800.0,
+          39657.82165527344,
+          2567.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_OuterCliff_F_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_OuterCliff_F_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_OuterCliff_F_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_OuterCliff_F_R",
+      "board_world_bounds_cm": [
+        [
+          11600.0,
+          11200.0,
+          -4144.599914550781
+        ],
+        [
+          32000.0,
+          31600.0,
+          3017.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_OuterCliff_F_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_OuterCliff_F_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_OuterCliff_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_OuterCliff_L",
+      "board_world_bounds_cm": [
+        [
+          -48617.04406738281,
+          -18800.0,
+          -4144.599914550781
+        ],
+        [
+          -14800.0,
+          31932.037353515625,
+          2417.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_OuterCliff_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_OuterCliff_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_OuterCliff_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_OuterCliff_R",
+      "board_world_bounds_cm": [
+        [
+          14600.0,
+          -22400.0,
+          -4144.599914550781
+        ],
+        [
+          53203.67431640625,
+          28587.005615234375,
+          2567.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_OuterCliff_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_OuterCliff_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_OuterCliff_Rear_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_OuterCliff_Rear_L",
+      "board_world_bounds_cm": [
+        [
+          -43077.142333984375,
+          -73922.55859375,
+          -4236.024856567383
+        ],
+        [
+          200.0,
+          -11600.0,
+          3017.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_OuterCliff_Rear_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_OuterCliff_Rear_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_OuterCliff_Rear_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_OuterCliff_Rear_R",
+      "board_world_bounds_cm": [
+        [
+          -106.463623046875,
+          -81340.9423828125,
+          -4182.199859619141
+        ],
+        [
+          53156.8603515625,
+          -12200.0,
+          3167.8001403808594
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_OuterCliff_Rear_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_OuterCliff_Rear_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_OuterShelf",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_OuterShelf",
+      "board_world_bounds_cm": [
+        [
+          -52800.0,
+          -56000.0,
+          -1636.4629745483398
+        ],
+        [
+          52800.0,
+          49725.66223144531,
+          141.11006259918213
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_OuterShelf",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_OuterShelf",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Plateau_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Plateau_L",
+      "board_world_bounds_cm": [
+        [
+          -48507.18078613281,
+          -63976.46484375,
+          2117.8001403808594
+        ],
+        [
+          -7000.0,
+          38282.98645019531,
+          4137.662506103516
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Plateau_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Plateau_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Plateau_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Plateau_R",
+      "board_world_bounds_cm": [
+        [
+          6853.173828125,
+          -81168.93310546875,
+          2117.8001403808594
+        ],
+        [
+          53116.76025390625,
+          31120.7275390625,
+          6264.325714111328
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Plateau_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Plateau_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Plateau_Rear",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Plateau_Rear",
+      "board_world_bounds_cm": [
+        [
+          -7600.0,
+          -77600.0,
+          2117.8001403808594
+        ],
+        [
+          7400.0,
+          -27800.0,
+          5342.327117919922
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Plateau_Rear",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Plateau_Rear",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_RearRidge",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_RearRidge",
+      "board_world_bounds_cm": [
+        [
+          3200.0,
+          -43400.0,
+          3467.8001403808594
+        ],
+        [
+          32485.321044921875,
+          -14000.0,
+          5408.2763671875
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_RearRidge",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_RearRidge",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Support_0_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Support_0_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -15508.000183105469,
+          -551.4455318450928
+        ],
+        [
+          7901.000213623047,
+          -15491.999816894531,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Support_0_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Support_0_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Support_0_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Support_0_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -15508.000183105469,
+          -527.9408931732178
+        ],
+        [
+          8045.000457763672,
+          -15491.999816894531,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Support_0_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Support_0_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Support_1_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Support_1_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -16308.000183105469,
+          -341.8435573577881
+        ],
+        [
+          7901.000213623047,
+          -16291.999816894531,
+          102.00001001358032
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Support_1_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Support_1_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Support_1_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Support_1_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -16308.000183105469,
+          -357.8538417816162
+        ],
+        [
+          8045.000457763672,
+          -16291.999816894531,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Support_1_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Support_1_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Support_2_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Support_2_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -17108.00018310547,
+          -69.4251298904419
+        ],
+        [
+          7901.000213623047,
+          -17091.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Support_2_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Support_2_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Support_2_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Support_2_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -17108.00018310547,
+          -73.25100302696228
+        ],
+        [
+          8045.000457763672,
+          -17091.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Support_2_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Support_2_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Support_3_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Support_3_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -17808.00018310547,
+          40.6083345413208
+        ],
+        [
+          7901.000213623047,
+          -17791.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Support_3_L",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Support_3_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:COLV_SM_NAV_Support_3_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_Support_3_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -17808.00018310547,
+          40.27047157287598
+        ],
+        [
+          8045.000457763672,
+          -17791.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "block": [
+          "PhysicsBody",
+          "AircraftBody"
+        ],
+        "complexity": "UseComplexAsSimple",
+        "enabled": "QueryAndPhysics",
+        "hidden": true,
+        "ignore": [
+          "Pawn",
+          "Visibility",
+          "Camera",
+          "VRHand"
+        ],
+        "simulate_physics": false
+      },
+      "component_tag": "navruntime-part:COLV_SM_NAV_Support_3_R",
+      "lod_count": 1,
+      "material_bindings": {},
+      "mesh": "COLV_SM_NAV_Support_3_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "aircraft_safety",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Beach",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Beach",
+      "board_world_bounds_cm": [
+        [
+          -19200.0,
+          -24700.0,
+          -356.71331882476807
+        ],
+        [
+          19200.0,
+          7400.0,
+          152.23695039749146
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Beach",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Sand_Seabed": "/Game/SeaplaneVR/Environment/Materials/MI_Sand_Island.MI_Sand_Island"
+      },
+      "mesh": "SM_NAV_Beach",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Cave_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Cave_L",
+      "board_world_bounds_cm": [
+        [
+          -14800.0,
+          7000.0,
+          -4144.599914550781
+        ],
+        [
+          -2924.822998046875,
+          36367.779541015625,
+          3317.8001403808594
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Cave_L",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_Cave_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Cave_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Cave_R",
+      "board_world_bounds_cm": [
+        [
+          3167.2119140625,
+          7000.0,
+          -4144.599914550781
+        ],
+        [
+          15200.0,
+          32260.366821289062,
+          3017.8001403808594
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Cave_R",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_Cave_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_DeepSeabed",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_DeepSeabed",
+      "board_world_bounds_cm": [
+        [
+          -120000.0,
+          -123200.0,
+          -4567.622375488281
+        ],
+        [
+          120000.0,
+          116800.0,
+          -129.56119775772095
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_DeepSeabed",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Sand_Seabed": "/Game/SeaplaneVR/Environment/Materials/MI_Sand_Island.MI_Sand_Island"
+      },
+      "mesh": "SM_NAV_DeepSeabed",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Dock_BeachRamp",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_BeachRamp",
+      "board_world_bounds_cm": [
+        [
+          7865.000152587891,
+          -18400.0,
+          95.74030041694641
+        ],
+        [
+          8065.000152587891,
+          -18000.0,
+          120.00000476837158
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Dock_BeachRamp",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Dock_BeachRamp",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Dock_HingeApron",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_HingeApron",
+      "board_world_bounds_cm": [
+        [
+          7865.000152587891,
+          -15219.999694824219,
+          101.99999809265137
+        ],
+        [
+          8065.000152587891,
+          -15119.999694824219,
+          120.00000476837158
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Dock_HingeApron",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Dock_HingeApron",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Dock_Neck",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Dock_Neck",
+      "board_world_bounds_cm": [
+        [
+          7865.000152587891,
+          -18000.0,
+          101.99999809265137
+        ],
+        [
+          8065.000152587891,
+          -15220.001220703125,
+          120.00000476837158
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Dock_Neck",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Dock_Neck",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_EntranceCliffs",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_EntranceCliffs",
+      "board_world_bounds_cm": [
+        [
+          -12400.0,
+          25424.623107910156,
+          1067.8001403808594
+        ],
+        [
+          12200.0,
+          36400.0,
+          3899.4056701660156
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_EntranceCliffs",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_EntranceCliffs",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_EntranceSeabed",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_EntranceSeabed",
+      "board_world_bounds_cm": [
+        [
+          -10800.0,
+          5400.0,
+          -1347.1562385559082
+        ],
+        [
+          10800.0,
+          46400.0,
+          -136.79989576339722
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_EntranceSeabed",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Sand_Seabed": "/Game/SeaplaneVR/Environment/Materials/MI_Sand_Island.MI_Sand_Island"
+      },
+      "mesh": "SM_NAV_EntranceSeabed",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_InteriorCliff_01",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_InteriorCliff_01",
+      "board_world_bounds_cm": [
+        [
+          5587.213134765625,
+          -8002.08740234375,
+          -4229.498672485352
+        ],
+        [
+          24200.0,
+          11200.0,
+          4899.470901489258
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_InteriorCliff_01",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_InteriorCliff_01",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_InteriorCliff_02_A",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_InteriorCliff_02_A",
+      "board_world_bounds_cm": [
+        [
+          -141.909921169281,
+          -31100.0,
+          -4242.402267456055
+        ],
+        [
+          9950.850677490234,
+          -17813.926696777344,
+          4588.823699951172
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_InteriorCliff_02_A",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_InteriorCliff_02_A",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_InteriorCliff_02_B",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_InteriorCliff_02_B",
+      "board_world_bounds_cm": [
+        [
+          9800.0,
+          -31400.0,
+          -4242.792510986328
+        ],
+        [
+          25400.0,
+          -7998.773956298828,
+          4899.470901489258
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_InteriorCliff_02_B",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_InteriorCliff_02_B",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_InteriorCliff_03",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_InteriorCliff_03",
+      "board_world_bounds_cm": [
+        [
+          -23800.0,
+          -29000.140380859375,
+          -4242.695617675781
+        ],
+        [
+          200.81403255462646,
+          -8000.0,
+          4914.02702331543
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_InteriorCliff_03",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_InteriorCliff_03",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_InteriorCliff_04",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_InteriorCliff_04",
+      "board_world_bounds_cm": [
+        [
+          -23800.0,
+          -8000.0,
+          -4144.599914550781
+        ],
+        [
+          -5278.424072265625,
+          11200.0,
+          3726.3763427734375
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_InteriorCliff_04",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_InteriorCliff_04",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_LagoonFloor",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_LagoonFloor",
+      "board_world_bounds_cm": [
+        [
+          -14400.0,
+          -19800.062561035156,
+          -2272.1887588500977
+        ],
+        [
+          12000.041198730469,
+          7800.0,
+          -163.9176607131958
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_LagoonFloor",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Sand_Seabed": "/Game/SeaplaneVR/Environment/Materials/MI_Sand_Island.MI_Sand_Island"
+      },
+      "mesh": "SM_NAV_LagoonFloor",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_OuterCliff_F_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_OuterCliff_F_L",
+      "board_world_bounds_cm": [
+        [
+          -35200.0,
+          11200.0,
+          -4144.599914550781
+        ],
+        [
+          -11800.0,
+          39657.82165527344,
+          2567.8001403808594
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_OuterCliff_F_L",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_OuterCliff_F_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_OuterCliff_F_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_OuterCliff_F_R",
+      "board_world_bounds_cm": [
+        [
+          11600.0,
+          11200.0,
+          -4144.599914550781
+        ],
+        [
+          32000.0,
+          31600.0,
+          3017.8001403808594
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_OuterCliff_F_R",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_OuterCliff_F_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_OuterCliff_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_OuterCliff_L",
+      "board_world_bounds_cm": [
+        [
+          -48617.04406738281,
+          -18800.0,
+          -4144.599914550781
+        ],
+        [
+          -14800.0,
+          31932.037353515625,
+          2417.8001403808594
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_OuterCliff_L",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_OuterCliff_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_OuterCliff_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_OuterCliff_R",
+      "board_world_bounds_cm": [
+        [
+          14600.0,
+          -22400.0,
+          -4144.599914550781
+        ],
+        [
+          53203.67431640625,
+          28587.005615234375,
+          2567.8001403808594
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_OuterCliff_R",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_OuterCliff_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_OuterCliff_Rear_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_OuterCliff_Rear_L",
+      "board_world_bounds_cm": [
+        [
+          -43077.142333984375,
+          -73922.55859375,
+          -4236.347961425781
+        ],
+        [
+          200.0394105911255,
+          -11600.0,
+          3017.8001403808594
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_OuterCliff_Rear_L",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_OuterCliff_Rear_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_OuterCliff_Rear_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_OuterCliff_Rear_R",
+      "board_world_bounds_cm": [
+        [
+          -106.39057159423828,
+          -81340.9423828125,
+          -4182.950210571289
+        ],
+        [
+          53156.8603515625,
+          -12200.0,
+          3167.8001403808594
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_OuterCliff_Rear_R",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_OuterCliff_Rear_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_OuterShelf",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_OuterShelf",
+      "board_world_bounds_cm": [
+        [
+          -52800.0,
+          -56000.0,
+          -1636.4629745483398
+        ],
+        [
+          52800.0,
+          49725.66223144531,
+          142.19592809677124
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_OuterShelf",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Sand_Seabed": "/Game/SeaplaneVR/Environment/Materials/MI_Sand_Island.MI_Sand_Island"
+      },
+      "mesh": "SM_NAV_OuterShelf",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Plateau_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Plateau_L",
+      "board_world_bounds_cm": [
+        [
+          -48507.18078613281,
+          -63976.46484375,
+          2117.8001403808594
+        ],
+        [
+          -7000.0,
+          38282.98645019531,
+          4137.662506103516
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Plateau_L",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_Plateau_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Plateau_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Plateau_R",
+      "board_world_bounds_cm": [
+        [
+          6853.173828125,
+          -81168.93310546875,
+          2117.8001403808594
+        ],
+        [
+          53116.76025390625,
+          31120.7275390625,
+          6264.325714111328
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Plateau_R",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_Plateau_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Plateau_Rear",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Plateau_Rear",
+      "board_world_bounds_cm": [
+        [
+          -7600.0,
+          -77600.0,
+          2117.8001403808594
+        ],
+        [
+          7400.0,
+          -27800.0,
+          5342.327117919922
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Plateau_Rear",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_Plateau_Rear",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_RearRidge",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_RearRidge",
+      "board_world_bounds_cm": [
+        [
+          3199.8720169067383,
+          -43400.0,
+          3463.185501098633
+        ],
+        [
+          32485.321044921875,
+          -14119.425964355469,
+          5407.798004150391
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_RearRidge",
+      "lod_count": 4,
+      "material_bindings": {
+        "MAT_Limestone_Layered": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+      },
+      "mesh": "SM_NAV_RearRidge",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Support_0_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Support_0_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -15508.000183105469,
+          -551.4455318450928
+        ],
+        [
+          7901.000213623047,
+          -15491.999816894531,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Support_0_L",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Support_0_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Support_0_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Support_0_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -15508.000183105469,
+          -527.9408931732178
+        ],
+        [
+          8045.000457763672,
+          -15491.999816894531,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Support_0_R",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Support_0_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Support_1_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Support_1_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -16308.000183105469,
+          -341.8435573577881
+        ],
+        [
+          7901.000213623047,
+          -16291.999816894531,
+          102.00001001358032
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Support_1_L",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Support_1_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Support_1_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Support_1_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -16308.000183105469,
+          -357.8538417816162
+        ],
+        [
+          8045.000457763672,
+          -16291.999816894531,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Support_1_R",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Support_1_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Support_2_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Support_2_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -17108.00018310547,
+          -69.4251298904419
+        ],
+        [
+          7901.000213623047,
+          -17091.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Support_2_L",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Support_2_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Support_2_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Support_2_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -17108.00018310547,
+          -73.25100302696228
+        ],
+        [
+          8045.000457763672,
+          -17091.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Support_2_R",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Support_2_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Support_3_L",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Support_3_L",
+      "board_world_bounds_cm": [
+        [
+          7884.999847412109,
+          -17808.00018310547,
+          40.6083345413208
+        ],
+        [
+          7901.000213623047,
+          -17791.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Support_3_L",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Support_3_L",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "actor_class": "/Script/Engine.StaticMeshActor",
+      "actor_tag": "navruntime:asset:SM_NAV_Support_3_R",
+      "asset": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_Support_3_R",
+      "board_world_bounds_cm": [
+        [
+          8029.000091552734,
+          -17808.00018310547,
+          40.27047157287598
+        ],
+        [
+          8045.000457763672,
+          -17791.99981689453,
+          101.99999809265137
+        ]
+      ],
+      "collision": {
+        "enabled": "NoCollision"
+      },
+      "component_tag": "navruntime-part:SM_NAV_Support_3_R",
+      "lod_count": 1,
+      "material_bindings": {
+        "MAT_Dock_Wood": null
+      },
+      "mesh": "SM_NAV_Support_3_R",
+      "mobility": "Static",
+      "relative_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "relative_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "role": "render",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_location_cm": [
+        0,
+        0,
+        0
+      ],
+      "world_rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "status": "SOURCE_PLACEMENT_PLAN_ONLY",
+  "unresolved": [
+    "Compile B gangway source, bind class/components and verify actual occupancy/sweep/STOW interlock",
+    "Full107 current saved-package receipt collection before scene mutation",
+    "Current L_Island exact136 retirement snapshot plus protected actor/material/sky/water snapshot",
+    "Root-selected dock wood material and native material slot readback; no Bark fallback",
+    "Source foliage relocation/rescatter on reshaped terrain at unchanged physical prototype scales",
+    "Live beach floor/capsule, entire shore path, collision roles and departure/return checks",
+    "Lower-LOD overlaps, lighting bake quality, graphics/performance and PSVR2 acceptance"
+  ]
+}
