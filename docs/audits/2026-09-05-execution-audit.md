@@ -8,12 +8,12 @@ route frame budget and user visual approval remain unverified.
 
 All21 foliage derivatives pass native/source correspondence and a fresh-editor audit.
 [The complete mesh checkpoint](2026-09-05-foliage-native-rollout/verified-meshes-21/manifest.json)
-retains their assets and evidence. Placement has used2/3 cycles: an editor Billboard
-classification failure, then a live HISM emptied during reconstruction-sensitive edits.
-Both unsaved candidates were discarded. [Cycle2 raw readback and saved-byte verification](2026-09-05-foliage-native-rollout/placement-failure-2/manifest.json)
-confirm map39b and all1033 protected Content packages unchanged. A reviewed placement-only
-correction adds instances last and checks the actual live component. Forest appearance,
-culling and performance are still unproved.
+retains their assets and evidence. Placement is PARKED3/3: an editor Billboard classification failure, a reconstructed
+HISM retaining zero instances, then a Python setter unavailable despite C++ reflection.
+The third run stopped before instance addition or save. [Raw cycle3 traces and byte verification](2026-09-05-foliage-native-rollout/placement-failure-3/manifest.json)
+confirm the unsaved candidate was discarded, map39b and all1033 protected Content
+packages unchanged. A next-pass correction is being prepared; no current forest,
+culling or appearance milestone passed.
 
 Explicit red paint and clearer glass now persist across ten aircraft material overrides,
 [verified in a fresh editor](2026-09-05-aircraft-surfaces/verified-surfaces-1/manifest.json).
@@ -26,8 +26,8 @@ The rendered ClientBoarding campaign is parked at3/3. Its diagnosed initial move
 correction is compiled but has not been measured in another client run. Water, cliffs,
 dock and vegetation still fall below the reference target. A single grazing-opacity
 water experiment is prepared; native execution follows the forest checkpoint. Production
-launch/cook/test-default and evidence-consumer alignment is under review, not a package
-or runtime pass. The [live queue](../../../Seaplanes/docs/goals/GAME-STATE.md) owns next work.
+launch/cook/test defaults and evidence consumers are now aligned in source, with110
+focused host controls passing. They do not prove a current package or runtime boot. The [live queue](../../../Seaplanes/docs/goals/GAME-STATE.md) owns next work.
 
 Dated entries below are historical snapshots; the current status above takes precedence.
 
