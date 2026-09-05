@@ -55,14 +55,23 @@ R scene source commit `42e179a5408215acd1e0e8a10099e2f77fea6487` matches this se
 It proposes 101 fixed mesh actors plus this one actor with six meshes. Actual source
 bindings and saved map/component readbacks remain responsibilities of the MCP recipe.
 
-Complete all Blueprint/SCS-reconstructing property changes before assigning final
-component references. Root's actual boarding authoring found `MooringSocketSource`
-pointing to a `TRASH_StaticMeshComponent` after reconstruction. Re-resolve the live
-owned component and assign this final reference with property notification **NEVER**,
-then validate ownership/name/socket and save. Set the gangway/aircraft references after
-reconstructing edits too, and read them back; do not carry component pointers across
-an SCS reconstruction. This requirement belongs to the separate fixture recipe and
-does not justify modifying the existing ClientBoarding scene during gangway work.
+Complete Blueprint/SCS-reconstructing actor property changes before configuring
+current components. Actual create5 proved that a final `MooringSocketSource`
+assignment with notification **NEVER** only survived immediate inspection: save/reload
+lost the pointer. It is not a persistence solution. The native
+`ResolveMooringSocketSource()` now enumerates current owned components and requires
+one canonical `seaplane-part:Hull`, exact name `Hull`, direct PhysicsBody parent,
+registration, NoCollision, no simulation and no auto-weld. The old pointer is
+transient/deprecated and ignored. The real socket and reviewed rigid/position/rotation
+checks still apply. Use the getter for immediate and reloaded readback; never assign
+or accept the raw instance pointer as evidence.
+
+Set the gangway/aircraft actor references after reconstructing edits and read them
+back. Those actor references are distinct from SCS component instance pointers. The
+saved create5 ClientBoarding scene is retained for an exact-byte, read-only legacy
+identity audit after the native fix; no fourth scene generation or retagging is
+authorized by that audit. `SeaplaneVR.Journey.MooringBinding` is the focused native
+resolver test. Build, fresh editor reload and actual client proof are still required.
 
 Motion is 30 degrees/s, at most 1.5 degrees per tick after a hitch. Each move is queried
 in intervals no larger than 0.5 degrees using conservatively inflated midpoint boxes.

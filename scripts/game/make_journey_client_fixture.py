@@ -24,6 +24,9 @@ PROFILE = Path(os.environ.get("SEAPLANE_JOURNEY_FIXTURE_PROFILE", ROOT / "artifa
 MODE = os.environ.get("SEAPLANE_JOURNEY_FIXTURE_MODE", "AUDIT").upper()
 EVIDENCE = Path(os.environ.get("SEAPLANE_JOURNEY_FIXTURE_EVIDENCE", ROOT / "gates/journey_fixture.json"))
 RECOVERY_PLANS = {attempt: HERE / ("aircraft_profiles/journey_fixture_failed_create_%d.json" % attempt) for attempt in (2, 4)}
+_identity_spec = importlib.util.spec_from_file_location("journey_fixture_identity", HERE / "journey_fixture_identity.py")
+identity = importlib.util.module_from_spec(_identity_spec)
+_identity_spec.loader.exec_module(identity)
 ANCHORS = ("seat_base_in_physics", "seat_eye_in_physics", "approach_in_physics", "exit_left_in_physics",
            "exit_right_in_physics", "stick_grip_in_physics", "throttle_grip_in_physics")
 SCALARS = ("mass_kg", "wing_area_m2", "wing_span_m", "wing_chord_m", "air_density", "cl_alpha_per_rad",
@@ -54,8 +57,7 @@ def collision_api_preflight():
     # PyGenUtil preserves those entry prefixes while converting to upper snake case.
     expected = {"CollisionChannel": ("ECC_WORLD_DYNAMIC", "ECC_WORLD_STATIC", "ECC_PAWN", "ECC_VISIBILITY", "ECC_CAMERA"),
                 "CollisionResponseType": ("ECR_IGNORE", "ECR_BLOCK"),
-                "CollisionEnabled": ("NO_COLLISION", "QUERY_ONLY"),
-                "PropertyAccessChangeNotifyMode": ("NEVER",)}
+                "CollisionEnabled": ("NO_COLLISION", "QUERY_ONLY")}
     result = {}
     for type_name, members in expected.items():
         enum_type = getattr(unreal, type_name, None)
@@ -327,17 +329,21 @@ def bound_profile(report):
 
     for relative, digest in pins.items(): bind_file(contract.SOURCE / relative, digest)
     bind_file(contract.EXPECTATIONS, contract.EXPECTATIONS_SHA)
-    for path in (Path(__file__), HERE / "journey_boarding_profile.py", HERE / "make_journey_input.py", HERE / "journey_input_profile.py",
+    for path in (Path(__file__), HERE / "journey_fixture_identity.py", HERE / "journey_boarding_profile.py", HERE / "make_journey_input.py", HERE / "journey_input_profile.py",
         ROOT / "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll",
         ROOT / "unreal/SeaplaneVR/Config/DefaultEngine.ini",
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h",
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp",
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Water/WaterSurfaceSubsystem.h",
-        ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/WaterSurfaceSubsystem.cpp"):
+        ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Water/WaterSurfaceSubsystem.cpp",
+        ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneJourneyAircraft.h",
+        ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyAircraft.cpp"):
         bind_file(path)
     for attempt in RECOVERY_PLANS:
         for path in recovery_archive(attempt)[1]:
             bind_file(path)
+    for path in identity.legacy_archive(ROOT)[1]:
+        bind_file(path)
     traversal, traversal_receipt = receipt(selection["traversal_audit"])
     socket, socket_receipt = receipt(selection["socket_audit"])
     visual, visual_receipt = receipt(selection["visual_audit"])
@@ -403,7 +409,7 @@ def bound_profile(report):
         "clearance_receipt": str(clearance_path.resolve()), "frozen_assets": frozen_assets, "frozen_files": frozen_files}
     report["bindings_sha256"] = sha(PROFILE)
     report["derived_profile"] = result
-    report["profile_sha256"] = hashlib.sha256(json.dumps(result, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    report["execution_binding_sha256"] = hashlib.sha256(json.dumps(result, sort_keys=True, allow_nan=False).encode()).hexdigest()
     return result
 
 
@@ -425,6 +431,7 @@ def flat_readback(world):
 
 def preflight(report):
     report["collision_api"] = collision_api_preflight()
+    require(hasattr(unreal.SeaplaneJourneyAircraft, "resolve_mooring_socket_source"), "Compile/restart the durable canonical Hull resolver before fixture audit")
     require(MODE in ("APPLY", "AUDIT"), "Unknown fixture mode")
     require(Path(unreal.Paths.project_dir()).resolve() == (ROOT / "unreal/SeaplaneVR").resolve(), "Wrong loaded project")
     require((ROOT / "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_Island.umap").is_file(), "Production map must exist before fixture mutation")
@@ -488,6 +495,8 @@ def preflight(report):
     report["previous_map"] = world.get_path_name()
     report["preflight_water"] = flat_readback(world)
     report["defaults"] = defaults_snapshot(unreal.get_default_object(unreal.SeaplaneAircraftDataAsset))
+    report["authored_identity"] = identity.authored(p, report["defaults"])
+    report["profile_sha256"] = identity.digest(report["authored_identity"])
     report["frozen_assets"] = assets
     return p, level, blueprint, traversal, support_assets
 
@@ -538,18 +547,18 @@ def configure_aircraft(aircraft, data, p, traversal_mesh):
     require(collider.set_static_mesh(traversal_mesh), "Traversal mesh assignment failed")
     collider.set_relative_transform(pose(p["traversal"]["relative_pose"]), False, True)
     configure_query(collider, dynamic=True)
-    # Re-fetch the final canonical Hull after every actor/component edit. This
-    # reference assignment must not itself rerun construction scripts.
+    # Re-fetch the final canonical Hull after every actor/component edit. Native
+    # lookup survives reconstruction; no instance pointer is assigned/serialized.
     source = mooring_component(aircraft, p)
     require(source.get_name() == "Hull", "Expected current canonical Hull component")
-    aircraft.set_editor_property("mooring_socket_source", source, notify_mode=unreal.PropertyAccessChangeNotifyMode.NEVER)
-    require(aircraft.get_editor_property("mooring_socket_source") == source == mooring_component(aircraft, p),
+    require(aircraft.resolve_mooring_socket_source() == source == mooring_component(aircraft, p),
             "Final mooring reference/socket readback differs")
     require(aircraft.get_editor_property("traversal_collision") == collider
             and collider.get_editor_property("static_mesh") == traversal_mesh, "Traversal component changed during final mooring assignment")
     require_pose(collider.get_relative_transform(), p["traversal"]["relative_pose"], "Final traversal local pose")
     return {"source_component": source.get_path_name(), "socket": p["mooring"]["socket_name"],
-            "reference_assignment_notify_mode": "NEVER", "immediate_pointer_and_socket_readback": True}
+            "resolution": "CURRENT_OWNED_CANONICAL_HULL", "serialized_instance_pointer_used": False,
+            "immediate_pointer_and_socket_readback": True}
 
 
 def verify_scene(p, report):
@@ -558,7 +567,12 @@ def verify_scene(p, report):
     settings = world.get_world_settings()
     require(settings.get_editor_property("default_game_mode") == unreal.SeaplaneJourneyGameMode.static_class()
             and settings.get_editor_property("world_to_meters") == 100.0, "Wrong world mode or scale")
-    require(unreal.Name("journey-profile:" + report["profile_sha256"]) in settings.get_editor_property("tags"), "Map belongs to a different frozen profile")
+    identity_tags = sorted(str(tag) for tag in settings.get_editor_property("tags")
+                           if str(tag).startswith(("journey-profile:", "journey-authored:")))
+    if identity_tags == ["journey-authored:" + report["profile_sha256"]]:
+        report["fixture_identity"] = {"mode": "STABLE_AUTHORED_IDENTITY", "sha256": report["profile_sha256"]}
+    else:
+        report["fixture_identity"] = identity.verify_legacy(ROOT, p, report["defaults"], identity_tags)
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
     planes = [a for a in actors if isinstance(a, unreal.SeaplaneJourneyAircraft)]
     starts = [a for a in actors if isinstance(a, unreal.PlayerStart)]
@@ -577,7 +591,7 @@ def verify_scene(p, report):
             and aircraft.get_editor_property("reviewed_mooring_socket"), "Measured fixture review fields did not persist")
     require(not aircraft.get_editor_property("reviewed_gangway_stowed")
             and not aircraft.get_editor_property("reviewed_gangway_clearance_volume"), "Boarding fixture cannot claim departure interlock proof")
-    require(aircraft.get_editor_property("mooring_socket_source") == mooring_component(aircraft, p), "Mooring source reference changed")
+    require(aircraft.resolve_mooring_socket_source() == mooring_component(aircraft, p), "Current canonical Mooring source reference differs")
     require(aircraft.get_editor_property("mooring_socket_name") == unreal.Name(p["mooring"]["socket_name"]), "Mooring socket name changed")
     require_pose(aircraft.get_editor_property("mooring_socket_in_physics"), p["mooring"]["in_physics"], "Reviewed mooring transform")
     traversal = aircraft.get_editor_property("traversal_collision")
@@ -649,7 +663,7 @@ def main():
             settings = world.get_world_settings()
             settings.set_editor_property("default_game_mode", unreal.SeaplaneJourneyGameMode)
             settings.set_editor_property("world_to_meters", 100.0)
-            settings.set_editor_property("tags", [unreal.Name("journey-profile:" + report["profile_sha256"])])
+            settings.set_editor_property("tags", [unreal.Name("journey-authored:" + report["profile_sha256"])])
             actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
             transform = pose(p["aircraft_world"])
             aircraft_class = unreal.EditorAssetLibrary.load_blueprint_class(BLUEPRINT)

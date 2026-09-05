@@ -68,7 +68,12 @@ public:
     // The pose alone is insufficient: read the actual imported bow socket from
     // this actor's nonphysical visual component and compare it with the reviewed
     // physics-relative authoring value before capturing the original berth.
-    UPROPERTY(EditAnywhere, Category="Boarding|Mooring") TObjectPtr<UStaticMeshComponent> MooringSocketSource;
+    // Retain the legacy reflected field for old maps, but never serialize or use
+    // its instance pointer: Blueprint construction replaces SCS components.
+    UPROPERTY(Transient, meta=(DeprecatedProperty, DeprecationMessage="Use ResolveMooringSocketSource"))
+    TObjectPtr<UStaticMeshComponent> MooringSocketSource;
+    UFUNCTION(BlueprintPure, Category="Boarding|Mooring")
+    UStaticMeshComponent* ResolveMooringSocketSource() const;
     UPROPERTY(EditAnywhere, Category="Boarding|Mooring") FName MooringSocketName = TEXT("MooringSocket");
     UPROPERTY(EditAnywhere, Category="Boarding|Mooring") FTransform MooringSocketInPhysics;
     UPROPERTY(EditAnywhere, Category="Boarding|Mooring") bool bReviewedMooringSocket = false;

@@ -241,13 +241,34 @@ void ASeaplaneJourneyAircraft::Neutralize()
     InputRouter->SetPitch(0); InputRouter->SetRoll(0); InputRouter->SetYaw(0);
     InputRouter->SetThrottle(0); InputRouter->SetEngineRunning(false);
 }
+UStaticMeshComponent* ASeaplaneJourneyAircraft::ResolveMooringSocketSource() const
+{
+    check(IsInGameThread());
+    if (!IsValid(PhysicsBody)) return nullptr;
+    const FName HullName(TEXT("Hull")), HullTag(TEXT("seaplane-part:Hull"));
+    TArray<UStaticMeshComponent*> Parts;
+    GetComponents(Parts);
+    UStaticMeshComponent* Source=nullptr;
+    for (UStaticMeshComponent* Part : Parts)
+    {
+        if (!IsValid(Part) || !Part->ComponentHasTag(HullTag)) continue;
+        // Any second canonical tag is ambiguous, even on a differently named part.
+        if (Source || Part->GetOwner()!=this || Part->GetFName()!=HullName || !Part->IsRegistered()
+            || Part->GetAttachParent()!=PhysicsBody || Part->GetCollisionEnabled()!=ECollisionEnabled::NoCollision
+            || Part->IsSimulatingPhysics() || Part->BodyInstance.bAutoWeld) return nullptr;
+        Source=Part;
+    }
+    return Source;
+}
+
 bool ASeaplaneJourneyAircraft::ReadReviewedMooringSocket(FTransform& WorldSocket) const
 {
-    if (!bReviewedMooringSocket || !IsValid(MooringSocketSource) || MooringSocketSource->GetOwner()!=this
-        || MooringSocketSource->IsSimulatingPhysics() || MooringSocketName.IsNone()
-        || !MooringSocketSource->DoesSocketExist(MooringSocketName)
+    const UStaticMeshComponent* Source=ResolveMooringSocketSource();
+    if (!bReviewedMooringSocket || !IsValid(Source) || Source->GetOwner()!=this
+        || Source->IsSimulatingPhysics() || MooringSocketName.IsNone()
+        || !Source->DoesSocketExist(MooringSocketName)
         || !SeaplaneSeatMath::IsRigid(MooringSocketInPhysics)) return false;
-    const FTransform ActualWorld=MooringSocketSource->GetSocketTransform(MooringSocketName,RTS_World);
+    const FTransform ActualWorld=Source->GetSocketTransform(MooringSocketName,RTS_World);
     if (!SeaplaneSeatMath::IsRigid(ActualWorld)) return false;
     const FTransform ActualRelative=ActualWorld.GetRelativeTransform(PhysicsBody->GetComponentTransform());
     if (FVector::Dist(ActualRelative.GetLocation(),MooringSocketInPhysics.GetLocation())>0.1
