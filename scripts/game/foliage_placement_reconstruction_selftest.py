@@ -38,7 +38,7 @@ class Component:
     def __init__(self,actor,props=None):
         self.actor=actor;self.count=0
         self.props=dict(props) if props else {"static_mesh":None,"instancing_random_seed":0,
-            "instance_start_cull_distance":0,"instance_end_cull_distance":0,
+            "instance_start_cull_distance":0,"instance_end_cull_distance":0,"bounds_scale":1.0,
             "body_instance":{"auto_weld":True,"simulate_physics":False}}
     def valid(self):
         if self is not self.actor.live: raise AssertionError("stale reconstructed component used")
@@ -60,9 +60,10 @@ class Component:
             if method=="set_cull_distances":
                 if not self.actor.bad_cull:self.props.update(instance_start_cull_distance=args[0],instance_end_cull_distance=args[1])
             elif method=="set_material":self.props["material"+str(args[0])]=args[1]
+            elif method=="set_bounds_scale":self.props["bounds_scale"]=args[0]
             elif method in mapping:self.props[mapping[method]]=args[0]
             else:raise AttributeError(method)
-        if method in mapping or method in ("set_cull_distances", "set_material"):return call
+        if method in mapping or method in ("set_cull_distances", "set_material", "set_bounds_scale"):return call
         raise AttributeError(method)
     def add_instances(self,transforms,return_indices,world_space,update_navigation):
         self.valid();self.actor.events.append("add_instances")
@@ -93,8 +94,8 @@ check("all editor writes precede public setters and addition",actor.events[:4]==
     and all(not e.startswith("editor:") for e in actor.events[4:]))
 check("overlap disabled without an unavailable Python method",actor.live.props["generate_overlap_events"] is False
     and not hasattr(actor.live,"set_generate_overlap_events"))
-check("AddInstances is final mutating call",actor.events[-1]=="add_instances")
-check("live count trace is empty until final addition",all(r["instance_count"]==0 for r in steps[:-1]) and steps[-1]["instance_count"]==3)
+check("native bounds refresh follows population at unchanged scale",actor.events[-2:]==["add_instances","public:set_bounds_scale"] and actor.live.props["bounds_scale"]==1.0)
+check("live count trace is empty until final addition",all(r["instance_count"]==0 for r in steps[:-2]) and all(r["instance_count"]==3 for r in steps[-2:]))
 check("live seed and cull survive",actor.live.props["instancing_random_seed"]==42173 and actor.live.props["instance_end_cull_distance"]==150000)
 check("identity trace distinguishes wrappers even when paths remain equal",len({r["component"] for r in steps})==1 and any(r.get("same_python_wrapper_as_write_target") is False for r in steps))
 for label,broken in (("lost cull readback refuses before instances",Actor(bad_cull=True)),("dropped live instances refused immediately",Actor(drop=True))):

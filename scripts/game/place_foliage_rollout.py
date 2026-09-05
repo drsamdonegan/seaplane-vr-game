@@ -1,5 +1,6 @@
 """Separate fixed21 HISM placement, after all21 native mesh audits; Unreal MCP only."""
 from pathlib import Path
+from copy import deepcopy
 import importlib.util
 import json
 import os
@@ -16,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "gates/foliage-placement"
 HISM_MUTATOR_METHODS = ("set_editor_property", "set_mobility", "set_static_mesh", "set_collision_profile_name",
     "set_collision_enabled", "set_cast_shadow", "set_visibility", "set_hidden_in_game", "set_render_in_main_pass",
-    "set_cull_distances", "set_material", "add_instances")
+    "set_cull_distances", "set_material", "add_instances", "set_bounds_scale")
 
 
 def hism_python_bindings():
@@ -194,6 +195,14 @@ def populate_hism(actor, spec, settings, transforms, steps):
     component.add_instances(transforms, False, True, False)
     current = placement_step(actor,"add_instances:after",steps,component)
     c.require(current.get_instance_count() == len(transforms), "live HISM silently dropped instances immediately after addition")
+    # AddInstances updates the tree, while the cached component Bounds can still
+    # describe its former empty state until render submission. Public native
+    # SetBoundsScale unconditionally calls UpdateBounds/MarkRenderTransformDirty.
+    # Keep the authored factor at exactly one; do not enlarge a failing bound.
+    c.require(current.get_editor_property("bounds_scale") == 1.0, "unexpected foliage bounds scale")
+    current.set_bounds_scale(1.0)
+    c.require(current.get_editor_property("bounds_scale") == 1.0, "bounds refresh changed scale")
+    placement_step(actor,"bounds_refreshed:after",steps,current)
 
 
 def inspect_actor(actor, spec, expected, settings):
@@ -252,6 +261,32 @@ def preserve(nav, before, after, additions):
         nav.C.equal(after[field], before[field], "preserved " + field)
 
 
+def compare_reopened_scene(nav, before, after, prior_rows, current_scopes):
+    """Only the proven inert editor sprite name may change on Blueprint reload."""
+    adjusted = deepcopy(before)
+    aliases = {}
+    for row in prior_rows:
+        old = row["primitive_scope"]
+        new = current_scopes[row["actor"]]
+        c.require(old["runtime_hism"] == new["runtime_hism"] and old["runtime_primitive_count"] == new["runtime_primitive_count"] == 1,
+                  "runtime primitive identity changed on reopen")
+        old_decorations, new_decorations = old["editor_decorations"], new["editor_decorations"]
+        c.require(len(old_decorations) == len(new_decorations) <= 1, "editor sprite inventory changed")
+        if old_decorations:
+            prior, current = old_decorations[0], new_decorations[0]
+            # Recheck the archived decoration against the same inert policy as live.
+            classify_primitives([{"path":old["runtime_hism"], "class":"/Script/Engine.HierarchicalInstancedStaticMeshComponent", "is_editor_only":False}, prior])
+            nav.C.equal({k:v for k,v in prior.items() if k != "path"},
+                        {k:v for k,v in current.items() if k != "path"}, "unchanged inert editor sprite policy")
+            components = adjusted["actors"][row["actor"]]["components"]
+            if prior["path"] != current["path"]:
+                c.require(current["path"] not in components, "sprite alias collides with a real component")
+                components[current["path"]] = components.pop(prior["path"])
+                aliases[prior["path"]] = current["path"]
+    nav.C.equal(adjusted, after, "complete reopened scene with inert sprite aliases")
+    return aliases
+
+
 def main(mode=None, run_id=None, previous_run_id=None, mesh_audit_run_id=None, scene_audit_run_id=None, scene_audit_sha256=None):
     mode = mode or os.environ.get("SEAPLANE_FOLIAGE_PLACEMENT_MODE", "")
     run_id = c.safe_run(run_id or os.environ.get("SEAPLANE_FOLIAGE_PLACEMENT_RUN_ID", ""))
@@ -298,12 +333,26 @@ def main(mode=None, run_id=None, previous_run_id=None, mesh_audit_run_id=None, s
         if previous_run_id:
             prior_file = RUNS / c.safe_run(previous_run_id) / "receipt.json"
             previous = json.loads(prior_file.read_text())
+            own_source = "scripts/game/place_foliage_rollout.py"
+            old_sources = previous.get("source_hashes", {})
+            new_sources = report["source_hashes"]
+            source_match = old_sources == new_sources
+            if mode == "AUDIT" and not source_match:
+                c.require(set(old_sources) == set(new_sources) and own_source in old_sources
+                    and all(old_sources[k] == v for k,v in new_sources.items() if k != own_source),
+                    "only the read-only placement auditor may change before fresh verification")
+                report["auditor_source_revision"] = {"path":own_source,"before":old_sources[own_source],"after":new_sources[own_source]}
+                source_match = True
             c.require(previous.get("ok") is True and previous.get("schema") == report["schema"]
                 and previous.get("status") == ("PREFLIGHT_ONLY" if mode == "APPLY" else "SAVED_PLACEMENT_VERIFIED")
-                and previous.get("source_hashes") == report["source_hashes"] and previous.get("input_hashes") == report["input_hashes"]
+                and source_match and previous.get("input_hashes") == report["input_hashes"]
                 and previous.get("map_sha256_after") == report["map_sha256_before"], "prior placement proof/source/map differs")
             c.unchanged(ROOT, previous["protected_hashes"])
-            nav.C.equal(previous["scene_after"], report["scene_before"], "prior complete saved scene")
+            if mode == "AUDIT":
+                current_scopes = {a.get_path_name(): actor_primitive_scope(a) for group in found.values() for a in group}
+                report["inert_editor_sprite_aliases"] = compare_reopened_scene(nav, previous["scene_after"], report["scene_before"], previous["rows"], current_scopes)
+            else:
+                nav.C.equal(previous["scene_after"], report["scene_before"], "prior complete saved scene")
             if mode == "AUDIT":
                 c.require(os.getpid() != previous["editor_pid"], "placement audit requires fresh process")
             report["previous_receipt_sha256"] = c.sha(prior_file)

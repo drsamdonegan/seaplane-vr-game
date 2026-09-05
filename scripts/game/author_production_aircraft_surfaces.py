@@ -39,15 +39,34 @@ def protected_files(target):
     return {p: h for p,h in A.content_hashes(target).items() if not Path(p).is_relative_to(folder)}
 
 
-def check_previous(record, mode, map_sha):
+def check_previous(record, mode, map_sha, map_renewal=False):
     previous_mode = "AUTHOR" if mode == "APPLY" else "APPLY"
     previous_result = "MATERIALS_SAVED_SHADER_VERIFIED" if mode == "APPLY" else "SAVED_TEN_OVERRIDES_VERIFIED"
     require(record.get("schema") == H.SCHEMA and record.get("mode") == previous_mode
         and record.get("result") == previous_result and record.get("ok") is True
         and record.get("acceptance_eligible") is False and record.get("map") == H.MAP
-        and record.get("map_sha256") == map_sha and record.get("authored_sha256") == H.identity()
+        and (record.get("map_sha256") == map_sha or (mode == "AUDIT" and map_renewal)) and record.get("authored_sha256") == H.identity()
         and record.get("protected_unchanged") is True and record.get("source_inputs_unchanged") is True,
         "Exact successful material/assignment predecessor required")
+
+
+def verified_water_rollback(previous, current_map_sha, native_contract):
+    """Bridge only the retained full-semantic rollback; never rewrite old evidence."""
+    if previous.get("map_sha256") == current_map_sha:
+        return {}
+    rollback, pins = A.receipt("water-grazing-rollback-1",
+        "b5bdf715e176962d3a79a8b11915c16aea2949778c8e156277773daaff3ee476")
+    require(previous.get("map_sha256") == "39b119da5dc841857a152f7e121b3873b39318e12b90f4ca25d44488941a1ff6"
+        and rollback.get("schema") == "water-grazing-control-v1" and rollback.get("mode") == "ROLLBACK"
+        and rollback.get("result") == "WATER_EDGE_SLOT_RESTORED" and rollback.get("ok") is True
+        and rollback.get("map") == H.MAP and rollback.get("map_sha256") == current_map_sha
+        and rollback.get("rollback_semantics_verified") is True
+        and rollback.get("protected_unchanged") is True and rollback.get("source_inputs_unchanged") is True
+        and rollback.get("acceptance_eligible") is False and rollback.get("pid") != os.getpid(),
+        "Exact completed water rollback and fresh process required")
+    native_contract.C.equal(material_invariant(rollback["baseline_world"], previous["component_paths"].values()),
+        previous["preserved_world"], "Rollback restores prior full aircraft-surface world")
+    return pins
 
 
 def material_invariant(state, paths):
@@ -147,7 +166,11 @@ def main():
         else:
             previous, more = A.receipt(os.environ.get("SEAPLANE_AIRCRAFT_SURFACES_PREVIOUS_RUN_ID", ""),
                 os.environ.get("SEAPLANE_AIRCRAFT_SURFACES_PREVIOUS_SHA256", ""))
-            check_previous(previous, mode, before_map)
+            renewal = verified_water_rollback(previous, before_map, N) if mode == "AUDIT" else {}
+            check_previous(previous, mode, before_map, bool(renewal))
+            if renewal:
+                execution.update(renewal)
+                report["map_renewal_from_verified_water_rollback"] = renewal
             require(mode != "AUDIT" or previous["pid"] != os.getpid(), "AUDIT requires a different editor PID")
             require_material_files(assets_before)
             N.C.equal(assets_before, previous["material_files"], "Exact predecessor material bytes")

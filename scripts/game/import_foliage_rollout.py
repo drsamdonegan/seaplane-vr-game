@@ -223,14 +223,25 @@ def main(mode=None, run_id=None, previous_run_id=None):
         elif previous_run_id:
             path = RUNS / c.safe_run(previous_run_id) / "receipt.json"
             previous = json.loads(path.read_text())
-            wanted = "PREFLIGHT_ONLY" if mode == "IMPORT" else "NATIVE_COLLECTED_HOST_PENDING"
+            renewal = mode == "AUDIT" and previous.get("mode") == "AUDIT"
+            wanted = "FRESH_NATIVE_COLLECTED_HOST_PENDING" if renewal else ("PREFLIGHT_ONLY" if mode == "IMPORT" else "NATIVE_COLLECTED_HOST_PENDING")
             c.require(previous.get("ok") is True and previous.get("status") == wanted and previous.get("schema") == report["schema"]
-                and previous.get("run_id") == previous_run_id and previous.get("source_hashes") == report["source_hashes"]
+                and previous.get("run_id") == previous_run_id and (renewal or previous.get("source_hashes") == report["source_hashes"])
                 and previous.get("input_hashes") == report["input_hashes"], "prior stage/source binding differs")
             report["previous_receipt_sha256"] = c.sha(path)
-            c.unchanged(ROOT, previous["protected_hashes"])
-            c.require(previous["after"] == report["before"], "scene/registry changed since previous stage")
-            nav.C.equal(previous["scene_after"], report["scene_before"], "previous full scene")
+            if renewal:
+                # A read-only recollection after another editor build/world stage.
+                # Frozen source geometry and all21 saved assets must still match;
+                # every native stream is collected and compared again below.
+                report["renewal_from_fresh_audit"] = True
+                report["prior_source_hashes"] = previous["source_hashes"]
+                c.require(previous.get("acceptance_eligible") is False and set(previous["rows"]) == set(c.NAMES), "incomplete prior fresh audit")
+                c.require(initial == {name+".uasset": previous["rows"][name]["package_sha256"] for name in c.NAMES}, "renewal cannot replace a saved derivative")
+                c.require(all(previous["source_hashes"].get(k) == v for k,v in c.native_source_bindings(ROOT).items()), "renewal collector implementation changed")
+            else:
+                c.unchanged(ROOT, previous["protected_hashes"])
+                c.require(previous["after"] == report["before"], "scene/registry changed since previous stage")
+                nav.C.equal(previous["scene_after"], report["scene_before"], "previous full scene")
             if previous.get("mode") == "RECOVER":
                 recovery = load_module("foliage_rollout_recovery").evidence(ROOT, host_required=True)
                 c.require(previous.get("recovery_bindings") == recovery["bindings"]

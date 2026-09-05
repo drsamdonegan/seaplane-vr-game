@@ -251,7 +251,9 @@ def verify_material(material, textures):
 
 def build_instance(instance, master):
     MEL.set_material_instance_parent(instance, master)
-    require(MEL.set_material_instance_scalar_parameter_value(instance, unreal.Name("DeckGrainAlongX"), 0.0), "gangway scalar override failed")
+    # UE5.8 MaterialEditingLibrary.cpp:1485 writes and updates the instance but
+    # returns its unchanged false local. Verify the actual value/override below.
+    MEL.set_material_instance_scalar_parameter_value(instance, unreal.Name("DeckGrainAlongX"), 0.0)
     MEL.update_material_instance(instance)
     return verify_instance(instance, master)
 
@@ -265,6 +267,10 @@ def verify_instance(instance, master):
     for key in ("vector_parameter_values", "texture_parameter_values", "runtime_virtual_texture_parameter_values"):
         require(not list(instance.get_editor_property(key)), "unexpected MI override: " + key)
     empty = unreal.new_object(unreal.MaterialInstanceConstant)
+    # UpdateOverridableBaseProperties copies inherited values into this struct
+    # even with every override flag disabled. Compare against the same parent.
+    MEL.set_material_instance_parent(empty, master)
+    MEL.update_material_instance(empty)
     require(instance.get_editor_property("base_property_overrides") == empty.get_editor_property("base_property_overrides"), "MI base-property override differs")
     return {"parent": master.get_path_name(), "DeckGrainAlongX": 0.0,
             "completed_shader_statistics": compiled_statistics(instance)}
