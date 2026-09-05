@@ -18,6 +18,7 @@
 #include "Flight/SeaplaneFlightModelComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
+#include "GameFramework/PlayerInput.h"
 #include "GameFramework/PlayerStart.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformProcess.h"
@@ -29,7 +30,9 @@
 #include "Journey/SeaplaneJourneyAircraft.h"
 #include "Journey/SeaplaneJourneyGameMode.h"
 #include "Journey/SeaplaneGangway.h"
+#include "Journey/SeaplaneSeatMath.h"
 #include "Journey/VRExplorerCharacter.h"
+#include "KeyState.h"
 #include "Misc/App.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/CommandLine.h"
@@ -49,7 +52,7 @@ namespace
 {
 enum class EBoardingProbe : uint8
 {
-    Prerequisites, ResumeHeld, ResumeReleased, BoardHeld, BoardReleased,
+    Prerequisites, InitialRelease, ResumeHeld, ResumeReleased, BoardHeld, BoardReleased,
     ConfirmHeld, ConfirmReleased, PitchHeld, PitchReleased,
     ObstructionHeld, ObstructionReleased, Raising, FocusLossRequested, FocusStopped
 };
@@ -99,6 +102,9 @@ struct FBoardingProbe
     double StartWall = FPlatformTime::Seconds(), PhaseWall = StartWall, FocusReadySince = -1;
     double LastFreshWall = StartWall, LastCompleted = -1;
     uint64 InitialGeneration = 0, SeatedEpoch = 0, LastSequence = 0;
+    uint64 InitialReleaseFrame = 0;
+    FTransform InitialViewAnchor = FTransform::Identity;
+    double InitialStableWall = -1, InitialStableWorld = -1;
     bool bFHeld = false, bSHeld = false, bLeftHeld = false, bGangwayProbe = false;
     uint64 LastStoppedFrame = 0;
     int32 StoppedFrameCount = 0;
@@ -142,6 +148,25 @@ struct FBoardingProbe
         Row->SetStringField(TEXT("event"), Event);
         Row->SetNumberField(TEXT("wall_elapsed_s"), FPlatformTime::Seconds() - StartWall);
         Row->SetNumberField(TEXT("phase"), static_cast<int32>(Phase));
+        Row->SetNumberField(TEXT("game_frame"), static_cast<double>(GFrameCounter));
+        if (Controller.IsValid() && Controller->PlayerInput && Explorer.IsValid() && Explorer->InputConfig)
+        {
+            const FKeyState* FState = Controller->PlayerInput->GetKeyState(EKeys::F);
+            Row->SetBoolField(TEXT("f_raw_state_known"), FState != nullptr);
+            if (FState)
+            {
+                Row->SetBoolField(TEXT("f_raw_down"), FState->bDown);
+                Row->SetBoolField(TEXT("f_raw_just_flushed"), FState->bWasJustFlushed);
+                Row->SetStringField(TEXT("f_raw_value"), FState->RawValue.ToString());
+            }
+            Row->SetBoolField(TEXT("mapped_use_right_sources_released"), Explorer->InputConfig->AreBoundKeysReleased(
+                Controller->PlayerInput, EJourneyAction::UseRight, Explorer->GripReleaseThreshold));
+            Row->SetNumberField(TEXT("initial_release_frame"), static_cast<double>(InitialReleaseFrame));
+            // Observations of the real HMD-relative transform and elapsed times,
+            // not a read or modification of the explorer's private stability state.
+            Row->SetNumberField(TEXT("observed_initial_view_stable_wall_s"), InitialStableWall < 0 ? 0 : FPlatformTime::Seconds() - InitialStableWall);
+            Row->SetNumberField(TEXT("observed_initial_view_stable_world_s"), InitialStableWorld < 0 || !World.IsValid() ? 0 : World->GetTimeSeconds() - InitialStableWorld);
+        }
         if (Explorer.IsValid())
         {
             Row->SetNumberField(TEXT("state"), static_cast<int32>(Explorer->GetJourneyState()));
@@ -346,8 +371,15 @@ bool FRunJourneyClientBoarding::Update()
         if (Now - State->FocusReadySince < 0.75) return false; // Permit the real stable-view/release guards to settle.
         State->World = World;
         if (!InitializeProbe(*State)) return State->Finish(Test, false);
-        State->Key(EKeys::F, true);
-        State->Advance(EBoardingProbe::ResumeHeld, TEXT("resume_press_hold"));
+        // !IsInputKeyDown also holds for an absent key state. Establish a real
+        // public release event before asking the runtime's raw-release barrier
+        // to accept a new press; never write KeyState or bypass the action route.
+        State->Key(EKeys::F, false);
+        State->InitialReleaseFrame = GFrameCounter;
+        State->InitialViewAnchor = State->Explorer->HMD->GetRelativeTransform();
+        State->InitialStableWall = Now;
+        State->InitialStableWorld = World->GetTimeSeconds();
+        State->Advance(EBoardingProbe::InitialRelease, TEXT("initial_F_release_wait_for_processed_raw_release_and_stable_view"));
         return false;
     }
     auto* World = State->World.Get(); auto* Explorer = State->Explorer.Get();
@@ -386,6 +418,37 @@ bool FRunJourneyClientBoarding::Update()
     const double Since = Now - State->PhaseWall;
     switch (State->Phase)
     {
+    case EBoardingProbe::InitialRelease:
+    {
+        if (Journey != EExplorerState::Suspended || !ContextsMatch(Explorer, false, false))
+            return Fail(TEXT("initial F release must not resume or change contexts"));
+        const FTransform Head = Explorer->HMD->GetRelativeTransform();
+        if (!SeaplaneSeatMath::IsRigid(Head)) return Fail(TEXT("initial released view is not a finite rigid pose"));
+        if (FVector::Dist(Head.GetLocation(), State->InitialViewAnchor.GetLocation()) > 2.0f
+            || FMath::RadiansToDegrees(Head.GetRotation().AngularDistance(State->InitialViewAnchor.GetRotation())) > 2.0f)
+        {
+            State->InitialViewAnchor = Head;
+            State->InitialStableWall = Now;
+            State->InitialStableWorld = World->GetTimeSeconds();
+            State->Record(TEXT("initial_view_motion_restarts_observed_stability_interval"));
+        }
+        if (Since > 5.0)
+        {
+            State->Record(TEXT("initial_release_timeout_with_raw_mapping_and_observed_stability_evidence"));
+            return Fail(TEXT("initial public F release did not yield a stable released mapping"));
+        }
+        if (GFrameCounter <= State->InitialReleaseFrame || Now - State->InitialStableWall < 0.75
+            || World->GetTimeSeconds() - State->InitialStableWorld < 0.75) break;
+        const FKeyState* ReleasedF = PC->PlayerInput->GetKeyState(EKeys::F);
+        if (!ReleasedF || ReleasedF->bWasJustFlushed || ReleasedF->bDown || ReleasedF->RawValue.ContainsNaN()
+            || ReleasedF->RawValue.Size() > Explorer->GripReleaseThreshold
+            || !Explorer->InputConfig->AreBoundKeysReleased(PC->PlayerInput, EJourneyAction::UseRight, Explorer->GripReleaseThreshold))
+            break;
+        State->Record(TEXT("initial_raw_release_and_observed_stability_verified_before_new_press"));
+        State->Key(EKeys::F, true);
+        State->Advance(EBoardingProbe::ResumeHeld, TEXT("resume_press_hold"));
+        break;
+    }
     case EBoardingProbe::ResumeHeld:
         if (Journey != EExplorerState::Suspended && Journey != EExplorerState::OnFoot && Journey != EExplorerState::Approaching)
             return Fail(TEXT("held resume F chained into boarding without a new press"));
