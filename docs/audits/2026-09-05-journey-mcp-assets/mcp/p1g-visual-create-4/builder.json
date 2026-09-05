@@ -1,0 +1,1890 @@
+{
+  "ok": true,
+  "result": "PASS",
+  "acceptance_eligible": false,
+  "blueprint": "/Game/SeaplaneVR/Aircraft/Journey/BP_S21_Journey",
+  "limits": [
+    "Visual assembly and opt-in presentation only; traversal collider, reviewed anchors, data and scene remain separate.",
+    "No boarding, draw-call, flight, PSVR2 or visual-quality acceptance."
+  ],
+  "source_verification": {
+    "static_mesh_count": 28,
+    "render_triangles": 47840,
+    "meshes": {
+      "AileronL": {
+        "bounds": {
+          "min_cm": [
+            -42.5,
+            -91.875,
+            -4.938180446624756
+          ],
+          "max_cm": [
+            0.0,
+            91.875,
+            3.302382469177246
+          ],
+          "size_cm": [
+            42.5,
+            183.75,
+            8.240562915802002
+          ],
+          "centre_cm": [
+            -21.25,
+            0.0,
+            -0.8178989887237549
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Paint",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Paint"
+        ],
+        "triangles": 136
+      },
+      "AileronR": {
+        "bounds": {
+          "min_cm": [
+            -42.5,
+            -91.875,
+            -4.938180446624756
+          ],
+          "max_cm": [
+            0.0,
+            91.875,
+            3.302382469177246
+          ],
+          "size_cm": [
+            42.5,
+            183.75,
+            8.240562915802002
+          ],
+          "centre_cm": [
+            -21.25,
+            0.0,
+            -0.8178989887237549
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Paint",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Paint"
+        ],
+        "triangles": 136
+      },
+      "CockpitWell": {
+        "bounds": {
+          "min_cm": [
+            -72.49998474121094,
+            -54.49999237060547,
+            -77.5
+          ],
+          "max_cm": [
+            72.49998474121094,
+            54.49999237060547,
+            -3.328444480895996
+          ],
+          "size_cm": [
+            144.99996948242188,
+            108.99998474121094,
+            74.171555519104
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            -40.414222240448
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          },
+          {
+            "slot_name": "M_S21_Wood",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Wood.M_S21_Wood"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal",
+          "M_S21_Wood"
+        ],
+        "triangles": 3440
+      },
+      "Elevator": {
+        "bounds": {
+          "min_cm": [
+            -36.0,
+            -152.0,
+            -3.0
+          ],
+          "max_cm": [
+            0.0,
+            152.0,
+            3.0
+          ],
+          "size_cm": [
+            36.0,
+            304.0,
+            6.0
+          ],
+          "centre_cm": [
+            -18.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Paint",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Paint"
+        ],
+        "triangles": 4018
+      },
+      "Fin": {
+        "bounds": {
+          "min_cm": [
+            -33.0,
+            -4.0,
+            -65.0
+          ],
+          "max_cm": [
+            33.0,
+            4.0,
+            65.0
+          ],
+          "size_cm": [
+            66.0,
+            8.0,
+            130.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Paint",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Paint"
+        ],
+        "triangles": 4114
+      },
+      "FloatL": {
+        "bounds": {
+          "min_cm": [
+            -80.0,
+            -22.5,
+            -20.0
+          ],
+          "max_cm": [
+            80.0,
+            22.5,
+            20.0
+          ],
+          "size_cm": [
+            160.0,
+            45.0,
+            40.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 1,
+          "convex_count": 1,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [
+            {
+              "min_cm": [
+                -80.0,
+                -22.5,
+                -20.0
+              ],
+              "max_cm": [
+                80.0,
+                22.5,
+                20.0
+              ],
+              "size_cm": [
+                160.0,
+                45.0,
+                40.0
+              ],
+              "centre_cm": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 2460
+      },
+      "FloatR": {
+        "bounds": {
+          "min_cm": [
+            -80.0,
+            -22.5,
+            -20.0
+          ],
+          "max_cm": [
+            80.0,
+            22.5,
+            20.0
+          ],
+          "size_cm": [
+            160.0,
+            45.0,
+            40.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 1,
+          "convex_count": 1,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [
+            {
+              "min_cm": [
+                -80.0,
+                -22.5,
+                -20.0
+              ],
+              "max_cm": [
+                80.0,
+                22.5,
+                20.0
+              ],
+              "size_cm": [
+                160.0,
+                45.0,
+                40.0
+              ],
+              "centre_cm": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 2460
+      },
+      "FloatStrutL": {
+        "bounds": {
+          "min_cm": [
+            -3.0,
+            -3.0,
+            -75.0
+          ],
+          "max_cm": [
+            3.0,
+            3.0,
+            75.0
+          ],
+          "size_cm": [
+            6.0,
+            6.0,
+            150.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 60
+      },
+      "FloatStrutR": {
+        "bounds": {
+          "min_cm": [
+            -3.0,
+            -3.0,
+            -75.0
+          ],
+          "max_cm": [
+            3.0,
+            3.0,
+            75.0
+          ],
+          "size_cm": [
+            6.0,
+            6.0,
+            150.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 60
+      },
+      "Hull": {
+        "bounds": {
+          "min_cm": [
+            -410.0,
+            -60.0,
+            -70.0
+          ],
+          "max_cm": [
+            410.0,
+            60.0,
+            70.0
+          ],
+          "size_cm": [
+            820.0,
+            120.0,
+            140.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 1,
+          "convex_count": 1,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [
+            {
+              "min_cm": [
+                -410.0,
+                -60.000004,
+                -70.0
+              ],
+              "max_cm": [
+                410.0,
+                60.000004,
+                70.0
+              ],
+              "size_cm": [
+                820.0,
+                120.000008,
+                140.0
+              ],
+              "centre_cm": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Paint",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Paint"
+        ],
+        "triangles": 7832
+      },
+      "Nacelle": {
+        "bounds": {
+          "min_cm": [
+            -80.0,
+            -32.0,
+            -32.0
+          ],
+          "max_cm": [
+            80.0,
+            32.0,
+            32.0
+          ],
+          "size_cm": [
+            160.0,
+            64.0,
+            64.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 1,
+          "convex_count": 1,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [
+            {
+              "min_cm": [
+                -80.0,
+                -32.0,
+                -32.0
+              ],
+              "max_cm": [
+                80.0,
+                32.0,
+                32.0
+              ],
+              "size_cm": [
+                160.0,
+                64.0,
+                64.0
+              ],
+              "centre_cm": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Paint",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Paint"
+        ],
+        "triangles": 764
+      },
+      "Panel": {
+        "bounds": {
+          "min_cm": [
+            -10.133235931396484,
+            -32.5,
+            -13.92615032196045
+          ],
+          "max_cm": [
+            9.442338943481445,
+            32.5,
+            13.92615032196045
+          ],
+          "size_cm": [
+            19.57557487487793,
+            65.0,
+            27.8523006439209
+          ],
+          "centre_cm": [
+            -0.34544849395751953,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Paint",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint"
+          },
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          },
+          {
+            "slot_name": "M_S21_Wood",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Wood.M_S21_Wood"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Paint",
+          "M_S21_Metal",
+          "M_S21_Wood"
+        ],
+        "triangles": 6108
+      },
+      "PropDisc": {
+        "bounds": {
+          "min_cm": [
+            -1.0,
+            -120.00000762939453,
+            -120.00000762939453
+          ],
+          "max_cm": [
+            1.0,
+            120.00000762939453,
+            120.00000762939453
+          ],
+          "size_cm": [
+            2.0,
+            240.00001525878906,
+            240.00001525878906
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Glass",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Glass.M_S21_Glass"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Glass"
+        ],
+        "triangles": 124
+      },
+      "PropHub": {
+        "bounds": {
+          "min_cm": [
+            -13.000370025634766,
+            -120.0,
+            -10.749192237854004
+          ],
+          "max_cm": [
+            12.5,
+            120.0,
+            10.749192237854004
+          ],
+          "size_cm": [
+            25.500370025634766,
+            240.0,
+            21.498384475708008
+          ],
+          "centre_cm": [
+            -0.2501850128173828,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 3552
+      },
+      "Pylon": {
+        "bounds": {
+          "min_cm": [
+            -12.0,
+            -12.0,
+            -24.0
+          ],
+          "max_cm": [
+            12.0,
+            12.0,
+            24.0
+          ],
+          "size_cm": [
+            24.0,
+            24.0,
+            48.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 60
+      },
+      "Rudder": {
+        "bounds": {
+          "min_cm": [
+            -44.0,
+            -3.0,
+            -58.5
+          ],
+          "max_cm": [
+            0.0,
+            3.0,
+            58.5
+          ],
+          "size_cm": [
+            44.0,
+            6.0,
+            117.0
+          ],
+          "centre_cm": [
+            -22.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Paint",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Paint"
+        ],
+        "triangles": 4018
+      },
+      "Seat": {
+        "bounds": {
+          "min_cm": [
+            -28.009708404541016,
+            -22.5,
+            -14.0
+          ],
+          "max_cm": [
+            23.0,
+            22.5,
+            48.90779113769531
+          ],
+          "size_cm": [
+            51.009708404541016,
+            45.0,
+            62.90779113769531
+          ],
+          "centre_cm": [
+            -2.504854202270508,
+            0.0,
+            17.453895568847656
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          },
+          {
+            "slot_name": "M_S21_Wood",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Wood.M_S21_Wood"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal",
+          "M_S21_Wood"
+        ],
+        "triangles": 3432
+      },
+      "Stabiliser": {
+        "bounds": {
+          "min_cm": [
+            -27.0,
+            -160.0,
+            -4.0
+          ],
+          "max_cm": [
+            27.0,
+            160.0,
+            4.0
+          ],
+          "size_cm": [
+            54.0,
+            320.0,
+            8.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Paint",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Paint"
+        ],
+        "triangles": 4018
+      },
+      "Stick": {
+        "bounds": {
+          "min_cm": [
+            -2.0,
+            -2.0,
+            -22.5
+          ],
+          "max_cm": [
+            2.0,
+            2.0,
+            22.5
+          ],
+          "size_cm": [
+            4.0,
+            4.0,
+            45.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 12
+      },
+      "StrutL1": {
+        "bounds": {
+          "min_cm": [
+            -3.0,
+            -3.0,
+            -21.0
+          ],
+          "max_cm": [
+            3.0,
+            3.0,
+            21.0
+          ],
+          "size_cm": [
+            6.0,
+            6.0,
+            42.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 60
+      },
+      "StrutL2": {
+        "bounds": {
+          "min_cm": [
+            -3.0,
+            -3.0,
+            -21.0
+          ],
+          "max_cm": [
+            3.0,
+            3.0,
+            21.0
+          ],
+          "size_cm": [
+            6.0,
+            6.0,
+            42.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 60
+      },
+      "StrutL3": {
+        "bounds": {
+          "min_cm": [
+            -3.0,
+            -3.0,
+            -21.0
+          ],
+          "max_cm": [
+            3.0,
+            3.0,
+            21.0
+          ],
+          "size_cm": [
+            6.0,
+            6.0,
+            42.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 60
+      },
+      "StrutR1": {
+        "bounds": {
+          "min_cm": [
+            -3.0,
+            -3.0,
+            -21.0
+          ],
+          "max_cm": [
+            3.0,
+            3.0,
+            21.0
+          ],
+          "size_cm": [
+            6.0,
+            6.0,
+            42.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 60
+      },
+      "StrutR2": {
+        "bounds": {
+          "min_cm": [
+            -3.0,
+            -3.0,
+            -21.0
+          ],
+          "max_cm": [
+            3.0,
+            3.0,
+            21.0
+          ],
+          "size_cm": [
+            6.0,
+            6.0,
+            42.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 60
+      },
+      "StrutR3": {
+        "bounds": {
+          "min_cm": [
+            -3.0,
+            -3.0,
+            -21.0
+          ],
+          "max_cm": [
+            3.0,
+            3.0,
+            21.0
+          ],
+          "size_cm": [
+            6.0,
+            6.0,
+            42.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 60
+      },
+      "Throttle": {
+        "bounds": {
+          "min_cm": [
+            -7.500000476837158,
+            -2.0,
+            -5.0
+          ],
+          "max_cm": [
+            7.500000476837158,
+            2.0,
+            5.0
+          ],
+          "size_cm": [
+            15.000000953674316,
+            4.0,
+            10.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Metal",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Metal.M_S21_Metal"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Metal"
+        ],
+        "triangles": 12
+      },
+      "Windscreen": {
+        "bounds": {
+          "min_cm": [
+            -1.5,
+            -35.0,
+            -17.5
+          ],
+          "max_cm": [
+            1.5,
+            35.0,
+            17.5
+          ],
+          "size_cm": [
+            3.0,
+            70.0,
+            35.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 0,
+          "convex_count": 0,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Glass",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Glass.M_S21_Glass"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Glass"
+        ],
+        "triangles": 12
+      },
+      "Wing": {
+        "bounds": {
+          "min_cm": [
+            -85.0,
+            -525.0,
+            -8.0
+          ],
+          "max_cm": [
+            85.0,
+            525.0,
+            8.0
+          ],
+          "size_cm": [
+            170.0,
+            1050.0,
+            16.0
+          ],
+          "centre_cm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "collision": {
+          "simple_count": 1,
+          "convex_count": 1,
+          "non_convex_shape_counts": {
+            "sphere": 0,
+            "box": 0,
+            "capsule": 0,
+            "tapered_capsule": 0,
+            "level_set": 0,
+            "skinned_level_set": 0,
+            "ml_level_set": 0,
+            "skinned_triangle_mesh": 0
+          },
+          "convex_bounds": [
+            {
+              "min_cm": [
+                -85.0,
+                -525.0,
+                -8.0
+              ],
+              "max_cm": [
+                85.0,
+                525.0,
+                8.0
+              ],
+              "size_cm": [
+                170.0,
+                1050.0,
+                16.0
+              ],
+              "centre_cm": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "complexity": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+        },
+        "material_slots": [
+          {
+            "slot_name": "M_S21_Paint",
+            "material": "/Game/SeaplaneVR/Aircraft/S21_L1/M_S21_Paint.M_S21_Paint"
+          }
+        ],
+        "section_roles": [
+          "M_S21_Paint"
+        ],
+        "triangles": 652
+      }
+    },
+    "assembled_bounds_cm": {
+      "min": [
+        -415.0,
+        -525.0000305175781,
+        -55.0
+      ],
+      "max": [
+        410.0,
+        525.0000305175781,
+        329.99999237060547
+      ]
+    },
+    "checks": {
+      "exact_inventory": true,
+      "source_derived_local_bounds": true,
+      "source_triangle_counts": true,
+      "section_material_roles": true,
+      "named_ucx_source_bounds": true,
+      "current_metadata": true
+    },
+    "limits": [
+      "New recovered binary identity; original lost FBX is not claimed.",
+      "UCX_Hull remains a solid primitive volume through the cockpit opening.",
+      "Runtime body-box clearance, assembly selection, visuals and device acceptance remain unverified.",
+      "Source polygon smoothing and material assignments are verified; imported normals need engine inspection.",
+      "Section triangle distribution and imported normal/tangent fidelity require further engine inspection."
+    ]
+  },
+  "action": "created",
+  "components": {
+    "Stick": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Stick.Stick",
+      "location_cm": [
+        130.0,
+        0.0,
+        52.499996185302734
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Stabiliser": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Stabiliser_L1_Tail.Stabiliser_L1_Tail",
+      "location_cm": [
+        -337.0,
+        0.0,
+        90.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Seat": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Seat_L1_Cockpit.Seat_L1_Cockpit",
+      "location_cm": [
+        90.0,
+        0.0,
+        25.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Pylon": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Pylon.Pylon",
+      "location_cm": [
+        0.0,
+        0.0,
+        156.5
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Rudder": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Rudder_L1_Tail.Rudder_L1_Tail",
+      "location_cm": [
+        -371.0,
+        0.0,
+        150.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "PropDisc": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/PropDisc.PropDisc",
+      "location_cm": [
+        -10.0,
+        0.0,
+        0.0
+      ],
+      "parent": "PropHub",
+      "collision": "NoCollision",
+      "prop_disc_hidden": true
+    },
+    "PropHub": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/PropHub_L1.PropHub_L1",
+      "location_cm": [
+        -95.0,
+        0.0,
+        209.99998474121094
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "StrutL1": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL1.StrutL1",
+      "location_cm": [
+        60.000003814697266,
+        -90.0,
+        105.99999237060547
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "StrutL2": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL2.StrutL2",
+      "location_cm": [
+        10.0,
+        -90.0,
+        105.99999237060547
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "StrutL3": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL3.StrutL3",
+      "location_cm": [
+        -40.0,
+        -90.0,
+        105.99999237060547
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "StrutR1": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR1.StrutR1",
+      "location_cm": [
+        60.000003814697266,
+        90.0,
+        105.99999237060547
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "StrutR2": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR2.StrutR2",
+      "location_cm": [
+        10.0,
+        90.0,
+        105.99999237060547
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "StrutR3": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR3.StrutR3",
+      "location_cm": [
+        -40.0,
+        90.0,
+        105.99999237060547
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Throttle": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Throttle.Throttle",
+      "location_cm": [
+        120.00000762939453,
+        45.0,
+        55.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Windscreen": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Windscreen.Windscreen",
+      "location_cm": [
+        185.0,
+        0.0,
+        100.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Wing": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Wing_L1.Wing_L1",
+      "location_cm": [
+        10.0,
+        0.0,
+        135.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Panel": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Panel_L1_Cockpit.Panel_L1_Cockpit",
+      "location_cm": [
+        160.0,
+        0.0,
+        85.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "CockpitWell": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/CockpitWell_L1_Cockpit.CockpitWell_L1_Cockpit",
+      "location_cm": [
+        120.00000762939453,
+        0.0,
+        87.5
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "AileronL": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/AileronL_L1.AileronL_L1",
+      "location_cm": [
+        -32.5,
+        -433.1250305175781,
+        135.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Nacelle": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Nacelle_L1.Nacelle_L1",
+      "location_cm": [
+        0.0,
+        0.0,
+        209.99998474121094
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "AileronR": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/AileronR_L1.AileronR_L1",
+      "location_cm": [
+        -32.5,
+        433.1250305175781,
+        135.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Hull": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Hull_L1.Hull_L1",
+      "location_cm": [
+        0.0,
+        0.0,
+        15.000000953674316
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "FloatStrutR": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/FloatStrutR.FloatStrutR",
+      "location_cm": [
+        10.0,
+        440.0,
+        50.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Elevator": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Elevator_L1_Tail.Elevator_L1_Tail",
+      "location_cm": [
+        -364.0,
+        0.0,
+        90.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "FloatStrutL": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/FloatStrutL.FloatStrutL",
+      "location_cm": [
+        10.0,
+        -440.0,
+        50.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "FloatR": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/FloatR_L1.FloatR_L1",
+      "location_cm": [
+        10.0,
+        440.0,
+        -35.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "FloatL": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/FloatL_L1.FloatL_L1",
+      "location_cm": [
+        10.0,
+        -440.0,
+        -35.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    },
+    "Fin": {
+      "asset": "/Game/SeaplaneVR/Aircraft/S21_L1/Fin_L1_Tail.Fin_L1_Tail",
+      "location_cm": [
+        -338.0,
+        0.0,
+        150.0
+      ],
+      "parent": "S21_Root",
+      "collision": "NoCollision",
+      "prop_disc_hidden": false
+    }
+  },
+  "package_sha256": "f3a38e371339b2172ce26ce3d02581be3da6b85a7360145a83e36516d6e785eb"
+}
