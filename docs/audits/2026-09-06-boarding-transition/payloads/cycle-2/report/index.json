@@ -1,0 +1,69 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "F6341469434F3F5DCD78C4936FE9CD4F",
+			"instanceName": "DANS-PC-28616",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-17.27.24",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 4.2450037002563477,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClientBoarding",
+			"fullTestPath": "SeaplaneVR.Journey.ClientBoarding",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"F6341469434F3F5DCD78C4936FE9CD4F"
+			],
+			"duration": 4.2450037002563477,
+			"dateTime": "2026.09.05-17.27.20",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "mapped boarding did not reach faded calibration with disabled foot capsule/movement and native prompt",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\JourneyClientBoardingTest.cpp",
+					"lineNumber": 264,
+					"timestamp": "2026.09.05-17.27.24"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "JOURNEY_CLIENT_COMPLETE result=FAIL evidence=C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Automation/JourneyClientBoarding/journey-boarding-p2-20260906-c2",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-17.27.24"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}

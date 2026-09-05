@@ -10,6 +10,7 @@
 #include "Engine/Engine.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
+#include "Flight/SeaplaneFlightModelComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/WorldSettings.h"
@@ -388,7 +389,21 @@ void AVRExplorerCharacter::UpdateOnFoot(float DeltaSeconds, const FTransform& He
 void AVRExplorerCharacter::SetApproachAircraft(ASeaplaneJourneyAircraft* Candidate)
 {
     if (bFollowingSeat || State == EExplorerState::Boarding) return;
+    if (Aircraft == Candidate) return;
+    if (IsValid(Aircraft))
+    {
+        SeatFollow->RemoveTickPrerequisiteActor(Aircraft);
+        Aircraft->RemoveInputPrerequisite(this);
+    }
     Aircraft = Candidate;
+    if (IsValid(Aircraft))
+    {
+        // Establish the whole frame dependency chain before boarding. Adding an
+        // edge from inside PrePhysics Tick cannot reorder tasks already queued
+        // for that frame, including the first PostPhysics seat-follow update.
+        SeatFollow->AddTickPrerequisiteActor(Aircraft);
+        Aircraft->AddInputPrerequisite(this);
+    }
 }
 void AVRExplorerCharacter::SaveFootState()
 {
@@ -422,18 +437,11 @@ void AVRExplorerCharacter::BeginSeatFollow()
     StableSeconds = 0; bStableAnchorSet = false;
     GetCharacterMovement()->bEnablePhysicsInteraction = false;
     GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-    SeatFollow->AddTickPrerequisiteActor(Aircraft);
-    Aircraft->AddInputPrerequisite(this);
     // Deliberately no AttachToActor/AttachToComponent and no VehicleAnchor.
 }
 void AVRExplorerCharacter::EndSeatFollow()
 {
     ClearControls();
-    if (IsValid(Aircraft))
-    {
-        SeatFollow->RemoveTickPrerequisiteActor(Aircraft);
-        Aircraft->RemoveInputPrerequisite(this);
-    }
     bFollowingSeat = false;
 }
 bool AVRExplorerCharacter::TryAdjustedSeatEye(FTransform& EyeInPhysics) const
@@ -522,7 +530,18 @@ void AVRExplorerCharacter::UpdateSeatAfterPhysics(float DeltaSeconds)
     FTransform Head;
     const bool bHeadValid = ReadViewPose(Head);
     if (bFollowingSeat && (!IsValid(Aircraft) || Aircraft->GetCompletedPhysicsFrame() != GFrameCounter))
-    { Suspend(TEXT("Completed aircraft physics pose unavailable")); return; }
+    {
+        if (State != EExplorerState::Suspended)
+        {
+            const auto* Flight = IsValid(Aircraft) ? Aircraft->FlightModel.Get() : nullptr;
+            UE_LOG(LogVRExplorer, Warning, TEXT("JOURNEY_SEAT_PHYSICS_UNAVAILABLE frame=%llu aircraft_frame=%llu valid=%d callback=%llu epoch=%llu"),
+                GFrameCounter, IsValid(Aircraft) ? Aircraft->GetCompletedPhysicsFrame() : 0,
+                Flight ? Flight->GetTelemetry().bCompletedPhysicsValid : false,
+                Flight ? Flight->GetCompletedPhysicsStep().CallbackSequence : 0,
+                Flight ? Flight->GetCompletedPhysicsStep().Epoch : 0);
+        }
+        Suspend(TEXT("Completed aircraft physics pose unavailable")); return;
+    }
     FTransform Eye;
     if (bFollowingSeat && !TryAdjustedSeatEye(Eye))
     { Suspend(TEXT("Seat adjustment is obstructed; previous tracking pose retained")); return; }
@@ -834,6 +853,11 @@ void AVRExplorerCharacter::UnPossessed()
 void AVRExplorerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
     EndSeatFollow(); RemoveOwnedContexts(); RemoveBindings();
+    if (IsValid(Aircraft))
+    {
+        SeatFollow->RemoveTickPrerequisiteActor(Aircraft);
+        Aircraft->RemoveInputPrerequisite(this);
+    }
     FCoreDelegates::ApplicationWillDeactivateDelegate.Remove(DeactivatedHandle);
     FCoreDelegates::ApplicationHasReactivatedDelegate.Remove(ReactivatedHandle);
     FCoreDelegates::VRHeadsetRecenter.Remove(ReferenceResetHandle);
