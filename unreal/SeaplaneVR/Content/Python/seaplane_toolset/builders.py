@@ -257,6 +257,12 @@ def _inputs(operation, bundle_id):
                   SCRIPT_ROOT / "navigation_profiles/island_nav_runtime_v1.json",
                   ROOT / "docs/audits/2026-09-05-navigation-import/complete/manifest.json",
                   ROOT / "docs/audits/2026-09-05-navigation-import/complete/gates/navigation-full-correspondence.json"]
+    elif operation == "water_grazing_experiment":
+        script = SCRIPT_ROOT / "water_grazing_experiment.py"
+        source.extend(SCRIPT_ROOT / name for name in ("water_grazing_experiment_selftest.py", "probe_production_water.py",
+                      "audit_water_scope.py", "assign_production_cockpit.py", "make_navigation_scene.py"))
+        inputs = [ROOT / "gates/mcp/production-water-native-probe-1/builder.json",
+                  SCRIPT_ROOT / "game_tunables.json", PROJECT / "Config/DefaultEngine.ini"]
     elif operation == "probe_production_water":
         script = SCRIPT_ROOT / "probe_production_water.py"
         source.extend(SCRIPT_ROOT / name for name in ("probe_production_water_selftest.py", "audit_water_scope.py"))
@@ -400,7 +406,7 @@ def _dock_wood_result(result, mode, input_hashes):
 def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256="", navigation_assets_json="", navigation_previous_run_id="",
          rotation_target="", rotation_previous_run_id="", rotation_fixture_run_id="",
          cockpit_previous_run_id="", cockpit_previous_sha256="", foliage_previous_run_id="",
-         foliage_mesh_audit_run_id="", foliage_scene_audit_run_id="", foliage_scene_audit_sha256=""):
+         foliage_mesh_audit_run_id="", foliage_scene_audit_run_id="", foliage_scene_audit_sha256="", water_grazing_mode=""):
     _identifier(run_id)
     _require(not _STATE["busy"], "A Seaplane tool call is already running")
     _require(operation != "build_island" or not _STATE["cleanup_started"],
@@ -410,6 +416,17 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
              "Save or explicitly resolve dirty packages before running a builder")
     script, source, inputs, environment, bundle = _inputs(operation, bundle_id)
     names = None
+    if operation == "water_grazing_experiment":
+        _require(water_grazing_mode in ("AUTHOR", "APPLY", "AUDIT", "ROLLBACK"), "Fixed water experiment mode required")
+        has_previous = water_grazing_mode != "AUTHOR"
+        _require(bool(cockpit_previous_run_id) == has_previous and bool(cockpit_previous_sha256) == has_previous,
+                 "Water scene/audit stages require exact successful predecessor")
+        if has_previous:
+            _identifier(cockpit_previous_run_id)
+            _require(re.fullmatch(r"[0-9a-f]{64}", cockpit_previous_sha256) is not None, "Exact predecessor SHA256 required")
+        environment.update(SEAPLANE_WATER_GRAZING_MODE=water_grazing_mode, SEAPLANE_WATER_GRAZING_RUN_ID=run_id,
+                           SEAPLANE_WATER_GRAZING_PREVIOUS_RUN_ID=cockpit_previous_run_id,
+                           SEAPLANE_WATER_GRAZING_PREVIOUS_SHA256=cockpit_previous_sha256)
     if operation in FOLIAGE_ROLLOUT + FOLIAGE_PLACEMENT:
         _require(len(run_id) <= 40 and bool(foliage_previous_run_id) == (not operation.startswith("preflight_")),
                  "Foliage rollout ID length/prior stage mismatch")
@@ -568,6 +585,19 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                          "Fixed foliage pilot native operation did not complete")
                 receipt.update(native_result_path=str(raw), native_result_sha256=_hash(raw),
                                native_readback_status=expected, host_verification_required=operation != "preflight_foliage_pilot")
+            elif operation == "water_grazing_experiment":
+                expected = {"AUTHOR": "WATER_EDGE_MIC_SAVED", "APPLY": "WATER_EDGE_SLOT_SAVED",
+                            "AUDIT": "WATER_EDGE_SLOT_FRESH_READBACK", "ROLLBACK": "WATER_EDGE_SLOT_RESTORED"}[water_grazing_mode]
+                _require(result.get("schema") == "water-grazing-control-v1" and result.get("run_id") == run_id
+                         and result.get("mode") == water_grazing_mode and result.get("pid") == os.getpid()
+                         and result.get("ok") is True and result.get("result") == expected
+                         and result.get("acceptance_eligible") is False and result.get("native_scope_pass") is None
+                         and result.get("protected_unchanged") is True and result.get("source_inputs_unchanged") is True,
+                         "Fixed water experiment stage did not verify")
+                if water_grazing_mode == "AUDIT":
+                    _require(result.get("fresh_process_audit") is True, "Water audit reused assignment process")
+                if water_grazing_mode == "ROLLBACK":
+                    _require(result.get("rollback_semantics_verified") is True, "Water rollback did not restore original world semantics")
             elif operation == "probe_production_water":
                 _require(result.get("schema") == "production-water-visual-probe-v1" and result.get("run_id") == run_id
                          and result.get("ok") is True and result.get("result") == "READ_ONLY_OBSERVATIONS_COLLECTED"
@@ -628,7 +658,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
-        if operation == "probe_production_water":
+        if operation in ("probe_production_water", "water_grazing_experiment"):
             _require(receipt["after"] == before, "Read-only water/render probe changed editor state")
         if operation in FOLIAGE_ROLLOUT + FOLIAGE_PLACEMENT:
             expected_snapshot = dict(before)
@@ -728,6 +758,13 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 
 @unreal.uclass()
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
+    @toolset_registry.tool_call
+    @staticmethod
+    def water_grazing_experiment(mode: str, run_id: str, previous_run_id: str = "", previous_sha256: str = "") -> str:
+        """One fixed water OpacityEdge child-material control: AUTHOR, APPLY, fresh AUDIT or exact semantic ROLLBACK."""
+        return _run("water_grazing_experiment", run_id, water_grazing_mode=mode,
+                    cockpit_previous_run_id=previous_run_id, cockpit_previous_sha256=previous_sha256)
+
     @toolset_registry.tool_call
     @staticmethod
     def recover_foliage_rollout(run_id: str, previous_run_id: str) -> str:
