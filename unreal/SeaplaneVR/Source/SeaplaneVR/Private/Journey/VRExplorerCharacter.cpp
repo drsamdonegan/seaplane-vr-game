@@ -113,6 +113,17 @@ void AVRExplorerCharacter::BeginPlay()
     }
     // Flat mode has a conventional camera and authored standing height, never a physical floor claim.
     // The VR branch still requires an actual tracked floor, HMD and controller poses.
+    UCharacterMovementComponent* Move = GetCharacterMovement();
+    if (!GetController() && Move && Move->MovementMode == MOVE_None)
+    {
+        // A begun world's normal spawn runs BeginPlay before possession/Restart.
+        // Initialize once before Suspend captures the on-foot mode. The native
+        // restart operation finds the floor/base and selects Falling if unsupported;
+        // later saved modes and focus/boarding restoration must remain verbatim.
+        Move->SetDefaultMovementMode();
+        UE_LOG(LogVRExplorer, Log, TEXT("JOURNEY_INITIAL_MOVEMENT unpossessed=true mode=%d"),
+            static_cast<int32>(Move->MovementMode));
+    }
     FadeTo(1);
     SetState(EExplorerState::OnFoot, bFlatDevelopment ? TEXT("Desktop development: walk to the aircraft")
         : TEXT("Confirm the physical floor, then walk to the aircraft"));
