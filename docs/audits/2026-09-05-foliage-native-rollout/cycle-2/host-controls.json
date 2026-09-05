@@ -1,0 +1,1725 @@
+{
+  "schema": 1,
+  "status": "HOST_ROLLOUT_CONTROLS_PASS",
+  "acceptance_eligible": false,
+  "checks": [
+    "pinned63 triangle bounds reproduce serialized source",
+    "unused extremal control point excluded only from corner bounds",
+    "triangle referenced bounds accepted at unchanged tolerance",
+    "all-point bounds cannot substitute visible triangle bounds",
+    "real triangle extent error remains rejected",
+    "invalid topology cannot hide lost geometry",
+    "empty triangles cannot yield vacuous bounds",
+    "exact failed receipt archive and saved16 still pinned",
+    "partial promoted to success",
+    "missing saved-prefix row",
+    "failed row claimed saved",
+    "wrong prior process",
+    "prefix stage substituted",
+    "SM_Veg_broadleaf_a_00 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_a_01 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_a_02 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_a_03 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_a_04 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_a_05 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_b_00 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_b_01 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_b_02 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_b_03 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_b_04 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_b_05 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_rim_00 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_rim_01 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_rim_02 actual saved native source/render correspondence",
+    "SM_Veg_broadleaf_rim_03 actual saved native source/render correspondence",
+    "failedLOD1 raw native stream exact identity",
+    "failedLOD1 actual source triangle extent and complete correspondence",
+    "failedLOD1 actual render triangle extent and complete correspondence",
+    "fixed21 order and18367 instances",
+    "accepted pilot bytes retained",
+    "native extension profile binding",
+    "exact42 native whitelist",
+    "historical107 native collector unchanged",
+    "SM_Veg_broadleaf_a_00 source poses/count/frame",
+    "SM_Veg_broadleaf_a_00 quaternion sign equivalence",
+    "SM_Veg_broadleaf_a_00 LOD1 synthetic source",
+    "SM_Veg_broadleaf_a_00 LOD1 synthetic render",
+    "SM_Veg_broadleaf_a_00 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_a_00 LOD2 synthetic source",
+    "SM_Veg_broadleaf_a_00 LOD2 synthetic render",
+    "SM_Veg_broadleaf_a_00 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_a_00 LOD3 synthetic source",
+    "SM_Veg_broadleaf_a_00 LOD3 synthetic render",
+    "SM_Veg_broadleaf_a_00 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_a_01 source poses/count/frame",
+    "SM_Veg_broadleaf_a_01 quaternion sign equivalence",
+    "SM_Veg_broadleaf_a_01 LOD1 synthetic source",
+    "SM_Veg_broadleaf_a_01 LOD1 synthetic render",
+    "SM_Veg_broadleaf_a_01 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_a_01 LOD2 synthetic source",
+    "SM_Veg_broadleaf_a_01 LOD2 synthetic render",
+    "SM_Veg_broadleaf_a_01 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_a_01 LOD3 synthetic source",
+    "SM_Veg_broadleaf_a_01 LOD3 synthetic render",
+    "SM_Veg_broadleaf_a_01 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_a_02 source poses/count/frame",
+    "SM_Veg_broadleaf_a_02 quaternion sign equivalence",
+    "SM_Veg_broadleaf_a_02 LOD1 synthetic source",
+    "SM_Veg_broadleaf_a_02 LOD1 synthetic render",
+    "SM_Veg_broadleaf_a_02 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_a_02 LOD2 synthetic source",
+    "SM_Veg_broadleaf_a_02 LOD2 synthetic render",
+    "SM_Veg_broadleaf_a_02 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_a_02 LOD3 synthetic source",
+    "SM_Veg_broadleaf_a_02 LOD3 synthetic render",
+    "SM_Veg_broadleaf_a_02 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_a_03 source poses/count/frame",
+    "SM_Veg_broadleaf_a_03 quaternion sign equivalence",
+    "SM_Veg_broadleaf_a_03 LOD1 synthetic source",
+    "SM_Veg_broadleaf_a_03 LOD1 synthetic render",
+    "SM_Veg_broadleaf_a_03 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_a_03 LOD2 synthetic source",
+    "SM_Veg_broadleaf_a_03 LOD2 synthetic render",
+    "SM_Veg_broadleaf_a_03 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_a_03 LOD3 synthetic source",
+    "SM_Veg_broadleaf_a_03 LOD3 synthetic render",
+    "SM_Veg_broadleaf_a_03 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_a_04 source poses/count/frame",
+    "SM_Veg_broadleaf_a_04 quaternion sign equivalence",
+    "SM_Veg_broadleaf_a_04 LOD1 synthetic source",
+    "SM_Veg_broadleaf_a_04 LOD1 synthetic render",
+    "SM_Veg_broadleaf_a_04 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_a_04 LOD2 synthetic source",
+    "SM_Veg_broadleaf_a_04 LOD2 synthetic render",
+    "SM_Veg_broadleaf_a_04 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_a_04 LOD3 synthetic source",
+    "SM_Veg_broadleaf_a_04 LOD3 synthetic render",
+    "SM_Veg_broadleaf_a_04 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_a_05 source poses/count/frame",
+    "SM_Veg_broadleaf_a_05 quaternion sign equivalence",
+    "SM_Veg_broadleaf_a_05 LOD1 synthetic source",
+    "SM_Veg_broadleaf_a_05 LOD1 synthetic render",
+    "SM_Veg_broadleaf_a_05 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_a_05 LOD2 synthetic source",
+    "SM_Veg_broadleaf_a_05 LOD2 synthetic render",
+    "SM_Veg_broadleaf_a_05 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_a_05 LOD3 synthetic source",
+    "SM_Veg_broadleaf_a_05 LOD3 synthetic render",
+    "SM_Veg_broadleaf_a_05 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_b_00 source poses/count/frame",
+    "SM_Veg_broadleaf_b_00 quaternion sign equivalence",
+    "SM_Veg_broadleaf_b_00 LOD1 synthetic source",
+    "SM_Veg_broadleaf_b_00 LOD1 synthetic render",
+    "SM_Veg_broadleaf_b_00 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_b_00 LOD2 synthetic source",
+    "SM_Veg_broadleaf_b_00 LOD2 synthetic render",
+    "SM_Veg_broadleaf_b_00 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_b_00 LOD3 synthetic source",
+    "SM_Veg_broadleaf_b_00 LOD3 synthetic render",
+    "SM_Veg_broadleaf_b_00 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_b_01 source poses/count/frame",
+    "SM_Veg_broadleaf_b_01 quaternion sign equivalence",
+    "SM_Veg_broadleaf_b_01 LOD1 synthetic source",
+    "SM_Veg_broadleaf_b_01 LOD1 synthetic render",
+    "SM_Veg_broadleaf_b_01 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_b_01 LOD2 synthetic source",
+    "SM_Veg_broadleaf_b_01 LOD2 synthetic render",
+    "SM_Veg_broadleaf_b_01 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_b_01 LOD3 synthetic source",
+    "SM_Veg_broadleaf_b_01 LOD3 synthetic render",
+    "SM_Veg_broadleaf_b_01 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_b_02 source poses/count/frame",
+    "SM_Veg_broadleaf_b_02 quaternion sign equivalence",
+    "SM_Veg_broadleaf_b_02 LOD1 synthetic source",
+    "SM_Veg_broadleaf_b_02 LOD1 synthetic render",
+    "SM_Veg_broadleaf_b_02 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_b_02 LOD2 synthetic source",
+    "SM_Veg_broadleaf_b_02 LOD2 synthetic render",
+    "SM_Veg_broadleaf_b_02 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_b_02 LOD3 synthetic source",
+    "SM_Veg_broadleaf_b_02 LOD3 synthetic render",
+    "SM_Veg_broadleaf_b_02 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_b_03 source poses/count/frame",
+    "SM_Veg_broadleaf_b_03 quaternion sign equivalence",
+    "SM_Veg_broadleaf_b_03 LOD1 synthetic source",
+    "SM_Veg_broadleaf_b_03 LOD1 synthetic render",
+    "SM_Veg_broadleaf_b_03 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_b_03 LOD2 synthetic source",
+    "SM_Veg_broadleaf_b_03 LOD2 synthetic render",
+    "SM_Veg_broadleaf_b_03 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_b_03 LOD3 synthetic source",
+    "SM_Veg_broadleaf_b_03 LOD3 synthetic render",
+    "SM_Veg_broadleaf_b_03 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_b_04 source poses/count/frame",
+    "SM_Veg_broadleaf_b_04 quaternion sign equivalence",
+    "SM_Veg_broadleaf_b_04 LOD1 synthetic source",
+    "SM_Veg_broadleaf_b_04 LOD1 synthetic render",
+    "SM_Veg_broadleaf_b_04 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_b_04 LOD2 synthetic source",
+    "SM_Veg_broadleaf_b_04 LOD2 synthetic render",
+    "SM_Veg_broadleaf_b_04 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_b_04 LOD3 synthetic source",
+    "SM_Veg_broadleaf_b_04 LOD3 synthetic render",
+    "SM_Veg_broadleaf_b_04 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_b_05 source poses/count/frame",
+    "SM_Veg_broadleaf_b_05 quaternion sign equivalence",
+    "SM_Veg_broadleaf_b_05 LOD1 synthetic source",
+    "SM_Veg_broadleaf_b_05 LOD1 synthetic render",
+    "SM_Veg_broadleaf_b_05 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_b_05 LOD2 synthetic source",
+    "SM_Veg_broadleaf_b_05 LOD2 synthetic render",
+    "SM_Veg_broadleaf_b_05 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_b_05 LOD3 synthetic source",
+    "SM_Veg_broadleaf_b_05 LOD3 synthetic render",
+    "SM_Veg_broadleaf_b_05 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_rim_00 source poses/count/frame",
+    "SM_Veg_broadleaf_rim_00 quaternion sign equivalence",
+    "SM_Veg_broadleaf_rim_00 LOD1 synthetic source",
+    "SM_Veg_broadleaf_rim_00 LOD1 synthetic render",
+    "SM_Veg_broadleaf_rim_00 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_rim_00 LOD2 synthetic source",
+    "SM_Veg_broadleaf_rim_00 LOD2 synthetic render",
+    "SM_Veg_broadleaf_rim_00 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_rim_00 LOD3 synthetic source",
+    "SM_Veg_broadleaf_rim_00 LOD3 synthetic render",
+    "SM_Veg_broadleaf_rim_00 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_rim_01 source poses/count/frame",
+    "SM_Veg_broadleaf_rim_01 quaternion sign equivalence",
+    "SM_Veg_broadleaf_rim_01 LOD1 synthetic source",
+    "SM_Veg_broadleaf_rim_01 LOD1 synthetic render",
+    "SM_Veg_broadleaf_rim_01 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_rim_01 LOD2 synthetic source",
+    "SM_Veg_broadleaf_rim_01 LOD2 synthetic render",
+    "SM_Veg_broadleaf_rim_01 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_rim_01 LOD3 synthetic source",
+    "SM_Veg_broadleaf_rim_01 LOD3 synthetic render",
+    "SM_Veg_broadleaf_rim_01 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_rim_02 source poses/count/frame",
+    "SM_Veg_broadleaf_rim_02 quaternion sign equivalence",
+    "SM_Veg_broadleaf_rim_02 LOD1 synthetic source",
+    "SM_Veg_broadleaf_rim_02 LOD1 synthetic render",
+    "SM_Veg_broadleaf_rim_02 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_rim_02 LOD2 synthetic source",
+    "SM_Veg_broadleaf_rim_02 LOD2 synthetic render",
+    "SM_Veg_broadleaf_rim_02 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_rim_02 LOD3 synthetic source",
+    "SM_Veg_broadleaf_rim_02 LOD3 synthetic render",
+    "SM_Veg_broadleaf_rim_02 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_rim_03 source poses/count/frame",
+    "SM_Veg_broadleaf_rim_03 quaternion sign equivalence",
+    "SM_Veg_broadleaf_rim_03 LOD1 synthetic source",
+    "SM_Veg_broadleaf_rim_03 LOD1 synthetic render",
+    "SM_Veg_broadleaf_rim_03 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_rim_03 LOD2 synthetic source",
+    "SM_Veg_broadleaf_rim_03 LOD2 synthetic render",
+    "SM_Veg_broadleaf_rim_03 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_rim_03 LOD3 synthetic source",
+    "SM_Veg_broadleaf_rim_03 LOD3 synthetic render",
+    "SM_Veg_broadleaf_rim_03 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_rim_04 source poses/count/frame",
+    "SM_Veg_broadleaf_rim_04 quaternion sign equivalence",
+    "SM_Veg_broadleaf_rim_04 LOD1 synthetic source",
+    "SM_Veg_broadleaf_rim_04 LOD1 synthetic render",
+    "SM_Veg_broadleaf_rim_04 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_rim_04 LOD2 synthetic source",
+    "SM_Veg_broadleaf_rim_04 LOD2 synthetic render",
+    "SM_Veg_broadleaf_rim_04 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_rim_04 LOD3 synthetic source",
+    "SM_Veg_broadleaf_rim_04 LOD3 synthetic render",
+    "SM_Veg_broadleaf_rim_04 LOD3 named triangle membership",
+    "SM_Veg_broadleaf_rim_05 source poses/count/frame",
+    "SM_Veg_broadleaf_rim_05 quaternion sign equivalence",
+    "SM_Veg_broadleaf_rim_05 LOD1 synthetic source",
+    "SM_Veg_broadleaf_rim_05 LOD1 synthetic render",
+    "SM_Veg_broadleaf_rim_05 LOD1 named triangle membership",
+    "SM_Veg_broadleaf_rim_05 LOD2 synthetic source",
+    "SM_Veg_broadleaf_rim_05 LOD2 synthetic render",
+    "SM_Veg_broadleaf_rim_05 LOD2 named triangle membership",
+    "SM_Veg_broadleaf_rim_05 LOD3 synthetic source",
+    "SM_Veg_broadleaf_rim_05 LOD3 synthetic render",
+    "SM_Veg_broadleaf_rim_05 LOD3 named triangle membership",
+    "SM_Veg_small_tree_00 source poses/count/frame",
+    "SM_Veg_small_tree_00 quaternion sign equivalence",
+    "SM_Veg_small_tree_00 LOD1 synthetic source",
+    "SM_Veg_small_tree_00 LOD1 synthetic render",
+    "SM_Veg_small_tree_00 LOD1 named triangle membership",
+    "SM_Veg_small_tree_00 LOD2 synthetic source",
+    "SM_Veg_small_tree_00 LOD2 synthetic render",
+    "SM_Veg_small_tree_00 LOD2 named triangle membership",
+    "SM_Veg_small_tree_00 LOD3 synthetic source",
+    "SM_Veg_small_tree_00 LOD3 synthetic render",
+    "SM_Veg_small_tree_00 LOD3 named triangle membership",
+    "SM_Veg_small_tree_01 source poses/count/frame",
+    "SM_Veg_small_tree_01 quaternion sign equivalence",
+    "SM_Veg_small_tree_01 LOD1 synthetic source",
+    "SM_Veg_small_tree_01 LOD1 synthetic render",
+    "SM_Veg_small_tree_01 LOD1 named triangle membership",
+    "SM_Veg_small_tree_01 LOD2 synthetic source",
+    "SM_Veg_small_tree_01 LOD2 synthetic render",
+    "SM_Veg_small_tree_01 LOD2 named triangle membership",
+    "SM_Veg_small_tree_01 LOD3 synthetic source",
+    "SM_Veg_small_tree_01 LOD3 synthetic render",
+    "SM_Veg_small_tree_01 LOD3 named triangle membership",
+    "SM_Veg_small_tree_02 source poses/count/frame",
+    "SM_Veg_small_tree_02 quaternion sign equivalence",
+    "SM_Veg_small_tree_02 LOD1 synthetic source",
+    "SM_Veg_small_tree_02 LOD1 synthetic render",
+    "SM_Veg_small_tree_02 LOD1 named triangle membership",
+    "SM_Veg_small_tree_02 LOD2 synthetic source",
+    "SM_Veg_small_tree_02 LOD2 synthetic render",
+    "SM_Veg_small_tree_02 LOD2 named triangle membership",
+    "SM_Veg_small_tree_02 LOD3 synthetic source",
+    "SM_Veg_small_tree_02 LOD3 synthetic render",
+    "SM_Veg_small_tree_02 LOD3 named triangle membership",
+    "all18367 IDs globally unique",
+    "fresh surface checkpoint accepted",
+    "failed surface audit",
+    "wrong surface map",
+    "nonfresh surface checkpoint",
+    "duplicate surface identities",
+    "extra tree scale",
+    "missing Y reflection",
+    "double units",
+    "invalid quaternion",
+    "nonfinite pose",
+    "reordered/substituted source digest",
+    "unknown prototype",
+    "unsafe operation ID ''",
+    "unsafe operation ID '../x'",
+    "unsafe operation ID 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+    "unsafe operation ID 'x y'",
+    "native exact identity original SM_Veg_broadleaf_a_00",
+    "native exact identity derivative SM_Veg_broadleaf_a_00",
+    "native exact identity original SM_Veg_broadleaf_a_01",
+    "native exact identity derivative SM_Veg_broadleaf_a_01",
+    "native exact identity original SM_Veg_broadleaf_a_02",
+    "native exact identity derivative SM_Veg_broadleaf_a_02",
+    "native exact identity original SM_Veg_broadleaf_a_03",
+    "native exact identity derivative SM_Veg_broadleaf_a_03",
+    "native exact identity original SM_Veg_broadleaf_a_04",
+    "native exact identity derivative SM_Veg_broadleaf_a_04",
+    "native exact identity original SM_Veg_broadleaf_a_05",
+    "native exact identity derivative SM_Veg_broadleaf_a_05",
+    "native exact identity original SM_Veg_broadleaf_b_00",
+    "native exact identity derivative SM_Veg_broadleaf_b_00",
+    "native exact identity original SM_Veg_broadleaf_b_01",
+    "native exact identity derivative SM_Veg_broadleaf_b_01",
+    "native exact identity original SM_Veg_broadleaf_b_02",
+    "native exact identity derivative SM_Veg_broadleaf_b_02",
+    "native exact identity original SM_Veg_broadleaf_b_03",
+    "native exact identity derivative SM_Veg_broadleaf_b_03",
+    "native exact identity original SM_Veg_broadleaf_b_04",
+    "native exact identity derivative SM_Veg_broadleaf_b_04",
+    "native exact identity original SM_Veg_broadleaf_b_05",
+    "native exact identity derivative SM_Veg_broadleaf_b_05",
+    "native exact identity original SM_Veg_broadleaf_rim_00",
+    "native exact identity derivative SM_Veg_broadleaf_rim_00",
+    "native exact identity original SM_Veg_broadleaf_rim_01",
+    "native exact identity derivative SM_Veg_broadleaf_rim_01",
+    "native exact identity original SM_Veg_broadleaf_rim_02",
+    "native exact identity derivative SM_Veg_broadleaf_rim_02",
+    "native exact identity original SM_Veg_broadleaf_rim_03",
+    "native exact identity derivative SM_Veg_broadleaf_rim_03",
+    "native exact identity original SM_Veg_broadleaf_rim_04",
+    "native exact identity derivative SM_Veg_broadleaf_rim_04",
+    "native exact identity original SM_Veg_broadleaf_rim_05",
+    "native exact identity derivative SM_Veg_broadleaf_rim_05",
+    "native exact identity original SM_Veg_small_tree_00",
+    "native exact identity derivative SM_Veg_small_tree_00",
+    "native exact identity original SM_Veg_small_tree_01",
+    "native exact identity derivative SM_Veg_small_tree_01",
+    "native exact identity original SM_Veg_small_tree_02",
+    "native exact identity derivative SM_Veg_small_tree_02",
+    "unknown prefixed native",
+    "nested native path",
+    "wrong native LOD",
+    "stale native hash",
+    "failed native result",
+    "unbound run",
+    "preserve complete original scene with exact addition",
+    "changed cockpit mesh",
+    "changed cockpit material",
+    "unexpected actor",
+    "changed world default",
+    "changed supplemental",
+    "static parse foliage_rollout_profile.py",
+    "static parse foliage_rollout_recovery.py",
+    "static parse make_foliage_triangle_bounds.py",
+    "static parse import_foliage_rollout.py",
+    "static parse verify_foliage_rollout.py",
+    "static parse place_foliage_rollout.py",
+    "static parse foliage_rollout_selftest.py"
+  ],
+  "count": 346,
+  "source_plan_sha256": "8f6f37e54a2f49141164ec57b94a68dd667d16fb6ebd6ada723b19752ecb6150",
+  "native_profile_sha256": "e5e1c53dc2e22b2d5fde1231fc7ca4c90e0604791bf4e14b96713e01636313de",
+  "script_hashes": {
+    "foliage_rollout_profile.py": "cec6326813f58c2d1f906eb93cb9360ed77828064c54e4fe043f2f5a0356462e",
+    "foliage_rollout_recovery.py": "c9fca34bf58f52e422f594de8993a791dab708e682d671db3ce1da93728751fc",
+    "make_foliage_triangle_bounds.py": "c8afac7ca2ced8a0418d8f239d0c89f81eff41b08a7cceeeea46d6110dcdab07",
+    "import_foliage_rollout.py": "1f85b1849431cba3026a905de296b9dc4e3e5a20a69efbe95b6f53994f81fff8",
+    "verify_foliage_rollout.py": "9fa6a87f8ce5db4c9d894cd5081fa6d6393037e830a805885850e0942d49533c",
+    "place_foliage_rollout.py": "b8af6810f5829defa8bc3ea56f8f96f2902f54522dd33b6ad4c67dac48a752d7",
+    "foliage_rollout_selftest.py": "e7219f0857a34b407fb23ca5bd9499842ef48ebfb3245ac35b2f9438cac017cc"
+  },
+  "actual_preserved_native_prefix": [
+    {
+      "prototype": "SM_Veg_broadleaf_a_00",
+      "package_sha256": "d7fd195aee6a172a9d521d8e862b80196c154d8eb0f48714dee61b363ffecf8f",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2396,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2396,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2396,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2396,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1572,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1572,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1572,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1572,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 330,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 330,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 330,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 330,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 2
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_a_01",
+      "package_sha256": "98304d367ada2619490215adc6f1c365ec1417a237b3c6c0f5afc845020ccdfc",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2432,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2432,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2432,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2432,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1580,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1580,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1580,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1580,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 314,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 314,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 314,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 314,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_a_02",
+      "package_sha256": "259bb3da23cc564e9d980f14659b817f00c7b1520e423cd5b9b17ebd6c112dcb",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2434,
+              "max_position_error_cm": 6.394884621840902e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2434,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2434,
+              "max_position_error_cm": 6.394884621840902e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2434,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1566,
+              "max_position_error_cm": 6.365209823104904e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1566,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1566,
+              "max_position_error_cm": 6.365209823104904e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1566,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 326,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 326,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 326,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 326,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_a_03",
+      "package_sha256": "c49ddcfdbd0b093ffd66f5c8d7910dea6c200e3537d0af1cbb0629d1b4a91a36",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2349,
+              "max_position_error_cm": 6.51223174224333e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2349,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2349,
+              "max_position_error_cm": 6.51223174224333e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2349,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1520,
+              "max_position_error_cm": 6.51223174224333e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1520,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1520,
+              "max_position_error_cm": 6.51223174224333e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1520,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 330,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 330,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 330,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 330,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_a_04",
+      "package_sha256": "1f2e643af0136be89d9e53c78a18905a640a3f942b445c01e86758092720b020",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2514,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2514,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2514,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2514,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1650,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1650,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1650,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1650,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 304,
+              "max_position_error_cm": 5.728578676879116e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 304,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 304,
+              "max_position_error_cm": 5.728578676879116e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 304,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_a_05",
+      "package_sha256": "d66173219490e9a0a745621bb97723d96d4e4196d07afbddc0855c3d1b6981e9",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2418,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2418,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2418,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2418,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1548,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1548,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1548,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1548,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 304,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 304,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 304,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 304,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_00",
+      "package_sha256": "4ee65b1870b01fb091ca7ece95c654d17a16ec40d657c18f6dbfcfa47d3aa73d",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2110,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2110,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2110,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2110,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1336,
+              "max_position_error_cm": 5.859285502108464e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1336,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1336,
+              "max_position_error_cm": 5.859285502108464e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1336,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 288,
+              "max_position_error_cm": 5.695433295429594e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 288,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 288,
+              "max_position_error_cm": 5.695433295429594e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 288,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_01",
+      "package_sha256": "db9ed23dc102537fd42171c985d46bc4264ae0e043728c73843b411bee4c811e",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2102,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2102,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2102,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2102,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1354,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1354,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1354,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1354,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 330,
+              "max_position_error_cm": 5.684341886080802e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 330,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 330,
+              "max_position_error_cm": 5.684341886080802e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 330,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_02",
+      "package_sha256": "8f3b368f2c584a11e161e9df8b501f3650e7b06ff457636c3f8508cdd605a22d",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2088,
+              "max_position_error_cm": 5.859285502108464e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2088,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2088,
+              "max_position_error_cm": 5.859285502108464e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2088,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1344,
+              "max_position_error_cm": 5.859285502108464e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1344,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1344,
+              "max_position_error_cm": 5.859285502108464e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1344,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 338,
+              "max_position_error_cm": 5.684341886080802e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 338,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 338,
+              "max_position_error_cm": 5.684341886080802e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 338,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_03",
+      "package_sha256": "c99583e1a621a01324b990cba56eaf65030785e1e7137a0ab30704d3dd48d36b",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2072,
+              "max_position_error_cm": 4.081757258616412e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2072,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2072,
+              "max_position_error_cm": 4.081757258616412e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2072,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1318,
+              "max_position_error_cm": 4.02041788225783e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1318,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1318,
+              "max_position_error_cm": 4.02041788225783e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1318,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 302,
+              "max_position_error_cm": 4.0194366942304644e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 302,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 302,
+              "max_position_error_cm": 4.0194366942304644e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 302,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_04",
+      "package_sha256": "8cb9e7cc080cc287435fd7910ce6d3ecbd4233674cfbe3c5b0f7f69de36b190b",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2191,
+              "max_position_error_cm": 4.0194366942304644e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2191,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2191,
+              "max_position_error_cm": 4.0194366942304644e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2191,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1404,
+              "max_position_error_cm": 4.0194366942304644e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1404,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1404,
+              "max_position_error_cm": 4.0194366942304644e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1404,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 326,
+              "max_position_error_cm": 4.0194366942304644e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 326,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 326,
+              "max_position_error_cm": 4.0194366942304644e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 326,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_05",
+      "package_sha256": "cd1c27a679580b3e8ca39691525e9b51e04f8d921a3a2a24a8258b83b5d7a56c",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2075,
+              "max_position_error_cm": 5.728578676879116e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2075,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2075,
+              "max_position_error_cm": 5.728578676879116e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2075,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1324,
+              "max_position_error_cm": 5.728578676879116e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1324,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1324,
+              "max_position_error_cm": 5.728578676879116e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1324,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 294,
+              "max_position_error_cm": 5.728578676879116e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 294,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 294,
+              "max_position_error_cm": 5.728578676879116e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 294,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_rim_00",
+      "package_sha256": "59011cf0ab4f977fd8eaf93c1ce50384da6f25ff05d95f0be7cfcfa73ff39fc7",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2318,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2318,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2318,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2318,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1486,
+              "max_position_error_cm": 6.51223174224333e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1486,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1486,
+              "max_position_error_cm": 6.51223174224333e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1486,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 308,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 308,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 308,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 308,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_rim_01",
+      "package_sha256": "8a3038bbe3dd509fcd1201299ccd26b254b29b22f8aa72ddc5c98cc6e9d3eaf8",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2339,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2339,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2339,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2339,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1496,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1496,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1496,
+              "max_position_error_cm": 6.355287432313019e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1496,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 306,
+              "max_position_error_cm": 5.695433295429594e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 306,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 306,
+              "max_position_error_cm": 5.695433295429594e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 306,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_rim_02",
+      "package_sha256": "d3b5fcf88b62a286902d8676d1a778752ceb11d5735ff96873a13566788b004c",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2342,
+              "max_position_error_cm": 5.859285502108464e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2342,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2342,
+              "max_position_error_cm": 5.859285502108464e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2342,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1508,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1508,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1508,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1508,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 310,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 310,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 310,
+              "max_position_error_cm": 5.90221124448794e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 310,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_rim_03",
+      "package_sha256": "59a620dd0c633abe545c97360e5639c736b1a3cf9a8afa6ce43353171f890385",
+      "lower_lods": [
+        {
+          "lod": 1,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 2347,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2347,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 2347,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 2347,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 2,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 1528,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1528,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 1528,
+              "max_position_error_cm": 6.961868572213853e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 1528,
+              "material_membership_equal": true
+            }
+          ]
+        },
+        {
+          "lod": 3,
+          "stages": [
+            {
+              "stage": "source",
+              "triangles": 284,
+              "max_position_error_cm": 5.859285502108464e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 284,
+              "material_membership_equal": true
+            },
+            {
+              "stage": "render",
+              "triangles": 284,
+              "max_position_error_cm": 5.859285502108464e-14,
+              "max_color_error": 0.0,
+              "uv_channels": 1,
+              "serialized_fbx_corner_normals_compared": true,
+              "oriented_triangles_compared": 284,
+              "material_membership_equal": true
+            }
+          ]
+        }
+      ],
+      "lod0_preservation_comparisons": 6
+    }
+  ],
+  "failed_receipt_sha256": "cccecbbeafe5236960a1c296e9fa9bc038193f62d0f9983234258e4534dda27b",
+  "actual_failed_lod1_triangle_correspondence": [
+    {
+      "stage": "source",
+      "bounds_cm": [
+        [
+          -289.017333984375,
+          -308.7266540527344,
+          -2.7062859535217285
+        ],
+        [
+          293.0939636230469,
+          300.6813659667969,
+          512.8085327148438
+        ]
+      ],
+      "triangles": 2351,
+      "max_position_error_cm": 6.51223174224333e-14,
+      "max_color_error": 0.0,
+      "uv_channels": 1,
+      "serialized_fbx_corner_normals_compared": true
+    },
+    {
+      "stage": "render",
+      "bounds_cm": [
+        [
+          -289.017333984375,
+          -308.7266540527344,
+          -2.7062859535217285
+        ],
+        [
+          293.0939636230469,
+          300.6813659667969,
+          512.8085327148438
+        ]
+      ],
+      "triangles": 2351,
+      "max_position_error_cm": 6.51223174224333e-14,
+      "max_color_error": 0.0,
+      "uv_channels": 1,
+      "serialized_fbx_corner_normals_compared": true
+    }
+  ],
+  "archive_manifest_sha256": "74ff0f6627fd8e253be8486308ee8208bb213375bcd6d2a25b8af845f8b46e67",
+  "triangle_bounds_sha256": "30e73a6c3e8e82059730e9bb35a8eb0748d3a7a1f0bd6ef9f15b61d923ca63d5",
+  "limits": "Host controls plus actual saved16 native correspondence from failed cycle1. Recovery5/fresh21/HISM/visual/performance remain unrun; original batch remains FAIL."
+}

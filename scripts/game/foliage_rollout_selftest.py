@@ -17,6 +17,8 @@ SUPPORT = args.support_root.resolve() if args.support_root else ROOT
 sys.path.append(str(SUPPORT / "scripts/game"))
 import foliage_rollout_profile as c
 import verify_foliage_rollout as v
+import foliage_rollout_recovery as recovery
+import make_foliage_triangle_bounds as bounds_generator
 
 checks = []
 def check(name, value):
@@ -30,6 +32,48 @@ def reject(name, fn):
 
 contract = c.profile(ROOT, SUPPORT)
 plan = contract["plan"]
+supplemental = json.loads((ROOT / c.TRIANGLE_BOUNDS).read_text())
+check("pinned63 triangle bounds reproduce serialized source", bounds_generator.build() == supplemental)
+small_vertices=np.array([[0.,0.,0.],[1.,0.,0.],[0.,1.,0.],[0.,0.,1000.]])
+small_faces=np.array([[0,1,2]],dtype=np.int32)
+measured=bounds_generator.facts(small_vertices,small_faces)
+check("unused extremal control point excluded only from corner bounds", measured["unused_control_point_count"]==1
+    and measured["all_control_point_bounds_unreal_cm"][1][2]==1000 and measured["triangle_bounds_unreal_cm"][1][2]==0)
+expected_bounds={"bounds_unreal_cm":measured["all_control_point_bounds_unreal_cm"],"triangle_bounds_unreal_cm":measured["triangle_bounds_unreal_cm"]}
+c.check_triangle_bounds(measured["triangle_bounds_unreal_cm"],expected_bounds)
+check("triangle referenced bounds accepted at unchanged tolerance",True)
+reject("all-point bounds cannot substitute visible triangle bounds",lambda:c.check_triangle_bounds(measured["all_control_point_bounds_unreal_cm"],expected_bounds))
+bad=copy.deepcopy(measured["triangle_bounds_unreal_cm"]);bad[1][0]+=.021
+reject("real triangle extent error remains rejected",lambda:c.check_triangle_bounds(bad,expected_bounds))
+reject("invalid topology cannot hide lost geometry",lambda:bounds_generator.facts(small_vertices,np.array([[0,1,4]])))
+reject("empty triangles cannot yield vacuous bounds",lambda:bounds_generator.facts(small_vertices,np.empty((0,3),dtype=int)))
+preserved=recovery.evidence(SUPPORT)
+check("exact failed receipt archive and saved16 still pinned",len(preserved["saved"])==16)
+for label,mutate in (("partial promoted to success",lambda x:x.update(ok=True,status="NATIVE_COLLECTED_HOST_PENDING")),
+    ("missing saved-prefix row",lambda x:x["rows"].pop(c.NAMES[5])),
+    ("failed row claimed saved",lambda x:x["rows"][c.NAMES[16]].update(package_sha256="0"*64)),
+    ("wrong prior process",lambda x:x.update(editor_pid=999)),
+    ("prefix stage substituted",lambda x:x["rows"][c.NAMES[5]].update(mode="AUDIT"))):
+    altered=copy.deepcopy(preserved["receipt"]);mutate(altered)
+    reject(label,lambda altered=altered:recovery.prefix(altered))
+native_prefix=[]
+for index,spec in enumerate(plan["prototypes"][:16]):
+    result=v.verify_row(SUPPORT,spec,preserved["receipt"]["rows"][spec["prototype"]],"AUDIT" if index==0 else "IMPORT",recovery.FAILED_RUN+f"-{index:02d}")
+    native_prefix.append(result)
+    check(spec["prototype"]+" actual saved native source/render correspondence",len(result["lower_lods"])==3)
+failed_spec=plan["prototypes"][16]["lods"][1]
+failed_stream=SUPPORT/"unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-import-1-16-lod1/derivative_SM_Veg_broadleaf_rim_04_LOD1.bin"
+check("failedLOD1 raw native stream exact identity",c.sha(failed_stream)=="23b17d2ab06e63bdcab54261db4c99754afdac7048a3133e23b9c3a5e7b8568f")
+with np.load(ROOT/failed_spec["serialized_arrays"]["file"],allow_pickle=False) as source:
+    failed_data={k:source[k].copy() for k in source.files}
+adapted_failed={"verts":failed_data["vertices_cm"]/100,"faces":failed_data["faces"],"loop_vertices":failed_data["faces"].reshape(-1)}
+failed_measured=[]
+for stage,(corners,uv) in zip(("source","render"),v.pilot.nav.read_binary(failed_stream)):
+    extent=[corners[:,:,:3].reshape(-1,3).min(0).tolist(),corners[:,:,:3].reshape(-1,3).max(0).tolist()]
+    c.check_triangle_bounds(extent,failed_spec)
+    correspondence=v.pilot.nav.compare(adapted_failed,corners,uv,stage,0,failed_data["corner_normals"])
+    failed_measured.append({"stage":stage,"bounds_cm":extent,**correspondence})
+    check("failedLOD1 actual "+stage+" triangle extent and complete correspondence",True)
 check("fixed21 order and18367 instances", len(plan["prototypes"]) == 21 and sum(r["instance_count"] for r in plan["prototypes"]) == 18367)
 check("accepted pilot bytes retained", c.sha(c.package(SUPPORT, c.NAMES[0])) == c.PILOT_SHA)
 check("native extension profile binding", c.sha(ROOT / c.NATIVE) == c.NATIVE_SHA)
@@ -110,12 +154,15 @@ for label,mutate in (("changed cockpit mesh",lambda x:x["actors"]["cockpit"].upd
     ("changed supplemental",lambda x:x["supplemental"].update(fog=False))):
     bad=copy.deepcopy(after);mutate(bad)
     reject(label,lambda bad=bad:placement.preserve(fake_nav,before,bad,["new_tree"]))
-for filename in ("foliage_rollout_profile.py","import_foliage_rollout.py","verify_foliage_rollout.py","place_foliage_rollout.py","foliage_rollout_selftest.py"):
+for filename in ("foliage_rollout_profile.py","foliage_rollout_recovery.py","make_foliage_triangle_bounds.py","import_foliage_rollout.py","verify_foliage_rollout.py","place_foliage_rollout.py","foliage_rollout_selftest.py"):
     ast.parse(Path(__file__).with_name(filename).read_text());check("static parse "+filename,True)
 report={"schema":1,"status":"HOST_ROLLOUT_CONTROLS_PASS","acceptance_eligible":False,"checks":checks,"count":len(checks),
     "source_plan_sha256":c.PLAN_SHA,"native_profile_sha256":c.NATIVE_SHA,
     "script_hashes":{name:c.sha(Path(__file__).with_name(name)) for name in
-        ("foliage_rollout_profile.py","import_foliage_rollout.py","verify_foliage_rollout.py","place_foliage_rollout.py","foliage_rollout_selftest.py")},
-    "limits":"Actual frozen source arrays/placements with synthetic host correspondence only; new20 imports/HISM/Unreal API/build/save/reopen/visual/performance unrun."}
-(folder_root/"host-controls.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
+        ("foliage_rollout_profile.py","foliage_rollout_recovery.py","make_foliage_triangle_bounds.py","import_foliage_rollout.py","verify_foliage_rollout.py","place_foliage_rollout.py","foliage_rollout_selftest.py")},
+    "actual_preserved_native_prefix":native_prefix,"failed_receipt_sha256":recovery.FAILED_SHA,
+    "actual_failed_lod1_triangle_correspondence":failed_measured,
+    "archive_manifest_sha256":recovery.ARCHIVE_SHA,"triangle_bounds_sha256":c.TRIANGLE_BOUNDS_SHA,
+    "limits":"Host controls plus actual saved16 native correspondence from failed cycle1. Recovery5/fresh21/HISM/visual/performance remain unrun; original batch remains FAIL."}
+(folder_root/"cycle-2/host-controls.json").write_bytes((json.dumps(report,indent=2)+"\n").encode())
 print(json.dumps({"status":report["status"],"checks":len(checks)}))

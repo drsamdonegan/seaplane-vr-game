@@ -5,6 +5,7 @@ import json
 import numpy as np
 import foliage_rollout_profile as c
 import verify_foliage_pilot as pilot
+import foliage_rollout_recovery as recovery
 
 
 def verify_row(root, spec, row, expected_mode, native_id):
@@ -52,7 +53,7 @@ def verify_row(root, spec, row, expected_mode, native_id):
 def verify(root, receipt):
     contract = c.profile(root)
     c.require(receipt.get("schema") == "foliage-rollout-v1" and receipt.get("ok") is True and receipt.get("acceptance_eligible") is False
-        and (receipt.get("mode"), receipt.get("status")) in (("IMPORT", "NATIVE_COLLECTED_HOST_PENDING"),
+        and (receipt.get("mode"), receipt.get("status")) in (("IMPORT", "NATIVE_COLLECTED_HOST_PENDING"), ("RECOVER", "NATIVE_COLLECTED_HOST_PENDING"),
             ("AUDIT", "FRESH_NATIVE_COLLECTED_HOST_PENDING")), "incomplete/wrong rollout receipt")
     c.safe_run(receipt["run_id"])
     c.require(receipt.get("contract_sha256") == c.PLAN_SHA and receipt["input_hashes"] == {**contract["input_hashes"], **contract["pilot_hashes"]}, "rollout source bindings differ")
@@ -61,9 +62,14 @@ def verify(root, receipt):
         c.require(bool(receipt[key]), "empty bound source/protected scope")
         c.unchanged(root, receipt[key])
     c.require(all(receipt["source_hashes"].get(path) == digest for path,digest in c.native_source_bindings(root).items()), "dedicated native binding missing")
+    if receipt["mode"] == "RECOVER" or "recovery_bindings" in receipt:
+        recovered = recovery.evidence(root, host_required=True)
+        c.require(receipt.get("recovery_bindings") == recovered["bindings"]
+            and receipt.get("recovery_saved") == recovered["saved"], "unbound recovery evidence")
+        c.unchanged(root, receipt["recovery_bindings"])
     rows = []
     for index, spec in enumerate(contract["plan"]["prototypes"]):
-        mode = "AUDIT" if receipt["mode"] == "AUDIT" or index == 0 else "IMPORT"
+        mode = "AUDIT" if receipt["mode"] == "AUDIT" or index == 0 or (receipt["mode"] == "RECOVER" and index < 16) else "IMPORT"
         rows.append(verify_row(root, spec, receipt["rows"][spec["prototype"]], mode, receipt["run_id"]+f"-{index:02d}"))
     c.require(receipt["destination_after"] == {row["prototype"]+".uasset": row["package_sha256"] for row in rows}, "saved destination inventory differs")
     return {"schema": "foliage-rollout-host-v1", "status": "HOST_NATIVE_CORRESPONDENCE_PASS", "acceptance_eligible": False,
@@ -71,14 +77,32 @@ def verify(root, receipt):
         "limits": "Native source correspondence only; placement, visibility/LOD transition, collision and VR performance remain separate."}
 
 
+def verify_partial(root):
+    preserved = recovery.evidence(root)
+    contract, receipt = c.profile(root), preserved["receipt"]
+    historical_inputs = {key:value for key,value in contract["input_hashes"].items() if key != c.TRIANGLE_BOUNDS}
+    c.require(receipt["input_hashes"] == {**historical_inputs, **contract["pilot_hashes"]}
+        and receipt["contract_sha256"] == c.PLAN_SHA, "partial source contract differs")
+    rows = [verify_row(root, spec, receipt["rows"][spec["prototype"]], "AUDIT" if index == 0 else "IMPORT",
+                       recovery.FAILED_RUN+f"-{index:02d}") for index,spec in enumerate(contract["plan"]["prototypes"][:16])]
+    return {"schema": "foliage-partial-host-v1", "status": "HOST_SAVED_PREFIX_CORRESPONDENCE_PASS",
+        "acceptance_eligible": False, "receipt_sha256": recovery.FAILED_SHA,
+        "archive_manifest_sha256": recovery.ARCHIVE_SHA, "prototype_count": 16, "rows": rows,
+        "verifier_sha256": c.sha(Path(__file__)), "recovery_sha256": c.sha(Path(recovery.__file__)),
+        "limits": "Saved16 correspondence only; original batch remains FAIL, five absent derivatives and fresh native audit pending."}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--receipt", required=True, type=Path)
     parser.add_argument("--root", type=Path, default=c.ROOT)
+    parser.add_argument("--partial", action="store_true", help="verify only exact preserved cycle1 saved16; never promote failed batch")
     args = parser.parse_args()
-    result = verify(args.root.resolve(), json.loads(args.receipt.read_text()))
+    if args.partial:
+        c.require(args.receipt.resolve() == (args.root / recovery.FAILED_RECEIPT).resolve(), "partial receipt is fixed")
+    result = verify_partial(args.root.resolve()) if args.partial else verify(args.root.resolve(), json.loads(args.receipt.read_text()))
     result.update(receipt_sha256=c.sha(args.receipt), verifier_sha256=c.sha(Path(__file__)))
-    output = args.receipt.with_name("host-verification.json")
+    output = args.receipt.with_name("partial-host-verification.json" if args.partial else "host-verification.json")
     c.require(not output.exists(), "preserve previous host result")
     output.write_bytes(c.encoded(result))
-    print(json.dumps({"status": result["status"], "prototype_count": 21, "output": str(output)}))
+    print(json.dumps({"status": result["status"], "prototype_count": result["prototype_count"], "output": str(output)}))

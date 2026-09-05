@@ -21,6 +21,8 @@ BP = "/Game/SeaplaneVR/Environment/Blueprints/BP_VegHISM"
 NATIVE = "docs/audits/2026-09-05-foliage-native-rollout/native/native-profile.json"
 NATIVE_SHA = "e5e1c53dc2e22b2d5fde1231fc7ca4c90e0604791bf4e14b96713e01636313de"
 PILOT_SHA = "d7fd195aee6a172a9d521d8e862b80196c154d8eb0f48714dee61b363ffecf8f"
+TRIANGLE_BOUNDS = "docs/audits/2026-09-05-foliage-native-rollout/cycle-2/triangle-bounds.json"
+TRIANGLE_BOUNDS_SHA = "30e73a6c3e8e82059730e9bb35a8eb0748d3a7a1f0bd6ef9f15b61d923ca63d5"
 PILOT_INPUTS = dict(zip((f"gates/foliage-pilot/foliage-pilot-{run}/{file}.json" for run in
     ("import-1", "fresh-audit-1") for file in ("receipt", "host-verification")), (
     "4e0b341851734009da202d63e33ffb748404f9f9c4cbfd6e8cb844ae7382c56a",
@@ -59,7 +61,11 @@ def profile(root=ROOT, package_root=None):
     plan = json.loads((root / PLAN).read_text())
     require(tuple(row["prototype"] for row in plan["prototypes"]) == NAMES and plan["instance_count"] == 18367,
             "fixed prototype/instance inventory differs")
-    inputs = {PLAN: PLAN_SHA}
+    require(sha(root / TRIANGLE_BOUNDS) == TRIANGLE_BOUNDS_SHA, "triangle bounds supplement changed")
+    supplemental = json.loads((root / TRIANGLE_BOUNDS).read_text())
+    require(supplemental.get("schema") == "foliage-triangle-bounds-v1" and supplemental["plan_sha256"] == PLAN_SHA
+            and set(supplemental["prototypes"]) == set(NAMES), "wrong triangle bounds scope")
+    inputs = {PLAN: PLAN_SHA, TRIANGLE_BOUNDS: TRIANGLE_BOUNDS_SHA}
     for row in plan["prototypes"]:
         name = row["prototype"]
         require(row["source_mesh"] == "/Game/Generated/Island/Foliage/" + name + "." + name
@@ -68,12 +74,27 @@ def profile(root=ROOT, package_root=None):
         for binding in [row["csv"]] + [lod[k] for lod in row["lods"] for k in ("source_arrays", "fbx", "serialized_arrays") if k in lod]:
             require(sha(inside(root, binding["file"])) == binding["sha256"], "frozen foliage payload changed")
             inputs[binding["file"]] = binding["sha256"]
+        require(set(supplemental["prototypes"][name]) == {"1", "2", "3"}, "missing triangle bounds LOD")
+        for lod in row["lods"][1:]:
+            measured = supplemental["prototypes"][name][str(lod["lod"])]
+            require(measured["serialized_arrays"] == lod["serialized_arrays"] and measured["fbx"] == lod["fbx"]
+                and measured["triangles"] == lod["triangles"]
+                and measured["all_control_point_bounds_unreal_cm"] == lod["bounds_unreal_cm"], "triangle bounds source differs")
+            lod["triangle_bounds_unreal_cm"] = measured["triangle_bounds_unreal_cm"]
     protected = {row["file"]: row["sha256"] for row in plan["current_readonly_package_checks"].values()}
     unchanged(package_root, protected)
     unchanged(package_root, PILOT_INPUTS)
     require(sha(package(package_root, NAMES[0])) == PILOT_SHA, "accepted first prototype changed")
     return {"plan": plan, "input_hashes": inputs, "protected_hashes": protected,
             "pilot_hashes": PILOT_INPUTS, "screen_sizes": plan["runtime_policy_proposed"]["screen_sizes"]}
+
+
+def check_triangle_bounds(actual, expected):
+    wanted = expected.get("triangle_bounds_unreal_cm", expected["bounds_unreal_cm"])
+    require(len(actual) == 2 and all(len(row) == 3 for row in actual)
+        and all(math.isfinite(value) for row in actual for value in row), "invalid native bounds")
+    require(max(abs(x-y) for a,b in zip(actual, wanted) for x,y in zip(a,b)) <= .02,
+            "native bound/units/axes differ")
 
 
 def native_file(root, row, run_id, kind="file"):

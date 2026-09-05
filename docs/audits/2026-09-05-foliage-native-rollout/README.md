@@ -1,5 +1,7 @@
 # Bounded foliage rollout source
 
+**Cycle2 recovery:** native cycle1 saved the pilot plus15 derivatives, then stopped on rim04 LOD1 because historical bounds included an unused extremal FBX control point. The exact triangle stream is intact. See [cycle-2/README.md](cycle-2/README.md) for measured evidence, the unchanged-tolerance correction, and the fixed saved16-audit/remaining5 recovery. The original source-stage notes below are retained as history; cycle2 execution remains pending.
+
 This is prepared source for Unreal MCP execution by the main project owner. It has not imported the remaining 20 prototypes or placed foliage. Geometry and placements are unchanged from the frozen source plan `8f6f37e54a2f49141164ec57b94a68dd667d16fb6ebd6ada723b19752ecb6150`.
 
 The first prototype, `SM_Veg_broadleaf_a_00`, has actual root-owned native import and fresh-editor correspondence evidence, PIDs 32432 and 35168. Its accepted `.uasset` SHA-256 is `d7fd195aee6a172a9d521d8e862b80196c154d8eb0f48714dee61b363ffecf8f`. `foliage_rollout_profile.py` pins both receipts and both host results under `gates/foliage-pilot/foliage-pilot-{import-1,fresh-audit-1}/`. These historical raw receipts stay immutable; their older DLL/source bindings are not rewritten to the rollout build.

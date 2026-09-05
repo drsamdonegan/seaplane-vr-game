@@ -27,7 +27,7 @@ def content_hashes():
 
 
 def execution_hashes():
-    names = ("foliage_rollout_profile", "import_foliage_rollout", "verify_foliage_rollout", "foliage_pilot_profile",
+    names = ("foliage_rollout_profile", "foliage_rollout_recovery", "import_foliage_rollout", "verify_foliage_rollout", "foliage_pilot_profile",
         "import_foliage_pilot", "verify_foliage_pilot", "verify_navigation_import", "import_s21", "assign_production_cockpit",
         "cockpit_production_plan", "make_navigation_scene", "navigation_scene_contract", "audit_navigation_scene")
     return {**c.native_source_bindings(ROOT), c.MODULE: c.sha(ROOT / c.MODULE),
@@ -47,8 +47,7 @@ def collect(mesh, lod, run_id, expected):
         c.native_file(ROOT, row, run_id, kind)
     c.require(row["source_triangles"] == row["render_triangles"] == expected["triangles"], "native triangle count differs")
     for key in ("source_bounds_cm", "render_bounds_cm"):
-        c.require(max(abs(x-y) for a,b in zip(row[key], expected["bounds_unreal_cm"]) for x,y in zip(a,b)) <= .02,
-                  "native bound/units/axes differ")
+        c.check_triangle_bounds(row[key], expected)
     slots = [v["imported_slot_name"] for v in row["material_slots"]]
     c.require(len(slots) == len(set(slots)) and set(slots) == set(expected["material_slots"]), "native named slots differ")
     return row
@@ -171,7 +170,7 @@ def main(mode=None, run_id=None, previous_run_id=None):
     mode = mode or os.environ.get("SEAPLANE_FOLIAGE_ROLLOUT_MODE", "")
     run_id = c.safe_run(run_id or os.environ.get("SEAPLANE_FOLIAGE_ROLLOUT_RUN_ID", ""))
     previous_run_id = previous_run_id or os.environ.get("SEAPLANE_FOLIAGE_ROLLOUT_PREVIOUS_RUN_ID", "")
-    c.require(mode in ("PREFLIGHT", "IMPORT", "AUDIT") and ((mode == "PREFLIGHT") == (not previous_run_id)), "explicit ordered rollout operation required")
+    c.require(mode in ("PREFLIGHT", "IMPORT", "RECOVER", "AUDIT") and ((mode == "PREFLIGHT") == (not previous_run_id)), "explicit ordered rollout operation required")
     directory = RUNS / run_id
     c.require(not directory.exists(), "preserve earlier or partial run")
     directory.mkdir(parents=True)
@@ -202,7 +201,26 @@ def main(mode=None, run_id=None, previous_run_id=None):
             c.require(initial == {c.NAMES[0]+".uasset": c.PILOT_SHA} and actual_targets == {contract["plan"]["prototypes"][0]["derivative_mesh_proposed"]}, "fixed batch requires only accepted pilot; preserve any partial batch")
         if mode == "PREFLIGHT":
             report["negative_controls"] = native_negative_controls(contract["plan"]["prototypes"][0],run_id)
-        if previous_run_id:
+        recovery = None
+        if mode == "RECOVER":
+            recovery_helper = load_module("foliage_rollout_recovery")
+            c.require(previous_run_id == recovery_helper.FAILED_RUN, "recovery is fixed to preserved cycle1")
+            recovery = recovery_helper.evidence(ROOT, host_required=True)
+            failed, saved = recovery["receipt"], recovery["saved"]
+            c.require(os.getpid() != failed["editor_pid"], "close failed editor without saving rim04; use fresh clean PID")
+            c.require(initial == {name+".uasset": digest for name,digest in saved.items()}
+                and actual_targets == {r["derivative_mesh_proposed"] for r in contract["plan"]["prototypes"][:16]},
+                "exact16 saved targets required; never overwrite or delete partial assets")
+            for key in ("world", "actors", "selected", "dirty"):
+                c.require(report["before"][key] == failed["before"][key], "production editor changed since failed operation")
+            nav.C.equal(failed["scene_before"], report["scene_before"], "preserved complete production scene")
+            c.require(set(report["before"]["registry"]) == set(failed["before"]["registry"]) | actual_targets,
+                      "unexpected registry change since preserved cycle1")
+            c.require(set(report["protected_hashes"]) == set(failed["protected_hashes"]) | {
+                c.package(ROOT,name).relative_to(ROOT).as_posix() for name in saved}, "unexpected Content change since cycle1")
+            report.update(previous_receipt_sha256=recovery_helper.FAILED_SHA,
+                recovery_bindings=recovery["bindings"], recovery_saved=saved)
+        elif previous_run_id:
             path = RUNS / c.safe_run(previous_run_id) / "receipt.json"
             previous = json.loads(path.read_text())
             wanted = "PREFLIGHT_ONLY" if mode == "IMPORT" else "NATIVE_COLLECTED_HOST_PENDING"
@@ -213,6 +231,11 @@ def main(mode=None, run_id=None, previous_run_id=None):
             c.unchanged(ROOT, previous["protected_hashes"])
             c.require(previous["after"] == report["before"], "scene/registry changed since previous stage")
             nav.C.equal(previous["scene_after"], report["scene_before"], "previous full scene")
+            if previous.get("mode") == "RECOVER":
+                recovery = load_module("foliage_rollout_recovery").evidence(ROOT, host_required=True)
+                c.require(previous.get("recovery_bindings") == recovery["bindings"]
+                    and previous.get("recovery_saved") == recovery["saved"], "recovery evidence changed")
+                report.update(recovery_bindings=recovery["bindings"], recovery_saved=recovery["saved"])
             if mode == "AUDIT":
                 host_path = path.with_name("host-verification.json")
                 host = json.loads(host_path.read_text())
@@ -223,10 +246,11 @@ def main(mode=None, run_id=None, previous_run_id=None):
                 c.require(os.getpid() != previous["editor_pid"] and initial == previous["destination_after"]
                           and actual_targets == expected_targets, "fresh PID/exact saved derivative set required")
                 report["previous_host_sha256"] = c.sha(host_path)
-        accepted = {c.NAMES[0]: c.PILOT_SHA}
+        accepted = dict(recovery["saved"]) if recovery else {c.NAMES[0]: c.PILOT_SHA}
         for index, spec in enumerate(contract["plan"]["prototypes"]):
             name = spec["prototype"]
-            row_mode = "AUDIT" if mode == "AUDIT" or (mode == "IMPORT" and index == 0) else mode
+            row_mode = "AUDIT" if mode == "AUDIT" or (mode == "IMPORT" and index == 0) or (mode == "RECOVER" and index < 16) \
+                else ("IMPORT" if mode == "RECOVER" else mode)
             row = {"prototype": name, "mode": row_mode, "native_run_id": run_id + f"-{index:02d}", "readbacks": {}, "status": "INCOMPLETE"}
             report["rows"][name] = row
             one(base, contract, spec, row_mode, row["native_run_id"], row)
@@ -240,20 +264,23 @@ def main(mode=None, run_id=None, previous_run_id=None):
         c.unchanged(ROOT, report["protected_hashes"])
         c.unchanged(ROOT, report["source_hashes"])
         c.unchanged(ROOT, report["input_hashes"])
+        if recovery:
+            c.unchanged(ROOT, report["recovery_bindings"])
         report["after"] = base.snapshot()
         report["scene_after"] = observe.observe(unreal, nav)
         nav.C.equal(report["scene_before"], report["scene_after"], "existing complete scene/cockpit")
         for key in ("world", "actors", "selected", "dirty"):
             c.require(report["after"][key] == report["before"][key], "editor scene state changed")
-        c.require(set(report["after"]["registry"]) == set(report["before"]["registry"]) | (expected_targets if mode == "IMPORT" else set()), "unexpected registry delta")
+        c.require(set(report["after"]["registry"]) == set(report["before"]["registry"]) | (expected_targets if mode in ("IMPORT", "RECOVER") else set()), "unexpected registry delta")
         report["destination_after"] = destination_files()
-        expected_files = initial if mode != "IMPORT" else {name+".uasset": digest for name,digest in accepted.items()}
+        expected_files = {name+".uasset": digest for name,digest in accepted.items()} if mode in ("IMPORT", "RECOVER") else initial
         c.require(report["destination_after"] == expected_files, "unexpected derivative files/bytes")
         after_content = content_hashes()
-        expected_additions = {c.package(ROOT, n).relative_to(ROOT).as_posix() for n in c.NAMES[1:]} if mode == "IMPORT" else set()
+        added_names = c.NAMES[16:] if mode == "RECOVER" else (c.NAMES[1:] if mode == "IMPORT" else ())
+        expected_additions = {c.package(ROOT, n).relative_to(ROOT).as_posix() for n in added_names}
         c.require(set(after_content) == set(report["protected_hashes"]) | expected_additions, "unexpected content file delta")
         report.update(ok=True, status="PREFLIGHT_ONLY" if mode == "PREFLIGHT" else
-                      ("NATIVE_COLLECTED_HOST_PENDING" if mode == "IMPORT" else "FRESH_NATIVE_COLLECTED_HOST_PENDING"))
+                      ("NATIVE_COLLECTED_HOST_PENDING" if mode in ("IMPORT", "RECOVER") else "FRESH_NATIVE_COLLECTED_HOST_PENDING"))
     except Exception as error:
         report.update(ok=False, status="FAIL", error=str(error), traceback=traceback.format_exc())
         raise
