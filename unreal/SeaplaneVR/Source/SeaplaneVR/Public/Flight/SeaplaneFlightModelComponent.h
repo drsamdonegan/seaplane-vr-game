@@ -25,6 +25,12 @@ struct FSeaplaneFlightTelemetry
     UPROPERTY(BlueprintReadOnly, Category = "Flight") float HeadingDeg = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") float ThrustN = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") float LiftN = 0.0f;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Water") float BuoyancyN = 0.0f;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Water") float PlaningLiftN = 0.0f;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Water") float WaterFormAndSkinDragN = 0.0f;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Water") float DisplacedVolumeM3 = 0.0f;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Water") float WettedAreaM2 = 0.0f;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Water") int32 ClampedWaterPanels = 0;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") int32 WetProbes = 0;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") int32 Substeps = 0;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") bool bSawNonFinite = false;
@@ -33,9 +39,9 @@ struct FSeaplaneFlightTelemetry
 // The aircraft's physics, Pass 0 (GAME-RUNBOOK P0.H1): one lifting surface with a linear CL,
 // quadratic drag, rate damping and static stability in all three axes, thrust along the nose,
 // and the hydrodynamics component's probes -- summed into exactly ONE force and ONE torque per
-// Chaos substep through FBodyInstance::AddCustomPhysics, the path the regression probe proved
-// (spec section 7.3). Registered every pre-physics tick because the engine clears the custom
-// physics list after each step.
+// current callback. The 2026-09-05 source audit found that AddCustomPhysics is immediate here;
+// this component still requires the measured integration adapter, POD publication and fence.
+// The independent regression-probe bridge does not establish this component's safety.
 UCLASS(ClassGroup = (Seaplane), meta = (BlueprintSpawnableComponent))
 class SEAPLANEVR_API USeaplaneFlightModelComponent : public UActorComponent
 {
@@ -80,5 +86,11 @@ private:
     float LastAlphaRad = 0.0f;
     float LastBetaRad = 0.0f;
     float LastAirspeed = 0.0f;
+    float LastBuoyancyN = 0.0f;
+    float LastPlaningLiftN = 0.0f;
+    float LastWaterDragN = 0.0f;
+    float LastDisplacedVolumeM3 = 0.0f;
+    float LastWettedAreaM2 = 0.0f;
+    int32 LastClampedWaterPanels = 0;
     int32 LastWetProbes = 0;
 };

@@ -65,6 +65,12 @@ void USeaplaneFlightModelComponent::TickComponent(float DeltaTime, ELevelTick Ti
     Telemetry.HeadingDeg = Rot.Yaw;
     Telemetry.ThrustN = LastThrustN;
     Telemetry.LiftN = LastLiftN;
+    Telemetry.BuoyancyN = LastBuoyancyN;
+    Telemetry.PlaningLiftN = LastPlaningLiftN;
+    Telemetry.WaterFormAndSkinDragN = LastWaterDragN;
+    Telemetry.DisplacedVolumeM3 = LastDisplacedVolumeM3;
+    Telemetry.WettedAreaM2 = LastWettedAreaM2;
+    Telemetry.ClampedWaterPanels = LastClampedWaterPanels;
     Telemetry.WetProbes = LastWetProbes;
     Telemetry.Substeps = SubstepCount.Load();
     Telemetry.bSawNonFinite = bNonFinite.Load();
@@ -169,12 +175,21 @@ void USeaplaneFlightModelComponent::CalculateCustomPhysics(float DeltaTime, FBod
     int32 WetProbes = 0;
     FVector HydroForceWorld = FVector::ZeroVector;
     FVector HydroTorqueWorld = FVector::ZeroVector;
+    LastBuoyancyN = LastPlaningLiftN = LastWaterDragN = 0.0f;
+    LastDisplacedVolumeM3 = LastWettedAreaM2 = 0.0f;
+    LastClampedWaterPanels = 0;
     if (Hydro != nullptr && Water != nullptr)
     {
         const USeaplaneHydrodynamicsComponent::FProbeReport R = Hydro->Accumulate(BI, D, Water, In.WorldTime);
         WetProbes = R.WetProbes;
         HydroForceWorld = R.ForceN;
         HydroTorqueWorld = R.TorqueNm;
+        LastBuoyancyN = R.BuoyancyN;
+        LastPlaningLiftN = R.PlaningLiftN;
+        LastWaterDragN = R.DragN;
+        LastDisplacedVolumeM3 = R.DisplacedVolumeM3;
+        LastWettedAreaM2 = R.WettedAreaM2;
+        LastClampedWaterPanels = R.ClampedPanels;
     }
 
     // ---- one force, one torque -------------------------------------------------------------------

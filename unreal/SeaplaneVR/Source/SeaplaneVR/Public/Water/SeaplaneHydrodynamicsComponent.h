@@ -8,11 +8,9 @@ class USeaplaneAircraftDataAsset;
 class UWaterSurfaceSubsystem;
 struct FBodyInstance;
 
-// Pass 0 hydrodynamics: four buoyancy probes against the world's IWaterSurfaceProvider.
-// Per probe, when below the surface: hydrostatic lift proportional to immersion, vertical
-// damping on the probe's own velocity, and a horizontal water drag (linear + quadratic) that
-// scales with immersion -- so a hull that lifts as it accelerates sheds drag, which is the
-// crude hump. No planing lift, no step: those are Pass 1 (GAME-RUNBOOK P1.H).
+// Geometry-aware displacement panels with continuous wetting, dissipative bottom pressure,
+// skin/form drag and lateral resistance. Hydrostatic support is never switched off by speed.
+// This is a source candidate, not the complete P1.H wave/slam/steering model.
 //
 // It never applies forces itself. The flight model calls Accumulate() inside its substep
 // callback and adds the result to the ONE total force/torque per substep (spec section 7.3).
@@ -26,12 +24,20 @@ public:
     {
         int32 WetProbes = 0;
         float MaxImmersion = 0.0f;   // 0..1
+        // Component magnitudes before the emergency per-panel clamp. ClampedPanels must
+        // be zero before using these totals as a measured physical force budget.
+        float BuoyancyN = 0.0f;
+        float PlaningLiftN = 0.0f;
+        float DragN = 0.0f; // form + skin; excludes the pressure's backward component
+        float DisplacedVolumeM3 = 0.0f;
+        float WettedAreaM2 = 0.0f;
+        int32 ClampedPanels = 0;
         FVector ForceN = FVector::ZeroVector;
         FVector TorqueNm = FVector::ZeroVector;
     };
 
-    // Physics-thread safe: reads the body's locked state and the water subsystem (which is
-    // pure). WorldTime is passed in because GetWorld()->GetTimeSeconds() is game-thread only.
+    // Existing adapter still reads UObjects: migrate this calculation to the approved POD
+    // integration bridge before treating results as thread-safe or substep-invariant.
     FProbeReport Accumulate(const FBodyInstance* Body, const USeaplaneAircraftDataAsset& Data,
         const UWaterSurfaceSubsystem* Water, double WorldTime) const;
 
