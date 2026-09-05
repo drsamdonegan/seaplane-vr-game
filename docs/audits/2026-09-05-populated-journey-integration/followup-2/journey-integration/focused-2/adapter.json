@@ -1,0 +1,3049 @@
+{
+	"run_id": "7FF17F7E47002B3B37C1C2AE778FCC8B",
+	"started_utc": "2026-09-05T06:52:43.878Z",
+	"test": "SeaplaneVR.Physics.AdapterExecution",
+	"engine": "5.8.2-56702186+++UE5+Release-5.8",
+	"scope": "Isolated real physics scene; explicit frame intervals; inactive flight adapter spike",
+	"limitations": "NeverSleep dry timing fixture only; production sleeping-body activation remains unsupported. No live FlightModel activation, rendered frame pacing, torque impulse, allocation trace, headset or production map acceptance. Source SHA1/current module hashes require a matching build receipt.",
+	"source_and_modules_sha1_before":
+	{
+		"Source/SeaplaneVR/Public/Flight/SeaplanePhysicsCommandBridge.h": "01b272a06e32ebb5431f0f56926095d591cdf14b",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneChaosAdapter.h": "332805293c8f5d36adc063067cdab5a34049efaf",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneChaosAdapter.cpp": "985536fe6693b463c700d1142d43b4a09c35c19c",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneFlightKernel.h": "164c27aefbd2a73d320d8eeb75b1962b51884328",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp": "47f220341717ccde0f6415606cef90928df7e7fb",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneFlightSnapshots.h": "4f6804eb9e96c11a1a59619810d2056bf8870979",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneFlightSnapshots.cpp": "0ba827fc26689fbe609eac357e78c9df11c63ce8",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h": "6c0f0d21e41923fe33ff96937c11badddf188b26",
+		"Source/SeaplaneVR/SeaplaneVR.Build.cs": "d8691846f771c8abfacd732b9c0ed6c2b64f6a33",
+		"Source/SeaplaneVRTests/SeaplaneVRTests.Build.cs": "a950fd6755b09d1fd10da5f0ff1d3fa658987849",
+		"Source/SeaplaneVRTests/Private/Physics/SeaplaneChaosAdapterSpikeTest.cpp": "6a51e9ba6587d7ecc360d2d2d6aef89d090444e8",
+		"Config/DefaultEngine.ini": "6ba33ee16fba38dc0a464f7f8f31448515cd7980",
+		"SeaplaneVR_module_path": "../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll",
+		"SeaplaneVR_module_sha1": "4f1fdc6d7f411ac74e8f44a3a6d27687d770ac25",
+		"SeaplaneVRTests_module_path": "../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll",
+		"SeaplaneVRTests_module_sha1": "731adba1e25fede5cb8281a3fc0bea2383de754c"
+	},
+	"cases": [
+		{
+			"frame_hz": 60,
+			"hitch": false,
+			"max_step_seconds": 0.0055555561557412148,
+			"max_substeps": 4,
+			"fixture_sleep_type": "NeverSleep",
+			"frames": [
+				{
+					"frame": 4,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.050000002607703202,
+					"solver_after": 0.066666670143604265,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 1.6666668653488159,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.018518521967309687,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 1.666666753590107,
+					"expected_position_x_cm": 0.018518520450150573,
+					"steps": [
+						{
+							"callback": 7,
+							"input_sequence": 3,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.050000002607703202,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 8,
+							"input_sequence": 3,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.055555558453003556,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 9,
+							"input_sequence": 3,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.06111111429830391,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 5,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.066666670143604265,
+					"solver_after": 0.083333337679505348,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 3.3333337306976318,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.064814826803627407,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 3.3333335071802139,
+					"expected_position_x_cm": 0.06481482157552701,
+					"steps": [
+						{
+							"callback": 10,
+							"input_sequence": 4,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.066666670143604265,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 11,
+							"input_sequence": 4,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.072222225988904626,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 12,
+							"input_sequence": 4,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.077777781834204987,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 6,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.083333337679505348,
+					"solver_after": 0.10000000521540643,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 5.0000009536743164,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.13888891417781624,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 5.0000002607703209,
+					"expected_position_x_cm": 0.1388889033761293,
+					"steps": [
+						{
+							"callback": 13,
+							"input_sequence": 5,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.083333337679505348,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 14,
+							"input_sequence": 5,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.088888893524805709,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 15,
+							"input_sequence": 5,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.094444449370106071,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 7,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.10000000521540643,
+					"solver_after": 0.11666667275130752,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 6.6666684150695801,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.24074079269943643,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 6.6666670143604279,
+					"expected_position_x_cm": 0.24074076585195747,
+					"steps": [
+						{
+							"callback": 16,
+							"input_sequence": 6,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.10000000521540643,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 17,
+							"input_sequence": 6,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.10555556106070679,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 18,
+							"input_sequence": 6,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.11111111690600715,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 8,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.11666667275130752,
+					"solver_after": 0.13333334028720858,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 8.3333358764648438,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.37037046369303572,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 8.3333337679505348,
+					"expected_position_x_cm": 0.37037040900301155,
+					"steps": [
+						{
+							"callback": 19,
+							"input_sequence": 7,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.11666667275130752,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 20,
+							"input_sequence": 7,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.12222222859660788,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 21,
+							"input_sequence": 7,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.12777778444190824,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 9,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.13333334028720858,
+					"solver_after": 0.15000000782310963,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 10.000001907348633,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.52777791921132766,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 10.000000521540642,
+					"expected_position_x_cm": 0.52777783282929147,
+					"steps": [
+						{
+							"callback": 22,
+							"input_sequence": 8,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.13333334028720858,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 23,
+							"input_sequence": 8,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.13888889613250893,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 24,
+							"input_sequence": 8,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.14444445197780928,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 10,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.15000000782310963,
+					"solver_after": 0.16666667535901067,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 11.666667938232422,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.71296314335973965,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 11.666667275130749,
+					"expected_position_x_cm": 0.71296303733079724,
+					"steps": [
+						{
+							"callback": 25,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.15000000782310963,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": true,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 26,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.15555556366840997,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 27,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.16111111951371032,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 11,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.16666667535901067,
+					"solver_after": 0.18333334289491171,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 13.333333969116211,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.92592613613827157,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 13.333334028720856,
+					"expected_position_x_cm": 0.92592602250752876,
+					"steps": [
+						{
+							"callback": 28,
+							"input_sequence": 10,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.16666667535901067,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 29,
+							"input_sequence": 10,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.17222223120431102,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 30,
+							"input_sequence": 10,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.17777778704961136,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 12,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.18333334289491171,
+					"solver_after": 0.20000001043081275,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 15,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 1.1666668975469234,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 15.000000782310963,
+					"expected_position_x_cm": 1.1666667883594863,
+					"steps": [
+						{
+							"callback": 31,
+							"input_sequence": 11,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.18333334289491171,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 32,
+							"input_sequence": 11,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.18888889874021206,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 33,
+							"input_sequence": 11,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.19444445458551241,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 13,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.20000001043081275,
+					"solver_after": 0.21666667796671379,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 16.666666030883789,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 1.4351854275856952,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 16.66666753590107,
+					"expected_position_x_cm": 1.4351853348866694,
+					"steps": [
+						{
+							"callback": 34,
+							"input_sequence": 12,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.20000001043081275,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 35,
+							"input_sequence": 12,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.2055555662761131,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 36,
+							"input_sequence": 12,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.21111112212141345,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 14,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.21666667796671379,
+					"solver_after": 0.23333334550261484,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 18.333332061767578,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 1.731481726254587,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 18.333334289491177,
+					"expected_position_x_cm": 1.7314816620890787,
+					"steps": [
+						{
+							"callback": 37,
+							"input_sequence": 13,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.21666667796671379,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 38,
+							"input_sequence": 13,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.22222223381201414,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 39,
+							"input_sequence": 13,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.22777778965731449,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 15,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.23333334550261484,
+					"solver_after": 0.25000001303851588,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 19.999998092651367,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 2.0555557935535989,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 20.000001043081284,
+					"expected_position_x_cm": 2.055555769966714,
+					"steps": [
+						{
+							"callback": 40,
+							"input_sequence": 14,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.23333334550261484,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 41,
+							"input_sequence": 14,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.23888890134791518,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 42,
+							"input_sequence": 14,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.24444445719321553,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				}
+			],
+			"integrated_time": 0.20000001043081284,
+			"body_recreations": 2,
+			"retired_before_world_destroy": false,
+			"retired_after_world_destroy": true,
+			"status": "PASS"
+		},
+		{
+			"frame_hz": 90,
+			"hitch": false,
+			"max_step_seconds": 0.0055555561557412148,
+			"max_substeps": 4,
+			"fixture_sleep_type": "NeverSleep",
+			"frames": [
+				{
+					"frame": 4,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.050000002607703202,
+					"solver_after": 0.061111113987863057,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 1.1111111640930176,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.0092592601568703067,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 1.1111111380159855,
+					"expected_position_x_cm": 0.0092592597076738385,
+					"steps": [
+						{
+							"callback": 7,
+							"input_sequence": 3,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.050000002607703202,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 8,
+							"input_sequence": 3,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.055555558297783129,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 5,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.061111113987863057,
+					"solver_after": 0.072222225368022919,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 2.2222223281860352,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.030864200213717205,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 2.222222276031971,
+					"expected_position_x_cm": 0.030864199025579461,
+					"steps": [
+						{
+							"callback": 9,
+							"input_sequence": 4,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.061111113987863057,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 10,
+							"input_sequence": 4,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.066666669677942991,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 6,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.072222225368022919,
+					"solver_after": 0.083333336748182774,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 3.3333334922790527,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.064814820170540702,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 3.3333334140479565,
+					"expected_position_x_cm": 0.064814817953716866,
+					"steps": [
+						{
+							"callback": 11,
+							"input_sequence": 5,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.072222225368022919,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 12,
+							"input_sequence": 5,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.077777781058102846,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 7,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.083333336748182774,
+					"solver_after": 0.094444448128342628,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 4.4444446563720703,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.11111112002734078,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 4.444444552063942,
+					"expected_position_x_cm": 0.11111111649208605,
+					"steps": [
+						{
+							"callback": 13,
+							"input_sequence": 6,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.083333336748182774,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 14,
+							"input_sequence": 6,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.088888892438262701,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 8,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.094444448128342628,
+					"solver_after": 0.10555555950850248,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 5.5555562973022461,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.16975310110866512,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 5.5555556900799274,
+					"expected_position_x_cm": 0.16975309464068702,
+					"steps": [
+						{
+							"callback": 15,
+							"input_sequence": 7,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.094444448128342628,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": true,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 16,
+							"input_sequence": 7,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.10000000381842256,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 9,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.10555555950850248,
+					"solver_after": 0.11666667088866234,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 6.6666679382324219,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.24074076738815683,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 6.6666668280959129,
+					"expected_position_x_cm": 0.24074075239951981,
+					"steps": [
+						{
+							"callback": 17,
+							"input_sequence": 8,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.10555555950850248,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": true,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 18,
+							"input_sequence": 8,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.11111111519858241,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 10,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.11666667088866234,
+					"solver_after": 0.12777778226882219,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 7.7777795791625977,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.32407411886581594,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 7.7777779661118984,
+					"expected_position_x_cm": 0.32407408976858432,
+					"steps": [
+						{
+							"callback": 19,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.11666667088866234,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": true,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 20,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.12222222657874227,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 11,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.12777778226882219,
+					"solver_after": 0.13888889364898205,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 8.888890266418457,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.419753152892547,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 8.8888891041278839,
+					"expected_position_x_cm": 0.41975310674788063,
+					"steps": [
+						{
+							"callback": 21,
+							"input_sequence": 10,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.12777778226882219,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": true,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 22,
+							"input_sequence": 10,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.13333333795890212,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 12,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.13888889364898205,
+					"solver_after": 0.1500000050291419,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 10.000000953674316,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.52777786152106387,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 10.000000242143869,
+					"expected_position_x_cm": 0.52777780333740876,
+					"steps": [
+						{
+							"callback": 23,
+							"input_sequence": 11,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.13888889364898205,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 24,
+							"input_sequence": 11,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.14444444933906198,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 13,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.1500000050291419,
+					"solver_after": 0.16111111640930176,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 11.111111640930176,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.64814824475136656,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 11.111111380159855,
+					"expected_position_x_cm": 0.64814817953716863,
+					"steps": [
+						{
+							"callback": 25,
+							"input_sequence": 12,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.1500000050291419,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 26,
+							"input_sequence": 12,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.15555556071922183,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 14,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.16111111640930176,
+					"solver_after": 0.17222222778946161,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 12.222222328186035,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.78086430258345507,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 12.22222251817584,
+					"expected_position_x_cm": 0.78086423534716032,
+					"steps": [
+						{
+							"callback": 27,
+							"input_sequence": 13,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.16111111640930176,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 28,
+							"input_sequence": 13,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.16666667209938169,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 15,
+					"requested_dt": 0.011111111380159855,
+					"accepted_dt": 0.011111111380159855,
+					"solver_before": 0.17222222778946161,
+					"solver_after": 0.18333333916962147,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.011111111380159855,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 13.333333015441895,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.9259260350173294,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 13.333333656191826,
+					"expected_position_x_cm": 0.92592597076738381,
+					"steps": [
+						{
+							"callback": 29,
+							"input_sequence": 14,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.17222222778946161,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 30,
+							"input_sequence": 14,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.17777778347954154,
+							"dt": 0.0055555556900799274,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				}
+			],
+			"integrated_time": 0.13333333656191826,
+			"body_recreations": 2,
+			"retired_before_world_destroy": false,
+			"retired_after_world_destroy": true,
+			"status": "PASS"
+		},
+		{
+			"frame_hz": 120,
+			"hitch": false,
+			"max_step_seconds": 0.0055555561557412148,
+			"max_substeps": 4,
+			"fixture_sleep_type": "NeverSleep",
+			"frames": [
+				{
+					"frame": 4,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.050000002607703202,
+					"solver_after": 0.058333336375653737,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 0.83333343267440796,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.0052083342049478384,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 0.83333337679505348,
+					"expected_position_x_cm": 0.0052083338766048494,
+					"steps": [
+						{
+							"callback": 7,
+							"input_sequence": 3,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.050000002607703202,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 8,
+							"input_sequence": 3,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.054166669491678469,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 5,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.058333336375653737,
+					"solver_after": 0.066666670143604279,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 1.6666668653488159,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.017361113920187105,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 1.666666753590107,
+					"expected_position_x_cm": 0.017361112922016163,
+					"steps": [
+						{
+							"callback": 9,
+							"input_sequence": 4,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.058333336375653737,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 10,
+							"input_sequence": 4,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.062500003259629011,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 6,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.066666670143604279,
+					"solver_after": 0.075000003911554813,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 2.5000002384185791,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.036458339021541449,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 2.5000001303851604,
+					"expected_position_x_cm": 0.036458337136233941,
+					"steps": [
+						{
+							"callback": 11,
+							"input_sequence": 5,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.066666670143604279,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 12,
+							"input_sequence": 5,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.070833337027579546,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 7,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.075000003911554813,
+					"solver_after": 0.083333337679505348,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 3.3333337306976318,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.06250000975736357,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 3.3333335071802139,
+					"expected_position_x_cm": 0.062500006519258189,
+					"steps": [
+						{
+							"callback": 13,
+							"input_sequence": 6,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.075000003911554813,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 14,
+							"input_sequence": 6,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.079166670795530081,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 8,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.083333337679505348,
+					"solver_after": 0.091666671447455883,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 4.1666669845581055,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.095486126624358861,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 4.1666668839752674,
+					"expected_position_x_cm": 0.095486121071088892,
+					"steps": [
+						{
+							"callback": 15,
+							"input_sequence": 7,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.083333337679505348,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 16,
+							"input_sequence": 7,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.087500004563480616,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 9,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.091666671447455883,
+					"solver_after": 0.10000000521540642,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 5,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.13541668664229495,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 5.0000002607703209,
+					"expected_position_x_cm": 0.13541668079172606,
+					"steps": [
+						{
+							"callback": 17,
+							"input_sequence": 8,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.091666671447455883,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 18,
+							"input_sequence": 8,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.09583333833143115,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 10,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.10000000521540642,
+					"solver_after": 0.10833333898335695,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 5.8333330154418945,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.18229168881776103,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 5.8333336375653744,
+					"expected_position_x_cm": 0.18229168568116971,
+					"steps": [
+						{
+							"callback": 19,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.10000000521540642,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 20,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.10416667209938169,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 11,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.10833333898335695,
+					"solver_after": 0.11666667275130749,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 6.6666660308837891,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.2361111331507571,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 6.6666670143604279,
+					"expected_position_x_cm": 0.23611113573941983,
+					"steps": [
+						{
+							"callback": 21,
+							"input_sequence": 10,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.10833333898335695,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 22,
+							"input_sequence": 10,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.11250000586733222,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 12,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.11666667275130749,
+					"solver_after": 0.12500000651925802,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 7.4999990463256836,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.2968750196412831,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 7.5000003911554813,
+					"expected_position_x_cm": 0.29687503096647638,
+					"steps": [
+						{
+							"callback": 23,
+							"input_sequence": 11,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.11666667275130749,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 24,
+							"input_sequence": 11,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.12083333963528275,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 13,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.12500000651925802,
+					"solver_after": 0.13333334028720856,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 8.3333320617675781,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.36458334828933908,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 8.3333337679505348,
+					"expected_position_x_cm": 0.36458337136233943,
+					"steps": [
+						{
+							"callback": 25,
+							"input_sequence": 12,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.12500000651925802,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 26,
+							"input_sequence": 12,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.12916667340323329,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 14,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.13333334028720856,
+					"solver_after": 0.14166667405515909,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 9.1666660308837891,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.43923612108174664,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 9.1666671447455883,
+					"expected_position_x_cm": 0.4392361569270089,
+					"steps": [
+						{
+							"callback": 27,
+							"input_sequence": 13,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.13333334028720856,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 28,
+							"input_sequence": 13,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.13750000717118382,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 15,
+					"requested_dt": 0.0083333337679505348,
+					"accepted_dt": 0.0083333337679505348,
+					"solver_before": 0.14166667405515909,
+					"solver_after": 0.15000000782310963,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.0083333337679505348,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 10,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.52083334397897063,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 10.000000521540642,
+					"expected_position_x_cm": 0.52083338766048493,
+					"steps": [
+						{
+							"callback": 29,
+							"input_sequence": 14,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.14166667405515909,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 30,
+							"input_sequence": 14,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.14583334093913436,
+							"dt": 0.0041666668839752674,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				}
+			],
+			"integrated_time": 0.10000000521540642,
+			"body_recreations": 2,
+			"retired_before_world_destroy": false,
+			"retired_after_world_destroy": true,
+			"status": "PASS"
+		},
+		{
+			"frame_hz": 60,
+			"hitch": true,
+			"max_step_seconds": 0.0055555561557412148,
+			"max_substeps": 4,
+			"fixture_sleep_type": "NeverSleep",
+			"frames": [
+				{
+					"frame": 4,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.050000002607703202,
+					"solver_after": 0.066666670143604265,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 1.6666668653488159,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.018518521967309687,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 1.666666753590107,
+					"expected_position_x_cm": 0.018518520450150573,
+					"steps": [
+						{
+							"callback": 7,
+							"input_sequence": 3,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.050000002607703202,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": true,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 8,
+							"input_sequence": 3,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.055555558453003556,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": true,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 9,
+							"input_sequence": 3,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.06111111429830391,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": true,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 5,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.066666670143604265,
+					"solver_after": 0.083333337679505348,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 3.3333337306976318,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.064814826803627407,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 3.3333335071802139,
+					"expected_position_x_cm": 0.06481482157552701,
+					"steps": [
+						{
+							"callback": 10,
+							"input_sequence": 4,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.066666670143604265,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": true,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 11,
+							"input_sequence": 4,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.072222225988904626,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 12,
+							"input_sequence": 4,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.077777781834204987,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 6,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.083333337679505348,
+					"solver_after": 0.10000000521540643,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 5.0000009536743164,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.13888891417781624,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 5.0000002607703209,
+					"expected_position_x_cm": 0.1388889033761293,
+					"steps": [
+						{
+							"callback": 13,
+							"input_sequence": 5,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.083333337679505348,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 14,
+							"input_sequence": 5,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.088888893524805709,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 15,
+							"input_sequence": 5,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.094444449370106071,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 7,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.10000000521540643,
+					"solver_after": 0.11666667275130752,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 6.6666684150695801,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.24074079269943643,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 6.6666670143604279,
+					"expected_position_x_cm": 0.24074076585195747,
+					"steps": [
+						{
+							"callback": 16,
+							"input_sequence": 6,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.10000000521540643,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 17,
+							"input_sequence": 6,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.10555556106070679,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 18,
+							"input_sequence": 6,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.11111111690600715,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 8,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.11666667275130752,
+					"solver_after": 0.13333334028720858,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 8.3333358764648438,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.37037046369303572,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 8.3333337679505348,
+					"expected_position_x_cm": 0.37037040900301155,
+					"steps": [
+						{
+							"callback": 19,
+							"input_sequence": 7,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.11666667275130752,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": true,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 20,
+							"input_sequence": 7,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.12222222859660788,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 21,
+							"input_sequence": 7,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.12777778444190824,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 9,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.13333334028720858,
+					"solver_after": 0.15000000782310963,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 10.000001907348633,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.52777791921132766,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 10.000000521540642,
+					"expected_position_x_cm": 0.52777783282929147,
+					"steps": [
+						{
+							"callback": 22,
+							"input_sequence": 8,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.13333334028720858,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 23,
+							"input_sequence": 8,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.13888889613250893,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 24,
+							"input_sequence": 8,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.14444445197780928,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 10,
+					"requested_dt": 0.20000000298023224,
+					"accepted_dt": 0.022222224622964859,
+					"solver_before": 0.15000000782310963,
+					"solver_after": 0.17222223244607449,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.022222224622964859,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 12.222223281860352,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 0.78086440371474697,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 12.222222983837128,
+					"expected_position_x_cm": 0.78086429484832753,
+					"steps": [
+						{
+							"callback": 25,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.15000000782310963,
+							"dt": 0.0055555561557412148,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 26,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.15555556397885084,
+							"dt": 0.0055555561557412148,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 27,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.16111112013459206,
+							"dt": 0.0055555561557412148,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 28,
+							"input_sequence": 9,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.16666667629033327,
+							"dt": 0.0055555561557412148,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 11,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.17222223244607449,
+					"solver_after": 0.18888889998197553,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 13.888889312744141,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 1.0030866527033189,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 13.888889737427235,
+					"expected_position_x_cm": 1.0030865423197401,
+					"steps": [
+						{
+							"callback": 29,
+							"input_sequence": 10,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.17222223244607449,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 30,
+							"input_sequence": 10,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.17777778829137483,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 31,
+							"input_sequence": 10,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.18333334413667518,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 12,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.18888889998197553,
+					"solver_after": 0.20555556751787657,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 15.55555534362793,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 1.2530866703220107,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 15.555556491017342,
+					"expected_position_x_cm": 1.2530865704663787,
+					"steps": [
+						{
+							"callback": 32,
+							"input_sequence": 11,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.18888889998197553,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 33,
+							"input_sequence": 11,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.19444445582727587,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 34,
+							"input_sequence": 11,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.20000001167257622,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 13,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.20555556751787657,
+					"solver_after": 0.22222223505377761,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 17.222221374511719,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 1.5308644565708225,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 17.222223244607449,
+					"expected_position_x_cm": 1.530864379288243,
+					"steps": [
+						{
+							"callback": 35,
+							"input_sequence": 12,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.20555556751787657,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 36,
+							"input_sequence": 12,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.21111112336317692,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 37,
+							"input_sequence": 12,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.21666667920847726,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 14,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.22222223505377761,
+					"solver_after": 0.23888890258967865,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 18.888887405395508,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 1.8364200114497542,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 18.888889998197556,
+					"expected_position_x_cm": 1.8364199687853335,
+					"steps": [
+						{
+							"callback": 38,
+							"input_sequence": 13,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.22222223505377761,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 39,
+							"input_sequence": 13,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.22777779089907796,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 40,
+							"input_sequence": 13,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.23333334674437831,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				},
+				{
+					"frame": 15,
+					"requested_dt": 0.01666666753590107,
+					"accepted_dt": 0.01666666753590107,
+					"solver_before": 0.23888890258967865,
+					"solver_after": 0.25555557012557972,
+					"immediate_callback_count": 1,
+					"immediate_callback_dt": 0.01666666753590107,
+					"immediate_callback_on_gt": true,
+					"completed_velocity_cm_s":
+					{
+						"x": 20.555553436279297,
+						"y": 0,
+						"z": 0
+					},
+					"completed_position_cm":
+					{
+						"x": 2.1697533349588056,
+						"y": 0,
+						"z": 0
+					},
+					"expected_velocity_x_cm_s": 20.555556751787663,
+					"expected_position_x_cm": 2.16975333895765,
+					"steps": [
+						{
+							"callback": 41,
+							"input_sequence": 14,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.23888890258967865,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 42,
+							"input_sequence": 14,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.244444458434979,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						},
+						{
+							"callback": 43,
+							"input_sequence": 14,
+							"body_generation": 1,
+							"epoch": 1,
+							"time": 0.25000001428027935,
+							"dt": 0.0055555558453003568,
+							"faults": 0,
+							"on_game_thread": false,
+							"physics_context_known": true,
+							"in_physics_context": true,
+							"post_integrate": true,
+							"force_x_n": 1000
+						}
+					]
+				}
+			],
+			"integrated_time": 0.20555556751787663,
+			"body_recreations": 2,
+			"retired_before_world_destroy": false,
+			"retired_after_world_destroy": true,
+			"status": "PASS"
+		}
+	],
+	"immediate_registration_teardown": true,
+	"source_and_modules_sha1_after":
+	{
+		"Source/SeaplaneVR/Public/Flight/SeaplanePhysicsCommandBridge.h": "01b272a06e32ebb5431f0f56926095d591cdf14b",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneChaosAdapter.h": "332805293c8f5d36adc063067cdab5a34049efaf",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneChaosAdapter.cpp": "985536fe6693b463c700d1142d43b4a09c35c19c",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneFlightKernel.h": "164c27aefbd2a73d320d8eeb75b1962b51884328",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp": "47f220341717ccde0f6415606cef90928df7e7fb",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneFlightSnapshots.h": "4f6804eb9e96c11a1a59619810d2056bf8870979",
+		"Source/SeaplaneVR/Private/Flight/SeaplaneFlightSnapshots.cpp": "0ba827fc26689fbe609eac357e78c9df11c63ce8",
+		"Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h": "6c0f0d21e41923fe33ff96937c11badddf188b26",
+		"Source/SeaplaneVR/SeaplaneVR.Build.cs": "d8691846f771c8abfacd732b9c0ed6c2b64f6a33",
+		"Source/SeaplaneVRTests/SeaplaneVRTests.Build.cs": "a950fd6755b09d1fd10da5f0ff1d3fa658987849",
+		"Source/SeaplaneVRTests/Private/Physics/SeaplaneChaosAdapterSpikeTest.cpp": "6a51e9ba6587d7ecc360d2d2d6aef89d090444e8",
+		"Config/DefaultEngine.ini": "6ba33ee16fba38dc0a464f7f8f31448515cd7980",
+		"SeaplaneVR_module_path": "../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll",
+		"SeaplaneVR_module_sha1": "4f1fdc6d7f411ac74e8f44a3a6d27687d770ac25",
+		"SeaplaneVRTests_module_path": "../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll",
+		"SeaplaneVRTests_module_sha1": "731adba1e25fede5cb8281a3fc0bea2383de754c"
+	},
+	"status": "PASS",
+	"completed_utc": "2026-09-05T06:52:43.903Z"
+}
