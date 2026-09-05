@@ -8,8 +8,8 @@ frame budget and visual acceptance still require their own measured runs.
 Run serially from the game repository with no active Unreal editor/build/game:
 
 ```powershell
-pwsh -NoProfile -File scripts/game/build_journey_package.ps1 -RunId shore-2 -EngineRoot 'C:/Program Files/Epic Games/UE_5.8'
-pwsh -NoProfile -File scripts/game/run_journey_package_boot.ps1 -RunId shore-2 -PackageReceipt 'C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-shore-2/package.json'
+pwsh -NoProfile -File scripts/game/build_journey_package.ps1 -RunId shore-3 -EngineRoot 'C:/Program Files/Epic Games/UE_5.8'
+pwsh -NoProfile -File scripts/game/run_journey_package_boot.ps1 -RunId shore-3 -PackageReceipt 'C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-shore-3/package.json'
 ```
 
 Each run ID must be new. The build freezes current source, configuration, Content,
@@ -32,3 +32,17 @@ Package cycle1 failed before cooking: standalone compilation reports C4459 from 
 FlightChaosJourney test map constant. The [failed run](package-build1-failure/manifest.json)
 retains unchanged complete inputs and native UAT exit6. Gfbdc3b5 renames only that constant;
 editor Build15 passes. Package cycle2 follows focused validation.
+
+Package cycle2 completed native BuildCookRun in193 seconds, but host verification failed:
+UE5.8 uses Zen cooked storage by default, so virtual response-file package paths have no
+loose disk bytes. The native archive is also under `archive/Windows`, unlike the old
+manually arranged LocalBuilds. The [unaccepted cycle2 archive manifest](package-build2-host-failure/manifest.json)
+retains its complete byte inventory and original host refusal.
+
+For cycle3, only this owned package workflow requests `-LooseCookEvidence`, which passes
+`-AdditionalCookerOptions=-SkipZenStore` to BuildCookRun. Installed CookCommandlet.cpp
+lines425–427 explicitly makes SkipZenStore authoritative. CookCommand.Automation.cs
+lines103–105 forwards AdditionalCookerOptions. Runtime settings and project defaults
+are unchanged. Keeping cooked packages on disk allows exact byte verification without
+accepting virtual Zen paths as file hashes. The consumer now requires exactly one
+Windows archive folder. All32 package host controls and34 runtime-target controls pass.

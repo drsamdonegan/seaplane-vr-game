@@ -30,7 +30,7 @@ try {
     $shellExe=(Get-Process -Id $PID).Path
     $script=Join-Path $gameRoot 'unreal/SeaplaneVR/BuildScripts/PackageWin64.ps1'
     $arguments=@('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',$script,
-        '-EngineRoot',$EngineRoot,'-Configuration','Development','-ArchiveDirectory',$archive,'-SkipTests')
+        '-EngineRoot',$EngineRoot,'-Configuration','Development','-ArchiveDirectory',$archive,'-SkipTests','-LooseCookEvidence')
     $quoted=@($arguments | ForEach-Object {
         Assert-JourneyEvidence ($_ -notmatch '["\r\n]' -and -not $_.EndsWith('\')) 'Unsafe command argument'
         '"' + $_ + '"'

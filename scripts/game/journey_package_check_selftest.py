@@ -46,6 +46,14 @@ pass_case("current production default and nine-map cook config", lambda: C.confi
 gate_root = C.ROOT / "gates"
 fixture = Path(tempfile.mkdtemp(prefix="journey-package-host-controls-", dir=gate_root))
 try:
+    archive_root = fixture / "archive"
+    archive_root.mkdir()
+    refuse("empty archive root", lambda: C.platform_archive(archive_root))
+    (archive_root / "Windows").mkdir()
+    pass_case("native Windows archive nesting", lambda: C.require(
+        C.platform_archive(archive_root) == archive_root / "Windows", "Wrong platform archive"))
+    (archive_root / "foreign.exe").write_bytes(b"fixture")
+    refuse("mixed archive root", lambda: C.platform_archive(archive_root))
     from PIL import Image
     output = fixture / "runtime"
     output.mkdir()

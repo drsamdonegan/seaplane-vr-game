@@ -189,6 +189,14 @@ def package_inventory(archive):
     return result
 
 
+def platform_archive(archive_root):
+    # BuildCookRun -archive writes a platform folder on the reviewed UE5.8
+    # installation. Old manually arranged LocalBuilds are not this contract.
+    require(archive_root.is_dir() and {p.name for p in archive_root.iterdir()} == {"Windows"},
+            "Expected exactly one fresh Windows platform archive")
+    return archive_root / "Windows"
+
+
 def clean_log(text):
     require(not re.search(r"(?im)Fatal error:|Assertion failed:|Ensure condition failed|Unhandled Exception|"
                           r"Access violation|Log[^\r\n]*:\s*(?:Error|Fatal):|"
@@ -207,11 +215,13 @@ def finish_build(root, directory):
             and process["native_exit_code"] == 0 and type(process["native_exit_code"]) is int
             and process["redirects_drained"] is True and process["timed_out"] is False
             and not process["finalization_errors"], "Owned package build process did not complete cleanly")
+    require(process["arguments"].count("-LooseCookEvidence") == 1,
+            "Build must retain loose cooked bytes for provenance")
     log = (directory / "build.log").read_text(encoding="utf-8-sig", errors="replace")
     require(all(x in log for x in ("BUILD SUCCESSFUL", "AutomationTool exiting with ExitCode=0 (Success)",
                                   "PACKAGE_WIN64_DONE Development")), "Package build completion markers missing")
     clean_log(log + (directory / "build.stderr.log").read_text(encoding="utf-8-sig", errors="replace"))
-    archive = Path(snapshot["archive"])
+    archive = platform_archive(Path(snapshot["archive"]))
     cooked_root = root / "unreal/SeaplaneVR/Saved/Cooked/Windows"
     cooked = rows(tree(cooked_root))
     response = Path(snapshot["engine"]) / "Engine/Programs/AutomationTool/Saved/ResponseFiles/PakListIoStore_SeaplaneVR-Windows.txt"
@@ -244,12 +254,17 @@ def check_package(package_path):
             "Not a current Journey package receipt")
     for record in [package["snapshot"], package["build_process"], package["cook_response"], *package["logs"]]:
         current(record)
-    source_unchanged(read(package["snapshot"]["path"]))
+    snapshot = read(package["snapshot"]["path"])
+    source_unchanged(snapshot)
+    require(Path(package["archive"]) == platform_archive(Path(snapshot["archive"])),
+            "Package path differs from the owned platform archive")
     process = read(package["build_process"]["path"])
     require(process["schema"] == "journey-package-build-process-v1" and process["result"] == "PASS"
             and type(process["native_exit_code"]) is int and process["native_exit_code"] == 0
             and process["redirects_drained"] is True and process["timed_out"] is False
             and not process["finalization_errors"], "Package process evidence is not a clean completed build")
+    require(process["arguments"].count("-LooseCookEvidence") == 1,
+            "Package did not retain loose cooked bytes")
     require(rows(tree(Path(package["cooked_root"]))) == package["cooked"], "Cooked inventory changed")
     require(cook_response_contract(Path(package["cook_response"]["path"]).read_text(encoding="utf-8-sig"),
             Path(package["cooked_root"]), package["cooked"], ROOT) == package["cook_contract"],
