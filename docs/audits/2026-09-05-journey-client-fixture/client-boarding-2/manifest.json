@@ -1,0 +1,57 @@
+{
+  "payloads": [
+    {
+      "source": "gates/journey-client/journey-boarding-20260905/cycle-2/manifest.json",
+      "bytes": 73838,
+      "sha256": "a5ea574eb7af29fe4e350442dd8e0f71dfcdb066fb8e01bc75ce366f33b5f7b0",
+      "archive": "gates/journey-client/journey-boarding-20260905/cycle-2/manifest.json"
+    },
+    {
+      "source": "gates/journey-client/journey-boarding-20260905/cycle-2/unreal.log",
+      "bytes": 222712,
+      "sha256": "caf5713df6320885644e4db2c1a49524c60bf045ec41fa0e40b63d05ec918859",
+      "archive": "gates/journey-client/journey-boarding-20260905/cycle-2/unreal.log"
+    },
+    {
+      "source": "gates/journey-client/journey-boarding-20260905/cycle-2/stdout.log",
+      "bytes": 223938,
+      "sha256": "b5b8a9e179cdc68568a769b852ad9d8c727574e49d6b410f2c9b441c658f6b6f",
+      "archive": "gates/journey-client/journey-boarding-20260905/cycle-2/stdout.log"
+    },
+    {
+      "source": "gates/journey-client/journey-boarding-20260905/cycle-2/stderr.log",
+      "bytes": 138,
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4",
+      "archive": "gates/journey-client/journey-boarding-20260905/cycle-2/stderr.log"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Saved/Automation/JourneyClientBoarding/journey-boarding-20260905-c2/result.json",
+      "bytes": 2591,
+      "sha256": "b9b619876e49e74cb82ed4cd8aeaa1adcec7b0d2a398d72e4d337dd93936e304",
+      "archive": "unreal/SeaplaneVR/Saved/Automation/JourneyClientBoarding/journey-boarding-20260905-c2/result.json"
+    },
+    {
+      "source": "scripts/game/run_journey_client.ps1",
+      "bytes": 15396,
+      "sha256": "d82708769a6266820580d639d42ae40a7c3c8ce529b0ad9e6965c1cf066af871",
+      "archive": "scripts/game/run_journey_client.ps1"
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/JourneyClientBoardingTest.cpp",
+      "bytes": 37917,
+      "sha256": "32536e69d0760f8eaf0eadf732391d87ae7b55c27b54b5ec65ac99f5de728fa5",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/JourneyClientBoardingTest.cpp"
+    }
+  ],
+  "inputs_unchanged": true,
+  "native_exit_code": 255,
+  "status": "FAIL_AT_MAPPED_F_RESUME_AFTER_SUPPORTED_SPAWN",
+  "limits": [
+    "One possessed explorer/independent aircraft and zero flat provider observed; boarding not reached.",
+    "Strong source diagnosis: no initial raw F release event, startup release guard remains pending. Private branch not directly observed."
+  ],
+  "finalization_errors": [],
+  "pid": 37588,
+  "redirects_drained": true,
+  "acceptance_eligible": false
+}

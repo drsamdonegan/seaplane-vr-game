@@ -1,0 +1,67 @@
+{
+	"test": "SeaplaneVR.Journey.ClientBoarding",
+	"result": "FAIL",
+	"failure": "mapped F did not resume into supported near-approach state",
+	"map": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture",
+	"pid": 37588,
+	"wall_elapsed_s": 1.9304297007620335,
+	"whole_game_acceptance": false,
+	"physical_keyboard_or_psvr2_proof": false,
+	"prompt_pixel_or_headset_legibility_proof": false,
+	"shore_navigation_or_moor_exit_loop_proof": false,
+	"events": [
+		{
+			"event": "active_flat_water_provider_zero_cm_verified",
+			"wall_elapsed_s": 0.75260100141167641,
+			"phase": 0
+		},
+		{
+			"event": "authored_fixture_and_prompt_logic_ready; pixels_unverified",
+			"wall_elapsed_s": 0.75267060101032257,
+			"phase": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 5133,
+			"completed_s": 10.778538819402456
+		},
+		{
+			"event": "key=F event=pressed handled=1",
+			"wall_elapsed_s": 0.75297680124640465,
+			"phase": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 5133,
+			"completed_s": 10.778538819402456
+		},
+		{
+			"event": "resume_press_hold",
+			"wall_elapsed_s": 0.75298669934272766,
+			"phase": 1,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 5133,
+			"completed_s": 10.778538819402456
+		},
+		{
+			"event": "key=F event=released handled=1",
+			"wall_elapsed_s": 1.7543845996260643,
+			"phase": 1,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 5613,
+			"completed_s": 11.780381720513105
+		}
+	]
+}
