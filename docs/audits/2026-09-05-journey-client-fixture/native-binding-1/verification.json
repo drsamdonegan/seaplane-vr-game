@@ -1,0 +1,485 @@
+{
+  "schema": "journey-binding-native-checks-v1",
+  "status": "PASS",
+  "acceptance_eligible": false,
+  "pid": 15200,
+  "started_utc": "2026-09-05T09:13:27.7007022Z",
+  "completed_utc": "2026-09-05T09:14:07.5419895Z",
+  "project": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject",
+  "arguments": [
+    "\"C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject\" /Engine/Maps/Entry -unattended -nop4 -NullRHI -NoHMD -nosplash -stdout -FullStdOutLogOutput -ExecCmds=\"Automation RunTests SeaplaneVR.Journey.GangwayMath+SeaplaneVR.Journey.MooringBinding;Quit\" -ReportExportPath=\"C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-binding\\cycle-1\\report\" -TestExit=\"Automation Test Queue Empty\" -abslog=\"C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-binding\\cycle-1\\unreal.log\""
+  ],
+  "native_exit_code": 0,
+  "timed_out": false,
+  "error": null,
+  "report_fresh": true,
+  "inputs_unchanged": true,
+  "exact_identities": true,
+  "counts_consistent": true,
+  "tests": [
+    {
+      "fullTestPath": "SeaplaneVR.Journey.GangwayMath",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "duration": 0.007584698498249054
+    },
+    {
+      "fullTestPath": "SeaplaneVR.Journey.MooringBinding",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "duration": 0.015415798872709274
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+      "sha256": "ae92f55952a3c9a7def90983fcf5aedce52d8ee8e4565fbd923985e9d9d3e05e"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\run_journey_binding_checks.ps1",
+      "sha256": "1944cfb9aa238ec174a9f52d0ffd0675585e7812c6867f9598749b6ca3bbfb77"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\SeaplaneVREditor.target",
+      "sha256": "d1d94a5d15979c133c9422ccac450ad724e56155c19cb4713bed6b8913df2f19"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVR.dll",
+      "sha256": "9b9eb45371ce3cb6b86ce1a96b073f11d6e36ad674b720427fa6495bfc204f89"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVROpenXRDiagnostics.dll",
+      "sha256": "43763b7fb5e4837aad952a69dbaf896b022d2f6c6463b4914b7c84564f8f88c5"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVRTests.dll",
+      "sha256": "a646d32bcb213cfe8e6cf8510519316910259741303b0a46ee2b12eec6fea9ab"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor.modules",
+      "sha256": "933250f63c02533132216771fdae0a98bddcd9bf87ea6d7ab7df791e5e096dd5"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultEditor.ini",
+      "sha256": "29de25176ec98fd71b9ccb10b94ab6af5a062e43dbe98253433efc2d838fabb4"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultEditorPerProjectUserSettings.ini",
+      "sha256": "fca4a554f7d32ae3d6404e0d6b0914c634325e731e5ddded22ade52b123c2927"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultEngine.ini",
+      "sha256": "a699a41aee806760d36f37a6458e65a694e79bb57f017cd1ac88ffe4b7491806"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultGame.ini",
+      "sha256": "ab87fdcafd3f96ea9e83b9731031fe6dff63b5138c6196340f62c36d760275aa"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultInput.ini",
+      "sha256": "259132c67f0b8b1be7ad5c1641410ead1dc9c74b7dd6744a410b7e76110a14dd"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultScalability.ini",
+      "sha256": "a69ab153395b47a876e1f93cf8e6b1b8259033bed727c64289c429f213e1db0b"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject",
+      "sha256": "827fc1cc44f2123938731226a9e930b6100f2894eba8682d736bf5d95cfbd8a3"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR.Target.cs",
+      "sha256": "bc3f4de358a2e3c496ec2acea55ffbc5640b4010f82fed9c7d32b53c7d91e5e9"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Core\\SeaplaneFlightGameMode.cpp",
+      "sha256": "8492488cd07bd9b6d02a7cce12bae81b786832c19695428c60889c43bab9fc26"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Core\\SeaplaneVRGameModeBase.cpp",
+      "sha256": "e9895672a4295a4173f5020f6e8161ce365ae079658386e03afeb761ecd5466b"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Diagnostics\\SeaplaneNullModeSubsystem.cpp",
+      "sha256": "cbafd04eb9a217dffc64625e994a47110712bff9ace509c3f110bab2c905433b"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\FlightInputRouterComponent.cpp",
+      "sha256": "64011fb5c7acfdb290132d1eff6a7aafd86a718d3be8ceaba66bcbbe8b0d57d0"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneAircraft.cpp",
+      "sha256": "fb4f6839f70b101840b3612524eff3463fdb93cc469a13c2bf5d41a6981df8e0"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneAircraftBodyComponent.cpp",
+      "sha256": "fce4500c32f6f6d16371086a14cdf558efafcec6d4667257ff0b7ed2c4707b08"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneChaosAdapter.cpp",
+      "sha256": "86173b79a330a684ecff07669e1d59f723d8452647bfccf0937851e2914ebf54"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneFlightKernel.cpp",
+      "sha256": "c04c2c4fca7ec5fb3acfad3197d80a303ab8648b1a10e3832780264daec6291d"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneFlightModelComponent.cpp",
+      "sha256": "bb97f72769c793555ae6cecdc22019e6cb334ed23b03d744f67a5ef74fe47cc8"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneFlightRuntime.cpp",
+      "sha256": "63cc30e8704fdd9bdff17887e674511e0712f5521aee37ebe88c96bf9fb13d00"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneFlightSnapshots.cpp",
+      "sha256": "eaade0a3ef667beaef27c09a1855a4a1882bccaec5f3a1b81eaac46c7bd783dd"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneScriptedPilot.cpp",
+      "sha256": "c7e5097254c26d98be3a482b1f1661b3ee2e2bab6f3b66265304b550fbc59fda"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Journey\\JourneyInputConfig.cpp",
+      "sha256": "6abd38dad0a55f079f760bf79832735c36ed7e67b00ab830e45933b71a6664a6"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Journey\\JourneyPromptPresentation.cpp",
+      "sha256": "ea1ac942c3afbe989f8799d856043ccc749a52d3fbebcaa652b70fcfa755682d"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Journey\\SeaplaneAircraftPresentationComponent.cpp",
+      "sha256": "086b09f02d637786eed10c7e88534def03723e847fd2df0c08d0296ca2c5bcb3"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Journey\\SeaplaneGangway.cpp",
+      "sha256": "fbdd9025a6df8d064028a0547ce15d9b72416b413e34cf430a84d07989cae73c"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Journey\\SeaplaneJourneyAircraft.cpp",
+      "sha256": "67eea16a0600bc9497ff21d82c2ab00109330b48a5604f6b333ff7802d87736e"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Journey\\SeaplaneJourneyGameMode.cpp",
+      "sha256": "db2a0536783be117a0d8c85ab2466a206b8acc523ca9617a258011f5efb54931"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Journey\\VRExplorerCharacter.cpp",
+      "sha256": "6b215aed82106d9f5aa232e396a850514cfb9c075a2e4672c93daceed12a42ad"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\SeaplaneVR.cpp",
+      "sha256": "5aea4e05cd3b739e34dffa35bec861f517b5c6168692d9de659b5bd7287da500"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Water\\GeneratedWaterProvider.cpp",
+      "sha256": "a009bb00d0238657268664cdd0f385f6d4bfbf7b37b81463029ea634fb482182"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Water\\SeaplaneHydrodynamicsComponent.cpp",
+      "sha256": "3374c9deae880e2db4d7e45ddecf675e8933ddafc519d22dd3bdbe23354adf7c"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Water\\WaterSurfaceSubsystem.cpp",
+      "sha256": "76f4246fe93ebf7d30aed5c13ebccc8bb760e3c39aa64674657a3a40f995c898"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Water\\WaterWaveFacade.cpp",
+      "sha256": "606d22451530cc3c713bfd4b8ab4306e4b3036a91dc9a2d69f8c0edc63a48add"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Core\\SeaplaneFlightGameMode.h",
+      "sha256": "f1904060ba0c14eec34fd7e6d0dc205340ec616e45677a5f7164445196d76f9e"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Core\\SeaplaneVRGameModeBase.h",
+      "sha256": "4ab0ec08a2e95bf4db23d6310d5ce16bfc862ae228e6da17509d1d78f46c5918"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Diagnostics\\SeaplaneNullModeSubsystem.h",
+      "sha256": "d10394b62c3b23052d75881ddad18107fb131f5ae8a77628d8c056a88423e1c4"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\.gitkeep",
+      "sha256": "764625a41432da9bdf4fa2f11fa2abbca379e23785a4822c827ae5327e53cf90"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\FlightInputRouterComponent.h",
+      "sha256": "a004bd6375bbb6f525cc2482bdae19cb5aa9be3735a56cdc765b4f620a3bcec8"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneAircraft.h",
+      "sha256": "bc60b195883cbd65b3310900a4e677a128d428fd37362e1e2f6bcd4d6892cd9b"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneAircraftBodyComponent.h",
+      "sha256": "1a970f04c2150cd04aa9b44952e90a6bb48f5a8f19143b9f9f244019a6526b77"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneAircraftDataAsset.h",
+      "sha256": "9c79cb4df536e8b3cd5b75e57a1a1f32dea3005fab6f52b5d4bf872044143118"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneChaosAdapter.h",
+      "sha256": "2bb333cfbc751bfdaca80b3fa6a86642659b466a11293a59b9400ec34223e593"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneFlightKernel.h",
+      "sha256": "f02c9da1327ed8741be0546fba8390b27ee113a220e88dda3d23b652f2bc0af5"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneFlightModelComponent.h",
+      "sha256": "fddbf0df4e1147f5058e7011ae1e1f22f646177de495789f655ed66cc426a7f9"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneFlightSnapshots.h",
+      "sha256": "2f979ee0be7ce13937df4ab28f21ffa46e335743178214bd9aabb7ac74ef00e4"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplanePhysicsCommandBridge.h",
+      "sha256": "6f92c03b56637a8513bae4e6461b076bddb0949fb5280901cea6a61e885b752f"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Flight\\SeaplaneScriptedPilot.h",
+      "sha256": "686737b46cae8b945038be2b6b762bce3a29fe2b920a6cd6c489f74ec08674cc"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Interaction\\.gitkeep",
+      "sha256": "b18c08c71e0316cbdd705ffc7e895794680f5ac0085ad8e11f1cfe4022818987"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\JourneyInputConfig.h",
+      "sha256": "f493cbccc5ba440e36f8de4c7710a1e84cfd8692b109826181e5217e1a32fb8c"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\JourneyPromptPresentation.h",
+      "sha256": "605141b59e4b66ef1694586fdf97ce1d194e4e856c7f6f5246d3b1a9b0f7a7a0"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\SeaplaneAircraftPresentationComponent.h",
+      "sha256": "31d591419d485bd277c591cc05a6f2528817aeb8a609dc0d4b04cab49417b4c7"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\SeaplaneGangway.h",
+      "sha256": "7b84b3a46d1c1679b61cd9ce2b7d8b27654c5b26a6931b6cb310ab2c50006161"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\SeaplaneGangwayMath.h",
+      "sha256": "887152880cf23f6b47be9b6cecd8843901bdfb449878430d80897eb28e9034ec"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\SeaplaneJourneyAircraft.h",
+      "sha256": "3ef301cf2e305aa2d663180b33bd6460e090260ee713cf09465894819a879deb"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\SeaplaneJourneyGameMode.h",
+      "sha256": "26f7d9cccfe1238e2cd0b0d288e0d155d4dc446706a3f1504f6129e3a5ae62b4"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\SeaplaneMooringPolicy.h",
+      "sha256": "ca98381a0a30e05df5abc455f8d63ff053e2d338f892dbe9dfb51528f8cc75c8"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\SeaplanePresentationMath.h",
+      "sha256": "bd16baf3aac3be79ff52dbde8969f3e3506c84fb70adafeda99abbd483a4d480"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\SeaplaneSeatMath.h",
+      "sha256": "6a61192622fa3ec9fb3fe0cb0958deaba4ee82b87017c1b3d892ea7304dd2c1a"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Journey\\VRExplorerCharacter.h",
+      "sha256": "fecd374479ef399da0f822b0968d67890f3c34e2377c4b012f7de5f67637f362"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Objectives\\.gitkeep",
+      "sha256": "f9c4d31204ad665eca4b7c3bd0cb7d8575bfe0f97d088e3d3f75294d08fa10a3"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Recovery\\.gitkeep",
+      "sha256": "7f96e046e9a90d5764e2a2f5860f998972687e1f3111ec423678a10be3b888d7"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\SeaplaneVR.h",
+      "sha256": "c4f39773ac5567d3683533e7a1774558ed7037280591fcb46361b39b79e58f56"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\.gitattributes",
+      "sha256": "9824e33211549a1ce6a5015591571be5a23edda3e5925b64e75ed6aed6b58b4b"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\.gitkeep",
+      "sha256": "4b21a4d06391ddd31ee9504a7a424cd32e395aa7492dc66bfd9f00003ee92546"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\FlatWaterProvider.h",
+      "sha256": "1dd91cdec87dbc393a048c0542dc0576d605077256300c408aa7c03e8e61aa14"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\GeneratedWaterProvider.h",
+      "sha256": "f51586c5ac65abca3db2c8bf7c69f1350a98d0c777914f965ef5708c56dc07e1"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\SeaplaneHydrodynamicsComponent.h",
+      "sha256": "8f53c4063039b5135181460af1b63b44158c8190a8c3d3dd3813392587c8bf41"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\SeaplaneWaterClock.h",
+      "sha256": "7f1417a9d51eea91561d5a208ce5d209af4a014eb20da3fba2d5277a6006dfce"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\WaterSurfaceProvider.h",
+      "sha256": "60738c8d4d155f924d68787ab634409689e7b31f73b62307a8dedce8e7ea8b24"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\WaterSurfaceSubsystem.h",
+      "sha256": "801ca33a5b7be07679af452a665f505e7e11511ce42d95e9b773b375f82e7b01"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\WaveEval.generated.h",
+      "sha256": "ad2244ed34dd00cc0d961a8e478e0e67e32ca6bc4880ca8ede6e23563e9d7aac"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\WaveMPCV1.generated.h",
+      "sha256": "97795cfefcaaee85d459a8dcac4463ed1a64c6f22a7fb0f6d79844b408c8d09f"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\Water\\WaveRenderSnapshot.h",
+      "sha256": "0d97dc84dedee13da6fb88ee2eae45b0ac24dfe25ea21bc256b3a2ec9ad98492"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Public\\XR\\.gitkeep",
+      "sha256": "60ef3fec6a5adf009303789cee90e5d2bb8a49056b113f229407694b1c355bc3"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\SeaplaneVR.Build.cs",
+      "sha256": "93c52fb491d5ba8e0ed117da5478ec791e0668b4d5b36e14b2c8a0e399a85b66"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVREditor.Target.cs",
+      "sha256": "a70f3cc4ecde78c44f473985adabd1a5b5582b1130fcd52dfae7ae09f126b48d"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVROpenXRDiagnostics\\Private\\SeaplaneVROpenXRDiagnostics.cpp",
+      "sha256": "d7a71e0b40a54b6ab87af6783aade056a270b86158e28d6d22d653fcf0619647"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVROpenXRDiagnostics\\Public\\SeaplaneOpenXRDiagnostics.h",
+      "sha256": "9b24daa184ed0b000c4d93e3c7bbfec8e8383253d0c210c5bfc82417da8ebe9b"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVROpenXRDiagnostics\\SeaplaneVROpenXRDiagnostics.Build.cs",
+      "sha256": "ceba4cb058c2e93fcd906f2de8c6dfe6d7cb29d677d5a249616a9de57da4e9d4"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Audit\\SeaplaneAuditLibrary.cpp",
+      "sha256": "bc198ae78035bc24c0d53e0c26f5e3a26bb595ceb66fdf38c3916b08d2c214e3"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Audit\\SeaplaneNavigationAuditLibrary.cpp",
+      "sha256": "533d1746816944cde33533755338e4e0902356b77139aab0c92993883f2566a6"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Diagnostics\\NullModeTest.cpp",
+      "sha256": "7c2b3631b8cda044f388575e4fec410fb52ac7c26284d75c13ac727d303cc9ba"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyPilot.h",
+      "sha256": "3b5fedd0aefc96814af683fe5af613b51ac79433b70e37b9a11fba2e9d3c18e5"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyTest.cpp",
+      "sha256": "40dbe1bd9df7d9fece71827f6430fbaf8cf322f8cd2a5db04cb745bbcef8e4d3"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyWorld.cpp",
+      "sha256": "b30ee12a1f9ba23cc6319b496a30c54a0c338dd8423ad8744e3a49241c1efbc8"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightChaosJourneyWorld.h",
+      "sha256": "51dd93a5e05a6aacb906ce2a3f455f9fa59898820e71812b75657d4470ef8617"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Flight\\FlightSmokeTest.cpp",
+      "sha256": "cb860db1e0569fc51ef6c57ed71847ff00bd997b80e760ffdbc5a05cb26eed06"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Input\\InputContractTest.cpp",
+      "sha256": "06c4bdacdf6509eebf5556e3ef6c1cde645eac8f47a667368691169c150d1fd5"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\JourneyClientBoardingTest.cpp",
+      "sha256": "32536e69d0760f8eaf0eadf732391d87ae7b55c27b54b5ec65ac99f5de728fa5"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\SeaplaneGangwayMathTest.cpp",
+      "sha256": "1cba2880a1fbccbb5f874671d952c39c74b4fed623b82595edab83b9d8f8c503"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\SeaplaneMooringBindingTest.cpp",
+      "sha256": "95b11af061c3016aec7d64d594466f77d5a6dcb28c06c4c37546831be6c86225"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\SeaplaneMooringPolicyTest.cpp",
+      "sha256": "e5d9f7597c85f9815910987c2559fd960a418639345382a9a6586d6e44e24974"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\SeaplanePresentationMathTest.cpp",
+      "sha256": "593f75eb0825805a808782346f86da13beb4b83ed0954336855f1e368c6b42e7"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\SeaplaneSeatMathTest.cpp",
+      "sha256": "028400d7803c478d6f22313d0cf35baa17f46ebc1313cfa24fc84b1034e6f6a5"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneChaosAdapterSpikeTest.cpp",
+      "sha256": "c92c7368ea90305b71423240a0825b64eea1caec808f69b377c3283176fb746a"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneChaosRegressionProbe.cpp",
+      "sha256": "fc70c74acaacbd56d18342bd69bb12a11c26885ee62455a4c132a208a4952bd6"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneChaosRegressionTest.cpp",
+      "sha256": "dc3347d7b40cc8e268ce8aef9064ee8138f7a6a63d6377b099912de5ce3d68a8"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneCommandBridgeTest.cpp",
+      "sha256": "3ecf56fec4b185631030d73bdfd956379b18079431e212286de522c2671e135f"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneFlightRuntimeTest.cpp",
+      "sha256": "94b2d7b4e568474fc0e5a67745852a81870abc9b2cdeaee3b2f21c0d7a58a9f6"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\SeaplaneVRTests.cpp",
+      "sha256": "aeb586e2d6ff17a1ed8cf1456286c6a0467dc5c5b6feaf32d541da9bd4648ff0"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Water\\WaterProviderTest.cpp",
+      "sha256": "a2196f747387902622abc9d606c024afd157997841ea0269b96ee073a024e236"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Public\\Audit\\SeaplaneAuditLibrary.h",
+      "sha256": "cbe839a9eb16ecf62fc3e84af1d4ff3695e3ba7068b61c6fe8699189b17747c2"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Public\\Audit\\SeaplaneNavigationAuditLibrary.h",
+      "sha256": "06d02ef29975c846e7332f866376d6ec13a927fe0239ebb136341a021e511db2"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Public\\Physics\\SeaplaneChaosRegressionProbe.h",
+      "sha256": "2809fca4154b5e07221bec601bca20160f5bb6542c027f136fad614fe29e7e2e"
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\SeaplaneVRTests.Build.cs",
+      "sha256": "621c5f927ac44d656fb6e13c4d2ebe24a7c84e65bcc6abcc350ce4ec39cd0cde"
+    }
+  ],
+  "limitations": [
+    "Native component binding and math only; no rendered boarding or physical gangway fixture",
+    "No production island, complete flight journey, PSVR2 input or visual/performance acceptance"
+  ]
+}
