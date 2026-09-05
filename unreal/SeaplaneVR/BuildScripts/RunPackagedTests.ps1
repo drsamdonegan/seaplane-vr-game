@@ -34,6 +34,9 @@ try {
         "-configuration=Development",
         "-build=$GauntletBuild",
         "-test=UE.TargetAutomation",
+        # The old smoke tests spawn their own aircraft. Never start them through the
+        # public Journey default or a FlightGameMode that creates a second aircraft.
+        "-map=/Game/SeaplaneVR/Maps/L_FlightTest?game=/Script/SeaplaneVR.SeaplaneVRGameModeBase",
         "-runtest=$TestFilter",
         "-unattended",
         "-utf8output"
