@@ -254,21 +254,59 @@ def configure_sky(tunables: dict, deleted: list[dict]) -> tuple[object, dict]:
     return sky, readback
 
 
-def configure_sky_dome(deleted: list[dict]) -> dict:
+def configure_sky_dome(tunables: dict, deleted: list[dict]) -> dict:
     del deleted
-    existing = actors()
-    working = choose(existing, ("SkyDome", "ENV_SkySphere"))
-    require(working is not None, "ART_MATCH_GOAL working ENV_SkySphere is absent")
-    meshes = list(working.get_components_by_class(unreal.StaticMeshComponent))
-    require(meshes, "working sky actor has no StaticMeshComponent")
+    cfg = tunables["sky_dome"]
+    sphere = unreal.EditorAssetLibrary.load_asset(cfg["mesh"])
+    require(sphere is not None, "configured sky sphere mesh is missing")
     material = unreal.EditorAssetLibrary.load_asset(SKY_MATERIAL)
     require(material is not None, "MI_Sky_Island is missing")
+    require(material.get_editor_property("parent").get_editor_property("two_sided"),
+            "sky material must render the inside of the sphere")
+
+    # Recover the exact legacy arch accidentally adopted by the old all-actor fallback.
+    # Unknown geometry bearing a sky label is an error, never a candidate or a deletion.
+    legacy_arch = ("/Game/Generated/Island/Geometry/Island_Sectors_SM_Island_Arch."
+                   "Island_Sectors_SM_Island_Arch")
+    named = [actor for actor in actors() if label(actor) in ("SkyDome", "ENV_SkySphere")]
+    candidates, recovered = [], []
+    for actor in named:
+        mesh = component(actor, unreal.StaticMeshComponent)
+        asset = mesh.get_editor_property("static_mesh") if mesh else None
+        path = asset.get_path_name() if asset else None
+        if path == cfg["mesh"]:
+            candidates.append(actor)
+            continue
+        require(path == legacy_arch and label(actor) == "SkyDome" and TAG in actor_tags(actor),
+                "sky-labelled actor has unexpected geometry: " + str(path))
+        rock = unreal.EditorAssetLibrary.load_asset(ROCK_MATERIAL)
+        require(rock is not None, "legacy arch restoration material is missing")
+        actor.set_actor_label("A_Island_Sectors_SM_Island_Arch")
+        actor.set_editor_property("tags", [unreal.Name(value) for value in actor_tags(actor)
+                                           if value != TAG])
+        mesh.set_material(0, rock)
+        mesh.set_collision_profile_name("NoCollision")
+        mesh.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        mesh.set_editor_property("cast_shadow", False)
+        set_actor_visible(actor, False)
+        recovered.append({"label": label(actor), "mesh": path, "hidden": True})
+    require(len(candidates) <= 1, "multiple valid sky spheres require explicit reconciliation")
+    working = candidates[0] if candidates else spawn(unreal.StaticMeshActor, "SkyDome")
+    meshes = list(working.get_components_by_class(unreal.StaticMeshComponent))
+    require(len(meshes) == 1, "sky sphere must have exactly one mesh component")
     before_label = label(working)
     working.set_actor_label("SkyDome")
     add_tag(working)
+    working.set_actor_location(unreal.Vector(*cfg["location_cm"]), False, False)
+    working.set_actor_rotation(unreal.Rotator(), False)
+    working.set_actor_scale3d(unreal.Vector(*([float(cfg["scale"])] * 3)))
     set_actor_visible(working, True)
     for mesh in meshes:
+        mesh.set_static_mesh(sphere)
         mesh.set_material(0, material)
+        mesh.set_collision_profile_name("NoCollision")
+        mesh.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        mesh.set_editor_property("cast_shadow", False)
 
     broken_rows = []
     for actor in actors():
@@ -281,6 +319,8 @@ def configure_sky_dome(deleted: list[dict]) -> dict:
         "label_before": before_label,
         "label_after": label(working),
         "material": material.get_path_name(),
+        "mesh": sphere.get_path_name(),
+        "recovered_legacy": recovered,
         "component_count": len(meshes),
         "scale": [working.get_actor_scale3d().x, working.get_actor_scale3d().y,
                   working.get_actor_scale3d().z],
@@ -419,7 +459,7 @@ def save_and_reopen(level) -> list[dict]:
     return calls
 
 
-def validate_after_reopen() -> dict:
+def validate_after_reopen(tunables: dict) -> dict:
     current = actors()
     directionals = [actor for actor in current
                     if component(actor, unreal.DirectionalLightComponent) is not None]
@@ -440,6 +480,26 @@ def validate_after_reopen() -> dict:
     require(not fills, "named fill actors survived reopen")
     require(required_labels.issubset(generated.keys()),
             "not every lighting actor retained gen:light after reopen")
+    domes = [actor for actor in current if label(actor) == "SkyDome"]
+    require(len(domes) == 1, "reopened sky sphere is not unique")
+    dome = domes[0]
+    mesh = component(dome, unreal.StaticMeshComponent)
+    cfg = tunables["sky_dome"]
+    require(mesh is not None and mesh.get_editor_property("static_mesh").get_path_name() == cfg["mesh"],
+            "reopened sky uses the wrong geometry")
+    scale, location = dome.get_actor_scale3d(), dome.get_actor_location()
+    require(all(abs(value - float(cfg["scale"])) < 0.01 for value in (scale.x, scale.y, scale.z)),
+            "reopened sky scale differs")
+    require(all(abs(value - expected) < 0.01 for value, expected in
+                zip((location.x, location.y, location.z), cfg["location_cm"])),
+            "reopened sky location differs")
+    require(mesh.get_editor_property("visible") and mesh.get_editor_property("render_in_main_pass")
+            and not mesh.get_editor_property("hidden_in_game")
+            and not mesh.get_editor_property("cast_shadow")
+            and mesh.get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION
+            and str(mesh.get_collision_profile_name()) == "NoCollision"
+            and mesh.get_material(0).get_path_name() == SKY_MATERIAL + ".MI_Sky_Island",
+            "reopened sky visibility/material/collision differs")
     perf = [label(actor) for actor in current if "gen:perf" in actor_tags(actor)]
     return {
         "actor_count": len(current),
@@ -449,6 +509,9 @@ def validate_after_reopen() -> dict:
         "named_fills": fills,
         "gen_light": generated,
         "remaining_gen_perf": perf,
+        "sky_geometry_verified": True,
+        "sky_mesh": cfg["mesh"],
+        "sky_scale": float(cfg["scale"]),
     }
 
 
@@ -460,7 +523,7 @@ def main() -> dict:
     remove_named_fills(deleted)
     sun, sun_result = configure_sun(tunables, sun_math, deleted)
     sky, sky_result = configure_sky(tunables, deleted)
-    sky_dome_result = configure_sky_dome(deleted)
+    sky_dome_result = configure_sky_dome(tunables, deleted)
     fog, fog_result = configure_fog(tunables, deleted)
     post, post_result = configure_post(tunables, deleted)
     del sun, fog, post
@@ -473,7 +536,7 @@ def main() -> dict:
     recapture_requests = 1
 
     save_calls = save_and_reopen(level)
-    validation = validate_after_reopen()
+    validation = validate_after_reopen(tunables)
     require(not validation["remaining_gen_perf"], "gen:perf actor remains in L_Island")
     map_file = os.path.join(PROJECT_DIR, "Content", "SeaplaneVR", "Maps", "L_Island.umap")
     csm_value = unreal.SystemLibrary.get_console_variable_int_value(
@@ -531,4 +594,5 @@ else:
         "bearing_deg": RESULT["sun"]["effective_bearing_deg"],
         "map_sha256": RESULT["map"]["sha256"],
     }, sort_keys=True))
-    unreal.SystemLibrary.quit_editor()
+    if __name__ != "__seaplane_mcp_builder__":
+        unreal.SystemLibrary.quit_editor()

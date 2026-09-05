@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -40,10 +41,17 @@ ENV_MATERIALS = "/Game/SeaplaneVR/Environment/Materials"
 PLANE = "/Engine/BasicShapes/Plane.Plane"
 DEFAULT_BUILD_ID = "island-6a94452fb58f8072"
 M_TO_CM = 100.0
+# The pinned FBXs already express metre meshes in centimetres: UnitScaleFactor=1,
+# model LclScaling=100 from Blender FBX_SCALE_NONE. Interchange bakes that transform.
+# This additional offset is identity; applying M_TO_CM here converts them twice.
+FBX_IMPORT_OFFSET_SCALE = 1.0
 
 PROJECT_DIR = os.path.abspath(
     unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))
 GAME_ROOT = os.path.abspath(os.path.join(PROJECT_DIR, "..", ".."))
+IMPORT_RESOLVER_PATH = os.path.join(GAME_ROOT, "scripts", "game", "import_result_resolution.py")
+# Keep completed/failed import observations if a later stage raises. Never put UObjects here.
+IMPORT_RUNS: list[dict] = []
 DEFAULT_BUNDLE = os.path.join(GAME_ROOT, "artifacts", "island", DEFAULT_BUILD_ID)
 BUNDLE = os.path.abspath(os.environ.get("SEAPLANE_ISLAND_BUNDLE", DEFAULT_BUNDLE))
 PHASE = os.environ.get("SEAPLANE_WORLD_PHASE", "build").strip().lower()
@@ -51,6 +59,7 @@ DEFAULT_EVIDENCE = {
     "preflight": os.path.join(GAME_ROOT, "gates", "world_build_preflight.json"),
     "cleanup": os.path.join(GAME_ROOT, "gates", "world_build_cleanup.json"),
     "build": os.path.join(GAME_ROOT, "gates", "world_build.json"),
+    "repair_collision": os.path.join(GAME_ROOT, "gates", "world_collision_repair.json"),
 }
 EVIDENCE = os.path.abspath(
     os.environ.get("SEAPLANE_WORLD_EVIDENCE", DEFAULT_EVIDENCE.get(PHASE, DEFAULT_EVIDENCE["build"])))
@@ -239,8 +248,12 @@ def legacy_reason(actor) -> str | None:
 
 
 def enum_tail(value) -> str:
-    text = str(value)
-    return text.rsplit(".", 1)[-1]
+    # UE 5.8 formats enum text as '<CollisionEnabled.QUERY_ONLY: 1>'. Compare
+    # typed values so punctuation cannot reject a correctly saved collision mode.
+    for name in ("NO_COLLISION", "QUERY_ONLY", "QUERY_AND_PHYSICS"):
+        if value == getattr(unreal.CollisionEnabled, name):
+            return name
+    return "UNRECOGNIZED:" + str(value)
 
 
 def q(value: float, digits: int = 6) -> float:
@@ -512,7 +525,7 @@ def get_fbx_pipeline(source_file: str) -> tuple[object, dict]:
         if not isinstance(pipeline, unreal.InterchangeGenericAssetsPipeline):
             continue
         found_generic = True
-        setp(pipeline, "import_offset_uniform_scale", M_TO_CM, applied)
+        setp(pipeline, "import_offset_uniform_scale", FBX_IMPORT_OFFSET_SCALE, applied)
         setp(pipeline, "scene_name_sub_folder", False, applied)
         setp(pipeline, "asset_type_sub_folders", False, applied)
         setp(pipeline, "use_source_name_for_asset", False, applied, required=False)
@@ -563,10 +576,16 @@ def set_interchange_feature_flag() -> dict:
     return {"cvar": "Interchange.FeatureFlags.Import.FBX", "value": value, "requested": 1}
 
 
-def import_fbx(relative: str, destination: str) -> dict:
+def import_fbx(relative: str, destination: str, source_stem: str,
+               expected_names: list[str]) -> tuple[dict, dict]:
     source = os.path.abspath(os.path.join(BUNDLE, relative.replace("/", os.sep)))
     if not source.startswith(BUNDLE + os.sep) or not os.path.isfile(source):
         fail("invalid FBX source: " + source)
+    # Load this checkout's helper explicitly: UE's isolated interpreter need not put the
+    # script directory on sys.path, and a persistent editor may cache an older module.
+    spec = importlib.util.spec_from_file_location("seaplane_world_import_resolution", IMPORT_RESOLVER_PATH)
+    resolver = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(resolver)
     if not unreal.EditorAssetLibrary.does_directory_exist(destination):
         unreal.EditorAssetLibrary.make_directory(destination)
     override, applied = get_fbx_pipeline(source)
@@ -579,6 +598,16 @@ def import_fbx(relative: str, destination: str) -> dict:
     # Python reserves ``async``; UE's bAsync property is exported as ``async_``.
     task.set_editor_property("async_", False)
     task.set_editor_property("options", override)
+    facts = {
+        "source": relative,
+        "source_sha256": sha256_file(source),
+        "destination": destination,
+        "pipeline": applied,
+        "resolver_sha256": sha256_file(IMPORT_RESOLVER_PATH),
+        "import_offset_uniform_scale": FBX_IMPORT_OFFSET_SCALE,
+        "unit_contract": "pinned FBX centimetres via baked model scale; CSV/manifest metres convert separately",
+    }
+    IMPORT_RUNS.append(facts)
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
     try:
         unreal.InterchangeManager.get_interchange_manager_scripted().wait_until_all_tasks_done(False)
@@ -586,53 +615,20 @@ def import_fbx(relative: str, destination: str) -> dict:
         # AssetImportTask async=False is the primary synchronization.  This call is absent on
         # some Python wrappers, so its absence is diagnostic rather than a failed import.
         pass
-    imported = sorted(str(path) for path in (task.get_editor_property("imported_object_paths") or []))
-    if not imported:
-        unreal.log_warning("WORLD_BUILD imported_object_paths was empty; asset inventory is the gate")
-    return {
-        "source": relative,
-        "source_sha256": sha256_file(source),
-        "destination": destination,
-        "pipeline": applied,
-        "imported_object_paths": imported,
-    }
-
-
-def static_mesh_assets(root: str) -> list[tuple[str, object]]:
-    rows = []
-    for path in unreal.EditorAssetLibrary.list_assets(root, recursive=True, include_folder=False):
-        asset = unreal.EditorAssetLibrary.load_asset(path)
-        if isinstance(asset, unreal.StaticMesh):
-            rows.append((asset.get_path_name(), asset))
-    return sorted(rows, key=lambda row: row[0])
-
-
-def resolve_expected_meshes(root: str, source_stem: str, expected_names: list[str]) -> dict[str, tuple[str, object]]:
-    assets = static_mesh_assets(root)
-    by_normalized: dict[str, list[tuple[str, object]]] = defaultdict(list)
-    prefix = source_stem + "_"
-    for path, asset in assets:
-        name = asset.get_name()
-        normalized = name[len(prefix):] if name.startswith(prefix) else name
-        by_normalized[normalized].append((path, asset))
-    resolved = {}
-    missing = []
-    ambiguous = []
-    for expected in expected_names:
-        candidates = by_normalized.get(expected, [])
-        if not candidates:
-            candidates = [(path, asset) for path, asset in assets
-                          if asset.get_name() == expected or asset.get_name().endswith("_" + expected)]
-        if len(candidates) == 1:
-            resolved[expected] = candidates[0]
-        elif not candidates:
-            missing.append(expected)
-        else:
-            ambiguous.append({"name": expected, "paths": [path for path, _ in candidates]})
-    if missing or ambiguous:
-        fail("imported mesh resolution failed: " + json.dumps(
-            {"root": root, "missing": missing, "ambiguous": ambiguous}, sort_keys=True))
-    return resolved
+    try:
+        facts["imported_object_paths"] = sorted(
+            str(path) for path in (task.get_editor_property("imported_object_paths") or []))
+    except Exception as exc:
+        facts["imported_object_paths_error"] = type(exc).__name__ + ": " + str(exc)
+    facts["imported_object_paths_role"] = "diagnostic_only"
+    try:
+        resolved, resolution = resolver.resolve_import_task(
+            task, destination, source_stem, expected_names, unreal.StaticMesh)
+    except resolver.ImportResultResolutionError as exc:
+        facts["resolution"] = exc.facts
+        raise
+    facts["resolution"] = resolution
+    return facts, resolved
 
 
 def configure_mesh_asset(path: str, mesh, complex_as_simple: bool = True) -> dict:
@@ -683,6 +679,7 @@ def set_actor_tag(actor, tag: str, label: str, folder: str) -> None:
 def set_render_component(component, casts_shadow: bool = True) -> None:
     component.set_visibility(True, True)
     component.set_hidden_in_game(False, True)
+    component.set_collision_profile_name(unreal.Name("NoCollision"))
     component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     errors: list[str] = []
     set_component_property(component, "visible", True, True, errors)
@@ -818,6 +815,13 @@ def deterministic_variant(build_id: str, placement: str, row_index: int, count: 
     return int.from_bytes(raw[:8], byteorder="big", signed=False) % count
 
 
+def instance_transform(position_cm, quat, scale):
+    # UE 5.8's NativeMakeFunc constructor takes FRotator, despite FTransform storing FQuat.
+    # KismetMathLibrary.h: Quat_Rotator is exposed as Quat.rotator().
+    return unreal.Transform(unreal.Vector(*position_cm), unreal.Quat(*quat).rotator(),
+                            unreal.Vector(scale, scale, scale))
+
+
 def transform_signature(position_cm: tuple[float, float, float], quat: tuple[float, float, float, float],
                         scale: float) -> str:
     values = position_cm + quat + (scale,)
@@ -875,9 +879,7 @@ def build_foliage(manifest: dict, resolved: dict[str, tuple[str, object]]) -> tu
                 position = (values["x"] * M_TO_CM, -values["y"] * M_TO_CM, values["z"] * M_TO_CM)
                 quat = reflected_quaternion(values["yaw_deg"], values["tilt_deg"], values["tilt_dir_deg"])
                 variant = variants[deterministic_variant(manifest["build_id"], placement, row_index, len(variants))]
-                transform = unreal.Transform(
-                    unreal.Vector(*position), unreal.Quat(*quat),
-                    unreal.Vector(values["scale"], values["scale"], values["scale"]))
+                transform = instance_transform(position, quat, values["scale"])
                 signature = transform_signature(position, quat, values["scale"])
                 planned[(placement, variant)].append((transform, signature))
                 rows.append(row)
@@ -949,6 +951,7 @@ def build_foliage(manifest: dict, resolved: dict[str, tuple[str, object]]) -> tu
             component.set_editor_property("cast_dynamic_shadow", casts)
         except Exception:
             pass
+        component.set_collision_profile_name(unreal.Name("NoCollision"))
         component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     if len(batches) != len(resolved):
         fail("expected one HISM batch per source prototype: %d != %d" % (len(batches), len(resolved)))
@@ -1041,12 +1044,6 @@ def build(manifest: dict, bundle_facts: dict) -> dict:
         if not unreal.EditorAssetLibrary.does_directory_exist(root):
             unreal.EditorAssetLibrary.make_directory(root)
 
-    imports = [
-        import_fbx("geometry/Island_Sectors.fbx", SECTORS_ROOT),
-        import_fbx(manifest["props"]["file"], PROPS_ROOT),
-        import_fbx(manifest["foliage_sources"]["file"], FOLIAGE_ROOT),
-    ]
-
     render_names = sorted(manifest["render_sectors"])
     geometry_collision_names = sorted(
         row["object"] for row in manifest["collision"]
@@ -1056,11 +1053,14 @@ def build(manifest: dict, bundle_facts: dict) -> dict:
         row["object"] for row in manifest["collision"]
         if row["file"] == manifest["props"]["file"])
     foliage_names = sorted(manifest["foliage_sources"]["objects"])
-    sectors = resolve_expected_meshes(
-        SECTORS_ROOT, "Island_Sectors", render_names + geometry_collision_names)
-    props = resolve_expected_meshes(
-        PROPS_ROOT, "Lagoon_Props", prop_names + prop_collision_names)
-    foliage = resolve_expected_meshes(FOLIAGE_ROOT, "Foliage_Sources", foliage_names)
+    sector_import, sectors = import_fbx(
+        "geometry/Island_Sectors.fbx", SECTORS_ROOT, "Island_Sectors",
+        render_names + geometry_collision_names)
+    prop_import, props = import_fbx(
+        manifest["props"]["file"], PROPS_ROOT, "Lagoon_Props", prop_names + prop_collision_names)
+    foliage_import, foliage = import_fbx(
+        manifest["foliage_sources"]["file"], FOLIAGE_ROOT, "Foliage_Sources", foliage_names)
+    imports = [sector_import, prop_import, foliage_import]
 
     configured_assets = []
     for mapping in (sectors, props, foliage):
@@ -1140,6 +1140,8 @@ def build(manifest: dict, bundle_facts: dict) -> dict:
             "target": "unreal_z_up_centimetres",
             "basis": [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
             "position_scale": M_TO_CM,
+            "fbx_import_offset_scale": FBX_IMPORT_OFFSET_SCALE,
+            "fbx_unit_conversion": "embedded model scale already converts metres to centimetres",
             "rotation_method": "Ru=C*Rb*C",
             "quaternion_precision": 8,
         },
@@ -1191,6 +1193,20 @@ def preflight(manifest: dict, bundle_facts: dict) -> dict:
     }
     if not import_task_contract["blocking"]:
         fail("AssetImportTask async_ null test did not remain false")
+    transform_checks = []
+    for yaw, tilt, direction in ((0.0, 0.0, 0.0), (127.0, 13.0, 41.0)):
+        expected_quat = reflected_quaternion(yaw, tilt, direction)
+        transform = instance_transform((125.0, -340.0, 75.0), expected_quat, 1.25)
+        rotation = transform.get_editor_property("rotation")
+        translation = transform.get_editor_property("translation")
+        scale = transform.get_editor_property("scale3d")
+        actual_quat = [rotation.x, rotation.y, rotation.z, rotation.w]
+        agreement = abs(sum(a * b for a, b in zip(actual_quat, expected_quat))) / math.sqrt(
+            sum(a * a for a in actual_quat) * sum(b * b for b in expected_quat))
+        if agreement < 1.0 - 1e-10 or [translation.x, translation.y, translation.z] != [125.0, -340.0, 75.0] or [scale.x, scale.y, scale.z] != [1.25] * 3:
+            fail("foliage Transform constructor did not preserve translation/rotation/scale")
+        transform_checks.append({"yaw_tilt_direction": [yaw, tilt, direction],
+                                 "quaternion_agreement": agreement, "scale": 1.25})
     pipeline_checks = []
     for relative in (
         "geometry/Island_Sectors.fbx",
@@ -1210,6 +1226,14 @@ def preflight(manifest: dict, bundle_facts: dict) -> dict:
     }
     if not all(required_assets.values()):
         fail("preflight required assets missing: " + json.dumps(required_assets, sort_keys=True))
+    # A saved third-cycle scene can be inspected without reimporting or respawning.
+    # Keep this separate from build success and the still-required repeat-build proof.
+    saved_world_verification = None
+    saved_world_actors = []
+    generated = [actor_record(actor) for actor in editor_actors() if generated_tags(actor)]
+    if len(generated) == sum(EXPECTED_TAG_COUNTS.values()):
+        saved_world_verification, saved_world_actors = verify_generated(
+            manifest, [row for row in generated if row["tag"] == "gen:veg"])
     return {
         "schema_version": SCHEMA_VERSION,
         "phase": "preflight",
@@ -1219,6 +1243,9 @@ def preflight(manifest: dict, bundle_facts: dict) -> dict:
         "map": {"package": MAP, "world_to_metres": 100.0},
         "interchange": interchange,
         "asset_import_task_contract": import_task_contract,
+        "foliage_transform_contract": transform_checks,
+        "saved_world_verification": saved_world_verification,
+        "saved_world_actors": saved_world_actors,
         "pipeline_checks": pipeline_checks,
         "required_assets": required_assets,
         "inventory": inventory(include_all=True),
@@ -1229,14 +1256,67 @@ def preflight(manifest: dict, bundle_facts: dict) -> dict:
     }
 
 
+def repair_render_collision(manifest: dict, bundle_facts: dict) -> dict:
+    """Repair only the 91 saved generated render components; never import or spawn."""
+    level = ensure_level_loaded()
+    before = {row["id"]: row for row in inventory(include_all=True)["actors"]}
+    selected = []
+    render_tags = {"gen:sector", "gen:prop", "gen:veg", "gen:sea"}
+    for actor in editor_actors():
+        tags = generated_tags(actor)
+        if not (set(tags) & render_tags):
+            continue
+        components = static_mesh_components(actor)
+        if len(tags) != 1 or len(components) != 1:
+            fail("unexpected saved render actor shape: " + actor.get_actor_label())
+        selected.append((actor, components[0], tags[0]))
+    counts = Counter(tag for _, _, tag in selected)
+    if dict(counts) != {tag: EXPECTED_TAG_COUNTS[tag] for tag in render_tags}:
+        fail("saved render collision repair scope is not the expected 91 actors")
+    changed = []
+    for actor, component, tag in selected:
+        changed.append({"id": actor_record(actor)["id"], "tag": tag,
+                        "before_profile": str(component.get_collision_profile_name()),
+                        "before_mode": enum_tail(component.get_collision_enabled())})
+        component.set_collision_profile_name(unreal.Name("NoCollision"))
+        component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    save = save_three_and_reopen(level)
+    after = {row["id"]: row for row in inventory(include_all=True)["actors"]}
+    changed_ids = {row["id"] for row in changed}
+    for identifier in before:
+        old, new = dict(before[identifier]), dict(after.get(identifier, {}))
+        if identifier in changed_ids:
+            old.pop("collision_enabled", None)
+            new.pop("collision_enabled", None)
+        if old != new:
+            fail("collision repair changed another recorded property: " + identifier)
+    if set(before) != set(after):
+        fail("collision repair changed the actor inventory")
+    for actor in editor_actors():
+        row = actor_record(actor)
+        if row["id"] in changed_ids:
+            component = static_mesh_components(actor)[0]
+            if str(component.get_collision_profile_name()) != "NoCollision":
+                fail("NoCollision profile did not persist: " + row["id"])
+    verification, generated = verify_generated(manifest, [row for row in after.values() if row.get("tag") == "gen:veg"])
+    map_file = os.path.join(PROJECT_DIR, "Content", "SeaplaneVR", "Maps", "L_Island.umap")
+    return {"schema_version": SCHEMA_VERSION, "phase": "repair_collision", "ok": True,
+            "result": "PASS", "bundle": bundle_facts, "changed": changed, "save": save,
+            "verification": verification, "actors": generated,
+            "map": {"package": MAP, "sha256": sha256_file(map_file)},
+            "build_repeat_acceptance": "UNVERIFIED; this was a bounded saved-scene repair, not a rebuild"}
+
+
 def main() -> dict:
-    if PHASE not in {"preflight", "cleanup", "build"}:
-        fail("SEAPLANE_WORLD_PHASE must be preflight, cleanup, or build; got " + PHASE)
+    if PHASE not in {"preflight", "cleanup", "build", "repair_collision"}:
+        fail("unsupported SEAPLANE_WORLD_PHASE: " + PHASE)
     manifest, bundle_facts = load_manifest()
     if PHASE == "preflight":
         return preflight(manifest, bundle_facts)
     if PHASE == "cleanup":
         return cleanup(manifest, bundle_facts)
+    if PHASE == "repair_collision":
+        return repair_render_collision(manifest, bundle_facts)
     return build(manifest, bundle_facts)
 
 
@@ -1251,6 +1331,7 @@ except Exception as exc:
         "bundle_path": BUNDLE,
         "error": str(exc),
         "traceback": traceback.format_exc(),
+        "imports": {"runs": IMPORT_RUNS},
     }
     write_json(EVIDENCE, RESULT)
     unreal.log_error("WORLD_BUILD_FAILED " + json.dumps(

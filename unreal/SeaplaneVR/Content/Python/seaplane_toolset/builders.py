@@ -87,6 +87,12 @@ def _inputs(operation, bundle_id):
         source.append(ROOT / "scripts" / "aircraft" / "build_s21.py")
         inputs = [ROOT / "exports" / "aircraft" / name for name in ("S21_L0.fbx", "S21_L0.json")]
         inputs.append(ROOT / "scripts" / "aircraft" / "s21_params.json")
+    elif operation == "restore_lighting":
+        script = SCRIPT_ROOT / "apply_lighting.py"
+        source.append(ROOT / "scripts" / "unity_bridge" / "sun_math.py")
+        inputs = [SCRIPT_ROOT / "game_tunables.json"]
+        environment = {"SEAPLANE_LIGHTING_TUNABLES": str(inputs[0]),
+                       "SEAPLANE_LIGHTING_BEARING_OVERRIDE": ""}
     else:
         script = SCRIPT_ROOT / "build_island_level.py"
         bundle = _inside(ROOT / "artifacts" / "island" / _identifier(bundle_id), ROOT / "artifacts" / "island")
@@ -147,6 +153,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
     _write(receipt_path, receipt)
     if script:
         evidence_key = ("SEAPLANE_AIRCRAFT_IMPORT_EVIDENCE" if operation == "import_s21_l0"
+                        else "SEAPLANE_LIGHTING_EVIDENCE" if operation == "restore_lighting"
                         else "SEAPLANE_WORLD_EVIDENCE")
         environment[evidence_key] = str(raw)
     previous = {key: os.environ.get(key) for key in environment}
@@ -165,7 +172,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
         receipt["after"] = _snapshot()
         _require(_hashes(source) == source_hashes and _hashes(inputs) == input_hashes,
                  "Source or input files changed during the operation")
-        if bundle:
+        if bundle or operation == "restore_lighting":
             _require(receipt["after"]["map"] == MAP, "Builder did not leave L_Island loaded")
         receipt["status"] = "PASS"
     except Exception as error:
@@ -194,6 +201,18 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def inspect_editor(run_id: str) -> str:
         """Read current map, selected actor paths and dirty packages into a fresh run receipt."""
         return _run("inspect_editor", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def repair_collision_island(run_id: str, bundle_id: str) -> str:
+        """Repair NoCollision profiles on exactly 91 existing generated render actors, save/reopen; no imports/spawns."""
+        return _run("repair_collision_island", run_id, bundle_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def restore_lighting(run_id: str) -> str:
+        """Reapply the canonical shared lighting rig from fixed game tunables, save/reopen; no per-shot overrides."""
+        return _run("restore_lighting", run_id)
 
     @toolset_registry.tool_call
     @staticmethod

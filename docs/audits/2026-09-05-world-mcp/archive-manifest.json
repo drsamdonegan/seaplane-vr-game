@@ -1,0 +1,801 @@
+{
+  "schema_version": 1,
+  "status": "HISTORICAL_CHECKPOINT",
+  "archived_utc": "2026-09-05T02:54:06.386816+00:00",
+  "map_sha256_before_p1c": "71cff45f5fc07c2ee2bcab250a79f7a0492b0c7ee82831d6260289ef93d39d6d",
+  "capture_completed_at": "2026-09-05T02:46:38.1022929Z",
+  "capture_status_meaning": "PASS means capture pipeline completion; images are a visual regression",
+  "bundle_id": "island-6a94452fb58f8072",
+  "operational_observations": {
+    "repair_changed_actor_count": 91,
+    "generated_actor_count": 138,
+    "foliage_instance_count": 20271,
+    "hism_batch_count": 41,
+    "counts_by_tag": {
+      "gen:colq": 44,
+      "gen:colv": 3,
+      "gen:prop": 26,
+      "gen:sea": 2,
+      "gen:sector": 22,
+      "gen:veg": 41
+    },
+    "save_and_reopen": {
+      "calls": [
+        {
+          "method": "save_current_level",
+          "ok": true,
+          "returned": true
+        },
+        {
+          "method": "save_map",
+          "ok": true,
+          "returned": true
+        },
+        {
+          "method": "save_dirty_packages",
+          "ok": true,
+          "returned": true
+        }
+      ],
+      "reopened": true
+    },
+    "repeat_build_acceptance": "UNVERIFIED; this was a bounded saved-scene repair, not a rebuild"
+  },
+  "lighting_sky_selection_diagnostic": {
+    "broken_geometry": [
+      {
+        "hidden": true,
+        "label": "ENV_SkyDome"
+      }
+    ],
+    "component_count": 1,
+    "label_after": "SkyDome",
+    "label_before": "A_Island_Sectors_SM_Island_Arch",
+    "material": "/Game/SeaplaneVR/Environment/Materials/MI_Sky_Island.MI_Sky_Island",
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "acceptance": {
+    "WORLD.build": "UNVERIFIED",
+    "repeat_build": "UNVERIFIED",
+    "sector_LODs": "UNVERIFIED",
+    "navigation": "UNVERIFIED",
+    "G-VISUAL": "FAIL / visual regression",
+    "G-JOURNEY": "UNVERIFIED"
+  },
+  "limitations": [
+    "Historical bytes, not a current map proof after P1.C/source edits",
+    "No FBX, uasset, umap, executable or full material source copied",
+    "No new engine/MCP/test execution by this archive task",
+    "Collision profile counts are not walking/boarding/navigation proof",
+    "Lighting receipt PASS does not establish correct sky geometry or visual quality"
+  ],
+  "receipts": [
+    {
+      "run_id": "p1b-r1-build",
+      "operation": "build_island",
+      "status": "FAIL",
+      "acceptance_eligible": false,
+      "pid": 20876,
+      "started_utc": "2026-09-05T02:15:56.346352+00:00",
+      "completed_utc": "2026-09-05T02:16:49.185959+00:00",
+      "error": "RuntimeError: imported sector bounds prove wrong scale/basis: actual=[[-2500000.0, -2572320.0, -459634.812], [2500000.0, 2427680.25, 626564.938]] expected=[[-25000.0, -25723.199462890625, -4596.35009765625], [25000.0, 24276.800537109375, 6265.650177001953]] max_error_cm=2546596.801"
+    },
+    {
+      "run_id": "p1b-r1-build-inspect",
+      "operation": "inspect_editor",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 20876,
+      "started_utc": "2026-09-05T02:15:41.347496+00:00",
+      "completed_utc": "2026-09-05T02:15:41.349498+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r1-cleanup",
+      "operation": "cleanup_island",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 32736,
+      "started_utc": "2026-09-05T02:13:17.801416+00:00",
+      "completed_utc": "2026-09-05T02:13:19.485488+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r1-inspect",
+      "operation": "inspect_editor",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 32736,
+      "started_utc": "2026-09-05T02:12:20.465040+00:00",
+      "completed_utc": "2026-09-05T02:12:20.468043+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r1-preflight",
+      "operation": "preflight_island",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 32736,
+      "started_utc": "2026-09-05T02:12:35.010155+00:00",
+      "completed_utc": "2026-09-05T02:12:35.963069+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r2-build",
+      "operation": "build_island",
+      "status": "FAIL",
+      "acceptance_eligible": false,
+      "pid": 24112,
+      "started_utc": "2026-09-05T02:22:14.221185+00:00",
+      "completed_utc": "2026-09-05T02:23:14.410008+00:00",
+      "error": "TypeError: Transform: Failed to convert parameter 'rotation' when calling function 'KismetMathLibrary.MakeTransform' on 'Default__KismetMathLibrary'\n  TypeError: NativizeProperty: Cannot nativize 'Quat' as 'Rotation' (StructProperty)\n    TypeError: NativizeStructInstance: Cannot nativize 'Quat' as 'Rotator'"
+    },
+    {
+      "run_id": "p1b-r2-build-inspect",
+      "operation": "inspect_editor",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 24112,
+      "started_utc": "2026-09-05T02:22:13.435472+00:00",
+      "completed_utc": "2026-09-05T02:22:13.438475+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r2-cleanup",
+      "operation": "cleanup_island",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 20876,
+      "started_utc": "2026-09-05T02:20:19.618060+00:00",
+      "completed_utc": "2026-09-05T02:20:21.163464+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r2-failed-inspect",
+      "operation": "inspect_editor",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 24112,
+      "started_utc": "2026-09-05T02:24:46.962184+00:00",
+      "completed_utc": "2026-09-05T02:24:46.964185+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r2-inspect",
+      "operation": "inspect_editor",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 20876,
+      "started_utc": "2026-09-05T02:19:14.608651+00:00",
+      "completed_utc": "2026-09-05T02:19:14.610653+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r2-preflight",
+      "operation": "preflight_island",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 20876,
+      "started_utc": "2026-09-05T02:19:53.465874+00:00",
+      "completed_utc": "2026-09-05T02:19:54.371803+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r3-build",
+      "operation": "build_island",
+      "status": "FAIL",
+      "acceptance_eligible": false,
+      "pid": 35444,
+      "started_utc": "2026-09-05T02:29:43.964665+00:00",
+      "completed_utc": "2026-09-05T02:30:35.044460+00:00",
+      "error": "RuntimeError: COLQ does not reopen QueryOnly: GEN_Collision_COLQ_SM_Island_Arch QUERY_ONLY: 1>"
+    },
+    {
+      "run_id": "p1b-r3-build-inspect",
+      "operation": "inspect_editor",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 35444,
+      "started_utc": "2026-09-05T02:29:43.178952+00:00",
+      "completed_utc": "2026-09-05T02:29:43.180954+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r3-cleanup",
+      "operation": "cleanup_island",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 34368,
+      "started_utc": "2026-09-05T02:27:58.433560+00:00",
+      "completed_utc": "2026-09-05T02:27:59.981967+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r3-failed-inspect",
+      "operation": "inspect_editor",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 35444,
+      "started_utc": "2026-09-05T02:32:13.003555+00:00",
+      "completed_utc": "2026-09-05T02:32:13.006557+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r3-inspect",
+      "operation": "inspect_editor",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 34368,
+      "started_utc": "2026-09-05T02:27:36.211210+00:00",
+      "completed_utc": "2026-09-05T02:27:36.213212+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r3-preflight",
+      "operation": "preflight_island",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 34368,
+      "started_utc": "2026-09-05T02:27:37.025948+00:00",
+      "completed_utc": "2026-09-05T02:27:38.016313+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-r3-saved-verification",
+      "operation": "preflight_island",
+      "status": "FAIL",
+      "acceptance_eligible": false,
+      "pid": 35444,
+      "started_utc": "2026-09-05T02:34:01.632719+00:00",
+      "completed_utc": "2026-09-05T02:34:02.658420+00:00",
+      "error": "RuntimeError: render/generated actor retained collision: GEN_Prop_SM_BeachTent QUERY_AND_PHYSICS"
+    },
+    {
+      "run_id": "p1b-render-collision-repair",
+      "operation": "repair_collision_island",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 34140,
+      "started_utc": "2026-09-05T02:39:55.796833+00:00",
+      "completed_utc": "2026-09-05T02:39:58.131728+00:00",
+      "error": null
+    },
+    {
+      "run_id": "p1b-shared-lighting",
+      "operation": "restore_lighting",
+      "status": "PASS",
+      "acceptance_eligible": false,
+      "pid": 34140,
+      "started_utc": "2026-09-05T02:40:11.786890+00:00",
+      "completed_utc": "2026-09-05T02:40:12.874426+00:00",
+      "error": null
+    }
+  ],
+  "binding_checks": [
+    {
+      "run_id": "p1b-r1-build",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-r1-cleanup",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-r1-preflight",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-r2-build",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-r2-cleanup",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-r2-preflight",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-r3-build",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-r3-cleanup",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-r3-preflight",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-r3-saved-verification",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-render-collision-repair",
+      "builder_sha256_matches_receipt": true
+    },
+    {
+      "run_id": "p1b-shared-lighting",
+      "builder_sha256_matches_receipt": true
+    }
+  ],
+  "file_count": 67,
+  "total_bytes": 11396948,
+  "files": [
+    {
+      "archive_path": "artifacts/island/island-6a94452fb58f8072/SHA256SUMS",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\island\\island-6a94452fb58f8072\\SHA256SUMS",
+      "bytes": 4182,
+      "sha256": "6394f89721c192f8ef960e615cb2ad1505ecb88189ff9e10fb8007d6da957462",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "artifacts/island/island-6a94452fb58f8072/manifest.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\island\\island-6a94452fb58f8072\\manifest.json",
+      "bytes": 58086,
+      "sha256": "9d1cf418f373f8f6630a8f61fb94535032c0489ddbb1e346736d147b74125559",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/lighting.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\lighting.json",
+      "bytes": 6867,
+      "sha256": "5de13cdafc8e8e31e008859db960075b609e9312454d1a69c6972ba413b790c0",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/lighting.mcp-publication.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\lighting.mcp-publication.json",
+      "bytes": 364,
+      "sha256": "7b4db409d6b3e2277498dd4f93f85f13f4ba12b61511cc91a2ede5376a46b0ea",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r1-build-inspect/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r1-build-inspect\\receipt.json",
+      "bytes": 1544,
+      "sha256": "1ea6c18a852da57a2166c5f88affa45730bd10da77e27f1c32345b5027f3cdd9",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r1-build/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r1-build\\builder.json",
+      "bytes": 72646,
+      "sha256": "0656bd81b3e4d63b40c866026d1e731ce53937bbbcaa8cff731e6be79fe9ea78",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r1-build/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r1-build\\receipt.json",
+      "bytes": 8906,
+      "sha256": "5fd68812e69a3cae975beb68b03404bba65fdc028c448248d103c261e5b7eee4",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r1-cleanup/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r1-cleanup\\builder.json",
+      "bytes": 150464,
+      "sha256": "d55b81b8d2cf4c3488cf9452235aa53a0a783cd34d634b6a6f3419889d562b78",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r1-cleanup/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r1-cleanup\\receipt.json",
+      "bytes": 8775,
+      "sha256": "c2bc32584606d5c8d4bca5e07f70b432ed2efac0cbd2b4100b4eeca2f0815bfb",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r1-inspect/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r1-inspect\\receipt.json",
+      "bytes": 1532,
+      "sha256": "2ef9cc41a6b6371d8ca15e24da1c66d5df3056a86240622e24e75e565f3e98d9",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r1-preflight/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r1-preflight\\builder.json",
+      "bytes": 310487,
+      "sha256": "4f901d67a890834d9f83aa64189495dc7b518af544bdd6d4891871475be6c85e",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r1-preflight/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r1-preflight\\receipt.json",
+      "bytes": 8783,
+      "sha256": "3a90be6b7ed454948c07b3cf15e8a9a5f371af678351b9dec5c97f60c56d963b",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r2-build-inspect/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r2-build-inspect\\receipt.json",
+      "bytes": 1544,
+      "sha256": "eed9e54d5c4815b6e16bdcc8061e9e63931c738026bea85b444520adcef864cf",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r2-build/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r2-build\\builder.json",
+      "bytes": 72940,
+      "sha256": "be01ea1a8a76d6237aad676d7d09f125422227549c30d67ecf13b80415d1e302",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r2-build/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r2-build\\receipt.json",
+      "bytes": 8934,
+      "sha256": "cbd928727d421f661aa424156cdc6a25dca433f40a45c39422cc216ad43cdaba",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r2-cleanup/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r2-cleanup\\builder.json",
+      "bytes": 150056,
+      "sha256": "f6798e7fdd4562497a25807d3d281b6302c1f358a54d71fd0aaa944bb358d447",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r2-cleanup/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r2-cleanup\\receipt.json",
+      "bytes": 8775,
+      "sha256": "55ee21b5dbf42b3ddb9cc914fa8705055fe4b71dabae754f405698fdb601217d",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r2-failed-inspect/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r2-failed-inspect\\receipt.json",
+      "bytes": 1638,
+      "sha256": "29dc1d3f4691108b7b030da408894acf2369e97f368be751f6851974164dd079",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r2-inspect/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r2-inspect\\receipt.json",
+      "bytes": 1532,
+      "sha256": "92e03b853bcbf8db9767ad3c535264c502c70c3df73f0c90cd03b584bf6a37d5",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r2-preflight/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r2-preflight\\builder.json",
+      "bytes": 304957,
+      "sha256": "5fc408ab4f0159a3adc957111365a3f9de4c757cf0b5aa993aef658691f7a328",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r2-preflight/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r2-preflight\\receipt.json",
+      "bytes": 8783,
+      "sha256": "10f032babd7a715b97201682043f4542446361e46bdfd86880164ce5ab4aaaee",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-build-inspect/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-build-inspect\\receipt.json",
+      "bytes": 1544,
+      "sha256": "cd74c3d4a7d38f4a9f2594fc27ca1757cf9ee06e9fb78e8910fb7924e0b87f5d",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-build/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-build\\builder.json",
+      "bytes": 72640,
+      "sha256": "8216de11450035e727e16ce1b0dd6ae8b0b3c580da913e238016c7d3c7b4bd6b",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-build/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-build\\receipt.json",
+      "bytes": 8718,
+      "sha256": "f6aeab36deb2a8f4ed978c317ed6e635c9d93cdbcd65322a7fec69d78ca31288",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-cleanup/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-cleanup\\builder.json",
+      "bytes": 150056,
+      "sha256": "f6798e7fdd4562497a25807d3d281b6302c1f358a54d71fd0aaa944bb358d447",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-cleanup/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-cleanup\\receipt.json",
+      "bytes": 8775,
+      "sha256": "6d0f565966e50e6fce92b4557ff975907c5d86e1ecf674c5d7319df5f59c6c7a",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-failed-inspect/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-failed-inspect\\receipt.json",
+      "bytes": 1546,
+      "sha256": "c44701e0d11e8bb77f467b0ebd57557a77f6765a0833584b33eb34e164f8b22f",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-inspect/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-inspect\\receipt.json",
+      "bytes": 1532,
+      "sha256": "a4c687f4432fd10db7e524c234cecc8415e87398d159e7956f0c585ab19c1652",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-preflight/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-preflight\\builder.json",
+      "bytes": 305312,
+      "sha256": "cf09b9ca866c0720a9a4eec17c8acb615f56ce029168b3c2a3a96a32a01353e9",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-preflight/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-preflight\\receipt.json",
+      "bytes": 8783,
+      "sha256": "e4038b0d6da88620c11e120cce7b5c0c1c5a0d4d599314a37ba390f6678679ed",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-saved-verification/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-saved-verification\\builder.json",
+      "bytes": 1434,
+      "sha256": "83176af2f9c0f7468762147fd2d5db3fa782f3b798e07125c5d5706fb789f843",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-r3-saved-verification/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-r3-saved-verification\\receipt.json",
+      "bytes": 8638,
+      "sha256": "0627effbcf2d2c443315fc29a7da00d88f32cf140b475559a23c021ff30fb520",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-render-collision-repair/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-render-collision-repair\\builder.json",
+      "bytes": 137502,
+      "sha256": "9eaa6ab8a1544f3f1657d1cbd472a6b2819d2b2e33f364cabc46e1d331469f13",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-render-collision-repair/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-render-collision-repair\\receipt.json",
+      "bytes": 8823,
+      "sha256": "393235e49d2d3d6ffaead66a00fd8aa0a0d08a69e5f20fdf15e83528a89b50f4",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-shared-lighting/builder.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-shared-lighting\\builder.json",
+      "bytes": 6867,
+      "sha256": "5de13cdafc8e8e31e008859db960075b609e9312454d1a69c6972ba413b790c0",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/mcp/p1b-shared-lighting/receipt.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p1b-shared-lighting\\receipt.json",
+      "bytes": 2092,
+      "sha256": "3b80b7bd91ecf51f5ee07fec7b5ddcfc5a5217ba1e1d06a3220fc0ad7d1380f2",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r1-build-inspect-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r1-build-inspect-response.json",
+      "bytes": 1689,
+      "sha256": "f74106daafb20ab4435e9ae597580a7df3cfdd4ef4a8c737225653a6bd81daa5",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r1-build-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r1-build-response.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r1-cleanup-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r1-cleanup-response.json",
+      "bytes": 9272,
+      "sha256": "790b74207e1926a942b591a2b7db973ea40d0a71d82fdb8f8205c75066dcc3a9",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r1-inspect-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r1-inspect-response.json",
+      "bytes": 1677,
+      "sha256": "4423eb7d142ae4d110fb1bc4a83e78610652ee1a6975da7f0b635a87a688dcfb",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r1-preflight-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r1-preflight-response.json",
+      "bytes": 9280,
+      "sha256": "aa9ffd3d3d92f4cc69b302ee3435215c5636400cc521af8a58106ca582ea573f",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r2-build-inspect-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r2-build-inspect-response.json",
+      "bytes": 1689,
+      "sha256": "f5d66bebf8f855854ef4aaa89d3ee7ca28d1de798b1110fe52b84938125b81f9",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r2-build-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r2-build-response.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r2-cleanup-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r2-cleanup-response.json",
+      "bytes": 9272,
+      "sha256": "4846da49f3422a74f3eab10371f0ea4a8d57e21213c0ceae6dde11bbad8fcae9",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r2-failed-inspect-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r2-failed-inspect-response.json",
+      "bytes": 1759,
+      "sha256": "528ce91cdcdd69a72d7a2de316eb51bdd0a1a09d2e712f4fc8c5ee20de036dde",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r2-inspect-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r2-inspect-response.json",
+      "bytes": 1677,
+      "sha256": "27af6a7d3efa1d90d1bb5a2f9db989a8f8ba7071b56b2e77c8fdef35f4467988",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r2-preflight-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r2-preflight-response.json",
+      "bytes": 9280,
+      "sha256": "c4c6e3be8c6fa7d0bccdbfbb1af815864f039b25cdf9f9dab817cf64417ebd9f",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r3-build-inspect-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r3-build-inspect-response.json",
+      "bytes": 1689,
+      "sha256": "005eb59073ff59f64d6d828426c6f340cc2f1f201a74c1a525780b00c4ba8ec3",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r3-build-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r3-build-response.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r3-cleanup-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r3-cleanup-response.json",
+      "bytes": 9272,
+      "sha256": "ceb1b00fdf21c0209912c292c4707d332170a88b33f6c741eddc83b9c924040f",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r3-failed-inspect-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r3-failed-inspect-response.json",
+      "bytes": 1691,
+      "sha256": "7b450903843f9c0c90e0e4b565aab2a3cab5ad57a291244cdffda3642fa4028a",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r3-inspect-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r3-inspect-response.json",
+      "bytes": 1677,
+      "sha256": "9c224a463b564bad0ff5513f278e8185c98cc4da9f794571c8ed9aa4fb03e30d",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r3-preflight-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r3-preflight-response.json",
+      "bytes": 9280,
+      "sha256": "2cd7f04b35587ebd478abb9ffb3b1abb9f7d00b89851d5475864d2c34313e3d7",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-r3-saved-verification-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-r3-saved-verification-response.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-render-collision-repair-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-render-collision-repair-response.json",
+      "bytes": 9320,
+      "sha256": "6fa6790434d3ba4079ceaefaa932f5e3762bd1677969bfdb82370daf6bef94fd",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-repair-inspect-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-repair-inspect-response.json",
+      "bytes": 1685,
+      "sha256": "4cc6e8b74a52d10bd91d948310fe2a4c2ba19621f48820506a38d1a5cf6cec30",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "gates/p1b-shared-lighting-response.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p1b-shared-lighting-response.json",
+      "bytes": 2259,
+      "sha256": "4dc7d16c8a606b9fda4d146149e748c6758ca4a4d1929ab9a8de09358e19f272",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "renders/game/_manifest.json",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\renders\\game\\_manifest.json",
+      "bytes": 359433,
+      "sha256": "927f0c9080be0373ae1ed647604bcf8d9a3a1b38c2b6355e9a9fe073cb05493f",
+      "source_status": "matches live source at collector time"
+    },
+    {
+      "archive_path": "renders/game/ue01-cove-from-water.png",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\renders\\game\\ue01-cove-from-water.png",
+      "bytes": 2945262,
+      "sha256": "97845a24c6686c240fc97f62fa1e8b499f749876c0281db3a6e3b10a225f382a",
+      "source_status": "matches live source at collector time"
+    },
+    {
+      "archive_path": "renders/game/ue02-island-from-sea.png",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\renders\\game\\ue02-island-from-sea.png",
+      "bytes": 2291239,
+      "sha256": "d3ff8b89558a78694e9fab1cfd1e15b0b99301a6ec817aa973538fae03581ab7",
+      "source_status": "matches live source at collector time"
+    },
+    {
+      "archive_path": "renders/game/ue03-aerial-into-cove.png",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\renders\\game\\ue03-aerial-into-cove.png",
+      "bytes": 2958466,
+      "sha256": "6a0298349e7d7e0159e16cdcdf7993572991119229aff10edefe18ae1acef682",
+      "source_status": "matches live source at collector time"
+    },
+    {
+      "archive_path": "scripts/game/logs/capture-LS_Shot_ue01_cove_from_water-20260905-124238506.stderr.log",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\capture-LS_Shot_ue01_cove_from_water-20260905-124238506.stderr.log",
+      "bytes": 138,
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "scripts/game/logs/capture-LS_Shot_ue01_cove_from_water-20260905-124238506.stdout.log",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\capture-LS_Shot_ue01_cove_from_water-20260905-124238506.stdout.log",
+      "bytes": 281294,
+      "sha256": "a7f4fd43ef3544ca0d91702e65a068a89fdf622a5245b349adcce61f8d34e873",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "scripts/game/logs/capture-LS_Shot_ue02_island_from_sea-20260905-124238506.stderr.log",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\capture-LS_Shot_ue02_island_from_sea-20260905-124238506.stderr.log",
+      "bytes": 138,
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "scripts/game/logs/capture-LS_Shot_ue02_island_from_sea-20260905-124238506.stdout.log",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\capture-LS_Shot_ue02_island_from_sea-20260905-124238506.stdout.log",
+      "bytes": 281512,
+      "sha256": "d7f582142ac7e0c49d740a29e7afe7a48546d044a98d3fd5d45c658baf6be1af",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "scripts/game/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-124238506.stderr.log",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\capture-LS_Shot_ue03_aerial_into_cove-20260905-124238506.stderr.log",
+      "bytes": 138,
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    },
+    {
+      "archive_path": "scripts/game/logs/capture-LS_Shot_ue03_aerial_into_cove-20260905-124238506.stdout.log",
+      "source_path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\logs\\capture-LS_Shot_ue03_aerial_into_cove-20260905-124238506.stdout.log",
+      "bytes": 280803,
+      "sha256": "d63739f86efd2f76e23b9ed068a15a9f57489fcbe177fdb6f8ed7396fd16e988",
+      "source_status": "source/read/copy/read hashes matched at archival"
+    }
+  ]
+}
