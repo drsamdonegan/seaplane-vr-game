@@ -96,6 +96,14 @@ def _inputs(operation, bundle_id):
         data = json.loads(profile.read_text(encoding="utf-8"))
         folder = ROOT / "artifacts/navigation/island-nav-900x30-runtime-v1"
         inputs = [profile]
+        recovery = SCRIPT_ROOT / "navigation_profiles/nav_first_2_recovery.json"
+        _require(_hash(recovery) == "41217b552e01a9838bc2f339aaac9cbda9d5eb2401bebbdfb8737ec6d752c80d",
+                 "Reviewed navigation recovery plan changed")
+        inputs.append(recovery)
+        for name, expected in json.loads(recovery.read_text(encoding="utf-8"))["archive_sha256"].items():
+            path = _inside(ROOT / name, ROOT)
+            _require(_hash(path) == expected, "Archived failed navigation evidence changed")
+            inputs.append(path)
         for name, expected in data["source_pins"].items():
             path = _inside(folder / name, folder)
             _require(_hash(path) == expected, "Frozen navigation input changed: " + name)
