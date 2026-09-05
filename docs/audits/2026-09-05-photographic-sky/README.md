@@ -23,8 +23,10 @@ No material graph or Blueprint changed, so no graph/Blueprint compilation was re
 
 Editor PID 5124 saved and closed normally. The capture transaction
 `_capture-20260905-144315035` completed all three independent game processes, with matching
-saved inputs and clean capture logs. A separate fresh editor parameter audit remains due;
-the fresh game images already demonstrate the persisted texture replacement.
+saved inputs and clean capture logs. Fresh editor PID 13520 then confirmed the new SkyTex
+asset, brightness 1.55 and tint (0.93,0.99,1.16,1) through native MCP getters, and closed
+normally. The three raw getter receipts extend the archive to 61 payloads. Full horizon,
+sun alignment and moving stereo visual review remain pending.
 The legacy diagnostic reports 18 failures; its missing identity and obsolete composition
 rules prevent treating it as a complete product score. No thresholds were changed.
 
