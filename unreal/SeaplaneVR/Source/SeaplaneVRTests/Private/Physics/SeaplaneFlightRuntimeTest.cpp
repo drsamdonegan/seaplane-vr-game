@@ -3,6 +3,8 @@
 #include "Flight/SeaplaneAircraftBodyComponent.h"
 #include "Flight/SeaplaneAircraftDataAsset.h"
 #include "Flight/FlightInputRouterComponent.h"
+#include "Flight/SeaplaneFlightSnapshots.h"
+#include <limits>
 #include "Engine/World.h"
 #include "Engine/Engine.h"
 #include "GameFramework/Actor.h"
@@ -35,6 +37,30 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
     auto* Data = NewObject<USeaplaneAircraftDataAsset>(Actor);
     Data->MassKg=1000; Data->ThrustMaxN=1000; Data->ThrustFalloff=0;
     Data->CL0=0; Data->CD0=0; Data->InducedK=0; Data->Cm0=0;
+    Data->MaxPitchTrim=0.2f; Data->PitchTrimPerSecond=0.04f;
+    namespace Kernel = SeaplaneFlightKernel;
+    Kernel::FTuningSnapshot Tuning; FString TuningError;
+    TestTrue(TEXT("Trim limits copied from the aircraft data snapshot"),
+        SeaplaneFlightSnapshots::CopyTuningOnGameThread(*Data,Tuning,TuningError)
+        && Tuning.MaxPitchTrim==0.2f && Tuning.PitchTrimPerSecond==0.04f);
+    Kernel::FControlState TrimState; Kernel::FCommand TrimInput, Applied;
+    TrimInput.PitchTrimRate=1;
+    TestTrue(TEXT("Trim helper advances a neutral elevator bias"),
+        Kernel::AdvanceControls(TrimInput,Tuning,1.0,TrimState,Applied) && FMath::Abs(Applied.Pitch-0.04f)<1e-6);
+    Kernel::FRigidState DryState; DryState.LinearVelocityWorldMps={40,0,0};
+    Kernel::FWaterSnapshot DryWater; DryWater.Kind=Kernel::EWaterKind::Disabled;
+    Kernel::FOutput NeutralForce, TrimForce;
+    TestTrue(TEXT("Nose-up trim changes the aerodynamic pitch moment, with no camera/pose change"),
+        Kernel::Evaluate(DryState,{},Tuning,DryWater,0,0.01,NeutralForce)
+        && Kernel::Evaluate(DryState,Applied,Tuning,DryWater,0,0.01,TrimForce)
+        && TrimForce.TorqueWorldNm.Y<NeutralForce.TorqueWorldNm.Y);
+    const double HeldTrim=TrimState.PitchTrim;
+    TrimInput.PitchTrimRate=std::numeric_limits<float>::quiet_NaN();
+    TestFalse(TEXT("Invalid trim cannot alter persistent state"), Kernel::AdvanceControls(TrimInput,Tuning,0.01,TrimState,Applied));
+    TestTrue(TEXT("Failed trim update is atomic"), TrimState.PitchTrim==HeldTrim && Applied.Pitch==0);
+    TrimInput={};
+    TestFalse(TEXT("Invalid solver delta rejected"), Kernel::AdvanceControls(TrimInput,Tuning,0,TrimState,Applied));
+    TestTrue(TEXT("Trim tuning refuses negative limits"), [&]() { auto Bad=Tuning; Bad.MaxPitchTrim=-1; return !Kernel::ValidateTuning(Bad); }());
     auto* Router = NewObject<UFlightInputRouterComponent>(Actor);
     Actor->AddInstanceComponent(Router); Router->RegisterComponent();
     auto* Flight = NewObject<USeaplaneFlightModelComponent>(Actor);
@@ -82,6 +108,37 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
     TestTrue(TEXT("Fresh command wakes a real sleeping body and accelerates"),
         Flight->GetTelemetry().bCompletedPhysicsValid && !Flight->GetTelemetry().bSleeping
         && Body->GetPhysicsLinearVelocity().X>1.0);
+    // Real router -> POD packet -> solver-owned trim, measured against completed
+    // Chaos time across three frame intervals (never game/wall time).
+    Router->SetThrottle(0); Router->SetEngineRunning(false); Router->SetPitchTrimRate(1);
+    const double TrimStart=Flight->GetTelemetry().CompletedSimulationTimeSeconds;
+    for (const float Dt : {1.0f/30.0f,1.0f/60.0f,1.0f/120.0f})
+        for (int I=0;I<12;++I) Tick(Dt);
+    const float ActualTrim=Flight->GetTelemetry().PitchTrim;
+    TestTrue(TEXT("Actual trim integrates configured rate once per completed solver delta"),
+        FMath::Abs(ActualTrim-(Flight->GetTelemetry().CompletedSimulationTimeSeconds-TrimStart)*0.04)<1e-5
+        && ActualTrim>0.02f && Flight->GetTelemetry().EffectivePitch==ActualTrim);
+    Router->SetPitchTrimRate(0);
+    for (int I=0;I<30;++I) Tick();
+    TestEqual(TEXT("Releasing trim holds the mechanical setting"),Flight->GetTelemetry().PitchTrim,ActualTrim);
+    Router->SetPitch(-1); Tick();
+    TestEqual(TEXT("Full opposite stick overrides nose-up trim"),Flight->GetTelemetry().EffectivePitch,-1.0f);
+    Router->SetPitch(1); Tick();
+    TestEqual(TEXT("Full nose-up stick retains full authority"),Flight->GetTelemetry().EffectivePitch,1.0f);
+    Router->SetPitch(0); Router->SetPitchTrimRate(1);
+    for (int I=0;I<360;++I) Tick();
+    TestEqual(TEXT("Trim stops at configured upper limit"),Flight->GetTelemetry().PitchTrim,Data->MaxPitchTrim);
+    Flight->RequestNeutralReset(); Tick();
+    TestTrue(TEXT("Focus/control reset stops trim rate but preserves mechanical trim"),
+        Router->GetPitchTrimRate()==0 && !Flight->GetTelemetry().bControlsReady
+        && Flight->GetTelemetry().PitchTrim==Data->MaxPitchTrim);
+    Tick(); for (int I=0;I<30;++I) Tick();
+    TestEqual(TEXT("Neutral resumed commands do not restart held trim"),Flight->GetTelemetry().PitchTrim,Data->MaxPitchTrim);
+    Router->SetPitchTrimRate(-1);
+    for (int I=0;I<660;++I) Tick();
+    TestEqual(TEXT("Trim moves nose down and stops at lower limit"),Flight->GetTelemetry().PitchTrim,-Data->MaxPitchTrim);
+    AddInfo(FString::Printf(TEXT("TRIM_SOLVER_PASS mixed_delta_trim=%.6f limits=+/-%.3f rate=%.3f focus_retains=true"),
+        ActualTrim,Data->MaxPitchTrim,Data->PitchTrimPerSecond));
     // The managed body invokes retirement BEFORE TermBody. Its replacement must
     // start a new identity and cannot inherit the previous throttle/engine command.
     Body->RecreatePhysicsState();
@@ -90,7 +147,8 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
     const auto Recreated=Flight->GetCompletedPhysicsStep();
     TestTrue(TEXT("Body recreation publishes a new generation under neutral reset"),
         Recreated.BodyGeneration>Reset.BodyGeneration && Flight->GetTelemetry().bCompletedPhysicsValid
-        && !Flight->GetTelemetry().bControlsReady && Flight->GetTelemetry().ThrustN==0);
+        && !Flight->GetTelemetry().bControlsReady && Flight->GetTelemetry().ThrustN==0
+        && Flight->GetTelemetry().PitchTrim==0 && Router->GetPitchTrimRate()==0);
     TestTrue(TEXT("Component retirement detaches synchronously before world teardown"),Flight->RetirePhysics());
     Actor->Destroy();
     GEngine->DestroyWorldContext(World);

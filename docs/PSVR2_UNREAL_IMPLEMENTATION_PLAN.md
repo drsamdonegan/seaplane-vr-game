@@ -1,7 +1,9 @@
 # PSVR2 PC Seaplane VR — implementation and verification plan
 
-Status (2026-09-05): runtime engineering contract; Unreal prototype/scaffold and a diagnostic
-package exist, but the complete playable PSVR2 journey is not verified. Live status:
+Status (2026-09-06): runtime engineering contract; a production shore-start package exists,
+and rendered boarding plus pitch-trim controls pass scoped development tests. The complete
+playable PSVR2 journey and visual target remain unverified. Latest control evidence:
+[pitch trim audit](audits/2026-09-06-pitch-trim/README.md). Live status:
 [GAME-STATE](../../Seaplanes/docs/goals/GAME-STATE.md). Audit:
 [2026-09-05 execution audit](audits/2026-09-05-execution-audit.md).
 
@@ -839,6 +841,34 @@ Provide left-handed swaps and avoid requiring simultaneous face buttons that are
 - If controller pose becomes invalid while holding a primary control, freeze the last valid value briefly, then blend safely toward neutral; never inject a large spike.
 - Releasing the control lets its visual return according to the modeled mechanism while trim remains separate.
 - Basic vibration pulses indicate contact, detent, engine ignition, stall buffet, and impact within comfort limits.
+
+### 10.5 Pitch trim runtime contract (6 September implementation)
+
+`TrimUp` / `TrimDown` supply a normalized rate through the sole aircraft input router
+and validated POD command. Both held buttons cancel. The Chaos callback owns
+`FControlState.PitchTrim` for one body generation and advances it using each real solver
+delta. Data Asset candidates are `MaxPitchTrim=0.25` and `PitchTrimPerSecond=0.05` in
+normalized elevator units; these are game tuning candidates, not measured S.21 hardware.
+The neutral elevator receives that bias, blended as `stick + trim*(1-abs(stick))` so both
+full-stick endpoints keep full authority. Trim does not change the camera or set attitude.
+This control-bias approximation follows the purpose of relieving sustained pitch-control
+pressure described in the [FAA Airplane Flying Handbook, chapter 3](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/04_afh_ch3.pdf).
+
+Release, expiry, menu, loss of focus and control ownership changes stop the rate and
+retain the mechanical setting. Resume requires actual key/button release before a new
+trim press. Body recreation starts at zero; a future explicit aircraft recovery must
+define and test its trim reset too. Completed physics outputs publish the setting and
+effective elevator to telemetry; the cockpit text reports that applied setting as a
+percentage of normalized elevator travel. Desktop keys are PageUp/PageDown; the current
+VR recipe maps right B/left Y, pending actual PSVR2 interaction-profile proof. The old
+immediate diagnostic path is outside this production trim implementation.
+
+Verify rate versus completed time at multiple frame intervals, both stops, neutral hold,
+full-stick override, malformed/expired commands, retained trim across neutral reset and
+zero on body recreation. The rendered ClientBoarding scenario additionally exercises
+mapped up/down, simultaneous cancellation, release, menu with trim held, resume with
+that key still held, and a fresh release/press. These checks do not replace cruise-trim
+stability, physical Sense input or headset readability acceptance.
 
 ---
 

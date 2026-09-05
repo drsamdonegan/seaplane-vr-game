@@ -1,0 +1,28 @@
+{
+  "schema": "journey-client-launch-v1",
+  "result": "FAIL",
+  "acceptance_eligible": false,
+  "campaign": "journey-trim-p2-20260906",
+  "cycle": 1,
+  "run_id": "journey-trim-p2-20260906-c1",
+  "test": "SeaplaneVR.Journey.ClientBoarding",
+  "project": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject",
+  "fixture_audit": "gates/mcp/p2-trim1-fixture-audit/builder.json",
+  "process_started": false,
+  "pid": null,
+  "native_exit_code": null,
+  "timed_out": false,
+  "launch_utc": null,
+  "completed_utc": "2026-09-05T18:22:09.4611342Z",
+  "inputs": [],
+  "outputs": [],
+  "inputs_unchanged": false,
+  "error": "Cannot find path 'C:\\Program Files\\Epic Games\\UE_5.8\\Binaries\\Win64\\UnrealEditor.exe' because it does not exist.",
+  "finalization_errors": [],
+  "redirects_drained": false,
+  "limits": [
+    "Explicit flat software input/boarding fixture only; no PSVR2, shore, departure or visual-quality acceptance.",
+    "The actual rendered window must be foreground and focused; the launcher does not manipulate focus.",
+    "Sources and loaded assets are frozen during this attempt; compiled source provenance is also owned by the preceding build receipt."
+  ]
+}

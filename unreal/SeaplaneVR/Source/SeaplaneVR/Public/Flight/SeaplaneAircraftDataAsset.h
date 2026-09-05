@@ -111,6 +111,10 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float WaterQuadDragCdA = 0.01f;       // per wet probe: 0.5 rho CdA v^2
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float MaxProbeForceN = 60000.0f;      // clamp, keeps a bad frame from launching the hull
 
+    // Rate-limited elevator bias. Candidate defaults, not calibrated S.21 trim hardware.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Controls|Trim", meta=(ClampMin="0", ClampMax="1")) float MaxPitchTrim = 0.25f;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Controls|Trim", meta=(ClampMin="0", ClampMax="1")) float PitchTrimPerSecond = 0.05f;
+
     // ---- limits --------------------------------------------------------------------------------
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Limits") float MaxControlDeflectionDeg = 20.0f;
 };

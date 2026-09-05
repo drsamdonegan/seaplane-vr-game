@@ -79,6 +79,17 @@ bool FSeaplaneBridgeValidityTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("Finite normalized bounded-duration packet accepted"), IsPacketValid(P));
     P.Controls.Roll = std::numeric_limits<float>::quiet_NaN();
     TestFalse(TEXT("NaN command rejected"), IsPacketValid(P));
+    P = Packet(ECommandKind::Continuous, 1, 1); P.Controls.PitchTrimRate = 1;
+    TestTrue(TEXT("Trim-only continuous input is valid and wakes a sleeping body"), IsPacketValid(P) && !IsNeutral(P.Controls));
+    P.Kind = ECommandKind::Reset;
+    TestFalse(TEXT("A neutral reset cannot carry a trim rate"), IsPacketValid(P));
+    P.Kind = ECommandKind::ResumeNeutral;
+    TestFalse(TEXT("A neutral resume cannot carry a trim rate"), IsPacketValid(P));
+    P.Kind = ECommandKind::Continuous; P.Controls.PitchTrimRate = 1.001f;
+    TestFalse(TEXT("Out-of-range trim rate rejected"), IsPacketValid(P));
+    P.Controls.PitchTrimRate = std::numeric_limits<float>::quiet_NaN();
+    TestFalse(TEXT("NaN trim rate rejected by both command validators"),
+        IsPacketValid(P) || SeaplaneFlightKernel::ValidateCommand(P.Controls));
     P = Packet(ECommandKind::Continuous, 1, 1); P.Controls.Throttle = 1.001f;
     TestFalse(TEXT("Out-of-range command rejected rather than silently clamped"), IsPacketValid(P));
     P = Packet(ECommandKind::Reset, 1, 1); P.Controls.bEngine = true;
@@ -92,6 +103,13 @@ bool FSeaplaneBridgeValidityTest::RunTest(const FString& Parameters)
     SeaplaneFlightKernel::FCommand Controls;
     TestFalse(TEXT("Expired command fails closed"), State.Read(1.21, Controls));
     TestTrue(TEXT("Expired controls are neutral"), IsNeutral(Controls));
+    State.Consume(Packet(ECommandKind::Reset, 3, 4), 1.21);
+    State.Consume(Packet(ECommandKind::ResumeNeutral, 3, 5), 1.21);
+    P = Packet(ECommandKind::Continuous, 3, 6); P.Controls.PitchTrimRate = 1;
+    P.SampleSimulationTimeSeconds = 1.21; P.ValidUntilSimulationTimeSeconds = 1.4;
+    TestTrue(TEXT("Trim command delivered before expiry"), State.Consume(P, 1.21) && State.Read(1.3, Controls) && Controls.PitchTrimRate==1);
+    TestFalse(TEXT("Lost producer expires a held trim command"), State.Read(1.41, Controls));
+    TestTrue(TEXT("Expired trim rate is zero"), Controls.PitchTrimRate==0);
     P = Packet(ECommandKind::Reset, 3, 4); P.BodyGeneration = 8;
     TestFalse(TEXT("Recreated body cannot receive the previous adapter's packet"), State.Consume(P, 1));
     TestTrue(TEXT("Body mismatch recorded"), (State.Faults & Bits(EFault::WrongBody)) != 0);

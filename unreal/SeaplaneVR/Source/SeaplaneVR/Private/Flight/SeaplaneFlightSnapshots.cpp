@@ -55,6 +55,8 @@ bool SeaplaneFlightSnapshots::CopyTuningOnGameThread(const USeaplaneAircraftData
     Candidate.WaterQuadDragCdA=Data.WaterQuadDragCdA;
     Candidate.MaxProbeForceN=Data.MaxProbeForceN;
     Candidate.MaxControlDeflectionDeg=Data.MaxControlDeflectionDeg;
+    Candidate.MaxPitchTrim=Data.MaxPitchTrim;
+    Candidate.PitchTrimPerSecond=Data.PitchTrimPerSecond;
     Candidate.HullHalfExtentM={Data.HullHalfExtentM.X,Data.HullHalfExtentM.Y,Data.HullHalfExtentM.Z};
     Candidate.PanelCount=static_cast<std::uint32_t>(Data.WaterPanels.Num());
     Candidate.CurveCount=static_cast<std::uint32_t>(Data.PlaningLiftCurve.Num());

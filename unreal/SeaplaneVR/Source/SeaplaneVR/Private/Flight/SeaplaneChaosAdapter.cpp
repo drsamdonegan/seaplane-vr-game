@@ -135,9 +135,15 @@ private:
         Body.AngularVelocityWorldRadps = ToSI(Handle->W());
         // A reset/invalid/expired command means neutral controls. Passive hydro/aero
         // still runs; reset is not an instruction to remove buoyancy or teleport a body.
-        if (!Kernel::Evaluate(Body, Controls, Tuning, Water, Time, Dt, Pending.Kernel)
+        auto CandidateControls = ControlState;
+        Kernel::FCommand AppliedControls;
+        if (!Kernel::AdvanceControls(Controls, Tuning, Dt, CandidateControls, AppliedControls)
+            || !Kernel::Evaluate(Body, AppliedControls, Tuning, Water, Time, Dt, Pending.Kernel)
             || !FiniteVector(Pending.Kernel.ForceWorldN) || !FiniteVector(Pending.Kernel.TorqueWorldNm))
         { Commands.Fault(EFault::InvalidKernelOutput); Pending.Kernel = {}; FinishMetadata(); return; }
+        ControlState = CandidateControls;
+        Pending.PitchTrim = static_cast<float>(ControlState.PitchTrim);
+        Pending.EffectivePitch = AppliedControls.Pitch;
         // Keep a sleeping, neutral body stable. Telemetry still describes a real
         // completed callback; no force was submitted and bAppliedForce stays false.
         // Moving water is explicitly unsupported by this default-flat registration.
@@ -198,6 +204,7 @@ private:
                 Commands.Fault(EFault::BodyUnavailable);
             }
     }
+    Kernel::FControlState ControlState{}; // solver thread only, lives for one body generation
     void FinishMetadata()
     {
         Pending.BodyGeneration = Commands.BodyGeneration;

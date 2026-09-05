@@ -38,6 +38,8 @@ struct FSeaplaneFlightTelemetry
     UPROPERTY(BlueprintReadOnly, Category = "Flight") float PitchDeg = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") float RollDeg = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") float HeadingDeg = 0.0f;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Controls") float PitchTrim = 0.0f;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Controls") float EffectivePitch = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") float ThrustN = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") float LiftN = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight|Water") float BuoyancyN = 0.0f;

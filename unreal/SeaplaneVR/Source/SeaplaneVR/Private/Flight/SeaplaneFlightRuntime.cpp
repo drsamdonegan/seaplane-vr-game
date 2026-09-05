@@ -72,7 +72,7 @@ void USeaplaneFlightModelComponent::RequestNeutralReset()
     if (Input)
     {
         Input->SetPitch(0); Input->SetRoll(0); Input->SetYaw(0);
-        Input->SetThrottle(0); Input->SetEngineRunning(false);
+        Input->SetThrottle(0); Input->SetEngineRunning(false); Input->SetPitchTrimRate(0);
     }
     bResetRequested = true; Telemetry.bControlsReady = false;
     if (Body && Body->IsSimulatingPhysics()) Body->WakeAllRigidBodies();
@@ -87,7 +87,7 @@ bool USeaplaneFlightModelComponent::RetirePhysics()
     if (Input)
     {
         Input->SetPitch(0); Input->SetRoll(0); Input->SetYaw(0);
-        Input->SetThrottle(0); Input->SetEngineRunning(false);
+        Input->SetThrottle(0); Input->SetEngineRunning(false); Input->SetPitchTrimRate(0);
     }
     Retirements.Add(MoveTemp(Ticket));
     Adapter.Reset();
@@ -178,6 +178,7 @@ void USeaplaneFlightModelComponent::TickSolverPath()
             Packet.Controls.Pitch = Input->GetPitch(); Packet.Controls.Roll = Input->GetRoll();
             Packet.Controls.Yaw = Input->GetYaw(); Packet.Controls.Throttle = Input->GetThrottle();
             Packet.Controls.bEngine = Input->IsEngineRunning();
+            Packet.Controls.PitchTrimRate = Input->GetPitchTrimRate();
         }
         if (!IsNeutral(Packet.Controls)) Body->WakeAllRigidBodies();
     }
@@ -229,6 +230,7 @@ void USeaplaneFlightModelComponent::PublishAfterPhysics()
     Telemetry.AlphaDeg = Vb.Size() > 0.5 ? FMath::RadiansToDegrees(FMath::Atan2(-Vb.Z, FMath::Max(Vb.X, 0.1))) : 0;
     Telemetry.BetaDeg = Vb.Size() > 0.5 ? FMath::RadiansToDegrees(FMath::Atan2(Vb.Y, FMath::Max(Vb.X, 0.1))) : 0;
     Telemetry.ThrustN = K.ThrustN; Telemetry.LiftN = K.LiftN;
+    Telemetry.PitchTrim = Step.PitchTrim; Telemetry.EffectivePitch = Step.EffectivePitch;
     Telemetry.BuoyancyN = K.BuoyancyN; Telemetry.PlaningLiftN = K.PlaningLiftN;
     Telemetry.WaterFormAndSkinDragN = K.WaterFormAndSkinDragN;
     Telemetry.DisplacedVolumeM3 = K.DisplacedVolumeM3; Telemetry.WettedAreaM2 = K.WettedAreaM2;

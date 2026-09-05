@@ -120,6 +120,7 @@ private:
     FVector2D MoveAxis = FVector2D::ZeroVector;
     FVector2D FlightAxis = FVector2D::ZeroVector;
     float TurnAxis = 0, YawAxis = 0, ThrottleRate = 0;
+    int32 LastDisplayedTrimPercent = 0;
     float GripValues[2] = {0, 0};
     bool bActionDown[20] = {};
     bool bAnalogReleaseRequired[20] = {};

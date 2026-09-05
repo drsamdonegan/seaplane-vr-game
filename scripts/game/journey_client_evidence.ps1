@@ -126,7 +126,7 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
     Assert-JourneyEvidence ($events.Count -gt 1) 'Client event proof missing'
     $names = @($events | ForEach-Object { Assert-JourneyFields $_ @('event'); $_.event })
     Assert-JourneyEvidence ($names -ccontains 'active_flat_water_provider_zero_cm_verified' -and
-        $names[-1] -ceq 'PASS_authored_fixture_mapped_boarding_calibration_and_neutral_control_release') 'Actual water/terminal boarding proof absent'
+        $names[-1] -ceq 'PASS_mapped_boarding_trim_both_directions_cancel_hold_context_reset_and_rearm') 'Actual water/terminal boarding proof absent'
     $completed = [regex]::Matches($Log, 'LogAutomationController:.*Test Completed\. Result=\{([^}]+)\} Name=\{[^}]+\} Path=\{([^}]+)\}')
     Assert-JourneyEvidence ($completed.Count -eq 1 -and $completed[0].Groups[1].Value -ceq 'Success' -and
         $completed[0].Groups[2].Value -ceq $identity) 'Native log exact Automation completion missing/substituted'

@@ -54,7 +54,9 @@ enum class EBoardingProbe : uint8
 {
     Prerequisites, InitialRelease, ResumeHeld, ResumeReleased, BoardHeld, BoardReleased,
     ConfirmHeld, ConfirmReleased, PitchHeld, PitchReleased,
-    ObstructionHeld, ObstructionReleased, Raising, FocusLossRequested, FocusStopped
+    ObstructionHeld, ObstructionReleased, Raising, FocusLossRequested, FocusStopped,
+    TrimUpHeld, TrimBothHeld, TrimDownHeld, TrimReleased, TrimMenuHeld,
+    TrimResumeHeld, TrimResumeReleased, TrimFreshRelease, TrimRepress, TrimFinalRelease
 };
 
 UWorld* JourneyClientWorld()
@@ -106,6 +108,9 @@ struct FBoardingProbe
     FTransform InitialViewAnchor = FTransform::Identity;
     double InitialStableWall = -1, InitialStableWorld = -1;
     bool bFHeld = false, bSHeld = false, bLeftHeld = false, bGangwayProbe = false;
+    bool bTrimUpHeld = false, bTrimDownHeld = false, bMenuHeld = false;
+    float TrimAtPhase = 0;
+    bool bTrimSampled = false;
     uint64 LastStoppedFrame = 0;
     int32 StoppedFrameCount = 0;
     TArray<TSharedPtr<FJsonValue>> Events;
@@ -210,6 +215,9 @@ struct FBoardingProbe
             Row->SetNumberField(TEXT("epoch"), static_cast<double>(Step.Epoch));
             Row->SetNumberField(TEXT("completed_sequence"), static_cast<double>(Step.CallbackSequence));
             Row->SetNumberField(TEXT("completed_s"), Step.SimulationTimeSeconds + Step.DeltaSeconds);
+            Row->SetNumberField(TEXT("trim_rate"), Aircraft->InputRouter->GetPitchTrimRate());
+            Row->SetNumberField(TEXT("pitch_trim"), Aircraft->FlightModel->GetTelemetry().PitchTrim);
+            Row->SetNumberField(TEXT("effective_pitch"), Aircraft->FlightModel->GetTelemetry().EffectivePitch);
         }
         if (bGangwayProbe)
         {
@@ -245,6 +253,9 @@ struct FBoardingProbe
         if (Key == EKeys::F) bFHeld = bPressed;
         if (Key == EKeys::S) bSHeld = bPressed;
         if (Key == EKeys::LeftMouseButton) bLeftHeld = bPressed;
+        if (Key == EKeys::PageUp) bTrimUpHeld = bPressed;
+        if (Key == EKeys::PageDown) bTrimDownHeld = bPressed;
+        if (Key == EKeys::Escape) bMenuHeld = bPressed;
         Record(FString::Printf(TEXT("key=%s event=%s handled=%d"), *Key.ToString(),
             bPressed ? TEXT("pressed") : TEXT("released"), bHandled));
     }
@@ -259,6 +270,9 @@ struct FBoardingProbe
         if (bFHeld) Key(EKeys::F, false);
         if (bSHeld) Key(EKeys::S, false);
         if (bLeftHeld) Key(EKeys::LeftMouseButton, false);
+        if (bTrimUpHeld) Key(EKeys::PageUp, false);
+        if (bTrimDownHeld) Key(EKeys::PageDown, false);
+        if (bMenuHeld) Key(EKeys::Escape, false);
         if (OwnedObstacle.IsValid()) OwnedObstacle->Destroy();
         if (!Failure.IsEmpty()) Test->AddError(Failure);
         const auto Result = MakeShared<FJsonObject>();
@@ -405,6 +419,7 @@ bool FRunJourneyClientBoarding::Update()
         // public release event before asking the runtime's raw-release barrier
         // to accept a new press; never write KeyState or bypass the action route.
         State->Key(EKeys::F, false);
+        State->Key(EKeys::PageUp, false); State->Key(EKeys::PageDown, false);
         State->InitialReleaseFrame = GFrameCounter;
         State->InitialViewAnchor = State->Explorer->HMD->GetRelativeTransform();
         State->InitialStableWall = Now;
@@ -575,8 +590,11 @@ bool FRunJourneyClientBoarding::Update()
                 return Fail(TEXT("mapped seated pitch did not return to neutral on key release"));
             if (!State->bGangwayProbe)
             {
-                State->Record(TEXT("PASS_authored_fixture_mapped_boarding_calibration_and_neutral_control_release"));
-                return State->Finish(Test, true);
+                State->Record(TEXT("mapped_boarding_calibration_and_neutral_control_release_passed"));
+                State->TrimAtPhase = Telemetry.PitchTrim;
+                State->Key(EKeys::PageUp, true);
+                State->Advance(EBoardingProbe::TrimUpHeld, TEXT("mapped_trim_up_hold"));
+                break;
             }
             FString Reason;
             if (!State->Gangway.IsValid() || !State->Gangway->IsBoardPoseReady(Reason) || !Explorer->IsGangwayOperatorReady())
@@ -599,6 +617,98 @@ bool FRunJourneyClientBoarding::Update()
             State->ObstaclePath = Box->GetPathName();
             State->Key(EKeys::LeftMouseButton, true);
             State->Advance(EBoardingProbe::ObstructionHeld, TEXT("actual_query_obstruction_inserted_raise_press"));
+        }
+        break;
+    case EBoardingProbe::TrimUpHeld:
+        if (Since >= 0.6)
+        {
+            if (Journey != EExplorerState::Seated || Aircraft->InputRouter->GetPitchTrimRate()!=1
+                || Telemetry.PitchTrim<State->TrimAtPhase+0.005f || FMath::Abs(Telemetry.EffectivePitch-Telemetry.PitchTrim)>1e-5)
+                return Fail(TEXT("mapped PageUp did not change the solver elevator bias"));
+            State->Key(EKeys::PageDown,true); State->bTrimSampled=false;
+            State->Advance(EBoardingProbe::TrimBothHeld,TEXT("both_mapped_trim_buttons_held"));
+        }
+        break;
+    case EBoardingProbe::TrimBothHeld:
+        if (Since>=0.15 && !State->bTrimSampled)
+        { State->TrimAtPhase=Telemetry.PitchTrim; State->bTrimSampled=true; }
+        if (Since>=0.4)
+        {
+            if (Aircraft->InputRouter->GetPitchTrimRate()!=0 || FMath::Abs(Telemetry.PitchTrim-State->TrimAtPhase)>1e-6)
+                return Fail(TEXT("opposing mapped trim buttons did not cancel and hold trim"));
+            State->Key(EKeys::PageUp,false);
+            State->Advance(EBoardingProbe::TrimDownHeld,TEXT("mapped_trim_down_hold"));
+        }
+        break;
+    case EBoardingProbe::TrimDownHeld:
+        if (Since>=0.6)
+        {
+            if (Aircraft->InputRouter->GetPitchTrimRate()!=-1 || Telemetry.PitchTrim>State->TrimAtPhase-0.005f)
+                return Fail(TEXT("mapped PageDown did not decrease solver trim"));
+            State->Key(EKeys::PageDown,false); State->bTrimSampled=false;
+            State->Advance(EBoardingProbe::TrimReleased,TEXT("mapped_trim_release"));
+        }
+        break;
+    case EBoardingProbe::TrimReleased:
+    case EBoardingProbe::TrimFinalRelease:
+        if (Since>=0.15 && !State->bTrimSampled)
+        { State->TrimAtPhase=Telemetry.PitchTrim; State->bTrimSampled=true; }
+        if (Since>=0.4)
+        {
+            if (Aircraft->InputRouter->GetPitchTrimRate()!=0 || FMath::Abs(Telemetry.PitchTrim-State->TrimAtPhase)>1e-6)
+                return Fail(TEXT("released mapped trim drifted"));
+            if (State->Phase==EBoardingProbe::TrimFinalRelease)
+            {
+                State->Record(TEXT("PASS_mapped_boarding_trim_both_directions_cancel_hold_context_reset_and_rearm"));
+                return State->Finish(Test,true);
+            }
+            State->Key(EKeys::PageUp,true); State->Key(EKeys::Escape,true); State->bTrimSampled=false;
+            State->Advance(EBoardingProbe::TrimMenuHeld,TEXT("mapped_menu_with_trim_held"));
+        }
+        break;
+    case EBoardingProbe::TrimMenuHeld:
+        if (Since>=0.2 && !State->bTrimSampled)
+        { State->TrimAtPhase=Telemetry.PitchTrim; State->bTrimSampled=true; State->Key(EKeys::Escape,false); }
+        if (Since>=0.85)
+        {
+            if (Journey!=EExplorerState::Suspended || Aircraft->InputRouter->GetPitchTrimRate()!=0
+                || FMath::Abs(Telemetry.PitchTrim-State->TrimAtPhase)>1e-6 || !PC->IsInputKeyDown(EKeys::PageUp))
+                return Fail(TEXT("menu did not stop held trim and preserve setting"));
+            State->Key(EKeys::F,true);
+            State->Advance(EBoardingProbe::TrimResumeHeld,TEXT("mapped_resume_with_trim_still_physically_held"));
+        }
+        break;
+    case EBoardingProbe::TrimResumeHeld:
+        if (Since>=0.3)
+        {
+            State->Key(EKeys::F,false);
+            State->Advance(EBoardingProbe::TrimResumeReleased,TEXT("resume_confirm_released_trim_still_held"));
+        }
+        break;
+    case EBoardingProbe::TrimResumeReleased:
+        if (Since>=0.4)
+        {
+            if (Journey!=EExplorerState::Seated || Aircraft->InputRouter->GetPitchTrimRate()!=0
+                || FMath::Abs(Telemetry.PitchTrim-State->TrimAtPhase)>1e-6 || !PC->IsInputKeyDown(EKeys::PageUp))
+                return Fail(TEXT("held trim bypassed the resume release barrier or resume failed"));
+            State->Key(EKeys::PageUp,false);
+            State->Advance(EBoardingProbe::TrimFreshRelease,TEXT("actual_mapped_trim_key_release_after_resume"));
+        }
+        break;
+    case EBoardingProbe::TrimFreshRelease:
+        if (Since>=0.6)
+        {
+            State->Key(EKeys::PageUp,true);
+            State->Advance(EBoardingProbe::TrimRepress,TEXT("new_mapped_trim_press_after_release"));
+        }
+        break;
+    case EBoardingProbe::TrimRepress:
+        if (Since>=0.6)
+        {
+            if (Aircraft->InputRouter->GetPitchTrimRate()!=1 || Telemetry.PitchTrim<State->TrimAtPhase+0.005f)
+                return Fail(TEXT("new trim press did not rearm after actual key release"));
+            State->Key(EKeys::PageUp,false); State->bTrimSampled=false;
+            State->Advance(EBoardingProbe::TrimFinalRelease,TEXT("final_trim_release"));
         }
         break;
     case EBoardingProbe::ObstructionHeld:

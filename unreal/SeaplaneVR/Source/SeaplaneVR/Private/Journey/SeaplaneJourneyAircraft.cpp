@@ -227,19 +227,21 @@ bool ASeaplaneJourneyAircraft::SubmitControls(AVRExplorerCharacter* ControlProdu
     check(IsInGameThread());
     if (ControlOwner.Get() != ControlProducer || !ControlProducer || Frame.Epoch != ControlEpoch
         || Frame.Sequence <= LastSequence || !FMath::IsFinite(Frame.Pitch) || !FMath::IsFinite(Frame.Roll)
-        || !FMath::IsFinite(Frame.Yaw) || !FMath::IsFinite(Frame.Throttle)) return false;
+        || !FMath::IsFinite(Frame.Yaw) || !FMath::IsFinite(Frame.Throttle)
+        || !FMath::IsFinite(Frame.PitchTrimRate) || FMath::Abs(Frame.PitchTrimRate)>1) return false;
     LastSequence = Frame.Sequence;
     InputRouter->SetPitch(Frame.Pitch);
     InputRouter->SetRoll(Frame.Roll);
     InputRouter->SetYaw(Frame.Yaw);
     InputRouter->SetThrottle(Frame.Throttle);
     InputRouter->SetEngineRunning(Frame.bEngine);
+    InputRouter->SetPitchTrimRate(Frame.PitchTrimRate);
     return true;
 }
 void ASeaplaneJourneyAircraft::Neutralize()
 {
     InputRouter->SetPitch(0); InputRouter->SetRoll(0); InputRouter->SetYaw(0);
-    InputRouter->SetThrottle(0); InputRouter->SetEngineRunning(false);
+    InputRouter->SetThrottle(0); InputRouter->SetEngineRunning(false); InputRouter->SetPitchTrimRate(0);
 }
 UStaticMeshComponent* ASeaplaneJourneyAircraft::ResolveMooringSocketSource() const
 {

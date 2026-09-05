@@ -18,6 +18,7 @@ public:
     UFUNCTION(BlueprintCallable, Category = "Flight|Input") void SetRoll(float Value) { Roll = FMath::Clamp(Value, -1.0f, 1.0f); }
     UFUNCTION(BlueprintCallable, Category = "Flight|Input") void SetYaw(float Value) { Yaw = FMath::Clamp(Value, -1.0f, 1.0f); }
     UFUNCTION(BlueprintCallable, Category = "Flight|Input") void SetThrottle(float Value) { Throttle = FMath::Clamp(Value, 0.0f, 1.0f); }
+    UFUNCTION(BlueprintCallable, Category = "Flight|Input") void SetPitchTrimRate(float Value) { PitchTrimRate = FMath::Clamp(Value, -1.0f, 1.0f); }
     UFUNCTION(BlueprintCallable, Category = "Flight|Input") void AddThrottle(float Delta) { SetThrottle(Throttle + Delta); }
     UFUNCTION(BlueprintCallable, Category = "Flight|Input") void SetEngineRunning(bool bRunning) { bEngineRunning = bRunning; }
 
@@ -25,6 +26,7 @@ public:
     UFUNCTION(BlueprintPure, Category = "Flight|Input") float GetRoll() const { return Roll; }
     UFUNCTION(BlueprintPure, Category = "Flight|Input") float GetYaw() const { return Yaw; }
     UFUNCTION(BlueprintPure, Category = "Flight|Input") float GetThrottle() const { return Throttle; }
+    UFUNCTION(BlueprintPure, Category = "Flight|Input") float GetPitchTrimRate() const { return PitchTrimRate; }
     UFUNCTION(BlueprintPure, Category = "Flight|Input") bool IsEngineRunning() const { return bEngineRunning; }
 
 private:
@@ -32,5 +34,6 @@ private:
     UPROPERTY(VisibleAnywhere, Category = "Flight|Input") float Roll = 0.0f;
     UPROPERTY(VisibleAnywhere, Category = "Flight|Input") float Yaw = 0.0f;
     UPROPERTY(VisibleAnywhere, Category = "Flight|Input") float Throttle = 0.0f;
+    UPROPERTY(VisibleAnywhere, Category = "Flight|Input") float PitchTrimRate = 0.0f;
     UPROPERTY(VisibleAnywhere, Category = "Flight|Input") bool bEngineRunning = false;
 };

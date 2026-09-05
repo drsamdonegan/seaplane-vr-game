@@ -196,6 +196,9 @@ def verify_rotation_api():
 
 
 def defaults_snapshot(asset):
+    # Historical v2 authored tag covers this frozen airframe/hydrodynamics set.
+    # Later runtime control fields are audited separately below, without silently
+    # rewriting the saved fixture's reviewed identity.
     result = {name: float(asset.get_editor_property(name)) for name in SCALARS}
     require(all(math.isfinite(v) for v in result.values()), "Nonfinite aircraft defaults")
     result["hull_half_extent_m"] = xyz(asset.get_editor_property("hull_half_extent_m"))
@@ -203,6 +206,14 @@ def defaults_snapshot(asset):
         **{key: float(row.get_editor_property(key)) for key in ("volume_m3", "height_m", "area_m2")},
         "planing": bool(row.get_editor_property("planing"))} for row in asset.get_editor_property("water_panels")]
     result["planing_lift_curve"] = [[float(v.x), float(v.y)] for v in asset.get_editor_property("planing_lift_curve")]
+    return result
+
+
+def trim_snapshot(asset):
+    result = {name: float(asset.get_editor_property(name))
+              for name in ("max_pitch_trim", "pitch_trim_per_second")}
+    require(all(math.isfinite(v) and 0 < v <= 1 for v in result.values()),
+            "Fixture requires finite enabled trim limits/rate")
     return result
 
 
@@ -524,6 +535,7 @@ def preflight(report):
     report["previous_map"] = world.get_path_name()
     report["preflight_water"] = flat_readback(world)
     report["defaults"] = defaults_snapshot(unreal.get_default_object(unreal.SeaplaneAircraftDataAsset))
+    report["runtime_trim_defaults"] = trim_snapshot(unreal.get_default_object(unreal.SeaplaneAircraftDataAsset))
     report["authored_identity"] = identity.authored(p, report["defaults"])
     report["profile_sha256"] = identity.digest(report["authored_identity"])
     report["frozen_assets"] = assets
@@ -631,6 +643,9 @@ def verify_scene(p, report, allow_exact_archived_render=False):
         require_pose(aircraft.get_editor_property(name), p["anchors"][name], name)
     require(aircraft.get_editor_property("data").get_path_name() == DATA + "." + DATA.rsplit("/", 1)[1]
             and defaults_snapshot(aircraft.get_editor_property("data")) == report["defaults"], "Fixture data changed from frozen compiled defaults")
+    report["runtime_trim_actual"] = trim_snapshot(aircraft.get_editor_property("data"))
+    require(report["runtime_trim_actual"] == report["runtime_trim_defaults"],
+            "Actual fixture trim tuning differs from the current compiled defaults")
     require(aircraft.get_editor_property("reviewed_anchors_and_cockpit_clearance")
             and aircraft.get_editor_property("start_with_dock_fixture")
             and aircraft.get_editor_property("reviewed_mooring_socket"), "Measured fixture review fields did not persist")

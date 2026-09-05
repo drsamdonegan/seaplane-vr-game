@@ -20,7 +20,7 @@ struct FJourneyControlFrame
 {
     uint64 Epoch = 0;
     uint64 Sequence = 0;
-    float Pitch = 0, Roll = 0, Yaw = 0, Throttle = 0;
+    float Pitch = 0, Roll = 0, Yaw = 0, Throttle = 0, PitchTrimRate = 0;
     bool bEngine = false;
 };
 

@@ -1,0 +1,3452 @@
+{
+	"test": "SeaplaneVR.Journey.ClientBoarding",
+	"result": "PASS",
+	"failure": "",
+	"map": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture",
+	"pid": 37588,
+	"wall_elapsed_s": 11.865045700222254,
+	"whole_game_acceptance": false,
+	"physical_keyboard_or_psvr2_proof": false,
+	"prompt_pixel_or_headset_legibility_proof": false,
+	"shore_navigation_or_moor_exit_loop_proof": false,
+	"events": [
+		{
+			"event": "active_flat_water_provider_zero_cm_verified",
+			"wall_elapsed_s": 0.75198160111904144,
+			"phase": 0,
+			"game_frame": 9668
+		},
+		{
+			"event": "authored_fixture_and_prompt_logic_ready; pixels_unverified",
+			"wall_elapsed_s": 0.75206569954752922,
+			"phase": 0,
+			"game_frame": 9668,
+			"f_raw_state_known": false,
+			"mapped_use_right_sources_released": false,
+			"initial_release_frame": 0,
+			"observed_initial_view_stable_wall_s": 0,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 9686,
+			"completed_s": 10.80206772685051,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=F event=released handled=1",
+			"wall_elapsed_s": 0.75211800262331963,
+			"phase": 0,
+			"game_frame": 9668,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 0,
+			"observed_initial_view_stable_wall_s": 0,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 9686,
+			"completed_s": 10.80206772685051,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=PageUp event=released handled=0",
+			"wall_elapsed_s": 0.75242700055241585,
+			"phase": 0,
+			"game_frame": 9668,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 0,
+			"observed_initial_view_stable_wall_s": 0,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 9686,
+			"completed_s": 10.80206772685051,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=PageDown event=released handled=0",
+			"wall_elapsed_s": 0.75246639922261238,
+			"phase": 0,
+			"game_frame": 9668,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 0,
+			"observed_initial_view_stable_wall_s": 0,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 9686,
+			"completed_s": 10.80206772685051,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "initial_F_release_wait_for_processed_raw_release_and_stable_view",
+			"wall_elapsed_s": 0.75249160081148148,
+			"phase": 1,
+			"game_frame": 9668,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 0.00054010003805160522,
+			"observed_initial_view_stable_world_s": 0,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 9686,
+			"completed_s": 10.80206772685051,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "initial_raw_release_and_observed_stability_verified_before_new_press",
+			"wall_elapsed_s": 1.5020531006157398,
+			"phase": 1,
+			"game_frame": 10345,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 0.75010230019688606,
+			"observed_initial_view_stable_world_s": 0.7500711977481842,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 10363,
+			"completed_s": 11.552138924598694,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=F event=pressed handled=1",
+			"wall_elapsed_s": 1.5021007992327213,
+			"phase": 1,
+			"game_frame": 10345,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 0.75014499947428703,
+			"observed_initial_view_stable_world_s": 0.7500711977481842,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 10363,
+			"completed_s": 11.552138924598694,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "resume_press_hold",
+			"wall_elapsed_s": 1.5021267011761665,
+			"phase": 2,
+			"game_frame": 10345,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 0.75016890093684196,
+			"observed_initial_view_stable_world_s": 0.7500711977481842,
+			"state": 6,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to begin",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 10363,
+			"completed_s": 11.552138924598694,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "resume_held_acceptance_predicates_before_cleanup",
+			"wall_elapsed_s": 2.5027369000017643,
+			"phase": 2,
+			"game_frame": 11250,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 1.7507863007485867,
+			"observed_initial_view_stable_world_s": 1.7507647983729839,
+			"state": 1,
+			"prompt": "Press F to board",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 1,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": true,
+			"movement_active": true,
+			"moving_on_ground": true,
+			"floor_walkable": true,
+			"floor_blocking": true,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 1.9999947547912598,
+			"floor_component": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture.L_JourneyClientFixture:PersistentLevel.StaticMeshActor_0.StaticMeshComponent0",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 11268,
+			"completed_s": 12.552832525223494,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0,
+			"resume_requires_approaching": true,
+			"resume_requires_foot_contexts": true,
+			"resume_requires_grounded": true,
+			"resume_requires_F_down": true
+		},
+		{
+			"event": "key=F event=released handled=1",
+			"wall_elapsed_s": 2.5027948021888733,
+			"phase": 2,
+			"game_frame": 11250,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 1.7508384995162487,
+			"observed_initial_view_stable_world_s": 1.7507647983729839,
+			"state": 1,
+			"prompt": "Press F to board",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 1,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": true,
+			"movement_active": true,
+			"moving_on_ground": true,
+			"floor_walkable": true,
+			"floor_blocking": true,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 1.9999947547912598,
+			"floor_component": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture.L_JourneyClientFixture:PersistentLevel.StaticMeshActor_0.StaticMeshComponent0",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 11268,
+			"completed_s": 12.552832525223494,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "resume_release",
+			"wall_elapsed_s": 2.5028203018009663,
+			"phase": 3,
+			"game_frame": 11250,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 1.7508627995848656,
+			"observed_initial_view_stable_world_s": 1.7507647983729839,
+			"state": 1,
+			"prompt": "Press F to board",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 1,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": true,
+			"movement_active": true,
+			"moving_on_ground": true,
+			"floor_walkable": true,
+			"floor_blocking": true,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 1.9999947547912598,
+			"floor_component": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture.L_JourneyClientFixture:PersistentLevel.StaticMeshActor_0.StaticMeshComponent0",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 11268,
+			"completed_s": 12.552832525223494,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=F event=pressed handled=1",
+			"wall_elapsed_s": 3.2029149010777473,
+			"phase": 3,
+			"game_frame": 11886,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 2.4509636014699936,
+			"observed_initial_view_stable_world_s": 2.4509009979665279,
+			"state": 1,
+			"prompt": "Press F to board",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 1,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": true,
+			"movement_active": true,
+			"moving_on_ground": true,
+			"floor_walkable": true,
+			"floor_blocking": true,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 1.9999947547912598,
+			"floor_component": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture.L_JourneyClientFixture:PersistentLevel.StaticMeshActor_0.StaticMeshComponent0",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 11904,
+			"completed_s": 13.252968724817038,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "board_new_press_hold",
+			"wall_elapsed_s": 3.2029559016227722,
+			"phase": 4,
+			"game_frame": 11886,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 2.4509994015097618,
+			"observed_initial_view_stable_world_s": 2.4509009979665279,
+			"state": 1,
+			"prompt": "Press F to board",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8525.000000 -15270.000000 292.000000\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 1,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": true,
+			"movement_active": true,
+			"moving_on_ground": true,
+			"floor_walkable": true,
+			"floor_blocking": true,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 1.9999947547912598,
+			"floor_component": "/Game/SeaplaneVR/Maps/L_JourneyClientFixture.L_JourneyClientFixture:PersistentLevel.StaticMeshActor_0.StaticMeshComponent0",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 11904,
+			"completed_s": 13.252968724817038,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=F event=released handled=1",
+			"wall_elapsed_s": 4.2039379999041557,
+			"phase": 4,
+			"game_frame": 12673,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 3.451986700296402,
+			"observed_initial_view_stable_world_s": 3.4519085995852947,
+			"state": 3,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to enter flight controls",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 12691,
+			"completed_s": 14.253976326435804,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "calibration_requires_release",
+			"wall_elapsed_s": 4.2039864994585514,
+			"phase": 5,
+			"game_frame": 12673,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 3.4520328007638454,
+			"observed_initial_view_stable_world_s": 3.4519085995852947,
+			"state": 3,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to enter flight controls",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 12691,
+			"completed_s": 14.253976326435804,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=F event=pressed handled=1",
+			"wall_elapsed_s": 4.9043779000639915,
+			"phase": 5,
+			"game_frame": 13202,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 4.1524263992905617,
+			"observed_initial_view_stable_world_s": 4.152335099875927,
+			"state": 3,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to enter flight controls",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 13220,
+			"completed_s": 14.954402826726437,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "seat_confirm_new_press",
+			"wall_elapsed_s": 4.9044191017746925,
+			"phase": 6,
+			"game_frame": 13202,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 4.1524621993303299,
+			"observed_initial_view_stable_world_s": 4.152335099875927,
+			"state": 3,
+			"prompt": "Desktop: release F, hold the mouse still, then press F to enter flight controls",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 1,
+			"completed_sequence": 13220,
+			"completed_s": 14.954402826726437,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=F event=released handled=1",
+			"wall_elapsed_s": 5.4055998027324677,
+			"phase": 6,
+			"game_frame": 13576,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 4.6536499001085758,
+			"observed_initial_view_stable_world_s": 4.6534912995994091,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 13594,
+			"completed_s": 15.455559026449919,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "seat_confirm_release",
+			"wall_elapsed_s": 5.4056392014026642,
+			"phase": 7,
+			"game_frame": 13576,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 4.6536823995411396,
+			"observed_initial_view_stable_world_s": 4.6534912995994091,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 13594,
+			"completed_s": 15.455559026449919,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=S event=pressed handled=1",
+			"wall_elapsed_s": 6.2067921012639999,
+			"phase": 7,
+			"game_frame": 14175,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 5.4548408985137939,
+			"observed_initial_view_stable_world_s": 5.4546933993697166,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 14193,
+			"completed_s": 16.256761126220226,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "mapped_seated_S_pitch_probe_engine_off",
+			"wall_elapsed_s": 6.2068294994533062,
+			"phase": 8,
+			"game_frame": 14175,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 5.4548730999231339,
+			"observed_initial_view_stable_world_s": 5.4546933993697166,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 14193,
+			"completed_s": 16.256761126220226,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=S event=released handled=1",
+			"wall_elapsed_s": 6.4575297012925148,
+			"phase": 8,
+			"game_frame": 14365,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 5.7055791020393372,
+			"observed_initial_view_stable_world_s": 5.7053471989929676,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 14383,
+			"completed_s": 16.507414925843477,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 1
+		},
+		{
+			"event": "mapped_pitch_release",
+			"wall_elapsed_s": 6.4575852006673813,
+			"phase": 9,
+			"game_frame": 14365,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 5.7056287005543709,
+			"observed_initial_view_stable_world_s": 5.7053471989929676,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 14383,
+			"completed_s": 16.507414925843477,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 1
+		},
+		{
+			"event": "mapped_boarding_calibration_and_neutral_control_release_passed",
+			"wall_elapsed_s": 6.7076775021851063,
+			"phase": 9,
+			"game_frame": 14553,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 5.9557262994349003,
+			"observed_initial_view_stable_world_s": 5.9556199982762337,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 14571,
+			"completed_s": 16.757687725126743,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=PageUp event=pressed handled=1",
+			"wall_elapsed_s": 6.7086875028908253,
+			"phase": 9,
+			"game_frame": 14553,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 5.9567353986203671,
+			"observed_initial_view_stable_world_s": 5.9556199982762337,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 14571,
+			"completed_s": 16.757687725126743,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "mapped_trim_up_hold",
+			"wall_elapsed_s": 6.7087264023721218,
+			"phase": 15,
+			"game_frame": 14553,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 5.9567691013216972,
+			"observed_initial_view_stable_world_s": 5.9556199982762337,
+			"state": 4,
+			"prompt": "Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 14571,
+			"completed_s": 16.757687725126743,
+			"trim_rate": 0,
+			"pitch_trim": 0,
+			"effective_pitch": 0
+		},
+		{
+			"event": "key=PageDown event=pressed handled=1",
+			"wall_elapsed_s": 7.3092075027525425,
+			"phase": 15,
+			"game_frame": 15001,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 6.5572563000023365,
+			"observed_initial_view_stable_world_s": 6.5568801984190941,
+			"state": 4,
+			"prompt": "Pitch trim: +3% (nose up)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 15019,
+			"completed_s": 17.358947925269604,
+			"trim_rate": 1,
+			"pitch_trim": 0.03006301075220108,
+			"effective_pitch": 0.03006301075220108
+		},
+		{
+			"event": "both_mapped_trim_buttons_held",
+			"wall_elapsed_s": 7.309247300028801,
+			"phase": 16,
+			"game_frame": 15001,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 6.5572898015379906,
+			"observed_initial_view_stable_world_s": 6.5568801984190941,
+			"state": 4,
+			"prompt": "Pitch trim: +3% (nose up)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 15019,
+			"completed_s": 17.358947925269604,
+			"trim_rate": 1,
+			"pitch_trim": 0.03006301075220108,
+			"effective_pitch": 0.03006301075220108
+		},
+		{
+			"event": "key=PageUp event=released handled=0",
+			"wall_elapsed_s": 7.7099835015833378,
+			"phase": 16,
+			"game_frame": 15299,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 6.9580342993140221,
+			"observed_initial_view_stable_world_s": 6.9577754996716976,
+			"state": 4,
+			"prompt": "Pitch trim: +3% (nose up)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 15317,
+			"completed_s": 17.759843226522207,
+			"trim_rate": 0,
+			"pitch_trim": 0.03006301075220108,
+			"effective_pitch": 0.03006301075220108
+		},
+		{
+			"event": "mapped_trim_down_hold",
+			"wall_elapsed_s": 7.7100340016186237,
+			"phase": 17,
+			"game_frame": 15299,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 6.9580779001116753,
+			"observed_initial_view_stable_world_s": 6.9577754996716976,
+			"state": 4,
+			"prompt": "Pitch trim: +3% (nose up)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 15317,
+			"completed_s": 17.759843226522207,
+			"trim_rate": 0,
+			"pitch_trim": 0.03006301075220108,
+			"effective_pitch": 0.03006301075220108
+		},
+		{
+			"event": "key=PageDown event=released handled=0",
+			"wall_elapsed_s": 8.3112028017640114,
+			"phase": 17,
+			"game_frame": 15745,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 7.5592546984553337,
+			"observed_initial_view_stable_world_s": 7.5588290989398956,
+			"state": 4,
+			"prompt": "Pitch trim: +0% (neutral)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 15763,
+			"completed_s": 18.360896825790405,
+			"trim_rate": -1,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "mapped_trim_release",
+			"wall_elapsed_s": 8.3112528994679451,
+			"phase": 18,
+			"game_frame": 15745,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 7.5592959001660347,
+			"observed_initial_view_stable_world_s": 7.5588290989398956,
+			"state": 4,
+			"prompt": "Pitch trim: +0% (neutral)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 15763,
+			"completed_s": 18.360896825790405,
+			"trim_rate": -1,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "key=PageUp event=pressed handled=1",
+			"wall_elapsed_s": 8.712353702634573,
+			"phase": 18,
+			"game_frame": 16048,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 7.9604028984904289,
+			"observed_initial_view_stable_world_s": 7.9601761996746063,
+			"state": 4,
+			"prompt": "Pitch trim: +0% (neutral)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 16066,
+			"completed_s": 18.762243926525116,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "key=Escape event=pressed handled=1",
+			"wall_elapsed_s": 8.7124008014798164,
+			"phase": 18,
+			"game_frame": 16048,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 7.9604438990354538,
+			"observed_initial_view_stable_world_s": 7.9601761996746063,
+			"state": 4,
+			"prompt": "Pitch trim: +0% (neutral)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 16066,
+			"completed_s": 18.762243926525116,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "mapped_menu_with_trim_held",
+			"wall_elapsed_s": 8.7124249003827572,
+			"phase": 19,
+			"game_frame": 16048,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 7.9604671001434326,
+			"observed_initial_view_stable_world_s": 7.9601761996746063,
+			"state": 4,
+			"prompt": "Pitch trim: +0% (neutral)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 2,
+			"completed_sequence": 16066,
+			"completed_s": 18.762243926525116,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "key=Escape event=released handled=1",
+			"wall_elapsed_s": 8.9127900004386902,
+			"phase": 19,
+			"game_frame": 16198,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 8.1608394011855125,
+			"observed_initial_view_stable_world_s": 8.1606865972280502,
+			"state": 6,
+			"prompt": "Menu; confirm to resume",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 3,
+			"completed_sequence": 16216,
+			"completed_s": 18.96275432407856,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "key=F event=pressed handled=1",
+			"wall_elapsed_s": 9.5629144012928009,
+			"phase": 19,
+			"game_frame": 16699,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 8.8109631985425949,
+			"observed_initial_view_stable_world_s": 8.810913298279047,
+			"state": 6,
+			"prompt": "Menu; confirm to resume",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 3,
+			"completed_sequence": 16717,
+			"completed_s": 19.612981025129557,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "mapped_resume_with_trim_still_physically_held",
+			"wall_elapsed_s": 9.5629555024206638,
+			"phase": 20,
+			"game_frame": 16699,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 8.810998298227787,
+			"observed_initial_view_stable_world_s": 8.810913298279047,
+			"state": 6,
+			"prompt": "Menu; confirm to resume",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": true,
+					"priority": 200
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 3,
+			"completed_sequence": 16717,
+			"completed_s": 19.612981025129557,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "key=F event=released handled=1",
+			"wall_elapsed_s": 9.8632346019148827,
+			"phase": 20,
+			"game_frame": 16931,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 9.1112837009131908,
+			"observed_initial_view_stable_world_s": 9.1112123988568783,
+			"state": 4,
+			"prompt": "Resumed; release grips before re-grabbing",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 4,
+			"completed_sequence": 16949,
+			"completed_s": 19.913280125707388,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "resume_confirm_released_trim_still_held",
+			"wall_elapsed_s": 9.8632756993174553,
+			"phase": 21,
+			"game_frame": 16931,
+			"f_raw_state_known": true,
+			"f_raw_down": true,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=1.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": false,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 9.111318301409483,
+			"observed_initial_view_stable_world_s": 9.1112123988568783,
+			"state": 4,
+			"prompt": "Resumed; release grips before re-grabbing",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 4,
+			"completed_sequence": 16949,
+			"completed_s": 19.913280125707388,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "key=PageUp event=released handled=0",
+			"wall_elapsed_s": 10.263462100178003,
+			"phase": 21,
+			"game_frame": 17241,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 9.5115115009248257,
+			"observed_initial_view_stable_world_s": 9.5114437006413937,
+			"state": 4,
+			"prompt": "Resumed; release grips before re-grabbing",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 4,
+			"completed_sequence": 17259,
+			"completed_s": 20.313511427491903,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "actual_mapped_trim_key_release_after_resume",
+			"wall_elapsed_s": 10.26350300014019,
+			"phase": 22,
+			"game_frame": 17241,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 9.5115506015717983,
+			"observed_initial_view_stable_world_s": 9.5114437006413937,
+			"state": 4,
+			"prompt": "Resumed; release grips before re-grabbing",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 4,
+			"completed_sequence": 17259,
+			"completed_s": 20.313511427491903,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "key=PageUp event=pressed handled=1",
+			"wall_elapsed_s": 10.863737002015114,
+			"phase": 22,
+			"game_frame": 17703,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 10.111786000430584,
+			"observed_initial_view_stable_world_s": 10.111629497259855,
+			"state": 4,
+			"prompt": "Resumed; release grips before re-grabbing",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 4,
+			"completed_sequence": 17721,
+			"completed_s": 20.913697224110365,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "new_mapped_trim_press_after_release",
+			"wall_elapsed_s": 10.863778099417686,
+			"phase": 23,
+			"game_frame": 17703,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 10.111820802092552,
+			"observed_initial_view_stable_world_s": 10.111629497259855,
+			"state": 4,
+			"prompt": "Resumed; release grips before re-grabbing",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 4,
+			"completed_sequence": 17721,
+			"completed_s": 20.913697224110365,
+			"trim_rate": 0,
+			"pitch_trim": 1.0330043551221024e-05,
+			"effective_pitch": 1.0330043551221024e-05
+		},
+		{
+			"event": "key=PageUp event=released handled=0",
+			"wall_elapsed_s": 11.464372001588345,
+			"phase": 23,
+			"game_frame": 18170,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 10.712419800460339,
+			"observed_initial_view_stable_world_s": 10.712363298982382,
+			"state": 4,
+			"prompt": "Pitch trim: +3% (nose up)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 4,
+			"completed_sequence": 18188,
+			"completed_s": 21.514431025832891,
+			"trim_rate": 1,
+			"pitch_trim": 0.030047019943594933,
+			"effective_pitch": 0.030047019943594933
+		},
+		{
+			"event": "final_trim_release",
+			"wall_elapsed_s": 11.464410200715065,
+			"phase": 24,
+			"game_frame": 18170,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 10.712452799081802,
+			"observed_initial_view_stable_world_s": 10.712363298982382,
+			"state": 4,
+			"prompt": "Pitch trim: +3% (nose up)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 4,
+			"completed_sequence": 18188,
+			"completed_s": 21.514431025832891,
+			"trim_rate": 1,
+			"pitch_trim": 0.030047019943594933,
+			"effective_pitch": 0.030047019943594933
+		},
+		{
+			"event": "PASS_mapped_boarding_trim_both_directions_cancel_hold_context_reset_and_rearm",
+			"wall_elapsed_s": 11.865000002086163,
+			"phase": 24,
+			"game_frame": 18481,
+			"f_raw_state_known": true,
+			"f_raw_down": false,
+			"f_raw_just_flushed": false,
+			"f_raw_value": "X=0.000 Y=0.000 Z=0.000",
+			"mapped_use_right_sources_released": true,
+			"initial_release_frame": 9668,
+			"observed_initial_view_stable_wall_s": 11.113049801439047,
+			"observed_initial_view_stable_world_s": 11.112913299351931,
+			"state": 4,
+			"prompt": "Pitch trim: +3% (nose up)",
+			"head_world": "Rotation: Pitch 0.000000 Yaw 90.000000 Roll -0.000000\r\nTranslation: 8665.000153 -15479.999695 101.666993\r\nScale3D: 1.000000 1.000000 1.000000\r\n",
+			"movement_mode": 0,
+			"custom_movement_mode": 0,
+			"movement_tick_enabled": false,
+			"movement_active": true,
+			"moving_on_ground": false,
+			"floor_walkable": false,
+			"floor_blocking": false,
+			"floor_start_penetrating": false,
+			"floor_distance_cm": 0,
+			"floor_component": "None",
+			"mapping_subsystem_present": true,
+			"actual_mapping_contexts": [
+				{
+					"context_id": 0,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Global.IMC_VR_Global",
+					"present": true,
+					"priority": 100
+				},
+				{
+					"context_id": 1,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_OnFoot.IMC_VR_OnFoot",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 2,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_VR_Cockpit.IMC_VR_Cockpit",
+					"present": true,
+					"priority": 10
+				},
+				{
+					"context_id": 3,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_DesktopFlight.IMC_DesktopFlight",
+					"present": true,
+					"priority": 5
+				},
+				{
+					"context_id": 4,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_UI.IMC_UI",
+					"present": false,
+					"priority": -1
+				},
+				{
+					"context_id": 5,
+					"asset": "/Game/SeaplaneVR/Input/Journey/IMC_Debug.IMC_Debug",
+					"present": false,
+					"priority": -1
+				}
+			],
+			"body_generation": 1,
+			"epoch": 4,
+			"completed_sequence": 18499,
+			"completed_s": 21.91498102620244,
+			"trim_rate": 0,
+			"pitch_trim": 0.030047019943594933,
+			"effective_pitch": 0.030047019943594933
+		}
+	]
+}

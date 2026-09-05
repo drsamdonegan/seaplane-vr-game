@@ -14,7 +14,7 @@ function New-CompletionFixture {
         [pscustomobject]@{fullTestPath='SeaplaneVR.Journey.ClientBoarding';state='Success';warnings=0;errors=0;duration=7.5;entries=@()})}
     $client=[pscustomobject]@{test='SeaplaneVR.Journey.ClientBoarding';result='PASS';failure='';map='/Game/SeaplaneVR/Maps/L_JourneyClientFixture';pid=4321;wall_elapsed_s=7.4;
         whole_game_acceptance=$false;physical_keyboard_or_psvr2_proof=$false;prompt_pixel_or_headset_legibility_proof=$false;shore_navigation_or_moor_exit_loop_proof=$false;
-        events=@([pscustomobject]@{event='active_flat_water_provider_zero_cm_verified'},[pscustomobject]@{event='PASS_authored_fixture_mapped_boarding_calibration_and_neutral_control_release'})}
+        events=@([pscustomobject]@{event='active_flat_water_provider_zero_cm_verified'},[pscustomobject]@{event='PASS_mapped_boarding_trim_both_directions_cancel_hold_context_reset_and_rearm'})}
     $log=@'
 LogAutomationController: Display: Test Completed. Result={Success} Name={ClientBoarding} Path={SeaplaneVR.Journey.ClientBoarding}
 LogAutomationCommandLine: Display: **** TEST COMPLETE. EXIT CODE: 0 ****

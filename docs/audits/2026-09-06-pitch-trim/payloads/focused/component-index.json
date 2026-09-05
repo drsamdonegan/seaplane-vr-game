@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "2D28306C4B4BC9114C917B97DB3FD6BF",
+			"instanceName": "DANS-PC-32444",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-18.18.00",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.14465740323066711,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "FlightComponent",
+			"fullTestPath": "SeaplaneVR.Physics.FlightComponent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"2D28306C4B4BC9114C917B97DB3FD6BF"
+			],
+			"duration": 0.14465740323066711,
+			"dateTime": "2026.09.05-18.18.00",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "TRIM_SOLVER_PASS mixed_delta_trim=0.022667 limits=+/-0.200 rate=0.040 focus_retains=true",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-18.18.00"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

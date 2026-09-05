@@ -68,7 +68,7 @@ struct FCommandPacket
 static_assert(std::is_trivially_copyable_v<FCommandPacket>);
 
 inline bool IsNeutral(const SeaplaneFlightKernel::FCommand& C) noexcept
-{ return C.Pitch == 0 && C.Roll == 0 && C.Yaw == 0 && C.Throttle == 0 && !C.bEngine; }
+{ return C.Pitch == 0 && C.Roll == 0 && C.Yaw == 0 && C.Throttle == 0 && !C.bEngine && C.PitchTrimRate == 0; }
 inline bool IsPacketValid(const FCommandPacket& P, double MaximumCommandAgeSeconds = 0.25) noexcept
 {
     const auto& C = P.Controls;
@@ -82,6 +82,7 @@ inline bool IsPacketValid(const FCommandPacket& P, double MaximumCommandAgeSecon
         && std::isfinite(C.Roll) && std::abs(C.Roll) <= 1
         && std::isfinite(C.Yaw) && std::abs(C.Yaw) <= 1
         && std::isfinite(C.Throttle) && C.Throttle >= 0 && C.Throttle <= 1
+        && std::isfinite(C.PitchTrimRate) && std::abs(C.PitchTrimRate) <= 1
         && (P.Kind == ECommandKind::Continuous
             || ((P.Kind == ECommandKind::Reset || P.Kind == ECommandKind::ResumeNeutral) && IsNeutral(C)));
 }
@@ -150,6 +151,7 @@ struct FStepOutput
     bool bWaitingForResume = true, bAppliedForce = false, bPostIntegrateObserved = false;
     bool bBodySleeping = false, bWokeForCommand = false;
     bool bOnGameThread = false, bPhysicsContextKnown = false, bInPhysicsContext = false;
+    float PitchTrim = 0, EffectivePitch = 0; // actual solver setting and evaluated elevator
     SeaplaneFlightKernel::FOutput Kernel{};
     // Kernel state/forces were evaluated before integration. This record is not the
     // final contact-solved body pose. GT PostPhysics must read that body separately.

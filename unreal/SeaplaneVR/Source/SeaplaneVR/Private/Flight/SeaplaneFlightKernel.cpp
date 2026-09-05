@@ -74,7 +74,26 @@ bool ValidateRigidState(const FRigidState& S) noexcept
 bool ValidateCommand(const FCommand& C) noexcept
 {
     return std::isfinite(C.Pitch) && std::abs(C.Pitch)<=1 && std::isfinite(C.Roll) && std::abs(C.Roll)<=1
-        && std::isfinite(C.Yaw) && std::abs(C.Yaw)<=1 && std::isfinite(C.Throttle) && C.Throttle>=0 && C.Throttle<=1;
+        && std::isfinite(C.Yaw) && std::abs(C.Yaw)<=1 && std::isfinite(C.Throttle) && C.Throttle>=0 && C.Throttle<=1
+        && std::isfinite(C.PitchTrimRate) && std::abs(C.PitchTrimRate)<=1;
+}
+bool AdvanceControls(const FCommand& In, const FTuningSnapshot& D, double Dt,
+    FControlState& State, FCommand& Applied) noexcept
+{
+    Applied = {};
+    if (!ValidateCommand(In) || !std::isfinite(Dt) || Dt<=0
+        || !std::isfinite(D.MaxPitchTrim) || D.MaxPitchTrim<0 || D.MaxPitchTrim>1
+        || !std::isfinite(D.PitchTrimPerSecond) || D.PitchTrimPerSecond<0 || D.PitchTrimPerSecond>1
+        || !std::isfinite(State.PitchTrim) || std::abs(State.PitchTrim)>D.MaxPitchTrim) return false;
+    const double Trim = std::clamp(State.PitchTrim + In.PitchTrimRate*D.PitchTrimPerSecond*Dt,
+        -double(D.MaxPitchTrim), double(D.MaxPitchTrim));
+    Applied = In;
+    // Neutral stick gets the selected bias. Both full-stick endpoints retain full
+    // authority, so opposite stick can always override an extreme trim setting.
+    Applied.Pitch = static_cast<float>(In.Pitch + Trim*(1.0-std::abs(In.Pitch)));
+    Applied.PitchTrimRate = 0;
+    State.PitchTrim = Trim;
+    return true;
 }
 bool ValidateTuning(const FTuningSnapshot& D) noexcept
 {
@@ -116,7 +135,7 @@ bool ValidateTuning(const FTuningSnapshot& D) noexcept
         D.WaterLinearDragNsPerM,
         D.WaterQuadDragCdA,
         D.MaxProbeForceN,
-        D.MaxControlDeflectionDeg,
+        D.MaxControlDeflectionDeg, D.MaxPitchTrim, D.PitchTrimPerSecond,
     };
     for (const float V : Values) if (!std::isfinite(V)) return false;
     if (!Finite(D.HullHalfExtentM) || D.HullHalfExtentM.X<=0 || D.HullHalfExtentM.Y<=0 || D.HullHalfExtentM.Z<=0
@@ -129,6 +148,7 @@ bool ValidateTuning(const FTuningSnapshot& D) noexcept
         || D.WaterLateralDragMultiplier<0 || D.WaterReferenceVolumeM3<=0 || D.ProbeDampingNsPerM<0
         || D.WaterLinearDragNsPerM<0 || D.WaterQuadDragCdA<0 || D.MaxProbeForceN<=0
         || D.MaxControlDeflectionDeg<=0 || D.MaxControlDeflectionDeg>90
+        || D.MaxPitchTrim<0 || D.MaxPitchTrim>1 || D.PitchTrimPerSecond<0 || D.PitchTrimPerSecond>1
         || D.PanelCount==0 || D.PanelCount>MaxPanels || D.CurveCount<2 || D.CurveCount>MaxCurveKeys) return false;
     for (std::uint32_t I=0; I<D.PanelCount; ++I)
     {

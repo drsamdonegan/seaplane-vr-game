@@ -29,6 +29,7 @@ struct FCommand
 {
     float Pitch = 0, Roll = 0, Yaw = 0, Throttle = 0;
     bool bEngine = false;
+    float PitchTrimRate = 0; // -1 nose down / +1 nose up; integrated only by the solver
 };
 struct FPanel
 {
@@ -77,11 +78,18 @@ struct FTuningSnapshot
     float WaterQuadDragCdA = 0;
     float MaxProbeForceN = 0;
     float MaxControlDeflectionDeg = 0;
+    float MaxPitchTrim = 0, PitchTrimPerSecond = 0; // normalized elevator bias; zero disables trim
     FVec3 HullHalfExtentM;
     std::uint32_t PanelCount = 0, CurveCount = 0;
     FPanel Panels[MaxPanels]{};
     FCurveKey Curve[MaxCurveKeys]{};
 };
+// One body generation owns this mechanical setting. Neutral input/focus resets stop
+// the rate but retain trim; a new physics body starts at zero.
+struct FControlState { double PitchTrim = 0; };
+SEAPLANE_FLIGHT_KERNEL_API bool AdvanceControls(const FCommand&, const FTuningSnapshot&,
+    double DeltaSeconds, FControlState&, FCommand& Applied) noexcept;
+
 enum class EWaterKind : std::uint8_t { Disabled = 0, Flat = 1 };
 struct FWaterSnapshot
 {
@@ -142,6 +150,7 @@ static_assert(std::is_trivially_copyable_v<FVec3>);
 static_assert(std::is_trivially_copyable_v<FQuat>);
 static_assert(std::is_trivially_copyable_v<FRigidState>);
 static_assert(std::is_trivially_copyable_v<FCommand>);
+static_assert(std::is_trivially_copyable_v<FControlState>);
 static_assert(std::is_trivially_copyable_v<FTuningSnapshot>);
 static_assert(std::is_trivially_copyable_v<FWaterSnapshot>);
 static_assert(std::is_trivially_copyable_v<FWaterSample>);

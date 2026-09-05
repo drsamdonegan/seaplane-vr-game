@@ -520,7 +520,7 @@ bool AVRExplorerCharacter::ConfirmSittingOrResume()
     if (!InputEpoch) { Suspend(TEXT("Aircraft ownership unavailable; calibration remains under fade")); return false; }
     SeatCalibration = Head; bSeatCalibrated = true;
     SetState(EExplorerState::Seated, bFlatDevelopment
-        ? TEXT("Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, X exit")
+        ? TEXT("Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit")
         : TEXT("Seated; Use Left raises/lowers gangway while moored with grips released. Grip right for stick and left for throttle"));
     FadeTo(0); return InputEpoch != 0;
 }
@@ -652,10 +652,11 @@ void AVRExplorerCharacter::ClearControls()
     MoveAxis = FlightAxis = FVector2D::ZeroVector;
     TurnAxis = YawAxis = ThrottleRate = 0;
     CommandThrottle = 0; bCommandEngine = false;
+    LastDisplayedTrimPercent = 0;
     for (int32 I = 0; I < 2; ++I) { GripValues[I] = 0; bGripArmed[I] = false; bGrabbed[I] = false; }
     for (bool& Down : bActionDown) Down = false;
     AnalogReleaseBarrierFrame = GFrameCounter;
-    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight})
+    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown})
         bAnalogReleaseRequired[static_cast<uint8>(Id)] = true;
 }
 void AVRExplorerCharacter::PollAnalogReleaseGuards()
@@ -663,7 +664,7 @@ void AVRExplorerCharacter::PollAnalogReleaseGuards()
     if (GFrameCounter <= AnalogReleaseBarrierFrame || StableSeconds < 0.5f || !bInputReady || !InputConfig) return;
     const APlayerController* PC = Cast<APlayerController>(GetController());
     if (!PC || !PC->PlayerInput) return;
-    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight})
+    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown})
     {
         const uint8 Index = static_cast<uint8>(Id);
         if (bAnalogReleaseRequired[Index] && InputConfig->AreBoundKeysReleased(PC->PlayerInput, Id, GripReleaseThreshold))
@@ -703,11 +704,21 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
     Frame.Pitch = bGrabbed[1] ? -(Local[1].X - GrabLocal[1].X) / FMath::Max(StickTravelCm, 1.0f) : FlightAxis.Y;
     Frame.Roll = bGrabbed[1] ? (Local[1].Y - GrabLocal[1].Y) / FMath::Max(StickTravelCm, 1.0f) : FlightAxis.X;
     Frame.Yaw = YawAxis;
+    Frame.PitchTrimRate = float(bActionDown[static_cast<uint8>(EJourneyAction::TrimUp)])
+        - float(bActionDown[static_cast<uint8>(EJourneyAction::TrimDown)]);
     if (bGrabbed[0]) CommandThrottle = ThrottleAtGrab + (Local[0].X - GrabLocal[0].X) / FMath::Max(ThrottleTravelCm, 1.0f);
     else CommandThrottle += ThrottleRate * FallbackThrottlePerSecond * DeltaSeconds;
     CommandThrottle = FMath::Clamp(CommandThrottle, 0.0f, 1.0f);
     Frame.Throttle = CommandThrottle; Frame.bEngine = bCommandEngine;
-    if (!Aircraft->SubmitControls(this, Frame)) Suspend(TEXT("Aircraft rejected control epoch/frame"));
+    if (!Aircraft->SubmitControls(this, Frame)) { Suspend(TEXT("Aircraft rejected control epoch/frame")); return; }
+    const auto& Applied = Aircraft->FlightModel->GetTelemetry();
+    const int32 TrimPercent = FMath::RoundToInt(Applied.PitchTrim*100.0f);
+    if (Applied.bControlsReady && TrimPercent != LastDisplayedTrimPercent)
+    {
+        LastDisplayedTrimPercent = TrimPercent;
+        OnJourneyPrompt(State, FString::Printf(TEXT("Pitch trim: %+d%% (%s)"), TrimPercent,
+            TrimPercent>0 ? TEXT("nose up") : TrimPercent<0 ? TEXT("nose down") : TEXT("neutral")));
+    }
 }
 
 void AVRExplorerCharacter::HandleReleasedAction(const FInputActionValue& Value, EJourneyAction Id)
@@ -725,6 +736,7 @@ bool AVRExplorerCharacter::IsGangwayOperatorReady() const
         &&!bReferenceResetPending&&!bGrabbed[0]&&!bGrabbed[1]
         &&GripValues[0]<=GripReleaseThreshold&&GripValues[1]<=GripReleaseThreshold
         &&FlightAxis.IsNearlyZero(0.001f)&&FMath::Abs(YawAxis)<=0.001f&&FMath::Abs(ThrottleRate)<=0.001f
+        &&!bActionDown[static_cast<uint8>(EJourneyAction::TrimUp)]&&!bActionDown[static_cast<uint8>(EJourneyAction::TrimDown)]
         &&CommandThrottle<=0.001f&&!bCommandEngine;
 }
 void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourneyAction Id)
@@ -746,6 +758,12 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
     case EJourneyAction::FlightPitchRoll: FlightAxis = State == EExplorerState::Seated ? Value.Get<FVector2D>() : FVector2D::ZeroVector; break;
     case EJourneyAction::FlightYaw: YawAxis = State == EExplorerState::Seated ? Value.Get<float>() : 0; break;
     case EJourneyAction::Throttle: ThrottleRate = State == EExplorerState::Seated ? Value.Get<float>() : 0; break;
+    case EJourneyAction::TrimUp:
+    case EJourneyAction::TrimDown:
+        // The two held buttons cancel each other. The physics callback integrates
+        // the resulting rate; a context/focus clear requires actual key release.
+        if (State != EExplorerState::Seated) bActionDown[Index] = false;
+        break;
     case EJourneyAction::UseRight:
         if (bPressed) { if (bFoot) RequestBoard(); else ConfirmSittingOrResume(); } break;
     case EJourneyAction::UseLeft:
