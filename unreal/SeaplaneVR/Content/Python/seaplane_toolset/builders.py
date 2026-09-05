@@ -100,6 +100,32 @@ def _inputs(operation, bundle_id):
             path = _inside(folder / name, folder)
             _require(_hash(path) == expected, "Frozen navigation input changed: " + name)
             inputs.append(path)
+    elif operation in ("import_journey_traversal", "audit_journey_traversal", "make_journey_fixture_visual", "audit_journey_fixture_visual"):
+        visual = operation in ("make_journey_fixture_visual", "audit_journey_fixture_visual")
+        script = SCRIPT_ROOT / ("make_journey_fixture_visual.py" if visual else "import_journey_traversal.py")
+        source.extend([SCRIPT_ROOT / "journey_boarding_profile.py", SCRIPT_ROOT / "import_s21.py"])
+        profile = SCRIPT_ROOT / "aircraft_profiles/s21_boarding_traversal_v1.json"
+        runtime = ROOT / "artifacts/aircraft/s21-runtime-boarding-source-v1/runtime-profile.json"
+        data = json.loads(runtime.read_text(encoding="utf-8"))
+        rows = [data[k] for k in ("source_blend", "source_profile", "traversal_fbx")]
+        rows += [data["clearance"]["report"], *data["evidence"].values()]
+        inputs = [profile, runtime]
+        for row in rows:
+            path = _inside(runtime.parent / row["path"], runtime.parent)
+            _require(_hash(path) == row["sha256"], "Frozen boarding source changed")
+            inputs.append(path)
+        if visual:
+            source.extend([SCRIPT_ROOT / name for name in ("make_journey_aircraft_visual.py", "make_journey_mooring_socket.py",
+                          "import_s21_l1.py", "aircraft_import_profile.py", "aircraft_fbx_names.py")])
+            l1_profile = SCRIPT_ROOT / "aircraft_profiles/s21_l1_recovered.json"
+            inputs.append(l1_profile)
+            folder = ROOT / "artifacts/aircraft/S21-L1-recovered-12234a1-v1"
+            for name, expected in json.loads(l1_profile.read_text(encoding="utf-8"))["source_pins"].items():
+                path = _inside(folder / name, folder)
+                _require(_hash(path) == expected, "Protected L1 input changed")
+                inputs.append(path)
+        mode_key = "SEAPLANE_JOURNEY_FIXTURE_VISUAL_MODE" if visual else "SEAPLANE_JOURNEY_TRAVERSAL_MODE"
+        environment = {mode_key: "AUDIT" if operation.startswith("audit_") else "APPLY"}
     elif operation == "audit_water_scope":
         script = SCRIPT_ROOT / "audit_water_scope.py"
         config = SCRIPT_ROOT / "game_tunables.json"
@@ -221,6 +247,8 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
         evidence_key = ("SEAPLANE_AIRCRAFT_IMPORT_EVIDENCE" if operation in ("import_s21_l0", "import_s21_l1")
                         else "SEAPLANE_NAV_IMPORT_EVIDENCE" if operation == "import_navigation_runtime"
                         else "SEAPLANE_WATER_SCOPE_EVIDENCE" if operation == "audit_water_scope"
+                        else "SEAPLANE_JOURNEY_TRAVERSAL_EVIDENCE" if operation in ("import_journey_traversal", "audit_journey_traversal")
+                        else "SEAPLANE_JOURNEY_FIXTURE_VISUAL_EVIDENCE" if operation in ("make_journey_fixture_visual", "audit_journey_fixture_visual")
                         else "SEAPLANE_JOURNEY_VISUAL_EVIDENCE" if operation == "make_journey_aircraft_visual"
                         else "SEAPLANE_JOURNEY_MOORING_EVIDENCE" if operation in ("make_journey_mooring_socket", "audit_journey_mooring_socket")
                         else "SEAPLANE_JOURNEY_INPUT_EVIDENCE" if operation in ("make_journey_input", "audit_journey_input")
@@ -251,7 +279,7 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
-        if operation in ("audit_water_scope", "import_navigation_runtime", "import_s21_l1", "make_journey_aircraft_visual", "make_journey_mooring_socket", "audit_journey_mooring_socket"):
+        if operation in ("import_journey_traversal", "audit_journey_traversal", "make_journey_fixture_visual", "audit_journey_fixture_visual", "audit_water_scope", "import_navigation_runtime", "import_s21_l1", "make_journey_aircraft_visual", "make_journey_mooring_socket", "audit_journey_mooring_socket"):
             _require(all(receipt["after"][key] == before[key] for key in
                          ("world", "map", "actor_count", "selected_actors", "dirty_packages")),
                      "L1 asset import changed the editor scene or left unsaved packages")
@@ -358,6 +386,30 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def audit_water_scope(run_id: str) -> str:
         """Collect current observable water scope without mutation; native registration remains unverified."""
         return _run("audit_water_scope", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def import_journey_traversal(run_id: str) -> str:
+        """Import the frozen open-cockpit query mesh and its 26 source convex pieces; no scene changes."""
+        return _run("import_journey_traversal", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_journey_traversal(run_id: str) -> str:
+        """Read-only saved cockpit query mesh verification; no component collision or journey acceptance."""
+        return _run("audit_journey_traversal", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def make_journey_fixture_visual(run_id: str) -> str:
+        """Create the separate Hull-relative visual derivative with pinned left-throttle placement."""
+        return _run("make_journey_fixture_visual", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_journey_fixture_visual(run_id: str) -> str:
+        """Read-only saved visual derivative verification; no map or boarding clearance flags."""
+        return _run("audit_journey_fixture_visual", run_id)
 
     @toolset_registry.tool_call
     @staticmethod
