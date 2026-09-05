@@ -79,8 +79,21 @@ def derive_socket(profile):
 
 
 def socket_rows(mesh):
+    # StaticMesh.Sockets is protected in UE 5.8 Python. The reflected component
+    # GetAllSocketNames -> StaticMeshComponent.QuerySupportedSockets path enumerates
+    # every nonnull mesh socket, including duplicate names. This transient component
+    # is never registered, spawned, attached or saved; it only holds a temporary mesh
+    # reference. Do not substitute find_socket alone: that would miss extra sockets.
+    probe = unreal.new_object(unreal.StaticMeshComponent)
+    try:
+        require(probe.set_static_mesh(mesh), "temporary socket inventory mesh assignment failed")
+        names = [str(name) for name in probe.get_all_socket_names()]
+    finally:
+        probe.set_static_mesh(None)
+    require(len(names) == len(set(names)), "duplicate mesh socket names")
     rows = []
-    for socket in mesh.get_editor_property("sockets"):
+    for name in names:
+        socket = mesh.find_socket(unreal.Name(name))
         require(socket is not None and socket.get_outer() == mesh, "socket outer must be its mesh")
         loc = socket.get_editor_property("relative_location")
         rot = socket.get_editor_property("relative_rotation")
