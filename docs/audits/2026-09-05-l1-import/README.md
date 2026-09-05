@@ -1,8 +1,23 @@
 # Recovered L1 aircraft import contract — 2026-09-05
 
-Current status: first Unreal MCP import saved 32 packages but failed verification on asset
-names. A source correction is prepared; full geometry/collision verification and fresh-editor
-no-op remain pending. The current runtime still selects its existing S21 assembly.
+Current status: recovered L1 assets pass native Unreal MCP verification and a byte-stable
+fresh-editor no-op. The first import's naming failure is retained below. The current runtime
+still selects its existing S21 assembly; visual Blueprint/runtime integration is next.
+
+## Passing engine consequence
+
+Cycle 2 `p1g-l1-import-r2`, PID 28244, recovered only the exact first-import packages.
+All 28 meshes / 47,840 triangles, four materials, section roles, source local/assembled
+bounds and five named UCX hulls (including all eight vertices each) passed before metadata
+was saved. All 32 packages were then explicitly persisted with source provenance.
+Fresh editor PID 27300 ran `p1g-l1-import-noop`: PASS, action `noop`, identical bytes for
+all 32 packages. Both receipts preserve 300 actors, the original map/selection and zero
+dirty packages. Both editors closed normally through Unreal MCP.
+
+`engine-execution/manifest.json` binds the raw failure, passing receipts/readbacks and
+logs plus every persisted package hash. The imported source includes the solid cockpit
+UCX limitation; no traversal, animation, material appearance, draw-call or device gate is
+passed by this check. The separate Journey visual Blueprint recipe is prepared but unrun.
 
 ## First engine cycle and exact recovery
 
@@ -27,7 +42,7 @@ does not waive a failed geometry/collision check or change its threshold.
 An independent source review found no blocker in this order. Source hashes and, for recovery,
 saved package hashes are checked again immediately before provenance saves.
 The updated 33 host controls pass. `results-before-name-repair.json` retains the previous
-26-control source result. Engine cycle 2 and fresh-editor verification remain due.
+26-control source result. Engine cycle 2 and fresh-editor verification subsequently passed.
 
 The source is A commit `12234a1`, protected under
 `docs/audits/2026-09-05-aircraft-recovery/`. Its recovered FBX is

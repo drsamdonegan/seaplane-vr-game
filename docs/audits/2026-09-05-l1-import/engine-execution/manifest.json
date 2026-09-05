@@ -1,0 +1,225 @@
+{
+  "payloads": {
+    "gates/mcp/p1g-l1-import-r1/receipt.json": {
+      "sha256": "a71fd0656d6a0b796a65a0cdd5eda9b12212b388e5432c0de5e1514b9c3404f9",
+      "bytes": 3072
+    },
+    "gates/mcp/p1g-l1-import-r1/builder.json": {
+      "sha256": "e44cd680b65e7784d4465c3b3aa49dfc135175b0c26c210ecbbffa62ae5744c1",
+      "bytes": 7801
+    },
+    "gates/mcp/p1g-l1-import-r2/receipt.json": {
+      "sha256": "6bd8204889de1cfe7c912166604dc2a2c7b2dec15ac65ada9e8b77a28a372741",
+      "bytes": 3528
+    },
+    "gates/mcp/p1g-l1-import-r2/builder.json": {
+      "sha256": "3df84add3d93675db43ba2d2379c6d61834241e5457c31655eeb9f0643027d25",
+      "bytes": 96589
+    },
+    "gates/mcp/p1g-l1-import-noop/receipt.json": {
+      "sha256": "3da7c99a066fc6ca476151f73fa61b8ac0daece8d3f7210bd3858800e4a791a2",
+      "bytes": 3534
+    },
+    "gates/mcp/p1g-l1-import-noop/builder.json": {
+      "sha256": "c5a00f25003dade97d18aeb0759f5978c9b24cdd292c12065c5817e4886a8d96",
+      "bytes": 58905
+    },
+    "gates/mcp/p1g-l1-import-preflight/receipt.json": {
+      "sha256": "98472133148958d0922fa5a3624bbef6cedf51220b8437cbb37975b9af4a1dce",
+      "bytes": 1550
+    },
+    "gates/mcp/p1g-l1-recovery-preflight/receipt.json": {
+      "sha256": "71a87f3c606366788ab7ae98d3069ddc38fa9a7ca7e8477f24720756006aca1c",
+      "bytes": 1554
+    },
+    "gates/mcp/p1g-l1-noop-preflight/receipt.json": {
+      "sha256": "3d7a1f8a3973881a78df06f0a2699d36b8dc3c15c764913f3c37392385506d4d",
+      "bytes": 1546
+    },
+    "gates/mcp/p1g-l1-failure-inspect/receipt.json": {
+      "sha256": "e6dffdbf071690fd62c945e832d4a33945f2af276219b87a222aef6f3292006a",
+      "bytes": 1548
+    },
+    "gates/l1-aircraft-editor.log": {
+      "sha256": "17e190dd73016ca141ef079b65993075bf5aad4be44b0e0cd908559365637ded",
+      "bytes": 379482
+    },
+    "gates/l1-recovery-editor.log": {
+      "sha256": "5c055248de7cdf3ec29767e0e828d1f88144a5412c7bdf172ff99432b3af93df",
+      "bytes": 355777
+    },
+    "gates/l1-noop-editor.log": {
+      "sha256": "58c3b8fbcf3d99d359e3d77c4cb0ed891485af5ed50a7152fd7ef99825487827",
+      "bytes": 320131
+    },
+    "gates/l1-noop-close.json": {
+      "sha256": "d5e6a6adcd5930cae4d27aab6eb7401309a8408b13d5ae5a079051342bf4223d",
+      "bytes": 22
+    }
+  },
+  "scope": "Exact native MCP import/recovery/fresh-noop evidence; no runtime/visual acceptance",
+  "count": 14,
+  "persisted_packages": [
+    {
+      "relative": "AileronL_L1.uasset",
+      "sha256": "81a3cb699fbed57cd9202c54fbce8769add01c393b3041faa8f184dd2ef12fcd",
+      "size": 76759
+    },
+    {
+      "relative": "AileronR_L1.uasset",
+      "sha256": "044a16acb2bbb990a497fd63320cf03ace851f846f41a234cf8270f346257cb1",
+      "size": 76759
+    },
+    {
+      "relative": "CockpitWell_L1_Cockpit.uasset",
+      "sha256": "4230929c542ba9ba02819edcdbc4f52d27f9ce5e717a7854d7428f888bc4f988",
+      "size": 138902
+    },
+    {
+      "relative": "Elevator_L1_Tail.uasset",
+      "sha256": "779de84463196aa982aa150be151e2dd8a0f40825d56fb9a65d531033bdc079b",
+      "size": 133535
+    },
+    {
+      "relative": "Fin_L1_Tail.uasset",
+      "sha256": "ee34ca4c772b7e8276efbd7bc4a302175b65056e43a5cda5a6e6973a36d69dce",
+      "size": 132598
+    },
+    {
+      "relative": "FloatL_L1.uasset",
+      "sha256": "0f6dd6a875c4750e94278dc739ea6ac439d8f39bac4da4a2fa28e6af3daa3b63",
+      "size": 124026
+    },
+    {
+      "relative": "FloatR_L1.uasset",
+      "sha256": "e08bbadf3c870e3b03a01eae747d2fddfbb58d13dcf2ff92e641d5cb798134c2",
+      "size": 124026
+    },
+    {
+      "relative": "FloatStrutL.uasset",
+      "sha256": "450dbdfb978974f70eeea7ff38bab1c4467d3e69431a4ff64ad9b35fa83023cd",
+      "size": 75675
+    },
+    {
+      "relative": "FloatStrutR.uasset",
+      "sha256": "4dc1b92ebe32ff24a3eb7e8dc429b555e457091350daa3f64292ea143103514a",
+      "size": 75675
+    },
+    {
+      "relative": "Hull_L1.uasset",
+      "sha256": "764b605cd881eae9ec87f05cc5b8eea5aa29d251b4c5ffda63a52a4234d1b1dd",
+      "size": 221679
+    },
+    {
+      "relative": "M_S21_Glass.uasset",
+      "sha256": "74728978a8e4b08dd524653c2460a17f3430c13478abb89529b850380a28adb2",
+      "size": 62515
+    },
+    {
+      "relative": "M_S21_Metal.uasset",
+      "sha256": "c90a54530d7dce7c5b9c06f828ba800d6352bcf46a1854dbe66a691bd28b635c",
+      "size": 63464
+    },
+    {
+      "relative": "M_S21_Paint.uasset",
+      "sha256": "58e1c0c9ed03a7857aa386f7f5120dc956c612d19c89ce52e4e554f6cebeab42",
+      "size": 63464
+    },
+    {
+      "relative": "M_S21_Wood.uasset",
+      "sha256": "c21317dca6d35a2463026c61d80e9a2a0fa2e0f644066b5ed930b2045994deca",
+      "size": 63447
+    },
+    {
+      "relative": "Nacelle_L1.uasset",
+      "sha256": "a6307dd992a4a72f78f466c0dc4b9182dded6be8c6a710d618fa3b4a0b2c2eef",
+      "size": 90115
+    },
+    {
+      "relative": "Panel_L1_Cockpit.uasset",
+      "sha256": "d412afad79904db3411ae01449d1764f0df1d1d9aba71748ef4f021977db807c",
+      "size": 171818
+    },
+    {
+      "relative": "PropDisc.uasset",
+      "sha256": "4b42c639a40d26fa5e1f8492b71bb69ce81c5f0657e940bbc4c6ac810f60387f",
+      "size": 75854
+    },
+    {
+      "relative": "PropHub_L1.uasset",
+      "sha256": "3581473c3bb32b9dfbf0fc0daa73b3a05e1fa45b921d24a21c475c2d767d7d32",
+      "size": 138618
+    },
+    {
+      "relative": "Pylon.uasset",
+      "sha256": "cf42c707bb5bde2dc455d64a3597ecb26606182706edba5b1a74bacc9477c6b4",
+      "size": 76000
+    },
+    {
+      "relative": "Rudder_L1_Tail.uasset",
+      "sha256": "d0057362ecf9b2ea64fb204e39b9799aeb55103a9b32ebcbb5e341f9ed3779ef",
+      "size": 136453
+    },
+    {
+      "relative": "Seat_L1_Cockpit.uasset",
+      "sha256": "7a4adbba8e552aba0df04a5a7a623e28812ede5153fba9072de495bd27df1dbb",
+      "size": 126691
+    },
+    {
+      "relative": "Stabiliser_L1_Tail.uasset",
+      "sha256": "4f8d57ef4d3ce97b1643b64fc59dd62f2c9a17775ea363095b684d7f8ff6c688",
+      "size": 135191
+    },
+    {
+      "relative": "Stick.uasset",
+      "sha256": "c9ce80e7a96c6d1bdf65bcb1402131bc1dc9a6e1aa039da1df62fbcb0de0d692",
+      "size": 74951
+    },
+    {
+      "relative": "StrutL1.uasset",
+      "sha256": "dfaf14075eee7eca79c408cf0a06363801065df3ed0d5aecc68f0372d773f95d",
+      "size": 75862
+    },
+    {
+      "relative": "StrutL2.uasset",
+      "sha256": "897f93490f9bf3ff9fa44c310c400afb76bb3c4d4e09f461585eeefff25939d6",
+      "size": 75862
+    },
+    {
+      "relative": "StrutL3.uasset",
+      "sha256": "a40e7f830b3be34ee13a9dd3ea845c9389c92878bb0e527cc85720acd2de72d6",
+      "size": 75862
+    },
+    {
+      "relative": "StrutR1.uasset",
+      "sha256": "6a3449f50297faf119c9d3c29ed802e8fd218a61c8a73f77fa04b6543b6d755f",
+      "size": 75862
+    },
+    {
+      "relative": "StrutR2.uasset",
+      "sha256": "b530c9572c62bcd34da0c94b5ec783f5f194c481abad1f7d20facbf5c4116802",
+      "size": 75862
+    },
+    {
+      "relative": "StrutR3.uasset",
+      "sha256": "03a5132c5cb04af9814c8439fc79b7a7129d92a0146d9fa1cd89add52128ffb9",
+      "size": 75862
+    },
+    {
+      "relative": "Throttle.uasset",
+      "sha256": "2dbaa42349db0263bd26f850c0c30f79030074bdcedb86eae02ba7d32199c516",
+      "size": 74916
+    },
+    {
+      "relative": "Windscreen.uasset",
+      "sha256": "f986685b56f4bccd7475ef8eddde954ccf85c4b3796bf17b4323227c3ddfb051",
+      "size": 74682
+    },
+    {
+      "relative": "Wing_L1.uasset",
+      "sha256": "d0aa74074b0ffd66773cda3b94c50bd673fda5091df072b4e718cd56c20e21e9",
+      "size": 85053
+    }
+  ],
+  "fresh_process_byte_stable": true
+}
