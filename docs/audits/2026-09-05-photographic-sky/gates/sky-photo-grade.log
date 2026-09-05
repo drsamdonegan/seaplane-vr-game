@@ -1,0 +1,51 @@
+
+ue01-cove-from-water  1920x1080  4496 KB
+  luma mean  125.0   p05   24.6   p95  205.4   contrast 8.36:1
+  clipped 0.000%   magenta 0.000%
+  wall_lit      luma  116.7  rgb [105.1, 119.3, 124.7]  sat  44.2
+  wall_shade    luma  166.4  rgb [182.7, 164.0, 141.7]  sat  41.1
+  overhang      luma  161.0  rgb [129.2, 166.0, 205.2]  sat  76.0
+  pool_shelf    luma  158.3  rgb [140.7, 161.4, 179.4]  sat  51.3
+  banding[wall_shade] peak share 0.2356 period 34.5 px
+  banding[wall_lit] peak share 0.1275 period 38.4 px
+
+ue02-island-from-sea  1920x1080  2238 KB
+  luma mean  148.0   p05   85.7   p95  188.2   contrast 2.20:1
+  clipped 0.000%   magenta 0.000%
+  canopy        luma  106.5  rgb [101.4, 110.1, 86.2]  sat  31.4
+  sea_open      luma  127.8  rgb [102.0, 131.5, 167.5]  sat  65.5
+  cliff_lit     luma  130.1  rgb [123.5, 131.4, 137.4]  sat  34.0
+  sky           luma  182.2  rgb [162.2, 185.6, 207.9]  sat  45.6
+
+ue03-aerial-into-cove  1920x1080  3825 KB
+  luma mean  130.7   p05   33.6   p95  206.7   contrast 6.16:1
+  clipped 0.090%   magenta 0.000%
+  wall_lit      luma  105.0  rgb [97.6, 106.0, 117.3]  sat  26.1
+  wall_shade    luma  161.8  rgb [154.6, 163.1, 170.3]  sat  19.7
+  pool_centre   luma  137.8  rgb [134.1, 137.3, 153.4]  sat  62.6
+  canopy        luma  119.5  rgb [131.9, 117.6, 102.0]  sat  33.1
+  sea_open      luma   49.1  rgb [45.3, 49.5, 56.5]  sat  15.6
+  banding[wall_lit] peak share 0.4875 period 46.0 px
+  banding[wall_shade] peak share 0.2040 period 50.3 px
+
+--- gates ---
+  FAIL  ue01-cove-from-water               sunlight present, not blown [rule 4] 0.75% of frame above V0.90; needs 1.48-4.45% (0.5-1.5x ideal-02's own 2.97%)
+  FAIL  ue01-cove-from-water               water ladder reaches green [rule 5] 0.01% of frame is water with G>B; needs >= 3.03% (half of ideal-02's own 6.06%)
+  FAIL  ue01-cove-from-water               saturation lives in the water [rule 5] only 0% of highly-saturated pixels are water; rock/sky must stay S<=0.25
+  FAIL  ue01-cove-from-water               wall pair: brighter face     brighter wall face luma 166.4 must be 88-147 (ideal-02's brighter face measures 117.4)
+  FAIL  ue01-cove-from-water               wall pair: dimmer face       dimmer wall face luma 116.7 must be 57-95 (ideal-02's dimmer face measures 75.8)
+  FAIL  ue02-island-from-sea               sunlight present, not blown [rule 4] 0.00% of frame above V0.90; needs 4.47-13.41% (0.5-1.5x ideal-01's own 8.94%)
+  FAIL  ue02-island-from-sea               water ladder reaches green [rule 5] 0.01% of frame is water with G>B; needs >= 0.36% (half of ideal-01's own 0.72%)
+  FAIL  ue02-island-from-sea               sunlit rock is warm [rule 1] median lit-rock R-G is -19.0; lit limestone must stay warm (>= 1.0, and never go blue). References measure 1.0 / 5.0 / 23.0
+  FAIL  ue02-island-from-sea               surfaces carry texture [rule 9] median 18px-block luma std is 1.68; needs >= 6.9 (ideal-01 re-lit at a 2.0x light ratio)
+  FAIL  ue02-island-from-sea               water carries texture [rule 9b] water-region 16px-block te is 2.50; needs >= 6.5 (ideal-01 re-lit, water)
+  FAIL  ue02-island-from-sea               tonal range matches its reference contrast 2.20:1 must be 7.37-12.29 (ideal-01 measures its own)
+  FAIL  ue03-aerial-into-cove              sunlight present, not blown [rule 4] 2.14% of frame above V0.90; needs 2.42-7.25% (0.5-1.5x ideal-04's own 4.83%)
+  FAIL  ue03-aerial-into-cove              water ladder reaches green [rule 5] 0.00% of frame is water with G>B; needs >= 9.40% (half of ideal-04's own 18.80%)
+  FAIL  ue03-aerial-into-cove              channel is a sill, not a fjord [channel.md] 0% of channel water has G>=B (median G-B -19); needs >= 13% -- ideal-04's reach is teal #1ba29a over a shallow sill, ours renders navy when the slot is cut too deep
+  FAIL  ue03-aerial-into-cove              saturation lives in the water [rule 5] only 1% of highly-saturated pixels are water; rock/sky must stay S<=0.25
+  FAIL  ue03-aerial-into-cove              wall pair: brighter face     brighter wall face luma 161.8 must be 84-141 (ideal-04's brighter face measures 112.5)
+  FAIL  ue03-aerial-into-cove              wall pair: dimmer face       dimmer wall face luma 105.0 must be 59-98 (ideal-04's dimmer face measures 78.6)
+  FAIL  ue03-aerial-into-cove              not banded [wall_lit]        peak power share 0.4875 must be < 0.30 (period 46.0 px)
+
+  18 gate(s) failing
