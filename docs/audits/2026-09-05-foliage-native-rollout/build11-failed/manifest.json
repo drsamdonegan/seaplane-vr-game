@@ -1,0 +1,34 @@
+{
+  "status": "BUILD_FAILED",
+  "acceptance_eligible": false,
+  "native_exit_code": 6,
+  "wrapper_exit_code": 1,
+  "compiled_inputs_unchanged": true,
+  "reason": "C4456 local FString Name hides existing triangle FName Name; root correction only renames outer local PrototypeName. Runtime and test objects compiled, but no complete new editor build is accepted.",
+  "payloads": [
+    {
+      "source": "gates/journey-g-build-11-inputs.json",
+      "archive": "gates/journey-g-build-11-inputs.json",
+      "sha256": "41818251b5dfe64390c305818e96b7da9ed1ff4652fb5b9d3c0ebeae7537fe85",
+      "bytes": 24417
+    },
+    {
+      "source": "gates/journey-g-build-11-result.json",
+      "archive": "gates/journey-g-build-11-result.json",
+      "sha256": "5a2600fa71a56c50ab0e80da90e1748ad9731d0864ff4965ea2619b8b2d662dd",
+      "bytes": 1475
+    },
+    {
+      "source": "gates/journey-g-build-11.log",
+      "archive": "gates/journey-g-build-11.log",
+      "sha256": "cd945344f92cd85b9604e537c4cd1a8df2e2dc414089479eeb395d49f6cecb53",
+      "bytes": 3721
+    },
+    {
+      "source": "docs/audits/2026-09-05-foliage-native-rollout/native/SeaplaneFoliagePilotAuditLibrary.cpp",
+      "archive": "docs/audits/2026-09-05-foliage-native-rollout/native/SeaplaneFoliagePilotAuditLibrary.cpp",
+      "sha256": "4381f31063e2d7535055eecaecbc8d7ca148b491a36fc21a50e3176084273ec5",
+      "bytes": 21317
+    }
+  ]
+}
