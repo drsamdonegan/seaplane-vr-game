@@ -1,5 +1,11 @@
 # Execution-plan audit — 5 September 2026
 
+**Current foliage checkpoint:** All21 tree derivatives now pass native/source correspondence
+and a fresh-editor audit. [The complete mesh checkpoint](2026-09-05-foliage-native-rollout/verified-meshes-21/manifest.json)
+retains the assets and raw evidence. The first scene-placement attempt stopped on an
+editor-only billboard classification and was discarded without changing the saved map.
+A placement-only correction is ready; forest appearance and performance remain unproved.
+
 **Current rendering correction:** The registered MSAA selection now replaces an obsolete
 configuration key. Matched cockpit views show substantially clearer labels and dial
 numerals; [native settings and image evidence](2026-09-05-msaa-selection/native-cycle-1/manifest.json)
