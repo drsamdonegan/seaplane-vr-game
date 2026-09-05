@@ -27,6 +27,9 @@ RECOVERY_PLANS = {attempt: HERE / ("aircraft_profiles/journey_fixture_failed_cre
 _identity_spec = importlib.util.spec_from_file_location("journey_fixture_identity", HERE / "journey_fixture_identity.py")
 identity = importlib.util.module_from_spec(_identity_spec)
 _identity_spec.loader.exec_module(identity)
+_pose_spec = importlib.util.spec_from_file_location("journey_pose_math", HERE / "journey_pose_math.py")
+pose_math = importlib.util.module_from_spec(_pose_spec)
+_pose_spec.loader.exec_module(pose_math)
 ANCHORS = ("seat_base_in_physics", "seat_eye_in_physics", "approach_in_physics", "exit_left_in_physics",
            "exit_right_in_physics", "stick_grip_in_physics", "throttle_grip_in_physics")
 SCALARS = ("mass_kg", "wing_area_m2", "wing_span_m", "wing_chord_m", "air_density", "cl_alpha_per_rad",
@@ -155,8 +158,13 @@ def pose(value):
     require(set(value) == {"location_cm", "rotation_deg"}, "Pose must be rigid centimetres/pitch-yaw-roll")
     require(all(isinstance(v, (int, float)) and math.isfinite(v) for key in value for v in value[key])
             and len(value["location_cm"]) == len(value["rotation_deg"]) == 3, "Invalid pose")
-    return unreal.Transform(location=unreal.Vector(*value["location_cm"]),
-                            rotation=unreal.Rotator(*value["rotation_deg"]), scale=unreal.Vector(1, 1, 1))
+    pitch, yaw, roll = value["rotation_deg"]
+    # Python FRotator construction routes through MakeRotator(Roll,Pitch,Yaw),
+    # unlike the semantic array and C++ FRotator(Pitch,Yaw,Roll). Name every angle.
+    rotation = unreal.Rotator(pitch=pitch, yaw=yaw, roll=roll)
+    require(max(abs(a-b) for a,b in zip((rotation.pitch,rotation.yaw,rotation.roll),(pitch,yaw,roll))) < 1e-5,
+            "Native named Rotator fields differ")
+    return unreal.Transform(location=unreal.Vector(*value["location_cm"]), rotation=rotation, scale=unreal.Vector(1, 1, 1))
 
 
 def pose_readback(transform):
@@ -166,14 +174,25 @@ def pose_readback(transform):
 
 
 def require_pose(transform, expected, description):
-    # Quaternions avoid Euler wrapping at +/-180 degrees.
-    target = pose(expected)
+    # Never use pose(expected) here: authoring and verification previously shared
+    # the same erroneous positional constructor and accepted yaw90 as pitch90.
     require(max(abs(a-b) for a, b in zip(xyz(transform.translation), expected["location_cm"])) < 0.01,
             description + " location differs")
-    actual_q, expected_q = transform.rotation, target.rotation
-    dot = abs(actual_q.x*expected_q.x + actual_q.y*expected_q.y + actual_q.z*expected_q.z + actual_q.w*expected_q.w)
-    require(abs(dot - 1) < 1e-6 and max(abs(v-1) for v in xyz(transform.scale3d)) < 1e-6,
-            description + " rotation/scale differs")
+    require(max(abs(v-1) for v in xyz(transform.scale3d)) < 1e-6, description + " scale differs")
+    q = transform.rotation
+    native_axes = [xyz(q.rotate_vector(unreal.Vector(*v))) for v in ((1,0,0),(0,1,0),(0,0,1))]
+    try:
+        return pose_math.verify([q.x,q.y,q.z,q.w], expected["rotation_deg"], native_axes)
+    except ValueError as error:
+        raise RuntimeError(description + " orientation differs: " + str(error)) from error
+
+
+def verify_rotation_api():
+    # Known cardinal axes plus a mixed-angle case exercise all named constructor
+    # arguments independently before any authoring is permitted.
+    return [require_pose(pose({"location_cm":[0,0,0],"rotation_deg":angles}),
+            {"location_cm":[0,0,0],"rotation_deg":angles}, "Native rotation API")
+            for angles in ([0,90,0],[90,0,0],[0,0,90],[17,31,-23])]
 
 
 def defaults_snapshot(asset):
@@ -329,7 +348,7 @@ def bound_profile(report):
 
     for relative, digest in pins.items(): bind_file(contract.SOURCE / relative, digest)
     bind_file(contract.EXPECTATIONS, contract.EXPECTATIONS_SHA)
-    for path in (Path(__file__), HERE / "journey_fixture_identity.py", HERE / "journey_boarding_profile.py", HERE / "make_journey_input.py", HERE / "journey_input_profile.py",
+    for path in (Path(__file__), HERE / "journey_fixture_identity.py", HERE / "journey_pose_math.py", HERE / "journey_boarding_profile.py", HERE / "make_journey_input.py", HERE / "journey_input_profile.py",
         ROOT / "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll",
         ROOT / "unreal/SeaplaneVR/Config/DefaultEngine.ini",
         ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h",
@@ -431,6 +450,8 @@ def flat_readback(world):
 
 def preflight(report):
     report["collision_api"] = collision_api_preflight()
+    report["rotation_api"] = verify_rotation_api()
+    report["rotation_contract"] = pose_math.CONTRACT
     require(hasattr(unreal.SeaplaneJourneyAircraft, "resolve_mooring_socket_source"), "Compile/restart the durable canonical Hull resolver before fixture audit")
     require(MODE in ("APPLY", "AUDIT", "REPAIR_RENDER"), "Unknown fixture mode")
     require(Path(unreal.Paths.project_dir()).resolve() == (ROOT / "unreal/SeaplaneVR").resolve(), "Wrong loaded project")
@@ -594,8 +615,9 @@ def verify_scene(p, report, allow_exact_archived_render=False):
     require(len(planes) == len(starts) == 1 and not any(isinstance(a, (unreal.SeaplaneAircraft, unreal.VRExplorerCharacter)) for a in actors),
             "Editor fixture must contain one aircraft/start and no manually spawned player or legacy pawn")
     aircraft, start = planes[0], starts[0]
-    require_pose(aircraft.get_actor_transform(), p["aircraft_world"], "Aircraft")
-    require_pose(start.get_actor_transform(), p["player_start_world"], "PlayerStart")
+    report["orientation_readback"] = {
+        "aircraft": require_pose(aircraft.get_actor_transform(), p["aircraft_world"], "Aircraft"),
+        "player_start": require_pose(start.get_actor_transform(), p["player_start_world"], "PlayerStart")}
     require(unreal.Name("JourneyClientStart") in start.get_editor_property("tags"), "Missing fixture start tag")
     for name in ANCHORS:
         require_pose(aircraft.get_editor_property(name), p["anchors"][name], name)
@@ -759,7 +781,7 @@ def main():
             require(start is not None, "Could not spawn fixture PlayerStart")
             start.set_actor_label("JourneyClientStart")
             start.set_editor_property("tags", [unreal.Name("JourneyClientStart")])
-            actors.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 1000), unreal.Rotator(-45, -30, 0))
+            actors.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 1000), unreal.Rotator(pitch=-45, yaw=-30, roll=0))
             actors.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0))
             verify_scene(p, report)
             require(level.save_current_level(), "Fixture map save failed")
