@@ -1,0 +1,98 @@
+{
+  "status": "BUILD_AND_SIX_FOCUSED_EDITOR_TESTS_PASS",
+  "acceptance_eligible": false,
+  "native_test_pid": 25228,
+  "native_test_exit_code": 0,
+  "tests": [
+    {
+      "name": "SeaplaneVR.Journey.AnalogReleaseContract",
+      "state": "Success"
+    },
+    {
+      "name": "SeaplaneVR.Journey.GangwayMath",
+      "state": "Success"
+    },
+    {
+      "name": "SeaplaneVR.Journey.MooringBinding",
+      "state": "Success"
+    },
+    {
+      "name": "SeaplaneVR.Journey.MooringPolicy",
+      "state": "Success"
+    },
+    {
+      "name": "SeaplaneVR.Journey.PresentationMath",
+      "state": "Success"
+    },
+    {
+      "name": "SeaplaneVR.Journey.SeatTransformContract",
+      "state": "Success"
+    }
+  ],
+  "limits": [
+    "Build11 failed; this complete build12 supersedes its partial binaries.",
+    "Focused editor contracts only. No ClientBoarding retry, initial-mode runtime consequence, forest placement, current package or PSVR2 acceptance."
+  ],
+  "payloads": [
+    {
+      "source": "gates/journey-g-build-12-inputs.json",
+      "archive": "gates/journey-g-build-12-inputs.json",
+      "sha256": "83562048dddc3633b1de500f364edc4632922d055ddb5c3a6e9b37cdf1145adf",
+      "bytes": 24417
+    },
+    {
+      "source": "gates/journey-g-build-12-result.json",
+      "archive": "gates/journey-g-build-12-result.json",
+      "sha256": "54ac845021ae57a6beb2ae4adaae0feb1de7db00b6551488e0dc1d64b3f9de98",
+      "bytes": 1362
+    },
+    {
+      "source": "gates/journey-g-build-12.log",
+      "archive": "gates/journey-g-build-12.log",
+      "sha256": "77dbc881e376170c5992b827ae232be9e59317f9dc3cc9044da59b9bf06db8e7",
+      "bytes": 3175
+    },
+    {
+      "source": "gates/journey-build12-focused-result.json",
+      "archive": "gates/journey-build12-focused-result.json",
+      "sha256": "2bdeed3803acb1cccaf96f9d1ee3137f5496a6c1d9dddc47eaf6a7633b00d973",
+      "bytes": 152
+    },
+    {
+      "source": "gates/journey-build12-focused.log",
+      "archive": "gates/journey-build12-focused.log",
+      "sha256": "1d0afdd40194093f31c2982fcde77873c2e75c86a393157a099a2bfdb21caf5c",
+      "bytes": 313788
+    },
+    {
+      "source": "gates/journey-build12-focused/report/index.json",
+      "archive": "gates/journey-build12-focused/report/index.json",
+      "sha256": "196d039f606877b8ff7e3d82d6638544682a2a9acd4c224ef635f7253ec44e18",
+      "bytes": 2982
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/VRExplorerCharacter.cpp",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/VRExplorerCharacter.cpp",
+      "sha256": "163614c32b5488633d98b94e9627bc28c09c1ff1315c879835a3321dfbf1fb07",
+      "bytes": 43441
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/JourneyClientBoardingTest.cpp",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/JourneyClientBoardingTest.cpp",
+      "sha256": "de324d5cb491d9f5c74328b539e8dfb3c0a4ee9fa7f8ea93e5767b89c20dc8a3",
+      "bytes": 45605
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneFoliagePilotAuditLibrary.cpp",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneFoliagePilotAuditLibrary.cpp",
+      "sha256": "b241b5428ec37beb21711b4c4fec2fac5ea00329abbbc7e1c0007a62bf6dbb4d",
+      "bytes": 21371
+    },
+    {
+      "source": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Public/Audit/SeaplaneFoliagePilotAuditLibrary.h",
+      "archive": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Public/Audit/SeaplaneFoliagePilotAuditLibrary.h",
+      "sha256": "7852ce0935859cf10760ff0eaf17ed698a1055c5afb35d877cd4b0ea77d5a771",
+      "bytes": 1106
+    }
+  ]
+}
