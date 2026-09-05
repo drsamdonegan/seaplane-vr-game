@@ -369,7 +369,7 @@ These criteria are intentionally different: percentiles describe the whole route
 ### 7.2 Rendering baseline
 
 - Forward Shading;
-- MSAA, starting at 4× and allowing 2× as a scalability option;
+- MSAA, selected in UE 5.8 by `r.AntiAliasingMethod=3`, starting with `r.MSAACount=4` and allowing 2× as a separately measured scalability option; the obsolete `r.DefaultFeature.AntiAliasing` key must not be used;
 - Instanced Stereo;
 - DX12 unless the actual device spike proves a blocking driver issue;
 - static/baked indirect lighting, Stationary/Movable key light only as measured;
@@ -377,6 +377,8 @@ These criteria are intentionally different: percentiles describe the whole route
 - traditional LOD/HLOD and HISM foliage;
 - no Nanite in the Forward production profile;
 - fixed/dynamic VRS only after visual and hardware support checks; no eye-tracked foveation.
+
+**AA evidence correction, 2026-09-05:** actual native process reads found method 4 (TSR), Forward Shading 1 and MSAA count 4: the old key had not selected MSAA. A fresh process must read back method 3 after the config correction. Process CVars establish requested selection, not the effective rendered view: camera/postprocess/view-extension policy, show flags, platform support and sample-count fallback must be accounted for. Effective proof requires the actual rendered `FSceneView::AntiAliasingMethod` plus unresolved scene-color/depth target sample counts; no reflected Python shortcut is currently verified. Do not promote visual, timing or headset gates from this config edit or a single still. See the [matched cockpit/dock check](audits/2026-09-05-msaa-selection/README.md).
 
 ### 7.3 Simulation
 
