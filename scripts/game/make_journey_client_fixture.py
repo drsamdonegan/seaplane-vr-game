@@ -426,6 +426,14 @@ def bound_profile(report):
                     "in_physics": {"location_cm": runtime["bow_mooring"]["translation_in_physics_cm"], "rotation_deg": [0,0,0]},
                     "reload_receipt": socket_receipt}, "supports": list(support_rows.values()),
         "clearance_receipt": str(clearance_path.resolve()), "frozen_assets": frozen_assets, "frozen_files": frozen_files}
+    clearance_spec = importlib.util.spec_from_file_location("journey_spawn_clearance", HERE / "journey_spawn_clearance.py")
+    spawn_clearance = importlib.util.module_from_spec(clearance_spec); clearance_spec.loader.exec_module(spawn_clearance)
+    result, spawn_probe = spawn_clearance.measured_profile(ROOT, result)
+    bind_file(HERE / "journey_spawn_clearance.py")
+    bind_file(spawn_probe, spawn_clearance.PROBE_SHA)
+    # measured_profile copies the source profile so the frozen source berth is
+    # never modified; include the newly bound evidence in that copied result.
+    result["frozen_files"] = frozen_files
     report["bindings_sha256"] = sha(PROFILE)
     report["derived_profile"] = result
     report["execution_binding_sha256"] = hashlib.sha256(json.dumps(result, sort_keys=True, allow_nan=False).encode()).hexdigest()

@@ -153,6 +153,12 @@ def fixture_audit(F, run_id, p, prerequisite_report):
         C.require(r.get(key) == C.sha(C.package_file(ROOT, package)), "Saved fixture package differs from AUDIT")
     C.equal(r["defaults"], prerequisite_report["defaults"], "Fixture compiled defaults")
     C.equal(r["derived_profile"]["frozen_assets"], p["frozen_assets"], "Fixture input packages")
+    C.require(r.get("rotation_contract") == F.pose_math.CONTRACT, "Historical shared-constructor pose audit is insufficient; pin corrected fresh fixture AUDIT")
+    for key, field in (("aircraft", "aircraft_world"), ("player_start", "player_start_world")):
+        proof = r.get("orientation_readback", {}).get(key, {})
+        C.require(proof.get("contract") == F.pose_math.CONTRACT and proof.get("native_transformed_basis_columns") is not None,
+                  "Independent fixture native basis evidence missing")
+        F.pose_math.verify(proof["actual_quaternion_xyzw"], p[field]["rotation_deg"], proof["native_transformed_basis_columns"])
     return {str(path): C.sha(path), str(C.package_file(ROOT, F.MAP)): r["map_sha256"],
             str(C.package_file(ROOT, F.DATA)): r["data_sha256"]}
 
@@ -331,9 +337,13 @@ def verify_aircraft(unreal, F, p, aircraft, data, traversal):
             "traversal": collider.get_path_name()}
 
 
-def verify_assembled(unreal, observed, plan, F, p, data, meshes, materials, traversal, authored_sha, supplemental_expected):
+def verify_assembled(unreal, observed, plan, F, p, data, meshes, materials, traversal, authored_sha, supplemental_expected,
+                     expected_start_transform=None):
     C.require(world(unreal).get_outermost().get_path_name() == C.DEST, "Wrong candidate world")
-    expected = C.expected_observation(observed, True, start_array(plan), authored_sha)
+    # Only the fixed archived rotation migration supplies an override for its
+    # nonaccepting BEFORE check. Normal assembly/AUDIT always uses the source pose.
+    expected = C.expected_observation(observed, True,
+        start_array(plan) if expected_start_transform is None else expected_start_transform, authored_sha)
     preserved = verify_preserved(unreal, expected)
     C.equal(supplemental(unreal), supplemental_expected, "Protected postprocess/fog")
     all_actors, editable = actors(unreal)

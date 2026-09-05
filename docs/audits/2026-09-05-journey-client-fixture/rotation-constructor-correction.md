@@ -32,11 +32,20 @@ complete existing scene with only the independently proved wrong world
 rotations admitted as explicit preconditions; change the two existing actors'
 rotations only; run strict semantic/basis checks and the full scene checks;
 save/reload and repeat from a fresh process. Do not regenerate either map or
-change geometry, placement, input, data defaults, light state or spawn margin.
+change geometry, input, data defaults or light state. The subsequently measured
+fixture-only spawn margin is the explicit placement exception described below.
 The existing fixture light used a nonzero positional constructor too; its
 observed state is preserved by that migration. Future creation uses explicit
 light angles. Physical spawn/contact and ClientBoarding remain separate tests.
 
-The stable authored identity describes intended semantic poses and remains
-unchanged. New evidence must include the independent rotation contract and
-actual basis readbacks; the old shared-constructor PASS cannot substitute.
+Subsequent native probe2 measured the fixture capsule at Z208 touching the deck
+with initial penetration, and Z210 producing a downward support hit after
+1.999992cm with normal `(0,0,1)` and no blocking object overlap. Its exact receipt
+is bound by `journey_spawn_clearance.py`. Root authorized that additional2cm
+fixture-only runtime margin. The frozen Blender near-approach point remains208;
+the derived profile records the source location plus the runtime offset.
+This advances the stable authored identity to v2. It does not prove client spawn
+or permit changing the production beach height without its own query.
+
+New evidence must include the independent rotation contract and actual basis
+readbacks; the old shared-constructor PASS cannot substitute.

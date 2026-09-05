@@ -29,6 +29,14 @@ def sha(path):
 def authored(profile, defaults):
     expected = {"schema", "map", "blueprint", "units", "sea_level_cm", "runtime_profile", "runtime_profile_sha256", "visual_relative_cm",
                 "anchors", "aircraft_world", "player_start_world", "traversal", "mooring", "supports", "clearance_receipt", "frozen_assets", "frozen_files"}
+    margin = profile.get("player_start_clearance")
+    if margin is not None:
+        expected.add("player_start_clearance")
+        require(set(margin) == {"schema","source_location_cm","runtime_offset_cm","editor_probe_sha256","client_spawn_acceptance"}
+            and margin["schema"] == "fixture-spawn-clearance-v1" and margin["runtime_offset_cm"] == [0.,0.,2.]
+            and margin["client_spawn_acceptance"] is False, "Unreviewed fixture spawn clearance")
+        require(profile["player_start_world"]["location_cm"] == [a+b for a,b in zip(margin["source_location_cm"],margin["runtime_offset_cm"])],
+            "Runtime spawn must equal source approach plus measured margin")
     require(set(profile) == expected, "Review changed derived-profile fields before defining authored identity")
     require(set(profile["mooring"]) == {"component_tag", "socket_name", "in_physics", "reload_receipt"}, "Unexpected mooring identity fields")
     require(profile["schema"] == "seaplane-journey-client-fixture-v2", "Wrong fixture identity schema")
@@ -37,6 +45,8 @@ def authored(profile, defaults):
     values.update(schema="journey-fixture-authored-identity-v1", compiled_aircraft_defaults=defaults,
                   mooring={key: profile["mooring"][key] for key in ("component_tag", "socket_name", "in_physics")},
                   supports=sorted(profile["supports"], key=lambda row: row["name"]))
+    if margin is not None:
+        values.update(schema="journey-fixture-authored-identity-v2", player_start_clearance=margin)
     return values
 
 
