@@ -148,6 +148,7 @@ struct FStepOutput
     double SimulationTimeSeconds = 0, DeltaSeconds = 0;
     std::uint32_t Faults = 0;
     bool bWaitingForResume = true, bAppliedForce = false, bPostIntegrateObserved = false;
+    bool bBodySleeping = false, bWokeForCommand = false;
     bool bOnGameThread = false, bPhysicsContextKnown = false, bInPhysicsContext = false;
     SeaplaneFlightKernel::FOutput Kernel{};
     // Kernel state/forces were evaluated before integration. This record is not the

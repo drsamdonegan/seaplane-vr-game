@@ -6,6 +6,7 @@
 #include "Flight/FlightInputRouterComponent.h"
 #include "Flight/SeaplaneAircraftDataAsset.h"
 #include "Flight/SeaplaneFlightModelComponent.h"
+#include "Flight/SeaplaneAircraftBodyComponent.h"
 #include "Journey/SeaplaneSeatMath.h"
 #include "Journey/VRExplorerCharacter.h"
 #include "PhysicsEngine/BodySetup.h"
@@ -18,7 +19,7 @@ ASeaplaneJourneyAircraft::ASeaplaneJourneyAircraft()
 {
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.TickGroup = TG_PostPhysics;
-    PhysicsBody = CreateDefaultSubobject<UBoxComponent>(TEXT("PhysicsBody"));
+    PhysicsBody = CreateDefaultSubobject<USeaplaneAircraftBodyComponent>(TEXT("PhysicsBody"));
     SetRootComponent(PhysicsBody);
     PhysicsBody->InitBoxExtent(FVector(410, 60, 70));
     PhysicsBody->SetCollisionProfileName(TEXT("PhysicsActor"));
@@ -73,11 +74,12 @@ void ASeaplaneJourneyAircraft::BeginPlay()
         PhysicsBody->SetSimulatePhysics(false);
         return;
     }
-    // Same mass/body extent and the exact existing force/hydro implementation as the
-    // diagnostic aircraft. TraversalCollision is never welded into the force body.
+    // One shared kernel and measured solver adapter; traversal collision never welds
+    // into the force body. There is no legacy pawn/second flight path in this actor.
     PhysicsBody->SetBoxExtent(Data->HullHalfExtentM * 100.0f, true);
     PhysicsBody->SetMassOverrideInKg(NAME_None, Data->MassKg, true);
     FlightModel->Configure(PhysicsBody, Data, InputRouter, Hydrodynamics);
+    FlightModel->AddPresentationPrerequisite(this);
     bConfigured = true;
     CompletedPhysicsWorld = PhysicsBody->GetComponentTransform();
     FString Reason;
@@ -154,6 +156,7 @@ uint64 ASeaplaneJourneyAircraft::ClaimControls(AVRExplorerCharacter* ControlProd
     ++ControlEpoch;
     LastSequence = 0;
     Neutralize();
+    FlightModel->RequestNeutralReset();
     return ControlEpoch;
 }
 void ASeaplaneJourneyAircraft::ReleaseControls(AVRExplorerCharacter* ControlProducer)
@@ -164,6 +167,7 @@ void ASeaplaneJourneyAircraft::ReleaseControls(AVRExplorerCharacter* ControlProd
     LastSequence = 0;
     ControlOwner.Reset();
     Neutralize();
+    FlightModel->RequestNeutralReset();
 }
 bool ASeaplaneJourneyAircraft::SubmitControls(AVRExplorerCharacter* ControlProducer, const FJourneyControlFrame& Frame)
 {

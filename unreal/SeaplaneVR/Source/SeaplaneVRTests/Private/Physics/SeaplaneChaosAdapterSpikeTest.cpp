@@ -415,4 +415,60 @@ bool FSeaplaneChaosAdapterExecutionTest::RunTest(const FString& Parameters)
     AddInfo(FString::Printf(TEXT("SEAPLANE_ADAPTER_EVIDENCE path=%s status=%s"), *Path, HasAnyErrors() ? TEXT("FAIL") : TEXT("PASS")));
     return !HasAnyErrors();
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneChaosTorqueComTest, "SeaplaneVR.Physics.TorqueComImpulse",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FSeaplaneChaosTorqueComTest::RunTest(const FString&)
+{
+    FAdapterWorld Probe(*this);
+    if (!Probe.bReady) return false;
+    Probe.Tuning.PanelCount = 1;
+    Probe.Tuning.Panels[0] = {{1,0,0},0.001f,1.0f,0.001f,false};
+    Probe.Tuning.ProbeDampingNsPerM = 0;
+    Probe.Tuning.WaterLinearDragNsPerM = 0;
+    Probe.Tuning.WaterQuadDragCdA = 0;
+    Probe.Tuning.PlaningSkinFrictionCd = 0;
+    Probe.Water.Kind = Kernel::EWaterKind::Flat; Probe.Water.HeightM = 0.5;
+    Probe.Body->SetCenterOfMass(FVector(10,0,0));
+    if (!Probe.Arm()) return false;
+    Probe.Body->SetWorldLocationAndRotation(FVector::ZeroVector, FRotator::ZeroRotator, false, nullptr, ETeleportType::TeleportPhysics);
+    Probe.Body->SetPhysicsLinearVelocity(FVector::ZeroVector);
+    Probe.Body->SetPhysicsAngularVelocityInRadians(FVector::ZeroVector);
+    const FVector Inertia = Probe.Body->GetInertiaTensor();
+    const FVector ComCm = Probe.Body->GetCenterOfMass();
+    TestTrue(TEXT("The test has a measured nonzero 10cm COM offset"), ComCm.Equals(FVector(10,0,0),0.001));
+    if (!Probe.Publish(ECommandKind::Continuous)) return false;
+    constexpr float Dt = 0.001f;
+    Probe.Tick(Dt);
+    if (!TestEqual(TEXT("Single bounded torque measurement step"),Probe.Records.Num(),1)) return false;
+    const auto& Step=Probe.Records.Last();
+    // A GT teleport request is not evidence of the precise pre-step PT pose.
+    // Derive the independent pressure/lever-arm expectation from the measured
+    // rigid-state input, authored panel, known density/gravity, and actual inertia.
+    const auto& Rigid=Step.Kernel.RigidState;
+    const auto& Q=Rigid.RotationBodyToWorld;
+    const FQuat Rotation(Q.X,Q.Y,Q.Z,Q.W);
+    const FVector OriginM(Rigid.PositionWorldM.X,Rigid.PositionWorldM.Y,Rigid.PositionWorldM.Z);
+    const FVector CenterM(Rigid.CenterOfMassWorldM.X,Rigid.CenterOfMassWorldM.Y,Rigid.CenterOfMassWorldM.Z);
+    const FVector PanelM=OriginM+Rotation.RotateVector(FVector(1,0,0));
+    const double Depth=FMath::Clamp(0.5-PanelM.Z,0.0,1.0);
+    const double ForceN=1000.0*9.81*static_cast<double>(Probe.Tuning.Panels[0].VolumeM3)*Depth;
+    const FVector TorqueNmVector=FVector::CrossProduct(PanelM-CenterM,FVector(0,0,ForceN));
+    const double TorqueNm=TorqueNmVector.Y;
+    const FVector TorqueLocalUE=Rotation.UnrotateVector(TorqueNmVector*10000.0);
+    const FVector AccelerationWorld=Rotation.RotateVector(TorqueLocalUE/Inertia);
+    const double ExpectedVz=Rigid.LinearVelocityWorldMps.Z*100.0+ForceN*100.0/TestMassKg*static_cast<double>(Dt);
+    const double ExpectedWy=Rigid.AngularVelocityWorldRadps.Y+AccelerationWorld.Y*static_cast<double>(Dt);
+    const FVector V=Probe.Body->GetPhysicsLinearVelocity();
+    const FVector W=Probe.Body->GetPhysicsAngularVelocityInRadians();
+    TestTrue(TEXT("Panel lever arm is measured from actual COM, not body origin"),
+        (CenterM-OriginM).Equals(Rotation.RotateVector(FVector(0.1,0,0)),1e-6)
+        && FMath::Abs(Step.Kernel.HydroTorqueWorldNm.Y-TorqueNm)<1e-5);
+    TestTrue(TEXT("Actual SI force impulse converts N to kg cm/s squared once"),FMath::Abs(V.Z-ExpectedVz)<1e-6);
+    TestTrue(TEXT("Actual SI torque impulse converts Nm to kg cm squared/s squared once"),
+        FMath::Abs(W.Y-ExpectedWy)<1e-7 && W.Y<0 && FMath::Abs(W.X)<1e-8 && FMath::Abs(W.Z)<1e-8);
+    TestTrue(TEXT("Torque callback completes without fault"),Step.bPostIntegrateObserved && Step.bAppliedForce && !Step.Faults);
+    AddInfo(FString::Printf(TEXT("TORQUE_COM dt_s=%.12g com_x_cm=%.12g inertia_y_kg_cm2=%.12g force_n=%.12g torque_nm=%.12g expected_vz_cm_s=%.12g actual_vz_cm_s=%.12g expected_wy_rad_s=%.12g actual_wy_rad_s=%.12g"),
+        static_cast<double>(Dt),ComCm.X,Inertia.Y,ForceN,TorqueNm,ExpectedVz,V.Z,ExpectedWy,W.Y));
+    return !HasAnyErrors();
+}
 #endif

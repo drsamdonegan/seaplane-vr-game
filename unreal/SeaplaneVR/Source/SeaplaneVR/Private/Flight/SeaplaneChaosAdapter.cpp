@@ -107,8 +107,24 @@ private:
         if (!Shared->Outputs.CanPush())
         { Commands.Fault(EFault::OutputOverflow); FinishMetadata(); return; }
         Chaos::FRigidBodyHandle_Internal* Handle = Proxy ? Proxy->GetPhysicsThreadAPI() : nullptr;
-        if (!Handle || Handle->ObjectState() != Chaos::EObjectStateType::Dynamic)
+        if (!Handle || (Handle->ObjectState() != Chaos::EObjectStateType::Dynamic
+            && Handle->ObjectState() != Chaos::EObjectStateType::Sleeping))
         { Commands.Fault(EFault::BodyUnavailable); FinishMetadata(); return; }
+        Kernel::FCommand Controls{};
+        // Neutral sleeping is a valid physical state, not a missing body. Commands
+        // and reset publication wake on the GT; this internal wake closes the gap
+        // if Chaos put the body to sleep during an earlier substep of that frame.
+        Commands.Read(Time, Controls);
+        const bool bNewReset = Commands.Epoch != PreviousEpoch;
+        if (Handle->ObjectState() == Chaos::EObjectStateType::Sleeping
+            && (bNewReset || !IsNeutral(Controls)))
+        {
+            // Public internal proxy API uses the evolution's object-state helper;
+            // never mutate the raw particle flag or its island list directly.
+            Handle->SetObjectState(Chaos::EObjectStateType::Dynamic, true, false);
+            Pending.bWokeForCommand = true;
+        }
+        Pending.bBodySleeping = Handle->ObjectState() == Chaos::EObjectStateType::Sleeping;
         const auto X = Handle->X();
         const auto R = Handle->R();
         Kernel::FRigidState Body{};
@@ -117,13 +133,15 @@ private:
         Body.CenterOfMassWorldM = ToSI(X + R.RotateVector(Handle->CenterOfMass()), 0.01);
         Body.LinearVelocityWorldMps = ToSI(Handle->V(), 0.01);
         Body.AngularVelocityWorldRadps = ToSI(Handle->W());
-        Kernel::FCommand Controls{};
         // A reset/invalid/expired command means neutral controls. Passive hydro/aero
         // still runs; reset is not an instruction to remove buoyancy or teleport a body.
-        Commands.Read(Time, Controls);
         if (!Kernel::Evaluate(Body, Controls, Tuning, Water, Time, Dt, Pending.Kernel)
             || !FiniteVector(Pending.Kernel.ForceWorldN) || !FiniteVector(Pending.Kernel.TorqueWorldNm))
         { Commands.Fault(EFault::InvalidKernelOutput); Pending.Kernel = {}; FinishMetadata(); return; }
+        // Keep a sleeping, neutral body stable. Telemetry still describes a real
+        // completed callback; no force was submitted and bAppliedForce stays false.
+        // Moving water is explicitly unsupported by this default-flat registration.
+        if (Pending.bBodySleeping) { FinishMetadata(); return; }
         const auto& F = Pending.Kernel.ForceWorldN;
         const auto& T = Pending.Kernel.TorqueWorldNm;
         const Chaos::FVec3 BeforeA = Handle->Acceleration(), BeforeW = Handle->AngularAcceleration();

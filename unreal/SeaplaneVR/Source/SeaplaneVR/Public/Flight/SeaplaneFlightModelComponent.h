@@ -3,6 +3,8 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "PhysicsEngine/BodyInstance.h"
+#include "Flight/SeaplaneChaosAdapter.h"
+#include "Water/SeaplaneWaterClock.h"
 #include "SeaplaneFlightModelComponent.generated.h"
 
 class UPrimitiveComponent;
@@ -10,6 +12,19 @@ class USeaplaneAircraftDataAsset;
 class UFlightInputRouterComponent;
 class USeaplaneHydrodynamicsComponent;
 class UWaterSurfaceSubsystem;
+class USeaplaneFlightModelComponent;
+
+USTRUCT()
+struct FSeaplaneFlightPostPhysicsTick : public FTickFunction
+{
+    GENERATED_BODY()
+    USeaplaneFlightModelComponent* Target = nullptr;
+    virtual void ExecuteTick(float DeltaTime, ELevelTick TickType, ENamedThreads::Type CurrentThread,
+        const FGraphEventRef& MyCompletionGraphEvent) override;
+    virtual FString DiagnosticMessage() override;
+};
+template<> struct TStructOpsTypeTraits<FSeaplaneFlightPostPhysicsTick> : TStructOpsTypeTraitsBase2<FSeaplaneFlightPostPhysicsTick>
+{ enum { WithCopy = false }; };
 
 // Telemetry the game thread can read after each frame (tests, HUD, the scripted pilot).
 USTRUCT(BlueprintType)
@@ -34,14 +49,19 @@ struct FSeaplaneFlightTelemetry
     UPROPERTY(BlueprintReadOnly, Category = "Flight") int32 WetProbes = 0;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") int32 Substeps = 0;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") bool bSawNonFinite = false;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight") bool bCompletedPhysicsValid = false;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight") bool bControlsReady = false;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight") bool bSleeping = false;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight") double CompletedSimulationTimeSeconds = 0;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight") double LastPhysicsDeltaSeconds = 0;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight") FVector VelocityWorldMps = FVector::ZeroVector;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight") FVector AngularVelocityWorldRadps = FVector::ZeroVector;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight") FTransform CompletedBodyWorld;
 };
 
-// The aircraft's physics, Pass 0 (GAME-RUNBOOK P0.H1): one lifting surface with a linear CL,
-// quadratic drag, rate damping and static stability in all three axes, thrust along the nose,
-// and the hydrodynamics component's probes -- summed into exactly ONE force and ONE torque per
-// current callback. The 2026-09-05 source audit found that AddCustomPhysics is immediate here;
-// this component still requires the measured integration adapter, POD publication and fence.
-// The independent regression-probe bridge does not establish this component's safety.
+// GT input publication -> fixed POD queue -> synchronous Chaos PreIntegrate kernel.
+// GT PostPhysics publishes completed body pose and the exact consumed solver clock.
+// The old immediate callback is available only as an explicitly named diagnostic path.
 UCLASS(ClassGroup = (Seaplane), meta = (BlueprintSpawnableComponent))
 class SEAPLANEVR_API USeaplaneFlightModelComponent : public UActorComponent
 {
@@ -51,15 +71,30 @@ public:
     USeaplaneFlightModelComponent();
 
     void Configure(UPrimitiveComponent* InBody, USeaplaneAircraftDataAsset* InData,
-        UFlightInputRouterComponent* InInput, USeaplaneHydrodynamicsComponent* InHydro);
+        UFlightInputRouterComponent* InInput, USeaplaneHydrodynamicsComponent* InHydro,
+        bool bLegacyImmediateDiagnostic = false);
 
     virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+    virtual void RegisterComponentTickFunctions(bool bRegister) override;
+    virtual void OnUnregister() override;
+
+    void PublishAfterPhysics();
+    void RequestNeutralReset();
+    bool RetirePhysics();
+    void AddPresentationPrerequisite(AActor* Consumer);
+    bool IsLegacyImmediateDiagnostic() const { return bLegacyDiagnostic; }
+    SeaplaneWaterSync::FCompletedPhysicsStep GetCompletedPhysicsStep() const { check(IsInGameThread()); return CompletedStep; }
 
     UFUNCTION(BlueprintPure, Category = "Flight")
     const FSeaplaneFlightTelemetry& GetTelemetry() const { return Telemetry; }
 
 private:
+    void TickSolverPath();
+    bool RegisterSolverPath();
+    void OnWorldTearDown(UWorld* World);
+    void OnApplicationDeactivated();
+    void OnApplicationReactivated();
     void CalculateCustomPhysics(float DeltaTime, FBodyInstance* BodyInstance);
 
     UPROPERTY() TObjectPtr<UPrimitiveComponent> Body;
@@ -70,6 +105,16 @@ private:
 
     FCalculateCustomPhysics CustomPhysics;
     FSeaplaneFlightTelemetry Telemetry;
+    FSeaplaneFlightPostPhysicsTick PostPhysicsTick;
+    TUniquePtr<FSeaplaneChaosAdapter> Adapter;
+    TArray<FSeaplaneRetirementTicket> Retirements;
+    SeaplaneWaterSync::FCompletedPhysicsStep CompletedStep{};
+    SeaplanePhysicsBridge::FStepOutput LatestStep{};
+    FDelegateHandle BodyDestroyHandle, WorldTearDownHandle, DeactivatedHandle, ReactivatedHandle;
+    uint64 BodyGeneration = 0, InputEpoch = 0, InputSequence = 0, ResetAckFrame = 0, ExternalFrame = 0;
+    double FrozenSeaLevelM = 0, RunOriginSeconds = 0;
+    bool bLegacyDiagnostic = false, bResetRequested = true, bResetPublished = false;
+    bool bResumePublished = false, bSuspended = false, bEnding = false, bActivationFailed = false;
 
     // written on the physics thread, read on the game thread after the step
     struct FSubstepInputs
