@@ -17,6 +17,64 @@ function Get-JourneyFileRow([string]$Path) {
     [pscustomobject]@{ path=$item.FullName; bytes=[int64]$item.Length; sha256=(Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
 }
 
+function Start-JourneyOwnedProcess([string]$Executable, [string]$Arguments, [string]$WorkingDirectory,
+        [string]$Stdout, [string]$Stderr, [switch]$Hidden) {
+    # Own the actual process and both copy tasks. Start-Process's returned Process
+    # did not own its redirect writers in the observed native cycle-1 failure.
+    $process = New-Object System.Diagnostics.Process
+    $streams = @()
+    $started = $false
+    try {
+        foreach ($path in @($Stdout,$Stderr)) {
+            $streams += [IO.File]::Open($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::Read)
+        }
+        $info = New-Object System.Diagnostics.ProcessStartInfo
+        $info.FileName=$Executable; $info.Arguments=$Arguments; $info.WorkingDirectory=$WorkingDirectory
+        $info.UseShellExecute=$false; $info.RedirectStandardOutput=$true; $info.RedirectStandardError=$true
+        $info.CreateNoWindow=[bool]$Hidden
+        $info.WindowStyle=if ($Hidden) { [Diagnostics.ProcessWindowStyle]::Hidden } else { [Diagnostics.ProcessWindowStyle]::Normal }
+        $process.StartInfo=$info
+        Assert-JourneyEvidence ($process.Start()) 'Owned child did not start'
+        $started=$true
+        $handle=$process.Handle # Retained before any wait; null native ExitCode is never accepted.
+        $copies=@($process.StandardOutput.BaseStream.CopyToAsync($streams[0]),
+                  $process.StandardError.BaseStream.CopyToAsync($streams[1]))
+        return [pscustomobject]@{ Process=$process; Handle=$handle; Streams=$streams; Copies=$copies; RedirectsClosed=$false }
+    } catch {
+        if ($started -and -not $process.HasExited) { $process.Kill(); $null=$process.WaitForExit(10000) }
+        foreach ($stream in $streams) { $stream.Dispose() }
+        $process.Dispose()
+        throw
+    }
+}
+
+function Complete-JourneyRedirects($Owned) {
+    if ($Owned.RedirectsClosed) { return }
+    Assert-JourneyEvidence ($Owned.Process.HasExited) 'Cannot finalize redirects before native exit'
+    # EOF plus both completed copy tasks proves that all redirected bytes were consumed.
+    # A hung/faulted drain is a failure, never silently a complete log.
+    $all=[Threading.Tasks.Task]::WhenAll([Threading.Tasks.Task[]]$Owned.Copies)
+    Assert-JourneyEvidence ($all.Wait(10000)) 'Redirect drain exceeded 10 seconds after native exit'
+    foreach ($stream in $Owned.Streams) { $stream.Flush(); $stream.Dispose() }
+    $Owned.RedirectsClosed=$true
+}
+
+function Add-JourneyOutputEvidence($Manifest, [string[]]$Paths) {
+    if (-not $Manifest.Contains('finalization_errors')) { $Manifest['finalization_errors']=@() }
+    foreach ($path in $Paths) {
+        try {
+            if (Test-Path -LiteralPath $path -PathType Leaf) {
+                $row=Get-JourneyFileRow $path
+                if (@($Manifest.outputs | Where-Object { $_.path -ieq $row.path }).Count -eq 0) { $Manifest.outputs += $row }
+            }
+        } catch {
+            $Manifest.result='FAIL'
+            $Manifest.finalization_errors += [pscustomobject]@{path=$path;error=$_.Exception.Message}
+            if (-not $Manifest.error) { $Manifest.error='One or more output files could not be retained; see finalization_errors' }
+        }
+    }
+}
+
 function Assert-JourneyFileCurrent($Row) {
     Assert-JourneyFields $Row @('path','bytes','sha256')
     $actual = Get-JourneyFileRow $Row.path

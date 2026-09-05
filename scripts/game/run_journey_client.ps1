@@ -30,7 +30,7 @@ $manifest = [ordered]@{
     campaign=$Campaign; cycle=$Cycle; run_id=$runId; test='SeaplaneVR.Journey.ClientBoarding'
     project=$project; fixture_audit=$FixtureAudit; process_started=$false; pid=$null
     native_exit_code=$null; timed_out=$false; launch_utc=$null; completed_utc=$null
-    inputs=@(); outputs=@(); inputs_unchanged=$false; error=$null
+    inputs=@(); outputs=@(); inputs_unchanged=$false; error=$null; finalization_errors=@(); redirects_drained=$false
     limits=@('Explicit flat software input/boarding fixture only; no PSVR2, shore, departure or visual-quality acceptance.',
              'The actual rendered window must be foreground and focused; the launcher does not manipulate focus.',
              'Sources and loaded assets are frozen during this attempt; compiled source provenance is also owned by the preceding build receipt.')
@@ -80,6 +80,7 @@ function Add-JourneyInput([string]$Path, [string]$ExpectedSha='') {
 }
 
 $process = $null
+$owned = $null
 $ownedHandle = $null
 $bound = @{}
 $codePaths = @()
@@ -122,7 +123,9 @@ try {
     foreach ($path in @($codePaths + $assetPaths)) { Add-JourneyInput $path }
     $manifest.inputs = @($bound.Values | Sort-Object path)
     $arguments = @($project, '/Game/SeaplaneVR/Maps/L_JourneyClientFixture?game=/Script/SeaplaneVR.SeaplaneJourneyGameMode',
-        '-game','-flat','-NoHMD','-windowed','-ResX=1280','-ResY=720','-nosound','-nop4','-nosplash','-stdout','-FullStdOutLogOutput',
+        # PythonScriptPlugin.cpp IsPythonEnabled explicitly supports this flag.
+        # Editor authoring scripts are not a client dependency; native errors remain fatal.
+        '-game','-flat','-NoHMD','-DisablePython','-windowed','-ResX=1280','-ResY=720','-nosound','-nop4','-nosplash','-stdout','-FullStdOutLogOutput',
         '-SeaplaneJourneyFixtureMap=/Game/SeaplaneVR/Maps/L_JourneyClientFixture',"-SeaplaneJourneyRunId=$runId",
         '-ExecCmds=Automation RunTests SeaplaneVR.Journey.ClientBoarding;Quit','-TestExit=Automation Test Queue Empty',
         "-ReportExportPath=$reportDir","-abslog=$logPath")
@@ -139,8 +142,8 @@ try {
     Save-JourneyManifest
     Write-Output "Opening explicit flat client $runId. The actual window must stay foreground with F/S released; focus is never synthesized."
     # This is the authorized interactive test window, so Normal is intentional.
-    $process = Start-Process -FilePath $editor -ArgumentList $commandLine -WorkingDirectory $projectDir -PassThru -WindowStyle Normal `
-        -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+    $owned = Start-JourneyOwnedProcess $editor $commandLine $projectDir $stdout $stderr
+    $process = $owned.Process
     # Pin the handle BEFORE waiting, as required for reliable Windows PowerShell native ExitCode.
     $ownedHandle = $process.Handle
     $manifest.process_started = $true
@@ -161,14 +164,17 @@ try {
         $process.Kill()
         Assert-JourneyEvidence ($process.WaitForExit(10000)) 'Owned timed-out client did not exit after termination'
     }
-    # HasExited is now proven; the parameterless wait drains redirected streams without
-    # waiting for a future frame/process. Do not cast a null ExitCode to false zero.
+    # Record the native outcome before attempting any report or redirected-file read.
     $process.WaitForExit()
     $process.Refresh()
     Assert-JourneyEvidence ($process.HasExited -and $null -ne $process.ExitCode) 'Owned native exit code unavailable'
     $manifest.native_exit_code = [int]$process.ExitCode
     $manifest.native_end_utc = $process.ExitTime.ToUniversalTime().ToString('o')
     $manifest.completed_utc = [DateTime]::UtcNow.ToString('o')
+    Save-JourneyManifest
+    Complete-JourneyRedirects $owned
+    $manifest.redirects_drained=$true
+    $manifest.completed_utc=[DateTime]::UtcNow.ToString('o')
     Assert-JourneyEvidence (-not $manifest.timed_out) '120-second client wrapper timeout; retained failure'
     $afterCode = @(Get-JourneyCodePaths)
     $afterAssets = @(Get-JourneyAssetPaths)
@@ -194,26 +200,38 @@ try {
     $manifest.error=$_.Exception.Message
     $manifest.result='FAIL'
 } finally {
-    if ($null -ne $process) {
-        if (-not $process.HasExited) {
-            try { $process.Kill(); $null=$process.WaitForExit(10000) } catch { $manifest.error += "; owned cleanup failed: $($_.Exception.Message)" }
+    try {
+        if ($null -ne $process) {
+            if (-not $process.HasExited) {
+                $process.Kill()
+                Assert-JourneyEvidence ($process.WaitForExit(10000)) 'Owned cleanup did not observe native exit'
+            }
+            if ($process.HasExited -and $null -ne $process.ExitCode) {
+                $manifest.native_exit_code=[int]$process.ExitCode
+                $manifest.native_end_utc=$process.ExitTime.ToUniversalTime().ToString('o')
+            }
+            $manifest.process_still_running=-not $process.HasExited
+            Complete-JourneyRedirects $owned
+            $manifest.redirects_drained=$true
         }
-        if ($process.HasExited -and $null -ne $process.ExitCode) {
-            $manifest.native_exit_code=[int]$process.ExitCode
-            $manifest.native_end_utc=$process.ExitTime.ToUniversalTime().ToString('o')
+    } catch {
+        $manifest.result='FAIL'
+        $manifest.finalization_errors += [pscustomobject]@{path='owned child/redirects';error=$_.Exception.Message}
+        if (-not $manifest.error) { $manifest.error=$_.Exception.Message }
+    } finally {
+        if ($null -ne $owned) {
+            # Faulted drains stay failures; dispose owned handles without losing the native outcome.
+            foreach ($stream in $owned.Streams) { try { $stream.Dispose() } catch {} }
         }
-        $manifest.process_still_running=-not $process.HasExited
-        $process.Dispose()
+        if ($null -ne $process) { try { $process.Dispose() } catch {} }
+        $manifest.completed_utc=[DateTime]::UtcNow.ToString('o')
+        try {
+            # Retain readable outputs even on native failure; never infer acceptance from existence.
+            Add-JourneyOutputEvidence $manifest @($logPath,$stdout,$stderr,(Join-Path $reportDir 'index.json'),(Join-Path $savedDir 'result.json'))
+        } finally {
+            Save-JourneyManifest
+        }
     }
-    $manifest.completed_utc=[DateTime]::UtcNow.ToString('o')
-    # Retain all outputs on failure too; freshness/acceptance is never inferred from their existence.
-    foreach ($path in @($logPath,$stdout,$stderr,(Join-Path $reportDir 'index.json'),(Join-Path $savedDir 'result.json'))) {
-        if (Test-Path -LiteralPath $path -PathType Leaf) {
-            $row=Get-JourneyFileRow $path
-            if (@($manifest.outputs | Where-Object { $_.path -ieq $row.path }).Count -eq 0) { $manifest.outputs += $row }
-        }
-    }
-    Save-JourneyManifest
 }
 Write-Output "$($manifest.result): $manifestPath"
 if ($manifest.error) { Write-Output $manifest.error }
