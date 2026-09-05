@@ -4,6 +4,7 @@
 #include "SeaplaneFoliagePilotAuditLibrary.generated.h"
 
 class UStaticMesh;
+class UHierarchicalInstancedStaticMeshComponent;
 
 // Dedicated read-only collector; existing107 navigation import proof is unchanged.
 UCLASS()
@@ -11,8 +12,12 @@ class SEAPLANEVRTESTS_API USeaplaneFoliagePilotAuditLibrary final : public UBlue
 {
     GENERATED_BODY()
 public:
-    // Exactly broadleaf_a_00 original LOD0 or FoliageRuntime_V1 clone LOD0..3.
+    // Exactly 21 frozen originals LOD0 or their 21 FoliageRuntime_V1 derivatives LOD0..3.
     // Writes fresh corner and per-triangle material evidence below Saved/FoliagePilot.
     UFUNCTION(BlueprintCallable, Category="SeaplaneVR|Audit")
     static FString ExportFoliagePilotMeshReadback(UStaticMesh* Mesh, int32 LodIndex, const FString& RunId);
+    // Read-only completed-tree facts for the 21 exact production foliage actors.
+    // Does not force a tree build, change instances, register components or save.
+    UFUNCTION(BlueprintCallable, Category="SeaplaneVR|Audit")
+    static FString InspectFoliageHism(UHierarchicalInstancedStaticMeshComponent* Component);
 };
