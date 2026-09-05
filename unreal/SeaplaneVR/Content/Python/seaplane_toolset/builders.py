@@ -155,6 +155,12 @@ def _inputs(operation, bundle_id):
                 inputs.append(path)
         mode_key = "SEAPLANE_JOURNEY_FIXTURE_VISUAL_MODE" if visual else "SEAPLANE_JOURNEY_TRAVERSAL_MODE"
         environment = {mode_key: "AUDIT" if operation.startswith("audit_") else "APPLY"}
+    elif operation in ("assign_production_cockpit", "audit_production_cockpit"):
+        script = SCRIPT_ROOT / "assign_production_cockpit.py"
+        source.extend(SCRIPT_ROOT / name for name in ("cockpit_production_plan.py", "import_cockpit_close.py",
+                      "cockpit_close_profile.py", "make_navigation_scene.py", "make_journey_client_fixture.py"))
+        inputs = [ROOT / "docs/vr/cockpit_production_plan.json"]
+        environment = {"SEAPLANE_COCKPIT_INSTANCE_MODE": "APPLY" if operation == "assign_production_cockpit" else "AUDIT"}
     elif operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close"):
         script = SCRIPT_ROOT / "import_cockpit_close.py"
         contract_path = SCRIPT_ROOT / "cockpit_close_profile.py"
@@ -336,7 +342,8 @@ def _dock_wood_result(result, mode, input_hashes):
 
 
 def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha256="", navigation_assets_json="", navigation_previous_run_id="",
-         rotation_target="", rotation_previous_run_id="", rotation_fixture_run_id=""):
+         rotation_target="", rotation_previous_run_id="", rotation_fixture_run_id="",
+         cockpit_previous_run_id="", cockpit_previous_sha256=""):
     _identifier(run_id)
     _require(not _STATE["busy"], "A Seaplane tool call is already running")
     _require(operation != "build_island" or not _STATE["cleanup_started"],
@@ -346,6 +353,16 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
              "Save or explicitly resolve dirty packages before running a builder")
     script, source, inputs, environment, bundle = _inputs(operation, bundle_id)
     names = None
+    if operation in ("assign_production_cockpit", "audit_production_cockpit"):
+        auditing = operation == "audit_production_cockpit"
+        _require(bool(cockpit_previous_run_id) == auditing and bool(cockpit_previous_sha256) == auditing,
+                 "Only cockpit AUDIT requires an exact APPLY predecessor")
+        if auditing:
+            _identifier(cockpit_previous_run_id)
+            _require(re.fullmatch(r"[0-9a-f]{64}", cockpit_previous_sha256) is not None, "Exact predecessor SHA256 required")
+        environment.update(SEAPLANE_COCKPIT_INSTANCE_RUN_ID=run_id,
+                           SEAPLANE_COCKPIT_INSTANCE_PREVIOUS_RUN_ID=cockpit_previous_run_id,
+                           SEAPLANE_COCKPIT_INSTANCE_PREVIOUS_SHA256=cockpit_previous_sha256)
     if operation == "audit_water_scope":
         environment["SEAPLANE_WATER_SCOPE_RUN_ID"] = run_id
     if operation == "audit_navigation_scene":
@@ -429,6 +446,15 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                          "Navigation result identity/scope mismatch")
                 receipt.update(native_readback_status=result["status"], host_verification_required=True,
                                requested_assets=names)
+            elif operation in ("assign_production_cockpit", "audit_production_cockpit"):
+                expected_result = "SAVED_FIVE_REFERENCES_VERIFIED" if operation == "assign_production_cockpit" else "FRESH_FIVE_REFERENCES_VERIFIED"
+                _require(result.get("ok") is True and result.get("result") == expected_result
+                         and result.get("schema") == "production-cockpit-instance-v1" and result.get("run_id") == run_id
+                         and result.get("pid") == os.getpid() and result.get("acceptance_eligible") is False
+                         and result.get("mode") == environment["SEAPLANE_COCKPIT_INSTANCE_MODE"]
+                         and result.get("map") == "/Game/SeaplaneVR/Maps/L_IslandJourney_V1"
+                         and result.get("protected_unchanged") is True and result.get("source_inputs_unchanged") is True,
+                         "Fixed production cockpit assignment did not complete")
             elif operation in ("preflight_cockpit_close", "import_cockpit_close", "audit_cockpit_close"):
                 allowed = {"PREFLIGHT": ["PREFLIGHT_ONLY"], "APPLY": ["ASSETS_SAVED_SUMMARY_VERIFIED", "AUDIT_NOOP_SUMMARY_VERIFIED"],
                            "AUDIT": ["AUDIT_NOOP_SUMMARY_VERIFIED"]}[environment["SEAPLANE_COCKPIT_CLOSE_MODE"]]
@@ -445,6 +471,11 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
                 _require(result.get("phase") == environment["SEAPLANE_WORLD_PHASE"]
                          and result.get("bundle", {}).get("build_id") == bundle_id, "Builder result identity mismatch")
         receipt["after"] = _snapshot()
+        if operation in ("assign_production_cockpit", "audit_production_cockpit"):
+            _require(receipt["after"] == before and receipt["after"]["map"] == result["map"],
+                     "Cockpit reference assignment changed scene inventory/selection or left unsaved packages")
+            if operation == "audit_production_cockpit":
+                _require(result.get("fresh_process_audit") is True, "Cockpit audit reused its assignment process")
         if operation in ("repair_journey_rotations", "audit_journey_rotations"):
             target_map = "/Game/SeaplaneVR/Maps/" + ("L_JourneyClientFixture" if rotation_target == "FIXTURE" else "L_IslandJourney_V1")
             _require(result.get("schema") == "journey-rotation-repair-v1" and result.get("run_id") == run_id
@@ -645,6 +676,19 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def preflight_cockpit_close(run_id: str) -> str:
         """Exercise fixed cockpit import/material APIs on transient objects; no persistent asset creation."""
         return _run("preflight_cockpit_close", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def assign_production_cockpit(run_id: str) -> str:
+        """Assign five imported close-cockpit meshes to the fixed production aircraft's existing components."""
+        return _run("assign_production_cockpit", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_production_cockpit(run_id: str, previous_run_id: str, previous_sha256: str) -> str:
+        """Read-only fresh-process verification of five saved production mesh references."""
+        return _run("audit_production_cockpit", run_id,
+                    cockpit_previous_run_id=previous_run_id, cockpit_previous_sha256=previous_sha256)
 
     @toolset_registry.tool_call
     @staticmethod
