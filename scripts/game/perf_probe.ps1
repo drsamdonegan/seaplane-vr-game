@@ -8,7 +8,8 @@ param(
     [int]$Frames = 5400,
     [int]$ResX = 4000,
     [int]$ResY = 2040,
-    [string]$Map = "/Game/SeaplaneVR/Maps/L_Island",
+    [ValidateSet('/Game/SeaplaneVR/Maps/L_IslandJourney_V1', '/Game/SeaplaneVR/Maps/L_Island')]
+    [string]$Map = '/Game/SeaplaneVR/Maps/L_IslandJourney_V1',
     [string]$Label = "",
     [ValidateSet("disabled", "water_hidden", "vegetation_hidden", "rock_unlit", "flat_water", "physics_kinematic")]
     [string]$DiagnosticMode = "",
@@ -17,9 +18,18 @@ param(
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
+. (Join-Path $here 'runtime_target.ps1')
+if ($Packaged -and -not $PSBoundParameters.ContainsKey("Mode")) { $Mode = "autofly" }
+$target = Get-SeaplaneRuntimeTarget -Map $Map -DiagnosticMode $DiagnosticMode -LegacyInert:($Mode -ne 'autofly')
+# The existing sequence/AutoFly routes exercise the legacy seated pawn. There is no
+# verified production independent-aircraft workload or native loaded-map proof yet.
+# Refuse before any renderer/process, output replacement, or ambient GPU sampling.
+if (-not $target.LegacyDiagnostic) {
+    Write-Output "REFUSED: production PERF is UNVERIFIED: independent-aircraft workload and native loaded-map/GameMode proof required for $($target.Url); acceptance_eligible=false"
+    exit 3
+}
 $config = Get-Content (Join-Path $here "env.json") -Raw | ConvertFrom-Json
 
-if ($Packaged -and -not $PSBoundParameters.ContainsKey("Mode")) { $Mode = "autofly" }
 if ($DiagnosticMode -and ($Map -cne "/Game/SeaplaneVR/Maps/L_Island" -or
     ($DiagnosticMode -eq "physics_kinematic" -and $Mode -ne "autofly"))) {
     throw "Null diagnostics require L_Island; physics_kinematic requires -Mode autofly."
@@ -54,7 +64,7 @@ if ($nvidiaSmi) {
 }
 
 $actorEvidencePath = Join-Path $gameRoot "gates\perf_actor.json"
-$mapFile = Join-Path $gameRoot "unreal\SeaplaneVR\Content\SeaplaneVR\Maps\L_Island.umap"
+$mapFile = Join-Path $gameRoot $target.MapRelativeFile
 $sequenceFile = Join-Path $gameRoot "unreal\SeaplaneVR\Content\SeaplaneVR\Cinematics\LS_IslandFlythrough.uasset"
 $specFile = Join-Path $gameRoot "tools\unreal_art\spec_fly.json"
 if ($Mode -eq "sequence") {
@@ -89,18 +99,10 @@ if ($Packaged) {
         exit 3
     }
     $exe = (Resolve-Path -LiteralPath $packagedRenderer).Path
-    $launchArgs = @()
+    $launchArgs = @($target.Url)
 } else {
     $exe = Join-Path $config.ue "Binaries\Win64\UnrealEditor.exe"
-    # An explicit map URL bypasses GameMapsSettings.LocalMapOptions. Sequence/static probes use
-    # the inert global mode, but AutoFly must spawn and possess the aircraft just like the
-    # packaged default-map boot does.
-    $mapUrl = if ($Mode -eq "autofly") {
-        "${Map}?game=/Script/SeaplaneVR.SeaplaneFlightGameMode"
-    } else {
-        $Map
-    }
-    $launchArgs = @("`"$($config.proj)`"", $mapUrl, "-game")
+    $launchArgs = @("`"$($config.proj)`"", $target.Url, "-game")
 }
 
 $probeId = [guid]::NewGuid().ToString("N")
@@ -141,11 +143,11 @@ $mapHashBefore = (Get-FileHash -Algorithm SHA256 -LiteralPath $mapFile).Hash
 $sequenceHashBefore = (Get-FileHash -Algorithm SHA256 -LiteralPath $sequenceFile).Hash
 $specHashBefore = (Get-FileHash -Algorithm SHA256 -LiteralPath $specFile).Hash
 
-$outDir = Join-Path $gameRoot "perf"
+$outDir = Join-Path $gameRoot 'perf/legacy'
 $nullRun = $null
 if ($DiagnosticMode) {
     . (Join-Path $here "null_modes.ps1")
-    $runtimeInputs = @($MyInvocation.MyCommand.Path, $exe, (Join-Path $here "perf_summarise.py"))
+    $runtimeInputs = @($MyInvocation.MyCommand.Path, (Join-Path $here 'runtime_target.ps1'), $exe, (Join-Path $here "perf_summarise.py"))
     if ($Packaged) {
         $runtimeInputs += @(Get-ChildItem -LiteralPath $packageRoot -Recurse -File |
             Where-Object Extension -In @('.exe', '.pak', '.utoc', '.ucas') | ForEach-Object FullName)
@@ -297,10 +299,20 @@ if ($nullRun) {
     }
     $diagnosticSummary.status = if ($summaryExit -eq 0) { "DIAGNOSTIC_COMPLETE" } else { "DIAGNOSTIC_FAILED" }
     Write-SeaplaneNullJson $diagnosticSummary $summary
-} else { Copy-Item -LiteralPath $summary -Destination $latest }
+} else {
+    $legacySummary = Get-Content -LiteralPath $summary -Raw | ConvertFrom-Json
+    $legacySummary | Add-Member -NotePropertyName acceptance_eligible -NotePropertyValue $false
+    $legacySummary | Add-Member -NotePropertyName runtime_target -NotePropertyValue @{
+        requested_url = $target.Url; requested_game_mode = $target.GameMode
+        legacy_diagnostic = $true; native_loaded_map_verified = $false
+        workload = 'legacy sequence/static/seated-pawn AutoFly; not production independent aircraft'
+    }
+    $legacySummary | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $summary -Encoding UTF8
+    Copy-Item -LiteralPath $summary -Destination $latest
+}
 if ($summaryExit -ne 0) {
     Write-Output "FAILED: capture summary rejected; evidence retained at $summary"
     exit $summaryExit
 }
 if ($nullRun) { Write-Output "NULL_DIAGNOSTIC_PERF_DONE $summary acceptance_eligible=false" }
-else { Write-Output "PERF_DONE $latest" }
+else { Write-Output "LEGACY_DIAGNOSTIC_PERF_DONE $latest acceptance_eligible=false" }

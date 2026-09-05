@@ -1,8 +1,9 @@
-# Public Pass-0 launcher. Normal mode lets bStartInVR select OpenXR; -Flat is the explicit
-# monitor/no-headset fallback. Neither path supplies a map, so GameDefaultMap plus
-# LocalMapOptions owns the deterministic L_Island flight boot.
+# Public Journey launcher. Normal mode lets bStartInVR select OpenXR; -Flat selects the
+# actual desktop Explorer path. The old seated-pawn world requires explicit -Map L_Island.
 param(
     [string]$PackagedBuild = "",
+    [ValidateSet('/Game/SeaplaneVR/Maps/L_IslandJourney_V1', '/Game/SeaplaneVR/Maps/L_Island')]
+    [string]$Map = '/Game/SeaplaneVR/Maps/L_IslandJourney_V1',
     [switch]$Flat,
     [switch]$Wait,
     [ValidateRange(1, 3600)][int]$TimeoutSeconds = 120,
@@ -19,6 +20,8 @@ $ErrorActionPreference = "Stop"
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $gameRoot = [System.IO.Path]::GetFullPath((Join-Path $here "..\.."))
+. (Join-Path $here 'runtime_target.ps1')
+$target = Get-SeaplaneRuntimeTarget -Map $Map -DiagnosticMode $DiagnosticMode
 if ([string]::IsNullOrWhiteSpace($PackagedBuild)) {
     $PackagedBuild = Join-Path $gameRoot "unreal\SeaplaneVR\LocalBuilds\Win64-Development"
 }
@@ -56,12 +59,12 @@ if ($DiagnosticMode) {
     $packageInputs = @(Get-ChildItem -LiteralPath $build -Recurse -File |
         Where-Object Extension -In @('.exe', '.pak', '.utoc', '.ucas') | ForEach-Object FullName)
     $nullRun = New-SeaplaneNullRun -GameRoot $gameRoot -Mode $DiagnosticMode -Purpose "launch" `
-        -Sources (@($MyInvocation.MyCommand.Path) + $packageInputs)
+        -Sources (@($MyInvocation.MyCommand.Path, (Join-Path $here 'runtime_target.ps1')) + $packageInputs)
     $LogFile = Join-Path $nullRun.directory "runtime.log"
 }
-$arguments = @("-log")
+$arguments = @($target.Url, "-log")
 if ($Flat) {
-    $arguments += "-nohmd"
+    $arguments += @('-flat', '-NoHMD')
 }
 if (-not [string]::IsNullOrWhiteSpace($LogFile)) {
     $resolvedLog = [System.IO.Path]::GetFullPath($LogFile)

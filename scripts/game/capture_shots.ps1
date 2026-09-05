@@ -4,11 +4,15 @@
 # completes, validates as 1920x1080, and its log is clean. -BuildSequences regenerates the
 # camera assets; -Force explicitly replaces an already-fresh set.
 param([switch]$BuildSequences, [switch]$Force,
+      [ValidateSet('/Game/SeaplaneVR/Maps/L_IslandJourney_V1', '/Game/SeaplaneVR/Maps/L_Island')]
+      [string]$Map = '/Game/SeaplaneVR/Maps/L_IslandJourney_V1',
       [ValidateSet("disabled", "water_hidden", "vegetation_hidden", "rock_unlit", "flat_water", "physics_kinematic")]
       [string]$DiagnosticMode = "")
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
+. (Join-Path $here 'runtime_target.ps1')
+$target = Get-SeaplaneRuntimeTarget -Map $Map -DiagnosticMode $DiagnosticMode -LegacyInert
 $config = Get-Content (Join-Path $here "env.json") -Raw | ConvertFrom-Json
 $shotsPath = Join-Path $here "shots.json"
 $tunablesPath = Join-Path $here "game_tunables.json"
@@ -21,7 +25,7 @@ if (-not (Test-Path -LiteralPath $config.proj -PathType Leaf) -or
         [IO.Path]::GetFullPath($expectedProject), [StringComparison]::OrdinalIgnoreCase)) {
     throw "env.json project is not this workspace's SeaplaneVR.uproject: $($config.proj)"
 }
-$outDir = Join-Path $gameRoot "renders\game"
+$outDir = Join-Path $gameRoot $target.CaptureRelativeDirectory
 $logDir = Join-Path $here "logs"
 $nullBatch = $null
 if ($DiagnosticMode) {
@@ -31,7 +35,7 @@ if ($DiagnosticMode) {
     }
     . (Join-Path $here "null_modes.ps1")
     $nullBatch = New-SeaplaneNullRun -GameRoot $gameRoot -Mode $DiagnosticMode -Purpose "capture" `
-        -Sources @($MyInvocation.MyCommand.Path, $editor,
+        -Sources @($MyInvocation.MyCommand.Path, (Join-Path $here 'runtime_target.ps1'), $editor,
                    (Join-Path $gameRoot "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll"))
     $outDir = Join-Path $nullBatch.directory "shots"
     $logDir = Join-Path $nullBatch.directory "logs"
@@ -79,19 +83,13 @@ if ($nvidiaSmi) {
 
 $engineIni = Join-Path $gameRoot "unreal\SeaplaneVR\Config\DefaultEngine.ini"
 $engineSettings = Get-Content -LiteralPath $engineIni -Raw
-foreach ($required in @(
-    "r.ForwardShading=True",
-    "r.DefaultFeature.AntiAliasing=3",
-    "r.MSAACount=4",
-    "r.DefaultFeature.AutoExposure=False"
-)) {
-    if ($engineSettings -notmatch [regex]::Escape($required)) {
-        Write-Output "REFUSED: runtime render setting is absent: $required"
-        exit 3
-    }
+try { Assert-SeaplaneCaptureRendererSettings $engineSettings }
+catch {
+    Write-Output "REFUSED: $($_.Exception.Message)"
+    exit 3
 }
 
-$mapFile = Join-Path $gameRoot "unreal\SeaplaneVR\Content\SeaplaneVR\Maps\L_Island.umap"
+$mapFile = Join-Path $gameRoot $target.MapRelativeFile
 $mapHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $mapFile).Hash
 $actorProof = $null
 $removedEvidencePath = Join-Path $gameRoot "gates\perf_actor_removed.json"
@@ -193,6 +191,7 @@ if ([string]::IsNullOrWhiteSpace("$($bundleManifest.build_id)")) {
 $contentInputs = @(
     Get-FileBinding "bundle_manifest" $bundleManifestPath
     Get-FileBinding "capture_script" $MyInvocation.MyCommand.Path
+    Get-FileBinding "runtime_target" (Join-Path $here 'runtime_target.ps1')
     Get-FileBinding "editor_exe" $editor
     Get-FileBinding "engine_ini" $engineIni
     Get-FileBinding "engine_build_version" (Join-Path $config.ue "Build\Build.version")
@@ -276,8 +275,12 @@ $manifest = @{
         config_file_count = $configFiles.Count
         inputs = $contentInputs
     }
-    settings = @{ width = [int]$shots.frame[0]; height = [int]$shots.frame[1]; msaa = 4; antialiasing = "MSAA"; auto_exposure = $false; hmd = $false }
-    map = @{ path = $mapFile; sha256 = $mapHash }
+    # Requested config/command values only: effective FSceneView method and unresolved
+    # scene-target NumSamples are not observed by this capture runner.
+    settings = @{ width = [int]$shots.frame[0]; height = [int]$shots.frame[1]; msaa = 4; antialiasing = "MSAA"; auto_exposure = $false; hmd = $false; selection_scope = 'requested'; effective_view_aa_verified = $false; target_samples_verified = $false }
+    map = @{ path = $mapFile; sha256 = $mapHash; requested_url = $target.Url; requested_game_mode = $target.GameMode; native_loaded_map_verified = $false }
+    acceptance_eligible = $false
+    limitation = 'Fixed-camera visual evidence only; current framing, native loaded-map/GameMode, effective AA, and production visual review remain unverified.'
     pre_capture_actor_proof = $actorProof
     shots = @{}
 }
@@ -298,7 +301,7 @@ foreach ($specFile in $specs) {
     $width = [int]$shots.frame[0]
     $height = [int]$shots.frame[1]
     $arguments = @(
-        "`"$($config.proj)`"", "/Game/SeaplaneVR/Maps/L_Island", "-game", "-nohmd",
+        "`"$($config.proj)`"", $target.Url, "-game", "-flat", "-NoHMD",
         "-DisablePlugins=AllToolsets,ModelContextProtocol,PythonScriptPlugin",
         "-MovieSceneCaptureType=/Script/MovieSceneCapture.AutomatedLevelSequenceCapture",
         "-LevelSequence=/Game/SeaplaneVR/Cinematics/$sequenceName.$sequenceName",

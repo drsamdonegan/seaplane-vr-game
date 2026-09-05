@@ -27,6 +27,7 @@ EXPECTED_MAPS = {
     "/Game/SeaplaneVR/Maps/L_WaterTest",
     "/Game/SeaplaneVR/Maps/L_IntegratedTest",
     "/Game/SeaplaneVR/Maps/L_Island",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
 }
 
 
@@ -207,11 +208,11 @@ def main() -> int:
             "uat_exit_zero": "AutomationTool exiting with ExitCode=0 (Success)" in log_text,
             "package_done_marker": "PACKAGE_WIN64_DONE Development" in log_text,
             "cook_reports_zero_errors": "Success - 0 error(s)" in log_text,
-            "default_game_has_exact_eight_maps": set(source_maps) == EXPECTED_MAPS
+            "default_game_has_exact_required_maps": set(source_maps) == EXPECTED_MAPS
             and len(source_maps) == len(EXPECTED_MAPS),
             "cook_command_matches_config_maps": set(cooked_maps) == set(source_maps)
             and len(cooked_maps) == len(source_maps),
-            "all_eight_map_packages_in_manifest": expected_map_files <= manifest_packages,
+            "all_required_map_packages_in_manifest": expected_map_files <= manifest_packages,
             "all_current_source_inputs_exist": all(
                 row["source_exists"] and (repo / str(row["source"])).is_file()
                 for row in packages
