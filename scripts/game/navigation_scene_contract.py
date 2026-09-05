@@ -72,6 +72,19 @@ def remap(value):
     return value
 
 
+def stable_color_repr(value):
+    """Historical Python Color repr embeds an allocation address, not saved state.
+
+    Strip only that address from the two observed color struct forms. Preserve
+    the type and complete field payload byte-for-byte; arbitrary strings stay exact.
+    """
+    if isinstance(value, str):
+        match = re.fullmatch(r"<Struct '(Color|LinearColor)' \(0x[0-9A-Fa-f]+\) (\{[^<>]+\})>", value)
+        if match:
+            return "<Struct '" + match.group(1) + "' " + match.group(2) + ">"
+    return value
+
+
 def equal(actual, expected, label="state"):
     if isinstance(expected, dict):
         require(isinstance(actual, dict) and actual.keys() == expected.keys(), label + ": field inventory differs")
@@ -85,7 +98,8 @@ def equal(actual, expected, label="state"):
         require(isinstance(actual, (int, float)) and not isinstance(actual, bool) and math.isfinite(actual)
                 and abs(actual - expected) <= 1e-6, label + ": numeric value differs")
     else:
-        require(type(actual) is type(expected) and actual == expected, label + ": value differs")
+        require(type(actual) is type(expected) and stable_color_repr(actual) == stable_color_repr(expected),
+                label + ": value differs (actual=" + repr(actual)[:300] + ", expected=" + repr(expected)[:300] + ")")
 
 
 def selection(observation):
