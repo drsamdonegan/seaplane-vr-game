@@ -36,6 +36,36 @@ def canonical(ids, values):
     return sorted_ids[order3], corners[order3]
 
 
+def match_duplicate_pairs(keys, wanted, observed, expected_winding, actual_winding, source_uv_count, uv_count, stage):
+    """Keep both faces of reviewed opposite-winding pairs, with a unique bijection."""
+    starts = np.r_[0, np.flatnonzero(np.any(keys[1:] != keys[:-1], axis=1)) + 1, len(keys)]
+    count = 0
+    for begin, end in zip(starts[:-1], starts[1:]):
+        if end - begin == 1:
+            continue
+        contract.require(end - begin == 2, "unreviewed duplicate source multiplicity")
+        contract.require(np.dot(expected_winding[begin, 0], expected_winding[begin + 1, 0]) < 0,
+                         "unreviewed same-winding duplicate source triangles")
+        contract.require(source_uv_count == uv_count, "duplicate pair UV channel count differs")
+        matches = []
+        for permutation in ((0, 1), (1, 0)):
+            indices = begin + np.array(permutation)
+            delta = np.abs(wanted[begin:end] - observed[indices])
+            normal_limit = .004 if stage == "source" else .02
+            qualifies = (np.max(delta[:, :, :3]) <= .02 and np.max(delta[:, :, 3:6]) <= normal_limit
+                and (not source_uv_count or np.max(delta[:, :, 6:-4]) <= 2e-6)
+                and np.max(delta[:, :, -4:]) <= 2e-5
+                and np.all(np.sum(expected_winding[begin:end, 0] * actual_winding[indices, 0], axis=1) > 0))
+            if qualifies:
+                matches.append(indices)
+        contract.require(len(matches) == 1, stage + " duplicate pair lacks a unique attribute/winding bijection")
+        indices = matches[0]
+        observed[begin:end] = observed[indices].copy()
+        actual_winding[begin:end] = actual_winding[indices].copy()
+        count += 1
+    return count
+
+
 def compare(data, actual, uv_count, stage, source_uv_count, source_normals=None):
     # Export copies store float32 centimetres before FBX, avoiding a second scale.
     points = (data["verts"] * np.float32(100)).astype(np.float64) * [1, -1, 1]
@@ -71,8 +101,6 @@ def compare(data, actual, uv_count, stage, source_uv_count, source_normals=None)
     wanted_keys, wanted = canonical(source_ids, expected)
     actual_keys, observed = canonical(ids, actual)
     contract.require(np.array_equal(actual_keys, wanted_keys), stage + " triangle topology/multiplicity differs")
-    contract.require(not len(wanted_keys) > 1 or not np.any(np.all(wanted_keys[1:] == wanted_keys[:-1], axis=1)),
-                     "ambiguous duplicate source triangles require explicit review")
     # UE FbxConvert flips positions/normals Y while FbxMesh CreateTriangle keeps
     # the serialized corner order. Do not impose an extra right-handed reversal
     # on UE's left-handed front-face convention. Reversing actual indices fails.
@@ -80,6 +108,11 @@ def compare(data, actual, uv_count, stage, source_uv_count, source_normals=None)
     actual_cross = np.cross(actual[:, 1, :3] - actual[:, 0, :3], actual[:, 2, :3] - actual[:, 0, :3])
     _, expected_winding = canonical(source_ids, np.repeat(wanted_cross[:, None, :], 3, axis=1))
     _, actual_winding = canonical(ids, np.repeat(actual_cross[:, None, :], 3, axis=1))
+    duplicate_pairs = 0
+    if len(wanted_keys) > 1 and np.any(np.all(wanted_keys[1:] == wanted_keys[:-1], axis=1)):
+        contract.require(source_normals is not None, "duplicate source triangles require serialized corner normals")
+        duplicate_pairs = match_duplicate_pairs(wanted_keys, wanted, observed, expected_winding,
+                                                 actual_winding, source_uv_count, uv_count, stage)
     contract.require(np.all(np.sum(expected_winding[:, 0] * actual_winding[:, 0], axis=1) > 0),
                      stage + " degenerate/reversed triangle winding")
     contract.require(np.max(np.abs(observed[:, :, :3] - wanted[:, :, :3])) <= 0.02, stage + " corner position mismatch")
@@ -96,9 +129,12 @@ def compare(data, actual, uv_count, stage, source_uv_count, source_normals=None)
                          stage + " unexpected collider UV data")
     color_error = float(np.max(np.abs(observed[:, :, -4:] - wanted[:, :, -4:])))
     contract.require(color_error <= 2e-5, stage + " MASKS/default corner colors differ")
-    return {"triangles": len(faces), "max_position_error_cm": float(distances.max()),
+    result = {"triangles": len(faces), "max_position_error_cm": float(distances.max()),
             "max_color_error": color_error, "uv_channels": uv_count,
             "serialized_fbx_corner_normals_compared": source_normals is not None}
+    if duplicate_pairs:
+        result.update(duplicate_position_pairs_matched=duplicate_pairs, source_overlap_quality_accepted=False)
+    return result
 
 
 def verify(bundle, profile, receipt):

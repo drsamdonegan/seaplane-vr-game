@@ -1,6 +1,6 @@
 {
   "acceptance_eligible": false,
-  "checks": 20,
+  "checks": 30,
   "passed": [
     "reordered triangle/corner correspondence",
     "decoded MeshDescription RGB with linear alpha",
@@ -14,6 +14,16 @@
     "normal direction corruption",
     "non-corresponding triangle",
     "missing triangle",
+    "opposite-winding pair render bijection",
+    "opposite-winding pair source bijection",
+    "duplicate pair reversed single face",
+    "duplicate pair cloned face loses opposite side",
+    "duplicate pair UV corruption",
+    "duplicate pair normal corruption",
+    "duplicate pair sediment alpha corruption",
+    "duplicate pair requires actual normals",
+    "same-winding source pair remains unreviewed",
+    "triple source overlap remains unreviewed",
     "path rejected ../outside",
     "path rejected C:/outside",
     "path rejected /outside",
@@ -24,9 +34,9 @@
     "native binary wrongmagic"
   ],
   "source_sha256": {
-    "docs\\audits\\2026-09-05-navigation-import\\check_host.py": "c07769129bca768562e98f8a629cb0ad09b239b5604e71dd7acf7965eb56df17",
+    "docs\\audits\\2026-09-05-navigation-import\\check_host.py": "6e23934b81bdbcf41ec08c2b16681ef291cd57b0b2c5cbeda4936eff1e67383e",
     "scripts\\game\\navigation_import_profile.py": "256dd2205beabe8e0dd52615fce020114aa517eeb9db2641302145fc9658b0be",
-    "scripts\\game\\verify_navigation_import.py": "dc3efef5c7af6a7ba9312fedd0b87a809e3d68fac74bdc0d3c2b0384336492fa"
+    "scripts\\game\\verify_navigation_import.py": "f69394cafc61fef9ef6347c1b03afbc3f3046e5c6ad1f8b03b58ec5328149e36"
   },
   "status": "PASS_HOST_CONTROLS_ONLY",
   "unreal_import_executed": false

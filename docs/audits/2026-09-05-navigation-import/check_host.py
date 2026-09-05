@@ -66,6 +66,47 @@ def main():
         mutation(altered)
         negative(name, lambda a=altered: V.compare(data, a, 2, "render", 2, normals))
     negative("missing triangle", lambda: V.compare(data, render[:1], 2, "render", 2, normals))
+    duplicate = {key: value.copy() for key, value in data.items()}
+    duplicate["faces"] = np.array([[0, 1, 2], [0, 2, 1]], "i4")
+    duplicate["loop_vertices"] = duplicate["faces"].reshape(-1)
+    duplicate_stream = np.stack([stream[0], stream[0, [0, 2, 1]]])
+    duplicate_normals = np.repeat([[0, 0, 1], [0, 0, -1]], 3, axis=0)
+    duplicate_stream[1, :, 5] = -1
+    for i in range(2):
+        uv = data["uv" + str(i)][:3]
+        uv = np.stack([uv, uv[[0, 2, 1]] + .125])
+        duplicate["uv" + str(i)] = uv.reshape(-1, 2)
+        uv = uv.copy()
+        uv[:, :, 1] = 1 - uv[:, :, 1]
+        duplicate_stream[:, :, 6 + i * 2:8 + i * 2] = uv
+    duplicate_render = duplicate_stream[::-1, [1, 2, 0]].copy()
+    duplicate_source = duplicate_render.copy()
+    rgb = duplicate_source[:, :, -4:-1].astype(float)
+    duplicate_source[:, :, -4:-1] = np.where(rgb <= .04045, rgb / 12.92, ((rgb + .055) / 1.055) ** 2.4)
+    positive("opposite-winding pair render bijection", lambda: V.compare(duplicate, duplicate_render, 2, "render", 2, duplicate_normals))
+    positive("opposite-winding pair source bijection", lambda: V.compare(duplicate, duplicate_source, 2, "source", 2, duplicate_normals))
+    for name, mutation in {
+        "duplicate pair reversed single face": lambda x: x.__setitem__(0, x[0, [0, 2, 1]].copy()),
+        "duplicate pair cloned face loses opposite side": lambda x: x.__setitem__(0, x[1].copy()),
+        "duplicate pair UV corruption": lambda x: x.__setitem__((0, 0, 6), x[0, 0, 6] + .01),
+        "duplicate pair normal corruption": lambda x: x.__setitem__((0, 0, 5), 0),
+        "duplicate pair sediment alpha corruption": lambda x: x.__setitem__((0, 0, -1), 1),
+    }.items():
+        altered = duplicate_render.copy()
+        mutation(altered)
+        negative(name, lambda a=altered: V.compare(duplicate, a, 2, "render", 2, duplicate_normals))
+    negative("duplicate pair requires actual normals", lambda: V.compare(duplicate, duplicate_render, 2, "render", 2))
+    same_winding = {key: value.copy() for key, value in duplicate.items()}
+    same_winding["faces"][1] = same_winding["faces"][0]
+    same_winding["loop_vertices"] = same_winding["faces"].reshape(-1)
+    negative("same-winding source pair remains unreviewed", lambda: V.compare(same_winding, duplicate_render, 2, "render", 2, duplicate_normals))
+    triple = {key: value.copy() for key, value in duplicate.items()}
+    triple["faces"] = np.vstack([triple["faces"], triple["faces"][0]])
+    triple["loop_vertices"] = triple["faces"].reshape(-1)
+    for key in ("uv0", "uv1"): triple[key] = np.vstack([triple[key], triple[key][:3]])
+    negative("triple source overlap remains unreviewed", lambda: V.compare(triple,
+        np.concatenate([duplicate_render, duplicate_render[:1]]), 2, "render", 2,
+        np.vstack([duplicate_normals, duplicate_normals[:3]])))
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         for bad in ("../outside", "C:/outside", "/outside", "a\\b"):
