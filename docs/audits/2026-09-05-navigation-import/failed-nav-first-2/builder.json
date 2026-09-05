@@ -1,0 +1,29 @@
+{
+  "acceptance_eligible": false,
+  "assets": {},
+  "destination": "/Game/SeaplaneVR/Island/NavRuntime_V1",
+  "engine_version": "5.8.2-56702186+++UE5+Release-5.8",
+  "error": "actual source_bounds_cm differs from source axes/units/pivot",
+  "pre_files": [],
+  "profile_file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\navigation_profiles\\island_nav_runtime_v1.json",
+  "profile_sha256": "80609458f2186afdeadc361b0d5e57240cb8a3424464083d422b9ea7104bf42d",
+  "requested_assets": [
+    "SM_NAV_EntranceCliffs",
+    "COLQ_SM_NAV_EntranceCliffs",
+    "COLV_SM_NAV_EntranceCliffs",
+    "SM_NAV_Dock_Crossarm",
+    "COLQ_SM_NAV_Dock_Crossarm",
+    "COLV_SM_NAV_Dock_Crossarm"
+  ],
+  "run_id": "nav-first-2",
+  "source_hashes": {
+    "scripts\\game\\import_navigation_runtime.py": "57b7ba373c3173dc8acddd2f82d5aa4f3afc7d5e9986d240d02f351167cf6a36",
+    "scripts\\game\\import_s21.py": "1d1109035e06d6def2d0ea1993af888cf4464bcc6ed645a00d8904e45d00c701",
+    "scripts\\game\\navigation_import_profile.py": "eca285e1ac6e75cac7a46681d048c52922c3c97470f421371e5f3ebb25122b94",
+    "scripts\\game\\navigation_profiles\\island_nav_runtime_v1.json": "80609458f2186afdeadc361b0d5e57240cb8a3424464083d422b9ea7104bf42d",
+    "unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Audit\\SeaplaneNavigationAuditLibrary.cpp": "533d1746816944cde33533755338e4e0902356b77139aab0c92993883f2566a6",
+    "unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Public\\Audit\\SeaplaneNavigationAuditLibrary.h": "06d02ef29975c846e7332f866376d6ec13a927fe0239ebb136341a021e511db2"
+  },
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\import_navigation_runtime.py\", line 176, in main\n    row = facts(mesh, target, run_id)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\import_navigation_runtime.py\", line 108, in facts\n    require(max(abs(a - b) for r, q in zip(result[key], lod[\"bounds_unreal_cm\"]) for a, b in zip(r, q)) <= 0.02,\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\navigation_import_profile.py\", line 16, in require\n    raise ValueError(message)\nValueError: actual source_bounds_cm differs from source axes/units/pivot\n"
+}

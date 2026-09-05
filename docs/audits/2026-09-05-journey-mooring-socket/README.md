@@ -1,0 +1,5 @@
+# Saved source-derived mooring socket
+
+Third MCP creation cycle passed in PID7892. `SM_S21_JourneyHull` duplicates the recovered Hull and adds exactly one MooringSocket at mesh-local (390,0,4.999999046325684)cm, with identity rotation/unit scale. Its actual bounds, triangles, sections, materials and convex shape are unchanged; all32 original packages, visual Blueprint and island map retain their bytes. Saved package SHA256 is50605c387ab7ae50ccfd0d40d912ec8ad9410ffa06d6ed985cbf1cd4f444cdc2. Fresh-process AUDIT remains required.
+
+Cycle1 failed before mutation because StaticMesh.Sockets is protected. Cycle2 used the reflected transient component socket inventory but failed an unexposed import-origin flag; its only dirty duplicate was unsaved and discarded by normal editor shutdown. The final recipe uses Unreal's constructor policy for that unexposed flag and does not claim to read it. Native transform/name/tag/outer/inventory checks remain explicit. This socket authoring does not prove re-mooring or departure gameplay.
