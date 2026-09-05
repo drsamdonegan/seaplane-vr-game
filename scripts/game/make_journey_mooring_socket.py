@@ -75,7 +75,7 @@ def derive_socket(profile):
     # Do not subtract the rounded metre sidecar, bake a pivot, or rescale the mesh.
     local = [marker["world_origin_cm"][i] - hull["world_origin_cm"][i] for i in range(3)]
     return {"name": SOCKET_NAME, "location_cm": local, "rotation_deg": [0.0, 0.0, 0.0],
-            "scale": [1.0, 1.0, 1.0], "tag": SCHEMA, "created_at_import": False}
+            "scale": [1.0, 1.0, 1.0], "tag": SCHEMA}
 
 
 def socket_rows(mesh):
@@ -102,8 +102,7 @@ def socket_rows(mesh):
                      "location_cm": [float(loc.x), float(loc.y), float(loc.z)],
                      "rotation_deg": [float(rot.pitch), float(rot.yaw), float(rot.roll)],
                      "scale": [float(scale.x), float(scale.y), float(scale.z)],
-                     "tag": str(socket.get_editor_property("tag")),
-                     "created_at_import": bool(socket.get_editor_property("socket_created_at_import"))})
+                     "tag": str(socket.get_editor_property("tag"))})
     return sorted(rows, key=lambda row: row["name"])
 
 
@@ -130,7 +129,7 @@ def verify_derivative(mesh, source_readback, expected_socket, metadata, common):
     require(actual == source_readback, "derivative geometry/material/UCX/import readback changed")
     sockets = socket_rows(mesh)
     require(len(sockets) == 1, "derivative must contain exactly one authored socket")
-    for key in ("name", "tag", "created_at_import"):
+    for key in ("name", "tag"):
         require(sockets[0][key] == expected_socket[key], "socket " + key + " differs")
     for key in ("location_cm", "rotation_deg", "scale"):
         require(all(math.isfinite(a) and abs(a - b) <= 0.00001
@@ -144,6 +143,7 @@ def verify_derivative(mesh, source_readback, expected_socket, metadata, common):
 def main():
     evidence = {"schema": SCHEMA, "result": "FAIL", "ok": False, "mode": MODE,
                 "destination": DEST, "acceptance_eligible": False, "mutation_started": False,
+                "socket_construction": "NewObject + AddSocket, not an importer. UE5.8 StaticMesh.cpp:10717 constructor initializes bSocketCreatedAtImport=false; this internal flag is not Python-readback evidence.",
                 "limitations": ["Socket-only authoring; no Blueprint, actor or map edits.",
                     "Inherited solid Hull UCX is preserved; it is not an open cockpit traversal collider.",
                     "Fresh-editor reload AUDIT, live bow transform, boarding, departure, PSVR2 and visual quality remain unverified."]}
@@ -211,7 +211,9 @@ def main():
             socket.set_editor_property("relative_rotation", unreal.Rotator())
             socket.set_editor_property("relative_scale", unreal.Vector(1.0, 1.0, 1.0))
             socket.set_editor_property("tag", SCHEMA)
-            socket.set_editor_property("socket_created_at_import", False)
+            # bSocketCreatedAtImport is not exposed by this editor's Python property
+            # mapping. Its native constructor initializes false (StaticMesh.cpp:10717);
+            # AddSocket only adds the object. Do not invent a reflected flag readback.
             mesh.add_socket(socket)
             for key, value in metadata.items():
                 unreal.EditorAssetLibrary.set_metadata_tag(mesh, key, value)
