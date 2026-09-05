@@ -61,6 +61,13 @@ def content_hashes(target):
             if p.is_file() and p.suffix in (".uasset", ".umap", ".ubulk", ".uexp") and p != target}
 
 
+def dirty_package_names(unreal):
+    """Return strings only: live Package wrappers must not survive LoadLevel."""
+    lib = unreal.EditorLoadingAndSavingUtils
+    return sorted(p.get_path_name() for p in
+        list(lib.get_dirty_map_packages()) + list(lib.get_dirty_content_packages()))
+
+
 def execution_hashes():
     project = ROOT / "unreal/SeaplaneVR"
     files = list(HERE.glob("*.py")) + [PLAN, project / "SeaplaneVR.uproject"]
@@ -239,9 +246,12 @@ def main():
             N.C.equal(actual_core, core, "Native aircraft preservation")
             N.C.equal(invariant(observe(unreal, N), paths.values()), stable, "Only five references may change")
             N.verify_source_bytes(bindings)
-            dirty = list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()) + list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages())
-            require({p.get_path_name() for p in dirty} == {P.MAP}, "Only target map may be dirty")
+            require(set(dirty_package_names(unreal)) == {P.MAP}, "Only target map may be dirty")
             require(unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level(), "Explicit target map save failed")
+        # FPyReferenceCollector keeps wrapped UObjects alive. In assignment2 the
+        # local dirty-Package list pinned the old map and LoadLevel fatally failed.
+        # Release actor/component returns too; all remaining snapshots are POD.
+        aircraft = current = _ = None
         require(unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(P.MAP), "Saved target reload failed")
         _, actual_paths, actual_core = verify_target(unreal, N, F, plan, rotation, True)
         N.C.equal(actual_paths, paths, "Saved component identities")
