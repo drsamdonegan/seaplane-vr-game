@@ -1,0 +1,2437 @@
+{
+  "schema": "foliage-all21-verified-archive-v1",
+  "acceptance_eligible": false,
+  "payloads": {
+    "docs/audits/2026-09-05-foliage-native-rollout/native/native-profile.json": {
+      "sha256": "e5e1c53dc2e22b2d5fde1231fc7ca4c90e0604791bf4e14b96713e01636313de",
+      "bytes": 5258
+    },
+    "gates/foliage-recovery-editor-1-launch.json": {
+      "sha256": "4ddb3b19e496b5ca6c57ad6cb9613ad5507bd3171129e5d96b32b954a8d6ae05",
+      "bytes": 406
+    },
+    "gates/foliage-recovery-editor-1.log": {
+      "sha256": "545370de4a8bcd63551a750c003d835371647c37fed85a4721a34552da751f00",
+      "bytes": 363641
+    },
+    "gates/foliage-rollout/foliage-rollout-fresh-audit-1/host-verification.json": {
+      "sha256": "f0eff988198ed371a18edfcee26d45ef044be7e9e0c2b8fb441adc49e2eb22ac",
+      "bytes": 34793
+    },
+    "gates/foliage-rollout/foliage-rollout-fresh-audit-1/receipt.json": {
+      "sha256": "960cd794e573e5406f126638fc7814b3c6cc68a4456b2bbe269bf5f0faacc885",
+      "bytes": 4575533
+    },
+    "gates/foliage-rollout/foliage-rollout-import-1/partial-host-verification.json": {
+      "sha256": "d8a4d7781a3db312212fb51f9650fd2d59441320b503b65156f1ef7be89cf4de",
+      "bytes": 26755
+    },
+    "gates/foliage-rollout/foliage-rollout-recover-2/host-verification.json": {
+      "sha256": "8ff7bce13dfe05e5ab8bb3910d59219c6d618e60342a8e1d9246ca9ba30446e7",
+      "bytes": 34791
+    },
+    "gates/foliage-rollout/foliage-rollout-recover-2/receipt.json": {
+      "sha256": "7de93b094d55e571e5a4e71a5795d976b87e7a1aeee2ed8e50c6f4bedb75ba0f",
+      "bytes": 4672774
+    },
+    "gates/foliage-rollout-audit-editor-1-launch.json": {
+      "sha256": "6ca5eb70e93a5aa818f4b85c00faa1ec204a22caea21b935bfaeba4812b554ba",
+      "bytes": 411
+    },
+    "gates/mcp/foliage-rollout-fresh-audit-1/receipt.json": {
+      "sha256": "1b1b4edee687e83d556ac0e598993ddde67e8c8c1854aaf5a617a7a33e07ca3d",
+      "bytes": 38623
+    },
+    "gates/mcp/foliage-rollout-recover-2/receipt.json": {
+      "sha256": "2a39bc4f16aac2b8ac013dbfcb1622ebe3a26d529f820c36d027457a2d270914",
+      "bytes": 38603
+    },
+    "scripts/game/assign_production_cockpit.py": {
+      "sha256": "795426f2b1b90c4e705b4d3229328218f52fd04d1dc30551ce68bd320f254359",
+      "bytes": 19276
+    },
+    "scripts/game/audit_navigation_scene.py": {
+      "sha256": "1ad8ca7456ef790c3236699e380367b402bd2969f77aa4814e3aeab81dd5d3e1",
+      "bytes": 20733
+    },
+    "scripts/game/cockpit_production_plan.py": {
+      "sha256": "228ad66619d13e110415279519ed228559b6f2901795419e406745af24ae8b10",
+      "bytes": 9312
+    },
+    "scripts/game/foliage_pilot_profile.py": {
+      "sha256": "7746df7583681ef55819c5b2d39bb319a0d56c2d055071dbd7a53b2dac429cb8",
+      "bytes": 5683
+    },
+    "scripts/game/foliage_rollout_profile.py": {
+      "sha256": "cec6326813f58c2d1f906eb93cb9360ed77828064c54e4fe043f2f5a0356462e",
+      "bytes": 9981
+    },
+    "scripts/game/foliage_rollout_recovery.py": {
+      "sha256": "5871959142e2165a0a93b4ff1aca2b8d47e14a4964dec894d128bdfccab248ac",
+      "bytes": 4809
+    },
+    "scripts/game/import_foliage_pilot.py": {
+      "sha256": "526dc0597d7601e43f0ae0df2699543c6eda8f1f621408751b531b74791c4a7a",
+      "bytes": 21744
+    },
+    "scripts/game/import_foliage_rollout.py": {
+      "sha256": "1f85b1849431cba3026a905de296b9dc4e3e5a20a69efbe95b6f53994f81fff8",
+      "bytes": 19925
+    },
+    "scripts/game/import_s21.py": {
+      "sha256": "1d1109035e06d6def2d0ea1993af888cf4464bcc6ed645a00d8904e45d00c701",
+      "bytes": 34492
+    },
+    "scripts/game/make_navigation_scene.py": {
+      "sha256": "164f8a1c92c77886031cadec55b848a5d76f210705053af1af64f5e01a031192",
+      "bytes": 38105
+    },
+    "scripts/game/navigation_scene_contract.py": {
+      "sha256": "23e1152e0a56067da3ce95e83db46c77f22a9731b9cf3b9542e67b3890c9d2d2",
+      "bytes": 10841
+    },
+    "scripts/game/verify_foliage_pilot.py": {
+      "sha256": "0ac73133bc9f475f4c258267eecd6be5dcf60a0dca5db0f4659bb3d68a847517",
+      "bytes": 8216
+    },
+    "scripts/game/verify_foliage_rollout.py": {
+      "sha256": "9fa6a87f8ce5db4c9d894cd5081fa6d6393037e830a805885850e0942d49533c",
+      "bytes": 7932
+    },
+    "scripts/game/verify_navigation_import.py": {
+      "sha256": "0ef3d4d325f51dbddb485e4c8a8a7efa4ddaa476691a093c81c48ae2aa4bd189",
+      "bytes": 11950
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-final/derivative_SM_Veg_broadleaf_a_00_LOD0.bin": {
+      "sha256": "bee03870ae65c7f7411a4e08029050309578a4f3cf8322b5cb4eeeafbbf9e6e3",
+      "bytes": 1813992
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-final/derivative_SM_Veg_broadleaf_a_00_LOD0.materials.bin": {
+      "sha256": "69d4d67540750150c8552b07145a34c8956156ebd0ab671b6dada3d032045424",
+      "bytes": 46532
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-final/derivative_SM_Veg_broadleaf_a_00_LOD1.bin": {
+      "sha256": "20631075fa52a10c68b7bc957252a0fbe58e0fc47146bf4aecbe7a8511406caa",
+      "bytes": 690072
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-final/derivative_SM_Veg_broadleaf_a_00_LOD1.materials.bin": {
+      "sha256": "6bf0dc270383d54d9a9e4de97d1246346194437a3f09b16c597fc112f48ad941",
+      "bytes": 19188
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-final/derivative_SM_Veg_broadleaf_a_00_LOD2.bin": {
+      "sha256": "130669046ee4f145ee1cdb093f47d6b2b7911a534798bdfe1c224b001909dd84",
+      "bytes": 452760
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-final/derivative_SM_Veg_broadleaf_a_00_LOD2.materials.bin": {
+      "sha256": "5195f141b8c00282967eede0ec1a1ea02e86f3c328390419119f1a2d557fedd9",
+      "bytes": 12596
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-final/derivative_SM_Veg_broadleaf_a_00_LOD3.bin": {
+      "sha256": "3d4abf66eb75d21cc5dc690d81ffa178c26fbaa9bcdc766078105b7a4a1914db",
+      "bytes": 95064
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-final/derivative_SM_Veg_broadleaf_a_00_LOD3.materials.bin": {
+      "sha256": "0dbade7917f46cc749b7bc94271bd3c292da11c29c82b5027d4a772f07a5f0e6",
+      "bytes": 2660
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-original/original_SM_Veg_broadleaf_a_00_LOD0.bin": {
+      "sha256": "bee03870ae65c7f7411a4e08029050309578a4f3cf8322b5cb4eeeafbbf9e6e3",
+      "bytes": 1813992
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-original/original_SM_Veg_broadleaf_a_00_LOD0.materials.bin": {
+      "sha256": "69d4d67540750150c8552b07145a34c8956156ebd0ab671b6dada3d032045424",
+      "bytes": 46532
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-original-after/original_SM_Veg_broadleaf_a_00_LOD0.bin": {
+      "sha256": "bee03870ae65c7f7411a4e08029050309578a4f3cf8322b5cb4eeeafbbf9e6e3",
+      "bytes": 1813992
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-00-original-after/original_SM_Veg_broadleaf_a_00_LOD0.materials.bin": {
+      "sha256": "69d4d67540750150c8552b07145a34c8956156ebd0ab671b6dada3d032045424",
+      "bytes": 46532
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-final/derivative_SM_Veg_broadleaf_a_01_LOD0.bin": {
+      "sha256": "37cfabfa0e588da308180df5ce43a922ee58ad32a7f06ed596d3a56fea4979be",
+      "bytes": 1850808
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-final/derivative_SM_Veg_broadleaf_a_01_LOD0.materials.bin": {
+      "sha256": "0befdc53a02cc29369b5cfbdc3c151f5c52f7f8be032844d164974e4896ec049",
+      "bytes": 47476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-final/derivative_SM_Veg_broadleaf_a_01_LOD1.bin": {
+      "sha256": "f4cebc0575b599d821dcdfcfc5c95e5202238888540ea9465aedbe00a6d45e55",
+      "bytes": 700440
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-final/derivative_SM_Veg_broadleaf_a_01_LOD1.materials.bin": {
+      "sha256": "685e69fbf6544cee044b16deedd6147d3f1d44cc45baeeb44c3597de3d0e53ce",
+      "bytes": 19476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-final/derivative_SM_Veg_broadleaf_a_01_LOD2.bin": {
+      "sha256": "b3c3bbe5aa7ab989b03822312892b06bc99139cad1c6fe8eb0a8c03886751b22",
+      "bytes": 455064
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-final/derivative_SM_Veg_broadleaf_a_01_LOD2.materials.bin": {
+      "sha256": "7dbbd127c471b657b85c07cb9ee8da2c5a593bdf0abfd22440cc03278c1ee4f1",
+      "bytes": 12660
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-final/derivative_SM_Veg_broadleaf_a_01_LOD3.bin": {
+      "sha256": "57c31445b7b881a76f84fa09ffb0cb8891318ffeece3b182a44e87b77a50a794",
+      "bytes": 90456
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-final/derivative_SM_Veg_broadleaf_a_01_LOD3.materials.bin": {
+      "sha256": "d4a52030b852cac311e72c89b644d90d87151eb35f9960bee25da341dda58b8e",
+      "bytes": 2532
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-original/original_SM_Veg_broadleaf_a_01_LOD0.bin": {
+      "sha256": "37cfabfa0e588da308180df5ce43a922ee58ad32a7f06ed596d3a56fea4979be",
+      "bytes": 1850808
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-original/original_SM_Veg_broadleaf_a_01_LOD0.materials.bin": {
+      "sha256": "0befdc53a02cc29369b5cfbdc3c151f5c52f7f8be032844d164974e4896ec049",
+      "bytes": 47476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-original-after/original_SM_Veg_broadleaf_a_01_LOD0.bin": {
+      "sha256": "37cfabfa0e588da308180df5ce43a922ee58ad32a7f06ed596d3a56fea4979be",
+      "bytes": 1850808
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-01-original-after/original_SM_Veg_broadleaf_a_01_LOD0.materials.bin": {
+      "sha256": "0befdc53a02cc29369b5cfbdc3c151f5c52f7f8be032844d164974e4896ec049",
+      "bytes": 47476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-final/derivative_SM_Veg_broadleaf_a_02_LOD0.bin": {
+      "sha256": "63cb58e9fed1b5b197afe99de5c01cf78e28d4c4fd7d3e11e96e81afe5d103be",
+      "bytes": 1843944
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-final/derivative_SM_Veg_broadleaf_a_02_LOD0.materials.bin": {
+      "sha256": "b6108f3b395bec62ef17c356689deeae42050ff5312ce5bf0ab3d49aca692255",
+      "bytes": 47300
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-final/derivative_SM_Veg_broadleaf_a_02_LOD1.bin": {
+      "sha256": "bdd141da1f58c5f7b59930d4c5694e39eff33d2a88b90622206bb6ca0963a0c2",
+      "bytes": 701016
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-final/derivative_SM_Veg_broadleaf_a_02_LOD1.materials.bin": {
+      "sha256": "dfc8cc6302c8f62a08433bd08cd9ce4b848bb9283cdfa5d114d60afc731359c6",
+      "bytes": 19492
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-final/derivative_SM_Veg_broadleaf_a_02_LOD2.bin": {
+      "sha256": "e171ac9f3a2cb0b93a2c6cd5d3d9e4630628dad4c65cab97a88ddd45a0be79c3",
+      "bytes": 451032
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-final/derivative_SM_Veg_broadleaf_a_02_LOD2.materials.bin": {
+      "sha256": "e355200a498db2c0db1b5dea8c610af9abbd7c331d81029c7183a68804721c6f",
+      "bytes": 12548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-final/derivative_SM_Veg_broadleaf_a_02_LOD3.bin": {
+      "sha256": "48ae99bd5aa13ef9a2de3df33a6db4028b1f5ccd60ffd7db2e0c34fb3f3bbb3a",
+      "bytes": 93912
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-final/derivative_SM_Veg_broadleaf_a_02_LOD3.materials.bin": {
+      "sha256": "431704f0ec10351cffa1225412b5ba8db8143e396ad2847f5696b3d2975eb8e8",
+      "bytes": 2628
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-original/original_SM_Veg_broadleaf_a_02_LOD0.bin": {
+      "sha256": "63cb58e9fed1b5b197afe99de5c01cf78e28d4c4fd7d3e11e96e81afe5d103be",
+      "bytes": 1843944
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-original/original_SM_Veg_broadleaf_a_02_LOD0.materials.bin": {
+      "sha256": "b6108f3b395bec62ef17c356689deeae42050ff5312ce5bf0ab3d49aca692255",
+      "bytes": 47300
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-original-after/original_SM_Veg_broadleaf_a_02_LOD0.bin": {
+      "sha256": "63cb58e9fed1b5b197afe99de5c01cf78e28d4c4fd7d3e11e96e81afe5d103be",
+      "bytes": 1843944
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-02-original-after/original_SM_Veg_broadleaf_a_02_LOD0.materials.bin": {
+      "sha256": "b6108f3b395bec62ef17c356689deeae42050ff5312ce5bf0ab3d49aca692255",
+      "bytes": 47300
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-final/derivative_SM_Veg_broadleaf_a_03_LOD0.bin": {
+      "sha256": "c95b0c36b7a0add4e27c506e023163d0a3e4ead3571469a6868783418d94f3cd",
+      "bytes": 1778424
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-final/derivative_SM_Veg_broadleaf_a_03_LOD0.materials.bin": {
+      "sha256": "28c6ba6356cd04ccc4dc97e64979bbb11ac4f4830125dc1d1f10c45b8c292f9b",
+      "bytes": 45620
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-final/derivative_SM_Veg_broadleaf_a_03_LOD1.bin": {
+      "sha256": "09b961f42b43b64236e098c5ad4237b0430d4dcbbd691eb6b8ba27f717d12a14",
+      "bytes": 676536
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-final/derivative_SM_Veg_broadleaf_a_03_LOD1.materials.bin": {
+      "sha256": "0be3e4ba52702b78b3cef231518ef3f2a27623948bd871d7c7246f8fc97eee76",
+      "bytes": 18812
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-final/derivative_SM_Veg_broadleaf_a_03_LOD2.bin": {
+      "sha256": "393f44943f36e9822e729c8c7c31a2d6408c1789806d34f4c5caa019bdb5bc36",
+      "bytes": 437784
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-final/derivative_SM_Veg_broadleaf_a_03_LOD2.materials.bin": {
+      "sha256": "0931d46b6b07f7e8d8af1217af5dffdda572b6984b43e4a43fd48b1923f8af58",
+      "bytes": 12180
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-final/derivative_SM_Veg_broadleaf_a_03_LOD3.bin": {
+      "sha256": "3308e96396037effa29c728915a37bc4b7c18cc255f7bd9d44a1aed13ddb08e5",
+      "bytes": 95064
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-final/derivative_SM_Veg_broadleaf_a_03_LOD3.materials.bin": {
+      "sha256": "a68ca5340d0f9eb63fbce64cfd8a90f644c537c0e393496189c28c2f44cff20d",
+      "bytes": 2660
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-original/original_SM_Veg_broadleaf_a_03_LOD0.bin": {
+      "sha256": "c95b0c36b7a0add4e27c506e023163d0a3e4ead3571469a6868783418d94f3cd",
+      "bytes": 1778424
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-original/original_SM_Veg_broadleaf_a_03_LOD0.materials.bin": {
+      "sha256": "28c6ba6356cd04ccc4dc97e64979bbb11ac4f4830125dc1d1f10c45b8c292f9b",
+      "bytes": 45620
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-original-after/original_SM_Veg_broadleaf_a_03_LOD0.bin": {
+      "sha256": "c95b0c36b7a0add4e27c506e023163d0a3e4ead3571469a6868783418d94f3cd",
+      "bytes": 1778424
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-03-original-after/original_SM_Veg_broadleaf_a_03_LOD0.materials.bin": {
+      "sha256": "28c6ba6356cd04ccc4dc97e64979bbb11ac4f4830125dc1d1f10c45b8c292f9b",
+      "bytes": 45620
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-final/derivative_SM_Veg_broadleaf_a_04_LOD0.bin": {
+      "sha256": "241bdf416614a64e1adcfcd2a319594c4da118878382254f441e38f3412da5d9",
+      "bytes": 1914456
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-final/derivative_SM_Veg_broadleaf_a_04_LOD0.materials.bin": {
+      "sha256": "264e2d72651ce633ea3e050ed79fba9ae7bea8d386b90f3c4ea1aaef08166ee4",
+      "bytes": 49108
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-final/derivative_SM_Veg_broadleaf_a_04_LOD1.bin": {
+      "sha256": "b538e5413009d26fea1f893d1073ea21440d90032632ce941278174a5c41a0aa",
+      "bytes": 724056
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-final/derivative_SM_Veg_broadleaf_a_04_LOD1.materials.bin": {
+      "sha256": "35639cff9e53685e8f6a53c8eab8c5f6678003fe6dfc84d8eef3b386e835d1bb",
+      "bytes": 20132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-final/derivative_SM_Veg_broadleaf_a_04_LOD2.bin": {
+      "sha256": "c5ee8b6fb7bf131fa96cf0f3896005f36abce2900e963575f5dc9f9221c31422",
+      "bytes": 475224
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-final/derivative_SM_Veg_broadleaf_a_04_LOD2.materials.bin": {
+      "sha256": "7ba575a78a1de256dcabef624266681197f31e4823a78209ecec1ce6735c8ec9",
+      "bytes": 13220
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-final/derivative_SM_Veg_broadleaf_a_04_LOD3.bin": {
+      "sha256": "6789385ade64d7256f6dccb944838dddf4733f19ff5e72abac03d426e75fe5e7",
+      "bytes": 87576
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-final/derivative_SM_Veg_broadleaf_a_04_LOD3.materials.bin": {
+      "sha256": "c26f720e82e65daea7ce13acbf505ce75b10e8f0d8a621f4d379067ecf3ce10d",
+      "bytes": 2452
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-original/original_SM_Veg_broadleaf_a_04_LOD0.bin": {
+      "sha256": "241bdf416614a64e1adcfcd2a319594c4da118878382254f441e38f3412da5d9",
+      "bytes": 1914456
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-original/original_SM_Veg_broadleaf_a_04_LOD0.materials.bin": {
+      "sha256": "264e2d72651ce633ea3e050ed79fba9ae7bea8d386b90f3c4ea1aaef08166ee4",
+      "bytes": 49108
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-original-after/original_SM_Veg_broadleaf_a_04_LOD0.bin": {
+      "sha256": "241bdf416614a64e1adcfcd2a319594c4da118878382254f441e38f3412da5d9",
+      "bytes": 1914456
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-04-original-after/original_SM_Veg_broadleaf_a_04_LOD0.materials.bin": {
+      "sha256": "264e2d72651ce633ea3e050ed79fba9ae7bea8d386b90f3c4ea1aaef08166ee4",
+      "bytes": 49108
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-final/derivative_SM_Veg_broadleaf_a_05_LOD0.bin": {
+      "sha256": "130cc43b751dbfc36ac52a37f11c22c4f776b4c32821ba758f7bb30584d3bbed",
+      "bytes": 1840200
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-final/derivative_SM_Veg_broadleaf_a_05_LOD0.materials.bin": {
+      "sha256": "8c53252b7a88dd27a4ef37dab69a90fadfd8c1b7e75942773df726ae4dd1d41d",
+      "bytes": 47204
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-final/derivative_SM_Veg_broadleaf_a_05_LOD1.bin": {
+      "sha256": "23e53de6fba2318a7969f7a34ba9385e467de9688a0be125ad853aed1bae7316",
+      "bytes": 696408
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-final/derivative_SM_Veg_broadleaf_a_05_LOD1.materials.bin": {
+      "sha256": "bbee76fb13575196ca42b22957bac1b1e29d845b34d9247854a44986f2028675",
+      "bytes": 19364
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-final/derivative_SM_Veg_broadleaf_a_05_LOD2.bin": {
+      "sha256": "6eac0e08d7d6344c4d04c03f6f54f98aa136b6637226018b07b8351f3f99a860",
+      "bytes": 445848
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-final/derivative_SM_Veg_broadleaf_a_05_LOD2.materials.bin": {
+      "sha256": "b03c0b8e260006f43eede08ca465b864350838ed4a7f152b78720d299200e847",
+      "bytes": 12404
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-final/derivative_SM_Veg_broadleaf_a_05_LOD3.bin": {
+      "sha256": "ece699519951c64d95519ddf2aaa9057a46685764a5fd60a87bfa10170460df4",
+      "bytes": 87576
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-final/derivative_SM_Veg_broadleaf_a_05_LOD3.materials.bin": {
+      "sha256": "79141b08d4f6a08ad8618b733c36c2eb8e3f8c49d3d42ca646488f5634b8100a",
+      "bytes": 2452
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-original/original_SM_Veg_broadleaf_a_05_LOD0.bin": {
+      "sha256": "130cc43b751dbfc36ac52a37f11c22c4f776b4c32821ba758f7bb30584d3bbed",
+      "bytes": 1840200
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-original/original_SM_Veg_broadleaf_a_05_LOD0.materials.bin": {
+      "sha256": "8c53252b7a88dd27a4ef37dab69a90fadfd8c1b7e75942773df726ae4dd1d41d",
+      "bytes": 47204
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-original-after/original_SM_Veg_broadleaf_a_05_LOD0.bin": {
+      "sha256": "130cc43b751dbfc36ac52a37f11c22c4f776b4c32821ba758f7bb30584d3bbed",
+      "bytes": 1840200
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-05-original-after/original_SM_Veg_broadleaf_a_05_LOD0.materials.bin": {
+      "sha256": "8c53252b7a88dd27a4ef37dab69a90fadfd8c1b7e75942773df726ae4dd1d41d",
+      "bytes": 47204
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-final/derivative_SM_Veg_broadleaf_b_00_LOD0.bin": {
+      "sha256": "2e5d0a03a09e7a0730a87f94ad4ff3e9a1f302b1eae7a2d0693c1c7986aa61fd",
+      "bytes": 1608696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-final/derivative_SM_Veg_broadleaf_b_00_LOD0.materials.bin": {
+      "sha256": "2dd3ab9110d93c2dd53cb3802b7947586d391734f8d3cd4aefde2bd7e6ae5eef",
+      "bytes": 41268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-final/derivative_SM_Veg_broadleaf_b_00_LOD1.bin": {
+      "sha256": "afac76374343eb7340ccae279fd1c0a73b45044d69ea9de9c891be0f84840759",
+      "bytes": 607704
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-final/derivative_SM_Veg_broadleaf_b_00_LOD1.materials.bin": {
+      "sha256": "9acb943e753b1dcc81a3c0e41ae2256665bd370509a888440569066647c404d6",
+      "bytes": 16900
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-final/derivative_SM_Veg_broadleaf_b_00_LOD2.bin": {
+      "sha256": "fe88b6cd33b0369772af0b120fe751cbcc96027b49e3dadab392f6432a0a9f74",
+      "bytes": 384792
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-final/derivative_SM_Veg_broadleaf_b_00_LOD2.materials.bin": {
+      "sha256": "c84c6a67a47e004a931c4932111018d4ae03f7b6215aa293c7716a747b887227",
+      "bytes": 10708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-final/derivative_SM_Veg_broadleaf_b_00_LOD3.bin": {
+      "sha256": "b5ee2671305a5ea84fe04acec3de3bd4b31306aea63b8d9537d716525547ed5f",
+      "bytes": 82968
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-final/derivative_SM_Veg_broadleaf_b_00_LOD3.materials.bin": {
+      "sha256": "cf875ea75fadf3ab55cc74c1d555349f9fe4f34a566fac8ae6e401e4acd2ea24",
+      "bytes": 2324
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-original/original_SM_Veg_broadleaf_b_00_LOD0.bin": {
+      "sha256": "2e5d0a03a09e7a0730a87f94ad4ff3e9a1f302b1eae7a2d0693c1c7986aa61fd",
+      "bytes": 1608696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-original/original_SM_Veg_broadleaf_b_00_LOD0.materials.bin": {
+      "sha256": "2dd3ab9110d93c2dd53cb3802b7947586d391734f8d3cd4aefde2bd7e6ae5eef",
+      "bytes": 41268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-original-after/original_SM_Veg_broadleaf_b_00_LOD0.bin": {
+      "sha256": "2e5d0a03a09e7a0730a87f94ad4ff3e9a1f302b1eae7a2d0693c1c7986aa61fd",
+      "bytes": 1608696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-06-original-after/original_SM_Veg_broadleaf_b_00_LOD0.materials.bin": {
+      "sha256": "2dd3ab9110d93c2dd53cb3802b7947586d391734f8d3cd4aefde2bd7e6ae5eef",
+      "bytes": 41268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-final/derivative_SM_Veg_broadleaf_b_01_LOD0.bin": {
+      "sha256": "93a3e29098205bd934febb28dc3413856c74b0856a915d4ae3cc138c0d05b6ff",
+      "bytes": 1584360
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-final/derivative_SM_Veg_broadleaf_b_01_LOD0.materials.bin": {
+      "sha256": "d530baca21cc04e7b4e9446bc55aa2d6ed3a1aaf756fd05aaeff4ab7f3007816",
+      "bytes": 40644
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-final/derivative_SM_Veg_broadleaf_b_01_LOD1.bin": {
+      "sha256": "1790a93cf50829cd7c568690465a24dce71beecbcb6cef9a9b79167ff5ce0bdb",
+      "bytes": 605400
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-final/derivative_SM_Veg_broadleaf_b_01_LOD1.materials.bin": {
+      "sha256": "87959f2e3e2b974fe0818762ef6e15038662eb67c097a85eea44e4a600fd892c",
+      "bytes": 16836
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-final/derivative_SM_Veg_broadleaf_b_01_LOD2.bin": {
+      "sha256": "a1d315f64e912d8caaa106ab5f2ee63c10395f2dd07439c229e344280ca3b35c",
+      "bytes": 389976
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-final/derivative_SM_Veg_broadleaf_b_01_LOD2.materials.bin": {
+      "sha256": "76ccf7b77f43a0d1d56e68548a789a62139efce44f542bc4cd0235af675d6310",
+      "bytes": 10852
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-final/derivative_SM_Veg_broadleaf_b_01_LOD3.bin": {
+      "sha256": "f51079fb8caaccedd439f8089dce9c248a35525a5c4223da1fc1594ffaff219a",
+      "bytes": 95064
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-final/derivative_SM_Veg_broadleaf_b_01_LOD3.materials.bin": {
+      "sha256": "54ced0cff9e18fbc22e33b388356279cc68e333b0a6431f98c2b1dc60bf43d98",
+      "bytes": 2660
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-original/original_SM_Veg_broadleaf_b_01_LOD0.bin": {
+      "sha256": "93a3e29098205bd934febb28dc3413856c74b0856a915d4ae3cc138c0d05b6ff",
+      "bytes": 1584360
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-original/original_SM_Veg_broadleaf_b_01_LOD0.materials.bin": {
+      "sha256": "d530baca21cc04e7b4e9446bc55aa2d6ed3a1aaf756fd05aaeff4ab7f3007816",
+      "bytes": 40644
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-original-after/original_SM_Veg_broadleaf_b_01_LOD0.bin": {
+      "sha256": "93a3e29098205bd934febb28dc3413856c74b0856a915d4ae3cc138c0d05b6ff",
+      "bytes": 1584360
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-07-original-after/original_SM_Veg_broadleaf_b_01_LOD0.materials.bin": {
+      "sha256": "d530baca21cc04e7b4e9446bc55aa2d6ed3a1aaf756fd05aaeff4ab7f3007816",
+      "bytes": 40644
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-final/derivative_SM_Veg_broadleaf_b_02_LOD0.bin": {
+      "sha256": "39bb9e5fd3f9476b63a752839cfed6182f094ff8582852d1439bf442a19b2ffb",
+      "bytes": 1574376
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-final/derivative_SM_Veg_broadleaf_b_02_LOD0.materials.bin": {
+      "sha256": "85fe367acdcedd8b3c3fcf36fadbb498de993942e601d8fc749e3bf10f41d9f4",
+      "bytes": 40388
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-final/derivative_SM_Veg_broadleaf_b_02_LOD1.bin": {
+      "sha256": "b2c60bb648f50eb1696c488515446f8bd6be8427bf10de70a0075772f9c88889",
+      "bytes": 601368
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-final/derivative_SM_Veg_broadleaf_b_02_LOD1.materials.bin": {
+      "sha256": "8c7f81b812c735a92d72a4ca824e5a6139509bd67609879d62dfd75022f480f5",
+      "bytes": 16724
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-final/derivative_SM_Veg_broadleaf_b_02_LOD2.bin": {
+      "sha256": "6b181e9be5db709839a40b93224968dce14d8fa5bf1f544554ddbad6e3348b72",
+      "bytes": 387096
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-final/derivative_SM_Veg_broadleaf_b_02_LOD2.materials.bin": {
+      "sha256": "c6376db6d39e0f35d17f7f1a259aad566ef7a5aa3321eb689812ef9cc1720001",
+      "bytes": 10772
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-final/derivative_SM_Veg_broadleaf_b_02_LOD3.bin": {
+      "sha256": "94bf250d813a1ee29ac116e0961d566dd7f25a236c63c878830e4cd855c1a3da",
+      "bytes": 97368
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-final/derivative_SM_Veg_broadleaf_b_02_LOD3.materials.bin": {
+      "sha256": "ffa4e800c7850c35727d4c88986864006639ba71e52d183ef8dca67e75d37a46",
+      "bytes": 2724
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-original/original_SM_Veg_broadleaf_b_02_LOD0.bin": {
+      "sha256": "39bb9e5fd3f9476b63a752839cfed6182f094ff8582852d1439bf442a19b2ffb",
+      "bytes": 1574376
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-original/original_SM_Veg_broadleaf_b_02_LOD0.materials.bin": {
+      "sha256": "85fe367acdcedd8b3c3fcf36fadbb498de993942e601d8fc749e3bf10f41d9f4",
+      "bytes": 40388
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-original-after/original_SM_Veg_broadleaf_b_02_LOD0.bin": {
+      "sha256": "39bb9e5fd3f9476b63a752839cfed6182f094ff8582852d1439bf442a19b2ffb",
+      "bytes": 1574376
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-08-original-after/original_SM_Veg_broadleaf_b_02_LOD0.materials.bin": {
+      "sha256": "85fe367acdcedd8b3c3fcf36fadbb498de993942e601d8fc749e3bf10f41d9f4",
+      "bytes": 40388
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-final/derivative_SM_Veg_broadleaf_b_03_LOD0.bin": {
+      "sha256": "2b3c0fb260576b07fef1f3524939667fb86311c4e418f7fb4c3c90f6fe78fa65",
+      "bytes": 1570008
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-final/derivative_SM_Veg_broadleaf_b_03_LOD0.materials.bin": {
+      "sha256": "09706bf7926e5e7ee4a02ff29d8bab639bc0c14c3fa5137b23c1a0f67c2150fe",
+      "bytes": 40276
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-final/derivative_SM_Veg_broadleaf_b_03_LOD1.bin": {
+      "sha256": "62a8114323da80a65eb86dc5acff58f522158caf3272518d5f158f6b617d219a",
+      "bytes": 596760
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-final/derivative_SM_Veg_broadleaf_b_03_LOD1.materials.bin": {
+      "sha256": "2fd9aa42d718d6cdd3f0225019f74333e8ade3b451700800d0374460ec3c038c",
+      "bytes": 16596
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-final/derivative_SM_Veg_broadleaf_b_03_LOD2.bin": {
+      "sha256": "5dfcfae16a67965fb195f5e0f5544a936493e433f9cdeae9ba903b7c8ef591c8",
+      "bytes": 379608
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-final/derivative_SM_Veg_broadleaf_b_03_LOD2.materials.bin": {
+      "sha256": "ebcdfbb53bb923b350d835af0ae1226f3955a5742ddd1347b5c70b99ad6387c3",
+      "bytes": 10564
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-final/derivative_SM_Veg_broadleaf_b_03_LOD3.bin": {
+      "sha256": "e84044c1a677c2838e8659f130ed14d13d7f82ecc7aba3eae4126633390ab179",
+      "bytes": 87000
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-final/derivative_SM_Veg_broadleaf_b_03_LOD3.materials.bin": {
+      "sha256": "fba8bd17916c6156f410ab8f206b1e67df654bcee50c8b9b4361fe33d94acf78",
+      "bytes": 2436
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-original/original_SM_Veg_broadleaf_b_03_LOD0.bin": {
+      "sha256": "2b3c0fb260576b07fef1f3524939667fb86311c4e418f7fb4c3c90f6fe78fa65",
+      "bytes": 1570008
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-original/original_SM_Veg_broadleaf_b_03_LOD0.materials.bin": {
+      "sha256": "09706bf7926e5e7ee4a02ff29d8bab639bc0c14c3fa5137b23c1a0f67c2150fe",
+      "bytes": 40276
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-original-after/original_SM_Veg_broadleaf_b_03_LOD0.bin": {
+      "sha256": "2b3c0fb260576b07fef1f3524939667fb86311c4e418f7fb4c3c90f6fe78fa65",
+      "bytes": 1570008
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-09-original-after/original_SM_Veg_broadleaf_b_03_LOD0.materials.bin": {
+      "sha256": "09706bf7926e5e7ee4a02ff29d8bab639bc0c14c3fa5137b23c1a0f67c2150fe",
+      "bytes": 40276
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-final/derivative_SM_Veg_broadleaf_b_04_LOD0.bin": {
+      "sha256": "0f98548cc58fb9122d6453efaa4778bde06359eb7b558d30d7e4adef474d62b0",
+      "bytes": 1654248
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-final/derivative_SM_Veg_broadleaf_b_04_LOD0.materials.bin": {
+      "sha256": "12f051815f7b7bd4ac86971606bd08556ef0dd06b8ec013438c1d8f685da59fb",
+      "bytes": 42436
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-final/derivative_SM_Veg_broadleaf_b_04_LOD1.bin": {
+      "sha256": "e1b36a2f5e8e9a6b8f33dd32f3e3c624e905cbd83cf0f9a254409482e0bc6633",
+      "bytes": 631032
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-final/derivative_SM_Veg_broadleaf_b_04_LOD1.materials.bin": {
+      "sha256": "00b14358b6e81c2d5197f7ab15955652fe41d796f204ecdd7ce485f4e8bf2591",
+      "bytes": 17548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-final/derivative_SM_Veg_broadleaf_b_04_LOD2.bin": {
+      "sha256": "f808e603f69d6c1e66b1b4f0d1f2e0387d77de11bf154486c84adbaf2861e487",
+      "bytes": 404376
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-final/derivative_SM_Veg_broadleaf_b_04_LOD2.materials.bin": {
+      "sha256": "636a5cf90ada88b66edfadf4163d5ddb08e045bfc75b7a5498ef3135b1b33ab3",
+      "bytes": 11252
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-final/derivative_SM_Veg_broadleaf_b_04_LOD3.bin": {
+      "sha256": "6d4312aa694795b7bb26e58769148eff6eef27a0926ac57990ecb4eb7f43cf1f",
+      "bytes": 93912
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-final/derivative_SM_Veg_broadleaf_b_04_LOD3.materials.bin": {
+      "sha256": "a91b4042397a7564800ded9b31479269ae8e345ac2f1b18e3c560d2d307d4a0c",
+      "bytes": 2628
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-original/original_SM_Veg_broadleaf_b_04_LOD0.bin": {
+      "sha256": "0f98548cc58fb9122d6453efaa4778bde06359eb7b558d30d7e4adef474d62b0",
+      "bytes": 1654248
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-original/original_SM_Veg_broadleaf_b_04_LOD0.materials.bin": {
+      "sha256": "12f051815f7b7bd4ac86971606bd08556ef0dd06b8ec013438c1d8f685da59fb",
+      "bytes": 42436
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-original-after/original_SM_Veg_broadleaf_b_04_LOD0.bin": {
+      "sha256": "0f98548cc58fb9122d6453efaa4778bde06359eb7b558d30d7e4adef474d62b0",
+      "bytes": 1654248
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-10-original-after/original_SM_Veg_broadleaf_b_04_LOD0.materials.bin": {
+      "sha256": "12f051815f7b7bd4ac86971606bd08556ef0dd06b8ec013438c1d8f685da59fb",
+      "bytes": 42436
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-final/derivative_SM_Veg_broadleaf_b_05_LOD0.bin": {
+      "sha256": "dea2ff117b785f6dbc678db748582d9681a90bc8b711781f4247cc6fd77990a9",
+      "bytes": 1580616
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-final/derivative_SM_Veg_broadleaf_b_05_LOD0.materials.bin": {
+      "sha256": "5051da591abd24617e6c892da4871f4e38c6fcc5d6730057c9b8b1f4490f3290",
+      "bytes": 40548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-final/derivative_SM_Veg_broadleaf_b_05_LOD1.bin": {
+      "sha256": "763c8677216e9f1d83049564497e1a7e012be1f7f4013c0a90141d86b9411a8d",
+      "bytes": 597624
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-final/derivative_SM_Veg_broadleaf_b_05_LOD1.materials.bin": {
+      "sha256": "212df6c26ec72ae221bcda3c3d92e36136365ea503247c1132fc8de626e07ede",
+      "bytes": 16620
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-final/derivative_SM_Veg_broadleaf_b_05_LOD2.bin": {
+      "sha256": "7147cf88d31e755038f714acf46d9a8c4b7d6c5e54da17cf2ee6b8b9d23331af",
+      "bytes": 381336
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-final/derivative_SM_Veg_broadleaf_b_05_LOD2.materials.bin": {
+      "sha256": "809dbe41d772ad57e5776613024a5f3de8357a6a2abdddf2ebcd40c5debf44f9",
+      "bytes": 10612
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-final/derivative_SM_Veg_broadleaf_b_05_LOD3.bin": {
+      "sha256": "611ea71839396fbc6b39ed30d32da65262c90edee4c0dbbfc905af320f59438a",
+      "bytes": 84696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-final/derivative_SM_Veg_broadleaf_b_05_LOD3.materials.bin": {
+      "sha256": "f5d1c9470b3132f3b946caab5e2a94c375f7c6d92e7a6551063eeafdb351e2e8",
+      "bytes": 2372
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-original/original_SM_Veg_broadleaf_b_05_LOD0.bin": {
+      "sha256": "dea2ff117b785f6dbc678db748582d9681a90bc8b711781f4247cc6fd77990a9",
+      "bytes": 1580616
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-original/original_SM_Veg_broadleaf_b_05_LOD0.materials.bin": {
+      "sha256": "5051da591abd24617e6c892da4871f4e38c6fcc5d6730057c9b8b1f4490f3290",
+      "bytes": 40548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-original-after/original_SM_Veg_broadleaf_b_05_LOD0.bin": {
+      "sha256": "dea2ff117b785f6dbc678db748582d9681a90bc8b711781f4247cc6fd77990a9",
+      "bytes": 1580616
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-11-original-after/original_SM_Veg_broadleaf_b_05_LOD0.materials.bin": {
+      "sha256": "5051da591abd24617e6c892da4871f4e38c6fcc5d6730057c9b8b1f4490f3290",
+      "bytes": 40548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD0.bin": {
+      "sha256": "272f946341cbeb79637136406ce10215ba9b3f16fba470ab250ac2e363022248",
+      "bytes": 1761576
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD0.materials.bin": {
+      "sha256": "2e60e9fc30a1ca813e9ba9a7cdd3f6d1a83ef08fcfad8d502ef232022b53df9c",
+      "bytes": 45188
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD1.bin": {
+      "sha256": "8b5f9eb69f829a4292aef99f9e026362afcbed4adcf5838ada9c74e133d98f9a",
+      "bytes": 667608
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD1.materials.bin": {
+      "sha256": "a77e180175d1f51149b6b815856805614435c266cd8428eeff296966308aadb4",
+      "bytes": 18564
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD2.bin": {
+      "sha256": "84b730d51eef8df78fb74c838becf960ba3b4d9d65c0076a3b42805ba20e6d38",
+      "bytes": 427992
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD2.materials.bin": {
+      "sha256": "7608dfc00a35504c78cccaf0470e74a996d8fa7b8272de5aa662bf209c4d80ba",
+      "bytes": 11908
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD3.bin": {
+      "sha256": "8f2db7094507a3128ecb359a6a1ac8db18fc2cc0501966a402daa52c9f4ca2a2",
+      "bytes": 88728
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD3.materials.bin": {
+      "sha256": "d6090c74d11f7d6073ed16047f20df54ce2467ea6d6b4d1fd5cf1a2cd431486c",
+      "bytes": 2484
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-original/original_SM_Veg_broadleaf_rim_00_LOD0.bin": {
+      "sha256": "272f946341cbeb79637136406ce10215ba9b3f16fba470ab250ac2e363022248",
+      "bytes": 1761576
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-original/original_SM_Veg_broadleaf_rim_00_LOD0.materials.bin": {
+      "sha256": "2e60e9fc30a1ca813e9ba9a7cdd3f6d1a83ef08fcfad8d502ef232022b53df9c",
+      "bytes": 45188
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-original-after/original_SM_Veg_broadleaf_rim_00_LOD0.bin": {
+      "sha256": "272f946341cbeb79637136406ce10215ba9b3f16fba470ab250ac2e363022248",
+      "bytes": 1761576
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-12-original-after/original_SM_Veg_broadleaf_rim_00_LOD0.materials.bin": {
+      "sha256": "2e60e9fc30a1ca813e9ba9a7cdd3f6d1a83ef08fcfad8d502ef232022b53df9c",
+      "bytes": 45188
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD0.bin": {
+      "sha256": "de646d7f9e4e5139a1dbae2dbd4a997b2c1e40e03712f41165677e607fc6aff6",
+      "bytes": 1787160
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD0.materials.bin": {
+      "sha256": "cbe19d871d5c8aa5fb98f158ad1f89d2c2e6cdad6dda1f599b8a1517ce0c6462",
+      "bytes": 45844
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD1.bin": {
+      "sha256": "cb91d4480f9b1c77c95e869da9f1b7996683f1cefcb640044458245067a43c6b",
+      "bytes": 673656
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD1.materials.bin": {
+      "sha256": "c1f89be8a1258586cab718adcef799248cc120aab01ef1a0fcfe5b36e4cb6d58",
+      "bytes": 18732
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD2.bin": {
+      "sha256": "897e43466322901e0baffbd173c48ff07e71e6b4cc94b455ee1a747615fb974d",
+      "bytes": 430872
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD2.materials.bin": {
+      "sha256": "bce879138e167921c83ba46200cb4aacc82185a46b797903a11012860438da5c",
+      "bytes": 11988
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD3.bin": {
+      "sha256": "a1e80e314652587a7ff17b96e66b2283bdfa8745b3da0eaba6ddc9d17a87a27f",
+      "bytes": 88152
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD3.materials.bin": {
+      "sha256": "f4048e43e42dd7c6df6af58a66343a99c85c61e4ad6298365294f8cd71b67217",
+      "bytes": 2468
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-original/original_SM_Veg_broadleaf_rim_01_LOD0.bin": {
+      "sha256": "de646d7f9e4e5139a1dbae2dbd4a997b2c1e40e03712f41165677e607fc6aff6",
+      "bytes": 1787160
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-original/original_SM_Veg_broadleaf_rim_01_LOD0.materials.bin": {
+      "sha256": "cbe19d871d5c8aa5fb98f158ad1f89d2c2e6cdad6dda1f599b8a1517ce0c6462",
+      "bytes": 45844
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-original-after/original_SM_Veg_broadleaf_rim_01_LOD0.bin": {
+      "sha256": "de646d7f9e4e5139a1dbae2dbd4a997b2c1e40e03712f41165677e607fc6aff6",
+      "bytes": 1787160
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-13-original-after/original_SM_Veg_broadleaf_rim_01_LOD0.materials.bin": {
+      "sha256": "cbe19d871d5c8aa5fb98f158ad1f89d2c2e6cdad6dda1f599b8a1517ce0c6462",
+      "bytes": 45844
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD0.bin": {
+      "sha256": "d6bf9a696868d6b518d29239ab69e01a395dcb5101f528c9e568ba88673d2a6d",
+      "bytes": 1780920
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD0.materials.bin": {
+      "sha256": "d5d8a69aec6f0f90dc31c84aef57a22c36c50e712f879784c6c110d330aa2b97",
+      "bytes": 45684
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD1.bin": {
+      "sha256": "68fc25e98aa773dc0a3b9f2eb70fe67502671dab42bb388f5f6a06d31ee1ca92",
+      "bytes": 674520
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD1.materials.bin": {
+      "sha256": "f8bd06c27385853d483013f265faa4e2f37c4d1a5d8e2853129e7e8eaab3cdac",
+      "bytes": 18756
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD2.bin": {
+      "sha256": "fbdd31b73cfa73261d06c3d7a478ba1909206d6d89db8a0678e60f256cb128a7",
+      "bytes": 434328
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD2.materials.bin": {
+      "sha256": "6f6a302fd83018865998c6b104e6d909dd59cbcaef11ec331a0a8312e42191c8",
+      "bytes": 12084
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD3.bin": {
+      "sha256": "5d1cc5260bd2b02f60629cd99becacc60a60c6ec9e7e0aff89cda9e8d5399658",
+      "bytes": 89304
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD3.materials.bin": {
+      "sha256": "e697f4ce059bd9eb1a9534438607ae776253b3e6542b7e5b893b0bf866ac9c0a",
+      "bytes": 2500
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-original/original_SM_Veg_broadleaf_rim_02_LOD0.bin": {
+      "sha256": "d6bf9a696868d6b518d29239ab69e01a395dcb5101f528c9e568ba88673d2a6d",
+      "bytes": 1780920
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-original/original_SM_Veg_broadleaf_rim_02_LOD0.materials.bin": {
+      "sha256": "d5d8a69aec6f0f90dc31c84aef57a22c36c50e712f879784c6c110d330aa2b97",
+      "bytes": 45684
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-original-after/original_SM_Veg_broadleaf_rim_02_LOD0.bin": {
+      "sha256": "d6bf9a696868d6b518d29239ab69e01a395dcb5101f528c9e568ba88673d2a6d",
+      "bytes": 1780920
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-14-original-after/original_SM_Veg_broadleaf_rim_02_LOD0.materials.bin": {
+      "sha256": "d5d8a69aec6f0f90dc31c84aef57a22c36c50e712f879784c6c110d330aa2b97",
+      "bytes": 45684
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD0.bin": {
+      "sha256": "59f1b72f310c510a9f2283dc25689f4d19073b7966a407caaac910b088e8e396",
+      "bytes": 1792776
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD0.materials.bin": {
+      "sha256": "119d3dafd86f81ffe76c75528ab237081e525d8355e1d708bb56df4eb7812e29",
+      "bytes": 45988
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD1.bin": {
+      "sha256": "1b130a9a77a2df393083adff41f2dd96079fe14c19bcea45c2c847e32df8ed39",
+      "bytes": 675960
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD1.materials.bin": {
+      "sha256": "d0983be654d620a5ed08a604fc27bd17cf7a6b14a3002210e9914024a23bb373",
+      "bytes": 18796
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD2.bin": {
+      "sha256": "bddf563d096c2222716d44e48f706fbc334ec4f30b1a01387d008c6474afb90e",
+      "bytes": 440088
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD2.materials.bin": {
+      "sha256": "2f0289146af01b952b2c01650ad328c53f21618edd36a20cab60ec85cc17b99c",
+      "bytes": 12244
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD3.bin": {
+      "sha256": "a941d451271118d68c8dfaeecf43b342c49998c415dca088f1b600839fdfaf34",
+      "bytes": 81816
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD3.materials.bin": {
+      "sha256": "f15aff4fbbe4135556c9288f2240aa80b4f1069cde2fb7fe6ab9b1ef68aeb7ac",
+      "bytes": 2292
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-original/original_SM_Veg_broadleaf_rim_03_LOD0.bin": {
+      "sha256": "59f1b72f310c510a9f2283dc25689f4d19073b7966a407caaac910b088e8e396",
+      "bytes": 1792776
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-original/original_SM_Veg_broadleaf_rim_03_LOD0.materials.bin": {
+      "sha256": "119d3dafd86f81ffe76c75528ab237081e525d8355e1d708bb56df4eb7812e29",
+      "bytes": 45988
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-original-after/original_SM_Veg_broadleaf_rim_03_LOD0.bin": {
+      "sha256": "59f1b72f310c510a9f2283dc25689f4d19073b7966a407caaac910b088e8e396",
+      "bytes": 1792776
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-15-original-after/original_SM_Veg_broadleaf_rim_03_LOD0.materials.bin": {
+      "sha256": "119d3dafd86f81ffe76c75528ab237081e525d8355e1d708bb56df4eb7812e29",
+      "bytes": 45988
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD0.bin": {
+      "sha256": "9306d1789018f8d28164dc58987c8c63438e0ce74050f414e7d64879c79a2f1e",
+      "bytes": 1795896
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD0.materials.bin": {
+      "sha256": "e5b255aadc2f05b795112144110cb549871c4b1673e26caa586847e52e31ff09",
+      "bytes": 46068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD1.bin": {
+      "sha256": "23b17d2ab06e63bdcab54261db4c99754afdac7048a3133e23b9c3a5e7b8568f",
+      "bytes": 677112
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD1.materials.bin": {
+      "sha256": "41436a55723e712f3f8cd98bc93efcfb2b8acdebe62554086d22dafa7305462e",
+      "bytes": 18828
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD2.bin": {
+      "sha256": "7961110b8014d53e443ccb13d67c334f271603346de731673f464bfcf0903227",
+      "bytes": 432024
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD2.materials.bin": {
+      "sha256": "ca7c30fa238c71d03b9baaba47dddd3ef98db91968dce60ca73d4e36d1bf3222",
+      "bytes": 12020
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD3.bin": {
+      "sha256": "33723e4d7f83eda4be35bc5d27499e0e9cb078cb146f97b6412333212277ff40",
+      "bytes": 83544
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD3.materials.bin": {
+      "sha256": "63bdee22be5a3d7460e2b3f1e42bace0884095df75b90ab8a8607e60377510bd",
+      "bytes": 2340
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-original/original_SM_Veg_broadleaf_rim_04_LOD0.bin": {
+      "sha256": "9306d1789018f8d28164dc58987c8c63438e0ce74050f414e7d64879c79a2f1e",
+      "bytes": 1795896
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-original/original_SM_Veg_broadleaf_rim_04_LOD0.materials.bin": {
+      "sha256": "e5b255aadc2f05b795112144110cb549871c4b1673e26caa586847e52e31ff09",
+      "bytes": 46068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-original-after/original_SM_Veg_broadleaf_rim_04_LOD0.bin": {
+      "sha256": "9306d1789018f8d28164dc58987c8c63438e0ce74050f414e7d64879c79a2f1e",
+      "bytes": 1795896
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-16-original-after/original_SM_Veg_broadleaf_rim_04_LOD0.materials.bin": {
+      "sha256": "e5b255aadc2f05b795112144110cb549871c4b1673e26caa586847e52e31ff09",
+      "bytes": 46068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD0.bin": {
+      "sha256": "d9be02c671288c93e144cfb94ef38eff9124547926bc58d1d16b998551aaf631",
+      "bytes": 1751592
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD0.materials.bin": {
+      "sha256": "d4d735a47524c623df894bc1e4373141dae209294c4975f97646ad50b3b819d3",
+      "bytes": 44932
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD1.bin": {
+      "sha256": "b56a5847197403842d298eef2514197511660296421b6d122fef24016c7c721f",
+      "bytes": 667032
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD1.materials.bin": {
+      "sha256": "e4e416901c22ffdbfd3f91ff3db514cdf916bc0f7443add4023c30d704e1edf7",
+      "bytes": 18548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD2.bin": {
+      "sha256": "c3f88fdfa8b35e691be15db66783d974c4d2daf6ef6953185016f1a6369115ce",
+      "bytes": 433752
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD2.materials.bin": {
+      "sha256": "4450ecc434cdc4f5c9bf5d884a00b8b38fd5a4a718c27e8116ce17243055b786",
+      "bytes": 12068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD3.bin": {
+      "sha256": "5e239b38cb5ef38350e6a267cc70707e2a7c427ca66c96d7cc5eb712a9c53f13",
+      "bytes": 96792
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD3.materials.bin": {
+      "sha256": "78f9e21bafcb89be3f5810260fc11755efa1b2be5c400445f17c64b1a1fd4a68",
+      "bytes": 2708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-original/original_SM_Veg_broadleaf_rim_05_LOD0.bin": {
+      "sha256": "d9be02c671288c93e144cfb94ef38eff9124547926bc58d1d16b998551aaf631",
+      "bytes": 1751592
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-original/original_SM_Veg_broadleaf_rim_05_LOD0.materials.bin": {
+      "sha256": "d4d735a47524c623df894bc1e4373141dae209294c4975f97646ad50b3b819d3",
+      "bytes": 44932
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-original-after/original_SM_Veg_broadleaf_rim_05_LOD0.bin": {
+      "sha256": "d9be02c671288c93e144cfb94ef38eff9124547926bc58d1d16b998551aaf631",
+      "bytes": 1751592
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-17-original-after/original_SM_Veg_broadleaf_rim_05_LOD0.materials.bin": {
+      "sha256": "d4d735a47524c623df894bc1e4373141dae209294c4975f97646ad50b3b819d3",
+      "bytes": 44932
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-final/derivative_SM_Veg_small_tree_00_LOD0.bin": {
+      "sha256": "8b951ef1faed5c7dc4053b452376f547dd3318e7f8678b0e8ad462044d3ce0ee",
+      "bytes": 940392
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-final/derivative_SM_Veg_small_tree_00_LOD0.materials.bin": {
+      "sha256": "97a43f10a3cda73049257add0b25b2969eeeef476c8842495e5fdeeea0911dd3",
+      "bytes": 24132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-final/derivative_SM_Veg_small_tree_00_LOD1.bin": {
+      "sha256": "b2ffe0b3bd4bc37372578c642bbcc6fe8d660fd15a912393a5656b14e0a60fab",
+      "bytes": 364056
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-final/derivative_SM_Veg_small_tree_00_LOD1.materials.bin": {
+      "sha256": "1f9af575f26c35ebbfb4557716e2fd7f3aa5805c71e96ccea404a2bf75e459f5",
+      "bytes": 10132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-final/derivative_SM_Veg_small_tree_00_LOD2.bin": {
+      "sha256": "17636fc15e26ed115614898a67d54b53bbef60eb6cbd4e339ba37abb4196214a",
+      "bytes": 241944
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-final/derivative_SM_Veg_small_tree_00_LOD2.materials.bin": {
+      "sha256": "02abe949bef90cbe0559f267d0647d4e986e7b31cf52da66116729cdc2760b71",
+      "bytes": 6740
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-final/derivative_SM_Veg_small_tree_00_LOD3.bin": {
+      "sha256": "0d98dd84addc5d075edcdc848b68b189131d7d7d945f05866015dc6fd36854cb",
+      "bytes": 63960
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-final/derivative_SM_Veg_small_tree_00_LOD3.materials.bin": {
+      "sha256": "297591f18efad598ba1e459afd7e9dc4d8cf9426bf2f756949b369e580cdf5c4",
+      "bytes": 1796
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-original/original_SM_Veg_small_tree_00_LOD0.bin": {
+      "sha256": "8b951ef1faed5c7dc4053b452376f547dd3318e7f8678b0e8ad462044d3ce0ee",
+      "bytes": 940392
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-original/original_SM_Veg_small_tree_00_LOD0.materials.bin": {
+      "sha256": "97a43f10a3cda73049257add0b25b2969eeeef476c8842495e5fdeeea0911dd3",
+      "bytes": 24132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-original-after/original_SM_Veg_small_tree_00_LOD0.bin": {
+      "sha256": "8b951ef1faed5c7dc4053b452376f547dd3318e7f8678b0e8ad462044d3ce0ee",
+      "bytes": 940392
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-18-original-after/original_SM_Veg_small_tree_00_LOD0.materials.bin": {
+      "sha256": "97a43f10a3cda73049257add0b25b2969eeeef476c8842495e5fdeeea0911dd3",
+      "bytes": 24132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-final/derivative_SM_Veg_small_tree_01_LOD0.bin": {
+      "sha256": "b99263494462787a819fa913efa9495b82619b0ff477d10289e6907b3567636a",
+      "bytes": 884856
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-final/derivative_SM_Veg_small_tree_01_LOD0.materials.bin": {
+      "sha256": "c3b78999dcdb70802b6b63d86d568d15ea68c8652c7bf59c45e46c839d5fefd2",
+      "bytes": 22708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-final/derivative_SM_Veg_small_tree_01_LOD1.bin": {
+      "sha256": "491e2a4a872db9b6391158c4772d244942d914765e758dda000cc778e504efa7",
+      "bytes": 340440
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-final/derivative_SM_Veg_small_tree_01_LOD1.materials.bin": {
+      "sha256": "152b724c3e3b4a714ac66ed1edcc5cb0667f5e4bf0af5d2f6ce2d60d0835082a",
+      "bytes": 9476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-final/derivative_SM_Veg_small_tree_01_LOD2.bin": {
+      "sha256": "781300020b72230a93b9c42df1cca7953c5a2656fa180aef8082343d47fb699d",
+      "bytes": 216600
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-final/derivative_SM_Veg_small_tree_01_LOD2.materials.bin": {
+      "sha256": "0f0d646e1803193620f300ddbf314a2ff67c049e850b98da65ac1240809eaf9d",
+      "bytes": 6036
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-final/derivative_SM_Veg_small_tree_01_LOD3.bin": {
+      "sha256": "7d0bd5f53c078125f4d0ab812b67d72c76e7364e51620a3934b23f6637053a99",
+      "bytes": 60504
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-final/derivative_SM_Veg_small_tree_01_LOD3.materials.bin": {
+      "sha256": "b5301067c26efe5bdb49fadde3cb4f2b9b40a6441772e937de49bc5ba8bd7f15",
+      "bytes": 1700
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-original/original_SM_Veg_small_tree_01_LOD0.bin": {
+      "sha256": "b99263494462787a819fa913efa9495b82619b0ff477d10289e6907b3567636a",
+      "bytes": 884856
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-original/original_SM_Veg_small_tree_01_LOD0.materials.bin": {
+      "sha256": "c3b78999dcdb70802b6b63d86d568d15ea68c8652c7bf59c45e46c839d5fefd2",
+      "bytes": 22708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-original-after/original_SM_Veg_small_tree_01_LOD0.bin": {
+      "sha256": "b99263494462787a819fa913efa9495b82619b0ff477d10289e6907b3567636a",
+      "bytes": 884856
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-19-original-after/original_SM_Veg_small_tree_01_LOD0.materials.bin": {
+      "sha256": "c3b78999dcdb70802b6b63d86d568d15ea68c8652c7bf59c45e46c839d5fefd2",
+      "bytes": 22708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-final/derivative_SM_Veg_small_tree_02_LOD0.bin": {
+      "sha256": "9c4f47361c5a29a33dbf337473a9e2bc713ce2c9ee252494debef2d127b8f41f",
+      "bytes": 906696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-final/derivative_SM_Veg_small_tree_02_LOD0.materials.bin": {
+      "sha256": "a510b73ed02e236217cccf3ca3ffde5d2f138330bed45d265b832e20e706ae39",
+      "bytes": 23268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-final/derivative_SM_Veg_small_tree_02_LOD1.bin": {
+      "sha256": "2b1eb4e1be6fc8ac3bacfd8ae02e384f80ae854c1c23a0d5a9bca3b1e4e7ad85",
+      "bytes": 351672
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-final/derivative_SM_Veg_small_tree_02_LOD1.materials.bin": {
+      "sha256": "6e4b425264accc5263a83501536aafebb07c080144f97f71a46198c32cf96047",
+      "bytes": 9788
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-final/derivative_SM_Veg_small_tree_02_LOD2.bin": {
+      "sha256": "3321b0794e4a966e6078dde146d6616ae55ea9d216eed5a0d3e1061288d1e968",
+      "bytes": 230424
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-final/derivative_SM_Veg_small_tree_02_LOD2.materials.bin": {
+      "sha256": "4e7f619e9b343635eb09c36401a7906c78c1f3708dfce523c078b64303e2c1a4",
+      "bytes": 6420
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-final/derivative_SM_Veg_small_tree_02_LOD3.bin": {
+      "sha256": "12c357311444c0d2fd1422b615df84791f72492cd979d6fc4bc009ad5cb52f4f",
+      "bytes": 61656
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-final/derivative_SM_Veg_small_tree_02_LOD3.materials.bin": {
+      "sha256": "b70b0eee89bf161689f9583bc3a7812f13b93a37f84e3d464459c0fbfb223966",
+      "bytes": 1732
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-original/original_SM_Veg_small_tree_02_LOD0.bin": {
+      "sha256": "9c4f47361c5a29a33dbf337473a9e2bc713ce2c9ee252494debef2d127b8f41f",
+      "bytes": 906696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-original/original_SM_Veg_small_tree_02_LOD0.materials.bin": {
+      "sha256": "a510b73ed02e236217cccf3ca3ffde5d2f138330bed45d265b832e20e706ae39",
+      "bytes": 23268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-original-after/original_SM_Veg_small_tree_02_LOD0.bin": {
+      "sha256": "9c4f47361c5a29a33dbf337473a9e2bc713ce2c9ee252494debef2d127b8f41f",
+      "bytes": 906696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-fresh-audit-1-20-original-after/original_SM_Veg_small_tree_02_LOD0.materials.bin": {
+      "sha256": "a510b73ed02e236217cccf3ca3ffde5d2f138330bed45d265b832e20e706ae39",
+      "bytes": 23268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-final/derivative_SM_Veg_broadleaf_a_00_LOD0.bin": {
+      "sha256": "bee03870ae65c7f7411a4e08029050309578a4f3cf8322b5cb4eeeafbbf9e6e3",
+      "bytes": 1813992
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-final/derivative_SM_Veg_broadleaf_a_00_LOD0.materials.bin": {
+      "sha256": "69d4d67540750150c8552b07145a34c8956156ebd0ab671b6dada3d032045424",
+      "bytes": 46532
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-final/derivative_SM_Veg_broadleaf_a_00_LOD1.bin": {
+      "sha256": "20631075fa52a10c68b7bc957252a0fbe58e0fc47146bf4aecbe7a8511406caa",
+      "bytes": 690072
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-final/derivative_SM_Veg_broadleaf_a_00_LOD1.materials.bin": {
+      "sha256": "6bf0dc270383d54d9a9e4de97d1246346194437a3f09b16c597fc112f48ad941",
+      "bytes": 19188
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-final/derivative_SM_Veg_broadleaf_a_00_LOD2.bin": {
+      "sha256": "130669046ee4f145ee1cdb093f47d6b2b7911a534798bdfe1c224b001909dd84",
+      "bytes": 452760
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-final/derivative_SM_Veg_broadleaf_a_00_LOD2.materials.bin": {
+      "sha256": "5195f141b8c00282967eede0ec1a1ea02e86f3c328390419119f1a2d557fedd9",
+      "bytes": 12596
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-final/derivative_SM_Veg_broadleaf_a_00_LOD3.bin": {
+      "sha256": "3d4abf66eb75d21cc5dc690d81ffa178c26fbaa9bcdc766078105b7a4a1914db",
+      "bytes": 95064
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-final/derivative_SM_Veg_broadleaf_a_00_LOD3.materials.bin": {
+      "sha256": "0dbade7917f46cc749b7bc94271bd3c292da11c29c82b5027d4a772f07a5f0e6",
+      "bytes": 2660
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-original/original_SM_Veg_broadleaf_a_00_LOD0.bin": {
+      "sha256": "bee03870ae65c7f7411a4e08029050309578a4f3cf8322b5cb4eeeafbbf9e6e3",
+      "bytes": 1813992
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-original/original_SM_Veg_broadleaf_a_00_LOD0.materials.bin": {
+      "sha256": "69d4d67540750150c8552b07145a34c8956156ebd0ab671b6dada3d032045424",
+      "bytes": 46532
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-original-after/original_SM_Veg_broadleaf_a_00_LOD0.bin": {
+      "sha256": "bee03870ae65c7f7411a4e08029050309578a4f3cf8322b5cb4eeeafbbf9e6e3",
+      "bytes": 1813992
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-00-original-after/original_SM_Veg_broadleaf_a_00_LOD0.materials.bin": {
+      "sha256": "69d4d67540750150c8552b07145a34c8956156ebd0ab671b6dada3d032045424",
+      "bytes": 46532
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-final/derivative_SM_Veg_broadleaf_a_01_LOD0.bin": {
+      "sha256": "37cfabfa0e588da308180df5ce43a922ee58ad32a7f06ed596d3a56fea4979be",
+      "bytes": 1850808
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-final/derivative_SM_Veg_broadleaf_a_01_LOD0.materials.bin": {
+      "sha256": "0befdc53a02cc29369b5cfbdc3c151f5c52f7f8be032844d164974e4896ec049",
+      "bytes": 47476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-final/derivative_SM_Veg_broadleaf_a_01_LOD1.bin": {
+      "sha256": "f4cebc0575b599d821dcdfcfc5c95e5202238888540ea9465aedbe00a6d45e55",
+      "bytes": 700440
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-final/derivative_SM_Veg_broadleaf_a_01_LOD1.materials.bin": {
+      "sha256": "685e69fbf6544cee044b16deedd6147d3f1d44cc45baeeb44c3597de3d0e53ce",
+      "bytes": 19476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-final/derivative_SM_Veg_broadleaf_a_01_LOD2.bin": {
+      "sha256": "b3c3bbe5aa7ab989b03822312892b06bc99139cad1c6fe8eb0a8c03886751b22",
+      "bytes": 455064
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-final/derivative_SM_Veg_broadleaf_a_01_LOD2.materials.bin": {
+      "sha256": "7dbbd127c471b657b85c07cb9ee8da2c5a593bdf0abfd22440cc03278c1ee4f1",
+      "bytes": 12660
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-final/derivative_SM_Veg_broadleaf_a_01_LOD3.bin": {
+      "sha256": "57c31445b7b881a76f84fa09ffb0cb8891318ffeece3b182a44e87b77a50a794",
+      "bytes": 90456
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-final/derivative_SM_Veg_broadleaf_a_01_LOD3.materials.bin": {
+      "sha256": "d4a52030b852cac311e72c89b644d90d87151eb35f9960bee25da341dda58b8e",
+      "bytes": 2532
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-original/original_SM_Veg_broadleaf_a_01_LOD0.bin": {
+      "sha256": "37cfabfa0e588da308180df5ce43a922ee58ad32a7f06ed596d3a56fea4979be",
+      "bytes": 1850808
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-original/original_SM_Veg_broadleaf_a_01_LOD0.materials.bin": {
+      "sha256": "0befdc53a02cc29369b5cfbdc3c151f5c52f7f8be032844d164974e4896ec049",
+      "bytes": 47476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-original-after/original_SM_Veg_broadleaf_a_01_LOD0.bin": {
+      "sha256": "37cfabfa0e588da308180df5ce43a922ee58ad32a7f06ed596d3a56fea4979be",
+      "bytes": 1850808
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-01-original-after/original_SM_Veg_broadleaf_a_01_LOD0.materials.bin": {
+      "sha256": "0befdc53a02cc29369b5cfbdc3c151f5c52f7f8be032844d164974e4896ec049",
+      "bytes": 47476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-final/derivative_SM_Veg_broadleaf_a_02_LOD0.bin": {
+      "sha256": "63cb58e9fed1b5b197afe99de5c01cf78e28d4c4fd7d3e11e96e81afe5d103be",
+      "bytes": 1843944
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-final/derivative_SM_Veg_broadleaf_a_02_LOD0.materials.bin": {
+      "sha256": "b6108f3b395bec62ef17c356689deeae42050ff5312ce5bf0ab3d49aca692255",
+      "bytes": 47300
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-final/derivative_SM_Veg_broadleaf_a_02_LOD1.bin": {
+      "sha256": "bdd141da1f58c5f7b59930d4c5694e39eff33d2a88b90622206bb6ca0963a0c2",
+      "bytes": 701016
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-final/derivative_SM_Veg_broadleaf_a_02_LOD1.materials.bin": {
+      "sha256": "dfc8cc6302c8f62a08433bd08cd9ce4b848bb9283cdfa5d114d60afc731359c6",
+      "bytes": 19492
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-final/derivative_SM_Veg_broadleaf_a_02_LOD2.bin": {
+      "sha256": "e171ac9f3a2cb0b93a2c6cd5d3d9e4630628dad4c65cab97a88ddd45a0be79c3",
+      "bytes": 451032
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-final/derivative_SM_Veg_broadleaf_a_02_LOD2.materials.bin": {
+      "sha256": "e355200a498db2c0db1b5dea8c610af9abbd7c331d81029c7183a68804721c6f",
+      "bytes": 12548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-final/derivative_SM_Veg_broadleaf_a_02_LOD3.bin": {
+      "sha256": "48ae99bd5aa13ef9a2de3df33a6db4028b1f5ccd60ffd7db2e0c34fb3f3bbb3a",
+      "bytes": 93912
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-final/derivative_SM_Veg_broadleaf_a_02_LOD3.materials.bin": {
+      "sha256": "431704f0ec10351cffa1225412b5ba8db8143e396ad2847f5696b3d2975eb8e8",
+      "bytes": 2628
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-original/original_SM_Veg_broadleaf_a_02_LOD0.bin": {
+      "sha256": "63cb58e9fed1b5b197afe99de5c01cf78e28d4c4fd7d3e11e96e81afe5d103be",
+      "bytes": 1843944
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-original/original_SM_Veg_broadleaf_a_02_LOD0.materials.bin": {
+      "sha256": "b6108f3b395bec62ef17c356689deeae42050ff5312ce5bf0ab3d49aca692255",
+      "bytes": 47300
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-original-after/original_SM_Veg_broadleaf_a_02_LOD0.bin": {
+      "sha256": "63cb58e9fed1b5b197afe99de5c01cf78e28d4c4fd7d3e11e96e81afe5d103be",
+      "bytes": 1843944
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-02-original-after/original_SM_Veg_broadleaf_a_02_LOD0.materials.bin": {
+      "sha256": "b6108f3b395bec62ef17c356689deeae42050ff5312ce5bf0ab3d49aca692255",
+      "bytes": 47300
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-final/derivative_SM_Veg_broadleaf_a_03_LOD0.bin": {
+      "sha256": "c95b0c36b7a0add4e27c506e023163d0a3e4ead3571469a6868783418d94f3cd",
+      "bytes": 1778424
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-final/derivative_SM_Veg_broadleaf_a_03_LOD0.materials.bin": {
+      "sha256": "28c6ba6356cd04ccc4dc97e64979bbb11ac4f4830125dc1d1f10c45b8c292f9b",
+      "bytes": 45620
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-final/derivative_SM_Veg_broadleaf_a_03_LOD1.bin": {
+      "sha256": "09b961f42b43b64236e098c5ad4237b0430d4dcbbd691eb6b8ba27f717d12a14",
+      "bytes": 676536
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-final/derivative_SM_Veg_broadleaf_a_03_LOD1.materials.bin": {
+      "sha256": "0be3e4ba52702b78b3cef231518ef3f2a27623948bd871d7c7246f8fc97eee76",
+      "bytes": 18812
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-final/derivative_SM_Veg_broadleaf_a_03_LOD2.bin": {
+      "sha256": "393f44943f36e9822e729c8c7c31a2d6408c1789806d34f4c5caa019bdb5bc36",
+      "bytes": 437784
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-final/derivative_SM_Veg_broadleaf_a_03_LOD2.materials.bin": {
+      "sha256": "0931d46b6b07f7e8d8af1217af5dffdda572b6984b43e4a43fd48b1923f8af58",
+      "bytes": 12180
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-final/derivative_SM_Veg_broadleaf_a_03_LOD3.bin": {
+      "sha256": "3308e96396037effa29c728915a37bc4b7c18cc255f7bd9d44a1aed13ddb08e5",
+      "bytes": 95064
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-final/derivative_SM_Veg_broadleaf_a_03_LOD3.materials.bin": {
+      "sha256": "a68ca5340d0f9eb63fbce64cfd8a90f644c537c0e393496189c28c2f44cff20d",
+      "bytes": 2660
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-original/original_SM_Veg_broadleaf_a_03_LOD0.bin": {
+      "sha256": "c95b0c36b7a0add4e27c506e023163d0a3e4ead3571469a6868783418d94f3cd",
+      "bytes": 1778424
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-original/original_SM_Veg_broadleaf_a_03_LOD0.materials.bin": {
+      "sha256": "28c6ba6356cd04ccc4dc97e64979bbb11ac4f4830125dc1d1f10c45b8c292f9b",
+      "bytes": 45620
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-original-after/original_SM_Veg_broadleaf_a_03_LOD0.bin": {
+      "sha256": "c95b0c36b7a0add4e27c506e023163d0a3e4ead3571469a6868783418d94f3cd",
+      "bytes": 1778424
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-03-original-after/original_SM_Veg_broadleaf_a_03_LOD0.materials.bin": {
+      "sha256": "28c6ba6356cd04ccc4dc97e64979bbb11ac4f4830125dc1d1f10c45b8c292f9b",
+      "bytes": 45620
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-final/derivative_SM_Veg_broadleaf_a_04_LOD0.bin": {
+      "sha256": "241bdf416614a64e1adcfcd2a319594c4da118878382254f441e38f3412da5d9",
+      "bytes": 1914456
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-final/derivative_SM_Veg_broadleaf_a_04_LOD0.materials.bin": {
+      "sha256": "264e2d72651ce633ea3e050ed79fba9ae7bea8d386b90f3c4ea1aaef08166ee4",
+      "bytes": 49108
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-final/derivative_SM_Veg_broadleaf_a_04_LOD1.bin": {
+      "sha256": "b538e5413009d26fea1f893d1073ea21440d90032632ce941278174a5c41a0aa",
+      "bytes": 724056
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-final/derivative_SM_Veg_broadleaf_a_04_LOD1.materials.bin": {
+      "sha256": "35639cff9e53685e8f6a53c8eab8c5f6678003fe6dfc84d8eef3b386e835d1bb",
+      "bytes": 20132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-final/derivative_SM_Veg_broadleaf_a_04_LOD2.bin": {
+      "sha256": "c5ee8b6fb7bf131fa96cf0f3896005f36abce2900e963575f5dc9f9221c31422",
+      "bytes": 475224
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-final/derivative_SM_Veg_broadleaf_a_04_LOD2.materials.bin": {
+      "sha256": "7ba575a78a1de256dcabef624266681197f31e4823a78209ecec1ce6735c8ec9",
+      "bytes": 13220
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-final/derivative_SM_Veg_broadleaf_a_04_LOD3.bin": {
+      "sha256": "6789385ade64d7256f6dccb944838dddf4733f19ff5e72abac03d426e75fe5e7",
+      "bytes": 87576
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-final/derivative_SM_Veg_broadleaf_a_04_LOD3.materials.bin": {
+      "sha256": "c26f720e82e65daea7ce13acbf505ce75b10e8f0d8a621f4d379067ecf3ce10d",
+      "bytes": 2452
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-original/original_SM_Veg_broadleaf_a_04_LOD0.bin": {
+      "sha256": "241bdf416614a64e1adcfcd2a319594c4da118878382254f441e38f3412da5d9",
+      "bytes": 1914456
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-original/original_SM_Veg_broadleaf_a_04_LOD0.materials.bin": {
+      "sha256": "264e2d72651ce633ea3e050ed79fba9ae7bea8d386b90f3c4ea1aaef08166ee4",
+      "bytes": 49108
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-original-after/original_SM_Veg_broadleaf_a_04_LOD0.bin": {
+      "sha256": "241bdf416614a64e1adcfcd2a319594c4da118878382254f441e38f3412da5d9",
+      "bytes": 1914456
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-04-original-after/original_SM_Veg_broadleaf_a_04_LOD0.materials.bin": {
+      "sha256": "264e2d72651ce633ea3e050ed79fba9ae7bea8d386b90f3c4ea1aaef08166ee4",
+      "bytes": 49108
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-final/derivative_SM_Veg_broadleaf_a_05_LOD0.bin": {
+      "sha256": "130cc43b751dbfc36ac52a37f11c22c4f776b4c32821ba758f7bb30584d3bbed",
+      "bytes": 1840200
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-final/derivative_SM_Veg_broadleaf_a_05_LOD0.materials.bin": {
+      "sha256": "8c53252b7a88dd27a4ef37dab69a90fadfd8c1b7e75942773df726ae4dd1d41d",
+      "bytes": 47204
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-final/derivative_SM_Veg_broadleaf_a_05_LOD1.bin": {
+      "sha256": "23e53de6fba2318a7969f7a34ba9385e467de9688a0be125ad853aed1bae7316",
+      "bytes": 696408
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-final/derivative_SM_Veg_broadleaf_a_05_LOD1.materials.bin": {
+      "sha256": "bbee76fb13575196ca42b22957bac1b1e29d845b34d9247854a44986f2028675",
+      "bytes": 19364
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-final/derivative_SM_Veg_broadleaf_a_05_LOD2.bin": {
+      "sha256": "6eac0e08d7d6344c4d04c03f6f54f98aa136b6637226018b07b8351f3f99a860",
+      "bytes": 445848
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-final/derivative_SM_Veg_broadleaf_a_05_LOD2.materials.bin": {
+      "sha256": "b03c0b8e260006f43eede08ca465b864350838ed4a7f152b78720d299200e847",
+      "bytes": 12404
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-final/derivative_SM_Veg_broadleaf_a_05_LOD3.bin": {
+      "sha256": "ece699519951c64d95519ddf2aaa9057a46685764a5fd60a87bfa10170460df4",
+      "bytes": 87576
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-final/derivative_SM_Veg_broadleaf_a_05_LOD3.materials.bin": {
+      "sha256": "79141b08d4f6a08ad8618b733c36c2eb8e3f8c49d3d42ca646488f5634b8100a",
+      "bytes": 2452
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-original/original_SM_Veg_broadleaf_a_05_LOD0.bin": {
+      "sha256": "130cc43b751dbfc36ac52a37f11c22c4f776b4c32821ba758f7bb30584d3bbed",
+      "bytes": 1840200
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-original/original_SM_Veg_broadleaf_a_05_LOD0.materials.bin": {
+      "sha256": "8c53252b7a88dd27a4ef37dab69a90fadfd8c1b7e75942773df726ae4dd1d41d",
+      "bytes": 47204
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-original-after/original_SM_Veg_broadleaf_a_05_LOD0.bin": {
+      "sha256": "130cc43b751dbfc36ac52a37f11c22c4f776b4c32821ba758f7bb30584d3bbed",
+      "bytes": 1840200
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-05-original-after/original_SM_Veg_broadleaf_a_05_LOD0.materials.bin": {
+      "sha256": "8c53252b7a88dd27a4ef37dab69a90fadfd8c1b7e75942773df726ae4dd1d41d",
+      "bytes": 47204
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-final/derivative_SM_Veg_broadleaf_b_00_LOD0.bin": {
+      "sha256": "2e5d0a03a09e7a0730a87f94ad4ff3e9a1f302b1eae7a2d0693c1c7986aa61fd",
+      "bytes": 1608696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-final/derivative_SM_Veg_broadleaf_b_00_LOD0.materials.bin": {
+      "sha256": "2dd3ab9110d93c2dd53cb3802b7947586d391734f8d3cd4aefde2bd7e6ae5eef",
+      "bytes": 41268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-final/derivative_SM_Veg_broadleaf_b_00_LOD1.bin": {
+      "sha256": "afac76374343eb7340ccae279fd1c0a73b45044d69ea9de9c891be0f84840759",
+      "bytes": 607704
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-final/derivative_SM_Veg_broadleaf_b_00_LOD1.materials.bin": {
+      "sha256": "9acb943e753b1dcc81a3c0e41ae2256665bd370509a888440569066647c404d6",
+      "bytes": 16900
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-final/derivative_SM_Veg_broadleaf_b_00_LOD2.bin": {
+      "sha256": "fe88b6cd33b0369772af0b120fe751cbcc96027b49e3dadab392f6432a0a9f74",
+      "bytes": 384792
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-final/derivative_SM_Veg_broadleaf_b_00_LOD2.materials.bin": {
+      "sha256": "c84c6a67a47e004a931c4932111018d4ae03f7b6215aa293c7716a747b887227",
+      "bytes": 10708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-final/derivative_SM_Veg_broadleaf_b_00_LOD3.bin": {
+      "sha256": "b5ee2671305a5ea84fe04acec3de3bd4b31306aea63b8d9537d716525547ed5f",
+      "bytes": 82968
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-final/derivative_SM_Veg_broadleaf_b_00_LOD3.materials.bin": {
+      "sha256": "cf875ea75fadf3ab55cc74c1d555349f9fe4f34a566fac8ae6e401e4acd2ea24",
+      "bytes": 2324
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-original/original_SM_Veg_broadleaf_b_00_LOD0.bin": {
+      "sha256": "2e5d0a03a09e7a0730a87f94ad4ff3e9a1f302b1eae7a2d0693c1c7986aa61fd",
+      "bytes": 1608696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-original/original_SM_Veg_broadleaf_b_00_LOD0.materials.bin": {
+      "sha256": "2dd3ab9110d93c2dd53cb3802b7947586d391734f8d3cd4aefde2bd7e6ae5eef",
+      "bytes": 41268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-original-after/original_SM_Veg_broadleaf_b_00_LOD0.bin": {
+      "sha256": "2e5d0a03a09e7a0730a87f94ad4ff3e9a1f302b1eae7a2d0693c1c7986aa61fd",
+      "bytes": 1608696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-06-original-after/original_SM_Veg_broadleaf_b_00_LOD0.materials.bin": {
+      "sha256": "2dd3ab9110d93c2dd53cb3802b7947586d391734f8d3cd4aefde2bd7e6ae5eef",
+      "bytes": 41268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-final/derivative_SM_Veg_broadleaf_b_01_LOD0.bin": {
+      "sha256": "93a3e29098205bd934febb28dc3413856c74b0856a915d4ae3cc138c0d05b6ff",
+      "bytes": 1584360
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-final/derivative_SM_Veg_broadleaf_b_01_LOD0.materials.bin": {
+      "sha256": "d530baca21cc04e7b4e9446bc55aa2d6ed3a1aaf756fd05aaeff4ab7f3007816",
+      "bytes": 40644
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-final/derivative_SM_Veg_broadleaf_b_01_LOD1.bin": {
+      "sha256": "1790a93cf50829cd7c568690465a24dce71beecbcb6cef9a9b79167ff5ce0bdb",
+      "bytes": 605400
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-final/derivative_SM_Veg_broadleaf_b_01_LOD1.materials.bin": {
+      "sha256": "87959f2e3e2b974fe0818762ef6e15038662eb67c097a85eea44e4a600fd892c",
+      "bytes": 16836
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-final/derivative_SM_Veg_broadleaf_b_01_LOD2.bin": {
+      "sha256": "a1d315f64e912d8caaa106ab5f2ee63c10395f2dd07439c229e344280ca3b35c",
+      "bytes": 389976
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-final/derivative_SM_Veg_broadleaf_b_01_LOD2.materials.bin": {
+      "sha256": "76ccf7b77f43a0d1d56e68548a789a62139efce44f542bc4cd0235af675d6310",
+      "bytes": 10852
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-final/derivative_SM_Veg_broadleaf_b_01_LOD3.bin": {
+      "sha256": "f51079fb8caaccedd439f8089dce9c248a35525a5c4223da1fc1594ffaff219a",
+      "bytes": 95064
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-final/derivative_SM_Veg_broadleaf_b_01_LOD3.materials.bin": {
+      "sha256": "54ced0cff9e18fbc22e33b388356279cc68e333b0a6431f98c2b1dc60bf43d98",
+      "bytes": 2660
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-original/original_SM_Veg_broadleaf_b_01_LOD0.bin": {
+      "sha256": "93a3e29098205bd934febb28dc3413856c74b0856a915d4ae3cc138c0d05b6ff",
+      "bytes": 1584360
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-original/original_SM_Veg_broadleaf_b_01_LOD0.materials.bin": {
+      "sha256": "d530baca21cc04e7b4e9446bc55aa2d6ed3a1aaf756fd05aaeff4ab7f3007816",
+      "bytes": 40644
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-original-after/original_SM_Veg_broadleaf_b_01_LOD0.bin": {
+      "sha256": "93a3e29098205bd934febb28dc3413856c74b0856a915d4ae3cc138c0d05b6ff",
+      "bytes": 1584360
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-07-original-after/original_SM_Veg_broadleaf_b_01_LOD0.materials.bin": {
+      "sha256": "d530baca21cc04e7b4e9446bc55aa2d6ed3a1aaf756fd05aaeff4ab7f3007816",
+      "bytes": 40644
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-final/derivative_SM_Veg_broadleaf_b_02_LOD0.bin": {
+      "sha256": "39bb9e5fd3f9476b63a752839cfed6182f094ff8582852d1439bf442a19b2ffb",
+      "bytes": 1574376
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-final/derivative_SM_Veg_broadleaf_b_02_LOD0.materials.bin": {
+      "sha256": "85fe367acdcedd8b3c3fcf36fadbb498de993942e601d8fc749e3bf10f41d9f4",
+      "bytes": 40388
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-final/derivative_SM_Veg_broadleaf_b_02_LOD1.bin": {
+      "sha256": "b2c60bb648f50eb1696c488515446f8bd6be8427bf10de70a0075772f9c88889",
+      "bytes": 601368
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-final/derivative_SM_Veg_broadleaf_b_02_LOD1.materials.bin": {
+      "sha256": "8c7f81b812c735a92d72a4ca824e5a6139509bd67609879d62dfd75022f480f5",
+      "bytes": 16724
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-final/derivative_SM_Veg_broadleaf_b_02_LOD2.bin": {
+      "sha256": "6b181e9be5db709839a40b93224968dce14d8fa5bf1f544554ddbad6e3348b72",
+      "bytes": 387096
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-final/derivative_SM_Veg_broadleaf_b_02_LOD2.materials.bin": {
+      "sha256": "c6376db6d39e0f35d17f7f1a259aad566ef7a5aa3321eb689812ef9cc1720001",
+      "bytes": 10772
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-final/derivative_SM_Veg_broadleaf_b_02_LOD3.bin": {
+      "sha256": "94bf250d813a1ee29ac116e0961d566dd7f25a236c63c878830e4cd855c1a3da",
+      "bytes": 97368
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-final/derivative_SM_Veg_broadleaf_b_02_LOD3.materials.bin": {
+      "sha256": "ffa4e800c7850c35727d4c88986864006639ba71e52d183ef8dca67e75d37a46",
+      "bytes": 2724
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-original/original_SM_Veg_broadleaf_b_02_LOD0.bin": {
+      "sha256": "39bb9e5fd3f9476b63a752839cfed6182f094ff8582852d1439bf442a19b2ffb",
+      "bytes": 1574376
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-original/original_SM_Veg_broadleaf_b_02_LOD0.materials.bin": {
+      "sha256": "85fe367acdcedd8b3c3fcf36fadbb498de993942e601d8fc749e3bf10f41d9f4",
+      "bytes": 40388
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-original-after/original_SM_Veg_broadleaf_b_02_LOD0.bin": {
+      "sha256": "39bb9e5fd3f9476b63a752839cfed6182f094ff8582852d1439bf442a19b2ffb",
+      "bytes": 1574376
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-08-original-after/original_SM_Veg_broadleaf_b_02_LOD0.materials.bin": {
+      "sha256": "85fe367acdcedd8b3c3fcf36fadbb498de993942e601d8fc749e3bf10f41d9f4",
+      "bytes": 40388
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-final/derivative_SM_Veg_broadleaf_b_03_LOD0.bin": {
+      "sha256": "2b3c0fb260576b07fef1f3524939667fb86311c4e418f7fb4c3c90f6fe78fa65",
+      "bytes": 1570008
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-final/derivative_SM_Veg_broadleaf_b_03_LOD0.materials.bin": {
+      "sha256": "09706bf7926e5e7ee4a02ff29d8bab639bc0c14c3fa5137b23c1a0f67c2150fe",
+      "bytes": 40276
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-final/derivative_SM_Veg_broadleaf_b_03_LOD1.bin": {
+      "sha256": "62a8114323da80a65eb86dc5acff58f522158caf3272518d5f158f6b617d219a",
+      "bytes": 596760
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-final/derivative_SM_Veg_broadleaf_b_03_LOD1.materials.bin": {
+      "sha256": "2fd9aa42d718d6cdd3f0225019f74333e8ade3b451700800d0374460ec3c038c",
+      "bytes": 16596
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-final/derivative_SM_Veg_broadleaf_b_03_LOD2.bin": {
+      "sha256": "5dfcfae16a67965fb195f5e0f5544a936493e433f9cdeae9ba903b7c8ef591c8",
+      "bytes": 379608
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-final/derivative_SM_Veg_broadleaf_b_03_LOD2.materials.bin": {
+      "sha256": "ebcdfbb53bb923b350d835af0ae1226f3955a5742ddd1347b5c70b99ad6387c3",
+      "bytes": 10564
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-final/derivative_SM_Veg_broadleaf_b_03_LOD3.bin": {
+      "sha256": "e84044c1a677c2838e8659f130ed14d13d7f82ecc7aba3eae4126633390ab179",
+      "bytes": 87000
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-final/derivative_SM_Veg_broadleaf_b_03_LOD3.materials.bin": {
+      "sha256": "fba8bd17916c6156f410ab8f206b1e67df654bcee50c8b9b4361fe33d94acf78",
+      "bytes": 2436
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-original/original_SM_Veg_broadleaf_b_03_LOD0.bin": {
+      "sha256": "2b3c0fb260576b07fef1f3524939667fb86311c4e418f7fb4c3c90f6fe78fa65",
+      "bytes": 1570008
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-original/original_SM_Veg_broadleaf_b_03_LOD0.materials.bin": {
+      "sha256": "09706bf7926e5e7ee4a02ff29d8bab639bc0c14c3fa5137b23c1a0f67c2150fe",
+      "bytes": 40276
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-original-after/original_SM_Veg_broadleaf_b_03_LOD0.bin": {
+      "sha256": "2b3c0fb260576b07fef1f3524939667fb86311c4e418f7fb4c3c90f6fe78fa65",
+      "bytes": 1570008
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-09-original-after/original_SM_Veg_broadleaf_b_03_LOD0.materials.bin": {
+      "sha256": "09706bf7926e5e7ee4a02ff29d8bab639bc0c14c3fa5137b23c1a0f67c2150fe",
+      "bytes": 40276
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-final/derivative_SM_Veg_broadleaf_b_04_LOD0.bin": {
+      "sha256": "0f98548cc58fb9122d6453efaa4778bde06359eb7b558d30d7e4adef474d62b0",
+      "bytes": 1654248
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-final/derivative_SM_Veg_broadleaf_b_04_LOD0.materials.bin": {
+      "sha256": "12f051815f7b7bd4ac86971606bd08556ef0dd06b8ec013438c1d8f685da59fb",
+      "bytes": 42436
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-final/derivative_SM_Veg_broadleaf_b_04_LOD1.bin": {
+      "sha256": "e1b36a2f5e8e9a6b8f33dd32f3e3c624e905cbd83cf0f9a254409482e0bc6633",
+      "bytes": 631032
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-final/derivative_SM_Veg_broadleaf_b_04_LOD1.materials.bin": {
+      "sha256": "00b14358b6e81c2d5197f7ab15955652fe41d796f204ecdd7ce485f4e8bf2591",
+      "bytes": 17548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-final/derivative_SM_Veg_broadleaf_b_04_LOD2.bin": {
+      "sha256": "f808e603f69d6c1e66b1b4f0d1f2e0387d77de11bf154486c84adbaf2861e487",
+      "bytes": 404376
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-final/derivative_SM_Veg_broadleaf_b_04_LOD2.materials.bin": {
+      "sha256": "636a5cf90ada88b66edfadf4163d5ddb08e045bfc75b7a5498ef3135b1b33ab3",
+      "bytes": 11252
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-final/derivative_SM_Veg_broadleaf_b_04_LOD3.bin": {
+      "sha256": "6d4312aa694795b7bb26e58769148eff6eef27a0926ac57990ecb4eb7f43cf1f",
+      "bytes": 93912
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-final/derivative_SM_Veg_broadleaf_b_04_LOD3.materials.bin": {
+      "sha256": "a91b4042397a7564800ded9b31479269ae8e345ac2f1b18e3c560d2d307d4a0c",
+      "bytes": 2628
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-original/original_SM_Veg_broadleaf_b_04_LOD0.bin": {
+      "sha256": "0f98548cc58fb9122d6453efaa4778bde06359eb7b558d30d7e4adef474d62b0",
+      "bytes": 1654248
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-original/original_SM_Veg_broadleaf_b_04_LOD0.materials.bin": {
+      "sha256": "12f051815f7b7bd4ac86971606bd08556ef0dd06b8ec013438c1d8f685da59fb",
+      "bytes": 42436
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-original-after/original_SM_Veg_broadleaf_b_04_LOD0.bin": {
+      "sha256": "0f98548cc58fb9122d6453efaa4778bde06359eb7b558d30d7e4adef474d62b0",
+      "bytes": 1654248
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-10-original-after/original_SM_Veg_broadleaf_b_04_LOD0.materials.bin": {
+      "sha256": "12f051815f7b7bd4ac86971606bd08556ef0dd06b8ec013438c1d8f685da59fb",
+      "bytes": 42436
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-final/derivative_SM_Veg_broadleaf_b_05_LOD0.bin": {
+      "sha256": "dea2ff117b785f6dbc678db748582d9681a90bc8b711781f4247cc6fd77990a9",
+      "bytes": 1580616
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-final/derivative_SM_Veg_broadleaf_b_05_LOD0.materials.bin": {
+      "sha256": "5051da591abd24617e6c892da4871f4e38c6fcc5d6730057c9b8b1f4490f3290",
+      "bytes": 40548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-final/derivative_SM_Veg_broadleaf_b_05_LOD1.bin": {
+      "sha256": "763c8677216e9f1d83049564497e1a7e012be1f7f4013c0a90141d86b9411a8d",
+      "bytes": 597624
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-final/derivative_SM_Veg_broadleaf_b_05_LOD1.materials.bin": {
+      "sha256": "212df6c26ec72ae221bcda3c3d92e36136365ea503247c1132fc8de626e07ede",
+      "bytes": 16620
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-final/derivative_SM_Veg_broadleaf_b_05_LOD2.bin": {
+      "sha256": "7147cf88d31e755038f714acf46d9a8c4b7d6c5e54da17cf2ee6b8b9d23331af",
+      "bytes": 381336
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-final/derivative_SM_Veg_broadleaf_b_05_LOD2.materials.bin": {
+      "sha256": "809dbe41d772ad57e5776613024a5f3de8357a6a2abdddf2ebcd40c5debf44f9",
+      "bytes": 10612
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-final/derivative_SM_Veg_broadleaf_b_05_LOD3.bin": {
+      "sha256": "611ea71839396fbc6b39ed30d32da65262c90edee4c0dbbfc905af320f59438a",
+      "bytes": 84696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-final/derivative_SM_Veg_broadleaf_b_05_LOD3.materials.bin": {
+      "sha256": "f5d1c9470b3132f3b946caab5e2a94c375f7c6d92e7a6551063eeafdb351e2e8",
+      "bytes": 2372
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-original/original_SM_Veg_broadleaf_b_05_LOD0.bin": {
+      "sha256": "dea2ff117b785f6dbc678db748582d9681a90bc8b711781f4247cc6fd77990a9",
+      "bytes": 1580616
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-original/original_SM_Veg_broadleaf_b_05_LOD0.materials.bin": {
+      "sha256": "5051da591abd24617e6c892da4871f4e38c6fcc5d6730057c9b8b1f4490f3290",
+      "bytes": 40548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-original-after/original_SM_Veg_broadleaf_b_05_LOD0.bin": {
+      "sha256": "dea2ff117b785f6dbc678db748582d9681a90bc8b711781f4247cc6fd77990a9",
+      "bytes": 1580616
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-11-original-after/original_SM_Veg_broadleaf_b_05_LOD0.materials.bin": {
+      "sha256": "5051da591abd24617e6c892da4871f4e38c6fcc5d6730057c9b8b1f4490f3290",
+      "bytes": 40548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD0.bin": {
+      "sha256": "272f946341cbeb79637136406ce10215ba9b3f16fba470ab250ac2e363022248",
+      "bytes": 1761576
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD0.materials.bin": {
+      "sha256": "2e60e9fc30a1ca813e9ba9a7cdd3f6d1a83ef08fcfad8d502ef232022b53df9c",
+      "bytes": 45188
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD1.bin": {
+      "sha256": "8b5f9eb69f829a4292aef99f9e026362afcbed4adcf5838ada9c74e133d98f9a",
+      "bytes": 667608
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD1.materials.bin": {
+      "sha256": "a77e180175d1f51149b6b815856805614435c266cd8428eeff296966308aadb4",
+      "bytes": 18564
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD2.bin": {
+      "sha256": "84b730d51eef8df78fb74c838becf960ba3b4d9d65c0076a3b42805ba20e6d38",
+      "bytes": 427992
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD2.materials.bin": {
+      "sha256": "7608dfc00a35504c78cccaf0470e74a996d8fa7b8272de5aa662bf209c4d80ba",
+      "bytes": 11908
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD3.bin": {
+      "sha256": "8f2db7094507a3128ecb359a6a1ac8db18fc2cc0501966a402daa52c9f4ca2a2",
+      "bytes": 88728
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-final/derivative_SM_Veg_broadleaf_rim_00_LOD3.materials.bin": {
+      "sha256": "d6090c74d11f7d6073ed16047f20df54ce2467ea6d6b4d1fd5cf1a2cd431486c",
+      "bytes": 2484
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-original/original_SM_Veg_broadleaf_rim_00_LOD0.bin": {
+      "sha256": "272f946341cbeb79637136406ce10215ba9b3f16fba470ab250ac2e363022248",
+      "bytes": 1761576
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-original/original_SM_Veg_broadleaf_rim_00_LOD0.materials.bin": {
+      "sha256": "2e60e9fc30a1ca813e9ba9a7cdd3f6d1a83ef08fcfad8d502ef232022b53df9c",
+      "bytes": 45188
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-original-after/original_SM_Veg_broadleaf_rim_00_LOD0.bin": {
+      "sha256": "272f946341cbeb79637136406ce10215ba9b3f16fba470ab250ac2e363022248",
+      "bytes": 1761576
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-12-original-after/original_SM_Veg_broadleaf_rim_00_LOD0.materials.bin": {
+      "sha256": "2e60e9fc30a1ca813e9ba9a7cdd3f6d1a83ef08fcfad8d502ef232022b53df9c",
+      "bytes": 45188
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD0.bin": {
+      "sha256": "de646d7f9e4e5139a1dbae2dbd4a997b2c1e40e03712f41165677e607fc6aff6",
+      "bytes": 1787160
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD0.materials.bin": {
+      "sha256": "cbe19d871d5c8aa5fb98f158ad1f89d2c2e6cdad6dda1f599b8a1517ce0c6462",
+      "bytes": 45844
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD1.bin": {
+      "sha256": "cb91d4480f9b1c77c95e869da9f1b7996683f1cefcb640044458245067a43c6b",
+      "bytes": 673656
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD1.materials.bin": {
+      "sha256": "c1f89be8a1258586cab718adcef799248cc120aab01ef1a0fcfe5b36e4cb6d58",
+      "bytes": 18732
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD2.bin": {
+      "sha256": "897e43466322901e0baffbd173c48ff07e71e6b4cc94b455ee1a747615fb974d",
+      "bytes": 430872
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD2.materials.bin": {
+      "sha256": "bce879138e167921c83ba46200cb4aacc82185a46b797903a11012860438da5c",
+      "bytes": 11988
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD3.bin": {
+      "sha256": "a1e80e314652587a7ff17b96e66b2283bdfa8745b3da0eaba6ddc9d17a87a27f",
+      "bytes": 88152
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-final/derivative_SM_Veg_broadleaf_rim_01_LOD3.materials.bin": {
+      "sha256": "f4048e43e42dd7c6df6af58a66343a99c85c61e4ad6298365294f8cd71b67217",
+      "bytes": 2468
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-original/original_SM_Veg_broadleaf_rim_01_LOD0.bin": {
+      "sha256": "de646d7f9e4e5139a1dbae2dbd4a997b2c1e40e03712f41165677e607fc6aff6",
+      "bytes": 1787160
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-original/original_SM_Veg_broadleaf_rim_01_LOD0.materials.bin": {
+      "sha256": "cbe19d871d5c8aa5fb98f158ad1f89d2c2e6cdad6dda1f599b8a1517ce0c6462",
+      "bytes": 45844
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-original-after/original_SM_Veg_broadleaf_rim_01_LOD0.bin": {
+      "sha256": "de646d7f9e4e5139a1dbae2dbd4a997b2c1e40e03712f41165677e607fc6aff6",
+      "bytes": 1787160
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-13-original-after/original_SM_Veg_broadleaf_rim_01_LOD0.materials.bin": {
+      "sha256": "cbe19d871d5c8aa5fb98f158ad1f89d2c2e6cdad6dda1f599b8a1517ce0c6462",
+      "bytes": 45844
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD0.bin": {
+      "sha256": "d6bf9a696868d6b518d29239ab69e01a395dcb5101f528c9e568ba88673d2a6d",
+      "bytes": 1780920
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD0.materials.bin": {
+      "sha256": "d5d8a69aec6f0f90dc31c84aef57a22c36c50e712f879784c6c110d330aa2b97",
+      "bytes": 45684
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD1.bin": {
+      "sha256": "68fc25e98aa773dc0a3b9f2eb70fe67502671dab42bb388f5f6a06d31ee1ca92",
+      "bytes": 674520
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD1.materials.bin": {
+      "sha256": "f8bd06c27385853d483013f265faa4e2f37c4d1a5d8e2853129e7e8eaab3cdac",
+      "bytes": 18756
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD2.bin": {
+      "sha256": "fbdd31b73cfa73261d06c3d7a478ba1909206d6d89db8a0678e60f256cb128a7",
+      "bytes": 434328
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD2.materials.bin": {
+      "sha256": "6f6a302fd83018865998c6b104e6d909dd59cbcaef11ec331a0a8312e42191c8",
+      "bytes": 12084
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD3.bin": {
+      "sha256": "5d1cc5260bd2b02f60629cd99becacc60a60c6ec9e7e0aff89cda9e8d5399658",
+      "bytes": 89304
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-final/derivative_SM_Veg_broadleaf_rim_02_LOD3.materials.bin": {
+      "sha256": "e697f4ce059bd9eb1a9534438607ae776253b3e6542b7e5b893b0bf866ac9c0a",
+      "bytes": 2500
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-original/original_SM_Veg_broadleaf_rim_02_LOD0.bin": {
+      "sha256": "d6bf9a696868d6b518d29239ab69e01a395dcb5101f528c9e568ba88673d2a6d",
+      "bytes": 1780920
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-original/original_SM_Veg_broadleaf_rim_02_LOD0.materials.bin": {
+      "sha256": "d5d8a69aec6f0f90dc31c84aef57a22c36c50e712f879784c6c110d330aa2b97",
+      "bytes": 45684
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-original-after/original_SM_Veg_broadleaf_rim_02_LOD0.bin": {
+      "sha256": "d6bf9a696868d6b518d29239ab69e01a395dcb5101f528c9e568ba88673d2a6d",
+      "bytes": 1780920
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-14-original-after/original_SM_Veg_broadleaf_rim_02_LOD0.materials.bin": {
+      "sha256": "d5d8a69aec6f0f90dc31c84aef57a22c36c50e712f879784c6c110d330aa2b97",
+      "bytes": 45684
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD0.bin": {
+      "sha256": "59f1b72f310c510a9f2283dc25689f4d19073b7966a407caaac910b088e8e396",
+      "bytes": 1792776
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD0.materials.bin": {
+      "sha256": "119d3dafd86f81ffe76c75528ab237081e525d8355e1d708bb56df4eb7812e29",
+      "bytes": 45988
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD1.bin": {
+      "sha256": "1b130a9a77a2df393083adff41f2dd96079fe14c19bcea45c2c847e32df8ed39",
+      "bytes": 675960
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD1.materials.bin": {
+      "sha256": "d0983be654d620a5ed08a604fc27bd17cf7a6b14a3002210e9914024a23bb373",
+      "bytes": 18796
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD2.bin": {
+      "sha256": "bddf563d096c2222716d44e48f706fbc334ec4f30b1a01387d008c6474afb90e",
+      "bytes": 440088
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD2.materials.bin": {
+      "sha256": "2f0289146af01b952b2c01650ad328c53f21618edd36a20cab60ec85cc17b99c",
+      "bytes": 12244
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD3.bin": {
+      "sha256": "a941d451271118d68c8dfaeecf43b342c49998c415dca088f1b600839fdfaf34",
+      "bytes": 81816
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-final/derivative_SM_Veg_broadleaf_rim_03_LOD3.materials.bin": {
+      "sha256": "f15aff4fbbe4135556c9288f2240aa80b4f1069cde2fb7fe6ab9b1ef68aeb7ac",
+      "bytes": 2292
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-original/original_SM_Veg_broadleaf_rim_03_LOD0.bin": {
+      "sha256": "59f1b72f310c510a9f2283dc25689f4d19073b7966a407caaac910b088e8e396",
+      "bytes": 1792776
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-original/original_SM_Veg_broadleaf_rim_03_LOD0.materials.bin": {
+      "sha256": "119d3dafd86f81ffe76c75528ab237081e525d8355e1d708bb56df4eb7812e29",
+      "bytes": 45988
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-original-after/original_SM_Veg_broadleaf_rim_03_LOD0.bin": {
+      "sha256": "59f1b72f310c510a9f2283dc25689f4d19073b7966a407caaac910b088e8e396",
+      "bytes": 1792776
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-15-original-after/original_SM_Veg_broadleaf_rim_03_LOD0.materials.bin": {
+      "sha256": "119d3dafd86f81ffe76c75528ab237081e525d8355e1d708bb56df4eb7812e29",
+      "bytes": 45988
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-clone/derivative_SM_Veg_broadleaf_rim_04_LOD0.bin": {
+      "sha256": "9306d1789018f8d28164dc58987c8c63438e0ce74050f414e7d64879c79a2f1e",
+      "bytes": 1795896
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-clone/derivative_SM_Veg_broadleaf_rim_04_LOD0.materials.bin": {
+      "sha256": "e5b255aadc2f05b795112144110cb549871c4b1673e26caa586847e52e31ff09",
+      "bytes": 46068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD0.bin": {
+      "sha256": "9306d1789018f8d28164dc58987c8c63438e0ce74050f414e7d64879c79a2f1e",
+      "bytes": 1795896
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD0.materials.bin": {
+      "sha256": "e5b255aadc2f05b795112144110cb549871c4b1673e26caa586847e52e31ff09",
+      "bytes": 46068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD1.bin": {
+      "sha256": "23b17d2ab06e63bdcab54261db4c99754afdac7048a3133e23b9c3a5e7b8568f",
+      "bytes": 677112
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD1.materials.bin": {
+      "sha256": "41436a55723e712f3f8cd98bc93efcfb2b8acdebe62554086d22dafa7305462e",
+      "bytes": 18828
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD2.bin": {
+      "sha256": "7961110b8014d53e443ccb13d67c334f271603346de731673f464bfcf0903227",
+      "bytes": 432024
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD2.materials.bin": {
+      "sha256": "ca7c30fa238c71d03b9baaba47dddd3ef98db91968dce60ca73d4e36d1bf3222",
+      "bytes": 12020
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD3.bin": {
+      "sha256": "33723e4d7f83eda4be35bc5d27499e0e9cb078cb146f97b6412333212277ff40",
+      "bytes": 83544
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-final/derivative_SM_Veg_broadleaf_rim_04_LOD3.materials.bin": {
+      "sha256": "63bdee22be5a3d7460e2b3f1e42bace0884095df75b90ab8a8607e60377510bd",
+      "bytes": 2340
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-keep1/derivative_SM_Veg_broadleaf_rim_04_LOD0.bin": {
+      "sha256": "9306d1789018f8d28164dc58987c8c63438e0ce74050f414e7d64879c79a2f1e",
+      "bytes": 1795896
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-keep1/derivative_SM_Veg_broadleaf_rim_04_LOD0.materials.bin": {
+      "sha256": "e5b255aadc2f05b795112144110cb549871c4b1673e26caa586847e52e31ff09",
+      "bytes": 46068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-keep2/derivative_SM_Veg_broadleaf_rim_04_LOD0.bin": {
+      "sha256": "9306d1789018f8d28164dc58987c8c63438e0ce74050f414e7d64879c79a2f1e",
+      "bytes": 1795896
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-keep2/derivative_SM_Veg_broadleaf_rim_04_LOD0.materials.bin": {
+      "sha256": "e5b255aadc2f05b795112144110cb549871c4b1673e26caa586847e52e31ff09",
+      "bytes": 46068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-keep3/derivative_SM_Veg_broadleaf_rim_04_LOD0.bin": {
+      "sha256": "9306d1789018f8d28164dc58987c8c63438e0ce74050f414e7d64879c79a2f1e",
+      "bytes": 1795896
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-keep3/derivative_SM_Veg_broadleaf_rim_04_LOD0.materials.bin": {
+      "sha256": "e5b255aadc2f05b795112144110cb549871c4b1673e26caa586847e52e31ff09",
+      "bytes": 46068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-lod1/derivative_SM_Veg_broadleaf_rim_04_LOD1.bin": {
+      "sha256": "23b17d2ab06e63bdcab54261db4c99754afdac7048a3133e23b9c3a5e7b8568f",
+      "bytes": 677112
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-lod1/derivative_SM_Veg_broadleaf_rim_04_LOD1.materials.bin": {
+      "sha256": "41436a55723e712f3f8cd98bc93efcfb2b8acdebe62554086d22dafa7305462e",
+      "bytes": 18828
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-lod2/derivative_SM_Veg_broadleaf_rim_04_LOD2.bin": {
+      "sha256": "7961110b8014d53e443ccb13d67c334f271603346de731673f464bfcf0903227",
+      "bytes": 432024
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-lod2/derivative_SM_Veg_broadleaf_rim_04_LOD2.materials.bin": {
+      "sha256": "ca7c30fa238c71d03b9baaba47dddd3ef98db91968dce60ca73d4e36d1bf3222",
+      "bytes": 12020
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-lod3/derivative_SM_Veg_broadleaf_rim_04_LOD3.bin": {
+      "sha256": "33723e4d7f83eda4be35bc5d27499e0e9cb078cb146f97b6412333212277ff40",
+      "bytes": 83544
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-lod3/derivative_SM_Veg_broadleaf_rim_04_LOD3.materials.bin": {
+      "sha256": "63bdee22be5a3d7460e2b3f1e42bace0884095df75b90ab8a8607e60377510bd",
+      "bytes": 2340
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-original/original_SM_Veg_broadleaf_rim_04_LOD0.bin": {
+      "sha256": "9306d1789018f8d28164dc58987c8c63438e0ce74050f414e7d64879c79a2f1e",
+      "bytes": 1795896
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-original/original_SM_Veg_broadleaf_rim_04_LOD0.materials.bin": {
+      "sha256": "e5b255aadc2f05b795112144110cb549871c4b1673e26caa586847e52e31ff09",
+      "bytes": 46068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-original-after/original_SM_Veg_broadleaf_rim_04_LOD0.bin": {
+      "sha256": "9306d1789018f8d28164dc58987c8c63438e0ce74050f414e7d64879c79a2f1e",
+      "bytes": 1795896
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-16-original-after/original_SM_Veg_broadleaf_rim_04_LOD0.materials.bin": {
+      "sha256": "e5b255aadc2f05b795112144110cb549871c4b1673e26caa586847e52e31ff09",
+      "bytes": 46068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-clone/derivative_SM_Veg_broadleaf_rim_05_LOD0.bin": {
+      "sha256": "d9be02c671288c93e144cfb94ef38eff9124547926bc58d1d16b998551aaf631",
+      "bytes": 1751592
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-clone/derivative_SM_Veg_broadleaf_rim_05_LOD0.materials.bin": {
+      "sha256": "d4d735a47524c623df894bc1e4373141dae209294c4975f97646ad50b3b819d3",
+      "bytes": 44932
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD0.bin": {
+      "sha256": "d9be02c671288c93e144cfb94ef38eff9124547926bc58d1d16b998551aaf631",
+      "bytes": 1751592
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD0.materials.bin": {
+      "sha256": "d4d735a47524c623df894bc1e4373141dae209294c4975f97646ad50b3b819d3",
+      "bytes": 44932
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD1.bin": {
+      "sha256": "b56a5847197403842d298eef2514197511660296421b6d122fef24016c7c721f",
+      "bytes": 667032
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD1.materials.bin": {
+      "sha256": "e4e416901c22ffdbfd3f91ff3db514cdf916bc0f7443add4023c30d704e1edf7",
+      "bytes": 18548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD2.bin": {
+      "sha256": "c3f88fdfa8b35e691be15db66783d974c4d2daf6ef6953185016f1a6369115ce",
+      "bytes": 433752
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD2.materials.bin": {
+      "sha256": "4450ecc434cdc4f5c9bf5d884a00b8b38fd5a4a718c27e8116ce17243055b786",
+      "bytes": 12068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD3.bin": {
+      "sha256": "5e239b38cb5ef38350e6a267cc70707e2a7c427ca66c96d7cc5eb712a9c53f13",
+      "bytes": 96792
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-final/derivative_SM_Veg_broadleaf_rim_05_LOD3.materials.bin": {
+      "sha256": "78f9e21bafcb89be3f5810260fc11755efa1b2be5c400445f17c64b1a1fd4a68",
+      "bytes": 2708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-keep1/derivative_SM_Veg_broadleaf_rim_05_LOD0.bin": {
+      "sha256": "d9be02c671288c93e144cfb94ef38eff9124547926bc58d1d16b998551aaf631",
+      "bytes": 1751592
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-keep1/derivative_SM_Veg_broadleaf_rim_05_LOD0.materials.bin": {
+      "sha256": "d4d735a47524c623df894bc1e4373141dae209294c4975f97646ad50b3b819d3",
+      "bytes": 44932
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-keep2/derivative_SM_Veg_broadleaf_rim_05_LOD0.bin": {
+      "sha256": "d9be02c671288c93e144cfb94ef38eff9124547926bc58d1d16b998551aaf631",
+      "bytes": 1751592
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-keep2/derivative_SM_Veg_broadleaf_rim_05_LOD0.materials.bin": {
+      "sha256": "d4d735a47524c623df894bc1e4373141dae209294c4975f97646ad50b3b819d3",
+      "bytes": 44932
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-keep3/derivative_SM_Veg_broadleaf_rim_05_LOD0.bin": {
+      "sha256": "d9be02c671288c93e144cfb94ef38eff9124547926bc58d1d16b998551aaf631",
+      "bytes": 1751592
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-keep3/derivative_SM_Veg_broadleaf_rim_05_LOD0.materials.bin": {
+      "sha256": "d4d735a47524c623df894bc1e4373141dae209294c4975f97646ad50b3b819d3",
+      "bytes": 44932
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-lod1/derivative_SM_Veg_broadleaf_rim_05_LOD1.bin": {
+      "sha256": "b56a5847197403842d298eef2514197511660296421b6d122fef24016c7c721f",
+      "bytes": 667032
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-lod1/derivative_SM_Veg_broadleaf_rim_05_LOD1.materials.bin": {
+      "sha256": "e4e416901c22ffdbfd3f91ff3db514cdf916bc0f7443add4023c30d704e1edf7",
+      "bytes": 18548
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-lod2/derivative_SM_Veg_broadleaf_rim_05_LOD2.bin": {
+      "sha256": "c3f88fdfa8b35e691be15db66783d974c4d2daf6ef6953185016f1a6369115ce",
+      "bytes": 433752
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-lod2/derivative_SM_Veg_broadleaf_rim_05_LOD2.materials.bin": {
+      "sha256": "4450ecc434cdc4f5c9bf5d884a00b8b38fd5a4a718c27e8116ce17243055b786",
+      "bytes": 12068
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-lod3/derivative_SM_Veg_broadleaf_rim_05_LOD3.bin": {
+      "sha256": "5e239b38cb5ef38350e6a267cc70707e2a7c427ca66c96d7cc5eb712a9c53f13",
+      "bytes": 96792
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-lod3/derivative_SM_Veg_broadleaf_rim_05_LOD3.materials.bin": {
+      "sha256": "78f9e21bafcb89be3f5810260fc11755efa1b2be5c400445f17c64b1a1fd4a68",
+      "bytes": 2708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-original/original_SM_Veg_broadleaf_rim_05_LOD0.bin": {
+      "sha256": "d9be02c671288c93e144cfb94ef38eff9124547926bc58d1d16b998551aaf631",
+      "bytes": 1751592
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-original/original_SM_Veg_broadleaf_rim_05_LOD0.materials.bin": {
+      "sha256": "d4d735a47524c623df894bc1e4373141dae209294c4975f97646ad50b3b819d3",
+      "bytes": 44932
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-original-after/original_SM_Veg_broadleaf_rim_05_LOD0.bin": {
+      "sha256": "d9be02c671288c93e144cfb94ef38eff9124547926bc58d1d16b998551aaf631",
+      "bytes": 1751592
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-17-original-after/original_SM_Veg_broadleaf_rim_05_LOD0.materials.bin": {
+      "sha256": "d4d735a47524c623df894bc1e4373141dae209294c4975f97646ad50b3b819d3",
+      "bytes": 44932
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-clone/derivative_SM_Veg_small_tree_00_LOD0.bin": {
+      "sha256": "8b951ef1faed5c7dc4053b452376f547dd3318e7f8678b0e8ad462044d3ce0ee",
+      "bytes": 940392
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-clone/derivative_SM_Veg_small_tree_00_LOD0.materials.bin": {
+      "sha256": "97a43f10a3cda73049257add0b25b2969eeeef476c8842495e5fdeeea0911dd3",
+      "bytes": 24132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-final/derivative_SM_Veg_small_tree_00_LOD0.bin": {
+      "sha256": "8b951ef1faed5c7dc4053b452376f547dd3318e7f8678b0e8ad462044d3ce0ee",
+      "bytes": 940392
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-final/derivative_SM_Veg_small_tree_00_LOD0.materials.bin": {
+      "sha256": "97a43f10a3cda73049257add0b25b2969eeeef476c8842495e5fdeeea0911dd3",
+      "bytes": 24132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-final/derivative_SM_Veg_small_tree_00_LOD1.bin": {
+      "sha256": "b2ffe0b3bd4bc37372578c642bbcc6fe8d660fd15a912393a5656b14e0a60fab",
+      "bytes": 364056
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-final/derivative_SM_Veg_small_tree_00_LOD1.materials.bin": {
+      "sha256": "1f9af575f26c35ebbfb4557716e2fd7f3aa5805c71e96ccea404a2bf75e459f5",
+      "bytes": 10132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-final/derivative_SM_Veg_small_tree_00_LOD2.bin": {
+      "sha256": "17636fc15e26ed115614898a67d54b53bbef60eb6cbd4e339ba37abb4196214a",
+      "bytes": 241944
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-final/derivative_SM_Veg_small_tree_00_LOD2.materials.bin": {
+      "sha256": "02abe949bef90cbe0559f267d0647d4e986e7b31cf52da66116729cdc2760b71",
+      "bytes": 6740
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-final/derivative_SM_Veg_small_tree_00_LOD3.bin": {
+      "sha256": "0d98dd84addc5d075edcdc848b68b189131d7d7d945f05866015dc6fd36854cb",
+      "bytes": 63960
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-final/derivative_SM_Veg_small_tree_00_LOD3.materials.bin": {
+      "sha256": "297591f18efad598ba1e459afd7e9dc4d8cf9426bf2f756949b369e580cdf5c4",
+      "bytes": 1796
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-keep1/derivative_SM_Veg_small_tree_00_LOD0.bin": {
+      "sha256": "8b951ef1faed5c7dc4053b452376f547dd3318e7f8678b0e8ad462044d3ce0ee",
+      "bytes": 940392
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-keep1/derivative_SM_Veg_small_tree_00_LOD0.materials.bin": {
+      "sha256": "97a43f10a3cda73049257add0b25b2969eeeef476c8842495e5fdeeea0911dd3",
+      "bytes": 24132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-keep2/derivative_SM_Veg_small_tree_00_LOD0.bin": {
+      "sha256": "8b951ef1faed5c7dc4053b452376f547dd3318e7f8678b0e8ad462044d3ce0ee",
+      "bytes": 940392
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-keep2/derivative_SM_Veg_small_tree_00_LOD0.materials.bin": {
+      "sha256": "97a43f10a3cda73049257add0b25b2969eeeef476c8842495e5fdeeea0911dd3",
+      "bytes": 24132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-keep3/derivative_SM_Veg_small_tree_00_LOD0.bin": {
+      "sha256": "8b951ef1faed5c7dc4053b452376f547dd3318e7f8678b0e8ad462044d3ce0ee",
+      "bytes": 940392
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-keep3/derivative_SM_Veg_small_tree_00_LOD0.materials.bin": {
+      "sha256": "97a43f10a3cda73049257add0b25b2969eeeef476c8842495e5fdeeea0911dd3",
+      "bytes": 24132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-lod1/derivative_SM_Veg_small_tree_00_LOD1.bin": {
+      "sha256": "b2ffe0b3bd4bc37372578c642bbcc6fe8d660fd15a912393a5656b14e0a60fab",
+      "bytes": 364056
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-lod1/derivative_SM_Veg_small_tree_00_LOD1.materials.bin": {
+      "sha256": "1f9af575f26c35ebbfb4557716e2fd7f3aa5805c71e96ccea404a2bf75e459f5",
+      "bytes": 10132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-lod2/derivative_SM_Veg_small_tree_00_LOD2.bin": {
+      "sha256": "17636fc15e26ed115614898a67d54b53bbef60eb6cbd4e339ba37abb4196214a",
+      "bytes": 241944
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-lod2/derivative_SM_Veg_small_tree_00_LOD2.materials.bin": {
+      "sha256": "02abe949bef90cbe0559f267d0647d4e986e7b31cf52da66116729cdc2760b71",
+      "bytes": 6740
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-lod3/derivative_SM_Veg_small_tree_00_LOD3.bin": {
+      "sha256": "0d98dd84addc5d075edcdc848b68b189131d7d7d945f05866015dc6fd36854cb",
+      "bytes": 63960
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-lod3/derivative_SM_Veg_small_tree_00_LOD3.materials.bin": {
+      "sha256": "297591f18efad598ba1e459afd7e9dc4d8cf9426bf2f756949b369e580cdf5c4",
+      "bytes": 1796
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-original/original_SM_Veg_small_tree_00_LOD0.bin": {
+      "sha256": "8b951ef1faed5c7dc4053b452376f547dd3318e7f8678b0e8ad462044d3ce0ee",
+      "bytes": 940392
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-original/original_SM_Veg_small_tree_00_LOD0.materials.bin": {
+      "sha256": "97a43f10a3cda73049257add0b25b2969eeeef476c8842495e5fdeeea0911dd3",
+      "bytes": 24132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-original-after/original_SM_Veg_small_tree_00_LOD0.bin": {
+      "sha256": "8b951ef1faed5c7dc4053b452376f547dd3318e7f8678b0e8ad462044d3ce0ee",
+      "bytes": 940392
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-18-original-after/original_SM_Veg_small_tree_00_LOD0.materials.bin": {
+      "sha256": "97a43f10a3cda73049257add0b25b2969eeeef476c8842495e5fdeeea0911dd3",
+      "bytes": 24132
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-clone/derivative_SM_Veg_small_tree_01_LOD0.bin": {
+      "sha256": "b99263494462787a819fa913efa9495b82619b0ff477d10289e6907b3567636a",
+      "bytes": 884856
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-clone/derivative_SM_Veg_small_tree_01_LOD0.materials.bin": {
+      "sha256": "c3b78999dcdb70802b6b63d86d568d15ea68c8652c7bf59c45e46c839d5fefd2",
+      "bytes": 22708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-final/derivative_SM_Veg_small_tree_01_LOD0.bin": {
+      "sha256": "b99263494462787a819fa913efa9495b82619b0ff477d10289e6907b3567636a",
+      "bytes": 884856
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-final/derivative_SM_Veg_small_tree_01_LOD0.materials.bin": {
+      "sha256": "c3b78999dcdb70802b6b63d86d568d15ea68c8652c7bf59c45e46c839d5fefd2",
+      "bytes": 22708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-final/derivative_SM_Veg_small_tree_01_LOD1.bin": {
+      "sha256": "491e2a4a872db9b6391158c4772d244942d914765e758dda000cc778e504efa7",
+      "bytes": 340440
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-final/derivative_SM_Veg_small_tree_01_LOD1.materials.bin": {
+      "sha256": "152b724c3e3b4a714ac66ed1edcc5cb0667f5e4bf0af5d2f6ce2d60d0835082a",
+      "bytes": 9476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-final/derivative_SM_Veg_small_tree_01_LOD2.bin": {
+      "sha256": "781300020b72230a93b9c42df1cca7953c5a2656fa180aef8082343d47fb699d",
+      "bytes": 216600
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-final/derivative_SM_Veg_small_tree_01_LOD2.materials.bin": {
+      "sha256": "0f0d646e1803193620f300ddbf314a2ff67c049e850b98da65ac1240809eaf9d",
+      "bytes": 6036
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-final/derivative_SM_Veg_small_tree_01_LOD3.bin": {
+      "sha256": "7d0bd5f53c078125f4d0ab812b67d72c76e7364e51620a3934b23f6637053a99",
+      "bytes": 60504
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-final/derivative_SM_Veg_small_tree_01_LOD3.materials.bin": {
+      "sha256": "b5301067c26efe5bdb49fadde3cb4f2b9b40a6441772e937de49bc5ba8bd7f15",
+      "bytes": 1700
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-keep1/derivative_SM_Veg_small_tree_01_LOD0.bin": {
+      "sha256": "b99263494462787a819fa913efa9495b82619b0ff477d10289e6907b3567636a",
+      "bytes": 884856
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-keep1/derivative_SM_Veg_small_tree_01_LOD0.materials.bin": {
+      "sha256": "c3b78999dcdb70802b6b63d86d568d15ea68c8652c7bf59c45e46c839d5fefd2",
+      "bytes": 22708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-keep2/derivative_SM_Veg_small_tree_01_LOD0.bin": {
+      "sha256": "b99263494462787a819fa913efa9495b82619b0ff477d10289e6907b3567636a",
+      "bytes": 884856
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-keep2/derivative_SM_Veg_small_tree_01_LOD0.materials.bin": {
+      "sha256": "c3b78999dcdb70802b6b63d86d568d15ea68c8652c7bf59c45e46c839d5fefd2",
+      "bytes": 22708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-keep3/derivative_SM_Veg_small_tree_01_LOD0.bin": {
+      "sha256": "b99263494462787a819fa913efa9495b82619b0ff477d10289e6907b3567636a",
+      "bytes": 884856
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-keep3/derivative_SM_Veg_small_tree_01_LOD0.materials.bin": {
+      "sha256": "c3b78999dcdb70802b6b63d86d568d15ea68c8652c7bf59c45e46c839d5fefd2",
+      "bytes": 22708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-lod1/derivative_SM_Veg_small_tree_01_LOD1.bin": {
+      "sha256": "491e2a4a872db9b6391158c4772d244942d914765e758dda000cc778e504efa7",
+      "bytes": 340440
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-lod1/derivative_SM_Veg_small_tree_01_LOD1.materials.bin": {
+      "sha256": "152b724c3e3b4a714ac66ed1edcc5cb0667f5e4bf0af5d2f6ce2d60d0835082a",
+      "bytes": 9476
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-lod2/derivative_SM_Veg_small_tree_01_LOD2.bin": {
+      "sha256": "781300020b72230a93b9c42df1cca7953c5a2656fa180aef8082343d47fb699d",
+      "bytes": 216600
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-lod2/derivative_SM_Veg_small_tree_01_LOD2.materials.bin": {
+      "sha256": "0f0d646e1803193620f300ddbf314a2ff67c049e850b98da65ac1240809eaf9d",
+      "bytes": 6036
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-lod3/derivative_SM_Veg_small_tree_01_LOD3.bin": {
+      "sha256": "7d0bd5f53c078125f4d0ab812b67d72c76e7364e51620a3934b23f6637053a99",
+      "bytes": 60504
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-lod3/derivative_SM_Veg_small_tree_01_LOD3.materials.bin": {
+      "sha256": "b5301067c26efe5bdb49fadde3cb4f2b9b40a6441772e937de49bc5ba8bd7f15",
+      "bytes": 1700
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-original/original_SM_Veg_small_tree_01_LOD0.bin": {
+      "sha256": "b99263494462787a819fa913efa9495b82619b0ff477d10289e6907b3567636a",
+      "bytes": 884856
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-original/original_SM_Veg_small_tree_01_LOD0.materials.bin": {
+      "sha256": "c3b78999dcdb70802b6b63d86d568d15ea68c8652c7bf59c45e46c839d5fefd2",
+      "bytes": 22708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-original-after/original_SM_Veg_small_tree_01_LOD0.bin": {
+      "sha256": "b99263494462787a819fa913efa9495b82619b0ff477d10289e6907b3567636a",
+      "bytes": 884856
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-19-original-after/original_SM_Veg_small_tree_01_LOD0.materials.bin": {
+      "sha256": "c3b78999dcdb70802b6b63d86d568d15ea68c8652c7bf59c45e46c839d5fefd2",
+      "bytes": 22708
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-clone/derivative_SM_Veg_small_tree_02_LOD0.bin": {
+      "sha256": "9c4f47361c5a29a33dbf337473a9e2bc713ce2c9ee252494debef2d127b8f41f",
+      "bytes": 906696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-clone/derivative_SM_Veg_small_tree_02_LOD0.materials.bin": {
+      "sha256": "a510b73ed02e236217cccf3ca3ffde5d2f138330bed45d265b832e20e706ae39",
+      "bytes": 23268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-final/derivative_SM_Veg_small_tree_02_LOD0.bin": {
+      "sha256": "9c4f47361c5a29a33dbf337473a9e2bc713ce2c9ee252494debef2d127b8f41f",
+      "bytes": 906696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-final/derivative_SM_Veg_small_tree_02_LOD0.materials.bin": {
+      "sha256": "a510b73ed02e236217cccf3ca3ffde5d2f138330bed45d265b832e20e706ae39",
+      "bytes": 23268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-final/derivative_SM_Veg_small_tree_02_LOD1.bin": {
+      "sha256": "2b1eb4e1be6fc8ac3bacfd8ae02e384f80ae854c1c23a0d5a9bca3b1e4e7ad85",
+      "bytes": 351672
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-final/derivative_SM_Veg_small_tree_02_LOD1.materials.bin": {
+      "sha256": "6e4b425264accc5263a83501536aafebb07c080144f97f71a46198c32cf96047",
+      "bytes": 9788
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-final/derivative_SM_Veg_small_tree_02_LOD2.bin": {
+      "sha256": "3321b0794e4a966e6078dde146d6616ae55ea9d216eed5a0d3e1061288d1e968",
+      "bytes": 230424
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-final/derivative_SM_Veg_small_tree_02_LOD2.materials.bin": {
+      "sha256": "4e7f619e9b343635eb09c36401a7906c78c1f3708dfce523c078b64303e2c1a4",
+      "bytes": 6420
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-final/derivative_SM_Veg_small_tree_02_LOD3.bin": {
+      "sha256": "12c357311444c0d2fd1422b615df84791f72492cd979d6fc4bc009ad5cb52f4f",
+      "bytes": 61656
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-final/derivative_SM_Veg_small_tree_02_LOD3.materials.bin": {
+      "sha256": "b70b0eee89bf161689f9583bc3a7812f13b93a37f84e3d464459c0fbfb223966",
+      "bytes": 1732
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-keep1/derivative_SM_Veg_small_tree_02_LOD0.bin": {
+      "sha256": "9c4f47361c5a29a33dbf337473a9e2bc713ce2c9ee252494debef2d127b8f41f",
+      "bytes": 906696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-keep1/derivative_SM_Veg_small_tree_02_LOD0.materials.bin": {
+      "sha256": "a510b73ed02e236217cccf3ca3ffde5d2f138330bed45d265b832e20e706ae39",
+      "bytes": 23268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-keep2/derivative_SM_Veg_small_tree_02_LOD0.bin": {
+      "sha256": "9c4f47361c5a29a33dbf337473a9e2bc713ce2c9ee252494debef2d127b8f41f",
+      "bytes": 906696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-keep2/derivative_SM_Veg_small_tree_02_LOD0.materials.bin": {
+      "sha256": "a510b73ed02e236217cccf3ca3ffde5d2f138330bed45d265b832e20e706ae39",
+      "bytes": 23268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-keep3/derivative_SM_Veg_small_tree_02_LOD0.bin": {
+      "sha256": "9c4f47361c5a29a33dbf337473a9e2bc713ce2c9ee252494debef2d127b8f41f",
+      "bytes": 906696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-keep3/derivative_SM_Veg_small_tree_02_LOD0.materials.bin": {
+      "sha256": "a510b73ed02e236217cccf3ca3ffde5d2f138330bed45d265b832e20e706ae39",
+      "bytes": 23268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-lod1/derivative_SM_Veg_small_tree_02_LOD1.bin": {
+      "sha256": "2b1eb4e1be6fc8ac3bacfd8ae02e384f80ae854c1c23a0d5a9bca3b1e4e7ad85",
+      "bytes": 351672
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-lod1/derivative_SM_Veg_small_tree_02_LOD1.materials.bin": {
+      "sha256": "6e4b425264accc5263a83501536aafebb07c080144f97f71a46198c32cf96047",
+      "bytes": 9788
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-lod2/derivative_SM_Veg_small_tree_02_LOD2.bin": {
+      "sha256": "3321b0794e4a966e6078dde146d6616ae55ea9d216eed5a0d3e1061288d1e968",
+      "bytes": 230424
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-lod2/derivative_SM_Veg_small_tree_02_LOD2.materials.bin": {
+      "sha256": "4e7f619e9b343635eb09c36401a7906c78c1f3708dfce523c078b64303e2c1a4",
+      "bytes": 6420
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-lod3/derivative_SM_Veg_small_tree_02_LOD3.bin": {
+      "sha256": "12c357311444c0d2fd1422b615df84791f72492cd979d6fc4bc009ad5cb52f4f",
+      "bytes": 61656
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-lod3/derivative_SM_Veg_small_tree_02_LOD3.materials.bin": {
+      "sha256": "b70b0eee89bf161689f9583bc3a7812f13b93a37f84e3d464459c0fbfb223966",
+      "bytes": 1732
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-original/original_SM_Veg_small_tree_02_LOD0.bin": {
+      "sha256": "9c4f47361c5a29a33dbf337473a9e2bc713ce2c9ee252494debef2d127b8f41f",
+      "bytes": 906696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-original/original_SM_Veg_small_tree_02_LOD0.materials.bin": {
+      "sha256": "a510b73ed02e236217cccf3ca3ffde5d2f138330bed45d265b832e20e706ae39",
+      "bytes": 23268
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-original-after/original_SM_Veg_small_tree_02_LOD0.bin": {
+      "sha256": "9c4f47361c5a29a33dbf337473a9e2bc713ce2c9ee252494debef2d127b8f41f",
+      "bytes": 906696
+    },
+    "unreal/SeaplaneVR/Saved/FoliagePilot/foliage-rollout-recover-2-20-original-after/original_SM_Veg_small_tree_02_LOD0.materials.bin": {
+      "sha256": "a510b73ed02e236217cccf3ca3ffde5d2f138330bed45d265b832e20e706ae39",
+      "bytes": 23268
+    },
+    "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audit/SeaplaneFoliagePilotAuditLibrary.cpp": {
+      "sha256": "b241b5428ec37beb21711b4c4fec2fac5ea00329abbbc7e1c0007a62bf6dbb4d",
+      "bytes": 21371
+    },
+    "unreal/SeaplaneVR/Source/SeaplaneVRTests/Public/Audit/SeaplaneFoliagePilotAuditLibrary.h": {
+      "sha256": "7852ce0935859cf10760ff0eaf17ed698a1055c5afb35d877cd4b0ea77d5a771",
+      "bytes": 1106
+    }
+  },
+  "asset_sha256": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_a_00.uasset": "d7fd195aee6a172a9d521d8e862b80196c154d8eb0f48714dee61b363ffecf8f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_a_01.uasset": "98304d367ada2619490215adc6f1c365ec1417a237b3c6c0f5afc845020ccdfc",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_a_02.uasset": "259bb3da23cc564e9d980f14659b817f00c7b1520e423cd5b9b17ebd6c112dcb",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_a_03.uasset": "c49ddcfdbd0b093ffd66f5c8d7910dea6c200e3537d0af1cbb0629d1b4a91a36",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_a_04.uasset": "1f2e643af0136be89d9e53c78a18905a640a3f942b445c01e86758092720b020",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_a_05.uasset": "d66173219490e9a0a745621bb97723d96d4e4196d07afbddc0855c3d1b6981e9",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_b_00.uasset": "4ee65b1870b01fb091ca7ece95c654d17a16ec40d657c18f6dbfcfa47d3aa73d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_b_01.uasset": "db9ed23dc102537fd42171c985d46bc4264ae0e043728c73843b411bee4c811e",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_b_02.uasset": "8f3b368f2c584a11e161e9df8b501f3650e7b06ff457636c3f8508cdd605a22d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_b_03.uasset": "c99583e1a621a01324b990cba56eaf65030785e1e7137a0ab30704d3dd48d36b",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_b_04.uasset": "8cb9e7cc080cc287435fd7910ce6d3ecbd4233674cfbe3c5b0f7f69de36b190b",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_b_05.uasset": "cd1c27a679580b3e8ca39691525e9b51e04f8d921a3a2a24a8258b83b5d7a56c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_rim_00.uasset": "59011cf0ab4f977fd8eaf93c1ce50384da6f25ff05d95f0be7cfcfa73ff39fc7",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_rim_01.uasset": "8a3038bbe3dd509fcd1201299ccd26b254b29b22f8aa72ddc5c98cc6e9d3eaf8",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_rim_02.uasset": "d3b5fcf88b62a286902d8676d1a778752ceb11d5735ff96873a13566788b004c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_rim_03.uasset": "59a620dd0c633abe545c97360e5639c736b1a3cf9a8afa6ce43353171f890385",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_rim_04.uasset": "58197b011e31bff1025bfbc742efe08951793eb32efcd3535bb8462028df0d5c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_broadleaf_rim_05.uasset": "1eaf37f90d81851e02c2f18f29bdd103fbbb506daf3233eaa20aa479abac8ac8",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_small_tree_00.uasset": "fade122b6c7b343ecf2e4054cb68d027324b983488af755c47fb58f774e23890",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_small_tree_01.uasset": "c609bd410f23fd28aa2fec9d72f7d0ef0c68b6fc0dfe8be62d99c14b5b6b40fe",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Island/FoliageRuntime_V1/SM_Veg_small_tree_02.uasset": "36f7878ddeafc007a6bf8ab37c614b1d1478c85367340292398189acb2966527"
+  },
+  "build": "../build12-focused/manifest.json",
+  "status": "HOST_NATIVE_CORRESPONDENCE_PASS",
+  "recover_pid": 30740,
+  "fresh_pid": 15664
+}
