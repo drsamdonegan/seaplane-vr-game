@@ -76,10 +76,10 @@ static FString ExportMeshReadback(
         || (C >= '0' && C <= '9') || C == '-' || C == '_';
     if (!bSafeRun || !Mesh) return Fail(TEXT("safe run ID and mesh required"));
     const FString MeshPath = Mesh->GetPathName();
-    const FString Name = Mesh->GetName();
-    if (FoliageIndex(Name) == INDEX_NONE) return Fail(TEXT("unknown frozen prototype"));
-    const bool bOriginal = MeshPath == TEXT("/Game/Generated/Island/Foliage/") + Name + TEXT(".") + Name;
-    const bool bDerivative = MeshPath == TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/") + Name + TEXT(".") + Name;
+    const FString PrototypeName = Mesh->GetName();
+    if (FoliageIndex(PrototypeName) == INDEX_NONE) return Fail(TEXT("unknown frozen prototype"));
+    const bool bOriginal = MeshPath == TEXT("/Game/Generated/Island/Foliage/") + PrototypeName + TEXT(".") + PrototypeName;
+    const bool bDerivative = MeshPath == TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/") + PrototypeName + TEXT(".") + PrototypeName;
     if (!(bOriginal || bDerivative))
         return Fail(TEXT("mesh outside explicit collector scope"));
     if (bFoliagePilot && (LodIndex < 0 || LodIndex > (bOriginal ? 0 : 3)))
