@@ -105,11 +105,17 @@ def recover_archived_blank_fixture(report, profile):
     require(world.get_path_name() == "/Game/SeaplaneVR/Maps/L_Island.L_Island", "Recover only from the clean production map")
     require(not unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()
             and not unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages(), "Discard transient failed fixture before recovery")
+    # Confirming package references loads the target map (EditorAssetSubsystem.cpp).
+    # Check pre-existing failed actors first; its own readback may load WorldSettings.
+    require(not any(item.get_path_name().startswith(MAP + ".") for item in unreal.ObjectIterator(unreal.Actor)),
+            "Failed fixture actors are still loaded; reopen before recovery")
     for package in targets:
         require(unreal.EditorAssetLibrary.does_asset_exist(package), "Recovery registry/disk pair differs")
         require(not unreal.EditorAssetLibrary.find_package_referencers_for_asset(package, True), "Recovery target has an external package referencer")
-    require(not any(item.get_path_name().startswith(MAP + ".") for item in unreal.ObjectIterator(unreal.Actor)),
-            "Failed fixture actors are still loaded; reopen before recovery")
+    require(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world() == world
+            and not unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()
+            and not unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages(), "Reference confirmation changed the clean editor state")
+    require(all(sha(package_file(p)) == plan["package_sha256"][p] for p in targets), "Recovery targets changed during reference confirmation")
     require(all(sha(path) == digest for path, digest in profile["frozen_files"].items())
             and all(sha(package_file(package)) == digest for package, digest in profile["frozen_assets"].items()),
             "Fixture inputs changed before checked recovery")
@@ -120,6 +126,10 @@ def recover_archived_blank_fixture(report, profile):
         require(sha(package_file(package)) == plan["package_sha256"][package]
                 and all(sha(path) == profile["frozen_files"][str(path.resolve())] for path in files), "Recovery bytes changed before deletion")
         require(not unreal.EditorAssetLibrary.find_package_referencers_for_asset(package, True), "Recovery referencers changed")
+        require(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world() == world
+                and not unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()
+                and not unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()
+                and sha(package_file(package)) == plan["package_sha256"][package], "Recovery state changed during final reference confirmation")
         require(unreal.EditorAssetLibrary.delete_asset(package), "Checked fixture recovery deletion failed: " + package)
         require(not unreal.EditorAssetLibrary.does_asset_exist(package) and not package_file(package).exists(), "Recovery package remains after deletion")
         report["recovery"]["deleted"].append(package)
