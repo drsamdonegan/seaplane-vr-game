@@ -36,7 +36,8 @@ do not impose an exact aircraft type.
 
 Aircraft dimensions, hand reach, seat calibration, collision alignment and Unreal's
 100 uu/metre conversion must remain physically consistent. Island-scale flexibility does
-not excuse the current 100-fold aircraft import error.
+not permit aircraft or interaction scale errors. The earlier 100-fold import error has
+since been corrected; current runtime reach and comfort still require verification.
 
 ## Visual acceptance
 

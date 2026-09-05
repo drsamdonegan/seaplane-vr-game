@@ -1,0 +1,749 @@
+{
+  "run_at": "2026-09-05T12:08:16",
+  "failing": 31,
+  "skipped": 10,
+  "gates": [
+    {
+      "gate": "ENV.ue.editor",
+      "state": "PASS",
+      "value": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.ue.cmd",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.ue.version",
+      "state": "PASS",
+      "value": "5.8.2",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.project",
+      "state": "PASS",
+      "value": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.blender",
+      "state": "PASS",
+      "value": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.seaplanes",
+      "state": "PASS",
+      "value": "C:\\Users\\User\\Desktop\\Seaplanes",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.python.numpy.pil",
+      "state": "PASS",
+      "value": "3.12.10",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.git.lfs",
+      "state": "PASS",
+      "value": "git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.openxr.steamvr",
+      "state": "PASS",
+      "value": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\SteamVR\\steamxr_win64.json",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.ue.no_other_editor",
+      "state": "PASS",
+      "value": "none",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.git.seaplane-vr-game",
+      "state": "PASS",
+      "value": "branch=main dirty=183 (dirty you did not make = another agent's work; log it, do not revert it)",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.git.Seaplanes",
+      "state": "PASS",
+      "value": "branch=main dirty=2 (dirty you did not make = another agent's work; log it, do not revert it)",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "BUILD.run",
+      "state": "SKIP",
+      "value": "",
+      "need": "",
+      "note": "-SkipBuild; no Automation process launched"
+    },
+    {
+      "gate": "TEST.coverage",
+      "state": "PASS",
+      "value": "13/13 named tests",
+      "need": "13/13 current",
+      "note": "ten editor/common plus three exact client-context runs; product result FAIL"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Audit.UsedMaterialsBridge",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Content.RequiredMaps",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Diagnostics.NullModes.ConfigContract",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Diagnostics.NullModes.HashContract",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Diagnostics.NullModes.ScopeContract",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Input.Pass0Contract",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.ModuleLoad",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.RendererBaseline",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.XRPluginPolicy",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Water.FlatProvider",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "editor/editor; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Flight.Smoke",
+      "state": "FAIL",
+      "value": "Fail",
+      "need": "Success",
+      "note": "client/flight_smoke; current exact run; errors=3, warnings=0"
+    },
+    {
+      "gate": "FLIGHT.smoke",
+      "state": "FAIL",
+      "value": "Fail",
+      "need": "Success",
+      "note": "exact source/content-bound client test; see gates\\client_tests\\flight_smoke.json"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Input.Pass0Replay",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "client/input_pass0_replay; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.ChaosLifetime",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "client/smoke_chaos_lifetime; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "LOOK.capture",
+      "state": "SKIP",
+      "value": "",
+      "need": "",
+      "note": "-SkipCapture"
+    },
+    {
+      "gate": "LOOK.manifest",
+      "state": "PASS",
+      "value": "6C9601CB35E0F978CB8BCF9CE3EB7B0A3796BF778E0DE97B8B0C7529F4C8DCCB",
+      "need": "current schema-2 manifest",
+      "note": "all content inputs and output PNG hashes match"
+    },
+    {
+      "gate": "LOOK.shot_stats",
+      "state": "PASS",
+      "value": "55/55 exact identities",
+      "need": "complete current historical diagnostics",
+      "note": "exact shot/metric inventory and Boolean results; does not establish G-VISUAL acceptance"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: file was written",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "every PNG must exceed 20 KB"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: no black frames",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "frame luma mean must be >= 8 and p95 >= 25; a black render passes every byte check"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: no broken materials",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "zero magenta pixels"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: no blown highlights",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "at most 0.2% of pixels may have all three channels >= 250"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: frame shows its subject",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "water is 47.9% of frame, must be 30.0-72.0% (ideal-02's own share)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: sunlight present, not blown [rule 4]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "18.40% of frame above V0.90; needs 1.48-4.45% (0.5-1.5x ideal-02's own 2.97%)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: water ladder reaches green [rule 5]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "1.79% of frame is water with G>B; needs >= 3.03% (half of ideal-02's own 6.06%)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: shade keeps its hue [rule 3]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "median shaded-rock saturation 0.658 must be >= 0.08 (grey shade is the signature failure)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: sunlit rock is warm [rule 1]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "median lit-rock R-G is 6.0; lit limestone must stay warm (>= 1.0, and never go blue). References measure 1.0 / 5.0 / 23.0"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: surfaces carry texture [rule 9]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "median 18px-block luma std is 23.75; needs >= 7.8 (ideal-02 re-lit at a 2.0x light ratio)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: water carries texture [rule 9b]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "water-region 16px-block te is 26.04; needs >= 7.0 (ideal-02 re-lit, water)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: rock carries texture [rule 9c]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "rock-region 16px-block te is 29.83; needs >= 8.4 (ideal-02 re-lit, rock)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: saturation lives in the water [rule 5]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "only 1% of highly-saturated pixels are water; rock/sky must stay S<=0.25"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: wall pair: brighter face",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "brighter wall face luma 119.4 must be 88-147 (ideal-02's brighter face measures 117.4)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: wall pair: dimmer face",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "dimmer wall face luma 102.6 must be 57-95 (ideal-02's dimmer face measures 75.8)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: rock carries a sunlit tail [rule 1b]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "rock luma p90 is 219.5; needs >= 142.3 (0.75x ideal-02's own 189.7) -- some of the rock must actually be in sunlight"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: wall pair: bright:dim ratio",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "1.16 must be 1.25-2.10 (one face modelled, not two clones; ideal-02 measures 1.55)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: not banded [wall_shade]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "peak power share 0.2022 must be < 0.30 (period 38.3 px)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: not banded [wall_lit]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "peak power share 0.1457 must be < 0.30 (period 43.2 px)"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: tonal range matches its reference",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "contrast 6.48:1 must be 5.44-9.06 (ideal-02 measures its own)"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: file was written",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "every PNG must exceed 20 KB"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: no black frames",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "frame luma mean must be >= 8 and p95 >= 25; a black render passes every byte check"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: no broken materials",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "zero magenta pixels"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: no blown highlights",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "at most 0.2% of pixels may have all three channels >= 250"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: sunlight present, not blown [rule 4]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "1.19% of frame above V0.90; needs 4.47-13.41% (0.5-1.5x ideal-01's own 8.94%)"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: water ladder reaches green [rule 5]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "0.53% of frame is water with G>B; needs >= 0.36% (half of ideal-01's own 0.72%)"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: shade keeps its hue [rule 3]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "median shaded-rock saturation 0.644 must be >= 0.08 (grey shade is the signature failure)"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: sunlit rock is warm [rule 1]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "median lit-rock R-G is -39.0; lit limestone must stay warm (>= 1.0, and never go blue). References measure 1.0 / 5.0 / 23.0"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: surfaces carry texture [rule 9]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "median 18px-block luma std is 3.34; needs >= 6.9 (ideal-01 re-lit at a 2.0x light ratio)"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: water carries texture [rule 9b]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "water-region 16px-block te is 2.33; needs >= 6.5 (ideal-01 re-lit, water)"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: rock carries texture [rule 9c]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "rock-region 16px-block te is 29.86; needs >= 8.0 (ideal-01 re-lit, rock)"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: saturation lives in the water [rule 5]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "only 0% of highly-saturated pixels are water; rock/sky must stay S<=0.25"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: rock carries a sunlit tail [rule 1b]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "rock luma p90 is 205.3; needs >= 161.1 (0.75x ideal-01's own 214.8) -- some of the rock must actually be in sunlight"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: tonal range matches its reference",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "contrast 2.92:1 must be 7.37-12.29 (ideal-01 measures its own)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: file was written",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "every PNG must exceed 20 KB"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: no black frames",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "frame luma mean must be >= 8 and p95 >= 25; a black render passes every byte check"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: no broken materials",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "zero magenta pixels"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: no blown highlights",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "at most 0.2% of pixels may have all three channels >= 250"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: frame shows its subject",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "water is 69.9% of frame, must be 48.5-80.9% (ideal-04's own share)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: sunlight present, not blown [rule 4]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "8.76% of frame above V0.90; needs 2.42-7.25% (0.5-1.5x ideal-04's own 4.83%)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: water ladder reaches green [rule 5]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "0.03% of frame is water with G>B; needs >= 9.40% (half of ideal-04's own 18.80%)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: shade keeps its hue [rule 3]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "median shaded-rock saturation 0.204 must be >= 0.08 (grey shade is the signature failure)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: sunlit rock is warm [rule 1]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "median lit-rock R-G is 15.0; lit limestone must stay warm (>= 1.0, and never go blue). References measure 1.0 / 5.0 / 23.0"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: surfaces carry texture [rule 9]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "median 18px-block luma std is 2.26; needs >= 9.2 (ideal-04 re-lit at a 2.0x light ratio)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: water carries texture [rule 9b]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "water-region 16px-block te is 2.38; needs >= 8.7 (ideal-04 re-lit, water)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: rock carries texture [rule 9c]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "rock-region 16px-block te is 1.43; needs >= 10.8 (ideal-04 re-lit, rock)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: channel is a sill, not a fjord [channel.md]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "0% of channel water has G>=B (median G-B -22); needs >= 13% -- ideal-04's reach is teal #1ba29a over a shallow sill, ours renders navy when the slot is cut too deep"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: saturation lives in the water [rule 5]",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "only 1% of highly-saturated pixels are water; rock/sky must stay S<=0.25"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: wall pair: brighter face",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "brighter wall face luma 197.9 must be 84-141 (ideal-04's brighter face measures 112.5)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: wall pair: dimmer face",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "dimmer wall face luma 116.9 must be 59-98 (ideal-04's dimmer face measures 78.6)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: rock carries a sunlit tail [rule 1b]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "rock luma p90 is 224.3; needs >= 156.8 (0.75x ideal-04's own 209.0) -- some of the rock must actually be in sunlight"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: wall pair: bright:dim ratio",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "1.69 must be 1.25-2.10 (one face modelled, not two clones; ideal-02 measures 1.55)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: not banded [wall_lit]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "peak power share 0.1235 must be < 0.30 (period 12.3 px)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: not banded [wall_shade]",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": "peak power share 0.0293 must be < 0.30 (period 25.2 px)"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: tonal range matches its reference",
+      "state": "FAIL",
+      "value": "",
+      "need": "",
+      "note": "contrast 2.43:1 must be 5.06-8.43 (ideal-04 measures its own)"
+    },
+    {
+      "gate": "LOOK.capture_age",
+      "state": "PASS",
+      "value": "2026-09-05T01:50:26.9500186Z",
+      "need": ">= 2026-09-05T01:45:31.7923215Z",
+      "note": "oldest bound PNG compared with newest current bound input; manifest hashes verified"
+    },
+    {
+      "gate": "PERF.run",
+      "state": "SKIP",
+      "value": "",
+      "need": "",
+      "note": "-SkipPerf"
+    },
+    {
+      "gate": "PERF.game.median",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "<= 5.95 ms",
+      "note": "-SkipPerf; cached summary has no verified current runtime/source/config input binding; historical only: game.median=0.865 ms (P0.A2 denominator run 2 of 2); excluded from acceptance"
+    },
+    {
+      "gate": "PERF.render.median",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "<= 5.95 ms",
+      "note": "-SkipPerf; cached summary has no verified current runtime/source/config input binding; historical only: render.median=19.536 ms (P0.A2 denominator run 2 of 2); excluded from acceptance"
+    },
+    {
+      "gate": "PERF.gpu.median",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "<= 8.07 ms",
+      "note": "-SkipPerf; cached summary has no verified current runtime/source/config input binding; historical only: gpu.median=20.907 ms (P0.A2 denominator run 2 of 2); excluded from acceptance"
+    },
+    {
+      "gate": "PERF.frame.p99",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "<= 9.44 ms",
+      "note": "-SkipPerf; cached summary has no verified current runtime/source/config input binding; historical only: frame.p99=22.595 ms (P0.A2 denominator run 2 of 2); excluded from acceptance"
+    },
+    {
+      "gate": "INPUT.contract",
+      "state": "PASS",
+      "value": "7 actions / 20 mappings",
+      "need": "PASS",
+      "note": "APPLY -> fresh no-op APPLY -> audit; seven actions, 20 mappings, eight current package hashes"
+    },
+    {
+      "gate": "INPUT.replay",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "exact current client-context replay; source/report/log hashes validated by TEST.coverage"
+    },
+    {
+      "gate": "VR.pair",
+      "state": "FAIL",
+      "value": "L=127.5 R=138.9 diff=46.81",
+      "need": "L/R > 10; diff > 2",
+      "note": "provenance project_module is missing/stale; provenance default_game is missing/stale"
+    },
+    {
+      "gate": "LOOP.packaged",
+      "state": "FAIL",
+      "value": "flat 22.90 s / default 22.61 s",
+      "need": "< 60 s",
+      "note": "stale/missing evidence: C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\map_dependency_audit.json; stale/missing evidence: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultGame.ini; stale/missing evidence: C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\launch.ps1; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultGame.ini; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\game_tunables.json; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultGame.ini; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneAircraft.cpp; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultGame.ini; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap"
+    },
+    {
+      "gate": "BUILD.provenance",
+      "state": "FAIL",
+      "value": "FAIL",
+      "need": "PASS",
+      "note": "L_Island reaches all 50 cooked untracked source packages; five are direct hard dependencies. See map_dependency_audit.json."
+    },
+    {
+      "gate": "WORLD.build",
+      "state": "FAIL",
+      "value": "2026-09-04T20:31:57",
+      "need": "PASS",
+      "note": "gates\\world_build.json"
+    },
+    {
+      "gate": "WORLD.collision",
+      "state": "SKIP",
+      "value": "",
+      "need": "",
+      "note": "not produced yet: gates\\world_collision.json"
+    },
+    {
+      "gate": "WATER.mpc",
+      "state": "PASS",
+      "value": "2026-09-05T06:59:50",
+      "need": "PASS",
+      "note": "schema-2 composite; topology, fresh-process no-op and current hashes verified"
+    },
+    {
+      "gate": "AIRCRAFT.import",
+      "state": "FAIL",
+      "value": "2026-09-04T22:44:21",
+      "need": "PASS",
+      "note": "gates\\aircraft_import.json"
+    },
+    {
+      "gate": "LEVEL.audit",
+      "state": "FAIL",
+      "value": "162 actors / 35 materials",
+      "need": "PASS",
+      "note": "stale/missing evidence or harness: C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\run_gates.ps1"
+    },
+    {
+      "gate": "SURFACE.audit",
+      "state": "FAIL",
+      "value": "35 interfaces / 201 slots",
+      "need": "PASS",
+      "note": "LEVEL.audit integrity is red"
+    },
+    {
+      "gate": "FOLIAGE.audit",
+      "state": "FAIL",
+      "value": "49 HISM / 8086 instances / 27 meshes",
+      "need": "PASS",
+      "note": "LEVEL.audit integrity is red"
+    },
+    {
+      "gate": "G-VISUAL",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current route/stereo visual review and user acceptance",
+      "note": "Formal current review pending; inspected historical diagnostics remain below target. See docs/audits/2026-09-05-execution-audit.md."
+    },
+    {
+      "gate": "G-JOURNEY",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "three integrations plus current packaged PSVR2/Sense journey",
+      "note": "Shore/boarding/physical Sense controls remain incomplete; no packaged headset journey is evidenced. See GAME-PLAN and runtime spec."
+    }
+  ]
+}

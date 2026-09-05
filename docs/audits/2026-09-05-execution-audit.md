@@ -1,5 +1,7 @@
 # Execution-plan audit — 5 September 2026
 
+Latest complete audit: [6 September Pass1 exit](2026-09-06-pass1-exit/README.md),42 PASS/15 FAIL/67 SKIP. Current package/shore startup passes; Flight.Smoke fails. Seven fresh Unreal views fail the reference-quality target. Pass1 exits as unfinished work, with all gameplay/visual/device gaps carried forward. The older dated checkpoints below retain their original scope.
+
 **Current status: Pass1 remains incomplete.** Unreal is the only playable runtime;
 Blender supplies assets. Build16 and all six focused Journey editor tests pass. A fresh
 Development package now passes source/cook/archive verification and all19 native shore
