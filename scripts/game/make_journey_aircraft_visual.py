@@ -35,9 +35,18 @@ def load_importer():
 def subobjects(subsystem, blueprint):
     library = unreal.SubobjectDataBlueprintFunctionLibrary
     rows = []
+    seen_objects = set()
     for handle in subsystem.k2_gather_subobject_data_for_blueprint(blueprint):
         data = library.get_data(handle)
         obj = library.get_object_for_blueprint(data, blueprint)
+        # UE's ActorTools uses the same deduplication: SDS can expose more than
+        # one handle for the same component template after Blueprint compilation.
+        # Distinct components with duplicate canonical tags are still rejected.
+        if obj:
+            identity = obj.get_path_name()
+            if identity in seen_objects:
+                continue
+            seen_objects.add(identity)
         rows.append((handle, data, obj))
     return rows
 
@@ -91,8 +100,10 @@ def verify(subsystem, blueprint, profile, assets):
         rotation = component.get_editor_property("relative_rotation")
         require(max(abs(rotation.pitch), abs(rotation.yaw), abs(rotation.roll)) < 0.001, name + " rest rotation changed")
         parent_name = profile["identities"][name]["parent"]
-        parent = parts[parent_name][0] if parent_name in parts else roots[0][0]
-        require(library.is_attached_to(data, parent), name + " source parent changed")
+        parent = parts[parent_name][2] if parent_name in parts else roots[0][1]
+        parent_data = library.get_data(library.get_parent_handle(data))
+        actual_parent = library.get_object_for_blueprint(parent_data, blueprint)
+        require(actual_parent == parent, name + " source parent changed")
         require(bool(component.get_editor_property("visible")) == (name != "PropDisc"), name + " unexpected visibility")
         require(bool(component.get_editor_property("hidden_in_game")) == (name == "PropDisc"), name + " unexpected game visibility")
         rows[name] = {"asset": assets[name].get_path_name(), "location_cm": actual, "parent": parent_name,
