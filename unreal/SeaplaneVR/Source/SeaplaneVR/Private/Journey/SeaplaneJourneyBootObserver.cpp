@@ -12,6 +12,8 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "UObject/UObjectIterator.h"
 #include "EnhancedPlayerInput.h"
 #include "Flight/FlightInputRouterComponent.h"
 #include "Flight/SeaplaneAircraft.h"
@@ -313,19 +315,25 @@ bool USeaplaneJourneyBootObserver::Observe()
     Observations->SetNumberField(TEXT("fade_amount"), PC->PlayerCameraManager ? PC->PlayerCameraManager->FadeAmount : -1);
     Check(TEXT("exact_20_actions_6_contexts_57_mappings"), InspectInput(Explorer, *Observations));
     const auto* Input = Cast<UEnhancedPlayerInput>(PC->PlayerInput);
-    bool bContexts = Input && Explorer->InputConfig && Cast<UEnhancedInputComponent>(Explorer->InputComponent);
+    const auto* InputSubsystem = PC->GetLocalPlayer()
+        ? ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()) : nullptr;
+    bool bContexts = Input && InputSubsystem && InputSubsystem->GetPlayerInput() == Input
+        && Explorer->InputConfig && Cast<UEnhancedInputComponent>(Explorer->InputComponent);
     TArray<TSharedPtr<FJsonValue>> ActiveRows;
-    if (Input && Explorer->InputConfig)
+    if (bContexts)
     {
-        const auto& Applied = Input->GetAppliedInputContextData();
-        bContexts &= Applied.Num() == 2;
-        for (const auto& Entry : Applied)
+        // Applied contexts are live UObjects. Query each through the public subsystem
+        // API; the raw UEnhancedPlayerInput context map is protected in UE5.8.
+        for (TObjectIterator<UInputMappingContext> It; It; ++It)
         {
-            const auto Row = MakeShared<FJsonObject>(); Row->SetStringField(TEXT("path"), GetPathNameSafe(Entry.Key));
-            Row->SetNumberField(TEXT("priority"), Entry.Value.Priority); ActiveRows.Add(MakeShared<FJsonValueObject>(Row));
-            bContexts &= (Entry.Key == Explorer->InputConfig->Context(EJourneyContext::VRGlobal) && Entry.Value.Priority == 100)
-                || (Entry.Key == Explorer->InputConfig->Context(EJourneyContext::UI) && Entry.Value.Priority == 200);
+            int32 Priority = -1;
+            if (!InputSubsystem->HasMappingContext(*It, Priority)) continue;
+            const auto Row = MakeShared<FJsonObject>(); Row->SetStringField(TEXT("path"), It->GetPathName());
+            Row->SetNumberField(TEXT("priority"), Priority); ActiveRows.Add(MakeShared<FJsonValueObject>(Row));
+            bContexts &= (*It == Explorer->InputConfig->Context(EJourneyContext::VRGlobal) && Priority == 100)
+                || (*It == Explorer->InputConfig->Context(EJourneyContext::UI) && Priority == 200);
         }
+        bContexts &= ActiveRows.Num() == 2;
     }
     Observations->SetArrayField(TEXT("active_contexts"), ActiveRows);
     Check(TEXT("only_global100_ui200_active"), bContexts);
