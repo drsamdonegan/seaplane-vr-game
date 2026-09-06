@@ -1,0 +1,12 @@
+{
+  "schema": "departure-lane-editor-survey-v1",
+  "result": "FAIL",
+  "run_id": "p3-departure-lane-audit-1",
+  "pid": 39580,
+  "mutation_started": false,
+  "whole_game_acceptance": false,
+  "taxi_turn_or_flight_acceptance": false,
+  "queries": [],
+  "error": "equals() takes at most 1 argument (2 given)",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\audit_departure_lane.py\", line 47, in main\n    require(half.equals(body.get_unscaled_box_extent(), .001), 'Data/body dimensions differ')\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: equals() takes at most 1 argument (2 given)\n"
+}

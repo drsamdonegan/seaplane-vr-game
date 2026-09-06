@@ -1,0 +1,12 @@
+{
+  "schema": "departure-lane-editor-survey-v1",
+  "result": "FAIL",
+  "run_id": "p3-departure-lane-audit-2",
+  "pid": 39580,
+  "mutation_started": false,
+  "whole_game_acceptance": false,
+  "taxi_turn_or_flight_acceptance": false,
+  "queries": [],
+  "error": "Visual part must have direct physics basis",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\audit_departure_lane.py\", line 60, in main\n    require(mesh and part.get_attach_parent() == body, 'Visual part must have direct physics basis')\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\audit_cockpit_grip_binding.py\", line 31, in require\n    raise RuntimeError(reason)\nRuntimeError: Visual part must have direct physics basis\n"
+}
