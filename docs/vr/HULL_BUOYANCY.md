@@ -53,8 +53,11 @@ All27 editor/common tests pass with zero test warnings/errors. See the
 attempts, save/reload evidence and remaining limits. No current flight campaign or
 package is accepted by these component tests.
 
-Next measured defect: every existing dynamic panel is approximately0.15m above the
-full-detail mesh bottom at its saved XY station. This exactly matches the old/source
-datum shift. The read-only survey is retained; v3 deliberately has not changed those
-stations. Correct their body-datum mapping as a separate MCP change, then verify
-planing and powered pitch/procedure before consuming flight attempt3 of3.
+Hydrodynamics v4 now corrects the separately measured0.15m dynamic-station datum error.
+Only ten panel Z coordinates change; v3 closed geometry and force ownership remain.
+See the [datum audit](../audits/2026-09-07-panel-datum/README.md) and
+[v4 profile](hydrodynamics-v4.json). Actual saved-data native contact checks pass, but
+the stationary full-power branch remains nose-down. The next measured mismatch is
+the uniform body-up pressure normal versus the curved forebody keel. Its longitudinal
+slopes are0,4.45,12.38 and25.29degrees; measured normals are still unapplied. Verify a
+local longitudinal pressure basis and powered pitch/procedure before flight attempt3.

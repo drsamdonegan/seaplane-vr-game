@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\hydrostatics\planing_balance.py", line 40, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\hydrostatics\planing_balance.py", line 27, in main
+    fit=least_squares(residual,[.25,seed],bounds=([-1,-25],[1.5,25]),diff_step=.001,xtol=1e-10,ftol=1e-10,gtol=1e-10,max_nfev=120)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\scipy\_lib\_util.py", line 662, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\scipy\optimize\_lsq\least_squares.py", line 926, in least_squares
+    vector_fun = VectorFunction(
+                 ^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\scipy\optimize\_differentiable_functions.py", line 614, in __init__
+    self._update_fun()
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\scipy\optimize\_differentiable_functions.py", line 707, in _update_fun
+    self.f = self.fun_wrapped(xp_copy(self.x))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\scipy\optimize\_differentiable_functions.py", line 424, in __call__
+    return np.atleast_1d(self.fun(x))
+                         ^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\scipy\optimize\_lsq\least_squares.py", line 263, in __call__
+    return self.f(x, *self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\hydrostatics\planing_balance.py", line 26, in residual
+    r=evaluate(*x,speed,throttle,old);return [(r[1]-weight)/weight,r[2]/weight]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\hydrostatics\planing_balance.py", line 17, in evaluate
+    assert lib.PlaningProbe(args,r)==0 and r[13]==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "asset": "/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft",
+  "before_sha256": "a313f14bda878eec99c31452d48a87bc33d737dbbf01ad13758929fd76ec3d9b",
+  "source_to_body_z_subtract_m": 0.15000000953674317,
+  "water_panel_offsets_m": [
+    [
+      -3.5875000953674316,
+      0.0,
+      0.1701199972629547
+    ],
+    [
+      -2.5625,
+      0.0,
+      -0.22131000816822052
+    ],
+    [
+      -1.537500023841858,
+      0.0,
+      -0.47749001145362857
+    ],
+    [
+      -0.512499988079071,
+      0.0,
+      -0.5399999952316284
+    ],
+    [
+      0.512499988079071,
+      0.0,
+      -0.7000000214576722
+    ],
+    [
+      1.537500023841858,
+      0.0,
+      -0.6827100253105164
+    ],
+    [
+      2.5625,
+      0.0,
+      -0.5412400102615357
+    ],
+    [
+      3.5875000953674316,
+      0.0,
+      -0.1647400090843439
+    ],
+    [
+      0.10000000149011612,
+      -4.400000095367432,
+      -0.7000000214576722
+    ],
+    [
+      0.10000000149011612,
+      4.400000095367432,
+      -0.7000000214576722
+    ]
+  ],
+  "inputs": {
+    "artifacts/aircraft/s21-runtime-boarding-source-v1/runtime-profile.json": "eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46",
+    "docs/audits/2026-09-07-hull-hydrostatics/raw/gates/p3-hull-hydrostatics/panel-datum-survey-1/result.json": "9d4f72ea8beac4932e488e779654e7720f1c91fd9093aa711cc1517dba281310",
+    "docs/audits/2026-09-07-hull-hydrostatics/raw/gates/mcp/p3-buoyancy-audit-1/data-after.json": "31392371716d1fa8bd177f7bfcdbd5fe77a127e90525ff8775f6733b16fb369a",
+    "scripts/game/hydrostatics/panel_datum_profile.py": "b975d78253bec6784512f3f378686c5a2fa980e4e8fabe72cc40430a84b6e4eb"
+  },
+  "scope": "Transform ten dynamic keel stations into the measured body datum. Retain closed-volume buoyancy v3, all coefficients, area/volume/height, mass, engine, controls and geometry.",
+  "whole_game_acceptance": false
+}

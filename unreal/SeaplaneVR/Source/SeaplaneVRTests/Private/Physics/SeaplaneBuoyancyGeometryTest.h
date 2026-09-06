@@ -75,5 +75,23 @@ inline bool TestSeaplaneBuoyancyGeometry(FAutomationTestBase& Test)
     Test.TestTrue(TEXT("Actual saved production geometry validates for the callback"),SeaplaneFlightSnapshots::CopyTuningOnGameThread(*Production,T,Error));
     Test.AddInfo(FString::Printf(TEXT("BUOYANCY_PRODUCTION version=%u vertices=%u triangles=%u enclosed_m3=%.12f"),
         T.BuoyancyGeometry.Version,T.BuoyancyGeometry.VertexCount,T.BuoyancyGeometry.TriangleCount,T.BuoyancyGeometry.TotalVolumeM3));
+    Test.TestTrue(TEXT("Production pressure station reaches the measured body keel"),
+        T.BuoyancyGeometry.Version==1 && T.PanelCount==10 && FMath::Abs(T.Panels[4].OffsetM.Z+.7)<1e-5);
+    // At this shallow draft the measured forebody/float keels are wet, but the
+    // retired source-origin probes sit above water and lose all planing pressure.
+    S={}; S.PositionWorldM={0,0,.6};
+    const auto Pitch=FRotator(4,0,0).Quaternion();
+    const auto Com=Pitch.RotateVector(Production->MassProperties.CenterOfMassBodyM)+FVector(0,0,.6);
+    S.CenterOfMassWorldM={Com.X,Com.Y,Com.Z};
+    S.RotationBodyToWorld={Pitch.X,Pitch.Y,Pitch.Z,Pitch.W}; S.LinearVelocityWorldMps={20,0,0};
+    W={}; K::FOutput CorrectContact,OldContact;
+    auto Retired=T;for(std::uint32_t I=0;I<Retired.PanelCount;++I) Retired.Panels[I].OffsetM.Z+=.15000000953674317;
+    Test.TestTrue(TEXT("Corrected native stations retain planing pressure during measured keel contact"),
+        K::Evaluate(S,{}, {},T,W,0,.01,CorrectContact) && K::Evaluate(S,{}, {},Retired,W,0,.01,OldContact)
+        &&CorrectContact.Panels[4].bWet && CorrectContact.PlaningLiftN>10000 && OldContact.PlaningLiftN==0
+        &&FMath::Abs(CorrectContact.BuoyancyN-OldContact.BuoyancyN)<1e-5
+        &&CorrectContact.ClampedPanels==0 && OldContact.ClampedPanels==0);
+    Test.AddInfo(FString::Printf(TEXT("PLANING_DATUM_REGRESSION corrected_n=%.6f retired_n=%.6f geometry_buoyancy_n=%.6f"),
+        CorrectContact.PlaningLiftN,OldContact.PlaningLiftN,CorrectContact.BuoyancyN));
     return !Test.HasAnyErrors();
 }

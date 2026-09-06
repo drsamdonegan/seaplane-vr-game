@@ -29,8 +29,13 @@ boundary matches independently measured displacement/centres; native force owner
 Chaos impulse and27 editor tests pass. Fresh MCP reload verifies only the shared
 DataAsset changed; all3worlds and other1080 Content are preserved. No new flight attempt
 was used. All7 selected rendered campaigns are now historical/unverified against the
-new model. Next: the measured15cm pressure-panel datum error, then powered planing/pitch
-and the reserved flight attempt. This is component progress, not playable/AAA acceptance.
+new model. [Hydrodynamics v4](vr/hydrodynamics-v4.json) now corrects the measured15cm
+pressure-panel datum error through MCP, retaining every other setting. A shallow-contact
+native regression passes; stationary full-power running remains nose-down. The
+[datum audit](audits/2026-09-07-panel-datum/README.md) records the next measured mismatch:
+uniform pressure normals ignore the curved forebody keel. Validate a local pressure
+basis and powered planing/pitch before the reserved flight attempt. This is component
+progress, not playable/AAA acceptance.
 
 Current production map is `11301bda…`. Recent canopy normals/palette/culling, dock
 materials, gangway and instrument work are retained. The environment still falls
