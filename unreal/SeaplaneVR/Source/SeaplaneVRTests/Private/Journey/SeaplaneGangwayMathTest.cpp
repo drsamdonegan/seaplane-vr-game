@@ -72,11 +72,36 @@ int main()
 }
 #elif WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
+#include "Journey/SeaplaneGangwayPose.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneGangwayMathTest,"SeaplaneVR.Journey.GangwayMath",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
 bool FSeaplaneGangwayMathTest::RunTest(const FString&)
 {
     CheckGangwayMath([&](const char* Name,bool Passed){TestTrue(UTF8_TO_TCHAR(Name),Passed);});
+    using SeaplaneGangwayPose::SamePose;
+    // Exact retained scene/native pair from ClientGangway Pass2 cycle3.
+    const FQuat Scene(0, -0.004152755085257739, 0, 0.9999913772754253);
+    const FQuat Native(0, -0.004152755253016949, 0, 0.9999913573265076);
+    const FVector Position(8065.000152587891, -15219.999694824219, 120.00000476837158);
+    const FTransform Expected(Scene, Position), Actual(Native, Position);
+    TestTrue(TEXT("retained float-precision pair reproduces the raw angular false failure"), Scene.AngularDistance(Native) > 1e-4);
+    TestTrue(TEXT("same retained rigid pose survives float-to-double conversion"), SamePose(Expected, Actual));
+    TestTrue(TEXT("pose comparison is symmetric"), SamePose(Actual, Expected));
+    TestTrue(TEXT("opposite quaternion sign denotes the same rotation"), SamePose(Expected, FTransform(Native * -1.0, Position)));
+    bool bFloatPathMatches = true;
+    for (int32 Degree = 0; Degree <= 90; ++Degree)
+    {
+        const FQuat Rotation(FVector::RightVector, -FMath::DegreesToRadians(static_cast<double>(Degree)));
+        const FQuat Widened{FQuat4f(Rotation)};
+        bFloatPathMatches &= SamePose(FTransform(Rotation, Position), FTransform(Widened, Position));
+    }
+    TestTrue(TEXT("actual float conversion preserves all 91 gangway orientations"), bFloatPathMatches);
+    TestTrue(TEXT("real rotation below the existing tolerance is accepted"), SamePose(Expected, FTransform(FQuat(FVector::RightVector, 0.00009) * Scene, Position)));
+    TestFalse(TEXT("real rotation above the existing tolerance is rejected"), SamePose(Expected, FTransform(FQuat(FVector::RightVector, 0.00011) * Scene, Position)));
+    TestTrue(TEXT("position below the existing 0.02cm tolerance is accepted"), SamePose(Expected, FTransform(Scene, Position + FVector(.019,0,0))));
+    TestFalse(TEXT("position above the existing 0.02cm tolerance is rejected"), SamePose(Expected, FTransform(Scene, Position + FVector(.021,0,0))));
+    TestFalse(TEXT("nonunit corrupt rotation is rejected before normalization"), SamePose(Expected, FTransform(Scene * .9, Position)));
+    TestFalse(TEXT("scaled transform remains invalid"), SamePose(Expected, FTransform(Scene, Position, FVector(1,1,2))));
     return true;
 }
 #endif

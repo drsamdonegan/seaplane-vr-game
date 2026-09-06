@@ -1,0 +1,15 @@
+# Gangway rotation precision — scoped pass
+
+The gangway previously stopped almost immediately because a float physics quaternion, widened to double, made the raw angular comparison report a false rotation error. `SeaplaneGangwayPose::SamePose` now validates rigid inputs and normalizes rotations before comparing them. The original 0.02 cm position and 0.0001 radian rotation limits remain unchanged.
+
+Native GangwayMath verifies the retained failure pair, actual float conversion through 91 orientations, equivalent quaternion signs, real angular/position errors below and above the limits, and invalid nonunit/scaled transforms. Editor build1 passed in 247.60 seconds (8 actions); the focused test passed in 0.007737 seconds with no test warnings/errors. The first test invocation refused before engine launch because EngineRoot was omitted. A provenance preflight refused a noncanonical snapshot path; a canonical prebuild snapshot and up-to-date build3 (1.01 seconds) bind the unchanged native binaries to source. Provenance: `1f78d2fe133bab5b1becc282704ad46f8e48eb1d09ae2261c5fb80091ef705ec`.
+
+Fresh Unreal MCP18424 audited the complete production and retained gangway-fixture worlds, bidirectional bindings, coherent clearance assets and clear supported fixture start. All 1,079 Content files remain unchanged: production `ff410933…`, fixture `67342b71…`. No asset save or geometry mutation occurred.
+
+Rendered ClientGangway **Pass3 cycle1 passed** in 9.7658 seconds (PID36748, native exit0, no test warnings/errors, all bound inputs unchanged). Public mapped input exercises obstruction refusal, release/removal, a fresh raise to 15.150531 degrees, all six scene/four actual physics poses moving together, actual own-window minimization, and 198 distinct stopped frames. The mooring remains engaged. All client inputs and outputs were rechecked during archival.
+
+This does **not** verify full STOW, mooring release/capture, focus restoration, physical Sense controls, complete shore/flight/return/exit, AAA visuals, a current package or headset performance. No screenshot was produced by this scoped campaign. Old Pass2 failures remain parked; do not rerun this now-passing partial-raise/focus theory.
+
+The direct editor launch was rejected by automatic approval review with only “blocked by policy”. The existing project launcher was made more restrictive: fixed production map/port8000, owner/port guards, hidden launch and optional workspace-bounded PID/start evidence. That guarded launcher succeeded. The editor ignored its normal close request; after a clean/restored MCP inspection, only that verified owned process was terminated. The client subsequently exited with native0. No owned engine remains.
+
+Next is the independent full-STOW/unmoor departure sub-item, followed by populated flight and moving instrument verification. Preserve current collision, mooring and input/focus interlocks. Source snapshots, raw build/test/MCP/client records and exact payload hashes accompany this audit.

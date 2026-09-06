@@ -2220,8 +2220,20 @@ underside-only4cm correction. All three step roles use the coherent
 are preserved. The aircraft, world and occupants remain included in collision checks.
 Client3 moves0.475872degrees then faults on native pose comparison; its campaign remains
 PARKED3/3. Retained native poses expose quaternion normalization precision in AngularDistance.
-A subsequent repair must keep finite/rigid validation and the original0.02cm/0.0001rad
-limits, with a float-to-double regression; increasing the limit is not a repair.
+The Pass3 repair normalizes rotations only after finite/rigid validation, retaining the
+original0.02cm/0.0001rad limits. The same normalization applies to the native client
+pose comparisons. GangwayMath now covers the retained scene/Chaos pair, actual float
+conversion across91 orientations, opposite quaternion signs, real angular/position
+errors on both sides of the unchanged limits, and invalid nonunit/scaled transforms.
+Editor build247.60seconds/8actions and native GangwayMath pass. A provenance-only
+up-to-date build1.01seconds binds the unchanged binaries to current sources. Fresh Unreal
+MCP18424 verifies both complete saved maps and1079 unchanged Content files, with a clear
+supported fixture start. Pass3 ClientGangway1 PID36748 passes9.7658seconds/native0/zero
+test warnings: actual mapped obstruction refusal/removal,15.1505degree raise of all
+six scene/four native poses, real minimization and198 distinct stopped frames. The
+mooring remains engaged; full STOW, unmoor, focus restoration and journey stay unverified.
+Evidence: `docs/audits/2026-09-06-gangway-pose/README.md`. Do not repeat this passing
+partial-raise/focus campaign; use a separate bounded full-STOW/unmoor sub-item.
 
 - every player transition edge and invalid rejection;
 - 100 repeated board/exit cycles with simulated tracking offsets, no transform drift above 1 mm/0.05 degrees at reference point;
@@ -2343,8 +2355,9 @@ warnings are preserved; its clearance result is superseded. See
 This manual recovery still uses the existing fixed-world berth fixture, not the Phase9.7
 compliant mooring. Automatic deep-water/crash/inversion/bounds/time-out detection, the
 safe-air preset, actual focus restoration, physical Sense/comfort and complete packaged
-journey acceptance remain open. The parked gangway STOW precision defect is unchanged;
-recovery to its original BOARD pose does not establish departure.
+journey acceptance remain open. Pass3 repairs the gangway quaternion precision check and
+verifies a partial raise/focus stop; recovery to BOARD and that scoped result do not
+establish full STOW or departure.
 
 ### 11.4 End-to-end automation
 

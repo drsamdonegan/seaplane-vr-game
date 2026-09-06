@@ -1,5 +1,6 @@
 #include "Journey/SeaplaneGangway.h"
 #include "Journey/SeaplaneGangwayMath.h"
+#include "Journey/SeaplaneGangwayPose.h"
 #include "Journey/SeaplaneJourneyAircraft.h"
 #include "Journey/SeaplaneSeatMath.h"
 #include "Journey/VRExplorerCharacter.h"
@@ -16,16 +17,11 @@ DEFINE_LOG_CATEGORY_STATIC(LogSeaplaneGangway,Log,All);
 namespace
 {
 using namespace SeaplaneGangwayMath;
+using SeaplaneGangwayPose::SamePose;
 const FVector SourceHingeCm(8065.000152587891,-15219.999694824219,120.00000476837158);
 const TCHAR* MeshNames[]={TEXT("SM_NAV_Dock_Crossarm"),TEXT("COLQ_SM_NAV_Dock_Crossarm"),TEXT("COLV_SM_NAV_Dock_Crossarm"),
     TEXT("SM_NAV_Dock_BoardingStep_Proposed"),TEXT("COLQ_SM_NAV_Dock_BoardingStep_Proposed"),TEXT("COLV_SM_NAV_Dock_BoardingStep_Proposed")};
 FBounds Convert(const FBox& B) { return {{B.Min.X,B.Min.Y,B.Min.Z},{B.Max.X,B.Max.Y,B.Max.Z}}; }
-bool SamePose(const FTransform& A,const FTransform& B)
-{
-    return SeaplaneSeatMath::IsRigid(A)&&SeaplaneSeatMath::IsRigid(B)
-        && FVector::Dist(A.GetLocation(),B.GetLocation())<=0.02
-        && A.GetRotation().AngularDistance(B.GetRotation())<=1e-4;
-}
 }
 
 ASeaplaneGangway::ASeaplaneGangway()

@@ -760,9 +760,9 @@ bool FRunJourneyClientBoarding::Update()
             // Every part must rotate and all four real collision bodies must agree;
             // changing only a render component cannot satisfy the positive control.
             for (int32 I = 0; I < Poses.Num(); ++I)
-                if (Poses[I].GetRotation().AngularDistance(State->SavedGangwayPoses[I].GetRotation()) < 0.01
+                if (Poses[I].GetRotation().GetNormalized().AngularDistance(State->SavedGangwayPoses[I].GetRotation().GetNormalized()) < 0.01
                     || FVector::Dist(Poses[I].GetLocation(), Poses[0].GetLocation()) > 0.02
-                    || Poses[I].GetRotation().AngularDistance(Poses[0].GetRotation()) > 1e-4
+                    || Poses[I].GetRotation().GetNormalized().AngularDistance(Poses[0].GetRotation().GetNormalized()) > 1e-4
                     || !Poses[I].GetScale3D().Equals(FVector::OneVector, 1e-6))
                     return Fail(TEXT("not all six parts/four native bodies followed the physical raise"));
             auto Window = World->GetGameViewport()->GetWindow();
