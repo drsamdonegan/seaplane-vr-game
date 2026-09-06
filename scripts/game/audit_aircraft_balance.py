@@ -25,11 +25,7 @@ def main(run_id):
         C=importlib.util.module_from_spec(spec);spec.loader.exec_module(C)
         baseline=C.BASELINE
         expected=C.read(ROOT/baseline)['content_after']
-        applied=ROOT/'gates/mcp/p3-mass-apply-2/result.json'
-        if applied.exists():
-            assert C.read(applied)['result']=='SAVED_VERIFIED','Mass application incomplete'
-            baseline='gates/mcp/p3-mass-apply-2/content-after.json'
-            expected=C.read(ROOT/baseline)
+        # The canonical saved baseline supersedes historical application receipts.
         before=C.files();assert before==expected
         assert Path(U.Paths.project_dir()).resolve()==(ROOT/'unreal/SeaplaneVR').resolve()
         world=U.get_editor_subsystem(U.UnrealEditorSubsystem).get_game_world()

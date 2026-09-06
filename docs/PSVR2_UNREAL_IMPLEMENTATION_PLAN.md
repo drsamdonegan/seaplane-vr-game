@@ -16,6 +16,13 @@ impulse/lifecycle tests and a fresh production observation pass; controlled flig
 and water stability with this changed model remain required. Existing trim is
 unchanged: the steady calculation fits50m/s, but slower speeds need stick input.
 
+The [current-mass flight audit](audits/2026-09-07-mass-flight/README.md) now records
+actual rendered failures on that saved model. Correcting both measured float volumes
+through Unreal MCP prevents capsize (maximum roll4.85deg), but full-power takeoff remains
+nose-down at about14.32m/s despite full elevator. Hull displacement and powered pitch
+balance require correction before flight acceptance. See [hydrodynamics v2](vr/hydrodynamics-v2.json).
+The campaign has used2/3 attempts; preserve the third until a measured correction is ready.
+
 Current production map is `11301bda…`. Recent canopy normals/palette/culling, dock
 materials, gangway and instrument work are retained. The environment still falls
 below the reference target. Neither mandatory milestone is accepted: there is no

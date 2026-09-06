@@ -7,6 +7,11 @@ not a calibrated historical aircraft or a flight acceptance. See the
 [derived values](aircraft-mass-v1.json) and
 [weight assumptions](../../scripts/game/mass_properties/profile.json).
 
+Current dynamic result: [flight audit](../audits/2026-09-07-mass-flight/README.md).
+The mass profile remains applied. Measured float volumes now prevent the observed
+capsize, but full-power water running is nose-down and takeoff fails. The approximate
+hull hydrostatics and powered pitch balance need correction; no flight acceptance.
+
 ## Geometry and weight assumptions
 
 Blender MCP measured the existing 86-object S.21 tachometer source without changing

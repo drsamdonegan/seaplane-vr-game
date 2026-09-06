@@ -21,7 +21,7 @@ $m=[ordered]@{schema='journey-client-launch-v1';scenario='Chaos';test=$contract.
     result='INCOMPLETE';acceptance_eligible=$false;project=$project;working_directory=$projectDir;fixture_audit=$null;
     process_started=$false;process_still_running=$false;pid=$null;native_exit_code=$null;timed_out=$false;redirects_drained=$false;inputs_unchanged=$false;
     launch_utc=$null;native_start_utc=$null;native_end_utc=$null;completed_utc=$null;inputs=@();outputs=@();error=$null;finalization_errors=@();
-    limits=@('Isolated source-default production body and feedback pilot; no populated lagoon, player flight, PSVR2, visual quality or performance acceptance.',
+    limits=@('Isolated body using the saved journey DataAsset/full mass profile and feedback pilot; no populated lagoon, player flight, PSVR2, visual quality or performance acceptance.',
         'Rendered D3D11/SM5 client; native test rejects wrong map/GameMode, unexpected simulation colliders and nonflat water.')}
 function Save-ChaosManifest {$m | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $path -Encoding UTF8}
 $owned=$null

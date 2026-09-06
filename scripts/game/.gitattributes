@@ -8,3 +8,9 @@ foliage_rollout_selftest.py -text
 import_foliage_rollout.py -text
 place_foliage_rollout.py -text
 verify_foliage_rollout.py -text
+
+# Native campaign inputs preserve their tested bytes.
+current_client_campaigns.ps1 -text whitespace=cr-at-eol
+current_client_campaigns_selftest.ps1 -text whitespace=cr-at-eol
+run_chaos_client.ps1 -text whitespace=cr-at-eol
+client_campaign_evidence.json -text whitespace=cr-at-eol

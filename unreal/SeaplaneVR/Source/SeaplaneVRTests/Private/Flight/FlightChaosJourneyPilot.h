@@ -3,8 +3,8 @@
 #include "CoreMinimal.h"
 #include "Flight/SeaplaneAircraftDataAsset.h"
 
-// Test-only feedback driver copied from reviewed candidate 47c98dc. It writes ordinary
-// router commands only. The client test supplies completed physics samples/time and forces
+// Test-only feedback driver v2: speed PI operates the saved production powerplant.
+// It writes ordinary router commands only. The client supplies completed samples/time and forces
 // engine-off approach; it never writes transforms, velocities, forces or plant telemetry.
 namespace SeaplaneChaosJourneyPilot
 {
@@ -33,6 +33,7 @@ struct FConfig
     float RollKp = 0.04f;
     float RollKd = 0.035f;
     float SpeedKp = 0.03f;
+    float SpeedKi = 0.01f;
     float VerticalKp = 0.7f;
 };
 
@@ -48,6 +49,7 @@ struct FState
 {
     EPhase Phase = EPhase::Settle;
     float Elapsed = 0, PitchIntegral = 0, StartHeading = 0, PreviousHeading = 0, CircuitProgress = 0;
+    float SpeedIntegral = 0.2f;
     FConfig Config;
     bool bFailed = false;
 
@@ -55,6 +57,7 @@ struct FState
     {
         Phase = EPhase::Settle;
         Elapsed = PitchIntegral = CircuitProgress = 0;
+        SpeedIntegral = 0.2f;
         StartHeading = PreviousHeading = Heading;
         bFailed = false;
     }
@@ -119,12 +122,13 @@ struct FState
             if (!bApproach) C.TargetVerticalSpeed += FMath::Clamp(0.3f * (S.Speed - TargetSpeed), -4.0f, 2.0f);
             C.TargetPitch = FMath::Clamp(SupportAlpha + FMath::RadiansToDegrees(FMath::Atan2(C.TargetVerticalSpeed, V))
                 + Config.VerticalKp * (C.TargetVerticalSpeed - S.VerticalSpeed), -5.0f, 14.0f);
-            const float Drag = QS * (D.CD0 + D.InducedK * SupportCL * SupportCL);
-            const float RequiredThrust = Drag + D.MassKg * 9.81f * C.TargetVerticalSpeed / V;
-            const float AvailableThrust = D.ThrustMaxN * FMath::Max(0.1f,
-                1.0f - D.ThrustFalloff * FMath::Clamp(V / FMath::Max(D.ThrustVRefMps, 1.0f), 0.0f, 1.0f));
-            C.Throttle = FMath::Clamp(RequiredThrust / FMath::Max(AvailableThrust, 1.0f)
-                + Config.SpeedKp * (TargetSpeed - S.Speed), 0.0f, 1.0f);
+            // Ordinary speed feedback accounts for shaft spool/load without the
+            // retired instantaneous-thrust law or a second propeller model.
+            const float SpeedError = TargetSpeed-S.Speed;
+            const float RawThrottle = SpeedIntegral+Config.SpeedKp*SpeedError;
+            if ((RawThrottle>0 && RawThrottle<1) || (RawThrottle>=1 && SpeedError<0) || (RawThrottle<=0 && SpeedError>0))
+                SpeedIntegral=FMath::Clamp(SpeedIntegral+Config.SpeedKi*SpeedError*Dt,0.0f,1.0f);
+            C.Throttle=FMath::Clamp(SpeedIntegral+Config.SpeedKp*SpeedError,0.0f,1.0f);
         }
         const float Error = C.TargetPitch - S.Pitch;
         const float Raw = Config.PitchKp * Error - Config.PitchKd * S.PitchRate + PitchIntegral;

@@ -1,0 +1,118 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/07/26 02:45:36] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/07/26 02:45:37] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"schema\": \"aircraft-hydrostatic-geometry-v1\",\n    \"pid\": 23188,\n    \"source\": \"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\artifacts\\\\aircraft\\\\tachometer-v1\\\\cycle-1\\\\S21_Tachometer.blend\",\n    \"source_sha256\": \"491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e\",\n    \"script_sha256\": \"5bdc4cf3e01c3fc8cee3f239aff55a3cc83330738095c45731cfd6ba9f974898\",\n    \"datum_source_cm\": [\n      0.0,\n      0.0,\n      15.000000953674316\n    ],\n    \"meshes\": {\n      \"Hull\": {\n        \"path\": \"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\gates\\\\p3-mass-flight\\\\blender-measure-1\\\\Hull.json\",\n        \"sha256\": \"b2097634974584d515540d891f9da0bf0ff338a6a808e285a26aeee80416fc36\",\n        \"volume_m3\": 5.4931319345718235,\n        \"bmesh_volume_m3\": 5.493131963725113,\n        \"volume_centroid_m\": [\n          0.26287793253684955,\n          4.810584048127083e-6,\n          0.07498513253635872\n        ],\n        \"bounds_m\": [\n          [\n            -4.1,\n            -0.6,\n            -0.7000000095367431\n          ],\n          [\n            4.1,\n            0.6,\n            0.6999999904632569\n          ]\n        ],\n        \"vertices\": 3918,\n        \"triangles\": 7832,\n        \"nonmanifold_edges\": 0,\n        \"inconsistent_winding_edges\": 0\n      },\n      \"FloatL\": {\n        \"path\": \"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\gates\\\\p3-mass-flight\\\\blender-measure-1\\\\FloatL.json\",\n        \"sha256\": \"09047b7315d85542dafb65bb503374cd93dea88f8665b59a830cabc5a9f24cf8\",\n        \"volume_m3\": 0.15998375399160558,\n        \"bmesh_volume_m3\": 0.15998374826854125,\n        \"volume_centroid_m\": [\n          0.08006472886747006,\n          -4.400002058076546,\n          -0.478049872911321\n        ],\n        \"bounds_m\": [\n          [\n            -0.7000000000000001,\n            -4.625,\n            -0.7000000095367431\n          ],\n          [\n            0.9,\n            -4.175,\n            -0.30000000953674316\n          ]\n        ],\n        \"vertices\": 1232,\n        \"triangles\": 2460,\n        \"nonmanifold_edges\": 0,\n        \"inconsistent_winding_edges\": 0\n      },\n      \"FloatR\": {\n        \"path\": \"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\gates\\\\p3-mass-flight\\\\blender-measure-1\\\\FloatR.json\",\n        \"sha256\": \"83d7983754a6207bc73b704c74b9d29d5ccf57a04a076ab3083bf513e8d29eef\",\n        \"volume_m3\": 0.15998375399160567,\n        \"bmesh_volume_m3\": 0.15998374833001502,\n        \"volume_centroid_m\": [\n          0.0800647288674678,\n          4.399997941923459,\n          -0.47804987291132034\n        ],\n        \"bounds_m\": [\n          [\n            -0.7000000000000001,\n            4.175,\n            -0.7000000095367431\n          ],\n          [\n            0.9,\n            4.625,\n            -0.30000000953674316\n          ]\n        ],\n        \"vertices\": 1232,\n        \"triangles\": 2460,\n        \"nonmanifold_edges\": 0,\n        \"inconsistent_winding_edges\": 0\n      }\n    },\n    \"whole_game_acceptance\": false,\n    \"result\": \"MEASURED\",\n    \"geometry_mutated\": false,\n    \"source_preserved\": true,\n    \"objects\": 86\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "schema": "aircraft-hydrostatic-geometry-v1",
+      "pid": 23188,
+      "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\aircraft\\tachometer-v1\\cycle-1\\S21_Tachometer.blend",
+      "source_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+      "script_sha256": "5bdc4cf3e01c3fc8cee3f239aff55a3cc83330738095c45731cfd6ba9f974898",
+      "datum_source_cm": [
+        0.0,
+        0.0,
+        15.000000953674316
+      ],
+      "meshes": {
+        "Hull": {
+          "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p3-mass-flight\\blender-measure-1\\Hull.json",
+          "sha256": "b2097634974584d515540d891f9da0bf0ff338a6a808e285a26aeee80416fc36",
+          "volume_m3": 5.4931319345718235,
+          "bmesh_volume_m3": 5.493131963725113,
+          "volume_centroid_m": [
+            0.26287793253684955,
+            4.810584048127083e-06,
+            0.07498513253635872
+          ],
+          "bounds_m": [
+            [
+              -4.1,
+              -0.6,
+              -0.7000000095367431
+            ],
+            [
+              4.1,
+              0.6,
+              0.6999999904632569
+            ]
+          ],
+          "vertices": 3918,
+          "triangles": 7832,
+          "nonmanifold_edges": 0,
+          "inconsistent_winding_edges": 0
+        },
+        "FloatL": {
+          "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p3-mass-flight\\blender-measure-1\\FloatL.json",
+          "sha256": "09047b7315d85542dafb65bb503374cd93dea88f8665b59a830cabc5a9f24cf8",
+          "volume_m3": 0.15998375399160558,
+          "bmesh_volume_m3": 0.15998374826854125,
+          "volume_centroid_m": [
+            0.08006472886747006,
+            -4.400002058076546,
+            -0.478049872911321
+          ],
+          "bounds_m": [
+            [
+              -0.7000000000000001,
+              -4.625,
+              -0.7000000095367431
+            ],
+            [
+              0.9,
+              -4.175,
+              -0.30000000953674316
+            ]
+          ],
+          "vertices": 1232,
+          "triangles": 2460,
+          "nonmanifold_edges": 0,
+          "inconsistent_winding_edges": 0
+        },
+        "FloatR": {
+          "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p3-mass-flight\\blender-measure-1\\FloatR.json",
+          "sha256": "83d7983754a6207bc73b704c74b9d29d5ccf57a04a076ab3083bf513e8d29eef",
+          "volume_m3": 0.15998375399160567,
+          "bmesh_volume_m3": 0.15998374833001502,
+          "volume_centroid_m": [
+            0.0800647288674678,
+            4.399997941923459,
+            -0.47804987291132034
+          ],
+          "bounds_m": [
+            [
+              -0.7000000000000001,
+              4.175,
+              -0.7000000095367431
+            ],
+            [
+              0.9,
+              4.625,
+              -0.30000000953674316
+            ]
+          ],
+          "vertices": 1232,
+          "triangles": 2460,
+          "nonmanifold_edges": 0,
+          "inconsistent_winding_edges": 0
+        }
+      },
+      "whole_game_acceptance": false,
+      "result": "MEASURED",
+      "geometry_mutated": false,
+      "source_preserved": true,
+      "objects": 86
+    }
+  },
+  "isError": false
+}

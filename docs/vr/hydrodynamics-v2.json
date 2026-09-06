@@ -1,0 +1,14 @@
+{
+  "schema": "aircraft-hydrodynamics-v2",
+  "version": 2,
+  "status": "Candidate measured float-volume correction; complete hull displacement and dynamic acceptance pending",
+  "asset": "/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft",
+  "before_sha256": "5451ed0825be6662cbfca45fac879c6f86c750405d315614a3d29be93d2075ef",
+  "source_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+  "measurement": "gates/p3-mass-flight/blender-measure-1/result.json",
+  "float_volume_m3": {
+    "FloatL": 0.15998375399160558,
+    "FloatR": 0.15998375399160567
+  },
+  "scope": "Replace two obsolete 0.08 m3 tip-float volumes with their independently checked enclosed mesh volumes. Preserve panel height/position/area, hull panels, pressure/drag, engine, mass, COM and inertia. Approximate point immersion remains; this is not a complete geometry displacement model."
+}

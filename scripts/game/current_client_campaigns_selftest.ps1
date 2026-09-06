@@ -67,6 +67,8 @@ function New-ReaderFixture([string]$Scenario) {
         $native.index.tests[0].fullTestPath=$contract.identity
         $native.client=[pscustomobject]@{test=$contract.identity;run_id=$runId;pid=4321;result='PASS';failure='';whole_game_acceptance=$false;
             aircraft_class='/Script/SeaplaneVR.SeaplaneAircraft';body_class='/Script/SeaplaneVR.SeaplaneAircraftBodyComponent';physics_body_detached=$true;canonical_flight_smoke_unchanged=$true;
+            aircraft_data_asset='/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft';mass_properties_valid=$true;mass_properties_version=1;body_mass_kg=1400;
+            max_engine_rpm=1900;observed_engine_fuel_limited=$false;observed_engine_overspeed=$false;
             target_reached_s=35;circuit_completed_s=110;engine_cut_s=110;stable_landing_s=160;simulation_elapsed_s=160;wall_elapsed_s=100;
             max_speed_mps=50;max_altitude_m=120;min_altitude_m=0;max_pitch_deg=12;circuit_degrees=360;observed_completed_records=1000;last_callback_sequence=1001;max_physics_step_s=0.005}
     }
@@ -128,6 +130,26 @@ try {
         Assert-JourneyEvidence ($answer.state -cne 'PASS') "Incorrect acceptance: $case"
         if($case -ceq 'native_failure'){Assert-JourneyEvidence ($answer.state -ceq 'FAIL' -and $answer.value -ceq 'CURRENT_FAIL') "Native failure lost: $($answer.reason)"}
         $script:checks++;Write-Output "PASS $case"
+    }
+    foreach($case in @('data_absent','data_substituted','mass_invalid','mass_version','mass_nonfinite','mass_zero','rpm_string','rpm_negative','fuel_limit','overspeed','data_unbound')) {
+        $f=New-ReaderFixture Chaos
+        switch($case) {
+            data_absent {$f.native.client.PSObject.Properties.Remove('aircraft_data_asset')}
+            data_substituted {$f.native.client.aircraft_data_asset='/Script/SourceDefaults'}
+            mass_invalid {$f.native.client.mass_properties_valid=$false}
+            mass_version {$f.native.client.mass_properties_version=0}
+            mass_nonfinite {$f.native.client.body_mass_kg=[double]::NaN}
+            mass_zero {$f.native.client.body_mass_kg=0}
+            rpm_string {$f.native.client.max_engine_rpm='1900'}
+            rpm_negative {$f.native.client.max_engine_rpm=-1}
+            fuel_limit {$f.native.client.observed_engine_fuel_limited=$true}
+            overspeed {$f.native.client.observed_engine_overspeed=$true}
+            data_unbound {$f.manifest.inputs=@($f.manifest.inputs | Where-Object {$_.path -notlike '*DA_JourneyFixtureAircraft.uasset'})}
+        }
+        Refresh-ControlOutput $f $f.outputs[4] $f.native.client
+        $answer=Read-CurrentClientCampaign $f.root Chaos $f.selection
+        Assert-JourneyEvidence ($answer.state -cne 'PASS') "Incorrect Chaos acceptance: $case"
+        $script:checks++;Write-Output "PASS Chaos $case"
     }
     $utc=Convert-CampaignUtc '2026-09-06T01:12:04Z';$typed=Convert-CampaignUtc ([DateTime]::SpecifyKind([DateTime]'2026-09-06T01:12:04',[DateTimeKind]::Utc))
     Assert-JourneyEvidence ($utc -eq $typed -and (Convert-CampaignUtc '2026-09-06T11:12:04+10:00') -eq $utc) 'UTC/string/typed/offset parsing differs';$script:checks++

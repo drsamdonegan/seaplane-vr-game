@@ -78,7 +78,10 @@ function Assert-CampaignScene([string]$Root,$Manifest,$Contract,$Inputs) {
     $projectDir=Join-Path $Root 'unreal/SeaplaneVR'
     $mapPath=Join-Path $projectDir ('Content/'+$Contract.map.Substring(6)+'.umap')
     Assert-CampaignBound $Inputs $mapPath
-    if($Contract.scenario -ceq 'Chaos'){return} # Native test itself rejects wrong map/GameMode and any fixture simulation collider.
+    if($Contract.scenario -ceq 'Chaos') {
+        Assert-CampaignBound $Inputs (Join-Path $projectDir 'Content/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.uasset')
+        return # Native test also verifies the loaded full mass profile and rejects unexpected simulation colliders.
+    }
     $fixturePath=Get-CampaignPath $Root $Manifest.fixture_audit
     Assert-CampaignBound $Inputs $fixturePath
     $fixture=Get-Content -LiteralPath $fixturePath -Raw -ErrorAction Stop | ConvertFrom-Json
@@ -155,6 +158,19 @@ function Assert-ChaosCampaignCompletion($Index,$Client,[string]$Log,$Manifest,[s
         $Client.canonical_flight_smoke_unchanged -is [bool] -and $Client.canonical_flight_smoke_unchanged -and
         $Client.aircraft_class -ceq '/Script/SeaplaneVR.SeaplaneAircraft' -and
         $Client.body_class -ceq '/Script/SeaplaneVR.SeaplaneAircraftBodyComponent') 'Chaos production body/teardown mismatch'
+    Assert-JourneyFields $Client @('aircraft_data_asset','mass_properties_valid','mass_properties_version','body_mass_kg',
+        'max_engine_rpm','observed_engine_fuel_limited','observed_engine_overspeed')
+    Assert-JourneyEvidence ($Client.aircraft_data_asset -ceq '/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft' -and
+        $Client.mass_properties_valid -is [bool] -and $Client.mass_properties_valid -and
+        (Test-CampaignInteger $Client.mass_properties_version) -and $Client.mass_properties_version -eq 1) 'Chaos saved production mass profile missing/invalid'
+    foreach($key in @('body_mass_kg','max_engine_rpm')) {
+        $value=$Client.$key
+        Assert-JourneyEvidence (($value -is [double] -or $value -is [long] -or $value -is [int] -or $value -is [decimal]) -and
+            -not [double]::IsNaN([double]$value) -and -not [double]::IsInfinity([double]$value) -and $value -gt 0) "Invalid Chaos mass/powerplant evidence: $key"
+    }
+    foreach($key in @('observed_engine_fuel_limited','observed_engine_overspeed')) {
+        Assert-JourneyEvidence ($Client.$key -is [bool] -and -not $Client.$key) "Chaos completed observations reported engine intervention: $key"
+    }
     # The native test owns the flight assertions; retain its actual completed trajectory as a required producer.
     Assert-JourneyEvidence ($Client.target_reached_s -gt 0 -and $Client.circuit_completed_s -gt $Client.target_reached_s -and
         $Client.engine_cut_s -ge $Client.circuit_completed_s -and $Client.stable_landing_s -gt $Client.engine_cut_s -and

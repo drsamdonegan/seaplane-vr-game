@@ -93,13 +93,15 @@ struct FJourney
     Pilot::FState Driver;
     TSharedRef<FJsonObject> Evidence = MakeShared<FJsonObject>();
     FString Directory, Failure;
-    FString Csv = TEXT("simulation_elapsed_s,completed_s,callback,body_generation,epoch,physics_dt_s,observed_dt_s,phase,x_m,y_m,z_m,speed_mps,vz_mps,pitch_deg,roll_deg,heading_deg,alpha_deg,beta_deg,wet_panels,thrust_n,lift_n,buoyancy_n,planing_n,water_drag_n,clamped_panels,circuit_deg,next_pitch_command,next_roll_command,next_yaw_command,next_throttle_command,next_engine,target_pitch_deg,target_roll_deg\n");
+    FString Csv = TEXT("simulation_elapsed_s,completed_s,callback,body_generation,epoch,physics_dt_s,observed_dt_s,phase,x_m,y_m,z_m,speed_mps,vz_mps,pitch_deg,roll_deg,heading_deg,alpha_deg,beta_deg,wet_panels,thrust_n,lift_n,buoyancy_n,planing_n,water_drag_n,clamped_panels,circuit_deg,next_pitch_command,next_roll_command,next_yaw_command,next_throttle_command,next_engine,target_pitch_deg,target_roll_deg,engine_rpm,engine_mode,brake_power_w,engine_fuel_limited,engine_overspeed,com_altitude_m\n");
     double WallStart = FPlatformTime::Seconds(), LastFreshWall = WallStart;
     double Origin = -1.0, PreviousCompleted = -1.0, Elapsed = 0.0;
     double TargetAt = -1.0, CircuitAt = -1.0, CutAt = -1.0, StableWetAt = -1.0, LandedAt = -1.0;
     double MaxObservedDt = 0, MaxPhysicsDt = 0;
     uint64 Generation = 0, Epoch = 0, LastSequence = 0, ObservedRecords = 0;
     float MaxSpeed = 0, MaxAltitude = -1.0e9f, MinAltitude = 1.0e9f, MaxPitch = -1.0e9f;
+    double MaxEngineRpm = 0;
+    bool bObservedFuelLimited = false, bObservedOverspeed = false;
     int32 ClampedPanels = 0;
     bool bSpawned = false, bArmed = false, bAirborne = false, bNonFinite = false;
 
@@ -120,7 +122,7 @@ struct FJourney
         Test->TestTrue(TEXT("actual completed 6DOF flight reached 40m/s AND 100m by 60 simulation seconds"), bTarget);
         Test->TestTrue(TEXT("airborne heading completed an observed 360 degree circuit"), bAirborne && bCircuit);
         Test->TestTrue(TEXT("engine-off return has two seconds of stable wet contact by 170 simulation seconds"), bLanded);
-        Test->TestTrue(TEXT("CG never below -3m"), ObservedRecords > 0 && MinAltitude >= FloorAltitude);
+        Test->TestTrue(TEXT("Centre of mass never below -3m"), ObservedRecords > 0 && MinAltitude >= FloorAltitude);
         Test->TestTrue(TEXT("nose-up command raised the nose above 5 degrees"), MaxPitch > 5.0f);
         Test->TestTrue(TEXT("real Chaos callback sequence exceeded 100"), LastSequence > 100);
         Test->TestFalse(TEXT("no nonfinite flight state"), bNonFinite);
@@ -143,6 +145,9 @@ struct FJourney
         Evidence->SetNumberField(TEXT("circuit_completed_s"), CircuitAt);
         Evidence->SetNumberField(TEXT("engine_cut_s"), CutAt);
         Evidence->SetNumberField(TEXT("stable_landing_s"), LandedAt);
+        Evidence->SetNumberField(TEXT("max_engine_rpm"),MaxEngineRpm);
+        Evidence->SetBoolField(TEXT("observed_engine_fuel_limited"),bObservedFuelLimited);
+        Evidence->SetBoolField(TEXT("observed_engine_overspeed"),bObservedOverspeed);
         Evidence->SetNumberField(TEXT("max_speed_mps"), MaxSpeed);
         Evidence->SetNumberField(TEXT("max_altitude_m"), MaxAltitude);
         Evidence->SetNumberField(TEXT("min_altitude_m"), MinAltitude);
@@ -188,8 +193,12 @@ bool Initialize(UWorld* World, FJourney& State)
         ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
     if (!Plane) { State.Failure = TEXT("could not spawn production aircraft"); return false; }
     State.Aircraft = Plane; State.World = World;
-    // Explicit source-default production Data; no test force, lift, inertia or mass overrides.
-    Plane->Data = NewObject<USeaplaneAircraftDataAsset>(Plane, TEXT("ChaosJourneyProductionData"));
+    // Use the saved journey data, including authored COM/full inertia and powerplant.
+    // No test force, lift, inertia, mass or damping overrides.
+    Plane->Data = LoadObject<USeaplaneAircraftDataAsset>(nullptr,
+        TEXT("/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft"));
+    if (!Plane->Data || !Plane->Data->MassProperties.bEnabled || Plane->Data->MassProperties.Version!=1)
+    { State.Failure=TEXT("saved production aircraft with authored mass profile required"); return false; }
     Plane->FinishSpawning(Spawn);
     Plane->GetScriptedPilot()->Stop();
     Neutral(Plane->GetInputRouter());
@@ -201,6 +210,14 @@ bool Initialize(UWorld* World, FJourney& State)
         || BI->bLockXTranslation || BI->bLockYTranslation || BI->bLockZTranslation
         || BI->bLockXRotation || BI->bLockYRotation || BI->bLockZRotation)
     { State.Failure = TEXT("aircraft is not the unlocked managed Chaos 6DOF production body"); return false; }
+    if (!Body->VerifyMassProperties(Plane->Data->MassKg,Error))
+    { State.Failure=TEXT("native production mass mismatch: ")+Error; return false; }
+    const auto NativeMass=Body->GetNativeMassProperties();
+    State.Evidence->SetStringField(TEXT("aircraft_data_asset"),Plane->Data->GetPathName());
+    State.Evidence->SetBoolField(TEXT("mass_properties_valid"),NativeMass.bValid);
+    State.Evidence->SetNumberField(TEXT("mass_properties_version"),Plane->Data->MassProperties.Version);
+    State.Evidence->SetStringField(TEXT("native_mass_frame_local"),NativeMass.MassFrameLocal.ToString());
+    State.Evidence->SetStringField(TEXT("native_principal_inertia_kg_m2"),NativeMass.PrincipalInertiaKgm2.ToString());
     State.Evidence->SetStringField(TEXT("aircraft_class"), Plane->GetClass()->GetPathName());
     State.Evidence->SetStringField(TEXT("body_class"), Body->GetClass()->GetPathName());
     State.Evidence->SetNumberField(TEXT("body_mass_kg"), Body->GetMass());
@@ -327,12 +344,19 @@ bool FRunSeaplaneChaosJourney::Update()
     }
     else Neutral(Plane->GetInputRouter());
     const FVector P = T.CompletedBodyWorld.GetLocation() * 0.01;
-    State->Csv += FString::Printf(TEXT("%.6f,%.9f,%llu,%llu,%llu,%.9f,%.9f,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%.3f,%.3f,%.3f,%.3f,%.3f,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%.6f,%.6f\n"),
+    State->Csv += FString::Printf(TEXT("%.6f,%.9f,%llu,%llu,%llu,%.9f,%.9f,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%.3f,%.3f,%.3f,%.3f,%.3f,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%.6f,%.6f,%.9f,%d,%.6f,%d,%d,%.6f\n"),
         State->Elapsed, T.CompletedSimulationTimeSeconds, Step.CallbackSequence, Step.BodyGeneration, Step.Epoch, Step.DeltaSeconds, Dt,
         static_cast<int32>(State->Driver.Phase), P.X, P.Y, P.Z, T.AirspeedMps, T.VelocityWorldMps.Z, T.PitchDeg, T.RollDeg,
         T.HeadingDeg, T.AlphaDeg, T.BetaDeg, T.WetProbes, T.ThrustN, T.LiftN, T.BuoyancyN, T.PlaningLiftN,
         T.WaterFormAndSkinDragN, T.ClampedWaterPanels, State->Driver.CircuitProgress,
-        Command.Pitch, Command.Roll, Command.Yaw, Command.Throttle, Command.bEngine ? 1 : 0, Command.TargetPitch, Command.TargetRoll);
+        Command.Pitch, Command.Roll, Command.Yaw, Command.Throttle, Command.bEngine ? 1 : 0, Command.TargetPitch, Command.TargetRoll,
+        T.EngineRpm,T.EngineMode,T.BrakePowerW,T.bEngineFuelLimited?1:0,T.bEngineOverspeed?1:0,T.AltitudeM);
+    State->MaxEngineRpm=FMath::Max(State->MaxEngineRpm,T.EngineRpm);
+    State->bObservedFuelLimited|=T.bEngineFuelLimited; State->bObservedOverspeed|=T.bEngineOverspeed;
+    if (!FMath::IsFinite(T.EngineRpm) || T.EngineRpm<0 || !FMath::IsFinite(T.BrakePowerW))
+        return Fail(TEXT("nonfinite/invalid completed powerplant observation"));
+    if (State->bObservedFuelLimited || State->bObservedOverspeed)
+        return Fail(TEXT("engine overspeed/fuel intervention observed; not accepted flight"));
     const bool bStableWet = State->TargetAt >= 0 && State->CircuitAt >= 0 && State->CutAt >= 0
         && State->Elapsed - State->CutAt >= 5 && T.AltitudeM < 3 && T.WetProbes > 0
         && FMath::Abs(T.VelocityWorldMps.Z) <= 1.5 && FMath::Abs(T.RollDeg) <= 10
@@ -374,7 +398,7 @@ bool FSeaplaneFlightChaosJourney::RunTest(const FString&)
     State->Evidence->SetStringField(TEXT("engine_version"), FEngineVersion::Current().ToString());
     State->Evidence->SetNumberField(TEXT("pid"), FPlatformProcess::GetCurrentProcessId());
     State->Evidence->SetStringField(TEXT("time_origin_policy"), TEXT("first observed completed physics boundary before applying engine power; completed time drives all pilot and flight deadlines"));
-    State->Evidence->SetStringField(TEXT("driver"), TEXT("feedback_circuit_v1_engine_off_approach; ordinary production router commands only"));
+    State->Evidence->SetStringField(TEXT("driver"), TEXT("feedback_circuit_v2_production_data_speed_pi_engine_off_approach; ordinary production router commands only"));
     UGameplayStatics::OpenLevel(World, FName(JourneyTestMap), true, Mode);
     ADD_LATENT_AUTOMATION_COMMAND(FRunSeaplaneChaosJourney(this, State));
     return true;

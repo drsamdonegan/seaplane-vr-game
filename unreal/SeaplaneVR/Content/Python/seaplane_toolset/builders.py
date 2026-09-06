@@ -835,6 +835,21 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def aircraft_float_volume(mode: str, run_id: str) -> str:
+        """Inspect/apply/audit only the two measured float volumes on the saved aircraft data."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_aircraft_floats', SCRIPT_ROOT / 'hydrostatics' / 'unreal_floats.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def audit_instrument_binding(run_id: str) -> str:
         """Read-only actual production panel/needles/data binding; no asset or scene changes."""
         _identifier(run_id)
