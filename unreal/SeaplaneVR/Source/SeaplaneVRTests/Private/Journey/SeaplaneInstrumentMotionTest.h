@@ -13,7 +13,7 @@
 
 namespace
 {
-// Actual saved bindings: gates/mcp/p3-instrument-binding-1/result.json.
+// Actual saved bindings: gates/mcp/p3-tachometer-apply-1/result.json.
 // Dry, zero-gravity component fixture. This verifies solved motion -> real
 // presenter/meshes, not world tick scheduling, pixels, flight or headset use.
 bool TestInstrumentComponentMotion(FAutomationTestBase& Test)
@@ -35,16 +35,17 @@ bool TestInstrumentComponentMotion(FAutomationTestBase& Test)
         if (!Test.TestNotNull(TEXT("Actual production aircraft data"),Aircraft->Data.Get())) return false;
         struct FPart { const TCHAR* Name; const TCHAR* Tag; const TCHAR* Mesh; FVector Position; };
         const FPart Parts[]{
-            {TEXT("Panel"),TEXT("seaplane-part:Panel"),TEXT("/Game/SeaplaneVR/Aircraft/InstrumentLettering_V1/Panel.Panel"),FVector(160,0,69.99999904632568)},
+            {TEXT("Panel"),TEXT("seaplane-part:Panel"),TEXT("/Game/SeaplaneVR/Aircraft/Tachometer_V1/Panel.Panel"),FVector(160,0,69.99999904632568)},
             {TEXT("Needle_Airspeed"),TEXT("seaplane-instrument:Airspeed"),TEXT("/Game/SeaplaneVR/Aircraft/Instruments_V1/Needle_Airspeed.Needle_Airspeed"),FVector(.4846038818359375,-20.5,6.879356384277344)},
             {TEXT("Needle_Altitude"),TEXT("seaplane-instrument:Altitude"),TEXT("/Game/SeaplaneVR/Aircraft/Instruments_V1/Needle_Altitude.Needle_Altitude"),FVector(.4846038818359375,20.5,6.879356384277344)},
             {TEXT("Needle_VerticalSpeed"),TEXT("seaplane-instrument:VerticalSpeed"),TEXT("/Game/SeaplaneVR/Aircraft/Instruments_V1/Needle_VerticalSpeed.Needle_VerticalSpeed"),FVector(-5.71539306640625,-20.5,-3.8593597412109375)},
             {TEXT("Needle_Heading"),TEXT("seaplane-instrument:Heading"),TEXT("/Game/SeaplaneVR/Aircraft/Instruments_V1/Needle_Heading.Needle_Heading"),FVector(-5.71539306640625,0,-3.8593597412109375)},
             {TEXT("Needle_Sideslip"),TEXT("seaplane-instrument:Sideslip"),TEXT("/Game/SeaplaneVR/Aircraft/Instruments_V1/Needle_Sideslip.Needle_Sideslip"),FVector(-5.71539306640625,20.5,-3.8593597412109375)},
+            {TEXT("Needle_RPM"),TEXT("seaplane-instrument:RPM"),TEXT("/Game/SeaplaneVR/Aircraft/Tachometer_V1/Needle_RPM.Needle_RPM"),FVector(.4846038818359375,0,6.879356384277344)},
             {TEXT("InstrumentDataFlag"),TEXT("seaplane-instrument:DataFlag"),TEXT("/Game/SeaplaneVR/Aircraft/Instruments_V1/InstrumentDataFlag.InstrumentDataFlag"),FVector(-2.857879638671875,0,1.6500015258789062)}
         };
-        UStaticMeshComponent* Components[7]{};
-        for (int32 I=0;I<7;++I)
+        UStaticMeshComponent* Components[8]{};
+        for (int32 I=0;I<8;++I)
         {
             auto* Mesh=LoadObject<UStaticMesh>(nullptr,Parts[I].Mesh);
             if (!Test.TestNotNull(Parts[I].Mesh,Mesh)) return false;
@@ -62,7 +63,7 @@ bool TestInstrumentComponentMotion(FAutomationTestBase& Test)
         Body->SetEnableGravity(false);Body->SetWorldLocation(FVector(0,0,10000));
         Flight->Configure(Body,Aircraft->Data,Router,nullptr);
         Presenter->RegisterComponent();Presenter->RegisterAllComponentTickFunctions(true);Presenter->BeginPlay();
-        if (!Test.TestTrue(TEXT("Real presenter initializes seven saved meshes"),Presenter->bInstrumentsReady)) return false;
+        if (!Test.TestTrue(TEXT("Real presenter initializes eight saved meshes"),Presenter->bInstrumentsReady)) return false;
         auto* Scene=World->GetPhysicsScene();const auto* Settings=GetDefault<UPhysicsSettings>();
         auto Tick=[&](float Dt)
         {
@@ -74,8 +75,8 @@ bool TestInstrumentComponentMotion(FAutomationTestBase& Test)
         };
         Tick(1.f/90);Tick(1.f/90);
         const FVector Start=Body->GetComponentLocation();
-        double Minimum[5],Maximum[5],RotationTravel[5]{};FQuat Previous[5];
-        for (int32 I=0;I<5;++I)
+        double Minimum[6],Maximum[6],RotationTravel[6]{};FQuat Previous[6];
+        for (int32 I=0;I<6;++I)
         { Minimum[I]=1e20;Maximum[I]=-1e20;Previous[I]=Components[I+1]->GetRelativeRotation().Quaternion(); }
         int32 Observations=0;
         for (int32 Frame=0;Frame<1080;++Frame)
@@ -90,11 +91,11 @@ bool TestInstrumentComponentMotion(FAutomationTestBase& Test)
             if (!Presenter->bInstrumentsReady || !Presenter->bInstrumentDataValid || !T.bCompletedPhysicsValid)
             { Test.AddError(FString::Printf(TEXT("Actual instrument motion failed at frame%d: %s"),Frame,*Presenter->InstrumentError));return false; }
             const double Expected[]{double(T.AirspeedMps)*3600/1852,double(T.AltitudeM)/.3048,
-                T.VelocityWorldMps.Z*60/.3048,FMath::Fmod(double(T.HeadingDeg)+360,360),double(T.BetaDeg)};
-            const double Actual[]{Presenter->AirspeedKnots,Presenter->AltitudeFeet,Presenter->VerticalSpeedFpm,Presenter->HeadingDeg,Presenter->SideslipDeg};
+                T.VelocityWorldMps.Z*60/.3048,FMath::Fmod(double(T.HeadingDeg)+360,360),double(T.BetaDeg),double(T.EngineRpm)};
+            const double Actual[]{Presenter->AirspeedKnots,Presenter->AltitudeFeet,Presenter->VerticalSpeedFpm,Presenter->HeadingDeg,Presenter->SideslipDeg,Presenter->EngineRpm};
             const double Angles[]{225-270*FMath::Clamp(Expected[0]/160,0.,1.),225-270*FMath::Clamp(Expected[1]/6000,0.,1.),
-                225-270*FMath::Clamp((Expected[2]+2000)/4000,0.,1.),90-Expected[3],160-140*FMath::Clamp((Expected[4]+30)/60,0.,1.)};
-            for (int32 I=0;I<5;++I)
+                225-270*FMath::Clamp((Expected[2]+2000)/4000,0.,1.),90-Expected[3],160-140*FMath::Clamp((Expected[4]+30)/60,0.,1.),225-.09*FMath::Clamp(Expected[5],0.,3000.)};
+            for (int32 I=0;I<6;++I)
             {
                 auto* C=Components[I+1];
                 const FQuat Rotation(FVector(FMath::Sqrt(3.)/2,0,-.5),FMath::DegreesToRadians(Angles[I]));
@@ -107,12 +108,12 @@ bool TestInstrumentComponentMotion(FAutomationTestBase& Test)
                 RotationTravel[I]+=FMath::RadiansToDegrees(Previous[I].AngularDistance(C->GetRelativeRotation().Quaternion()));
                 Previous[I]=C->GetRelativeRotation().Quaternion();
             }
-            if (Components[6]->IsVisible() || !Components[6]->bHiddenInGame)
+            if (Components[7]->IsVisible() || !Components[7]->bHiddenInGame)
             { Test.AddError(TEXT("Valid actual motion left DATA INOP visible"));return false; }
             ++Observations;
         }
         Test.TestTrue(TEXT("Real multi-axis body motion observed"),FVector::Dist(Body->GetComponentLocation(),Start)>1000);
-        for (int32 I=0;I<5;++I)
+        for (int32 I=0;I<6;++I)
         {
             Test.TestTrue(*FString::Printf(TEXT("Instrument%d traverses an actual needle range"),I),RotationTravel[I]>.1);
             Test.AddInfo(FString::Printf(TEXT("INSTRUMENT_MOTION_RANGE index=%d min=%.6f max=%.6f needle_travel_deg=%.6f"),I,Minimum[I],Maximum[I],RotationTravel[I]));
@@ -121,8 +122,8 @@ bool TestInstrumentComponentMotion(FAutomationTestBase& Test)
         const uint64 BeforeSequence=Flight->GetCompletedPhysicsStep().CallbackSequence;
         // Stall the real producer instead of forging a telemetry failure.
         Presenter->TickComponent(.3f,LEVELTICK_All,nullptr);Presenter->TickComponent(.21f,LEVELTICK_All,nullptr);
-        bool bHidden=!Presenter->bInstrumentDataValid && Components[6]->IsVisible() && !Components[6]->bHiddenInGame;
-        for (int32 I=1;I<=5;++I) bHidden &= !Components[I]->IsVisible() && Components[I]->bHiddenInGame;
+        bool bHidden=!Presenter->bInstrumentDataValid && Components[7]->IsVisible() && !Components[7]->bHiddenInGame;
+        for (int32 I=1;I<=6;++I) bHidden &= !Components[I]->IsVisible() && Components[I]->bHiddenInGame;
         Test.TestTrue(TEXT("Awake producer stall hides needles and shows DATA INOP"),bHidden);
         Test.TestTrue(TEXT("Presenter leaves controls and completed body motion unchanged"),
             Body->GetPhysicsLinearVelocity().Equals(BeforeVelocity,0) && Body->GetPhysicsAngularVelocityInRadians().Equals(BeforeAngular,0)
@@ -130,7 +131,20 @@ bool TestInstrumentComponentMotion(FAutomationTestBase& Test)
         Flight->RequestNeutralReset();Tick(1.f/90);
         Test.TestTrue(TEXT("Actual neutral reset restores instruments before controls rearm"),
             Presenter->bInstrumentDataValid && !Flight->GetTelemetry().bControlsReady && !Router->IsEngineRunning());
-        Tick(1.f/90);
+        const double CoastStart=Presenter->EngineRpm;
+        Test.TestTrue(TEXT("Neutral reset retains actual moving shaft on tachometer"),CoastStart>5 && FMath::Abs(CoastStart-Flight->GetTelemetry().EngineRpm)<1e-6);
+        for (int32 Frame=0;Frame<180;++Frame)
+        {
+            Tick(1.f/90);
+            const double Rpm=Flight->GetTelemetry().EngineRpm;
+            const FQuat Expected(FVector(FMath::Sqrt(3.)/2,0,-.5),FMath::DegreesToRadians(225-.09*FMath::Clamp(Rpm,0.,3000.)));
+            if (!Presenter->bInstrumentDataValid || FMath::Abs(Presenter->EngineRpm-Rpm)>1e-6
+                || Components[6]->GetRelativeRotation().Quaternion().AngularDistance(Expected)>1e-6
+                || Router->IsEngineRunning())
+            { Test.AddError(TEXT("Tachometer failed actual engine-off coast observation"));return false; }
+        }
+        Test.TestTrue(TEXT("Engine-off shaft speed changes after reset without a visual zero snap"),FMath::Abs(CoastStart-Presenter->EngineRpm)>10);
+        Test.AddInfo(FString::Printf(TEXT("TACHOMETER_COAST start_rpm=%.6f end_rpm=%.6f observations=180"),CoastStart,Presenter->EngineRpm));
         Test.TestTrue(TEXT("Later completed frame retains recovered instrument data"),Presenter->bInstrumentDataValid && Flight->GetTelemetry().bControlsReady);
         if (!Test.HasAnyErrors()) Test.AddInfo(FString::Printf(TEXT("INSTRUMENT_COMPONENT_MOTION_PASS observations=%d input=production_router gravity=0 pixel_or_device_acceptance=false"),Observations));
         return !Test.HasAnyErrors();

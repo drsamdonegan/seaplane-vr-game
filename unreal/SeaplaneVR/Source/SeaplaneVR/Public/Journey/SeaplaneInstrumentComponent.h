@@ -26,6 +26,7 @@ public:
     UPROPERTY(Transient, BlueprintReadOnly, Category="Instruments") double VerticalSpeedFpm = 0;
     UPROPERTY(Transient, BlueprintReadOnly, Category="Instruments") double HeadingDeg = 0;
     UPROPERTY(Transient, BlueprintReadOnly, Category="Instruments") double SideslipDeg = 0;
+    UPROPERTY(Transient, BlueprintReadOnly, Category="Instruments") double EngineRpm = 0;
 
 private:
     TWeakObjectPtr<ASeaplaneJourneyAircraft> Aircraft;

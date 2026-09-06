@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "EXPORTED_REOPENED_SOURCE_UNCHANGED",
+  "acceptance_eligible": false,
+  "candidate_sha256": "8f8f7fafd98b5ad1cdd111ea983140dc3654302aeec6db627c59f8706c5f880e",
+  "blend_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+  "exporter_sha256": "0d62adedba14ef3e424b147ee5c445a49a57c14799a3dbf4537c998862d9923b",
+  "exports": [
+    {
+      "origin_source_cm": [
+        160.0,
+        0.0,
+        85.0
+      ],
+      "panel_relative_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "vertices": 21232,
+      "polygons": 14676,
+      "name": "Panel",
+      "file": "artifacts\\aircraft\\tachometer-v1\\cycle-1\\exports-1\\Panel.fbx",
+      "sha256": "1628a448bff4179b7eedb2c9b3d6e773f668a71862ad490f8f319291fb361d51",
+      "expected_arrays": "artifacts\\aircraft\\tachometer-v1\\cycle-1\\exports-1\\Panel-expected.npz",
+      "expected_arrays_sha256": "e20c7dc87d257da8e1bf4de4d8e420158f0adbc081cf634391daba86c376d855",
+      "triangles": 23168,
+      "material_slots": [
+        "M_Cockpit_PanelPaint",
+        "M_Cockpit_Steel",
+        "M_Cockpit_Dial",
+        "M_Cockpit_Markings",
+        "M_Cockpit_Red"
+      ],
+      "used_sections": 5,
+      "bounds_unreal_cm": [
+        [
+          -8.582531929016113,
+          -48.19015884399414,
+          -31.950000762939453
+        ],
+        [
+          8.582531929016113,
+          48.19015884399414,
+          13.615381240844727
+        ]
+      ],
+      "geometry_space": "part-local cm; X forward; Blender Y reflected exactly once by Unreal FBX import",
+      "collision": "None",
+      "lods": 1,
+      "uv_channels": 1,
+      "uv_contract": "Metric face projection,10cm/tile; overlaps intentional, no baked atlas"
+    },
+    {
+      "origin_source_cm": [
+        160.48460388183594,
+        0.0,
+        91.87935638427734
+      ],
+      "panel_relative_unreal_cm": [
+        0.4846038818359375,
+        -0.0,
+        6.879356384277344
+      ],
+      "vertices": 8,
+      "polygons": 6,
+      "name": "Needle_RPM",
+      "file": "artifacts\\aircraft\\tachometer-v1\\cycle-1\\exports-1\\Needle_RPM.fbx",
+      "sha256": "3aa4186225e9e2db6007cc91355c13940b2f4325aecd0cabeef1b04056de8234",
+      "expected_arrays": "artifacts\\aircraft\\tachometer-v1\\cycle-1\\exports-1\\Needle_RPM-expected.npz",
+      "expected_arrays_sha256": "36b1251c731e00bca9e98129741476f21c25d4396185690fa2c15dfdb9bc06a1",
+      "triangles": 12,
+      "material_slots": [
+        "M_Cockpit_Red"
+      ],
+      "used_sections": 1,
+      "bounds_unreal_cm": [
+        [
+          -0.060310885310173035,
+          -0.6000000238418579,
+          -0.06946152448654175
+        ],
+        [
+          0.060310885310173035,
+          3.640000104904175,
+          0.06946152448654175
+        ]
+      ],
+      "geometry_space": "part-local cm; X forward; Blender Y reflected exactly once by Unreal FBX import",
+      "collision": "None",
+      "lods": 1,
+      "uv_channels": 1,
+      "uv_contract": "Metric face projection,10cm/tile; overlaps intentional, no baked atlas"
+    }
+  ]
+}

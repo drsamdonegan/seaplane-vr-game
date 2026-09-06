@@ -4,9 +4,9 @@
 
 namespace SeaplaneInstruments
 {
-enum EInstrument : uint8 { Airspeed, Altitude, VerticalSpeed, Heading, Sideslip, Count };
+enum EInstrument : uint8 { Airspeed, Altitude, VerticalSpeed, Heading, Sideslip, RPM, Count };
 
-// Values and face angles match scripts/game/instruments/panel.json. These are
+// Values and face angles match panel.json and tachometer.json. These are
 // current still-air / world-zero-datum instruments, not a pitot/static model.
 struct FReadings
 {
@@ -21,20 +21,22 @@ inline double Sweep(double Value, double Min, double Max, double Start, double E
 
 inline bool Read(const FSeaplaneFlightTelemetry& T, FReadings& Out)
 {
-    const double Values[]{T.AirspeedMps, T.AltitudeM, T.VelocityWorldMps.Z, T.HeadingDeg, T.BetaDeg};
+    const double Values[]{T.AirspeedMps, T.AltitudeM, T.VelocityWorldMps.Z, T.HeadingDeg, T.BetaDeg, T.EngineRpm};
     for (double V : Values) if (!FMath::IsFinite(V)) return false;
-    if (T.AirspeedMps < 0 || T.VelocityWorldMps.ContainsNaN()) return false;
+    if (T.AirspeedMps < 0 || T.EngineRpm < 0 || T.VelocityWorldMps.ContainsNaN()) return false;
     Out.Values[Airspeed] = double(T.AirspeedMps) * (3600.0 / 1852.0);
     Out.Values[Altitude] = double(T.AltitudeM) / 0.3048;
     Out.Values[VerticalSpeed] = T.VelocityWorldMps.Z * (60.0 / 0.3048);
     Out.Values[Heading] = FMath::Fmod(FMath::Fmod(double(T.HeadingDeg), 360.0) + 360.0, 360.0);
     Out.Values[Sideslip] = T.BetaDeg;
+    Out.Values[RPM] = T.EngineRpm;
     for (double V : Out.Values) if (!FMath::IsFinite(V)) return false;
     Out.AnglesDeg[Airspeed] = Sweep(Out.Values[Airspeed], 0, 160, 225, -45);
     Out.AnglesDeg[Altitude] = Sweep(Out.Values[Altitude], 0, 6000, 225, -45);
     Out.AnglesDeg[VerticalSpeed] = Sweep(Out.Values[VerticalSpeed], -2000, 2000, 225, -45);
     Out.AnglesDeg[Heading] = 90.0 - Out.Values[Heading];
     Out.AnglesDeg[Sideslip] = Sweep(Out.Values[Sideslip], -30, 30, 160, 20);
+    Out.AnglesDeg[RPM] = Sweep(Out.Values[RPM], 0, 3000, 225, -45);
     return true;
 }
 

@@ -4,11 +4,12 @@ Status (2026-09-07): incomplete Unreal development build. The
 [stateful powerplant audit](audits/2026-09-07-powerplant/README.md) records implemented
 shaft-driven thrust, startup/coast, reaction/offset moments, completed RPM/phase and
 freshness-aware propeller interlocks. Numerical and native component/impulse tests
-support this candidate; the authored tachometer, production force-envelope validation
-and complete flight/return remain open. Prior rendered flight evidence predates this
+support this candidate. The [tachometer audit](audits/2026-09-07-tachometer/README.md)
+adds the sixth saved needle and native startup/coast coupling; production force-envelope
+validation and complete flight/return remain open. Prior rendered flight evidence predates this
 force-model revision and cannot accept it.
 
-Current production map is `ff410933…`. Recent canopy normals/palette/culling, dock
+Current production map is `11301bda…`. Recent canopy normals/palette/culling, dock
 materials, gangway and instrument work are retained. The environment still falls
 below the reference target. Neither mandatory milestone is accepted: there is no
 verified current packaged PSVR2 shore-to-flight-and-return journey, nor approved
@@ -1599,8 +1600,8 @@ SOCKET_CameraSpectator
 
 ### 6.5 Cockpit requirements
 
-Current instrument derivative (2026-09-06): `scripts/game/instruments/panel.json` owns the
-authored scale and dial ranges. An opt-in `USeaplaneInstrumentComponent` reads validated
+Current instrument derivative (2026-09-07): `scripts/game/instruments/panel.json` owns the
+first five dial ranges; `tachometer.json` owns the 0–3,000 RPM face and 2,100 RPM warning arc. An opt-in `USeaplaneInstrumentComponent` reads validated
 contact-solved telemetry in PostUpdateWork and moves only separate NoCollision needle meshes.
 The first five channels are speed in knots (currently still-air world-speed magnitude),
 CG altitude in feet above the world's sea-zero datum, climb in ft/min from solved vertical
@@ -1613,14 +1614,14 @@ The component requires scene-completed generation/epoch/sequence/time consistenc
 readings. Disarmed controls still allow instruments; paused worlds hold their last display,
 sleeping bodies may hold a completed sample, and an awake producer with no fresh sample for
 0.5 seconds becomes invalid. Invalid data hides the needles and reveals a DATA INOP placard;
-only a new valid completion restores readings. Engine RPM/fuel states remain unimplemented:
-the RPM face stays INOP and the existing visual propeller spool proxy must never satisfy the
-RPM requirement. The full cockpit requirements below remain open until native runtime,
+only a new valid completion restores readings. The sixth needle reads completed shaft
+EngineRpm directly, including startup/coast and disarmed controls; negative or nonfinite
+RPM invalidates data. It never consumes throttle/thrust reconstruction or a visual spool. The full cockpit requirements below remain open until native runtime,
 seated eye/control clearances, actual PSVR2 readability and visual quality are verified.
 
 The instrument meshes share their owning Panel's culling bounds at BeginPlay. First verify
 that the full360-degree envelope of every needle and the static DATA placard are contained
-in the Panel's own mesh bounds; reject an invalid enclosure. Then update the six child
+in the Panel's own mesh bounds; reject an invalid enclosure. Then update the seven child
 bounds/render transforms. This fixes observed D3D11 hardware-query over-culling of thin
 needles by nearby cockpit parts. Global occlusion culling stays enabled. The check does not
 replace depth testing, mesh placement, moving-range tests or actual stereo visibility.
@@ -1645,6 +1646,16 @@ must restore valid readings before controls rearm. Focused and all9 Journey test
 This manually sequenced fixture does not verify world tick scheduling, moving pixels,
 full flight, physical controls or PSVR2 legibility. No real RPM claim. Retained bindings,
 failed build and native reports: `docs/audits/2026-09-06-instrument-motion/README.md`.
+
+Tachometer checkpoint (2026-09-07): Blender MCP preserves84 source objects and12,874
+Panel polygons while replacing the old RPM lettering and adding a separate needle.
+Unreal MCP imports two Tachometer_V1 meshes and migrates production, gangway and recovery
+maps; fresh full-world audits and all1,081 Content hashes pass. Build1 PASS15.08s;
+PresentationMath now checks six actual needles through1,080 physics observations and
+180 engine-off coast observations (1,547.524185 to585.107522RPM). All27 editor tests pass.
+Native production simulation shows six visible needles/valid completed RPM at rest;
+its nominal-eye image is a stationary diagnostic view. Moving rendered/stereo, cockpit
+finish and aircraft calibration remain open. See `docs/audits/2026-09-07-tachometer/README.md`.
 
 - complete surfaces visible within normal head movement, including footwell and panel backs;
 - no holes or backface exposure at seated eye/IPD extremes;
@@ -1932,8 +1943,9 @@ matches the new reflected defaults. Native component and free-axis impulse evide
 does not replace production mass/inertia, water, trim and full flight validation.
 Neutral epochs cut drive while retaining coast/windmill loads; boarding/gangway/mooring
 must use fresh completed shaft state. Spatial recovery alone initializes a new shaft
-with the new body generation. Completed RPM/phase drives the hub; the tachometer
-mesh remains INOP pending Blender/Unreal MCP authoring and visual verification.
+with the new body generation. Completed RPM/phase drives the hub. The Tachometer_V1 mesh now reads real shaft RPM,
+with native component startup/coast and stationary production rendering verified;
+moving rendered/stereo acceptance remains required.
 Preserve required force-baseline revalidation and all existing campaign caps.
 Implement:
 

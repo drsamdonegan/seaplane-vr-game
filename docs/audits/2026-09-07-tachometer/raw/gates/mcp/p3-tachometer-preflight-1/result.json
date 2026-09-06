@@ -1,0 +1,109 @@
+{
+  "schema": "tachometer-v1",
+  "mode": "PREFLIGHT",
+  "run_id": "p3-tachometer-preflight-1",
+  "pid": 8256,
+  "result": "VERIFIED",
+  "mutation_started": false,
+  "acceptance_eligible": false,
+  "script_sha256": "5ace7052d09c65041e5140ced4b50e2db15ad54f48f57d4490a1fe6927a88420",
+  "maps": {
+    "/Game/SeaplaneVR/Maps/L_Boot": {
+      "bindings": [],
+      "sha256": "4cbb7ed9bc2fa33f04dbc77c0854028358380432fba3fa28993451a8d93db259"
+    },
+    "/Game/SeaplaneVR/Maps/L_FlightTest": {
+      "bindings": [],
+      "sha256": "50cdd0a1b05562495e1443b8890f70f3e88be2c7d4a17f48f9588c3ca3206caf"
+    },
+    "/Game/SeaplaneVR/Maps/L_IntegratedTest": {
+      "bindings": [],
+      "sha256": "89a642059c14db7f86aa2b75f1e9cae5556f48339376a0bddfda1b39364a817b"
+    },
+    "/Game/SeaplaneVR/Maps/L_Island": {
+      "bindings": [],
+      "sha256": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f"
+    },
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1": {
+      "bindings": [
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0",
+          "panel": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Panel",
+          "presenter": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.FlightInstruments",
+          "rpm": null,
+          "instruments": {
+            "seaplane-instrument:DataFlag": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.InstrumentDataFlag",
+            "seaplane-instrument:Airspeed": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Airspeed",
+            "seaplane-instrument:Altitude": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Altitude",
+            "seaplane-instrument:Heading": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Heading",
+            "seaplane-instrument:Sideslip": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Sideslip",
+            "seaplane-instrument:VerticalSpeed": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_VerticalSpeed"
+          }
+        }
+      ],
+      "sha256": "ff410933ff46e82279ddff1ed554f0033dd00a880684194b1fdbe0140ef64ceb"
+    },
+    "/Game/SeaplaneVR/Maps/L_IslandTraversal": {
+      "bindings": [],
+      "sha256": "b9c201d422d26d15e66f13290342845c905fbc22a9bdebfa63504419ab21f859"
+    },
+    "/Game/SeaplaneVR/Maps/L_JourneyClientFixture": {
+      "bindings": [],
+      "sha256": "12cde18511c6aef95a1130893244d4ebf2ff598fa5ab7572dda1d9ef3217faaf"
+    },
+    "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture": {
+      "bindings": [
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0",
+          "panel": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Panel",
+          "presenter": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.FlightInstruments",
+          "rpm": null,
+          "instruments": {
+            "seaplane-instrument:DataFlag": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.InstrumentDataFlag",
+            "seaplane-instrument:Airspeed": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Airspeed",
+            "seaplane-instrument:Altitude": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Altitude",
+            "seaplane-instrument:Heading": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Heading",
+            "seaplane-instrument:Sideslip": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Sideslip",
+            "seaplane-instrument:VerticalSpeed": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_VerticalSpeed"
+          }
+        }
+      ],
+      "sha256": "67342b71feaa9557113d0a28603160fb458f1e07ad24afbbf29a635be3b91a22"
+    },
+    "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture": {
+      "bindings": [
+        {
+          "actor": "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture.L_JourneyRecoveryFixture:PersistentLevel.BP_S21_JourneyFixture_C_0",
+          "panel": "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture.L_JourneyRecoveryFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Panel",
+          "presenter": "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture.L_JourneyRecoveryFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.FlightInstruments",
+          "rpm": null,
+          "instruments": {
+            "seaplane-instrument:DataFlag": "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture.L_JourneyRecoveryFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.InstrumentDataFlag",
+            "seaplane-instrument:Airspeed": "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture.L_JourneyRecoveryFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Airspeed",
+            "seaplane-instrument:Altitude": "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture.L_JourneyRecoveryFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Altitude",
+            "seaplane-instrument:Heading": "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture.L_JourneyRecoveryFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Heading",
+            "seaplane-instrument:Sideslip": "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture.L_JourneyRecoveryFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_Sideslip",
+            "seaplane-instrument:VerticalSpeed": "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture.L_JourneyRecoveryFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Needle_VerticalSpeed"
+          }
+        }
+      ],
+      "sha256": "7087172423cb559fa0d3b0a0eb432c2db3754d6bf402451b4f1aa4eaa28f4fc2"
+    },
+    "/Game/SeaplaneVR/Maps/L_VRDiagnostics": {
+      "bindings": [],
+      "sha256": "e951edf81b0c50f5fb40d01f9b08ed607c24b2eaf45d6a78c662f3076ca80bb2"
+    },
+    "/Game/SeaplaneVR/Maps/L_VRTemplateBaseline": {
+      "bindings": [],
+      "sha256": "61df6ab6abb2d6723f33a2305e9038b167fa94a4bcfaa96c25b64a116afc72f6"
+    },
+    "/Game/SeaplaneVR/Maps/L_WaterTest": {
+      "bindings": [],
+      "sha256": "0137040057d260801f81eaa70939aed60512f67cd36ef575f02e3e254f8ad6f4"
+    }
+  },
+  "protected_unchanged": true,
+  "content_packages": 1079,
+  "allowed_content_changes": [],
+  "manifest_sha256": "f1043d8b0d8ebe212cc63d76bd4f46ea2f8a1a617aaa0fc1f58b4e8ab7087cd2"
+}

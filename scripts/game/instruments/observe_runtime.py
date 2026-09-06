@@ -22,11 +22,11 @@ def main(run_id):
     if len(presenters)!=1: raise RuntimeError('Expected one actual PIE instrument presenter')
     presenter=presenters[0]
     telemetry=actor.get_editor_property('flight_model').get_telemetry()
-    fields=('airspeed_knots','altitude_feet','vertical_speed_fpm','heading_deg','sideslip_deg')
+    fields=('airspeed_knots','altitude_feet','vertical_speed_fpm','heading_deg','sideslip_deg','engine_rpm')
     values={name:float(presenter.get_editor_property(name)) for name in fields}
     inputs={name:telemetry.get_editor_property(name) for name in
             ('airspeed_mps','altitude_m','heading_deg','beta_deg','completed_simulation_time_seconds',
-             'completed_physics_valid','controls_ready','sleeping')}
+             'completed_physics_valid','controls_ready','sleeping','engine_rpm','propeller_phase_rad')}
     velocity=telemetry.get_editor_property('velocity_world_mps')
     inputs['velocity_world_mps']=[velocity.x,velocity.y,velocity.z]
     meshes={}

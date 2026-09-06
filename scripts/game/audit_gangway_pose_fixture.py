@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / 'unreal/SeaplaneVR/Content'
 PRODUCTION = '/Game/SeaplaneVR/Maps/L_IslandJourney_V1'
 FIXTURE = '/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture'
-BASELINE = 'docs/audits/2026-09-06-canopy-normals/native/p3-canopy-normals-scene-audit-1/result.json'
+BASELINE = 'docs/audits/2026-09-07-tachometer/baseline.json'
 WORLDS = {
-    PRODUCTION: 'docs/audits/2026-09-06-canopy-normals/native/p3-canopy-normals-save-1/world.json',
-    FIXTURE: 'docs/audits/2026-09-06-gangway-clearance/raw/gates/mcp/p2-clearance-apply-1/world-1-after.json',
+    PRODUCTION: 'docs/audits/2026-09-07-tachometer/raw/gates/mcp/p3-tachometer-audit-1/L_IslandJourney_V1.after.json',
+    FIXTURE: 'docs/audits/2026-09-07-tachometer/raw/gates/mcp/p3-tachometer-audit-1/L_JourneyGangwayFixture.after.json',
 }
 
 def sha(path):

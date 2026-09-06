@@ -1,0 +1,154 @@
+{
+  "schema": "instrument-binding-v1",
+  "result": "VERIFIED",
+  "pid": 36952,
+  "mutation_started": false,
+  "whole_game_acceptance": false,
+  "input_sha256": {
+    "scripts/game/audit_instrument_binding.py": "d2843bd0d2003b5b879d5f95302edfa156672679c87225806b762ca0fdfd29b1",
+    "scripts/game/audit_gangway_pose_fixture.py": "42c4b5ea8723cdf26f022f6b62c8bc169851818a23fe521708520e9d76af470f",
+    "scripts/game/make_navigation_scene.py": "164f8a1c92c77886031cadec55b848a5d76f210705053af1af64f5e01a031192",
+    "scripts/game/assign_production_cockpit.py": "795426f2b1b90c4e705b4d3229328218f52fd04d1dc30551ce68bd320f254359",
+    "scripts/game/probe_journey_spawn.py": "389cabb783477a95933642dedd115024d185c59e03e0f096847cae3ae8f58326",
+    "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py": "e9ccd5f689dbeb0a774362719f6a79d0d3b53287c6b59dfc352e9c6494f72e56",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll": "1a936243774874b3afed7155e3c2b1642a3dd3e3999c5ca6ea48a151602ec131",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneInstrumentMath.h": "0c6dd1c7331b550fdb4f4c6823aa11765b11bcb55186c4552dad8c87c713f617",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneInstrumentComponent.cpp": "66e5fd4703bd271a36bdfd3063c317e5e0278fef1664d10971692b57200b7afb",
+    "docs/audits/2026-09-07-tachometer/baseline.json": "5d5f6e615fcc0f872804b64c415cbd3aaa397a4aba08e4c8df68c448ef327f0b",
+    "docs/audits/2026-09-07-tachometer/raw/gates/mcp/p3-tachometer-audit-1/L_IslandJourney_V1.after.json": "19c9c9a85d2505432dfcc458328ba31134fddc87d4951fcdab71f4876122e5e2"
+  },
+  "data": "/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft",
+  "parts": [
+    {
+      "tag": "seaplane-part:Panel",
+      "name": "Panel",
+      "mesh": "/Game/SeaplaneVR/Aircraft/Tachometer_V1/Panel.Panel",
+      "location_cm": [
+        160.0,
+        0.0,
+        69.99999904632568
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "tag": "seaplane-instrument:Airspeed",
+      "name": "Needle_Airspeed",
+      "mesh": "/Game/SeaplaneVR/Aircraft/Instruments_V1/Needle_Airspeed.Needle_Airspeed",
+      "location_cm": [
+        0.4846038818359375,
+        -20.5,
+        6.879356384277344
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "tag": "seaplane-instrument:Altitude",
+      "name": "Needle_Altitude",
+      "mesh": "/Game/SeaplaneVR/Aircraft/Instruments_V1/Needle_Altitude.Needle_Altitude",
+      "location_cm": [
+        0.4846038818359375,
+        20.5,
+        6.879356384277344
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "tag": "seaplane-instrument:VerticalSpeed",
+      "name": "Needle_VerticalSpeed",
+      "mesh": "/Game/SeaplaneVR/Aircraft/Instruments_V1/Needle_VerticalSpeed.Needle_VerticalSpeed",
+      "location_cm": [
+        -5.71539306640625,
+        -20.5,
+        -3.8593597412109375
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "tag": "seaplane-instrument:Heading",
+      "name": "Needle_Heading",
+      "mesh": "/Game/SeaplaneVR/Aircraft/Instruments_V1/Needle_Heading.Needle_Heading",
+      "location_cm": [
+        -5.71539306640625,
+        0.0,
+        -3.8593597412109375
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "tag": "seaplane-instrument:Sideslip",
+      "name": "Needle_Sideslip",
+      "mesh": "/Game/SeaplaneVR/Aircraft/Instruments_V1/Needle_Sideslip.Needle_Sideslip",
+      "location_cm": [
+        -5.71539306640625,
+        20.5,
+        -3.8593597412109375
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "tag": "seaplane-instrument:RPM",
+      "name": "Needle_RPM",
+      "mesh": "/Game/SeaplaneVR/Aircraft/Tachometer_V1/Needle_RPM.Needle_RPM",
+      "location_cm": [
+        0.4846038818359375,
+        0.0,
+        6.879356384277344
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "tag": "seaplane-instrument:DataFlag",
+      "name": "InstrumentDataFlag",
+      "mesh": "/Game/SeaplaneVR/Aircraft/Instruments_V1/InstrumentDataFlag.InstrumentDataFlag",
+      "location_cm": [
+        -2.857879638671875,
+        0.0,
+        1.6500015258789062
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "production_map_sha256": "11301bda483e4a72fbfc8ae42b1dc50757605fe6a34524db54ed9950b5748a7e",
+  "content_packages": 1081,
+  "protected_unchanged": true
+}

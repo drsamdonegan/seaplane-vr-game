@@ -128,6 +128,18 @@ bool FSeaplanePresentationMathTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("359to001 heading crosses north by2degrees"),
         FMath::Abs(FMath::RadiansToDegrees(BeforeNorth.AngularDistance(NeedleRotation(Gauges.AnglesDeg[Heading]))) - 2) < 1e-7);
 
+    // Face calibration and corrupt shaft samples, independent of throttle/thrust.
+    for (const double Rpm : {0.,600.,1000.,1900.,2100.,3000.,3500.})
+    {
+        T.EngineRpm=Rpm;
+        TestTrue(TEXT("Finite shaft RPM is readable"),Read(T,Gauges));
+        TestEqual(TEXT("Tachometer preserves completed RPM units"),Gauges.Values[RPM],Rpm);
+        TestTrue(TEXT("RPM follows authored 0..3000 face"),FMath::Abs(Gauges.AnglesDeg[RPM]-(225-.09*FMath::Clamp(Rpm,0.,3000.)))<1e-10);
+    }
+    T.EngineRpm=-1;TestFalse(TEXT("Negative shaft RPM is rejected"),Read(T,Gauges));
+    T.EngineRpm=std::numeric_limits<float>::quiet_NaN();TestFalse(TEXT("Nonfinite shaft RPM is rejected"),Read(T,Gauges));
+    T.EngineRpm=1900;
+
     SeaplaneWaterSync::FCompletedPhysicsStep Step{1,1,1,1,0,.01,0,true,true};
     FState Instruments;
     TestTrue(TEXT("disarmed controls do not disable valid flight instruments"), Instruments.Update(T, Step, .01) == EPublication::Fresh);

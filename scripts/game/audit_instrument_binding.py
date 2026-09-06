@@ -22,7 +22,7 @@ def main(run_id):
         planes=[a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if isinstance(a,U.SeaplaneJourneyAircraft)]
         C.require(len(planes)==1,'Unique production aircraft');plane=planes[0];body=plane.get_editor_property('physics_body')
         components=list(plane.get_components_by_class(U.StaticMeshComponent));rows=[]
-        tags=['seaplane-part:Panel']+['seaplane-instrument:'+n for n in ('Airspeed','Altitude','VerticalSpeed','Heading','Sideslip','DataFlag')]
+        tags=['seaplane-part:Panel']+['seaplane-instrument:'+n for n in ('Airspeed','Altitude','VerticalSpeed','Heading','Sideslip','RPM','DataFlag')]
         panel=None
         for tag in tags:
             matches=[c for c in components if tag in [str(t) for t in c.get_editor_property('component_tags')]]

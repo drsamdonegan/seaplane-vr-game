@@ -3,7 +3,8 @@
 Status: runtime candidate implemented, 2026-09-07. Production now uses solver-owned
 Off/Prime/Crank/Run/Stop, shaft inertia, blade-element/momentum loads, thrust-position
 moment, mount reaction and rotor angular momentum. The visible hub reads completed
-shaft phase/RPM. The authored tachometer remains INOP. Flight, water and visual
+shaft phase/RPM. The [tachometer](../audits/2026-09-07-tachometer/README.md) now reads
+completed shaft RPM, with native startup/coast and a stationary production image. Flight, water and visual
 acceptance remain open; the old force-model flight pass cannot accept this revision.
 See the [implementation audit](../audits/2026-09-07-powerplant/README.md) and
 [versioned estimated design](powerplant-v1.json). This is not a final aircraft design freeze.
@@ -88,8 +89,12 @@ faults reject the entire candidate step with an explicit powerplant status; no f
 is silently capped into a successful flight result. The non-reversing crank boundary
 also reports its reaction. Body motion is never overwritten by the engine.
 
-Remaining: actual moving hub/tachometer pixels and stereo, authored sixth needle and
-RPM legends through Blender/Unreal MCP, complete production mass/inertia/trim/water
+The sixth needle and RPM legends are authored through Blender MCP and saved through
+Unreal MCP in production and both instrument-bearing fixtures. All27 editor tests pass;
+the native presenter follows shaft startup and180 shutdown observations without snapping
+to zero. A stationary native production image shows all six needles.
+
+Remaining: actual moving hub/tachometer pixels and stereo, complete production mass/inertia/trim/water
 and flight revalidation, realistic tracked cockpit operation, audio/VFX and current
 packaged PSVR2 journey. Existing parked campaign caps remain binding.
 

@@ -1,0 +1,75 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/07/26 00:38:06] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[09/07/26 00:38:07] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"mode\": \"AUTHOR\",\n    \"run_id\": \"blender-author-1\",\n    \"result\": \"SAVED_REOPENED_TACHOMETER_DERIVATIVE\",\n    \"acceptance_eligible\": false,\n    \"source\": \"artifacts/aircraft/instruments-v1/cycle-2/S21_Instruments.blend\",\n    \"source_sha256\": \"c17e305845df8d2b620916c0dd730b38973c5144a234dcad8ecde52b8c9e33e0\",\n    \"config_sha256\": \"c7d08432d60ef6b61490c001dd8a539a461e7b51fcb6bdc99ad850d8c1b88e06\",\n    \"author_sha256\": \"d7cbc29f593f562a65fe736d425f74024a6264f57f0408ae5a8cbe68418cdfc6\",\n    \"primitives_sha256\": \"47b8fd7865cf2eaa4af3b41f877272b907ac53ce431fe28f208a104e5abbaf36\",\n    \"powerplant_design_sha256\": \"ece722f35f76ae325c686cfcf11ca68b7660f45212afb86731b8530df0992e45\",\n    \"removed_letter_polygons\": 990,\n    \"preserved_panel_polygons\": 12874,\n    \"preserved_panel_faces_sha256\": \"4a77b90078e751617793a90158d4409babf5ee2ab1de467fded1d4599728b60e\",\n    \"materials\": [\n      \"M_Cockpit_PanelPaint\",\n      \"M_Cockpit_Steel\",\n      \"M_Cockpit_Dial\",\n      \"M_Cockpit_Markings\",\n      \"M_Cockpit_Red\"\n    ],\n    \"blend\": \"artifacts\\\\aircraft\\\\tachometer-v1\\\\cycle-1\\\\S21_Tachometer.blend\",\n    \"blend_sha256\": \"491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e\",\n    \"parts\": {\n      \"Panel\": {\n        \"origin_source_cm\": [\n          160.0,\n          0.0,\n          85.0\n        ],\n        \"panel_relative_unreal_cm\": [\n          0.0,\n          -0.0,\n          0.0\n        ],\n        \"vertices\": 21232,\n        \"polygons\": 14676\n      },\n      \"Needle_RPM\": {\n        \"origin_source_cm\": [\n          160.48460388183594,\n          0.0,\n          91.87935638427734\n        ],\n        \"panel_relative_unreal_cm\": [\n          0.4846038818359375,\n          -0.0,\n          6.879356384277344\n        ],\n        \"vertices\": 8,\n        \"polygons\": 6\n      }\n    },\n    \"font_name\": \"Arial Bold\",\n    \"font_sha256\": \"766f06ac8761f82f25d032a220e89438f6064591af9915061f20b949efdedf69\",\n    \"font_binary_redistributed\": false\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "mode": "AUTHOR",
+      "run_id": "blender-author-1",
+      "result": "SAVED_REOPENED_TACHOMETER_DERIVATIVE",
+      "acceptance_eligible": false,
+      "source": "artifacts/aircraft/instruments-v1/cycle-2/S21_Instruments.blend",
+      "source_sha256": "c17e305845df8d2b620916c0dd730b38973c5144a234dcad8ecde52b8c9e33e0",
+      "config_sha256": "c7d08432d60ef6b61490c001dd8a539a461e7b51fcb6bdc99ad850d8c1b88e06",
+      "author_sha256": "d7cbc29f593f562a65fe736d425f74024a6264f57f0408ae5a8cbe68418cdfc6",
+      "primitives_sha256": "47b8fd7865cf2eaa4af3b41f877272b907ac53ce431fe28f208a104e5abbaf36",
+      "powerplant_design_sha256": "ece722f35f76ae325c686cfcf11ca68b7660f45212afb86731b8530df0992e45",
+      "removed_letter_polygons": 990,
+      "preserved_panel_polygons": 12874,
+      "preserved_panel_faces_sha256": "4a77b90078e751617793a90158d4409babf5ee2ab1de467fded1d4599728b60e",
+      "materials": [
+        "M_Cockpit_PanelPaint",
+        "M_Cockpit_Steel",
+        "M_Cockpit_Dial",
+        "M_Cockpit_Markings",
+        "M_Cockpit_Red"
+      ],
+      "blend": "artifacts\\aircraft\\tachometer-v1\\cycle-1\\S21_Tachometer.blend",
+      "blend_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+      "parts": {
+        "Panel": {
+          "origin_source_cm": [
+            160.0,
+            0.0,
+            85.0
+          ],
+          "panel_relative_unreal_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "vertices": 21232,
+          "polygons": 14676
+        },
+        "Needle_RPM": {
+          "origin_source_cm": [
+            160.48460388183594,
+            0.0,
+            91.87935638427734
+          ],
+          "panel_relative_unreal_cm": [
+            0.4846038818359375,
+            -0.0,
+            6.879356384277344
+          ],
+          "vertices": 8,
+          "polygons": 6
+        }
+      },
+      "font_name": "Arial Bold",
+      "font_sha256": "766f06ac8761f82f25d032a220e89438f6064591af9915061f20b949efdedf69",
+      "font_binary_redistributed": false
+    }
+  },
+  "isError": false
+}

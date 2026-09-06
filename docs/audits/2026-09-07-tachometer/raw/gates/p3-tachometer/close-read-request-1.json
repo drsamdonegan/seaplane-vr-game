@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy, hashlib\nfrom pathlib import Path\np=Path('C:/Users/User/Desktop/seaplane-vr-game/artifacts/aircraft/tachometer-v1/cycle-1/S21_Tachometer.blend')\nassert Path(bpy.data.filepath).resolve()==p.resolve() and not bpy.data.is_dirty\nassert hashlib.sha256(p.read_bytes()).hexdigest()=='491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e'\nresult={'clean':True,'path':str(p),'objects':len(bpy.data.objects)}"
+  }
+}

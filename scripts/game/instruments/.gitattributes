@@ -1,1 +1,4 @@
-* text eol=lf
+# Preserve byte hashes recorded by the native tachometer authoring receipts.
+export_tachometer.py -text whitespace=cr-at-eol
+preview_tachometer.py -text whitespace=cr-at-eol
+unreal_tachometer.py -text whitespace=cr-at-eol

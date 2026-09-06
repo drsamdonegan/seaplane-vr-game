@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "docs/audits/2026-09-05-cockpit-close-visual/cycle-3/S21_CloseCockpit.blend",
+  "source_sha256": "14f1df48dbc5cf968049a86d6c9a17528c28e14c7372756796ece14578ae0938",
+  "destination": "/Game/SeaplaneVR/Aircraft/Instruments_V1",
+  "panel_size_cm": [65, 30, 2.5],
+  "panel_tilt_deg": 30,
+  "gauge_radius_cm": 5.2,
+  "needle_depth_cm": 3.02,
+  "gauges": [
+    {"name": "Airspeed", "centre_cm": [-20.5, 6.2], "label": "AIRSPEED", "units": "KT  STILL AIR", "minimum": 0, "maximum": 160, "start_deg": 225, "end_deg": -45, "numbers": ["0", "40", "80", "120", "160"]},
+    {"name": "Altitude", "centre_cm": [20.5, 6.2], "label": "ALTITUDE", "units": "FEET x1000", "minimum": 0, "maximum": 6000, "start_deg": 225, "end_deg": -45, "numbers": ["0", "1", "2", "3", "4", "5", "6"]},
+    {"name": "VerticalSpeed", "centre_cm": [-20.5, -6.2], "label": "CLIMB", "units": "FT/MIN x1000", "minimum": -2000, "maximum": 2000, "start_deg": 225, "end_deg": -45, "numbers": ["-2", "-1", "0", "1", "2"]},
+    {"name": "Heading", "centre_cm": [0, -6.2], "label": "HEADING", "units": "WORLD NORTH", "minimum": 0, "maximum": 360, "start_deg": 90, "end_deg": -270, "numbers": ["N", "E", "S", "W"]},
+    {"name": "Sideslip", "centre_cm": [20.5, -6.2], "label": "SIDESLIP", "units": "DEGREES", "minimum": -30, "maximum": 30, "start_deg": 160, "end_deg": 20, "numbers": ["-30", "-15", "0", "15", "30"]}
+  ],
+  "unavailable_gauge": {"centre_cm": [0, 6.2], "label": "ENGINE RPM", "status": "INOP"},
+  "contracts": [
+    "Needles are separate NoCollision visual meshes; rest points screen right, all angles are degrees counterclockwise on the face.",
+    "Read only validated completed flight telemetry, including while controls are disarmed. Never route presentation into physics.",
+    "Airspeed is current contact-solved world-speed magnitude in still air. A future wind model must supply air-relative speed before this label changes.",
+    "Altitude uses current world-zero sea datum; heading uses world +X north and +Y east. Sideslip is body-velocity beta, not an acceleration ball.",
+    "RPM and fuel have no solver states. Do not connect the decorative propeller RPM proxy or invent fuel readings.",
+    "Out-of-scale readings clamp to endpoints; invalid data hides all needles and shows the DATA INOP placard.",
+    "Dimensions are candidates pending actual seated stereo readability. Source anchors, collision and all other 78 objects must remain identical."
+  ]
+}

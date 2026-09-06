@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source": "artifacts/aircraft/instruments-v1/cycle-1/S21_Instruments.blend",
+  "source_sha256": "906c7d4bfc194e4dcabcea5172ee677a60bf820b8ac786962496806a4d0dbba0",
+  "output": "artifacts/aircraft/instruments-v1/cycle-2",
+  "destination": "/Game/SeaplaneVR/Aircraft/InstrumentLettering_V1",
+  "font_file": "C:/Windows/Fonts/arialbd.ttf",
+  "font_name": "Arial Bold",
+  "label_height_cm": 1.0,
+  "unit_height_cm": 0.65,
+  "number_height_cm": 0.90,
+  "inop_height_cm": 1.3,
+  "header_height_cm": 0.90,
+  "label_y_cm": 1.65,
+  "unit_y_cm": -1.85,
+  "header": "S.21",
+  "units": {"Airspeed":"KT", "Altitude":"FT x1000", "VerticalSpeed":"x1000 FT/M", "Heading":"WORLD", "Sideslip":"DEG"},
+  "change": "Panel lettering only: heavier/larger labels and shorter units. Remove nonessential tiny header/footer and NO SENSOR text. Same dial layout, ticks, ranges, hubs, stays and material roles.",
+  "limits": ["RPM remains INOP", "Needles and DATA flag unchanged", "Native seated and stereo readability must be checked", "No claim to resolve tangent warnings without native evidence"]
+}

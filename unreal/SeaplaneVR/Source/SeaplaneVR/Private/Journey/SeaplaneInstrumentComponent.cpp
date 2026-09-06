@@ -85,7 +85,7 @@ void USeaplaneInstrumentComponent::BeginPlay()
     if (!Aircraft.IsValid() || !Aircraft->FlightModel) { Fail(TEXT("Journey flight model required")); return; }
     TArray<USeaplaneInstrumentComponent*> Presenters; GetOwner()->GetComponents(Presenters);
     if (Presenters.Num() != 1) { Fail(TEXT("exactly one instrument presenter required")); return; }
-    static const TCHAR* Names[]{TEXT("Airspeed"),TEXT("Altitude"),TEXT("VerticalSpeed"),TEXT("Heading"),TEXT("Sideslip")};
+    static const TCHAR* Names[]{TEXT("Airspeed"),TEXT("Altitude"),TEXT("VerticalSpeed"),TEXT("Heading"),TEXT("Sideslip"),TEXT("RPM")};
     TArray<UStaticMeshComponent*> Components; GetOwner()->GetComponents(Components);
     for (auto* C : Components)
     {
@@ -113,7 +113,7 @@ void USeaplaneInstrumentComponent::BeginPlay()
     SetDataVisible(false);
     AddTickPrerequisiteActor(GetOwner());
     bInstrumentsReady = true;
-    UE_LOG(LogSeaplaneInstruments, Display, TEXT("SEAPLANE_INSTRUMENTS_READY %s; five completed-physics instruments; RPM INOP"), *GetPathName());
+    UE_LOG(LogSeaplaneInstruments, Display, TEXT("SEAPLANE_INSTRUMENTS_READY %s; six completed-physics instruments; shaft RPM"), *GetPathName());
 }
 
 void USeaplaneInstrumentComponent::TickComponent(float DeltaTime, ELevelTick TickType,
@@ -131,7 +131,7 @@ void USeaplaneInstrumentComponent::TickComponent(float DeltaTime, ELevelTick Tic
     const auto& R = State.Readings;
     AirspeedKnots = R.Values[SeaplaneInstruments::Airspeed]; AltitudeFeet = R.Values[SeaplaneInstruments::Altitude];
     VerticalSpeedFpm = R.Values[SeaplaneInstruments::VerticalSpeed]; HeadingDeg = R.Values[SeaplaneInstruments::Heading];
-    SideslipDeg = R.Values[SeaplaneInstruments::Sideslip];
+    SideslipDeg = R.Values[SeaplaneInstruments::Sideslip]; EngineRpm = R.Values[SeaplaneInstruments::RPM];
     for (uint8 I = 0; I < SeaplaneInstruments::Count; ++I)
     {
         FTransform Pose = Rest[I];

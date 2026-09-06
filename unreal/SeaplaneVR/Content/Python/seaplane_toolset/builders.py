@@ -1030,6 +1030,22 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def instrument_tachometer(mode: str, run_id: str) -> str:
+        """Inspect, import or migrate the fixed RPM panel and needle, preserving unrelated saved world state."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            path = SCRIPT_ROOT / 'instruments' / 'unreal_tachometer.py'
+            spec = importlib.util.spec_from_file_location('_instrument_tachometer', path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def instrument_lettering(mode: str, run_id: str) -> str:
         """Fixed Panel lettering derivative: inspect/import, apply, fresh audit or explicit rollback; preserves other scene state."""
         _identifier(run_id)
