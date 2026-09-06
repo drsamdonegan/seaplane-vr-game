@@ -1,0 +1,93 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "E227F19C427BBF73717F09977AD595C6",
+			"instanceName": "DANS-PC-31056",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-23.41.42",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 14.904155731201172,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClientTeleport",
+			"fullTestPath": "SeaplaneVR.Journey.ClientTeleport",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"E227F19C427BBF73717F09977AD595C6"
+			],
+			"duration": 14.904155731201172,
+			"dateTime": "2026.09.05-23.41.27",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"teleport-preview\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-23.41.30"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneTeleport: TELEPORT_TRANSFER count=1 from=X=7965.000 Y=-19000.000 Z=213.230 to=X=7965.039 Y=-18577.016 Z=204.203 head_tracking=X=0.000 Y=0.000 Z=170.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-23.41.31"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Actual focus loss did not suspend explorer",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\JourneyClientTeleportTest.cpp",
+					"lineNumber": 98,
+					"timestamp": "2026.09.05-23.41.42"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "JOURNEY_TELEPORT_COMPLETE result=FAIL evidence=C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Automation/JourneyClientTeleport/journey-teleport-p2-20260906-c1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-23.41.42"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}

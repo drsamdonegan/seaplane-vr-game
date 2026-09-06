@@ -8,6 +8,7 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
 #include "Flight/SeaplaneFlightModelComponent.h"
@@ -18,12 +19,14 @@
 #include "IXRTrackingSystem.h"
 #include "Journey/SeaplaneJourneyAircraft.h"
 #include "Journey/SeaplaneSeatMath.h"
+#include "Journey/SeaplaneTeleportComponent.h"
 #include "Journey/JourneyPromptPresentation.h"
 #include "Misc/CoreDelegates.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "MotionControllerComponent.h"
 #include "UObject/ConstructorHelpers.h"
+#include "UnrealClient.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVRExplorer, Log, All);
 
@@ -84,6 +87,7 @@ AVRExplorerCharacter::AVRExplorerCharacter()
     AddTickPrerequisiteComponent(LeftAim);
     AddTickPrerequisiteComponent(RightAim);
     SeatFollow = CreateDefaultSubobject<USeaplaneSeatFollowComponent>(TEXT("PostPhysicsSeatFollow"));
+    Teleport = CreateDefaultSubobject<USeaplaneTeleportComponent>(TEXT("TeleportLocomotion"));
 }
 
 void AVRExplorerCharacter::BeginPlay()
@@ -253,7 +257,12 @@ bool AVRExplorerCharacter::HasFocusAndControllers() const
     if (bFlatDevelopment)
     {
         const APlayerController* PC = Cast<APlayerController>(GetController());
-        return bApplicationActive && PC && PC->IsLocalController();
+        const UGameViewportClient* Client = GetWorld() ? GetWorld()->GetGameViewport() : nullptr;
+        const FViewport* Viewport = Client ? Client->Viewport : nullptr;
+        // Desktop minimize can flush keys without delivering the mobile application
+        // lifecycle delegate. Require the real game window on every guarded update.
+        return bApplicationActive && PC && PC->IsLocalController() && Viewport
+            && Viewport->HasFocus() && Viewport->IsForegroundWindow();
     }
     bool bUseFocus = false, bHasFocus = false;
     UHeadMountedDisplayFunctionLibrary::GetVRFocusState(bUseFocus, bHasFocus);
@@ -362,6 +371,7 @@ void AVRExplorerCharacter::UpdateDesktopView()
 
 void AVRExplorerCharacter::UpdateOnFoot(float DeltaSeconds, const FTransform& Head)
 {
+    if (Teleport->IsTransitioning()) { Teleport->Update(DeltaSeconds,Head);return; }
     FVector WorldHead = SeaplaneSeatMath::Compose(VROrigin->GetComponentTransform(), Head).GetLocation();
     if (!IsHeadClear(WorldHead)) { Suspend(TEXT("Head intersects world collision; move clear and confirm")); return; }
     // Move only the capsule toward roomscale XY, sweeping against actual Pawn blockers.
@@ -373,6 +383,7 @@ void AVRExplorerCharacter::UpdateOnFoot(float DeltaSeconds, const FTransform& He
     VROrigin->SetWorldLocation(OldOrigin);
     if (Hit.bBlockingHit && Delta.Size() > GetCapsuleComponent()->GetScaledCapsuleRadius())
     { Suspend(TEXT("Roomscale motion reached a wall; move clear and confirm")); return; }
+    if (Teleport->Update(DeltaSeconds,Head)) return;
     const float Yaw = SeaplaneSeatMath::Compose(VROrigin->GetComponentTransform(), Head).Rotator().Yaw;
     AddMovementInput(FRotationMatrix(FRotator(0, Yaw, 0)).GetUnitAxis(EAxis::X), MoveAxis.Y);
     AddMovementInput(FRotationMatrix(FRotator(0, Yaw, 0)).GetUnitAxis(EAxis::Y), MoveAxis.X);
@@ -418,7 +429,7 @@ bool AVRExplorerCharacter::RequestBoard()
     FTransform Head, Eye; FString Reason;
     if ((State != EExplorerState::Approaching && State != EExplorerState::OnFoot)
         || !bInputReady || !bFloorReady || !ReadViewPose(Head) || !HasFocusAndControllers()
-        || !IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason) || !GetCharacterMovement()->IsMovingOnGround()
+        || Teleport->IsEngaged() || !IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason) || !GetCharacterMovement()->IsMovingOnGround()
         || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) > ApproachReachCm) return false;
     if (!TryAdjustedSeatEye(Eye))
     {
@@ -647,16 +658,18 @@ void AVRExplorerCharacter::RestoreFootMovement()
 
 void AVRExplorerCharacter::ClearControls()
 {
+    if (Teleport) Teleport->Cancel();
     if (IsValid(Aircraft)) Aircraft->ReleaseControls(this);
     InputEpoch = 0; InputSequence = 0;
     MoveAxis = FlightAxis = FVector2D::ZeroVector;
     TurnAxis = YawAxis = ThrottleRate = 0;
+    bTurnArmed = false; // Shared teleport/turn stick must centre before another snap.
     CommandThrottle = 0; bCommandEngine = false;
     LastDisplayedTrimPercent = 0;
     for (int32 I = 0; I < 2; ++I) { GripValues[I] = 0; bGripArmed[I] = false; bGrabbed[I] = false; }
     for (bool& Down : bActionDown) Down = false;
     AnalogReleaseBarrierFrame = GFrameCounter;
-    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown})
+    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown, EJourneyAction::TeleportAim, EJourneyAction::TeleportCommit})
         bAnalogReleaseRequired[static_cast<uint8>(Id)] = true;
 }
 void AVRExplorerCharacter::PollAnalogReleaseGuards()
@@ -664,7 +677,7 @@ void AVRExplorerCharacter::PollAnalogReleaseGuards()
     if (GFrameCounter <= AnalogReleaseBarrierFrame || StableSeconds < 0.5f || !bInputReady || !InputConfig) return;
     const APlayerController* PC = Cast<APlayerController>(GetController());
     if (!PC || !PC->PlayerInput) return;
-    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown})
+    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown, EJourneyAction::TeleportAim, EJourneyAction::TeleportCommit})
     {
         const uint8 Index = static_cast<uint8>(Id);
         if (bAnalogReleaseRequired[Index] && InputConfig->AreBoundKeysReleased(PC->PlayerInput, Id, GripReleaseThreshold))
@@ -753,6 +766,8 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
     {
     case EJourneyAction::Move: MoveAxis = bFoot ? Value.Get<FVector2D>() : FVector2D::ZeroVector; break;
     case EJourneyAction::Turn: TurnAxis = bFoot ? Value.Get<FVector2D>().X : 0; break;
+    case EJourneyAction::TeleportAim: Teleport->SetAim(bFoot?Value.Get<FVector2D>():FVector2D::ZeroVector);break;
+    case EJourneyAction::TeleportCommit: if (bFoot&&bPressed) Teleport->RequestCommit();break;
     case EJourneyAction::GrabLeft: GripValues[0] = Value.Get<float>(); break;
     case EJourneyAction::GrabRight: GripValues[1] = Value.Get<float>(); break;
     case EJourneyAction::FlightPitchRoll: FlightAxis = State == EExplorerState::Seated ? Value.Get<FVector2D>() : FVector2D::ZeroVector; break;

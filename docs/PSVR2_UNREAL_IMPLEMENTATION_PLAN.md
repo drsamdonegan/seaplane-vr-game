@@ -1427,6 +1427,31 @@ Implement and expose settings for:
 
 The player must be able to reach the plane without leaving the physical PSVR2 play area.
 
+Current implementation (2026-09-06): `USeaplaneTeleportComponent` on the persistent
+`AVRExplorerCharacter` traces a bounded ballistic arc from the tracked right Aim pose (HMD
+direction in explicit flat development mode). It queries actual Pawn blockers, then admits
+only `IslandTraversalQuery` surfaces that are static or the gangway's verified BOARD pose.
+The acceptance checks include native walkable slope, range/height, water depth, capsule and
+head clearance, and five sole support samples. This is the valid-surface implementation of
+the contract; the originally proposed `TeleportSurface` trace channel remains unconfigured.
+Using the existing obstacle channel ensures unapproved blockers cannot disappear from the arc.
+
+Aim shows a real owner-visible teal/orange arc and landing marker. Confirm fades out,
+rechecks the destination and surface pose, moves the capsule, and reconstructs the origin
+from the tracked floor/head offset before fading in. It never writes the tracked camera pose.
+Held controls require actual release before another transfer; menu, focus or tracking loss
+cancels aim. Smooth movement/turn and boarding are suppressed while teleport is engaged.
+Default limits live in `FSeaplaneTeleportSettings` as editable properties: 7m range,
+1.2m rise, 2m drop, 10cm wading depth, 32 arc segments; the existing comfort fade applies.
+Desktop: hold T to aim, Enter to confirm, release T to cancel. Gamepad: left/right shoulder.
+Existing Touch emulation candidate: right stick forward/click. These saved candidates do not
+establish PSVR2/Sense compatibility; observe and verify the actual device profile first.
+
+Focused automation adds `Journey.TeleportCollision` and `Journey.TeleportTracking`.
+`Journey.ClientTeleport` separately exercises the rendered production shore, mapped keys,
+live obstruction refusal, fade/transfer, release/menu barriers and real window-focus loss.
+Its software input proof cannot replace physical Sense, route, stereo or 90Hz acceptance.
+
 ### 5.4 Hands and generic interaction
 
 - simple tracked hand/controller visual with open/grip/use poses;
@@ -2967,7 +2992,7 @@ Define named channels once in project config. Suggested intent:
 |---|---|---|
 | `VRInteractable` | object/query | hands/interaction traces overlap/block as designed |
 | `VRHand` | object | ignores player capsule; queries interactables/controls |
-| `TeleportSurface` | trace | blocks walkable approved surfaces only |
+| `TeleportSurface` | proposed trace, not configured | current teleport queries Pawn obstacles then explicitly filters approved `IslandTraversalQuery` surfaces; see locomotion section 5.3 |
 | `IslandTraversalQuery` | static profile/object | assigned only to `COLQ_*`; player/teleport/hand queries use the documented response matrix |
 | `IslandAircraftSafety` | static profile/object | assigned only to smooth `COLV_*`; blocks `AircraftBody`, ignored by player hand/UI |
 | `AircraftBody` | object | blocks world/vehicle-safety collision; ignores water visual |

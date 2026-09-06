@@ -318,7 +318,7 @@ bool USeaplaneJourneyBootObserver::Observe()
         && !Prompt->GetPromptText().IsEmpty() && PC->GetHUD() && PC->GetHUD()->IsA<AJourneyPromptHUD>() && PC->GetHUD()->bShowHUD);
     Observations->SetStringField(TEXT("prompt_text"), Prompt ? Prompt->GetPromptText() : TEXT(""));
     Observations->SetNumberField(TEXT("fade_amount"), PC->PlayerCameraManager ? PC->PlayerCameraManager->FadeAmount : -1);
-    Check(TEXT("exact_20_actions_6_contexts_57_mappings"), InspectInput(Explorer, *Observations));
+    Check(TEXT("exact_20_actions_6_contexts_63_mappings"), InspectInput(Explorer, *Observations));
     const auto* Input = Cast<UEnhancedPlayerInput>(PC->PlayerInput);
     const auto* InputSubsystem = PC->GetLocalPlayer()
         ? ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()) : nullptr;

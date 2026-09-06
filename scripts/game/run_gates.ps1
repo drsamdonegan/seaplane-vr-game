@@ -97,6 +97,7 @@ function Get-RequiredClientCampaignGateRows([string]$CataloguePath) {
     # These identities have distinct rendered/focus/trajectory contracts. No legacy
     # composite or historical custom result is accepted, and no client is launched here.
     $expected = @(
+        @('SeaplaneVR.Journey.ClientTeleport', 'journey_client_teleport'),
         @('SeaplaneVR.Flight.ChaosJourney', 'flight_chaos_journey'),
         @('SeaplaneVR.Journey.ClientBoarding', 'journey_client_boarding'),
         @('SeaplaneVR.Journey.ClientGangway', 'journey_client_gangway')
@@ -107,7 +108,7 @@ function Get-RequiredClientCampaignGateRows([string]$CataloguePath) {
         $catalogue = Get-Content -LiteralPath $CataloguePath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
         if ($catalogue.schema_version -ne 1 -or $catalogue.scope -cne 'required-current-client-campaigns' -or
             $catalogue.automatic_launch -isnot [bool] -or $catalogue.automatic_launch -ne $false -or
-            @($catalogue.campaigns).Count -ne 3) { throw 'Required client campaign catalogue header/inventory differs' }
+            @($catalogue.campaigns).Count -ne 4) { throw 'Required client campaign catalogue header/inventory differs' }
         for ($index = 0; $index -lt $expected.Count; $index++) {
             $entry = $catalogue.campaigns[$index]
             if ($entry.name -cne $expected[$index][0] -or $entry.key -cne $expected[$index][1] -or
@@ -122,9 +123,9 @@ function Get-RequiredClientCampaignGateRows([string]$CataloguePath) {
         if ($errorText) { $note += "; catalogue error: $errorText" }
         $rows += [pscustomobject]@{ gate = 'TEST.' + $identity[0]; state = 'SKIP'; value = 'UNVERIFIED'; need = 'current exact rendered client proof'; note = $note }
     }
-    $rows += [pscustomobject]@{ gate = 'TEST.journey_coverage'; state = 'FAIL'; value = '0/3 current campaigns';
-        need = '3/3 current campaigns plus 27/27 automated tests';
-        note = 'All 30 required identities comprise 24 editor/common, 3 legacy client, and these 3 current client campaigns. TEST.coverage measures only the automated 27; campaign cap remains in force.' }
+    $rows += [pscustomobject]@{ gate = 'TEST.journey_coverage'; state = 'FAIL'; value = '0/4 current campaigns';
+        need = '4/4 current campaigns plus 29/29 automated tests';
+        note = 'All 33 required identities comprise 26 editor/common, 3 legacy client, and these 4 current client campaigns. TEST.coverage measures only the automated 29; campaign cap remains in force.' }
     return $rows
 }
 $expectedTests = @(
@@ -140,6 +141,8 @@ $expectedTests = @(
     [pscustomobject]@{ name = "SeaplaneVR.Journey.MooringPolicy"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Journey.PresentationMath"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Journey.SeatTransformContract"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Journey.TeleportCollision"; context = "editor"; key = "editor" },
+    [pscustomobject]@{ name = "SeaplaneVR.Journey.TeleportTracking"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Physics.AdapterExecution"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Physics.CommandBridge.Epoch"; context = "editor"; key = "editor" },
     [pscustomobject]@{ name = "SeaplaneVR.Physics.CommandBridge.Queue"; context = "editor"; key = "editor" },
@@ -254,12 +257,12 @@ if (Test-Path -LiteralPath $coveragePath -PathType Leaf) {
         $coverageRuns = @($coverageArtifact.runs)
         if ($coverageArtifact.schema_version -ne 3 -or -not (IsTrueBoolean $coverageArtifact.composite) -or
             $coverageArtifact.suite -cne "SeaplaneVR.P1.A1.RequiredAutomation" -or
-            $coverageArtifact.coverage_scope -cne '24_editor_plus_3_legacy_clients' -or
-            $coverageArtifact.separate_required_current_client_campaigns -ne 3) {
+            $coverageArtifact.coverage_scope -cne '26_editor_plus_3_legacy_clients' -or
+            $coverageArtifact.separate_required_current_client_campaigns -ne 4) {
             $coverageIntegrityErrors += "not the schema-3 P1.A1 coverage composite"
         }
-        if ($coverageArtifact.required_test_count -ne 27 -or $coverageTests.Count -ne 27) {
-            $coverageIntegrityErrors += "automated inventory is not exactly 27 tests"
+        if ($coverageArtifact.required_test_count -ne 29 -or $coverageTests.Count -ne 29) {
+            $coverageIntegrityErrors += "automated inventory is not exactly 29 tests"
         }
         if (-not (EvidenceHashIsCurrent $coverageArtifact.manifest) -or
             [System.IO.Path]::GetFullPath("$($coverageArtifact.manifest.path)") -ine
@@ -325,9 +328,9 @@ if ($null -ne $coverageInvocationExit -and $coverageInvocationExit -ne 0) {
     $coverageStateErrors += "coverage orchestration exited $coverageInvocationExit"
 }
 $coverageState = if ($coverageStateErrors.Count -eq 0) { "PASS" } else { "FAIL" }
-Gate "TEST.coverage" $coverageState "$($coverageTests.Count)/27 automated named tests" "27/27 automated current" `
+Gate "TEST.coverage" $coverageState "$($coverageTests.Count)/29 automated named tests" "29/29 automated current" `
     $(if ($coverageStateErrors.Count -eq 0) {
-        "24 editor/common plus three legacy client runs only; three additional required current client campaigns are reported separately and remain UNVERIFIED; automated product result $($coverageArtifact.product_result)"
+        "26 editor/common plus three legacy client runs only; four additional required current client campaigns are reported separately and remain UNVERIFIED; automated product result $($coverageArtifact.product_result)"
     } else { $coverageStateErrors -join "; " })
 
 foreach ($expected in $expectedTests) {
@@ -1067,7 +1070,7 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
             "LOOK catalogue could not be loaded; report inventory is incomplete"
     }
     if (@($gates | Where-Object { $_.gate -eq "TEST.coverage" }).Count -eq 0) {
-        Gate "TEST.coverage" "FAIL" "runner aborted" "27/27 automated current" `
+        Gate "TEST.coverage" "FAIL" "runner aborted" "29/29 automated current" `
             "run_gates stopped before exact Automation coverage could be evaluated"
     }
     foreach ($expected in $expectedTests) {

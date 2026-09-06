@@ -90,7 +90,8 @@ function Assert-JourneyNativeLogClean([string]$Text) {
     Assert-JourneyEvidence ($Text -notmatch '(?im)(Fatal error:|Assertion failed:|Ensure condition failed:|Log[^\r\n]*:\s*Error:|Log[^\r\n]*:\s*Fatal:)') 'Native error/assertion log present'
 }
 
-function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeExit, [int]$OwnedPid, [string]$ExpectedDirectory, [switch]$Gangway) {
+function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeExit, [int]$OwnedPid, [string]$ExpectedDirectory, [switch]$Gangway, [switch]$Teleport) {
+    Assert-JourneyEvidence (-not ($Gangway -and $Teleport)) 'Choose one client scenario'
     $identity = 'SeaplaneVR.Journey.ClientBoarding'
     $map = '/Game/SeaplaneVR/Maps/L_JourneyClientFixture'
     $durationLimit = 45
@@ -102,6 +103,13 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
         $durationLimit = 60
         $terminalEvent = 'PASS_real_obstruction_refusal_raise_and_actual_focus_stop_moored; window_not_restored'
         $completionMarker = 'JOURNEY_GANGWAY_COMPLETE'
+    }
+    if ($Teleport) {
+        $identity = 'SeaplaneVR.Journey.ClientTeleport'
+        $map = '/Game/SeaplaneVR/Maps/L_IslandJourney_V1'
+        $durationLimit = 60
+        $terminalEvent = 'PASS_mapped_teleport_obstruction_fade_tracking_release_menu_and_actual_focus_stop'
+        $completionMarker = 'JOURNEY_TELEPORT_COMPLETE'
     }
     Assert-JourneyEvidence ($null -ne $NativeExit -and $NativeExit -is [int] -and $NativeExit -eq 0 -and $OwnedPid -gt 0) 'Successful native process exit/PID missing'
     Assert-JourneyFields $Index @('tests','succeeded','succeededWithWarnings','failed','notRun','inProcess')
@@ -143,6 +151,18 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
             'actual_focus_loss_suspended_owner_stopped_mechanism_observed')) {
             Assert-JourneyEvidence ($names -ccontains $required) "Missing actual gangway event: $required"
         }
+    }
+    if ($Teleport) {
+        foreach ($required in @('valid_actual_arc_and_destination_screenshot_requested',
+            'blocked_commit_refused_control_removed_and_released','actual_transfer_fade_floor_and_tracking_verified',
+            'held_aim_barrier_verified_actual_release_sent','menu_resume_barrier_verified_actual_release',
+            'fresh_aim_before_actual_focus_loss','actual_focus_loss_cancelled_teleport')) {
+            Assert-JourneyEvidence ($names -ccontains $required) "Missing actual teleport event: $required"
+        }
+        Assert-JourneyFields $Client @('preview_screenshot')
+        $expectedPreview = Join-Path $ExpectedDirectory 'teleport-preview.png'
+        Assert-JourneyEvidence ($Client.preview_screenshot.Replace('\','/') -ieq $expectedPreview.Replace('\','/') -and
+            (Test-Path -LiteralPath $expectedPreview) -and (Get-Item -LiteralPath $expectedPreview).Length -gt 1000) 'Native preview screenshot missing/substituted'
     }
     $completed = [regex]::Matches($Log, 'LogAutomationController:.*Test Completed\. Result=\{([^}]+)\} Name=\{[^}]+\} Path=\{([^}]+)\}')
     Assert-JourneyEvidence ($completed.Count -eq 1 -and $completed[0].Groups[1].Value -ceq 'Success' -and

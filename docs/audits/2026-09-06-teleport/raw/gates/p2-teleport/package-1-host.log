@@ -1,0 +1,27 @@
+JOURNEY_PACKAGE_HOST prepare-build completed
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Owned package build 9908 is active; log: C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-1/build.log
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\journey_package_check.py", line 506, in <module>
+    main()
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\journey_package_check.py", line 490, in main
+    finish_build(ROOT, directory)
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\journey_package_check.py", line 245, in finish_build
+    cook = cook_response_contract(response_bytes.decode("utf-8-sig"), cooked_root, cooked, root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\journey_package_check.py", line 181, in cook_response_contract
+    require(all(str(p.absolute()).casefold() in included for p in expected),
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\journey_package_check.py", line 43, in require
+    raise ValueError(message)
+ValueError: Cook response is missing a current Journey map, input package or teleport preview dependency

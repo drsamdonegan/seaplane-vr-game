@@ -364,8 +364,8 @@ def assert_case(
             "PASS" if evidence_complete else "FAIL"
         ), result
         assert result["product_result"] == product_result, result
-        assert len(result["tests"]) == 27, result
-        assert sum(row["context"] == "editor" for row in result["tests"]) == 24, result
+        assert len(result["tests"]) == 29, result
+        assert sum(row["context"] == "editor" for row in result["tests"]) == 26, result
         assert sum(row["context"] == "client" for row in result["tests"]) == 3, result
         assert {
             "SeaplaneVR.Diagnostics.NullModes.ConfigContract",
@@ -627,14 +627,14 @@ def assert_host_inventories(overrides: dict[str, str] | None = None) -> None:
         assert block, f"{filename}: missing exact inventory array"
         assert tuple(re.findall(r'"(SeaplaneVR\.[^"\r\n]+)"', block[1])) == expected, filename
     counts = dict(re.findall(r"@\(\$manifest\.(editor\.tests|clients)\)\.Count\s+-ne\s+(\d+)", texts["run_test_coverage.ps1"]))
-    assert counts == {"editor.tests": "24", "clients": "3"}, counts
-    assert re.search(r"\$coverageArtifact\.required_test_count\s+-ne\s+27\b", texts["run_gates.ps1"])
+    assert counts == {"editor.tests": "26", "clients": "3"}, counts
+    assert re.search(r"\$coverageArtifact\.required_test_count\s+-ne\s+29\b", texts["run_gates.ps1"])
 
 
 def main() -> int:
     assert_host_inventories()
     old_preflight = (SCRIPT_DIR / "run_test_coverage.ps1").read_text(encoding="utf-8-sig").replace(
-        "@($manifest.editor.tests).Count -ne 24", "@($manifest.editor.tests).Count -ne 7")
+        "@($manifest.editor.tests).Count -ne 26", "@($manifest.editor.tests).Count -ne 7")
     try:
         assert_host_inventories({"run_test_coverage.ps1": old_preflight})
     except AssertionError:

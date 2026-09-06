@@ -4,7 +4,7 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]{0,59}$')][string]$Campaign,
     [Parameter(Mandatory=$true)][ValidateRange(1,3)][int]$Cycle,
     [Parameter(Mandatory=$true)][string]$FixtureAudit,
-    [ValidateSet('Boarding','Gangway')][string]$Scenario = 'Boarding',
+    [ValidateSet('Boarding','Gangway','Teleport')][string]$Scenario = 'Boarding',
     [string]$EngineRoot = $env:SEAPLANE_UE_ENGINE_ROOT
 )
 Set-StrictMode -Version Latest
@@ -19,6 +19,7 @@ $runId = "$Campaign-c$Cycle"
 $runDir = Join-Path $gameRoot "gates\journey-client\$Campaign\cycle-$Cycle"
 $testIdentity = "SeaplaneVR.Journey.Client$Scenario"
 $fixtureMap = if ($Scenario -eq 'Gangway') { '/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture' } else { '/Game/SeaplaneVR/Maps/L_JourneyClientFixture' }
+if ($Scenario -eq 'Teleport') { $fixtureMap = '/Game/SeaplaneVR/Maps/L_IslandJourney_V1' }
 $savedDir = Join-Path $projectDir "Saved\Automation\JourneyClient$Scenario\$runId"
 # Refuse rather than removing, overwriting or reusing any owned evidence directory.
 Assert-JourneyEvidence (-not (Test-Path -LiteralPath $runDir) -and -not (Test-Path -LiteralPath $savedDir)) 'Attempt already exists; retain it and choose the next permitted cycle'
@@ -65,7 +66,7 @@ function Get-JourneyCodePaths {
 }
 function Get-JourneyAssetPaths {
     $rows = @()
-    if ($Scenario -eq 'Gangway') {
+    if ($Scenario -in @('Gangway','Teleport')) {
         # The copied populated map retains the entire island and all current dependencies.
         return @(Get-ChildItem -LiteralPath (Join-Path $projectDir 'Content') -Recurse -File |
             Where-Object { $_.Extension -in @('.umap','.uasset','.uexp','.ubulk') } |
@@ -109,7 +110,19 @@ try {
     Assert-JourneyEvidence (@(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -like 'UnrealEditor*' -or $_.ProcessName -like 'UnrealBuildTool*' }).Count -eq 0) 'Another Unreal editor/client/build owns the engine window'
     $fixturePath = Resolve-JourneyPath $FixtureAudit
     $fixture = Get-Content -LiteralPath $fixturePath -Raw | ConvertFrom-Json
-    if ($Scenario -eq 'Gangway') {
+    if ($Scenario -eq 'Teleport') {
+        Assert-JourneyFields $fixture @('schema','result','mode','map','map_sha256','protected_unchanged','mutation_started','input_sha256','packages')
+        Assert-JourneyEvidence ($fixture.schema -ceq 'journey-teleport-assets-v1' -and $fixture.result -ceq 'VERIFIED' -and
+            $fixture.mode -ceq 'AUDIT' -and $fixture.map -ceq $fixtureMap -and $fixture.protected_unchanged -eq $true -and
+            $fixture.mutation_started -eq $false) 'Fresh read-only production teleport assets/map audit required'
+        Add-JourneyInput $fixturePath
+        foreach ($entry in $fixture.input_sha256.PSObject.Properties) { Add-JourneyInput $entry.Name $entry.Value }
+        foreach ($entry in $fixture.packages.PSObject.Properties) { Add-JourneyInput $entry.Name $entry.Value }
+        Add-JourneyInput (Join-Path $projectDir 'Content\SeaplaneVR\Maps\L_IslandJourney_V1.umap') $fixture.map_sha256
+        & python (Join-Path $here 'test_coverage.py') --game-root $gameRoot --manifest (Join-Path $here 'required_tests.json') --validate-build-provenance
+        Assert-JourneyEvidence ($LASTEXITCODE -eq 0) 'Current compiled source provenance required'
+        Add-JourneyInput (Join-Path $gameRoot 'gates\test_build_provenance.json')
+    } elseif ($Scenario -eq 'Gangway') {
         Assert-JourneyFields $fixture @('schema','result','mode','map','map_sha256','production_sha256','protected_unchanged','mutation_started','input_sha256')
         Assert-JourneyEvidence ($fixture.schema -ceq 'journey-gangway-fixture-v1' -and $fixture.result -ceq 'VERIFIED' -and
             $fixture.mode -ceq 'AUDIT' -and $fixture.map -ceq $fixtureMap -and $fixture.protected_unchanged -eq $true -and
@@ -207,7 +220,9 @@ try {
     $indexPath = Join-Path $reportDir 'index.json'
     $clientPath = Join-Path $savedDir 'result.json'
     $completed = [DateTime]::Parse($manifest.completed_utc).ToUniversalTime()
-    foreach ($path in @($indexPath,$clientPath,$logPath,$stdout,$stderr)) {
+    $nativeOutputs = @($indexPath,$clientPath,$logPath,$stdout,$stderr)
+    if ($Scenario -eq 'Teleport') { $nativeOutputs += Join-Path $savedDir 'teleport-preview.png' }
+    foreach ($path in $nativeOutputs) {
         Assert-JourneyFileFresh $path $started $completed
         $manifest.outputs += Get-JourneyFileRow $path
     }
@@ -215,7 +230,7 @@ try {
     $client = Get-Content -LiteralPath $clientPath -Raw | ConvertFrom-Json
     $log = Get-Content -LiteralPath $logPath -Raw
     foreach ($path in @($stdout,$stderr)) { Assert-JourneyNativeLogClean ([IO.File]::ReadAllText($path)) }
-    $manifest.validation = Assert-JourneyClientCompletion $index $client $log $manifest.native_exit_code $manifest.pid $savedDir -Gangway:($Scenario -eq 'Gangway')
+    $manifest.validation = Assert-JourneyClientCompletion $index $client $log $manifest.native_exit_code $manifest.pid $savedDir -Gangway:($Scenario -eq 'Gangway') -Teleport:($Scenario -eq 'Teleport')
     Copy-Item -LiteralPath $clientPath -Destination (Join-Path $runDir 'client-result.json')
     Assert-JourneyEvidence ((Get-JourneyFileRow $clientPath).sha256 -ceq (Get-JourneyFileRow (Join-Path $runDir 'client-result.json')).sha256) 'Client evidence copy differs'
     $manifest.result='PASS'
@@ -250,7 +265,9 @@ try {
         $manifest.completed_utc=[DateTime]::UtcNow.ToString('o')
         try {
             # Retain readable outputs even on native failure; never infer acceptance from existence.
-            Add-JourneyOutputEvidence $manifest @($logPath,$stdout,$stderr,(Join-Path $reportDir 'index.json'),(Join-Path $savedDir 'result.json'))
+            $retainedOutputs = @($logPath,$stdout,$stderr,(Join-Path $reportDir 'index.json'),(Join-Path $savedDir 'result.json'))
+            if ($Scenario -eq 'Teleport') { $retainedOutputs += Join-Path $savedDir 'teleport-preview.png' }
+            Add-JourneyOutputEvidence $manifest $retainedOutputs
         } finally {
             Save-JourneyManifest
         }

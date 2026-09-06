@@ -2,7 +2,7 @@
   "schema_version": 1,
   "evidence_schema_version": 3,
   "suite": "SeaplaneVR.P1.A1.RequiredAutomation",
-  "description": "Exact 24 editor/common plus 3 legacy client automated inventory. Three additional required current client campaigns are independently enumerated in required_client_campaigns.json and remain UNVERIFIED until bounded evidence integration; these 27 tests never stand for all 30.",
+  "description": "Exact 26 editor/common plus 3 legacy client automated inventory. Four additional required current client campaigns are independently enumerated in required_client_campaigns.json and remain UNVERIFIED until bounded evidence integration; these 29 tests never stand for all 33.",
   "freshness_tolerance_seconds": 2.0,
   "common_inputs": {
     "required_tests": {
@@ -180,6 +180,11 @@
         "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneSeatMathTest.cpp"
       },
       {
+        "key": "journey_teleport",
+        "root": "game",
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneTeleportTest.cpp"
+      },
+      {
         "key": "null_modes",
         "root": "game",
         "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Diagnostics/NullModeTest.cpp"
@@ -258,6 +263,14 @@
       {
         "name": "SeaplaneVR.Journey.SeatTransformContract",
         "source_key": "journey_seat"
+      },
+      {
+        "name": "SeaplaneVR.Journey.TeleportCollision",
+        "source_key": "journey_teleport"
+      },
+      {
+        "name": "SeaplaneVR.Journey.TeleportTracking",
+        "source_key": "journey_teleport"
       },
       {
         "name": "SeaplaneVR.Physics.AdapterExecution",

@@ -1,0 +1,894 @@
+UE candidate: 5.8.2 at C:\Program Files\Epic Games\UE_5.8
+> C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat BuildCookRun -project=C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -platform=Win64 -clientarchitecture=x64 -clientconfig=Development -build -cook -stage -pak -iostore -prereqs -archive -archivedirectory=C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-2\archive -map=/Game/SeaplaneVR/Maps/L_Boot+/Game/SeaplaneVR/Maps/L_VRTemplateBaseline+/Game/SeaplaneVR/Maps/L_VRDiagnostics+/Game/SeaplaneVR/Maps/L_IslandTraversal+/Game/SeaplaneVR/Maps/L_FlightTest+/Game/SeaplaneVR/Maps/L_WaterTest+/Game/SeaplaneVR/Maps/L_IntegratedTest+/Game/SeaplaneVR/Maps/L_Island+/Game/SeaplaneVR/Maps/L_IslandJourney_V1 -unattended -utf8output -nop4 -AdditionalCookerOptions=-SkipZenStore
+Running AutomationTool...
+Using bundled DotNet SDK version: 10.0 win-x64
+Starting AutomationTool...
+Parsing command line: BuildCookRun -project=C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -platform=Win64 -clientarchitecture=x64 -clientconfig=Development -build -cook -stage -pak -iostore -prereqs -archive -archivedirectory=C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-2\archive -map=/Game/SeaplaneVR/Maps/L_Boot+/Game/SeaplaneVR/Maps/L_VRTemplateBaseline+/Game/SeaplaneVR/Maps/L_VRDiagnostics+/Game/SeaplaneVR/Maps/L_IslandTraversal+/Game/SeaplaneVR/Maps/L_FlightTest+/Game/SeaplaneVR/Maps/L_WaterTest+/Game/SeaplaneVR/Maps/L_IntegratedTest+/Game/SeaplaneVR/Maps/L_Island+/Game/SeaplaneVR/Maps/L_IslandJourney_V1 -unattended -utf8output -nop4 -AdditionalCookerOptions=-SkipZenStore
+Initializing script modules...
+Total script module initialization time: 0.18 s.
+Using C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe
+Executing commands...
+Setting up ProjectParams for C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject
+********** BUILD COMMAND STARTED **********
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Target="SeaplaneVREditor Win64 Development -Project=C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject" -Target="SeaplaneVR Win64 Development -Project=C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject  -remoteini=\"C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\"  -architecture=x64" -log="C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-SeaplaneVREditor-Win64-Development.txt"
+Log file: C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-SeaplaneVREditor-Win64-Development.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Invalidating makefile for SeaplaneVR (DefaultGame.ini modified)
+Invalidating makefile for SeaplaneVREditor (DefaultGame.ini modified)
+Target is up to date
+Using Unreal Build Accelerator local executor to run 0 action(s)
+Total time in Unreal Build Accelerator local executor: 0.15 seconds
+Output binary: C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Binaries\Win64\SeaplaneVR.exe
+Output binary: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 1.96 seconds
+Trace written to file C:\Users\User\AppData\Local\UnrealBuildTool\Trace.uba with size 3.4kb
+Took 2.16s to run dotnet.exe, ExitCode=0
+No build products were made
+Build command time: 2.16 s
+********** BUILD COMMAND COMPLETED **********
+********** COOK COMMAND STARTED **********
+HasMapsToCook /Game/SeaplaneVR/Maps/L_Boot+/Game/SeaplaneVR/Maps/L_VRTemplateBaseline+/Game/SeaplaneVR/Maps/L_VRDiagnostics+/Game/SeaplaneVR/Maps/L_IslandTraversal+/Game/SeaplaneVR/Maps/L_FlightTest+/Game/SeaplaneVR/Maps/L_WaterTest+/Game/SeaplaneVR/Maps/L_IntegratedTest+/Game/SeaplaneVR/Maps/L_Island+/Game/SeaplaneVR/Maps/L_IslandJourney_V1
+Params.HasMapsToCook /Game/SeaplaneVR/Maps/L_Boot+/Game/SeaplaneVR/Maps/L_VRTemplateBaseline+/Game/SeaplaneVR/Maps/L_VRDiagnostics+/Game/SeaplaneVR/Maps/L_IslandTraversal+/Game/SeaplaneVR/Maps/L_FlightTest+/Game/SeaplaneVR/Maps/L_WaterTest+/Game/SeaplaneVR/Maps/L_IntegratedTest+/Game/SeaplaneVR/Maps/L_Island+/Game/SeaplaneVR/Maps/L_IslandJourney_V1
+Running UnrealEditor Cook for project C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject
+Commandlet log file is C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.09.06-10.04.34.txt
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject" -run=Cook -Map=/Game/SeaplaneVR/Maps/L_Boot+/Game/SeaplaneVR/Maps/L_VRTemplateBaseline+/Game/SeaplaneVR/Maps/L_VRDiagnostics+/Game/SeaplaneVR/Maps/L_IslandTraversal+/Game/SeaplaneVR/Maps/L_FlightTest+/Game/SeaplaneVR/Maps/L_WaterTest+/Game/SeaplaneVR/Maps/L_IntegratedTest+/Game/SeaplaneVR/Maps/L_Island+/Game/SeaplaneVR/Maps/L_IslandJourney_V1 -TargetPlatform=Windows  -unversioned -SkipZenStore -fileopenlog -abslog="C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.09.06-10.04.34.txt" -stdout -CrashForUAT -unattended -NoLogTimes
+LogInit: Display: Running engine for game: SeaplaneVR
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+LogTrace: Display: Control listening on port 1985
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-56702186"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.2-56702186+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.2"
+LogCsvProfiler: Display: Metadata set : os="Windows 10 (22H2) [10.0.19045.6466] "
+LogCsvProfiler: Display: Metadata set : cpu="AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -run=Cook -Map=/Game/SeaplaneVR/Maps/L_Boot+/Game/SeaplaneVR/Maps/L_VRTemplateBaseline+/Game/SeaplaneVR/Maps/L_VRDiagnostics+/Game/SeaplaneVR/Maps/L_IslandTraversal+/Game/SeaplaneVR/Maps/L_FlightTest+/Game/SeaplaneVR/Maps/L_WaterTest+/Game/SeaplaneVR/Maps/L_IntegratedTest+/Game/SeaplaneVR/Maps/L_Island+/Game/SeaplaneVR/Maps/L_IslandJourney_V1 -TargetPlatform=Windows -unversioned -SkipZenStore -fileopenlog -abslog="C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.09.06-10.04.34.txt" -stdout -CrashForUAT -unattended -NoLogTimes""
+LogCsvProfiler: Display: Metadata set : loginid="f9c6591d46504bec2cccb4b075c4b533"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/SeaplaneVR.uproject" -log="C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+LogConfig: Display: Loading VulkanPC ini files took 0.04 seconds
+LogConfig: Display: Loading Mac ini files took 0.04 seconds
+LogConfig: Display: Loading IOS ini files took 0.04 seconds
+LogConfig: Display: Loading Android ini files took 0.04 seconds
+LogAssetRegistry: Display:   CachedAssetRegistry_0_3E366A514E455D3955FD2E864F276F39.bin: deleted (orphaned, unreferenced by any .ref)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 2 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 1 orphans deleted, 0 orphans locked (kept)
+LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+LogConfig: Display: Loading Unix ini files took 0.05 seconds
+LogConfig: Display: Loading VisionOS ini files took 0.05 seconds
+LogConfig: Display: Loading TVOS ini files took 0.05 seconds
+LogConfig: Display: Loading Windows ini files took 0.05 seconds
+LogConfig: Display: Loading Linux ini files took 0.06 seconds
+LogAssetRegistry: Display: Asset registry cache read as 121.7 MiB from ../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_180B0E464F939AFE976FF1A1143789D4.bin (memory-mapped=yes)
+Log file: C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Logs\AutoSDKInfo.txt
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=346MiB, MaxMemoryAvailable=41346MiB
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\User\AppData\Local\UnrealBuildTool\Trace.uba with size 315b
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogHAL: Display: Platform has ~ 32 GB [34267910144 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+LogTargetPlatformManager: Display: Building Assets For Windows
+LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+Error [GENERAL | xrCreateInstance | OpenXR-Loader] : xrCreateInstance called with invalid API version 1.1.  Max supported version is 1.0
+LogHMD: Warning: Instance does not support expected usage of xrStringToPath. Instance is not viable.
+LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+LogCsvProfiler: Display: Metadata set : gpu=""
+LogCsvProfiler: Display: Metadata set : gpudriver=""
+LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1679 MiB)
+LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/User/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/User/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/User/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+LogZenServiceInstance: Display: Installed service at 'C:/Users/User/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+LogZenServiceInstance: Display: Launching executable 'C:/Users/User/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/User/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/User/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\User\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/User/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/User/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 13556  --child-id Zen_13556_Startup'
+LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+LogDerivedDataCache: Display: C:/Users/User/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.03ms. RandomReadSpeed=70.82MBs, RandomWriteSpeed=229.46MBs. Assigned SpeedClass 'Local'
+LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+LogShaderCompilers: Display: No distributed shader compiler controller found
+LogShaderCompilers: Display: Using 13 local workers for shader compilation
+LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+LogEditorDomain: Display: EditorDomain is Disabled
+LogAssetRegistry: Display: AssetDataGatherer spent 0.000s loading caches from ../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Intermediate/CachedAssetRegistry.
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+LogMeshReduction: Display: No distributed automatic mesh merging module available
+LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 2.131 ms
+LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+LogAudio: Display: Registering Engine Module Parameter Interfaces...
+LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+LogToolsetRegistry: Display: Registering Toolset ToolsetRegistry.AgentSkillToolset
+LogGameFeatures: Display: Total built in plugin load time 0.0008s
+LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+LogModelContextProtocol: Warning: Data transmitted via this plugin to your connected LLM service is Licensed Technology under the UE EULA. You are responsible for ensuring your LLM provider does not use it as training input. See Section 6(e) of the UE EULA for full terms.
+LogCsvProfiler: Display: Metadata set : raytracing="0"
+LogToolsetRegistry: Display: Registering Toolset AutomationTestToolset.AutomationTestToolset
+LogToolsetRegistry: Display: Registering Toolset DataflowAgent.DataflowAgentToolset
+LogToolsetRegistry: Display: Registering Toolset ConfigSettingsToolset.ConfigSettingsToolset
+LogToolsetRegistry: Display: Registering Toolset EditorToolset.EditorAppToolset
+LogToolsetRegistry: Display: Registering Toolset EditorToolset.LogsToolset
+LogToolsetRegistry: Display: Registering Toolset GameFeaturesToolset.GameFeaturesToolset
+LogToolsetRegistry: Display: Registering Toolset DataRegistryToolset.DataRegistryTools
+LogToolsetRegistry: Display: Registering Toolset GameplayTagsToolset.GameplayTagsToolset
+LogToolsetRegistry: Display: Registering Toolset GASToolsets.GameplayCueToolset
+LogToolsetRegistry: Display: Registering Toolset GASToolsets.AttributeSetToolset
+LogToolsetRegistry: Display: Registering Toolset GASToolsets.AbilitySystemInspectorToolset
+LogToolsetRegistry: Display: Registering Toolset PCGToolset.PCGToolset
+LogToolsetRegistry: Display: Registering Toolset PCGToolset.PCGSpatialToolset
+LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Info
+LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Component
+LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Blueprint
+LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_System
+LogToolsetRegistry: Display: Registering Toolset NiagaraToolsets.NiagaraToolset_Assets
+LogToolsetRegistry: Display: Registering Toolset PhysicsToolsets.PhysicsAssetToolset
+LogToolsetRegistry: Display: Registering Toolset SemanticSearchToolset.SemanticSearchToolset
+LogToolsetRegistry: Display: Registering Toolset PluginToolset.PluginToolset
+LogToolsetRegistry: Display: Registering Toolset SlateInspectorToolset.SlateInspectorToolset
+LogToolsetRegistry: Display: Registering Toolset WorldConditionsToolset.WorldConditionTools
+LogToolsetRegistry: Display: Registering Toolset UMGToolSet.UMGToolSet
+LogCook: Display: CookProcessCount=1. CookMultiprocess is disabled and the cooker is running as a single process.
+LogCook: Display: CookSettings for Memory:
+	MemoryMaxUsedVirtual 0MiB
+	MemoryMaxUsedPhysical 0MiB
+	MemoryMinFreeVirtual 2048MiB
+	MemoryMinFreePhysical 2048MiB
+	MemoryTriggerGCAtPressureLevel None
+	SoftGCMemoryUseTrigger disabled
+	SoftGCTimeBudgetTrigger enabled (0.05 budget, 30s min period)
+LogCook: Display: SkipOnlyEditorOnly is enabled, unsolicited packages will not be cooked unless they are referenced from the cooked version of the instigator package.
+LogCook: Display: ---- Pre Content Initialisation: End ----
+LogCook: Display: ---- Post Content Initialisation: Start ----
+LogEditorDomain: Display: Cycle detected in parents of class /Script/RigVMDeveloper.RigVMUnitNode. Allow flags for editordomain and incremental cooking will be invalid.
+LogZenStore: Display: Establishing oplog 'SeaplaneVR.85126910/EditorDomain'
+LogZenStore: Display: Zen project 'SeaplaneVR.85126910' already exists
+LogZenStore: Display: Zen oplog 'SeaplaneVR.85126910/EditorDomain' already exists
+LogCook: Display: Waiting for Asset Registry
+LogAssetRegistry: Display: Starting OnFilesLoaded.Broadcast
+LogAssetRegistry: Display: Completed OnFilesLoaded.Broadcast: 0.015s
+LogAssetRegistry: Display: Asset registry cache written as 121.7 MiB to ../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Intermediate/CachedAssetRegistry/CachedAssetRegistry_*.ref
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display:   CachedAssetRegistry_0_180B0E464F939AFE976FF1A1143789D4.bin: delete failed (orphaned but still in use)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 2 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 1 orphans locked (kept)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display:   CachedAssetRegistry_0_180B0E464F939AFE976FF1A1143789D4.bin: delete failed (orphaned but still in use)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 2 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 1 orphans locked (kept)
+LogCook: Display: INCREMENTAL COOK DEPENDENCIES: Disabled. Incremental Cook Dependencies are disabled because the cooker is not using ZenStore, and we do not yet support storage of Incremental Cook dependency data with loose cooked packages. Falling back to legacy iterative cook mode.
+LogCook: Display: CalculateGlobalDependenciesHash(Windows):
+LogCook: Display: 	FGuid CookIncrementalVersion = ffa12fdc-c822-1fe2-7757-627a12f1d3a7
+LogCook: Display: 	[Editor]:CookSettings.ProjectCookIncrementalVersion = 00000000-0000-0000-0000-000000000000
+LogCook: Display: 	[Engine]:Core.System.CanStripEditorOnlyExportsAndImports = True
+LogCook: Display: 	[Engine]:Core.System.CanSkipEditorReferencedPackagesWhenCooking = False
+LogCook: Display: 	CanUseUnversionedPropertySerialization = True
+LogCook: Display: 	[Editor]:CookSettings.AutomaticOptionalInclusionAssetType = /Script/Niagara.NiagaraScript, /Script/Niagara.NiagaraEmitter, /Script/Niagara.NiagaraSystem, /Script/NiagaraEditor.NiagaraParameterDefinitions, /Script/Niagara.NiagaraEffectType, /Script/Niagara.NiagaraValidationRuleSet, /Script/OptimusCore.OptimusDeformer
+LogCook: Display: 	IsCookFlagSet(ECookInitializationFlags::Unversioned) = True
+LogCook: Display: 	FCoreRedirects::AppendHashOfGlobalRedirects = 4628a73979b5807a7df2c30e3569e387562ac9ef3eeffbdc79d1b1e9658a3bdc
+LogCook: Display: 	GlobalDependenciesHash(Windows) = 659d861afcb9b60e9000b513ff7a40f8737689c6dd7cff988b7fe71be46841f9
+LogCook: Display: FULL COOK: Incremental Cook Dependencies are disabled, and -legacyiterative was not specified. Deleting previously cooked packages for platform Windows and recooking all packages discovered in the current cook.
+LogCook: Display: Sandbox cleanup took 0.078 seconds for platforms Windows
+LogCook: Display: Compiling global changed shaders for platform 'Windows'
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'Global' (PCD3D_SM6-PCD3D_SM6) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 1, Unique Shadermaps: 412 (41200.00%)
+LogShaderLibrary: Display: Total Shaders: 6775, Unique Shaders: 6773 (99.97%)
+LogShaderLibrary: Display: Total Shader Size: 80.72mb, Unique Shaders Size: 80.71mb (99.99%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 3
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 512
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     2, 2, 1, 1, 1, 1, 1, 1, 1, 1
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Compute: 4372 shaders (64.55%), compressed size: 55.29 MB (12.95 KB avg per shader), uncompressed size: 73.59 MB (17.24 KB avg per shader)
+LogShaderLibrary: Display: SF_Pixel: 2266 shaders (33.46%), compressed size: 25.06 MB (11.33 KB avg per shader), uncompressed size: 32.74 MB (14.80 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 131 shaders (1.93%), compressed size: 0.35 MB (2.73 KB avg per shader), uncompressed size: 0.43 MB (3.39 KB avg per shader)
+LogShaderLibrary: Display: SF_Geometry: 3 shaders (0.04%), compressed size: 0.01 MB (2.15 KB avg per shader), uncompressed size: 0.01 MB (3.31 KB avg per shader)
+LogShaderLibrary: Display: SF_WorkGraphComputeNode: 1 shaders (0.01%), compressed size: 0.00 MB (2.75 KB avg per shader), uncompressed size: 0.00 MB (3.35 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Shaders/PCD3D_SM6-PCD3D_SM6/ShaderDebug-Global-PCD3D_SM6-PCD3D_SM6/Dump.txt'
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'Global' (PCD3D_SM5-PCD3D_SM5) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 1, Unique Shadermaps: 336 (33600.00%)
+LogShaderLibrary: Display: Total Shaders: 4115, Unique Shaders: 4102 (99.68%)
+LogShaderLibrary: Display: Total Shader Size: 12.59mb, Unique Shaders Size: 12.58mb (99.96%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 2
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 348
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     3, 3, 2, 2, 2, 2, 2, 2, 2, 2
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Pixel: 2019 shaders (49.22%), compressed size: 7.91 MB (4.01 KB avg per shader), uncompressed size: 36.54 MB (18.53 KB avg per shader)
+LogShaderLibrary: Display: SF_Compute: 1964 shaders (47.88%), compressed size: 4.59 MB (2.40 KB avg per shader), uncompressed size: 18.58 MB (9.69 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 117 shaders (2.85%), compressed size: 0.07 MB (0.63 KB avg per shader), uncompressed size: 0.15 MB (1.34 KB avg per shader)
+LogShaderLibrary: Display: SF_Geometry: 2 shaders (0.05%), compressed size: 0.00 MB (0.49 KB avg per shader), uncompressed size: 0.00 MB (1.55 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Shaders/PCD3D_SM5-PCD3D_SM5/ShaderDebug-Global-PCD3D_SM5-PCD3D_SM5/Dump.txt'
+LogShaderLibrary: Display: =================
+LogCook: Display: Discovering localized assets for cultures: en
+LogCook: Display: Found 0 localized assets
+LogCook: Display: ---- Post Content Initialisation: End ----
+LogCook: Display: Cooked packages 0 Packages Remain 531 Total 531
+LogCook: Display: Cook Diagnostics: OpenFileHandles=338, VirtualMemory=1606MiB, VirtualMemoryAvailable=12943MiB
+LogCook: Display: Garbage collection triggered (Soft). Triggered by conditions:
+  CookSettings.SoftGCTimeTrigger: Periodic triggering of SoftGC: No duration data.
+LogCookCommandlet: Display: GarbageCollection... (Periodic GC)
+LogCook: Display: Loading secondary levels for package 'L_VRTemplateBaseline'
+LogCook: Display: Cooked packages 126 Packages Remain 1145 Total 1271
+LogStaticMesh: Display: Waiting for static meshes to be ready 17/152 (/Game/Generated/Island/Sectors/COLQ_SM_Island_DeepSeabed) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 68/152 (/Game/Generated/Island/Foliage/SM_Veg_small_tree_02) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 72/152 (/Game/Generated/Island/Hero/SM_Seaplane_Hero) ...
+LogStaticMesh: Display: Waiting for static meshes to be ready 145/152 (/ControlRig/Controls/ControlRig_Pyramid_1mm) ...
+LogCook: Display: Cooked packages 468 Packages Remain 803 Total 1271
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.13.dll
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.5.dll
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.15.dll
+LogCook: Display: Cooked packages 850 Packages Remain 421 Total 1271
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.11.dll
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.12.dll
+LogCook: Display: Cooked packages 940 Packages Remain 331 Total 1271
+LogCook: Display: Cooked packages 941 Packages Remain 330 Total 1271
+LogMaterial: Display: Missing cached shadermap for /Game/SeaplaneVR/Locomotion/M_TeleportPreview.M_TeleportPreview in PCD3D_SM6, Default, SM6, Game (DDC key hash: f3365b56c922be34943262fdaa86380665b25fff), compiling.
+LogCook: Display: Cooked packages 1270 Packages Remain 1 Total 1271
+LogMaterial: Display: Missing cached shadermap for /Game/SeaplaneVR/Locomotion/M_TeleportPreview.M_TeleportPreview in PCD3D_SM5, Default, SM5, Game (DDC key hash: 164c110870bbfa0cb4113cb4f0554e263b667cb5), compiling.
+LogCook: Display: Cooked packages 1271 Packages Remain 0 Total 1271
+LogCook: Display: Cook Diagnostics: OpenFileHandles=6992, VirtualMemory=6786MiB, VirtualMemoryAvailable=7465MiB
+LogCook: Display: ---- Finalisation: Start ----
+LogShaderCompilers: Display: ================================================
+LogShaderCompilers: Display: === FShaderJobCache stats ===
+LogShaderCompilers: Display: Total job queries 10, among them cache hits 0 (0.00%), DDC hits 7 (70.00%), Duplicates 0 (0.00%)
+LogShaderCompilers: Display: Tracking 10 distinct input hashes that result in 10 distinct outputs (100.00%)
+LogShaderCompilers: Display: RAM used: 117.12 KiB of 1.60 GiB budget. Usage: 0.01%
+LogShaderCompilers: Display: === Shader Compilation stats ===
+LogShaderCompilers: Display: Shaders Compiled: 3
+LogShaderCompilers: Display: Jobs assigned 3, completed 3 (100%)
+LogShaderCompilers: Display: Time job spent in pending queue: average 0.03 s, longest 0.04 s
+LogShaderCompilers: Display: Job execution time: average 0.49 s, max 0.67 s
+LogShaderCompilers: Display: Job life time (pending + execution): average 0.52 s, max 0.70
+LogShaderCompilers: Display: Shader code size: total 29.023 KiB, numShaders 4, average 7.256 KiB, min 3.062 KiB, max 11.641 KiB
+LogShaderCompilers: Display: Time at least one job was in flight (either pending or executed): 0.71 s
+LogShaderCompilers: Display: Jobs were issued in 3 batches (only local compilation was used), average 1.00 jobs/batch
+LogShaderCompilers: Display: Average processing rate: 4.20 jobs/sec
+LogShaderCompilers: Display: Total thread time: 0.838 s
+LogShaderCompilers: Display: Total thread preprocess time: 0.136 s
+LogShaderCompilers: Display: Percentage time preprocessing: 16.26%
+LogShaderCompilers: Display: Effective parallelization: 1.17 (times faster than compiling all shaders on one thread). Compare with number of workers: 12 - 0.097720
+LogShaderCompilers: Display: Top 5 most expensive shader types by average time:
+LogShaderCompilers: Display:            TVelocityPS<EVelocityPassMode::Velocity_Standard> (compiled    1 times, average 0.30 sec, max 0.30 sec, min 0.30 sec)
+LogShaderCompilers: Display:                                 TBasePassPSFNoLightMapPolicy (compiled    1 times, average 0.24 sec, max 0.24 sec, min 0.24 sec)
+LogShaderCompilers: Display:            TVelocityVS<EVelocityPassMode::Velocity_Standard> (compiled    1 times, average 0.15 sec, max 0.15 sec, min 0.15 sec)
+LogShaderCompilers: Display:                                                  FHitProxyPS (compiled    1 times, average 0.15 sec, max 0.15 sec, min 0.15 sec)
+LogShaderCompilers: Display:                                 TBasePassVSFNoLightMapPolicy (compiled    0 times, average 0.00 sec, max 0.00 sec, min 0.00 sec)
+LogShaderCompilers: Display: Top 5 shader types by total compile time:
+LogShaderCompilers: Display:            TVelocityPS<EVelocityPassMode::Velocity_Standard> - 35.35% of total time (compiled    1 times, average 0.30 sec, max 0.30 sec, min 0.30 sec)
+LogShaderCompilers: Display:                                 TBasePassPSFNoLightMapPolicy - 28.63% of total time (compiled    1 times, average 0.24 sec, max 0.24 sec, min 0.24 sec)
+LogShaderCompilers: Display:            TVelocityVS<EVelocityPassMode::Velocity_Standard> - 18.03% of total time (compiled    1 times, average 0.15 sec, max 0.15 sec, min 0.15 sec)
+LogShaderCompilers: Display:                                                  FHitProxyPS - 18.00% of total time (compiled    1 times, average 0.15 sec, max 0.15 sec, min 0.15 sec)
+LogShaderCompilers: Display:                                                  FHitProxyVS - 0.00% of total time (compiled    0 times, average 0.00 sec, max 0.00 sec, min 0.00 sec)
+LogShaderCompilers: Display: === Material stats ===
+LogShaderCompilers: Display: Materials Cooked:        213
+LogShaderCompilers: Display: Materials Translated:    2
+LogShaderCompilers: Display: Material Total Translate Time: 0.00 s
+LogShaderCompilers: Display: Material Translation Only: 0.00 s (36%)
+LogShaderCompilers: Display: Material DDC Serialization Only: 0.00 s (0%)
+LogShaderCompilers: Display: Material Cache Hits: 0 (0%)
+LogShaderCompilers: Display: ================================================
+LogAssetRegistryGenerator: Display: Saving asset registry v24.
+LogAssetRegistryGenerator: Display: Generated development asset registry C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Cooked/Windows/SeaplaneVR/Metadata/DevelopmentAssetRegistry.bin num assets 1292, size is 955.67kb, XxHash64[LE] = 0x6277CACCFB8DC286, waited on hash 0.00 seconds
+LogAssetRegistryGenerator: Display: Generated asset registry num assets 1285, size is 401.51kb
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'SeaplaneVR' (PCD3D_SM6-PCD3D_SM6) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 181, Unique Shadermaps: 144 (79.56%)
+LogShaderLibrary: Display: Total Shaders: 2816, Unique Shaders: 2040 (72.44%)
+LogShaderLibrary: Display: Total Shader Size: 30.22mb, Unique Shaders Size: 24.51mb (81.12%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 9
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 956
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     32, 28, 24, 18, 17, 17, 16, 16, 15, 14
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Pixel: 935 shaders (45.83%), compressed size: 11.74 MB (12.86 KB avg per shader), uncompressed size: 15.39 MB (16.86 KB avg per shader)
+LogShaderLibrary: Display: SF_Compute: 391 shaders (19.17%), compressed size: 7.07 MB (18.51 KB avg per shader), uncompressed size: 9.44 MB (24.73 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 593 shaders (29.07%), compressed size: 4.56 MB (7.88 KB avg per shader), uncompressed size: 6.01 MB (10.38 KB avg per shader)
+LogShaderLibrary: Display: SF_Mesh: 121 shaders (5.93%), compressed size: 1.14 MB (9.62 KB avg per shader), uncompressed size: 1.37 MB (11.62 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Shaders/PCD3D_SM6-PCD3D_SM6/ShaderDebug-SeaplaneVR-PCD3D_SM6-PCD3D_SM6/Dump.txt'
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display:
+LogShaderLibrary: Display: Shader Library 'SeaplaneVR' (PCD3D_SM5-PCD3D_SM5) Stats:
+LogShaderLibrary: Display: =================
+LogShaderLibrary: Display: Assets: 181, Unique Shadermaps: 143 (79.01%)
+LogShaderLibrary: Display: Total Shaders: 2155, Unique Shaders: 1412 (65.52%)
+LogShaderLibrary: Display: Total Shader Size: 8.38mb, Unique Shaders Size: 6.35mb (75.75%)
+LogShaderLibrary: Display: === Extended info:
+LogShaderLibrary: Display: Minimum number of shaders in shadermap: 1
+LogShaderLibrary: Display: Median number of shaders in shadermap: 9
+LogShaderLibrary: Display: Maximum number of shaders in shadermap: 468
+LogShaderLibrary: Display: Number of shadermaps referencing top 10 most shared shaders:
+LogShaderLibrary: Display:     32, 28, 25, 24, 17, 16, 16, 15, 15, 15
+LogShaderLibrary: Display: Unique shaders itemization (sorted by compressed size):
+LogShaderLibrary: Display: SF_Pixel: 852 shaders (60.34%), compressed size: 4.78 MB (5.75 KB avg per shader), uncompressed size: 18.63 MB (22.39 KB avg per shader)
+LogShaderLibrary: Display: SF_Vertex: 511 shaders (36.19%), compressed size: 1.47 MB (2.95 KB avg per shader), uncompressed size: 4.50 MB (9.02 KB avg per shader)
+LogShaderLibrary: Display: SF_Compute: 49 shaders (3.47%), compressed size: 0.10 MB (2.06 KB avg per shader), uncompressed size: 0.36 MB (7.47 KB avg per shader)
+LogShaderLibrary: Display: Textual dump saved to '../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Shaders/PCD3D_SM5-PCD3D_SM5/ShaderDebug-SeaplaneVR-PCD3D_SM5-PCD3D_SM5/Dump.txt'
+LogShaderLibrary: Display: =================
+LogCook: Display: Dependent plugin "SteamShared" referenced by "EOS Shared" wasn't found in enabled plugins list when creating cook metadata file... skipping
+LogCook: Display: Dependent plugin "UAF" referenced by "IK Rig" wasn't found in enabled plugins list when creating cook metadata file... skipping
+LogCook: Display: Dependent plugin "UAFAnimGraph" referenced by "IK Rig" wasn't found in enabled plugins list when creating cook metadata file... skipping
+LogCook: Display: Finalize package store(s)...
+LogCook: Display: Cook by the book total time in tick 15.734032s total time 21.275177
+LogCook: Display: Peak Used virtual 7801 MiB Peak Used physical 6938 MiB
+LogCook: Display: Packages Cooked: 1264, Packages Incrementally Skipped: 0, Packages Skipped by Platform: 7, Total Packages: 1271
+LogCookStats: Display: Hierarchy Timer Information:
+LogCookStats: Display:   Root: 0.000s (0)
+LogCookStats: Display:     CleanSandbox: 0.078s (1)
+LogCookStats: Display:     CollectFilesToCook: 0.005s (1)
+LogCookStats: Display:       CookModificationDelegate: 0.000s (1)
+LogCookStats: Display:     GenerateLongPackageName: 0.001s (1)
+LogCookStats: Display:     TickMainCookLoop: 15.734s (2)
+LogCookStats: Display:       PumpPollables: 0.002s (4)
+LogCookStats: Display:       PumpRequests: 0.022s (40)
+LogCookStats: Display:       LoadPackageForCooking: 1.992s (5036)
+LogCookStats: Display:       ValidateSourcePackage: 0.000s (1271)
+LogCookStats: Display:       SavingPackages: 4.939s (1022)
+LogCookStats: Display:         PollPendingCookedPlatformDatas: 0.290s (193969)
+LogCookStats: Display:         PrepareSave: 0.464s (192815)
+LogCookStats: Display:         PrecachePlatformDataForNextPackage: 0.605s (1270)
+LogCookStats: Display:           PrepareSave: 0.604s (1527)
+LogCookStats: Display:         SaveCookedPackage: 3.505s (1271)
+LogCookStats: Display:           GEditorSavePackage: 3.427s (1271)
+LogCookStats: Display:             VerifyCanCookPackage: 0.003s (1264)
+LogCookStats: Display:         ClearAllCachedCookedPlatformData: 0.019s (1271)
+LogCookStats: Display:       PostLoadPackageFixup: 0.000s (11)
+LogCookStats: Display:       WaitForAsync: 8.346s (494845)
+LogCookStats: Display:     CookByTheBookFinished: 2.141s (1)
+LogCookStats: Display:       SavingCurrentIniSettings: 0.030s (1)
+LogCookStats: Display:         ProcessingAccessedStrings: 0.002s (1)
+LogCookStats: Display:       ChunkGeneration: 0.010s (1)
+LogCookStats: Display:       FinishPopulateShaderLibrary: 0.000s (1)
+LogCookStats: Display:       CalculateReferencedSet: 0.000s (1)
+LogCookStats: Display:       CookArtifacts.UpdateOplogPackages: 0.003s (1)
+LogCookStats: Display:       GeneratorPreSave: 0.000s (1)
+LogCookStats: Display:       BuildChunkManifest: 0.013s (1)
+LogCookStats: Display:         FixupPackageDependenciesForChunks: 0.005s (1)
+LogCookStats: Display:       SaveManifests: 0.000s (1)
+LogCookStats: Display:       SaveAssetRegistry: 0.050s (1)
+LogCookStats: Display:       WriteCookerOpenOrder: 0.033s (1)
+LogCookStats: Display:       WriteCookMetadata: 0.001s (1)
+LogCookStats: Display:       WriteReferencedSet: 0.001s (1)
+LogCookStats: Display:       FinalizePackageStore: 0.019s (1)
+LogCookStats: Display: Misc Cook Stats
+LogCookStats: Display: ===============
+LogCookStats: Display: Niagara
+LogCookStats: Display:     NiagaraScriptTranslationCount=0
+LogCookStats: Display:     NiagaraCpuScriptCompileCount=0
+LogCookStats: Display:     NiagaraCpuScriptDdcCacheHitCount=18
+LogCookStats: Display:     NiagaraCpuScriptDdcCacheMissCount=0
+LogCookStats: Display:     NiagaraGpuScriptCompileCount=0
+LogCookStats: Display:     NiagaraGpuScriptDdcCacheHitCount=0
+LogCookStats: Display:     NiagaraGpuScriptDdcCacheMissCount=0
+LogCookStats: Display:     NiagaraSystemWaitForCompilationCompleteTime=0.000048
+LogCookStats: Display: Validation
+LogCookStats: Display:     Stats=[]
+LogCookStats: Display: ComputeKernelShader.Misc
+LogCookStats: Display:     ShadersCompiled=0
+LogCookStats: Display: NiagaraShader.Misc
+LogCookStats: Display:     ShadersCompiled=0
+LogCookStats: Display: ShaderCompiler
+LogCookStats: Display:     BlockingTimeSec=0.000090
+LogCookStats: Display:     AsyncCompileTimeSec=1.474120
+LogCookStats: Display:     GlobalBeginCompileShaderTimeSec=0.002507
+LogCookStats: Display:     GlobalBeginCompileShaderCalls=12
+LogCookStats: Display:     ProcessAsyncResultsTimeSec=0.002845
+LogCookStats: Display: GlobalShader.Misc
+LogCookStats: Display:     ShadersCompiled=0
+LogCookStats: Display: Material
+LogCookStats: Display:     FinishCacheShadersSec=0.320601
+LogCookStats: Display: Cook.Profile.Params
+LogCookStats: Display:     CookProject=SeaplaneVR
+LogCookStats: Display:     CookCultures=
+LogCookStats: Display:     CookLabel=
+LogCookStats: Display:     TargetPlatforms=Windows
+LogCookStats: Display:     IsCookAll=false
+LogCookStats: Display:     IsCookOnTheFly=false
+LogCookStats: Display:     IsIncrementalCook=false
+LogCookStats: Display:     IsIterativeCook=false
+LogCookStats: Display:     IsFastCook=false
+LogCookStats: Display:     IsUnversioned=true
+LogCookStats: Display: CookOnTheFlyServer.Package.Load
+LogCookStats: Display:     NumRequestedLoads=3797
+LogCookStats: Display:     NumPackagesLoaded=4107
+LogCookStats: Display:     NumInlineLoads=310
+LogCookStats: Display: CookOnTheFlyServer.Package.Save
+LogCookStats: Display:     NumPackagesIncrementallySkipped=0
+LogCookStats: Display: CookOnTheFlyServer.QueueSize
+LogCookStats: Display:     PeakRequest=1270
+LogCookStats: Display:     PeakLoad=64
+LogCookStats: Display:     PeakSave=344
+LogCookStats: Display: Package.Load
+LogCookStats: Display:     LoadPackageTimeSec=2.163110
+LogCookStats: Display: Package.Save
+LogCookStats: Display:     NumPackagesSaved=1271
+LogCookStats: Display:     SavePackageTimeSec=3.178612
+LogCookStats: Display:     TagPackageExportsPresaveTimeSec=0.000000
+LogCookStats: Display:     TagPackageExportsTimeSec=0.000000
+LogCookStats: Display:     FullyLoadLoadersTimeSec=0.000000
+LogCookStats: Display:     ResetLoadersTimeSec=0.000000
+LogCookStats: Display:     TagPackageExportsGetObjectsWithOuter=0.000000
+LogCookStats: Display:     TagPackageExportsGetObjectsWithMarks=0.000000
+LogCookStats: Display:     SerializeImportsTimeSec=0.000000
+LogCookStats: Display:     SortExportsSeekfreeInnerTimeSec=0.000000
+LogCookStats: Display:     SerializeExportsTimeSec=0.000000
+LogCookStats: Display:     SerializeBulkDataTimeSec=0.004053
+LogCookStats: Display:     AsyncWriteTimeSec=0.000000
+LogCookStats: Display:     MBWritten=0.000000
+LogCookStats: Display: Package.DifferentPackagesSizeMBPerAsset
+LogCookStats: Display: Package.NumberOfDifferencesInPackagesPerAsset
+LogCookStats: Display: Package.PackageDifferencesSizeMBPerAsset
+LogCookStats: Display: Package.DiffTotal
+LogCookStats: Display:     NumberOfDifferentPackages=0
+LogCookStats: Display:     DifferentPackagesSizeMB=0.000000
+LogCookStats: Display:     NumberOfDifferencesInPackages=0
+LogCookStats: Display:     PackageDifferencesSizeMB=0.000000
+LogCookStats: Display: UnversionedProperties
+LogCookStats: Display:     SavedStructs=0
+LogCookStats: Display:     SavedMB=0
+LogCookStats: Display:     EquivalentTaggedMB=0
+LogCookStats: Display:     CompressionRatio=-nan(ind)
+LogCookStats: Display:     BitfieldWasteKB=0
+LogCookStats: Display:
+LogCookStats: Display: Cook Profile
+LogCookStats: Display: ============
+LogCookStats: Display:  0.CookWallTimeSec=42.391756
+LogCookStats: Display:  0. 0.StartupWallTimeSec=20.996551
+LogCookStats: Display:  0. 1.CookProcessingTime=21.395205
+LogCookStats: Display:  0. 1. 1.StartCookByTheBookTimeSec=3.500629
+LogCookStats: Display:  0. 1. 1. 0.BlockOnAssetRegistryTimeSec=1.606995
+LogCookStats: Display:  0. 1. 1. 1.GameCookModificationDelegateTimeSec=0.000022
+LogCookStats: Display:  0. 1. 2.TickCookOnTheSideTimeSec=0.764629
+LogCookStats: Display:  0. 1. 2. 0.TickCookOnTheSideLoadPackagesTimeSec=1.992183
+LogCookStats: Display:  0. 1. 2. 1.TickCookOnTheSideSaveCookedPackageTimeSec=3.505273
+LogCookStats: Display:  0. 1. 2. 1. 0.TickCookOnTheSideResolveRedirectorsTimeSec=0.000000
+LogCookStats: Display:  0. 1. 2. 2.TickCookOnTheSidePrepareSaveTimeSec=1.077349
+LogCookStats: Display:  0. 1. 3.TickLoopGCTimeSec=0.016010
+LogCookStats: Display:  0. 1. 4.TickLoopRecompileShaderRequestsTimeSec=0.000000
+LogCookStats: Display:  0. 1. 5.TickLoopShaderProcessAsyncResultsTimeSec=0.000008
+LogCookStats: Display:  0. 1. 6.TickLoopProcessDeferredCommandsTimeSec=0.000003
+LogCookStats: Display:  0. 1. 7.TickLoopTickCommandletStatsTimeSec=0.000001
+LogCookStats: Display:  0. 1. 8.TickLoopFlushRenderingCommandsTimeSec=0.001654
+LogCookStats: Display:  0. 1. 9.ShaderFlushTimeSec=0.000000
+LogCookStats: Display:  0. 1. 10.ValidationTimeSec=0.000149
+LogCookStats: Display:
+LogCookStats: Display: DDC Summary Stats
+LogCookStats: Display: =================
+LogCookStats: Display: BackEnd         = Installed
+LogCookStats: Display: HasLocalCache   =      true
+LogCookStats: Display: HasSharedCache  =     false
+LogCookStats: Display: HasCloudCache   =     false
+LogCookStats: Display: HasZenCache     =      true
+LogCookStats: Display: TotalGetHits    =      6766
+LogCookStats: Display: TotalGetMisses  =         5
+LogCookStats: Display: TotalGets       =      6771
+LogCookStats: Display: TotalGetHitPct  =  0.999262
+LogCookStats: Display: GetMissPct      =  0.000738
+LogCookStats: Display: TotalPutHits    =         5
+LogCookStats: Display: TotalPutMisses  =         0
+LogCookStats: Display: TotalPuts       =         5
+LogCookStats: Display: TotalPutHitPct  =  1.000000
+LogCookStats: Display: PutMissPct      =  0.000000
+LogCookStats: Display: LocalGetHits    =      5309
+LogCookStats: Display: LocalGetMisses  =         5
+LogCookStats: Display: LocalGetTotal   =      5314
+LogCookStats: Display: LocalGetHitPct  =  0.999059
+LogCookStats: Display: SharedGetHits   =         0
+LogCookStats: Display: SharedGetTotal  =         0
+LogCookStats: Display: SharedGetHitPct =  0.000000
+LogCookStats: Display: ZenLocalGetHits =      5309
+LogCookStats: Display: ZenLocalGetTotal=      5314
+LogCookStats: Display: ZenLocalGetHitPct=  0.999059
+LogCookStats: Display: ZenRemoteGetHits=         0
+LogCookStats: Display: ZenRemoteGetTotal=         0
+LogCookStats: Display: ZenRemoteGetHitPct=  0.000000
+LogCookStats: Display: ZenRemoteReadSpeed=  0.000000
+LogCookStats: Display: ZenRemoteWriteSpeed=  0.000000
+LogCookStats: Display: ZenRemoteLatency=  0.000000
+LogCookStats: Display: CloudGetHits    =         0
+LogCookStats: Display: CloudGetTotal   =         0
+LogCookStats: Display: CloudGetHitPct  =  0.000000
+LogCookStats: Display: LocalLatency    =  0.399143
+LogCookStats: Display: LocalReadSpeed  = 73.413730
+LogCookStats: Display: LocalWriteSpeed =  0.056732
+LogCookStats: Display: SharedLatency   =  0.000000
+LogCookStats: Display: SharedReadSpeed =  0.000000
+LogCookStats: Display: SharedWriteSpeed=  0.000000
+LogCookStats: Display: CloudLatency    =  0.000000
+LogCookStats: Display: CloudReadSpeed  =  0.000000
+LogCookStats: Display: CloudWriteSpeed =  0.000000
+LogCookStats: Display:
+LogCookStats: Display: DDC Resource Stats
+LogCookStats: Display: =======================================================================================================
+LogCookStats: Display: Asset Type                          Total Time (Sec)  GameThread Time (Sec)  Assets Built  MB Processed
+LogCookStats: Display: ----------------------------------  ----------------  ---------------------  ------------  ------------
+LogCookStats: Display: MaterialShader                                  0.59                   0.50             2         46.86
+LogCookStats: Display: BulkDataList                                    0.49                   0.00             0          0.58
+LogCookStats: Display: StaticMesh                                      0.42                   0.00             0        342.03
+LogCookStats: Display: BodySetup                                       0.26                   0.00             0        207.06
+LogCookStats: Display: GlobalShader                                    0.21                   0.12             0         93.48
+LogCookStats: Display: Shader                                          0.16                   0.00             3          0.03
+LogCookStats: Display: NavCollision                                    0.16                   0.00             0         60.03
+LogCookStats: Display: Texture                                         0.11                   0.00             0         62.48
+LogCookStats: Display: CardRepresentation                              0.10                   0.00             0          0.15
+LogCookStats: Display: NiagaraScript                                   0.00                   0.00             0          0.08
+LogCookStats: Display: STREAMEDAUDIO                                   0.00                   0.00             0          0.20
+LogCookStats: Display: SkeletalMesh                                    0.00                   0.00             0          0.77
+LogCookStats: Display: Audio                                           0.00                   0.00             0          0.19
+LogCookStats: Display: BulkDataPayloadId                               0.00                   0.00             0          0.00
+LogCookStats: Display: CKERSM                                          0.00                   0.00             0          0.16
+LogCookStats: Display: AnimationSequence                               0.00                   0.00             0          0.01
+LogCookStats: Display: MaterialTranslation                             0.00                   0.00             0          0.00
+LogCookStats: Display:
+LogCookStats: Display: Accumulated DDC Resource Stats Per Asset Type
+LogCookStats: Display: =======================================================================================================
+LogCookStats: Display: AnimationSequence                               0.00                   0.00             0          0.01
+LogCookStats: Display: Audio                                           0.00                   0.00             0          0.19
+LogCookStats: Display: CardRepresentation                              0.10                   0.00             0          0.15
+LogCookStats: Display: DistanceField                                   0.00                   0.00             0          0.00
+LogCookStats: Display: MaterialShader                                  0.59                   0.50             2         46.86
+LogCookStats: Display: MaterialTranslation                             0.00                   0.00             0          0.00
+LogCookStats: Display: NiagaraScript                                   0.00                   0.00             0          0.08
+LogCookStats: Display: SkeletalMesh                                    0.00                   0.00             0          0.77
+LogCookStats: Display: StaticMesh                                      0.42                   0.00             0        342.03
+LogCookStats: Display: Texture                                         0.11                   0.00             0         62.48
+LogCookStats: Display: Other                                           1.28                   0.12             3        361.54
+LogPackageBuildDependencyTracker: Display: Package Accesses (850 referencing packages with a total of 5674 unique accesses)
+LogConfigBuildDependencyTracker: Display: Config Accesses (938 referencing packages with a total of 1575 unique accesses). 1885 unique accesses that were not associated with a package.
+LogCook: Display: ---- Finalisation: End ----
+LogCook: Display: Done!
+LogSavePackage: Display: Took 0.001710s to verify the EDL loading graph.
+LogInit: Display:
+LogInit: Display: Warning/Error Summary (Unique only)
+LogInit: Display: -----------------------------------
+LogInit: Display: LogHMD: Warning: Instance does not support expected usage of xrStringToPath. Instance is not viable.
+LogInit: Display: LogModelContextProtocol: Warning: Data transmitted via this plugin to your connected LLM service is Licensed Technology under the UE EULA. You are responsible for ensuring your LLM provider does not use it as training input. See Section 6(e) of the UE EULA for full terms.
+LogInit: Display:
+LogInit: Display: Success - 0 error(s), 2 warning(s)
+LogInit: Display:
+
+Execution of commandlet took:  21.40 seconds, PeakPhysMemoryMB=6938 MB, PeakVirtMemoryMB=7801 MB
+LogToolsetRegistry: Display: Unregistering Toolset ToolsetRegistry.AgentSkillToolset
+LogToolsetRegistry: Display: Unregistering Toolset AutomationTestToolset.AutomationTestToolset
+LogToolsetRegistry: Display: Unregistering Toolset SlateInspectorToolset.SlateInspectorToolset
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display:   CachedAssetRegistry_0_180B0E464F939AFE976FF1A1143789D4.bin: delete failed (orphaned but still in use)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 2 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 1 orphans locked (kept)
+LogStreaming: Display: ============ Loader Stats ============
+LogStreaming: Display: Unique Partial Flushes: 0
+LogStreaming: Display: ============ Loader Stats End ============
+LogShaderCompilers: Display: Exiting ShaderCompilingThread
+Took 45.41s to run UnrealEditor-Cmd.exe, ExitCode=0
+Cook command time: 45.48 s
+********** COOK COMMAND COMPLETED **********
+********** STAGE COMMAND STARTED **********
+Creating Staging Manifest...
+Patching bootstrap executable; C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Staging\SeaplaneVR.exe
+Begin update resource 'C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Staging\SeaplaneVR.exe' (0)
+Add resource 101, length 104 (True)
+Add resource 1, length 1996 (True)
+Add resource 2, length 2447 (True)
+Add resource 3, length 2535 (True)
+Add resource 4, length 3037 (True)
+Add resource 5, length 3244 (True)
+Add resource 6, length 3531 (True)
+Add resource 7, length 6931 (True)
+Add resource 201, length 82 (True)
+Add resource 202, length 22 (True)
+Add resource 205, length 2 (True)
+End update resource (True/0)
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\PortableObjectImport.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BasePakFileRules.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\Engine.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\ToolTips.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\Category.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseEditor.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseSourceControlSettings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseEditorSettings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseLightmass.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\WindowsEditorPerProjectUserSettings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\PropertyNames.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\Keywords.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\WordCount.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\Editor.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseEditorKeyBindings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseUnrealInsightsSettings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\WindowsEditorSettings.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\RepairData.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Localization\PortableObjectExport.ini
+Excluding config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseEditorPerProjectUserSettings.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\ConfigRedirects.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\VulkanPC\DataDrivenPlatformInfo.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Layouts\DefaultLayout.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\PluginBase.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\ConsoleVariables.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseGame.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseEngine.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseScalability.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseRuntimeOptions.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseInput.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseHardware.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseGameUserSettings.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\DataDrivenPlatformInfo.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\BaseWindowsInput.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseMaterialExpressions.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseInstallBundle.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\BaseWindowsGame.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\BaseWindowsEngine.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\WindowsInput.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Windows\WindowsGame.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseDeviceProfiles.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\BaseCompat.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Base.ini
+Including config file C:\Program Files\Epic Games\UE_5.8\Engine\Config\Layouts\UE4ClassicLayout.ini
+Excluding config file C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Config\DefaultEditor.ini
+Excluding config file C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Config\DefaultEditorPerProjectUserSettings.ini
+Including config file C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Config\DefaultScalability.ini
+Including config file C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Config\DefaultInput.ini
+Including config file C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Config\DefaultGame.ini
+Including config file C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Config\DefaultEngine.ini
+Cleaning Stage Directory: C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\StagedBuilds\Windows
+Creating pak using staging manifest.
+DumpManifest: C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\PrePak_Windows_NonUFSFiles.txt, NumItems: 37
+DumpManifest: C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\PrePak_Windows_NonUFSFilesDebug.txt, NumItems: 6
+DumpManifest: C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\PrePak_Windows_UFSFiles.txt, NumItems: 4394
+No matching platform for PakFileRules for Section ExcludeContentForMobile : Windows
+Using 0 pak order files:
+Running UnrealPak with arguments: "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject"  -cryptokeys="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows\SeaplaneVR\Metadata\Crypto.json" -unattended -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken  -platform=Windows  -CreateMultiple="C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\PakCommands.txt"
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealPak.exe "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject"  -cryptokeys="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows\SeaplaneVR\Metadata\Crypto.json" -unattended -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken  -platform=Windows  -CreateMultiple="C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\PakCommands.txt"
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Kraken, level=4=Normal
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogPakFile: Display: ProjectDir: ../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/
+LogPakFile: Display: Parsing crypto keys from a crypto key cache file
+LogPakFile: Display: CompressionFormats in priority order: Oodle, Zlib
+LogPakFile: Display: Oodle enabled on 'NoPluginCompression' files
+LogPakFile: Display: Loading response file C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\ResponseFiles\PakList_SeaplaneVR-Windows.txt
+LogPakFile: Display: Added 1751 entries to add to pak file.
+LogPakFile: Display: Collecting files to add to pak file...
+LogPakFile: Display: Collected 1751 files in 0.01s.
+LogPakFile: Display: Creating pak C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/StagedBuilds/Windows/SeaplaneVR/Content/Paks/SeaplaneVR-Windows.pak.
+LogPakFile: Display: Created pak file: C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/StagedBuilds/Windows/SeaplaneVR/Content/Paks/SeaplaneVR-Windows.pak
+LogPakFile: Display: CompressionFormat 0 [Oodle] : 404 files, 27181754 -> 9671141 bytes
+LogPakFile: Display: CompressionFormat 2 [None] : 1347 files, 790118 -> 790118 bytes
+LogPakFile: Display: Added 1751 files, 11135807 bytes total
+LogPakFile: Display: PrimaryIndex size: 24318 bytes
+LogPakFile: Display: PathHashIndex size: 55594 bytes
+LogPakFile: Display: FullDirectoryIndex size: 58690 bytes
+LogPakFile: Display: Compression summary: 35.58% of original size. Compressed Size 9671141 bytes, Original Size 27181754 bytes.
+LogPakFile: Display: Encryption - DISABLED
+LogPakFile: Display:
+LogPakFile: Display: Writer and Compression Threads exited.
+LogPakFile: Display: UnrealPak executed in 0.127875 seconds
+Took 1.20s to run UnrealPak.exe, ExitCode=0
+Running UnrealPak with arguments: "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject" C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -CreateGlobalContainer="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\StagedBuilds\Windows\SeaplaneVR\Content\Paks\global.utoc" -PackageStoreManifest="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows\SeaplaneVR\Metadata\packagestore.manifest" -CookedDirectory="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows" -Commands="C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\IoStoreCommands.txt" -ScriptObjects="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows\SeaplaneVR\Metadata\scriptobjects.bin" -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows\SeaplaneVR\Metadata\Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Windows  -unattended
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealPak.exe "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject" C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -CreateGlobalContainer="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\StagedBuilds\Windows\SeaplaneVR\Content\Paks\global.utoc" -PackageStoreManifest="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows\SeaplaneVR\Metadata\packagestore.manifest" -CookedDirectory="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows" -Commands="C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\IoStoreCommands.txt" -ScriptObjects="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows\SeaplaneVR\Metadata\scriptobjects.bin" -patchpaddingalign=2048 -compressionformats=Oodle -compresslevel=4 -compressmethod=Kraken   -cryptokeys="C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows\SeaplaneVR\Metadata\Crypto.json" -compressionMinBytesSaved=1024 -compressionMinPercentSaved=5 -WriteBackMetadataToAssetRegistry=Disabled -platform=Windows  -unattended
+OodleDataCompression: Display: Oodle v2.9.16 format for pak/iostore with method=Kraken, level=4=Normal
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogPakFile: Display: ProjectDir: ../../../../../../Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/
+LogIoStore: Display: ==================== IoStore Utils ====================
+LogIoStore: Display: Parsing crypto keys from a crypto key cache file 'C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows\SeaplaneVR\Metadata\Crypto.json'
+LogIoStore: Display: Container signing - DISABLED
+LogIoStore: Display: Directory index - ENABLED
+LogIoStore: Display: Using compression format 'Oodle'
+LogConfig: Display: Read in platform Windows ini files took 0.03 seconds
+LogIoStore: Display: Using memory mapping alignment '16384'
+LogIoStore: Display: Using compression block size '65536'
+LogIoStore: Display: Using compression block alignment '2048'
+LogIoStore: Display: Using compression min bytes saved '1024'
+LogIoStore: Display: Using compression min percent saved '5'
+LogIoStore: Display: Using max partition size '0'
+LogIoStore: Display: Not using DDC for compression
+LogIoStore: Display: Container metadata disabled
+LogIoStore: Display: Using command list file: 'C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\IoStoreCommands.txt'
+LogIoStore: Display: Selected Oodle level 4 (Normal) from command line for shaders
+LogIoStore: Display: Fetched 1271 oplog items from Manifest in 0.00 seconds
+LogIoStore: Display: Parsed 1271 oplog items 0.00 seconds, 1375 chunks
+LogIoStore: Display: Using input asset registry: C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Cooked/Windows/SeaplaneVR/Metadata/DevelopmentAssetRegistry.bin
+LogIoStore: Display: Loaded 111 chunk hashes from AssetRegistry in 0.01 seconds, 111 hashes updated in 0.00 seconds
+LogIoStore: Display: Searching for cooked assets in folder 'C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\Cooked\Windows'
+LogIoStore: Display: Found '2647' files
+LogIoStore: Display: Creating container targets...
+LogIoStore: Display: Parsing packages...
+LogIoStore: Display: Reading package assets...
+LogIoStore: Display: Reading 1000/1264: 'C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Cooked/Windows/SeaplaneVR/Content/SeaplaneVR/Aircraft/CockpitClose_V1/M_Cockpit_PanelPaint.uasset'
+LogIoStore: Display: Packages read 1,264 files in 0.04 seconds, 2,424,035 total bytes, 55,699,205 bytes per second
+LogIoStore: Display: Processing shader libraries, compressing with Oodle Mermaid, level 4 (Normal)
+LogIoStore: Display: Shader library chunk override is disabled
+LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 488 groups (169 of them didn't need new indices), average uncompressed size 229440 bytes, min 1249 bytes, max 1045139 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+LogIoStore: Display: Global-PCD3D_SM6(PCD3D_SM6): Recompressed 6773 shaders as 488 groups. Library size changed from 82647 KB (1.32 : 1 ratio) to 50512 KB (2.16 : 1 ratio), 61.12% of previous.
+LogIoStore: Display: Save IoStoreShaderCodeArchive 'Global-PCD3D_SM6-PCD3D_SM6' with ChunkId '1680bae1ae38d5b900000008' for target file 'C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Cooked/Windows/SeaplaneVR/Content/ShaderArchive-Global-PCD3D_SM6-PCD3D_SM6.ushaderbytecode'
+LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 377 groups (154 of them didn't need new indices), average uncompressed size 153733 bytes, min 249 bytes, max 1031102 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+LogIoStore: Display: Global-PCD3D_SM5(PCD3D_SM5): Recompressed 4102 shaders as 377 groups. Library size changed from 12883 KB (4.39 : 1 ratio) to 5430 KB (10.42 : 1 ratio), 42.15% of previous.
+LogIoStore: Display: Save IoStoreShaderCodeArchive 'Global-PCD3D_SM5-PCD3D_SM5' with ChunkId 'c3fad98e7ca0cc3100000008' for target file 'C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Cooked/Windows/SeaplaneVR/Content/ShaderArchive-Global-PCD3D_SM5-PCD3D_SM5.ushaderbytecode'
+LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 226 groups (87 of them didn't need new indices), average uncompressed size 108955 bytes, min 502 bytes, max 945112 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+LogIoStore: Display: SeaplaneVR-PCD3D_SM5(PCD3D_SM5): Recompressed 1412 shaders as 226 groups. Library size changed from 6502 KB (3.70 : 1 ratio) to 3067 KB (7.84 : 1 ratio), 47.17% of previous.
+LogIoStore: Display: Save IoStoreShaderCodeArchive 'SeaplaneVR-PCD3D_SM5-PCD3D_SM5' with ChunkId 'fbe0b317d95931f700000008' for target file 'C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Cooked/Windows/SeaplaneVR/Content/ShaderArchive-SeaplaneVR-PCD3D_SM5-PCD3D_SM5.ushaderbytecode'
+LogShaderLibrary: Display: Created IoStoreShaderArchive header: shaders grouped in 242 groups (91 of them didn't need new indices), average uncompressed size 139610 bytes, min 2378 bytes, max 1018148 bytes (r.ShaderCodeLibrary.MaxShaderGroupSize=1048576)
+LogIoStore: Display: SeaplaneVR-PCD3D_SM6(PCD3D_SM6): Recompressed 2040 shaders as 242 groups. Library size changed from 25102 KB (1.31 : 1 ratio) to 17059 KB (1.93 : 1 ratio), 67.96% of previous.
+LogIoStore: Display: Save IoStoreShaderCodeArchive 'SeaplaneVR-PCD3D_SM6-PCD3D_SM6' with ChunkId 'c1ad3aa601c8db8700000008' for target file 'C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Cooked/Windows/SeaplaneVR/Content/ShaderArchive-SeaplaneVR-PCD3D_SM6-PCD3D_SM6.ushaderbytecode'
+LogIoStore: Display: Shaders processed in 0.75 seconds
+LogIoStore: Display: Initialized WriteRequestManager with MaxConcurrentSourceReads=8 (16 cores), MaxSourceBufferMemory=3072MiB
+LogIoStore: Display: Processing redirects...
+LogIoStore: Display: Creating disk layout...
+LogIoStore: Display: Ordered 1264 packages using fallback bundle order
+LogIoStore: Display: Disabled WriteRequestManager memory throttling, MaxConcurrentSourceReads=8 (16 cores)
+LogIoStore: Display: Writing container(s)...
+LogIoStore: Display: Writing chunks 1489/2714... [358 compressed] [3967 compression tasks] [Scheduled: 793 MiB] [Physical: 1903 MiB, Virtual: 4544 MiB]
+LogIoStore: Display: Writing and compressing took 2.94 seconds, writes to disk took 1.14 seconds for 736,979,008 bytes @ 645,960,861 bytes per second.
+LogIoStore: Display: global: Found perfect hashmap for 1 items.
+LogIoStore: Display: SeaplaneVR-Windows: Found perfect hashmap for 2713 items.
+LogIoStore: Display: Writing tocs... [Physical: 1704 MiB, Virtual: 3937 MiB]
+LogIoStore: Display: Finalize took 1.3 seconds for 2 writers to write 621,048 bytes, 495,142 bytes per second
+LogIoStore: Display: Writing tocs... [Physical: 1704 MiB, Virtual: 3937 MiB]
+LogIoStore: Display: 111 / 2,714 hashes were loaded from the hash database, by type:
+LogIoStore: Display:     BulkData                   111
+LogIoStore: Display: 1,375 / 2,714 chunks attempted to compress, by type:
+LogIoStore: Display:     ExportBundleData           1,264 / 1,264
+LogIoStore: Display:     BulkData                   111 / 111
+LogIoStore: Display:     ScriptObjects              0 / 1
+LogIoStore: Display:     ContainerHeader            0 / 1
+LogIoStore: Display:     ShaderCodeLibrary          0 / 4
+LogIoStore: Display:     ShaderCode                 0 / 1,333
+LogIoStore: Display: Source bytes read:
+LogIoStore: Display:     Zen:                                  0
+LogIoStore: Display:     Loose File:               3,934,879,881
+LogIoStore: Display:         ExportBundleData       3,683,742,918 bytes over 2,528 reads
+LogIoStore: Display:         BulkData                251,136,963 bytes over 111 reads
+LogIoStore: Display:     Memory:                     156,593,350
+LogIoStore: Display:         ShaderCodeLibrary           803,112 bytes over 8 reads
+LogIoStore: Display:         ShaderCode              155,790,238 bytes over 2,666 reads
+LogIoStore: Display: Calculating stats...
+LogIoStore: Display:
+LogIoStore: Display: Container Summary
+LogIoStore: Display: ==================
+LogIoStore: Display:
+LogIoStore: Display:            Container      Flags      Chunk(s) #       TOC (KiB)       Raw Size (MiB)           Size (MiB)
+LogIoStore: Display: ---------------------------------------------------------------------------------------------------------
+LogIoStore: Display:               global  -/-/-/-/-               1            0.80                 3.22                 3.22 -
+LogIoStore: Display:   SeaplaneVR-Windows  C/-/-/I/-            2713          605.69              2074.24               699.62 (66.27% Oodle)
+LogIoStore: Display: ---------------------------------------------------------------------------------------------------------
+LogIoStore: Display:                Total                       2714          606.49              2077.46               702.84
+LogIoStore: Display:
+LogIoStore: Display: ** Flags: (C)ompressed / (E)ncrypted / (S)igned) / (I)ndexed) / (O)nDemand **
+LogIoStore: Display:
+LogIoStore: Display: Compression block padding:     2.08 MiB
+LogIoStore: Display:
+LogIoStore: Display: Container Directory Index
+LogIoStore: Display: ==========================
+LogIoStore: Display:
+LogIoStore: Display:            Container      Size (KiB)
+LogIoStore: Display: ------------------------------------
+LogIoStore: Display:               global            0.00
+LogIoStore: Display:   SeaplaneVR-Windows           65.23
+LogIoStore: Display:
+LogIoStore: Display: Container Patch Report
+LogIoStore: Display: ========================
+LogIoStore: Display:
+LogIoStore: Display:            Container          Total #       Modified #          Added #   Modified (MiB)      Added (MiB)
+LogIoStore: Display: ---------------------------------------------------------------------------------------------------------
+LogIoStore: Display:               global                1                0                0             0.00             0.00
+LogIoStore: Display:   SeaplaneVR-Windows             2713                0             2713             0.00           697.54
+LogIoStore: Display: ---------------------------------------------------------------------------------------------------------
+LogIoStore: Display:
+LogIoStore: Display: PackageStore
+LogIoStore: Display: =============
+LogIoStore: Display:
+LogIoStore: Display:            Container      Size (KiB)      Packages #     Localized #
+LogIoStore: Display: --------------------------------------------------------------------
+LogIoStore: Display:   SeaplaneVR-Windows              38            1264               0
+LogIoStore: Display: --------------------------------------------------------------------
+LogIoStore: Display:                Total              38            1264               0
+LogIoStore: Display:
+LogIoStore: Display:
+LogIoStore: Display: Input:      1264 Packages
+LogIoStore: Display: Input:      1.72 GiB UExp
+LogIoStore: Display: Input:      2.31 MiB UAsset
+LogIoStore: Display: Input:    239.50 MiB UBulk
+LogIoStore: Display: Input:     54.63 MiB for 865 Global shaders
+LogIoStore: Display: Input:      2.86 MiB for 209 Shared shaders
+LogIoStore: Display: Input:         0   B for 0 Unique shaders
+LogIoStore: Display: Input:     16.79 MiB for 259 Inline shaders
+LogIoStore: Display:
+LogIoStore: Display: Output:    12374 Name map entries
+LogIoStore: Display: Output:     2019 Imported package entries
+LogIoStore: Display: Output:      506 Packages without imports
+LogIoStore: Display: Output:        0 Public runtime script objects
+LogIoStore: Display: Output:     1.39 MiB HeaderData
+LogIoStore: Display: Output:     3.22 MiB InitialLoadData
+LogIoStore: Display:
+LogIoStore: Display: Success
+LogPakFile: Display: UnrealPak executed in 5.641621 seconds
+Took 6.53s to run UnrealPak.exe, ExitCode=0
+DumpManifest: C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_UFSFiles.txt, NumItems: 4395
+DumpManifest: C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_NonUFSFiles.txt, NumItems: 37
+DumpManifest: C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_NonUFSFilesDebug.txt, NumItems: 6
+Copying NonUFSFiles to staging directory: C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\StagedBuilds\Windows
+Copying DebugFiles to staging directory: C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\StagedBuilds\Windows
+Stage command time: 28.60 s
+********** STAGE COMMAND COMPLETED **********
+********** ARCHIVE COMMAND STARTED **********
+Archiving to C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-2\archive
+Archive command time: 5.83 s
+********** ARCHIVE COMMAND COMPLETED **********
+BuildCookRun time: 83.09 s
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 1m 23s
+AutomationTool exiting with ExitCode=0 (Success)
+PACKAGE_WIN64_DONE Development C:\Users\User\Desktop\seaplane-vr-game\gates\journey-package\build-p2-teleport-2\archive

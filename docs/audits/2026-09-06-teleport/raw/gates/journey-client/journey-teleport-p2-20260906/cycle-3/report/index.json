@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "1EBB02014EF8BDA2613B6D91488DCF31",
+			"instanceName": "DANS-PC-22788",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.05-23.55.21",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 11.286577224731445,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClientTeleport",
+			"fullTestPath": "SeaplaneVR.Journey.ClientTeleport",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"1EBB02014EF8BDA2613B6D91488DCF31"
+			],
+			"duration": 11.286577224731445,
+			"dateTime": "2026.09.05-23.55.10",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "JOURNEY_TELEPORT_COMPLETE result=PASS evidence=C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Automation/JourneyClientTeleport/journey-teleport-p2-20260906-c3",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.05-23.55.21"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

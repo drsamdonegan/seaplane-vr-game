@@ -11,6 +11,7 @@ class UCameraComponent;
 class UEnhancedInputComponent;
 class UMotionControllerComponent;
 class UJourneyPromptLayer;
+class USeaplaneTeleportComponent;
 
 UENUM(BlueprintType)
 enum class EExplorerState : uint8
@@ -51,6 +52,7 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="XR") TObjectPtr<UMotionControllerComponent> RightAim;
     UPROPERTY(VisibleAnywhere, Category="XR") TObjectPtr<USeaplaneSeatFollowComponent> SeatFollow;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<UJourneyPromptLayer> PromptLayer;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<USeaplaneTeleportComponent> Teleport;
     UPROPERTY(EditDefaultsOnly, Category="Input") TObjectPtr<UJourneyInputConfig> InputConfig;
     UPROPERTY(EditDefaultsOnly, Category="Input") bool bEnableDesktopFlightFallback = false;
     // Explicit -flat development camera. This is never a tracked HMD or a VR acceptance path.
@@ -83,6 +85,7 @@ public:
     void UpdateSeatAfterPhysics(float DeltaSeconds);
 
 private:
+    friend class USeaplaneTeleportComponent;
     void HandleAction(const FInputActionValue& Value, EJourneyAction Id);
     void HandleReleasedAction(const FInputActionValue& Value, EJourneyAction Id);
     void SetState(EExplorerState Next, const FString& Message);

@@ -26,6 +26,12 @@ constexpr const TCHAR* ExpectedMappings[] = {
     TEXT("1|IA_Turn|Gamepad_Right2D|deadzone"),
     TEXT("1|IA_Jump|SpaceBar|"),
     TEXT("1|IA_Jump|Gamepad_FaceButton_Top|"),
+    TEXT("1|IA_TeleportAim|T|swizzle_y"),
+    TEXT("1|IA_TeleportCommit|Enter|"),
+    TEXT("1|IA_TeleportAim|Gamepad_LeftShoulder|swizzle_y"),
+    TEXT("1|IA_TeleportCommit|Gamepad_RightShoulder|"),
+    TEXT("1|IA_TeleportAim|OculusTouch_Right_Thumbstick_2D|deadzone"),
+    TEXT("1|IA_TeleportCommit|OculusTouch_Right_Thumbstick_Click|"),
     TEXT("2|IA_FlightPitchRoll|OculusTouch_Right_Thumbstick_2D|deadzone,negate_y"),
     TEXT("2|IA_FlightYaw|OculusTouch_Left_Thumbstick_X|deadzone"),
     TEXT("2|IA_Throttle|OculusTouch_Left_Thumbstick_Y|deadzone"),
@@ -58,4 +64,4 @@ constexpr const TCHAR* ExpectedMappings[] = {
     TEXT("4|IA_Reset|Gamepad_FaceButton_Top|"),
     TEXT("4|IA_Reset|OculusTouch_Right_B_Click|"),
 };
-static_assert(UE_ARRAY_COUNT(ExpectedMappings) == 57);
+static_assert(UE_ARRAY_COUNT(ExpectedMappings) == 63);

@@ -40,7 +40,7 @@ assert native_checks == C.NATIVE_CHECKS and len(native_checks) == 19
 checks.append("consumer matches all nineteen native check identities")
 mapping_source = (C.ROOT / "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyBootMappings.h").read_text(encoding="utf-8")
 assert sorted(re.findall(r'TEXT\("([0-9]+\|[^"]+)"\)', mapping_source)) == sorted(signatures)
-checks.append("compiled mapping header matches current canonical57")
+checks.append("compiled mapping header matches current canonical63")
 pass_case("current production default and nine-map cook config", lambda: C.config_contract(C.ROOT))
 
 gate_root = C.ROOT / "gates"
@@ -75,7 +75,7 @@ try:
     output.mkdir()
     Image.new("RGB", (1280, 720)).save(output / "shore-startup.png")
     observed = dict(explorers=1, aircraft=1, pawns=1, flight_models=1, cameras=1,
-        motion_controllers=4, player_starts=1, action_count=20, context_count=6, mapping_count=57,
+        motion_controllers=4, player_starts=1, action_count=20, context_count=6, mapping_count=63,
         map=C.MAP, game_mode=C.MODE, input_config=asset("DA_JourneyInput"), input_validation_reason="",
         actions=[{"path": asset("IA_"+n), "value_type": types[t]} for n, t in P.ACTIONS],
         contexts=[asset(n) for _, n in P.CONTEXTS], mappings=signatures,
@@ -134,14 +134,17 @@ try:
     cooked = fixture / "cooked"
     paths = [cooked / "SeaplaneVR/Content/SeaplaneVR/Maps" / (n+".umap") for n in C.MAPS]
     paths += [cooked / "SeaplaneVR/Content" / n for n in C.input_package_names(C.ROOT)]
+    input_count = len(paths)
+    paths += [cooked / n for n in C.TELEPORT_PACKAGES]
     for path in paths:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"host fixture")
     cooked_rows = C.rows(paths)
     response = "\n".join('"'+str(p)+'" "../../../fixture"' for p in paths)
     cook = lambda text: C.cook_response_contract(text, cooked, cooked_rows, C.ROOT)
-    pass_case("nine maps and27 input packages included", lambda: cook(response))
-    refuse("required cooked input missing", lambda: cook("\n".join(response.splitlines()[:-1])))
+    pass_case("nine maps,27 input and3 teleport preview packages included", lambda: cook(response))
+    refuse("required cooked input missing", lambda: cook("\n".join(response.splitlines()[:input_count-1]+response.splitlines()[input_count:])))
+    refuse("required teleport preview missing", lambda: cook("\n".join(response.splitlines()[:-1])))
     refuse("duplicate cook source", lambda: cook(response+"\n"+response.splitlines()[0]))
     refuse("foreign cooked source", lambda: cook(response+'\n"C:/foreign.uasset" "../../../foreign"'))
     duplicate = fixture / "duplicate.json"

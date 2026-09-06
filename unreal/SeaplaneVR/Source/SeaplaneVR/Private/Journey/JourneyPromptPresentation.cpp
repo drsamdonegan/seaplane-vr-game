@@ -1,4 +1,5 @@
 #include "Journey/JourneyPromptPresentation.h"
+#include "Journey/SeaplaneTeleportComponent.h"
 
 #include "CanvasItem.h"
 #include "Engine/Canvas.h"
@@ -126,6 +127,10 @@ void AJourneyPromptHUD::DrawHUD()
     const UJourneyPromptLayer* Prompt = Pawn ? Pawn->FindComponentByClass<UJourneyPromptLayer>() : nullptr;
     if (!Canvas || !Prompt || !Prompt->IsDesktopPrompt() || !Prompt->IsPromptVisible()) return;
     const FVector2D Size(FMath::Min(Canvas->ClipX - 48.0f, 1024.0f), 210);
-    const FVector2D Origin((Canvas->ClipX - Size.X) * 0.5f, FMath::Max(24.0f, Canvas->ClipY - Size.Y - 32.0f));
+    const USeaplaneTeleportComponent* Teleport = Pawn->FindComponentByClass<USeaplaneTeleportComponent>();
+    // Landing feedback occupies the lower view. Keep the existing wrapping/legibility
+    // bounds, but put instructions above the horizon while the player is aiming.
+    const float Y = Teleport && Teleport->IsEngaged() ? 24.0f : FMath::Max(24.0f, Canvas->ClipY - Size.Y - 32.0f);
+    const FVector2D Origin((Canvas->ClipX - Size.X) * 0.5f, Y);
     UJourneyPromptLayer::DrawPrompt(Canvas, Prompt->GetPromptText(), Origin, Size);
 }

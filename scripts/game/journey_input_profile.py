@@ -83,5 +83,15 @@ MAPPINGS = {
 RESET_HOLD_SECONDS = 1.5
 DEADZONE = (0.18, 1.0)
 CUMULATIVE_ACTIONS = ("Move", "FlightPitchRoll", "FlightYaw", "Throttle")
-UNBOUND_RESERVED = ("TeleportAim", "TeleportCommit")
-RUNTIME_UNIMPLEMENTED_AT_RECIPE = ("TeleportAim", "TeleportCommit", "UseLeft", "TrimUp", "TrimDown", "Reset")
+# Reuse registered sources from the same existing Touch emulation candidate.
+# Both right-stick actions are in one context; Enhanced Input consumes those
+# keys only after processing that context. Runtime aim suppresses snap turning.
+TELEPORT_MAPPINGS = [
+    ("TeleportAim", "T", ["swizzle_y"]), ("TeleportCommit", "Enter", []),
+    ("TeleportAim", "Gamepad_LeftShoulder", ["swizzle_y"]), ("TeleportCommit", "Gamepad_RightShoulder", []),
+    ("TeleportAim", "OculusTouch_Right_Thumbstick_2D", ["deadzone"]),
+    ("TeleportCommit", "OculusTouch_Right_Thumbstick_Click", []),
+]
+MAPPINGS["VROnFoot"] += TELEPORT_MAPPINGS
+UNBOUND_RESERVED = ()
+RUNTIME_UNIMPLEMENTED_AT_RECIPE = ("Reset",)

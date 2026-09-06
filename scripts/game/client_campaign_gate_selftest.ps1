@@ -9,14 +9,14 @@ $helpers = @($ast.FindAll({param($n) $n -is [Management.Automation.Language.Func
     $n.Name -ceq 'Get-RequiredClientCampaignGateRows'}, $true))
 if ($helpers.Count -ne 1) { throw 'One pure client campaign helper required' }
 . ([scriptblock]::Create($helpers[0].Extent.Text))
-$expected = @('TEST.SeaplaneVR.Flight.ChaosJourney', 'TEST.SeaplaneVR.Journey.ClientBoarding',
+$expected = @('TEST.SeaplaneVR.Journey.ClientTeleport', 'TEST.SeaplaneVR.Flight.ChaosJourney', 'TEST.SeaplaneVR.Journey.ClientBoarding',
     'TEST.SeaplaneVR.Journey.ClientGangway', 'TEST.journey_coverage')
 $script:checks = 0
 function Check-Rows($Rows, [bool]$CatalogueError) {
-    if (@($Rows).Count -ne 4 -or (@($Rows.gate) -join '|') -cne ($expected -join '|')) { throw 'Dropped or substituted required identity' }
-    if (@($Rows[0..2] | Where-Object { $_.state -cne 'SKIP' -or $_.value -cne 'UNVERIFIED' }).Count -or
-        $Rows[3].state -cne 'FAIL' -or $Rows[3].value -cne '0/3 current campaigns') { throw 'Invented client acceptance' }
-    if ($CatalogueError -and @($Rows[0..2] | Where-Object { $_.note -notlike '*catalogue error:*' }).Count) { throw 'Missing catalogue failure cause' }
+    if (@($Rows).Count -ne 5 -or (@($Rows.gate) -join '|') -cne ($expected -join '|')) { throw 'Dropped or substituted required identity' }
+    if (@($Rows[0..3] | Where-Object { $_.state -cne 'SKIP' -or $_.value -cne 'UNVERIFIED' }).Count -or
+        $Rows[4].state -cne 'FAIL' -or $Rows[4].value -cne '0/4 current campaigns') { throw 'Invented client acceptance' }
+    if ($CatalogueError -and @($Rows[0..3] | Where-Object { $_.note -notlike '*catalogue error:*' }).Count) { throw 'Missing catalogue failure cause' }
     $script:checks++
 }
 $canonical = Join-Path $PSScriptRoot 'required_client_campaigns.json'

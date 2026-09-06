@@ -59,7 +59,36 @@ $temporary=Join-Path ([IO.Path]::GetTempPath()) ('journey-evidence-control-'+[Gu
 New-Item -ItemType Directory -Path $temporary | Out-Null
 $inputPath=Join-Path $temporary 'input.txt'
 $freshPath=Join-Path $temporary 'result.json'
+$previewPath=Join-Path $temporary 'teleport-preview.png'
 try {
+    # Synthetic bytes exercise path/freshness guards only; they are never runtime evidence.
+    [IO.File]::WriteAllBytes($previewPath,[byte[]]::new(1024))
+    function New-TeleportFixture {
+        $f=New-CompletionFixture
+        $f.index.tests[0].fullTestPath='SeaplaneVR.Journey.ClientTeleport'
+        $f.client.test='SeaplaneVR.Journey.ClientTeleport'
+        $f.client.map='/Game/SeaplaneVR/Maps/L_IslandJourney_V1'
+        $f.client.events=@('active_flat_water_provider_zero_cm_verified',
+            'valid_actual_arc_and_destination_screenshot_requested',
+            'blocked_commit_refused_control_removed_and_released',
+            'actual_transfer_fade_floor_and_tracking_verified',
+            'held_aim_barrier_verified_actual_release_sent',
+            'menu_resume_barrier_verified_actual_release',
+            'fresh_aim_before_actual_focus_loss','actual_focus_loss_cancelled_teleport',
+            'PASS_mapped_teleport_obstruction_fade_tracking_release_menu_and_actual_focus_stop' |
+            ForEach-Object { [pscustomobject]@{event=$_} })
+        $f.client | Add-Member -NotePropertyName preview_screenshot -NotePropertyValue $previewPath
+        $f.log=$f.log.Replace('ClientBoarding','ClientTeleport').Replace('JOURNEY_CLIENT_COMPLETE','JOURNEY_TELEPORT_COMPLETE').Replace('C:/fixture/saved/demo-c1',$temporary)
+        return $f
+    }
+    function Check-Teleport($f) { Assert-JourneyClientCompletion $f.index $f.client $f.log 0 4321 $temporary -Teleport | Out-Null }
+    Check-Teleport (New-TeleportFixture); $script:checks++
+    Expect-Rejection 'teleport missing focus consequence' { $f=New-TeleportFixture; $f.client.events[7].event='minimize requested only'; Check-Teleport $f }
+    Expect-Rejection 'teleport substituted screenshot path' { $f=New-TeleportFixture; $f.client.preview_screenshot=$freshPath; Check-Teleport $f }
+    Expect-Rejection 'teleport cannot satisfy boarding scenario' { Check-Fixture (New-TeleportFixture) }
+    Expect-Rejection 'ambiguous client scenario' { $f=New-TeleportFixture; Assert-JourneyClientCompletion $f.index $f.client $f.log 0 4321 $temporary -Teleport -Gangway }
+    Remove-Item -LiteralPath $previewPath
+    Expect-Rejection 'teleport missing native screenshot' { Check-Teleport (New-TeleportFixture) }
     Set-Content -LiteralPath $inputPath -Value 'frozen source' -Encoding UTF8
     $row=Get-JourneyFileRow $inputPath
     Assert-JourneyFileCurrent $row; $script:checks++
@@ -75,7 +104,7 @@ try {
     (Get-Item -LiteralPath $freshPath).LastWriteTimeUtc=$completed.AddSeconds(3)
     Expect-Rejection 'future result' { Assert-JourneyFileFresh $freshPath $started $completed }
 } finally {
-    foreach ($path in @($inputPath,$freshPath)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path } }
+    foreach ($path in @($inputPath,$freshPath,$previewPath)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path } }
     Remove-Item -LiteralPath $temporary
 }
 foreach ($name in @('run_journey_client.ps1','journey_client_evidence.ps1','journey_client_evidence_selftest.ps1')) {

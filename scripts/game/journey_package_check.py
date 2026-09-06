@@ -21,12 +21,17 @@ NATIVE_SCHEMA = "journey-packaged-shore-boot-v1"
 MAPS = {"L_Boot", "L_VRTemplateBaseline", "L_VRDiagnostics", "L_IslandTraversal",
         "L_FlightTest", "L_WaterTest", "L_IntegratedTest", "L_Island", "L_IslandJourney_V1"}
 SAFE_ID = re.compile(r"[A-Za-z0-9_-]{1,80}\Z")
+TELEPORT_PACKAGES = (
+    "SeaplaneVR/Content/SeaplaneVR/Locomotion/M_TeleportPreview.uasset",
+    "Engine/Content/BasicShapes/Cylinder.uasset",
+    "Engine/Content/BasicShapes/Sphere.uasset",
+)
 NATIVE_CHECKS = {
     "no_map_or_diagnostic_override", "development_cooked_standalone_process", "explicit_rendered_flat_mode",
     "standalone_game_world", "actual_production_map_and_mode", "world_to_meters_100",
     "one_possessed_explorer_independent_aircraft_rig", "aircraft_setup_and_mooring",
     "real_focused_1280x720_viewport", "native_supported_nonpenetrating_capsule",
-    "suspended_startup_full_fade", "native_desktop_prompt", "exact_20_actions_6_contexts_57_mappings",
+    "suspended_startup_full_fade", "native_desktop_prompt", "exact_20_actions_6_contexts_63_mappings",
     "only_global100_ui200_active", "active_flat_water_zero", "engine_off_neutral_router",
     "completed_faultfree_neutral_physics", "authored_production_shore_start",
     "observed_completed_physics_advance",
@@ -121,6 +126,8 @@ def config_contract(root):
     require(len(configured) == 9 and set(configured) == {"/Game/SeaplaneVR/Maps/" + n for n in MAPS},
             "Development cook requires exact current nine-map catalogue")
     require(re.findall(r"^bStartInVR=(.*)$", game, re.M) == ["True"], "StartInVR policy differs")
+    require(game.count('+DirectoriesToAlwaysCook=(Path="/Game/SeaplaneVR/Locomotion")') == 1,
+            "Runtime-loaded teleport preview directory must be cooked exactly once")
 
 
 def engine_contract(engine):
@@ -152,7 +159,7 @@ def input_package_names(root):
     profile = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(profile)
     require(len(profile.ACTIONS) == 20 and len(profile.CONTEXTS) == 6
-            and sum(map(len, profile.MAPPINGS.values())) == 57, "Current input catalogue changed")
+            and sum(map(len, profile.MAPPINGS.values())) == 63, "Current input catalogue changed")
     return ["SeaplaneVR/Input/Journey/" + n + ".uasset" for n in
             (["IA_" + n for n, _ in profile.ACTIONS] + [n for _, n in profile.CONTEXTS] + ["DA_JourneyInput"])]
 
@@ -172,9 +179,11 @@ def cook_response_contract(text, cooked_root, cooked_rows, root):
         included.add(str(path).casefold())
     expected = [cooked_root / "SeaplaneVR/Content/SeaplaneVR/Maps" / (n + ".umap") for n in MAPS]
     expected += [cooked_root / "SeaplaneVR/Content" / n for n in input_package_names(root)]
+    expected += [cooked_root / n for n in TELEPORT_PACKAGES]
     require(all(str(p.absolute()).casefold() in included for p in expected),
-            "Cook response is missing current Journey map or one of27 input packages")
-    return {"package_count": len(included), "required_map_count": 9, "journey_input_packages": 27}
+            "Cook response is missing a current Journey map, input package or teleport preview dependency")
+    return {"package_count": len(included), "required_map_count": 9, "journey_input_packages": 27,
+            "teleport_preview_packages": len(TELEPORT_PACKAGES)}
 
 
 def package_inventory(archive):
@@ -320,7 +329,7 @@ def validate_input_observation(observed, root):
     signatures = [str(i) + "|IA_" + action + "|" + key + "|" + ",".join(mods)
                   for i, (semantic, _) in enumerate(profile.CONTEXTS)
                   for action, key, mods in profile.MAPPINGS[semantic]]
-    require(sorted(observed["mappings"]) == sorted(signatures) and len(signatures) == 57,
+    require(sorted(observed["mappings"]) == sorted(signatures) and len(signatures) == 63,
             "Runtime mapping signatures differ; count alone cannot pass")
     require(sorted(observed["active_contexts"], key=lambda v: v["path"]) == sorted([
         {"path": asset("IMC_VR_Global"), "priority": 100}, {"path": asset("IMC_UI"), "priority": 200}
@@ -389,7 +398,7 @@ def validate_native(native, launch, snapshot, input_hash):
             "Native observation duration outside bounded contract")
     expected_counts = {"explorers": 1, "aircraft": 1, "pawns": 1, "flight_models": 1, "cameras": 1,
                        "motion_controllers": 4, "player_starts": 1,
-                       "action_count": 20, "context_count": 6, "mapping_count": 57}
+                       "action_count": 20, "context_count": 6, "mapping_count": 63}
     require(all(type(observed.get(k)) in (int, float) and observed[k] == v for k, v in expected_counts.items()),
             "Native scene/input counts disagree")
     require(observed["capsule_overlap"] is False and observed["floor_component"]

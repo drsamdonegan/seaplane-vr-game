@@ -1,0 +1,133 @@
+# Pure host negative controls only. Does not launch Unreal or manipulate windows.
+Set-StrictMode -Version Latest
+$ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'journey_client_evidence.ps1')
+$script:checks=0
+function Expect-Rejection([string]$Name,[scriptblock]$Action) {
+    $rejected=$false
+    try { & $Action } catch { $rejected=$true }
+    if (-not $rejected) { throw "Negative control was accepted: $Name" }
+    $script:checks++
+}
+function New-CompletionFixture {
+    $index=[pscustomobject]@{succeeded=1;succeededWithWarnings=0;failed=0;notRun=0;inProcess=0;tests=@(
+        [pscustomobject]@{fullTestPath='SeaplaneVR.Journey.ClientBoarding';state='Success';warnings=0;errors=0;duration=7.5;entries=@()})}
+    $client=[pscustomobject]@{test='SeaplaneVR.Journey.ClientBoarding';result='PASS';failure='';map='/Game/SeaplaneVR/Maps/L_JourneyClientFixture';pid=4321;wall_elapsed_s=7.4;
+        whole_game_acceptance=$false;physical_keyboard_or_psvr2_proof=$false;prompt_pixel_or_headset_legibility_proof=$false;shore_navigation_or_moor_exit_loop_proof=$false;
+        events=@([pscustomobject]@{event='active_flat_water_provider_zero_cm_verified'},[pscustomobject]@{event='PASS_mapped_boarding_trim_both_directions_cancel_hold_context_reset_and_rearm'})}
+    $log=@'
+LogAutomationController: Display: Test Completed. Result={Success} Name={ClientBoarding} Path={SeaplaneVR.Journey.ClientBoarding}
+LogAutomationCommandLine: Display: **** TEST COMPLETE. EXIT CODE: 0 ****
+LogAutomationController: Display: JOURNEY_CLIENT_COMPLETE result=PASS evidence=C:/fixture/saved/demo-c1
+'@
+    return [pscustomobject]@{index=$index;client=$client;log=$log}
+}
+function Check-Fixture($Fixture,$ExitCode=0,[int]$OwnedPid=4321) {
+    Assert-JourneyClientCompletion $Fixture.index $Fixture.client $Fixture.log $ExitCode $OwnedPid 'C:/fixture/saved/demo-c1' | Out-Null
+}
+Check-Fixture (New-CompletionFixture); $script:checks++
+$f=New-CompletionFixture; $f.index.tests[0].warnings=1; $f.index.succeeded=0; $f.index.succeededWithWarnings=1
+Check-Fixture $f; $script:checks++
+Expect-Rejection 'null native exit must not cast to zero' { Check-Fixture (New-CompletionFixture) $null }
+Expect-Rejection 'nonzero native exit' { Check-Fixture (New-CompletionFixture) 1 }
+Expect-Rejection 'string exit code' { Check-Fixture (New-CompletionFixture) '0' }
+Expect-Rejection 'wrong owned PID' { Check-Fixture (New-CompletionFixture) 0 4322 }
+Expect-Rejection 'missing errors' { $f=New-CompletionFixture; $f.index.tests[0].PSObject.Properties.Remove('errors'); Check-Fixture $f }
+Expect-Rejection 'null errors' { $f=New-CompletionFixture; $f.index.tests[0].errors=$null; Check-Fixture $f }
+Expect-Rejection 'positive errors despite Success' { $f=New-CompletionFixture; $f.index.tests[0].errors=1; Check-Fixture $f }
+Expect-Rejection 'error entry despite zero count' { $f=New-CompletionFixture; $f.index.tests[0].entries=@([pscustomobject]@{event=[pscustomobject]@{type='Error';message='failure'}}); Check-Fixture $f }
+Expect-Rejection 'second Automation identity' { $f=New-CompletionFixture; $f.index.tests+= $f.index.tests[0]; Check-Fixture $f }
+Expect-Rejection 'substituted Automation identity' { $f=New-CompletionFixture; $f.index.tests[0].fullTestPath='SeaplaneVR.Flight.Smoke'; Check-Fixture $f }
+Expect-Rejection 'test still in progress' { $f=New-CompletionFixture; $f.index.tests[0].state='InProcess'; Check-Fixture $f }
+Expect-Rejection 'aggregate failed count' { $f=New-CompletionFixture; $f.index.failed=1; Check-Fixture $f }
+Expect-Rejection 'missing aggregate notRun' { $f=New-CompletionFixture; $f.index.PSObject.Properties.Remove('notRun'); Check-Fixture $f }
+Expect-Rejection 'unattributed warnings' { $f=New-CompletionFixture; $f.index.tests[0].warnings=1; Check-Fixture $f }
+Expect-Rejection 'client actual focus failure' { $f=New-CompletionFixture; $f.client.result='FAIL'; $f.client.failure='foreground prerequisite unavailable'; Check-Fixture $f }
+Expect-Rejection 'client map substituted' { $f=New-CompletionFixture; $f.client.map='/Game/SeaplaneVR/Maps/L_Island'; Check-Fixture $f }
+Expect-Rejection 'client failure nonempty despite PASS' { $f=New-CompletionFixture; $f.client.failure='guard rejected'; Check-Fixture $f }
+Expect-Rejection 'client watchdog exceeded' { $f=New-CompletionFixture; $f.client.wall_elapsed_s=46; Check-Fixture $f }
+Expect-Rejection 'water event missing' { $f=New-CompletionFixture; $f.client.events[0].event='default object found'; Check-Fixture $f }
+Expect-Rejection 'final consequence missing' { $f=New-CompletionFixture; $f.client.events[-1].event='started'; Check-Fixture $f }
+Expect-Rejection 'fake whole game PASS' { $f=New-CompletionFixture; $f.client.whole_game_acceptance=$true; Check-Fixture $f }
+Expect-Rejection 'native marker only without exact test' { $f=New-CompletionFixture; $f.log=$f.log -replace 'Test Completed.','Test Started.'; Check-Fixture $f }
+Expect-Rejection 'missing native exit marker' { $f=New-CompletionFixture; $f.log=$f.log -replace 'TEST COMPLETE','NOT COMPLETE'; Check-Fixture $f }
+Expect-Rejection 'wrong client completion directory' { $f=New-CompletionFixture; $f.log=$f.log -replace 'demo-c1','old-c1'; Check-Fixture $f }
+Expect-Rejection 'native error log despite success reports' { $f=New-CompletionFixture; $f.log+="`nLogStreaming: Error: missing fixture package"; Check-Fixture $f }
+Expect-Rejection 'stderr assertion despite clean main log' { Assert-JourneyNativeLogClean 'Assertion failed: false' }
+
+$temporary=Join-Path ([IO.Path]::GetTempPath()) ('journey-evidence-control-'+[Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $temporary | Out-Null
+$inputPath=Join-Path $temporary 'input.txt'
+$freshPath=Join-Path $temporary 'result.json'
+$previewPath=Join-Path $temporary 'teleport-preview.png'
+try {
+    # Synthetic bytes exercise path/freshness guards only; they are never runtime evidence.
+    [IO.File]::WriteAllBytes($previewPath,[byte[]]::new(1024))
+    function New-TeleportFixture {
+        $f=New-CompletionFixture
+        $f.index.tests[0].fullTestPath='SeaplaneVR.Journey.ClientTeleport'
+        $f.client.test='SeaplaneVR.Journey.ClientTeleport'
+        $f.client.map='/Game/SeaplaneVR/Maps/L_IslandJourney_V1'
+        $f.client.events=@('active_flat_water_provider_zero_cm_verified',
+            'valid_actual_arc_and_destination_screenshot_requested',
+            'blocked_commit_refused_control_removed_and_released',
+            'actual_transfer_fade_floor_and_tracking_verified',
+            'held_aim_barrier_verified_actual_release_sent',
+            'menu_resume_barrier_verified_actual_release',
+            'fresh_aim_before_actual_focus_loss','actual_focus_loss_cancelled_teleport',
+            'PASS_mapped_teleport_obstruction_fade_tracking_release_menu_and_actual_focus_stop' |
+            ForEach-Object { [pscustomobject]@{event=$_} })
+        $f.client | Add-Member -NotePropertyName preview_screenshot -NotePropertyValue $previewPath
+        $f.log=$f.log.Replace('ClientBoarding','ClientTeleport').Replace('JOURNEY_CLIENT_COMPLETE','JOURNEY_TELEPORT_COMPLETE').Replace('C:/fixture/saved/demo-c1',$temporary)
+        return $f
+    }
+    function Check-Teleport($f) { Assert-JourneyClientCompletion $f.index $f.client $f.log 0 4321 $temporary -Teleport | Out-Null }
+    Check-Teleport (New-TeleportFixture); $script:checks++
+    Expect-Rejection 'teleport missing focus consequence' { $f=New-TeleportFixture; $f.client.events[7].event='minimize requested only'; Check-Teleport $f }
+    Expect-Rejection 'teleport substituted screenshot path' { $f=New-TeleportFixture; $f.client.preview_screenshot=$freshPath; Check-Teleport $f }
+    Expect-Rejection 'teleport cannot satisfy boarding scenario' { Check-Fixture (New-TeleportFixture) }
+    Expect-Rejection 'ambiguous client scenario' { $f=New-TeleportFixture; Assert-JourneyClientCompletion $f.index $f.client $f.log 0 4321 $temporary -Teleport -Gangway }
+    Remove-Item -LiteralPath $previewPath
+    Expect-Rejection 'teleport missing native screenshot' { Check-Teleport (New-TeleportFixture) }
+    Set-Content -LiteralPath $inputPath -Value 'frozen source' -Encoding UTF8
+    $row=Get-JourneyFileRow $inputPath
+    Assert-JourneyFileCurrent $row; $script:checks++
+    Set-Content -LiteralPath $inputPath -Value 'mutated source' -Encoding UTF8
+    Expect-Rejection 'source bytes changed' { Assert-JourneyFileCurrent $row }
+    Remove-Item -LiteralPath $inputPath
+    Expect-Rejection 'source disappeared' { Assert-JourneyFileCurrent $row }
+    $started=[DateTime]::UtcNow.AddSeconds(-2); $completed=[DateTime]::UtcNow.AddSeconds(2)
+    Set-Content -LiteralPath $freshPath -Value '{}' -Encoding UTF8
+    Assert-JourneyFileFresh $freshPath $started $completed; $script:checks++
+    (Get-Item -LiteralPath $freshPath).LastWriteTimeUtc=$started.AddSeconds(-1)
+    Expect-Rejection 'stale result' { Assert-JourneyFileFresh $freshPath $started $completed }
+    (Get-Item -LiteralPath $freshPath).LastWriteTimeUtc=$completed.AddSeconds(3)
+    Expect-Rejection 'future result' { Assert-JourneyFileFresh $freshPath $started $completed }
+} finally {
+    foreach ($path in @($inputPath,$freshPath,$previewPath)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path } }
+    Remove-Item -LiteralPath $temporary
+}
+foreach ($name in @('run_journey_client.ps1','journey_client_evidence.ps1','journey_client_evidence_selftest.ps1')) {
+    $tokens=$null; $parseErrors=$null
+    $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot $name),[ref]$tokens,[ref]$parseErrors)
+    Assert-JourneyEvidence ($parseErrors.Count -eq 0) "PowerShell syntax errors in $name"
+    $script:checks++
+}
+# Exercise real Windows native handle/exit retention with tiny non-engine children.
+foreach ($expectedExit in @(0,7)) {
+    $child=$null
+    try {
+        $child=Start-Process -FilePath $env:ComSpec -ArgumentList @('/d','/c',"exit $expectedExit") -PassThru -WindowStyle Hidden
+        $retainedHandle=$child.Handle
+        Assert-JourneyEvidence ($child.WaitForExit(5000)) 'Native exit control timed out'
+        $child.WaitForExit(); $child.Refresh()
+        Assert-JourneyEvidence ($child.HasExited -and $null -ne $child.ExitCode -and [int]$child.ExitCode -eq $expectedExit) 'Native retained handle did not preserve actual exit'
+        $script:checks++
+    } finally {
+        if ($null -ne $child) {
+            if (-not $child.HasExited) { $child.Kill(); $null=$child.WaitForExit(5000) }
+            $child.Dispose()
+        }
+    }
+}
+Write-Output "PASS $script:checks host controls, including native exits 0/7; no Unreal process was launched."
