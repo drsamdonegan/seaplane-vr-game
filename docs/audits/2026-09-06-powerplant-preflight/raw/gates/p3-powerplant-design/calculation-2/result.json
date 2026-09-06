@@ -1,0 +1,202 @@
+{
+  "schema": "powerplant-dimensional-preflight-v1",
+  "result": "CALCULATIONS_VERIFIED",
+  "runtime_test": false,
+  "model_implemented": false,
+  "acceptance_eligible": false,
+  "native_data": {
+    "MassKg": 1400,
+    "AirDensity": 1.225000023841858,
+    "ThrustMaxN": 8000,
+    "ThrustFalloff": 0.5,
+    "ThrustVRefMps": 90,
+    "PropRpmMax": 1900,
+    "PropDiameterM": 2.4000000953674316,
+    "RudderPropwashFraction": 0.699999988079071,
+    "HullHalfExtentM": {
+      "x": 4.099999904632568,
+      "y": 0.6000000238418579,
+      "z": 0.699999988079071
+    },
+    "Cm0": 0.019999999552965164,
+    "CmAlpha": -0.800000011920929,
+    "CmDeltaE": 0.8999999761581421
+  },
+  "native_prop_hub": {
+    "RelativeLocation": {
+      "x": -95,
+      "y": 0,
+      "z": 194.99998378753662
+    },
+    "RelativeRotation": {
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0
+    },
+    "RelativeScale3D": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "StaticMesh": {
+      "refPath": "/Game/SeaplaneVR/Aircraft/S21_L1/PropHub_L1.PropHub_L1"
+    }
+  },
+  "disc_area_m2": 4.523893780696056,
+  "rated_visual_omega_radps": 198.96753472735358,
+  "assumed_com_origin_body_m": [
+    0,
+    0,
+    0
+  ],
+  "com_assumption_requires_live_solver_readback": true,
+  "input_sha256": {
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\BuildScripts\\Engineering\\powerplant_preflight.py": "cba25c0bc6ba17c2cf839f38b14d16a7c49b7e6f29824fd278adbcea4a12a440",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\mcp\\p3-powerplant-world-audit-1\\result.json": "7752d3d544bffe778f543be7c37e33ae8b18c815141cf097549e876a30de139e",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p3-powerplant-design\\mcp-data-1.json": "8385eb451baf5b283e20fd92e85c1ac13763793172afb862bb151fdf5a15e555",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p3-powerplant-design\\mcp-aircraft-1.json": "ce1bb512f4e101dad43b3881ff96d05e4580685a4e9d502c923f2ab09bbcb495",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p3-powerplant-design\\mcp-prop-hub-2.json": "439f27a894e3d5e5b4dfe6820a9e3fabc5eb466fd56e03a045e02248ae5fd5fa",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p3-powerplant-design\\mcp-body-1.json": "ab8749aaaa4d758d3ea43d6d4a50ad6e7b180e4b4a5f4c7bed1a8f0745a5e5d3",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneFlightKernel.cpp": "69c02b50ddca4a7834fff52601d095c85001ab8861dd679574a9d202ccac4d30",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Journey\\SeaplaneAircraftPresentationComponent.cpp": "c7329dd1ca8669b49960bb250d8b1c71a4e3e7284915fdaede823ddeab6ebf99",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Fixtures\\Journey\\DA_JourneyFixtureAircraft.uasset": "d4530e1e456abdb29bd7ca310c7543ba85f52968739b30ea4a92f4ce4a17e8a9",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_IslandJourney_V1.umap": "ff410933ff46e82279ddff1ed554f0033dd00a880684194b1fdbe0140ef64ceb"
+  },
+  "rows": [
+    {
+      "speed_mps": 0,
+      "current_full_thrust_n": 8000.0,
+      "induced_speed_mps": 26.86616931612094,
+      "ideal_minimum_power_w": 214929.3545289675,
+      "power_energy_check_w": 214929.35452896747,
+      "useful_power_only_w": 0.0,
+      "ideal_minimum_shaft_torque_nm": 1080.2232375421775,
+      "omitted_thrust_pitch_moment_nm": 15599.99870300293
+    },
+    {
+      "speed_mps": 5,
+      "current_full_thrust_n": 7777.777777777777,
+      "induced_speed_mps": 24.108105949694863,
+      "ideal_minimum_power_w": 226396.3796087378,
+      "power_energy_check_w": 226396.3796087378,
+      "useful_power_only_w": 38888.88888888889,
+      "ideal_minimum_shaft_torque_nm": 1137.8558814580988,
+      "omitted_thrust_pitch_moment_nm": 15166.665405697293
+    },
+    {
+      "speed_mps": 10,
+      "current_full_thrust_n": 7555.555555555556,
+      "induced_speed_mps": 21.583670753639275,
+      "ideal_minimum_power_w": 238632.17902749675,
+      "power_energy_check_w": 238632.17902749675,
+      "useful_power_only_w": 75555.55555555556,
+      "ideal_minimum_shaft_torque_nm": 1199.352343358407,
+      "omitted_thrust_pitch_moment_nm": 14733.332108391656
+    },
+    {
+      "speed_mps": 20,
+      "current_full_thrust_n": 7111.11111111111,
+      "induced_speed_mps": 17.232187715152705,
+      "ideal_minimum_power_w": 264762.223752197,
+      "power_energy_check_w": 264762.22375219694,
+      "useful_power_only_w": 142222.22222222222,
+      "ideal_minimum_shaft_torque_nm": 1330.6805259209864,
+      "omitted_thrust_pitch_moment_nm": 13866.665513780381
+    },
+    {
+      "speed_mps": 30,
+      "current_full_thrust_n": 6666.666666666667,
+      "induced_speed_mps": 13.748783361539527,
+      "ideal_minimum_power_w": 291658.5557435968,
+      "power_energy_check_w": 291658.5557435968,
+      "useful_power_only_w": 200000.0,
+      "ideal_minimum_shaft_torque_nm": 1465.8600265779958,
+      "omitted_thrust_pitch_moment_nm": 12999.99891916911
+    },
+    {
+      "speed_mps": 40,
+      "current_full_thrust_n": 6222.222222222223,
+      "induced_speed_mps": 11.006338735557765,
+      "ideal_minimum_power_w": 317372.77435458166,
+      "power_energy_check_w": 317372.77435458166,
+      "useful_power_only_w": 248888.8888888889,
+      "ideal_minimum_shaft_torque_nm": 1595.0982897259069,
+      "omitted_thrust_pitch_moment_nm": 12133.332324557836
+    },
+    {
+      "speed_mps": 50,
+      "current_full_thrust_n": 5777.777777777777,
+      "induced_speed_mps": 8.856957022147867,
+      "ideal_minimum_power_w": 340062.41835018765,
+      "power_energy_check_w": 340062.4183501878,
+      "useful_power_only_w": 288888.8888888889,
+      "ideal_minimum_shaft_torque_nm": 1709.1352054805184,
+      "omitted_thrust_pitch_moment_nm": 11266.66572994656
+    },
+    {
+      "speed_mps": 60,
+      "current_full_thrust_n": 5333.333333333334,
+      "induced_speed_mps": 7.164418948975715,
+      "ideal_minimum_power_w": 358210.23439453717,
+      "power_energy_check_w": 358210.2343945369,
+      "useful_power_only_w": 320000.00000000006,
+      "ideal_minimum_shaft_torque_nm": 1800.3451411578017,
+      "omitted_thrust_pitch_moment_nm": 10399.999135335287
+    },
+    {
+      "speed_mps": 75,
+      "current_full_thrust_n": 4666.666666666666,
+      "induced_speed_mps": 5.246868672899446,
+      "ideal_minimum_power_w": 374485.38714019733,
+      "power_energy_check_w": 374485.38714019704,
+      "useful_power_only_w": 349999.99999999994,
+      "ideal_minimum_shaft_torque_nm": 1882.1431730224579,
+      "omitted_thrust_pitch_moment_nm": 9099.999243418375
+    },
+    {
+      "speed_mps": 90,
+      "current_full_thrust_n": 4000.0,
+      "induced_speed_mps": 3.8456295574254966,
+      "ideal_minimum_power_w": 375382.51822970196,
+      "power_energy_check_w": 375382.51822970225,
+      "useful_power_only_w": 360000.0,
+      "ideal_minimum_shaft_torque_nm": 1886.65210504865,
+      "omitted_thrust_pitch_moment_nm": 7799.999351501465
+    },
+    {
+      "speed_mps": 100,
+      "current_full_thrust_n": 4000.0,
+      "induced_speed_mps": 3.487339874602469,
+      "ideal_minimum_power_w": 413949.3594984099,
+      "power_energy_check_w": 413949.35949841014,
+      "useful_power_only_w": 400000.0,
+      "ideal_minimum_shaft_torque_nm": 2080.48695012303,
+      "omitted_thrust_pitch_moment_nm": 7799.999351501465
+    },
+    {
+      "speed_mps": 120,
+      "current_full_thrust_n": 4000.0,
+      "induced_speed_mps": 2.935645915977055,
+      "ideal_minimum_power_w": 491742.58366390824,
+      "power_energy_check_w": 491742.58366390865,
+      "useful_power_only_w": 480000.0,
+      "ideal_minimum_shaft_torque_nm": 2471.4714605965546,
+      "omitted_thrust_pitch_moment_nm": 7799.999351501465
+    }
+  ],
+  "checks": {
+    "momentum_equals_thrust": true,
+    "force_power_equals_wake_energy_flux": true,
+    "static_closed_form": true,
+    "useful_power_only_negative_control_rejected": true
+  },
+  "remaining": [
+    "Choose and version a documented torque/power curve and shaft/prop inertia estimate.",
+    "Integrate off/prime/crank/run/stop and RPM in solver-owned state; retain bounded overspeed faults.",
+    "Use RPM, density and axial inflow for propeller load/thrust, including start, coast and adverse inflow.",
+    "Submit thrust offset, shaft reaction and applicable rotor momentum with the one SI wrench owner.",
+    "Define ordinary coast-down separately from neutral-reset/recovery semantics and update live propeller hazard interlocks.",
+    "Publish completed engine state; replace visual RPM reconstruction and add the actual RPM needle through Blender/Unreal MCP.",
+    "Revalidate native mass/COM/inertia, trim, water handling and flight after the force-model design revision."
+  ]
+}

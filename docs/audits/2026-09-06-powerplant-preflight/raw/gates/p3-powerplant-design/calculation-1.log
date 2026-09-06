@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\BuildScripts\Engineering\powerplant_preflight.py", line 138, in <module>
+    main()
+  File "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\BuildScripts\Engineering\powerplant_preflight.py", line 99, in main
+    assert sha(ROOT / path) == digest, "World audit input changed: " + path
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\BuildScripts\Engineering\powerplant_preflight.py", line 26, in sha
+    with Path(path).open("rb") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\User\\Desktop\\docs\\audits\\2026-09-06-canopy-normals\\native\\p3-canopy-normals-scene-audit-1\\result.json'

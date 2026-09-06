@@ -1928,6 +1928,16 @@ Use smooth coefficient curves through stall. Never abruptly flip a force at one 
 
 ### 8.4 Engine and propeller
 
+Implementation preflight: [stateful powerplant migration](vr/POWERPLANT_IMPLEMENTATION.md)
+and `unreal/SeaplaneVR/BuildScripts/Engineering/powerplant_preflight.py` bind the actual
+saved model and dimensional requirements. Current thrust has no shaft power/state/load
+constraint and acts at COM despite the propeller's1.95m height. Minimum ideal static
+power is214.929kW; omitted static pitch moment is15.600kNm assuming design COM at the
+box origin. Native live COM/inertia and actual new loads must be verified. These are
+engineering calculations, not implemented RPM, engine rating or flight acceptance.
+Version the design and resolve coast/reset/interlock semantics before changing physics;
+retain the existing required force-baseline revalidation and campaign caps.
+
 Implement:
 
 - off/prime/crank/run/stop state;
