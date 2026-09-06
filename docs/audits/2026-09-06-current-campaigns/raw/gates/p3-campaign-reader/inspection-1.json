@@ -1,0 +1,44 @@
+[
+  {
+    "gate": "TEST.SeaplaneVR.Journey.ClientTeleport",
+    "state": "SKIP",
+    "value": "UNVERIFIED",
+    "need": "current exact rendered client proof",
+    "note": "integrity: Wrong/incomplete campaign identity or cycle; selected historical outcome=PASS; receipt=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-client\\journey-teleport-p2-20260906\\cycle-3\\manifest.json"
+  },
+  {
+    "gate": "TEST.SeaplaneVR.Flight.ChaosJourney",
+    "state": "SKIP",
+    "value": "UNVERIFIED",
+    "need": "current exact rendered client proof",
+    "note": "integrity: Historical isolated Chaos verification has no current owned rendered-client manifest; foreign/NullRHI evidence cannot pass; selected historical outcome=PASS; receipt=C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-chaos-client-execution\\client-2\\verification.json"
+  },
+  {
+    "gate": "TEST.SeaplaneVR.Journey.ClientBoarding",
+    "state": "SKIP",
+    "value": "UNVERIFIED",
+    "need": "current exact rendered client proof",
+    "note": "integrity: Wrong/incomplete campaign identity or cycle; selected historical outcome=PASS; receipt=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-client\\journey-trim-p2-20260906\\cycle-2\\manifest.json"
+  },
+  {
+    "gate": "TEST.SeaplaneVR.Journey.ClientGangway",
+    "state": "SKIP",
+    "value": "UNVERIFIED",
+    "need": "current exact rendered client proof",
+    "note": "integrity: Wrong/incomplete campaign identity or cycle; selected historical outcome=FAIL; receipt=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-client\\journey-gangway-p2-20260906\\cycle-3\\manifest.json"
+  },
+  {
+    "gate": "TEST.SeaplaneVR.Journey.ClientRecovery",
+    "state": "SKIP",
+    "value": "UNVERIFIED",
+    "need": "current exact rendered client proof",
+    "note": "integrity: Wrong/incomplete campaign identity or cycle; selected historical outcome=PASS; receipt=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-client\\journey-recovery-p2-20260906\\cycle-2\\manifest.json"
+  },
+  {
+    "gate": "TEST.journey_coverage",
+    "state": "FAIL",
+    "value": "0/5 current campaigns",
+    "need": "5/5 current campaigns plus 30/30 automated tests",
+    "note": "Current native campaign passes=0/5; a current native failure remains FAIL on its own row. All 35 identities comprise 27 editor/common, 3 legacy clients and these 5 campaigns. Coverage is not whole-game, visual or PSVR2 acceptance; campaign caps remain in force."
+  }
+]

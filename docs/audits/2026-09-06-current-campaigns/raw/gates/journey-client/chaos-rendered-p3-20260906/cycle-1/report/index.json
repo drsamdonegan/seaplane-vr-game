@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "5853B6874F682FF4C77296BFD43CC6C1",
+			"instanceName": "DANS-PC-8400",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-02.37.23",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 164.25013732910156,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ChaosJourney",
+			"fullTestPath": "SeaplaneVR.Flight.ChaosJourney",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5853B6874F682FF4C77296BFD43CC6C1"
+			],
+			"duration": 164.25013732910156,
+			"dateTime": "2026.09.06-02.34.39",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "CHAOS_JOURNEY_COMPLETE result=PASS evidence=C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Automation/FlightChaosJourney/chaos-rendered-p3-20260906-c1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-02.37.23"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

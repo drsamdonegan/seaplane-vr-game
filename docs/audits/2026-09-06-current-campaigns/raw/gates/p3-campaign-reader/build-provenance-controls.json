@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "checks": [
+    "original-retained-receipt-current-products",
+    {
+      "mutation": "wrong-launch-hash",
+      "refusal": "Retained receipt differs from the native launch hash"
+    },
+    {
+      "mutation": "changed-source-hash",
+      "refusal": "build_provenance.inputs.source_inventory[SeaplaneVRGauntlet.uplugin] sha256 is stale"
+    },
+    {
+      "mutation": "changed-product-hash",
+      "refusal": "build_provenance.products.runtime_module sha256 is stale"
+    },
+    {
+      "mutation": "omitted-source",
+      "refusal": "build_provenance.inputs.source_inventory path inventory is not exact; missing=['C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\unreal\\\\SeaplaneVR\\\\Source\\\\SeaplaneVRTests\\\\SeaplaneVRTests.Build.cs'], unexpected=[]; build_provenance.inputs.source_inventory[SeaplaneVRTests.Build.cs] hash row is missing"
+    },
+    {
+      "mutation": "future-receipt",
+      "refusal": "Build receipt must predate the native launch with explicit time zones"
+    },
+    {
+      "mutation": "launch-without-zone",
+      "refusal": "Build receipt must predate the native launch with explicit time zones"
+    }
+  ],
+  "engines_started": 0,
+  "source_and_products_modified": false
+}

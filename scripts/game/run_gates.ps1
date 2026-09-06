@@ -93,7 +93,7 @@ function Get-PerfMetricGateRows($Summary, [bool]$RunAttempted = $false, $ChildEx
     }
     return [pscustomobject]@{ ready = $ready; reason = $reason; rows = $rows }
 }
-function Get-RequiredClientCampaignGateRows([string]$CataloguePath) {
+function Get-RequiredClientCampaignGateRows([string]$CataloguePath,[string]$GameRoot='', [string]$SelectionPath='') {
     # These identities have distinct rendered/focus/trajectory contracts. No legacy
     # composite or historical custom result is accepted, and no client is launched here.
     $expected = @(
@@ -118,15 +118,44 @@ function Get-RequiredClientCampaignGateRows([string]$CataloguePath) {
             }
         }
     } catch { $errorText = $_.Exception.Message }
-    $rows = @()
-    foreach ($identity in $expected) {
-        $note = "client/$($identity[1]); separate bounded current-evidence adapter pending; no automatic launch or historical-result acceptance"
-        if ($errorText) { $note += "; catalogue error: $errorText" }
-        $rows += [pscustomobject]@{ gate = 'TEST.' + $identity[0]; state = 'SKIP'; value = 'UNVERIFIED'; need = 'current exact rendered client proof'; note = $note }
+    $selectionError=''; $selections=@{}; $readerReady=$false
+    if (-not $errorText -and $GameRoot) {
+        try {
+            if (-not $SelectionPath) { $SelectionPath=Join-Path $GameRoot 'scripts/game/client_campaign_evidence.json' }
+            $selection=Get-Content -LiteralPath $SelectionPath -Raw -ErrorAction Stop | ConvertFrom-Json
+            if ($selection.schema_version -ne 1 -or $selection.scope -cne 'selected-native-campaign-evidence' -or
+                $selection.automatic_launch -isnot [bool] -or $selection.automatic_launch -ne $false -or
+                @($selection.campaigns).Count -ne 5) { throw 'Selection header/inventory differs' }
+            for ($i=0;$i -lt $expected.Count;$i++) {
+                $entry=$selection.campaigns[$i]
+                if ($entry.name -cne $expected[$i][0]) { throw 'Missing/duplicate/substituted selected identity' }
+                $selections[$entry.name]=$entry.receipt
+            }
+            . (Join-Path $GameRoot 'scripts/game/current_client_campaigns.ps1')
+            $readerReady=$true
+        } catch { $selectionError=$_.Exception.Message }
     }
-    $rows += [pscustomobject]@{ gate = 'TEST.journey_coverage'; state = 'FAIL'; value = '0/5 current campaigns';
+    $rows = @(); $current=0; $passed=0
+    $scenarios=@('Teleport','Chaos','Boarding','Gangway','Recovery')
+    for ($i=0;$i -lt $expected.Count;$i++) {
+        $identity=$expected[$i]
+        $state='SKIP'; $value='UNVERIFIED'
+        $note="client/$($identity[1]); no current selected receipt; no automatic launch or historical-result acceptance"
+        if ($readerReady) {
+            $observation=Read-CurrentClientCampaign $GameRoot $scenarios[$i] $selections[$identity[0]]
+            $state=$observation.state; $value=$observation.value; $note=$observation.reason
+            if ($observation.historical_result) { $note+="; selected historical outcome=$($observation.historical_result)" }
+            if ($observation.evidence) { $note+="; receipt=$($observation.evidence.path)" }
+            if ($state -in @('PASS','FAIL')) {$current++}
+            if ($state -eq 'PASS') {$passed++}
+        }
+        if ($errorText) { $note += "; catalogue error: $errorText" }
+        if ($selectionError) { $note += "; selection error: $selectionError" }
+        $rows += [pscustomobject]@{ gate = 'TEST.' + $identity[0]; state=$state; value=$value; need='current exact rendered client proof'; note=$note }
+    }
+    $rows += [pscustomobject]@{ gate = 'TEST.journey_coverage'; state=$(if($current -eq 5){'PASS'}else{'FAIL'}); value="$current/5 current campaigns";
         need = '5/5 current campaigns plus 30/30 automated tests';
-        note = 'All 35 required identities comprise 27 editor/common, 3 legacy client, and these 5 current client campaigns. TEST.coverage measures only the automated 30; campaign cap remains in force.' }
+        note = "Current native campaign passes=$passed/5; a current native failure remains FAIL on its own row. All 35 identities comprise 27 editor/common, 3 legacy clients and these 5 campaigns. Coverage is not whole-game, visual or PSVR2 acceptance; campaign caps remain in force." }
     return $rows
 }
 $expectedTests = @(
@@ -1042,8 +1071,8 @@ foreach ($pair in @(@("WORLD.build", "gates\world_build.json"), @("WORLD.collisi
 } catch {
     Gate "RUNNER.error" "FAIL" "" "complete gate traversal" $_.Exception.Message
 } finally {
-    # Always print the three required current client identities, including on early failure.
-    foreach ($row in @(Get-RequiredClientCampaignGateRows (Join-Path $here 'required_client_campaigns.json'))) {
+    # Always print all five current client identities, including on early failure.
+    foreach ($row in @(Get-RequiredClientCampaignGateRows (Join-Path $here 'required_client_campaigns.json') $gameRoot)) {
         if (@($gates | Where-Object { $_.gate -ceq $row.gate }).Count -eq 0) {
             Gate $row.gate $row.state $row.value $row.need $row.note
         }

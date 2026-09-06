@@ -1,0 +1,67 @@
+[
+  {
+    "identity": "SeaplaneVR.Journey.ClientTeleport",
+    "state": "SKIP",
+    "value": "UNVERIFIED",
+    "reason": "integrity: Required file binding missing: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneFlightRecovery.cpp",
+    "historical_result": "PASS",
+    "evidence": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-client\\journey-teleport-p2-20260906\\cycle-3\\manifest.json",
+      "bytes": 328396,
+      "sha256": "6f0e2b9346e992d711577724309036393ca85976a9518f2e9c62204f08c23be4"
+    },
+    "acceptance_eligible": false
+  },
+  {
+    "identity": "SeaplaneVR.Flight.ChaosJourney",
+    "state": "SKIP",
+    "value": "UNVERIFIED",
+    "reason": "integrity: Historical isolated Chaos verification has no current owned rendered-client manifest; foreign/NullRHI evidence cannot pass",
+    "historical_result": "PASS",
+    "evidence": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\audits\\2026-09-05-chaos-client-execution\\client-2\\verification.json",
+      "bytes": 28968,
+      "sha256": "273881c385f57de11223bf1544ea9e5df4fbf2bf0e4dd1e64aea2ae8169d09de"
+    },
+    "acceptance_eligible": false
+  },
+  {
+    "identity": "SeaplaneVR.Journey.ClientBoarding",
+    "state": "SKIP",
+    "value": "UNVERIFIED",
+    "reason": "integrity: Required file binding missing: C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\test_build_provenance.json",
+    "historical_result": "PASS",
+    "evidence": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-client\\journey-trim-p2-20260906\\cycle-2\\manifest.json",
+      "bytes": 75336,
+      "sha256": "a89a3dc0c8eee05f718fa6a886b628ce133dbff76cd2bd2a4a8fcaecef8508cd"
+    },
+    "acceptance_eligible": false
+  },
+  {
+    "identity": "SeaplaneVR.Journey.ClientGangway",
+    "state": "SKIP",
+    "value": "UNVERIFIED",
+    "reason": "integrity: Required file binding missing: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneFlightRecovery.cpp",
+    "historical_result": "FAIL",
+    "evidence": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-client\\journey-gangway-p2-20260906\\cycle-3\\manifest.json",
+      "bytes": 327746,
+      "sha256": "b020b6a813ccf1271086f704e55878083280c1bd8d67ca55a042e809780136b2"
+    },
+    "acceptance_eligible": false
+  },
+  {
+    "identity": "SeaplaneVR.Journey.ClientRecovery",
+    "state": "SKIP",
+    "value": "STALE",
+    "reason": "freshness: Stale/missing bound inputs (1): C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\test_build_provenance.json",
+    "historical_result": "PASS",
+    "evidence": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-client\\journey-recovery-p2-20260906\\cycle-2\\manifest.json",
+      "bytes": 330055,
+      "sha256": "e0fceba3074b2d3fb93dd55c088280fa4728153be2784f281933f5798788acee"
+    },
+    "acceptance_eligible": false
+  }
+]

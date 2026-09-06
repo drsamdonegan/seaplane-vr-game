@@ -3,7 +3,10 @@
 Status (2026-09-06): runtime engineering contract. The current Development package includes
 mapped boarding/trim, teleport and manual shore/aircraft recovery with scoped native tests.
 The [Pass2 audit](audits/2026-09-06-pass2-exit/README.md) records 47 PASS / 13 FAIL / 69 SKIP,
-with all 30 automated tests passing and five further current client campaigns still open.
+with all 30 automated tests passing. The subsequent [current campaign audit](audits/2026-09-06-current-campaigns/README.md)
+revalidates recovery and passes a current rendered isolated takeoff/circuit/engine-off landing;
+the read-only aggregate now verifies2/5 separate client campaigns. Three still lack complete
+current bindings. The host-only aggregate is48 PASS /11 FAIL /70 SKIP; no new full suite is implied.
 Seven current static views remain below the reference target; complete packaged PSVR2
 departure/return, physical Sense controls and device performance are unverified.
 Latest control evidence: [recovery audit](audits/2026-09-06-recovery/README.md). Live status:

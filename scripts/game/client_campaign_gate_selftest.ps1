@@ -36,5 +36,27 @@ try {
         $data | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $temporary -Encoding UTF8
         Check-Rows @(Get-RequiredClientCampaignGateRows $temporary) ($mutation -ne 'forged_pass')
     }
+    $root=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+    $selectionPath=Join-Path $PSScriptRoot 'client_campaign_evidence.json'
+    foreach ($mutation in @('missing','duplicate','wrong_scope','auto','string_false','forged_pass')) {
+        $data=Get-Content -LiteralPath $selectionPath -Raw | ConvertFrom-Json
+        switch ($mutation) {
+            'missing' { $data.campaigns=@($data.campaigns[0..3]) }
+            'duplicate' { $data.campaigns[2]=$data.campaigns[1] }
+            'wrong_scope' { $data.scope='whole-game-PASS' }
+            'auto' { $data.automatic_launch=$true }
+            'string_false' { $data.automatic_launch='false' }
+            'forged_pass' {
+                $data | Add-Member result 'PASS'
+                foreach($entry in $data.campaigns){$entry.receipt.sha256='0'*64}
+            }
+        }
+        $data | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $temporary -Encoding UTF8
+        $rows=@(Get-RequiredClientCampaignGateRows $canonical $root $temporary)
+        Check-Rows $rows $false
+        if($mutation -cne 'forged_pass' -and @($rows[0..4] | Where-Object {$_.note -notlike '*selection error:*'}).Count) {
+            throw 'Invalid selection lost its explicit refusal'
+        }
+    }
 } finally { if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary } }
 Write-Output "CLIENT_CAMPAIGN_GATE_HOST_PASS checks=$script:checks engines_started=0"

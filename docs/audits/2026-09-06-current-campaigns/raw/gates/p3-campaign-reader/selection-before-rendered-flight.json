@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "selected-native-campaign-evidence",
+  "automatic_launch": false,
+  "campaigns": [
+    {
+      "name": "SeaplaneVR.Journey.ClientTeleport",
+      "receipt": {
+        "path": "gates/journey-client/journey-teleport-p2-20260906/cycle-3/manifest.json",
+        "sha256": "6f0e2b9346e992d711577724309036393ca85976a9518f2e9c62204f08c23be4"
+      }
+    },
+    {
+      "name": "SeaplaneVR.Flight.ChaosJourney",
+      "receipt": {
+        "path": "docs/audits/2026-09-05-chaos-client-execution/client-2/verification.json",
+        "sha256": "273881c385f57de11223bf1544ea9e5df4fbf2bf0e4dd1e64aea2ae8169d09de"
+      }
+    },
+    {
+      "name": "SeaplaneVR.Journey.ClientBoarding",
+      "receipt": {
+        "path": "gates/journey-client/journey-trim-p2-20260906/cycle-2/manifest.json",
+        "sha256": "a89a3dc0c8eee05f718fa6a886b628ce133dbff76cd2bd2a4a8fcaecef8508cd"
+      }
+    },
+    {
+      "name": "SeaplaneVR.Journey.ClientGangway",
+      "receipt": {
+        "path": "gates/journey-client/journey-gangway-p2-20260906/cycle-3/manifest.json",
+        "sha256": "b020b6a813ccf1271086f704e55878083280c1bd8d67ca55a042e809780136b2"
+      }
+    },
+    {
+      "name": "SeaplaneVR.Journey.ClientRecovery",
+      "receipt": {
+        "path": "gates/journey-client/journey-recovery-p2-20260906/cycle-2/manifest.json",
+        "sha256": "e0fceba3074b2d3fb93dd55c088280fa4728153be2784f281933f5798788acee",
+        "retained_build_provenance": "docs/audits/2026-09-06-recovery/raw/gates/test_build_provenance.json"
+      }
+    }
+  ]
+}
