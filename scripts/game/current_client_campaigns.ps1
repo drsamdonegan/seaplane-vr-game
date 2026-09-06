@@ -18,13 +18,13 @@ function Convert-CampaignUtc($Value) {
 }
 
 function Get-CampaignContract([string]$Scenario) {
-    $maps=@{Boarding='L_JourneyClientFixture';Gangway='L_JourneyGangwayFixture';Unmoor='L_JourneyGangwayFixture';Teleport='L_IslandJourney_V1';Recovery='L_JourneyRecoveryFixture';Chaos='L_FlightTest'}
+    $maps=@{Boarding='L_JourneyClientFixture';Gangway='L_JourneyGangwayFixture';Unmoor='L_JourneyGangwayFixture';Taxi='L_JourneyGangwayFixture';Teleport='L_IslandJourney_V1';Recovery='L_JourneyRecoveryFixture';Chaos='L_FlightTest'}
     Assert-JourneyEvidence ($maps.ContainsKey($Scenario)) 'Unsupported campaign scenario'
     $chaos=$Scenario -ceq 'Chaos'
     [pscustomobject]@{scenario=$Scenario;identity=$(if($chaos){'SeaplaneVR.Flight.ChaosJourney'}else{"SeaplaneVR.Journey.Client$Scenario"});
         map='/Game/SeaplaneVR/Maps/'+$maps[$Scenario];game_mode=$(if($chaos){'/Script/SeaplaneVRTests.SeaplaneFlightChaosJourneyGameMode'}else{'/Script/SeaplaneVR.SeaplaneJourneyGameMode'});
         saved=$(if($chaos){'FlightChaosJourney'}else{"JourneyClient$Scenario"});
-        launcher=$(if($chaos){'run_chaos_client.ps1'}else{'run_journey_client.ps1'});timeout=$(if($chaos){630}else{120})}
+        launcher=$(if($chaos){'run_chaos_client.ps1'}else{'run_journey_client.ps1'});timeout=$(if($chaos){630}elseif($Scenario -ceq 'Taxi'){210}else{120})}
 }
 
 function Get-CampaignCodePaths([string]$ProjectDir) {
@@ -95,7 +95,7 @@ function Assert-CampaignScene([string]$Root,$Manifest,$Contract,$Inputs) {
         }
         return
     }
-    $schemas=@{Gangway='journey-gangway-fixture-v1';Unmoor='journey-gangway-fixture-v1';Teleport='journey-teleport-assets-v1';Recovery='journey-recovery-scene-v1'}
+    $schemas=@{Gangway='journey-gangway-fixture-v1';Unmoor='journey-gangway-fixture-v1';Taxi='journey-gangway-fixture-v1';Teleport='journey-teleport-assets-v1';Recovery='journey-recovery-scene-v1'}
     Assert-JourneyEvidence ($fixture.schema -ceq $schemas[$Contract.scenario] -and $fixture.result -ceq 'VERIFIED' -and
         $fixture.mode -ceq 'AUDIT' -and $fixture.map -ceq $Contract.map -and $fixture.protected_unchanged -is [bool] -and
         $fixture.protected_unchanged -and $fixture.mutation_started -is [bool] -and -not $fixture.mutation_started -and
@@ -108,7 +108,7 @@ function Assert-CampaignScene([string]$Root,$Manifest,$Contract,$Inputs) {
         }
     } else {
         Assert-CampaignBound $Inputs $mapPath $fixture.map_sha256
-        if($Contract.scenario -cin @('Gangway','Unmoor')) {Assert-CampaignBound $Inputs (Join-Path $projectDir 'Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap') $fixture.production_sha256}
+        if($Contract.scenario -cin @('Gangway','Unmoor','Taxi')) {Assert-CampaignBound $Inputs (Join-Path $projectDir 'Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap') $fixture.production_sha256}
         else {foreach($p in $fixture.packages.PSObject.Properties){Assert-CampaignBound $Inputs (Get-CampaignPath $Root $p.Name) $p.Value}}
     }
 }
@@ -255,7 +255,7 @@ function Read-CurrentClientCampaign([string]$Root,[string]$Scenario,$Selection) 
         else {
             foreach($file in @($requiredOutputs[2],$requiredOutputs[3])){Assert-JourneyNativeLogClean ([IO.File]::ReadAllText($file))}
             if($Scenario -ceq 'Chaos'){Assert-ChaosCampaignCompletion $index $client $log $m $saved}
-            else {$null=Assert-JourneyClientCompletion $index $client $log ([int]$m.native_exit_code) ([int]$m.pid) $saved -Gangway:($Scenario -ceq 'Gangway') -Unmoor:($Scenario -ceq 'Unmoor') -Teleport:($Scenario -ceq 'Teleport') -Recovery:($Scenario -ceq 'Recovery')}
+            else {$null=Assert-JourneyClientCompletion $index $client $log ([int]$m.native_exit_code) ([int]$m.pid) $saved -Gangway:($Scenario -ceq 'Gangway') -Unmoor:($Scenario -ceq 'Unmoor') -Taxi:($Scenario -ceq 'Taxi') -Teleport:($Scenario -ceq 'Teleport') -Recovery:($Scenario -ceq 'Recovery')}
             Assert-JourneyEvidence ($index.tests[0].warnings -eq 0) 'Native warnings require review; no current campaign PASS'
             $answer.state='PASS';$answer.value='CURRENT_PASS';$answer.reason="Current exact native $Scenario scope; no whole-journey, visual or PSVR2 acceptance"
         }

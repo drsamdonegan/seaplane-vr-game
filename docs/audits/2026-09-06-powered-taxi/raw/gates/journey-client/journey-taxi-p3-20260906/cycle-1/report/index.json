@@ -1,0 +1,93 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "32A80BCB4C7EAD54E001A38BE999C396",
+			"instanceName": "DANS-PC-38284",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-11.43.54",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 20.016288757324219,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClientTaxi",
+			"fullTestPath": "SeaplaneVR.Journey.ClientTaxi",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"32A80BCB4C7EAD54E001A38BE999C396"
+			],
+			"duration": 20.016288757324219,
+			"dateTime": "2026.09.06-11.43.34",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneGangway: GANGWAY_STATE state=2 progress_deg=90.000000 reason=Gangway STOW verified; M releases mooring, I starts engine separately",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-11.43.44"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogJourneyAircraft: JOURNEY_MOOR_CHANGED captured=0 mooring_socket=MooringSocket socket_distance_cm=0.000 fixture_only=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-11.43.45"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "taxi exceeded wet/stable/speed/path/control envelope",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\JourneyClientBoardingTest.cpp",
+					"lineNumber": 447,
+					"timestamp": "2026.09.06-11.43.54"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "JOURNEY_TAXI_COMPLETE result=FAIL evidence=C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Automation/JourneyClientTaxi/journey-taxi-p3-20260906-c1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-11.43.54"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}

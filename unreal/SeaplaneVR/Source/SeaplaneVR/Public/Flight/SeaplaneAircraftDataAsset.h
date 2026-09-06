@@ -76,6 +76,10 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine") float ThrustFalloff = 0.5f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine") float ThrustVRefMps = 90.0f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine") float PropRpmMax = 1900.0f;
+    // Authored prop disc diameter; effective tail coverage is a bounded design estimate,
+    // not aircraft calibration. Ideal far-wake pressure increment is thrust / disc area.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine|Propwash", meta = (ClampMin = "0.1")) float PropDiameterM = 2.4f;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine|Propwash", meta = (ClampMin = "0.0", ClampMax = "1.0")) float RudderPropwashFraction = 0.7f;
 
     // ---- hydrodynamics: geometry-aware displacement and continuous planing -----------------
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float WaterDensity = 1000.0f;

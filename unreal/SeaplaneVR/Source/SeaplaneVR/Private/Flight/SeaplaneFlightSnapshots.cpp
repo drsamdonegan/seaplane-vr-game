@@ -45,6 +45,8 @@ bool SeaplaneFlightSnapshots::CopyTuningOnGameThread(const USeaplaneAircraftData
     Candidate.ThrustFalloff=Data.ThrustFalloff;
     Candidate.ThrustVRefMps=Data.ThrustVRefMps;
     Candidate.PropRpmMax=Data.PropRpmMax;
+    Candidate.PropDiameterM=Data.PropDiameterM;
+    Candidate.RudderPropwashFraction=Data.RudderPropwashFraction;
     Candidate.WaterDensity=Data.WaterDensity;
     Candidate.PlaningWettingDepthM=Data.PlaningWettingDepthM;
     Candidate.PlaningSkinFrictionCd=Data.PlaningSkinFrictionCd;

@@ -9,7 +9,7 @@ function Assert-CampaignCompiledProvenance([string]$Root,[string]$Receipt,[strin
 }
 $tokens=$null;$parseErrors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot 'journey_client_evidence_selftest.ps1'),[ref]$tokens,[ref]$parseErrors)
-foreach($name in @('New-CompletionFixture','New-TeleportFixture','New-RecoveryFixture','New-UnmoorFixture')) {
+foreach($name in @('New-CompletionFixture','New-TeleportFixture','New-RecoveryFixture','New-UnmoorFixture','New-TaxiFixture')) {
     $nodes=@($ast.FindAll({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq $name},$true))
     Assert-JourneyEvidence ($nodes.Count -eq 1) "Missing fixture factory $name"
     . ([scriptblock]::Create($nodes[0].Extent.Text))
@@ -49,20 +49,20 @@ function New-ReaderFixture([string]$Scenario) {
     Write-ControlJson (Join-Path $root 'scripts/game/env.json') ([pscustomobject]@{ue=$engine;python='python'})
     $proof=Join-Path $root 'gates/test_build_provenance.json';Write-ControlJson $proof ([pscustomobject]@{generated_utc=[DateTime]::UtcNow.AddMinutes(-5).ToString('o')});$files+=$proof
     $scene=Join-Path $root 'gates/mcp/fixture/result.json'
-    $schemas=@{Gangway='journey-gangway-fixture-v1';Unmoor='journey-gangway-fixture-v1';Teleport='journey-teleport-assets-v1';Recovery='journey-recovery-scene-v1';Boarding='journey-client-fixture-v2';Chaos='unused'}
+    $schemas=@{Gangway='journey-gangway-fixture-v1';Unmoor='journey-gangway-fixture-v1';Taxi='journey-gangway-fixture-v1';Teleport='journey-teleport-assets-v1';Recovery='journey-recovery-scene-v1';Boarding='journey-client-fixture-v2';Chaos='unused'}
     $fixture=[ordered]@{schema=$schemas[$Scenario];result='VERIFIED';mode='AUDIT';map=$contract.map;pid=1234;protected_unchanged=$true;mutation_started=$false;
         input_sha256=[pscustomobject]@{};packages=[pscustomobject]@{};map_sha256=(Get-JourneyFileRow $mapFile).sha256;production_sha256=(Get-JourneyFileRow $production).sha256}
     if($Scenario -ceq 'Boarding'){$fixture.result='PASS';$fixture.ok=$true;$fixture.idempotent_noop=$true;$fixture.data_sha256=(Get-JourneyFileRow $dataFile).sha256;$fixture.derived_profile=[pscustomobject]@{frozen_files=[pscustomobject]@{};frozen_assets=[pscustomobject]@{}}}
     if($Scenario -ceq 'Recovery'){$fixture.map_sha256=[pscustomobject]@{$contract.map=(Get-JourneyFileRow $mapFile).sha256}}
     Write-ControlJson $scene $fixture;$files+=$scene
     $temporary=$saved;$previewPath=Join-Path $saved 'teleport-preview.png';$shorePath=Join-Path $saved 'recovered-shore.png'
-    $native=switch($Scenario){Teleport{New-TeleportFixture} Recovery{New-RecoveryFixture} Unmoor{New-UnmoorFixture} default{New-CompletionFixture}}
+    $native=switch($Scenario){Teleport{New-TeleportFixture} Recovery{New-RecoveryFixture} Unmoor{New-UnmoorFixture} Taxi{New-TaxiFixture} default{New-CompletionFixture}}
     if($Scenario -ceq 'Gangway') {
         $native.index.tests[0].fullTestPath=$contract.identity;$native.client.test=$contract.identity;$native.client.map=$contract.map
         $native.client.events=@('active_flat_water_provider_zero_cm_verified','actual_six_part_BOARD_mechanism_and_mapping_ready','obstruction_refusal_verified_owned_control_removed',
             'actual_focus_loss_suspended_owner_stopped_mechanism_observed','PASS_real_obstruction_refusal_raise_and_actual_focus_stop_moored; window_not_restored' | ForEach-Object {[pscustomobject]@{event=$_}})
     }
-    $marker=@{Boarding='JOURNEY_CLIENT_COMPLETE';Gangway='JOURNEY_GANGWAY_COMPLETE';Unmoor='JOURNEY_UNMOOR_COMPLETE';Teleport='JOURNEY_TELEPORT_COMPLETE';Recovery='JOURNEY_RECOVERY_COMPLETE';Chaos='CHAOS_JOURNEY_COMPLETE'}[$Scenario]
+    $marker=@{Boarding='JOURNEY_CLIENT_COMPLETE';Gangway='JOURNEY_GANGWAY_COMPLETE';Unmoor='JOURNEY_UNMOOR_COMPLETE';Taxi='JOURNEY_TAXI_COMPLETE';Teleport='JOURNEY_TELEPORT_COMPLETE';Recovery='JOURNEY_RECOVERY_COMPLETE';Chaos='CHAOS_JOURNEY_COMPLETE'}[$Scenario]
     if($Scenario -ceq 'Chaos') {
         $native.index.tests[0].fullTestPath=$contract.identity
         $native.client=[pscustomobject]@{test=$contract.identity;run_id=$runId;pid=4321;result='PASS';failure='';whole_game_acceptance=$false;
@@ -90,7 +90,7 @@ function New-ReaderFixture([string]$Scenario) {
 }
 
 try {
-    foreach($scenario in @('Boarding','Gangway','Teleport','Recovery','Chaos','Unmoor')) {
+    foreach($scenario in @('Boarding','Gangway','Teleport','Recovery','Chaos','Unmoor','Taxi')) {
         $f=New-ReaderFixture $scenario;$answer=Read-CurrentClientCampaign $f.root $scenario $f.selection
         Assert-JourneyEvidence ($answer.state -ceq 'PASS') "$scenario positive control: $($answer.reason)";$script:checks++
     }

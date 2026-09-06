@@ -62,6 +62,72 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
     TrimInput={};
     TestFalse(TEXT("Invalid solver delta rejected"), Kernel::AdvanceControls(TrimInput,Tuning,0,TrimState,Applied));
     TestTrue(TEXT("Trim tuning refuses negative limits"), [&]() { auto Bad=Tuning; Bad.MaxPitchTrim=-1; return !Kernel::ValidateTuning(Bad); }());
+    // Regression for native powered taxi: free-stream-only rudder had essentially
+    // no low-speed authority. Exercise the same immutable POD kernel as Chaos.
+    TestTrue(TEXT("Propwash data reaches the solver snapshot"),
+        Tuning.PropDiameterM==2.4f && Tuning.RudderPropwashFraction==0.7f);
+    Kernel::FRigidState RestState;
+    Kernel::FCommand WashCommand; WashCommand.bEngine=true; WashCommand.Throttle=.25f; WashCommand.Yaw=1;
+    Kernel::FOutput WashRight,WashLeft,WashOff,WashIdle,WashNeutral,WashDisabled,WashRotated;
+    TestTrue(TEXT("Powered rudder produces finite yaw moment at zero forward speed"),
+        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashRight)
+        && WashRight.TorqueWorldNm.Z>0);
+    // Independent expected pressure from momentum theory; N/m2 * m2 * m is Nm.
+    const double ExpectedWash=double(Tuning.RudderPropwashFraction)*250.0
+        /(PI*1.2*1.2)*Tuning.WingAreaM2*Tuning.WingSpanM*Tuning.CnDeltaR
+        *FMath::DegreesToRadians(double(Tuning.MaxControlDeflectionDeg));
+    TestTrue(TEXT("Static propwash torque has the expected SI magnitude and no extra thrust"),
+        FMath::Abs(WashRight.TorqueWorldNm.Z-ExpectedWash)<.001
+        && FMath::Abs(WashRight.ForceWorldN.X-250)<1e-6);
+    WashCommand.Yaw=-1;
+    TestTrue(TEXT("Opposite rudder reverses the same moment"),
+        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashLeft)
+        && FMath::Abs(WashLeft.TorqueWorldNm.Z+WashRight.TorqueWorldNm.Z)<1e-6);
+    WashCommand.bEngine=false;
+    TestTrue(TEXT("Engine off gives no static rudder authority"),
+        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashOff)
+        && WashOff.TorqueWorldNm.Z==0);
+    WashCommand.bEngine=true; WashCommand.Throttle=0;
+    TestTrue(TEXT("Zero thrust gives no propwash authority"),
+        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashIdle)
+        && WashIdle.TorqueWorldNm.Z==0);
+    WashCommand.Throttle=.25f; WashCommand.Yaw=0;
+    TestTrue(TEXT("Powered neutral rudder cannot steer the body"),
+        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashNeutral)
+        && WashNeutral.TorqueWorldNm.Z==0);
+    WashCommand.Yaw=1; auto DisabledWash=Tuning; DisabledWash.RudderPropwashFraction=0;
+    TestTrue(TEXT("Explicit zero coverage preserves the prior at-rest model"),
+        Kernel::Evaluate(RestState,WashCommand,DisabledWash,DryWater,0,.01,WashDisabled)
+        && WashDisabled.TorqueWorldNm.Z==0);
+    const FQuat Banked=FRotator(20,70,35).Quaternion();
+    RestState.RotationBodyToWorld={Banked.X,Banked.Y,Banked.Z,Banked.W};
+    const FVector ExpectedRotated=Banked.RotateVector(FVector(0,0,WashRight.TorqueWorldNm.Z));
+    TestTrue(TEXT("Propwash moment follows a banked body basis, not world up"),
+        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashRotated)
+        && FVector(WashRotated.TorqueWorldNm.X,WashRotated.TorqueWorldNm.Y,WashRotated.TorqueWorldNm.Z).Equals(ExpectedRotated,.001));
+    RestState={}; RestState.LinearVelocityWorldMps={40,0,0};
+    Kernel::FOutput CruiseWash,CruiseBase;
+    TestTrue(TEXT("Flight retains free-stream forces and adds only rudder wash torque"),
+        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,CruiseWash)
+        && Kernel::Evaluate(RestState,WashCommand,DisabledWash,DryWater,0,.01,CruiseBase)
+        && FMath::Abs(CruiseWash.TorqueWorldNm.Z-CruiseBase.TorqueWorldNm.Z-ExpectedWash)<.001
+        && CruiseWash.ForceWorldN.X==CruiseBase.ForceWorldN.X
+        && CruiseWash.ForceWorldN.Y==CruiseBase.ForceWorldN.Y
+        && CruiseWash.ForceWorldN.Z==CruiseBase.ForceWorldN.Z
+        && CruiseWash.TorqueWorldNm.X==CruiseBase.TorqueWorldNm.X
+        && CruiseWash.TorqueWorldNm.Y==CruiseBase.TorqueWorldNm.Y);
+    for (float BadFraction : {-1.f,1.01f,std::numeric_limits<float>::quiet_NaN()})
+    {
+        auto Bad=Tuning; Bad.RudderPropwashFraction=BadFraction;
+        TestFalse(TEXT("Invalid wake fraction is rejected"),Kernel::ValidateTuning(Bad));
+    }
+    for (float BadDiameter : {0.f,.01f,std::numeric_limits<float>::infinity()})
+    {
+        auto Bad=Tuning; Bad.PropDiameterM=BadDiameter;
+        TestFalse(TEXT("Enabled wake requires a finite physical disc"),Kernel::ValidateTuning(Bad));
+    }
+    AddInfo(FString::Printf(TEXT("RUDDER_PROPWASH_KERNEL_PASS diameter_m=%.3f coverage=%.3f static_yaw_nm=%.6f"),
+        Tuning.PropDiameterM,Tuning.RudderPropwashFraction,WashRight.TorqueWorldNm.Z));
     auto* Router = NewObject<UFlightInputRouterComponent>(Actor);
     Actor->AddInstanceComponent(Router); Router->RegisterComponent();
     auto* Flight = NewObject<USeaplaneFlightModelComponent>(Actor);

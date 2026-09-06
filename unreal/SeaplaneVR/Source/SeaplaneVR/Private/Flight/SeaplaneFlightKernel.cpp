@@ -125,7 +125,7 @@ bool ValidateTuning(const FTuningSnapshot& D) noexcept
         D.ThrustMaxN,
         D.ThrustFalloff,
         D.ThrustVRefMps,
-        D.PropRpmMax,
+        D.PropRpmMax, D.PropDiameterM, D.RudderPropwashFraction,
         D.WaterDensity,
         D.PlaningWettingDepthM,
         D.PlaningSkinFrictionCd,
@@ -144,6 +144,8 @@ bool ValidateTuning(const FTuningSnapshot& D) noexcept
         || D.CmQ>0 || D.ClP>0 || D.CnR>0
         || std::abs(D.PitchTorqueSign)!=1 || std::abs(D.RollTorqueSign)!=1 || std::abs(D.YawTorqueSign)!=1
         || D.ThrustMaxN<0 || D.ThrustFalloff<0 || D.ThrustFalloff>1 || D.ThrustVRefMps<=0 || D.PropRpmMax<0
+        || D.PropDiameterM<0 || D.RudderPropwashFraction<0 || D.RudderPropwashFraction>1
+        || (D.RudderPropwashFraction>0 && D.PropDiameterM<0.1f)
         || D.WaterDensity<=0 || D.PlaningWettingDepthM<=0 || D.PlaningSkinFrictionCd<0
         || D.WaterLateralDragMultiplier<0 || D.WaterReferenceVolumeM3<=0 || D.ProbeDampingNsPerM<0
         || D.WaterLinearDragNsPerM<0 || D.WaterQuadDragCdA<0 || D.MaxProbeForceN<=0
@@ -237,6 +239,17 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const FTuningSnapshot& D
         MomentB.Y=Q*Sc*(D.Cm0+D.CmAlpha*Alpha+D.CmQ*q*RateScaleC+D.CmDeltaE*dE);
         MomentB.X=Q*Sb*(D.ClBeta*Beta+D.ClP*p*RateScaleB+D.ClDeltaA*dA);
         MomentB.Z=Q*Sb*(D.CnBeta*Beta+D.CnR*r*RateScaleB+D.CnDeltaR*dR);
+    }
+    // Actuator-disc far wake: delta dynamic pressure = thrust / disc area.
+    // Apply only the covered rudder derivative, including at rest. The existing
+    // free-stream weathercock/rate terms and all water forces remain unchanged.
+    // This is an effective moment model, not a resolved slipstream/RPM simulation.
+    if (Thrust>0 && D.RudderPropwashFraction>0)
+    {
+        const float DiscArea=0.25f*Pi*D.PropDiameterM*D.PropDiameterM;
+        const float WashPressure=D.RudderPropwashFraction*Thrust/DiscArea;
+        MomentB.Z+=WashPressure*D.WingAreaM2*D.WingSpanM*D.CnDeltaR
+            *In.Yaw*Radians(D.MaxControlDeflectionDeg);
     }
     if (Water.Kind==EWaterKind::Flat)
     {

@@ -68,6 +68,8 @@ struct FTuningSnapshot
     float ThrustFalloff = 0;
     float ThrustVRefMps = 0;
     float PropRpmMax = 0;
+    float PropDiameterM = 0;
+    float RudderPropwashFraction = 0; // zero explicitly disables the optional contribution
     float WaterDensity = 0;
     float PlaningWettingDepthM = 0;
     float PlaningSkinFrictionCd = 0;

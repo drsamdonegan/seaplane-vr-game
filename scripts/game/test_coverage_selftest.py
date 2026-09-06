@@ -629,7 +629,7 @@ def assert_host_inventories(overrides: dict[str, str] | None = None) -> None:
     counts = dict(re.findall(r"@\(\$manifest\.(editor\.tests|clients)\)\.Count\s+-ne\s+(\d+)", texts["run_test_coverage.ps1"]))
     assert counts == {"editor.tests": "27", "clients": "3"}, counts
     assert re.search(r"\$coverageArtifact\.required_test_count\s+-ne\s+30\b", texts["run_gates.ps1"])
-    assert re.search(r"\$coverageArtifact\.separate_required_current_client_campaigns\s+-ne\s+6\b", texts["run_gates.ps1"])
+    assert re.search(r"\$coverageArtifact\.separate_required_current_client_campaigns\s+-ne\s+7\b", texts["run_gates.ps1"])
     source_block = re.search(r"\$editorSources\s*=\s*@\((.*?)\r?\n\)", texts["run_editor_tests.ps1"], re.S)
     assert source_block, "editor launcher source inventory is missing"
     source_paths = re.findall(r'Join-Path \$gameRoot "([^"]+)"', source_block[1])

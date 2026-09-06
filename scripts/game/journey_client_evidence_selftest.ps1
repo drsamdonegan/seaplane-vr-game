@@ -44,6 +44,48 @@ function New-UnmoorFixture {
     return $f
 }
 function Check-Unmoor($f) { Assert-JourneyClientCompletion $f.index $f.client $f.log 0 4321 'C:/fixture/saved/demo-c1' -Unmoor | Out-Null }
+function New-TaxiFixture {
+    $f=New-UnmoorFixture
+    $f.index.tests[0].fullTestPath='SeaplaneVR.Journey.ClientTaxi';$f.index.tests[0].duration=80
+    $f.client.test='SeaplaneVR.Journey.ClientTaxi';$f.client.wall_elapsed_s=80
+    foreach ($name in @('mapped_I_engine_start_after_unmoor','actual_engine_running_mapped_throttle_and_rudder_taxi_begin',
+        'runway_aligned_route_reached_mapped_engine_stop','actual_engine_off_zero_throttle_runway_water_stop',
+        'PASS_mapped_powered_taxi_berth_turn_runway_alignment_engine_off_water_stop')) {
+        $event=$f.client.events[8] | ConvertTo-Json -Depth 10 | ConvertFrom-Json
+        $event.event=$name
+        $f.client.events+=@($event)
+    }
+    foreach ($entry in @{taxi_progress_m=140;taxi_max_speed_mps=3.5;taxi_max_cross_track_m=1;speed_mps=0.1;heading_deg=90;aircraft_x_cm=0}.GetEnumerator()) {
+        $f.client.events[-1] | Add-Member $entry.Key $entry.Value
+    }
+    $samples=@(for($i=0;$i -lt 150;$i++) {
+        [pscustomobject]@{completed_s=10+$i*0.4;sequence=1000+$i;x_cm=8600*(1-$i/149.0);y_cm=-15600+10600*$i/149.0;z_cm=10;
+            speed_mps=3.5;heading_deg=90;yaw_rate_dps=0;wet_panels=8;throttle=0.15;rudder=1;path_progress_m=$i;
+            cross_track_m=0;visual_collision=$false;engine_running=$true;hit_component='None'}
+    })
+    $f.client | Add-Member taxi_samples $samples
+    $f.log=$f.log.Replace('ClientUnmoor','ClientTaxi').Replace('JOURNEY_UNMOOR_COMPLETE','JOURNEY_TAXI_COMPLETE')
+    return $f
+}
+function Check-Taxi($f) { Assert-JourneyClientCompletion $f.index $f.client $f.log 0 4321 'C:/fixture/saved/demo-c1' -Taxi | Out-Null }
+Check-Taxi (New-TaxiFixture); $script:checks++
+foreach ($case in @('no_samples','collision','clock','jump','no_power','no_steering','endpoint','missing_turn','bad_number')) {
+    Expect-Rejection "taxi $case" {
+        $f=New-TaxiFixture
+        switch($case) {
+            no_samples {$f.client.taxi_samples=@()}
+            collision {$f.client.taxi_samples[50].visual_collision=$true}
+            clock {$f.client.taxi_samples[50].completed_s=0}
+            jump {$f.client.taxi_samples[50].x_cm=100000}
+            no_power {foreach($s in $f.client.taxi_samples){$s.engine_running=$false}}
+            no_steering {foreach($s in $f.client.taxi_samples){$s.rudder=0}}
+            endpoint {$f.client.events[-1].aircraft_x_cm=300}
+            missing_turn {$f.client.events[11].event='turn requested only'}
+            bad_number {$f.client.taxi_samples[50].speed_mps='unknown'}
+        }
+        Check-Taxi $f
+    }
+}
 Check-Unmoor (New-UnmoorFixture); $script:checks++
 foreach($case in @('partial_pose','still_moored','stale_epoch','missing_completion','held_M','engine_on','event_missing','event_duplicate','reordered')) {
     Expect-Rejection "unmoor $case" {

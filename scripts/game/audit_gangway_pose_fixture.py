@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import importlib.util
+import itertools
 import json
 import os
 import re
@@ -81,6 +82,30 @@ def main(run_id):
                 mesh = gangway.get_editor_property(property_name).get_editor_property('static_mesh')
                 require(mesh.get_path_name() == '/Game/SeaplaneVR/Island/GangwayClearance_V1/'+role+'.'+role, 'Mixed step revisions')
             result['maps'][path] = {'actor_count':len(actors), 'sha256':before[path[6:]+'.umap']}
+            data = plane.get_editor_property('data')
+            wash = {key:float(data.get_editor_property(key)) for key in
+                    ('prop_diameter_m','rudder_propwash_fraction','cn_delta_r','thrust_max_n')}
+            require(abs(wash['prop_diameter_m']-2.4)<1e-5 and abs(wash['rudder_propwash_fraction']-.7)<1e-5,
+                    'Fresh compiled propwash defaults not present on the actual aircraft data')
+            body_pose = plane.get_editor_property('physics_body').get_world_transform()
+            geometry = {}
+            for name in ('PropDisc','Rudder'):
+                parts = [c for c in plane.get_components_by_class(U.StaticMeshComponent)
+                         if 'seaplane-part:'+name in [str(t) for t in c.get_editor_property('component_tags')]]
+                require(len(parts)==1, 'Unique authored '+name+' required')
+                part = parts[0]
+                bounds = part.get_editor_property('static_mesh').get_bounding_box()
+                points = [P.xyz(body_pose.inverse_transform_location(part.get_world_transform().transform_location(U.Vector(*v))))
+                          for v in itertools.product(*zip(P.xyz(bounds.min),P.xyz(bounds.max)))]
+                geometry[name] = {'component':part.get_path_name(), 'parent':part.get_attach_parent().get_path_name(),
+                                  'body_min_cm':[min(v[i] for v in points) for i in range(3)],
+                                  'body_max_cm':[max(v[i] for v in points) for i in range(3)]}
+            disc = geometry['PropDisc']
+            require(all(abs((disc['body_max_cm'][i]-disc['body_min_cm'][i])*.01-wash['prop_diameter_m'])<1e-4
+                        for i in (1,2)), 'Propwash diameter differs from actual authored disc')
+            result['maps'][path]['propwash'] = {'data':data.get_path_name(), 'tuning':wash,
+                                              'geometry':geometry, 'coverage_is_calibrated':False}
+
             if path == FIXTURE:
                 physics = plane.get_editor_property('physics_body').get_world_transform()
                 target = physics.transform_location(plane.get_editor_property('approach_in_physics').translation)+U.Vector(0,0,2)

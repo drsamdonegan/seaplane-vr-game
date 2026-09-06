@@ -4,7 +4,7 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_-]{0,59}$')][string]$Campaign,
     [Parameter(Mandatory=$true)][ValidateRange(1,3)][int]$Cycle,
     [Parameter(Mandatory=$true)][string]$FixtureAudit,
-    [ValidateSet('Boarding','Gangway','Teleport','Recovery','Unmoor')][string]$Scenario = 'Boarding',
+    [ValidateSet('Boarding','Gangway','Teleport','Recovery','Unmoor','Taxi')][string]$Scenario = 'Boarding',
     [string]$EngineRoot = $env:SEAPLANE_UE_ENGINE_ROOT
 )
 Set-StrictMode -Version Latest
@@ -18,7 +18,7 @@ $helper = Join-Path $here 'journey_client_evidence.ps1'
 $runId = "$Campaign-c$Cycle"
 $runDir = Join-Path $gameRoot "gates\journey-client\$Campaign\cycle-$Cycle"
 $testIdentity = "SeaplaneVR.Journey.Client$Scenario"
-$fixtureMap = if ($Scenario -in @('Gangway','Unmoor')) { '/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture' } else { '/Game/SeaplaneVR/Maps/L_JourneyClientFixture' }
+$fixtureMap = if ($Scenario -in @('Gangway','Unmoor','Taxi')) { '/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture' } else { '/Game/SeaplaneVR/Maps/L_JourneyClientFixture' }
 if ($Scenario -eq 'Teleport') { $fixtureMap = '/Game/SeaplaneVR/Maps/L_IslandJourney_V1' }
 if ($Scenario -eq 'Recovery') { $fixtureMap = '/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture' }
 $savedDir = Join-Path $projectDir "Saved\Automation\JourneyClient$Scenario\$runId"
@@ -67,7 +67,7 @@ function Get-JourneyCodePaths {
 }
 function Get-JourneyAssetPaths {
     $rows = @()
-    if ($Scenario -in @('Gangway','Teleport','Recovery','Unmoor')) {
+    if ($Scenario -in @('Gangway','Teleport','Recovery','Unmoor','Taxi')) {
         # The copied populated map retains the entire island and all current dependencies.
         return @(Get-ChildItem -LiteralPath (Join-Path $projectDir 'Content') -Recurse -File |
             Where-Object { $_.Extension -in @('.umap','.uasset','.uexp','.ubulk') } |
@@ -137,7 +137,7 @@ try {
         & python (Join-Path $here 'test_coverage.py') --game-root $gameRoot --manifest (Join-Path $here 'required_tests.json') --validate-build-provenance
         Assert-JourneyEvidence ($LASTEXITCODE -eq 0) 'Current compiled source provenance required'
         Add-JourneyInput (Join-Path $gameRoot 'gates\test_build_provenance.json')
-    } elseif ($Scenario -in @('Gangway','Unmoor')) {
+    } elseif ($Scenario -in @('Gangway','Unmoor','Taxi')) {
         Assert-JourneyFields $fixture @('schema','result','mode','map','map_sha256','production_sha256','protected_unchanged','mutation_started','input_sha256')
         Assert-JourneyEvidence ($fixture.schema -ceq 'journey-gangway-fixture-v1' -and $fixture.result -ceq 'VERIFIED' -and
             $fixture.mode -ceq 'AUDIT' -and $fixture.map -ceq $fixtureMap -and $fixture.protected_unchanged -eq $true -and
@@ -201,7 +201,8 @@ try {
     $manifest.pid = [int]$process.Id
     $manifest.native_start_utc = $process.StartTime.ToUniversalTime().ToString('o')
     Save-JourneyManifest
-    $deadline = [DateTime]::UtcNow.AddSeconds(120)
+    $wrapperLimit = if ($Scenario -eq 'Taxi') { 210 } else { 120 }
+    $deadline = [DateTime]::UtcNow.AddSeconds($wrapperLimit)
     $nextProgress = [DateTime]::UtcNow.AddSeconds(15)
     while (-not $process.WaitForExit(1000)) {
         if ([DateTime]::UtcNow -ge $deadline) { $manifest.timed_out=$true; break }
@@ -226,7 +227,7 @@ try {
     Complete-JourneyRedirects $owned
     $manifest.redirects_drained=$true
     $manifest.completed_utc=[DateTime]::UtcNow.ToString('o')
-    Assert-JourneyEvidence (-not $manifest.timed_out) '120-second client wrapper timeout; retained failure'
+    Assert-JourneyEvidence (-not $manifest.timed_out) "$wrapperLimit-second client wrapper timeout; retained failure"
     $afterCode = @(Get-JourneyCodePaths)
     $afterAssets = @(Get-JourneyAssetPaths)
     Assert-JourneyEvidence (($afterCode -join "`n") -ceq ($codePaths -join "`n") -and ($afterAssets -join "`n") -ceq ($assetPaths -join "`n")) 'Source or asset inventory changed during client'
@@ -246,7 +247,7 @@ try {
     $client = Get-Content -LiteralPath $clientPath -Raw | ConvertFrom-Json
     $log = Get-Content -LiteralPath $logPath -Raw
     foreach ($path in @($stdout,$stderr)) { Assert-JourneyNativeLogClean ([IO.File]::ReadAllText($path)) }
-    $manifest.validation = Assert-JourneyClientCompletion $index $client $log $manifest.native_exit_code $manifest.pid $savedDir -Gangway:($Scenario -eq 'Gangway') -Unmoor:($Scenario -eq 'Unmoor') -Teleport:($Scenario -eq 'Teleport') -Recovery:($Scenario -eq 'Recovery')
+    $manifest.validation = Assert-JourneyClientCompletion $index $client $log $manifest.native_exit_code $manifest.pid $savedDir -Gangway:($Scenario -eq 'Gangway') -Unmoor:($Scenario -eq 'Unmoor') -Taxi:($Scenario -eq 'Taxi') -Teleport:($Scenario -eq 'Teleport') -Recovery:($Scenario -eq 'Recovery')
     Copy-Item -LiteralPath $clientPath -Destination (Join-Path $runDir 'client-result.json')
     Assert-JourneyEvidence ((Get-JourneyFileRow $clientPath).sha256 -ceq (Get-JourneyFileRow (Join-Path $runDir 'client-result.json')).sha256) 'Client evidence copy differs'
     $manifest.result='PASS'

@@ -6,7 +6,7 @@ whether each report was produced by the requested editor/client invocation and i
 still bound to the current harness, project, binaries, source, and map.  This tool
 checks both layers and deliberately keeps these two questions separate. The five
 additional required current client campaigns are reported separately by run_gates;
-this automated composite is not complete Journey or 36-test coverage:
+this automated composite is not complete Journey or 37-test coverage:
 
 * ``evidence_complete`` / ``coverage_result``: did the 30 automated named tests run in the
   required context with current, exact evidence?
@@ -1615,7 +1615,7 @@ def compose_coverage(
         "composite": True,
         "suite": SUITE_NAME,
         "coverage_scope": "27_editor_plus_3_legacy_clients",
-        "separate_required_current_client_campaigns": 6,
+        "separate_required_current_client_campaigns": 7,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "manifest": artifact(manifest_path),
         "engine_root": str(engine_root),
@@ -1646,7 +1646,7 @@ def _print_summary(payload: dict[str, Any], output: Path) -> None:
         f"coverage={payload['coverage_result']} "
         f"product={payload['product_result']} "
         f"required={payload['required_test_count']} scope=automated_only "
-        "separate_required_current_client_campaigns=6"
+        "separate_required_current_client_campaigns=7"
     )
     for row in payload["tests"]:
         print(

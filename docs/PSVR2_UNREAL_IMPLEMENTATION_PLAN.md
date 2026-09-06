@@ -2037,9 +2037,23 @@ Decompose velocity into water-surface normal, hull longitudinal, and lateral com
 - decreasing wetted area/drag once on the step;
 - trim/angle dependence;
 - water rudder or low-speed steering force driven by yaw command/propwash as appropriate;
+
 - hull slamming impulse/force from downward relative velocity and newly immersed area;
 - bounded suction/drag during takeoff release;
 - continuous air/water blend as probes leave the surface.
+
+Current bounded implementation (2026-09-06): the shared SI flight kernel adds a rudder-only
+pressure increment `RudderPropwashFraction * thrust_N / (pi * PropDiameterM^2 / 4)` to its
+existing yaw-control moment. This follows the ideal actuator-disc far-wake relation in
+[NASA's propeller thrust derivation](https://www.grc.nasa.gov/WWW/K-12/BGP/propth.html).
+The existing authored disc is 2.4 m diameter. Effective coverage 0.7 is a design estimate from
+the rudder/contracted-wake overlap, not a measured aircraft coefficient. Both values are
+validated DataAsset fields copied into the immutable solver snapshot. Zero engine/thrust,
+neutral yaw or explicitly disabled coverage adds no moment. The term works at rest and
+rotates with the aircraft; it does not alter water drag, bypass the force owner, or move a
+pose. Existing free-stream stability/damping terms are retained. This effective moment
+approximation still needs flight/taxi calibration; it is not a resolved propeller/RPM or
+distributed tail-force model and does not satisfy the remaining engine-state contract.
 
 Do not fake takeoff by toggling buoyancy off at a speed. The force balance should naturally release the floats.
 
@@ -2278,6 +2292,18 @@ full-STOW/fixed-fixture-release scope only; leave populated departure and all br
 journey, compliant mooring, graphics, packaging and PSVR2 gates open.
 
 - every player transition edge and invalid rejection;
+- `SeaplaneVR.Journey.ClientTaxi` is a separate rendered populated-fixture contract:
+  mapped board/calibrate, full physical STOW, actual unmoor/reset acknowledgement,
+  mapped I/Up/Down/Q/E engine/throttle/rudder operation through the berth-to-runway
+  turns, completed-pose whole-aircraft collision checks, and an aligned engine-off
+  water stop. The native route uses two35m-radius quarter turns and a connecting
+  segment; it never writes aircraft transforms, forces, velocities or router values.
+  Bound150s native/210s wrapper watchdogs, wet/stable speed<=8m/s, cross-track<=10m,
+  final lateral<=2m/heading<=5degrees/speed<0.5m/s and2s neutral idle apply. A pass
+  requires actual>=100m travel and native completed samples, not waypoint commands.
+  This is the seventh required rendered campaign (37 total identities); the27+3
+  automatic inventory remains intact. It does not prove takeoff, return, shore
+  traversal, physical Sense, instrument pixels, visual quality or device timing.
 - 100 repeated board/exit cycles with simulated tracking offsets, no transform drift above 1 mm/0.05 degrees at reference point;
 - equation tests over translated/rotated/banked aircraft and non-zero calibration poses prove `T_WHead = T_WP * T_PEye * inverse(T_TH0) * T_TH`, including controller composition and one—not two—applications of the tracked pose;
 - simulated OpenXR reference-space changes rebase `T_TH0` with the section 10.3 equation and preserve world head/controller pose; inject during moored, taxi, banked-airborne, focus-loss, and standing-board→sit→confirm cases;

@@ -1,0 +1,28 @@
+[
+  {
+    "identity": "SeaplaneVR.Flight.ChaosJourney",
+    "state": "PASS",
+    "value": "CURRENT_PASS",
+    "reason": "Current exact native Chaos scope; no whole-journey, visual or PSVR2 acceptance",
+    "historical_result": "PASS",
+    "evidence": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-client\\chaos-rendered-p3-20260906\\cycle-2\\manifest.json",
+      "bytes": 338633,
+      "sha256": "a2ab5896f1b0b47713d8aa1e3d05762779b1e49d8c131043d4795ff06d0a17d8"
+    },
+    "acceptance_eligible": false
+  },
+  {
+    "identity": "SeaplaneVR.Journey.ClientTaxi",
+    "state": "FAIL",
+    "value": "CURRENT_FAIL",
+    "reason": "Exact current native failure: taxi exceeded wet/stable/speed/path/control envelope",
+    "historical_result": "FAIL",
+    "evidence": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-client\\journey-taxi-p3-20260906\\cycle-3\\manifest.json",
+      "bytes": 339909,
+      "sha256": "00b83c0e3d27533a4429d2fdbfde56d1b70521719903d495388bf6228e8498bb"
+    },
+    "acceptance_eligible": false
+  }
+]

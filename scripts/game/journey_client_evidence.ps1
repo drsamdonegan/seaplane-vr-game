@@ -90,8 +90,8 @@ function Assert-JourneyNativeLogClean([string]$Text) {
     Assert-JourneyEvidence ($Text -notmatch '(?im)(Fatal error:|Assertion failed:|Ensure condition failed:|Log[^\r\n]*:\s*Error:|Log[^\r\n]*:\s*Fatal:)') 'Native error/assertion log present'
 }
 
-function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeExit, [int]$OwnedPid, [string]$ExpectedDirectory, [switch]$Gangway, [switch]$Teleport, [switch]$Recovery, [switch]$Unmoor) {
-    Assert-JourneyEvidence (([int][bool]$Gangway+[int][bool]$Teleport+[int][bool]$Recovery+[int][bool]$Unmoor) -le 1) 'Choose one client scenario'
+function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeExit, [int]$OwnedPid, [string]$ExpectedDirectory, [switch]$Gangway, [switch]$Teleport, [switch]$Recovery, [switch]$Unmoor, [switch]$Taxi) {
+    Assert-JourneyEvidence (([int][bool]$Gangway+[int][bool]$Teleport+[int][bool]$Recovery+[int][bool]$Unmoor+[int][bool]$Taxi) -le 1) 'Choose one client scenario'
     $identity = 'SeaplaneVR.Journey.ClientBoarding'
     $map = '/Game/SeaplaneVR/Maps/L_JourneyClientFixture'
     $durationLimit = 45
@@ -110,6 +110,13 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
         $durationLimit = 60
         $terminalEvent = 'PASS_full_STOW_mapped_fixture_unmoor_hold_release_and_neutral_physics'
         $completionMarker = 'JOURNEY_UNMOOR_COMPLETE'
+    }
+    if ($Taxi) {
+        $identity = 'SeaplaneVR.Journey.ClientTaxi'
+        $map = '/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture'
+        $durationLimit = 150
+        $terminalEvent = 'PASS_mapped_powered_taxi_berth_turn_runway_alignment_engine_off_water_stop'
+        $completionMarker = 'JOURNEY_TAXI_COMPLETE'
     }
     if ($Teleport) {
         $identity = 'SeaplaneVR.Journey.ClientTeleport'
@@ -166,11 +173,12 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
             Assert-JourneyEvidence ($names -ccontains $required) "Missing actual gangway event: $required"
         }
     }
-    if ($Unmoor) {
+    if ($Unmoor -or $Taxi) {
+        $unmoorTerminal='PASS_full_STOW_mapped_fixture_unmoor_hold_release_and_neutral_physics'
         $ordered=@('actual_six_part_BOARD_mechanism_and_mapping_ready',
             'fresh_mapped_full_stow_press','actual_ninety_degree_STOW_all_ten_poses_clear_and_moored',
             'fresh_mapped_M_release_press_after_full_STOW','actual_fixture_constraint_released_observed',
-            'held_M_no_recapture_new_epoch_completed_neutral_reset','mapped_M_release_after_observed_unmoor',$terminalEvent)
+            'held_M_no_recapture_new_epoch_completed_neutral_reset','mapped_M_release_after_observed_unmoor',$unmoorTerminal)
         $previous=-1
         foreach($event in $ordered) {
             $matches=@(for($i=0;$i -lt $events.Count;$i++){if($events[$i].event -ceq $event){$i}})
@@ -180,7 +188,7 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
         $stow=@($events | Where-Object event -CEQ 'actual_ninety_degree_STOW_all_ten_poses_clear_and_moored')[0]
         Assert-JourneyEvidence ($stow.gangway_state -eq 2 -and $stow.mooring_constraint_valid -is [bool] -and $stow.mooring_constraint_valid -and
             @($stow.six_scene_four_native_poses).Count -eq 10) 'Full STOW/native pose proof missing'
-        $last=$events[-1]
+        $last=@($events | Where-Object event -CEQ $unmoorTerminal)[0]
         foreach($field in @('controls_ready','actual_client_focus','fixture_release_observed')) {
             Assert-JourneyEvidence ($last.$field -is [bool] -and $last.$field) "Missing native unmoor consequence: $field"
         }
@@ -189,6 +197,47 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
         }
         Assert-JourneyEvidence ($last.epoch -gt $last.pre_release_epoch -and $last.pre_release_epoch -gt 0 -and
             $last.released_completed_frames -ge 6 -and $last.gangway_state -eq 2 -and [Math]::Abs($last.throttle) -le 0.001) 'Unmoor completed reset/physics/neutral scope failed'
+    }
+    if ($Taxi) {
+        $previous=[Array]::IndexOf($names,$unmoorTerminal)
+        foreach ($event in @('mapped_I_engine_start_after_unmoor','actual_engine_running_mapped_throttle_and_rudder_taxi_begin',
+            'runway_aligned_route_reached_mapped_engine_stop','actual_engine_off_zero_throttle_runway_water_stop',$terminalEvent)) {
+            $matches=@(for($i=0;$i -lt $events.Count;$i++){if($events[$i].event -ceq $event){$i}})
+            Assert-JourneyEvidence ($matches.Count -eq 1 -and $matches[0] -gt $previous) "Missing/duplicate/out-of-order taxi consequence: $event"
+            $previous=$matches[0]
+        }
+        $last=$events[-1]
+        Assert-JourneyEvidence ($last.controls_ready -eq $true -and $last.actual_client_focus -eq $true -and
+            $last.engine_running -eq $false -and $last.mooring_constraint_valid -eq $false -and $last.gangway_state -eq 2 -and
+            [Math]::Abs($last.throttle) -le 0.001 -and $last.speed_mps -ge 0 -and $last.speed_mps -lt 0.5 -and
+            [Math]::Abs($last.heading_deg-90) -le 5 -and [Math]::Abs($last.aircraft_x_cm) -le 200 -and
+            $last.taxi_progress_m -ge 100 -and $last.taxi_max_speed_mps -ge 1 -and $last.taxi_max_speed_mps -le 8 -and
+            $last.taxi_max_cross_track_m -le 10) 'Taxi endpoint/control/route evidence failed'
+        Assert-JourneyFields $Client @('taxi_samples')
+        $samples=@($Client.taxi_samples)
+        Assert-JourneyEvidence ($samples.Count -ge 100) 'Completed taxi trajectory missing'
+        $prior=$null; $powered=$false; $steered=$false; $travel=0.0
+        foreach ($sample in $samples) {
+            foreach ($field in @('completed_s','sequence','x_cm','y_cm','z_cm','speed_mps','heading_deg','yaw_rate_dps',
+                'wet_panels','throttle','rudder','path_progress_m','cross_track_m')) {
+                Assert-JourneyFields $sample @($field)
+                Assert-JourneyEvidence ($sample.$field -is [ValueType] -and -not [double]::IsNaN([double]$sample.$field) -and
+                    -not [double]::IsInfinity([double]$sample.$field)) "Non-numeric taxi sample: $field"
+            }
+            Assert-JourneyEvidence ($sample.visual_collision -is [bool] -and -not $sample.visual_collision -and
+                $sample.engine_running -is [bool] -and $sample.wet_panels -gt 0 -and $sample.speed_mps -ge 0 -and
+                $sample.speed_mps -le 8 -and $sample.cross_track_m -ge 0 -and $sample.cross_track_m -le 10) 'Unsafe/non-wet native taxi sample'
+            $powered=$powered -or ($sample.engine_running -and $sample.throttle -gt 0.01 -and $sample.speed_mps -gt 1)
+            $steered=$steered -or ([Math]::Abs($sample.rudder) -gt 0.5)
+            if ($null -ne $prior) {
+                $dt=[double]$sample.completed_s-[double]$prior.completed_s
+                $distance=[Math]::Sqrt([Math]::Pow($sample.x_cm-$prior.x_cm,2)+[Math]::Pow($sample.y_cm-$prior.y_cm,2))/100
+                Assert-JourneyEvidence ($dt -gt 0 -and $sample.sequence -gt $prior.sequence -and $distance -le 8*$dt+0.01) 'Taxi sequence/clock regressed or pose jumped'
+                $travel+=$distance
+            }
+            $prior=$sample
+        }
+        Assert-JourneyEvidence ($powered -and $steered -and $travel -ge 100) 'Actual powered/steered taxi displacement missing'
     }
     if ($Teleport) {
         foreach ($required in @('valid_actual_arc_and_destination_screenshot_requested',

@@ -56,6 +56,7 @@ enum class EBoardingProbe : uint8
     ConfirmHeld, ConfirmReleased, PitchHeld, PitchReleased,
     ObstructionHeld, ObstructionReleased, Raising, FocusLossRequested, FocusStopped,
     FullStow, StowHeld, UnmoorHeld, UnmoorReleased,
+    TaxiEngineHeld, TaxiRunning, TaxiStopping, TaxiIdle,
     TrimUpHeld, TrimBothHeld, TrimDownHeld, TrimReleased, TrimMenuHeld,
     TrimResumeHeld, TrimResumeReleased, TrimFreshRelease, TrimRepress, TrimFinalRelease
 };
@@ -113,6 +114,136 @@ struct FBoardingProbe
     bool bUnmoorProbe = false, bMHeld = false, bReleaseObserved = false;
     uint64 PreReleaseEpoch = 0, ReleaseSequence = 0;
     int32 ReleasedCompletedFrames = 0;
+    bool bTaxiProbe = false, bIHeld = false, bUpHeld = false, bDownHeld = false, bQHeld = false, bEHeld = false;
+    TArray<FVector> TaxiPath;
+    TArray<double> TaxiDistances;
+    TArray<TSharedPtr<FJsonValue>> TaxiSamples;
+    FBox TaxiVisualBounds{ForceInit};
+    FTransform TaxiPreviousPose = FTransform::Identity;
+    double TaxiProgress = 0, TaxiMaxSpeed = 0, TaxiMaxCrossTrack = 0, TaxiLastControlTime = -1;
+    double TaxiThrottleTarget = 0, TaxiIdleSince = -1, TaxiStartTime = -1;
+
+    bool IsTaxiPhase() const
+    {
+        return bTaxiProbe && (Phase == EBoardingProbe::TaxiEngineHeld || Phase == EBoardingProbe::TaxiRunning
+            || Phase == EBoardingProbe::TaxiStopping || Phase == EBoardingProbe::TaxiIdle);
+    }
+    void TaxiKey(const FKey& Value, bool bPressed, bool& Held)
+    {
+        if (bPressed != Held) Key(Value, bPressed);
+    }
+    bool BeginTaxi()
+    {
+        const FTransform Body = Aircraft->GetCompletedPhysicsWorld();
+        const FVector Berth = Body.GetLocation();
+        if (FVector2D::Distance(FVector2D(Berth), FVector2D(8665.000153,-15569.999695)) > 2
+            || FMath::Abs(FRotator::NormalizeAxis(Body.Rotator().Yaw - 90)) > 0.1)
+        { Failure = TEXT("taxi route requires the reviewed production berth and heading"); return false; }
+        // Test trajectory, in world centimetres: two 35m radius quarter turns with
+        // a connecting straight shift, then align along the actual x=0 runway.
+        // These points are targets for mapped keyboard inputs, never actor poses.
+        constexpr double Radius = 3500;
+        const FVector FirstCentre(Berth.X-Radius,Berth.Y,Berth.Z);
+        for (int32 I=0; I<=18; ++I)
+        {
+            const double A=FMath::DegreesToRadians(I*5.0);
+            TaxiPath.Add(FirstCentre+FVector(Radius*FMath::Cos(A),Radius*FMath::Sin(A),0));
+        }
+        const FVector SecondCentre(Radius,Berth.Y+2*Radius,Berth.Z);
+        for (int32 I=0; I<=18; ++I)
+        {
+            const double A=FMath::DegreesToRadians(-90-I*5.0);
+            TaxiPath.Add(SecondCentre+FVector(Radius*FMath::Cos(A),Radius*FMath::Sin(A),0));
+        }
+        TaxiPath.Add(FVector(0,-5000,Berth.Z));
+        TaxiDistances.Add(0);
+        for (int32 I=1; I<TaxiPath.Num(); ++I)
+            TaxiDistances.Add(TaxiDistances.Last()+FVector::Dist2D(TaxiPath[I-1],TaxiPath[I]));
+        TArray<UStaticMeshComponent*> Parts; Aircraft->GetComponents(Parts);
+        for (auto* Part : Parts)
+        {
+            bool bVisual=false;
+            for (FName Tag : Part->ComponentTags) bVisual |= Tag.ToString().StartsWith(TEXT("seaplane-part:"));
+            if (!bVisual) continue;
+            if (!Part->GetStaticMesh()) { Failure=TEXT("taxi visual part missing mesh"); return false; }
+            TaxiVisualBounds += Part->GetStaticMesh()->GetBoundingBox().TransformBy(
+                Part->GetComponentTransform().GetRelativeTransform(Body).ToMatrixWithScale());
+        }
+        if (!TaxiVisualBounds.IsValid || TaxiVisualBounds.GetSize().Y < 1000 || TaxiVisualBounds.GetSize().Y > 1100)
+        { Failure=TEXT("taxi requires actual reviewed whole-aircraft bounds"); return false; }
+        TaxiPreviousPose=Body; TaxiStartTime=LastCompleted; TaxiLastControlTime=LastCompleted;
+        return true;
+    }
+    bool ObserveTaxi()
+    {
+        auto* Plane=Aircraft.Get(); auto* W=World.Get();
+        const auto& T=Plane->FlightModel->GetTelemetry();
+        const FTransform Body=Plane->GetCompletedPhysicsWorld();
+        const FVector P=Body.GetLocation();
+        const double Speed=Plane->PhysicsBody->GetPhysicsLinearVelocity().Size()/100.0;
+        const double YawRate=Plane->PhysicsBody->GetPhysicsAngularVelocityInDegrees().Z;
+        double BestDistance=TNumericLimits<double>::Max(), Progress=0;
+        for (int32 I=1; I<TaxiPath.Num(); ++I)
+        {
+            const FVector A=TaxiPath[I-1], D=TaxiPath[I]-A;
+            const double Fraction=FMath::Clamp(FVector::DotProduct(FVector(P.X-A.X,P.Y-A.Y,0),D)/D.SizeSquared2D(),0.0,1.0);
+            const double Distance=FVector::Dist2D(P,A+Fraction*D);
+            if (Distance<BestDistance) { BestDistance=Distance; Progress=TaxiDistances[I-1]+Fraction*(TaxiDistances[I]-TaxiDistances[I-1]); }
+        }
+        TaxiProgress=FMath::Max(TaxiProgress,Progress);
+        TaxiMaxSpeed=FMath::Max(TaxiMaxSpeed,Speed); TaxiMaxCrossTrack=FMath::Max(TaxiMaxCrossTrack,BestDistance/100);
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(JourneyTaxiVisualSweep),false,Plane);
+        Query.AddIgnoredActor(Explorer.Get());
+        FHitResult Hit;
+        const bool bBlocked=W->SweepSingleByChannel(Hit,
+            TaxiPreviousPose.TransformPosition(TaxiVisualBounds.GetCenter()),Body.TransformPosition(TaxiVisualBounds.GetCenter()),
+            Body.GetRotation(),ECC_PhysicsBody,FCollisionShape::MakeBox(TaxiVisualBounds.GetExtent()),Query);
+        TaxiPreviousPose=Body;
+        const double Dt=LastCompleted-TaxiLastControlTime;
+        if (Dt>=0.1 || bBlocked)
+        {
+            const auto Row=MakeShared<FJsonObject>();
+            Row->SetNumberField(TEXT("completed_s"),LastCompleted); Row->SetNumberField(TEXT("sequence"),static_cast<double>(LastSequence));
+            Row->SetNumberField(TEXT("x_cm"),P.X); Row->SetNumberField(TEXT("y_cm"),P.Y); Row->SetNumberField(TEXT("z_cm"),P.Z);
+            Row->SetNumberField(TEXT("speed_mps"),Speed); Row->SetNumberField(TEXT("heading_deg"),T.HeadingDeg);
+            Row->SetNumberField(TEXT("vx_mps"),T.VelocityWorldMps.X); Row->SetNumberField(TEXT("vy_mps"),T.VelocityWorldMps.Y);
+            Row->SetNumberField(TEXT("yaw_rate_dps"),YawRate); Row->SetNumberField(TEXT("wet_panels"),T.WetProbes);
+            Row->SetNumberField(TEXT("throttle"),Plane->InputRouter->GetThrottle()); Row->SetNumberField(TEXT("rudder"),Plane->InputRouter->GetYaw());
+            Row->SetBoolField(TEXT("engine_running"),Plane->InputRouter->IsEngineRunning());
+            Row->SetNumberField(TEXT("path_progress_m"),Progress/100); Row->SetNumberField(TEXT("cross_track_m"),BestDistance/100);
+            Row->SetBoolField(TEXT("visual_collision"),bBlocked); Row->SetStringField(TEXT("hit_component"),GetPathNameSafe(Hit.GetComponent()));
+            TaxiSamples.Add(MakeShared<FJsonValueObject>(Row));
+        }
+        if (bBlocked) { Failure=TEXT("actual whole-aircraft taxi sweep blocked by ")+GetPathNameSafe(Hit.GetComponent()); return false; }
+        if (Speed>8 || BestDistance>1000 || T.WetProbes==0 || T.ClampedWaterPanels || FMath::Abs(T.RollDeg)>10 || FMath::Abs(T.PitchDeg)>12
+            || T.AltitudeM<-1 || T.AltitudeM>2 || !T.bControlsReady)
+        { Failure=TEXT("taxi exceeded wet/stable/speed/path/control envelope"); return false; }
+        if (Dt<0.1) return true;
+        TaxiLastControlTime=LastCompleted;
+        const double Lookahead=FMath::Min(TaxiDistances.Last(),TaxiProgress+1200);
+        FVector Target=TaxiPath.Last();
+        for (int32 I=1; I<TaxiPath.Num(); ++I) if (Lookahead<=TaxiDistances[I])
+        { Target=FMath::Lerp(TaxiPath[I-1],TaxiPath[I],(Lookahead-TaxiDistances[I-1])/(TaxiDistances[I]-TaxiDistances[I-1])); break; }
+        const bool bFinalStraight=TaxiProgress>=TaxiDistances.Last()-3500;
+        // The test pilot must remove actual lateral momentum before cutting power.
+        // At low speed the real rudder loses its propwash when the engine stops.
+        const FVector Velocity=Plane->PhysicsBody->GetPhysicsLinearVelocity();
+        const double Heading=Phase!=EBoardingProbe::TaxiRunning ? 90.0 : bFinalStraight
+            ? 90.0+FMath::RadiansToDegrees(FMath::Atan2(P.X+2.5*Velocity.X,1500.0)) : (Target-P).Rotation().Yaw;
+        const double Steering=FMath::FindDeltaAngleDegrees(T.HeadingDeg,Heading)-(bFinalStraight?2.5:1.5)*YawRate;
+        TaxiKey(EKeys::Q,Speed>0.5 && Steering < -1,bQHeld);
+        TaxiKey(EKeys::E,Speed>0.5 && Steering > 1,bEHeld);
+        if (Phase==EBoardingProbe::TaxiRunning)
+        {
+            const double TargetSpeed=TaxiProgress>=TaxiDistances.Last()-4500 ? 2.0 : 3.5;
+            TaxiThrottleTarget=FMath::Clamp(TaxiThrottleTarget+0.06*(TargetSpeed-Speed)*FMath::Min(Dt,0.25),0.0,0.4);
+        }
+        else TaxiThrottleTarget=0;
+        const double Throttle=Plane->InputRouter->GetThrottle();
+        TaxiKey(EKeys::Up,TaxiThrottleTarget>Throttle+0.01,bUpHeld);
+        TaxiKey(EKeys::Down,TaxiThrottleTarget<Throttle-0.001,bDownHeld);
+        return true;
+    }
     float TrimAtPhase = 0;
     bool bTrimSampled = false;
     uint64 LastStoppedFrame = 0;
@@ -268,6 +399,15 @@ struct FBoardingProbe
             }
             Row->SetArrayField(TEXT("six_scene_four_native_poses"), Poses);
         }
+        if (bTaxiProbe && Aircraft.IsValid())
+        {
+            Row->SetNumberField(TEXT("taxi_progress_m"),TaxiProgress/100);
+            Row->SetNumberField(TEXT("taxi_max_speed_mps"),TaxiMaxSpeed);
+            Row->SetNumberField(TEXT("taxi_max_cross_track_m"),TaxiMaxCrossTrack);
+            Row->SetNumberField(TEXT("speed_mps"),Aircraft->PhysicsBody->GetPhysicsLinearVelocity().Size()/100);
+            Row->SetNumberField(TEXT("heading_deg"),Aircraft->FlightModel->GetTelemetry().HeadingDeg);
+            Row->SetNumberField(TEXT("aircraft_x_cm"),Aircraft->GetCompletedPhysicsWorld().GetLocation().X);
+        }
         Events.Add(MakeShared<FJsonValueObject>(Row));
     }
 
@@ -280,6 +420,11 @@ struct FBoardingProbe
             Key, bPressed ? IE_Pressed : IE_Released, bPressed ? 1.0f : 0.0f,
             -1, INPUTDEVICEID_NONE, false, JourneyViewport(World.Get())));
         if (Key == EKeys::M) bMHeld = bPressed;
+        if (Key == EKeys::I) bIHeld = bPressed;
+        if (Key == EKeys::Up) bUpHeld = bPressed;
+        if (Key == EKeys::Down) bDownHeld = bPressed;
+        if (Key == EKeys::Q) bQHeld = bPressed;
+        if (Key == EKeys::E) bEHeld = bPressed;
         if (Key == EKeys::F) bFHeld = bPressed;
         if (Key == EKeys::S) bSHeld = bPressed;
         if (Key == EKeys::LeftMouseButton) bLeftHeld = bPressed;
@@ -297,6 +442,8 @@ struct FBoardingProbe
 
     bool Finish(FAutomationTestBase* Test, bool bPass)
     {
+        for (const FKey& Value : {EKeys::I,EKeys::Up,EKeys::Down,EKeys::Q,EKeys::E})
+            if (bTaxiProbe && Controller.IsValid() && Controller->IsInputKeyDown(Value)) Key(Value,false);
         if (bMHeld) Key(EKeys::M, false);
         if (bFHeld) Key(EKeys::F, false);
         if (bSHeld) Key(EKeys::S, false);
@@ -307,7 +454,7 @@ struct FBoardingProbe
         if (OwnedObstacle.IsValid()) OwnedObstacle->Destroy();
         if (!Failure.IsEmpty()) { Record(TEXT("FAIL_native_observation")); Test->AddError(Failure); }
         const auto Result = MakeShared<FJsonObject>();
-        Result->SetStringField(TEXT("test"), bUnmoorProbe ? TEXT("SeaplaneVR.Journey.ClientUnmoor") : bGangwayProbe ? TEXT("SeaplaneVR.Journey.ClientGangway") : TEXT("SeaplaneVR.Journey.ClientBoarding"));
+        Result->SetStringField(TEXT("test"), bTaxiProbe ? TEXT("SeaplaneVR.Journey.ClientTaxi") : bUnmoorProbe ? TEXT("SeaplaneVR.Journey.ClientUnmoor") : bGangwayProbe ? TEXT("SeaplaneVR.Journey.ClientGangway") : TEXT("SeaplaneVR.Journey.ClientBoarding"));
         Result->SetStringField(TEXT("result"), bPass && Failure.IsEmpty() ? TEXT("PASS") : TEXT("FAIL"));
         Result->SetStringField(TEXT("failure"), Failure);
         Result->SetStringField(TEXT("map"), ExpectedMap);
@@ -318,13 +465,14 @@ struct FBoardingProbe
         Result->SetBoolField(TEXT("prompt_pixel_or_headset_legibility_proof"), false);
         Result->SetBoolField(TEXT("shore_navigation_or_moor_exit_loop_proof"), false);
         Result->SetArrayField(TEXT("events"), Events);
+        if (bTaxiProbe) Result->SetArrayField(TEXT("taxi_samples"),TaxiSamples);
         FString Json;
         const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&Json);
         if (!FJsonSerializer::Serialize(Result, Writer)
             || !FFileHelper::SaveStringToFile(Json, *(Directory / TEXT("result.json")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))
             Test->AddError(TEXT("could not save client boarding evidence"));
         Test->AddInfo(FString::Printf(TEXT("%s result=%s evidence=%s"),
-            bUnmoorProbe ? TEXT("JOURNEY_UNMOOR_COMPLETE") : bGangwayProbe ? TEXT("JOURNEY_GANGWAY_COMPLETE") : TEXT("JOURNEY_CLIENT_COMPLETE"),
+            bTaxiProbe ? TEXT("JOURNEY_TAXI_COMPLETE") : bUnmoorProbe ? TEXT("JOURNEY_UNMOOR_COMPLETE") : bGangwayProbe ? TEXT("JOURNEY_GANGWAY_COMPLETE") : TEXT("JOURNEY_CLIENT_COMPLETE"),
             bPass && Failure.IsEmpty() ? TEXT("PASS") : TEXT("FAIL"), *Directory));
         return true;
     }
@@ -440,7 +588,7 @@ bool FRunJourneyClientBoarding::Update()
 {
     const double Now = FPlatformTime::Seconds();
     auto Fail = [&](const FString& Reason) { State->Failure = Reason; return State->Finish(Test, false); };
-    if (Now - State->StartWall > (State->bGangwayProbe ? 60.0 : 45.0)) return Fail(TEXT("bounded client journey watchdog expired"));
+    if (Now - State->StartWall > (State->bTaxiProbe ? 150.0 : State->bGangwayProbe ? 60.0 : 45.0)) return Fail(TEXT("bounded client journey watchdog expired"));
     if (State->Phase == EBoardingProbe::Prerequisites)
     {
         UWorld* World = JourneyClientWorld();
@@ -461,6 +609,8 @@ bool FRunJourneyClientBoarding::Update()
         State->Key(EKeys::PageUp, false); State->Key(EKeys::PageDown, false);
         if (State->bGangwayProbe) State->Key(EKeys::LeftMouseButton, false);
         if (State->bUnmoorProbe) State->Key(EKeys::M, false);
+        if (State->bTaxiProbe)
+            for (const FKey& Value : {EKeys::I,EKeys::Up,EKeys::Down,EKeys::Q,EKeys::E}) State->Key(Value,false);
         State->InitialReleaseFrame = GFrameCounter;
         State->InitialViewAnchor = State->Explorer->HMD->GetRelativeTransform();
         State->InitialStableWall = Now;
@@ -497,10 +647,11 @@ bool FRunJourneyClientBoarding::Update()
     else if (!bFocusProbe && Now - State->LastFreshWall > 0.5) return Fail(TEXT("fixture stopped publishing fresh completed physics"));
     // Minimized client throttling is not a flight-clock/performance proof. The
     // focus phase still checks monotonic available publications and real actor ticks.
+    const bool bTaxiPhase = State->IsTaxiPhase();
     const bool bUnmoorPhase = State->bUnmoorProbe && (State->Phase == EBoardingProbe::UnmoorHeld || State->Phase == EBoardingProbe::UnmoorReleased);
     const bool bMoored = Aircraft->DockFixture->ConstraintInstance.IsValidConstraintInstance() && !Aircraft->DockFixture->IsBroken();
-    if (Aircraft->InputRouter->IsEngineRunning() || FMath::Abs(Aircraft->InputRouter->GetThrottle()) > 0.001f
-        || (!bUnmoorPhase && !bMoored))
+    if ((!bTaxiPhase && (Aircraft->InputRouter->IsEngineRunning() || FMath::Abs(Aircraft->InputRouter->GetThrottle()) > 0.001f))
+        || (!bUnmoorPhase && !bTaxiPhase && !bMoored) || (bTaxiPhase && bMoored))
         return Fail(TEXT("probe must remain engine-off, zero throttle and moored until the explicit unmoor phase"));
     if (bUnmoorPhase && (FMath::Abs(Aircraft->InputRouter->GetPitch()) > 0.001f
         || FMath::Abs(Aircraft->InputRouter->GetRoll()) > 0.001f || FMath::Abs(Aircraft->InputRouter->GetYaw()) > 0.001f
@@ -743,7 +894,79 @@ bool FRunJourneyClientBoarding::Update()
                 || !Aircraft->PhysicsBody->IsSimulatingPhysics() || State->ReleasedCompletedFrames < 6)
                 return Fail(TEXT("released M failed to preserve free simulating body and completed neutral controls"));
             State->Record(TEXT("PASS_full_STOW_mapped_fixture_unmoor_hold_release_and_neutral_physics"));
+            if (State->bTaxiProbe)
+            {
+                if (!State->BeginTaxi()) return Fail(State->Failure);
+                State->Key(EKeys::I,true);
+                State->Advance(EBoardingProbe::TaxiEngineHeld,TEXT("mapped_I_engine_start_after_unmoor"));
+                break;
+            }
             return State->Finish(Test, true);
+        }
+        break;
+    }
+    case EBoardingProbe::TaxiEngineHeld:
+        if (Journey!=EExplorerState::Seated || !ContextsMatch(Explorer,false,true)) return Fail(TEXT("taxi engine start lost seated owner"));
+        if (Since>=0.3)
+        {
+            if (!Aircraft->InputRouter->IsEngineRunning() || Aircraft->InputRouter->GetThrottle()!=0)
+                return Fail(TEXT("mapped I did not start the engine at retained idle throttle"));
+            State->Key(EKeys::I,false);
+            State->Advance(EBoardingProbe::TaxiRunning,TEXT("actual_engine_running_mapped_throttle_and_rudder_taxi_begin"));
+        }
+        break;
+    case EBoardingProbe::TaxiRunning:
+    case EBoardingProbe::TaxiStopping:
+    case EBoardingProbe::TaxiIdle:
+    {
+        FString Reason;
+        if (Journey!=EExplorerState::Seated || !ContextsMatch(Explorer,false,true)
+            || !State->Gangway->IsStowedAndClear(Reason) || !State->GangwayPosesMatch())
+            return Fail(TEXT("powered taxi lost seated contexts or actual stationary STOW: ")+Reason);
+        if (!State->ObserveTaxi()) return Fail(State->Failure);
+        if (State->Phase==EBoardingProbe::TaxiRunning)
+        {
+            if (!Aircraft->InputRouter->IsEngineRunning()) return Fail(TEXT("engine stopped during mapped taxi"));
+            const FVector P=Aircraft->GetCompletedPhysicsWorld().GetLocation();
+            const FVector V=Aircraft->PhysicsBody->GetPhysicsLinearVelocity();
+            const double YawRate=Aircraft->PhysicsBody->GetPhysicsAngularVelocityInDegrees().Z;
+            if (State->TaxiProgress >= State->TaxiDistances.Last()-1500
+                && FMath::Abs(P.X)<75 && V.Size()<240 && V.Y>80
+                && FMath::Abs(V.X)<5 && FMath::Abs(YawRate)<0.7
+                && FMath::Abs(FRotator::NormalizeAxis(Telemetry.HeadingDeg-90))<2)
+            {
+                State->TaxiKey(EKeys::Up,false,State->bUpHeld);
+                State->Key(EKeys::I,true);
+                State->Advance(EBoardingProbe::TaxiStopping,TEXT("runway_aligned_route_reached_mapped_engine_stop"));
+            }
+        }
+        else if (State->Phase==EBoardingProbe::TaxiStopping)
+        {
+            if (Since>=0.3 && State->bIHeld) State->Key(EKeys::I,false);
+            if (Since>=0.6 && Aircraft->InputRouter->IsEngineRunning()) return Fail(TEXT("mapped I failed to stop taxi engine"));
+            const FVector P=Aircraft->GetCompletedPhysicsWorld().GetLocation();
+            if (Since>=0.6 && Aircraft->PhysicsBody->GetPhysicsLinearVelocity().Size()<50
+                && Aircraft->InputRouter->GetThrottle()<=0.001f && !State->bDownHeld && !State->bQHeld && !State->bEHeld)
+            {
+                if (FMath::Abs(P.X)>200 || P.Y<-8500 || P.Y>-3000
+                    || FMath::Abs(FRotator::NormalizeAxis(Telemetry.HeadingDeg-90))>5)
+                    return Fail(TEXT("taxi stopped outside the centreline/heading staging window"));
+                State->TaxiIdleSince=Completed;
+                State->Advance(EBoardingProbe::TaxiIdle,TEXT("actual_engine_off_zero_throttle_runway_water_stop"));
+            }
+        }
+        else
+        {
+            if (Aircraft->InputRouter->IsEngineRunning() || Aircraft->InputRouter->GetThrottle()>0.001f
+                || Aircraft->InputRouter->GetYaw()!=0 || Aircraft->PhysicsBody->GetPhysicsLinearVelocity().Size()>50)
+                return Fail(TEXT("runway idle failed to retain stopped neutral controls"));
+            if (Completed-State->TaxiIdleSince>=2)
+            {
+                if (State->TaxiProgress<10000 || State->TaxiSamples.Num()<100 || State->TaxiMaxSpeed<1)
+                    return Fail(TEXT("taxi has insufficient actual travel, speed or completed samples"));
+                State->Record(TEXT("PASS_mapped_powered_taxi_berth_turn_runway_alignment_engine_off_water_stop"));
+                return State->Finish(Test,true);
+            }
         }
         break;
     }
@@ -961,6 +1184,25 @@ bool FJourneyClientUnmoorTest::RunTest(const FString&)
     if (IFileManager::Get().DirectoryExists(*State->Directory) || !IFileManager::Get().MakeDirectory(*State->Directory, true))
     { AddError(TEXT("unmoor client needs a new writable evidence directory")); return false; }
     ADD_LATENT_AUTOMATION_COMMAND(FRunJourneyClientBoarding(this, State));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FJourneyClientTaxiTest, "SeaplaneVR.Journey.ClientTaxi",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+bool FJourneyClientTaxiTest::RunTest(const FString&)
+{
+    const auto State=MakeShared<FBoardingProbe>();
+    State->bGangwayProbe=true; State->bUnmoorProbe=true; State->bTaxiProbe=true;
+    FString RunId;
+    if (!FParse::Param(FCommandLine::Get(),TEXT("flat")) || FParse::Param(FCommandLine::Get(),TEXT("NullRHI"))
+        || !FParse::Value(FCommandLine::Get(),TEXT("SeaplaneJourneyFixtureMap="),State->ExpectedMap)
+        || State->ExpectedMap!=TEXT("/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture")
+        || !FParse::Value(FCommandLine::Get(),TEXT("SeaplaneJourneyRunId="),RunId) || !SafeRunId(RunId))
+    { AddError(TEXT("requires rendered populated gangway fixture, flat mapped controls and fresh run ID")); return false; }
+    State->Directory=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Automation/JourneyClientTaxi")/RunId);
+    if (IFileManager::Get().DirectoryExists(*State->Directory) || !IFileManager::Get().MakeDirectory(*State->Directory,true))
+    { AddError(TEXT("taxi client requires fresh evidence directory")); return false; }
+    ADD_LATENT_AUTOMATION_COMMAND(FRunJourneyClientBoarding(this,State));
     return true;
 }
 

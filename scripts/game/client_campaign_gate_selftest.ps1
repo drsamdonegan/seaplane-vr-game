@@ -10,13 +10,13 @@ $helpers = @($ast.FindAll({param($n) $n -is [Management.Automation.Language.Func
 if ($helpers.Count -ne 1) { throw 'One pure client campaign helper required' }
 . ([scriptblock]::Create($helpers[0].Extent.Text))
 $expected = @('TEST.SeaplaneVR.Journey.ClientTeleport', 'TEST.SeaplaneVR.Flight.ChaosJourney', 'TEST.SeaplaneVR.Journey.ClientBoarding',
-    'TEST.SeaplaneVR.Journey.ClientGangway', 'TEST.SeaplaneVR.Journey.ClientRecovery', 'TEST.SeaplaneVR.Journey.ClientUnmoor', 'TEST.journey_coverage')
+    'TEST.SeaplaneVR.Journey.ClientGangway', 'TEST.SeaplaneVR.Journey.ClientRecovery', 'TEST.SeaplaneVR.Journey.ClientUnmoor', 'TEST.SeaplaneVR.Journey.ClientTaxi', 'TEST.journey_coverage')
 $script:checks = 0
 function Check-Rows($Rows, [bool]$CatalogueError) {
-    if (@($Rows).Count -ne 7 -or (@($Rows.gate) -join '|') -cne ($expected -join '|')) { throw 'Dropped or substituted required identity' }
-    if (@($Rows[0..5] | Where-Object { $_.state -cne 'SKIP' -or $_.value -cne 'UNVERIFIED' }).Count -or
-        $Rows[6].state -cne 'FAIL' -or $Rows[6].value -cne '0/6 current campaigns') { throw 'Invented client acceptance' }
-    if ($CatalogueError -and @($Rows[0..5] | Where-Object { $_.note -notlike '*catalogue error:*' }).Count) { throw 'Missing catalogue failure cause' }
+    if (@($Rows).Count -ne 8 -or (@($Rows.gate) -join '|') -cne ($expected -join '|')) { throw 'Dropped or substituted required identity' }
+    if (@($Rows[0..6] | Where-Object { $_.state -cne 'SKIP' -or $_.value -cne 'UNVERIFIED' }).Count -or
+        $Rows[7].state -cne 'FAIL' -or $Rows[7].value -cne '0/7 current campaigns') { throw 'Invented client acceptance' }
+    if ($CatalogueError -and @($Rows[0..6] | Where-Object { $_.note -notlike '*catalogue error:*' }).Count) { throw 'Missing catalogue failure cause' }
     $script:checks++
 }
 $canonical = Join-Path $PSScriptRoot 'required_client_campaigns.json'
@@ -54,7 +54,7 @@ try {
         $data | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $temporary -Encoding UTF8
         $rows=@(Get-RequiredClientCampaignGateRows $canonical $root $temporary)
         Check-Rows $rows $false
-        if($mutation -cne 'forged_pass' -and @($rows[0..5] | Where-Object {$_.note -notlike '*selection error:*'}).Count) {
+        if($mutation -cne 'forged_pass' -and @($rows[0..6] | Where-Object {$_.note -notlike '*selection error:*'}).Count) {
             throw 'Invalid selection lost its explicit refusal'
         }
     }
