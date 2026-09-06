@@ -1,0 +1,89 @@
+{
+  "schema": "journey-gangway-fixture-v1",
+  "mode": "AUDIT",
+  "run_id": "p3-unmoor-fixture-audit-2",
+  "result": "VERIFIED",
+  "pid": 9556,
+  "map": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture",
+  "mutation_started": false,
+  "whole_game_acceptance": false,
+  "maps": {
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1": {
+      "actor_count": 288,
+      "sha256": "ff410933ff46e82279ddff1ed554f0033dd00a880684194b1fdbe0140ef64ceb"
+    },
+    "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture": {
+      "actor_count": 287,
+      "sha256": "67342b71feaa9557113d0a28603160fb458f1e07ad24afbbf29a635be3b91a22"
+    }
+  },
+  "input_sha256": {
+    "docs/audits/2026-09-06-canopy-normals/native/p3-canopy-normals-scene-audit-1/result.json": "0d9af7ae9b02eba76ce6d240bc15296b678cbf51b33a52ae34a6a6cce6d38484",
+    "docs/audits/2026-09-06-canopy-normals/native/p3-canopy-normals-save-1/world.json": "83ef0c5f7c8ee3e0cd4091cea8f3da73c9d6e942aff351c62a95d60d83fceb1f",
+    "docs/audits/2026-09-06-gangway-clearance/raw/gates/mcp/p2-clearance-apply-1/world-1-after.json": "0257a3afa5d2c06f2b7461e9cdaf342e12a7704a2b4f16a5a44e19d82173640e",
+    "scripts/game/audit_gangway_pose_fixture.py": "e6301bc484dadd935d4c05dbd46ae8394e1caa1ec7999365e04ed1d487df5587",
+    "scripts/game/make_navigation_scene.py": "164f8a1c92c77886031cadec55b848a5d76f210705053af1af64f5e01a031192",
+    "scripts/game/assign_production_cockpit.py": "795426f2b1b90c4e705b4d3229328218f52fd04d1dc30551ce68bd320f254359",
+    "scripts/game/probe_journey_spawn.py": "389cabb783477a95933642dedd115024d185c59e03e0f096847cae3ae8f58326",
+    "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py": "25f40682caba93f8966c0246f1feb9ab472ceab06969fbd6d33f6847cf17f337",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneGangwayPose.h": "b207d56efa7159efb07849290fa695435c2f38803cd49a9a9ea6927caff23229",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneGangway.cpp": "9de74e4d4586d2d8e5aea0f54ec651059ded9650b01e76edef570b6c9f2bd026",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll": "540b20f896a0f4c1c2d5b8d152d2b142e5fa23d21f2b816f179cf58b3ba6cb24",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll": "31bb28b325d852c9f4d521e79506b0adec5aba949ba2860bf617ecdb1610fcfd"
+  },
+  "target_cm": [
+    8525.0,
+    -15270.0,
+    209.99999341368675
+  ],
+  "floor": {
+    "blocking_hit": true,
+    "initial_overlap": false,
+    "time": 0.13333281874656677,
+    "distance_cm": 1.9999923706054688,
+    "location_cm": [
+      8525.0,
+      -15270.0,
+      208.00000113248825
+    ],
+    "impact_point_cm": [
+      8525.0,
+      -15270.0,
+      120.00000476837158
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "impact_normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+    "actor": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0",
+    "component": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+    "hit_bone_name": "None",
+    "bone_name": "None",
+    "item": -1,
+    "element_index": 0,
+    "face_index": 11,
+    "trace_start_cm": [
+      8525.0,
+      -15270.0,
+      209.99999341368675
+    ],
+    "trace_end_cm": [
+      8525.0,
+      -15270.0,
+      194.99999341368675
+    ],
+    "serialized_hit_result": "(FaceIndex=11,Time=0.133333,Distance=1.999992,Location=(X=8525.000000,Y=-15270.000000,Z=208.000001),ImpactPoint=(X=8525.000000,Y=-15270.000000,Z=120.000005),Normal=(X=0.000000,Y=0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=1.000000),TraceStart=(X=8525.000000,Y=-15270.000000,Z=209.999993),TraceEnd=(X=8525.000000,Y=-15270.000000,Z=194.999993),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery'\",BoneName=\"\",MyBoneName=\"\")"
+  },
+  "pawn_blockers": [],
+  "map_sha256": "67342b71feaa9557113d0a28603160fb458f1e07ad24afbbf29a635be3b91a22",
+  "production_sha256": "ff410933ff46e82279ddff1ed554f0033dd00a880684194b1fdbe0140ef64ceb",
+  "protected_unchanged": true,
+  "content_packages": 1079
+}

@@ -55,6 +55,7 @@ enum class EBoardingProbe : uint8
     Prerequisites, InitialRelease, ResumeHeld, ResumeReleased, BoardHeld, BoardReleased,
     ConfirmHeld, ConfirmReleased, PitchHeld, PitchReleased,
     ObstructionHeld, ObstructionReleased, Raising, FocusLossRequested, FocusStopped,
+    FullStow, StowHeld, UnmoorHeld, UnmoorReleased,
     TrimUpHeld, TrimBothHeld, TrimDownHeld, TrimReleased, TrimMenuHeld,
     TrimResumeHeld, TrimResumeReleased, TrimFreshRelease, TrimRepress, TrimFinalRelease
 };
@@ -109,6 +110,9 @@ struct FBoardingProbe
     double InitialStableWall = -1, InitialStableWorld = -1;
     bool bFHeld = false, bSHeld = false, bLeftHeld = false, bGangwayProbe = false;
     bool bTrimUpHeld = false, bTrimDownHeld = false, bMenuHeld = false;
+    bool bUnmoorProbe = false, bMHeld = false, bReleaseObserved = false;
+    uint64 PreReleaseEpoch = 0, ReleaseSequence = 0;
+    int32 ReleasedCompletedFrames = 0;
     float TrimAtPhase = 0;
     bool bTrimSampled = false;
     uint64 LastStoppedFrame = 0;
@@ -237,6 +241,18 @@ struct FBoardingProbe
             Row->SetBoolField(TEXT("actual_client_focus"), HasRealClientFocus(World.Get()));
             Row->SetNumberField(TEXT("gangway_state"), Gangway.IsValid() ? static_cast<int32>(Gangway->GetGangwayState()) : -1);
             Row->SetNumberField(TEXT("distinct_stopped_frames"), StoppedFrameCount);
+            Row->SetStringField(TEXT("gangway_message"), Gangway.IsValid() ? Gangway->GetGangwayMessage() : TEXT("missing"));
+            if (bUnmoorProbe && Aircraft.IsValid())
+            {
+                Row->SetNumberField(TEXT("pre_release_epoch"), static_cast<double>(PreReleaseEpoch));
+                Row->SetNumberField(TEXT("release_sequence"), static_cast<double>(ReleaseSequence));
+                Row->SetNumberField(TEXT("released_completed_frames"), ReleasedCompletedFrames);
+                Row->SetBoolField(TEXT("controls_ready"), Aircraft->FlightModel->GetTelemetry().bControlsReady);
+                Row->SetBoolField(TEXT("engine_running"), Aircraft->InputRouter->IsEngineRunning());
+                Row->SetNumberField(TEXT("throttle"), Aircraft->InputRouter->GetThrottle());
+                Row->SetBoolField(TEXT("m_raw_down"), Controller.IsValid() && Controller->IsInputKeyDown(EKeys::M));
+                Row->SetBoolField(TEXT("fixture_release_observed"), bReleaseObserved);
+            }
             Row->SetBoolField(TEXT("mooring_constraint_valid"), Aircraft.IsValid()
                 && Aircraft->DockFixture->ConstraintInstance.IsValidConstraintInstance() && !Aircraft->DockFixture->IsBroken());
             TArray<TSharedPtr<FJsonValue>> Poses;
@@ -263,6 +279,7 @@ struct FBoardingProbe
         const bool bHandled = Controller->InputKey(FInputKeyEventArgs::CreateSimulated(
             Key, bPressed ? IE_Pressed : IE_Released, bPressed ? 1.0f : 0.0f,
             -1, INPUTDEVICEID_NONE, false, JourneyViewport(World.Get())));
+        if (Key == EKeys::M) bMHeld = bPressed;
         if (Key == EKeys::F) bFHeld = bPressed;
         if (Key == EKeys::S) bSHeld = bPressed;
         if (Key == EKeys::LeftMouseButton) bLeftHeld = bPressed;
@@ -280,6 +297,7 @@ struct FBoardingProbe
 
     bool Finish(FAutomationTestBase* Test, bool bPass)
     {
+        if (bMHeld) Key(EKeys::M, false);
         if (bFHeld) Key(EKeys::F, false);
         if (bSHeld) Key(EKeys::S, false);
         if (bLeftHeld) Key(EKeys::LeftMouseButton, false);
@@ -287,9 +305,9 @@ struct FBoardingProbe
         if (bTrimDownHeld) Key(EKeys::PageDown, false);
         if (bMenuHeld) Key(EKeys::Escape, false);
         if (OwnedObstacle.IsValid()) OwnedObstacle->Destroy();
-        if (!Failure.IsEmpty()) Test->AddError(Failure);
+        if (!Failure.IsEmpty()) { Record(TEXT("FAIL_native_observation")); Test->AddError(Failure); }
         const auto Result = MakeShared<FJsonObject>();
-        Result->SetStringField(TEXT("test"), bGangwayProbe ? TEXT("SeaplaneVR.Journey.ClientGangway") : TEXT("SeaplaneVR.Journey.ClientBoarding"));
+        Result->SetStringField(TEXT("test"), bUnmoorProbe ? TEXT("SeaplaneVR.Journey.ClientUnmoor") : bGangwayProbe ? TEXT("SeaplaneVR.Journey.ClientGangway") : TEXT("SeaplaneVR.Journey.ClientBoarding"));
         Result->SetStringField(TEXT("result"), bPass && Failure.IsEmpty() ? TEXT("PASS") : TEXT("FAIL"));
         Result->SetStringField(TEXT("failure"), Failure);
         Result->SetStringField(TEXT("map"), ExpectedMap);
@@ -306,7 +324,7 @@ struct FBoardingProbe
             || !FFileHelper::SaveStringToFile(Json, *(Directory / TEXT("result.json")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))
             Test->AddError(TEXT("could not save client boarding evidence"));
         Test->AddInfo(FString::Printf(TEXT("%s result=%s evidence=%s"),
-            bGangwayProbe ? TEXT("JOURNEY_GANGWAY_COMPLETE") : TEXT("JOURNEY_CLIENT_COMPLETE"),
+            bUnmoorProbe ? TEXT("JOURNEY_UNMOOR_COMPLETE") : bGangwayProbe ? TEXT("JOURNEY_GANGWAY_COMPLETE") : TEXT("JOURNEY_CLIENT_COMPLETE"),
             bPass && Failure.IsEmpty() ? TEXT("PASS") : TEXT("FAIL"), *Directory));
         return true;
     }
@@ -380,6 +398,14 @@ bool InitializeProbe(FBoardingProbe& State)
         if (LeftMappings != 1 || PC->IsInputKeyDown(EKeys::LeftMouseButton))
         { State.Failure = TEXT("canonical single LeftMouseButton->UseLeft mapping and released button required"); return false; }
         State.Record(TEXT("actual_six_part_BOARD_mechanism_and_mapping_ready"));
+        if (State.bUnmoorProbe)
+        {
+            int32 MoorMappings = 0;
+            for (const auto& Mapping : Explorer->InputConfig->Context(EJourneyContext::DesktopFlight)->GetMappings())
+                if (Mapping.Key == EKeys::M && Mapping.Action == Explorer->InputConfig->Action(EJourneyAction::MoorToggle)) ++MoorMappings;
+            if (MoorMappings != 1 || PC->IsInputKeyDown(EKeys::M))
+            { State.Failure = TEXT("one canonical released desktop M mooring mapping required"); return false; }
+        }
     }
     if (FVector::Dist(Explorer->GetActorLocation(), Aircraft->ApproachWorld()) > Explorer->ApproachReachCm
         || FVector::Dist(Start->GetActorLocation(), Aircraft->ApproachWorld()) > Explorer->ApproachReachCm)
@@ -434,6 +460,7 @@ bool FRunJourneyClientBoarding::Update()
         State->Key(EKeys::F, false);
         State->Key(EKeys::PageUp, false); State->Key(EKeys::PageDown, false);
         if (State->bGangwayProbe) State->Key(EKeys::LeftMouseButton, false);
+        if (State->bUnmoorProbe) State->Key(EKeys::M, false);
         State->InitialReleaseFrame = GFrameCounter;
         State->InitialViewAnchor = State->Explorer->HMD->GetRelativeTransform();
         State->InitialStableWall = Now;
@@ -470,9 +497,15 @@ bool FRunJourneyClientBoarding::Update()
     else if (!bFocusProbe && Now - State->LastFreshWall > 0.5) return Fail(TEXT("fixture stopped publishing fresh completed physics"));
     // Minimized client throttling is not a flight-clock/performance proof. The
     // focus phase still checks monotonic available publications and real actor ticks.
+    const bool bUnmoorPhase = State->bUnmoorProbe && (State->Phase == EBoardingProbe::UnmoorHeld || State->Phase == EBoardingProbe::UnmoorReleased);
+    const bool bMoored = Aircraft->DockFixture->ConstraintInstance.IsValidConstraintInstance() && !Aircraft->DockFixture->IsBroken();
     if (Aircraft->InputRouter->IsEngineRunning() || FMath::Abs(Aircraft->InputRouter->GetThrottle()) > 0.001f
-        || !Aircraft->DockFixture->ConstraintInstance.IsValidConstraintInstance() || Aircraft->DockFixture->IsBroken())
-        return Fail(TEXT("boarding-only probe must remain engine-off, zero throttle and physically moored"));
+        || (!bUnmoorPhase && !bMoored))
+        return Fail(TEXT("probe must remain engine-off, zero throttle and moored until the explicit unmoor phase"));
+    if (bUnmoorPhase && (FMath::Abs(Aircraft->InputRouter->GetPitch()) > 0.001f
+        || FMath::Abs(Aircraft->InputRouter->GetRoll()) > 0.001f || FMath::Abs(Aircraft->InputRouter->GetYaw()) > 0.001f
+        || FMath::Abs(Aircraft->InputRouter->GetPitchTrimRate()) > 0.001f))
+        return Fail(TEXT("unmoor must preserve neutral flight axes and trim rate"));
     const auto Journey = Explorer->GetJourneyState();
     const double Since = Now - State->PhaseWall;
     switch (State->Phase)
@@ -616,6 +649,12 @@ bool FRunJourneyClientBoarding::Update()
             if (!State->Gangway.IsValid() || !State->Gangway->IsBoardPoseReady(Reason) || !Explorer->IsGangwayOperatorReady())
                 return Fail(TEXT("actual gangway/operator not ready after mapped boarding: ") + Reason);
             State->SavedGangwayPoses = State->ReadGangwayPoses();
+            if (State->bUnmoorProbe)
+            {
+                State->Key(EKeys::LeftMouseButton, true);
+                State->Advance(EBoardingProbe::FullStow, TEXT("fresh_mapped_full_stow_press"));
+                break;
+            }
             auto* Obstacle = World->SpawnActor<AActor>();
             if (!Obstacle) return Fail(TEXT("could not create owned gangway obstruction control"));
             State->OwnedObstacle = Obstacle;
@@ -635,6 +674,79 @@ bool FRunJourneyClientBoarding::Update()
             State->Advance(EBoardingProbe::ObstructionHeld, TEXT("actual_query_obstruction_inserted_raise_press"));
         }
         break;
+    case EBoardingProbe::FullStow:
+    {
+        if (Journey != EExplorerState::Seated || !State->Gangway.IsValid()) return Fail(TEXT("full stow lost seat/mechanism"));
+        const auto GangwayState = State->Gangway->GetGangwayState();
+        if (GangwayState == ESeaplaneGangwayState::Fault || GangwayState == ESeaplaneGangwayState::Blocked)
+            return Fail(TEXT("full stow stopped: ") + State->Gangway->GetGangwayMessage());
+        if (Since > 7.0) return Fail(TEXT("full stow did not complete within seven seconds"));
+        if (GangwayState != ESeaplaneGangwayState::Stowed) break;
+        FString Reason;
+        if (!State->Gangway->IsStowedAndClear(Reason)) return Fail(TEXT("actual STOW is not clear: ") + Reason);
+        const auto Poses = State->ReadGangwayPoses();
+        if (Poses.Num() != 10 || State->SavedGangwayPoses.Num() != 10) return Fail(TEXT("full STOW lost actual scene/native poses"));
+        for (int32 I = 0; I < Poses.Num(); ++I)
+            if (!SeaplaneSeatMath::IsRigid(Poses[I])
+                || FMath::Abs(Poses[I].GetRotation().GetNormalized().AngularDistance(State->SavedGangwayPoses[I].GetRotation().GetNormalized()) - UE_HALF_PI) > 1e-4
+                || FVector::Dist(Poses[I].GetLocation(), Poses[0].GetLocation()) > 0.02
+                || Poses[I].GetRotation().GetNormalized().AngularDistance(Poses[0].GetRotation().GetNormalized()) > 1e-4)
+                return Fail(TEXT("full STOW requires all six scene/four native bodies at the actual ninety-degree pose"));
+        State->SavedGangwayPoses = Poses;
+        State->Advance(EBoardingProbe::StowHeld, TEXT("actual_ninety_degree_STOW_all_ten_poses_clear_and_moored"));
+        break;
+    }
+    case EBoardingProbe::StowHeld:
+        if (Journey != EExplorerState::Seated || State->Gangway->GetGangwayState() != ESeaplaneGangwayState::Stowed
+            || !State->GangwayPosesMatch() || !PC->IsInputKeyDown(EKeys::LeftMouseButton))
+            return Fail(TEXT("held raise retriggered or changed stowed poses"));
+        if (Since >= 0.5)
+        {
+            if (!Telemetry.bControlsReady || !Explorer->InputConfig->AreBoundKeysReleased(PC->PlayerInput, EJourneyAction::MoorToggle, Explorer->GripReleaseThreshold))
+                return Fail(TEXT("completed controls and actual mapped moor release required before fresh M"));
+            State->Key(EKeys::LeftMouseButton, false);
+            State->PreReleaseEpoch = Step.Epoch;
+            State->Key(EKeys::M, true);
+            State->Advance(EBoardingProbe::UnmoorHeld, TEXT("fresh_mapped_M_release_press_after_full_STOW"));
+        }
+        break;
+    case EBoardingProbe::UnmoorHeld:
+    case EBoardingProbe::UnmoorReleased:
+    {
+        FString Reason;
+        if (Journey != EExplorerState::Seated || !ContextsMatch(Explorer, false, true)
+            || !State->Gangway->IsStowedAndClear(Reason) || !State->GangwayPosesMatch())
+            return Fail(TEXT("unmoor lost seated contexts or actual stowed clear poses: ") + Reason);
+        if (!bMoored && !State->bReleaseObserved)
+        {
+            State->bReleaseObserved = true; State->ReleaseSequence = Step.CallbackSequence;
+            State->Record(TEXT("actual_fixture_constraint_released_observed"));
+        }
+        if (State->bReleaseObserved && bMoored) return Fail(TEXT("held or released M recaptured without a new press"));
+        if (!State->bReleaseObserved && Since > 1.0) return Fail(TEXT("mapped M did not release the actual fixture constraint: ") + Explorer->PromptLayer->GetPromptText());
+        if (State->bReleaseObserved && Step.CallbackSequence > State->ReleaseSequence)
+        {
+            ++State->ReleasedCompletedFrames; State->ReleaseSequence = Step.CallbackSequence;
+        }
+        if (State->Phase == EBoardingProbe::UnmoorHeld && Since >= 0.8 && State->bReleaseObserved)
+        {
+            if (!PC->IsInputKeyDown(EKeys::M) || !Telemetry.bControlsReady || Step.Epoch <= State->PreReleaseEpoch
+                || State->ReleasedCompletedFrames < 3 || FMath::Abs(Aircraft->InputRouter->GetPitch()) > 0.001f)
+                return Fail(TEXT("released fixture lacks held M, advancing solver and acknowledged neutral reset"));
+            State->Record(TEXT("held_M_no_recapture_new_epoch_completed_neutral_reset"));
+            State->Key(EKeys::M, false);
+            State->Advance(EBoardingProbe::UnmoorReleased, TEXT("mapped_M_release_after_observed_unmoor"));
+        }
+        else if (State->Phase == EBoardingProbe::UnmoorReleased && Since >= 0.5)
+        {
+            if (PC->IsInputKeyDown(EKeys::M) || !Telemetry.bControlsReady || Step.Epoch <= State->PreReleaseEpoch
+                || !Aircraft->PhysicsBody->IsSimulatingPhysics() || State->ReleasedCompletedFrames < 6)
+                return Fail(TEXT("released M failed to preserve free simulating body and completed neutral controls"));
+            State->Record(TEXT("PASS_full_STOW_mapped_fixture_unmoor_hold_release_and_neutral_physics"));
+            return State->Finish(Test, true);
+        }
+        break;
+    }
     case EBoardingProbe::TrimUpHeld:
         if (Since >= 0.6)
         {
@@ -831,6 +943,23 @@ bool FJourneyClientGangwayTest::RunTest(const FString&)
     State->Directory = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Automation/JourneyClientGangway") / RunId);
     if (IFileManager::Get().DirectoryExists(*State->Directory) || !IFileManager::Get().MakeDirectory(*State->Directory, true))
     { AddError(TEXT("gangway client needs a new writable evidence directory")); return false; }
+    ADD_LATENT_AUTOMATION_COMMAND(FRunJourneyClientBoarding(this, State));
+    return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FJourneyClientUnmoorTest, "SeaplaneVR.Journey.ClientUnmoor",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+bool FJourneyClientUnmoorTest::RunTest(const FString&)
+{
+    const auto State = MakeShared<FBoardingProbe>(); State->bGangwayProbe = true; State->bUnmoorProbe = true;
+    FString RunId;
+    if (!FParse::Param(FCommandLine::Get(), TEXT("flat")) || FParse::Param(FCommandLine::Get(), TEXT("NullRHI"))
+        || !FParse::Value(FCommandLine::Get(), TEXT("SeaplaneJourneyFixtureMap="), State->ExpectedMap)
+        || !State->ExpectedMap.StartsWith(TEXT("/Game/"))
+        || !FParse::Value(FCommandLine::Get(), TEXT("SeaplaneJourneyRunId="), RunId) || !SafeRunId(RunId))
+    { AddError(TEXT("requires rendered -flat actual gangway fixture and fresh safe run ID; full STOW and fixed fixture release scope only")); return false; }
+    State->Directory = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Automation/JourneyClientUnmoor") / RunId);
+    if (IFileManager::Get().DirectoryExists(*State->Directory) || !IFileManager::Get().MakeDirectory(*State->Directory, true))
+    { AddError(TEXT("unmoor client needs a new writable evidence directory")); return false; }
     ADD_LATENT_AUTOMATION_COMMAND(FRunJourneyClientBoarding(this, State));
     return true;
 }

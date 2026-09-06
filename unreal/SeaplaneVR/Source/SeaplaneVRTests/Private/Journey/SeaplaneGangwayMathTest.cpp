@@ -73,6 +73,9 @@ int main()
 #elif WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 #include "Journey/SeaplaneGangwayPose.h"
+#include "Engine/Engine.h"
+#include "Engine/World.h"
+#include "GameFramework/Actor.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneGangwayMathTest,"SeaplaneVR.Journey.GangwayMath",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
 bool FSeaplaneGangwayMathTest::RunTest(const FString&)
@@ -102,6 +105,41 @@ bool FSeaplaneGangwayMathTest::RunTest(const FString&)
     TestFalse(TEXT("position above the existing 0.02cm tolerance is rejected"), SamePose(Expected, FTransform(Scene, Position + FVector(.021,0,0))));
     TestFalse(TEXT("nonunit corrupt rotation is rejected before normalization"), SamePose(Expected, FTransform(Scene * .9, Position)));
     TestFalse(TEXT("scaled transform remains invalid"), SamePose(Expected, FTransform(Scene, Position, FVector(1,1,2))));
+    // Exercise the installed SceneComponent move path, including its Euler cache.
+    // Integer angles miss the narrow 89.919..90 singularity interval entirely.
+    const auto Init=UWorld::InitializationValues().AllowAudioPlayback(false).RequiresHitProxies(false)
+        .CreatePhysicsScene(false).ShouldSimulatePhysics(false).CreateNavigation(false)
+        .CreateAISystem(false).CreateFXSystem(false).SetTransactional(false);
+    UWorld* World=UWorld::CreateWorld(EWorldType::EditorPreview,false,NAME_None,nullptr,true,ERHIFeatureLevel::Num,&Init);
+    if (!TestNotNull(TEXT("Transient actual hinge component world"),World)) return false;
+    GEngine->CreateNewWorldContext(EWorldType::EditorPreview).SetCurrentWorld(World);
+    auto* Owner=World->SpawnActor<AActor>();
+    if (!TestNotNull(TEXT("Transient hinge owner"),Owner))
+    { GEngine->DestroyWorldContext(World); World->DestroyWorld(false); return false; }
+    auto MakeComponent=[&](const TCHAR* Name,USceneComponent* Parent)
+    {
+        auto* C=NewObject<USceneComponent>(Owner,FName(Name));
+        C->SetMobility(EComponentMobility::Movable);
+        if (Parent) C->SetupAttachment(Parent); else Owner->SetRootComponent(C);
+        Owner->AddInstanceComponent(C); C->RegisterComponent(); return C;
+    };
+    auto* Hinge=MakeComponent(TEXT("Hinge"),nullptr); Hinge->SetWorldLocation(Position);
+    auto* Moving=MakeComponent(TEXT("Moving"),Hinge);
+    auto* Child=MakeComponent(TEXT("Child"),Moving);
+    const FQuat NearPole=FRotator(89.95,0,0).Quaternion();
+    Moving->SetRelativeRotation(NearPole,false,nullptr,ETeleportType::TeleportPhysics);
+    TestFalse(TEXT("native ordinary quaternion move reproduces near-pole pose failure"),SamePose(Moving->GetRelativeTransform(),FTransform(NearPole)));
+    bool bActualHierarchyMatches=true;
+    for (int32 I=0;I<=2000;++I)
+    {
+        const double Degrees=I<=1000?89.0+I*.001:90.0-(I-1000)*.001;
+        SeaplaneGangwayPose::SetHingeRotation(*Moving,Degrees);
+        const FQuat Independent(FVector::RightVector,-FMath::DegreesToRadians(Degrees));
+        bActualHierarchyMatches &= SamePose(Moving->GetRelativeTransform(),FTransform(Independent))
+            &&SamePose(Child->GetComponentTransform(),FTransform(Independent,Position));
+    }
+    TestTrue(TEXT("2001 actual hierarchy moves cross near-pole region both ways without snapping"),bActualHierarchyMatches);
+    GEngine->DestroyWorldContext(World); World->DestroyWorld(false);
     return true;
 }
 #endif

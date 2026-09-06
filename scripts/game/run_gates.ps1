@@ -101,7 +101,8 @@ function Get-RequiredClientCampaignGateRows([string]$CataloguePath,[string]$Game
         @('SeaplaneVR.Flight.ChaosJourney', 'flight_chaos_journey'),
         @('SeaplaneVR.Journey.ClientBoarding', 'journey_client_boarding'),
         @('SeaplaneVR.Journey.ClientGangway', 'journey_client_gangway'),
-        @('SeaplaneVR.Journey.ClientRecovery', 'journey_client_recovery')
+        @('SeaplaneVR.Journey.ClientRecovery', 'journey_client_recovery'),
+        @('SeaplaneVR.Journey.ClientUnmoor', 'journey_client_unmoor')
     )
     $errorText = ''
     $catalogue = $null
@@ -109,7 +110,7 @@ function Get-RequiredClientCampaignGateRows([string]$CataloguePath,[string]$Game
         $catalogue = Get-Content -LiteralPath $CataloguePath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
         if ($catalogue.schema_version -ne 1 -or $catalogue.scope -cne 'required-current-client-campaigns' -or
             $catalogue.automatic_launch -isnot [bool] -or $catalogue.automatic_launch -ne $false -or
-            @($catalogue.campaigns).Count -ne 5) { throw 'Required client campaign catalogue header/inventory differs' }
+            @($catalogue.campaigns).Count -ne 6) { throw 'Required client campaign catalogue header/inventory differs' }
         for ($index = 0; $index -lt $expected.Count; $index++) {
             $entry = $catalogue.campaigns[$index]
             if ($entry.name -cne $expected[$index][0] -or $entry.key -cne $expected[$index][1] -or
@@ -125,7 +126,7 @@ function Get-RequiredClientCampaignGateRows([string]$CataloguePath,[string]$Game
             $selection=Get-Content -LiteralPath $SelectionPath -Raw -ErrorAction Stop | ConvertFrom-Json
             if ($selection.schema_version -ne 1 -or $selection.scope -cne 'selected-native-campaign-evidence' -or
                 $selection.automatic_launch -isnot [bool] -or $selection.automatic_launch -ne $false -or
-                @($selection.campaigns).Count -ne 5) { throw 'Selection header/inventory differs' }
+                @($selection.campaigns).Count -ne 6) { throw 'Selection header/inventory differs' }
             for ($i=0;$i -lt $expected.Count;$i++) {
                 $entry=$selection.campaigns[$i]
                 if ($entry.name -cne $expected[$i][0]) { throw 'Missing/duplicate/substituted selected identity' }
@@ -136,7 +137,7 @@ function Get-RequiredClientCampaignGateRows([string]$CataloguePath,[string]$Game
         } catch { $selectionError=$_.Exception.Message }
     }
     $rows = @(); $current=0; $passed=0
-    $scenarios=@('Teleport','Chaos','Boarding','Gangway','Recovery')
+    $scenarios=@('Teleport','Chaos','Boarding','Gangway','Recovery','Unmoor')
     for ($i=0;$i -lt $expected.Count;$i++) {
         $identity=$expected[$i]
         $state='SKIP'; $value='UNVERIFIED'
@@ -153,9 +154,9 @@ function Get-RequiredClientCampaignGateRows([string]$CataloguePath,[string]$Game
         if ($selectionError) { $note += "; selection error: $selectionError" }
         $rows += [pscustomobject]@{ gate = 'TEST.' + $identity[0]; state=$state; value=$value; need='current exact rendered client proof'; note=$note }
     }
-    $rows += [pscustomobject]@{ gate = 'TEST.journey_coverage'; state=$(if($current -eq 5){'PASS'}else{'FAIL'}); value="$current/5 current campaigns";
-        need = '5/5 current campaigns plus 30/30 automated tests';
-        note = "Current native campaign passes=$passed/5; a current native failure remains FAIL on its own row. All 35 identities comprise 27 editor/common, 3 legacy clients and these 5 campaigns. Coverage is not whole-game, visual or PSVR2 acceptance; campaign caps remain in force." }
+    $rows += [pscustomobject]@{ gate = 'TEST.journey_coverage'; state=$(if($current -eq 6){'PASS'}else{'FAIL'}); value="$current/6 current campaigns";
+        need = '6/6 current campaigns plus 30/30 automated tests';
+        note = "Current native campaign passes=$passed/6; a current native failure remains FAIL on its own row. All 36 identities comprise 27 editor/common, 3 legacy clients and these 6 campaigns. Coverage is not whole-game, visual or PSVR2 acceptance; campaign caps remain in force." }
     return $rows
 }
 $expectedTests = @(
@@ -289,7 +290,7 @@ if (Test-Path -LiteralPath $coveragePath -PathType Leaf) {
         if ($coverageArtifact.schema_version -ne 3 -or -not (IsTrueBoolean $coverageArtifact.composite) -or
             $coverageArtifact.suite -cne "SeaplaneVR.P1.A1.RequiredAutomation" -or
             $coverageArtifact.coverage_scope -cne '27_editor_plus_3_legacy_clients' -or
-            $coverageArtifact.separate_required_current_client_campaigns -ne 5) {
+            $coverageArtifact.separate_required_current_client_campaigns -ne 6) {
             $coverageIntegrityErrors += "not the schema-3 P1.A1 coverage composite"
         }
         if ($coverageArtifact.required_test_count -ne 30 -or $coverageTests.Count -ne 30) {
@@ -361,7 +362,7 @@ if ($null -ne $coverageInvocationExit -and $coverageInvocationExit -ne 0) {
 $coverageState = if ($coverageStateErrors.Count -eq 0) { "PASS" } else { "FAIL" }
 Gate "TEST.coverage" $coverageState "$($coverageTests.Count)/30 automated named tests" "30/30 automated current" `
     $(if ($coverageStateErrors.Count -eq 0) {
-        "27 editor/common plus three legacy client runs only; five additional required current client campaigns are reported separately and remain UNVERIFIED; automated product result $($coverageArtifact.product_result)"
+        "27 editor/common plus three legacy client runs only; six additional required current client campaigns are reported separately and remain UNVERIFIED; automated product result $($coverageArtifact.product_result)"
     } else { $coverageStateErrors -join "; " })
 
 foreach ($expected in $expectedTests) {

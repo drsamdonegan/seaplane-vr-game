@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\test_coverage_selftest.py", line 838, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\test_coverage_selftest.py", line 640, in main
+    assert_host_inventories()
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\test_coverage_selftest.py", line 632, in assert_host_inventories
+    assert re.search(r"\$coverageArtifact\.separate_required_current_client_campaigns\s+-ne\s+5\b", texts["run_gates.ps1"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

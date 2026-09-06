@@ -1,0 +1,25 @@
+PASS host identities/source inventories and obsolete-count/missing-recovery rejection
+PASS build mutation between snapshot and stamp is rejected
+PASS complete all-pass inventory
+PASS complete evidence preserves failing flight
+PASS unknown automation state cannot masquerade as terminal failure
+PASS skipped test is not executed coverage
+PASS forged inProcess summary counter is rejected
+PASS omitted Flight.Smoke evidence
+PASS zero editor tests
+PASS partial editor inventory
+PASS replay cannot stand in for flight
+PASS stale report index
+PASS failed child launch
+PASS unrelated green tests do not fill a gap
+PASS changed current test source
+PASS changed bound runtime source
+PASS changed bound config
+PASS changed bound input asset
+PASS changed bound map asset
+PASS preserved source mtime cannot bypass build provenance
+PASS new bound file invalidates old evidence
+PASS mutation during launch is explicit
+PASS artifact row schema rejects producer drift
+PASS terminal failing flight may omit trajectory
+TEST_COVERAGE_SELFTEST PASS 23/23

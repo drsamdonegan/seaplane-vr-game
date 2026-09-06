@@ -123,7 +123,7 @@ bool ASeaplaneGangway::ReadPose(double Degrees,FString& Reason) const
     if (!ReadDefinition(Reason)) return false;
     const FTransform Relative(RotationAt(Degrees));
     if (!SamePose(MovingRoot->GetRelativeTransform(),Relative))
-    { Reason=TEXT("Gangway scene rotation does not match its measured progress"); return false; }
+    { Reason=FString::Printf(TEXT("Gangway scene rotation does not match measured progress %.9fdeg (stored pitch %.9fdeg)"),Degrees,MovingRoot->GetRelativeRotation().Pitch); return false; }
     const FTransform Expected=Relative*InitialHingeWorld;
     for (UStaticMeshComponent* C : {CrossarmQuery.Get(),CrossarmVehicle.Get(),BoardingStepQuery.Get(),BoardingStepVehicle.Get()})
         if (!SamePose(C->GetComponentTransform(),Expected)||!SamePose(C->BodyInstance.GetUnrealWorldTransform(false,true),Expected))
@@ -249,7 +249,7 @@ void ASeaplaneGangway::Tick(float DeltaSeconds)
     }
     if (Step.bMove)
     {
-        MovingRoot->SetRelativeRotation(RotationAt(Step.Degrees),false,nullptr,ETeleportType::TeleportPhysics);
+    SeaplaneGangwayPose::SetHingeRotation(*MovingRoot,Step.Degrees);
         ProgressDegrees=Step.Degrees;
     }
 }

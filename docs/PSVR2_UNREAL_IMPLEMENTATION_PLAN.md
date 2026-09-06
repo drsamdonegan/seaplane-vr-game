@@ -2235,6 +2235,35 @@ mooring remains engaged; full STOW, unmoor, focus restoration and journey stay u
 Evidence: `docs/audits/2026-09-06-gangway-pose/README.md`. Do not repeat this passing
 partial-raise/focus campaign; use a separate bounded full-STOW/unmoor sub-item.
 
+`SeaplaneVR.Journey.ClientUnmoor` now owns that separate rendered fixture contract:
+mapped boarding/calibration, a complete 90-degree raise, all six scene and four native
+collision poses, actual clearance, a held raise without retrigger, then a fresh mapped M
+press that releases the fixed-world constraint. Held/released M must not recapture it;
+the same body generation must publish fresh completed physics with a new acknowledged
+neutral-reset epoch. Engine, throttle, flight axes and trim rate stay neutral. This is
+the sixth required rendered campaign (36 total identities:27 editor/common,3 legacy
+clients,6 campaigns). It does not accept section9.7's compliant mooring, taxi, shore route,
+return/capture/exit, physical Sense, graphics or headset performance.
+
+The first Unmoor attempt reached the near-vertical conversion fault: the installed
+`FQuat::Rotator` pole branch snaps a pitch near90 to90, and SceneComponent derives its
+stored transform from that Euler value. The single-axis hinge now supplies its known
+pitch through the public `FRotationConversionCache` and ordinary scene move. The
+existing angular, positional, rigid-pose and collision limits remain unchanged.
+GangwayMath exercises an actual transient registered hierarchy: the ordinary move at
+89.95degrees reproduces the fault, and2,001 corrected moves across89..90..89degrees
+pass in both directions. Native collision and unmoor consequences remain the separate
+rendered campaign's responsibility.
+
+ClientUnmoor2 now passes11.545367seconds/native0/zero test warnings. Full STOW is
+observed while moored, mapped M releases the actual fixture, reset epoch2→3 is
+acknowledged, and255 distinct completed frames remain neutral without held/released-key
+recapture. Fresh serial MCP9556 verifies the unchanged worlds/all1,079 Content packages;
+rendered client20044 exits with unchanged bound inputs. The first failed client9156 is
+retained. See `docs/audits/2026-09-06-gangway-unmoor/README.md`. This closes the bounded
+full-STOW/fixed-fixture-release scope only; leave populated departure and all broader
+journey, compliant mooring, graphics, packaging and PSVR2 gates open.
+
 - every player transition edge and invalid rejection;
 - 100 repeated board/exit cycles with simulated tracking offsets, no transform drift above 1 mm/0.05 degrees at reference point;
 - equation tests over translated/rotated/banked aircraft and non-zero calibration poses prove `T_WHead = T_WP * T_PEye * inverse(T_TH0) * T_TH`, including controller composition and one—not two—applications of the tracked pose;

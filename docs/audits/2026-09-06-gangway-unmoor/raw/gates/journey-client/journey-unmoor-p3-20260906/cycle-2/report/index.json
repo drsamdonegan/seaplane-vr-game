@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "572EAE0E46077992EE4DDFBF53461EC7",
+			"instanceName": "DANS-PC-20044",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-07.34.51",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 11.545367240905762,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClientUnmoor",
+			"fullTestPath": "SeaplaneVR.Journey.ClientUnmoor",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"572EAE0E46077992EE4DDFBF53461EC7"
+			],
+			"duration": 11.545367240905762,
+			"dateTime": "2026.09.06-07.34.39",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "JOURNEY_UNMOOR_COMPLETE result=PASS evidence=C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Automation/JourneyClientUnmoor/journey-unmoor-p3-20260906-c2",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-07.34.51"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

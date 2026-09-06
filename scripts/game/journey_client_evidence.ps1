@@ -90,8 +90,8 @@ function Assert-JourneyNativeLogClean([string]$Text) {
     Assert-JourneyEvidence ($Text -notmatch '(?im)(Fatal error:|Assertion failed:|Ensure condition failed:|Log[^\r\n]*:\s*Error:|Log[^\r\n]*:\s*Fatal:)') 'Native error/assertion log present'
 }
 
-function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeExit, [int]$OwnedPid, [string]$ExpectedDirectory, [switch]$Gangway, [switch]$Teleport, [switch]$Recovery) {
-    Assert-JourneyEvidence (([int][bool]$Gangway+[int][bool]$Teleport+[int][bool]$Recovery) -le 1) 'Choose one client scenario'
+function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeExit, [int]$OwnedPid, [string]$ExpectedDirectory, [switch]$Gangway, [switch]$Teleport, [switch]$Recovery, [switch]$Unmoor) {
+    Assert-JourneyEvidence (([int][bool]$Gangway+[int][bool]$Teleport+[int][bool]$Recovery+[int][bool]$Unmoor) -le 1) 'Choose one client scenario'
     $identity = 'SeaplaneVR.Journey.ClientBoarding'
     $map = '/Game/SeaplaneVR/Maps/L_JourneyClientFixture'
     $durationLimit = 45
@@ -103,6 +103,13 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
         $durationLimit = 60
         $terminalEvent = 'PASS_real_obstruction_refusal_raise_and_actual_focus_stop_moored; window_not_restored'
         $completionMarker = 'JOURNEY_GANGWAY_COMPLETE'
+    }
+    if ($Unmoor) {
+        $identity = 'SeaplaneVR.Journey.ClientUnmoor'
+        $map = '/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture'
+        $durationLimit = 60
+        $terminalEvent = 'PASS_full_STOW_mapped_fixture_unmoor_hold_release_and_neutral_physics'
+        $completionMarker = 'JOURNEY_UNMOOR_COMPLETE'
     }
     if ($Teleport) {
         $identity = 'SeaplaneVR.Journey.ClientTeleport'
@@ -158,6 +165,30 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
             'actual_focus_loss_suspended_owner_stopped_mechanism_observed')) {
             Assert-JourneyEvidence ($names -ccontains $required) "Missing actual gangway event: $required"
         }
+    }
+    if ($Unmoor) {
+        $ordered=@('actual_six_part_BOARD_mechanism_and_mapping_ready',
+            'fresh_mapped_full_stow_press','actual_ninety_degree_STOW_all_ten_poses_clear_and_moored',
+            'fresh_mapped_M_release_press_after_full_STOW','actual_fixture_constraint_released_observed',
+            'held_M_no_recapture_new_epoch_completed_neutral_reset','mapped_M_release_after_observed_unmoor',$terminalEvent)
+        $previous=-1
+        foreach($event in $ordered) {
+            $matches=@(for($i=0;$i -lt $events.Count;$i++){if($events[$i].event -ceq $event){$i}})
+            Assert-JourneyEvidence ($matches.Count -eq 1 -and $matches[0] -gt $previous) "Missing/duplicate/out-of-order unmoor consequence: $event"
+            $previous=$matches[0]
+        }
+        $stow=@($events | Where-Object event -CEQ 'actual_ninety_degree_STOW_all_ten_poses_clear_and_moored')[0]
+        Assert-JourneyEvidence ($stow.gangway_state -eq 2 -and $stow.mooring_constraint_valid -is [bool] -and $stow.mooring_constraint_valid -and
+            @($stow.six_scene_four_native_poses).Count -eq 10) 'Full STOW/native pose proof missing'
+        $last=$events[-1]
+        foreach($field in @('controls_ready','actual_client_focus','fixture_release_observed')) {
+            Assert-JourneyEvidence ($last.$field -is [bool] -and $last.$field) "Missing native unmoor consequence: $field"
+        }
+        foreach($field in @('mooring_constraint_valid','engine_running','m_raw_down')) {
+            Assert-JourneyEvidence ($last.$field -is [bool] -and -not $last.$field) "Invalid unmoor terminal condition: $field"
+        }
+        Assert-JourneyEvidence ($last.epoch -gt $last.pre_release_epoch -and $last.pre_release_epoch -gt 0 -and
+            $last.released_completed_frames -ge 6 -and $last.gangway_state -eq 2 -and [Math]::Abs($last.throttle) -le 0.001) 'Unmoor completed reset/physics/neutral scope failed'
     }
     if ($Teleport) {
         foreach ($required in @('valid_actual_arc_and_destination_screenshot_requested',

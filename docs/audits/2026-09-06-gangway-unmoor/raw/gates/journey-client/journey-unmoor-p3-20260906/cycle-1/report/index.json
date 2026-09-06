@@ -1,0 +1,81 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "E933726C4FA1E3051F893FB16A755ED2",
+			"instanceName": "DANS-PC-9156",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-07.24.49",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 9.960200309753418,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClientUnmoor",
+			"fullTestPath": "SeaplaneVR.Journey.ClientUnmoor",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"E933726C4FA1E3051F893FB16A755ED2"
+			],
+			"duration": 9.960200309753418,
+			"dateTime": "2026.09.06-07.24.39",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneGangway: GANGWAY_STATE state=5 progress_deg=89.975643 reason=Gangway scene rotation does not match its measured progress",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-07.24.49"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "full stow stopped: Gangway scene rotation does not match its measured progress",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Journey\\JourneyClientBoardingTest.cpp",
+					"lineNumber": 309,
+					"timestamp": "2026.09.06-07.24.49"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "JOURNEY_UNMOOR_COMPLETE result=FAIL evidence=C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Automation/JourneyClientUnmoor/journey-unmoor-p3-20260906-c1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-07.24.49"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}
