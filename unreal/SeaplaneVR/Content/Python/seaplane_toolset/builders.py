@@ -775,6 +775,21 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def canopy_lod_probe(mode: str, run_id: str) -> str:
+        """Temporary full-detail foliage BEGIN/FORCE/RESTORE/FINISH diagnostic, no asset or map saves."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_canopy_lod_probe', SCRIPT_ROOT / 'canopy_lod_probe.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def canopy_palette(mode: str, run_id: str) -> str:
         """Fixed leaf-role palette BEGIN/CREATE/APPLY/RESTORE/SAVE/AUDIT/FINISH; preserves geometry and other scene state."""
         _identifier(run_id)

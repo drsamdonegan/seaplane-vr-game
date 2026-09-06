@@ -1,0 +1,552 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"schema\": \"canopy-effective-normals-audit-v1\",\n    \"scope\": \"Native evaluated corner normals versus polygon face normal; read-only Blender, not a GPU normal-buffer proof\",\n    \"dirty_after\": false,\n    \"prototypes\": [\n      {\n        \"prototype\": \"SM_Veg_broadleaf_a_00\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf\": {\n            \"corners\": 7902,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0028903118394955573,\n              \"p90\": 0.022223210206678553,\n              \"max\": 0.032718372798884225\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 6306,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0035861553716372133,\n              \"p90\": 0.02189684094578181,\n              \"max\": 0.03567053694194019\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 2880,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.004028429872408895,\n              \"p90\": 0.022480862240969356,\n              \"max\": 0.03219784521626847\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_a_01\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 7128,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02208719119517145,\n              \"max\": 0.04068653051539429\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 10368,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02168660205203939,\n              \"max\": 0.03599607138590488\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_a_02\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 17376,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.00037195231174464235,\n              \"p90\": 0.022283907937760142,\n              \"max\": 0.037715265084296186\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_a_03\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf\": {\n            \"corners\": 7962,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.002578453827686885,\n              \"p90\": 0.021996176721187352,\n              \"max\": 0.03650038332130769\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 4944,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0026184965382743458,\n              \"p90\": 0.022435353900264354,\n              \"max\": 0.036031097384286226\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 3840,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.005202094393561481,\n              \"p90\": 0.022011402422216476,\n              \"max\": 0.031472520696143876\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_a_04\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 6846,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.021943860532930223,\n              \"max\": 0.036187904335764555\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 11262,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02193366504562958,\n              \"max\": 0.034603453317869196\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_a_05\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 17394,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.022102507657458845,\n              \"max\": 0.03653732639465442\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_b_00\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf\": {\n            \"corners\": 5796,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.021456265992132354,\n              \"max\": 0.03382853138837146\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 6306,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.0220569954233676,\n              \"max\": 0.03562320659717725\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 3120,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.021814603456456826,\n              \"max\": 0.03500660241532122\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_b_01\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 6108,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0036338172097034114,\n              \"p90\": 0.021654141398910944,\n              \"max\": 0.03328083163749617\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 8772,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02233671508471048,\n              \"max\": 0.03634359619210958\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_b_02\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 14784,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.002429377679637517,\n              \"p90\": 0.021890140146438638,\n              \"max\": 0.034681898798376284\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_b_03\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf\": {\n            \"corners\": 6204,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.022171832756953468,\n              \"max\": 0.036856912419129084\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 5712,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02160376160747528,\n              \"max\": 0.03514335490689248\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 2880,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0030630542017506595,\n              \"p90\": 0.02236670012155763,\n              \"max\": 0.03416988975483082\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_b_04\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 6282,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02173663987718117,\n              \"max\": 0.035059160597809766\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 9270,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02209439793805407,\n              \"max\": 0.03564103601423467\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_b_05\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 14952,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0017597921843567218,\n              \"p90\": 0.022025571315022474,\n              \"max\": 0.03991144861145725\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_rim_00\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf\": {\n            \"corners\": 5892,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.021306192956759087,\n              \"max\": 0.0343629019298326\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 6906,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0022921361052597074,\n              \"p90\": 0.021761067238938413,\n              \"max\": 0.03743597758902883\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 3840,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02156299795005826,\n              \"max\": 0.03330789003237251\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_rim_01\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 6888,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.002546374083644785,\n              \"p90\": 0.02109006209997794,\n              \"max\": 0.03561289782045597\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 10050,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0033985194633022664,\n              \"p90\": 0.02171249004610663,\n              \"max\": 0.03474294527043602\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_rim_02\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 16824,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.021596474217723607,\n              \"max\": 0.03878289806355346\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_rim_03\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf\": {\n            \"corners\": 6612,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.021274934625736364,\n              \"max\": 0.035758793689756777\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 6540,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.021734228239134297,\n              \"max\": 0.03270389724308079\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 3840,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0037544634815437463,\n              \"p90\": 0.02140513855567194,\n              \"max\": 0.03520303014071041\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_rim_04\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 7884,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.022013595052539546,\n              \"max\": 0.03478377380040519\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 9138,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.022122626611987342,\n              \"max\": 0.035327943882272936\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_broadleaf_rim_05\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 16488,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0015659507195962918,\n              \"p90\": 0.02207444732025466,\n              \"max\": 0.03557664623240059\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_small_tree_00\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf\": {\n            \"corners\": 4992,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0034758830761604303,\n              \"p90\": 0.021607558200124735,\n              \"max\": 0.03684556270548395\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 2790,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02164978584817234,\n              \"max\": 0.03570400281852482\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 960,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02056657876775426,\n              \"max\": 0.030137990762851317\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_small_tree_01\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Mid\": {\n            \"corners\": 4086,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.021892499463768512,\n              \"max\": 0.03394951515498113\n            },\n            \"fraction_under_0_1deg\": 1.0\n          },\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 4176,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.0,\n              \"p90\": 0.02210926676227375,\n              \"max\": 0.033901904389642884\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      },\n      {\n        \"prototype\": \"SM_Veg_small_tree_02\",\n        \"roles\": {\n          \"MAT_Leaf_Broadleaf_Dark\": {\n            \"corners\": 8418,\n            \"angle_to_face_normal_deg\": {\n              \"min\": 0.0,\n              \"p50\": 0.002287220498503726,\n              \"p90\": 0.021784191382136758,\n              \"max\": 0.03765324747347395\n            },\n            \"fraction_under_0_1deg\": 1.0\n          }\n        }\n      }\n    ],\n    \"leaf_corners\": 320718,\n    \"angle_deg\": {\n      \"min\": 0.0,\n      \"p50\": 0.0,\n      \"p90\": 0.021908500032183868,\n      \"max\": 0.04068653051539429\n    },\n    \"fraction_under_0_1deg\": 1.0\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "schema": "canopy-effective-normals-audit-v1",
+      "scope": "Native evaluated corner normals versus polygon face normal; read-only Blender, not a GPU normal-buffer proof",
+      "dirty_after": false,
+      "prototypes": [
+        {
+          "prototype": "SM_Veg_broadleaf_a_00",
+          "roles": {
+            "MAT_Leaf_Broadleaf": {
+              "corners": 7902,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0028903118394955573,
+                "p90": 0.022223210206678553,
+                "max": 0.032718372798884225
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 6306,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0035861553716372133,
+                "p90": 0.02189684094578181,
+                "max": 0.03567053694194019
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 2880,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.004028429872408895,
+                "p90": 0.022480862240969356,
+                "max": 0.03219784521626847
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_a_01",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 7128,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02208719119517145,
+                "max": 0.04068653051539429
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 10368,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02168660205203939,
+                "max": 0.03599607138590488
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_a_02",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 17376,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.00037195231174464235,
+                "p90": 0.022283907937760142,
+                "max": 0.037715265084296186
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_a_03",
+          "roles": {
+            "MAT_Leaf_Broadleaf": {
+              "corners": 7962,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.002578453827686885,
+                "p90": 0.021996176721187352,
+                "max": 0.03650038332130769
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 4944,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0026184965382743458,
+                "p90": 0.022435353900264354,
+                "max": 0.036031097384286226
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 3840,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.005202094393561481,
+                "p90": 0.022011402422216476,
+                "max": 0.031472520696143876
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_a_04",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 6846,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.021943860532930223,
+                "max": 0.036187904335764555
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 11262,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02193366504562958,
+                "max": 0.034603453317869196
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_a_05",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 17394,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.022102507657458845,
+                "max": 0.03653732639465442
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_b_00",
+          "roles": {
+            "MAT_Leaf_Broadleaf": {
+              "corners": 5796,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.021456265992132354,
+                "max": 0.03382853138837146
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 6306,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.0220569954233676,
+                "max": 0.03562320659717725
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 3120,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.021814603456456826,
+                "max": 0.03500660241532122
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_b_01",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 6108,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0036338172097034114,
+                "p90": 0.021654141398910944,
+                "max": 0.03328083163749617
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 8772,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02233671508471048,
+                "max": 0.03634359619210958
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_b_02",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 14784,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.002429377679637517,
+                "p90": 0.021890140146438638,
+                "max": 0.034681898798376284
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_b_03",
+          "roles": {
+            "MAT_Leaf_Broadleaf": {
+              "corners": 6204,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.022171832756953468,
+                "max": 0.036856912419129084
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 5712,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02160376160747528,
+                "max": 0.03514335490689248
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 2880,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0030630542017506595,
+                "p90": 0.02236670012155763,
+                "max": 0.03416988975483082
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_b_04",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 6282,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02173663987718117,
+                "max": 0.035059160597809766
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 9270,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02209439793805407,
+                "max": 0.03564103601423467
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_b_05",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 14952,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0017597921843567218,
+                "p90": 0.022025571315022474,
+                "max": 0.03991144861145725
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_rim_00",
+          "roles": {
+            "MAT_Leaf_Broadleaf": {
+              "corners": 5892,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.021306192956759087,
+                "max": 0.0343629019298326
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 6906,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0022921361052597074,
+                "p90": 0.021761067238938413,
+                "max": 0.03743597758902883
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 3840,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02156299795005826,
+                "max": 0.03330789003237251
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_rim_01",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 6888,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.002546374083644785,
+                "p90": 0.02109006209997794,
+                "max": 0.03561289782045597
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 10050,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0033985194633022664,
+                "p90": 0.02171249004610663,
+                "max": 0.03474294527043602
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_rim_02",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 16824,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.021596474217723607,
+                "max": 0.03878289806355346
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_rim_03",
+          "roles": {
+            "MAT_Leaf_Broadleaf": {
+              "corners": 6612,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.021274934625736364,
+                "max": 0.035758793689756777
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 6540,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.021734228239134297,
+                "max": 0.03270389724308079
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 3840,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0037544634815437463,
+                "p90": 0.02140513855567194,
+                "max": 0.03520303014071041
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_rim_04",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 7884,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.022013595052539546,
+                "max": 0.03478377380040519
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 9138,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.022122626611987342,
+                "max": 0.035327943882272936
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_broadleaf_rim_05",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 16488,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0015659507195962918,
+                "p90": 0.02207444732025466,
+                "max": 0.03557664623240059
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_small_tree_00",
+          "roles": {
+            "MAT_Leaf_Broadleaf": {
+              "corners": 4992,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0034758830761604303,
+                "p90": 0.021607558200124735,
+                "max": 0.03684556270548395
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 2790,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02164978584817234,
+                "max": 0.03570400281852482
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 960,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02056657876775426,
+                "max": 0.030137990762851317
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_small_tree_01",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Mid": {
+              "corners": 4086,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.021892499463768512,
+                "max": 0.03394951515498113
+              },
+              "fraction_under_0_1deg": 1.0
+            },
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 4176,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.0,
+                "p90": 0.02210926676227375,
+                "max": 0.033901904389642884
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        },
+        {
+          "prototype": "SM_Veg_small_tree_02",
+          "roles": {
+            "MAT_Leaf_Broadleaf_Dark": {
+              "corners": 8418,
+              "angle_to_face_normal_deg": {
+                "min": 0.0,
+                "p50": 0.002287220498503726,
+                "p90": 0.021784191382136758,
+                "max": 0.03765324747347395
+              },
+              "fraction_under_0_1deg": 1.0
+            }
+          }
+        }
+      ],
+      "leaf_corners": 320718,
+      "angle_deg": {
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 0.021908500032183868,
+        "max": 0.04068653051539429
+      },
+      "fraction_under_0_1deg": 1.0
+    }
+  },
+  "isError": false
+}
