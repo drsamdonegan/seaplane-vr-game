@@ -41,6 +41,17 @@ struct FSeaplaneFlightTelemetry
     UPROPERTY(BlueprintReadOnly, Category = "Flight|Controls") float PitchTrim = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight|Controls") float EffectivePitch = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") float ThrustN = 0.0f;
+    // Mode ordinals follow SeaplanePowerplant::EMode; this is completed solver data.
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Engine") int32 EngineMode = 0;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Engine") double EngineRpm = 0;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Engine") double PropellerPhaseRad = 0;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Engine") double EngineTorqueNm = 0;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Engine") double PropellerLoadNm = 0;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Engine") double BrakePowerW = 0;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Engine") double RotorEnergyJ = 0;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Engine") bool bEngineOverspeed = false;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Engine") bool bEngineFuelLimited = false;
+    UPROPERTY(BlueprintReadOnly, Category = "Flight|Engine") bool bEngineNonReverseStop = false;
     UPROPERTY(BlueprintReadOnly, Category = "Flight") float LiftN = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight|Water") float BuoyancyN = 0.0f;
     UPROPERTY(BlueprintReadOnly, Category = "Flight|Water") float PlaningLiftN = 0.0f;
@@ -92,6 +103,8 @@ public:
     bool RetirePhysics();
     void AddPresentationPrerequisite(AActor* Consumer);
     bool IsLegacyImmediateDiagnostic() const { return bLegacyDiagnostic; }
+    // Fail closed on missing/stalled physics. An off switch alone is not a stopped propeller.
+    bool HasPropellerHazard() const;
     SeaplaneWaterSync::FCompletedPhysicsStep GetCompletedPhysicsStep() const { check(IsInGameThread()); return CompletedStep; }
 
     UFUNCTION(BlueprintPure, Category = "Flight")

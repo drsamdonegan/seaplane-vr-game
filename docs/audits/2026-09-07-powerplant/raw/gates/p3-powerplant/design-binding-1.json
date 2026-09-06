@@ -1,0 +1,80 @@
+{
+  "result": "PASS",
+  "scope": "retained native MCP values, not live physics acceptance",
+  "parameters": 25,
+  "negative_controls_rejected": [
+    "version",
+    "bladeCount",
+    "brakePowerW",
+    "idleRpm",
+    "warningRpm",
+    "fuelCutRpm",
+    "limitRpm",
+    "shaftInertiaKgm2",
+    "starterTorqueNm",
+    "firingRpm",
+    "primeSeconds",
+    "crankTimeoutSeconds",
+    "mechanicalDragNm",
+    "mechanicalDragNmPerRadps2",
+    "rootRadiusFraction",
+    "rootChordM",
+    "tipChordM",
+    "pitchM",
+    "liftSlopePerRad",
+    "liftLimit",
+    "drag0",
+    "drag90",
+    "rotationSense",
+    "PropRpmMax",
+    "PropDiameterM",
+    "PropellerStationM.x",
+    "PropellerStationM.y",
+    "PropellerStationM.z"
+  ],
+  "input_sha256": {
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\docs\\vr\\powerplant-v1.json": "ece722f35f76ae325c686cfcf11ca68b7660f45212afb86731b8530df0992e45",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\p3-powerplant\\mcp-data-1.json": "b14de798ccbe2835cd40644583d637ef85ad959d05fec513430a3beaf4e7613c",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\BuildScripts\\Engineering\\validate_powerplant_binding.py": "2f28500a792aae8f439b4fb59d02bc07d7ac1731c3547d5da0f5279c00d2e431"
+  },
+  "native_values": {
+    "PowerplantDesign": {
+      "version": 1,
+      "bladeCount": 2,
+      "brakePowerW": 450000,
+      "idleRpm": 600,
+      "warningRpm": 2100,
+      "fuelCutRpm": 2200,
+      "limitRpm": 2600,
+      "shaftInertiaKgm2": 12,
+      "starterTorqueNm": 450,
+      "firingRpm": 400,
+      "primeSeconds": 0.35,
+      "crankTimeoutSeconds": 6,
+      "mechanicalDragNm": 35,
+      "mechanicalDragNmPerRadps2": 0.001,
+      "rootRadiusFraction": 0.15,
+      "rootChordM": 0.34,
+      "tipChordM": 0.18,
+      "pitchM": 3,
+      "liftSlopePerRad": 5.7,
+      "liftLimit": 1.35,
+      "drag0": 0.015,
+      "drag90": 1.7,
+      "rotationSense": -1
+    },
+    "PropellerStationM": {
+      "x": -1.05,
+      "y": 0,
+      "z": 1.95
+    },
+    "PropDiameterM": 2.4000000953674316,
+    "PropRpmMax": 1900,
+    "MassKg": 1400,
+    "HullHalfExtentM": {
+      "x": 4.099999904632568,
+      "y": 0.6000000238418579,
+      "z": 0.699999988079071
+    }
+  }
+}

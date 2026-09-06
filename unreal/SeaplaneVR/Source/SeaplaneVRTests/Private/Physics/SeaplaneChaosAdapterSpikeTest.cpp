@@ -28,7 +28,7 @@ namespace
 {
 using namespace SeaplanePhysicsBridge;
 namespace Kernel = SeaplaneFlightKernel;
-constexpr double TestMassKg = 1000.0, TestThrustN = 1000.0;
+constexpr double TestMassKg = 1000.0;
 
 TSharedRef<FJsonObject> VectorJson(const FVector& V)
 {
@@ -49,6 +49,8 @@ TSharedRef<FJsonObject> SourceIdentity()
         TEXT("Source/SeaplaneVR/Public/Flight/SeaplanePhysicsCommandBridge.h"),
         TEXT("Source/SeaplaneVR/Public/Flight/SeaplaneChaosAdapter.h"),
         TEXT("Source/SeaplaneVR/Private/Flight/SeaplaneChaosAdapter.cpp"),
+        TEXT("Source/SeaplaneVR/Public/Flight/SeaplanePowerplant.h"),
+        TEXT("Source/SeaplaneVR/Private/Flight/SeaplanePowerplant.cpp"),
         TEXT("Source/SeaplaneVR/Public/Flight/SeaplaneFlightKernel.h"),
         TEXT("Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp"),
         TEXT("Source/SeaplaneVR/Public/Flight/SeaplaneFlightSnapshots.h"),
@@ -104,10 +106,10 @@ public:
         FString Error;
         if (!SeaplaneFlightSnapshots::CopyTuningOnGameThread(*GetDefault<USeaplaneAircraftDataAsset>(), Tuning, Error))
         { Test.AddError(Error); return; }
-        Tuning.MassKg = TestMassKg; Tuning.ThrustMaxN = TestThrustN; Tuning.ThrustFalloff = 0;
+        Tuning.MassKg = TestMassKg; Tuning.PropellerStationM={}; // pure forward impulse, free roll reaction
         Tuning.CL0 = 0; Tuning.CD0 = 0; Tuning.InducedK = 0; Tuning.Cm0 = 0;
         Water.Kind = Kernel::EWaterKind::Disabled;
-        Test.TestTrue(TEXT("Isolated constant-thrust tuning is valid"), Kernel::ValidateTuning(Tuning));
+        Test.TestTrue(TEXT("Isolated powerplant tuning is valid"), Kernel::ValidateTuning(Tuning));
         Tick(1.0f / 60.0f, false); // create internal body before adapter registration
         bReady = !Test.HasAnyErrors() && Body->GetBodyInstance() && Body->GetBodyInstance()->ActorHandle;
         Test.TestTrue(TEXT("The initialized probe has an actual Chaos body handle"), bReady);
@@ -245,7 +247,8 @@ TSharedRef<FJsonObject> RunCase(FAutomationTestBase& Test, float Hz, bool bHitch
     double ExpectedPositionX = Probe.Body->GetComponentLocation().X, ExpectedVelocityX = InitialVelocity.X;
     uint64 LastCallback = Probe.Records.Num() ? Probe.Records.Last().CallbackSequence : 0;
     TArray<TSharedPtr<FJsonValue>> Frames;
-    for (int32 I = 0; I < 12 && !Test.HasAnyErrors(); ++I)
+    bool bObservedCrank=false, bObservedThrust=false;
+    for (int32 I = 0; I < 360 && !Test.HasAnyErrors(); ++I)
     {
         const float RequestedDt = bHitch && I == 6 ? 0.2f : 1.0f / Hz;
         const double AcceptedDt = FMath::Min(RequestedDt, Probe.MaxStep * Probe.MaxSteps);
@@ -281,9 +284,15 @@ TSharedRef<FJsonObject> RunCase(FAutomationTestBase& Test, float Hz, bool bHitch
                 && Output.CallbackSequence == ++LastCallback);
             Test.TestTrue(TEXT("Callback delta matches actual solver split"), FMath::IsNearlyEqual(Output.DeltaSeconds, AcceptedDt / ExpectedSteps, 1.0e-6));
             Test.TestTrue(TEXT("Callback time follows the integrated sequence"), FMath::IsNearlyEqual(Output.SimulationTimeSeconds, BeforeTime + FrameTime, 1.0e-5));
-            Test.TestTrue(TEXT("Pure SI wrench is exactly the configured forward thrust"),
-                FMath::IsNearlyEqual(Output.Kernel.ForceWorldN.X, TestThrustN, 0.001)
+            Test.TestTrue(TEXT("Pure SI wrench contains the solved interval propeller load exactly once"),
+                FMath::IsNearlyEqual(Output.Kernel.ForceWorldN.X, Output.Kernel.Powerplant.AppliedThrustN, 0.001)
                 && FMath::Abs(Output.Kernel.ForceWorldN.Y) < 0.001 && FMath::Abs(Output.Kernel.ForceWorldN.Z) < 0.001);
+            bObservedCrank|=Output.Kernel.Powerplant.Mode==SeaplanePowerplant::EMode::Crank;
+            bObservedThrust|=Output.Kernel.ThrustN>100;
+            // Independent body impulse from every applied SI load. Use requested
+            // interval/split; count/time assertions detect missing or duplicate callbacks.
+            ExpectedVelocityX += 100.0*Output.Kernel.Powerplant.AppliedThrustN/TestMassKg*AcceptedDt/ExpectedSteps;
+            ExpectedPositionX += ExpectedVelocityX*AcceptedDt/ExpectedSteps;
             FrameTime += Output.DeltaSeconds;
             auto Step = MakeShared<FJsonObject>();
             Step->SetNumberField(TEXT("callback"), Output.CallbackSequence);
@@ -298,18 +307,14 @@ TSharedRef<FJsonObject> RunCase(FAutomationTestBase& Test, float Hz, bool bHitch
             Step->SetBoolField(TEXT("in_physics_context"), Output.bInPhysicsContext);
             Step->SetBoolField(TEXT("post_integrate"), Output.bPostIntegrateObserved);
             Step->SetNumberField(TEXT("force_x_n"), Output.Kernel.ForceWorldN.X);
+            Step->SetNumberField(TEXT("shaft_rpm"),Output.Kernel.Powerplant.Rpm);
+            Step->SetNumberField(TEXT("engine_mode"),int32(Output.Kernel.Powerplant.Mode));
             Steps.Add(MakeShared<FJsonValueObject>(Step));
         }
         IntegratedTime += FrameTime; ExpectedTime += AcceptedDt;
-        // Independent semi-implicit integration of the configured force, using the
-        // requested/capped interval rather than trusting a callback's own delta.
-        for (int32 Step = 0; Step < ExpectedSteps; ++Step)
-        {
-            ExpectedVelocityX += 100.0 * TestThrustN / TestMassKg * AcceptedDt / ExpectedSteps;
-            ExpectedPositionX += ExpectedVelocityX * AcceptedDt / ExpectedSteps;
-        }
+        // Native body readback below is independent of the force producer.
         const FVector Velocity = Probe.Body->GetPhysicsLinearVelocity();
-        const double ExpectedVx = InitialVelocity.X + 100.0 * TestThrustN / TestMassKg * ExpectedTime;
+        const double ExpectedVx = ExpectedVelocityX;
         Test.TestTrue(TEXT("Completed body velocity proves the known force impulse and SI conversion"),
             FMath::Abs(Velocity.X - ExpectedVx) <= 0.02 && FMath::Abs(Velocity.Y) <= 0.01 && FMath::Abs(Velocity.Z) <= 0.01);
         Test.TestTrue(TEXT("Callback time sum equals the accepted simulated interval"), FMath::IsNearlyEqual(IntegratedTime, ExpectedTime, 1.0e-5));
@@ -322,6 +327,7 @@ TSharedRef<FJsonObject> RunCase(FAutomationTestBase& Test, float Hz, bool bHitch
         Frame->SetArrayField(TEXT("steps"), Steps);
         Frames.Add(MakeShared<FJsonValueObject>(Frame));
     }
+    Test.TestTrue(TEXT("Timing fixture actually cranked and produced nonzero impulse"),bObservedCrank&&bObservedThrust);
     Case->SetArrayField(TEXT("frames"), Frames);
     Case->SetNumberField(TEXT("integrated_time"), IntegratedTime);
     // Repeated body recreation after explicit detachment and actual retirement.
@@ -338,8 +344,12 @@ TSharedRef<FJsonObject> RunCase(FAutomationTestBase& Test, float Hz, bool bHitch
         Probe.Body->RecreatePhysicsState(); Probe.PrepareBody(); Probe.Tick(1.0f / 60.0f, false);
         if (!Probe.Arm()) break;
         if (!Probe.Publish(ECommandKind::Continuous, true)) break;
-        Probe.Tick(1.0f / 60.0f);
-        Test.TestTrue(TEXT("Recreated body consumes the new generation and moves under force"),
+        for(int32 StartFrame=0;StartFrame<90;++StartFrame)
+        {
+            if(!Probe.Publish(ECommandKind::Continuous,true)) break;
+            Probe.Tick(1.0f/60.0f);
+        }
+        Test.TestTrue(TEXT("Recreated body consumes the new generation, starts and moves under force"),
             Probe.Records.Num() > 0 && Probe.Records.Last().BodyGeneration == Probe.Generation
             && !Probe.Records.Last().Faults && Probe.Body->GetPhysicsLinearVelocity().X > 0);
         ++Recreated;
@@ -469,6 +479,47 @@ bool FSeaplaneChaosTorqueComTest::RunTest(const FString&)
     TestTrue(TEXT("Torque callback completes without fault"),Step.bPostIntegrateObserved && Step.bAppliedForce && !Step.Faults);
     AddInfo(FString::Printf(TEXT("TORQUE_COM dt_s=%.12g com_x_cm=%.12g inertia_y_kg_cm2=%.12g force_n=%.12g torque_nm=%.12g expected_vz_cm_s=%.12g actual_vz_cm_s=%.12g expected_wy_rad_s=%.12g actual_wy_rad_s=%.12g"),
         static_cast<double>(Dt),ComCm.X,Inertia.Y,ForceN,TorqueNm,ExpectedVz,V.Z,ExpectedWy,W.Y));
+    // Independent actual-axis powerplant check. Warm only far enough to crank;
+    // then measure a free body at rest with a known live COM offset. This is a
+    // test fixture pose reset, not a production assist or a flight acceptance.
+    FAdapterWorld EngineProbe(*this);
+    if(!EngineProbe.bReady) return false;
+    EngineProbe.Tuning.PropellerStationM={-1.05,0,1.95};
+    EngineProbe.Body->SetCenterOfMass(FVector(10,0,20));
+    if(!EngineProbe.Arm()) return false;
+    for(int32 I=0;I<60;++I)
+    {
+        if(!EngineProbe.Publish(ECommandKind::Continuous,true)) return false;
+        EngineProbe.Tick(1.f/60.f);
+    }
+    EngineProbe.Body->SetWorldLocationAndRotation(FVector::ZeroVector,FRotator::ZeroRotator,false,nullptr,ETeleportType::TeleportPhysics);
+    EngineProbe.Body->SetPhysicsLinearVelocity(FVector::ZeroVector);
+    EngineProbe.Body->SetPhysicsAngularVelocityInRadians(FVector::ZeroVector);
+    const FVector EngineInertia=EngineProbe.Body->GetInertiaTensor();
+    if(!EngineProbe.Publish(ECommandKind::Continuous,true)) return false;
+    EngineProbe.Tick(Dt);
+    if(!TestEqual(TEXT("One native engine torque measurement step"),EngineProbe.Records.Num(),1)) return false;
+    const auto& E=EngineProbe.Records.Last(); const auto& S=E.Kernel.RigidState; const auto& Plant=E.Kernel.Powerplant;
+    const FQuat EQ(S.RotationBodyToWorld.X,S.RotationBodyToWorld.Y,S.RotationBodyToWorld.Z,S.RotationBodyToWorld.W);
+    const FVector EC(S.CenterOfMassWorldM.X,S.CenterOfMassWorldM.Y,S.CenterOfMassWorldM.Z);
+    const FVector EX(S.PositionWorldM.X,S.PositionWorldM.Y,S.PositionWorldM.Z);
+    const FVector EV(S.LinearVelocityWorldMps.X,S.LinearVelocityWorldMps.Y,S.LinearVelocityWorldMps.Z);
+    const FVector EW(S.AngularVelocityWorldRadps.X,S.AngularVelocityWorldRadps.Y,S.AngularVelocityWorldRadps.Z);
+    TestTrue(TEXT("Engine axis fixture measures zero initial motion and actual COM"),
+        EV.IsNearlyZero(1e-8)&&EW.IsNearlyZero(1e-8)&&(EC-EX).Equals(EQ.RotateVector(FVector(.1,0,.2)),1e-6));
+    const FVector PropArm=FVector(-1.05,0,1.95)-EQ.UnrotateVector(EC-EX);
+    const FVector EngineMoment=FVector::CrossProduct(PropArm,FVector(Plant.AppliedThrustN,0,0))
+        +FVector(Plant.MountReactionNm,0,0);
+    const FVector PredictedW=EQ.RotateVector(EngineMoment*10000./EngineInertia)*double(Dt);
+    const FVector ActualW=EngineProbe.Body->GetPhysicsAngularVelocityInRadians();
+    const FVector PredictedV=EQ.RotateVector(FVector(Plant.AppliedThrustN*100./TestMassKg*double(Dt),0,0));
+    TestTrue(TEXT("Actual Chaos engine thrust and reaction match measured mass/inertia impulse"),
+        !E.Faults&&E.bAppliedForce&&Plant.Rpm>100&&Plant.AppliedThrustN>10
+        &&EngineProbe.Body->GetPhysicsLinearVelocity().Equals(PredictedV,1e-6)&&ActualW.Equals(PredictedW,1e-6));
+    TestTrue(TEXT("Elevated positive thrust physically pitches nose down; negative-X rotor reacts positive X"),
+        EngineMoment.Y>0&&ActualW.Y>0&&EngineMoment.X>0&&ActualW.X>0);
+    AddInfo(FString::Printf(TEXT("POWERPLANT_NATIVE_IMPULSE rpm=%.6f thrust_n=%.6f arm_z_m=%.6f torque_x_nm=%.6f torque_y_nm=%.6f actual_wx=%.9f actual_wy=%.9f"),
+        Plant.Rpm,Plant.AppliedThrustN,PropArm.Z,EngineMoment.X,EngineMoment.Y,ActualW.X,ActualW.Y));
     return !HasAnyErrors();
 }
 #endif

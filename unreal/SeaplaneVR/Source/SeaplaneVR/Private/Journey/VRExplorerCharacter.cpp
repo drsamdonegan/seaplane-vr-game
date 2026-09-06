@@ -769,7 +769,8 @@ bool AVRExplorerCharacter::IsGangwayOperatorReady() const
         &&GripValues[0]<=GripReleaseThreshold&&GripValues[1]<=GripReleaseThreshold
         &&FlightAxis.IsNearlyZero(0.001f)&&FMath::Abs(YawAxis)<=0.001f&&FMath::Abs(ThrottleRate)<=0.001f
         &&!bActionDown[static_cast<uint8>(EJourneyAction::TrimUp)]&&!bActionDown[static_cast<uint8>(EJourneyAction::TrimDown)]
-        &&CommandThrottle<=0.001f&&!bCommandEngine;
+        &&CommandThrottle<=0.001f&&!bCommandEngine
+        &&IsValid(Aircraft)&&Aircraft->FlightModel&&!Aircraft->FlightModel->HasPropellerHazard();
 }
 void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourneyAction Id)
 {

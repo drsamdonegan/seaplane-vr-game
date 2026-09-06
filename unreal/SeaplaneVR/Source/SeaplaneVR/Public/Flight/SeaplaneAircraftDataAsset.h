@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
+#include "Flight/SeaplanePowerplant.h"
 #include "SeaplaneAircraftDataAsset.generated.h"
 
 // Effective volume and pressure-area samples. Positions describe the shaped keel, not
@@ -19,6 +20,89 @@ struct FSeaplaneWaterPanel
     FSeaplaneWaterPanel() = default;
     FSeaplaneWaterPanel(FVector Position, float Volume, float Height, float Area, bool bPressure)
         : OffsetM(Position), VolumeM3(Volume), HeightM(Height), AreaM2(Area), bPlaning(bPressure) {}
+};
+
+// Version 1 is an uncalibrated fictional design; see docs/vr/POWERPLANT_IMPLEMENTATION.md.
+// Diameter and rated RPM remain the existing aircraft-level fields.
+USTRUCT(BlueprintType)
+struct FSeaplanePowerplantDesign
+{
+    GENERATED_BODY()
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) int32 Version = 1;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) int32 BladeCount = 2;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double BrakePowerW = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double IdleRpm = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double WarningRpm = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double FuelCutRpm = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double LimitRpm = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double ShaftInertiaKgm2 = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double StarterTorqueNm = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double FiringRpm = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double PrimeSeconds = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double CrankTimeoutSeconds = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double MechanicalDragNm = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double MechanicalDragNmPerRadps2 = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double RootRadiusFraction = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double RootChordM = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double TipChordM = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double PitchM = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double LiftSlopePerRad = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double LiftLimit = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double Drag0 = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double Drag90 = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) double RotationSense = 0;
+    FSeaplanePowerplantDesign()
+    {
+        const SeaplanePowerplant::FTuning D;
+        BrakePowerW=D.BrakePowerW;
+        IdleRpm=D.IdleRpm;
+        WarningRpm=D.WarningRpm;
+        FuelCutRpm=D.FuelCutRpm;
+        LimitRpm=D.LimitRpm;
+        ShaftInertiaKgm2=D.ShaftInertiaKgm2;
+        StarterTorqueNm=D.StarterTorqueNm;
+        FiringRpm=D.FiringRpm;
+        PrimeSeconds=D.PrimeSeconds;
+        CrankTimeoutSeconds=D.CrankTimeoutSeconds;
+        MechanicalDragNm=D.MechanicalDragNm;
+        MechanicalDragNmPerRadps2=D.MechanicalDragNmPerRadps2;
+        RootRadiusFraction=D.RootRadiusFraction;
+        RootChordM=D.RootChordM;
+        TipChordM=D.TipChordM;
+        PitchM=D.PitchM;
+        LiftSlopePerRad=D.LiftSlopePerRad;
+        LiftLimit=D.LiftLimit;
+        Drag0=D.Drag0;
+        Drag90=D.Drag90;
+        RotationSense=D.RotationSense;
+    }
+    SeaplanePowerplant::FTuning ToPOD() const
+    {
+        SeaplanePowerplant::FTuning D;
+        D.BladeCount=static_cast<std::uint32_t>(BladeCount);
+        D.BrakePowerW=BrakePowerW;
+        D.IdleRpm=IdleRpm;
+        D.WarningRpm=WarningRpm;
+        D.FuelCutRpm=FuelCutRpm;
+        D.LimitRpm=LimitRpm;
+        D.ShaftInertiaKgm2=ShaftInertiaKgm2;
+        D.StarterTorqueNm=StarterTorqueNm;
+        D.FiringRpm=FiringRpm;
+        D.PrimeSeconds=PrimeSeconds;
+        D.CrankTimeoutSeconds=CrankTimeoutSeconds;
+        D.MechanicalDragNm=MechanicalDragNm;
+        D.MechanicalDragNmPerRadps2=MechanicalDragNmPerRadps2;
+        D.RootRadiusFraction=RootRadiusFraction;
+        D.RootChordM=RootChordM;
+        D.TipChordM=TipChordM;
+        D.PitchM=PitchM;
+        D.LiftSlopePerRad=LiftSlopePerRad;
+        D.LiftLimit=LiftLimit;
+        D.Drag0=Drag0;
+        D.Drag90=Drag90;
+        D.RotationSense=RotationSense;
+        return D;
+    }
 };
 
 // Every number the aircraft's physics reads. SI units throughout (metres, kilograms, newtons,
@@ -71,7 +155,11 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero|Moments") float RollTorqueSign = -1.0f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero|Moments") float YawTorqueSign = 1.0f;
 
-    // ---- engine (Pass 0: thrust = throttle * Tmax * (1 - ThrustFalloff * V / VRef)) --------
+    // Solver-owned powerplant. The old thrust coefficients below are retained only
+    // for the explicitly requested legacy immediate diagnostic, never production.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine") FSeaplanePowerplantDesign PowerplantDesign;
+    // Measured PropDisc centre, relative to the body origin (not the live COM).
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine") FVector PropellerStationM = FVector(-1.05,0,1.95);
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine") float ThrustMaxN = 8000.0f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine") float ThrustFalloff = 0.5f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine") float ThrustVRefMps = 90.0f;

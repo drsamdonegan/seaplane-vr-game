@@ -163,8 +163,8 @@ bool ASeaplaneJourneyAircraft::CanTransition(FString& Reason) const
         || PhysicsBody->GetPhysicsAngularVelocityInDegrees().Size() > 3.0f
         || FVector::DotProduct(PhysicsBody->GetUpVector(), FVector::UpVector) < FMath::Cos(FMath::DegreesToRadians(8.0f)))
     { Reason = TEXT("Aircraft moving or outside docked attitude limit"); return false; }
-    if (InputRouter->IsEngineRunning() || InputRouter->GetThrottle() > 0.001f)
-    { Reason = TEXT("Stop engine and return throttle to zero before transition"); return false; }
+    if (InputRouter->IsEngineRunning() || InputRouter->GetThrottle() > 0.001f || FlightModel->HasPropellerHazard())
+    { Reason = TEXT("Stop engine, return throttle to zero and wait for the propeller before transition"); return false; }
     Reason.Reset(); return true;
 }
 
@@ -292,7 +292,7 @@ bool ASeaplaneJourneyAircraft::ToggleMooring(AVRExplorerCharacter* Producer, FSt
     const bool bPhysicalStow=IsValid(Gangway)&&Gangway->Aircraft==this&&Gangway->IsStowedAndClear(GangwayReason);
     C.bReviewedStowedGangway=bPhysicalStow;
     C.bGangwayEmpty=bPhysicalStow;
-    C.bEngineStopped=!InputRouter->IsEngineRunning(); C.Throttle=InputRouter->GetThrottle();
+    C.bEngineStopped=!InputRouter->IsEngineRunning() && !FlightModel->HasPropellerHazard(); C.Throttle=InputRouter->GetThrottle();
     C.LinearSpeedCmS=PhysicsBody->GetPhysicsLinearVelocity().Size();
     C.AngularSpeedDegS=PhysicsBody->GetPhysicsAngularVelocityInDegrees().Size();
     C.TiltDegrees=FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(PhysicsBody->GetUpVector(),FVector::UpVector),-1.0,1.0)));

@@ -1,30 +1,26 @@
 # PSVR2 PC Seaplane VR — implementation and verification plan
 
-Status (2026-09-06): runtime engineering contract. The retained Development package includes
-mapped boarding/trim, teleport and manual shore/aircraft recovery with scoped native tests.
-The [Pass2 audit](audits/2026-09-06-pass2-exit/README.md) records 47 PASS / 13 FAIL / 69 SKIP,
-with all 30 automated tests passing. The subsequent [current campaign audit](audits/2026-09-06-current-campaigns/README.md)
-revalidated recovery and passed a rendered isolated takeoff/circuit/engine-off landing.
-The later [dock wood audit](audits/2026-09-06-dock-wood/README.md) saves five material assets
-and applies them to 13 pier/gangway render components; a fresh editor verifies the complete
-scene. The subsequent [water backing controls](audits/2026-09-06-water-backing/README.md)
-reject a material match and a subdivided backing assignment: the square boundary persists.
-The original scene is restored; one unused diagnostic grid asset is retained. Pass3 water
-visual work is parked3/3. The [canopy distance fix](audits/2026-09-06-canopy-distance/README.md)
-changes the 21 canopy groups from 1,500 m to 2,200 m; a null/restore control isolates the
-distant-tree disappearance and a fresh editor verifies the saved fix. All 18,367 instances
-are preserved. The subsequent [leaf palette audit](audits/2026-09-06-canopy-palette/README.md)
-saves two material variants and 28 role assignments, with full fresh-editor verification.
-Current map is `f6daa676…`; coarse tree geometry, canopy composition and LOD quality remain open.
-The package and runtime receipts predate these Content additions:
-post-wood host-only aggregation is 13 PASS / 44 FAIL / 72 SKIP, with the earlier 30 native
-test passes and all five selected campaigns unverified against the changed Content.
-No new native runtime regression or full suite is implied. Current static views remain
-below the reference target; complete packaged PSVR2
-departure/return, physical Sense controls and device performance are unverified.
-Latest control evidence: [recovery audit](audits/2026-09-06-recovery/README.md). Live status:
-[GAME-STATE](../../Seaplanes/docs/goals/GAME-STATE.md). Audit:
-[2026-09-05 execution audit](audits/2026-09-05-execution-audit.md).
+Status (2026-09-07): incomplete Unreal development build. The
+[stateful powerplant audit](audits/2026-09-07-powerplant/README.md) records implemented
+shaft-driven thrust, startup/coast, reaction/offset moments, completed RPM/phase and
+freshness-aware propeller interlocks. Numerical and native component/impulse tests
+support this candidate; the authored tachometer, production force-envelope validation
+and complete flight/return remain open. Prior rendered flight evidence predates this
+force-model revision and cannot accept it.
+
+Current production map is `ff410933…`. Recent canopy normals/palette/culling, dock
+materials, gangway and instrument work are retained. The environment still falls
+below the reference target. Neither mandatory milestone is accepted: there is no
+verified current packaged PSVR2 shore-to-flight-and-return journey, nor approved
+AAA visuals and measured native90Hz on the full route. The retained Development
+package predates these changes. Unity is historical; Unreal is the only runtime and
+Blender may author assets. Use their MCPs for scene/asset changes.
+
+Live queue, ownership, evidence and parked caps belong to
+[GAME-STATE](../../Seaplanes/docs/goals/GAME-STATE.md); exact execution belongs to
+[GAME-RUNBOOK](../../Seaplanes/docs/goals/GAME-RUNBOOK.md). The
+[execution audit](audits/2026-09-05-execution-audit.md) records the user's style/scale
+clarification. The seven references are style/rough shape, never a scale constraint.
 
 Runtime target candidate: Windows 11, Unreal Engine 5.8.2, SteamVR OpenXR, PlayStation VR2 on PC; the final engine pin is made only after the packaged headset smoke gate
 
@@ -1928,16 +1924,17 @@ Use smooth coefficient curves through stall. Never abruptly flip a force at one 
 
 ### 8.4 Engine and propeller
 
-Implementation preflight: [stateful powerplant migration](vr/POWERPLANT_IMPLEMENTATION.md)
-and `unreal/SeaplaneVR/BuildScripts/Engineering/powerplant_preflight.py` bind the actual
-saved model and dimensional requirements. Current thrust has no shaft power/state/load
-constraint and acts at COM despite the propeller's1.95m height. Minimum ideal static
-power is214.929kW; omitted static pitch moment is15.600kNm assuming design COM at the
-box origin. Native live COM/inertia and actual new loads must be verified. These are
-engineering calculations, not implemented RPM, engine rating or flight acceptance.
-Version the design and resolve coast/reset/interlock semantics before changing physics;
-retain the existing required force-baseline revalidation and campaign caps.
-
+Implementation candidate: [stateful powerplant migration](vr/POWERPLANT_IMPLEMENTATION.md)
+and [estimated version1 design](vr/powerplant-v1.json). Solver-owned start/run/stop,
+RPM/inertia, torque/power, blade-element thrust/load, physical thrust station and
+reaction/gyro moments are implemented. The actual production DataAsset readback
+matches the new reflected defaults. Native component and free-axis impulse evidence
+does not replace production mass/inertia, water, trim and full flight validation.
+Neutral epochs cut drive while retaining coast/windmill loads; boarding/gangway/mooring
+must use fresh completed shaft state. Spatial recovery alone initializes a new shaft
+with the new body generation. Completed RPM/phase drives the hub; the tachometer
+mesh remains INOP pending Blender/Unreal MCP authoring and visual verification.
+Preserve required force-baseline revalidation and all existing campaign caps.
 Implement:
 
 - off/prime/crank/run/stop state;

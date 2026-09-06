@@ -4,6 +4,7 @@
 #include "Flight/SeaplaneAircraftDataAsset.h"
 #include "Flight/FlightInputRouterComponent.h"
 #include "Flight/SeaplaneFlightSnapshots.h"
+#include "SeaplanePowerplantTest.h"
 #include <limits>
 #include "Engine/World.h"
 #include "Engine/Engine.h"
@@ -20,6 +21,7 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneFlightRuntimeTest, "SeaplaneVR.Physics
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
 {
+    if (!TestSeaplanePowerplant(*this)) return false;
     const auto Init = UWorld::InitializationValues().AllowAudioPlayback(false).RequiresHitProxies(false)
         .CreatePhysicsScene(true).ShouldSimulatePhysics(true).CreateNavigation(false)
         .CreateAISystem(false).CreateFXSystem(false).SetTransactional(false);
@@ -36,7 +38,7 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
     Body->SetMassOverrideInKg(NAME_None,1000,true);
     Body->SetWorldLocation(FVector(0,0,10000)); // dry: default-flat provider is far below
     auto* Data = NewObject<USeaplaneAircraftDataAsset>(Actor);
-    Data->MassKg=1000; Data->ThrustMaxN=1000; Data->ThrustFalloff=0;
+    Data->MassKg=1000; Data->PropellerStationM=FVector::ZeroVector; // isolate forward impulse from pitch offset
     Data->CL0=0; Data->CD0=0; Data->InducedK=0; Data->Cm0=0;
     Data->MaxPitchTrim=0.2f; Data->PitchTrimPerSecond=0.04f;
     namespace Kernel = SeaplaneFlightKernel;
@@ -50,10 +52,12 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
         Kernel::AdvanceControls(TrimInput,Tuning,1.0,TrimState,Applied) && FMath::Abs(Applied.Pitch-0.04f)<1e-6);
     Kernel::FRigidState DryState; DryState.LinearVelocityWorldMps={40,0,0};
     Kernel::FWaterSnapshot DryWater; DryWater.Kind=Kernel::EWaterKind::Disabled;
+    const SeaplanePowerplant::FOutput StoppedProp;
+    SeaplanePowerplant::FOutput LoadedProp; LoadedProp.AppliedThrustN=250;
     Kernel::FOutput NeutralForce, TrimForce;
     TestTrue(TEXT("Nose-up trim changes the aerodynamic pitch moment, with no camera/pose change"),
-        Kernel::Evaluate(DryState,{},Tuning,DryWater,0,0.01,NeutralForce)
-        && Kernel::Evaluate(DryState,Applied,Tuning,DryWater,0,0.01,TrimForce)
+        Kernel::Evaluate(DryState,{},StoppedProp,Tuning,DryWater,0,0.01,NeutralForce)
+        && Kernel::Evaluate(DryState,Applied,StoppedProp,Tuning,DryWater,0,0.01,TrimForce)
         && TrimForce.TorqueWorldNm.Y<NeutralForce.TorqueWorldNm.Y);
     const double HeldTrim=TrimState.PitchTrim;
     TrimInput.PitchTrimRate=std::numeric_limits<float>::quiet_NaN();
@@ -70,7 +74,7 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
     Kernel::FCommand WashCommand; WashCommand.bEngine=true; WashCommand.Throttle=.25f; WashCommand.Yaw=1;
     Kernel::FOutput WashRight,WashLeft,WashOff,WashIdle,WashNeutral,WashDisabled,WashRotated;
     TestTrue(TEXT("Powered rudder produces finite yaw moment at zero forward speed"),
-        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashRight)
+        Kernel::Evaluate(RestState,WashCommand,LoadedProp,Tuning,DryWater,0,.01,WashRight)
         && WashRight.TorqueWorldNm.Z>0);
     // Independent expected pressure from momentum theory; N/m2 * m2 * m is Nm.
     const double ExpectedWash=double(Tuning.RudderPropwashFraction)*250.0
@@ -81,35 +85,35 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
         && FMath::Abs(WashRight.ForceWorldN.X-250)<1e-6);
     WashCommand.Yaw=-1;
     TestTrue(TEXT("Opposite rudder reverses the same moment"),
-        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashLeft)
+        Kernel::Evaluate(RestState,WashCommand,LoadedProp,Tuning,DryWater,0,.01,WashLeft)
         && FMath::Abs(WashLeft.TorqueWorldNm.Z+WashRight.TorqueWorldNm.Z)<1e-6);
     WashCommand.bEngine=false;
-    TestTrue(TEXT("Engine off gives no static rudder authority"),
-        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashOff)
+    TestTrue(TEXT("A stopped unloaded prop gives no static rudder authority"),
+        Kernel::Evaluate(RestState,WashCommand,StoppedProp,Tuning,DryWater,0,.01,WashOff)
         && WashOff.TorqueWorldNm.Z==0);
     WashCommand.bEngine=true; WashCommand.Throttle=0;
     TestTrue(TEXT("Zero thrust gives no propwash authority"),
-        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashIdle)
+        Kernel::Evaluate(RestState,WashCommand,StoppedProp,Tuning,DryWater,0,.01,WashIdle)
         && WashIdle.TorqueWorldNm.Z==0);
     WashCommand.Throttle=.25f; WashCommand.Yaw=0;
     TestTrue(TEXT("Powered neutral rudder cannot steer the body"),
-        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashNeutral)
+        Kernel::Evaluate(RestState,WashCommand,LoadedProp,Tuning,DryWater,0,.01,WashNeutral)
         && WashNeutral.TorqueWorldNm.Z==0);
     WashCommand.Yaw=1; auto DisabledWash=Tuning; DisabledWash.RudderPropwashFraction=0;
     TestTrue(TEXT("Explicit zero coverage preserves the prior at-rest model"),
-        Kernel::Evaluate(RestState,WashCommand,DisabledWash,DryWater,0,.01,WashDisabled)
+        Kernel::Evaluate(RestState,WashCommand,LoadedProp,DisabledWash,DryWater,0,.01,WashDisabled)
         && WashDisabled.TorqueWorldNm.Z==0);
     const FQuat Banked=FRotator(20,70,35).Quaternion();
     RestState.RotationBodyToWorld={Banked.X,Banked.Y,Banked.Z,Banked.W};
     const FVector ExpectedRotated=Banked.RotateVector(FVector(0,0,WashRight.TorqueWorldNm.Z));
     TestTrue(TEXT("Propwash moment follows a banked body basis, not world up"),
-        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,WashRotated)
+        Kernel::Evaluate(RestState,WashCommand,LoadedProp,Tuning,DryWater,0,.01,WashRotated)
         && FVector(WashRotated.TorqueWorldNm.X,WashRotated.TorqueWorldNm.Y,WashRotated.TorqueWorldNm.Z).Equals(ExpectedRotated,.001));
     RestState={}; RestState.LinearVelocityWorldMps={40,0,0};
     Kernel::FOutput CruiseWash,CruiseBase;
     TestTrue(TEXT("Flight retains free-stream forces and adds only rudder wash torque"),
-        Kernel::Evaluate(RestState,WashCommand,Tuning,DryWater,0,.01,CruiseWash)
-        && Kernel::Evaluate(RestState,WashCommand,DisabledWash,DryWater,0,.01,CruiseBase)
+        Kernel::Evaluate(RestState,WashCommand,LoadedProp,Tuning,DryWater,0,.01,CruiseWash)
+        && Kernel::Evaluate(RestState,WashCommand,LoadedProp,DisabledWash,DryWater,0,.01,CruiseBase)
         && FMath::Abs(CruiseWash.TorqueWorldNm.Z-CruiseBase.TorqueWorldNm.Z-ExpectedWash)<.001
         && CruiseWash.ForceWorldN.X==CruiseBase.ForceWorldN.X
         && CruiseWash.ForceWorldN.Y==CruiseBase.ForceWorldN.Y
@@ -148,14 +152,24 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
     Tick();
     TestTrue(TEXT("Only subsequent frame resumes neutral controls"),Flight->GetTelemetry().bControlsReady);
     const auto Initial=Flight->GetCompletedPhysicsStep();
-    const double InitialCompleted=Flight->GetTelemetry().CompletedSimulationTimeSeconds;
+    TestFalse(TEXT("Completed initially stopped shaft is safe"),Flight->HasPropellerHazard());
+    // Advance the real solver while deliberately withholding its GT publication.
+    // Retained telemetry still says zero RPM; access must fail closed on its age.
+    const FVector StallGravity=FVector::ZeroVector;
+    Scene->SetUpForFrame(&StallGravity,1.f/60.f,0,1.f/60.f,Settings->MaxSubstepDeltaTime,Settings->MaxSubsteps,true);
+    Scene->StartFrame();Scene->WaitPhysScenes();Scene->EndFrame();
+    TestTrue(TEXT("Stalled zero-RPM publication cannot authorize propeller access"),
+        Flight->GetTelemetry().bCompletedPhysicsValid&&Flight->GetTelemetry().EngineRpm==0&&Flight->HasPropellerHazard());
+    Flight->PublishAfterPhysics();
+    TestFalse(TEXT("Fresh stopped-shaft publication restores access eligibility"),Flight->HasPropellerHazard());
     Router->SetThrottle(1); Router->SetEngineRunning(true);
     const double V0=Body->GetPhysicsLinearVelocity().X;
     for(int I=0;I<12;++I) Tick();
     const auto& Running=Flight->GetTelemetry();
-    const double ExpectedDelta=(Running.CompletedSimulationTimeSeconds-InitialCompleted)*100.0;
-    TestTrue(TEXT("Actual component has exactly one 1000N force path on 1000kg"),
-        FMath::Abs((Body->GetPhysicsLinearVelocity().X-V0)-ExpectedDelta)<0.001);
+    TestTrue(TEXT("Start command primes before cranking; no instantaneous full-thrust shortcut"),
+        Running.EngineMode==int32(SeaplanePowerplant::EMode::Prime) && Running.EngineRpm==0
+        && Running.ThrustN==0 && FMath::Abs(Body->GetPhysicsLinearVelocity().X-V0)<.001
+        && Flight->HasPropellerHazard());
     TestTrue(TEXT("Completed presentation is pulled from the same current body"),
         Running.bCompletedPhysicsValid && Running.CompletedBodyWorld.Equals(Body->GetComponentTransform(),1e-6)
         && Running.VelocityWorldMps.Equals(Body->GetPhysicsLinearVelocity()*0.01,1e-6));
@@ -172,9 +186,22 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
         Flight->GetTelemetry().bCompletedPhysicsValid && Flight->GetTelemetry().bSleeping
         && Body->GetPhysicsLinearVelocity().IsNearlyZero(1e-6));
     Router->SetThrottle(1); Router->SetEngineRunning(true); Tick();
-    TestTrue(TEXT("Fresh command wakes a real sleeping body and accelerates"),
+    TestTrue(TEXT("Fresh command wakes a real sleeping body before startup"),
         Flight->GetTelemetry().bCompletedPhysicsValid && !Flight->GetTelemetry().bSleeping
-        && Body->GetPhysicsLinearVelocity().X>1.0);
+        && Flight->GetTelemetry().EngineMode==int32(SeaplanePowerplant::EMode::Prime));
+    for(int I=0;I<480;++I) Tick();
+    const double RunningRpm=Flight->GetTelemetry().EngineRpm;
+    TestTrue(TEXT("Actual solver starts, develops shaft speed, thrust and forward motion"),
+        Flight->GetTelemetry().bCompletedPhysicsValid && RunningRpm>1000
+        && Flight->GetTelemetry().EngineMode==int32(SeaplanePowerplant::EMode::Run)
+        && Flight->GetTelemetry().ThrustN>1000 && Body->GetPhysicsLinearVelocity().X>100);
+    Flight->RequestNeutralReset(); Tick();
+    TestTrue(TEXT("Neutral epoch cuts drive but retains hazardous shaft momentum and coast loads"),
+        !Flight->GetTelemetry().bControlsReady && !Router->IsEngineRunning()
+        && Flight->GetTelemetry().EngineMode==int32(SeaplanePowerplant::EMode::Stop)
+        && Flight->GetTelemetry().EngineTorqueNm==0 && Flight->GetTelemetry().EngineRpm>RunningRpm*.9
+        && Flight->HasPropellerHazard());
+    Tick();
     // Real router -> POD packet -> solver-owned trim, measured against completed
     // Chaos time across three frame intervals (never game/wall time).
     Router->SetThrottle(0); Router->SetEngineRunning(false); Router->SetPitchTrimRate(1);

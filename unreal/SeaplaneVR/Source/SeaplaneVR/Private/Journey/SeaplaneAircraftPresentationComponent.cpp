@@ -19,13 +19,10 @@ USeaplaneAircraftPresentationComponent::USeaplaneAircraftPresentationComponent()
 
 bool USeaplaneAircraftPresentationComponent::ValidateSettings() const
 {
-    const double Values[]{StickTravelCm, ThrottleTravelCm, StickHeightCm, VisualIdleFraction,
-        VisualSpoolUpSeconds, VisualSpoolDownSeconds};
+    const double Values[]{StickTravelCm, ThrottleTravelCm, StickHeightCm};
     for (double V : Values) if (!FMath::IsFinite(V)) return false;
     return !StickBaseLocalCm.ContainsNaN() && StickTravelCm > 0 && ThrottleTravelCm > 0
-        && StickHeightCm > FMath::Sqrt(2.0) * StickTravelCm
-        && VisualIdleFraction >= 0 && VisualIdleFraction <= 1
-        && VisualSpoolUpSeconds > 0 && VisualSpoolDownSeconds > 0;
+        && StickHeightCm > FMath::Sqrt(2.0) * StickTravelCm;
 }
 
 bool USeaplaneAircraftPresentationComponent::ValidateParts(FString& Reason) const
@@ -90,7 +87,7 @@ void USeaplaneAircraftPresentationComponent::BeginPlay()
     Parts[PropDisc].Component->SetVisibility(false, false);
     AddTickPrerequisiteActor(GetOwner()); // Journey tick already follows FlightModel's completed publication.
     bPresentationReady = true;
-    UE_LOG(LogSeaplanePresentation, Display, TEXT("SEAPLANE_PRESENTATION_READY %s; VisualRpm is a proxy; PropDisc hidden"), *GetPathName());
+    UE_LOG(LogSeaplanePresentation, Display, TEXT("SEAPLANE_PRESENTATION_READY %s; completed solver RPM/phase; PropDisc hidden"), *GetPathName());
 }
 
 void USeaplaneAircraftPresentationComponent::ApplyControls(double Pitch, double Roll, double Yaw,
@@ -126,7 +123,7 @@ void USeaplaneAircraftPresentationComponent::TickComponent(float DeltaTime, ELev
     const auto& T = Owner->FlightModel->GetTelemetry();
     const auto Step = Owner->FlightModel->GetCompletedPhysicsStep();
     const double Completed = Step.SimulationTimeSeconds + Step.DeltaSeconds;
-    if (!T.bCompletedPhysicsValid || !T.bControlsReady || T.bSawNonFinite || Step.Faults
+    if (!T.bCompletedPhysicsValid || T.bSawNonFinite || Step.Faults
         || !Step.bPostIntegrateObserved || !Step.bSceneCompletionObserved || !Step.BodyGeneration || !Step.Epoch
         || !Step.CallbackSequence || Step.CallbackSequence != Step.ObservedLatestCompletedSequence
         || !FMath::IsFinite(Completed) || !FMath::IsFinite(Step.DeltaSeconds) || Step.DeltaSeconds <= 0
@@ -147,24 +144,18 @@ void USeaplaneAircraftPresentationComponent::TickComponent(float DeltaTime, ELev
     const auto* D = Owner->Data.Get();
     const auto* Input = Owner->InputRouter.Get();
     const double Values[]{Input->GetPitch(), Input->GetRoll(), Input->GetYaw(), Input->GetThrottle(), T.ThrustN,
-        T.AirspeedMps, D->MaxControlDeflectionDeg, D->PropRpmMax, D->ThrustMaxN, D->ThrustFalloff, D->ThrustVRefMps};
+        T.EngineRpm, T.PropellerPhaseRad, D->MaxControlDeflectionDeg};
     for (double V : Values) if (!FMath::IsFinite(V)) { Fail(TEXT("nonfinite presentation input")); return; }
-    if (D->MaxControlDeflectionDeg < 0 || D->MaxControlDeflectionDeg > 90 || D->PropRpmMax < 0
-        || D->ThrustMaxN <= 0 || D->ThrustVRefMps <= 0 || D->ThrustFalloff < 0 || D->ThrustFalloff > 1)
+    if (D->MaxControlDeflectionDeg < 0 || D->MaxControlDeflectionDeg > 90 || T.EngineRpm<0
+        || T.PropellerPhaseRad<0 || T.PropellerPhaseRad>=2*UE_DOUBLE_PI)
     { Fail(TEXT("invalid presentation data bounds")); return; }
     ApplyControls(FMath::Clamp(double(Input->GetPitch()), -1.0, 1.0), FMath::Clamp(double(Input->GetRoll()), -1.0, 1.0),
         FMath::Clamp(double(Input->GetYaw()), -1.0, 1.0), FMath::Clamp(double(Input->GetThrottle()), 0.0, 1.0),
         FMath::DegreesToRadians(double(D->MaxControlDeflectionDeg)));
 
-    // Reconstruct consumed throttle from the current plant's completed thrust. This
-    // is only a visual spool proxy; the plant has no shaft-speed/prop governor state.
-    const double AvailableThrust = D->ThrustMaxN * FMath::Max(0.1,
-        1.0 - D->ThrustFalloff * FMath::Clamp(double(T.AirspeedMps) / FMath::Max(double(D->ThrustVRefMps), 1.0), 0.0, 1.0));
-    const double Fraction = FMath::Clamp(double(T.ThrustN) / AvailableThrust, 0.0, 1.0);
-    const double TargetRpm = Input->IsEngineRunning()
-        ? D->PropRpmMax * FMath::Lerp(VisualIdleFraction, 1.0, Fraction) : 0;
-    SeaplanePresentationMath::AdvanceVisualRotor(TargetRpm, Dt,
-        TargetRpm > VisualRpm ? VisualSpoolUpSeconds : VisualSpoolDownSeconds, VisualRpm, PropPhaseRad);
+    // The visible hub consumes completed shaft motion, including startup/coast.
+    VisualRpm=T.EngineRpm;
+    PropPhaseRad=-T.PropellerPhaseRad*D->PowerplantDesign.RotationSense; // helper uses physical -X
     Parts[PropHub].Component->SetRelativeTransform(SeaplanePresentationMath::AroundPivot(Parts[PropHub].Rest,
         SeaplanePresentationMath::Propeller(PropPhaseRad)), false);
 }

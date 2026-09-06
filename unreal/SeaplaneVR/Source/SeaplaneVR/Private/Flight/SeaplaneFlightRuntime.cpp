@@ -190,6 +190,22 @@ void USeaplaneFlightModelComponent::TickSolverPath()
         bActivationFailed = true; ensure(RetirePhysics());
     }
 }
+bool USeaplaneFlightModelComponent::HasPropellerHazard() const
+{
+    check(IsInGameThread());
+    using Mode=SeaplanePowerplant::EMode;
+    const auto* Scene=GetWorld()?GetWorld()->GetPhysicsScene():nullptr;
+    // A retained zero-RPM record cannot authorize access after physics advanced
+    // without publication. A paused solver may retain its exact completed state.
+    return !Scene || !Scene->GetSolver() || !Telemetry.bCompletedPhysicsValid || Telemetry.bSawNonFinite
+        || !FMath::IsFinite(Telemetry.CompletedSimulationTimeSeconds)
+        || FMath::Abs(Scene->GetSolver()->GetSolverTime()-Telemetry.CompletedSimulationTimeSeconds)>1e-5
+        || !FMath::IsFinite(Telemetry.EngineRpm) || Telemetry.EngineRpm<0 || Telemetry.EngineRpm>5
+        || Telemetry.EngineMode<int32(Mode::Off) || Telemetry.EngineMode>int32(Mode::Stop)
+        || Telemetry.EngineMode==int32(Mode::Prime) || Telemetry.EngineMode==int32(Mode::Crank)
+        || Telemetry.EngineMode==int32(Mode::Run);
+}
+
 void USeaplaneFlightModelComponent::PublishAfterPhysics()
 {
     check(IsInGameThread());
@@ -205,8 +221,8 @@ void USeaplaneFlightModelComponent::PublishAfterPhysics()
     Telemetry.bControlsReady = Telemetry.bCompletedPhysicsValid && !Step.bWaitingForResume && !bSuspended;
     if (!Telemetry.bCompletedPhysicsValid)
     {
-        UE_LOG(LogSeaplaneRuntime, Error, TEXT("FLIGHT_COMPLETION_REJECTED complete=%d faults=%u generation=%llu epoch=%llu callback=%llu"),
-            bComplete, Step.Faults, Step.BodyGeneration, Step.Epoch, Step.CallbackSequence);
+        UE_LOG(LogSeaplaneRuntime, Error, TEXT("FLIGHT_COMPLETION_REJECTED complete=%d faults=%u generation=%llu epoch=%llu callback=%llu powerplant_status=%u"),
+            bComplete, Step.Faults, Step.BodyGeneration, Step.Epoch, Step.CallbackSequence, uint32(Step.PowerplantStatus));
         bActivationFailed = true; ensure(RetirePhysics()); return;
     }
     LatestStep = Step;
@@ -230,6 +246,12 @@ void USeaplaneFlightModelComponent::PublishAfterPhysics()
     Telemetry.AlphaDeg = Vb.Size() > 0.5 ? FMath::RadiansToDegrees(FMath::Atan2(-Vb.Z, FMath::Max(Vb.X, 0.1))) : 0;
     Telemetry.BetaDeg = Vb.Size() > 0.5 ? FMath::RadiansToDegrees(FMath::Atan2(Vb.Y, FMath::Max(Vb.X, 0.1))) : 0;
     Telemetry.ThrustN = K.ThrustN; Telemetry.LiftN = K.LiftN;
+    const auto& P=K.Powerplant;
+    Telemetry.EngineMode=static_cast<int32>(P.Mode); Telemetry.EngineRpm=P.Rpm;
+    Telemetry.PropellerPhaseRad=P.PhaseRad; Telemetry.EngineTorqueNm=P.EngineTorqueNm;
+    Telemetry.PropellerLoadNm=P.AppliedAirTorqueNm; Telemetry.BrakePowerW=P.BrakePowerW;
+    Telemetry.RotorEnergyJ=P.RotorEnergyJ; Telemetry.bEngineOverspeed=P.bOverspeedWarning;
+    Telemetry.bEngineFuelLimited=P.bFuelLimited; Telemetry.bEngineNonReverseStop=P.bNonReverseStop;
     Telemetry.PitchTrim = Step.PitchTrim; Telemetry.EffectivePitch = Step.EffectivePitch;
     Telemetry.BuoyancyN = K.BuoyancyN; Telemetry.PlaningLiftN = K.PlaningLiftN;
     Telemetry.WaterFormAndSkinDragN = K.WaterFormAndSkinDragN;

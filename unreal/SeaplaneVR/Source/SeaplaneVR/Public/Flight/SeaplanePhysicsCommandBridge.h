@@ -152,6 +152,7 @@ struct FStepOutput
     bool bBodySleeping = false, bWokeForCommand = false;
     bool bOnGameThread = false, bPhysicsContextKnown = false, bInPhysicsContext = false;
     float PitchTrim = 0, EffectivePitch = 0; // actual solver setting and evaluated elevator
+    SeaplanePowerplant::EStatus PowerplantStatus=SeaplanePowerplant::EStatus::Ok;
     SeaplaneFlightKernel::FOutput Kernel{};
     // Kernel state/forces were evaluated before integration. This record is not the
     // final contact-solved body pose. GT PostPhysics must read that body separately.

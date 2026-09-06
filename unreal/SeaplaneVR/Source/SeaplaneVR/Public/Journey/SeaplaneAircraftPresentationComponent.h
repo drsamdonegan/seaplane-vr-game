@@ -25,10 +25,11 @@ public:
     // Recovered Stick mesh: 45 cm tall, saved origin at its centre, base at -22.5.
     UPROPERTY(EditAnywhere, Category="Presentation|Controls") double StickHeightCm = 45.0;
     UPROPERTY(EditAnywhere, Category="Presentation|Controls") FVector StickBaseLocalCm = FVector(0, 0, -22.5);
+    // Retained serialized legacy settings; ignored by solver-driven presentation.
     UPROPERTY(EditAnywhere, Category="Presentation|Propeller") double VisualIdleFraction = 0.3;
     UPROPERTY(EditAnywhere, Category="Presentation|Propeller") double VisualSpoolUpSeconds = 0.35;
     UPROPERTY(EditAnywhere, Category="Presentation|Propeller") double VisualSpoolDownSeconds = 0.8;
-    // No RPM sensor/engine model exists yet. This value MUST NOT satisfy an RPM gate.
+    // Completed solver RPM mirror. The separate authored tachometer is still INOP.
     UPROPERTY(Transient, BlueprintReadOnly, Category="Presentation|Propeller") double VisualRpm = 0;
     UPROPERTY(Transient, BlueprintReadOnly, Category="Presentation") bool bPresentationReady = false;
     UPROPERTY(Transient, BlueprintReadOnly, Category="Presentation") FString PresentationError;

@@ -16,7 +16,13 @@ bool SeaplaneFlightSnapshots::CopyTuningOnGameThread(const USeaplaneAircraftData
         Error=TEXT("Tuning snapshot panel/curve count is invalid or exceeds fixed capacity.");
         return false;
     }
+    if (Data.PowerplantDesign.Version!=1)
+    { Error=TEXT("Unsupported powerplant design version"); return false; }
     FTuningSnapshot Candidate{};
+    Candidate.Powerplant=Data.PowerplantDesign.ToPOD();
+    Candidate.Powerplant.DiameterM=Data.PropDiameterM;
+    Candidate.Powerplant.RatedRpm=Data.PropRpmMax;
+    Candidate.PropellerStationM={Data.PropellerStationM.X,Data.PropellerStationM.Y,Data.PropellerStationM.Z};
     Candidate.MassKg=Data.MassKg;
     Candidate.WingAreaM2=Data.WingAreaM2;
     Candidate.WingSpanM=Data.WingSpanM;

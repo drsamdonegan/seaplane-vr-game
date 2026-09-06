@@ -236,6 +236,7 @@ bool URecoveryWorldSubsystem::Advance(AVRExplorerCharacter* E,float DeltaSeconds
         &&Step.CallbackSequence==Step.ObservedLatestCompletedSequence&&Step.CallbackSequence>LastCompletedSequence
         &&FMath::IsFinite(Time)&&T.VelocityWorldMps.Size()<.01&&T.AngularVelocityWorldRadps.Size()<.001
         &&FMath::Abs(T.ThrustN)<.001&&FMath::Abs(T.PitchTrim)<.0001&&!A->InputRouter->IsEngineRunning()
+        &&!A->FlightModel->HasPropellerHazard()
         &&A->InputRouter->GetThrottle()==0&&A->FlightModel->GetPendingPhysicsRetirementCount()==0
         &&SameRigidPose(T.CompletedBodyWorld,A->OriginalBerthWorld,.1)
         &&A->DockFixture->ConstraintInstance.IsValidConstraintInstance()&&!A->DockFixture->IsBroken()

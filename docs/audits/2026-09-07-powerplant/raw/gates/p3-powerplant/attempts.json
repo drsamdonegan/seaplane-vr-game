@@ -1,0 +1,63 @@
+{
+  "scope": "host attempt descriptions are retrospective; native logs/reports are raw",
+  "attempts": [
+    {
+      "operation": "standalone probe",
+      "attempt": 1,
+      "result": "FAIL",
+      "reason": "8s idle observation577.692rpm outside600+/-10; original sources/trajectory retained"
+    },
+    {
+      "operation": "standalone probe",
+      "attempt": 2,
+      "result": "PASS",
+      "reason": "12s observation and explicit applied-load accounting;17763 checks"
+    },
+    {
+      "operation": "standalone probe",
+      "attempt": 3,
+      "result": "PASS",
+      "reason": "Physical-X rotation corrected to match authored blade;17763 checks; no fourth probe"
+    },
+    {
+      "operation": "MCP inspect",
+      "attempt": 1,
+      "result": "REFUSED",
+      "reason": "Existing p3-powerplant-inspect-1 directory; no mutation"
+    },
+    {
+      "operation": "MCP inspect",
+      "attempt": 2,
+      "result": "PASS",
+      "reason": "Fresh p3-engine-20260907-inspect-1"
+    },
+    {
+      "operation": "documentation update",
+      "attempt": 1,
+      "result": "PARTIAL",
+      "reason": "ValueError locating CRLF Implement delimiter in mixed-line-ending file after first sections written"
+    },
+    {
+      "operation": "documentation update",
+      "attempt": 2,
+      "result": "PASS",
+      "reason": "Continuation uses text marker independent of line ending"
+    },
+    {
+      "operation": "initial read-only shell searches",
+      "result": "ERRORS_CORRECTED",
+      "reason": "PowerShell brace path syntax and guessed Tests/VR/Recovery paths did not exist; rg --files found actual module paths; no mutation"
+    },
+    {
+      "operation": "builds",
+      "result": "3 PASS",
+      "reason": "147.04/22.55/74.90s; no fourth build; final proof1329f17f"
+    },
+    {
+      "operation": "archive",
+      "attempt": 1,
+      "result": "FAIL",
+      "reason": "Wrong assumed content_after key on compact world receipt; corrected by verifying its bound baseline file before comparing all Content hashes"
+    }
+  ]
+}

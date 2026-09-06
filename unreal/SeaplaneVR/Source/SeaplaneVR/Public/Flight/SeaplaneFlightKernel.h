@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <type_traits>
+#include "Flight/SeaplanePowerplant.h"
 
 // Standard-library-only value seam. No UObject, engine container, body handle,
 // ownership pointer, allocation, global clock or force submission is permitted here.
@@ -81,6 +82,8 @@ struct FTuningSnapshot
     float MaxProbeForceN = 0;
     float MaxControlDeflectionDeg = 0;
     float MaxPitchTrim = 0, PitchTrimPerSecond = 0; // normalized elevator bias; zero disables trim
+    SeaplanePowerplant::FTuning Powerplant;
+    FVec3 PropellerStationM;
     FVec3 HullHalfExtentM;
     std::uint32_t PanelCount = 0, CurveCount = 0;
     FPanel Panels[MaxPanels]{};
@@ -110,7 +113,7 @@ struct FWaterSample
 };
 enum class EStatus : std::uint8_t
 {
-    Ok, InvalidRigidState, InvalidCommand, InvalidTuning, InvalidWater, InvalidTime, NonFiniteOutput
+    Ok, InvalidRigidState, InvalidCommand, InvalidTuning, InvalidWater, InvalidTime, InvalidPowerplant, NonFiniteOutput
 };
 struct FPanelOutput
 {
@@ -125,6 +128,8 @@ struct FOutput
     EStatus Status = EStatus::Ok;
     FVec3 ForceWorldN, TorqueWorldNm; // Excludes engine gravity and body angular damping.
     FVec3 HydroForceWorldN, HydroTorqueWorldNm;
+    FVec3 PowerplantTorqueBodyNm;
+    SeaplanePowerplant::FOutput Powerplant;
     // Pre-integration sampled state, coherent with this force evaluation. This is
     // not the completed physics pose for GT seat or presentation interpolation.
     FRigidState RigidState;
@@ -144,7 +149,9 @@ SEAPLANE_FLIGHT_KERNEL_API bool ValidateTuning(const FTuningSnapshot&) noexcept;
 SEAPLANE_FLIGHT_KERNEL_API bool ValidateWater(const FWaterSnapshot&) noexcept;
 SEAPLANE_FLIGHT_KERNEL_API bool SampleWater(const FWaterSnapshot&, const FVec3& PositionWorldM,
     double SimulationTimeSeconds, FWaterSample&) noexcept;
-SEAPLANE_FLIGHT_KERNEL_API bool Evaluate(const FRigidState&, const FCommand&,
+// Propeller-point axial velocity includes live COM offset and body rotation.
+SEAPLANE_FLIGHT_KERNEL_API bool PropellerInflow(const FRigidState&, const FTuningSnapshot&, double& AxialMps) noexcept;
+SEAPLANE_FLIGHT_KERNEL_API bool Evaluate(const FRigidState&, const FCommand&, const SeaplanePowerplant::FOutput&,
     const FTuningSnapshot&, const FWaterSnapshot&, double SimulationTimeSeconds,
     double DeltaSeconds, FOutput&) noexcept;
 

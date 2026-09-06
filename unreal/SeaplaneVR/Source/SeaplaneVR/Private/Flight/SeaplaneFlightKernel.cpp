@@ -138,7 +138,8 @@ bool ValidateTuning(const FTuningSnapshot& D) noexcept
         D.MaxControlDeflectionDeg, D.MaxPitchTrim, D.PitchTrimPerSecond,
     };
     for (const float V : Values) if (!std::isfinite(V)) return false;
-    if (!Finite(D.HullHalfExtentM) || D.HullHalfExtentM.X<=0 || D.HullHalfExtentM.Y<=0 || D.HullHalfExtentM.Z<=0
+    if (!SeaplanePowerplant::Validate(D.Powerplant) || !Finite(D.PropellerStationM)
+        || !Finite(D.HullHalfExtentM) || D.HullHalfExtentM.X<=0 || D.HullHalfExtentM.Y<=0 || D.HullHalfExtentM.Z<=0
         || D.MassKg<=0 || D.WingAreaM2<=0 || D.WingSpanM<=0 || D.WingChordM<=0
         || D.AirDensity<=0 || D.CLAlphaPerRad<=0 || D.CLMax<=0 || D.CD0<0 || D.InducedK<0
         || D.CmQ>0 || D.ClP>0 || D.CnR>0
@@ -188,7 +189,17 @@ bool SampleWater(const FWaterSnapshot& W, const FVec3& PositionWorldM,
     return true;
 }
 
-bool Evaluate(const FRigidState& S, const FCommand& In, const FTuningSnapshot& D,
+bool PropellerInflow(const FRigidState& S, const FTuningSnapshot& D, double& AxialMps) noexcept
+{
+    AxialMps=0;
+    if (!ValidateRigidState(S) || !Finite(D.PropellerStationM)) return false;
+    const auto R=S.RotationBodyToWorld;
+    const auto Arm=Sub(D.PropellerStationM,InverseRotate(R,Sub(S.CenterOfMassWorldM,S.PositionWorldM)));
+    AxialMps=Add(InverseRotate(R,S.LinearVelocityWorldMps),Cross(InverseRotate(R,S.AngularVelocityWorldRadps),Arm)).X;
+    return std::isfinite(AxialMps);
+}
+
+bool Evaluate(const FRigidState& S, const FCommand& In, const SeaplanePowerplant::FOutput& Powerplant, const FTuningSnapshot& D,
     const FWaterSnapshot& Water, double SimulationTimeSeconds, double DeltaSeconds, FOutput& Out) noexcept
 {
     Out = {};
@@ -198,6 +209,10 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const FTuningSnapshot& D
     if (!ValidateWater(Water)) return Fail(EStatus::InvalidWater,Out);
     if (!std::isfinite(SimulationTimeSeconds) || !std::isfinite(DeltaSeconds) || DeltaSeconds<=0)
         return Fail(EStatus::InvalidTime,Out);
+    if (Powerplant.Status!=SeaplanePowerplant::EStatus::Ok || !std::isfinite(Powerplant.AppliedThrustN)
+        || !std::isfinite(Powerplant.MountReactionNm) || !std::isfinite(Powerplant.AngularMomentumKgm2ps))
+        return Fail(EStatus::InvalidPowerplant,Out);
+    Out.Powerplant=Powerplant;
     Out.RigidState=S;
     Out.SimulationTimeSeconds=SimulationTimeSeconds;
     Out.DeltaSeconds=DeltaSeconds;
@@ -209,12 +224,7 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const FTuningSnapshot& D
     const float Alpha=V>0.5f ? static_cast<float>(std::atan2(-Vb.Z,std::max(Vb.X,0.1))) : 0.0f;
     const float Beta=V>0.5f ? static_cast<float>(std::atan2(Vb.Y,std::max(Vb.X,0.1))) : 0.0f;
     FVec3 ForceB{},MomentB{};
-    float Thrust=0;
-    if (In.bEngine)
-    {
-        const float Falloff=1.0f-D.ThrustFalloff*std::clamp(V/std::max(D.ThrustVRefMps,1.0f),0.0f,1.0f);
-        Thrust=In.Throttle*D.ThrustMaxN*std::max(Falloff,0.1f);
-    }
+    const float Thrust=static_cast<float>(Powerplant.AppliedThrustN);
     ForceB=Add(ForceB,{Thrust,0,0});
     float Lift=0;
     if (V>0.5f)
@@ -327,7 +337,13 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const FTuningSnapshot& D
             Out.WettedAreaM2+=P.WettedAreaM2;
         }
     }
-    const FVec3 TorqueB{D.RollTorqueSign*MomentB.X,D.PitchTorqueSign*MomentB.Y,D.YawTorqueSign*MomentB.Z};
+    // Physical cross products use angular-vector axes directly. Aerodynamic
+    // coefficient sign conversion applies only to MomentB, exactly once.
+    const auto PropArm=Sub(D.PropellerStationM,InverseRotate(Rotation,Sub(S.CenterOfMassWorldM,S.PositionWorldM)));
+    Out.PowerplantTorqueBodyNm=Sub(Add(Cross(PropArm,{Powerplant.AppliedThrustN,0,0}),{Powerplant.MountReactionNm,0,0}),
+        Cross(Wb,{Powerplant.AngularMomentumKgm2ps,0,0}));
+    const FVec3 TorqueB=Add({D.RollTorqueSign*MomentB.X,D.PitchTorqueSign*MomentB.Y,D.YawTorqueSign*MomentB.Z},
+        Out.PowerplantTorqueBodyNm);
     Out.ForceWorldN=Add(Rotate(Rotation,ForceB),Out.HydroForceWorldN);
     Out.TorqueWorldNm=Add(Rotate(Rotation,TorqueB),Out.HydroTorqueWorldNm);
     Out.AirspeedMps=V; Out.AlphaRad=Alpha; Out.BetaRad=Beta; Out.ThrustN=Thrust; Out.LiftN=Lift;

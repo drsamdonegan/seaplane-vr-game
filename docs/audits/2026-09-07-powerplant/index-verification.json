@@ -1,0 +1,628 @@
+{
+  "result": "PASS",
+  "scope": "all manifest payloads match disk and actual Git-index bytes",
+  "count": 124,
+  "bytes": 33811115,
+  "files": [
+    {
+      "path": "raw/gates/mcp/p3-engine-20260907-end-1/receipt.json",
+      "sha256": "de87dd8239094931d40dfa4917bfd4779df33d07d132b55468be71f62e119482",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/mcp/p3-engine-20260907-inspect-1/receipt.json",
+      "sha256": "6ac2e8af38ea6655d60a5c6dbbfec81c2977d1997eb99da610c3109b62e48547",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/mcp/p3-engine-20260907-world-1/L_IslandJourney_V1-world.json",
+      "sha256": "15fd346ffa8493faf2ee88fa336b4a75a060aeb3ae64008116f6285fa8566c2f",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/mcp/p3-engine-20260907-world-1/L_JourneyGangwayFixture-world.json",
+      "sha256": "1ff6f94e58f65e62d5ef510fcfdccd4e5ec38830c4ba97ae9df52d0e65ada450",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/mcp/p3-engine-20260907-world-1/result.json",
+      "sha256": "9525c104e38a1136fde5340ece6dde2975c56d1de518207dc0c84146864dbd8b",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/adapter-1/index.html",
+      "sha256": "175cb8553a1df1d901f371e50f9846d2e3f7d86030c04aa9bbbb838ed708f6c6",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/adapter-1/index.json",
+      "sha256": "55fed4508dc4ef65be04f7510e43cbf333431c5c16ad87c0a525f4614de7c37b",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/adapter-1.log",
+      "sha256": "540f6287b56c1e7634089785692e3fe5a5f070e02ece22f2129988b806ae8698",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/archive-failed-1.log",
+      "sha256": "eaa228f26c94fae160c26b168a33f525d60f336b547cf803df09719718d0d63a",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/archive-failed-2.log",
+      "sha256": "2c3dbd7e29778ff6bb1ddaac4dd113576b1c10e4f44f00cf00e370b6a9cb273b",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/archive-failed-3.log",
+      "sha256": "2b7c176f366e3727e01c39af59f80a85d3e2c48181cb4a19ace3e3825a2ddb50",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/archive-source-1.py",
+      "sha256": "fdf4bed957aca01509be1c83457d4763b8dee982db22efeec2c32557ab7f1e32",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/archive-source-2.py",
+      "sha256": "fe13df7aa0b681d14dfcb2d18a4d71ef204d534793412daa6e2552f6f940ffbd",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/archive-source-3.py",
+      "sha256": "514d7be31f8adc55f819872561ffc481445c3a24deaa0e74561f7b6435ec675c",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/archive.py",
+      "sha256": "fe13df7aa0b681d14dfcb2d18a4d71ef204d534793412daa6e2552f6f940ffbd",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/archive_continue.py",
+      "sha256": "514d7be31f8adc55f819872561ffc481445c3a24deaa0e74561f7b6435ec675c",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/archive_finish.py",
+      "sha256": "5bea036988be0db6a7be9e62cead29ad770914c45250d8b526ac577e5763947f",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/attempts.json",
+      "sha256": "2d4b84f3299cbcf5768ae7f80b818870c18bc71156d238a542beda8d531a51c2",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/build-1.log",
+      "sha256": "e5269089f2b9b38e0fc9403c9e67bbe49b24cd112aa94c62ab3cacb8fa8f9bc4",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/build-2.log",
+      "sha256": "574421474803333e9dd2bf8eee85509be314a24979781c45b2ea089f2dd0e46e",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/build-3.log",
+      "sha256": "152654f25ef594e2a71d8a9c1482884b3c3843612250a1896bb9948313fbbdbd",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/build-input-1.json",
+      "sha256": "73831b6d44e9ae3cfcc01a53217305e0cb74f3b996f4fd622b453c86849adb80",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/build-input-2.json",
+      "sha256": "fd35979643472709424b1e6f06a10b9200fda9d37850a2ab6d03815af936c89e",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/build-input-3.json",
+      "sha256": "ec864659227e134ccebd9e37812f61a3dae4a2d79a9ad3ba1052d4a4b15e4dd9",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/build-proof-1.json",
+      "sha256": "cc6682d0110932f2d0f8470db500fae15cfe23ef60294b2b08c454905566452a",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/build-proof-2.json",
+      "sha256": "5f7e117dd32415253fdb814057b504e86b803dc8c37b65a38a71e833a167fa81",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/build-proof-3.json",
+      "sha256": "1329f17f86c3701a2405d69432b60859153e2723769c6698eba3a05c730b1a98",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/content-final.json",
+      "sha256": "803ea8f936815ebcd334055afaa5d6ce6ca61746233e673adc4e4f9ea3902ad1",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/design-binding-1.json",
+      "sha256": "6681b7031dc10565b6a4e53f6bfb040bfb2764237eac54ecdcabea0f421d159f",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-1/editor-process.json",
+      "sha256": "d1cc85d569173d24350441c4f116bdcfb66f0d11181f8d752415ca23a261616d",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-1/editor.log",
+      "sha256": "fda724adfac216a5c9839fce0c3f9a05849e1b0a31c2e6dc96c7cfdc57be49f4",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-exit-1.json",
+      "sha256": "7a97b66ba09db019c63ae85d333cbd148d0a592dbfcc3eb7d68283c99c02be77",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-start-1.log",
+      "sha256": "bf1e39f0bd3d6c4f1deee5f8785a2629a832654452f4627fd37c90fb9a9af64a",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-1/index.html",
+      "sha256": "175cb8553a1df1d901f371e50f9846d2e3f7d86030c04aa9bbbb838ed708f6c6",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-1/index.json",
+      "sha256": "b14587528813ec9b7a872e3e78a5255594740e425fe03574931ec9eb2374b457",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-1-editor.stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-1-editor.stdout.log",
+      "sha256": "4fc2790005a01b3fbeaada0fdfbbeb1294792a06801944d20b8422fe1a9ec780",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-1-evidence.json",
+      "sha256": "e7db710294926f1ee3c801aabf8457379a2b8dc3bf077e5f0e2b10ac0eb1d329",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-1.log",
+      "sha256": "2c99d84eef7dbe3d2260b6904e3b8cbf43a2b48c2517d80e5d266a9862c64f0b",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-2/index.html",
+      "sha256": "175cb8553a1df1d901f371e50f9846d2e3f7d86030c04aa9bbbb838ed708f6c6",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-2/index.json",
+      "sha256": "d82351d70cb9ff029bf64d0bc0092026e87785b55b182d38cdb62e071a72c67a",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-2-evidence.json",
+      "sha256": "b67bce875e69dd9353a6b0f8df7e9786d082cec7f8d3953574cb188d4288c109",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-2-stderr.log",
+      "sha256": "56a193986bc6e98e3dc0e6df065eb71362a438a0fc2cd778f03b9d8f6fa4cbd4",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-2-stdout.log",
+      "sha256": "c600ef1e3178a1ba8b3ca6d483b3fa167984f6f994c44f2b6d2a6f0d772a41ad",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/editor-suite-2.log",
+      "sha256": "2c99d84eef7dbe3d2260b6904e3b8cbf43a2b48c2517d80e5d266a9862c64f0b",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/final-build-validation.log",
+      "sha256": "9891868bd2a20609be9dc49c776e57648911c462cb8c053884dd2cc9082f1d40",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/flight-component-1/index.html",
+      "sha256": "175cb8553a1df1d901f371e50f9846d2e3f7d86030c04aa9bbbb838ed708f6c6",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/flight-component-1/index.json",
+      "sha256": "a4b6bde9815b0e5815da8bf2c4b4d32e2118097315d661a70c8af45ccf652fa1",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/flight-component-1.log",
+      "sha256": "774ae072b71ef96dd1d1c79c9a5e0bf8cd79d484b157c321a81dc2a88027e2bc",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/flight-component-2/index.html",
+      "sha256": "175cb8553a1df1d901f371e50f9846d2e3f7d86030c04aa9bbbb838ed708f6c6",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/flight-component-2/index.json",
+      "sha256": "421a9f9f7d2572bc482f5de6f53fcdf8f04a3479edda85cf843f233505cb5a54",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/flight-component-2.log",
+      "sha256": "06587d5aad647ede8309be202c89501188e62ab9f46f4e65613d7eaa6d46f2bd",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/freshness.py",
+      "sha256": "4d971666f9a22ed85e566bd80414d264cf897d90c5051d33e9d55ba0bbaa5886",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/integrate.py",
+      "sha256": "ed940fa8a35c978725ebb497ad308ab286eb6c985c39d599fa16bc3b90eda377",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-1/build.log",
+      "sha256": "aeec89489ddd97e563bab3a78984cf7d7a1981156dd456bae778367a28abdb98",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-1/powerplant-probe.exe",
+      "sha256": "19d56b1bf0b80268d4a1d09d3a1e8355f2316e78eae67103befb22ea7b3c4160",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-1/powerplant_probe.obj",
+      "sha256": "d0f5e534490c57ae6cf4640d9ee9ff3ce0504c06c1f5752a9a380424c9f8001d",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-1/result.log",
+      "sha256": "808ba80fc5c09979b9831498810db3dd02f83cb4914f0617eb5e59db6a5a1632",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-1/SeaplanePowerplant.obj",
+      "sha256": "765476b75e2ca09fae93227645ac8cd68c1ce32d12aad34316c1ba96eac99898",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-1/source-powerplant_probe.cpp",
+      "sha256": "eccb3a5abdec41456fcc216ee637d71c229f08de733d0431f465c786c5d9c097",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-1/source-SeaplanePowerplant.cpp",
+      "sha256": "7496445d0700ee239f8c40e5fb97d4ea189cc6d7542b4154a611777bb575ff4d",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-1/source-SeaplanePowerplant.h",
+      "sha256": "fea9ecfe5b1990cd8e27de658cc83f3d8ffc9811717f2b93c9394019059cf6fd",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-1/trajectory.csv",
+      "sha256": "a9dc6821130ded780ab083b4531cae7d894a7b21015c31ec877d8b9c74843921",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-2/build.log",
+      "sha256": "aeec89489ddd97e563bab3a78984cf7d7a1981156dd456bae778367a28abdb98",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-2/powerplant-probe.exe",
+      "sha256": "6d4f33c9ed4bd342152c55fb182cc4b57ecdbaa534e54df47fd545a83b297845",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-2/powerplant_probe.obj",
+      "sha256": "ddbfdd35574c9780484a664d79f1547dbfde5a31aacdadc6521ffd3b9d587388",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-2/result.log",
+      "sha256": "10a41e8de9153163bcf6a6ac25f6fbdcc786c7dc65357f41c978a1477af18829",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-2/SeaplanePowerplant.obj",
+      "sha256": "246dcf61171da27dd3c07001f867d873cebc91ed83b9680068ff654d98425fbc",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-2/source-powerplant_probe.cpp",
+      "sha256": "6cf1278f58d2f3bc604f9077d62f09dba93068361c816cd92ae4c36da53bce64",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-2/source-SeaplanePowerplant.cpp",
+      "sha256": "4038181167677cfbe54334ed2218ba70d54a7a7d406ad9b0dd75e6d18466ba7e",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-2/source-SeaplanePowerplant.h",
+      "sha256": "17cbbea302186db2136f863999460191e56c533bc86bd3fe4795635fc0495f5a",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-2/trajectory.csv",
+      "sha256": "102471ddb34c71e65038586e0d3e7c5662bf5bfcfbc066fc69efbc449f355c88",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-3/build.log",
+      "sha256": "aeec89489ddd97e563bab3a78984cf7d7a1981156dd456bae778367a28abdb98",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-3/powerplant-probe.exe",
+      "sha256": "6af916356cb8f9746c39a822540aa5dd9274ddcb20c948c95a0ea652309faf1f",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-3/powerplant_probe.obj",
+      "sha256": "efa3d051871d4e0c109d6b3539862920fccf36dcf3601b51d84c94a737fd88d4",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-3/result.log",
+      "sha256": "10a41e8de9153163bcf6a6ac25f6fbdcc786c7dc65357f41c978a1477af18829",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-3/SeaplanePowerplant.obj",
+      "sha256": "258ac890da93cdd9de1454f7a2fe14606366558ee2b32b01c1329ea54e67abc8",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-3/source-powerplant_probe.cpp",
+      "sha256": "6cf1278f58d2f3bc604f9077d62f09dba93068361c816cd92ae4c36da53bce64",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-3/source-SeaplanePowerplant.cpp",
+      "sha256": "4038181167677cfbe54334ed2218ba70d54a7a7d406ad9b0dd75e6d18466ba7e",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-3/source-SeaplanePowerplant.h",
+      "sha256": "b327e71f8fa3cd324d4aac5186d0bf3bbb9bbaecd80741fd115032adf5cd6970",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/kernel-3/trajectory.csv",
+      "sha256": "f39dc00d97064ceede4c38a46e45f5573942761b3c90330fcd9c250b5ec0bea8",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/mcp-data-1.json",
+      "sha256": "b14de798ccbe2835cd40644583d637ef85ad959d05fec513430a3beaf4e7613c",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/mcp-describe-builders-1.log",
+      "sha256": "b8a8814fbb6b11881d899bea096b3208be74e3382745b4be8115417d81a8074c",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/mcp-describe-object-1.log",
+      "sha256": "e4a310389de604893a03ac5e57215e3624288e3ac5ba14356ca2cff876a1e569",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/mcp-end-1.log",
+      "sha256": "0657511f6d1fc642d08b38269f0d25a826ffb714157bff600f2e8c782da366eb",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/mcp-inspect-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/mcp-inspect-2.log",
+      "sha256": "99716475ecf0eaa0d8b5b34fcc13747e00dcac0c614c2fd7438d58af137b4e16",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/mcp-list-1.log",
+      "sha256": "6d79467f8d11cb6a4e2d0c28d0882be14b05582d738e656e4de32b2b196f11a1",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/mcp-world-1.log",
+      "sha256": "5a2c0af78fad611afe12a036d792cc8ae6b6d63be898dc67534cd0efcaa368c1",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/process-end.json",
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/refine.py",
+      "sha256": "c31b336ef610dcaf83b12bbdf3d1ae7df44b253d0ffddb05d170d158819d5af0",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/tests_migrate.py",
+      "sha256": "3901363d5e04213110431e7a1bb1a3fae1fac4d9c20252ec174aa6f20e3d2af2",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/torque-1/index.html",
+      "sha256": "175cb8553a1df1d901f371e50f9846d2e3f7d86030c04aa9bbbb838ed708f6c6",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/torque-1/index.json",
+      "sha256": "83cca2fadceb8d63e191b6836e6e45a7eabe4ebf362d018ca2fa0f6dec2065fc",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/torque-1.log",
+      "sha256": "1a4dc6085a1e97b165023f12fdb70fc9d1b99b541b6ee36a03a308910d1be193",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/update-docs-2.log",
+      "sha256": "41fa9195b45275dc47b540ae3a0227530213eac60f7f34e8186f6fe0f25b590e",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/update_docs.py",
+      "sha256": "033590415130d081e871f042f2a8caf6a8f4464b4c25779f28430ed8cdbe2d65",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/gates/p3-powerplant/update_docs_continue.py",
+      "sha256": "e2604927266fcf2dc61847e5bf063105a87e30f9243d6f0e7087178632295ec7",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/unreal/SeaplaneVR/Saved/Automation/ChaosAdapterSpike-318E23A64953A9EE6C2DA8972FA41F67.json",
+      "sha256": "722b4eca80a1ed2021d8d8edf4b9b4595df0944a81fe16a4dd9a6cfec7f14437",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/unreal/SeaplaneVR/Saved/Automation/ChaosAdapterSpike-81A0B43F4103474BABCC35B3C11E5C15.json",
+      "sha256": "cf807f8add0f5b651443c3c3602b236e1f99054472870280b1729ec7029d8d50",
+      "storage": "ordinary"
+    },
+    {
+      "path": "raw/unreal/SeaplaneVR/Saved/Automation/ChaosAdapterSpike-B9D5CC97416603D1426BF3883E51C0DF.json",
+      "sha256": "dcbac659a506aea45ea14cac01b1a2cf07f6f149dfa6c62f7a2a239c6a2a6c63",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/docs/PSVR2_UNREAL_IMPLEMENTATION_PLAN.md",
+      "sha256": "576060225a8c947b7c305b280d1a6898eb5e3816100e35cb3326c061a671fe32",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/docs/vr/powerplant-v1.json",
+      "sha256": "ece722f35f76ae325c686cfcf11ca68b7660f45212afb86731b8530df0992e45",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/docs/vr/POWERPLANT_IMPLEMENTATION.md",
+      "sha256": "809dc90c6945647549b41f8d7d78edc955e0148d04d6d431f67d054d685cc77f",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/BuildScripts/Engineering/powerplant_probe.cpp",
+      "sha256": "6cf1278f58d2f3bc604f9077d62f09dba93068361c816cd92ae4c36da53bce64",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/BuildScripts/Engineering/validate_powerplant_binding.py",
+      "sha256": "2f28500a792aae8f439b4fb59d02bc07d7ac1731c3547d5da0f5279c00d2e431",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneChaosAdapter.cpp",
+      "sha256": "8e356ab275a3f89c56b7e4ada59710c386824b69c0b4ab2a8d1c79a12e0c3371",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp",
+      "sha256": "ab93b5869adaa0d9c78ee0a8d183966083150a32afbbdd9b1ff887698e5f2728",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightRuntime.cpp",
+      "sha256": "ec68fbe6aa2dc6c05009e4269189cdcc860f94d44bbd07874b56f26326890ed1",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightSnapshots.cpp",
+      "sha256": "14a1ff31924019c92f6d6394de3f46e40e0183159ab83d67b0629f0cbe2f960d",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplanePowerplant.cpp",
+      "sha256": "4038181167677cfbe54334ed2218ba70d54a7a7d406ad9b0dd75e6d18466ba7e",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/RecoveryWorldSubsystem.cpp",
+      "sha256": "dd04ad9feaaf3deaace45ceb3afc9c1f8463a6f7695e11e8d9153af26dc1578e",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneAircraftPresentationComponent.cpp",
+      "sha256": "3a2c263ba7cb288c852a04f10a3ec1787ad81c71eaf738b444d42df5cc114859",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyAircraft.cpp",
+      "sha256": "a39e14433f2d24728e9b2d57ab7dd86b2376b8546c647f42aa1520d145838a8b",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/VRExplorerCharacter.cpp",
+      "sha256": "54bdf794fcb1a546e3c70dea29da6abd068bb9e275f76d7c96930625b403611c",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h",
+      "sha256": "8e60c70aa47191aea3420483cb0eb15aae08e3f5bbae2c1884e6677634651adc",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneFlightKernel.h",
+      "sha256": "32998ea844bd4172fac9e39978355a0370abfedbf65f4bfde38dad15a0b2f3c6",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneFlightModelComponent.h",
+      "sha256": "e2224992549b1867b611bede23565c825c6978338ac5f69179f719494fac1781",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplanePhysicsCommandBridge.h",
+      "sha256": "bd86f40263e0500e2c4c3f4e8d6d1df15a7b600cbca5a64778904118c729e136",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplanePowerplant.h",
+      "sha256": "b327e71f8fa3cd324d4aac5186d0bf3bbb9bbaecd80741fd115032adf5cd6970",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneAircraftPresentationComponent.h",
+      "sha256": "17517b942172dd7bbe715621c48e941da1392b328eed0b5799fe70b430c7d3e9",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneChaosAdapterSpikeTest.cpp",
+      "sha256": "d07a1b8853e5626c9f76b8e90e24105197db25a7f03d59adf926d28caa6934c3",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplaneFlightRuntimeTest.cpp",
+      "sha256": "9fc127e21146a221f67dfc6dfa9c07de023fdc8ed46bf6fccad5cd3484e55449",
+      "storage": "ordinary"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Physics/SeaplanePowerplantTest.h",
+      "sha256": "c7a5ae6401d23d413593de902d0de977aed9041151a93e491c853d0bb2571374",
+      "storage": "ordinary"
+    }
+  ]
+}

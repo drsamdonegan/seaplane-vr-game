@@ -117,7 +117,7 @@ private:
         Commands.Read(Time, Controls);
         const bool bNewReset = Commands.Epoch != PreviousEpoch;
         if (Handle->ObjectState() == Chaos::EObjectStateType::Sleeping
-            && (bNewReset || !IsNeutral(Controls)))
+            && (bNewReset || !IsNeutral(Controls) || PowerplantState.OmegaRadps>0))
         {
             // Public internal proxy API uses the evolution's object-state helper;
             // never mutate the raw particle flag or its island list directly.
@@ -136,12 +136,21 @@ private:
         // A reset/invalid/expired command means neutral controls. Passive hydro/aero
         // still runs; reset is not an instruction to remove buoyancy or teleport a body.
         auto CandidateControls = ControlState;
+        auto CandidatePowerplant = PowerplantState;
+        SeaplanePowerplant::FOutput Powerplant;
+        double AxialSpeed=0;
         Kernel::FCommand AppliedControls;
+        // Neutral epochs cut fuel/start commands but preserve physical shaft
+        // momentum. Only a fresh body generation initializes the rotor at rest.
         if (!Kernel::AdvanceControls(Controls, Tuning, Dt, CandidateControls, AppliedControls)
-            || !Kernel::Evaluate(Body, AppliedControls, Tuning, Water, Time, Dt, Pending.Kernel)
+            || !Kernel::PropellerInflow(Body,Tuning,AxialSpeed)
+            || !SeaplanePowerplant::Advance(Tuning.Powerplant,Tuning.AirDensity,AxialSpeed,
+                AppliedControls.bEngine,AppliedControls.Throttle,Dt,CandidatePowerplant,Powerplant)
+            || !Kernel::Evaluate(Body, AppliedControls, Powerplant, Tuning, Water, Time, Dt, Pending.Kernel)
             || !FiniteVector(Pending.Kernel.ForceWorldN) || !FiniteVector(Pending.Kernel.TorqueWorldNm))
-        { Commands.Fault(EFault::InvalidKernelOutput); Pending.Kernel = {}; FinishMetadata(); return; }
+        { Pending.PowerplantStatus=Powerplant.Status; Commands.Fault(EFault::InvalidKernelOutput); Pending.Kernel = {}; FinishMetadata(); return; }
         ControlState = CandidateControls;
+        PowerplantState = CandidatePowerplant;
         Pending.PitchTrim = static_cast<float>(ControlState.PitchTrim);
         Pending.EffectivePitch = AppliedControls.Pitch;
         // Keep a sleeping, neutral body stable. Telemetry still describes a real
@@ -204,6 +213,7 @@ private:
                 Commands.Fault(EFault::BodyUnavailable);
             }
     }
+    SeaplanePowerplant::FState PowerplantState{};
     Kernel::FControlState ControlState{}; // solver thread only, lives for one body generation
     void FinishMetadata()
     {

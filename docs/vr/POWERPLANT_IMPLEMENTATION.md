@@ -1,10 +1,14 @@
 # Stateful powerplant migration
 
-Status: engineering preflight, 2026-09-06. The playable runtime still uses instantaneous
-thrust and a separate visual RPM proxy. This document records the required migration;
-it does not certify an implemented engine or change the product acceptance gates.
+Status: runtime candidate implemented, 2026-09-07. Production now uses solver-owned
+Off/Prime/Crank/Run/Stop, shaft inertia, blade-element/momentum loads, thrust-position
+moment, mount reaction and rotor angular momentum. The visible hub reads completed
+shaft phase/RPM. The authored tachometer remains INOP. Flight, water and visual
+acceptance remain open; the old force-model flight pass cannot accept this revision.
+See the [implementation audit](../audits/2026-09-07-powerplant/README.md) and
+[versioned estimated design](powerplant-v1.json). This is not a final aircraft design freeze.
 
-## Bound starting point
+## Historical preflight starting point (before this implementation)
 
 Read-only Unreal MCP in editor 11028 returned the actual production DataAsset:
 1,400 kg, density 1.225 kg/m³, 8,000 N maximum thrust, 0.5 falloff, 90 m/s reference
@@ -44,7 +48,52 @@ Unreal's positive Y angular-vector rotation pitches the nose down. Do not pass t
 physical cross product through the aerodynamic coefficient sign conversion twice.
 These are calculated loads, not observed aircraft rotations or a measured live COM.
 
-## Required implementation sequence
+## Implemented model and remaining work
+
+`FSeaplanePowerplantDesign` exposes versioned data on the assigned aircraft DataAsset.
+The immutable snapshot receives every torque/inertia/blade parameter before callback
+registration. Unreal MCP in editor30272 reads the actual production asset and confirms
+version1,450kW,1900 rated/600 idle RPM,12kg·m² inertia,2.4m diameter and physical
+-X rotation. These are inherited class defaults on the existing asset; no asset write
+was necessary. Both complete saved worlds/all1,079 Content packages are unchanged.
+The JSON identifies units, confidence, derivation and candidate review bounds.
+
+Eight radial midpoint elements use fixed geometric pitch, linear chord taper and
+bounded approximate section polars. A26-iteration bisection balances blade thrust
+with uniform axial momentum. Each sample checks shaft work minus axial disc work
+against dissipated profile work. A predictor/corrector integrates shaft torque and
+inertia; the aircraft receives interval-average loads once per actual solver step.
+The final shaft RPM/phase is separately published for presentation. No measured blade
+table, tip-loss/swirl model, full piston thermodynamics or aircraft calibration is claimed.
+
+The propeller inflow includes body angular velocity at its measured station and the
+live COM offset. Thrust-arm and gyroscopic cross products use physical angular-vector
+axes; only aerodynamic coefficient moments receive the existing sign conversion.
+Native free-body readback confirms the SI thrust/torque conversion and pitch/reaction
+signs using actual mass/COM/inertia. Full production mass/inertia and flight-envelope
+acceptance remain required.
+
+Ordinary switch-off and neutral epochs cut start/fuel commands while retaining shaft
+momentum and passive propeller loads. A neutral acknowledgement means commands are
+neutral, not that thrust or RPM is zero. Existing trim persists too. Spatial recovery
+retires the old body and creates a fresh generation with a stopped shaft; this remains
+an explicit nonphysical recovery under the existing fade, not normal engine stopping.
+Boarding/exit, gangway operation and mooring require the switch off, throttle zero and
+fresh completed shaft data with RPM≤5 and no Prime/Crank/Run state. A retained zero-RPM
+record fails closed if the solver clock advanced without publication. The actual
+producer-stall regression verifies refusal and recovery.
+
+Overspeed warning/fuel reduction are reported. Numerical domain/start-timeout/overspeed
+faults reject the entire candidate step with an explicit powerplant status; no force
+is silently capped into a successful flight result. The non-reversing crank boundary
+also reports its reaction. Body motion is never overwritten by the engine.
+
+Remaining: actual moving hub/tachometer pixels and stereo, authored sixth needle and
+RPM legends through Blender/Unreal MCP, complete production mass/inertia/trim/water
+and flight revalidation, realistic tracked cockpit operation, audio/VFX and current
+packaged PSVR2 journey. Existing parked campaign caps remain binding.
+
+## Migration checklist and acceptance requirements
 
 1. Version the powerplant design data. Supply documented estimates or sourced values
    for the brake torque/power curve, idle/rated/redline speed, starter torque and
