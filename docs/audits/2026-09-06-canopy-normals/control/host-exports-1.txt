@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\verify_canopy_normals.py", line 84, in <module>
+    print(json.dumps(native(args.receipt) if args.receipt else exports()))
+                                                               ^^^^^^^^^
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\verify_canopy_normals.py", line 31, in exports
+    parser=module('_canopy_fbx',ROOT/'docs/audits/2026-09-05-navigation-foliage-lods/verify_exports.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\verify_canopy_normals.py", line 15, in module
+    s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "C:\Users\User\Desktop\seaplane-vr-game\docs\audits\2026-09-05-navigation-foliage-lods\verify_exports.py", line 6, in <module>
+    sys.path.insert(0,str(ROOT/'scripts/aircraft'));import verify_secondary_fbx as H
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'verify_secondary_fbx'

@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib.util; p='C:/Users/User/Desktop/seaplane-vr-game/scripts/game/export_canopy_normals.py'; s=importlib.util.spec_from_file_location('_canopy_export1',p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); result=m.main(0,1)"
+  }
+}

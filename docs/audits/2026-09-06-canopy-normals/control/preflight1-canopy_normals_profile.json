@@ -1,0 +1,12 @@
+{
+  "schema": "canopy-normals-v1",
+  "source": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/RetainedFoliage_LODs.blend",
+  "source_sha256": "cd76d3aa0aec85c6c0c980fc9a959537a7e9d2223a6de5b925bb602105a8cbcb",
+  "plan": "docs/audits/2026-09-05-navigation-foliage-native-plan/native-contract.json",
+  "plan_sha256": "8f6f37e54a2f49141164ec57b94a68dd667d16fb6ebd6ada723b19752ecb6150",
+  "destination": "artifacts/environment/canopy-normals-v1/cycle-1",
+  "minimum_closed_lobe_polygons": 12,
+  "minimum_lobe_axis_ratio": 0.08,
+  "normal_algorithm": "Angle-weighted vertex normals within each closed leaf-only connected component; preserve original normals and smooth flags on every other polygon.",
+  "scope": "All21 existing prototypes/LOD0-3; normals only. No vertex, topology, material, UV, colour, object transform, instance or bounds change."
+}

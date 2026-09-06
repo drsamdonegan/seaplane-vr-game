@@ -1,0 +1,1 @@
+{"tool": "execute_blender_code", "arguments": {"code": "import importlib.util\nfrom pathlib import Path\np=Path('C:/Users/User/Desktop/seaplane-vr-game/scripts/game/author_canopy_normals.py')\ns=importlib.util.spec_from_file_location('_canopy_normals_author',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nresult=m.main('INSPECT')\n"}}

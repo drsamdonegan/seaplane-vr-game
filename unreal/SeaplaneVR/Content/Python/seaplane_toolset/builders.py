@@ -775,6 +775,36 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def canopy_normals_scene(mode: str, run_id: str) -> str:
+        """Fixed21 HISM normal derivative BEGIN/APPLY/CHECK/RESTORE/SAVE/AUDIT/FINISH; full-scene and cluster readback."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_canopy_normals_scene', SCRIPT_ROOT / 'apply_canopy_normals.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def canopy_normals_import(mode: str, run_id: str, start: int = 0, count: int = 1) -> str:
+        """Fixed saved canopy-normal derivative PREFLIGHT/IMPORT/AUDIT, source/render readback; no scene assignment."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_canopy_normals_import', SCRIPT_ROOT / 'import_canopy_normals.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id, start, count)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def canopy_lod_probe(mode: str, run_id: str) -> str:
         """Temporary full-detail foliage BEGIN/FORCE/RESTORE/FINISH diagnostic, no asset or map saves."""
         _identifier(run_id)

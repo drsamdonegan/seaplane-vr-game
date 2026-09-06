@@ -12,7 +12,7 @@ class SEAPLANEVRTESTS_API USeaplaneFoliagePilotAuditLibrary final : public UBlue
 {
     GENERATED_BODY()
 public:
-    // Exactly 21 frozen originals LOD0 or their 21 FoliageRuntime_V1 derivatives LOD0..3.
+    // Exactly21 frozen originals LOD0 or FoliageRuntime_V1/CanopyNormals_V1 derivatives LOD0..3.
     // Writes fresh corner and per-triangle material evidence below Saved/FoliagePilot.
     UFUNCTION(BlueprintCallable, Category="SeaplaneVR|Audit")
     static FString ExportFoliagePilotMeshReadback(UStaticMesh* Mesh, int32 LodIndex, const FString& RunId);

@@ -10,6 +10,9 @@
 #include "Misc/Paths.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#endif
 
 #if WITH_EDITOR
 #include "MeshDescription.h"
@@ -62,6 +65,45 @@ static int32 FoliageIndex(const FString& Name)
     return INDEX_NONE;
 }
 
+enum class EFoliageReadbackScope { Invalid, Original, Runtime, CanopyNormals };
+
+static EFoliageReadbackScope FoliageReadbackScope(const FString& Path, const FString& Name)
+{
+    if (FoliageIndex(Name) == INDEX_NONE) return EFoliageReadbackScope::Invalid;
+    const FString Suffix = Name + TEXT(".") + Name;
+    if (Path == TEXT("/Game/Generated/Island/Foliage/") + Suffix) return EFoliageReadbackScope::Original;
+    if (Path == TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/") + Suffix) return EFoliageReadbackScope::Runtime;
+    if (Path == TEXT("/Game/SeaplaneVR/Island/CanopyNormals_V1/") + Suffix) return EFoliageReadbackScope::CanopyNormals;
+    return EFoliageReadbackScope::Invalid;
+}
+
+#if WITH_DEV_AUTOMATION_TESTS
+// Tool-only coverage; the mandatory SeaplaneVR product test inventory is unchanged.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneFoliageCollectorScope,
+    "SeaplaneTools.FoliageCollectorScope", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FSeaplaneFoliageCollectorScope::RunTest(const FString& Parameters)
+{
+    const TCHAR* Roots[]{TEXT("/Game/Generated/Island/Foliage/"),
+        TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/"), TEXT("/Game/SeaplaneVR/Island/CanopyNormals_V1/")};
+    const EFoliageReadbackScope Scopes[]{EFoliageReadbackScope::Original, EFoliageReadbackScope::Runtime, EFoliageReadbackScope::CanopyNormals};
+    for (const TCHAR* Prototype : FoliageNames)
+    {
+        const FString Name(Prototype);
+        for (int32 I = 0; I < UE_ARRAY_COUNT(Roots); ++I)
+        {
+            const FString Path = FString(Roots[I]) + Name + TEXT(".") + Name;
+            TestTrue(TEXT("Exact known asset accepted in its distinct scope"), FoliageReadbackScope(Path, Name) == Scopes[I]);
+            TestTrue(TEXT("Forged object identity refused"), FoliageReadbackScope(Path, Name + TEXT("_OTHER")) == EFoliageReadbackScope::Invalid);
+            TestTrue(TEXT("Subobject refused"), FoliageReadbackScope(Path + TEXT(":Other"), Name) == EFoliageReadbackScope::Invalid);
+            TestTrue(TEXT("Subfolder refused"), FoliageReadbackScope(FString(Roots[I]) + TEXT("Other/") + Name + TEXT(".") + Name, Name) == EFoliageReadbackScope::Invalid);
+        }
+    }
+    TestTrue(TEXT("Unknown matching name refused"), FoliageReadbackScope(TEXT("/Game/SeaplaneVR/Island/CanopyNormals_V1/OTHER.OTHER"), TEXT("OTHER")) == EFoliageReadbackScope::Invalid);
+    TestTrue(TEXT("Empty identity refused"), FoliageReadbackScope(TEXT(""), TEXT("")) == EFoliageReadbackScope::Invalid);
+    return true;
+}
+#endif
+
 static FString ExportMeshReadback(
     UStaticMesh* Mesh, int32 LodIndex, const FString& RunId)
 {
@@ -78,9 +120,10 @@ static FString ExportMeshReadback(
     const FString MeshPath = Mesh->GetPathName();
     const FString PrototypeName = Mesh->GetName();
     if (FoliageIndex(PrototypeName) == INDEX_NONE) return Fail(TEXT("unknown frozen prototype"));
-    const bool bOriginal = MeshPath == TEXT("/Game/Generated/Island/Foliage/") + PrototypeName + TEXT(".") + PrototypeName;
-    const bool bDerivative = MeshPath == TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/") + PrototypeName + TEXT(".") + PrototypeName;
-    if (!(bOriginal || bDerivative))
+    const EFoliageReadbackScope Scope = FoliageReadbackScope(MeshPath, PrototypeName);
+    const bool bOriginal = Scope == EFoliageReadbackScope::Original;
+    const bool bCanopyNormals = Scope == EFoliageReadbackScope::CanopyNormals;
+    if (Scope == EFoliageReadbackScope::Invalid)
         return Fail(TEXT("mesh outside explicit collector scope"));
     if (bFoliagePilot && (LodIndex < 0 || LodIndex > (bOriginal ? 0 : 3)))
         return Fail(TEXT("LOD outside fixed foliage pilot scope"));
@@ -217,7 +260,7 @@ static FString ExportMeshReadback(
         return Fail(TEXT("nonfinite attributes or non-unit imported normals"));
     const FString Directory = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()
         / TEXT("FoliagePilot") / RunId);
-    const FString Prefix = bFoliagePilot ? (bOriginal ? TEXT("original_") : TEXT("derivative_")) : TEXT("");
+    const FString Prefix = bOriginal ? TEXT("original_") : bCanopyNormals ? TEXT("normals_") : TEXT("derivative_");
     const FString Stem = Prefix + FString::Printf(TEXT("%s_LOD%d"), *Mesh->GetName(), LodIndex);
     const FString File = Directory / (Stem + TEXT(".bin"));
     const FString MaterialFile = Directory / (Stem + TEXT(".materials.bin"));
@@ -239,7 +282,7 @@ static FString ExportMeshReadback(
     {
         Facts->SetStringField(TEXT("schema"), TEXT("foliage-pilot-native-v1"));
         Facts->SetStringField(TEXT("run_id"), RunId);
-        Facts->SetStringField(TEXT("role"), bOriginal ? TEXT("original") : TEXT("derivative"));
+        Facts->SetStringField(TEXT("role"), bOriginal ? TEXT("original") : bCanopyNormals ? TEXT("normals_derivative") : TEXT("derivative"));
         Facts->SetStringField(TEXT("material_file"), MaterialFile);
         Facts->SetArrayField(TEXT("material_slots"), SlotFacts);
         Facts->SetArrayField(TEXT("render_sections"), SectionFacts);
@@ -294,7 +337,8 @@ FString USeaplaneFoliagePilotAuditLibrary::InspectFoliageHism(UHierarchicalInsta
     if (!Mesh || FoliageIndex(Mesh->GetName()) == INDEX_NONE) return Fail(TEXT("unknown frozen prototype"));
     const FString Name = Mesh->GetName();
     const int32 Index = FoliageIndex(Name);
-    if (Mesh->GetPathName() != TEXT("/Game/SeaplaneVR/Island/FoliageRuntime_V1/") + Name + TEXT(".") + Name
+    const EFoliageReadbackScope Scope = FoliageReadbackScope(Mesh->GetPathName(), Name);
+    if ((Scope != EFoliageReadbackScope::Runtime && Scope != EFoliageReadbackScope::CanopyNormals)
         || Component->GetWorld()->GetPathName() != TEXT("/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1")
         || Component->GetOwner()->Tags.Num() != 1
         || !Component->GetOwner()->ActorHasTag(FName(*(TEXT("navruntime:foliage:") + Name))))

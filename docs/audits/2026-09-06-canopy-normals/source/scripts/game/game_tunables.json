@@ -1,0 +1,162 @@
+{
+  "_schema_version": 1,
+  "foliage_draw_distance_profile": "scripts/game/canopy_distance.json",
+  "foliage_palette_profile": "scripts/game/canopy_palette.json",
+  "foliage_normals_profile": "scripts/game/canopy_normals.json",
+  "_foliage_normals_note": "Saved Pass3.F closed-lobe normal overlay:21 CanopyNormals_V1 meshes/all4LODs, same18367 placements, palette and0/220000cm culls. See docs/audits/2026-09-06-canopy-normals. Coarse cards/silhouette, ground, moving/stereo/cost and clean-clone reproduction remain open.",
+  "_foliage_palette_note": "Saved Pass3.F palette overlay: two cloned leaf-tone materials, 28 role assignments on the existing 21 groups. See docs/audits/2026-09-06-canopy-palette. Historical placement mapping remains frozen; no clean-clone rebuild or full visual acceptance claim.",
+  "_foliage_draw_distance_note": "Production applies the profile's candidate_end_cm after the historical foliage_runtime_v1 placement baseline. Pass3.F saved/fresh verified220000cm; no fade, moving-pop or device-budget acceptance. See docs/audits/2026-09-06-canopy-distance.",
+  "foliage_runtime_v1": {
+    "screen_sizes": [1, 0.15, 0.05, 0.01],
+    "start_cull_distance_cm": 0,
+    "end_cull_distance_cm": 150000,
+    "collision_profile": "NoCollision",
+    "cast_shadow": true,
+    "scale": [1, 1, 1],
+    "instancing_seed": 42173
+  },
+  "_decision": "P0.C1 one immutable game light rig; bearing 92 is the deliberate 180-degree consequence flip from the accepted A3 map's measured bearing 272",
+  "_provenance": {
+    "legacy_grade": "tools/unreal_art/g_final.json",
+    "legacy_raw_ue_rotation": {
+      "pitch_deg": -55.0,
+      "yaw_deg": 15.0
+    },
+    "legacy_rotation_as_canonical_sun": {
+      "bearing_deg": 285.0,
+      "elevation_deg": 55.0
+    },
+    "accepted_a3_map_sun_readback": {
+      "bearing_deg": 272.0,
+      "elevation_deg": 62.0,
+      "map_sha256": "4BFB4BE73492436FBCA84FF43DEE2FA33AC41708FE987620F710A4F5372C5DD9"
+    },
+    "cove_reference": "Seaplanes/docs/reference/ideal/ideal-02-cove-from-water.png"
+  },
+  "mooring": {
+    "source": "artifacts/island/island-6a94452fb58f8072 plus scripts/17_lagoon_props.py",
+    "basis_blender_to_unreal": "(x, y, z) metres -> (x, -y, z) * 100 centimetres",
+    "pier_shore_m_blender": [5.2, 44.0, 1.34],
+    "pier_water_end_m_blender": [0.0, 33.9, 1.34],
+    "offset_beyond_water_end_m": 15.0,
+    "aircraft_forward_axis": "+X",
+    "location_cm_unreal": [-686.619, -2056.375, -3.333],
+    "rotation_deg_rpy_unreal": [0.0, 0.0, 117.242],
+    "root_z_note": "flat-water equilibrium from the current 1400 kg/four-probe Pass-0 model"
+  },
+  "sun": {
+    "bearing_deg": 92.0,
+    "diagnostic_flip_bearing_deg": 272.0,
+    "elevation_deg": 62.0,
+    "intensity_lux": 10.0,
+    "temperature_k": 5800.0,
+    "source_angle_deg": 0.55,
+    "cascades": 3,
+    "shadow_distance_m": 1200.0,
+    "csm_resolution": 2048
+  },
+  "skylight": {
+    "intensity": 1.0,
+    "real_time_capture": false,
+    "source": "captured_scene",
+    "distance_threshold_m": 500.0
+  },
+  "sky_dome": {
+    "mesh": "/Engine/BasicShapes/Sphere.Sphere",
+    "location_cm": [0.0, 0.0, 0.0],
+    "scale": 16000.0,
+    "note": "Restore the proven 8 km radius two-sided UV sky sphere; never adopt arbitrary geometry by actor order."
+  },
+  "exposure": {
+    "mode": "manual",
+    "ev100": 13.5,
+    "aperture_fstop": 8.0,
+    "iso": 100.0,
+    "shutter_speed_reciprocal": 181.01933598375618,
+    "compensation_stops": 0.0
+  },
+  "fog": {
+    "density": 0.002,
+    "start_distance_m": 1500.0,
+    "height_falloff": 0.2,
+    "max_opacity": 0.25,
+    "inscattering_color_linear": [0.45, 0.58, 0.72, 1.0]
+  },
+  "post": {
+    "bloom_intensity": 0.1,
+    "vignette_intensity": 0.0,
+    "motion_blur_amount": 0.0,
+    "motion_blur_max": 0.0,
+    "color_saturation": [1.0, 1.0, 1.0, 1.0],
+    "color_contrast": [1.0, 1.0, 1.0, 1.0],
+    "color_gamma": [1.0, 1.0, 1.0, 1.0],
+    "color_gain": [1.0, 1.0, 1.0, 1.0]
+  },
+  "diagnostics": {
+    "null_modes": {
+      "schema_version": 1,
+      "default_mode": "disabled",
+      "acceptance_eligible": false,
+      "scope_audit": "gates/level_audit.json",
+      "scope_audit_sha256": "4BB5A1FA3E07A335747E31442C2D14F209247304EBD563238D806AF87DCD4DBB",
+      "expected_map": "/Game/SeaplaneVR/Maps/L_Island",
+      "water_scope_audit": {
+        "path": "docs/audits/2026-09-05-water-scope/engine/gates/mcp/water-current-scope-1/builder.json",
+        "sha256": "54745fe9c55f6bf7f628ac541647e43a2f958ee85a36dd0c91c3c342293a6d27"
+      },
+      "modes": {
+        "disabled": { "expected_components": 0, "expected_instances": 0 },
+        "water_hidden": {
+          "expected_components": 2,
+          "expected_instances": 0,
+          "material_paths": [
+            "/Game/SeaplaneVR/Environment/Materials/MI_Water_Island.MI_Water_Island",
+            "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean"
+          ]
+        },
+        "vegetation_hidden": {
+          "expected_components": 32,
+          "expected_instances": 7624,
+          "mesh_paths": [
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_broadleaf_rim_00.Foliage_Sources_SM_Veg_broadleaf_rim_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_00.Foliage_Sources_SM_Veg_fern_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_01.Foliage_Sources_SM_Veg_fern_01",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_fern_02.Foliage_Sources_SM_Veg_fern_02",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_groundcover_00.Foliage_Sources_SM_Veg_groundcover_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_groundcover_01.Foliage_Sources_SM_Veg_groundcover_01",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_moss_00.Foliage_Sources_SM_Veg_moss_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_moss_01.Foliage_Sources_SM_Veg_moss_01",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_00.Foliage_Sources_SM_Veg_shrub_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_01.Foliage_Sources_SM_Veg_shrub_01",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_shrub_02.Foliage_Sources_SM_Veg_shrub_02",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_small_tree_00.Foliage_Sources_SM_Veg_small_tree_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_small_tree_01.Foliage_Sources_SM_Veg_small_tree_01",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_small_tree_02.Foliage_Sources_SM_Veg_small_tree_02",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_vine_00.Foliage_Sources_SM_Veg_vine_00",
+            "/Game/Generated/Island/Foliage/Foliage_Sources_SM_Veg_vine_01.Foliage_Sources_SM_Veg_vine_01",
+            "/Game/SeaplaneVR/Environment/Trees/SM_Pine_A.SM_Pine_A",
+            "/Game/SeaplaneVR/Environment/Trees/SM_Pine_B.SM_Pine_B",
+            "/Game/SeaplaneVR/Environment/Trees/SM_Pine_C.SM_Pine_C",
+            "/Game/SeaplaneVR/Environment/Trees/SM_Pine_D.SM_Pine_D"
+          ]
+        },
+        "rock_unlit": {
+          "expected_components": 16,
+          "expected_instances": 0,
+          "material_paths": ["/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"],
+          "replacement_material": "/Game/SeaplaneVR/Diagnostics/Materials/MI_NullRockUnlit.MI_NullRockUnlit"
+        },
+        "flat_water": {
+          "expected_components": 1,
+          "expected_instances": 0,
+          "material_paths": ["/Game/SeaplaneVR/Environment/Materials/MI_Water_Island.MI_Water_Island"],
+          "replacement_material": "/Game/SeaplaneVR/Diagnostics/Materials/MI_NullWaterFlat.MI_NullWaterFlat",
+          "water_mpc": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "sea_level_cm": 0.0
+        },
+        "physics_kinematic": { "expected_components": 1, "expected_instances": 0 }
+      }
+    }
+  },
+  "_sun_convention": "sun_math.py: yaw = bearing + 90, pitch = -elevation; bearing = where the light comes FROM"
+}

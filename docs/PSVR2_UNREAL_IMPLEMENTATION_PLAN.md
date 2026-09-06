@@ -2446,6 +2446,15 @@ Validate dynamic lighting/indirect sampling separately: place the Movable final 
 8. Disable dynamic shadows by distance/species when they no longer contribute.
 9. Make foliage quality scalable independently from island geometry.
 
+For authored-normal derivatives, compare effective corner directions in the saved/reopened
+Blender source, serialized FBX, native MeshDescription and completed render buffers at every
+LOD. A custom-normal flag alone is insufficient. Preserve per-triangle material roles,
+geometry, instance poses, palette, bounds and collision; inspect matched Game Views before
+accepting a shading change. Source/normal correspondence does not pass the moving LOD,
+stereo, overdraw, visual-quality or device-budget contracts. The current saved overlay and
+its evidence are named by `scripts/game/canopy_normals.json`; historical import recipes stay
+bound to their historical source versions.
+
 ### 12.4 Shoreline and props
 
 - repair/replace shore-rock sources and place as instances;
