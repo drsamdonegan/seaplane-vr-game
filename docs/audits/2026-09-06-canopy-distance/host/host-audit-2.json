@@ -1,0 +1,477 @@
+{
+  "schema": "canopy-composition-audit-v1",
+  "scope": "Read-only native transforms plus previously verified prototype/source summaries; no new render/cull/ground query",
+  "sources": {
+    "gates\\mcp\\p3-water-grid-finish-1\\after.json": "166be46308c018a23514c195ac0750a371adfd72ba42d9e2db314a9366663a01",
+    "docs\\audits\\2026-09-05-navigation-foliage-native-plan\\native-contract.json": "8f6f37e54a2f49141164ec57b94a68dd667d16fb6ebd6ada723b19752ecb6150",
+    "scripts\\game\\audit_canopy_composition.py": "20828f2742067d0891ce1fe55d967e46da1b8405bbd1df8661c74585900a997d"
+  },
+  "instances": 18367,
+  "prototypes": [
+    {
+      "prototype": "SM_Veg_broadleaf_a_00",
+      "instances": 1241,
+      "lod0_size_m": [
+        7.203469514846802,
+        6.592469930648804,
+        6.043129628524184
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_a_00_LOD0.npz",
+        "sha256": "d47a39da53190095ca30ad1d3b860971c46e2a5f607b4e50f2ff5e293bd18318"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_a_01",
+      "instances": 1311,
+      "lod0_size_m": [
+        6.619794845581055,
+        6.81766939163208,
+        6.1209240928292274
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_a_01_LOD0.npz",
+        "sha256": "cc735c84e62385a9b557cd4af3208245295380faf66fba5ba3c623b522bf6449"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_a_02",
+      "instances": 1294,
+      "lod0_size_m": [
+        5.416722059249878,
+        5.054376840591431,
+        4.702321536839008
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_a_02_LOD0.npz",
+        "sha256": "b642fbea0517b6dc9148c5e4be45a9f5974659fad6f88f49441bdea9a93e08ba"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_a_03",
+      "instances": 1301,
+      "lod0_size_m": [
+        6.034908771514893,
+        5.963524341583252,
+        5.153595112264156
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_a_03_LOD0.npz",
+        "sha256": "e8685f8c30658a077e56457dbe7e6cfd152b44432fa93f09b700a9b1214247dd"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_a_04",
+      "instances": 1314,
+      "lod0_size_m": [
+        6.712275505065918,
+        5.886590242385864,
+        5.202385745942593
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_a_04_LOD0.npz",
+        "sha256": "7380b6914e74ddf60b6eae5ab2e6bb94cf489c27078580e8f4de9d4772f0d7b9"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_a_05",
+      "instances": 1327,
+      "lod0_size_m": [
+        6.558596134185791,
+        6.3654258251190186,
+        5.137238914147019
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_a_05_LOD0.npz",
+        "sha256": "b05cfbbc43147bba043583594a04a4e2180b09287f19a261a796dfefb0f2431c"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_00",
+      "instances": 1117,
+      "lod0_size_m": [
+        5.146839380264282,
+        5.476888418197632,
+        4.667995065450668
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_b_00_LOD0.npz",
+        "sha256": "3ee9e55bcb55116e3995ba84b94bf686850f2d4519f9baec7b1fb82c108abb5c"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_01",
+      "instances": 1118,
+      "lod0_size_m": [
+        5.1204588413238525,
+        5.461825132369995,
+        4.424904778599739
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_b_01_LOD0.npz",
+        "sha256": "a733f555f592bbd772b6455c9576aadc10c8b0cfc752d89a1a44f154ad1b5ce4"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_02",
+      "instances": 1150,
+      "lod0_size_m": [
+        5.656010150909424,
+        4.776867866516113,
+        4.182584270834923
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_b_02_LOD0.npz",
+        "sha256": "dc775da03a0e409fe4670158e0c364e7d9eaf1a701f5cbc812558e61ecccf4a6"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_03",
+      "instances": 1111,
+      "lod0_size_m": [
+        4.719790697097778,
+        4.521181583404541,
+        3.911356933414936
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_b_03_LOD0.npz",
+        "sha256": "05cad90c583c2e632a860d6d25b300e057a86d82561552d47813a1995d78a572"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_04",
+      "instances": 1110,
+      "lod0_size_m": [
+        4.550736665725708,
+        4.154147744178772,
+        3.8073234632611275
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_b_04_LOD0.npz",
+        "sha256": "d999176a6cbc51168a000a09ed747bbfe7d159d934b701483711c654eaa85055"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_b_05",
+      "instances": 1079,
+      "lod0_size_m": [
+        4.918757200241089,
+        4.68866753578186,
+        4.110678106546402
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_b_05_LOD0.npz",
+        "sha256": "6772a2f6bd9d2d57a93d591933066ca916bc61c4553eb4251f4ff42f1ea46517"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_rim_00",
+      "instances": 437,
+      "lod0_size_m": [
+        4.5477741956710815,
+        5.573527574539185,
+        4.737717302516103
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_rim_00_LOD0.npz",
+        "sha256": "914e90bc94948eabc2ee1af1dbfce0db919996aa5765f11c64dbf9161d52fa03"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_rim_01",
+      "instances": 436,
+      "lod0_size_m": [
+        5.455108165740967,
+        4.8437089920043945,
+        4.652987670153379
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_rim_01_LOD0.npz",
+        "sha256": "f82a92876d38f30b54ed860a816246063176a325997042681936b8c262fda95c"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_rim_02",
+      "instances": 424,
+      "lod0_size_m": [
+        4.729189872741699,
+        4.87893009185791,
+        4.511057121679187
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_rim_02_LOD0.npz",
+        "sha256": "6c8976245aeeec0b4334bbcc4a2e923642118523d5b12407965c05d614e1b879"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_rim_03",
+      "instances": 429,
+      "lod0_size_m": [
+        6.3579261302948,
+        5.932614088058472,
+        5.653530981391668
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_rim_03_LOD0.npz",
+        "sha256": "cdfa9eb3fa68de0b92cc095397ddb425561da06bb2a02003af32ccd5feca09ae"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_rim_04",
+      "instances": 459,
+      "lod0_size_m": [
+        5.81134819984436,
+        6.120141506195068,
+        5.173059429973364
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_rim_04_LOD0.npz",
+        "sha256": "4912720a777c5b6b9f0b92e4491247180dc8fab90485efa216e1b4cf2ddc2680"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_broadleaf_rim_05",
+      "instances": 445,
+      "lod0_size_m": [
+        6.058697462081909,
+        6.464336633682251,
+        5.548142112791538
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_broadleaf_rim_05_LOD0.npz",
+        "sha256": "3b764679a62e5a815c712a31c8f06567d6538f1e90eb1b269abff400aa43cd3f"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      }
+    },
+    {
+      "prototype": "SM_Veg_small_tree_00",
+      "instances": 419,
+      "lod0_size_m": [
+        4.318493127822876,
+        4.23523485660553,
+        3.937400311231613
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_small_tree_00_LOD0.npz",
+        "sha256": "163f669a8204997cf0ea8ca86d6682d6ad3087e19bc03c17725233e9378fe8b9"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_small_tree_01",
+      "instances": 440,
+      "lod0_size_m": [
+        3.4195631742477417,
+        3.971149444580078,
+        4.0651230392977595
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_small_tree_01_LOD0.npz",
+        "sha256": "cdb5080146bc64ddd2a215eeb91e399b7a09cb63b0aab655f41a8518af78d1a2"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Mid": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island",
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid"
+      }
+    },
+    {
+      "prototype": "SM_Veg_small_tree_02",
+      "instances": 405,
+      "lod0_size_m": [
+        3.7919411659240723,
+        3.340910315513611,
+        3.5789733454585075
+      ],
+      "source_geometry_file": {
+        "file": "docs/audits/2026-09-05-navigation-foliage-lods/cycle-2/SM_Veg_small_tree_02_LOD0.npz",
+        "sha256": "b0079c521a5585fcce2e7401eaf91696c635e985714dea9dabf1241c9ecf3902"
+      },
+      "material_mapping": {
+        "MAT_Leaf_Broadleaf_Dark": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid.MI_Leaves_Mid",
+        "MAT_Bark": "/Game/SeaplaneVR/Environment/Materials/MI_Bark_Island.MI_Bark_Island"
+      }
+    }
+  ],
+  "root_bounds_m": [
+    [
+      -480.2401428222656,
+      -810.3665771484375,
+      21.481689453125
+    ],
+    [
+      527.1153564453125,
+      367.6122741699219,
+      62.5996208190918
+    ]
+  ],
+  "equivalent_xy_bound_diameter_m": {
+    "min": 3.559288602664364,
+    "p10": 4.347922774644931,
+    "p50": 5.288388297847347,
+    "p90": 6.718003624411181,
+    "max": 6.891201359195135
+  },
+  "height_m": {
+    "min": 3.5789733454585075,
+    "p10": 3.911356933414936,
+    "p50": 4.702321536839008,
+    "p90": 6.043129628524184,
+    "max": 6.1209240928292274
+  },
+  "nearest_root_spacing_xy_m": {
+    "min": 3.3999732252090875,
+    "p10": 3.5078244543034485,
+    "p50": 4.088114655548597,
+    "p90": 5.318638400558369,
+    "max": 11.339154184611358
+  },
+  "cameras": {
+    "pier": {
+      "camera_m": [
+        85.0,
+        -162.0,
+        3.5
+      ],
+      "root_distance_m": {
+        "min": 68.48959906045792,
+        "p10": 230.32907393569852,
+        "p50": 401.80918540301906,
+        "p90": 557.2818788108958,
+        "max": 655.9838578757008
+      },
+      "roots_beyond_current_1500m_cull": 0
+    },
+    "exterior": {
+      "camera_m": [
+        500.0,
+        950.0,
+        350.0
+      ],
+      "root_distance_m": {
+        "min": 758.0031996397827,
+        "p10": 937.5403354704905,
+        "p50": 1338.753254363001,
+        "p90": 1641.4768101684704,
+        "max": 1817.776440697639
+      },
+      "roots_beyond_current_1500m_cull": 4834
+    },
+    "aerial": {
+      "camera_m": [
+        0.0,
+        -600.0,
+        900.0
+      ],
+      "root_distance_m": {
+        "min": 857.2663537195842,
+        "p10": 875.0256142283328,
+        "p50": 996.5261943927027,
+        "p90": 1219.1542173210194,
+        "max": 1320.6958088616284
+      },
+      "roots_beyond_current_1500m_cull": 0
+    }
+  },
+  "all_leaf_roles_share_one_material": true,
+  "limits": [
+    "XY bounds are not measured crown silhouettes or actual coverage.",
+    "Root distances are a culling lead, not proof of rendered HISM visibility.",
+    "Original ground-support proof is historical; any changed footprint must be rechecked."
+  ],
+  "acceptance_eligible": false
+}

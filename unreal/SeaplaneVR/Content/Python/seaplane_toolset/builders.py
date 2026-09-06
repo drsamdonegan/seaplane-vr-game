@@ -775,6 +775,21 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def canopy_distance(mode: str, run_id: str) -> str:
+        """Fixed21 HISM BEGIN/NULL/RESTORE/EXTEND/SAVE/AUDIT/FINISH distance control, all other scene state preserved."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_canopy_distance', SCRIPT_ROOT / 'canopy_distance.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def water_backing_grid(mode: str, run_id: str) -> str:
         """Fixed backing grid PREFLIGHT/IMPORT/BEGIN/APPLY/RESTORE/SAVE/AUDIT/FINISH; explicit native geometry, scene and saved-content checks."""
         _identifier(run_id)

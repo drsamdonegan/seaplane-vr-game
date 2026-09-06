@@ -10,7 +10,10 @@ and applies them to 13 pier/gangway render components; a fresh editor verifies t
 scene. The subsequent [water backing controls](audits/2026-09-06-water-backing/README.md)
 reject a material match and a subdivided backing assignment: the square boundary persists.
 The original scene is restored; one unused diagnostic grid asset is retained. Pass3 water
-visual work is parked3/3 and the queue advances to vegetation. Current map is `91038c1c…`.
+visual work is parked3/3. The [canopy distance fix](audits/2026-09-06-canopy-distance/README.md)
+changes the 21 canopy groups from 1,500 m to 2,200 m; a null/restore control isolates the
+distant-tree disappearance and a fresh editor verifies the saved fix. All 18,367 instances
+are preserved. Current map is `a00e0d43…`; canopy composition remains open.
 The package and runtime receipts predate these Content additions:
 post-wood host-only aggregation is 13 PASS / 44 FAIL / 72 SKIP, with the earlier 30 native
 test passes and all five selected campaigns unverified against the changed Content.
