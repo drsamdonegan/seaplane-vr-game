@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy, numpy as np\nnames=['T_PineNeedle_RGBA','T_PineNeedle_RGBA.png']\ndef a(i):\n x=np.empty(len(i.pixels),np.float32);i.pixels.foreach_get(x);return x.reshape(-1,4)\ne=bpy.data.images[names[0]];v=bpy.data.images[names[1]];expected=a(e);actual=a(v);mask=expected[:,3]>.98\nrgb=actual[:,:3].copy();linear=np.where(rgb<=.04045,rgb/12.92,((rgb+.055)/1.055)**2.4)\nresult={'images':[{'name':i.name,'float':i.is_float,'colorspace':i.colorspace_settings.name,'alpha_mode':i.alpha_mode,'size':list(i.size)} for i in (e,v)],'raw_rgb_error':np.quantile(np.abs(actual[mask,:3]-expected[mask,:3]),[.5,.99,1]).tolist(),'decoded_rgb_error':np.quantile(np.abs(linear[mask]-expected[mask,:3]),[.5,.99,1]).tolist(),'alpha_error':np.quantile(np.abs(actual[:,3]-expected[:,3]),[.5,.99,1]).tolist(),'expected_ranges':np.quantile(expected[mask,:3],[.1,.5,.9,1]).tolist(),'actual_ranges':np.quantile(actual[mask,:3],[.1,.5,.9,1]).tolist()}"
+  }
+}

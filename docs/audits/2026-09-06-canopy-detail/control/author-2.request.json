@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib.util; spec=importlib.util.spec_from_file_location('canopy_detail_author',r'C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\author_canopy_detail.py'); module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module); result=module.main()"
+  }
+}

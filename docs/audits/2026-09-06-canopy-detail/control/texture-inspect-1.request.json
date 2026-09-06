@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy; result={'images':[{'name':i.name,'size':list(i.size),'float':i.is_float,'colorspace':i.colorspace_settings.name,'sample':list(i.pixels[8388608:8388612]) if len(i.pixels)>8388612 else []} for i in bpy.data.images if i.type!='RENDER_RESULT']}"
+  }
+}

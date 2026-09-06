@@ -1,0 +1,6 @@
+{
+  "arguments": {
+    "code": "import bpy; assert bpy.data.filepath=='' and len(bpy.data.objects)==0; bpy.ops.wm.read_factory_settings(use_empty=False); result={'objects':list(bpy.data.objects.keys()),'filepath':bpy.data.filepath,'dirty':bpy.data.is_dirty}"
+  },
+  "tool": "execute_blender_code"
+}

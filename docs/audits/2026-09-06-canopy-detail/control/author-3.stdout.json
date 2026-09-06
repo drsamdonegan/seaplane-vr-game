@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 1, in <module>\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\scripts\\\\game\\\\author_canopy_detail.py\\\", line 250, in main\\n    textures, texture_stats = prepare_textures(p,out)\\n                              ~~~~~~~~~~~~~~~~^^^^^^^\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\scripts\\\\game\\\\author_canopy_detail.py\\\", line 92, in prepare_textures\\n    needle = save_image('T_PineNeedle_RGBA', color, out, 'sRGB', p['twig_output_pixels'])\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\scripts\\\\game\\\\author_canopy_detail.py\\\", line 47, in save_image\\n    assert error < .01, f'Texture color-space round trip failed: {name} {error}'\\n           ^^^^^^^^^^^\\nAssertionError: Texture color-space round trip failed: T_PineNeedle_RGBA 0.28714507818222046\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 1, in <module>\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\author_canopy_detail.py\", line 250, in main\n    textures, texture_stats = prepare_textures(p,out)\n                              ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\author_canopy_detail.py\", line 92, in prepare_textures\n    needle = save_image('T_PineNeedle_RGBA', color, out, 'sRGB', p['twig_output_pixels'])\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\author_canopy_detail.py\", line 47, in save_image\n    assert error < .01, f'Texture color-space round trip failed: {name} {error}'\n           ^^^^^^^^^^^\nAssertionError: Texture color-space round trip failed: T_PineNeedle_RGBA 0.28714507818222046\n"
+  },
+  "isError": false
+}

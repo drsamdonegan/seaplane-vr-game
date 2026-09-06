@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy; result={'filepath':bpy.data.filepath,'dirty':bpy.data.is_dirty,'version':bpy.app.version_string,'objects':[{'name':o.name,'type':o.type,'selected':o.select_get()} for o in bpy.data.objects],'images':list(bpy.data.images.keys())}"
+  }
+}
