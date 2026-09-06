@@ -1,0 +1,21 @@
+{
+  "schema": "canopy-palette-v1",
+  "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+  "baseline_map_sha256": "a00e0d43464dfb65940249d97656856f4e727a04ea0cb403dc02b262b181e2c8",
+  "source": "/Game/SeaplaneVR/Environment/Materials/MI_Leaves_Mid",
+  "destination": "/Game/SeaplaneVR/Environment/CanopyPalette_V1",
+  "roles": {"MAT_Leaf_Broadleaf": "MI_Canopy_Olive", "MAT_Leaf_Broadleaf_Dark": "MI_Canopy_Deep"},
+  "variants": {
+    "MI_Canopy_Olive": {
+      "LeafDark": [0.021, 0.030, 0.009, 1.0],
+      "LeafLight": [0.090, 0.110, 0.033, 1.0],
+      "LeafSubsurface": [0.060, 0.080, 0.021, 1.0]
+    },
+    "MI_Canopy_Deep": {
+      "LeafDark": [0.008, 0.018, 0.009, 1.0],
+      "LeafLight": [0.034, 0.054, 0.022, 1.0],
+      "LeafSubsurface": [0.026, 0.047, 0.018, 1.0]
+    }
+  },
+  "note": "Linear parameter values chosen for an olive/sage/deep-green visual control. Preserve existing Mid leaf and bark roles, all scalar/texture/base properties, geometry, roots and culling. No scale inferred from reference pixels."
+}

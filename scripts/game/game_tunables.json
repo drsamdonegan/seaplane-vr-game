@@ -1,6 +1,8 @@
 {
   "_schema_version": 1,
   "foliage_draw_distance_profile": "scripts/game/canopy_distance.json",
+  "foliage_palette_profile": "scripts/game/canopy_palette.json",
+  "_foliage_palette_note": "Saved Pass3.F palette overlay: two cloned leaf-tone materials, 28 role assignments on the existing 21 groups. See docs/audits/2026-09-06-canopy-palette. Historical placement mapping remains frozen; no clean-clone rebuild or full visual acceptance claim.",
   "_foliage_draw_distance_note": "Production applies the profile's candidate_end_cm after the historical foliage_runtime_v1 placement baseline. Pass3.F saved/fresh verified220000cm; no fade, moving-pop or device-budget acceptance. See docs/audits/2026-09-06-canopy-distance.",
   "foliage_runtime_v1": {
     "screen_sizes": [1, 0.15, 0.05, 0.01],

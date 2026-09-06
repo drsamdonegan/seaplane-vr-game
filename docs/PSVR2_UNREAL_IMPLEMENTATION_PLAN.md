@@ -13,7 +13,9 @@ The original scene is restored; one unused diagnostic grid asset is retained. Pa
 visual work is parked3/3. The [canopy distance fix](audits/2026-09-06-canopy-distance/README.md)
 changes the 21 canopy groups from 1,500 m to 2,200 m; a null/restore control isolates the
 distant-tree disappearance and a fresh editor verifies the saved fix. All 18,367 instances
-are preserved. Current map is `a00e0d43…`; canopy composition remains open.
+are preserved. The subsequent [leaf palette audit](audits/2026-09-06-canopy-palette/README.md)
+saves two material variants and 28 role assignments, with full fresh-editor verification.
+Current map is `f6daa676…`; coarse tree geometry, canopy composition and LOD quality remain open.
 The package and runtime receipts predate these Content additions:
 post-wood host-only aggregation is 13 PASS / 44 FAIL / 72 SKIP, with the earlier 30 native
 test passes and all five selected campaigns unverified against the changed Content.
