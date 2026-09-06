@@ -1,0 +1,910 @@
+{
+  "run_at": "2026-09-06T11:39:59",
+  "failing": 41,
+  "skipped": 69,
+  "gates": [
+    {
+      "gate": "ENV.ue.editor",
+      "state": "PASS",
+      "value": "C:\\Program Files\\Epic Games\\UE_5.8\\Engine",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.ue.cmd",
+      "state": "PASS",
+      "value": "",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.ue.version",
+      "state": "PASS",
+      "value": "5.8.2",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.project",
+      "state": "PASS",
+      "value": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.blender",
+      "state": "PASS",
+      "value": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.seaplanes",
+      "state": "PASS",
+      "value": "C:\\Users\\User\\Desktop\\Seaplanes",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.python.numpy.pil",
+      "state": "PASS",
+      "value": "3.12.10",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.git.lfs",
+      "state": "PASS",
+      "value": "git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.openxr.steamvr",
+      "state": "PASS",
+      "value": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\SteamVR\\steamxr_win64.json",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.ue.no_other_editor",
+      "state": "PASS",
+      "value": "none",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.git.seaplane-vr-game",
+      "state": "PASS",
+      "value": "branch=main dirty=47 (dirty you did not make = another agent's work; log it, do not revert it)",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "ENV.git.Seaplanes",
+      "state": "PASS",
+      "value": "branch=main dirty=1 (dirty you did not make = another agent's work; log it, do not revert it)",
+      "need": "",
+      "note": ""
+    },
+    {
+      "gate": "BUILD.run",
+      "state": "PASS",
+      "value": "exit 0",
+      "need": "exit 0",
+      "note": "SeaplaneVREditor Win64 Development incremental build with current provenance"
+    },
+    {
+      "gate": "TEST.coverage",
+      "state": "FAIL",
+      "value": "30/30 automated named tests",
+      "need": "30/30 automated current",
+      "note": "coverage validation exited 1; one or more exact required runs are incomplete; coverage orchestration exited 1"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Audit.UsedMaterialsBridge",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Content.RequiredMaps",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Diagnostics.NullModes.ConfigContract",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Diagnostics.NullModes.HashContract",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Diagnostics.NullModes.ScopeContract",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Input.Pass0Contract",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.AnalogReleaseContract",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.GangwayMath",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.MooringBinding",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.MooringPolicy",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.PresentationMath",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.RecoveryCollision",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.SeatTransformContract",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.TeleportCollision",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.TeleportTracking",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Physics.AdapterExecution",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Physics.CommandBridge.Epoch",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Physics.CommandBridge.Queue",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Physics.CommandBridge.ResetBarrier",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Physics.CommandBridge.Retirement",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Physics.CommandBridge.Validity",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Physics.FlightComponent",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Physics.TorqueComImpulse",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.ModuleLoad",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.RendererBaseline",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.XRPluginPolicy",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Water.FlatProvider",
+      "state": "FAIL",
+      "value": "UNVERIFIED",
+      "need": "Success",
+      "note": "editor/editor exact run is absent, stale, or incomplete"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Flight.Smoke",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "client/flight_smoke; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "FLIGHT.smoke",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "exact source/content-bound client test; see gates\\client_tests\\flight_smoke.json"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Input.Pass0Replay",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "client/input_pass0_replay; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Smoke.ChaosLifetime",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "client/smoke_chaos_lifetime; current exact run; errors=0, warnings=0"
+    },
+    {
+      "gate": "LOOK.capture",
+      "state": "FAIL",
+      "value": "exit 3",
+      "need": "exit 0",
+      "note": "REFUSED: no fresh evidence proves gen:perf is absent from this exact map"
+    },
+    {
+      "gate": "LOOK.manifest",
+      "state": "FAIL",
+      "value": "0 captures",
+      "need": "current schema-2 manifest",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.shot_stats",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "complete current historical diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: file was written",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: no black frames",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: no broken materials",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: no blown highlights",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: frame shows its subject",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: sunlight present, not blown [rule 4]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: water ladder reaches green [rule 5]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: shade keeps its hue [rule 3]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: sunlit rock is warm [rule 1]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: surfaces carry texture [rule 9]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: water carries texture [rule 9b]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: rock carries texture [rule 9c]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: saturation lives in the water [rule 5]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: wall pair: brighter face",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: wall pair: dimmer face",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: rock carries a sunlit tail [rule 1b]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: wall pair: bright:dim ratio",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: not banded [wall_shade]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: not banded [wall_lit]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue01-cove-from-water :: tonal range matches its reference",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: file was written",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: no black frames",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: no broken materials",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: no blown highlights",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: sunlight present, not blown [rule 4]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: water ladder reaches green [rule 5]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: shade keeps its hue [rule 3]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: sunlit rock is warm [rule 1]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: surfaces carry texture [rule 9]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: water carries texture [rule 9b]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: rock carries texture [rule 9c]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: saturation lives in the water [rule 5]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: rock carries a sunlit tail [rule 1b]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue02-island-from-sea :: tonal range matches its reference",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: file was written",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: no black frames",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: no broken materials",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: no blown highlights",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: frame shows its subject",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: sunlight present, not blown [rule 4]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: water ladder reaches green [rule 5]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: shade keeps its hue [rule 3]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: sunlit rock is warm [rule 1]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: surfaces carry texture [rule 9]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: water carries texture [rule 9b]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: rock carries texture [rule 9c]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: channel is a sill, not a fjord [channel.md]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: saturation lives in the water [rule 5]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: wall pair: brighter face",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: wall pair: dimmer face",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: rock carries a sunlit tail [rule 1b]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: wall pair: bright:dim ratio",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: not banded [wall_lit]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: not banded [wall_shade]",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.ue03-aerial-into-cove :: tonal range matches its reference",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current complete historical look diagnostics",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "LOOK.capture_age",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "captures postdate every bound input",
+      "note": "renders/journey has fewer than three ue0*.png; cannot validate an incomplete capture set"
+    },
+    {
+      "gate": "PERF.run",
+      "state": "FAIL",
+      "value": "exit 3",
+      "need": "fresh eligible PASS summary",
+      "note": "current perf_probe failed/refused (exit 3); REFUSED: production PERF is UNVERIFIED: independent-aircraft workload and native loaded-map/GameMode proof required for /Game/SeaplaneVR/Maps/L_IslandJourney_V1?game=/Script/SeaplaneVR.SeaplaneJourneyGameMode; acceptance_eligible=false"
+    },
+    {
+      "gate": "PERF.game.median",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "<= 5.95 ms",
+      "note": "current perf_probe failed/refused (exit 3); REFUSED: production PERF is UNVERIFIED: independent-aircraft workload and native loaded-map/GameMode proof required for /Game/SeaplaneVR/Maps/L_IslandJourney_V1?game=/Script/SeaplaneVR.SeaplaneJourneyGameMode; acceptance_eligible=false; historical only: game.median=0.865 ms (P0.A2 denominator run 2 of 2); excluded from acceptance"
+    },
+    {
+      "gate": "PERF.render.median",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "<= 5.95 ms",
+      "note": "current perf_probe failed/refused (exit 3); REFUSED: production PERF is UNVERIFIED: independent-aircraft workload and native loaded-map/GameMode proof required for /Game/SeaplaneVR/Maps/L_IslandJourney_V1?game=/Script/SeaplaneVR.SeaplaneJourneyGameMode; acceptance_eligible=false; historical only: render.median=19.536 ms (P0.A2 denominator run 2 of 2); excluded from acceptance"
+    },
+    {
+      "gate": "PERF.gpu.median",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "<= 8.07 ms",
+      "note": "current perf_probe failed/refused (exit 3); REFUSED: production PERF is UNVERIFIED: independent-aircraft workload and native loaded-map/GameMode proof required for /Game/SeaplaneVR/Maps/L_IslandJourney_V1?game=/Script/SeaplaneVR.SeaplaneJourneyGameMode; acceptance_eligible=false; historical only: gpu.median=20.907 ms (P0.A2 denominator run 2 of 2); excluded from acceptance"
+    },
+    {
+      "gate": "PERF.frame.p99",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "<= 9.44 ms",
+      "note": "current perf_probe failed/refused (exit 3); REFUSED: production PERF is UNVERIFIED: independent-aircraft workload and native loaded-map/GameMode proof required for /Game/SeaplaneVR/Maps/L_IslandJourney_V1?game=/Script/SeaplaneVR.SeaplaneJourneyGameMode; acceptance_eligible=false; historical only: frame.p99=22.595 ms (P0.A2 denominator run 2 of 2); excluded from acceptance"
+    },
+    {
+      "gate": "INPUT.contract",
+      "state": "PASS",
+      "value": "7 actions / 20 mappings",
+      "need": "PASS",
+      "note": "APPLY -> fresh no-op APPLY -> audit; seven actions, 20 mappings, eight current package hashes"
+    },
+    {
+      "gate": "INPUT.replay",
+      "state": "PASS",
+      "value": "Success",
+      "need": "Success",
+      "note": "exact current client-context replay; source/report/log hashes validated by TEST.coverage"
+    },
+    {
+      "gate": "VR.pair",
+      "state": "FAIL",
+      "value": "L=127.5 R=138.9 diff=46.81",
+      "need": "L/R > 10; diff > 2",
+      "note": "provenance project_module is missing/stale; provenance map is missing/stale; provenance default_engine is missing/stale; provenance default_game is missing/stale"
+    },
+    {
+      "gate": "LOOP.packaged",
+      "state": "FAIL",
+      "value": "flat 22.90 s / default 22.61 s",
+      "need": "< 60 s",
+      "note": "stale/missing evidence: C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\map_dependency_audit.json; stale/missing evidence: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultGame.ini; stale/missing evidence: C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\launch.ps1; stale/missing evidence: C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\package_check.py; stale/missing evidence: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\BuildScripts\\RunPackagedTests.ps1; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultGame.ini; stale/missing bound artifact: C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Programs\\AutomationTool\\Saved\\ResponseFiles\\PakListIoStore_SeaplaneVR-Windows.txt; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\game_tunables.json; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultEngine.ini; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultGame.ini; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVR\\Private\\Flight\\SeaplaneAircraft.cpp; stale/missing bound artifact: C:\\Program Files\\Epic Games\\UE_5.8\\Engine\\Programs\\AutomationTool\\Saved\\ResponseFiles\\PakListIoStore_SeaplaneVR-Windows.txt; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Config\\DefaultGame.ini; stale/missing bound artifact: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap"
+    },
+    {
+      "gate": "BUILD.provenance",
+      "state": "FAIL",
+      "value": "FAIL",
+      "need": "PASS",
+      "note": "L_Island reaches all 50 cooked untracked source packages; five are direct hard dependencies. See map_dependency_audit.json."
+    },
+    {
+      "gate": "WORLD.build",
+      "state": "FAIL",
+      "value": "2026-09-04T20:31:57",
+      "need": "PASS",
+      "note": "gates\\world_build.json"
+    },
+    {
+      "gate": "WORLD.collision",
+      "state": "SKIP",
+      "value": "",
+      "need": "",
+      "note": "not produced yet: gates\\world_collision.json"
+    },
+    {
+      "gate": "WATER.mpc",
+      "state": "FAIL",
+      "value": "2026-09-05T06:59:50",
+      "need": "PASS",
+      "note": "asset material hash is stale; evidence predates asset material; asset map hash is stale; evidence predates asset map"
+    },
+    {
+      "gate": "AIRCRAFT.import",
+      "state": "FAIL",
+      "value": "2026-09-04T22:44:21",
+      "need": "PASS",
+      "note": "gates\\aircraft_import.json"
+    },
+    {
+      "gate": "LEVEL.audit",
+      "state": "FAIL",
+      "value": "162 actors / 35 materials",
+      "need": "PASS",
+      "note": "stale/missing evidence or harness: C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\run_gates.ps1; stale/missing evidence or harness: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Binaries\\Win64\\UnrealEditor-SeaplaneVRTests.dll; stale/missing project asset: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Environment\\Materials\\M_Rock_Island.uasset; stale/missing project asset: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Environment\\Materials\\M_Water_Island.uasset; stale/missing project asset: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Environment\\Materials\\MI_Rock_Island.uasset; stale/missing project asset: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Environment\\Materials\\MI_Sky_Island.uasset; stale/missing project asset: C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Content\\SeaplaneVR\\Maps\\L_Island.umap; 367 changed and 1050/824 present project content packages"
+    },
+    {
+      "gate": "SURFACE.audit",
+      "state": "FAIL",
+      "value": "35 interfaces / 201 slots",
+      "need": "PASS",
+      "note": "LEVEL.audit integrity is red"
+    },
+    {
+      "gate": "FOLIAGE.audit",
+      "state": "FAIL",
+      "value": "49 HISM / 8086 instances / 27 meshes",
+      "need": "PASS",
+      "note": "LEVEL.audit integrity is red"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.ClientTeleport",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current exact rendered client proof",
+      "note": "client/journey_client_teleport; separate bounded current-evidence adapter pending; no automatic launch or historical-result acceptance"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Flight.ChaosJourney",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current exact rendered client proof",
+      "note": "client/flight_chaos_journey; separate bounded current-evidence adapter pending; no automatic launch or historical-result acceptance"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.ClientBoarding",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current exact rendered client proof",
+      "note": "client/journey_client_boarding; separate bounded current-evidence adapter pending; no automatic launch or historical-result acceptance"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.ClientGangway",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current exact rendered client proof",
+      "note": "client/journey_client_gangway; separate bounded current-evidence adapter pending; no automatic launch or historical-result acceptance"
+    },
+    {
+      "gate": "TEST.SeaplaneVR.Journey.ClientRecovery",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current exact rendered client proof",
+      "note": "client/journey_client_recovery; separate bounded current-evidence adapter pending; no automatic launch or historical-result acceptance"
+    },
+    {
+      "gate": "TEST.journey_coverage",
+      "state": "FAIL",
+      "value": "0/5 current campaigns",
+      "need": "5/5 current campaigns plus 30/30 automated tests",
+      "note": "All 35 required identities comprise 27 editor/common, 3 legacy client, and these 5 current client campaigns. TEST.coverage measures only the automated 30; campaign cap remains in force."
+    },
+    {
+      "gate": "G-VISUAL",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "current route/stereo visual review and user acceptance",
+      "note": "Formal current review pending; inspected historical diagnostics remain below target. See docs/audits/2026-09-05-execution-audit.md."
+    },
+    {
+      "gate": "G-JOURNEY",
+      "state": "SKIP",
+      "value": "UNVERIFIED",
+      "need": "three integrations plus current packaged PSVR2/Sense journey",
+      "note": "Shore/boarding/physical Sense controls remain incomplete; no packaged headset journey is evidenced. See GAME-PLAN and runtime spec."
+    }
+  ]
+}

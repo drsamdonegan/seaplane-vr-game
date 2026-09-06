@@ -1,9 +1,12 @@
 # PSVR2 PC Seaplane VR — implementation and verification plan
 
-Status (2026-09-06): runtime engineering contract; a production shore-start package exists,
-and rendered boarding plus pitch-trim controls pass scoped development tests. The complete
-playable PSVR2 journey and visual target remain unverified. Latest control evidence:
-[pitch trim audit](audits/2026-09-06-pitch-trim/README.md). Live status:
+Status (2026-09-06): runtime engineering contract. The current Development package includes
+mapped boarding/trim, teleport and manual shore/aircraft recovery with scoped native tests.
+The [Pass2 audit](audits/2026-09-06-pass2-exit/README.md) records 47 PASS / 13 FAIL / 69 SKIP,
+with all 30 automated tests passing and five further current client campaigns still open.
+Seven current static views remain below the reference target; complete packaged PSVR2
+departure/return, physical Sense controls and device performance are unverified.
+Latest control evidence: [recovery audit](audits/2026-09-06-recovery/README.md). Live status:
 [GAME-STATE](../../Seaplanes/docs/goals/GAME-STATE.md). Audit:
 [2026-09-05 execution audit](audits/2026-09-05-execution-audit.md).
 

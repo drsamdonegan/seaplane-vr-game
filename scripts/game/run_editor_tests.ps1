@@ -92,6 +92,7 @@ $editorSources = @(
     (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneGangwayMathTest.cpp"),
     (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneMooringPolicyTest.cpp"),
     (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplanePresentationMathTest.cpp"),
+    (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneRecoveryTest.cpp"),
     (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneSeatMathTest.cpp"),
     (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneTeleportTest.cpp"),
     (Join-Path $gameRoot "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Diagnostics/NullModeTest.cpp"),

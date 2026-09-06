@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "4D9C7A314B709E94C8C70B9B2F588E84",
+			"instanceName": "DANS-PC-39052",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-01.38.14",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 37.601432800292969,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Smoke",
+			"fullTestPath": "SeaplaneVR.Flight.Smoke",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"4D9C7A314B709E94C8C70B9B2F588E84"
+			],
+			"duration": 37.601432800292969,
+			"dateTime": "2026.09.06-01.37.37",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "trajectory written to C:/Users/User/Desktop/seaplane-vr-game/gates/flight_smoke.csv; max speed 86.3 m/s, max alt 454.5 m, pitch -79.9..69.4 deg",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-01.38.14"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

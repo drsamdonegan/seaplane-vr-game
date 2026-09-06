@@ -630,6 +630,10 @@ def assert_host_inventories(overrides: dict[str, str] | None = None) -> None:
     assert counts == {"editor.tests": "27", "clients": "3"}, counts
     assert re.search(r"\$coverageArtifact\.required_test_count\s+-ne\s+30\b", texts["run_gates.ps1"])
     assert re.search(r"\$coverageArtifact\.separate_required_current_client_campaigns\s+-ne\s+5\b", texts["run_gates.ps1"])
+    source_block = re.search(r"\$editorSources\s*=\s*@\((.*?)\r?\n\)", texts["run_editor_tests.ps1"], re.S)
+    assert source_block, "editor launcher source inventory is missing"
+    source_paths = re.findall(r'Join-Path \$gameRoot "([^"]+)"', source_block[1])
+    assert sorted(source_paths) == sorted(coverage.EDITOR_SOURCE_PATHS.values()), "editor launcher source inventory differs"
 
 
 def main() -> int:
@@ -642,7 +646,15 @@ def main() -> int:
         pass
     else:
         raise AssertionError("obsolete seven-editor launcher preflight was accepted")
-    print("PASS host inventories and obsolete seven-editor preflight rejection")
+    editor_launcher = (SCRIPT_DIR / "run_editor_tests.ps1").read_text(encoding="utf-8-sig")
+    missing_recovery = '\n'.join(line for line in editor_launcher.splitlines() if 'SeaplaneRecoveryTest.cpp' not in line)
+    try:
+        assert_host_inventories({"run_editor_tests.ps1": missing_recovery})
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("missing recovery source binding was accepted")
+    print("PASS host identities/source inventories and obsolete-count/missing-recovery rejection")
     cases = [
         ("complete all-pass inventory", None, True, "PASS", None),
         (

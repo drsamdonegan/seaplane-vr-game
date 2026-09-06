@@ -264,7 +264,7 @@ if (Test-Path -LiteralPath $coveragePath -PathType Leaf) {
             $coverageIntegrityErrors += "not the schema-3 P1.A1 coverage composite"
         }
         if ($coverageArtifact.required_test_count -ne 30 -or $coverageTests.Count -ne 30) {
-            $coverageIntegrityErrors += "automated inventory is not exactly 29 tests"
+            $coverageIntegrityErrors += "automated inventory is not exactly 30 tests"
         }
         if (-not (EvidenceHashIsCurrent $coverageArtifact.manifest) -or
             [System.IO.Path]::GetFullPath("$($coverageArtifact.manifest.path)") -ine

@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "60688783465E0B5B276680939FA78B99",
+			"instanceName": "DANS-PC-32228",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-01.38.45",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.01958020031452179,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Pass0Replay",
+			"fullTestPath": "SeaplaneVR.Input.Pass0Replay",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"60688783465E0B5B276680939FA78B99"
+			],
+			"duration": 0.01958020031452179,
+			"dateTime": "2026.09.06-01.38.45",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "live replay traversed IMC_Gamepad, UEnhancedPlayerInput, aircraft bindings, and UFlightInputRouterComponent",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-01.38.45"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}
