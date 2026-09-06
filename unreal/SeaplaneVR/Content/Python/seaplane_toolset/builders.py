@@ -775,6 +775,21 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def audit_cockpit_grip_binding(run_id: str) -> str:
+        """Read-only saved throttle/grip/travel binding and full-world preservation; no tracked-hand acceptance."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_cockpit_grip_binding', SCRIPT_ROOT / 'audit_cockpit_grip_binding.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def audit_gangway_pose_fixture(run_id: str) -> str:
         """Read-only current production/retained gangway fixture and clear-start audit; no save or runtime acceptance."""
         _identifier(run_id)

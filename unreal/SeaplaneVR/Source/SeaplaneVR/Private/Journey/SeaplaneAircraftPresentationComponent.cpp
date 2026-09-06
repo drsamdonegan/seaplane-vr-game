@@ -6,6 +6,7 @@
 #include "Flight/SeaplaneFlightModelComponent.h"
 #include "Journey/SeaplaneJourneyAircraft.h"
 #include "Journey/SeaplanePresentationMath.h"
+#include "Journey/SeaplaneCockpitControlMath.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogSeaplanePresentation, Log, All);
 
@@ -102,8 +103,7 @@ void USeaplaneAircraftPresentationComponent::ApplyControls(double Pitch, double 
     for (uint8 I = AileronL; I <= Stick; ++I)
         Parts[I].Component->SetRelativeTransform(AroundPivot(Parts[I].Rest, Rotations[I],
             I == Stick ? StickBaseLocalCm : FVector::ZeroVector), false);
-    FTransform Lever = Parts[Throttle].Rest;
-    Lever.AddToTranslation(Lever.GetRotation().RotateVector(FVector(ThrottleValue * ThrottleTravelCm, 0, 0)));
+    const FTransform Lever = SeaplaneCockpitControls::ThrottlePose(Parts[Throttle].Rest, ThrottleValue, ThrottleTravelCm);
     Parts[Throttle].Component->SetRelativeTransform(Lever, false);
 }
 

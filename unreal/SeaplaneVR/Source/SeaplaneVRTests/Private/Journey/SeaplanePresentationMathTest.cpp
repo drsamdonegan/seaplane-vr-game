@@ -1,6 +1,7 @@
 #include "Misc/AutomationTest.h"
 #include "Journey/SeaplanePresentationMath.h"
 #include "Journey/SeaplaneInstrumentMath.h"
+#include "Journey/SeaplaneCockpitControlMath.h"
 #include <limits>
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -37,6 +38,36 @@ bool FSeaplanePresentationMathTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("neutral returns exact authored rest"), AroundPivot(Rest, Stick(0, 0, 12, 45), Base).Equals(Rest, 1e-9));
     TestTrue(TEXT("hinged surface preserves authored origin"),
         AroundPivot(Rest, Elevator(Deflection)).GetTranslation().Equals(Rest.GetTranslation(), 1e-9));
+
+    using namespace SeaplaneCockpitControls;
+    const FTransform Idle(FRotator(11,27,-8),FVector(120,-45,55));
+    const FTransform Full=ThrottlePose(Idle,1,18);
+    TestTrue(TEXT("old idle-only12cm grab radius misses actual full-throttle18cm lever"),
+        FVector::Dist(Full.GetLocation(),Idle.GetLocation())>12);
+    bool bRegrabEverySetting=true;
+    for (double Setting : {0.0,0.25,0.5,0.75,1.0})
+    {
+        const FTransform Target=ThrottlePose(Idle,Setting,18);
+        const FVector ActualHandle=Idle.TransformPosition(FVector(Setting*18,0,0));
+        bRegrabEverySetting &= Target.GetLocation().Equals(ActualHandle,1e-9)
+            &&FMath::Abs(ThrottleFromHand(Idle,ActualHandle,ActualHandle,Setting,18)-Setting)<1e-12;
+    }
+    TestTrue(TEXT("grip target follows every retained lever position and regrab does not jump"),bRegrabEverySetting);
+    const FVector Along=Idle.GetUnitAxis(EAxis::X),Across=Idle.GetUnitAxis(EAxis::Y);
+    TestTrue(TEXT("pulling regrabbed full throttle back9cm yields half power"),
+        FMath::Abs(ThrottleFromHand(Idle,Full.GetLocation(),Full.GetLocation()-Along*9,1,18)-.5)<1e-12);
+    TestTrue(TEXT("transverse hand motion cannot change retained throttle"),
+        FMath::Abs(ThrottleFromHand(Idle,Full.GetLocation(),Full.GetLocation()+Across*12,1,18)-1)<1e-12);
+    TestEqual(TEXT("forward overshoot is mechanically limited to full"),
+        ThrottleFromHand(Idle,Full.GetLocation(),Full.GetLocation()+Along*40,1,18),1.0);
+    TestEqual(TEXT("backward overshoot is mechanically limited to idle"),
+        ThrottleFromHand(Idle,Full.GetLocation(),Full.GetLocation()-Along*40,1,18),0.0);
+    const FTransform MovingBody(FRotator(9,123,-17),FVector(14000,-28000,830));
+    const FVector WorldAtGrab=MovingBody.TransformPosition(Full.GetLocation());
+    const FVector WorldPulled=MovingBody.TransformPosition(Full.GetLocation()-Along*9);
+    TestTrue(TEXT("moving and banked aircraft basis preserves physical throttle delta"),
+        FMath::Abs(ThrottleFromHand(Idle,MovingBody.InverseTransformPosition(WorldAtGrab),
+            MovingBody.InverseTransformPosition(WorldPulled),1,18)-.5)<1e-10);
 
     double OneRpm = 0, OnePhase = 0, ManyRpm = 0, ManyPhase = 0;
     AdvanceVisualRotor(1900, 1, 0.35, OneRpm, OnePhase);

@@ -2195,6 +2195,19 @@ Control mapping:
 
 Do not directly apply controller orientation to the aircraft.
 
+The retained throttle's acquisition target must follow its current rail position.
+The Pass3.G correction shares `SeaplaneCockpitControls::ThrottlePose` between input
+and presentation, and projects hand displacement along the authored rail. This
+repairs the idle-anchor mismatch:18cm travel exceeds the12cm acquisition radius.
+Re-grabbing without moving keeps the retained setting; a9cm pull from full power
+gives half throttle. Existing release/hysteresis, clearance and the60cm hard limit
+from the reviewed idle anchor remain in place. Native PresentationMath and all nine
+editor Journey tests pass; fresh MCP20212 verifies the actual mesh/grip/travel
+bindings and all1,079 unchanged Content files. These are source/math/binding
+results, not tracked-hand or moving-flight acceptance. See
+`docs/audits/2026-09-06-throttle-regrab/README.md`. Detents, Sense re-grab during taxi
+and flight, realistic engine/RPM behaviour and full cockpit acceptance remain open.
+
 ### 10.5 Tracking/focus safety
 
 - invalid held-controller pose: brief last-valid hold, then safe blend toward neutral/defined trim behavior;

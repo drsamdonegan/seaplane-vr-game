@@ -18,6 +18,7 @@
 #include "HeadMountedDisplayFunctionLibrary.h"
 #include "IXRTrackingSystem.h"
 #include "Journey/SeaplaneJourneyAircraft.h"
+#include "Journey/SeaplaneCockpitControlMath.h"
 #include "Journey/SeaplaneSeatMath.h"
 #include "Journey/SeaplaneTeleportComponent.h"
 #include "Journey/RecoveryWorldSubsystem.h"
@@ -706,7 +707,8 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
 {
     if (!IsValid(Aircraft) || InputEpoch == 0) { Suspend(TEXT("Aircraft control ownership unavailable")); return; }
     UMotionControllerComponent* Grips[] = {LeftGrip, RightGrip};
-    const FTransform Anchors[] = {Aircraft->ThrottleGripInPhysics, Aircraft->StickGripInPhysics};
+    const FTransform RestAnchors[] = {Aircraft->ThrottleGripInPhysics, Aircraft->StickGripInPhysics};
+    const FTransform Anchors[] = {SeaplaneCockpitControls::ThrottlePose(RestAnchors[0], CommandThrottle, ThrottleTravelCm), RestAnchors[1]};
     FVector Local[2] = {FVector::ZeroVector, FVector::ZeroVector};
     const FTransform Physics = Aircraft->PhysicsBody->GetComponentTransform();
     for (int32 I = 0; I < 2; ++I)
@@ -714,7 +716,9 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
         if (bFlatDevelopment) { bGrabbed[I] = false; continue; }
         Local[I] = Physics.InverseTransformPosition(Grips[I]->GetComponentLocation());
         const bool bReachClear = IsHandReachClear(Grips[I]->GetComponentLocation(), Physics.TransformPosition(Anchors[I].GetLocation()));
-        if (!bReachClear || FVector::Dist(Local[I], Anchors[I].GetLocation()) > 60.0f) bGrabbed[I] = false;
+        // The acquisition/occlusion target follows the lever. Keep the original
+        // hard hand-travel boundary measured from the reviewed idle anchor.
+        if (!bReachClear || FVector::Dist(Local[I], RestAnchors[I].GetLocation()) > 60.0f) bGrabbed[I] = false;
         const auto GripId = I == 0 ? EJourneyAction::GrabLeft : EJourneyAction::GrabRight;
         if (!bAnalogReleaseRequired[static_cast<uint8>(GripId)] && GripValues[I] <= GripReleaseThreshold)
         { bGripArmed[I] = true; bGrabbed[I] = false; }
@@ -734,7 +738,7 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
     Frame.Yaw = YawAxis;
     Frame.PitchTrimRate = float(bActionDown[static_cast<uint8>(EJourneyAction::TrimUp)])
         - float(bActionDown[static_cast<uint8>(EJourneyAction::TrimDown)]);
-    if (bGrabbed[0]) CommandThrottle = ThrottleAtGrab + (Local[0].X - GrabLocal[0].X) / FMath::Max(ThrottleTravelCm, 1.0f);
+    if (bGrabbed[0]) CommandThrottle = SeaplaneCockpitControls::ThrottleFromHand(RestAnchors[0], GrabLocal[0], Local[0], ThrottleAtGrab, ThrottleTravelCm);
     else CommandThrottle += ThrottleRate * FallbackThrottlePerSecond * DeltaSeconds;
     CommandThrottle = FMath::Clamp(CommandThrottle, 0.0f, 1.0f);
     Frame.Throttle = CommandThrottle; Frame.bEngine = bCommandEngine;

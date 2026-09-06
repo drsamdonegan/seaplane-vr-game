@@ -1,0 +1,113 @@
+{
+  "schema": "cockpit-grip-binding-v1",
+  "mode": "AUDIT",
+  "result": "VERIFIED_BINDING_ONLY",
+  "pid": 20212,
+  "physical_grab_or_device_acceptance": false,
+  "mutation_started": false,
+  "run_id": "p3-throttle-grip-audit-1",
+  "input_sha256": {
+    "scripts/game/audit_cockpit_grip_binding.py": "f074c16999715bbe1c4871ba4508c0c9d3e5213d63e8016a251fcb2444891680",
+    "scripts/game/assign_production_cockpit.py": "795426f2b1b90c4e705b4d3229328218f52fd04d1dc30551ce68bd320f254359",
+    "scripts/game/make_navigation_scene.py": "164f8a1c92c77886031cadec55b848a5d76f210705053af1af64f5e01a031192",
+    "scripts/game/probe_journey_spawn.py": "389cabb783477a95933642dedd115024d185c59e03e0f096847cae3ae8f58326",
+    "scripts/game/make_journey_client_fixture.py": "7fc1fd475ef97ba76587b64de4a98519b9ba18d7f05a8c698270be69e20c12d0",
+    "artifacts/aircraft/s21-runtime-boarding-source-v1/runtime-profile.json": "eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46",
+    "docs/audits/2026-09-06-gangway-unmoor/raw/gates/mcp/p3-unmoor-fixture-audit-2/L_IslandJourney_V1-world.json": "5f1a97009b0b50097aa8cdbcd88cd02e1055c6a491387d1d84ab9f159ff8c96c",
+    "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py": "34aea1250d040aeb33c96b0549ec726852b010ecfbe57f60e233ed39abd26d21",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneCockpitControlMath.h": "a64c7f60842e437b0d360086705f6e54099fffa3062930885834c20ce5ee0aef",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/VRExplorerCharacter.cpp": "28d8bea45bf7adc92445c3fabdf8628fcc0c0cf9a93ec8ba0ab89f867065b4cd",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneAircraftPresentationComponent.cpp": "c7329dd1ca8669b49960bb250d8b1c71a4e3e7284915fdaede823ddeab6ebf99",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll": "0476ee4508082fcb2fca07c640682e4f89cbbbdd94589c9fff73ec5b83c8b1c5",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll": "a6195997f747b7d337e99790e6844e9aaa3590cde0881abf7fdca8e8dd5601bb"
+  },
+  "plane": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0",
+  "throttle": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Throttle",
+  "mesh": "/Game/SeaplaneVR/Aircraft/CockpitClose_V1/Throttle.Throttle",
+  "parent": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PhysicsBody",
+  "idle_pose": [
+    120.00000762939453,
+    -45.0,
+    40.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "part_pose": [
+    120.00000762939453,
+    -45.0,
+    39.999999046325684,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "explorer_class": "/Script/SeaplaneVR.VRExplorerCharacter",
+  "travel_cm": 18.0,
+  "presentation_travel_cm": 18.0,
+  "grab_reach_cm": 12.0,
+  "derived_rail_bindings": [
+    {
+      "value": 0,
+      "grip_in_physics_cm": [
+        120.00000762939453,
+        -45.0,
+        40.0
+      ],
+      "idle_offset_cm": 0.0,
+      "old_idle_radius_contains_grip": true
+    },
+    {
+      "value": 0.25,
+      "grip_in_physics_cm": [
+        124.50000762939453,
+        -45.0,
+        40.0
+      ],
+      "idle_offset_cm": 4.5,
+      "old_idle_radius_contains_grip": true
+    },
+    {
+      "value": 0.5,
+      "grip_in_physics_cm": [
+        129.00000762939453,
+        -45.0,
+        40.0
+      ],
+      "idle_offset_cm": 9.0,
+      "old_idle_radius_contains_grip": true
+    },
+    {
+      "value": 0.75,
+      "grip_in_physics_cm": [
+        133.50000762939453,
+        -45.0,
+        40.0
+      ],
+      "idle_offset_cm": 13.5,
+      "old_idle_radius_contains_grip": false
+    },
+    {
+      "value": 1,
+      "grip_in_physics_cm": [
+        138.00000762939453,
+        -45.0,
+        40.0
+      ],
+      "idle_offset_cm": 18.0,
+      "old_idle_radius_contains_grip": false
+    }
+  ],
+  "grip_acquire_threshold": 0.75,
+  "grip_release_threshold": 0.25,
+  "content_packages": 1079,
+  "protected_unchanged": true,
+  "production_sha256": "ff410933ff46e82279ddff1ed554f0033dd00a880684194b1fdbe0140ef64ceb"
+}

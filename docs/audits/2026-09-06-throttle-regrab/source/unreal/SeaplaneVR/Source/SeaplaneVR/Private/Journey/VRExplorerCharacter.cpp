@@ -1,0 +1,931 @@
+#include "Journey/VRExplorerCharacter.h"
+
+#include "Camera/CameraComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/BoxComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/LocalPlayer.h"
+#include "Engine/World.h"
+#include "Flight/SeaplaneFlightModelComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/WorldSettings.h"
+#include "HeadMountedDisplayFunctionLibrary.h"
+#include "IXRTrackingSystem.h"
+#include "Journey/SeaplaneJourneyAircraft.h"
+#include "Journey/SeaplaneCockpitControlMath.h"
+#include "Journey/SeaplaneSeatMath.h"
+#include "Journey/SeaplaneTeleportComponent.h"
+#include "Journey/RecoveryWorldSubsystem.h"
+#include "Journey/JourneyPromptPresentation.h"
+#include "Misc/CoreDelegates.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "MotionControllerComponent.h"
+#include "UObject/ConstructorHelpers.h"
+#include "UnrealClient.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogVRExplorer, Log, All);
+
+USeaplaneSeatFollowComponent::USeaplaneSeatFollowComponent()
+{
+    PrimaryComponentTick.bCanEverTick = true;
+    PrimaryComponentTick.TickGroup = TG_PostPhysics;
+}
+void USeaplaneSeatFollowComponent::TickComponent(float DeltaTime, ELevelTick TickType,
+    FActorComponentTickFunction* ThisTickFunction)
+{
+    Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+    if (AVRExplorerCharacter* Explorer = Cast<AVRExplorerCharacter>(GetOwner()))
+        Explorer->UpdateSeatAfterPhysics(DeltaTime);
+}
+
+AVRExplorerCharacter::AVRExplorerCharacter()
+{
+    PrimaryActorTick.bCanEverTick = true;
+    PrimaryActorTick.TickGroup = TG_PrePhysics;
+    bUseControllerRotationYaw = false;
+    GetCapsuleComponent()->InitCapsuleSize(30.0f, 88.0f);
+    GetCharacterMovement()->bOrientRotationToMovement = false;
+    GetCharacterMovement()->bEnablePhysicsInteraction = false;
+    GetCharacterMovement()->MaxWalkSpeed = 150.0f;
+    VROrigin = CreateDefaultSubobject<USceneComponent>(TEXT("VROrigin"));
+    VROrigin->SetupAttachment(GetCapsuleComponent());
+    VROrigin->SetRelativeLocation(FVector(0, 0, -88));
+    HMD = CreateDefaultSubobject<UCameraComponent>(TEXT("HMD"));
+    HMD->SetupAttachment(VROrigin);
+    HMD->bLockToHmd = true;
+    HMD->bUsePawnControlRotation = false;
+    PromptLayer = CreateDefaultSubobject<UJourneyPromptLayer>(TEXT("JourneyPrompt"));
+    PromptLayer->SetupAttachment(HMD);
+    bFlatDevelopment = FParse::Param(FCommandLine::Get(), TEXT("flat"));
+    if (bFlatDevelopment)
+    {
+        HMD->bLockToHmd = false;
+        bEnableDesktopFlightFallback = true;
+    }
+    static ConstructorHelpers::FObjectFinderOptional<UJourneyInputConfig> DefaultInput(
+        TEXT("/Game/SeaplaneVR/Input/Journey/DA_JourneyInput.DA_JourneyInput"));
+    InputConfig = DefaultInput.Get();
+    const auto MakeController = [this](const TCHAR* Name, const TCHAR* Source)
+    {
+        UMotionControllerComponent* Result = CreateDefaultSubobject<UMotionControllerComponent>(Name);
+        Result->SetupAttachment(VROrigin);
+        Result->SetTrackingMotionSource(Source);
+        return Result;
+    };
+    LeftGrip = MakeController(TEXT("LeftGrip"), TEXT("LeftGrip"));
+    RightGrip = MakeController(TEXT("RightGrip"), TEXT("RightGrip"));
+    LeftAim = MakeController(TEXT("LeftAim"), TEXT("LeftAim"));
+    RightAim = MakeController(TEXT("RightAim"), TEXT("RightAim"));
+    // Poll tracked controller poses before producing this frame's game-thread input.
+    AddTickPrerequisiteComponent(LeftGrip);
+    AddTickPrerequisiteComponent(RightGrip);
+    AddTickPrerequisiteComponent(LeftAim);
+    AddTickPrerequisiteComponent(RightAim);
+    SeatFollow = CreateDefaultSubobject<USeaplaneSeatFollowComponent>(TEXT("PostPhysicsSeatFollow"));
+    Teleport = CreateDefaultSubobject<USeaplaneTeleportComponent>(TEXT("TeleportLocomotion"));
+}
+
+void AVRExplorerCharacter::BeginPlay()
+{
+    Super::BeginPlay();
+    DeactivatedHandle = FCoreDelegates::ApplicationWillDeactivateDelegate.AddUObject(this, &AVRExplorerCharacter::OnApplicationDeactivated);
+    ReactivatedHandle = FCoreDelegates::ApplicationHasReactivatedDelegate.AddUObject(this, &AVRExplorerCharacter::OnApplicationReactivated);
+    ReferenceResetHandle = FCoreDelegates::VRHeadsetRecenter.AddUObject(this, &AVRExplorerCharacter::OnReferenceSpaceReset);
+    if (bFlatDevelopment)
+    {
+        bFloorReady = true;
+        TrackingFloorZ = 0.0f;
+        HMD->SetRelativeTransform(FTransform(FVector(0, 0, FMath::Clamp(DesktopEyeHeightCm, 120.0f, 200.0f))));
+        for (UMotionControllerComponent* Hand : {LeftGrip.Get(), RightGrip.Get(), LeftAim.Get(), RightAim.Get()})
+        {
+            Hand->SetComponentTickEnabled(false);
+            Hand->SetVisibility(false, true);
+        }
+        UE_LOG(LogVRExplorer, Log, TEXT("JOURNEY_VIEW mode=flat_development xr_tracking=false vr_acceptance=false"));
+    }
+    else if (GEngine && GEngine->XRSystem.IsValid())
+    {
+        UHeadMountedDisplayFunctionLibrary::SetTrackingOrigin(EHMDTrackingOrigin::LocalFloor);
+        const auto Actual = UHeadMountedDisplayFunctionLibrary::GetTrackingOrigin();
+        bFloorReady = Actual == EHMDTrackingOrigin::LocalFloor || Actual == EHMDTrackingOrigin::Stage;
+        bLocalFloorFallback = Actual == EHMDTrackingOrigin::Local;
+        UE_LOG(LogVRExplorer, Log, TEXT("JOURNEY_TRACKING_ORIGIN actual=%d floor_ready=%d"), static_cast<int32>(Actual.GetValue()), bFloorReady);
+    }
+    // Flat mode has a conventional camera and authored standing height, never a physical floor claim.
+    // The VR branch still requires an actual tracked floor, HMD and controller poses.
+    UCharacterMovementComponent* Move = GetCharacterMovement();
+    if (!GetController() && Move && Move->MovementMode == MOVE_None)
+    {
+        // A begun world's normal spawn runs BeginPlay before possession/Restart.
+        // Initialize once before Suspend captures the on-foot mode. The native
+        // restart operation finds the floor/base and selects Falling if unsupported;
+        // later saved modes and focus/boarding restoration must remain verbatim.
+        Move->SetDefaultMovementMode();
+        UE_LOG(LogVRExplorer, Log, TEXT("JOURNEY_INITIAL_MOVEMENT unpossessed=true mode=%d"),
+            static_cast<int32>(Move->MovementMode));
+    }
+    FadeTo(1);
+    SetState(EExplorerState::OnFoot, bFlatDevelopment ? TEXT("Desktop development: walk to the aircraft")
+        : TEXT("Confirm the physical floor, then walk to the aircraft"));
+    Suspend(bFlatDevelopment ? TEXT("Desktop: release F, hold the mouse still, then press F to begin")
+        : TEXT("Hold still and press Use Right to begin after floor/input/tracking checks"));
+}
+
+void AVRExplorerCharacter::Restart()
+{
+    Super::Restart();
+    if (!HasActorBegunPlay()) return;
+    // ACharacter::Restart restores native default movement after BeginPlay.
+    // Retain the saved on-foot mode, but keep the live capsule stopped until
+    // the player explicitly resumes; a restart also invalidates held inputs.
+    const bool bWasSuspended = State == EExplorerState::Suspended;
+    Suspend(TEXT("Controller restarted; hold still and confirm to resume"));
+    if (bWasSuspended) { ClearControls(); FadeTo(1); }
+}
+
+void AVRExplorerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+    Super::SetupPlayerInputComponent(PlayerInputComponent);
+    // BeginPlay may run before possession, when FadeTo has no camera manager. Reapply
+    // the fade after possession; a live input rebind also requires explicit resume.
+    if (HasActorBegunPlay()) Suspend(TEXT("Input setup changed; hold still and confirm to resume"));
+    FadeTo(1);
+    ClearControls();
+    RemoveBindings();
+    RemoveOwnedContexts();
+    BoundInput = Cast<UEnhancedInputComponent>(PlayerInputComponent);
+    FString Reason;
+    bInputReady = BoundInput && InputConfig && InputConfig->Validate(Reason);
+    if (!bInputReady)
+    {
+        UE_LOG(LogVRExplorer, Error, TEXT("JOURNEY_INPUT_NOT_READY %s"), *Reason);
+        return;
+    }
+    for (uint8 I = 0; I < static_cast<uint8>(EJourneyAction::Count); ++I)
+    {
+        const auto Id = static_cast<EJourneyAction>(I);
+        BindingHandles.Add(BoundInput->BindAction(InputConfig->Action(Id), ETriggerEvent::Triggered,
+            this, &AVRExplorerCharacter::HandleAction, Id).GetHandle());
+        for (const ETriggerEvent Event : {ETriggerEvent::Completed, ETriggerEvent::Canceled})
+        {
+            BindingHandles.Add(BoundInput->BindAction(InputConfig->Action(Id), Event,
+                this, &AVRExplorerCharacter::HandleReleasedAction, Id).GetHandle());
+        }
+    }
+    ApplyContexts();
+    if (APlayerController* PC = Cast<APlayerController>(GetController()); PC && PC->IsLocalController())
+    {
+        // The native HUD uses semantic actions; mouse/keyboard input belongs to
+        // the game viewport. This does not activate a background OS window.
+        PC->SetInputMode(FInputModeGameOnly());
+    }
+}
+
+void AVRExplorerCharacter::RemoveBindings()
+{
+    if (BoundInput) for (const uint32 Handle : BindingHandles) BoundInput->RemoveBindingByHandle(Handle);
+    BindingHandles.Reset(); BoundInput = nullptr;
+}
+void AVRExplorerCharacter::RemoveOwnedContexts()
+{
+    const APlayerController* PC = Cast<APlayerController>(GetController());
+    const ULocalPlayer* LP = PC ? PC->GetLocalPlayer() : nullptr;
+    UEnhancedInputLocalPlayerSubsystem* Sub = LP ? LP->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>() : nullptr;
+    if (Sub && InputConfig)
+        for (const EJourneyContext Id : OwnedContexts) Sub->RemoveMappingContext(InputConfig->Context(Id));
+    OwnedContexts.Reset();
+}
+void AVRExplorerCharacter::ApplyContexts()
+{
+    TArray<EJourneyContext> Desired = {EJourneyContext::VRGlobal};
+    if (State == EExplorerState::OnFoot || State == EExplorerState::Approaching) Desired.Add(EJourneyContext::VROnFoot);
+    else if (State == EExplorerState::Seated)
+    {
+        Desired.Add(EJourneyContext::VRCockpit);
+        if (bEnableDesktopFlightFallback) Desired.Add(EJourneyContext::DesktopFlight);
+    }
+    else Desired.Add(EJourneyContext::UI);
+    // The approach prompt alone does not rebuild contexts or cancel held locomotion.
+    if (Desired == OwnedContexts) return;
+    RemoveOwnedContexts();
+    if (!bInputReady || !InputConfig) return;
+    const APlayerController* PC = Cast<APlayerController>(GetController());
+    const ULocalPlayer* LP = PC ? PC->GetLocalPlayer() : nullptr;
+    UEnhancedInputLocalPlayerSubsystem* Sub = LP ? LP->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>() : nullptr;
+    if (!Sub) return;
+    FModifyContextOptions Options;
+    Options.bIgnoreAllPressedKeysUntilRelease = true;
+    const auto Add = [this, Sub, &Options](EJourneyContext Id, int32 Priority)
+    {
+        Sub->AddMappingContext(InputConfig->Context(Id), Priority, Options);
+        OwnedContexts.Add(Id);
+    };
+    Add(EJourneyContext::VRGlobal, 100);
+    if (State == EExplorerState::OnFoot || State == EExplorerState::Approaching) Add(EJourneyContext::VROnFoot, 10);
+    else if (State == EExplorerState::Seated)
+    {
+        Add(EJourneyContext::VRCockpit, 10);
+        if (bEnableDesktopFlightFallback) Add(EJourneyContext::DesktopFlight, 5);
+    }
+    else Add(EJourneyContext::UI, 200);
+    // IMC_Debug is part of the six-context asset inventory; this slice never enables it.
+}
+
+bool AVRExplorerCharacter::ReadViewPose(FTransform& Pose) const
+{
+    if (bFlatDevelopment)
+    {
+        Pose = HMD->GetRelativeTransform();
+        return SeaplaneSeatMath::IsRigid(Pose);
+    }
+    if (!GEngine || !GEngine->XRSystem.IsValid()
+        || !UHeadMountedDisplayFunctionLibrary::IsHeadMountedDisplayEnabled()
+        || !GEngine->XRSystem->IsTracking(IXRTrackingSystem::HMDDeviceId)
+        || !UHeadMountedDisplayFunctionLibrary::HasValidTrackingPosition()) return false;
+    FQuat Rotation; FVector Position;
+    if (!GEngine->XRSystem->GetCurrentPose(IXRTrackingSystem::HMDDeviceId, Rotation, Position)) return false;
+    Pose = FTransform(Rotation, Position);
+    return SeaplaneSeatMath::IsRigid(Pose);
+}
+bool AVRExplorerCharacter::HasFocusAndControllers() const
+{
+    if (bFlatDevelopment)
+    {
+        const APlayerController* PC = Cast<APlayerController>(GetController());
+        const UGameViewportClient* Client = GetWorld() ? GetWorld()->GetGameViewport() : nullptr;
+        const FViewport* Viewport = Client ? Client->Viewport : nullptr;
+        // Desktop minimize can flush keys without delivering the mobile application
+        // lifecycle delegate. Require the real game window on every guarded update.
+        return bApplicationActive && PC && PC->IsLocalController() && Viewport
+            && Viewport->HasFocus() && Viewport->IsForegroundWindow();
+    }
+    bool bUseFocus = false, bHasFocus = false;
+    UHeadMountedDisplayFunctionLibrary::GetVRFocusState(bUseFocus, bHasFocus);
+    return bApplicationActive && (!bUseFocus || bHasFocus)
+        && LeftGrip->IsTracked() && RightGrip->IsTracked() && LeftAim->IsTracked() && RightAim->IsTracked();
+}
+bool AVRExplorerCharacter::IsHeadClear(const FVector& WorldHead) const
+{
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(JourneyHeadClearance), false, this);
+    return !GetWorld()->OverlapBlockingTestByChannel(WorldHead, FQuat::Identity, ECC_Camera,
+        FCollisionShape::MakeSphere(10.0f), Query);
+}
+bool AVRExplorerCharacter::IsHandReachClear(const FVector& GripWorld, const FVector& AnchorWorld) const
+{
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(JourneyHandClearance), false, this);
+    FHitResult Hit;
+    return !GetWorld()->OverlapBlockingTestByChannel(GripWorld, FQuat::Identity, ECC_Camera,
+        FCollisionShape::MakeSphere(4.0f), Query)
+        && !GetWorld()->LineTraceSingleByChannel(Hit, GripWorld, AnchorWorld, ECC_Camera, Query);
+}
+
+void AVRExplorerCharacter::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    UpdateDesktopView();
+    StateSeconds += DeltaSeconds;
+    FTransform Head;
+    const bool bTrackingReady = ReadViewPose(Head) && HasFocusAndControllers();
+    auto* Recovery=GetWorld()->GetSubsystem<URecoveryWorldSubsystem>();
+    if (Recovery&&Recovery->IsActiveFor(this))
+    {
+        if (!bTrackingReady) { StableSeconds=0;bStableAnchorSet=false; }
+        else if (!bStableAnchorSet||FVector::Dist(Head.GetLocation(),StableHeadAnchor.GetLocation())>2
+            ||FMath::RadiansToDegrees(Head.GetRotation().AngularDistance(StableHeadAnchor.GetRotation()))>2)
+        { StableHeadAnchor=Head;bStableAnchorSet=true;StableSeconds=0; }
+        else StableSeconds+=DeltaSeconds;
+        if (bTrackingReady) PollAnalogReleaseGuards();
+        Recovery->Advance(this,DeltaSeconds);
+        return;
+    }
+    if (!bTrackingReady || !bInputReady || !bFloorReady
+        || !FMath::IsNearlyEqual(GetWorld()->GetWorldSettings()->WorldToMeters, 100.0f))
+    {
+        StableSeconds = 0; bStableAnchorSet = false;
+        Suspend(bFlatDevelopment ? TEXT("Desktop input or focus unavailable; restore and press F to resume")
+            : TEXT("Tracking, focus, floor or canonical input is unavailable; restore and confirm to resume"));
+        return;
+    }
+    if (!bStableAnchorSet || FVector::Dist(Head.GetLocation(), StableHeadAnchor.GetLocation()) > 2.0f
+        || FMath::RadiansToDegrees(Head.GetRotation().AngularDistance(StableHeadAnchor.GetRotation())) > 2.0f)
+    {
+        StableHeadAnchor = Head; bStableAnchorSet = true; StableSeconds = 0;
+    }
+    else StableSeconds += DeltaSeconds;
+    PollAnalogReleaseGuards();
+
+    if (State == EExplorerState::Boarding && StateSeconds >= FMath::Clamp(FadeSeconds, 0.15f, 0.30f))
+    {
+        FString Reason;
+        if (!IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason)
+            || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) > ApproachReachCm)
+        {
+            SetActorTransform(SavedFootWorld, false, nullptr, ETeleportType::TeleportPhysics);
+            VROrigin->SetRelativeTransform(SavedFootOrigin);
+            RestoreFootMovement();
+            SetState(EExplorerState::OnFoot, TEXT("Boarding conditions changed")); FadeTo(0); return;
+        }
+        BeginSeatFollow();
+        SetState(EExplorerState::SeatedCalibrating, bFlatDevelopment
+            ? TEXT("Desktop: release F, hold the mouse still, then press F to enter flight controls")
+            : TEXT("Sit comfortably, hold still, then release and press Use Right to confirm"));
+        return;
+    }
+    if (State == EExplorerState::Exiting && StateSeconds >= FMath::Clamp(FadeSeconds, 0.15f, 0.30f))
+    {
+        FString Reason;
+        FTransform CheckedExit;
+        if (!IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason) || !FindSafeExit(CheckedExit))
+        {
+            InputEpoch = IsValid(Aircraft) ? Aircraft->ClaimControls(this) : 0;
+            if (!InputEpoch) { Suspend(TEXT("Aircraft ownership unavailable; remain under fade")); return; }
+            SetState(EExplorerState::Seated, TEXT("Both exits are blocked or aircraft is unsafe; remain seated"));
+            FadeTo(0); return;
+        }
+        EndSeatFollow();
+        RestoreFootState(CheckedExit, Head);
+        bSeatCalibrated = false; SeatCalibration = FTransform::Identity;
+        SetState(EExplorerState::OnFoot, TEXT("On foot")); FadeTo(0); return;
+    }
+    if (State == EExplorerState::OnFoot || State == EExplorerState::Approaching)
+    {
+        FString Reason;
+        const bool bCanApproach = IsValid(Aircraft) && Aircraft->CanUseBoardingAccess(Reason)
+            && FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) <= ApproachReachCm;
+        const EExplorerState Next = bCanApproach ? EExplorerState::Approaching : EExplorerState::OnFoot;
+        if (State != Next) SetState(Next, bCanApproach
+            ? (bFlatDevelopment ? TEXT("Press F to board") : TEXT("Press Use Right to board")) : TEXT("Walk to the aircraft"));
+        UpdateOnFoot(DeltaSeconds, Head);
+    }
+    if (State == EExplorerState::Seated) UpdateControls(DeltaSeconds);
+}
+
+void AVRExplorerCharacter::UpdateDesktopView()
+{
+    if (!bFlatDevelopment || !bApplicationActive) return;
+    APlayerController* PC = Cast<APlayerController>(GetController());
+    if (!PC || !PC->IsLocalController()) return;
+    float MouseX = 0, MouseY = 0;
+    PC->GetInputMouseDelta(MouseX, MouseY);
+    if (!FMath::IsFinite(MouseX) || !FMath::IsFinite(MouseY)) return;
+    FRotator View = HMD->GetRelativeRotation();
+    const float Sensitivity = FMath::Clamp(DesktopMouseSensitivity, 0.01f, 2.0f);
+    View.Yaw = FRotator::NormalizeAxis(View.Yaw + MouseX * Sensitivity);
+    View.Pitch = FMath::Clamp(View.Pitch + MouseY * Sensitivity, -85.0f, 85.0f);
+    View.Roll = 0;
+    HMD->SetRelativeRotation(View);
+}
+
+void AVRExplorerCharacter::UpdateOnFoot(float DeltaSeconds, const FTransform& Head)
+{
+    if (Teleport->IsTransitioning()) { Teleport->Update(DeltaSeconds,Head);return; }
+    FVector WorldHead = SeaplaneSeatMath::Compose(VROrigin->GetComponentTransform(), Head).GetLocation();
+    if (!IsHeadClear(WorldHead)) { Suspend(TEXT("Head intersects world collision; move clear and confirm")); return; }
+    // Move only the capsule toward roomscale XY, sweeping against actual Pawn blockers.
+    // Compensate the actual move in VROrigin so the user's physical head never gets dragged.
+    const FVector OldOrigin = VROrigin->GetComponentLocation();
+    FVector Delta = WorldHead - GetActorLocation(); Delta.Z = 0;
+    FHitResult Hit;
+    AddActorWorldOffset(Delta, true, &Hit);
+    VROrigin->SetWorldLocation(OldOrigin);
+    if (Hit.bBlockingHit && Delta.Size() > GetCapsuleComponent()->GetScaledCapsuleRadius())
+    { Suspend(TEXT("Roomscale motion reached a wall; move clear and confirm")); return; }
+    if (Teleport->Update(DeltaSeconds,Head)) return;
+    const float Yaw = SeaplaneSeatMath::Compose(VROrigin->GetComponentTransform(), Head).Rotator().Yaw;
+    AddMovementInput(FRotationMatrix(FRotator(0, Yaw, 0)).GetUnitAxis(EAxis::X), MoveAxis.Y);
+    AddMovementInput(FRotationMatrix(FRotator(0, Yaw, 0)).GetUnitAxis(EAxis::Y), MoveAxis.X);
+    if (FMath::Abs(TurnAxis) < 0.2f) bTurnArmed = true;
+    if (bTurnArmed && FMath::Abs(TurnAxis) > 0.75f)
+    {
+        bTurnArmed = false;
+        const FQuat Turn(FVector::UpVector, FMath::DegreesToRadians(FMath::Sign(TurnAxis) * 45.0f));
+        const FVector NewLocation = WorldHead + Turn.RotateVector(GetActorLocation() - WorldHead);
+        SetActorLocationAndRotation(NewLocation, Turn * GetActorQuat(), true, &Hit);
+    }
+}
+
+void AVRExplorerCharacter::SetApproachAircraft(ASeaplaneJourneyAircraft* Candidate)
+{
+    if (bFollowingSeat || State == EExplorerState::Boarding) return;
+    if (Aircraft == Candidate) return;
+    if (IsValid(Aircraft))
+    {
+        SeatFollow->RemoveTickPrerequisiteActor(Aircraft);
+        Aircraft->RemoveInputPrerequisite(this);
+    }
+    Aircraft = Candidate;
+    if (IsValid(Aircraft))
+    {
+        // Establish the whole frame dependency chain before boarding. Adding an
+        // edge from inside PrePhysics Tick cannot reorder tasks already queued
+        // for that frame, including the first PostPhysics seat-follow update.
+        SeatFollow->AddTickPrerequisiteActor(Aircraft);
+        Aircraft->AddInputPrerequisite(this);
+    }
+}
+void AVRExplorerCharacter::SaveFootState()
+{
+    SavedFootWorld = GetActorTransform(); SavedFootOrigin = VROrigin->GetRelativeTransform();
+    const UCharacterMovementComponent* Move = GetCharacterMovement();
+    SavedMovementMode = Move->MovementMode; SavedCustomMovementMode = Move->CustomMovementMode;
+    bSavedMovementTick = Move->IsComponentTickEnabled(); bSavedPhysicsInteraction = Move->bEnablePhysicsInteraction;
+    SavedCollision = GetCapsuleComponent()->GetCollisionEnabled();
+}
+bool AVRExplorerCharacter::RequestBoard()
+{
+    FTransform Head, Eye; FString Reason;
+    if ((State != EExplorerState::Approaching && State != EExplorerState::OnFoot)
+        || !bInputReady || !bFloorReady || !ReadViewPose(Head) || !HasFocusAndControllers()
+        || Teleport->IsEngaged() || !IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason) || !GetCharacterMovement()->IsMovingOnGround()
+        || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) > ApproachReachCm) return false;
+    if (!TryAdjustedSeatEye(Eye))
+    {
+        OnJourneyPrompt(State, TEXT("Seat adjustment is obstructed; boarding remains unavailable"));
+        return false;
+    }
+    SaveFootState(); ClearControls();
+    GetCharacterMovement()->StopMovementImmediately();
+    GetCharacterMovement()->DisableMovement();
+    GetCharacterMovement()->SetComponentTickEnabled(false);
+    SetState(EExplorerState::Boarding, TEXT("Boarding")); FadeTo(1); return true;
+}
+void AVRExplorerCharacter::BeginSeatFollow()
+{
+    bFollowingSeat = true; bSeatCalibrated = false;
+    StableSeconds = 0; bStableAnchorSet = false;
+    GetCharacterMovement()->bEnablePhysicsInteraction = false;
+    GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    // Deliberately no AttachToActor/AttachToComponent and no VehicleAnchor.
+}
+void AVRExplorerCharacter::EndSeatFollow()
+{
+    ClearControls();
+    bFollowingSeat = false;
+}
+bool AVRExplorerCharacter::TryAdjustedSeatEye(FTransform& EyeInPhysics) const
+{
+    if (!IsValid(Aircraft) || !GetWorld() || SeatAdjustmentCm.ContainsNaN()) return false;
+    FString Reason;
+    if (!Aircraft->IsSetupReady(Reason) || !Aircraft->TraversalCollision->IsRegistered()
+        || !Aircraft->TraversalCollision->IsPhysicsStateCreated()) return false;
+    const FTransform Physics = Aircraft->GetCompletedPhysicsWorld();
+    FTransform Eye = Aircraft->SeatEyeInPhysics;
+    if (!SeaplaneSeatMath::IsRigid(Physics) || !SeaplaneSeatMath::IsRigid(Eye)) return false;
+    const FVector NominalWorld = SeaplaneSeatMath::Compose(Physics, Eye).GetLocation();
+    const FVector Adjustment(FMath::Clamp(SeatAdjustmentCm.X, -15.0, 15.0),
+        FMath::Clamp(SeatAdjustmentCm.Y, -10.0, 10.0), FMath::Clamp(SeatAdjustmentCm.Z, -15.0, 15.0));
+    Eye.AddToTranslation(Adjustment);
+    const FVector AdjustedWorld = SeaplaneSeatMath::Compose(Physics, Eye).GetLocation();
+    // The recovered cockpit has upper adjustment poses inside the wing. Test the
+    // actual imported simple Camera collision, including aircraft and world; do not
+    // infer a continuous safe range from sampled source clearance or a reviewed flag.
+    if (!IsHeadClear(NominalWorld) || !IsHeadClear(AdjustedWorld)) return false;
+    if (!NominalWorld.Equals(AdjustedWorld, UE_SMALL_NUMBER))
+    {
+        FHitResult Hit;
+        FCollisionQueryParams Query(SCENE_QUERY_STAT(JourneySeatAdjustment), false, this);
+        if (GetWorld()->SweepSingleByChannel(Hit, NominalWorld, AdjustedWorld, FQuat::Identity,
+            ECC_Camera, FCollisionShape::MakeSphere(10.0f), Query)) return false;
+    }
+    EyeInPhysics = Eye;
+    return true;
+}
+bool AVRExplorerCharacter::ConfirmSittingOrResume()
+{
+    if (auto* Recovery=GetWorld()->GetSubsystem<URecoveryWorldSubsystem>();Recovery&&Recovery->IsActiveFor(this))
+        return Recovery->ConfirmAfterInterruption(this);
+    FTransform Head;
+    if (!ReadViewPose(Head) || !HasFocusAndControllers() || !bFloorReady || !bInputReady || StableSeconds < 0.5f
+        || bReferenceResetPending) return false;
+    if (State == EExplorerState::Suspended)
+    {
+        if (!IsHeadClear(SeaplaneSeatMath::Compose(VROrigin->GetComponentTransform(), Head).GetLocation())) return false;
+        if (bFollowingSeat)
+        {
+            FTransform Eye;
+            if (!TryAdjustedSeatEye(Eye)) return false;
+            const auto Candidate = SeaplaneSeatMath::Solve(Aircraft->GetCompletedPhysicsWorld(),
+                Aircraft->SeatBaseInPhysics, Eye, bSeatCalibrated ? SeatCalibration : Head);
+            if (!IsHeadClear(SeaplaneSeatMath::Compose(Candidate.TrackingWorld, Head).GetLocation())) return false;
+        }
+        ClearControls();
+        if (bFollowingSeat && ResumeState == EExplorerState::Seated)
+        {
+            InputEpoch = IsValid(Aircraft) ? Aircraft->ClaimControls(this) : 0;
+            if (!InputEpoch) return false;
+        }
+        // Focus recovery preserves the existing world tracking basis. Only a deliberate
+        // EXIT reconstructs it at a new floor socket; centering here would move the head.
+        if (!bFollowingSeat) RestoreFootMovement();
+        SetState(ResumeState, TEXT("Resumed; release grips before re-grabbing"));
+        if (State != EExplorerState::SeatedCalibrating) FadeTo(0);
+        return true;
+    }
+    if (State != EExplorerState::SeatedCalibrating || StateSeconds < FMath::Clamp(FadeSeconds, 0.15f, 0.30f)
+        || !IsValid(Aircraft)) return false;
+    FString Reason;
+    if (!Aircraft->CanTransition(Reason)) return false;
+    FTransform Eye;
+    if (!TryAdjustedSeatEye(Eye))
+    {
+        ClearControls();
+        OnJourneyPrompt(State, TEXT("Seat adjustment is obstructed; calibration remains under fade"));
+        FadeTo(1);
+        return false;
+    }
+    // The explicit new press confirms the user is sitting. Never promote the standing
+    // boarding pose to the seat neutral. This calibration is transient, never persisted.
+    ClearControls();
+    InputEpoch = Aircraft->ClaimControls(this);
+    if (!InputEpoch) { Suspend(TEXT("Aircraft ownership unavailable; calibration remains under fade")); return false; }
+    SeatCalibration = Head; bSeatCalibrated = true;
+    SetState(EExplorerState::Seated, bFlatDevelopment
+        ? TEXT("Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit")
+        : TEXT("Seated; Use Left raises/lowers gangway while moored with grips released. Grip right for stick and left for throttle"));
+    FadeTo(0); return InputEpoch != 0;
+}
+
+void AVRExplorerCharacter::UpdateSeatAfterPhysics(float DeltaSeconds)
+{
+    FTransform Head;
+    const bool bHeadValid = ReadViewPose(Head);
+    if (bFollowingSeat && (!IsValid(Aircraft) || Aircraft->GetCompletedPhysicsFrame() != GFrameCounter))
+    {
+        if (State != EExplorerState::Suspended)
+        {
+            const auto* Flight = IsValid(Aircraft) ? Aircraft->FlightModel.Get() : nullptr;
+            UE_LOG(LogVRExplorer, Warning, TEXT("JOURNEY_SEAT_PHYSICS_UNAVAILABLE frame=%llu aircraft_frame=%llu valid=%d callback=%llu epoch=%llu"),
+                GFrameCounter, IsValid(Aircraft) ? Aircraft->GetCompletedPhysicsFrame() : 0,
+                Flight ? Flight->GetTelemetry().bCompletedPhysicsValid : false,
+                Flight ? Flight->GetCompletedPhysicsStep().CallbackSequence : 0,
+                Flight ? Flight->GetCompletedPhysicsStep().Epoch : 0);
+        }
+        Suspend(TEXT("Completed aircraft physics pose unavailable")); return;
+    }
+    FTransform Eye;
+    if (bFollowingSeat && !TryAdjustedSeatEye(Eye))
+    { Suspend(TEXT("Seat adjustment is obstructed; previous tracking pose retained")); return; }
+    if (bReferenceResetPending && bHeadValid && HasFocusAndControllers() && StableSeconds >= 0.5f)
+    {
+        const FTransform Tracking = SeaplaneSeatMath::PreserveHeadAcrossReferenceReset(ReferenceHeadWorld, Head);
+        const FVector OldFloorWorld = ReferenceTrackingWorld.TransformPosition(FVector(0, 0, ReferenceFloorZ));
+        const FVector NewFloorNormal = Tracking.InverseTransformVectorNoScale(ReferenceTrackingWorld.GetUnitAxis(EAxis::Z));
+        if (!NewFloorNormal.Equals(FVector::UpVector, 0.001f))
+        {
+            bFloorReady = false;
+            Suspend(TEXT("Reference reset changed floor tilt; floor calibration needs explicit review"));
+            return;
+        }
+        TrackingFloorZ = Tracking.InverseTransformPosition(OldFloorWorld).Z;
+        if (bFollowingSeat && bSeatCalibrated)
+            SeatCalibration = SeaplaneSeatMath::CalibrationForTrackingWorld(Aircraft->GetCompletedPhysicsWorld(), Eye, Tracking);
+        else
+        {
+            VROrigin->SetWorldTransform(Tracking);
+            SavedFootOrigin = VROrigin->GetRelativeTransform();
+        }
+        bReferenceResetPending = false;
+    }
+    if (bFollowingSeat)
+    {
+        // While the user is still confirming sitting, the view remains fully faded and
+        // controls remain neutral. The temporary pose is not an accepted calibration.
+        if (!bSeatCalibrated && !bHeadValid) return;
+        const auto Frame = SeaplaneSeatMath::Solve(Aircraft->GetCompletedPhysicsWorld(),
+            Aircraft->SeatBaseInPhysics, Eye, bSeatCalibrated ? SeatCalibration : Head);
+        if (!SeaplaneSeatMath::IsRigid(Frame.CharacterWorld) || !SeaplaneSeatMath::IsRigid(Frame.OriginRelative))
+        { Suspend(TEXT("Seat transform is nonfinite or nonrigid")); return; }
+        if (bHeadValid && !IsHeadClear(SeaplaneSeatMath::Compose(Frame.TrackingWorld, Head).GetLocation()))
+        { Suspend(TEXT("Head intersects cockpit collision; previous tracking pose retained")); return; }
+        SetActorTransform(Frame.CharacterWorld, false, nullptr, ETeleportType::TeleportPhysics);
+        VROrigin->SetRelativeTransform(Frame.OriginRelative);
+    }
+    if (bHeadValid)
+    {
+        LastWorldHead = SeaplaneSeatMath::Compose(VROrigin->GetComponentTransform(), Head);
+        LastTrackingWorld = VROrigin->GetComponentTransform();
+        bHasLastWorldHead = true;
+        if (State == EExplorerState::Seated && !IsHeadClear(LastWorldHead.GetLocation()))
+            Suspend(TEXT("Head intersects cockpit collision; move clear and confirm"));
+    }
+}
+
+bool AVRExplorerCharacter::FindSafeExit(FTransform& ExitCapsuleWorld) const
+{
+    if (!IsValid(Aircraft)) return false;
+    const float HalfHeight = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+    const float Radius = GetCapsuleComponent()->GetScaledCapsuleRadius();
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(JourneyExit), false, this);
+    // Do not ignore the aircraft or world: the authored cockpit opening must actually fit.
+    const FCollisionShape Capsule = FCollisionShape::MakeCapsule(Radius, HalfHeight);
+    for (const FTransform* Exit : {&Aircraft->ExitLeftInPhysics, &Aircraft->ExitRightInPhysics})
+    {
+        const FTransform Floor = SeaplaneSeatMath::Compose(Aircraft->PhysicsBody->GetComponentTransform(), *Exit);
+        FVector Target = Floor.GetLocation() + FVector(0, 0, HalfHeight + 2.0f);
+        FHitResult FloorHit;
+        if (!GetWorld()->SweepSingleByChannel(FloorHit, Target, Target - FVector(0, 0, 20),
+            FQuat::Identity, ECC_Pawn, Capsule, Query) || FloorHit.bStartPenetrating
+            || FloorHit.ImpactNormal.Z < GetCharacterMovement()->GetWalkableFloorZ()) continue;
+        Target.Z = FloorHit.Location.Z + 2.0f;
+        // This is an intentional transfer under fade: sweep the standing capsule onto
+        // the destination floor. The seated root is SeatBase, not a standing capsule
+        // centre; sweeping an 88 cm half-height capsule from it would start inside the
+        // seat/hull and reject every legitimate exit. No world blocker is filtered out.
+        if (GetWorld()->OverlapBlockingTestByChannel(Target, FQuat::Identity, ECC_Pawn, Capsule, Query)) continue;
+        ExitCapsuleWorld = FTransform(FRotator(0, Floor.Rotator().Yaw, 0), Target);
+        return true;
+    }
+    return false;
+}
+bool AVRExplorerCharacter::RequestExit()
+{
+    FString Reason;
+    if (State != EExplorerState::Seated || !IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason)
+        || !FindSafeExit(PendingExitWorld)) return false;
+    ClearControls(); SetState(EExplorerState::Exiting, TEXT("Exiting")); FadeTo(1); return true;
+}
+void AVRExplorerCharacter::RestoreFootState(const FTransform& CapsuleWorld, const FTransform& Head)
+{
+    SetActorTransform(CapsuleWorld, false, nullptr, ETeleportType::TeleportPhysics);
+    // Rebuild from the saved on-foot rotation and physical tracking floor. Do not retain
+    // the seated inverse-HMD compensation as a second offset on the on-foot rig.
+    const FQuat Basis = SavedFootOrigin.GetRotation();
+    const FVector Offset = Basis.RotateVector(Head.GetLocation());
+    const FVector Floor = Basis.RotateVector(FVector(0, 0, TrackingFloorZ));
+    VROrigin->SetRelativeTransform(FTransform(Basis, FVector(-Offset.X, -Offset.Y,
+        -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight() - Floor.Z)));
+    RestoreFootMovement();
+}
+void AVRExplorerCharacter::RestoreFootMovement()
+{
+    GetCapsuleComponent()->SetCollisionEnabled(SavedCollision);
+    UCharacterMovementComponent* Move = GetCharacterMovement();
+    Move->bEnablePhysicsInteraction = bSavedPhysicsInteraction;
+    Move->SetMovementMode(SavedMovementMode, SavedCustomMovementMode);
+    Move->SetComponentTickEnabled(bSavedMovementTick);
+}
+
+void AVRExplorerCharacter::ClearControls()
+{
+    if (Teleport) Teleport->Cancel();
+    if (IsValid(Aircraft)) Aircraft->ReleaseControls(this);
+    InputEpoch = 0; InputSequence = 0;
+    MoveAxis = FlightAxis = FVector2D::ZeroVector;
+    TurnAxis = YawAxis = ThrottleRate = 0;
+    bTurnArmed = false; // Shared teleport/turn stick must centre before another snap.
+    CommandThrottle = 0; bCommandEngine = false;
+    LastDisplayedTrimPercent = 0;
+    for (int32 I = 0; I < 2; ++I) { GripValues[I] = 0; bGripArmed[I] = false; bGrabbed[I] = false; }
+    for (bool& Down : bActionDown) Down = false;
+    AnalogReleaseBarrierFrame = GFrameCounter;
+    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown, EJourneyAction::TeleportAim, EJourneyAction::TeleportCommit, EJourneyAction::Reset})
+        bAnalogReleaseRequired[static_cast<uint8>(Id)] = true;
+}
+void AVRExplorerCharacter::PollAnalogReleaseGuards()
+{
+    if (GFrameCounter <= AnalogReleaseBarrierFrame || StableSeconds < 0.5f || !bInputReady || !InputConfig) return;
+    const APlayerController* PC = Cast<APlayerController>(GetController());
+    if (!PC || !PC->PlayerInput) return;
+    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown, EJourneyAction::TeleportAim, EJourneyAction::TeleportCommit, EJourneyAction::Reset})
+    {
+        const uint8 Index = static_cast<uint8>(Id);
+        if (bAnalogReleaseRequired[Index] && InputConfig->AreBoundKeysReleased(PC->PlayerInput, Id, GripReleaseThreshold))
+        {
+            bAnalogReleaseRequired[Index] = false;
+            bActionDown[Index] = false;
+        }
+    }
+}
+void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
+{
+    if (!IsValid(Aircraft) || InputEpoch == 0) { Suspend(TEXT("Aircraft control ownership unavailable")); return; }
+    UMotionControllerComponent* Grips[] = {LeftGrip, RightGrip};
+    const FTransform RestAnchors[] = {Aircraft->ThrottleGripInPhysics, Aircraft->StickGripInPhysics};
+    const FTransform Anchors[] = {SeaplaneCockpitControls::ThrottlePose(RestAnchors[0], CommandThrottle, ThrottleTravelCm), RestAnchors[1]};
+    FVector Local[2] = {FVector::ZeroVector, FVector::ZeroVector};
+    const FTransform Physics = Aircraft->PhysicsBody->GetComponentTransform();
+    for (int32 I = 0; I < 2; ++I)
+    {
+        if (bFlatDevelopment) { bGrabbed[I] = false; continue; }
+        Local[I] = Physics.InverseTransformPosition(Grips[I]->GetComponentLocation());
+        const bool bReachClear = IsHandReachClear(Grips[I]->GetComponentLocation(), Physics.TransformPosition(Anchors[I].GetLocation()));
+        // The acquisition/occlusion target follows the lever. Keep the original
+        // hard hand-travel boundary measured from the reviewed idle anchor.
+        if (!bReachClear || FVector::Dist(Local[I], RestAnchors[I].GetLocation()) > 60.0f) bGrabbed[I] = false;
+        const auto GripId = I == 0 ? EJourneyAction::GrabLeft : EJourneyAction::GrabRight;
+        if (!bAnalogReleaseRequired[static_cast<uint8>(GripId)] && GripValues[I] <= GripReleaseThreshold)
+        { bGripArmed[I] = true; bGrabbed[I] = false; }
+        if (bGripArmed[I] && GripValues[I] >= GripAcquireThreshold)
+        {
+            bGripArmed[I] = false;
+            if (bReachClear && FVector::Dist(Local[I], Anchors[I].GetLocation()) <= GrabReachCm)
+            { bGrabbed[I] = true; GrabLocal[I] = Local[I]; if (I == 0) ThrottleAtGrab = CommandThrottle; }
+        }
+    }
+    FJourneyControlFrame Frame;
+    Frame.Epoch = InputEpoch; Frame.Sequence = ++InputSequence;
+    // Physical grab wins per controlled axis; right stick returns to the fallback/neutral
+    // on release. Left throttle retains its last position. Runtime axes are X forward/Y right.
+    Frame.Pitch = bGrabbed[1] ? -(Local[1].X - GrabLocal[1].X) / FMath::Max(StickTravelCm, 1.0f) : FlightAxis.Y;
+    Frame.Roll = bGrabbed[1] ? (Local[1].Y - GrabLocal[1].Y) / FMath::Max(StickTravelCm, 1.0f) : FlightAxis.X;
+    Frame.Yaw = YawAxis;
+    Frame.PitchTrimRate = float(bActionDown[static_cast<uint8>(EJourneyAction::TrimUp)])
+        - float(bActionDown[static_cast<uint8>(EJourneyAction::TrimDown)]);
+    if (bGrabbed[0]) CommandThrottle = SeaplaneCockpitControls::ThrottleFromHand(RestAnchors[0], GrabLocal[0], Local[0], ThrottleAtGrab, ThrottleTravelCm);
+    else CommandThrottle += ThrottleRate * FallbackThrottlePerSecond * DeltaSeconds;
+    CommandThrottle = FMath::Clamp(CommandThrottle, 0.0f, 1.0f);
+    Frame.Throttle = CommandThrottle; Frame.bEngine = bCommandEngine;
+    if (!Aircraft->SubmitControls(this, Frame)) { Suspend(TEXT("Aircraft rejected control epoch/frame")); return; }
+    const auto& Applied = Aircraft->FlightModel->GetTelemetry();
+    const int32 TrimPercent = FMath::RoundToInt(Applied.PitchTrim*100.0f);
+    if (Applied.bControlsReady && TrimPercent != LastDisplayedTrimPercent)
+    {
+        LastDisplayedTrimPercent = TrimPercent;
+        OnJourneyPrompt(State, FString::Printf(TEXT("Pitch trim: %+d%% (%s)"), TrimPercent,
+            TrimPercent>0 ? TEXT("nose up") : TrimPercent<0 ? TEXT("nose down") : TEXT("neutral")));
+    }
+}
+
+void AVRExplorerCharacter::HandleReleasedAction(const FInputActionValue& Value, EJourneyAction Id)
+{
+    // Canceled triggers may still carry a nonzero source value; never trust that value as
+    // a release. Preserve its action type while clearing all analog and edge state.
+    FInputActionValue Neutral = Value;
+    Neutral.Reset();
+    HandleAction(Neutral, Id);
+}
+bool AVRExplorerCharacter::IsGangwayOperatorReady() const
+{
+    FTransform View;
+    return State==EExplorerState::Seated&&bInputReady&&HasFocusAndControllers()&&ReadViewPose(View)
+        &&!bReferenceResetPending&&!bGrabbed[0]&&!bGrabbed[1]
+        &&GripValues[0]<=GripReleaseThreshold&&GripValues[1]<=GripReleaseThreshold
+        &&FlightAxis.IsNearlyZero(0.001f)&&FMath::Abs(YawAxis)<=0.001f&&FMath::Abs(ThrottleRate)<=0.001f
+        &&!bActionDown[static_cast<uint8>(EJourneyAction::TrimUp)]&&!bActionDown[static_cast<uint8>(EJourneyAction::TrimDown)]
+        &&CommandThrottle<=0.001f&&!bCommandEngine;
+}
+void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourneyAction Id)
+{
+    const uint8 Index = static_cast<uint8>(Id);
+    // Completed/Canceled zero values are command neutralization, not raw key release proof.
+    if (bAnalogReleaseRequired[Index]) return;
+    const bool bDown = Value.GetMagnitude() >= 0.75f;
+    const bool bPressed = bDown && !bActionDown[Index];
+    if (Value.GetMagnitude() <= 0.25f) bActionDown[Index] = false;
+    else if (bDown) bActionDown[Index] = true;
+    const bool bFoot = State == EExplorerState::OnFoot || State == EExplorerState::Approaching;
+    switch (Id)
+    {
+    case EJourneyAction::Move: MoveAxis = bFoot ? Value.Get<FVector2D>() : FVector2D::ZeroVector; break;
+    case EJourneyAction::Turn: TurnAxis = bFoot ? Value.Get<FVector2D>().X : 0; break;
+    case EJourneyAction::TeleportAim: Teleport->SetAim(bFoot?Value.Get<FVector2D>():FVector2D::ZeroVector);break;
+    case EJourneyAction::TeleportCommit: if (bFoot&&bPressed) Teleport->RequestCommit();break;
+    case EJourneyAction::GrabLeft: GripValues[0] = Value.Get<float>(); break;
+    case EJourneyAction::GrabRight: GripValues[1] = Value.Get<float>(); break;
+    case EJourneyAction::FlightPitchRoll: FlightAxis = State == EExplorerState::Seated ? Value.Get<FVector2D>() : FVector2D::ZeroVector; break;
+    case EJourneyAction::FlightYaw: YawAxis = State == EExplorerState::Seated ? Value.Get<float>() : 0; break;
+    case EJourneyAction::Throttle: ThrottleRate = State == EExplorerState::Seated ? Value.Get<float>() : 0; break;
+    case EJourneyAction::TrimUp:
+    case EJourneyAction::TrimDown:
+        // The two held buttons cancel each other. The physics callback integrates
+        // the resulting rate; a context/focus clear requires actual key release.
+        if (State != EExplorerState::Seated) bActionDown[Index] = false;
+        break;
+    case EJourneyAction::UseRight:
+        if (bPressed) { if (bFoot) RequestBoard(); else ConfirmSittingOrResume(); } break;
+    case EJourneyAction::UseLeft:
+        if (bPressed && State==EExplorerState::Seated && IsValid(Aircraft))
+        {
+            FString Reason;
+            Aircraft->ToggleGangway(this,Reason);
+            OnJourneyPrompt(State,Reason);
+        }
+        break;
+    case EJourneyAction::ExitVehicle: if (bPressed) RequestExit(); break;
+    case EJourneyAction::QuickStart: if (bPressed && State == EExplorerState::Seated) bCommandEngine = !bCommandEngine; break;
+    case EJourneyAction::MoorToggle:
+        if (bPressed && State == EExplorerState::Seated && IsValid(Aircraft))
+        {
+            FString Reason;
+            Aircraft->ToggleMooring(this,Reason);
+            OnJourneyPrompt(State,Reason);
+        }
+        break;
+    case EJourneyAction::Jump: if (bFoot) { if (bPressed) Jump(); else if (!bDown) StopJumping(); } break;
+    case EJourneyAction::Menu: if (bPressed) Suspend(bFlatDevelopment
+        ? TEXT("Menu: F resumes; hold R for 1.5 seconds to return to shore")
+        : TEXT("Menu: confirm to resume; hold Reset for 1.5 seconds to return to shore")); break;
+    case EJourneyAction::Reset:
+        if (bPressed)
+        {
+            FString Reason;
+            if (auto* Recovery=GetWorld()->GetSubsystem<URecoveryWorldSubsystem>())
+            {
+                if (!Recovery->Request(this,Reason)) OnJourneyPrompt(State,Reason);
+            }
+        }
+        break;
+    case EJourneyAction::Recenter:
+        if (bPressed && State == EExplorerState::Seated)
+        {
+            ClearControls(); StableSeconds = 0; bStableAnchorSet = false;
+            // Retain the previous tracking basis while fading out. Only a later explicit
+            // sitting confirmation replaces it, after the view is fully faded.
+            SetState(EExplorerState::SeatedCalibrating, TEXT("Sit comfortably and confirm a new seat calibration")); FadeTo(1);
+        }
+        // On foot, no origin reset: physical-floor calibration remains intact.
+        break;
+    default:
+        if (bPressed) UE_LOG(LogVRExplorer, Warning, TEXT("JOURNEY_SLICE_UNIMPLEMENTED action=%s"), UJourneyInputConfig::ActionName(Id));
+        break;
+    }
+}
+
+void AVRExplorerCharacter::Suspend(const FString& Reason)
+{
+    if (auto* Recovery=GetWorld()->GetSubsystem<URecoveryWorldSubsystem>();Recovery&&Recovery->IsActiveFor(this))
+    { Recovery->HoldForInterruption(this,Reason);return; }
+    if (State == EExplorerState::Suspended)
+    {
+        // State already suspended does not imply native Restart left movement
+        // disabled. Enforce the live invariant without replacing SavedFootState.
+        GetCharacterMovement()->StopMovementImmediately();
+        GetCharacterMovement()->DisableMovement();
+        GetCharacterMovement()->SetComponentTickEnabled(false);
+        return;
+    }
+    if (State == EExplorerState::OnFoot || State == EExplorerState::Approaching) SaveFootState();
+    ResumeState = bFollowingSeat ? ((State == EExplorerState::SeatedCalibrating || !bSeatCalibrated)
+        ? EExplorerState::SeatedCalibrating : EExplorerState::Seated) : EExplorerState::OnFoot;
+    ClearControls();
+    GetCharacterMovement()->StopMovementImmediately(); GetCharacterMovement()->DisableMovement();
+    GetCharacterMovement()->SetComponentTickEnabled(false);
+    SetState(EExplorerState::Suspended, Reason); FadeTo(1);
+}
+void AVRExplorerCharacter::OnApplicationDeactivated() { bApplicationActive = false; Suspend(TEXT("Application focus lost")); }
+void AVRExplorerCharacter::OnApplicationReactivated() { bApplicationActive = true; StableSeconds = 0; bStableAnchorSet = false; }
+void AVRExplorerCharacter::OnReferenceSpaceReset()
+{
+    if (bFlatDevelopment) return;
+    if (!bReferenceResetPending && bHasLastWorldHead)
+    {
+        ReferenceHeadWorld = LastWorldHead;
+        ReferenceTrackingWorld = LastTrackingWorld;
+        ReferenceFloorZ = TrackingFloorZ;
+        bReferenceResetPending = true;
+    }
+    StableSeconds = 0; bStableAnchorSet = false;
+    Suspend(TEXT("Runtime reference space changed; world head preserved, confirm to resume"));
+}
+bool AVRExplorerCharacter::ConfirmMeasuredLocalFloor(float FloorZInTrackingCm)
+{
+    if (!bLocalFloorFallback || bFollowingSeat || !FMath::IsFinite(FloorZInTrackingCm)
+        || FMath::Abs(FloorZInTrackingCm) > 300.0f) return false;
+    TrackingFloorZ = FloorZInTrackingCm; bFloorReady = true;
+    FVector Origin = VROrigin->GetRelativeLocation();
+    Origin.Z = -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight() - TrackingFloorZ;
+    VROrigin->SetRelativeLocation(Origin);
+    return true;
+}
+void AVRExplorerCharacter::SetState(EExplorerState Next, const FString& Message)
+{
+    State = Next; StateSeconds = 0; ApplyContexts(); OnJourneyPrompt(State, Message);
+    UE_LOG(LogVRExplorer, Log, TEXT("JOURNEY_STATE state=%d detail=%s"), static_cast<int32>(State), *Message);
+}
+void AVRExplorerCharacter::OnJourneyPrompt_Implementation(EExplorerState NewState, const FString& Message)
+{
+    if (PromptLayer) PromptLayer->ShowPrompt(Message,
+        NewState != EExplorerState::OnFoot && NewState != EExplorerState::Seated);
+}
+void AVRExplorerCharacter::FadeTo(float Alpha)
+{
+    APlayerController* PC = Cast<APlayerController>(GetController());
+    if (PC && PC->PlayerCameraManager)
+        PC->PlayerCameraManager->StartCameraFade(PC->PlayerCameraManager->FadeAmount, Alpha,
+            FMath::Clamp(FadeSeconds, 0.15f, 0.30f), FLinearColor::Black, false, true);
+}
+void AVRExplorerCharacter::UnPossessed()
+{
+    Suspend(TEXT("Player possession lost")); RemoveOwnedContexts(); RemoveBindings(); bInputReady = false;
+    Super::UnPossessed();
+}
+void AVRExplorerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+    EndSeatFollow(); RemoveOwnedContexts(); RemoveBindings();
+    if (IsValid(Aircraft))
+    {
+        SeatFollow->RemoveTickPrerequisiteActor(Aircraft);
+        Aircraft->RemoveInputPrerequisite(this);
+    }
+    FCoreDelegates::ApplicationWillDeactivateDelegate.Remove(DeactivatedHandle);
+    FCoreDelegates::ApplicationHasReactivatedDelegate.Remove(ReactivatedHandle);
+    FCoreDelegates::VRHeadsetRecenter.Remove(ReferenceResetHandle);
+    Super::EndPlay(EndPlayReason);
+}
