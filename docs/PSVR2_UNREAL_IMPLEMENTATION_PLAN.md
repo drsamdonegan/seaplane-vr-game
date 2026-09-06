@@ -2281,6 +2281,17 @@ Add `URecoveryWorldSubsystem` support for:
 
 Recovery uses fade, clears forces/velocities/commands, resets simulation state, chooses an explicit spawn, waits for physics stabilization, restores input contexts, and never leaves duplicate actors. Prefer reset-to-mooring and reset-to-safe-air presets.
 
+6 September physics dependency: `ResetRigidStateForRecovery` now performs the managed
+body's retirement/recreation at the game-thread boundary, preserves actor/components and
+collision/mass settings, clears native forces/velocities and starts a fresh neutral input
+generation. It refuses invalid destinations or any still-live constraint, including one
+owned by another actor. Completion requires later completed physics and a neutral resume;
+the return value alone is not recovery acceptance. `Physics.FlightComponent` passes twelve
+resets across 60/90/120 Hz scene steps with queued force/torque, held engine/trim commands,
+constraint refusal and retired-callback checks. Evidence: `docs/audits/2026-09-06-recovery-core`.
+Player Reset routing, validated shore/berth placement, comfort/focus flow and the hazard
+cases above still require integration and rendered/device verification.
+
 ### 11.4 End-to-end automation
 
 Use a non-HMD test driver/autopilot to execute:

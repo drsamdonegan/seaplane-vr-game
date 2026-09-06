@@ -83,6 +83,12 @@ public:
 
     void PublishAfterPhysics();
     void RequestNeutralReset();
+    // Spatial recovery primitive, called on the game thread before StartPhysics,
+    // under the journey fade, after validating the destination and releasing constraints.
+    // Retires the old solver/body, clears force/velocity/commands and creates a fresh
+    // generation. Success is only initialization; wait for completed neutral physics.
+    bool ResetRigidStateForRecovery(const FTransform& TargetWorld, FString& Reason);
+    int32 GetPendingPhysicsRetirementCount() const;
     bool RetirePhysics();
     void AddPresentationPrerequisite(AActor* Consumer);
     bool IsLegacyImmediateDiagnostic() const { return bLegacyDiagnostic; }

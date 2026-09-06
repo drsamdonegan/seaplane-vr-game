@@ -11,6 +11,7 @@
 #include "Misc/AutomationTest.h"
 #include "Physics/Experimental/PhysScene_Chaos.h"
 #include "PhysicsEngine/PhysicsSettings.h"
+#include "PhysicsEngine/PhysicsConstraintComponent.h"
 
 // Real component -> real solver -> completed body readback. Explicit pre/scene/post
 // boundaries make failures independent of editor render timing; desktop WorldTick
@@ -139,6 +140,70 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
     TestEqual(TEXT("Trim moves nose down and stops at lower limit"),Flight->GetTelemetry().PitchTrim,-Data->MaxPitchTrim);
     AddInfo(FString::Printf(TEXT("TRIM_SOLVER_PASS mixed_delta_trim=%.6f limits=+/-%.3f rate=%.3f focus_retains=true"),
         ActualTrim,Data->MaxPitchTrim,Data->PitchTrimPerSecond));
+    FString RecoveryReason;
+    const FTransform BeforeRecovery=Body->GetComponentTransform();
+    const uint64 BeforeGeneration=Flight->GetCompletedPhysicsStep().BodyGeneration;
+    Router->SetThrottle(.8f); Router->SetEngineRunning(true);
+    FTransform InvalidRecovery=BeforeRecovery; InvalidRecovery.SetScale3D(FVector(2));
+    TestFalse(TEXT("Scaled recovery destination rejected before mutating physics"),
+        Flight->ResetRigidStateForRecovery(InvalidRecovery,RecoveryReason));
+    InvalidRecovery=BeforeRecovery;
+    InvalidRecovery.SetLocation(FVector(std::numeric_limits<double>::quiet_NaN(),0,0));
+    TestFalse(TEXT("Nonfinite recovery destination rejected before mutating physics"),
+        Flight->ResetRigidStateForRecovery(InvalidRecovery,RecoveryReason));
+    TestTrue(TEXT("Rejected recovery preserves pose, completed generation and original command"),
+        Body->GetComponentTransform().Equals(BeforeRecovery,1e-6)
+        && Flight->GetCompletedPhysicsStep().BodyGeneration==BeforeGeneration
+        && Flight->GetTelemetry().bCompletedPhysicsValid && Router->GetThrottle()==.8f && Router->IsEngineRunning());
+    AActor* Anchor=World->SpawnActor<AActor>();
+    auto* Constraint=NewObject<UPhysicsConstraintComponent>(Anchor);
+    Anchor->SetRootComponent(Constraint); Anchor->AddInstanceComponent(Constraint);
+    Constraint->RegisterComponent(); Constraint->SetWorldTransform(BeforeRecovery);
+    Constraint->SetConstrainedComponents(Body,NAME_None,nullptr,NAME_None);
+    TestTrue(TEXT("Recovery refusal control has a real live native constraint owned elsewhere"),
+        Constraint->ConstraintInstance.IsValidConstraintInstance()&&!Constraint->IsBroken());
+    TestFalse(TEXT("Actual attached constraint blocks spatial reset before retirement"),
+        Flight->ResetRigidStateForRecovery(BeforeRecovery,RecoveryReason));
+    TestTrue(TEXT("Constrained refusal retains the running body/command"),
+        Flight->GetCompletedPhysicsStep().BodyGeneration==BeforeGeneration && Router->GetThrottle()==.8f);
+    Constraint->BreakConstraint();
+    const int32 ComponentCount=Actor->GetComponents().Num();
+    for (int32 Cycle=0;Cycle<12;++Cycle)
+    {
+        const float Dt=1.0f/(Cycle%3==0?60.0f:(Cycle%3==1?90.0f:120.0f));
+        Router->SetThrottle(1); Router->SetEngineRunning(true); Router->SetPitchTrimRate(1); Tick(Dt);
+        const uint64 OldGeneration=Flight->GetCompletedPhysicsStep().BodyGeneration;
+        Body->SetPhysicsLinearVelocity(FVector(500,-200,50));
+        Body->SetPhysicsAngularVelocityInRadians(FVector(.3,.4,.5));
+        // Pending native force/torque must disappear with the old body too.
+        Body->AddForce(FVector(1e8,2e8,3e8)); Body->AddTorqueInRadians(FVector(3e8,2e8,1e8));
+        const FTransform Target(FRotator(0,30*Cycle,0),FVector(1000+200*Cycle,-800,10000));
+        const bool AppliedRecovery=Flight->ResetRigidStateForRecovery(Target,RecoveryReason);
+        TestTrue(*FString::Printf(TEXT("Recovery cycle%d accepted after constraint release: %s"),Cycle,*RecoveryReason),AppliedRecovery);
+        if (!AppliedRecovery) break;
+        TestTrue(TEXT("Recovery preserves actor/components while invalidating old telemetry and commands"),
+            Actor->GetRootComponent()==Body && Actor->GetComponents().Num()==ComponentCount
+            && !Flight->GetTelemetry().bCompletedPhysicsValid && !Flight->GetTelemetry().bControlsReady
+            && !Router->IsEngineRunning() && Router->GetThrottle()==0 && Router->GetPitchTrimRate()==0
+            && FMath::Abs(Body->GetMass()-1000)<.01 && Body->GetUnscaledBoxExtent().Equals(FVector(50,25,10),1e-6)
+            && !Body->IsGravityEnabled() && Body->GetCollisionProfileName()==TEXT("PhysicsActor"));
+        Tick(Dt);
+        TestTrue(TEXT("New body begins at explicit pose with neutral acknowledged physics and zero inherited forces"),
+            Flight->GetCompletedPhysicsStep().BodyGeneration==OldGeneration+1
+            && Flight->GetTelemetry().bCompletedPhysicsValid && !Flight->GetTelemetry().bControlsReady
+            && Flight->GetTelemetry().ThrustN==0 && Flight->GetTelemetry().PitchTrim==0
+            && Body->GetComponentTransform().Equals(Target,.001)
+            && Body->GetPhysicsLinearVelocity().IsNearlyZero(.001)
+            && Body->GetPhysicsAngularVelocityInRadians().IsNearlyZero(1e-6));
+        Tick(Dt); Tick(Dt);
+        TestTrue(TEXT("Later neutral resume has no latched engine/trim, force or pending callback retirement"),
+            Flight->GetTelemetry().bControlsReady && Flight->GetTelemetry().ThrustN==0
+            && Flight->GetTelemetry().PitchTrim==0 && Flight->GetPendingPhysicsRetirementCount()==0
+            && Body->GetPhysicsLinearVelocity().IsNearlyZero(.001)
+            && Body->GetPhysicsAngularVelocityInRadians().IsNearlyZero(1e-6));
+    }
+    Anchor->Destroy();
+    AddInfo(TEXT("RECOVERY_PHYSICS_CORE twelve_cycles_requested rates=60,90,120 native_forces_constraints_and_retirement_observed"));
     // The managed body invokes retirement BEFORE TermBody. Its replacement must
     // start a new identity and cannot inherit the previous throttle/engine command.
     Body->RecreatePhysicsState();
