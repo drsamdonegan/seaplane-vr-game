@@ -87,6 +87,28 @@ has been authored from the measurement yet. Probe1 is complete; don't repeat it 
 
 ## Integration order and exits
 
+The [berth-clearance audit](../audits/2026-09-07-berth-clearance/README.md) now
+resolves the missing sleep/contact instrumentation. Production observation2 has
+35 native BoardingStepVehicle impacts (net vertical impulse-427.769Ns), first
+sleep at1.111s and final roll0.691601degrees. Explicit step-null observation3 has
+zero notifications, first sleep0.941s, roll-0.001843degrees and bowZ59.405cm.
+All other collision stays active; both settings are restored before StopPIE.
+Neither observation proves unconstrained equilibrium or dynamic bob: almost all
+of each20-second interval is asleep. This diagnostic sequence is complete3/3;
+retain the first Python sparse-delegate preflight failure, with no unchanged fourth.
+
+The step occupies world X8575..8605, Y-15335..-15265, Z84..100cm. Its outer edge
+coincides with the60cm half-width box proxy. Read-only Blender MCP casts135 rays
+through this strip at the null pose:134 hit the visible Hull, with sampled gaps
+7.061..56.556cm. The saved86-object source is unchanged. These samples distinguish
+the visible hull from the broad proxy; they do not prove all-aircraft or swept
+clearance. Review a measured collision proxy and the full permitted rocking/heave
+envelope before cutting the step or globally shrinking the aircraft body. Keep
+render/query/vehicle geometry consistent. The null-pose body-relative shore exits
+rise to Z154.660/158.943cm versus the dock top120cm, so validate the actual floor
+and capsule route and use dock-referenced approach/exit geometry where appropriate.
+Keep authored native mass/COM/inertia independent of any revised collision shape.
+
 1. The bounded adapter token protocol is implemented and tested. In the next work
    pass, resume the retained component candidate after diagnosing its exact-zero
    residual; the current-pass3/3 cap stays parked. Add its production

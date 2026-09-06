@@ -1,7 +1,18 @@
 # PSVR2 PC Seaplane VR — implementation and verification plan
 
-Latest checkpoint (2026-09-07): [current package and full audit](audits/2026-09-07-pass3-checkpoint/README.md).
-The Development archive builds/cooks correctly, but legacy Flight.Smoke fails
+Latest checkpoint (2026-09-07): [berth contact and clearance audit](audits/2026-09-07-berth-clearance/README.md).
+An opt-in native collision recorder builds and passes its real-impact/lifecycle
+test and all27 editor regressions. Production SIE records35 boarding-step impacts;
+an explicit step-collision null records none and removes the0.69degree roll bias.
+Both observations sleep within1.12s, so20s of flat telemetry is not a buoyancy soak.
+Blender measures at least7.06cm sampled visible-hull clearance where the Unreal box
+proxy reaches the step. Resolve the collision representation and live route geometry
+before compliant boarding; never ship the diagnostic collision null. No saved asset
+changed. The existing Development archive and prior client/rendered receipts now
+predate this native/Content-Python revision and require current verification.
+
+The preceding [package and full audit](audits/2026-09-07-pass3-checkpoint/README.md)
+retains a successful build/cook, but legacy Flight.Smoke fails
 in both packaged and editor-launched clients. All27 editor tests and two legacy
 clients pass cleanly; seven separate rendered campaigns remain unverified against
 current source. Six visual rows fail and actual PSVR2/Sense/native90Hz are open.

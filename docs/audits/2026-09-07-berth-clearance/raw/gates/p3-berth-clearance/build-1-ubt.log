@@ -1,0 +1,159 @@
+Log started at 09/07/2026 08:28:43 (2026-09-06T22:28:43Z)
+No project argument provided while trying to parse Project File. Attempting fallback parsing to attempt to find a Project File.
+Resolved project argument C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject to C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\User\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\User\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\User\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\XmlConfigCache.bin): C:\Users\User\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\XmlConfigCache.bin): C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\XmlConfigCache.bin): C:\Users\User\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Setting temp directory to 'C:\Users\User\AppData\Local\Temp\UnrealBuildTool\eb6d2d82'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA
+Log file: C:\Users\User\AppData\Local\UnrealBuildTool\Log.txt
+Deleting old log file: C:\Users\User\AppData\Local\UnrealBuildTool\Log-backup-2026.08.29-05.53.34.txt
+Deleting old log file: C:\Users\User\AppData\Local\UnrealBuildTool\Log-backup-2026.08.29-05.53.34.json
+
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Skipping C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+Invalidating makefile for SeaplaneVREditor (source file added)
+Compiler: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe
+Linker: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Library Manager: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Resource Compiler: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe
+Resource Converter: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cvtres.exe
+Using EngineIncludeOrderVersion.Unreal5_8 for target SeaplaneVREditor.Target.cs
+Building UnrealEditor - SeaplaneVREditor - Win64 - Development
+VerseVMBytecodeGenerator.Generate, generating CPP headers in: 'C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode'
+	Writing out generated header file. Changed:False Path:'C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodeOps.gen.h'
+	Writing out generated header file. Changed:False Path:'C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodesAndCaptures.gen.h'
+	Writing out generated header file. Changed:False Path:'C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMMakeCapturesFuncs.gen.h'
+	Writing out generated header file. Changed:False Path:'C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMCaptureSwitch.gen.h'
+UnrealHeaderTool needs to run because SavedTimestamp is older than HeaderFileTimestamp (C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Source\SeaplaneVR\Public\Flight\SeaplaneAircraftBodyComponent.h) for module SeaplaneVR
+Found 5 shared PCH headers (listed in order of preference):
+	UnrealEd
+	Engine
+	Slate
+	CoreUObject
+	Core
+Parsing headers for SeaplaneVREditor
+  Running Internal UnrealHeaderTool C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\Win64\SeaplaneVREditor\SeaplaneVREditor.uhtmanifest -WarningsAsErrors -installed
+UHT compiled-in object format Default
+Step - Parse Headers
+Updating C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\Win64\x64\UnrealEditor\Development\SeaplaneVR\LiveCodingInfo.json: contents have changed. Saving previous version to C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\Win64\x64\UnrealEditor\Development\SeaplaneVR\LiveCodingInfo.json.old.
+Updating C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\Win64\x64\UnrealEditor\Development\SeaplaneVR\UnrealEditor-SeaplaneVR.lib.rsp: contents have changed. Saving previous version to C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\Win64\x64\UnrealEditor\Development\SeaplaneVR\UnrealEditor-SeaplaneVR.lib.rsp.old.
+Updating C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\Win64\x64\UnrealEditor\Development\SeaplaneVR\UnrealEditor-SeaplaneVR.dll.rsp: contents have changed. Saving previous version to C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\Win64\x64\UnrealEditor\Development\SeaplaneVR\UnrealEditor-SeaplaneVR.dll.rsp.old.
+Reading engine version from file: C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Launch\Resources\Version.h
+Got engine version 5.8.2
+Step - Populate symbol table
+Step - Exports
+       Exporter Stats skipped
+       Exporter Json skipped
+       Running exporter CodeGen
+UHT processed SeaplaneVREditor in 3.5782342 seconds (3 generated files written)
+Deleting outdated item: C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\Win64\x64\UnrealEditor\Development\SeaplaneVR\UnrealEditor-SeaplaneVR.lib
+Deleting outdated item: C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Binaries\Win64\UnrealEditor-SeaplaneVR.pdb
+Deleting outdated item: C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Binaries\Win64\UnrealEditor-SeaplaneVRTests.pdb
+Deleting outdated item: C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\Win64\x64\UnrealEditor\Development\SeaplaneVRTests\UnrealEditor-SeaplaneVRTests.lib
+Building SeaplaneVREditor...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35228 toolchain (C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from SeaplaneVRGauntlet unity file: SeaplaneVRGauntlet.cpp
+[Adaptive Build] Excluded from SeaplaneVR unity file: SeaplaneVR.cpp, SeaplaneFlightGameMode.cpp, SeaplaneVRGameModeBase.cpp, SeaplaneNullModeSubsystem.cpp, FlightInputRouterComponent.cpp, SeaplaneAircraft.cpp, SeaplaneAircraftBodyComponent.cpp, SeaplaneBodyContacts.cpp, SeaplaneBuoyancyGeometry.cpp, SeaplaneChaosAdapter.cpp, SeaplaneFlightKernel.cpp, SeaplaneFlightModelComponent.cpp, SeaplaneFlightRecovery.cpp, SeaplaneFlightRuntime.cpp, SeaplaneFlightSnapshots.cpp, SeaplanePowerplant.cpp, SeaplaneScriptedPilot.cpp, JourneyInputConfig.cpp, JourneyPromptPresentation.cpp, RecoveryWorldSubsystem.cpp, SeaplaneAircraftPresentationComponent.cpp, SeaplaneGangway.cpp, SeaplaneInstrumentComponent.cpp, SeaplaneJourneyAircraft.cpp, SeaplaneJourneyBootObserver.cpp, SeaplaneJourneyGameMode.cpp, SeaplaneMooringPhysics.cpp, SeaplaneTeleportComponent.cpp, VRExplorerCharacter.cpp, GeneratedWaterProvider.cpp, SeaplaneHydrodynamicsComponent.cpp, WaterSurfaceSubsystem.cpp, WaterWaveFacade.cpp
+[Adaptive Build] Excluded from SeaplaneVRTests unity file: SeaplaneVRTests.cpp, SeaplaneAuditLibrary.cpp, SeaplaneFoliagePilotAuditLibrary.cpp, SeaplaneNavigationAuditLibrary.cpp, NullModeTest.cpp, FlightChaosJourneyTest.cpp, FlightChaosJourneyWorld.cpp, FlightSmokeTest.cpp, InputContractTest.cpp, JourneyClientBoardingTest.cpp, JourneyClientRecoveryTest.cpp, JourneyClientTeleportTest.cpp, SeaplaneGangwayMathTest.cpp, SeaplaneMooringBindingTest.cpp, SeaplaneMooringPolicyTest.cpp, SeaplanePresentationMathTest.cpp, SeaplaneRecoveryTest.cpp, SeaplaneSeatMathTest.cpp, SeaplaneTeleportTest.cpp, SeaplaneChaosAdapterSpikeTest.cpp, SeaplaneChaosRegressionProbe.cpp, SeaplaneChaosRegressionTest.cpp, SeaplaneCommandBridgeTest.cpp, SeaplaneFlightRuntimeTest.cpp, WaterProviderTest.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 17 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.91 GB physical, 28.26 GB/40.38 GB committed
+  UBA Storage capacity 40 GB
+  UBA RootDir C:\ProgramData\Epic\UnrealBuildAccelerator
+Cache bucket 1488749959 used. Action: Compile [x64] Module.SeaplaneVR.cpp ()
+Cache bucket 416513229 used. Action: Link [x64] UnrealEditor-SeaplaneVR.lib ()
+All processes queued
+[1/17] Compile [x64] SeaplaneAircraft.cpp [NoUba]
+[2/17] Compile [x64] Module.SeaplaneVR.cpp [NoUba]
+[3/17] Compile [x64] SeaplaneAircraftBodyComponent.cpp [NoUba]
+[4/17] Compile [x64] SeaplaneBodyContacts.cpp [NoUba]
+[5/17] Compile [x64] SeaplaneFlightModelComponent.cpp [NoUba]
+[6/17] Compile [x64] SeaplaneFlightRecovery.cpp [NoUba]
+[7/17] Compile [x64] SeaplaneFlightRuntime.cpp [NoUba]
+[8/17] Compile [x64] FlightChaosJourneyTest.cpp [NoUba]
+[9/17] Compile [x64] SeaplaneJourneyAircraft.cpp [NoUba]
+[10/17] Link [x64] UnrealEditor-SeaplaneVR.lib [NoUba]
+[11/17] Link [x64] UnrealEditor-SeaplaneVR.dll [NoUba]
+[12/17] Compile [x64] SeaplaneChaosAdapterSpikeTest.cpp [NoUba]
+[13/17] Compile [x64] SeaplaneMooringPolicyTest.cpp [NoUba]
+[14/17] Compile [x64] SeaplaneFlightRuntimeTest.cpp [NoUba]
+[15/17] Link [x64] UnrealEditor-SeaplaneVRTests.lib [NoUba]
+[16/17] Link [x64] UnrealEditor-SeaplaneVRTests.dll [NoUba]
+[17/17] WriteMetadata SeaplaneVREditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 524.79 seconds
+Output binary: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.277 Main
+   0.012          [  0.012]  +0.078 Apply XmlConfig
+   0.017             0.016          [  0.004]  +0.007 Find target files
+   0.092          [  0.091]  +0.052 AddTelemetry
+   0.160          [  0.160]  +0.117 RegisterPlatforms
+[  0.296]  +0.021 ParseCommandLine
+[  0.368]  +0.038 EngineRulesPlugins
+[  0.409]  +0.069 EngineRulesFetchDirs
+   0.475          [  0.065]  +0.389 LoadMakefile
+   0.485             0.075          [  0.009]  +0.013 EngineRulesAssembly
+   0.498             0.089          [  0.023]  +0.001 ProgramRulesAssembly
+   0.500             0.091          [  0.025]  +0.258 ProjectRulesAssembly
+   0.758             0.349          [  0.283]  +0.124 CreateTargetRules
+[  0.478]  +0.458 <unknown>
+[  0.937]  +0.035 CppDependencyCache
+   0.957          [  0.020]  +1.669 SeaplaneVREditor Win64 Development
+   0.957             0.020          [  0.000]  +0.551 <unknown>
+   1.509             0.571          [  0.551]  +0.045 UHTModules
+   1.656             0.719          [  0.698]  +0.179 UHTManifest
+   1.836             0.898          [  0.878]  +3.583 UHT
+[  0.972]  +4.447 <unknown>
+[  5.420]  +0.028 UHTTimestamps
+   5.445          [  0.024]  +0.036 CppDependencyCache
+[  5.481]  +0.077 Preparing ActionGraph
+   5.491          [  0.010]  +0.004 LinkActions
+   5.496             0.015          [  0.004]  +0.000 DetectActionGraphCycles
+   5.497          [  0.015]  +0.000 GatherPrerequisiteActions
+   5.498          [  0.017]  +0.000 CppDependencyCacheWait
+   5.498          [  0.017]  +0.049 GatherOutdatedActions
+   5.550          [  0.069]  +0.002 LinkActions
+   5.550             0.069          [  0.000]  +0.000 DetectActionGraphCycles
+   5.553          [  0.072]  +0.000 DeleteOutdatedProducedItems
+   5.554          [  0.073]  +0.003 SaveActionHistory
+   5.558          [  0.077]  +0.000 CreateDirectoriesForProducedItems
+[  5.569]  +0.306 GarbageCollect
+[  5.875]+524.482 <unknown>
+[530.357]  +0.000 Deploying targets
+[530.358]  +0.000 DisconnectCache
+[530.364]  +0.000 SaveCasTable
+[530.367]  +0.051 Saving caches
+[530.419]  +0.001 TelemetryService.FlushEvents
+[530.421]
+
+Result: Succeeded
+Total execution time: 530.42 seconds

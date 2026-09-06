@@ -1,0 +1,45 @@
+{
+  "schema": "s21-mass-distribution-candidate-v1",
+  "version": 1,
+  "status": "ESTIMATED; not applied to Unreal or accepted for flight",
+  "source_blend": "artifacts/aircraft/tachometer-v1/cycle-1/S21_Tachometer.blend",
+  "source_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+  "datum_profile": "artifacts/aircraft/s21-runtime-boarding-source-v1/runtime-profile.json",
+  "target_mass_kg": 1400,
+  "confidence": "Fictional design estimates. Geometry is measured; component weights and internal distributions are not historical aircraft data.",
+  "surface_mass_kg": {
+    "Hull": 520,
+    "Wing": 204,
+    "AileronL": 12,
+    "AileronR": 12,
+    "StrutL1": 2,
+    "StrutL2": 2,
+    "StrutL3": 2,
+    "StrutR1": 2,
+    "StrutR2": 2,
+    "StrutR3": 2,
+    "Nacelle": 280,
+    "Pylon": 20,
+    "Fin": 20,
+    "Rudder": 10,
+    "Stabiliser": 27,
+    "Elevator": 18,
+    "FloatL": 25,
+    "FloatR": 25,
+    "FloatStrutL": 5,
+    "FloatStrutR": 5,
+    "PropHub": 15
+  },
+  "internal_boxes": [
+    {"name":"Pilot","mass_kg":90,"centre_source_cm":[90,0,65],"half_extent_m":[0.22,0.22,0.45],"basis":"Seated operator about 40cm above the authored seat; approximate body distribution"},
+    {"name":"Fuel","mass_kg":100,"centre_source_cm":[10,0,25],"half_extent_m":[0.5,0.4,0.25],"basis":"Full design tank near the hull centre; no fuel burn/mass depletion implementation claimed"}
+  ],
+  "distribution": "Each named mesh carries its stated aggregate mass uniformly over its triangle surface. Hull includes distributed structure/equipment; wing/engine/tail groups include represented fittings. Other visual/UCX/query meshes add no duplicate mass. This is a rigid full-fuel design candidate, not material-density reconstruction.",
+  "requirements": [
+    "Integrate triangle area, centroid and second moments; do not give equal mass to tessellation vertices.",
+    "Use the reviewed physics datum and exactly one source-Y reflection. Preserve full inertia products and the resulting COM.",
+    "Validate triangle second moments with independent degree-two quadrature and tensor reconstruction from principal axes.",
+    "Do not apply trim changes based on the obsolete uniform-box CG. Move aerodynamic reference moments correctly when adopting the new COM.",
+    "Keep collision geometry, anchors, player scale and saved world poses unchanged. Native inertia/COM and impulse verification are mandatory before flight."
+  ]
+}

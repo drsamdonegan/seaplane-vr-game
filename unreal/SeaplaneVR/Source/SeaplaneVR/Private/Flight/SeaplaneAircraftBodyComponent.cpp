@@ -119,6 +119,7 @@ void USeaplaneAircraftBodyComponent::OnCreatePhysicsState()
 void USeaplaneAircraftBodyComponent::OnDestroyPhysicsState()
 {
     check(IsInGameThread());
+    EndContactCapture();
     BeforePhysicsStateDestroy.Broadcast();
     BodyInstance.OnRecalculatedMassProperties().Remove(MassRecalculatedHandle);
     MassRecalculatedHandle.Reset();

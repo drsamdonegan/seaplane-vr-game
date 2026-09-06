@@ -1,0 +1,1 @@
+{"tool": "execute_blender_code", "arguments": {"code": "import importlib.util\nspec=importlib.util.spec_from_file_location(\"berth_hull_survey\",'C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\scripts\\\\game\\\\survey_berth_hull.py')\nm=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(m)\nresult=m.main()"}}

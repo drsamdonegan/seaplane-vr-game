@@ -2,6 +2,7 @@
 #include "Journey/SeaplaneMooringPolicy.h"
 #include "Misc/AutomationTest.h"
 #include "SeaplaneMooringPhysicsTest.h"
+#include "SeaplaneContactCaptureTest.h"
 #include <limits>
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneMooringPolicyTest,"SeaplaneVR.Journey.MooringPolicy",
@@ -9,6 +10,7 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneMooringPolicyTest,"SeaplaneVR.Journey.
 bool FSeaplaneMooringPolicyTest::RunTest(const FString&)
 {
     if (!TestSeaplaneMooringPhysics(*this)) return false;
+    if (!TestSeaplaneContactCapture(*this)) return false;
     using namespace SeaplaneMooring;
     FConditions Ready;
     Ready.bSeatedOwner=Ready.bCompletedControls=Ready.bBerthKnown=true;

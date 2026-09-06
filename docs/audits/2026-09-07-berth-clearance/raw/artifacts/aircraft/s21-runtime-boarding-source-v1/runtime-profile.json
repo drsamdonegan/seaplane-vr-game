@@ -1,0 +1,817 @@
+{
+  "schema_version": 1,
+  "profile_id": "s21-runtime-boarding-source-v1",
+  "status": "SOURCE_VERIFIED_NATIVE_INTEGRATION_PENDING",
+  "acceptance_eligible": false,
+  "source_blend": {
+    "path": "S21_RuntimeBoarding.blend",
+    "sha256": "a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9",
+    "bytes": 717620
+  },
+  "source_profile": {
+    "path": "source-profile.json",
+    "sha256": "77887b639b53a6e2c329a432ec97bdf759d784fa462cb6ec57b02e9351e12cc4",
+    "bytes": 29938
+  },
+  "traversal_fbx": {
+    "path": "exports/SM_S21_CockpitTraversal.fbx",
+    "sha256": "919f95ce1611f0c0b6dde0a54168185d23e85ad05e7d6715cca1d849aace5e84",
+    "bytes": 93308
+  },
+  "traversal": {
+    "owner_mesh_name": "SM_S21_CockpitTraversal",
+    "expected_ucx_names": [
+      "UCX_SM_S21_CockpitTraversal_00",
+      "UCX_SM_S21_CockpitTraversal_01",
+      "UCX_SM_S21_CockpitTraversal_02",
+      "UCX_SM_S21_CockpitTraversal_03",
+      "UCX_SM_S21_CockpitTraversal_04",
+      "UCX_SM_S21_CockpitTraversal_05",
+      "UCX_SM_S21_CockpitTraversal_06",
+      "UCX_SM_S21_CockpitTraversal_07",
+      "UCX_SM_S21_CockpitTraversal_08",
+      "UCX_SM_S21_CockpitTraversal_09",
+      "UCX_SM_S21_CockpitTraversal_10",
+      "UCX_SM_S21_CockpitTraversal_11",
+      "UCX_SM_S21_CockpitTraversal_12",
+      "UCX_SM_S21_CockpitTraversal_13",
+      "UCX_SM_S21_CockpitTraversal_14",
+      "UCX_SM_S21_CockpitTraversal_15",
+      "UCX_SM_S21_CockpitTraversal_16",
+      "UCX_SM_S21_CockpitTraversal_17",
+      "UCX_SM_S21_CockpitTraversal_18",
+      "UCX_SM_S21_CockpitTraversal_19",
+      "UCX_SM_S21_CockpitTraversal_20",
+      "UCX_SM_S21_CockpitTraversal_21",
+      "UCX_SM_S21_CockpitTraversal_22",
+      "UCX_SM_S21_CockpitTraversal_23",
+      "UCX_SM_S21_CockpitTraversal_24",
+      "UCX_SM_S21_CockpitTraversal_25"
+    ],
+    "expected_convex_count": 26,
+    "maximum_convex_vertices": 48,
+    "component_translation_cm": [
+      0,
+      0,
+      0
+    ],
+    "component_quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "component_scale": [
+      1,
+      1,
+      1
+    ],
+    "physics_reference": {
+      "source_object": "Hull",
+      "origin_source_root_cm": [
+        0.0,
+        0.0,
+        15.000000953674316
+      ],
+      "component_transform_in_physics": "identity"
+    },
+    "collision_enabled": "QueryOnly",
+    "collision_complexity": "UseSimpleAsComplex",
+    "block": [
+      "Pawn",
+      "Camera",
+      "Visibility"
+    ],
+    "all_other_channels": "Ignore",
+    "simulate_physics": false,
+    "auto_weld": false,
+    "hidden_in_game": true,
+    "generate_overlap_events": false,
+    "import_requirements": [
+      "Import reviewed existing UCX; disable auto collision generation; one convex hull per UCX object",
+      "Native readback must prove26convex elements, each expected bounds and preserved cockpit opening",
+      "Do not apply extra100scale or a second inferred axis rotation"
+    ]
+  },
+  "anchors": {
+    "seat_base_in_physics": {
+      "source_object": "BOARD_SeatBase",
+      "translation_cm": [
+        90.0,
+        -0.0,
+        9.999999046325684
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "semantic": "SeatBase"
+    },
+    "seat_eye_in_physics": {
+      "source_object": "BOARD_SeatEye",
+      "translation_cm": [
+        90.0,
+        -0.0,
+        89.99999237060547
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "semantic": "SeatEye"
+    },
+    "approach_in_physics": {
+      "source_object": "BOARD_Approach",
+      "translation_cm": [
+        299.99969482421875,
+        140.00015258789062,
+        196.33299255371094
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "semantic": "Dock standing capsule CENTER at floor1.2m+88cm, not a floor anchor"
+    },
+    "exit_left_in_physics": {
+      "source_object": "BOARD_ExitLeft",
+      "translation_cm": [
+        299.99969482421875,
+        140.00015258789062,
+        108.33300018310547
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "semantic": "Primary dock-side FLOOR point; legacy property name does not assert aircraft port side"
+    },
+    "exit_right_in_physics": {
+      "source_object": "BOARD_ExitRight",
+      "translation_cm": [
+        349.99969482421875,
+        255.00015258789062,
+        108.33300018310547
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "semantic": "Distinct dock-side inner fallback FLOOR point, not a point over open water"
+    },
+    "stick_grip_in_physics": {
+      "source_object": "BOARD_StickGrip",
+      "translation_cm": [
+        130.0,
+        -0.0,
+        58.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "semantic": "StickGrip"
+    },
+    "throttle_grip_in_physics": {
+      "source_object": "BOARD_ThrottleGrip",
+      "translation_cm": [
+        120.00000762939453,
+        -45.0,
+        40.0
+      ],
+      "quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "semantic": "ThrottleGrip"
+    }
+  },
+  "aircraft_pose": {
+    "source_root_world_m": [
+      86.6500015258789,
+      155.6999969482422,
+      -0.033330000936985016
+    ],
+    "heading_source_deg": -90,
+    "physics_world_unreal_cm": [
+      8665.00015258789,
+      -15569.999694824219,
+      11.667000859975815
+    ],
+    "heading_unreal_yaw_deg": 90
+  },
+  "bow_mooring": {
+    "source_object": "SOCKET_Mooring",
+    "socket_name": "SOCKET_Mooring",
+    "translation_in_physics_cm": [
+      390.0,
+      -0.0,
+      4.999999046325684
+    ],
+    "quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "component_tag": "Root must bind actual imported Hull component tag; source does not invent a G tag"
+  },
+  "throttle_runtime_override": {
+    "component_source_name": "Throttle",
+    "source_geometry_unchanged": true,
+    "unreal_translation_delta_cm": [
+      0,
+      -90,
+      0
+    ],
+    "translation_in_physics_cm": [
+      120.00000762939453,
+      -45.0,
+      40.0
+    ],
+    "quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "runtime_hand": "left",
+    "baseline_source_and_BP_preserved": true
+  },
+  "stick_runtime_grip": {
+    "source_pivot_unchanged": true,
+    "pivot_in_physics_cm": [
+      130.0,
+      -0.0,
+      15.000000953674316
+    ],
+    "grip_in_physics_cm": [
+      130.0,
+      -0.0,
+      58.0
+    ],
+    "visible_top_source_cm": 75,
+    "grip_below_top_cm": 2,
+    "runtime_hand": "right"
+  },
+  "berth": {
+    "navigation_profile": {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-navigation-runtime-export\\bundle-final2\\runtime-profile.json",
+      "sha256": "7908d1c39fe4847d0f45cb2f6b6620462b8c3218b8ec26cfb498a1654c7d0c11"
+    },
+    "primary_floor_source_m": [
+      85.25,
+      152.7,
+      1.2
+    ],
+    "alternate_floor_source_m": [
+      84.1,
+      152.2,
+      1.2
+    ],
+    "near_approach_capsule_center_source_m": [
+      85.25,
+      152.7,
+      2.08
+    ],
+    "near_approach_capsule_center_unreal_cm": [
+      8525,
+      -15270,
+      208
+    ],
+    "dock_source_assets": [
+      {
+        "mesh_name": "SM_NAV_Dock_BeachRamp",
+        "geometry_name": "SM_NAV_Dock_BeachRamp",
+        "role": "render",
+        "lod0": {
+          "path": "geometry/LOD0/SM_NAV_Dock_BeachRamp.fbx",
+          "sha256": "016c57b0a348134f6788c436bdd64821feb27177f10d623bbf43622643151bba",
+          "bytes": 18220
+        },
+        "triangles": 12,
+        "bounds_local_source_m": [
+          [
+            78.6500015258789,
+            180.0,
+            0.9574030041694641
+          ],
+          [
+            80.6500015258789,
+            184.0,
+            1.2000000476837158
+          ]
+        ],
+        "placement_source_m": [
+          0,
+          0,
+          0
+        ],
+        "placement_unreal_cm": [
+          0,
+          0,
+          0
+        ],
+        "moving_with_gangway": false,
+        "material_slots": [
+          "MAT_Dock_Wood"
+        ],
+        "nanite": false,
+        "source_normal_data": {
+          "path": "normals/SM_NAV_Dock_BeachRamp.npz",
+          "sha256": "53aa953fab457660a0c43724fcdd0551d1f04099591e0766ad06fa290c7956b3",
+          "bytes": 480
+        },
+        "serialized_normal_data": {
+          "path": "fbx-normals/SM_NAV_Dock_BeachRamp.npz",
+          "sha256": "51ef3e62c2c7bad14a548417573cba4c5ade215fe4067c32aef31e30ab17a03e",
+          "bytes": 295
+        },
+        "collision": "NoCollision",
+        "lods": [
+          {
+            "level": 0,
+            "screen_size": 1,
+            "triangles": 12,
+            "path": "geometry/LOD0/SM_NAV_Dock_BeachRamp.fbx",
+            "sha256": "016c57b0a348134f6788c436bdd64821feb27177f10d623bbf43622643151bba",
+            "bytes": 18220,
+            "source_normal_data": {
+              "path": "normals/SM_NAV_Dock_BeachRamp.npz",
+              "sha256": "53aa953fab457660a0c43724fcdd0551d1f04099591e0766ad06fa290c7956b3",
+              "bytes": 480
+            },
+            "serialized_normal_data": {
+              "path": "fbx-normals/SM_NAV_Dock_BeachRamp.npz",
+              "sha256": "51ef3e62c2c7bad14a548417573cba4c5ade215fe4067c32aef31e30ab17a03e",
+              "bytes": 295
+            }
+          }
+        ],
+        "lightmap_coordinate_index": 1,
+        "uv1_bake_quality_accepted": false
+      },
+      {
+        "mesh_name": "SM_NAV_Dock_BoardingStep_Proposed",
+        "geometry_name": "SM_NAV_Dock_BoardingStep_Proposed",
+        "role": "render",
+        "lod0": {
+          "path": "geometry/LOD0/SM_NAV_Dock_BoardingStep_Proposed.fbx",
+          "sha256": "47577c0753f36131eae5b44b9628026a199f0664b741c39e254ad700a72b3d8a",
+          "bytes": 18060
+        },
+        "triangles": 12,
+        "bounds_local_source_m": [
+          [
+            5.099998474121094,
+            0.4499969482421875,
+            -0.40000009536743164
+          ],
+          [
+            5.400001525878906,
+            1.1500091552734375,
+            -0.20000004768371582
+          ]
+        ],
+        "placement_source_m": [
+          80.6500015258789,
+          152.1999969482422,
+          1.2000000476837158
+        ],
+        "placement_unreal_cm": [
+          8065.000152587891,
+          -15219.999694824219,
+          120.00000476837158
+        ],
+        "moving_with_gangway": true,
+        "material_slots": [
+          "MAT_Dock_Wood"
+        ],
+        "nanite": false,
+        "source_normal_data": {
+          "path": "normals/SM_NAV_Dock_BoardingStep_Proposed.npz",
+          "sha256": "91715cae37aa85db3f8f84e4cb5f85f506354331fcb3388ce76ad28dd5e68cad",
+          "bytes": 461
+        },
+        "serialized_normal_data": {
+          "path": "fbx-normals/SM_NAV_Dock_BoardingStep_Proposed.npz",
+          "sha256": "0b467581415a1f5e06a156f6a478c38639f0c7aeeafab796a96b3e8684be7ecc",
+          "bytes": 271
+        },
+        "collision": "NoCollision",
+        "lods": [
+          {
+            "level": 0,
+            "screen_size": 1,
+            "triangles": 12,
+            "path": "geometry/LOD0/SM_NAV_Dock_BoardingStep_Proposed.fbx",
+            "sha256": "47577c0753f36131eae5b44b9628026a199f0664b741c39e254ad700a72b3d8a",
+            "bytes": 18060,
+            "source_normal_data": {
+              "path": "normals/SM_NAV_Dock_BoardingStep_Proposed.npz",
+              "sha256": "91715cae37aa85db3f8f84e4cb5f85f506354331fcb3388ce76ad28dd5e68cad",
+              "bytes": 461
+            },
+            "serialized_normal_data": {
+              "path": "fbx-normals/SM_NAV_Dock_BoardingStep_Proposed.npz",
+              "sha256": "0b467581415a1f5e06a156f6a478c38639f0c7aeeafab796a96b3e8684be7ecc",
+              "bytes": 271
+            }
+          }
+        ],
+        "lightmap_coordinate_index": 1,
+        "uv1_bake_quality_accepted": false
+      },
+      {
+        "mesh_name": "SM_NAV_Dock_Crossarm",
+        "geometry_name": "SM_NAV_Dock_Crossarm",
+        "role": "render",
+        "lod0": {
+          "path": "geometry/LOD0/SM_NAV_Dock_Crossarm.fbx",
+          "sha256": "c607e57a5a1102c9d44447d3cdd0c68e2e2fd17cfc689a5dfb53238fed4e6ca4",
+          "bytes": 18076
+        },
+        "triangles": 12,
+        "bounds_local_source_m": [
+          [
+            -7.62939453125e-06,
+            -1.0,
+            -0.18000006675720215
+          ],
+          [
+            5.099998474121094,
+            1.0,
+            0.0
+          ]
+        ],
+        "placement_source_m": [
+          80.6500015258789,
+          152.1999969482422,
+          1.2000000476837158
+        ],
+        "placement_unreal_cm": [
+          8065.000152587891,
+          -15219.999694824219,
+          120.00000476837158
+        ],
+        "moving_with_gangway": true,
+        "material_slots": [
+          "MAT_Dock_Wood"
+        ],
+        "nanite": false,
+        "source_normal_data": {
+          "path": "normals/SM_NAV_Dock_Crossarm.npz",
+          "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+          "bytes": 452
+        },
+        "serialized_normal_data": {
+          "path": "fbx-normals/SM_NAV_Dock_Crossarm.npz",
+          "sha256": "ea762db4eb2894e06d86397a4465e90a71ccbe8457c812bd8bd9411853eb2753",
+          "bytes": 255
+        },
+        "collision": "NoCollision",
+        "lods": [
+          {
+            "level": 0,
+            "screen_size": 1,
+            "triangles": 12,
+            "path": "geometry/LOD0/SM_NAV_Dock_Crossarm.fbx",
+            "sha256": "c607e57a5a1102c9d44447d3cdd0c68e2e2fd17cfc689a5dfb53238fed4e6ca4",
+            "bytes": 18076,
+            "source_normal_data": {
+              "path": "normals/SM_NAV_Dock_Crossarm.npz",
+              "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+              "bytes": 452
+            },
+            "serialized_normal_data": {
+              "path": "fbx-normals/SM_NAV_Dock_Crossarm.npz",
+              "sha256": "ea762db4eb2894e06d86397a4465e90a71ccbe8457c812bd8bd9411853eb2753",
+              "bytes": 255
+            }
+          }
+        ],
+        "lightmap_coordinate_index": 1,
+        "uv1_bake_quality_accepted": false
+      },
+      {
+        "mesh_name": "SM_NAV_Dock_HingeApron",
+        "geometry_name": "SM_NAV_Dock_HingeApron",
+        "role": "render",
+        "lod0": {
+          "path": "geometry/LOD0/SM_NAV_Dock_HingeApron.fbx",
+          "sha256": "a601b48f0935b85852985535af51d2a2c5684c15f9416b97ffdd0f6fd3ee8c51",
+          "bytes": 18012
+        },
+        "triangles": 12,
+        "bounds_local_source_m": [
+          [
+            78.6500015258789,
+            151.1999969482422,
+            1.0199999809265137
+          ],
+          [
+            80.6500015258789,
+            152.1999969482422,
+            1.2000000476837158
+          ]
+        ],
+        "placement_source_m": [
+          0,
+          0,
+          0
+        ],
+        "placement_unreal_cm": [
+          0,
+          0,
+          0
+        ],
+        "moving_with_gangway": false,
+        "material_slots": [
+          "MAT_Dock_Wood"
+        ],
+        "nanite": false,
+        "source_normal_data": {
+          "path": "normals/SM_NAV_Dock_HingeApron.npz",
+          "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+          "bytes": 452
+        },
+        "serialized_normal_data": {
+          "path": "fbx-normals/SM_NAV_Dock_HingeApron.npz",
+          "sha256": "6ad49d9f383504311909a69b44351aaa749e4add387b935d13177b509b398613",
+          "bytes": 272
+        },
+        "collision": "NoCollision",
+        "lods": [
+          {
+            "level": 0,
+            "screen_size": 1,
+            "triangles": 12,
+            "path": "geometry/LOD0/SM_NAV_Dock_HingeApron.fbx",
+            "sha256": "a601b48f0935b85852985535af51d2a2c5684c15f9416b97ffdd0f6fd3ee8c51",
+            "bytes": 18012,
+            "source_normal_data": {
+              "path": "normals/SM_NAV_Dock_HingeApron.npz",
+              "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+              "bytes": 452
+            },
+            "serialized_normal_data": {
+              "path": "fbx-normals/SM_NAV_Dock_HingeApron.npz",
+              "sha256": "6ad49d9f383504311909a69b44351aaa749e4add387b935d13177b509b398613",
+              "bytes": 272
+            }
+          }
+        ],
+        "lightmap_coordinate_index": 1,
+        "uv1_bake_quality_accepted": false
+      },
+      {
+        "mesh_name": "SM_NAV_Dock_Neck",
+        "geometry_name": "SM_NAV_Dock_Neck",
+        "role": "render",
+        "lod0": {
+          "path": "geometry/LOD0/SM_NAV_Dock_Neck.fbx",
+          "sha256": "d74ce94012f7fa19d4beda5f044cec9bbb7b5c3201d2e5ac5b2d1ce69cb16f7d",
+          "bytes": 17868
+        },
+        "triangles": 12,
+        "bounds_local_source_m": [
+          [
+            78.6500015258789,
+            152.20001220703125,
+            1.0199999809265137
+          ],
+          [
+            80.6500015258789,
+            180.0,
+            1.2000000476837158
+          ]
+        ],
+        "placement_source_m": [
+          0,
+          0,
+          0
+        ],
+        "placement_unreal_cm": [
+          0,
+          0,
+          0
+        ],
+        "moving_with_gangway": false,
+        "material_slots": [
+          "MAT_Dock_Wood"
+        ],
+        "nanite": false,
+        "source_normal_data": {
+          "path": "normals/SM_NAV_Dock_Neck.npz",
+          "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+          "bytes": 452
+        },
+        "serialized_normal_data": {
+          "path": "fbx-normals/SM_NAV_Dock_Neck.npz",
+          "sha256": "ea762db4eb2894e06d86397a4465e90a71ccbe8457c812bd8bd9411853eb2753",
+          "bytes": 255
+        },
+        "collision": "NoCollision",
+        "lods": [
+          {
+            "level": 0,
+            "screen_size": 1,
+            "triangles": 12,
+            "path": "geometry/LOD0/SM_NAV_Dock_Neck.fbx",
+            "sha256": "d74ce94012f7fa19d4beda5f044cec9bbb7b5c3201d2e5ac5b2d1ce69cb16f7d",
+            "bytes": 17868,
+            "source_normal_data": {
+              "path": "normals/SM_NAV_Dock_Neck.npz",
+              "sha256": "d76c18ad2f9ba40d6e5a90525452fef7d1dd46a2df82914f4305233f1a4a9d87",
+              "bytes": 452
+            },
+            "serialized_normal_data": {
+              "path": "fbx-normals/SM_NAV_Dock_Neck.npz",
+              "sha256": "ea762db4eb2894e06d86397a4465e90a71ccbe8457c812bd8bd9411853eb2753",
+              "bytes": 255
+            }
+          }
+        ],
+        "lightmap_coordinate_index": 1,
+        "uv1_bake_quality_accepted": false
+      }
+    ],
+    "gangway": {
+      "pivot_source_m": [
+        80.6500015258789,
+        152.1999969482422,
+        1.2000000476837158
+      ],
+      "pivot_unreal_cm": [
+        8065.000152587891,
+        -15219.999694824219,
+        120.00000476837158
+      ],
+      "render_meshes": [
+        "SM_NAV_Dock_BoardingStep_Proposed",
+        "SM_NAV_Dock_Crossarm"
+      ],
+      "board_angle_source_deg": 0,
+      "stow_angle_source_deg": -90,
+      "source_axis": "localY",
+      "stow_local_rotation_column_vector_source": [
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "stow_local_rotation_column_vector_unreal": [
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "mesh_vertices_are_hinge_local": true,
+      "placement_apply_once": true,
+      "required_runtime_interlock": "BOARD occupied->seated and hands clear->retract->verified STOW->release mooring/flight",
+      "runtime_status": "UNIMPLEMENTED",
+      "reject_retraction_while_occupied": true,
+      "release_flight_only_after_stow_readback": true
+    },
+    "reviewed_stowed": false,
+    "reviewed_empty": false,
+    "runtime_occupancy_retraction": "UNIMPLEMENTED"
+  },
+  "clearance": {
+    "report": {
+      "path": "clearance-verification.json",
+      "sha256": "6910e4c0debbf12b7574d12bb71afaeea350c8ee3e2b6240aced6a631346147c",
+      "bytes": 77507
+    },
+    "nominal_seated_head_clear": true,
+    "head_radius_cm": 10,
+    "hand_radius_cm": 4,
+    "standing_capsule_radius_cm": 30,
+    "standing_capsule_halfheight_cm": 88,
+    "standing_cockpit_clear": false,
+    "full_seat_adjustment_envelope_clear": false,
+    "requires_native_head_overlap_rejection_before_seat_confirmation": true,
+    "sampled_upper10cm_min_head_margin_cm": 2.0000076293945312,
+    "sampled_upper15cm_blocked_poses": 25,
+    "not_a_continuous_clamp_proof": true
+  },
+  "evidence": {
+    "export-verification.json": {
+      "path": "export-verification.json",
+      "sha256": "275f4da84e937bb0b26b76ababaa8ebbda0a5ed8256c805746b3a61a56b318d6",
+      "bytes": 6570
+    },
+    "persisted-anchor-readback-v2.json": {
+      "path": "persisted-anchor-readback-v2.json",
+      "sha256": "1d41d5fe9917ab229c78134b07a57dbe856a542e4ef2f02888c8d8ec29ab18e0",
+      "bytes": 10807
+    },
+    "preview-pilot-v2.json": {
+      "path": "preview-pilot-v2.json",
+      "sha256": "1c9c531161224a5b6843237d80ce7b39a87df6e6accb7d3d786dc8663693bf1c",
+      "bytes": 827
+    }
+  },
+  "maximum_presave_to_persisted_anchor_error_cm": 7.539987564086914e-06,
+  "protected_originals": [
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-aircraft-recovery\\S21_L1_cockpit_recovered.blend",
+      "sha256": "64df3e8b44f4c0255daa853a2388f3b4dfdbb2e1d1bd9a5d46b146e7892e7e56",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-aircraft-recovery\\S21_L1_cockpit_recovered.fbx",
+      "sha256": "5f23a659f5fc6727c83fbb3a16496a31d657ae83c444fdc12d2b999d04d04db7",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\User\\Desktop\\seaplane-vr-assets-mcp\\docs\\audits\\2026-09-05-aircraft-recovery\\S21_L1_cockpit_recovered.json",
+      "sha256": "011aa7e83e517a339b115c4902b1c77b87208e56a3f028b2f08bf6517a575ef0",
+      "unchanged": true
+    }
+  ],
+  "builder_sha256": "02d0b09461304b0dccfd494fe53490ece1a4f64343211150c92a1222ea1dc465",
+  "limits": [
+    "Seat, panel, controls and cockpit lining are noncolliding visuals; this is not fully collidable interior detail",
+    "Opening preserves a seated cockpit; standing capsule and full seat adjustment need measured checks",
+    "Gangway runtime occupancy/retraction remain unimplemented; no stowed/empty pass flags",
+    "Static gauges and block controls remain visually unfinished; no live instrument claim",
+    "Source clearances do not establish cooked physics, real Sense reach, HMD calibration, mooring release, flight or AAA acceptance"
+  ]
+}

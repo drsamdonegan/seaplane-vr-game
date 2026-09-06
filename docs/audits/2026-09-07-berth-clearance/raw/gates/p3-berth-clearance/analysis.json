@@ -1,0 +1,350 @@
+{
+  "schema": "berth-clearance-analysis-v1",
+  "acceptance_eligible": false,
+  "runs": [
+    {
+      "path": "gates\\mcp\\p3-berth-clearance-contact-2\\result.json",
+      "sha256": "b6dda09e8fa636d6873896504c15f24c4d32a362920d5c6d6693dcd83f31bce0",
+      "mode": "production",
+      "samples": 200,
+      "seconds": 20.002746470272534,
+      "contacts": {
+        "BoardingStepVehicle": {
+          "count": 35,
+          "impulse_sum_ns": [
+            1.3502592690676007,
+            6.83023436728127e-05,
+            -427.7688406656809
+          ],
+          "max_impulse_ns": 253.173671875,
+          "point_bounds_cm": [
+            [
+              8605.00009354398,
+              -15287.62712688712,
+              84.00576188506616
+            ],
+            [
+              8605.006553923491,
+              -15264.97553287831,
+              99.52535874600173
+            ]
+          ]
+        }
+      },
+      "first_asleep_s": 1.1107316687703133,
+      "sleeping_samples": 190,
+      "final": {
+        "simulation_s": 30.285872373729937,
+        "body": {
+          "position_cm": [
+            8665.810216026723,
+            -15563.819006776313,
+            20.972650139091513
+          ],
+          "rotation_xyzw": [
+            0.02607789792042342,
+            -0.03461280052937156,
+            0.7061715641169876,
+            0.7067132511225
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "velocity_cm_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_deg_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bow": {
+          "position_cm": [
+            8665.846224826186,
+            -15175.684353587865,
+            59.39776807140899
+          ],
+          "rotation_xyzw": [
+            0.02607789792042342,
+            -0.03461280052937156,
+            0.7061715641169876,
+            0.7067132511225
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "mass_kg": 1400.0,
+        "inertia_conditioning_enabled": false,
+        "fixture_broken": true,
+        "buoyancy_n": 13864.318359375,
+        "displaced_volume_m3": 1.413284182548523,
+        "pitch_deg": 4.919360637664795,
+        "roll_deg": 0.691601037979126,
+        "heading_deg": 89.98577880859375,
+        "thrust_n": 0.0,
+        "engine_rpm": 0.0,
+        "engine_torque_nm": 0.0,
+        "wet_probes": 8.0,
+        "body_awake": false,
+        "contact_events_so_far": 35,
+        "traversal_world": {
+          "position_cm": [
+            8665.810216026723,
+            -15563.819006776313,
+            20.972650139091513
+          ],
+          "rotation_xyzw": [
+            0.02607789792042342,
+            -0.03461280052937156,
+            0.7061715641169876,
+            0.7067132511225
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "tail": {
+        "span_seconds": 4.983704101294279,
+        "position_range_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_speed_cm_s": 0.0,
+        "max_angular_speed_deg_s": 0.0,
+        "settled_candidate": true,
+        "note": "Observation thresholds only; no compliant berth, gangway clearance, boarding or soak acceptance."
+      },
+      "anchors_world_cm": {
+        "seat_base_in_physics": [
+          8665.711560634645,
+          -15475.007979012025,
+          38.65291019065547
+        ],
+        "seat_eye_in_physics": [
+          8664.744223942691,
+          -15481.867525881233,
+          118.35240710474118
+        ],
+        "approach_in_physics": [
+          8523.520506793653,
+          -15281.579184106418,
+          240.61059023594157
+        ],
+        "exit_left_in_physics": [
+          8524.584577151343,
+          -15274.033682574822,
+          152.94114391547492
+        ],
+        "exit_right_in_physics": [
+          8409.605355627096,
+          -15224.070282277276,
+          155.8458381137686
+        ]
+      },
+      "final_aircraft_box_world_aabb_cm": [
+        [
+          8604.866767883528,
+          -15978.387802755386,
+          -84.64494273912679
+        ],
+        [
+          8726.753664169917,
+          -15149.250210797241,
+          126.59024301730982
+        ]
+      ],
+      "step_world_aabb_cm": [
+        [
+          8575.0,
+          -15335.000610351562,
+          83.99999332427979
+        ],
+        [
+          8605.000274658203,
+          -15264.999389648438,
+          100.00000095367432
+        ]
+      ],
+      "bounds_note": "AABBs locate geometry only; they do not prove a swept capsule, boarding route, or collision clearance."
+    },
+    {
+      "path": "gates\\mcp\\p3-berth-clearance-step-null-3\\result.json",
+      "sha256": "81527f46f4d1901049ba19b2e5aa4932d3deb92741c64b0596df038843a3b163",
+      "mode": "step-null",
+      "samples": 200,
+      "seconds": 20.0054611749947,
+      "contacts": {},
+      "first_asleep_s": 0.9411617740988714,
+      "sleeping_samples": 192,
+      "final": {
+        "simulation_s": 31.509714473038905,
+        "body": {
+          "position_cm": [
+            8664.998204922724,
+            -15564.027175718871,
+            21.043307308163293
+          ],
+          "rotation_xyzw": [
+            0.03029981418290861,
+            -0.030277188632456407,
+            0.706457132581209,
+            0.7064584438833839
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "velocity_cm_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_deg_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bow": {
+          "position_cm": [
+            8664.99962147093,
+            -15175.886260167668,
+            59.405132910321434
+          ],
+          "rotation_xyzw": [
+            0.03029981418290861,
+            -0.030277188632456407,
+            0.706457132581209,
+            0.7064584438833839
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "mass_kg": 1400.0,
+        "inertia_conditioning_enabled": false,
+        "fixture_broken": true,
+        "buoyancy_n": 13831.2783203125,
+        "displaced_volume_m3": 1.4099162817001343,
+        "pitch_deg": 4.909964084625244,
+        "roll_deg": -0.0018429451156407595,
+        "heading_deg": 89.99981689453125,
+        "thrust_n": 0.0,
+        "engine_rpm": 0.0,
+        "engine_torque_nm": 0.0,
+        "wet_probes": 8.0,
+        "body_awake": false,
+        "contact_events_so_far": 0,
+        "traversal_world": {
+          "position_cm": [
+            8664.998204922724,
+            -15564.027175718871,
+            21.043307308163293
+          ],
+          "rotation_xyzw": [
+            0.03029981418290861,
+            -0.030277188632456407,
+            0.706457132581209,
+            0.7064584438833839
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "tail": {
+        "span_seconds": 4.934327602386475,
+        "position_range_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_speed_cm_s": 0.0,
+        "max_angular_speed_deg_s": 0.0,
+        "settled_candidate": true,
+        "note": "Observation thresholds only; no compliant berth, gangway clearance, boarding or soak acceptance."
+      },
+      "anchors_world_cm": {
+        "seat_base_in_physics": [
+          8664.99881390953,
+          -15475.213339140539,
+          38.70972779430146
+        ],
+        "seat_eye_in_physics": [
+          8665.001364993948,
+          -15482.060553839807,
+          118.41615524051763
+        ],
+        "approach_in_physics": [
+          8525.005280185951,
+          -15281.932462561595,
+          242.33735923164073
+        ],
+        "exit_left_in_physics": [
+          8525.002473993098,
+          -15274.400526416888,
+          154.66028932585536
+        ],
+        "exit_right_in_physics": [
+          8410.002635219531,
+          -15224.583949630787,
+          158.94348432119313
+        ]
+      },
+      "final_aircraft_box_world_aabb_cm": [
+        [
+          8604.994648797978,
+          -15978.513983365738,
+          -83.79372160656429
+        ],
+        [
+          8725.00176104747,
+          -15149.540368072005,
+          125.88033622289088
+        ]
+      ],
+      "step_world_aabb_cm": [
+        [
+          8575.0,
+          -15335.000610351562,
+          83.99999332427979
+        ],
+        [
+          8605.000274658203,
+          -15264.999389648438,
+          100.00000095367432
+        ]
+      ],
+      "bounds_note": "AABBs locate geometry only; they do not prove a swept capsule, boarding route, or collision clearance."
+    }
+  ],
+  "analyzer_sha256": "fe428fb24536c41889288d96a21644d9dfe35a778572ede287215ab0884f2e51",
+  "note": "Two fixed20-second diagnostic observations. The null removes only step vehicle collision; it is not a shippable configuration or a buoyancy soak.",
+  "null_minus_production": {
+    "pitch_deg": -0.009396553039550781,
+    "roll_deg": -0.6934439830947667,
+    "buoyancy_n": -33.0400390625,
+    "body_position_cm": [
+      -0.8120111039988842,
+      -0.20816894255767693,
+      0.07065716907177944
+    ]
+  }
+}

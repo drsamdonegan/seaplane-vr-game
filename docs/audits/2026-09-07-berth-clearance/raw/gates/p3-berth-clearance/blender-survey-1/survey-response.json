@@ -1,0 +1,44 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"schema\": \"berth-visible-hull-survey-v1\",\n    \"result\": \"MEASURED\",\n    \"pid\": 8380,\n    \"source_preserved\": true,\n    \"objects\": 86,\n    \"source\": \"artifacts/aircraft/tachometer-v1/cycle-1/S21_Tachometer.blend\",\n    \"source_sha256\": \"491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e\",\n    \"script_sha256\": \"6a3665c385e27dd6d9e902abc43d8232c87adbf56ddc8c852c9a33a8090e36e8\",\n    \"observation_sha256\": \"81527f46f4d1901049ba19b2e5aa4932d3deb92741c64b0596df038843a3b163\",\n    \"archived_hull_sha256\": \"b2097634974584d515540d891f9da0bf0ff338a6a808e285a26aeee80416fc36\",\n    \"archived_geometry_exact\": true,\n    \"step_world_bounds_cm\": [\n      [\n        8575.0,\n        -15335.000610351562,\n        83.99999332427979\n      ],\n      [\n        8605.000274658203,\n        -15264.999389648438,\n        100.00000095367432\n      ]\n    ],\n    \"ray_count\": 135,\n    \"hit_count\": 134,\n    \"min_sampled_hull_gap_cm\": 7.061248779296875,\n    \"max_sampled_hull_gap_cm\": 56.556365966796875,\n    \"note\": \"Visible Hull only at the observed sleeping null pose. Rays sample the step side strip. This does not prove all-aircraft, swept, rocking or player-capsule clearance; it is not permission to disable production collision.\",\n    \"saved_mutation\": false,\n    \"acceptance_eligible\": false\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "schema": "berth-visible-hull-survey-v1",
+      "result": "MEASURED",
+      "pid": 8380,
+      "source_preserved": true,
+      "objects": 86,
+      "source": "artifacts/aircraft/tachometer-v1/cycle-1/S21_Tachometer.blend",
+      "source_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+      "script_sha256": "6a3665c385e27dd6d9e902abc43d8232c87adbf56ddc8c852c9a33a8090e36e8",
+      "observation_sha256": "81527f46f4d1901049ba19b2e5aa4932d3deb92741c64b0596df038843a3b163",
+      "archived_hull_sha256": "b2097634974584d515540d891f9da0bf0ff338a6a808e285a26aeee80416fc36",
+      "archived_geometry_exact": true,
+      "step_world_bounds_cm": [
+        [
+          8575.0,
+          -15335.000610351562,
+          83.99999332427979
+        ],
+        [
+          8605.000274658203,
+          -15264.999389648438,
+          100.00000095367432
+        ]
+      ],
+      "ray_count": 135,
+      "hit_count": 134,
+      "min_sampled_hull_gap_cm": 7.061248779296875,
+      "max_sampled_hull_gap_cm": 56.556365966796875,
+      "note": "Visible Hull only at the observed sleeping null pose. Rays sample the step side strip. This does not prove all-aircraft, swept, rocking or player-capsule clearance; it is not permission to disable production collision.",
+      "saved_mutation": false,
+      "acceptance_eligible": false
+    }
+  },
+  "isError": false
+}
