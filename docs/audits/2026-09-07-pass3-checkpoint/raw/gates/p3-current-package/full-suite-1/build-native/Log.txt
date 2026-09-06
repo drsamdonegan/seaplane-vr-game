@@ -1,0 +1,86 @@
+Log started at 09/07/2026 07:23:41 (2026-09-06T21:23:41Z)
+No project argument provided while trying to parse Project File. Attempting fallback parsing to attempt to find a Project File.
+Resolved project argument C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject to C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\User\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\User\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\User\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\XmlConfigCache.bin): C:\Users\User\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\XmlConfigCache.bin): C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Intermediate\Build\XmlConfigCache.bin): C:\Users\User\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Setting temp directory to 'C:\Users\User\AppData\Local\Temp\UnrealBuildTool\eb6d2d82'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA
+Log file: C:\Users\User\AppData\Local\UnrealBuildTool\Log.txt
+Deleting old log file: C:\Users\User\AppData\Local\UnrealBuildTool\Log-backup-2026.08.29-05.53.34.txt
+Deleting old log file: C:\Users\User\AppData\Local\UnrealBuildTool\Log-backup-2026.08.29-05.53.34.json
+
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Skipping C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+Building UnrealEditor - SeaplaneVREditor - Win64 - Development
+Generated code is up to date.
+Target is up to date
+Using Unreal Build Accelerator local executor to run 0 action(s)
+Total time in Unreal Build Accelerator local executor: 0.09 seconds
+Output binary: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.259 Main
+   0.011          [  0.011]  +0.076 Apply XmlConfig
+   0.016             0.016          [  0.004]  +0.007 Find target files
+   0.090          [  0.090]  +0.042 AddTelemetry
+   0.145          [  0.145]  +0.114 RegisterPlatforms
+[  0.277]  +0.019 ParseCommandLine
+[  0.332]  +0.545 LoadMakefile
+   0.347          [  0.015]  +0.082 EngineRulesPlugins
+   0.432          [  0.100]  +0.009 EngineRulesFetchDirs
+   0.448          [  0.116]  +0.007 EngineRulesAssembly
+   0.455          [  0.123]  +0.000 ProgramRulesAssembly
+   0.456          [  0.124]  +0.311 ProjectRulesAssembly
+   0.767          [  0.435]  +0.112 CreateTargetRules
+   0.878             0.546          [  0.111]  +0.000 FindPlugins
+[  0.884]  +0.008 MakefileValid
+[  0.931]  +0.004 CppDependencyCache
+[  0.945]  +0.058 SeaplaneVREditor Win64 Development
+[  1.004]  +0.031 UHTWait
+   1.005          [  0.001]  +0.029 UHTManifest
+   1.035          [  0.030]  +0.015 UHTTimestamps
+[  1.054]  +0.024 CppDependencyCache
+[  1.079]  +0.084 Preparing ActionGraph
+   1.089          [  0.010]  +0.004 LinkActions
+   1.093             0.014          [  0.004]  +0.000 DetectActionGraphCycles
+   1.094          [  0.015]  +0.000 GatherPrerequisiteActions
+   1.095          [  0.016]  +0.000 CppDependencyCacheWait
+   1.096          [  0.017]  +0.059 GatherOutdatedActions
+   1.158          [  0.079]  +0.003 LinkActions
+   1.158             0.079          [  0.000]  +0.000 DetectActionGraphCycles
+   1.162          [  0.083]  +0.000 DeleteOutdatedProducedItems
+   1.162          [  0.083]  +0.000 SaveActionHistory
+   1.163          [  0.084]  +0.000 CreateDirectoriesForProducedItems
+[  1.167]  +0.087 GarbageCollect
+[  1.258]  +0.000 Deploying targets
+[  1.258]  +0.000 DisconnectCache
+[  1.264]  +0.000 SaveCasTable
+[  1.266]  +0.008 Saving caches
+[  1.275]  +0.003 TelemetryService.FlushEvents
+[  1.279]
+
+Result: Succeeded
+Total execution time: 1.28 seconds

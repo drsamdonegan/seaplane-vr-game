@@ -32,3 +32,7 @@ docs/vr/hydrodynamics-v3.json -text whitespace=cr-at-eol
 docs/vr/hydrodynamics-v4.json -text whitespace=cr-at-eol
 docs/vr/hydrodynamics-v5.json -text whitespace=cr-at-eol
 scripts/game/probe_settled_berth.py -text whitespace=cr-at-eol
+
+# Native package/test manifests bind exact working source bytes, including target files.
+unreal/SeaplaneVR/Source/** -text whitespace=cr-at-eol
+unreal/SeaplaneVR/Plugins/SeaplaneVRGauntlet/Source/** -text whitespace=cr-at-eol

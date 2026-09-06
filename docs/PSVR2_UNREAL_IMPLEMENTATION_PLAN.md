@@ -1,5 +1,21 @@
 # PSVR2 PC Seaplane VR — implementation and verification plan
 
+Latest checkpoint (2026-09-07): [current package and full audit](audits/2026-09-07-pass3-checkpoint/README.md).
+The Development archive builds/cooks correctly, but legacy Flight.Smoke fails
+in both packaged and editor-launched clients. All27 editor tests and two legacy
+clients pass cleanly; seven separate rendered campaigns remain unverified against
+current source. Six visual rows fail and actual PSVR2/Sense/native90Hz are open.
+Source-matched packaging does not establish a playable journey or AAA acceptance.
+
+GAME-PLAN D-G5's JSBSim air-model fallback is overdue. Its pinned-source local
+integration assessment precedes further custom-air-model tuning. Preserve these
+runtime contracts: one authoritative rigid-body/force integration, bounded POD
+input and lifecycle barriers, no competing transform integrators, and retained
+hydrodynamics/mass/controls. An upstream UE-version statement cannot replace local
+build, units/axes, force ownership, flight-envelope and packaging verification.
+No fallback is installed in the current package. GAME-RUNBOOK/GAME-STATE own the
+execution queue and all existing parked caps; no fourth unchanged attempt is allowed.
+
 Status (2026-09-07): incomplete Unreal development build. The
 [stateful powerplant audit](audits/2026-09-07-powerplant/README.md) records implemented
 shaft-driven thrust, startup/coast, reaction/offset moments, completed RPM/phase and
