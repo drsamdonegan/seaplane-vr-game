@@ -1,0 +1,897 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "90FABFE748747B9CAF9F1A8D973136E4",
+			"instanceName": "DANS-PC-28396",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-20.45.01",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 1.9637620449066162,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "FlightComponent",
+			"fullTestPath": "SeaplaneVR.Physics.FlightComponent",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"90FABFE748747B9CAF9F1A8D973136E4"
+			],
+			"duration": 1.9637620449066162,
+			"dateTime": "2026.09.06-20.44.59",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "POWERPLANT_SCHEDULE hz=60 idle_rpm=597.844023 full_rpm=1924.318476 first_stop_rpm=630.839444 end_rpm=0.042370",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.44.59"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "POWERPLANT_SCHEDULE hz=90 idle_rpm=597.843164 full_rpm=1924.318476 first_stop_rpm=632.074594 end_rpm=0.042315",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.44.59"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "POWERPLANT_SCHEDULE hz=180 idle_rpm=597.843217 full_rpm=1924.318476 first_stop_rpm=633.314809 end_rpm=0.042283",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(371): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "BUOYANCY_PRODUCTION version=1 vertices=447 triangles=882 enclosed_m3=5.796623215976",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "PLANING_DATUM_REGRESSION corrected_n=10880.331055 retired_n=0.000000 geometry_buoyancy_n=485.350647",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "KEEL_PRESSURE_ANALYTIC expected_pressure_n=5334.154707161 passivity_samples=81 positive=55",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "RUDDER_PROPWASH_KERNEL_PASS diameter_m=2.400 coverage=0.700 static_yaw_nm=202.465256",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneFlight: FLIGHT_EXECUTION_PATH mode=synchronous_chaos",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=1 origin_s=0.000000000 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "TRIM_SOLVER_PASS mixed_delta_trim=0.022667 limits=+/-0.200 rate=0.040 focus_retains=true",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=1 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=1 target=1000.000000,-800.000000,10000.000000|0.000000,0.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=2 origin_s=27.116668096 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=2 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=2 target=1200.000000,-800.000000,10000.000000|0.000000,30.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=3 origin_s=27.177779210 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=3 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=3 target=1400.000000,-800.000000,10000.000000|0.000000,60.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=4 origin_s=27.219445878 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=4 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=4 target=1600.000000,-800.000000,10000.000000|0.000000,90.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=5 origin_s=27.261112547 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=5 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=5 target=1800.000000,-800.000000,10000.000000|0.000000,120.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=6 origin_s=27.322223661 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=6 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=6 target=2000.000000,-800.000000,10000.000000|0.000000,150.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=7 origin_s=27.363890328 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=7 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=7 target=2200.000000,-800.000000,10000.000000|0.000000,180.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=8 origin_s=27.405556997 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=8 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=8 target=2400.000000,-800.000000,10000.000000|0.000000,-150.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=9 origin_s=27.466668111 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=9 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=9 target=2600.000000,-800.000000,10000.000000|0.000000,-120.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=10 origin_s=27.508334779 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=10 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=10 target=2800.000000,-800.000000,10000.000000|0.000000,-90.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=11 origin_s=27.550001448 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=11 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=11 target=3000.000000,-800.000000,10000.000000|0.000000,-60.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=12 origin_s=27.611112562 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=12 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=12 target=3200.000000,-800.000000,10000.000000|0.000000,-30.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=13 origin_s=27.652779230 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "RECOVERY_PHYSICS_CORE twelve_cycles_requested rates=60,90,120 native_forces_constraints_and_retirement_observed",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=13 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=14 origin_s=27.677779231 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=14 pending_retirements=2",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneFlight: FLIGHT_EXECUTION_PATH mode=synchronous_chaos",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=15 origin_s=27.694445899 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=15 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=16 origin_s=27.727779234 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=16 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=17 origin_s=27.777779236 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=17 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRecoveryPhysics: RECOVERY_BODY_RECREATED previous_generation=17 target=400.000000,-300.000000,10000.000000|0.000000,65.000000,-0.000000|1.000000,1.000000,1.000000 completion_pending=true",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=18 origin_s=27.827779239 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "MASS_COMPONENT_LIFETIME_PASS configure recreate recalculate spatial_recovery neutral_ack",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=18 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneFlight: FLIGHT_EXECUTION_PATH mode=synchronous_chaos",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=19 origin_s=27.877779242 water=flat mass_kg=1000.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "BUOYANCY_NATIVE_IMPULSE actual_delta_mps=0.049037489891 expected_start_force_delta_mps=0.049047112940",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=19 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneFlight: FLIGHT_EXECUTION_PATH mode=synchronous_chaos",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_SOLVER_REGISTERED generation=1 origin_s=0.000000000 water=flat mass_kg=1400.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Success retains neutral forces and trim' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Source\\SeaplaneVRTests\\Private\\Physics\\SeaplaneMooringWorldTickTest.h",
+					"lineNumber": 142,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "MOORING_COMPLETION_DIAGNOSTIC case=0 group=4 engine_frame=600 applied_frame=600 callback=12 applied_after=8 ready=1 torque=0.000000000000 thrust=0.000000000000 trim=0.000000000000 pose_equal=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogSeaplaneRuntime: FLIGHT_BODY_DETACHED generation=1 pending_retirements=1",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-20.45.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}

@@ -880,6 +880,24 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def probe_settled_berth(run_id: str) -> str:
+        """Observe20 solved seconds after releasing only the transient SIE rigid fixture; no asset saves. StopPIE afterwards."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        prior = _STATE.get('settled_berth_probe')
+        _require(prior is None or prior.STATE.get('report', {}).get('result') != 'RUNNING', 'A berth observation is still running')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_settled_berth_probe', SCRIPT_ROOT / 'probe_settled_berth.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            _STATE['settled_berth_probe'] = module
+            return module.start(run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def aircraft_buoyancy_geometry(mode: str, run_id: str) -> str:
         """Inspect/apply/audit the measured closed hull buoyancy boundary on the shared aircraft data."""
         _identifier(run_id)

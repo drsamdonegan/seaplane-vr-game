@@ -7,6 +7,14 @@ still uses `DockTransitionFixture`, a fully locked constraint against the world.
 recovery are not implemented. This checkpoint does not complete section 9.7 of the
 [runtime contract](../PSVR2_UNREAL_IMPLEMENTATION_PLAN.md#97-mooring-contract).
 
+The subsequent [component candidate/berth audit](../audits/2026-09-07-mooring-component/README.md)
+parks flight-component integration at3/3 and restores active native source exactly
+to `e07d37b9`; restored27/27 tests are clean. The retained candidate reaches its
+first actual world-ticked capture, then fails an exact-zero force/trim assertion.
+Its intended100 semantic pairs and lifecycle cases are not verified. No fourth
+attempt this pass; inspect the separate scalar residuals next work pass before
+changing the gate. Next independent J work is current packaging and pass audit.
+
 ## Implemented and verified
 
 `SeaplaneMooringPhysics` provides a bounded capture planner and activation/release
@@ -63,9 +71,21 @@ remain clear or reachable. Measure the settled current-model boat and actual pie
 geometry through Unreal MCP before authoring the dock anchor or enabling boarding.
 No saved pose, map, aircraft data or geometry changed in this checkpoint.
 
+Independent stationary MCP probe1, fresh editor6640, now observes the release of
+only the transient rigid fixture over20.004279 solved seconds/200 samples. Body Z
+settles at20.971063cm (+9.304062cm), pitch4.918795degrees and roll0.702050degrees;
+bow Z rises from16.667000 to59.392338cm (+42.725338cm). The last4.983434seconds show
+zero motion. Buoyancy is13,864.835N. The dock/gangway collision remained active and
+sleep/contact state was not instrumented, so this is a candidate berth observation,
+not free equilibrium, boarding clearance or ten-minute bob acceptance. StopPIE and
+the subsequent saved audit preserve all3worlds/all1081 Content. No anchor or geometry
+has been authored from the measurement yet. Probe1 is complete; don't repeat it unchanged.
+
 ## Integration order and exits
 
-1. The bounded adapter token protocol is implemented and tested. Add its production
+1. The bounded adapter token protocol is implemented and tested. In the next work
+   pass, resume the retained component candidate after diagnosing its exact-zero
+   residual; the current-pass3/3 cap stays parked. Add its production
    `USeaplaneFlightModelComponent` ingress, pending hold and completion path, then
    exercise actual tick scheduling. Record body generation, input epoch, request
    sequence and completed acknowledgement. Map owner/focus loss and body recreation

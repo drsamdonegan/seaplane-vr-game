@@ -1,0 +1,182 @@
+{
+  "component_candidate": "PARKED_3_OF_3",
+  "candidate_production_applied": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "native_exit": 255,
+      "state": "Fail",
+      "seconds": 3.9684228897094727,
+      "warnings": 4,
+      "errors": 23
+    },
+    {
+      "attempt": 2,
+      "native_exit": 255,
+      "state": "Fail",
+      "seconds": 1.955649495124817,
+      "warnings": 1,
+      "errors": 1
+    },
+    {
+      "attempt": 3,
+      "native_exit": 255,
+      "state": "Fail",
+      "seconds": 1.9637620449066162,
+      "warnings": 0,
+      "errors": 1
+    }
+  ],
+  "restored_source_commit": "e07d37b9",
+  "restored_build_proof_sha256": "a3e6c283733959c5377894456514d89da9dc3d165ae62440302cb9dfbdf3f0d0",
+  "restored_broad_pid": 5304,
+  "restored_broad_tests": 27,
+  "berth_probe_attempt": 1,
+  "berth_probe_pid": 6640,
+  "berth_probe_seconds": 20.00427857786417,
+  "berth_samples": 200,
+  "initial": {
+    "simulation_s": 17.411422919481993,
+    "body": {
+      "position_cm": [
+        8665.00015258789,
+        -15569.999694824219,
+        11.667000859975815
+      ],
+      "rotation_xyzw": [
+        0.0,
+        -0.0,
+        0.7071067811865475,
+        0.7071067811865477
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "velocity_cm_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "angular_velocity_deg_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bow": {
+      "position_cm": [
+        8665.00015258789,
+        -15179.999694824219,
+        16.6669999063015
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.7071067811865475,
+        0.7071067811865477
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "mass_kg": 1400.0,
+    "inertia_conditioning_enabled": false,
+    "fixture_broken": false,
+    "buoyancy_n": 20011.59375,
+    "displaced_volume_m3": 2.0399177074432373,
+    "pitch_deg": 0.0,
+    "roll_deg": -0.0,
+    "heading_deg": 90.0,
+    "thrust_n": 0.0,
+    "engine_rpm": 0.0,
+    "engine_torque_nm": 0.0,
+    "wet_probes": 9.0
+  },
+  "final": {
+    "simulation_s": 37.41570149734616,
+    "body": {
+      "position_cm": [
+        8665.824934133556,
+        -15563.832051092162,
+        20.971063063954958
+      ],
+      "rotation_xyzw": [
+        0.02601007331226991,
+        -0.034673626920546555,
+        0.706170726635299,
+        0.7067136057313737
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "velocity_cm_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "angular_velocity_deg_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bow": {
+      "position_cm": [
+        8665.857669092768,
+        -15175.69701715528,
+        59.392337765630984
+      ],
+      "rotation_xyzw": [
+        0.02601007331226991,
+        -0.034673626920546555,
+        0.706170726635299,
+        0.7067136057313737
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "mass_kg": 1400.0,
+    "inertia_conditioning_enabled": false,
+    "fixture_broken": true,
+    "buoyancy_n": 13864.8349609375,
+    "displaced_volume_m3": 1.4133368730545044,
+    "pitch_deg": 4.918795108795166,
+    "roll_deg": 0.7020501494407654,
+    "heading_deg": 89.98612213134766,
+    "thrust_n": 0.0,
+    "engine_rpm": 0.0,
+    "engine_torque_nm": 0.0,
+    "wet_probes": 8.0
+  },
+  "tail_observation": {
+    "span_seconds": 4.983434099704027,
+    "position_range_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_speed_cm_s": 0.0,
+    "max_angular_speed_deg_s": 0.0,
+    "settled_candidate": true,
+    "note": "Observation thresholds only; no compliant berth, gangway clearance, boarding or soak acceptance."
+  },
+  "editor_close": {
+    "forced": true,
+    "guard": "p3-settled-berth-final-clean-1",
+    "exited": true,
+    "normal_requested": true,
+    "clean": true,
+    "pid": 6640
+  },
+  "saved_content_unchanged": true,
+  "whole_game_acceptance": false
+}

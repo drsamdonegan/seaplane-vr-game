@@ -2192,6 +2192,16 @@ Test immediately below/at/above each threshold, glancing versus normal impacts, 
 
 ### 9.7 Mooring contract
 
+Implementation checkpoint,7 September: adapter and mechanical primitives pass.
+The flight-component candidate is parked3/3 after its first world-ticked capture
+fails an exact-zero force/trim assertion; active native source is restored to
+`e07d37b9`,27/27 broad tests clean. The candidate100-pair/lifecycle sequence remains
+unverified. Independent Unreal MCP observation releases only the transient fixture:
+bodyZ+9.304cm, bowZ+42.725cm, pitch4.919degrees after20 solved seconds. Existing berth
+collision remains active; sleep/contact state and boarding clearance are unverified.
+All saved worlds/data remain unchanged. See [the audit](audits/2026-09-07-mooring-component/README.md).
+These findings do not change the contract below or pass compliant production mooring.
+
 Add `AMooringZone` at the pier with `UBoxComponent` approach/clearance volumes, an allowed heading cone, a `SOCKET_DockAnchor` transform marker, and a hidden movable `USphereComponent DockConstraintBody`. That primitive is kinematic (`SimulatePhysics=false`), PhysicsOnly, ignores every collision response, is hidden/not rendered, and exists solely as the second Chaos constraint body; a socket alone is not a body. Add `SOCKET_MooringBow` to the aircraft and `UMooringComponent` to `ASeaplaneAircraft`. `IA_MoorToggle`, the cockpit release control, tutorial, autopilot, and recovery all emit the same queued `ToggleMooring` semantic edge.
 
 Capture is accepted only while the bow point is within 0.5 m, heading error is at most 15 degrees, water-relative speed is below 0.5 m/s, engine is off/idle, and the aircraft/exit sweep is clear. Pre-create one disabled `UPhysicsConstraintComponent` on the game thread when the zone/aircraft pair initializes; never create/destroy it for each toggle and never touch it in the custom-physics callback.
