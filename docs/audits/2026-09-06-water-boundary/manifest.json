@@ -1,0 +1,336 @@
+{
+  "scope": "Pass3.E native water probe and diagnostic1 restored seabed null",
+  "whole_game_acceptance": false,
+  "payloads": [
+    {
+      "source": "artifacts/navigation/island-nav-900x30-runtime-v1/persisted/SM_NAV_DeepSeabed.npz",
+      "archive": "raw/artifacts/navigation/island-nav-900x30-runtime-v1/persisted/SM_NAV_DeepSeabed.npz",
+      "bytes": 1358703,
+      "sha256": "25595eef1ee26fc26343995a713ecb5b88ca8982ac854380b1bc12c6c5d3fbc1"
+    },
+    {
+      "source": "gates/mcp/p3-water-after-control1/receipt.json",
+      "archive": "raw/gates/mcp/p3-water-after-control1/receipt.json",
+      "bytes": 1750,
+      "sha256": "ed259cb41c911d3aba56a9e44c5f717bed717717181b652266e53779368683cf"
+    },
+    {
+      "source": "gates/mcp/p3-water-before-1/receipt.json",
+      "archive": "raw/gates/mcp/p3-water-before-1/receipt.json",
+      "bytes": 1626,
+      "sha256": "669a10f66c1aa024ff2cd5df663ea83a00318dd6830f2e6fc7ab849c3d78fe27"
+    },
+    {
+      "source": "gates/mcp/p3-water-probe-1/builder.json",
+      "archive": "raw/gates/mcp/p3-water-probe-1/builder.json",
+      "bytes": 828454,
+      "sha256": "4ece26d636f3be6239968ccad494d42da80ecd09c0c660de8f103791b504491b"
+    },
+    {
+      "source": "gates/mcp/p3-water-probe-1/receipt.json",
+      "archive": "raw/gates/mcp/p3-water-probe-1/receipt.json",
+      "bytes": 2434,
+      "sha256": "3581bf1620198785f8a91753ae01061086d6c544c7925a7291fd2de91de8f590"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/aerial.json",
+      "archive": "raw/gates/p3-water-diagnosis/aerial.json",
+      "bytes": 445,
+      "sha256": "e3736deb811b3b20e65db30dc2b18e9cbe65a7de9a0ab4c163e49f450dab0dae"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/aerial.png",
+      "archive": "raw/gates/p3-water-diagnosis/aerial.png",
+      "bytes": 2383839,
+      "sha256": "d693716c4a6b13b2987f7952710b00ae376aee33bf43a5dba4e7682c8359e882"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/archive.py",
+      "archive": "raw/gates/p3-water-diagnosis/archive.py",
+      "bytes": 1954,
+      "sha256": "6a7fbe88284faf7f1c52655aaace037dc18585fbf41aeda6f9b0ff6b9ba994c3"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-before.json",
+      "archive": "raw/gates/p3-water-diagnosis/bed-before.json",
+      "bytes": 281,
+      "sha256": "33ed74b6da83e80c7b469b0fa8caba9bb152ca9d4fff2b00cfb6168b90a6a5e4"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-hidden/aerial.json",
+      "archive": "raw/gates/p3-water-diagnosis/bed-hidden/aerial.json",
+      "bytes": 445,
+      "sha256": "e3736deb811b3b20e65db30dc2b18e9cbe65a7de9a0ab4c163e49f450dab0dae"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-hidden/aerial.png",
+      "archive": "raw/gates/p3-water-diagnosis/bed-hidden/aerial.png",
+      "bytes": 2007157,
+      "sha256": "e9be2e154c5d7b9ee03a5d0fbe2910495ec5a72759f1dbc545fe6a4b9e4730b9"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-hidden/exterior.json",
+      "archive": "raw/gates/p3-water-diagnosis/bed-hidden/exterior.json",
+      "bytes": 415,
+      "sha256": "9726e19aba017e5d4db4df1a46dc2284bee0390d36c04f505d07deff240d75af"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-hidden/exterior.png",
+      "archive": "raw/gates/p3-water-diagnosis/bed-hidden/exterior.png",
+      "bytes": 1372875,
+      "sha256": "696892ca6f1a563c45a119cf6060c249f4e604f2a49c034bf731190bae240bf4"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-hidden/pier.json",
+      "archive": "raw/gates/p3-water-diagnosis/bed-hidden/pier.json",
+      "bytes": 447,
+      "sha256": "a376eb8ec82e9fe5b7b18f892ef76abbd2ee2c58b14ab6ea68d11cb0e6cd9f9e"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-hidden/pier.png",
+      "archive": "raw/gates/p3-water-diagnosis/bed-hidden/pier.png",
+      "bytes": 2299252,
+      "sha256": "21c2aba6733ef8103602190150c7b272610757b7c1112315b81dc9c0cd6a2f4b"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-hidden-set.json",
+      "archive": "raw/gates/p3-water-diagnosis/bed-hidden-set.json",
+      "bytes": 22,
+      "sha256": "f2e9e5d716a800f2db0a1bd45fd0f20b6e28f2bd4ce43cfc3cf49c1d3638acf3"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-hidden-value.json",
+      "archive": "raw/gates/p3-water-diagnosis/bed-hidden-value.json",
+      "bytes": 282,
+      "sha256": "b2b00c94386f615eecf9bcb8a7e59f9cb631618d233e64f76f4da97553e0f306"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-restored-set.json",
+      "archive": "raw/gates/p3-water-diagnosis/bed-restored-set.json",
+      "bytes": 22,
+      "sha256": "f2e9e5d716a800f2db0a1bd45fd0f20b6e28f2bd4ce43cfc3cf49c1d3638acf3"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed-restored-value.json",
+      "archive": "raw/gates/p3-water-diagnosis/bed-restored-value.json",
+      "bytes": 281,
+      "sha256": "33ed74b6da83e80c7b469b0fa8caba9bb152ca9d4fff2b00cfb6168b90a6a5e4"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/bed_control.ps1",
+      "archive": "raw/gates/p3-water-diagnosis/bed_control.ps1",
+      "bytes": 3427,
+      "sha256": "4ce37c85cea56949b7c079e3d757a7572f67531dce3a3228eaf2b2c1f3aabd4c"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/boundary-projections.json",
+      "archive": "raw/gates/p3-water-diagnosis/boundary-projections.json",
+      "bytes": 1013,
+      "sha256": "f4469ed6649cfe8bd008f262e4e5a0290c88bf582dabc20ab9e82f4f5c7ba768"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/builders.json",
+      "archive": "raw/gates/p3-water-diagnosis/builders.json",
+      "bytes": 29919,
+      "sha256": "7ad0fa7b3618395d60f1ea6b5e85bb19925c12a4ba73473fa45aa3709ac167d8"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/camera-before.json",
+      "archive": "raw/gates/p3-water-diagnosis/camera-before.json",
+      "bytes": 168,
+      "sha256": "0dad2252f41b31ad73f13a9a5dcb507093672ca9dee616921fbf71219f214243"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/camera-restored.json",
+      "archive": "raw/gates/p3-water-diagnosis/camera-restored.json",
+      "bytes": 22,
+      "sha256": "3eed98a46af7be7199d06c7a2a139d9531f19a7dd098fc50dc51b204ba9e01b0"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/capture-manifest.json",
+      "archive": "raw/gates/p3-water-diagnosis/capture-manifest.json",
+      "bytes": 2549,
+      "sha256": "1c76923315c8d99359f00eb7e590aca87fe78b844c4cc33cb0c43b823e6180e8"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/content-preserved.json",
+      "archive": "raw/gates/p3-water-diagnosis/content-preserved.json",
+      "bytes": 133,
+      "sha256": "38e11373d0a4b32f6bea99cc55cd36afa71e50da9e06f762107e9c662ae1045c"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/editor-exit.json",
+      "archive": "raw/gates/p3-water-diagnosis/editor-exit.json",
+      "bytes": 318,
+      "sha256": "1b157ba4df7815ce78b72108319104bfc74ad676eb423c8b4228d6d9aefec382"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/editor-process.json",
+      "archive": "raw/gates/p3-water-diagnosis/editor-process.json",
+      "bytes": 575,
+      "sha256": "a593cbddaf9e3fa245d0f89914293a7f45892b2d832a8bac61afebe9ec9f4b14"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/editor.log",
+      "archive": "raw/gates/p3-water-diagnosis/editor.log",
+      "bytes": 327895,
+      "sha256": "400cf26170379e3f26754a8f4a6fb5359eba8a41abd0f22be2369704f803d920"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/EditorAppToolset.json",
+      "archive": "raw/gates/p3-water-diagnosis/EditorAppToolset.json",
+      "bytes": 20428,
+      "sha256": "6286c81ff34026b9b58d017aad5d6d8bceb3cb99892e0b4a0d376c0fef536054"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/exterior-pose.json",
+      "archive": "raw/gates/p3-water-diagnosis/exterior-pose.json",
+      "bytes": 22,
+      "sha256": "3eed98a46af7be7199d06c7a2a139d9531f19a7dd098fc50dc51b204ba9e01b0"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/exterior-restored.json",
+      "archive": "raw/gates/p3-water-diagnosis/exterior-restored.json",
+      "bytes": 415,
+      "sha256": "9726e19aba017e5d4db4df1a46dc2284bee0390d36c04f505d07deff240d75af"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/exterior-restored.png",
+      "archive": "raw/gates/p3-water-diagnosis/exterior-restored.png",
+      "bytes": 1536331,
+      "sha256": "df9bf3a112f2dcfdadc42853991340b824410ce516781aa2c66fade9428a563d"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/exterior.json",
+      "archive": "raw/gates/p3-water-diagnosis/exterior.json",
+      "bytes": 415,
+      "sha256": "9726e19aba017e5d4db4df1a46dc2284bee0390d36c04f505d07deff240d75af"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/exterior.png",
+      "archive": "raw/gates/p3-water-diagnosis/exterior.png",
+      "bytes": 1534901,
+      "sha256": "02e131a71ceee02cc34057b32363fe285cfe60ed50dfff04c5c874f0f5d68100"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/fog-current.json",
+      "archive": "raw/gates/p3-water-diagnosis/fog-current.json",
+      "bytes": 114,
+      "sha256": "720cd27fba62795b0391e2c5ae60ba4efb03e533746cfb61c689f969bdb0a5c1"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/inspect-after.json",
+      "archive": "raw/gates/p3-water-diagnosis/inspect-after.json",
+      "bytes": 1870,
+      "sha256": "286848926c39c8debc4e0e415f787f5783a7ac437696ce950b8df90bbb5b3655"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/inspect-before.json",
+      "archive": "raw/gates/p3-water-diagnosis/inspect-before.json",
+      "bytes": 1770,
+      "sha256": "9582cce68e7969535c7c7ed27bfc272d891ce0a46e68c9b414f6c5a38b7801d7"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/ObjectTools.json",
+      "archive": "raw/gates/p3-water-diagnosis/ObjectTools.json",
+      "bytes": 5711,
+      "sha256": "e4a310389de604893a03ac5e57215e3624288e3ac5ba14356ca2cff876a1e569"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/pier.json",
+      "archive": "raw/gates/p3-water-diagnosis/pier.json",
+      "bytes": 447,
+      "sha256": "a376eb8ec82e9fe5b7b18f892ef76abbd2ee2c58b14ab6ea68d11cb0e6cd9f9e"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/pier.png",
+      "archive": "raw/gates/p3-water-diagnosis/pier.png",
+      "bytes": 2299093,
+      "sha256": "f2fcfefc76e09d1409164f3c61dbdfeafe1b8113ffb89832164e7aa16f7654b2"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/probe-response.json",
+      "archive": "raw/gates/p3-water-diagnosis/probe-response.json",
+      "bytes": 2608,
+      "sha256": "bb7b3238351cacbcb4bbf531635f2fadaac283890a35f50eeeaa1ce4b494216d"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/slate-observer-viewport.json",
+      "archive": "raw/gates/p3-water-diagnosis/slate-observer-viewport.json",
+      "bytes": 30,
+      "sha256": "9e64d40efcc20ae91370b4361b68e89815483892849cf52cf8ffeedf3fd17d90"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/slate-observer.json",
+      "archive": "raw/gates/p3-water-diagnosis/slate-observer.json",
+      "bytes": 30,
+      "sha256": "bf46e8c6840c9dfa0804b11c3244e7bfcb0f3dd139cff7eaaf4c62e8bf3ea361"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/slate-root.json",
+      "archive": "raw/gates/p3-water-diagnosis/slate-root.json",
+      "bytes": 624,
+      "sha256": "6b7a04ed9591d7709da72ace8454bf8d9eb3b29748b7dd8e99bc9e955717dd42"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/slate-viewport.json",
+      "archive": "raw/gates/p3-water-diagnosis/slate-viewport.json",
+      "bytes": 4050,
+      "sha256": "cafdee54a12ffbfa0cdeeeb75ec48615b52d32097afcdf6e9522a1b6487b9311"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/slate-window.json",
+      "archive": "raw/gates/p3-water-diagnosis/slate-window.json",
+      "bytes": 5901,
+      "sha256": "f3b38b8ab77b304057880d6231c64d9995cc12cc58a15961a37371dd523d2cbb"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/SlateTools.json",
+      "archive": "raw/gates/p3-water-diagnosis/SlateTools.json",
+      "bytes": 9916,
+      "sha256": "acd4d0f63adb9c7b8896126da6fd18cc79f585ddcea31a7a27aaf9a0b417b61d"
+    },
+    {
+      "source": "gates/p3-water-diagnosis/toolsets.json",
+      "archive": "raw/gates/p3-water-diagnosis/toolsets.json",
+      "bytes": 13063,
+      "sha256": "b531686177b18f3cf0e37fa9f8c3a549bce8cc3e7ccd367bea423c2b8c5a61d8"
+    },
+    {
+      "source": "scripts/game/audit_water_scope.py",
+      "archive": "raw/scripts/game/audit_water_scope.py",
+      "bytes": 12133,
+      "sha256": "ce02597adf884c2989a7623cc35223091d7c2fab27d0d5fcb571d764a355f7f0"
+    },
+    {
+      "source": "scripts/game/build_island_level.py",
+      "archive": "raw/scripts/game/build_island_level.py",
+      "bytes": 60744,
+      "sha256": "e0c8c49bc8236349c90348e70dbfde6409147c804133dd208241587fcf1df082"
+    },
+    {
+      "source": "scripts/game/navigation_profiles/island_nav_runtime_v1.json",
+      "archive": "raw/scripts/game/navigation_profiles/island_nav_runtime_v1.json",
+      "bytes": 296596,
+      "sha256": "80609458f2186afdeadc361b0d5e57240cb8a3424464083d422b9ea7104bf42d"
+    },
+    {
+      "source": "scripts/game/probe_production_water.py",
+      "archive": "raw/scripts/game/probe_production_water.py",
+      "bytes": 19548,
+      "sha256": "ddc1e971bfe824629de599115456e2444d4f443fa416d70128a7dd9f88598c8f"
+    },
+    {
+      "source": "scripts/game/water_fog.json",
+      "archive": "raw/scripts/game/water_fog.json",
+      "bytes": 464,
+      "sha256": "8de89423cd1e6381953c69865a188eb9aa4de5e9344e139c254e20cf93d7e7a7"
+    }
+  ],
+  "total_bytes": 16453927,
+  "limits": [
+    "No persistent scene/material/geometry changes; all1055 saved Content files preserved.",
+    "Editor diagnostics have Game View unverified and visible editor decorations; not formal visual, runtime or stereo acceptance.",
+    "Null identifies the rendered seabed contribution; material versus opaque vertex-fog mechanism needs the next control."
+  ]
+}

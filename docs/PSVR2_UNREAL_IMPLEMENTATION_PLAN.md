@@ -1800,6 +1800,12 @@ This fixes a rendering artifact; the square boundary, shallow-water colour, wave
 PSVR2 GPU cost still require their own acceptance. Epic documents the same
 [low-tessellation fog artifact](https://dev.epicgames.com/documentation/unreal-engine/volumetric-fog-in-unreal-engine).
 
+The later [boundary diagnosis](audits/2026-09-06-water-boundary/README.md) projects the visible
+square onto the 2.4 km rendered seabed patch. Hiding and restoring that one render component
+removes and reproduces the square while the near-pier grey shallows persist. No permanent
+water change is accepted. Material response versus sparse opaque-backing fog remains to be
+isolated; do not enlarge the 20 km sea plane based on that nearer colour break.
+
 ### 7.4 Water query API tests
 
 Low-level tests:
