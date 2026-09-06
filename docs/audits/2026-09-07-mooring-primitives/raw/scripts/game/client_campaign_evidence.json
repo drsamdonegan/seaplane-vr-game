@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "scope": "selected-native-campaign-evidence",
+  "automatic_launch": false,
+  "campaigns": [
+    {
+      "name": "SeaplaneVR.Journey.ClientTeleport",
+      "receipt": {
+        "path": "gates/journey-client/journey-teleport-p2-20260906/cycle-3/manifest.json",
+        "sha256": "6f0e2b9346e992d711577724309036393ca85976a9518f2e9c62204f08c23be4"
+      }
+    },
+    {
+      "name": "SeaplaneVR.Flight.ChaosJourney",
+      "receipt": {
+        "path": "gates/journey-client/p3-mass-flight/cycle-3/manifest.json",
+        "sha256": "eba967bd7c75a2e707f4d9c933a995e741bfd7a609fedf66edbc0b935b6682ab",
+        "retained_build_provenance": "docs/audits/2026-09-07-keel-pressure/raw/gates/journey-client/p3-mass-flight/cycle-3/build-provenance.json"
+      }
+    },
+    {
+      "name": "SeaplaneVR.Journey.ClientBoarding",
+      "receipt": {
+        "path": "gates/journey-client/journey-trim-p2-20260906/cycle-2/manifest.json",
+        "sha256": "a89a3dc0c8eee05f718fa6a886b628ce133dbff76cd2bd2a4a8fcaecef8508cd"
+      }
+    },
+    {
+      "name": "SeaplaneVR.Journey.ClientGangway",
+      "receipt": {
+        "path": "gates/journey-client/journey-gangway-p3-20260906/cycle-1/manifest.json",
+        "sha256": "ad0059f78cf9e3cfa6776e1054d5099d97a952bc1b9250ef8c63ef19771339f0",
+        "retained_build_provenance": "docs/audits/2026-09-06-gangway-pose/raw/gates/p3-gangway-pose/build-3-provenance.json"
+      }
+    },
+    {
+      "name": "SeaplaneVR.Journey.ClientRecovery",
+      "receipt": {
+        "path": "gates/journey-client/journey-recovery-p2-20260906/cycle-2/manifest.json",
+        "sha256": "e0fceba3074b2d3fb93dd55c088280fa4728153be2784f281933f5798788acee",
+        "retained_build_provenance": "docs/audits/2026-09-06-recovery/raw/gates/test_build_provenance.json"
+      }
+    },
+    {
+      "name": "SeaplaneVR.Journey.ClientUnmoor",
+      "receipt": {
+        "path": "gates/journey-client/journey-unmoor-p3-20260906/cycle-2/manifest.json",
+        "sha256": "b49e7a752a26f91e6f4a9917dcf341ad0f238384bba0a731f3eebd5d03b0aa78",
+        "retained_build_provenance": "gates/p3-unmoor/build-provenance-2.json"
+      }
+    },
+    {
+      "name": "SeaplaneVR.Journey.ClientTaxi",
+      "receipt": {
+        "path": "gates/journey-client/journey-taxi-p3-20260906/cycle-3/manifest.json",
+        "sha256": "00b83c0e3d27533a4429d2fdbfde56d1b70521719903d495388bf6228e8498bb",
+        "retained_build_provenance": "docs/audits/2026-09-06-powered-taxi/raw/gates/p3-taxi/build-provenance-3.json"
+      }
+    }
+  ]
+}

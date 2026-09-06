@@ -7,10 +7,12 @@ not a calibrated historical aircraft or a flight acceptance. See the
 [derived values](aircraft-mass-v1.json) and
 [weight assumptions](../../scripts/game/mass_properties/profile.json).
 
-Current dynamic result: [flight audit](../audits/2026-09-07-mass-flight/README.md).
-The mass profile remains applied. Measured float volumes now prevent the observed
-capsize, but full-power water running is nose-down and takeoff fails. The approximate
-hull hydrostatics and powered pitch balance need correction; no flight acceptance.
+Latest retained rendered result: [keel-pressure flight audit](../audits/2026-09-07-keel-pressure/README.md).
+The v5 water model takes off and completes a circuit; stable landing fails by the
+170-second deadline and that campaign is parked3/3. The subsequent
+[inertia-conditioning correction](../audits/2026-09-07-mooring-primitives/README.md)
+passes native tests and live MCP readback but has no new rendered flight receipt.
+The mass profile remains applied; full flight and populated-route acceptance stay open.
 
 ## Geometry and weight assumptions
 
@@ -58,6 +60,12 @@ scale. Invalid candidates refuse before native mutation.
 mass pose under the physics write lock. Conversion occurs once: metres to
 centimetres and kg m2 to kg cm2. Collision and component transforms are unchanged.
 The full mass frame is reapplied after body creation and engine mass recalculation.
+The body instance and native Chaos inertia-conditioning flag are explicitly disabled.
+Readback checks both flags as well as mass/COM/tensor; a deliberately conditioned
+negative control is refused. Reconfiguration and recreation retain the correction.
+The current fixed dock fixture still conditions its joint and locks all six axes;
+the replacement compliant primitives disable joint conditioning and projection,
+but are not yet integrated into production boarding, mooring or recovery.
 Flight callbacks retire on mass changes, then require a new generation and a
 completed neutral acknowledgement. Spatial recovery follows the same lifecycle.
 Disabling the profile restores engine-computed collision mass properties.

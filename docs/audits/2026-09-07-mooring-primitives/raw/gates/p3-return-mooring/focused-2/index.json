@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "24A3BD0642AB2BF30F9660BAA995181C",
+			"instanceName": "DANS-PC-1500",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-19.31.01",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.067169904708862305,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MooringPolicy",
+			"fullTestPath": "SeaplaneVR.Journey.MooringPolicy",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"24A3BD0642AB2BF30F9660BAA995181C"
+			],
+			"duration": 0.067169904708862305,
+			"dateTime": "2026.09.06-19.31.01",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "MOORING_NATIVE_TETHER heave_cm=40.000000969 roll_deg=1.858222307 pitch_deg=1.134011478 repeated_cycles=100 mass_kg=1400.0",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-19.31.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

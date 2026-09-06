@@ -44,6 +44,18 @@ takeoff/circuit progress, carry approach timing into the next work pass, and do 
 extend deadlines or relabel a fourth attempt. Populated flight/return and AAA/PSVR2
 acceptance remain open.
 
+The [mooring/inertia checkpoint](audits/2026-09-07-mooring-primitives/README.md)
+now disables and verifies native body inertia conditioning, including recreation.
+Fresh Unreal MCP simulation confirms the actual production flag is false; all
+three saved worlds and1,081 Content packages are unchanged. All27 broader editor
+tests pass without warnings or errors. A separate two-body compliant tether and
+full-tensor dissipative capture planner pass native mechanics tests, but the
+production scene still uses a fully locked world fixture. Queued capture/release,
+fade, settled berth clearance and compliant recovery remain unimplemented; follow
+[the integration order](vr/MOORING_IMPLEMENTATION.md). Because native source has
+changed, all seven selected rendered campaigns are historical/unverified against
+this checkpoint. Retain their outcomes and caps; do not launch a fourth flight.
+
 Current production map is `11301bda…`. Recent canopy normals/palette/culling, dock
 materials, gangway and instrument work are retained. The environment still falls
 below the reference target. Neither mandatory milestone is accepted: there is no

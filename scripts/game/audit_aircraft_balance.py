@@ -55,6 +55,23 @@ def main(run_id):
             'simulation_time_s':float(telemetry.get_editor_property('completed_simulation_time_seconds'))}
         native=body.get_native_mass_properties()
         assert native.get_editor_property('valid'),'Native mass readback unavailable'
+        report['live']['native_inertia_conditioning_enabled']=bool(native.get_editor_property('inertia_conditioning_enabled'))
+        assert not report['live']['native_inertia_conditioning_enabled'],'Authored aircraft inertia must not be conditioned by Chaos'
+        fixture=actor.get_editor_property('dock_fixture')
+        profile=fixture.get_editor_property('constraint_instance').get_editor_property('profile_instance')
+        linear=profile.get_editor_property('linear_limit');cone=profile.get_editor_property('cone_limit');twist=profile.get_editor_property('twist_limit')
+        source=actor.resolve_mooring_socket_source();assert source
+        socket=source.get_socket_transform(actor.get_editor_property('mooring_socket_name'))
+        report['mooring']={
+            'fixture':fixture.get_path_name(),'broken':bool(fixture.is_broken()),
+            'constrained_components':[str(v) for v in fixture.get_constrained_components()],
+            'linear_motion':[str(linear.get_editor_property(n+'_motion')) for n in ('x','y','z')],
+            'angular_motion':[str(cone.get_editor_property(n+'_motion')) for n in ('swing1','swing2')]+[str(twist.get_editor_property('twist_motion'))],
+            'mass_conditioning_enabled':bool(profile.get_editor_property('enable_mass_conditioning')),
+            'projection_enabled':bool(profile.get_editor_property('enable_projection')),
+            'bow_world_cm':xyz(socket.translation),'bow_body_cm':xyz(pose.inverse_transform_location(socket.translation)),
+            'buoyancy_n':float(telemetry.get_editor_property('buoyancy_n')),
+            'displaced_volume_m3':float(telemetry.get_editor_property('displaced_volume_m3'))}
         mass_pose=native.get_editor_property('mass_frame_local')
         principal=xyz(native.get_editor_property('principal_inertia_kgm2'))
         axes=[]

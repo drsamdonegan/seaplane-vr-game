@@ -43,6 +43,9 @@ bool USeaplaneAircraftBodyComponent::ApplyMassProperties()
     if (!ConfiguredMass.bEnabled) return true;
     if (!GetComponentScale().Equals(FVector::OneVector,1e-6) || BodyInstance.WeldParent
         || !BodyInstance.IsValidBodyInstance()) return false;
+    // Authored inertia must also be the inertia used by contact/joint solves.
+    // Preserve this setting through body recreation, not only the current handle.
+    BodyInstance.SetInertiaConditioningEnabled(false);
     // SI -> Unreal conversion occurs once. The shape and component frame stay intact.
     return FPhysicsCommand::ExecuteWrite(BodyInstance.ActorHandle, [this](const FPhysicsActorHandle& Handle)
     {
@@ -66,7 +69,9 @@ bool USeaplaneAircraftBodyComponent::VerifyMassProperties(double AircraftMassKg,
     {
         const FTransform MassPose=FPhysicsInterface::GetComTransformLocal_AssumesLocked(Handle);
         const FVector Inertia=FPhysicsInterface::GetLocalInertiaTensor_AssumesLocked(Handle);
-        bMatches=FMath::Abs(FPhysicsInterface::GetMass_AssumesLocked(Handle)-AircraftMassKg)<.01
+        bMatches=!BodyInstance.IsInertiaConditioningEnabled()
+            &&!FPhysicsInterface::IsInertiaConditioningEnabled_AssumesLocked(Handle)
+            &&FMath::Abs(FPhysicsInterface::GetMass_AssumesLocked(Handle)-AircraftMassKg)<.01
             && MassPose.GetLocation().Equals(ConfiguredMass.CenterOfMassBodyM*100.0, .0002)
             && MassPose.GetRotation().GetNormalized().AngularDistance(ConfiguredMass.PrincipalAxesBody)<1e-5
             && Inertia.Equals(ConfiguredMass.PrincipalInertiaKgm2*10000.0,10.0);
@@ -83,6 +88,7 @@ FSeaplaneNativeMassProperties USeaplaneAircraftBodyComponent::GetNativeMassPrope
         FPhysicsCommand::ExecuteRead(BodyInstance.ActorHandle, [&](const FPhysicsActorHandle& Handle)
         {
             Result.MassKg=FPhysicsInterface::GetMass_AssumesLocked(Handle);
+            Result.bInertiaConditioningEnabled=FPhysicsInterface::IsInertiaConditioningEnabled_AssumesLocked(Handle);
             Result.MassFrameLocal=FPhysicsInterface::GetComTransformLocal_AssumesLocked(Handle);
             Result.PrincipalInertiaKgm2=FPhysicsInterface::GetLocalInertiaTensor_AssumesLocked(Handle)*.0001;
             Result.bValid=true;

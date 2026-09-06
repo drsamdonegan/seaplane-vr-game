@@ -24,6 +24,7 @@ struct FSeaplaneNativeMassProperties
 {
     GENERATED_BODY()
     UPROPERTY(BlueprintReadOnly) bool bValid = false;
+    UPROPERTY(BlueprintReadOnly) bool bInertiaConditioningEnabled = true;
     UPROPERTY(BlueprintReadOnly) double MassKg = 0;
     // Translation is centimetres; rotation maps principal axes into body axes.
     UPROPERTY(BlueprintReadOnly) FTransform MassFrameLocal;
