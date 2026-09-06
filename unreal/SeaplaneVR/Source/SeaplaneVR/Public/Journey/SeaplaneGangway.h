@@ -37,6 +37,7 @@ public:
     bool IsStowedAndClear(FString& Reason) const;
 
 private:
+    friend class URecoveryWorldSubsystem;
     bool ReadDefinition(FString& Reason) const;
     bool ReadPose(double Degrees,FString& Reason) const;
     bool ArcIsClear(double From,double To,FString& Reason) const;

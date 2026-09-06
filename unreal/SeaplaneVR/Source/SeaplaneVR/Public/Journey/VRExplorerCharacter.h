@@ -16,7 +16,7 @@ class USeaplaneTeleportComponent;
 UENUM(BlueprintType)
 enum class EExplorerState : uint8
 {
-    OnFoot, Approaching, Boarding, SeatedCalibrating, Seated, Exiting, Suspended
+    OnFoot, Approaching, Boarding, SeatedCalibrating, Seated, Exiting, Suspended, Recovering
 };
 
 UCLASS()
@@ -86,6 +86,7 @@ public:
 
 private:
     friend class USeaplaneTeleportComponent;
+    friend class URecoveryWorldSubsystem;
     void HandleAction(const FInputActionValue& Value, EJourneyAction Id);
     void HandleReleasedAction(const FInputActionValue& Value, EJourneyAction Id);
     void SetState(EExplorerState Next, const FString& Message);

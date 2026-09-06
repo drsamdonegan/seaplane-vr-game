@@ -79,6 +79,7 @@ $expectedEditorTests = @(
     "SeaplaneVR.Journey.MooringBinding",
     "SeaplaneVR.Journey.MooringPolicy",
     "SeaplaneVR.Journey.PresentationMath",
+    "SeaplaneVR.Journey.RecoveryCollision",
     "SeaplaneVR.Journey.SeatTransformContract",
     "SeaplaneVR.Journey.TeleportCollision",
     "SeaplaneVR.Journey.TeleportTracking",
@@ -97,7 +98,7 @@ $expectedEditorTests = @(
 )
 if ([int]$manifest.schema_version -ne 1 -or "$($manifest.editor.filter)" -cne "SeaplaneVR" -or
     "$($manifest.editor.evidence)" -cne "gates/editor_tests/editor.json" -or
-    @($manifest.editor.tests).Count -ne 26 -or @($manifest.clients).Count -ne 3) {
+    @($manifest.editor.tests).Count -ne 27 -or @($manifest.clients).Count -ne 3) {
     throw "required_tests.json does not contain the exact P1.A1 26-editor/3-legacy-client automated contract"
 }
 for ($index = 0; $index -lt $expectedEditorTests.Count; $index++) {

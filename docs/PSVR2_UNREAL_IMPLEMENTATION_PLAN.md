@@ -2289,8 +2289,37 @@ owned by another actor. Completion requires later completed physics and a neutra
 the return value alone is not recovery acceptance. `Physics.FlightComponent` passes twelve
 resets across 60/90/120 Hz scene steps with queued force/torque, held engine/trim commands,
 constraint refusal and retired-callback checks. Evidence: `docs/audits/2026-09-06-recovery-core`.
-Player Reset routing, validated shore/berth placement, comfort/focus flow and the hazard
-cases above still require integration and rendered/device verification.
+The manual shore/berth flow is now implemented in `URecoveryWorldSubsystem`, advanced by
+the existing explorer's PrePhysics tick. Open the menu and hold Reset for1.5 seconds
+(desktop Escape then R; existing gamepad top-button/Touch B candidates are not Sense proof).
+The explicit native TargetPoint tagged `seaplane-recovery:shore` stores a standing capsule
+centre. Runtime rechecks approved static floor, five sole samples, water depth, body/head
+clearance, original berth and live external constraints before and under full fade. Berth
+queries use the body's actual object type and response table: its overridden profile is
+`Custom`, which is not a registered query profile.
+
+Common seat/input teardown retains the capsule, VROrigin, HMD, aircraft, components and
+single dock fixture. Under fade it rebuilds the standing origin from the saved on-foot
+basis/current measured floor, clears seat calibration, retires/recreates aircraft physics,
+restores its original berth and verifies the actual gangway BOARD pose after physics.
+Controls resume only after a fresh completed neutral generation, no pending retirements,
+at least three completed samples spanning0.5 simulation seconds, and current clear footing.
+Focus/tracking interruption holds recovery under fade until an explicit confirmation;
+a failed transaction remains held for a fresh released/held Reset retry.
+
+Rendered `SeaplaneVR.Journey.ClientRecovery` cycle2 passes34.416 seconds with zero warnings:
+actual mapped boarding/engine/trim, real shore and berth obstruction/refusal/removal,
+an injected displaced/inverted moving aircraft, three returns (body generations2/3/4),
+unchanged rig/head pose, neutral thrust/trim, retained mooring, held Reset across contexts
+and real own-window minimization before spatial commit. Cycle1's ten Custom-profile
+warnings are preserved; its clearance result is superseded. See
+`docs/audits/2026-09-06-recovery/README.md` for native reports, screenshots and hashes.
+
+This manual recovery still uses the existing fixed-world berth fixture, not the Phase9.7
+compliant mooring. Automatic deep-water/crash/inversion/bounds/time-out detection, the
+safe-air preset, actual focus restoration, physical Sense/comfort and complete packaged
+journey acceptance remain open. The parked gangway STOW precision defect is unchanged;
+recovery to its original BOARD pose does not establish departure.
 
 ### 11.4 End-to-end automation
 

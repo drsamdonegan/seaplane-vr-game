@@ -38,6 +38,7 @@ $expectedTests = @(
     "SeaplaneVR.Journey.MooringBinding",
     "SeaplaneVR.Journey.MooringPolicy",
     "SeaplaneVR.Journey.PresentationMath",
+    "SeaplaneVR.Journey.RecoveryCollision",
     "SeaplaneVR.Journey.SeatTransformContract",
     "SeaplaneVR.Journey.TeleportCollision",
     "SeaplaneVR.Journey.TeleportTracking",

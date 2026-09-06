@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "2EDCEA64438C08B9C82788843A167D8B",
+			"instanceName": "DANS-PC-24260",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-01.13.11",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 34.416236877441406,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClientRecovery",
+			"fullTestPath": "SeaplaneVR.Journey.ClientRecovery",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"2EDCEA64438C08B9C82788843A167D8B"
+			],
+			"duration": 34.416236877441406,
+			"dateTime": "2026.09.06-01.12.37",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "JOURNEY_RECOVERY_COMPLETE result=PASS evidence=C:/Users/User/Desktop/seaplane-vr-game/unreal/SeaplaneVR/Saved/Automation/JourneyClientRecovery/journey-recovery-p2-20260906-c2",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-01.13.11"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

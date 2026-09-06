@@ -94,4 +94,4 @@ TELEPORT_MAPPINGS = [
 ]
 MAPPINGS["VROnFoot"] += TELEPORT_MAPPINGS
 UNBOUND_RESERVED = ()
-RUNTIME_UNIMPLEMENTED_AT_RECIPE = ("Reset",)
+RUNTIME_UNIMPLEMENTED_AT_RECIPE = ()  # Runtime routing exists; device/journey acceptance remains separate.

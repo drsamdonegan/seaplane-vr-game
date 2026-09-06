@@ -94,6 +94,7 @@ public:
     void RemoveInputPrerequisite(AActor* ControlProducer);
 
 private:
+    friend class URecoveryWorldSubsystem;
     void Neutralize();
     bool ReadReviewedMooringSocket(FTransform& WorldSocket) const;
     TWeakObjectPtr<AVRExplorerCharacter> ControlOwner;

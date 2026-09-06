@@ -775,6 +775,21 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def recovery_scene(mode: str, run_id: str) -> str:
+        """PREFLIGHT/APPLY/fresh AUDIT one shore recovery marker and a separate populated fixture; preserve all other actors/assets."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_recovery_scene', SCRIPT_ROOT / 'recovery_scene.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def teleport_assets(mode: str, run_id: str) -> str:
         """PREFLIGHT/APPLY/AUDIT six on-foot teleport mappings and the single preview material; all other packages preserved."""
         _identifier(run_id)

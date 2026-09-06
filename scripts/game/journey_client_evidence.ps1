@@ -90,8 +90,8 @@ function Assert-JourneyNativeLogClean([string]$Text) {
     Assert-JourneyEvidence ($Text -notmatch '(?im)(Fatal error:|Assertion failed:|Ensure condition failed:|Log[^\r\n]*:\s*Error:|Log[^\r\n]*:\s*Fatal:)') 'Native error/assertion log present'
 }
 
-function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeExit, [int]$OwnedPid, [string]$ExpectedDirectory, [switch]$Gangway, [switch]$Teleport) {
-    Assert-JourneyEvidence (-not ($Gangway -and $Teleport)) 'Choose one client scenario'
+function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeExit, [int]$OwnedPid, [string]$ExpectedDirectory, [switch]$Gangway, [switch]$Teleport, [switch]$Recovery) {
+    Assert-JourneyEvidence (([int][bool]$Gangway+[int][bool]$Teleport+[int][bool]$Recovery) -le 1) 'Choose one client scenario'
     $identity = 'SeaplaneVR.Journey.ClientBoarding'
     $map = '/Game/SeaplaneVR/Maps/L_JourneyClientFixture'
     $durationLimit = 45
@@ -110,6 +110,13 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
         $durationLimit = 60
         $terminalEvent = 'PASS_mapped_teleport_obstruction_fade_tracking_release_menu_and_actual_focus_stop'
         $completionMarker = 'JOURNEY_TELEPORT_COMPLETE'
+    }
+    if ($Recovery) {
+        $identity = 'SeaplaneVR.Journey.ClientRecovery'
+        $map = '/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture'
+        $durationLimit = 75
+        $terminalEvent = 'PASS_mapped_recovery_obstruction_capsize_three_returns_release_and_actual_focus_hold'
+        $completionMarker = 'JOURNEY_RECOVERY_COMPLETE'
     }
     Assert-JourneyEvidence ($null -ne $NativeExit -and $NativeExit -is [int] -and $NativeExit -eq 0 -and $OwnedPid -gt 0) 'Successful native process exit/PID missing'
     Assert-JourneyFields $Index @('tests','succeeded','succeededWithWarnings','failed','notRun','inProcess')
@@ -163,6 +170,21 @@ function Assert-JourneyClientCompletion($Index, $Client, [string]$Log, $NativeEx
         $expectedPreview = Join-Path $ExpectedDirectory 'teleport-preview.png'
         Assert-JourneyEvidence ($Client.preview_screenshot.Replace('\','/') -ieq $expectedPreview.Replace('\','/') -and
             (Test-Path -LiteralPath $expectedPreview) -and (Get-Item -LiteralPath $expectedPreview).Length -gt 1000) 'Native preview screenshot missing/substituted'
+    }
+    if ($Recovery) {
+        foreach ($required in @('blocked_recovery_refused_obstacle_removed_and_Reset_released',
+            'actual_berth_obstruction_refused_and_removed',
+            'actual_inverted_distant_moving_body_injected_under_fade','three_returns_complete_resume_for_capture',
+            'native_recovered_shore_screenshot_requested','actual_focus_loss_holds_recovery_for_explicit_confirmation')) {
+            Assert-JourneyEvidence ($names -ccontains $required) "Missing actual recovery event: $required"
+        }
+        $returns = @($events | Where-Object { $_.event -ceq 'actual_recovery_complete_rig_shore_neutral_generation_and_mooring_verified' })
+        Assert-JourneyEvidence ($returns.Count -eq 3 -and ($returns.recoveries -join ',') -ceq '1,2,3') 'Three distinct native recoveries required'
+        Assert-JourneyFields $Client @('shore_screenshot','automatic_hazard_detection_proof','focus_restore_proof')
+        Assert-JourneyEvidence ($Client.automatic_hazard_detection_proof -eq $false -and $Client.focus_restore_proof -eq $false) 'Do not claim untested hazard/focus return'
+        $expectedShore = Join-Path $ExpectedDirectory 'recovered-shore.png'
+        Assert-JourneyEvidence ($Client.shore_screenshot.Replace('\','/') -ieq $expectedShore.Replace('\','/') -and
+            (Test-Path -LiteralPath $expectedShore) -and (Get-Item -LiteralPath $expectedShore).Length -gt 1000) 'Native recovery screenshot missing/substituted'
     }
     $completed = [regex]::Matches($Log, 'LogAutomationController:.*Test Completed\. Result=\{([^}]+)\} Name=\{[^}]+\} Path=\{([^}]+)\}')
     Assert-JourneyEvidence ($completed.Count -eq 1 -and $completed[0].Groups[1].Value -ceq 'Success' -and

@@ -485,7 +485,8 @@ void USeaplaneJourneyBootObserver::Finish(bool bPass, const FString& Reason)
     Capture->SetBoolField(TEXT("saved"), bCaptureSaved); Result->SetObjectField(TEXT("capture"), Capture);
     for (const TCHAR* Limitation : {TEXT("acceptance_eligible"), TEXT("boarding_proven"), TEXT("xr_controls_proven"),
         TEXT("walking_proven"), TEXT("prompt_pixel_legibility_proven"), TEXT("visual_quality_proven")}) Result->SetBoolField(Limitation, false);
-    Result->SetStringField(TEXT("unimplemented_controls"), TEXT("TeleportAim, TeleportCommit, Reset"));
+    Result->SetStringField(TEXT("unimplemented_controls"), TEXT(""));
+    Result->SetBoolField(TEXT("recovery_proven"), false); // Boot readiness never proves a player recovery.
     FString Json;
     const bool bWritten = bDirectoryOwned && FJsonSerializer::Serialize(Result, TJsonWriterFactory<>::Create(&Json))
         && FFileHelper::SaveStringToFile(Json, *(Directory / TEXT("result.json")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM,

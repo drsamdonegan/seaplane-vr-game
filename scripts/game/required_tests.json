@@ -2,7 +2,7 @@
   "schema_version": 1,
   "evidence_schema_version": 3,
   "suite": "SeaplaneVR.P1.A1.RequiredAutomation",
-  "description": "Exact 26 editor/common plus 3 legacy client automated inventory. Four additional required current client campaigns are independently enumerated in required_client_campaigns.json and remain UNVERIFIED until bounded evidence integration; these 29 tests never stand for all 33.",
+  "description": "Exact 27 editor/common plus 3 legacy client automated inventory. Five additional required current client campaigns are independently enumerated in required_client_campaigns.json and remain UNVERIFIED until bounded evidence integration; these 30 tests never stand for all 35.",
   "freshness_tolerance_seconds": 2.0,
   "common_inputs": {
     "required_tests": {
@@ -213,6 +213,11 @@
         "key": "water",
         "root": "game",
         "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Water/WaterProviderTest.cpp"
+      },
+      {
+        "key": "journey_recovery",
+        "root": "game",
+        "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneRecoveryTest.cpp"
       }
     ],
     "tests": [
@@ -259,6 +264,10 @@
       {
         "name": "SeaplaneVR.Journey.PresentationMath",
         "source_key": "journey_presentation"
+      },
+      {
+        "name": "SeaplaneVR.Journey.RecoveryCollision",
+        "source_key": "journey_recovery"
       },
       {
         "name": "SeaplaneVR.Journey.SeatTransformContract",

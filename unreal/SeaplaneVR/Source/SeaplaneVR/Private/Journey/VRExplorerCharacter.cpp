@@ -20,6 +20,7 @@
 #include "Journey/SeaplaneJourneyAircraft.h"
 #include "Journey/SeaplaneSeatMath.h"
 #include "Journey/SeaplaneTeleportComponent.h"
+#include "Journey/RecoveryWorldSubsystem.h"
 #include "Journey/JourneyPromptPresentation.h"
 #include "Misc/CoreDelegates.h"
 #include "Misc/CommandLine.h"
@@ -291,6 +292,18 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
     StateSeconds += DeltaSeconds;
     FTransform Head;
     const bool bTrackingReady = ReadViewPose(Head) && HasFocusAndControllers();
+    auto* Recovery=GetWorld()->GetSubsystem<URecoveryWorldSubsystem>();
+    if (Recovery&&Recovery->IsActiveFor(this))
+    {
+        if (!bTrackingReady) { StableSeconds=0;bStableAnchorSet=false; }
+        else if (!bStableAnchorSet||FVector::Dist(Head.GetLocation(),StableHeadAnchor.GetLocation())>2
+            ||FMath::RadiansToDegrees(Head.GetRotation().AngularDistance(StableHeadAnchor.GetRotation()))>2)
+        { StableHeadAnchor=Head;bStableAnchorSet=true;StableSeconds=0; }
+        else StableSeconds+=DeltaSeconds;
+        if (bTrackingReady) PollAnalogReleaseGuards();
+        Recovery->Advance(this,DeltaSeconds);
+        return;
+    }
     if (!bTrackingReady || !bInputReady || !bFloorReady
         || !FMath::IsNearlyEqual(GetWorld()->GetWorldSettings()->WorldToMeters, 100.0f))
     {
@@ -485,6 +498,8 @@ bool AVRExplorerCharacter::TryAdjustedSeatEye(FTransform& EyeInPhysics) const
 }
 bool AVRExplorerCharacter::ConfirmSittingOrResume()
 {
+    if (auto* Recovery=GetWorld()->GetSubsystem<URecoveryWorldSubsystem>();Recovery&&Recovery->IsActiveFor(this))
+        return Recovery->ConfirmAfterInterruption(this);
     FTransform Head;
     if (!ReadViewPose(Head) || !HasFocusAndControllers() || !bFloorReady || !bInputReady || StableSeconds < 0.5f
         || bReferenceResetPending) return false;
@@ -669,7 +684,7 @@ void AVRExplorerCharacter::ClearControls()
     for (int32 I = 0; I < 2; ++I) { GripValues[I] = 0; bGripArmed[I] = false; bGrabbed[I] = false; }
     for (bool& Down : bActionDown) Down = false;
     AnalogReleaseBarrierFrame = GFrameCounter;
-    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown, EJourneyAction::TeleportAim, EJourneyAction::TeleportCommit})
+    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown, EJourneyAction::TeleportAim, EJourneyAction::TeleportCommit, EJourneyAction::Reset})
         bAnalogReleaseRequired[static_cast<uint8>(Id)] = true;
 }
 void AVRExplorerCharacter::PollAnalogReleaseGuards()
@@ -677,7 +692,7 @@ void AVRExplorerCharacter::PollAnalogReleaseGuards()
     if (GFrameCounter <= AnalogReleaseBarrierFrame || StableSeconds < 0.5f || !bInputReady || !InputConfig) return;
     const APlayerController* PC = Cast<APlayerController>(GetController());
     if (!PC || !PC->PlayerInput) return;
-    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown, EJourneyAction::TeleportAim, EJourneyAction::TeleportCommit})
+    for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown, EJourneyAction::TeleportAim, EJourneyAction::TeleportCommit, EJourneyAction::Reset})
     {
         const uint8 Index = static_cast<uint8>(Id);
         if (bAnalogReleaseRequired[Index] && InputConfig->AreBoundKeysReleased(PC->PlayerInput, Id, GripReleaseThreshold))
@@ -800,7 +815,19 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
         }
         break;
     case EJourneyAction::Jump: if (bFoot) { if (bPressed) Jump(); else if (!bDown) StopJumping(); } break;
-    case EJourneyAction::Menu: if (bPressed) Suspend(TEXT("Menu; confirm to resume")); break;
+    case EJourneyAction::Menu: if (bPressed) Suspend(bFlatDevelopment
+        ? TEXT("Menu: F resumes; hold R for 1.5 seconds to return to shore")
+        : TEXT("Menu: confirm to resume; hold Reset for 1.5 seconds to return to shore")); break;
+    case EJourneyAction::Reset:
+        if (bPressed)
+        {
+            FString Reason;
+            if (auto* Recovery=GetWorld()->GetSubsystem<URecoveryWorldSubsystem>())
+            {
+                if (!Recovery->Request(this,Reason)) OnJourneyPrompt(State,Reason);
+            }
+        }
+        break;
     case EJourneyAction::Recenter:
         if (bPressed && State == EExplorerState::Seated)
         {
@@ -819,6 +846,8 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
 
 void AVRExplorerCharacter::Suspend(const FString& Reason)
 {
+    if (auto* Recovery=GetWorld()->GetSubsystem<URecoveryWorldSubsystem>();Recovery&&Recovery->IsActiveFor(this))
+    { Recovery->HoldForInterruption(this,Reason);return; }
     if (State == EExplorerState::Suspended)
     {
         // State already suspended does not imply native Restart left movement

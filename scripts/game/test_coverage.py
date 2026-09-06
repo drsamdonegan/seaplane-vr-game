@@ -4,11 +4,11 @@
 The Unreal reports say whether tests passed.  The schema-3 launcher composites say
 whether each report was produced by the requested editor/client invocation and is
 still bound to the current harness, project, binaries, source, and map.  This tool
-checks both layers and deliberately keeps these two questions separate. The four
+checks both layers and deliberately keeps these two questions separate. The five
 additional required current client campaigns are reported separately by run_gates;
-this automated composite is not complete Journey or 33-test coverage:
+this automated composite is not complete Journey or 35-test coverage:
 
-* ``evidence_complete`` / ``coverage_result``: did the 29 automated named tests run in the
+* ``evidence_complete`` / ``coverage_result``: did the 30 automated named tests run in the
   required context with current, exact evidence?
 * ``product_result``: did those tests pass?  A current failing Flight.Smoke report
   is complete coverage and a truthful product failure.
@@ -78,6 +78,7 @@ EDITOR_TESTS: tuple[tuple[str, str], ...] = (
     ("SeaplaneVR.Journey.MooringBinding", "journey_binding"),
     ("SeaplaneVR.Journey.MooringPolicy", "journey_mooring"),
     ("SeaplaneVR.Journey.PresentationMath", "journey_presentation"),
+    ("SeaplaneVR.Journey.RecoveryCollision", "journey_recovery"),
     ("SeaplaneVR.Journey.SeatTransformContract", "journey_seat"),
     ("SeaplaneVR.Journey.TeleportCollision", "journey_teleport"),
     ("SeaplaneVR.Journey.TeleportTracking", "journey_teleport"),
@@ -102,6 +103,7 @@ EDITOR_SOURCE_PATHS = {
     "journey_gangway": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneGangwayMathTest.cpp",
     "journey_mooring": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneMooringPolicyTest.cpp",
     "journey_presentation": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplanePresentationMathTest.cpp",
+    "journey_recovery": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneRecoveryTest.cpp",
     "journey_seat": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneSeatMathTest.cpp",
     "journey_teleport": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Journey/SeaplaneTeleportTest.cpp",
     "null_modes": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Diagnostics/NullModeTest.cpp",
@@ -1612,8 +1614,8 @@ def compose_coverage(
         "schema_version": EVIDENCE_SCHEMA_VERSION,
         "composite": True,
         "suite": SUITE_NAME,
-        "coverage_scope": "26_editor_plus_3_legacy_clients",
-        "separate_required_current_client_campaigns": 4,
+        "coverage_scope": "27_editor_plus_3_legacy_clients",
+        "separate_required_current_client_campaigns": 5,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "manifest": artifact(manifest_path),
         "engine_root": str(engine_root),
@@ -1644,7 +1646,7 @@ def _print_summary(payload: dict[str, Any], output: Path) -> None:
         f"coverage={payload['coverage_result']} "
         f"product={payload['product_result']} "
         f"required={payload['required_test_count']} scope=automated_only "
-        "separate_required_current_client_campaigns=4"
+        "separate_required_current_client_campaigns=5"
     )
     for row in payload["tests"]:
         print(

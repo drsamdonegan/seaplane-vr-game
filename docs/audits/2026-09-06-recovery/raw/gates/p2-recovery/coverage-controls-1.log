@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\test_coverage_selftest.py", line 825, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\test_coverage_selftest.py", line 635, in main
+    assert_host_inventories()
+  File "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\test_coverage_selftest.py", line 628, in assert_host_inventories
+    assert tuple(re.findall(r'"(SeaplaneVR\.[^"\r\n]+)"', block[1])) == expected, filename
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: run_test_coverage.ps1

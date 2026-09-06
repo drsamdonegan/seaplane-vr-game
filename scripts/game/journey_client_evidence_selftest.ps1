@@ -89,6 +89,40 @@ try {
     Expect-Rejection 'ambiguous client scenario' { $f=New-TeleportFixture; Assert-JourneyClientCompletion $f.index $f.client $f.log 0 4321 $temporary -Teleport -Gangway }
     Remove-Item -LiteralPath $previewPath
     Expect-Rejection 'teleport missing native screenshot' { Check-Teleport (New-TeleportFixture) }
+    $shorePath=Join-Path $temporary 'recovered-shore.png'
+    [IO.File]::WriteAllBytes($shorePath,[byte[]]::new(1024))
+    function New-RecoveryFixture {
+        $f=New-CompletionFixture
+        $f.index.tests[0].fullTestPath='SeaplaneVR.Journey.ClientRecovery'
+        $f.client.test='SeaplaneVR.Journey.ClientRecovery'
+        $f.client.map='/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture'
+        $f.client.events=@('active_flat_water_provider_zero_cm_verified',
+            'blocked_recovery_refused_obstacle_removed_and_Reset_released',
+            'actual_inverted_distant_moving_body_injected_under_fade',
+            'three_returns_complete_resume_for_capture','native_recovered_shore_screenshot_requested',
+            'actual_focus_loss_holds_recovery_for_explicit_confirmation' |
+            ForEach-Object { [pscustomobject]@{event=$_} })
+        $f.client.events += [pscustomobject]@{event='actual_berth_obstruction_refused_and_removed'}
+        foreach ($count in 1..3) { $f.client.events += [pscustomobject]@{
+            event='actual_recovery_complete_rig_shore_neutral_generation_and_mooring_verified'; recoveries=$count } }
+        $f.client.events += [pscustomobject]@{event='PASS_mapped_recovery_obstruction_capsize_three_returns_release_and_actual_focus_hold'}
+        $f.client | Add-Member -NotePropertyName shore_screenshot -NotePropertyValue $shorePath
+        $f.client | Add-Member -NotePropertyName automatic_hazard_detection_proof -NotePropertyValue $false
+        $f.client | Add-Member -NotePropertyName focus_restore_proof -NotePropertyValue $false
+        $f.log=$f.log.Replace('ClientBoarding','ClientRecovery').Replace('JOURNEY_CLIENT_COMPLETE','JOURNEY_RECOVERY_COMPLETE').Replace('C:/fixture/saved/demo-c1',$temporary)
+        return $f
+    }
+    function Check-Recovery($f) { Assert-JourneyClientCompletion $f.index $f.client $f.log 0 4321 $temporary -Recovery | Out-Null }
+    Check-Recovery (New-RecoveryFixture); $script:checks++
+    Expect-Rejection 'recovery missing focus consequence' { $f=New-RecoveryFixture; $f.client.events[5].event='minimize requested only'; Check-Recovery $f }
+    Expect-Rejection 'recovery repeated completion count' { $f=New-RecoveryFixture; $f.client.events[8].recoveries=1; Check-Recovery $f }
+    Expect-Rejection 'recovery missing berth obstruction control' { $f=New-RecoveryFixture; $f.client.events[6].event='query assigned'; Check-Recovery $f }
+    Expect-Rejection 'recovery substituted screenshot' { $f=New-RecoveryFixture; $f.client.shore_screenshot=$freshPath; Check-Recovery $f }
+    Expect-Rejection 'recovery claims automatic crash detection' { $f=New-RecoveryFixture; $f.client.automatic_hazard_detection_proof=$true; Check-Recovery $f }
+    Expect-Rejection 'recovery claims focus restoration' { $f=New-RecoveryFixture; $f.client.focus_restore_proof=$true; Check-Recovery $f }
+    Expect-Rejection 'recovery cannot pass another campaign' { $f=New-RecoveryFixture; Check-Teleport $f }
+    Remove-Item -LiteralPath $shorePath
+    Expect-Rejection 'recovery screenshot missing' { Check-Recovery (New-RecoveryFixture) }
     Set-Content -LiteralPath $inputPath -Value 'frozen source' -Encoding UTF8
     $row=Get-JourneyFileRow $inputPath
     Assert-JourneyFileCurrent $row; $script:checks++
@@ -104,7 +138,7 @@ try {
     (Get-Item -LiteralPath $freshPath).LastWriteTimeUtc=$completed.AddSeconds(3)
     Expect-Rejection 'future result' { Assert-JourneyFileFresh $freshPath $started $completed }
 } finally {
-    foreach ($path in @($inputPath,$freshPath,$previewPath)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path } }
+    foreach ($path in @($inputPath,$freshPath,$previewPath,(Join-Path $temporary 'recovered-shore.png'))) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path } }
     Remove-Item -LiteralPath $temporary
 }
 foreach ($name in @('run_journey_client.ps1','journey_client_evidence.ps1','journey_client_evidence_selftest.ps1')) {
