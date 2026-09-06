@@ -1,0 +1,79 @@
+{
+  "schema": "jsbsim-local-assessment-v1",
+  "upstream_revision": "506773ad3790a5a621445631613faf51a15284e7",
+  "library_build": {
+    "step": "upstream-library-build-1",
+    "revision": "506773ad3790a5a621445631613faf51a15284e7",
+    "started_utc": "2026-09-06T21:56:25.6045880Z",
+    "ended_utc": "2026-09-06T21:56:44.0971658Z",
+    "seconds": 18.4940225,
+    "native_exit": 0
+  },
+  "library_warning_lines": 4807,
+  "library_dll_sha256": "621d86adc9735dd0537c976ae6d2d08114fd5da3d56fe86b1cc3c45eb48a8754",
+  "headers_verified": 135,
+  "resources_verified": 416,
+  "wrapper_build_attempts": [
+    {
+      "step": "upstream-plugin-build-1",
+      "revision": "506773ad3790a5a621445631613faf51a15284e7",
+      "engine": "5.8.2",
+      "started_utc": "2026-09-06T21:57:46.1865585Z",
+      "ended_utc": "2026-09-06T21:58:14.6341745Z",
+      "seconds": 28.4489772,
+      "native_exit": 6
+    },
+    {
+      "step": "patched-plugin-build-2",
+      "revision": "506773ad3790a5a621445631613faf51a15284e7",
+      "patch": "FEngineCommand renamed FJSBSimEngineCommand in three wrapper files",
+      "engine": "5.8.2",
+      "started_utc": "2026-09-06T21:59:40.0091837Z",
+      "ended_utc": "2026-09-06T21:59:48.9607452Z",
+      "seconds": 8.9529906,
+      "native_exit": 6
+    },
+    {
+      "step": "patched-plugin-build-3",
+      "revision": "506773ad3790a5a621445631613faf51a15284e7",
+      "patch": "FJSBSimEngineCommand plus explicit missing categories",
+      "engine": "5.8.2",
+      "started_utc": "2026-09-06T22:00:41.2498425Z",
+      "ended_utc": "2026-09-06T22:00:48.8774568Z",
+      "seconds": 7.6290381,
+      "native_exit": 6
+    }
+  ],
+  "wrapper_status": "PARKED 3/3; no successful UHT/C++ wrapper build",
+  "third_failure_owner": "Our patch inserted a trailing comma in an empty UPROPERTY. Corrected unbuilt candidate retained.",
+  "force_probe_runs": [
+    {
+      "step": "native-force-api-probe-1",
+      "native_exit": 0,
+      "seconds": 0.0889679,
+      "started_utc": "2026-09-06T22:04:23.6344885Z",
+      "ended_utc": "2026-09-06T22:04:23.7285256Z"
+    },
+    {
+      "step": "native-force-api-probe-2",
+      "native_exit": 0,
+      "seconds": 0.072251,
+      "started_utc": "2026-09-06T22:05:45.2741668Z",
+      "ended_utc": "2026-09-06T22:05:45.3519047Z"
+    }
+  ],
+  "force_api_result": "PASS at fixed 1/180 s with arithmetic fixture",
+  "force_api_steps_per_instance": 10800,
+  "force_api_instances": 2,
+  "variable_timestep_compatible": false,
+  "variable_dt_lag_error": 0.2317908951564991,
+  "production_integration": false,
+  "allocation_instrumented": false,
+  "chaos_callback_tested": false,
+  "s21_model_authored": false,
+  "psvr2_acceptance": false,
+  "visual_acceptance": false,
+  "package_current": true,
+  "previous_caps_preserved": true,
+  "next": "Continue independent zone/player/clearance/recovery work. Retain diagnosed wrapper, timing and force-provider design for an explicit later integration work boundary; no unchanged fourth wrapper attempt."
+}

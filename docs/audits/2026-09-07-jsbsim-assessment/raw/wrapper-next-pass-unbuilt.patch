@@ -1,0 +1,286 @@
+--- a/Source/JSBSimFlightDynamicsModel/Public/FDMTypes.h
++++ b/Source/JSBSimFlightDynamicsModel/Public/FDMTypes.h
+@@ -25,20 +25,20 @@
+ 	}
+ 
+ 	// Editable in Initial Conditions
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 		double FuelDensityPoundsPerGallon = 6.6;
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 		double ContentGallons = 300;
+ 
+ 
+ 	// Basic Properties
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 		double CapacityGallons = 300;
+ 
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 		double FillPercentage = 100;
+ 
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 		double TemperatureCelcius = 0;
+ 
+ 	// Possible Other Functions - Fill, Drain... 
+@@ -63,45 +63,45 @@
+ 	/**
+ 	 * 1 = Down, 0 = up
+ 	*/
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	double NormalizedPosition = 1;
+ 
+     /*
+     * Doesn't exist in JSBSim, but need to be set in Editor in case you want to do separate gear animations 
+     */
+-    UPROPERTY(BlueprintReadOnly, EditAnywhere)
++    UPROPERTY(Category = "JSBSim", BlueprintReadOnly, EditAnywhere)
+ 	bool IsFrontBogey = false;
+ 
+     /*
+     * Doesn't exist in JSBSim, but need to be set in Editor in case you want to do separate gear animations
+     */
+-    UPROPERTY(BlueprintReadOnly, EditAnywhere)
++    UPROPERTY(Category = "JSBSim", BlueprintReadOnly, EditAnywhere)
+ 	bool IsRearBogey = false;
+ 
+ 
+ 	// Basic Properties from JSBSim - Read Only
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	FString Name = "";
+ 
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool IsBogey = false;
+ 
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool HasWeightOnWheel = false;
+ 
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	double WheelRollLinearVelocityMetersPerSec = 0.0f;
+ 
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool IsUp = false;
+ 
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool IsDown = true;
+ 
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	FVector RelativeLocation = FVector(FVector::ZeroVector);
+ 
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	FVector Force = FVector(FVector::ZeroVector);
+ 
+ 	// Possible Other Functions - Steering, Compression... 
+@@ -138,55 +138,55 @@
+ 
+ 
+ USTRUCT(BlueprintType)
+-struct FEngineCommand
++struct FJSBSimEngineCommand
+ {
+   GENERATED_BODY()
+ 
+-	FEngineCommand()
++	FJSBSimEngineCommand()
+ 	{
+ 	}
+ 
+ 	// Common Engine Commands
+ 
+     /* Normalized [0..1] value expected */
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	double Throttle = 0.0f;
+ 	
+     /* Normalized [0..1] value expected */
+-    UPROPERTY(BlueprintReadWrite, EditAnywhere)
++    UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	double Mixture = 0.0f;
+ 	
+-    UPROPERTY(BlueprintReadWrite, EditAnywhere)
++    UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	bool Starter = false;
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	bool Running = false;
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	double PropellerAdvance = 0.0f;
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	bool PropellerFeather = false;
+ 
+ 	// Piston Engine Commands
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+     EMagnetosMode Magnetos = EMagnetosMode::Off;
+ 
+ 	// Turbine Engine Commands
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	bool Augmentation = false;
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	bool Injection = false;
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	int32 Ignition = 0;
+ 	
+ 	// Turbine & TurboPropeller Engine Commands
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	bool Reverse = false;
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	bool CutOff = false;
+ 	
+ 	// TurboPropeller Engine Commands
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	bool GeneratorPower = false;
+-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadWrite, EditAnywhere)
+ 	bool Condition = false;
+ 
+ 
+@@ -210,39 +210,39 @@
+ 	}
+ 
+ 	// Type
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	EEngineType EngineType = EEngineType::Turbine;
+ 
+ 	// Common Engine States
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool Starter = false;
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool Running = false;
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	double Thrust = 0;
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	double EngineRPM = 0;
+ 	
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	double N1 = 0; // Turbine
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	double N2 = 0; // Turbine
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool Augmentation = false; // Turbine
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool Reversed = false; // Turbine + TurboProp
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool Injection = false; // Turbine
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool CutOff = false; // Turbine + TurboProp
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	int Ignition = 0; // Turbine + 
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool GeneratorPower = false; // TurboProp
+-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++	UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+ 	bool Condition = false; // TurboProp
+ 
+-    UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
++    UPROPERTY(Category = "JSBSim", BlueprintReadOnly, VisibleAnywhere)
+     EMagnetosMode Magnetos = EMagnetosMode::Off; // Piston
+     
+ 	FString GetDebugMessage()
+--- a/Source/JSBSimFlightDynamicsModel/Public/JSBSimMovementComponent.h
++++ b/Source/JSBSimFlightDynamicsModel/Public/JSBSimMovementComponent.h
+@@ -186,7 +186,7 @@
+ 	// Engine Properties 
+ 	
+ 	UPROPERTY(Transient, BlueprintReadOnly, Editfixedsize, EditAnywhere, Category = "Model|Engines")
+-	TArray<struct FEngineCommand> EngineCommands;
++	TArray<struct FJSBSimEngineCommand> EngineCommands;
+ 	UPROPERTY(Transient, BlueprintReadOnly, Editfixedsize, EditAnywhere, Category = "Model|Engines")
+ 	TArray<struct FEngineState> EngineStates;
+ 
+@@ -199,7 +199,7 @@
+ 	FAircraftState AircraftState;
+ 
+   // Events
+-  UPROPERTY(VisibleAnywhere, BlueprintAssignable)
++  UPROPERTY(Category = "JSBSim", VisibleAnywhere, BlueprintAssignable)
+   FDelegateAircraftCrashed AircraftCrashed;
+ 
+ 
+@@ -211,7 +211,7 @@
+     /* This function is used in different contexts : 
+     *  - When the used changed the Aircraft Model string - In that case, we call it with ResetToDefaultSettings to rebuild Engine, Tanks and Gears UE structures from the new aircraft
+     *  - On begin play, in that case, we don't touch the UE structures because the user can have overriden some properties. */
+-	UFUNCTION(BlueprintCallable, DisplayName ="Reset Initial Conditions")
++	UFUNCTION(Category = "JSBSim", BlueprintCallable, DisplayName ="Reset Initial Conditions")
+ 	void LoadAircraft(bool ResetToDefaultSettings = true);
+ 
+     /* Query the ground for a contact point and normal - JSBSims uses a lot this function to query contacts */
+@@ -225,7 +225,7 @@
+   *   -Returns names of all properties that JSBSim created/loaded
+   *   -Currently not very useful other than to see what exists
+   *   -Returns a big list, probably should not call often  */
+-	UFUNCTION(BlueprintCallable, DisplayName = "Property Manager Get Catalog")
++	UFUNCTION(Category = "JSBSim", BlueprintCallable, DisplayName = "Property Manager Get Catalog")
+     void PropertyManagerNode(TArray<FString> & Catalog);
+ 
+ 	/**Command Input & Output from Property Manger
+@@ -233,7 +233,7 @@
+   *   -OutValue of blank/empty means property name does not exist.
+   *   -InValue of blank/empty if you wish to only lookup a property value,
+   *     otherwise you will override the system value!*/
+-	UFUNCTION(BlueprintCallable, DisplayName = "Command Console")
++	UFUNCTION(Category = "JSBSim", BlueprintCallable, DisplayName = "Command Console")
+     void CommandConsole(FString Property, FString InValue, FString & OutValue);
+ 
+ 	/**Command Inputs & Outputs in Batch to Property Manger
+@@ -241,13 +241,13 @@
+   *   -OutValue of blank/empty means property name does not exist.
+   *   -InValue of blank/empty if you wish to only lookup a property value,
+   *     otherwise you will override the system value! */
+-	UFUNCTION(BlueprintCallable, DisplayName = "Command Console Batch")
++	UFUNCTION(Category = "JSBSim", BlueprintCallable, DisplayName = "Command Console Batch")
+     void CommandConsoleBatch(TArray<FString> Property, TArray<FString> InValue, TArray<FString>& OutValue);
+ 	/**
+ 	 * Set environmental wind parameters
+ 	 *
+ 	 */
+-	UFUNCTION(BlueprintCallable, DisplayName = "Set Winds")
++	UFUNCTION(Category = "JSBSim", BlueprintCallable, DisplayName = "Set Winds")
+ 	void SetWind(FSimpleWindState WindState);
+ 	
+ protected:
+--- a/Source/JSBSimFlightDynamicsModel/Private/JSBSimMovementComponent.cpp
++++ b/Source/JSBSimFlightDynamicsModel/Private/JSBSimMovementComponent.cpp
+@@ -1004,7 +1004,7 @@
+   int32 EngineCount = EngineCommands.Num();
+   for (int32 i = 0; i < EngineCount; i++)
+   {
+-    FEngineCommand EngineCommand = EngineCommands[i];
++    FJSBSimEngineCommand EngineCommand = EngineCommands[i];
+ 
+     // Global FCS Commands
+     FCS->SetThrottleCmd(i, EngineCommand.Throttle);

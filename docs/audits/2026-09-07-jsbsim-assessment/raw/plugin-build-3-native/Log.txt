@@ -1,0 +1,192 @@
+Log started at 7/09/2026 8:00:41 AM (2026-09-06T22:00:41Z)
+Starting AutomationTool...
+Parsing command line: BuildPlugin -Plugin=C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment/plugin-source-3/JSBSimFlightDynamicsModel.uplugin -Package=C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3 -TargetPlatforms=Win64 -HostPlatforms=Win64 -Unattended
+Found 1 scripts to execute:
+  BuildPlugin(Plugin=C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment/plugin-source-3/JSBSimFlightDynamicsModel.uplugin, Package=C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3, TargetPlatforms=Win64, HostPlatforms=Win64, Unattended)
+Running on Windows as a 64-bit process.
+CWD=C:\Program Files\Epic Games\UE_5.8
+UnrealEngine ver. 5.8.0.0
+Initializing script modules...
+Find 1 directories time: 0.01 s
+Find 25 projects time: 0.10 s
+Total script module initialization time: 0.18 s.
+IsBuildMachine=False
+ShouldKillProcesses=True
+Setting up command environment.
+GetEnvironmentVariable uebp_LOCAL_ROOT=
+GetEnvironmentVariable uebp_LOCAL_ROOT=
+GetEnvironmentVariable uebp_EngineSavedFolder=
+SetEnvVar uebp_EngineSavedFolder=C:/Program Files/Epic Games/UE_5.8/Engine/Programs/AutomationTool/Saved
+GetEnvironmentVariable uebp_EngineSavedFolder=C:/Program Files/Epic Games/UE_5.8/Engine/Programs/AutomationTool/Saved
+GetEnvironmentVariable uebp_CSVFile=
+GetEnvironmentVariable uebp_LogFolder=
+GetEnvironmentVariable uebp_LOCAL_ROOT=C:/Program Files/Epic Games/UE_5.8
+SetEnvVar uebp_LogFolder=C:/Users/User/AppData/Roaming/Unreal Engine/AutomationTool/Logs/C+Program+Files+Epic+Games+UE_5.8
+DeleteDirectoryContents(C:/Users/User/AppData/Roaming/Unreal Engine/AutomationTool/Logs/C+Program+Files+Epic+Games+UE_5.8)
+SafeDeleteFile C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\Log.json
+SafeDeleteFile C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\Log.txt
+SafeDeleteFile C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-UnrealEditor-Win64-Development.json
+SafeDeleteFile C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-UnrealEditor-Win64-Development.txt
+GetEnvironmentVariable uebp_FinalLogFolder=
+SetEnvVar uebp_FinalLogFolder=C:/Users/User/AppData/Roaming/Unreal Engine/AutomationTool/Logs/C+Program+Files+Epic+Games+UE_5.8
+SetEnvVar MallocNanoZone=0
+GetEnvironmentVariable uebp_UATChildInstance=0
+Found VisualStudio2022 installation: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools (Product=Microsoft.VisualStudio.Product.BuildTools, Version=17.14.37516.0)
+Using C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe
+CompilationEvironment.HasCapabilityToCompile=True
+CompilationEvironment.FrameworkMsbuildExe=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe
+CompilationEvironment.DotnetMsbuildExe=C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe
+Command Environment settings:
+CmdExe=C:\Windows\system32\cmd.exe
+EngineSavedFolder=C:/Program Files/Epic Games/UE_5.8/Engine/Programs/AutomationTool/Saved
+HasCapabilityToCompile=True
+LocalRoot=C:/Program Files/Epic Games/UE_5.8
+LogFolder=C:/Users/User/AppData/Roaming/Unreal Engine/AutomationTool/Logs/C+Program+Files+Epic+Games+UE_5.8
+MountExe=C:\Windows\system32\mount.exe
+FrameworkMsbuildExe=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe
+DotnetMsbuildExe=C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe
+RobocopyExe=C:\Windows\system32\robocopy.exe
+TimestampAsString=2026-09-07_08.00.41
+AutomationToolDll=C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationTool.dll
+
+No project directory provided for project scope BuildConfiguration.xml resolution.
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\User\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\User\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\User\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\User\AppData\Local\UnrealEngine\XmlConfigCache-C+Program Files+Epic Games+UE_5.8.bin): C:\Users\User\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\User\AppData\Local\UnrealEngine\XmlConfigCache-C+Program Files+Epic Games+UE_5.8.bin): C:\Users\User\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Cleaning up project rules folder
+DeleteDirectoryContents(C:\Users\User\AppData\Local\Temp\UAT\C+Program+Files+Epic+Games+UE_5.8\Rules)
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Apple\net10.0\Apple.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\AutomatedPerfTesting\net10.0\AutomatedPerfTesting.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Scripts\net10.0\AutomationScripts.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationUtils\net10.0\AutomationUtils.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\BuildGraph\net10.0\BuildGraph.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\CookedEditor\net10.0\CookedEditor.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\CrowdinLocalization\net10.0\CrowdinLocalization.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Gauntlet\net10.0\Gauntlet.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\ICVFX\net10.0\ICVFX.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Insights\net10.0\Insights.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\IOS\net10.0\IOS.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\LiveLinkHub.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Localization\net10.0\Localization.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LowLevelTests\net10.0\LowLevelTests.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Mac\net10.0\Mac.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Microsoft\net10.0\Microsoft.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Mutable\net10.0\Mutable.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\OneSkyLocalization\net10.0\OneSkyLocalization.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\SmartlingLocalization\net10.0\SmartlingLocalization.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\SteamDeck\net10.0\SteamDeck.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Turnkey\net10.0\Turnkey.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\TVOS\net10.0\TVOS.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Platforms\VisionOS\Binaries\DotNET\AutomationTool\AutomationScripts\net10.0\VisionOS.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Windows\net10.0\Win.Automation.dll
+Loading script DLL: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\XLocLocalization\net10.0\XLocLocalization.Automation.dll
+Creating platforms.
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll
+Creating platform AndroidPlatform from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Creating platform AndroidPlatformMulti from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Creating platform AndroidPlatformDXT from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Creating platform AndroidPlatformETC2 from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Creating platform AndroidPlatformASTC from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Creating platform AndroidPlatformOpenXR from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Android\net10.0\Android.Automation.dll.
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\TVOS\net10.0\Apple.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\AutomatedPerfTesting\net10.0\AutomatedPerfTesting.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Scripts\net10.0\AutomationScripts.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationUtils\net10.0\AutomationUtils.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\BuildGraph\net10.0\BuildGraph.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll
+Creating platform WindowsCookedEditor from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Creating platform LinuxCookedEditor from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Creating platform MacCookedEditor from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Creating platform WindowsCookedCooker from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Creating platform LinuxCookedCooker from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Creating platform MacCookedCooker from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\CookedEditor.Automation.dll.
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\CrowdinLocalization\net10.0\CrowdinLocalization.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Mutable\net10.0\Gauntlet.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\ICVFX\net10.0\ICVFX.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Insights\net10.0\Insights.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\IOS\net10.0\IOS.Automation.dll
+Creating platform IOSPlatform from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\IOS\net10.0\IOS.Automation.dll.
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll
+Creating platform GenericLinuxPlatform from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Creating platform GenericLinuxPlatformArm64 from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Creating platform LinuxPlatformArm64DXT from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Creating platform LinuxPlatformArm64ASTC from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Creating platform LinuxPlatformArm64ETC2 from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Creating platform LinuxPlatformArm64Multi from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Linux\net10.0\Linux.Automation.dll.
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LiveLinkHub\net10.0\LiveLinkHub.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Localization\net10.0\Localization.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\LowLevelTests\net10.0\LowLevelTests.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Mac\net10.0\Mac.Automation.dll
+Creating platform MacPlatform from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Mac\net10.0\Mac.Automation.dll.
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Microsoft\net10.0\Microsoft.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Mutable\net10.0\Mutable.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\OneSkyLocalization\net10.0\OneSkyLocalization.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\SmartlingLocalization\net10.0\SmartlingLocalization.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Windows\net10.0\SteamDeck.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Turnkey\net10.0\Turnkey.Automation.dll
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\TVOS\net10.0\TVOS.Automation.dll
+Creating platform TVOSPlatform from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\TVOS\net10.0\TVOS.Automation.dll.
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Platforms\VisionOS\Binaries\DotNET\AutomationTool\AutomationScripts\net10.0\VisionOS.Automation.dll
+Creating platform VisionOSPlatform from C:\Program Files\Epic Games\UE_5.8\Engine\Platforms\VisionOS\Binaries\DotNET\AutomationTool\AutomationScripts\net10.0\VisionOS.Automation.dll.
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Windows\net10.0\Win.Automation.dll
+Creating platform Win64Platform from C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\Platforms\Windows\net10.0\Win.Automation.dll.
+Looking for platforms in C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts\XLocLocalization\net10.0\XLocLocalization.Automation.dll
+Initializing AllowSubmit.
+AllowSubmit=False
+Initializing P4Enabled.
+P4Enabled=False
+P4CLRequired=False
+Executing commands...
+Attempting to execute BuildPlugin(Plugin=C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment/plugin-source-3/JSBSimFlightDynamicsModel.uplugin, Package=C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3, TargetPlatforms=Win64, HostPlatforms=Win64, Unattended)
+Copying 574 file(s) using max 64 thread(s)
+Reading plugin from C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Plugins\JSBSimFlightDynamicsModel\JSBSimFlightDynamicsModel.uplugin...
+Building plugin for host platforms: Win64
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UnrealEditor Win64 Development -Project="C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\HostProject.uproject" -plugin="C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Plugins\JSBSimFlightDynamicsModel\JSBSimFlightDynamicsModel.uplugin" -noubtmakefiles -manifest="C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Saved\Manifest-UnrealEditor-Win64-Development.xml" -nohotreload -log="C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-UnrealEditor-Win64-Development.txt"
+Log file: C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-UnrealEditor-Win64-Development.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Creating makefile for UnrealEditor (no existing makefile)
+JSBSim Path Check OK: C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Plugins\JSBSimFlightDynamicsModel\Source\ThirdParty\JSBSim\Lib\JSBSim.dll
+UHT compiled-in object format Default
+Writing manifest to C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Saved\Manifest-UnrealEditor-Win64-Development.xml
+C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Plugins\JSBSimFlightDynamicsModel\Source\JSBSimFlightDynamicsModel\Public\JSBSimMovementComponent.h(257): Error: Found ')' when expecting an identifier while parsing Variable specifiers in Member variable declaration in class 'UJSBSimMovementComponent'
+Unhandled 1 aggregate exceptions
+
+Result: Failed (OtherCompilationError)
+Total execution time: 6.43 seconds
+Trace written to file C:\Users\User\AppData\Local\UnrealBuildTool\Trace.uba with size 2.4kb
+Took 6.75s to run dotnet.exe, ExitCode=6
+UnrealBuildTool failed. See log for more details. (C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-UnrealEditor-Win64-Development.txt)
+AutomationException: UnrealBuildTool failed. See log for more details. (C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-UnrealEditor-Win64-Development.txt)
+   at AutomationTool.CommandUtils.RunUBT(CommandEnvironment Env, FileReference UnrealBuildToolDll, String CommandLine)
+   at AutomationTool.CommandUtils.RunUBT(CommandEnvironment Env, FileReference UnrealBuildToolDll, FileReference Project, String Target, UnrealTargetPlatform Platform, UnrealTargetConfiguration Config, String AdditionalArgs)
+   at BuildPlugin.CompilePluginWithUBT(FileReference UnrealBuildToolDll, FileReference HostProjectFile, FileReference HostProjectPluginFile, PluginDescriptor Plugin, String TargetName, TargetType TargetType, UnrealTargetPlatform Platform, UnrealTargetConfiguration Configuration, List`1 ManifestFileNames, String InAdditionalArgs)
+   at BuildPlugin.CompilePlugin(FileReference UnrealBuildToolDll, FileReference HostProjectFile, FileReference HostProjectPluginFile, PluginDescriptor Plugin, IReadOnlyList`1 HostPlatforms, List`1 TargetPlatforms, String AdditionalArgs)
+   at BuildPlugin.ExecuteBuild()
+   at AutomationTool.BuildCommand.Execute()
+   at AutomationTool.BuildCommand.ExecuteAsync()
+   at AutomationTool.Automation.ExecuteAsync(List`1 CommandsToExecute, Dictionary`2 Commands)
+   at AutomationTool.Automation.ExecuteAsync(List`1 CommandsToExecute, Dictionary`2 Commands)
+   at AutomationTool.Automation.ProcessAsync(ParsedCommandLine AutomationToolCommandLine, HashSet`1 ScriptModuleAssemblies)
+AutomationTool executed for 0h 0m 7s
+AutomationTool exiting with ExitCode=6 (6)

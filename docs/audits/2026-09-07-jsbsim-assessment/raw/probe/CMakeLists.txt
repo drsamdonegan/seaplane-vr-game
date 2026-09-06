@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.21)
+project(JSBSimForceAssessment LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+if(NOT DEFINED JSBSIM_STAGE)
+  message(FATAL_ERROR "JSBSIM_STAGE must name the pinned built plugin ThirdParty/JSBSim folder")
+endif()
+add_executable(force_probe force_probe.cpp)
+target_include_directories(force_probe SYSTEM PRIVATE "${JSBSIM_STAGE}/Include")
+target_compile_definitions(force_probe PRIVATE WIN32 NOMINMAX _USE_MATH_DEFINES)
+target_link_libraries(force_probe PRIVATE "${JSBSIM_STAGE}/Lib/JSBSim.lib")
+add_custom_command(TARGET force_probe POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+  "${JSBSIM_STAGE}/Lib/JSBSim.dll" "$<TARGET_FILE_DIR:force_probe>/JSBSim.dll")

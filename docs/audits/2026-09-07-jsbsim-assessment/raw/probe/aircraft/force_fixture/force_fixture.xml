@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<fdm_config name="Force API arithmetic fixture, not an aircraft" version="2.0" release="BETA">
+  <fileheader><author>Seaplane VR project</author><description>Independent arithmetic and ownership test only. No flight coefficients or S.21 acceptance.</description></fileheader>
+  <metrics>
+    <wingarea unit="FT2">2</wingarea><wingspan unit="FT">3</wingspan><chord unit="FT">1</chord>
+    <location name="AERORP" unit="FT"><x>0</x><y>0</y><z>0</z></location>
+    <location name="EYEPOINT" unit="FT"><x>0</x><y>0</y><z>0</z></location>
+    <location name="VRP" unit="FT"><x>0</x><y>0</y><z>0</z></location>
+  </metrics>
+  <mass_balance>
+    <ixx unit="SLUG*FT2">10</ixx><iyy unit="SLUG*FT2">11</iyy><izz unit="SLUG*FT2">12</izz>
+    <emptywt unit="LBS">100</emptywt>
+    <location name="CG" unit="FT"><x>0</x><y>0</y><z>0</z></location>
+  </mass_balance>
+  <ground_reactions/>
+  <propulsion/>
+  <flight_control name="Assessment only">
+    <channel name="Lag">
+      <lag_filter name="fcs/probe-lag"><input>fcs/elevator-cmd-norm</input><c1>2</c1></lag_filter>
+    </channel>
+  </flight_control>
+  <aerodynamics>
+    <axis name="X"><function name="probe/fx"><sum><value>1</value><property>aero/qbar-area</property></sum></function></axis>
+    <axis name="Y"><function name="probe/fy"><sum><value>2</value><property>aero/beta-rad</property></sum></function></axis>
+    <axis name="Z"><function name="probe/fz"><sum><value>3</value><property>fcs/probe-lag</property></sum></function></axis>
+    <axis name="ROLL"><function name="probe/mx"><sum><value>4</value><property>velocities/p-aero-rad_sec</property></sum></function></axis>
+    <axis name="PITCH"><function name="probe/my"><sum><value>5</value><property>velocities/q-aero-rad_sec</property></sum></function></axis>
+    <axis name="YAW"><function name="probe/mz"><sum><value>6</value><property>velocities/r-aero-rad_sec</property></sum></function></axis>
+  </aerodynamics>
+</fdm_config>

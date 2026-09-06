@@ -1,0 +1,31 @@
+Running AutomationTool...
+Using bundled DotNet SDK version: 10.0 win-x64
+Starting AutomationTool...
+Parsing command line: BuildPlugin -Plugin=C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment/plugin-source-3/JSBSimFlightDynamicsModel.uplugin -Package=C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3 -TargetPlatforms=Win64 -HostPlatforms=Win64 -Unattended
+Initializing script modules...
+Total script module initialization time: 0.18 s.
+Using C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe
+Executing commands...
+Copying 574 file(s) using max 64 thread(s)
+Reading plugin from C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Plugins\JSBSimFlightDynamicsModel\JSBSimFlightDynamicsModel.uplugin...
+Building plugin for host platforms: Win64
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UnrealEditor Win64 Development -Project="C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\HostProject.uproject" -plugin="C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Plugins\JSBSimFlightDynamicsModel\JSBSimFlightDynamicsModel.uplugin" -noubtmakefiles -manifest="C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Saved\Manifest-UnrealEditor-Win64-Development.xml" -nohotreload -log="C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-UnrealEditor-Win64-Development.txt"
+Log file: C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-UnrealEditor-Win64-Development.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Creating makefile for UnrealEditor (no existing makefile)
+JSBSim Path Check OK: C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Plugins\JSBSimFlightDynamicsModel\Source\ThirdParty\JSBSim\Lib\JSBSim.dll
+UHT compiled-in object format Default
+Writing manifest to C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Saved\Manifest-UnrealEditor-Win64-Development.xml
+C:\Users\User\Desktop\seaplane-vr-game\gates\p3-jsbsim-assessment\plugin-build-3\HostProject\Plugins\JSBSimFlightDynamicsModel\Source\JSBSimFlightDynamicsModel\Public\JSBSimMovementComponent.h(257): Error: Found ')' when expecting an identifier while parsing Variable specifiers in Member variable declaration in class 'UJSBSimMovementComponent'
+Unhandled 1 aggregate exceptions
+
+Result: Failed (OtherCompilationError)
+Total execution time: 6.43 seconds
+Trace written to file C:\Users\User\AppData\Local\UnrealBuildTool\Trace.uba with size 2.4kb
+Took 6.75s to run dotnet.exe, ExitCode=6
+UnrealBuildTool failed. See log for more details. (C:\Users\User\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-UnrealEditor-Win64-Development.txt)
+AutomationTool executed for 0h 0m 7s
+AutomationTool exiting with ExitCode=6 (6)
+BUILD FAILED

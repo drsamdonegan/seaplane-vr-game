@@ -13,7 +13,11 @@ to `e07d37b9`; restored27/27 tests are clean. The retained candidate reaches its
 first actual world-ticked capture, then fails an exact-zero force/trim assertion.
 Its intended100 semantic pairs and lifecycle cases are not verified. No fourth
 attempt this pass; inspect the separate scalar residuals next work pass before
-changing the gate. Next independent J work is current packaging and pass audit.
+changing the gate. Current packaging/full audit and the bounded JSBSim fallback
+assessment are now recorded in the 2026-09-07 audits. Continue independent zone,
+player, clearance and recovery work within the existing caps; the component's
+diagnosed integration belongs to an explicit later work boundary, with no fourth
+attempt in its parked campaign.
 
 ## Implemented and verified
 

@@ -7,12 +7,22 @@ clients pass cleanly; seven separate rendered campaigns remain unverified agains
 current source. Six visual rows fail and actual PSVR2/Sense/native90Hz are open.
 Source-matched packaging does not establish a playable journey or AAA acceptance.
 
-GAME-PLAN D-G5's JSBSim air-model fallback is overdue. Its pinned-source local
-integration assessment precedes further custom-air-model tuning. Preserve these
+GAME-PLAN D-G5's JSBSim air-model fallback is overdue. The
+[pinned-source assessment](audits/2026-09-07-jsbsim-assessment/README.md) now builds
+the upstream DLL and verifies a fixed-step force API fixture without a second pose
+integrator. The stock UE wrapper is PARKED3/3 at UHT; attempt3 is our malformed
+category patch, with a corrected but unbuilt candidate retained. No wrapper C++
+compile/load/package pass exists. A separate native diagnostic confirms cached
+control-filter dt is incompatible with changing executive dt. This assessment
+does not implement or calibrate the S.21 air model. Preserve these
 runtime contracts: one authoritative rigid-body/force integration, bounded POD
 input and lifecycle barriers, no competing transform integrators, and retained
 hydrodynamics/mass/controls. An upstream UE-version statement cannot replace local
 build, units/axes, force ownership, flight-envelope and packaging verification.
+The prospective resident air provider must export only aero forces/moments to
+Chaos, retain one owner for hydro/powerplant/gravity and shift moments to the actual
+COM exactly once. Initialize off the solver thread; prove allocation behavior,
+actual variable-delta semantics, input freshness and retirement before promotion.
 No fallback is installed in the current package. GAME-RUNBOOK/GAME-STATE own the
 execution queue and all existing parked caps; no fourth unchanged attempt is allowed.
 
