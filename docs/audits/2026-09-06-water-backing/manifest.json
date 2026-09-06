@@ -1,0 +1,899 @@
+{
+  "schema": "water-backing-controls-archive-v1",
+  "result": "EXACT_ARCHIVE_VERIFIED",
+  "payloads": [
+    {
+      "path": "candidate-manifest.json",
+      "source": "artifacts/environment/water-backing-v1/manifest.json",
+      "bytes": 1117,
+      "sha256": "0fd9c29e0c7e67fb6805587b83ad24d916d48b01a6cc911c98b0bec0ade8d539"
+    },
+    {
+      "path": "control2/EditorAppTools.json",
+      "source": "gates/p3-water-backing/EditorAppTools.json",
+      "bytes": 20428,
+      "sha256": "6286c81ff34026b9b58d017aad5d6d8bceb3cb99892e0b4a0d376c0fef536054"
+    },
+    {
+      "path": "control2/baseline/aerial.json",
+      "source": "gates/p3-water-backing/baseline/aerial.json",
+      "bytes": 445,
+      "sha256": "e3736deb811b3b20e65db30dc2b18e9cbe65a7de9a0ab4c163e49f450dab0dae"
+    },
+    {
+      "path": "control2/baseline/aerial.png",
+      "source": "gates/p3-water-backing/baseline/aerial.png",
+      "bytes": 2383211,
+      "sha256": "b893cff19d881773c420f40e4e554f5dcc68f132be4ab870d262e698fdccc81a"
+    },
+    {
+      "path": "control2/baseline/exterior.json",
+      "source": "gates/p3-water-backing/baseline/exterior.json",
+      "bytes": 415,
+      "sha256": "9726e19aba017e5d4db4df1a46dc2284bee0390d36c04f505d07deff240d75af"
+    },
+    {
+      "path": "control2/baseline/exterior.png",
+      "source": "gates/p3-water-backing/baseline/exterior.png",
+      "bytes": 1533754,
+      "sha256": "807dcdacfdb691610a01b135a044f1879aaa6621a68fc1db45fa6b858bb9aa12"
+    },
+    {
+      "path": "control2/baseline/manifest.json",
+      "source": "gates/p3-water-backing/baseline/manifest.json",
+      "bytes": 2523,
+      "sha256": "bb5896ec60a502d13bd1bd186a6577f694e20d90e8f16e6a31af71e06049e710"
+    },
+    {
+      "path": "control2/baseline/pier.json",
+      "source": "gates/p3-water-backing/baseline/pier.json",
+      "bytes": 447,
+      "sha256": "a376eb8ec82e9fe5b7b18f892ef76abbd2ee2c58b14ab6ea68d11cb0e6cd9f9e"
+    },
+    {
+      "path": "control2/baseline/pier.png",
+      "source": "gates/p3-water-backing/baseline/pier.png",
+      "bytes": 2265055,
+      "sha256": "7dc2a5e913a90be53674bc02744fef35602c5b8a7846772d9eefa0e9cb181c91"
+    },
+    {
+      "path": "control2/begin-response.json",
+      "source": "gates/p3-water-backing/begin-response.json",
+      "bytes": 153920,
+      "sha256": "ea35671a47c87c4b601b637b611e43176759dc1166116ab3bcccb4c7d6d597f2"
+    },
+    {
+      "path": "control2/blender-inspect-request.json",
+      "source": "gates/p3-water-backing/blender-inspect-request.json",
+      "bytes": 295,
+      "sha256": "c964f397e3e816ca7aa49e76112d14943ee58eb124b6dcbe286c464a538aacda"
+    },
+    {
+      "path": "control2/blender-inspect.json",
+      "source": "gates/p3-water-backing/blender-inspect.json",
+      "bytes": 925,
+      "sha256": "2b3e79445af5c44b9ab5189fefd782f1b3fd72954ea046d430b8a02571b00447"
+    },
+    {
+      "path": "control2/blender-tools.json",
+      "source": "gates/p3-water-backing/blender-tools.json",
+      "bytes": 27340,
+      "sha256": "fc940be5b9bf55386020fe906d7733c09d2518b15af93ad6677ab19e0c0634c3"
+    },
+    {
+      "path": "control2/builders-control2.py",
+      "source": "gates/p3-water-backing/builders-control2.py",
+      "bytes": 87795,
+      "sha256": "f76aa3c9b8c7fdfe8b51177d71ca373fdf8674f10651f42cbf4959bf9846bf73"
+    },
+    {
+      "path": "control2/builders.json",
+      "source": "gates/p3-water-backing/builders.json",
+      "bytes": 30390,
+      "sha256": "340ee20c04b4e7949bc9712532e58ed4abda9976d3f28ddd47ed064c3cc54543"
+    },
+    {
+      "path": "control2/camera-before.json",
+      "source": "gates/p3-water-backing/camera-before.json",
+      "bytes": 168,
+      "sha256": "0dad2252f41b31ad73f13a9a5dcb507093672ca9dee616921fbf71219f214243"
+    },
+    {
+      "path": "control2/camera-restored.json",
+      "source": "gates/p3-water-backing/camera-restored.json",
+      "bytes": 22,
+      "sha256": "3eed98a46af7be7199d06c7a2a139d9531f19a7dd098fc50dc51b204ba9e01b0"
+    },
+    {
+      "path": "control2/capture.ps1",
+      "source": "gates/p3-water-backing/capture.ps1",
+      "bytes": 1728,
+      "sha256": "6c36d18a7053a0a4fabe4c2c3fb7f60b91f2ffdf036d1f8a35e777cd6e55414a"
+    },
+    {
+      "path": "control2/editor-1.json",
+      "source": "gates/p3-water-backing/editor-1.json",
+      "bytes": 616,
+      "sha256": "235ea0a11359637cdae1e958b06e9cbf9345422e4322bd92c88a1793555b4690"
+    },
+    {
+      "path": "control2/editor-1.log",
+      "source": "gates/p3-water-backing/editor-1.log",
+      "bytes": 326869,
+      "sha256": "508393c65031b90f73661a6a3f7b1751f1c1074d754d741cf76342451fe25085"
+    },
+    {
+      "path": "control2/finish-response.json",
+      "source": "gates/p3-water-backing/finish-response.json",
+      "bytes": 1291,
+      "sha256": "1a1c69dac1e0b678f0d5d583b039cf1f121f93749aa34a61b4691e1c93f847b1"
+    },
+    {
+      "path": "control2/inspect-before.json",
+      "source": "gates/p3-water-backing/inspect-before.json",
+      "bytes": 1786,
+      "sha256": "939923d10508fc831cf5555a56c77c297ab0f57508968c7af054b78c656151eb"
+    },
+    {
+      "path": "control2/match-response.json",
+      "source": "gates/p3-water-backing/match-response.json",
+      "bytes": 1290,
+      "sha256": "9101ce57e153d0582d923993adf7d8c5c57d6208dd04a4ce74486e78e30d5b10"
+    },
+    {
+      "path": "control2/matched/aerial.json",
+      "source": "gates/p3-water-backing/matched/aerial.json",
+      "bytes": 445,
+      "sha256": "e3736deb811b3b20e65db30dc2b18e9cbe65a7de9a0ab4c163e49f450dab0dae"
+    },
+    {
+      "path": "control2/matched/aerial.png",
+      "source": "gates/p3-water-backing/matched/aerial.png",
+      "bytes": 2390481,
+      "sha256": "c9a71848348f018ea08d24746094058808655c743140082acf66b1bd31bf8c43"
+    },
+    {
+      "path": "control2/matched/exterior.json",
+      "source": "gates/p3-water-backing/matched/exterior.json",
+      "bytes": 415,
+      "sha256": "9726e19aba017e5d4db4df1a46dc2284bee0390d36c04f505d07deff240d75af"
+    },
+    {
+      "path": "control2/matched/exterior.png",
+      "source": "gates/p3-water-backing/matched/exterior.png",
+      "bytes": 1528959,
+      "sha256": "f7e663d3299b6a48eb80993e486ce845c0490b480243bad53ab80fe6639d9b24"
+    },
+    {
+      "path": "control2/matched/manifest.json",
+      "source": "gates/p3-water-backing/matched/manifest.json",
+      "bytes": 2522,
+      "sha256": "5550d3ab579d2753883ca915032a12e38d541970fbf3cfe95c889a51362610c6"
+    },
+    {
+      "path": "control2/matched/pier.json",
+      "source": "gates/p3-water-backing/matched/pier.json",
+      "bytes": 447,
+      "sha256": "a376eb8ec82e9fe5b7b18f892ef76abbd2ee2c58b14ab6ea68d11cb0e6cd9f9e"
+    },
+    {
+      "path": "control2/matched/pier.png",
+      "source": "gates/p3-water-backing/matched/pier.png",
+      "bytes": 2262795,
+      "sha256": "6424cb875fc78e0140f6b4904e6bfca7dc05e94c040d511473250943b5dd3325"
+    },
+    {
+      "path": "control2/restore-response.json",
+      "source": "gates/p3-water-backing/restore-response.json",
+      "bytes": 1296,
+      "sha256": "b54aeaf111a402f8e5075511538c807c21efc0f4aec17c8d327a14bfbfc8bfa8"
+    },
+    {
+      "path": "control2/restored/aerial.json",
+      "source": "gates/p3-water-backing/restored/aerial.json",
+      "bytes": 445,
+      "sha256": "e3736deb811b3b20e65db30dc2b18e9cbe65a7de9a0ab4c163e49f450dab0dae"
+    },
+    {
+      "path": "control2/restored/aerial.png",
+      "source": "gates/p3-water-backing/restored/aerial.png",
+      "bytes": 2383226,
+      "sha256": "89ee0e83b06bc9be9266bbe7bfff45f575f062b77108c4710f2a259796ad392d"
+    },
+    {
+      "path": "control2/restored/exterior.json",
+      "source": "gates/p3-water-backing/restored/exterior.json",
+      "bytes": 415,
+      "sha256": "9726e19aba017e5d4db4df1a46dc2284bee0390d36c04f505d07deff240d75af"
+    },
+    {
+      "path": "control2/restored/exterior.png",
+      "source": "gates/p3-water-backing/restored/exterior.png",
+      "bytes": 1533241,
+      "sha256": "4a32c80a78f1aec251ab691d961435ebaa9826cfa7cf1b26d7580ece2f8cc660"
+    },
+    {
+      "path": "control2/restored/manifest.json",
+      "source": "gates/p3-water-backing/restored/manifest.json",
+      "bytes": 2523,
+      "sha256": "441169a8c1ff965ce1f159bb5ae234d37e2f41464cf6aeefb2507e23e5e6e0ab"
+    },
+    {
+      "path": "control2/restored/pier.json",
+      "source": "gates/p3-water-backing/restored/pier.json",
+      "bytes": 447,
+      "sha256": "a376eb8ec82e9fe5b7b18f892ef76abbd2ee2c58b14ab6ea68d11cb0e6cd9f9e"
+    },
+    {
+      "path": "control2/restored/pier.png",
+      "source": "gates/p3-water-backing/restored/pier.png",
+      "bytes": 2260875,
+      "sha256": "3b3b4b8df0c17b8a62954f9ea873b1f7aced7e324688dd215694e771022b9749"
+    },
+    {
+      "path": "control2/toolsets.txt",
+      "source": "gates/p3-water-backing/toolsets.txt",
+      "bytes": 13063,
+      "sha256": "c7331aa5a20aba9524d07a833cb22bc2954fc421b4cc9d81f6d49a1a809f42e1"
+    },
+    {
+      "path": "control2/water_backing_probe-control2.py",
+      "source": "gates/p3-water-backing/water_backing_probe-control2.py",
+      "bytes": 7322,
+      "sha256": "29cabfc7d506954ae5ebc3659faaf5807c5d3634588afc2525015fc02b434873"
+    },
+    {
+      "path": "control3/EditorAppTools.json",
+      "source": "gates/p3-water-grid/EditorAppTools.json",
+      "bytes": 20428,
+      "sha256": "6286c81ff34026b9b58d017aad5d6d8bceb3cb99892e0b4a0d376c0fef536054"
+    },
+    {
+      "path": "control3/apply-response-1.json",
+      "source": "gates/p3-water-grid/apply-response-1.json",
+      "bytes": 1505,
+      "sha256": "4e263bf902a72b458d5fd2d4261d742d0a0fb2855ebd0af33731184d4d238e6d"
+    },
+    {
+      "path": "control3/author_water_backing-final.py",
+      "source": "gates/p3-water-grid/author_water_backing-final.py",
+      "bytes": 5150,
+      "sha256": "d5e466f8fdb67e6687e83d89347cb7d02e1d3e4008039191aeb8157df76b778e"
+    },
+    {
+      "path": "control3/author_water_backing-preflight1.py",
+      "source": "gates/p3-water-grid/author_water_backing-preflight1.py",
+      "bytes": 5150,
+      "sha256": "5935994916adb3e9500e71f8a0d23fbe208679dcefbd3366e4141b0f97476f0d"
+    },
+    {
+      "path": "control3/baseline/aerial.json",
+      "source": "gates/p3-water-grid/baseline/aerial.json",
+      "bytes": 445,
+      "sha256": "e3736deb811b3b20e65db30dc2b18e9cbe65a7de9a0ab4c163e49f450dab0dae"
+    },
+    {
+      "path": "control3/baseline/aerial.png",
+      "source": "gates/p3-water-grid/baseline/aerial.png",
+      "bytes": 2383063,
+      "sha256": "b6e382d2a2f475cdf2c2de16f819ca1f8ede12f7785ac5dc7506768bc373eb2a"
+    },
+    {
+      "path": "control3/baseline/exterior.json",
+      "source": "gates/p3-water-grid/baseline/exterior.json",
+      "bytes": 415,
+      "sha256": "9726e19aba017e5d4db4df1a46dc2284bee0390d36c04f505d07deff240d75af"
+    },
+    {
+      "path": "control3/baseline/exterior.png",
+      "source": "gates/p3-water-grid/baseline/exterior.png",
+      "bytes": 1532300,
+      "sha256": "c9a38afcd889494599203b827a6647efbb330bb6f19168f76f3fb3bace0b2756"
+    },
+    {
+      "path": "control3/baseline/manifest.json",
+      "source": "gates/p3-water-grid/baseline/manifest.json",
+      "bytes": 2523,
+      "sha256": "4dddb140c4096b0f330f6977cd6fb37531fb0676ee87024fa5d81a93a69de1d0"
+    },
+    {
+      "path": "control3/baseline/pier.json",
+      "source": "gates/p3-water-grid/baseline/pier.json",
+      "bytes": 447,
+      "sha256": "a376eb8ec82e9fe5b7b18f892ef76abbd2ee2c58b14ab6ea68d11cb0e6cd9f9e"
+    },
+    {
+      "path": "control3/baseline/pier.png",
+      "source": "gates/p3-water-grid/baseline/pier.png",
+      "bytes": 2263119,
+      "sha256": "ab6d65db449d6801119af87ef52f9c292c480f28f7e5962fbd18f65936342886"
+    },
+    {
+      "path": "control3/begin-response-1.json",
+      "source": "gates/p3-water-grid/begin-response-1.json",
+      "bytes": 1452,
+      "sha256": "51cc2e95e1d9e9467dbd1e6c57922cd7d72a50285fe5ae18f12dcea4b06030f8"
+    },
+    {
+      "path": "control3/blender-author-1.json",
+      "source": "gates/p3-water-grid/blender-author-1.json",
+      "bytes": 3132,
+      "sha256": "f3991fc7888c25a0ed5e626313eee1256ce095d4755c856a59d39507bde20ae0"
+    },
+    {
+      "path": "control3/blender-author-request-1.json",
+      "source": "gates/p3-water-grid/blender-author-request-1.json",
+      "bytes": 332,
+      "sha256": "cf84a4bcbd63b858f806e5066fc896df787d15b616ad6c992e7113674b2753a6"
+    },
+    {
+      "path": "control3/blender-exit.json",
+      "source": "gates/p3-water-grid/blender-exit.json",
+      "bytes": 72,
+      "sha256": "e73927308591b5442cde61c1e3f78823fc7974426be8008dedb2b54a14bf1153"
+    },
+    {
+      "path": "control3/blender-final-inspect-request.json",
+      "source": "gates/p3-water-grid/blender-final-inspect-request.json",
+      "bytes": 235,
+      "sha256": "f3c9b4aadec82a14cad979c883162f9b560a6406b096ef3cff9d9f8f7f18ba9b"
+    },
+    {
+      "path": "control3/blender-final-inspect.json",
+      "source": "gates/p3-water-grid/blender-final-inspect.json",
+      "bytes": 717,
+      "sha256": "f50f3abc12580d8453770b8dc36de11ec563c23b78a47129bc295666ae6920ed"
+    },
+    {
+      "path": "control3/builders-grid.py",
+      "source": "gates/p3-water-grid/builders-grid.py",
+      "bytes": 88509,
+      "sha256": "38611ed201928e62c9119dc8eae47107be2ad7ecf05836f071523454ba52fa7e"
+    },
+    {
+      "path": "control3/builders.json",
+      "source": "gates/p3-water-grid/builders.json",
+      "bytes": 30851,
+      "sha256": "45fe11524a56796b0074b7347d7c275f768b8c6ad375fb4496ad1c071f8a1710"
+    },
+    {
+      "path": "control3/camera-before.json",
+      "source": "gates/p3-water-grid/camera-before.json",
+      "bytes": 168,
+      "sha256": "0dad2252f41b31ad73f13a9a5dcb507093672ca9dee616921fbf71219f214243"
+    },
+    {
+      "path": "control3/camera-restored.json",
+      "source": "gates/p3-water-grid/camera-restored.json",
+      "bytes": 22,
+      "sha256": "3eed98a46af7be7199d06c7a2a139d9531f19a7dd098fc50dc51b204ba9e01b0"
+    },
+    {
+      "path": "control3/capture.ps1",
+      "source": "gates/p3-water-grid/capture.ps1",
+      "bytes": 1735,
+      "sha256": "ec46dfe5e0d45fed6eb789ec3ef13db018c61f08a8750bcc89057e62ff3ef1ee"
+    },
+    {
+      "path": "control3/editor-exit.json",
+      "source": "gates/p3-water-grid/editor-exit.json",
+      "bytes": 133,
+      "sha256": "a730672d89e7e8d229b4c8b6c51baf06677500a205a52086f339c3efd8aa0c65"
+    },
+    {
+      "path": "control3/editor-import-1.json",
+      "source": "gates/p3-water-grid/editor-import-1.json",
+      "bytes": 578,
+      "sha256": "bbbc84b83636a001c599360b005108fc98916fe9f625a309a7844c611f6775c3"
+    },
+    {
+      "path": "control3/editor-import-1.log",
+      "source": "gates/p3-water-grid/editor-import-1.log",
+      "bytes": 326110,
+      "sha256": "c756e3a1b2c04141658a322ad007d0c4329fd89494af9f6a1267020c89196449"
+    },
+    {
+      "path": "control3/editor-scene-1.json",
+      "source": "gates/p3-water-grid/editor-scene-1.json",
+      "bytes": 577,
+      "sha256": "9939f5bf48659677fc090444b3e28234979dbef319f588da16a877f624b2955f"
+    },
+    {
+      "path": "control3/editor-scene-1.log",
+      "source": "gates/p3-water-grid/editor-scene-1.log",
+      "bytes": 326913,
+      "sha256": "1c5b4e3f8c2831e520f149e38cb5d60b3e629ce02e259499fdb7da7880790a84"
+    },
+    {
+      "path": "control3/final-inspect-1.json",
+      "source": "gates/p3-water-grid/final-inspect-1.json",
+      "bytes": 1794,
+      "sha256": "f976c8064da4d9857a83ea1604211f0c1641630b3dc41f097aa6f7ad3b69b636"
+    },
+    {
+      "path": "control3/finish-response-1.json",
+      "source": "gates/p3-water-grid/finish-response-1.json",
+      "bytes": 1455,
+      "sha256": "b13996486c559099485ea619a37b6d1acf783f765bd8040c29359a2221cd69d6"
+    },
+    {
+      "path": "control3/grid/aerial.json",
+      "source": "gates/p3-water-grid/grid/aerial.json",
+      "bytes": 445,
+      "sha256": "e3736deb811b3b20e65db30dc2b18e9cbe65a7de9a0ab4c163e49f450dab0dae"
+    },
+    {
+      "path": "control3/grid/aerial.png",
+      "source": "gates/p3-water-grid/grid/aerial.png",
+      "bytes": 2395024,
+      "sha256": "e944bad85a3cc2342c93a696f571425ae04bddd13d607cb120eeff0dc9025512"
+    },
+    {
+      "path": "control3/grid/exterior.json",
+      "source": "gates/p3-water-grid/grid/exterior.json",
+      "bytes": 415,
+      "sha256": "9726e19aba017e5d4db4df1a46dc2284bee0390d36c04f505d07deff240d75af"
+    },
+    {
+      "path": "control3/grid/exterior.png",
+      "source": "gates/p3-water-grid/grid/exterior.png",
+      "bytes": 1549937,
+      "sha256": "b4325c53f7d7f951d01e8c7c389f6ee19f9d14f41f1b6154cd263943e09fd64a"
+    },
+    {
+      "path": "control3/grid/manifest.json",
+      "source": "gates/p3-water-grid/grid/manifest.json",
+      "bytes": 2519,
+      "sha256": "451ee4bd11e5b3f4c150bbb1648e3dc16b6637ae28ac1ba128388e4a2315cd2e"
+    },
+    {
+      "path": "control3/grid/pier.json",
+      "source": "gates/p3-water-grid/grid/pier.json",
+      "bytes": 447,
+      "sha256": "a376eb8ec82e9fe5b7b18f892ef76abbd2ee2c58b14ab6ea68d11cb0e6cd9f9e"
+    },
+    {
+      "path": "control3/grid/pier.png",
+      "source": "gates/p3-water-grid/grid/pier.png",
+      "bytes": 2261262,
+      "sha256": "731ae2f0ffe8b8988879c355ea1293a48ac5d00143183c1a46bc6841ec1cf6fc"
+    },
+    {
+      "path": "control3/import-response-1.json",
+      "source": "gates/p3-water-grid/import-response-1.json",
+      "bytes": 2821,
+      "sha256": "0e670befdbfafe1650e984e599c5fb980628348af71913633d0e3cb6f40afa9c"
+    },
+    {
+      "path": "control3/inspect-1.json",
+      "source": "gates/p3-water-grid/inspect-1.json",
+      "bytes": 1782,
+      "sha256": "e3813c11196d80bc2fd983a120eba905bbe561fb1de7193b17b8d3b70ac2736a"
+    },
+    {
+      "path": "control3/preflight-response-2.json",
+      "source": "gates/p3-water-grid/preflight-response-2.json",
+      "bytes": 1224,
+      "sha256": "9a2c3f2ee1cabadd14b5a61b8c9d9ab4b9a23b66105ff1f259a2dccea8dae17b"
+    },
+    {
+      "path": "control3/restore-response-1.json",
+      "source": "gates/p3-water-grid/restore-response-1.json",
+      "bytes": 1511,
+      "sha256": "c779cd8cc6c6cbae082487fdb646dfb0cf9bf8b107af4213f40efe4fe72889bd"
+    },
+    {
+      "path": "control3/restored/aerial.json",
+      "source": "gates/p3-water-grid/restored/aerial.json",
+      "bytes": 445,
+      "sha256": "e3736deb811b3b20e65db30dc2b18e9cbe65a7de9a0ab4c163e49f450dab0dae"
+    },
+    {
+      "path": "control3/restored/aerial.png",
+      "source": "gates/p3-water-grid/restored/aerial.png",
+      "bytes": 2383209,
+      "sha256": "cd91dcaa9638d285842058bd8ee05b3074e8415664bc6962bb8e0018d139ea5c"
+    },
+    {
+      "path": "control3/restored/exterior.json",
+      "source": "gates/p3-water-grid/restored/exterior.json",
+      "bytes": 415,
+      "sha256": "9726e19aba017e5d4db4df1a46dc2284bee0390d36c04f505d07deff240d75af"
+    },
+    {
+      "path": "control3/restored/exterior.png",
+      "source": "gates/p3-water-grid/restored/exterior.png",
+      "bytes": 1533550,
+      "sha256": "0fb108877e795e6933f68531d6153f0bf990e9adf89c645fce60bf9207a95b51"
+    },
+    {
+      "path": "control3/restored/manifest.json",
+      "source": "gates/p3-water-grid/restored/manifest.json",
+      "bytes": 2523,
+      "sha256": "9cf4f1ac19362620abc83bd313f8c8f33544e5d9ef171c52dbdbe0243a0b4b85"
+    },
+    {
+      "path": "control3/restored/pier.json",
+      "source": "gates/p3-water-grid/restored/pier.json",
+      "bytes": 447,
+      "sha256": "a376eb8ec82e9fe5b7b18f892ef76abbd2ee2c58b14ab6ea68d11cb0e6cd9f9e"
+    },
+    {
+      "path": "control3/restored/pier.png",
+      "source": "gates/p3-water-grid/restored/pier.png",
+      "bytes": 2261185,
+      "sha256": "04266603da6f0df9d60c7a5c83666c90c421eb6b7cbc4657ee13ab05a4fd88d4"
+    },
+    {
+      "path": "control3/scene-builders.json",
+      "source": "gates/p3-water-grid/scene-builders.json",
+      "bytes": 30851,
+      "sha256": "45fe11524a56796b0074b7347d7c275f768b8c6ad375fb4496ad1c071f8a1710"
+    },
+    {
+      "path": "control3/scene-inspect-1.json",
+      "source": "gates/p3-water-grid/scene-inspect-1.json",
+      "bytes": 1794,
+      "sha256": "033478051f2d7f6253dab75e2c02f44d4ac158f18423cde36d7e1639661372ac"
+    },
+    {
+      "path": "control3/scene-toolsets.txt",
+      "source": "gates/p3-water-grid/scene-toolsets.txt",
+      "bytes": 13063,
+      "sha256": "616d4d4a33651196f69b0ccb9f41b5d936701c63a4017f2480496142a300768d"
+    },
+    {
+      "path": "control3/static-mesh-tools.json",
+      "source": "gates/p3-water-grid/static-mesh-tools.json",
+      "bytes": 16980,
+      "sha256": "2ed28f6ac9807e4a352cbd3fe50213dcac0f07b67a5ca6b051091011aeba173e"
+    },
+    {
+      "path": "control3/toolsets.txt",
+      "source": "gates/p3-water-grid/toolsets.txt",
+      "bytes": 13063,
+      "sha256": "d38f31ee92626a5af89e103a46bc5d0e3701915a2dc9a74f4a867953946a28d3"
+    },
+    {
+      "path": "control3/water_backing_grid-final.py",
+      "source": "gates/p3-water-grid/water_backing_grid-final.py",
+      "bytes": 16774,
+      "sha256": "ad129feebeae4c6a5c9e0b1a3be8a287473ff19116cbe12fbce3fdfabda5ca43"
+    },
+    {
+      "path": "control3/water_backing_grid-preflight1.py",
+      "source": "gates/p3-water-grid/water_backing_grid-preflight1.py",
+      "bytes": 15892,
+      "sha256": "84782c9d530b0b4d195cae62a24c323cf8c9b4b80300f2a77afa2977a55dea6f"
+    },
+    {
+      "path": "control3/water_backing_grid-preflight2-import1.py",
+      "source": "gates/p3-water-grid/water_backing_grid-preflight2-import1.py",
+      "bytes": 16464,
+      "sha256": "8d47b0473d856dfdf77af4c357495c6f19d4fcfcbafa11ce75a22bcb3096c712"
+    },
+    {
+      "path": "native/p3-water-backing-before-2/receipt.json",
+      "source": "gates/mcp/p3-water-backing-before-2/receipt.json",
+      "bytes": 1642,
+      "sha256": "1f87968e3a9d967f89b7744c6d5b150988ca3ac0cbbe0f93bd5f682dd9118d47"
+    },
+    {
+      "path": "native/p3-water-backing-begin-2/before.json",
+      "source": "gates/mcp/p3-water-backing-begin-2/before.json",
+      "bytes": 9736077,
+      "sha256": "56a15f9c692c87ce6cf55111afd44ae658a076c236a3491acba6b39d1abea274"
+    },
+    {
+      "path": "native/p3-water-backing-begin-2/result.json",
+      "source": "gates/mcp/p3-water-backing-begin-2/result.json",
+      "bytes": 148294,
+      "sha256": "da7796bb59910d361d333fe170de535ff9b6ab982a2acd70370c9e138d2216af"
+    },
+    {
+      "path": "native/p3-water-backing-finish-2/after.json",
+      "source": "gates/mcp/p3-water-backing-finish-2/after.json",
+      "bytes": 9736077,
+      "sha256": "56a15f9c692c87ce6cf55111afd44ae658a076c236a3491acba6b39d1abea274"
+    },
+    {
+      "path": "native/p3-water-backing-finish-2/before.json",
+      "source": "gates/mcp/p3-water-backing-finish-2/before.json",
+      "bytes": 9736077,
+      "sha256": "56a15f9c692c87ce6cf55111afd44ae658a076c236a3491acba6b39d1abea274"
+    },
+    {
+      "path": "native/p3-water-backing-finish-2/result.json",
+      "source": "gates/mcp/p3-water-backing-finish-2/result.json",
+      "bytes": 1288,
+      "sha256": "d0fbd012bcdf292fff3cd04572a3f6aec5a27ab3d96cb5068b36fbaebfa0905d"
+    },
+    {
+      "path": "native/p3-water-backing-match-2/after.json",
+      "source": "gates/mcp/p3-water-backing-match-2/after.json",
+      "bytes": 9736085,
+      "sha256": "d0ec796965722dfbf51efea5c900d521c6daa2039ffdf0f044f47fcdc0aa363d"
+    },
+    {
+      "path": "native/p3-water-backing-match-2/before.json",
+      "source": "gates/mcp/p3-water-backing-match-2/before.json",
+      "bytes": 9736077,
+      "sha256": "56a15f9c692c87ce6cf55111afd44ae658a076c236a3491acba6b39d1abea274"
+    },
+    {
+      "path": "native/p3-water-backing-match-2/result.json",
+      "source": "gates/mcp/p3-water-backing-match-2/result.json",
+      "bytes": 1287,
+      "sha256": "5f430364c118f2582a0134ef4b55925f81b9d64a544f356d90f49c900e988093"
+    },
+    {
+      "path": "native/p3-water-backing-restore-2/after.json",
+      "source": "gates/mcp/p3-water-backing-restore-2/after.json",
+      "bytes": 9736077,
+      "sha256": "56a15f9c692c87ce6cf55111afd44ae658a076c236a3491acba6b39d1abea274"
+    },
+    {
+      "path": "native/p3-water-backing-restore-2/before.json",
+      "source": "gates/mcp/p3-water-backing-restore-2/before.json",
+      "bytes": 9736085,
+      "sha256": "d0ec796965722dfbf51efea5c900d521c6daa2039ffdf0f044f47fcdc0aa363d"
+    },
+    {
+      "path": "native/p3-water-backing-restore-2/result.json",
+      "source": "gates/mcp/p3-water-backing-restore-2/result.json",
+      "bytes": 1293,
+      "sha256": "76ee03f288fe310ac25c5f3a84cf844d24775fa58ec02dc6cd9cceae8656e086"
+    },
+    {
+      "path": "native/p3-water-grid-apply-1/after.json",
+      "source": "gates/mcp/p3-water-grid-apply-1/after.json",
+      "bytes": 9736132,
+      "sha256": "f965e7621fc85325317a8924a0fdc2d286cff877101e32799f10817424a94142"
+    },
+    {
+      "path": "native/p3-water-grid-apply-1/before.json",
+      "source": "gates/mcp/p3-water-grid-apply-1/before.json",
+      "bytes": 9736077,
+      "sha256": "166be46308c018a23514c195ac0750a371adfd72ba42d9e2db314a9366663a01"
+    },
+    {
+      "path": "native/p3-water-grid-apply-1/native-geometry.json",
+      "source": "gates/mcp/p3-water-grid-apply-1/native-geometry.json",
+      "bytes": 32316542,
+      "sha256": "61f5cb65abbededae7989d39f6e24e2ade6cf8da7a723e52927972f0617796b8"
+    },
+    {
+      "path": "native/p3-water-grid-apply-1/result.json",
+      "source": "gates/mcp/p3-water-grid-apply-1/result.json",
+      "bytes": 296594,
+      "sha256": "a7b0038d67a3eb4461ab68bd4616eda2aa7a208b02882f59dd1482baf664f4c5"
+    },
+    {
+      "path": "native/p3-water-grid-begin-1/after.json",
+      "source": "gates/mcp/p3-water-grid-begin-1/after.json",
+      "bytes": 9736077,
+      "sha256": "166be46308c018a23514c195ac0750a371adfd72ba42d9e2db314a9366663a01"
+    },
+    {
+      "path": "native/p3-water-grid-begin-1/before.json",
+      "source": "gates/mcp/p3-water-grid-begin-1/before.json",
+      "bytes": 9736077,
+      "sha256": "166be46308c018a23514c195ac0750a371adfd72ba42d9e2db314a9366663a01"
+    },
+    {
+      "path": "native/p3-water-grid-begin-1/native-geometry.json",
+      "source": "gates/mcp/p3-water-grid-begin-1/native-geometry.json",
+      "bytes": 32316542,
+      "sha256": "61f5cb65abbededae7989d39f6e24e2ade6cf8da7a723e52927972f0617796b8"
+    },
+    {
+      "path": "native/p3-water-grid-begin-1/result.json",
+      "source": "gates/mcp/p3-water-grid-begin-1/result.json",
+      "bytes": 296541,
+      "sha256": "6ab074114b38c336fe8f9af0c61ee6bf7394b43c8dc3fe0d10b567cd144de2c3"
+    },
+    {
+      "path": "native/p3-water-grid-final-inspect-1/receipt.json",
+      "source": "gates/mcp/p3-water-grid-final-inspect-1/receipt.json",
+      "bytes": 1650,
+      "sha256": "403153045e82114b04078bc004a9b6ed3244c4db506fa62257f8d53c95d3a0a5"
+    },
+    {
+      "path": "native/p3-water-grid-finish-1/after.json",
+      "source": "gates/mcp/p3-water-grid-finish-1/after.json",
+      "bytes": 9736077,
+      "sha256": "166be46308c018a23514c195ac0750a371adfd72ba42d9e2db314a9366663a01"
+    },
+    {
+      "path": "native/p3-water-grid-finish-1/before.json",
+      "source": "gates/mcp/p3-water-grid-finish-1/before.json",
+      "bytes": 9736077,
+      "sha256": "166be46308c018a23514c195ac0750a371adfd72ba42d9e2db314a9366663a01"
+    },
+    {
+      "path": "native/p3-water-grid-finish-1/native-geometry.json",
+      "source": "gates/mcp/p3-water-grid-finish-1/native-geometry.json",
+      "bytes": 32316542,
+      "sha256": "61f5cb65abbededae7989d39f6e24e2ade6cf8da7a723e52927972f0617796b8"
+    },
+    {
+      "path": "native/p3-water-grid-finish-1/result.json",
+      "source": "gates/mcp/p3-water-grid-finish-1/result.json",
+      "bytes": 296544,
+      "sha256": "c3a03262c01ec7dbe7f18a9097578511ade845a4ccbdad011e9b46b8a57ea13f"
+    },
+    {
+      "path": "native/p3-water-grid-import-1/after.json",
+      "source": "gates/mcp/p3-water-grid-import-1/after.json",
+      "bytes": 9736077,
+      "sha256": "871f1eae18a311cdb051724f37c1db05d14ef62444e37b22ce36f6688e1cf85e"
+    },
+    {
+      "path": "native/p3-water-grid-import-1/before.json",
+      "source": "gates/mcp/p3-water-grid-import-1/before.json",
+      "bytes": 9736077,
+      "sha256": "871f1eae18a311cdb051724f37c1db05d14ef62444e37b22ce36f6688e1cf85e"
+    },
+    {
+      "path": "native/p3-water-grid-import-1/native-geometry.json",
+      "source": "gates/mcp/p3-water-grid-import-1/native-geometry.json",
+      "bytes": 32316542,
+      "sha256": "61f5cb65abbededae7989d39f6e24e2ade6cf8da7a723e52927972f0617796b8"
+    },
+    {
+      "path": "native/p3-water-grid-import-1/result.json",
+      "source": "gates/mcp/p3-water-grid-import-1/result.json",
+      "bytes": 297798,
+      "sha256": "6d02cfef577a952080ee280c53b745d866b0af058c0bc47019446ab494514a8a"
+    },
+    {
+      "path": "native/p3-water-grid-inspect-1/receipt.json",
+      "source": "gates/mcp/p3-water-grid-inspect-1/receipt.json",
+      "bytes": 1638,
+      "sha256": "7024e06e46360c9ff33e2a581982cc9d85dc9a24700fdf04f0ae083c4b4a5058"
+    },
+    {
+      "path": "native/p3-water-grid-preflight-1/before.json",
+      "source": "gates/mcp/p3-water-grid-preflight-1/before.json",
+      "bytes": 9736077,
+      "sha256": "871f1eae18a311cdb051724f37c1db05d14ef62444e37b22ce36f6688e1cf85e"
+    },
+    {
+      "path": "native/p3-water-grid-preflight-1/result.json",
+      "source": "gates/mcp/p3-water-grid-preflight-1/result.json",
+      "bytes": 149053,
+      "sha256": "4e95252651452fa47ac00eb9bd44167f03b2bff4fb2f0e99009f27a110163a77"
+    },
+    {
+      "path": "native/p3-water-grid-preflight-2/after.json",
+      "source": "gates/mcp/p3-water-grid-preflight-2/after.json",
+      "bytes": 9736077,
+      "sha256": "871f1eae18a311cdb051724f37c1db05d14ef62444e37b22ce36f6688e1cf85e"
+    },
+    {
+      "path": "native/p3-water-grid-preflight-2/before.json",
+      "source": "gates/mcp/p3-water-grid-preflight-2/before.json",
+      "bytes": 9736077,
+      "sha256": "871f1eae18a311cdb051724f37c1db05d14ef62444e37b22ce36f6688e1cf85e"
+    },
+    {
+      "path": "native/p3-water-grid-preflight-2/result.json",
+      "source": "gates/mcp/p3-water-grid-preflight-2/result.json",
+      "bytes": 297079,
+      "sha256": "56f1a2c3b97793fd5f95e47642438ca1ca63216c05f56168b1fc7df0860f9f1c"
+    },
+    {
+      "path": "native/p3-water-grid-restore-1/after.json",
+      "source": "gates/mcp/p3-water-grid-restore-1/after.json",
+      "bytes": 9736077,
+      "sha256": "166be46308c018a23514c195ac0750a371adfd72ba42d9e2db314a9366663a01"
+    },
+    {
+      "path": "native/p3-water-grid-restore-1/before.json",
+      "source": "gates/mcp/p3-water-grid-restore-1/before.json",
+      "bytes": 9736132,
+      "sha256": "f965e7621fc85325317a8924a0fdc2d286cff877101e32799f10817424a94142"
+    },
+    {
+      "path": "native/p3-water-grid-restore-1/native-geometry.json",
+      "source": "gates/mcp/p3-water-grid-restore-1/native-geometry.json",
+      "bytes": 32316542,
+      "sha256": "61f5cb65abbededae7989d39f6e24e2ade6cf8da7a723e52927972f0617796b8"
+    },
+    {
+      "path": "native/p3-water-grid-restore-1/result.json",
+      "source": "gates/mcp/p3-water-grid-restore-1/result.json",
+      "bytes": 296600,
+      "sha256": "2c74a1fcf7d41dc0c4dc1b2b87db61a4b5176ca264e7f28619d6fc7daafa535a"
+    },
+    {
+      "path": "native/p3-water-grid-scene-inspect-1/receipt.json",
+      "source": "gates/mcp/p3-water-grid-scene-inspect-1/receipt.json",
+      "bytes": 1650,
+      "sha256": "c02c82148b5d7ac6998955261c0d9013026321d19adb8c39b32bb99529f30ea9"
+    },
+    {
+      "path": "source/scripts/game/archive_water_backing.py",
+      "source": "scripts/game/archive_water_backing.py",
+      "bytes": 4210,
+      "sha256": "9c99b9cc3a0bc2d41bf177e52e1aea22e72073b196d3ad7b1e5d1a698c745221"
+    },
+    {
+      "path": "source/scripts/game/assign_production_cockpit.py",
+      "source": "scripts/game/assign_production_cockpit.py",
+      "bytes": 19276,
+      "sha256": "795426f2b1b90c4e705b4d3229328218f52fd04d1dc30551ce68bd320f254359"
+    },
+    {
+      "path": "source/scripts/game/author_water_backing.py",
+      "source": "scripts/game/author_water_backing.py",
+      "bytes": 5150,
+      "sha256": "d5e466f8fdb67e6687e83d89347cb7d02e1d3e4008039191aeb8157df76b778e"
+    },
+    {
+      "path": "source/scripts/game/import_cockpit_close.py",
+      "source": "scripts/game/import_cockpit_close.py",
+      "bytes": 22894,
+      "sha256": "f81f72f92e118561ba98c006641390a33e87d6fb9f76290d6d5c14441de6a31b"
+    },
+    {
+      "path": "source/scripts/game/import_s21.py",
+      "source": "scripts/game/import_s21.py",
+      "bytes": 34492,
+      "sha256": "1d1109035e06d6def2d0ea1993af888cf4464bcc6ed645a00d8904e45d00c701"
+    },
+    {
+      "path": "source/scripts/game/instruments/unreal_assets.py",
+      "source": "scripts/game/instruments/unreal_assets.py",
+      "bytes": 7514,
+      "sha256": "a96f60c51cbac7cd49e14cc453c782bff8f79a3949f5ecf8af780c53ad92c97d"
+    },
+    {
+      "path": "source/scripts/game/make_navigation_scene.py",
+      "source": "scripts/game/make_navigation_scene.py",
+      "bytes": 38105,
+      "sha256": "164f8a1c92c77886031cadec55b848a5d76f210705053af1af64f5e01a031192"
+    },
+    {
+      "path": "source/scripts/game/navigation_scene_contract.py",
+      "source": "scripts/game/navigation_scene_contract.py",
+      "bytes": 10841,
+      "sha256": "23e1152e0a56067da3ce95e83db46c77f22a9731b9cf3b9542e67b3890c9d2d2"
+    },
+    {
+      "path": "source/scripts/game/water_backing_grid.json",
+      "source": "scripts/game/water_backing_grid.json",
+      "bytes": 701,
+      "sha256": "b3088ef5a0859cdf10f5dee94f3264b889c4ab7b639dc7dd27df5214e43deae1"
+    },
+    {
+      "path": "source/scripts/game/water_backing_grid.py",
+      "source": "scripts/game/water_backing_grid.py",
+      "bytes": 16774,
+      "sha256": "ad129feebeae4c6a5c9e0b1a3be8a287473ff19116cbe12fbce3fdfabda5ca43"
+    },
+    {
+      "path": "source/scripts/game/water_backing_probe.py",
+      "source": "scripts/game/water_backing_probe.py",
+      "bytes": 7322,
+      "sha256": "29cabfc7d506954ae5ebc3659faaf5807c5d3634588afc2525015fc02b434873"
+    },
+    {
+      "path": "source/unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py",
+      "source": "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py",
+      "bytes": 88509,
+      "sha256": "38611ed201928e62c9119dc8eae47107be2ad7ecf05836f071523454ba52fa7e"
+    }
+  ],
+  "count": 147,
+  "bytes": 397403234,
+  "candidate_files": {
+    "artifacts/environment/water-backing-v1/SM_DeepOcean_Grid200.blend": "addf6d5a066f50ed150249262dbd731f6d1091b211f65a61b24d869988c241ad",
+    "artifacts/environment/water-backing-v1/SM_DeepOcean_Grid200.fbx": "a8b9075487bcc5da7c705edd0015b83cd5e4614020da076ed71087fc6462c0c3",
+    "artifacts/environment/water-backing-v1/expected.json": "7f847e15152cd671a73ba20214ce3b3dd5e632d2701c238f351fec0503c0c60f",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Environment/WaterBacking_V1/SM_DeepOcean_Grid200.uasset": "660b436196c04fc56296c9e99b98b4dba43983ce88183a9401997e3504622993"
+  },
+  "production_map_sha256": "91038c1c25f7949ea5dab32387716957440834c92b68ed5bb50577de768f3625",
+  "decision": "Both scene controls restored. Candidate grid saved only as unused diagnostic asset. Water visual campaign PARKED3/3.",
+  "whole_game_acceptance": false
+}

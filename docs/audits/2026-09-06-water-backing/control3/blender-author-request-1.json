@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib.util; s = importlib.util.spec_from_file_location('author_water_backing', 'C:/Users/User/Desktop/seaplane-vr-game/scripts/game/author_water_backing.py'); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); result = m.main()"
+  }
+}

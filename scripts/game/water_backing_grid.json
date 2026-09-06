@@ -1,0 +1,14 @@
+{
+  "schema": "water-backing-grid-v1",
+  "name": "SM_DeepOcean_Grid200",
+  "destination": "/Game/SeaplaneVR/Environment/WaterBacking_V1",
+  "source_directory": "artifacts/environment/water-backing-v1",
+  "side_metres": 1.0,
+  "subdivisions": 200,
+  "material": "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean",
+  "production_map_sha256": "91038c1c25f7949ea5dab32387716957440834c92b68ed5bb50577de768f3625",
+  "geometry_tolerance_cm": 0.001,
+  "uv_tolerance": 0.0006,
+  "normal_tolerance": 0.001,
+  "note": "Pass3.E control3. Subdivide the opaque render-only backing, preserving native Engine Plane affine UVs, footprint, depth and material. No global fog or water physics changes."
+}

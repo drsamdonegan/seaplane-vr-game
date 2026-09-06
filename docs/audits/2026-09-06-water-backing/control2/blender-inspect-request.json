@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy, os; result = {\"pid\": os.getpid(), \"path\": bpy.data.filepath, \"saved\": bpy.data.is_saved, \"dirty\": bpy.data.is_dirty, \"objects\": [{\"name\": o.name, \"type\": o.type} for o in bpy.data.objects]}"
+  }
+}

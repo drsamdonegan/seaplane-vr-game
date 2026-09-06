@@ -7,7 +7,11 @@ with all 30 automated tests passing. The subsequent [current campaign audit](aud
 revalidated recovery and passed a rendered isolated takeoff/circuit/engine-off landing.
 The later [dock wood audit](audits/2026-09-06-dock-wood/README.md) saves five material assets
 and applies them to 13 pier/gangway render components; a fresh editor verifies the complete
-scene. Current map is `91038c1c…`. The package and runtime receipts predate this Content edit:
+scene. The subsequent [water backing controls](audits/2026-09-06-water-backing/README.md)
+reject a material match and a subdivided backing assignment: the square boundary persists.
+The original scene is restored; one unused diagnostic grid asset is retained. Pass3 water
+visual work is parked3/3 and the queue advances to vegetation. Current map is `91038c1c…`.
+The package and runtime receipts predate these Content additions:
 post-wood host-only aggregation is 13 PASS / 44 FAIL / 72 SKIP, with the earlier 30 native
 test passes and all five selected campaigns unverified against the changed Content.
 No new native runtime regression or full suite is implied. Current static views remain

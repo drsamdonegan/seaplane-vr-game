@@ -775,6 +775,36 @@ def _run(operation, run_id, bundle_id="", cleanup_run_id="", cleanup_receipt_sha
 class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
+    def water_backing_grid(mode: str, run_id: str) -> str:
+        """Fixed backing grid PREFLIGHT/IMPORT/BEGIN/APPLY/RESTORE/SAVE/AUDIT/FINISH; explicit native geometry, scene and saved-content checks."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_water_backing_grid', SCRIPT_ROOT / 'water_backing_grid.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def water_backing_probe(mode: str, run_id: str) -> str:
+        """BEGIN/MATCH/RESTORE/FINISH fixed unsaved backing material control; native Game View and complete world checks. No save or runtime acceptance."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_water_backing_probe', SCRIPT_ROOT / 'water_backing_probe.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def dock_wood_scene(mode: str, run_id: str) -> str:
         """PREFLIGHT/APPLY/fresh AUDIT13 dock render materials; RESTORE_VIEW restores the preflight viewport flag. Preserve other scene/content."""
         _identifier(run_id)
