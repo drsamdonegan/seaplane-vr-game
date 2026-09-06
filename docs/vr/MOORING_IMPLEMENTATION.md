@@ -1,6 +1,7 @@
 # Compliant mooring implementation
 
-Status, 7 September 2026: native mechanical primitives pass. The production journey
+Status, 7 September 2026: native mechanical primitives and the separate adapter
+request/acknowledgement/completion barrier pass. The production journey
 still uses `DockTransitionFixture`, a fully locked constraint against the world.
 `AMooringZone`, `UMooringComponent`, queued player capture/release and compliant
 recovery are not implemented. This checkpoint does not complete section 9.7 of the
@@ -33,6 +34,22 @@ does not. See the [checkpoint audit](../audits/2026-09-07-mooring-primitives/REA
 
 ## Live production finding
 
+The subsequent [adapter bridge audit](../audits/2026-09-07-mooring-bridge/README.md)
+adds a semantic capture/release edge to a new neutral epoch in the existing bounded
+SPSC queue. Completed output carries a body-generation/epoch/sequence/kind token.
+The adapter permits application only after the acknowledged frame, once per token;
+explicit game-thread completion is required before neutral resume. Ordinary reset,
+rejected publication, output faults and retirement revoke permission. The callback
+only handles POD state and continues passive forces; it never touches a joint/zone.
+
+Native adapter tests complete100 tokens across repeated integration substeps, plus
+one cancellation, one rejected-publication case and one retirement. This uses the
+isolated scene's explicit external frames. It does not exercise the production
+component tick order, scene capture, fade or a physical joint during those100 events.
+`USeaplaneFlightModelComponent` still needs the semantic ingress/hold/completion path,
+followed by actual player/zone/recovery integration. Its ordinary reset path continues
+to pass the broader suite. Current compiled proof is recorded in the bridge audit.
+
 Fresh Unreal MCP simulation PID12652 observes 1,400 kg with the exact authored COM
 and principal frame and native conditioning disabled. The old dock constraint has
 all six axes locked, a null second body, and its own mass conditioning/projection
@@ -48,11 +65,12 @@ No saved pose, map, aircraft data or geometry changed in this checkpoint.
 
 ## Integration order and exits
 
-1. Add a monotonic semantic capture/release request to the existing bounded POD
-   command bridge. Record body generation, input epoch, request sequence and the
-   completed acknowledgement. A reset, owner/focus loss, body recreation or retired
-   callback cancels pending work. Test one event across repeated substeps, stale
-   generations, queue pressure and cancellation. Do not invoke a UObject in Chaos.
+1. The bounded adapter token protocol is implemented and tested. Add its production
+   `USeaplaneFlightModelComponent` ingress, pending hold and completion path, then
+   exercise actual tick scheduling. Record body generation, input epoch, request
+   sequence and completed acknowledgement. Map owner/focus loss and body recreation
+   to cancellation; never pass a UObject into the solver. The component must not
+   publish its ordinary neutral resume while a scene transition is still pending.
 2. Add the native zone with a level anchor, actual collisionless kinematic sphere
    and approach/clearance volumes. Add a component owning the one reusable joint
    and pending operation. Validate live authored mass including conditioning,

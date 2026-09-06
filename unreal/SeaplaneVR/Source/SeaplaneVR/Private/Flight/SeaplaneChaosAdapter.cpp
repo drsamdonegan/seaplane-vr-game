@@ -221,6 +221,8 @@ private:
         Pending.Epoch = Commands.Epoch;
         Pending.InputSequence = Commands.LastSequence;
         Pending.ResetAckSequence = Commands.ResetAckSequence;
+        Pending.Transition = Commands.Transition;
+        Pending.TransitionCount = Commands.TransitionCount;
         Pending.DiscardedOldEpoch = Commands.DiscardedOldEpoch;
         Pending.bWaitingForResume = Commands.bWaitingForResume;
         Pending.Faults = Commands.Faults;
@@ -299,6 +301,20 @@ bool FSeaplaneChaosAdapter::ReadAfterPhysics_External(uint64 ExternalFrame, FSte
         Latest.Faults |= Bits(EFault::OutputOverflow);
     if (bRead) ResetFence.ObserveAfterPhysics(Latest, ExternalFrame);
     return bRead;
+}
+
+bool FSeaplaneChaosAdapter::CanApplyTransition_External(const FGameThreadTransitionToken& Token, uint64 ExternalFrame) const
+{
+    check(IsInGameThread());
+    return Callback && Buffers && !Buffers->Lifetime.Stopped.load(std::memory_order_acquire)
+        && !Buffers->Lifetime.ProducerFaults.load(std::memory_order_acquire)
+        && Token.BodyGeneration == Generation && Token.Epoch == PublishedEpoch
+        && ResetFence.CanApplyTransition(Token, ExternalFrame);
+}
+bool FSeaplaneChaosAdapter::CompleteTransition_External(const FGameThreadTransitionToken& Token, uint64 ExternalFrame)
+{
+    check(IsInGameThread());
+    return CanApplyTransition_External(Token, ExternalFrame) && ResetFence.CompleteTransition(Token, ExternalFrame);
 }
 
 #if WITH_DEV_AUTOMATION_TESTS

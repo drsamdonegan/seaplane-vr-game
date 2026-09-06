@@ -56,6 +56,13 @@ fade, settled berth clearance and compliant recovery remain unimplemented; follo
 changed, all seven selected rendered campaigns are historical/unverified against
 this checkpoint. Retain their outcomes and caps; do not launch a fourth flight.
 
+The later [mooring bridge audit](audits/2026-09-07-mooring-bridge/README.md) implements
+the bounded POD semantic edge and explicit next-frame completion barrier in the
+existing Chaos adapter. Native100 token completions plus cancellation, rejected
+publication and retirement controls pass; broad27/27 are clean. This is adapter
+protocol evidence. The flight component, player, zone, actual scene application
+and compliant recovery are still to be connected; the saved rigid fixture remains.
+
 Current production map is `11301bda…`. Recent canopy normals/palette/culling, dock
 materials, gangway and instrument work are retained. The environment still falls
 below the reference target. Neither mandatory milestone is accepted: there is no

@@ -124,6 +124,7 @@ bool FSeaplaneBridgeBarrierTest::RunTest(const FString& Parameters)
     const auto Resume = Packet(ECommandKind::ResumeNeutral, 2, 5);
     TestFalse(TEXT("No resume before physics acknowledgement"), Fence.CanResume(Resume, 100));
     FStepOutput Output;
+    Output.BodyGeneration = 7;
     Output.Epoch = 2; Output.ResetAckSequence = 4; Output.bWaitingForResume = true;
     Fence.ObserveAfterPhysics(Output, 100);
     TestFalse(TEXT("Pre-integration output is not completion evidence"), Fence.CanResume(Resume, 101));
@@ -134,6 +135,54 @@ bool FSeaplaneBridgeBarrierTest::RunTest(const FString& Parameters)
     TestFalse(TEXT("Same-frame resume rejected"), Fence.CanResume(Resume, 100));
     TestTrue(TEXT("Following frame may publish neutral resume"), Fence.CanResume(Resume, 101));
     TestFalse(TEXT("Different epoch does not inherit acknowledgement"), Fence.CanResume(Packet(ECommandKind::ResumeNeutral, 3, 6), 101));
+    // The semantic edge is consumed once, while every completed substep repeats
+    // its token. Repetition is observation, never a second game-thread operation.
+    FCommandConsumer Consumer(7);
+    uint64 Sequence=0;
+    for (uint64 Event=1;Event<=100;++Event)
+    {
+        auto Edge=Packet(ECommandKind::Reset,Event,++Sequence);
+        Edge.TransitionKind=Event%2 ? EGameThreadTransition::MooringCapture : EGameThreadTransition::MooringRelease;
+        Edge.TransitionSequence=Event;
+        TestTrue(TEXT("Neutral semantic edge consumed once"),Consumer.Consume(Edge,1));
+        FResetPublicationFence SemanticFence;
+        FStepOutput Ack;
+        Ack.BodyGeneration=7;Ack.Epoch=Event;Ack.ResetAckSequence=Edge.Sequence;
+        Ack.Transition=Consumer.Transition;Ack.TransitionCount=Consumer.TransitionCount;
+        Ack.bWaitingForResume=true;Ack.bPostIntegrateObserved=true;
+        SemanticFence.ObserveAfterPhysics(Ack,200);
+        for (int Step=0;Step<8;++Step)
+        {
+            SeaplaneFlightKernel::FCommand Neutral;
+            TestFalse(TEXT("Semantic reset holds controls neutral across substeps"),Consumer.Read(1+.005*Step,Neutral));
+            TestTrue(TEXT("Substeps neither replay nor increment transition events"),
+                IsNeutral(Neutral)&&Consumer.TransitionCount==Event&&Consumer.Transition.Matches(Ack.Transition));
+        }
+        const auto Rearm=Packet(ECommandKind::ResumeNeutral,Event,++Sequence);
+        TestFalse(TEXT("A solver acknowledgement cannot resume before scene application"),SemanticFence.CanResume(Rearm,201));
+        TestFalse(TEXT("Capture cannot apply in acknowledgement frame"),SemanticFence.CompleteTransition(Ack.Transition,200));
+        auto Wrong=Ack.Transition;++Wrong.BodyGeneration;
+        TestFalse(TEXT("Another body cannot use this transition token"),SemanticFence.CanApplyTransition(Wrong,201));
+        Wrong=Ack.Transition;++Wrong.Epoch;
+        TestFalse(TEXT("Another epoch cannot use this transition token"),SemanticFence.CanApplyTransition(Wrong,201));
+        Wrong=Ack.Transition;Wrong.Kind=EGameThreadTransition::None;
+        TestFalse(TEXT("Mismatched operation cannot use this token"),SemanticFence.CanApplyTransition(Wrong,201));
+        TestTrue(TEXT("Next frame may complete exactly the acknowledged transition"),SemanticFence.CompleteTransition(Ack.Transition,201));
+        TestFalse(TEXT("One completed semantic operation cannot apply twice"),SemanticFence.CompleteTransition(Ack.Transition,202));
+        TestTrue(TEXT("Only explicit completion permits neutral resume"),SemanticFence.CanResume(Rearm,201)&&Consumer.Consume(Rearm,1));
+    }
+    auto Invalid=Packet(ECommandKind::Continuous,101,++Sequence);
+    Invalid.TransitionKind=EGameThreadTransition::MooringCapture;Invalid.TransitionSequence=101;
+    TestFalse(TEXT("Semantic edge cannot hide in continuous controls"),IsPacketValid(Invalid));
+    Invalid.Kind=ECommandKind::Reset;Invalid.TransitionSequence=0;
+    TestFalse(TEXT("Semantic edge requires a monotonic identity"),IsPacketValid(Invalid));
+    Invalid.TransitionKind=EGameThreadTransition::None;Invalid.TransitionSequence=101;
+    TestFalse(TEXT("Ordinary packets cannot smuggle a transition identity"),IsPacketValid(Invalid));
+    Invalid.TransitionKind=EGameThreadTransition::MooringCapture;
+    TestFalse(TEXT("Expired semantic request cannot be acknowledged later"),Consumer.Consume(Invalid,1.21));
+    TestEqual(TEXT("Expired edge does not increment actual event count"),Consumer.TransitionCount,uint64(100));
+    TestTrue(TEXT("New ordinary reset cancels pending semantic state"),Consumer.Consume(Packet(ECommandKind::Reset,102,++Sequence),1));
+    TestTrue(TEXT("Cancellation clears token without inventing another event"),!Consumer.Transition.IsValid()&&Consumer.TransitionCount==100);
     return true;
 }
 

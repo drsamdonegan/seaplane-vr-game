@@ -44,6 +44,18 @@ private:
 };
 
 enum class ECommandKind : std::uint8_t { Reset, ResumeNeutral, Continuous };
+enum class EGameThreadTransition : std::uint8_t { None, MooringCapture, MooringRelease };
+inline bool IsMooringTransition(EGameThreadTransition Kind) noexcept
+{ return Kind == EGameThreadTransition::MooringCapture || Kind == EGameThreadTransition::MooringRelease; }
+struct FGameThreadTransitionToken
+{
+    std::uint64_t BodyGeneration = 0, Epoch = 0, Sequence = 0;
+    EGameThreadTransition Kind = EGameThreadTransition::None;
+    bool IsValid() const noexcept { return BodyGeneration && Epoch && Sequence && IsMooringTransition(Kind); }
+    bool Matches(const FGameThreadTransitionToken& Other) const noexcept
+    { return BodyGeneration == Other.BodyGeneration && Epoch == Other.Epoch && Sequence == Other.Sequence && Kind == Other.Kind; }
+};
+static_assert(std::is_trivially_copyable_v<FGameThreadTransitionToken>);
 enum class EFault : std::uint32_t
 {
     None = 0, InvalidCommand = 1u << 0, WrongBody = 1u << 1,
@@ -63,6 +75,10 @@ struct FCommandPacket
     double SampleSimulationTimeSeconds = 0;
     double ValidUntilSimulationTimeSeconds = 0;
     ECommandKind Kind = ECommandKind::Reset;
+    // A semantic edge is carried only by a new neutral epoch. No UObject or joint
+    // identity crosses this queue; completed output returns a generation-bound token.
+    EGameThreadTransition TransitionKind = EGameThreadTransition::None;
+    std::uint64_t TransitionSequence = 0;
     SeaplaneFlightKernel::FCommand Controls{};
 };
 static_assert(std::is_trivially_copyable_v<FCommandPacket>);
@@ -83,6 +99,8 @@ inline bool IsPacketValid(const FCommandPacket& P, double MaximumCommandAgeSecon
         && std::isfinite(C.Yaw) && std::abs(C.Yaw) <= 1
         && std::isfinite(C.Throttle) && C.Throttle >= 0 && C.Throttle <= 1
         && std::isfinite(C.PitchTrimRate) && std::abs(C.PitchTrimRate) <= 1
+        && ((P.TransitionKind == EGameThreadTransition::None && P.TransitionSequence == 0)
+            || (IsMooringTransition(P.TransitionKind) && P.TransitionSequence && P.Kind == ECommandKind::Reset))
         && (P.Kind == ECommandKind::Continuous
             || ((P.Kind == ECommandKind::Reset || P.Kind == ECommandKind::ResumeNeutral) && IsNeutral(C)));
 }
@@ -108,6 +126,15 @@ public:
         if (P.Kind == ECommandKind::Reset)
         {
             if (P.Epoch <= Epoch) { Fault(EFault::EpochMismatch); return false; }
+            if (P.TransitionSequence)
+            {
+                if (P.TransitionSequence <= LastTransitionSequence) { Fault(EFault::SequenceRegression); return false; }
+                if (SimulationTimeSeconds > P.ValidUntilSimulationTimeSeconds) { Fault(EFault::ExpiredCommand); return false; }
+                LastTransitionSequence = P.TransitionSequence;
+                ++TransitionCount;
+                Transition = {BodyGeneration, P.Epoch, P.TransitionSequence, P.TransitionKind};
+            }
+            else Transition = {}; // A normal reset cancels an uncommitted transition.
             Epoch = P.Epoch; ResetAckSequence = P.Sequence;
             Faults = 0; bWaitingForResume = true; Latest = P;
             return true;
@@ -135,6 +162,8 @@ public:
     }
     std::uint64_t BodyGeneration = 0, Epoch = 0, LastSequence = 0, ResetAckSequence = 0;
     std::uint64_t DiscardedOldEpoch = 0;
+    std::uint64_t LastTransitionSequence = 0, TransitionCount = 0;
+    FGameThreadTransitionToken Transition{};
     std::uint32_t Faults = 0;
     bool bWaitingForResume = true;
 private:
@@ -146,6 +175,8 @@ struct FStepOutput
 {
     std::uint64_t BodyGeneration = 0, Epoch = 0, InputSequence = 0, ResetAckSequence = 0;
     std::uint64_t CallbackSequence = 0, DiscardedOldEpoch = 0;
+    FGameThreadTransitionToken Transition{};
+    std::uint64_t TransitionCount = 0;
     double SimulationTimeSeconds = 0, DeltaSeconds = 0;
     std::uint32_t Faults = 0;
     bool bWaitingForResume = true, bAppliedForce = false, bPostIntegrateObserved = false;
@@ -164,14 +195,29 @@ class FResetPublicationFence
 public:
     void ObserveAfterPhysics(const FStepOutput& Output, std::uint64_t Frame) noexcept
     {
+        if (!Output.bPostIntegrateObserved || Output.Faults) { bTrusted = false; return; }
         if (Output.bPostIntegrateObserved && Output.bWaitingForResume && !Output.Faults
             && Output.ResetAckSequence && Output.Epoch > Epoch)
-        { Epoch = Output.Epoch; AcknowledgedFrame = Frame; }
+        {
+            Epoch = Output.Epoch; BodyGeneration = Output.BodyGeneration; AcknowledgedFrame = Frame;
+            Transition = Output.Transition; bTransitionCompleted = false; bTrusted = true;
+        }
     }
     bool CanResume(const FCommandPacket& Packet, std::uint64_t Frame) const noexcept
-    { return Packet.Epoch == Epoch && Epoch != 0 && Frame > AcknowledgedFrame; }
+    { return bTrusted && Packet.BodyGeneration == BodyGeneration && Packet.Epoch == Epoch && Epoch != 0
+        && Frame > AcknowledgedFrame && (Transition.Kind == EGameThreadTransition::None || bTransitionCompleted); }
+    bool CanApplyTransition(const FGameThreadTransitionToken& Token, std::uint64_t Frame) const noexcept
+    { return bTrusted && Token.IsValid() && Token.Matches(Transition) && !bTransitionCompleted && Frame > AcknowledgedFrame; }
+    bool CompleteTransition(const FGameThreadTransitionToken& Token, std::uint64_t Frame) noexcept
+    {
+        if (!CanApplyTransition(Token, Frame)) return false;
+        bTransitionCompleted = true;
+        return true;
+    }
 private:
-    std::uint64_t Epoch = 0, AcknowledgedFrame = 0;
+    std::uint64_t BodyGeneration = 0, Epoch = 0, AcknowledgedFrame = 0;
+    FGameThreadTransitionToken Transition{};
+    bool bTransitionCompleted = false, bTrusted = false;
 };
 
 struct FLifetimeState

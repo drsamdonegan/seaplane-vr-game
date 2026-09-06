@@ -38,6 +38,11 @@ public:
     // Call after the scene completion barrier in TG_PostPhysics. Consuming the reset ack
     // records this frame; ResumeNeutral is refused until a strictly later external frame.
     bool ReadAfterPhysics_External(uint64 ExternalFrame, SeaplanePhysicsBridge::FStepOutput& Latest);
+    // Only the next game-thread physics boundary may apply the acknowledged operation.
+    // Validate live ownership/clearance/fade there, perform the scene write, then complete.
+    // Completion enables neutral resume; it does not itself mutate any scene object.
+    bool CanApplyTransition_External(const SeaplanePhysicsBridge::FGameThreadTransitionToken& Token, uint64 ExternalFrame) const;
+    bool CompleteTransition_External(const SeaplanePhysicsBridge::FGameThreadTransitionToken& Token, uint64 ExternalFrame);
 #if WITH_DEV_AUTOMATION_TESTS
     // GT-only evidence drain: preserve each callback record for the execution spike.
     // Allocates only into the caller's external array, never on the solver thread.

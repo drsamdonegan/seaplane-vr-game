@@ -393,6 +393,83 @@ bool FSeaplaneChaosAdapterExecutionTest::RunTest(const FString& Parameters)
     if (!HasAnyErrors()) Cases.Add(MakeShared<FJsonValueObject>(RunCase(*this, 60.0f, true)));
     Report->SetArrayField(TEXT("cases"), Cases);
     TestEqual(TEXT("All four requested frame-interval scenarios executed"), Cases.Num(), 4);
+    // Real solver/queue token proof. This exercises the adapter's scene boundary,
+    // not a player fade, geometry sweep or actual mooring joint application.
+    if (!HasAnyErrors())
+    {
+        FAdapterWorld Probe(*this);
+        if (Probe.bReady && Probe.Arm())
+        {
+            uint64 Epoch=1, Events=0, Completed=0;
+            const auto PublishEdge=[&](EGameThreadTransition Kind)
+            {
+                FCommandPacket P;P.BodyGeneration=Probe.Generation;P.Epoch=++Epoch;P.Sequence=++Probe.Sequence;
+                P.Kind=ECommandKind::Reset;P.TransitionKind=Kind;
+                P.TransitionSequence=Kind==EGameThreadTransition::None?0:++Events;
+                P.SampleSimulationTimeSeconds=Probe.Scene->GetSolver()->GetSolverTime();
+                P.ValidUntilSimulationTimeSeconds=P.SampleSimulationTimeSeconds+.2;
+                TestTrue(TEXT("Actual semantic edge enters the bounded native queue"),Probe.Bridge.Publish_External(P,Probe.Frame+1));
+                return FGameThreadTransitionToken{Probe.Generation,Epoch,P.TransitionSequence,Kind};
+            };
+            for(int Event=0;Event<100&&!HasAnyErrors();++Event)
+            {
+                const auto Token=PublishEdge(Event%2?EGameThreadTransition::MooringRelease:EGameThreadTransition::MooringCapture);
+                TestFalse(TEXT("Queued edge alone is not a solver acknowledgement"),Probe.Bridge.CanApplyTransition_External(Token,Probe.Frame+1));
+                Probe.Tick(1.f/60.f);
+                TestTrue(TEXT("Semantic acknowledgement has actual integration observations"),Probe.Records.Num()>1);
+                for(const auto& Ack:Probe.Records)
+                    TestTrue(TEXT("Every native substep repeats one acknowledged event without replay"),
+                        Ack.bPostIntegrateObserved&&!Ack.Faults&&Ack.bWaitingForResume
+                        &&Ack.Transition.Matches(Token)&&Ack.TransitionCount==Events
+                        &&Ack.Kernel.Powerplant.Mode==SeaplanePowerplant::EMode::Off&&Ack.Kernel.Powerplant.Rpm==0);
+                TestFalse(TEXT("Native token cannot apply in its acknowledgement frame"),Probe.Bridge.CompleteTransition_External(Token,Probe.Frame));
+                auto Wrong=Token;++Wrong.BodyGeneration;
+                TestFalse(TEXT("Native token cannot cross body generations"),Probe.Bridge.CanApplyTransition_External(Wrong,Probe.Frame+1));
+                TestTrue(TEXT("Following external boundary accepts the exact token once"),Probe.Bridge.CompleteTransition_External(Token,Probe.Frame+1));
+                TestFalse(TEXT("Native completion cannot be replayed"),Probe.Bridge.CompleteTransition_External(Token,Probe.Frame+1));
+                FCommandPacket Resume;Resume.BodyGeneration=Probe.Generation;Resume.Epoch=Epoch;Resume.Sequence=++Probe.Sequence;
+                Resume.Kind=ECommandKind::ResumeNeutral;Resume.SampleSimulationTimeSeconds=Probe.Scene->GetSolver()->GetSolverTime();
+                Resume.ValidUntilSimulationTimeSeconds=Resume.SampleSimulationTimeSeconds+.2;
+                TestTrue(TEXT("Native neutral resume follows explicit GT token completion"),Probe.Bridge.Publish_External(Resume,Probe.Frame+1));
+                Probe.Tick(1.f/60.f);
+                TestTrue(TEXT("Resumed native callbacks retain exactly one event per request"),
+                    Probe.Records.Num()>0&&!Probe.Records.Last().Faults&&!Probe.Records.Last().bWaitingForResume
+                    &&Probe.Records.Last().TransitionCount==Events);
+                if(!HasAnyErrors())++Completed;
+            }
+            const auto Cancelled=PublishEdge(EGameThreadTransition::MooringCapture);
+            Probe.Tick(1.f/60.f);
+            TestTrue(TEXT("Cancellation negative control starts with an applicable token"),Probe.Bridge.CanApplyTransition_External(Cancelled,Probe.Frame+1));
+            PublishEdge(EGameThreadTransition::None);
+            TestFalse(TEXT("New reset publication immediately cancels stale transition permission"),Probe.Bridge.CanApplyTransition_External(Cancelled,Probe.Frame+1));
+            Probe.Tick(1.f/60.f);
+            TestTrue(TEXT("Solver observes cancellation without another semantic event"),
+                Probe.Records.Num()>0&&!Probe.Records.Last().Faults&&!Probe.Records.Last().Transition.IsValid()
+                &&Probe.Records.Last().TransitionCount==101);
+            const auto Faulted=PublishEdge(EGameThreadTransition::MooringCapture);
+            Probe.Tick(1.f/60.f);
+            TestTrue(TEXT("Producer-fault negative control starts with permission"),Probe.Bridge.CanApplyTransition_External(Faulted,Probe.Frame+1));
+            FCommandPacket Early;Early.BodyGeneration=Probe.Generation;Early.Epoch=Epoch;Early.Sequence=++Probe.Sequence;
+            Early.Kind=ECommandKind::ResumeNeutral;Early.SampleSimulationTimeSeconds=Probe.Scene->GetSolver()->GetSolverTime();
+            Early.ValidUntilSimulationTimeSeconds=Early.SampleSimulationTimeSeconds+.2;
+            TestFalse(TEXT("Native producer rejects resume before scene completion"),Probe.Bridge.Publish_External(Early,Probe.Frame+1));
+            TestFalse(TEXT("Rejected publication immediately revokes transition permission"),Probe.Bridge.CanApplyTransition_External(Faulted,Probe.Frame+1));
+            PublishEdge(EGameThreadTransition::None);Probe.Tick(1.f/60.f);
+            const auto Retired=PublishEdge(EGameThreadTransition::MooringRelease);
+            Probe.Tick(1.f/60.f);
+            TestTrue(TEXT("Retirement negative control starts with fresh permission"),Probe.Bridge.CanApplyTransition_External(Retired,Probe.Frame+1));
+            FSeaplaneRetirementTicket Ticket;
+            TestTrue(TEXT("Pending semantic operation permits normal callback retirement"),Probe.Bridge.BeginRetirement_External(*Probe.Scene,Ticket));
+            TestFalse(TEXT("Detached callback cannot authorize pending scene work"),Probe.Bridge.CanApplyTransition_External(Retired,Probe.Frame+1));
+            Probe.DestroyWorld();
+            TestTrue(TEXT("Semantic callback lifetime completes during scene destruction"),Ticket.IsRetired());
+            Report->SetNumberField(TEXT("semantic_transitions_completed"),Completed);
+            Report->SetNumberField(TEXT("semantic_transitions_cancelled"),1);
+            Report->SetNumberField(TEXT("semantic_transitions_producer_fault"),1);
+            Report->SetNumberField(TEXT("semantic_transitions_retired"),1);
+            AddInfo(FString::Printf(TEXT("MOORING_NATIVE_BRIDGE completed=%llu observed_events=%llu cancelled=1 producer_fault=1 retired=1 no_scene_application=true"),Completed,Events));
+        }
+    }
     // Queue register+remove before any callback has run, then destroy the world.
     if (!HasAnyErrors())
     {
