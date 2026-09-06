@@ -84,6 +84,7 @@ struct FTuningSnapshot
     float MaxPitchTrim = 0, PitchTrimPerSecond = 0; // normalized elevator bias; zero disables trim
     SeaplanePowerplant::FTuning Powerplant;
     FVec3 PropellerStationM;
+    FVec3 AeroMomentReferenceM;
     FVec3 HullHalfExtentM;
     std::uint32_t PanelCount = 0, CurveCount = 0;
     FPanel Panels[MaxPanels]{};

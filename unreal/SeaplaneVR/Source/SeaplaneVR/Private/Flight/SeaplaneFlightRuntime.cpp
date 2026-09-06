@@ -1,5 +1,6 @@
 #include "Flight/SeaplaneFlightModelComponent.h"
 #include "Flight/SeaplaneAircraftBodyComponent.h"
+#include "Flight/SeaplaneAircraftDataAsset.h"
 #include "Flight/SeaplaneFlightSnapshots.h"
 #include "Flight/FlightInputRouterComponent.h"
 #include "Components/PrimitiveComponent.h"
@@ -55,7 +56,11 @@ void USeaplaneFlightModelComponent::OnUnregister()
     // A component re-registration must Configure again before it can own a body.
     // Otherwise its removed pre-TermBody hook could be missing on the new run.
     bActivationFailed = true;
-    if (auto* Managed = Cast<USeaplaneAircraftBodyComponent>(Body)) Managed->BeforePhysicsStateDestroy.Remove(BodyDestroyHandle);
+    if (auto* Managed = Cast<USeaplaneAircraftBodyComponent>(Body))
+    {
+        Managed->BeforePhysicsStateDestroy.Remove(BodyDestroyHandle);
+        Managed->MassPropertiesChanged.Remove(MassChangedHandle);
+    }
     Super::OnUnregister();
 }
 void USeaplaneFlightModelComponent::OnWorldTearDown(UWorld* World)
@@ -109,8 +114,10 @@ bool USeaplaneFlightModelComponent::RegisterSolverPath()
     FString Error;
     Water = GetWorld()->GetSubsystem<UWaterSurfaceSubsystem>();
     const auto* Settings = GetDefault<UPhysicsSettings>();
+    const auto* Managed = Cast<USeaplaneAircraftBodyComponent>(Body);
     if (!Settings->bSubstepping || Settings->bTickPhysicsAsync || Settings->bSubsteppingAsync
         || Settings->MaxSubstepDeltaTime <= 0 || Settings->MaxSubsteps <= 0 || Settings->MaxSubsteps > 16
+        || !Managed || !Managed->VerifyMassProperties(Data->MassKg, Error)
         || !SeaplaneFlightSnapshots::CopyTuningOnGameThread(*Data, Tuning, Error)
         || !CopyFlatWater(Water, WaterSnapshot, Error)
         || !FMath::IsNearlyEqual(static_cast<double>(Body->GetMass()), static_cast<double>(Tuning.MassKg), 0.01))

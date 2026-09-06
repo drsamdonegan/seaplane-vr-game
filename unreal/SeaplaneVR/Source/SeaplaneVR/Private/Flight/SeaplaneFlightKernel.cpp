@@ -138,7 +138,7 @@ bool ValidateTuning(const FTuningSnapshot& D) noexcept
         D.MaxControlDeflectionDeg, D.MaxPitchTrim, D.PitchTrimPerSecond,
     };
     for (const float V : Values) if (!std::isfinite(V)) return false;
-    if (!SeaplanePowerplant::Validate(D.Powerplant) || !Finite(D.PropellerStationM)
+    if (!SeaplanePowerplant::Validate(D.Powerplant) || !Finite(D.PropellerStationM) || !Finite(D.AeroMomentReferenceM)
         || !Finite(D.HullHalfExtentM) || D.HullHalfExtentM.X<=0 || D.HullHalfExtentM.Y<=0 || D.HullHalfExtentM.Z<=0
         || D.MassKg<=0 || D.WingAreaM2<=0 || D.WingSpanM<=0 || D.WingChordM<=0
         || D.AirDensity<=0 || D.CLAlphaPerRad<=0 || D.CLMax<=0 || D.CD0<0 || D.InducedK<0
@@ -223,7 +223,7 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const SeaplanePowerplant
     const float Q=0.5f*D.AirDensity*V*V;
     const float Alpha=V>0.5f ? static_cast<float>(std::atan2(-Vb.Z,std::max(Vb.X,0.1))) : 0.0f;
     const float Beta=V>0.5f ? static_cast<float>(std::atan2(Vb.Y,std::max(Vb.X,0.1))) : 0.0f;
-    FVec3 ForceB{},MomentB{};
+    FVec3 ForceB{},MomentB{},AeroForceB{};
     const float Thrust=static_cast<float>(Powerplant.AppliedThrustN);
     ForceB=Add(ForceB,{Thrust,0,0});
     float Lift=0;
@@ -237,7 +237,8 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const SeaplanePowerplant
         const float Side=Q*D.WingAreaM2*D.CYBeta*Beta;
         FVec3 LiftDir=Cross(Vhat,{0,1,0});
         if (!Normalize(LiftDir)) LiftDir={0,0,1};
-        ForceB=Add(ForceB,Add(Sub(Scale(LiftDir,Lift),Scale(Vhat,Drag)),{0,Side,0}));
+        AeroForceB=Add(Sub(Scale(LiftDir,Lift),Scale(Vhat,Drag)),{0,Side,0});
+        ForceB=Add(ForceB,AeroForceB);
         const float Sb=D.WingAreaM2*D.WingSpanM, Sc=D.WingAreaM2*D.WingChordM;
         const float RateScaleB=D.WingSpanM/(2.0f*V), RateScaleC=D.WingChordM/(2.0f*V);
         const float dE=In.Pitch*Radians(D.MaxControlDeflectionDeg);
@@ -343,7 +344,8 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const SeaplanePowerplant
     Out.PowerplantTorqueBodyNm=Sub(Add(Cross(PropArm,{Powerplant.AppliedThrustN,0,0}),{Powerplant.MountReactionNm,0,0}),
         Cross(Wb,{Powerplant.AngularMomentumKgm2ps,0,0}));
     const FVec3 TorqueB=Add({D.RollTorqueSign*MomentB.X,D.PitchTorqueSign*MomentB.Y,D.YawTorqueSign*MomentB.Z},
-        Out.PowerplantTorqueBodyNm);
+        Add(Out.PowerplantTorqueBodyNm,
+            Cross(Sub(D.AeroMomentReferenceM,InverseRotate(Rotation,Sub(S.CenterOfMassWorldM,S.PositionWorldM))),AeroForceB)));
     Out.ForceWorldN=Add(Rotate(Rotation,ForceB),Out.HydroForceWorldN);
     Out.TorqueWorldNm=Add(Rotate(Rotation,TorqueB),Out.HydroTorqueWorldNm);
     Out.AirspeedMps=V; Out.AlphaRad=Alpha; Out.BetaRad=Beta; Out.ThrustN=Thrust; Out.LiftN=Lift;

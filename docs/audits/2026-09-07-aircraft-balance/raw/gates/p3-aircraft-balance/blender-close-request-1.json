@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import bpy,hashlib,json\nfrom pathlib import Path\np=Path(bpy.data.filepath)\nassert not bpy.data.is_dirty\nassert len(bpy.data.objects)==86\nh=hashlib.sha256(p.read_bytes()).hexdigest()\nassert h=='491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e'\nresult={'result':'PASS','path':str(p),'sha256':h,'dirty':bpy.data.is_dirty,'objects':len(bpy.data.objects)}\nPath('C:/Users/User/Desktop/seaplane-vr-game/gates/p3-aircraft-balance/blender-close-guard-1.json').write_text(json.dumps(result,indent=2))"
+  }
+}

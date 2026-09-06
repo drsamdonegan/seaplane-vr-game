@@ -132,6 +132,37 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
     }
     AddInfo(FString::Printf(TEXT("RUDDER_PROPWASH_KERNEL_PASS diameter_m=%.3f coverage=%.3f static_yaw_nm=%.6f"),
         Tuning.PropDiameterM,Tuning.RudderPropwashFraction,WashRight.TorqueWorldNm.Z));
+    // Moment reference identity with lift, drag, sideforce, thrust and a rotated body.
+    // Moving only the COM changes torque by -deltaCOM cross total force; moving
+    // only the aerodynamic reference changes torque by deltaReference cross aero force.
+    auto ReferenceTuning=Tuning; ReferenceTuning.CL0=.2f; ReferenceTuning.CD0=.035f;
+    ReferenceTuning.InducedK=.06f; ReferenceTuning.Cm0=.02f;
+    const FQuat ReferenceQ=FRotator(19,47,-23).Quaternion();
+    Kernel::FRigidState ReferenceState;
+    ReferenceState.RotationBodyToWorld={ReferenceQ.X,ReferenceQ.Y,ReferenceQ.Z,ReferenceQ.W};
+    ReferenceState.PositionWorldM={10,20,100}; ReferenceState.CenterOfMassWorldM=ReferenceState.PositionWorldM;
+    const FVector ReferenceV=ReferenceQ.RotateVector(FVector(40,3,-4));
+    ReferenceState.LinearVelocityWorldMps={ReferenceV.X,ReferenceV.Y,ReferenceV.Z};
+    const auto Vec=[](const Kernel::FVec3& V){return FVector(V.X,V.Y,V.Z);};
+    Kernel::FOutput AboutDatum,AboutCom,AboutOtherReference;
+    TestTrue(TEXT("Reference baseline evaluates with lift, drag, side force and thrust"),
+        Kernel::Evaluate(ReferenceState,{},LoadedProp,ReferenceTuning,DryWater,0,.01,AboutDatum));
+    const FVector DeltaComWorld=ReferenceQ.RotateVector(FVector(.3,-.2,.75));
+    ReferenceState.CenterOfMassWorldM={10+DeltaComWorld.X,20+DeltaComWorld.Y,100+DeltaComWorld.Z};
+    TestTrue(TEXT("Live COM shift applies physical cross product exactly once to all fixed-reference forces"),
+        Kernel::Evaluate(ReferenceState,{},LoadedProp,ReferenceTuning,DryWater,0,.01,AboutCom)
+        && Vec(AboutCom.ForceWorldN).Equals(Vec(AboutDatum.ForceWorldN),1e-8)
+        && (Vec(AboutCom.TorqueWorldNm)-Vec(AboutDatum.TorqueWorldNm)).Equals(
+            -FVector::CrossProduct(DeltaComWorld,Vec(AboutDatum.ForceWorldN)),1e-7));
+    ReferenceTuning.AeroMomentReferenceM={.1,.4,1.2};
+    const FVector DeltaReferenceWorld=ReferenceQ.RotateVector(FVector(.1,.4,1.2));
+    const FVector AeroForceWorld=Vec(AboutDatum.ForceWorldN)-ReferenceQ.RotateVector(FVector(250,0,0));
+    TestTrue(TEXT("Aerodynamic reference shift excludes propulsion and hydrostatics"),
+        Kernel::Evaluate(ReferenceState,{},LoadedProp,ReferenceTuning,DryWater,0,.01,AboutOtherReference)
+        && (Vec(AboutOtherReference.TorqueWorldNm)-Vec(AboutCom.TorqueWorldNm)).Equals(
+            FVector::CrossProduct(DeltaReferenceWorld,AeroForceWorld),1e-7));
+    ReferenceTuning.AeroMomentReferenceM.X=std::numeric_limits<double>::infinity();
+    TestFalse(TEXT("Nonfinite aerodynamic reference rejected"),Kernel::ValidateTuning(ReferenceTuning));
     auto* Router = NewObject<UFlightInputRouterComponent>(Actor);
     Actor->AddInstanceComponent(Router); Router->RegisterComponent();
     auto* Flight = NewObject<USeaplaneFlightModelComponent>(Actor);
@@ -307,6 +338,40 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
         Recreated.BodyGeneration>Reset.BodyGeneration && Flight->GetTelemetry().bCompletedPhysicsValid
         && !Flight->GetTelemetry().bControlsReady && Flight->GetTelemetry().ThrustN==0
         && Flight->GetTelemetry().PitchTrim==0 && Router->GetPitchTrimRate()==0);
+    // Actual component configuration and subsequent native body replacement must
+    // retain authored mass, retire the prior callback and require neutral acknowledgement.
+    Data->MassProperties.bEnabled=true; Data->MassProperties.ReferenceMassKg=1000;
+    Data->MassProperties.CenterOfMassBodyM=FVector(.1,-.2,.3);
+    Data->MassProperties.PrincipalInertiaKgm2=FVector(100,150,200);
+    Data->MassProperties.PrincipalAxesBody=FRotator(15,30,25).Quaternion();
+    Body->SetPhysicsLinearVelocity(FVector::ZeroVector);
+    Body->SetPhysicsAngularVelocityInRadians(FVector::ZeroVector);
+    Flight->Configure(Body,Data,Router,nullptr);
+    FString MassError;
+    TestTrue(TEXT("Flight Configure applies the data asset mass model"),Body->VerifyMassProperties(1000,MassError));
+    Tick(); Tick();
+    for(int32 Cycle=0;Cycle<3;++Cycle)
+    {
+        const uint64 Old=Flight->GetCompletedPhysicsStep().BodyGeneration;
+        if(Cycle==0) Body->RecreatePhysicsState();
+        else if(Cycle==1) Body->SetMassOverrideInKg(NAME_None,1000,true);
+        else TestTrue(TEXT("Spatial recovery supports an authored principal mass frame"),
+            Flight->ResetRigidStateForRecovery(FTransform(FRotator(0,65,0),FVector(400,-300,10000)),RecoveryReason));
+        TestTrue(TEXT("Mass change retires completed telemetry before another solver step"),
+            !Flight->GetTelemetry().bCompletedPhysicsValid && !Flight->GetTelemetry().bControlsReady
+            && Body->VerifyMassProperties(1000,MassError));
+        Tick();
+        TestTrue(TEXT("Full mass survives replacement with a new neutral completed generation"),
+            Flight->GetCompletedPhysicsStep().BodyGeneration==Old+1 && Flight->GetTelemetry().bCompletedPhysicsValid
+            && !Flight->GetTelemetry().bControlsReady && Flight->GetTelemetry().ThrustN==0);
+        Tick(); Tick();
+        TestTrue(TEXT("Full mass resumes without pending callback retirement or inherited motion"),
+            Flight->GetTelemetry().bControlsReady && Flight->GetPendingPhysicsRetirementCount()==0
+            && Body->VerifyMassProperties(1000,MassError)
+            && Body->GetPhysicsLinearVelocity().IsNearlyZero(.001)
+            && Body->GetPhysicsAngularVelocityInRadians().IsNearlyZero(1e-6));
+    }
+    AddInfo(TEXT("MASS_COMPONENT_LIFETIME_PASS configure recreate recalculate spatial_recovery neutral_ack"));
     TestTrue(TEXT("Component retirement detaches synchronously before world teardown"),Flight->RetirePhysics());
     Actor->Destroy();
     GEngine->DestroyWorldContext(World);

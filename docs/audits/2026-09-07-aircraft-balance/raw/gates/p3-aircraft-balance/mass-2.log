@@ -1,0 +1,92 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/07/26 01:41:33] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"schema\": \"measured-geometry-estimated-mass-v1\",\n    \"result\": \"DERIVED_UNAPPLIED_CANDIDATE\",\n    \"run_id\": \"blender-mass-2\",\n    \"source_sha256\": \"491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e\",\n    \"profile_sha256\": \"6db208f855c2fbf6096f2640ab74990d25664bc43533a109a2593e2fcca9b96d\",\n    \"script_sha256\": \"67bbcd18e5c17c8179045adc89b187ea14d875c7a37063f51a263750075bb72a\",\n    \"datum_profile_sha256\": \"eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46\",\n    \"source_physics_datum_cm\": [\n      0.0,\n      0.0,\n      15.000000953674316\n    ],\n    \"mass_kg\": 1400,\n    \"centre_of_mass_body_m\": [\n      0.007243640932828624,\n      2.9021501274460107e-7,\n      0.7497549441650512\n    ],\n    \"inertia_body_about_com_kg_m2\": [\n      [\n        4425.004672161357,\n        0.002770596434355986,\n        284.282089299212\n      ],\n      [\n        0.002770596434355986,\n        4015.065698721206,\n        0.008554314962920079\n      ],\n      [\n        284.282089299212,\n        0.008554314962920079,\n        6567.156550123025\n      ]\n    ],\n    \"principal_inertia_kg_m2\": [\n      4015.065698683796,\n      4387.91998499452,\n      6604.241237327269\n    ],\n    \"principal_axes_body_columns\": [\n      [\n        4.805310144418189e-6,\n        -0.9915984361360908,\n        -0.12935432512818407\n      ],\n      [\n        -0.9999999999844877,\n        -4.400596996967376e-6,\n        -3.4145363413395913e-6\n      ],\n      [\n        2.8166126414541637e-6,\n        0.1293543251425852,\n        -0.9915984361418552\n      ]\n    ],\n    \"principal_axes_quaternion_xyzw\": [\n      0.7056216482735272,\n      -0.7056183866359198,\n      -0.0458289186676855,\n      0.04583112635341877\n    ],\n    \"quaternion_reconstruction_max_kg_m2\": 1.4424737446172564e-12,\n    \"quadrature_max_m2\": 3.552713678800501e-15,\n    \"objects_preserved\": 86,\n    \"geometry_or_blend_mutated\": false,\n    \"whole_game_acceptance\": false,\n    \"limits\": [\n      \"Masses/distributions are estimates, not measured historical specifications\",\n      \"No runtime application, force-model acceptance, body impulse or flight test yet\"\n    ]\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "schema": "measured-geometry-estimated-mass-v1",
+      "result": "DERIVED_UNAPPLIED_CANDIDATE",
+      "run_id": "blender-mass-2",
+      "source_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+      "profile_sha256": "6db208f855c2fbf6096f2640ab74990d25664bc43533a109a2593e2fcca9b96d",
+      "script_sha256": "67bbcd18e5c17c8179045adc89b187ea14d875c7a37063f51a263750075bb72a",
+      "datum_profile_sha256": "eaa86b9dbcd8765bc68b90d6f83e28e8c328b37dccd105110098c444b1c41d46",
+      "source_physics_datum_cm": [
+        0.0,
+        0.0,
+        15.000000953674316
+      ],
+      "mass_kg": 1400,
+      "centre_of_mass_body_m": [
+        0.007243640932828624,
+        2.9021501274460107e-07,
+        0.7497549441650512
+      ],
+      "inertia_body_about_com_kg_m2": [
+        [
+          4425.004672161357,
+          0.002770596434355986,
+          284.282089299212
+        ],
+        [
+          0.002770596434355986,
+          4015.065698721206,
+          0.008554314962920079
+        ],
+        [
+          284.282089299212,
+          0.008554314962920079,
+          6567.156550123025
+        ]
+      ],
+      "principal_inertia_kg_m2": [
+        4015.065698683796,
+        4387.91998499452,
+        6604.241237327269
+      ],
+      "principal_axes_body_columns": [
+        [
+          4.805310144418189e-06,
+          -0.9915984361360908,
+          -0.12935432512818407
+        ],
+        [
+          -0.9999999999844877,
+          -4.400596996967376e-06,
+          -3.4145363413395913e-06
+        ],
+        [
+          2.8166126414541637e-06,
+          0.1293543251425852,
+          -0.9915984361418552
+        ]
+      ],
+      "principal_axes_quaternion_xyzw": [
+        0.7056216482735272,
+        -0.7056183866359198,
+        -0.0458289186676855,
+        0.04583112635341877
+      ],
+      "quaternion_reconstruction_max_kg_m2": 1.4424737446172564e-12,
+      "quadrature_max_m2": 3.552713678800501e-15,
+      "objects_preserved": 86,
+      "geometry_or_blend_mutated": false,
+      "whole_game_acceptance": false,
+      "limits": [
+        "Masses/distributions are estimates, not measured historical specifications",
+        "No runtime application, force-model acceptance, body impulse or flight test yet"
+      ]
+    }
+  },
+  "isError": false
+}

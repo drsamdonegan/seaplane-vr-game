@@ -131,7 +131,7 @@ private:
     TArray<FSeaplaneRetirementTicket> Retirements;
     SeaplaneWaterSync::FCompletedPhysicsStep CompletedStep{};
     SeaplanePhysicsBridge::FStepOutput LatestStep{};
-    FDelegateHandle BodyDestroyHandle, WorldTearDownHandle, DeactivatedHandle, ReactivatedHandle;
+    FDelegateHandle BodyDestroyHandle, MassChangedHandle, WorldTearDownHandle, DeactivatedHandle, ReactivatedHandle;
     uint64 BodyGeneration = 0, InputEpoch = 0, InputSequence = 0, ResetAckFrame = 0, ExternalFrame = 0;
     double FrozenSeaLevelM = 0, RunOriginSeconds = 0;
     bool bLegacyDiagnostic = false, bResetRequested = true, bResetPublished = false;

@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
 #include "Flight/SeaplanePowerplant.h"
+#include "Flight/SeaplaneMassProperties.h"
 #include "SeaplaneAircraftDataAsset.generated.h"
 
 // Effective volume and pressure-area samples. Positions describe the shaped keel, not
@@ -118,7 +119,8 @@ class SEAPLANEVR_API USeaplaneAircraftDataAsset : public UPrimaryDataAsset
 public:
     // ---- mass and geometry ----------------------------------------------------------------
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mass") float MassKg = 1400.0f;
-    // physics body box (the hull) half-extents, metres, centred on the CG
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mass") FSeaplaneMassProperties MassProperties;
+    // Collision box half-extents, metres about the body datum. The COM may differ.
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mass") FVector HullHalfExtentM = FVector(4.1f, 0.6f, 0.7f);
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Wing") float WingAreaM2 = 17.85f;   // 10.5 x 1.7
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Wing") float WingSpanM = 10.5f;
@@ -133,6 +135,9 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero") float InducedK = 0.06f;   // CD = CD0 + k CL^2
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero") float CYBeta = -0.5f;     // side force per rad of sideslip
 
+    // These aerodynamic coefficient moments are about this fixed body-space datum.
+    // The kernel shifts their resultant to the live COM with r cross F once.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero|Moments") FVector AeroMomentReferenceM = FVector::ZeroVector;
     // moments, non-dimensional, "nose-up / roll-right / yaw-right positive"
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero|Moments") float Cm0 = 0.02f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Aero|Moments") float CmAlpha = -0.8f;    // static pitch stability

@@ -1,6 +1,8 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Flight/SeaplaneChaosAdapter.h"
+#include <limits>
 #include "Flight/SeaplaneAircraftDataAsset.h"
+#include "Flight/SeaplaneAircraftBodyComponent.h"
 #include "Flight/SeaplaneFlightSnapshots.h"
 #include "Components/BoxComponent.h"
 #include "Dom/JsonObject.h"
@@ -78,7 +80,7 @@ TSharedRef<FJsonObject> SourceIdentity()
 class FAdapterWorld
 {
 public:
-    explicit FAdapterWorld(FAutomationTestBase& InTest) : Test(InTest)
+    explicit FAdapterWorld(FAutomationTestBase& InTest, bool bManagedBody=false) : Test(InTest)
     {
         const auto* Settings = GetDefault<UPhysicsSettings>();
         MaxStep = Settings->MaxSubstepDeltaTime; MaxSteps = Settings->MaxSubsteps;
@@ -95,7 +97,8 @@ public:
         Scene = World->GetPhysicsScene();
         Actor = World->SpawnActor<AActor>();
         if (!Actor) { Test.AddError(TEXT("Isolated probe actor creation failed")); return; }
-        Body = NewObject<UBoxComponent>(Actor, TEXT("AdapterProbeBody"));
+        Body = bManagedBody ? static_cast<UBoxComponent*>(NewObject<USeaplaneAircraftBodyComponent>(Actor, TEXT("AdapterProbeBody")))
+            : NewObject<UBoxComponent>(Actor, TEXT("AdapterProbeBody"));
         Actor->SetRootComponent(Body); Actor->AddInstanceComponent(Body);
         Body->InitBoxExtent(FVector(50, 25, 10));
         Body->SetMobility(EComponentMobility::Movable);
@@ -520,6 +523,78 @@ bool FSeaplaneChaosTorqueComTest::RunTest(const FString&)
         EngineMoment.Y>0&&ActualW.Y>0&&EngineMoment.X>0&&ActualW.X>0);
     AddInfo(FString::Printf(TEXT("POWERPLANT_NATIVE_IMPULSE rpm=%.6f thrust_n=%.6f arm_z_m=%.6f torque_x_nm=%.6f torque_y_nm=%.6f actual_wx=%.9f actual_wy=%.9f"),
         Plant.Rpm,Plant.AppliedThrustN,PropArm.Z,EngineMoment.X,EngineMoment.Y,ActualW.X,ActualW.Y));
+    // Blender-derived full mass candidate. Independent golden tensor entries below
+    // detect a lost principal rotation, misplaced CG or squared-unit conversion.
+    FAdapterWorld MassProbe(*this,true);
+    if (!MassProbe.bReady) return false;
+    auto* Managed=CastChecked<USeaplaneAircraftBodyComponent>(MassProbe.Body);
+    FSeaplaneMassProperties Mass;
+    Mass.bEnabled=true; Mass.ReferenceMassKg=1400;
+    Mass.CenterOfMassBodyM=FVector(.007243640932828624,2.9021501274460107e-7,.7497549441650512);
+    Mass.PrincipalInertiaKgm2=FVector(4015.065698683796,4387.91998499452,6604.241237327269);
+    Mass.PrincipalAxesBody=FQuat(.7056216482735272,-.7056183866359198,-.0458289186676855,.04583112635341877);
+    FString MassError;
+    const FVector HullExtent=Managed->GetUnscaledBoxExtent();
+    TestTrue(TEXT("Full authored mass applies to a live native body"),Managed->ConfigureMassProperties(Mass,1400,MassError));
+    const auto Native=Managed->GetNativeMassProperties();
+    TestTrue(TEXT("Native mass frame is independent of collision hull"),Native.bValid
+        && FMath::Abs(Native.MassKg-1400)<.01 && Managed->GetUnscaledBoxExtent()==HullExtent
+        && Native.MassFrameLocal.GetLocation().Equals(Mass.CenterOfMassBodyM*100.,.0002));
+    const auto TensorProduct=[&](const FVector& V)
+    { return Native.MassFrameLocal.GetRotation().RotateVector(Native.PrincipalInertiaKgm2
+        *Native.MassFrameLocal.GetRotation().UnrotateVector(V)); };
+    TestTrue(TEXT("Native principal frame preserves the measured full body inertia and products"),
+        TensorProduct(FVector(1,0,0)).Equals(FVector(4425.004672161357,.002770596434355986,284.282089299212),.002)
+        && TensorProduct(FVector(0,1,0)).Equals(FVector(.002770596434355986,4015.065698721206,.008554314962920079),.002)
+        && TensorProduct(FVector(0,0,1)).Equals(FVector(284.282089299212,.008554314962920079,6567.156550123025),.002));
+    for (int32 BadIndex=0;BadIndex<7;++BadIndex)
+    {
+        auto Bad=Mass;
+        if(BadIndex==0) Bad.PrincipalInertiaKgm2.X=0;
+        if(BadIndex==1) Bad.PrincipalInertiaKgm2.Z=1e6; // impossible triangle
+        if(BadIndex==2) Bad.PrincipalAxesBody.W+=.1;
+        if(BadIndex==3) Bad.ReferenceMassKg=1300;
+        if(BadIndex==4) Bad.CenterOfMassBodyM.Z=std::numeric_limits<double>::quiet_NaN();
+        if(BadIndex==5) Bad.PrincipalInertiaKgm2.Y=std::numeric_limits<double>::infinity();
+        if(BadIndex==6) Bad.Version=2;
+        TestFalse(TEXT("Invalid authored mass refuses before native mutation"),Managed->ConfigureMassProperties(Bad,1400,MassError));
+        TestTrue(TEXT("Refused candidate retains prior valid native mass"),Managed->VerifyMassProperties(1400,MassError));
+    }
+    for (int32 Pose=0;Pose<3;++Pose)
+    {
+        const FQuat BodyQ=FRotator(17*Pose,53*Pose,-29*Pose).Quaternion();
+        Managed->SetWorldLocationAndRotation(FVector(300,-500,10000),BodyQ,false,nullptr,ETeleportType::TeleportPhysics);
+        Managed->SetPhysicsLinearVelocity(FVector::ZeroVector);
+        Managed->SetPhysicsAngularVelocityInRadians(FVector::ZeroVector);
+        MassProbe.Tick(.001f,false);
+        const FVector LiveCom=Managed->GetCenterOfMass();
+        TestTrue(TEXT("Native COM follows a rotated body without changing its component datum"),
+            LiveCom.Equals(Managed->GetComponentTransform().TransformPosition(Mass.CenterOfMassBodyM*100.),.002));
+        const FVector MassForceN(710,-390,520),MassTorqueNm(950,-640,430);
+        const FQuat MassQ=BodyQ*Mass.PrincipalAxesBody;
+        const FVector ExpectedAcceleration=MassQ.RotateVector(MassQ.UnrotateVector(MassTorqueNm)/Mass.PrincipalInertiaKgm2);
+        Managed->AddForce(MassForceN*100.);
+        Managed->AddTorqueInRadians(MassTorqueNm*10000.);
+        MassProbe.Tick(Dt,false);
+        const FVector MeasuredV=Managed->GetPhysicsLinearVelocity();
+        const FVector MeasuredW=Managed->GetPhysicsAngularVelocityInRadians();
+        TestTrue(TEXT("Native one-step force and full-tensor torque impulses match independent SI expectations"),
+            MeasuredV.Equals(MassForceN*(100.*double(Dt)/1400.),1e-6)
+            && MeasuredW.Equals(ExpectedAcceleration*double(Dt),1e-7));
+        const FVector IncorrectW=BodyQ.RotateVector(BodyQ.UnrotateVector(MassTorqueNm)/Mass.PrincipalInertiaKgm2)*double(Dt);
+        TestTrue(TEXT("Ignoring principal rotation is a detected negative control"),!MeasuredW.Equals(IncorrectW,1e-6));
+        AddInfo(FString::Printf(TEXT("MASS_NATIVE_IMPULSE pose=%d mass_kg=%.6f actual_w=%s expected_w=%s"),
+            Pose,Managed->GetMass(),*MeasuredW.ToString(),*(ExpectedAcceleration*double(Dt)).ToString()));
+        Managed->RecreatePhysicsState();
+        TestTrue(TEXT("Body recreation restores full mass frame"),Managed->VerifyMassProperties(1400,MassError));
+        Managed->SetMassOverrideInKg(NAME_None,1400,true);
+        TestTrue(TEXT("Ordinary engine mass recalculation preserves full mass frame"),Managed->VerifyMassProperties(1400,MassError));
+    }
+    FSeaplaneMassProperties Disabled;
+    TestTrue(TEXT("Disabling authored mass restores engine-computed collision mass properties"),
+        Managed->ConfigureMassProperties(Disabled,1400,MassError)
+        && Managed->GetNativeMassProperties().MassFrameLocal.GetLocation().IsNearlyZero(.0002)
+        && !Managed->GetNativeMassProperties().PrincipalInertiaKgm2.Equals(Mass.PrincipalInertiaKgm2,.1));
     return !HasAnyErrors();
 }
 #endif

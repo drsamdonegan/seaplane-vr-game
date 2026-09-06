@@ -1,0 +1,6 @@
+{
+  "tool": "execute_blender_code",
+  "arguments": {
+    "code": "import importlib.util\np='C:/Users/User/Desktop/seaplane-vr-game/scripts/game/mass_properties/measure.py'\ns=importlib.util.spec_from_file_location('_aircraft_mass_measure',p)\nm=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nresult=m.main('blender-mass-1')"
+  }
+}

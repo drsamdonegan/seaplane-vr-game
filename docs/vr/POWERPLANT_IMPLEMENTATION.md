@@ -9,6 +9,11 @@ acceptance remain open; the old force-model flight pass cannot accept this revis
 See the [implementation audit](../audits/2026-09-07-powerplant/README.md) and
 [versioned estimated design](powerplant-v1.json). This is not a final aircraft design freeze.
 
+The [mass/COM migration](AIRCRAFT_MASS_PROPERTIES.md) now supplies the production
+full inertia tensor and an explicit aerodynamic moment reference. The propeller
+body station is unchanged; its live height above COM is about1.200245m. Current
+force-model flight and water acceptance remain required.
+
 ## Historical preflight starting point (before this implementation)
 
 Read-only Unreal MCP in editor 11028 returned the actual production DataAsset:

@@ -1,0 +1,13 @@
+{
+  "schema": "aircraft-mass-asset-v1",
+  "mode": "APPLY",
+  "run_id": "p3-mass-apply-1",
+  "pid": 19832,
+  "result": "FAIL",
+  "mutation_started": true,
+  "whole_game_acceptance": false,
+  "script_sha256": "c2f480a3326358ae3ebaff51ef5139617763bd64bf734579fa204ce0576424ab",
+  "profile_sha256": "b5d785dfbc5d091744c57baf46cbae0b66dfc17ea3f62e498ea746563d8b3327",
+  "error": "Mass DataAsset readback mismatch",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\mass_properties\\unreal_mass.py\", line 91, in main\n    assert new['mass_properties']==target,'Mass DataAsset readback mismatch'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Mass DataAsset readback mismatch\n"
+}

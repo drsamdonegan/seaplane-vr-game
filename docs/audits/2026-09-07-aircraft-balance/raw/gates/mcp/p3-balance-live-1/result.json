@@ -1,0 +1,325 @@
+{
+  "schema": "production-aircraft-balance-v1",
+  "run_id": "p3-balance-live-1",
+  "pid": 2872,
+  "result": "VERIFIED",
+  "mutation_started": false,
+  "whole_game_acceptance": false,
+  "live": {
+    "actor": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0",
+    "body": "/Game/SeaplaneVR/Maps/UEDPIE_0_L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PhysicsBody",
+    "data": "/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft",
+    "mass_kg": 1400.0,
+    "body_world_cm": [
+      8665.00015258789,
+      -15569.999694824219,
+      11.667000859975815
+    ],
+    "body_world_rotation_xyzw": [
+      0.0,
+      -0.0,
+      0.7071067811865475,
+      0.7071067811865477
+    ],
+    "body_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "com_world_cm": [
+      8665.00015258789,
+      -15569.999694824219,
+      11.667000859975815
+    ],
+    "com_body_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_inertia_kg_cm2": [
+      3966666.75,
+      80733328.0,
+      80126664.0
+    ],
+    "local_inertia_kg_m2": [
+      396.666675,
+      8073.3328,
+      8012.6664
+    ],
+    "world_inertia_columns_kg_cm2": [
+      [
+        80733328.00000003,
+        -1.4901161193847656e-08,
+        0.0
+      ],
+      [
+        -1.7229467630386353e-08,
+        3966666.7500000014,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        80126664.0
+      ]
+    ],
+    "box_half_extent_cm": [
+      409.99999046325684,
+      60.00000238418579,
+      69.9999988079071
+    ],
+    "inertia_tensor_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "com_nudge_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mass_override_enabled": true,
+    "linear_damping": 0.0,
+    "angular_damping": 0.05000000074505806,
+    "velocity_cm_s": [
+      0.0,
+      0.0,
+      3.3274050181830717e-10
+    ],
+    "angular_velocity_rad_s": [
+      -8.707827396404452e-36,
+      -1.268196460912315e-28,
+      0.0
+    ],
+    "simulation_time_s": 2.010717649012804
+  },
+  "design": {
+    "mass_kg": 1400.0,
+    "wing_area_m2": 17.850000381469727,
+    "wing_span_m": 10.5,
+    "wing_chord_m": 1.7000000476837158,
+    "air_density": 1.225000023841858,
+    "cl_alpha_per_rad": 5.0,
+    "cl_max": 1.399999976158142,
+    "cl0": 0.20000000298023224,
+    "cd0": 0.03500000014901161,
+    "induced_k": 0.05999999865889549,
+    "cy_beta": -0.5,
+    "cm0": 0.019999999552965164,
+    "cm_alpha": -0.800000011920929,
+    "cm_q": -12.0,
+    "cm_delta_e": 0.8999999761581421,
+    "cl_beta": -0.07999999821186066,
+    "cl_p": -0.44999998807907104,
+    "cl_delta_a": 0.1599999964237213,
+    "cn_beta": 0.09000000357627869,
+    "cn_r": -0.14000000059604645,
+    "cn_delta_r": 0.07999999821186066,
+    "pitch_torque_sign": -1.0,
+    "roll_torque_sign": -1.0,
+    "yaw_torque_sign": 1.0,
+    "thrust_max_n": 8000.0,
+    "thrust_falloff": 0.5,
+    "thrust_v_ref_mps": 90.0,
+    "prop_rpm_max": 1900.0,
+    "prop_diameter_m": 2.4000000953674316,
+    "rudder_propwash_fraction": 0.699999988079071,
+    "water_density": 1000.0,
+    "planing_wetting_depth_m": 0.15000000596046448,
+    "planing_skin_friction_cd": 0.004000000189989805,
+    "water_lateral_drag_multiplier": 4.0,
+    "water_reference_volume_m3": 0.6000000238418579,
+    "probe_damping_ns_per_m": 2500.0,
+    "water_linear_drag_ns_per_m": 40.0,
+    "water_quad_drag_cd_a": 0.009999999776482582,
+    "max_probe_force_n": 60000.0,
+    "max_control_deflection_deg": 20.0,
+    "max_pitch_trim": 0.25,
+    "pitch_trim_per_second": 0.05000000074505806,
+    "hull_half_extent_m": [
+      4.099999904632568,
+      0.6000000238418579,
+      0.699999988079071
+    ],
+    "propeller_station_m": [
+      -1.05,
+      0.0,
+      1.95
+    ]
+  },
+  "powerplant": {
+    "brake_power_w": 450000.0,
+    "idle_rpm": 600.0,
+    "warning_rpm": 2100.0,
+    "fuel_cut_rpm": 2200.0,
+    "limit_rpm": 2600.0,
+    "shaft_inertia_kgm2": 12.0,
+    "starter_torque_nm": 450.0,
+    "firing_rpm": 400.0,
+    "prime_seconds": 0.35,
+    "crank_timeout_seconds": 6.0,
+    "mechanical_drag_nm": 35.0,
+    "mechanical_drag_nm_per_radps2": 0.001,
+    "root_radius_fraction": 0.15,
+    "root_chord_m": 0.34,
+    "tip_chord_m": 0.18,
+    "pitch_m": 3.0,
+    "lift_slope_per_rad": 5.7,
+    "lift_limit": 1.35,
+    "drag0": 0.015,
+    "drag90": 1.7,
+    "blade_count": 2.0,
+    "rotation_sense": -1.0,
+    "version": 1
+  },
+  "panels": [
+    {
+      "volume_m3": 0.10367999970912933,
+      "height_m": 1.0,
+      "area_m2": 0.23038999736309052,
+      "offset_m": [
+        -3.5875000953674316,
+        0.0,
+        0.3201200067996979
+      ],
+      "planing": false
+    },
+    {
+      "volume_m3": 0.25266000628471375,
+      "height_m": 1.0,
+      "area_m2": 0.5614699721336365,
+      "offset_m": [
+        -2.5625,
+        0.0,
+        -0.07130999863147736
+      ],
+      "planing": false
+    },
+    {
+      "volume_m3": 0.39528000354766846,
+      "height_m": 1.0,
+      "area_m2": 0.8783900141716003,
+      "offset_m": [
+        -1.537500023841858,
+        0.0,
+        -0.3274900019168854
+      ],
+      "planing": false
+    },
+    {
+      "volume_m3": 0.5167400240898132,
+      "height_m": 1.0,
+      "area_m2": 1.148319959640503,
+      "offset_m": [
+        -0.512499988079071,
+        0.0,
+        -0.38999998569488525
+      ],
+      "planing": false
+    },
+    {
+      "volume_m3": 0.5534999966621399,
+      "height_m": 1.0,
+      "area_m2": 1.2300000190734863,
+      "offset_m": [
+        0.512499988079071,
+        0.0,
+        -0.550000011920929
+      ],
+      "planing": true
+    },
+    {
+      "volume_m3": 0.5509700179100037,
+      "height_m": 1.0,
+      "area_m2": 1.2243800163269043,
+      "offset_m": [
+        1.537500023841858,
+        0.0,
+        -0.5327100157737732
+      ],
+      "planing": true
+    },
+    {
+      "volume_m3": 0.4750800132751465,
+      "height_m": 1.0,
+      "area_m2": 1.0557299852371216,
+      "offset_m": [
+        2.5625,
+        0.0,
+        -0.3912400007247925
+      ],
+      "planing": true
+    },
+    {
+      "volume_m3": 0.21222999691963196,
+      "height_m": 1.0,
+      "area_m2": 0.47161999344825745,
+      "offset_m": [
+        3.5875000953674316,
+        0.0,
+        -0.014739999547600746
+      ],
+      "planing": true
+    },
+    {
+      "volume_m3": 0.07999999821186066,
+      "height_m": 0.4000000059604645,
+      "area_m2": 0.44999998807907104,
+      "offset_m": [
+        0.10000000149011612,
+        -4.400000095367432,
+        -0.550000011920929
+      ],
+      "planing": true
+    },
+    {
+      "volume_m3": 0.07999999821186066,
+      "height_m": 0.4000000059604645,
+      "area_m2": 0.44999998807907104,
+      "offset_m": [
+        0.10000000149011612,
+        4.400000095367432,
+        -0.550000011920929
+      ],
+      "planing": true
+    }
+  ],
+  "planing_lift_curve": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      0.02500000037252903
+    ],
+    [
+      4.0,
+      0.05000000074505806
+    ],
+    [
+      6.0,
+      0.07500000298023224
+    ],
+    [
+      10.0,
+      0.10999999940395355
+    ],
+    [
+      16.0,
+      0.11999999731779099
+    ]
+  ],
+  "protected_unchanged": true,
+  "content_packages": 1081,
+  "input_sha256": {
+    "scripts/game/audit_aircraft_balance.py": "45de1c68258e6e95d292d22a43eeb4fc08c518892125a2b5fdd2190cf7fb5129",
+    "scripts/game/audit_gangway_pose_fixture.py": "42c4b5ea8723cdf26f022f6b62c8bc169851818a23fe521708520e9d76af470f",
+    "docs/audits/2026-09-07-tachometer/baseline.json": "5d5f6e615fcc0f872804b64c415cbd3aaa397a4aba08e4c8df68c448ef327f0b",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll": "1a936243774874b3afed7155e3c2b1642a3dd3e3999c5ca6ea48a151602ec131",
+    "gates/test_build_provenance.json": "ce788880123ea930fde5670b3f8c49af8c6d4c4ffbfae2fd3cea19209e20ca00",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplaneFlightKernel.cpp": "ab93b5869adaa0d9c78ee0a8d183966083150a32afbbdd9b1ff887698e5f2728",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Flight/SeaplanePowerplant.cpp": "4038181167677cfbe54334ed2218ba70d54a7a7d406ad9b0dd75e6d18466ba7e",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneJourneyAircraft.cpp": "a39e14433f2d24728e9b2d57ab7dd86b2376b8546c647f42aa1520d145838a8b"
+  }
+}

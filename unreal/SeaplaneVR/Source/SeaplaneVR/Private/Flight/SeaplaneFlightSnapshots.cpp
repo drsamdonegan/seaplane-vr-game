@@ -18,11 +18,13 @@ bool SeaplaneFlightSnapshots::CopyTuningOnGameThread(const USeaplaneAircraftData
     }
     if (Data.PowerplantDesign.Version!=1)
     { Error=TEXT("Unsupported powerplant design version"); return false; }
+    if (!Data.MassProperties.Validate(Data.MassKg, Error)) return false;
     FTuningSnapshot Candidate{};
     Candidate.Powerplant=Data.PowerplantDesign.ToPOD();
     Candidate.Powerplant.DiameterM=Data.PropDiameterM;
     Candidate.Powerplant.RatedRpm=Data.PropRpmMax;
     Candidate.PropellerStationM={Data.PropellerStationM.X,Data.PropellerStationM.Y,Data.PropellerStationM.Z};
+    Candidate.AeroMomentReferenceM={Data.AeroMomentReferenceM.X,Data.AeroMomentReferenceM.Y,Data.AeroMomentReferenceM.Z};
     Candidate.MassKg=Data.MassKg;
     Candidate.WingAreaM2=Data.WingAreaM2;
     Candidate.WingSpanM=Data.WingSpanM;

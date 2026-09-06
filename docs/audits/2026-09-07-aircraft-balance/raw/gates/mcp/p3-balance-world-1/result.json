@@ -1,0 +1,169 @@
+{
+  "schema": "journey-gangway-fixture-v1",
+  "mode": "AUDIT",
+  "run_id": "p3-balance-world-1",
+  "result": "VERIFIED",
+  "pid": 2872,
+  "map": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture",
+  "mutation_started": false,
+  "whole_game_acceptance": false,
+  "maps": {
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1": {
+      "actor_count": 288,
+      "sha256": "11301bda483e4a72fbfc8ae42b1dc50757605fe6a34524db54ed9950b5748a7e",
+      "propwash": {
+        "data": "/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft",
+        "tuning": {
+          "prop_diameter_m": 2.4000000953674316,
+          "rudder_propwash_fraction": 0.699999988079071,
+          "cn_delta_r": 0.07999999821186066,
+          "thrust_max_n": 8000.0
+        },
+        "geometry": {
+          "PropDisc": {
+            "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PropDisc",
+            "parent": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PropHub",
+            "body_min_cm": [
+              -106.00000000000001,
+              -120.00000762939457,
+              74.99997615814209
+            ],
+            "body_max_cm": [
+              -104.0,
+              120.00000762939455,
+              314.99999141693115
+            ]
+          },
+          "Rudder": {
+            "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Rudder",
+            "parent": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PhysicsBody",
+            "body_min_cm": [
+              -415.00000000000006,
+              -3.0000000000001137,
+              76.49999904632568
+            ],
+            "body_max_cm": [
+              -371.0,
+              2.999999999999943,
+              193.49999904632568
+            ]
+          }
+        },
+        "coverage_is_calibrated": false
+      }
+    },
+    "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture": {
+      "actor_count": 287,
+      "sha256": "a4cfe51458622f38bdb2f3f4406f650241bcd3bb1cdf4756fc5121ff5451010d",
+      "propwash": {
+        "data": "/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft",
+        "tuning": {
+          "prop_diameter_m": 2.4000000953674316,
+          "rudder_propwash_fraction": 0.699999988079071,
+          "cn_delta_r": 0.07999999821186066,
+          "thrust_max_n": 8000.0
+        },
+        "geometry": {
+          "PropDisc": {
+            "component": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.PropDisc",
+            "parent": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.PropHub",
+            "body_min_cm": [
+              -106.00000000000001,
+              -120.00000762939457,
+              74.99997615814209
+            ],
+            "body_max_cm": [
+              -104.0,
+              120.00000762939455,
+              314.99999141693115
+            ]
+          },
+          "Rudder": {
+            "component": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.Rudder",
+            "parent": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.BP_S21_JourneyFixture_C_0.PhysicsBody",
+            "body_min_cm": [
+              -415.00000000000006,
+              -3.0000000000001137,
+              76.49999904632568
+            ],
+            "body_max_cm": [
+              -371.0,
+              2.999999999999943,
+              193.49999904632568
+            ]
+          }
+        },
+        "coverage_is_calibrated": false
+      }
+    }
+  },
+  "input_sha256": {
+    "docs/audits/2026-09-07-tachometer/baseline.json": "5d5f6e615fcc0f872804b64c415cbd3aaa397a4aba08e4c8df68c448ef327f0b",
+    "docs/audits/2026-09-07-tachometer/raw/gates/mcp/p3-tachometer-audit-1/L_IslandJourney_V1.after.json": "19c9c9a85d2505432dfcc458328ba31134fddc87d4951fcdab71f4876122e5e2",
+    "docs/audits/2026-09-07-tachometer/raw/gates/mcp/p3-tachometer-audit-1/L_JourneyGangwayFixture.after.json": "8c6abce7a5757e9ea89dfa4fbb234968beb88c3557b8058721ccf4ff5c3422aa",
+    "scripts/game/audit_gangway_pose_fixture.py": "42c4b5ea8723cdf26f022f6b62c8bc169851818a23fe521708520e9d76af470f",
+    "scripts/game/make_navigation_scene.py": "164f8a1c92c77886031cadec55b848a5d76f210705053af1af64f5e01a031192",
+    "scripts/game/assign_production_cockpit.py": "795426f2b1b90c4e705b4d3229328218f52fd04d1dc30551ce68bd320f254359",
+    "scripts/game/probe_journey_spawn.py": "389cabb783477a95933642dedd115024d185c59e03e0f096847cae3ae8f58326",
+    "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py": "cefcdb1fa1a4810e7b191381124653f24bbf05ce21c408240155ce60a19129c6",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Journey/SeaplaneGangwayPose.h": "b207d56efa7159efb07849290fa695435c2f38803cd49a9a9ea6927caff23229",
+    "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Journey/SeaplaneGangway.cpp": "9de74e4d4586d2d8e5aea0f54ec651059ded9650b01e76edef570b6c9f2bd026",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVR.dll": "1a936243774874b3afed7155e3c2b1642a3dd3e3999c5ca6ea48a151602ec131",
+    "unreal/SeaplaneVR/Binaries/Win64/UnrealEditor-SeaplaneVRTests.dll": "9d3bf158977220d48462a05b85fcfae368a7beaedba7c838d5433f95c0478718"
+  },
+  "target_cm": [
+    8525.0,
+    -15270.0,
+    209.99999341368675
+  ],
+  "floor": {
+    "blocking_hit": true,
+    "initial_overlap": false,
+    "time": 0.13333281874656677,
+    "distance_cm": 1.9999923706054688,
+    "location_cm": [
+      8525.0,
+      -15270.0,
+      208.00000113248825
+    ],
+    "impact_point_cm": [
+      8525.0,
+      -15270.0,
+      120.00000476837158
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "impact_normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+    "actor": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0",
+    "component": "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery",
+    "hit_bone_name": "None",
+    "bone_name": "None",
+    "item": -1,
+    "element_index": 0,
+    "face_index": 11,
+    "trace_start_cm": [
+      8525.0,
+      -15270.0,
+      209.99999341368675
+    ],
+    "trace_end_cm": [
+      8525.0,
+      -15270.0,
+      194.99999341368675
+    ],
+    "serialized_hit_result": "(FaceIndex=11,Time=0.133333,Distance=1.999992,Location=(X=8525.000000,Y=-15270.000000,Z=208.000001),ImpactPoint=(X=8525.000000,Y=-15270.000000,Z=120.000005),Normal=(X=0.000000,Y=0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=1.000000),TraceStart=(X=8525.000000,Y=-15270.000000,Z=209.999993),TraceEnd=(X=8525.000000,Y=-15270.000000,Z=194.999993),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture.L_JourneyGangwayFixture:PersistentLevel.SeaplaneGangway_0.CrossarmQuery'\",BoneName=\"\",MyBoneName=\"\")"
+  },
+  "pawn_blockers": [],
+  "map_sha256": "a4cfe51458622f38bdb2f3f4406f650241bcd3bb1cdf4756fc5121ff5451010d",
+  "production_sha256": "11301bda483e4a72fbfc8ae42b1dc50757605fe6a34524db54ed9950b5748a7e",
+  "protected_unchanged": true,
+  "content_packages": 1081
+}

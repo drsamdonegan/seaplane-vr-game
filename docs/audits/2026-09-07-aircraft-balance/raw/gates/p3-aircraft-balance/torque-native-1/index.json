@@ -1,0 +1,105 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "34A018DE4B9F07C90D1E6EA6034F87F5",
+			"instanceName": "DANS-PC-38488",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-16.00.31",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.034875698387622833,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "TorqueComImpulse",
+			"fullTestPath": "SeaplaneVR.Physics.TorqueComImpulse",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"34A018DE4B9F07C90D1E6EA6034F87F5"
+			],
+			"duration": 0.034875698387622833,
+			"dateTime": "2026.09.06-16.00.31",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "TORQUE_COM dt_s=0.0010000000475 com_x_cm=10 inertia_y_kg_cm2=866666.625 force_n=4.90467756428 torque_nm=-4.41420980545 expected_vz_cm_s=0.000490467779724 actual_vz_cm_s=0.000490467820782 expected_wy_rad_s=-5.09331949308e-05 actual_wy_rad_s=-5.09331948706e-05",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-16.00.31"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "POWERPLANT_NATIVE_IMPULSE rpm=175.220046 thrust_n=61.659078 arm_z_m=1.750000 torque_x_nm=283.327685 torque_y_nm=107.903387 actual_wx=0.008292519 actual_wy=0.001245039",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-16.00.31"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "MASS_NATIVE_IMPULSE pose=0 mass_kg=1400.000000 actual_w=X=0.000 Y=-0.000 Z=0.000 expected_w=X=0.000 Y=-0.000 Z=0.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-16.00.31"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "MASS_NATIVE_IMPULSE pose=1 mass_kg=1400.000000 actual_w=X=0.000 Y=-0.000 Z=0.000 expected_w=X=0.000 Y=-0.000 Z=0.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-16.00.31"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "MASS_NATIVE_IMPULSE pose=2 mass_kg=1400.000000 actual_w=X=0.000 Y=-0.000 Z=0.000 expected_w=X=0.000 Y=-0.000 Z=0.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-16.00.31"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

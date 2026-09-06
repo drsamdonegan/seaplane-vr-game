@@ -9,6 +9,13 @@ adds the sixth saved needle and native startup/coast coupling; production force-
 validation and complete flight/return remain open. Prior rendered flight evidence predates this
 force-model revision and cannot accept it.
 
+The [mass/balance implementation](vr/AIRCRAFT_MASS_PROPERTIES.md) now applies the
+Blender-derived estimated operating mass, COM and full principal frame to the
+shared journey DataAsset, with an explicit aerodynamic moment reference. Native
+impulse/lifecycle tests and a fresh production observation pass; controlled flight
+and water stability with this changed model remain required. Existing trim is
+unchanged: the steady calculation fits50m/s, but slower speeds need stick input.
+
 Current production map is `11301bda…`. Recent canopy normals/palette/culling, dock
 materials, gangway and instrument work are retained. The environment still falls
 below the reference target. Neither mandatory milestone is accepted: there is no

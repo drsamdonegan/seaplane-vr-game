@@ -35,7 +35,11 @@ void USeaplaneFlightModelComponent::Configure(UPrimitiveComponent* InBody, USeap
 {
     check(IsInGameThread());
     if (!RetirePhysics()) return;
-    if (auto* Prior = Cast<USeaplaneAircraftBodyComponent>(Body)) Prior->BeforePhysicsStateDestroy.Remove(BodyDestroyHandle);
+    if (auto* Prior = Cast<USeaplaneAircraftBodyComponent>(Body))
+    {
+        Prior->BeforePhysicsStateDestroy.Remove(BodyDestroyHandle);
+        Prior->MassPropertiesChanged.Remove(MassChangedHandle);
+    }
     Body = InBody;
     Data = InData;
     Input = InInput;
@@ -43,6 +47,11 @@ void USeaplaneFlightModelComponent::Configure(UPrimitiveComponent* InBody, USeap
     bLegacyDiagnostic = bLegacyImmediateDiagnostic;
     bEnding = false; bActivationFailed = false;
     bActive.Store(true);
+    if (!Data || (bLegacyDiagnostic && (Data->MassProperties.bEnabled || !Data->AeroMomentReferenceM.IsZero())))
+    {
+        UE_LOG(LogSeaplaneFlight, Error, TEXT("FLIGHT_ACTIVATION_REFUSED missing data or authored mass/reference in legacy diagnostic"));
+        bActivationFailed = true; bActive.Store(false); return;
+    }
     if (!bLegacyDiagnostic)
     {
         auto* ManagedBody = Cast<USeaplaneAircraftBodyComponent>(Body);
@@ -51,9 +60,20 @@ void USeaplaneFlightModelComponent::Configure(UPrimitiveComponent* InBody, USeap
             UE_LOG(LogSeaplaneFlight, Error, TEXT("FLIGHT_ACTIVATION_REFUSED requires body with pre-destruction retirement hook"));
             bActivationFailed = true; return;
         }
+        FString MassError;
+        if (!ManagedBody->ConfigureMassProperties(Data->MassProperties, Data->MassKg, MassError))
+        {
+            UE_LOG(LogSeaplaneFlight, Error, TEXT("FLIGHT_ACTIVATION_REFUSED mass properties: %s"), *MassError);
+            bActivationFailed = true; return;
+        }
         BodyDestroyHandle = ManagedBody->BeforePhysicsStateDestroy.AddLambda([this]()
         {
             ensureMsgf(RetirePhysics(), TEXT("Flight callback could not detach before body destruction"));
+            bResetRequested = true;
+        });
+        MassChangedHandle = ManagedBody->MassPropertiesChanged.AddLambda([this]()
+        {
+            ensureMsgf(RetirePhysics(), TEXT("Flight callback could not detach after mass recalculation"));
             bResetRequested = true;
         });
         if (!WorldTearDownHandle.IsValid()) WorldTearDownHandle = FWorldDelegates::OnWorldBeginTearDown.AddUObject(this, &USeaplaneFlightModelComponent::OnWorldTearDown);
@@ -129,7 +149,11 @@ void USeaplaneFlightModelComponent::EndPlay(const EEndPlayReason::Type EndPlayRe
     FCoreDelegates::ApplicationWillDeactivateDelegate.Remove(DeactivatedHandle);
     FCoreDelegates::ApplicationHasReactivatedDelegate.Remove(ReactivatedHandle);
     WorldTearDownHandle.Reset(); DeactivatedHandle.Reset(); ReactivatedHandle.Reset();
-    if (auto* Managed = Cast<USeaplaneAircraftBodyComponent>(Body)) Managed->BeforePhysicsStateDestroy.Remove(BodyDestroyHandle);
+    if (auto* Managed = Cast<USeaplaneAircraftBodyComponent>(Body))
+    {
+        Managed->BeforePhysicsStateDestroy.Remove(BodyDestroyHandle);
+        Managed->MassPropertiesChanged.Remove(MassChangedHandle);
+    }
     Super::EndPlay(EndPlayReason);
 }
 
