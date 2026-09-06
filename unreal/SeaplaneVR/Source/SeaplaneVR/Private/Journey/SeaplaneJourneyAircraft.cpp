@@ -322,7 +322,7 @@ bool ASeaplaneJourneyAircraft::ToggleMooring(AVRExplorerCharacter* Producer, FSt
         bFixtureInstalled=false;
     }
     FlightModel->RequestNeutralReset();
-    Reason=bCapture ? TEXT("Moored at berth; stop engine before exit") : TEXT("Mooring released; aircraft controls remain neutral until reset acknowledgement");
+    Reason=bCapture ? TEXT("Mooring secured at berth") : TEXT("Mooring released");
     UE_LOG(LogJourneyAircraft,Display,TEXT("JOURNEY_MOOR_CHANGED captured=%d mooring_socket=%s socket_distance_cm=%.3f fixture_only=true"),
         bCapture,*MooringSocketName.ToString(),C.MooringSocketDistanceCm);
     return true;

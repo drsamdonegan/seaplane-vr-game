@@ -1,0 +1,12 @@
+    @toolset_registry.tool_call
+    @staticmethod
+    def audit_instrument_binding(run_id: str) -> str:
+        """Read-only actual production panel/needles/data binding; no asset or scene changes."""
+        import importlib.util
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[5] / "scripts/game/audit_instrument_binding.py"
+        spec = importlib.util.spec_from_file_location("_seaplane_instrument_binding", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module.main(run_id)
+

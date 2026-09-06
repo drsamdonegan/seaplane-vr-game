@@ -1629,14 +1629,26 @@ bounds/render transforms. This fixes observed D3D11 hardware-query over-culling 
 needles by nearby cockpit parts. Global occlusion culling stays enabled. The check does not
 replace depth testing, mesh placement, moving-range tests or actual stereo visibility.
 See `docs/audits/2026-09-06-instrument-culling/README.md` for restored negative controls and
-native close/seat-eye/angled captures. The saved scene remains map1124ae75.
+native close/seat-eye/angled captures. That culling checkpoint used map1124ae75; GAME-STATE owns the current map.
 
 The subsequent lettering derivative is controlled by `scripts/game/instruments/lettering.json`.
 It replaces only Panel with larger Arial Bold legends/numbers and shorter unit strings,
 retaining the exact dial ranges, needle pivots, material roles and culling enclosure.
-The current saved map is494413d3; see `docs/audits/2026-09-06-instrument-lettering/README.md`.
+The lettering checkpoint used map494413d3; see `docs/audits/2026-09-06-instrument-lettering/README.md`.
 Its native matched-eye improvement does not pass actual stereo readability or resolve the
 remaining Panel tangent warnings. These product requirements remain open.
+
+Actual component motion verification (2026-09-06): the existing native PresentationMath
+identity now loads the production DataAsset and actual Panel/needle/DATA meshes at the
+local poses obtained by read-only Unreal MCP `audit_instrument_binding`. In a dry,
+zero-gravity native Chaos fixture, normal router commands drive1,080 completed frames
+at alternating60/90/120Hz. Independent units/scale angles and actual mesh world transforms,
+visibility and nonphysical state are checked on every frame. A real producer stall must
+hide needles/show DATA without altering controls or body state; a fresh neutral reset
+must restore valid readings before controls rearm. Focused and all9 Journey tests pass.
+This manually sequenced fixture does not verify world tick scheduling, moving pixels,
+full flight, physical controls or PSVR2 legibility. No real RPM claim. Retained bindings,
+failed build and native reports: `docs/audits/2026-09-06-instrument-motion/README.md`.
 
 - complete surfaces visible within normal head movement, including footwell and panel backs;
 - no holes or backface exposure at seated eye/IPD extremes;

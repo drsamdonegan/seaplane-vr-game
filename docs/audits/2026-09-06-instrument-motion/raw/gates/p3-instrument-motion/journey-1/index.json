@@ -1,0 +1,237 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "A129DABA431741941CD88989B9275574",
+			"instanceName": "DANS-PC-20448",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-12.52.06",
+	"succeeded": 9,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.19849678874015808,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "AnalogReleaseContract",
+			"fullTestPath": "SeaplaneVR.Journey.AnalogReleaseContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A129DABA431741941CD88989B9275574"
+			],
+			"duration": 0.0078173018991947174,
+			"dateTime": "2026.09.06-12.52.06",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "GangwayMath",
+			"fullTestPath": "SeaplaneVR.Journey.GangwayMath",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A129DABA431741941CD88989B9275574"
+			],
+			"duration": 0.012072399258613586,
+			"dateTime": "2026.09.06-12.52.06",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MooringBinding",
+			"fullTestPath": "SeaplaneVR.Journey.MooringBinding",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A129DABA431741941CD88989B9275574"
+			],
+			"duration": 0.0065510980784893036,
+			"dateTime": "2026.09.06-12.52.06",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MooringPolicy",
+			"fullTestPath": "SeaplaneVR.Journey.MooringPolicy",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A129DABA431741941CD88989B9275574"
+			],
+			"duration": 0.0042796023190021515,
+			"dateTime": "2026.09.06-12.52.06",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PresentationMath",
+			"fullTestPath": "SeaplaneVR.Journey.PresentationMath",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A129DABA431741941CD88989B9275574"
+			],
+			"duration": 0.13645589351654053,
+			"dateTime": "2026.09.06-12.52.06",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=0 min=0.111065 max=68.476969 needle_travel_deg=115.554885",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-12.52.06"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=1 min=328.083990 max=504.374767 needle_travel_deg=7.933466",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-12.52.06"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=2 min=0.000000 max=3302.270364 needle_travel_deg=134.999999",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-12.52.06"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=3 min=0.001029 max=47.870110 needle_travel_deg=125.141503",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-12.52.06"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_MOTION_RANGE index=4 min=-25.021599 max=19.666965 needle_travel_deg=267.160707",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-12.52.06"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "INSTRUMENT_COMPONENT_MOTION_PASS observations=1080 input=production_router gravity=0 pixel_or_device_acceptance=false",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-12.52.06"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "RecoveryCollision",
+			"fullTestPath": "SeaplaneVR.Journey.RecoveryCollision",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A129DABA431741941CD88989B9275574"
+			],
+			"duration": 0.0073819011449813843,
+			"dateTime": "2026.09.06-12.52.06",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SeatTransformContract",
+			"fullTestPath": "SeaplaneVR.Journey.SeatTransformContract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A129DABA431741941CD88989B9275574"
+			],
+			"duration": 0.0052602998912334442,
+			"dateTime": "2026.09.06-12.52.06",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TeleportCollision",
+			"fullTestPath": "SeaplaneVR.Journey.TeleportCollision",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A129DABA431741941CD88989B9275574"
+			],
+			"duration": 0.010310400277376175,
+			"dateTime": "2026.09.06-12.52.06",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TeleportTracking",
+			"fullTestPath": "SeaplaneVR.Journey.TeleportTracking",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A129DABA431741941CD88989B9275574"
+			],
+			"duration": 0.0083678998053073883,
+			"dateTime": "2026.09.06-12.52.06",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

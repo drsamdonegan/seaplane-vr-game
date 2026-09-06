@@ -5,6 +5,7 @@
 #include <limits>
 
 #if WITH_DEV_AUTOMATION_TESTS
+#include "SeaplaneInstrumentMotionTest.h"
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplanePresentationMathTest, "SeaplaneVR.Journey.PresentationMath",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
@@ -145,6 +146,6 @@ bool FSeaplanePresentationMathTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("physics fault invalidates instruments"), Instruments.Update(T, Step, 0) == EPublication::Invalid);
     Step.Faults = 0; T.VelocityWorldMps.Z = std::numeric_limits<double>::quiet_NaN();
     TestTrue(TEXT("nonfinite climb is rejected"), Instruments.Update(T, Step, 0) == EPublication::Invalid);
-    return true;
+    return TestInstrumentComponentMotion(*this);
 }
 #endif
