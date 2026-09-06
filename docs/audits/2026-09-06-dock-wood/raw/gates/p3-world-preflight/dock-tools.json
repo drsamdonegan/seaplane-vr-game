@@ -1,0 +1,80 @@
+[
+  {
+    "description": "Verify the five saved wood packages and native graph. Compare receipts across a fresh editor restart.",
+    "name": "seaplane_toolset.builders.SeaplaneBuilderTools.audit_dock_wood",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "returnValue": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "returnValue"
+      ]
+    }
+  },
+  {
+    "description": "Import three pinned 4K textures, local-projection master and gangway instance; no scene assignment.",
+    "name": "seaplane_toolset.builders.SeaplaneBuilderTools.import_dock_wood",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "returnValue": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "returnValue"
+      ]
+    }
+  },
+  {
+    "description": "Exercise the fixed five-package wood recipe on transient objects; no imports or scene assignment.",
+    "name": "seaplane_toolset.builders.SeaplaneBuilderTools.preflight_dock_wood",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "returnValue": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "returnValue"
+      ]
+    }
+  }
+]

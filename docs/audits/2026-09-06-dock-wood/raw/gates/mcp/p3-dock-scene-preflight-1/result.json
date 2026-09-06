@@ -1,0 +1,23 @@
+{
+  "schema": "dock-wood-scene-v1",
+  "mode": "PREFLIGHT",
+  "run_id": "p3-dock-scene-preflight-1",
+  "pid": 39680,
+  "result": "FAIL",
+  "mutation_started": false,
+  "whole_game_acceptance": false,
+  "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+  "game_view_before": false,
+  "input_sha256": {
+    "scripts\\game\\dock_wood_scene.py": "237bc7d9779d0b4ddce397504e4628ae83dde9872cf51b64d241db3d84ca869f",
+    "scripts\\game\\import_dock_wood.py": "7704a58d119d4360b4d44ef4d304de4fb45685a530b5294a456c8e520ac2c487",
+    "scripts\\game\\dock_wood_profile.py": "fe53602eb02590565cba2e77b6cef9d1bc43d4e979d6cd63b51b5a8511c4e3bc",
+    "scripts\\game\\assign_production_cockpit.py": "795426f2b1b90c4e705b4d3229328218f52fd04d1dc30551ce68bd320f254359",
+    "scripts\\game\\make_navigation_scene.py": "164f8a1c92c77886031cadec55b848a5d76f210705053af1af64f5e01a031192",
+    "scripts\\game\\navigation_scene_contract.py": "23e1152e0a56067da3ce95e83db46c77f22a9731b9cf3b9542e67b3890c9d2d2",
+    "unreal\\SeaplaneVR\\Content\\Python\\seaplane_toolset\\builders.py": "177bc034cea34ec62b806128d7b67ef51b6e4784dc00b7e9c8667b165e94734e"
+  },
+  "map_sha256_before": "4549fc4516e0c5a985c608350e5bc3bce9c311fdcc060fd123c3ebabd33c7d9c",
+  "error": "'StaticMeshComponent' object has no attribute 'get_component_transform'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\dock_wood_scene.py\", line 78, in main\n    scale=component.get_component_transform().scale3d\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'StaticMeshComponent' object has no attribute 'get_component_transform'\n"
+}

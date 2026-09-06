@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 import importlib.util
 import json
+import math
 import os
 import traceback
 import unreal
@@ -258,6 +259,43 @@ def build_instance(instance, master):
     return verify_instance(instance, master)
 
 
+# UE5.8 MaterialInstanceBasePropertyOverrides.h: every reflected field, using
+# native names (PyWrapperStructMetaData falls back to the original FName).
+BASE_OVERRIDE_FLAGS = (
+    'bOverride_OpacityMaskClipValue', 'bOverride_BlendMode', 'bOverride_ShadingModel',
+    'bOverride_DitheredLODTransition', 'bOverride_CastDynamicShadowAsMasked',
+    'bOverride_TwoSided', 'bOverride_bIsThinSurface', 'bOverride_OutputTranslucentVelocity',
+    'bOverride_bHasPixelAnimation', 'bOverride_bEnableTessellation',
+    'bOverride_DisplacementScaling', 'bOverride_bEnableDisplacementFade',
+    'bOverride_DisplacementFadeRange', 'bOverride_MaxWorldPositionOffsetDisplacement',
+    'bOverride_CompatibleWithLumenCardSharing', 'bOverride_UsageFlags')
+BASE_VALUE_FIELDS = (
+    'TwoSided', 'bIsThinSurface', 'DitheredLODTransition', 'bCastDynamicShadowAsMasked',
+    'bOutputTranslucentVelocity', 'bHasPixelAnimation', 'bEnableTessellation',
+    'bEnableDisplacementFade', 'bCompatibleWithLumenCardSharing', 'BlendMode',
+    'ShadingModel', 'OpacityMaskClipValue', 'MaxWorldPositionOffsetDisplacement', 'UsageFlags')
+BASE_NESTED_FIELDS = {'DisplacementScaling': ('Magnitude', 'Center'),
+                      'DisplacementFadeRange': ('StartSizePixels', 'EndSizePixels')}
+
+
+def base_property_values(value):
+    result = {}
+    for name in BASE_OVERRIDE_FLAGS + BASE_VALUE_FIELDS:
+        field = value.get_editor_property(name)
+        if name in ('BlendMode', 'ShadingModel'):
+            field = str(field)
+        elif isinstance(field, float):
+            require(math.isfinite(field), 'Nonfinite material base property: ' + name)
+        else:
+            require(isinstance(field, (bool, int)), 'Unexpected material base property type: ' + name)
+        result[name] = field
+    for name, children in BASE_NESTED_FIELDS.items():
+        nested = value.get_editor_property(name)
+        result[name] = {key: float(nested.get_editor_property(key)) for key in children}
+        require(all(math.isfinite(v) for v in result[name].values()), 'Nonfinite nested material base property: ' + name)
+    return result
+
+
 def verify_instance(instance, master):
     require(isinstance(instance, unreal.MaterialInstanceConstant) and instance.get_editor_property("parent") == master, "gangway MI parent differs")
     require(MEL.get_material_instance_scalar_parameter_value(instance, unreal.Name("DeckGrainAlongX")) == 0.0, "gangway grain differs")
@@ -271,8 +309,14 @@ def verify_instance(instance, master):
     # even with every override flag disabled. Compare against the same parent.
     MEL.set_material_instance_parent(empty, master)
     MEL.update_material_instance(empty)
-    require(instance.get_editor_property("base_property_overrides") == empty.get_editor_property("base_property_overrides"), "MI base-property override differs")
+    actual = base_property_values(instance.get_editor_property('base_property_overrides'))
+    expected = base_property_values(empty.get_editor_property('base_property_overrides'))
+    differences = {key: {'actual': actual[key], 'expected': expected[key]}
+                   for key in actual if actual[key] != expected[key]}
+    require(not differences, 'MI base-property fields differ: ' + json.dumps(differences, sort_keys=True))
+    require(not any(actual[key] for key in BASE_OVERRIDE_FLAGS), 'Unexpected material base override flag')
     return {"parent": master.get_path_name(), "DeckGrainAlongX": 0.0,
+            "base_property_values": actual, "base_property_comparison": 'all32 native fields; nested values included; all overrides disabled',
             "completed_shader_statistics": compiled_statistics(instance)}
 
 
@@ -327,8 +371,28 @@ def preflight(report):
     graph = build_material(material, textures)
     instance = unreal.new_object(unreal.MaterialInstanceConstant)
     mi = build_instance(instance, material)
+    # Mutate only a detached transient struct: the comparison must detect both
+    # an enabled override and a changed inherited nested value.
+    # get_editor_property returns an owner-backed struct: writing a nested value
+    # there can trigger the instance's inherited-value refresh. copy() detaches
+    # this comparison control from the UObject, so the intended mutation persists.
+    probe_base = instance.get_editor_property('base_property_overrides').copy()
+    baseline = base_property_values(probe_base)
+    probe_base.set_editor_property('bOverride_TwoSided', True)
+    require(base_property_values(probe_base) != baseline, 'Override flag comparison missed a real change')
+    probe_base.set_editor_property('bOverride_TwoSided', False)
+    require(base_property_values(probe_base) == baseline, 'Override flag probe did not restore')
+    nested = probe_base.get_editor_property('DisplacementScaling').copy()
+    nested.set_editor_property('Magnitude', baseline['DisplacementScaling']['Magnitude'] + 1.0)
+    probe_base.set_editor_property('DisplacementScaling', nested)
+    report['base_property_probe'] = {'baseline': baseline, 'nested_mutation': base_property_values(probe_base)}
+    require(base_property_values(probe_base) != baseline, 'Nested property comparison missed a real change')
+    nested.set_editor_property('Magnitude', baseline['DisplacementScaling']['Magnitude'])
+    probe_base.set_editor_property('DisplacementScaling', nested)
+    require(base_property_values(probe_base) == baseline, 'Nested property probe did not restore')
     require(not dirty(), "preflight dirtied a persistent package")
     return {"transient_graph": graph, "transient_instance": mi,
+            "base_property_negative_controls": ['override flag detected/restored', 'nested magnitude detected/restored'],
             "factory_properties_written_and_read": ["create_material", "compression_settings",
                 "flip_normal_map_green_channel", "defer_compression", "no_alpha"],
             "source_color_space": "native Auto import; explicit Texture.srgb write/readback before save",
@@ -382,7 +446,8 @@ def main():
                 require(master is not None, "master creation failed")
                 build_material(master, textures)
                 factory = unreal.MaterialInstanceConstantFactoryNew()
-                put(factory, "initial_parent", master)
+                # InitialParent is UPROPERTY() without editor visibility in UE5.8.
+                # build_instance assigns and verifies the parent through MEL.
                 instance = unreal.AssetToolsHelpers.get_asset_tools().create_asset(C.GANGWAY, C.DEST, unreal.MaterialInstanceConstant, factory)
                 require(instance is not None, "gangway MI creation failed")
                 build_instance(instance, master)

@@ -1,13 +1,17 @@
 # PSVR2 PC Seaplane VR — implementation and verification plan
 
-Status (2026-09-06): runtime engineering contract. The current Development package includes
+Status (2026-09-06): runtime engineering contract. The retained Development package includes
 mapped boarding/trim, teleport and manual shore/aircraft recovery with scoped native tests.
 The [Pass2 audit](audits/2026-09-06-pass2-exit/README.md) records 47 PASS / 13 FAIL / 69 SKIP,
 with all 30 automated tests passing. The subsequent [current campaign audit](audits/2026-09-06-current-campaigns/README.md)
-revalidates recovery and passes a current rendered isolated takeoff/circuit/engine-off landing;
-the read-only aggregate now verifies2/5 separate client campaigns. Three still lack complete
-current bindings. The host-only aggregate is48 PASS /11 FAIL /70 SKIP; no new full suite is implied.
-Seven current static views remain below the reference target; complete packaged PSVR2
+revalidated recovery and passed a rendered isolated takeoff/circuit/engine-off landing.
+The later [dock wood audit](audits/2026-09-06-dock-wood/README.md) saves five material assets
+and applies them to 13 pier/gangway render components; a fresh editor verifies the complete
+scene. Current map is `91038c1c…`. The package and runtime receipts predate this Content edit:
+post-wood host-only aggregation is 13 PASS / 44 FAIL / 72 SKIP, with the earlier 30 native
+test passes and all five selected campaigns unverified against the changed Content.
+No new native runtime regression or full suite is implied. Current static views remain
+below the reference target; complete packaged PSVR2
 departure/return, physical Sense controls and device performance are unverified.
 Latest control evidence: [recovery audit](audits/2026-09-06-recovery/README.md). Live status:
 [GAME-STATE](../../Seaplanes/docs/goals/GAME-STATE.md). Audit:

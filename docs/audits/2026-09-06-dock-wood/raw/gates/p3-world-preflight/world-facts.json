@@ -1,0 +1,29 @@
+{
+  "schema": "current-production-world-observation-v1",
+  "result": "PASS_SCOPED_EDITOR_OBSERVATION",
+  "pid": 38580,
+  "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+  "map_sha256": "4549fc4516e0c5a985c608350e5bc3bce9c311fdcc060fd123c3ebabd33c7d9c",
+  "actor_inventory": {
+    "all_native": 295,
+    "editable": 288,
+    "gen_perf": 0
+  },
+  "content_packages_preserved": 1050,
+  "navigation_component_profiles": {
+    "IslandTraversalQuery": 36,
+    "IslandAircraftSafety": 35,
+    "NoCollision": 36
+  },
+  "foliage_groups": 21,
+  "foliage_instances": 18367,
+  "shore_floor_blocking_hit": true,
+  "shore_initial_overlap": false,
+  "shore_pawn_blockers": [],
+  "whole_game_acceptance": false,
+  "limits": [
+    "Fresh editor snapshot and shore query; no new native geometry correspondence or full moving route test.",
+    "No build/rebuild idempotence, visual, device performance or package acceptance.",
+    "Registered state is unavailable in this observer and remains null; never infer it from the other fields."
+  ]
+}
