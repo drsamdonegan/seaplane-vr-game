@@ -48,9 +48,10 @@ void USeaplaneFlightModelComponent::Configure(UPrimitiveComponent* InBody, USeap
     bEnding = false; bActivationFailed = false;
     bActive.Store(true);
     if (!Data || (bLegacyDiagnostic && (Data->MassProperties.bEnabled || !Data->AeroMomentReferenceM.IsZero()
-        || Data->BuoyancyGeometryVersion!=0)))
+        || Data->BuoyancyGeometryVersion!=0 || Data->WaterPanels.ContainsByPredicate(
+            [](const FSeaplaneWaterPanel& P) { return !P.PlaningNormalBody.Equals(FVector::UpVector,1e-8); }))))
     {
-        UE_LOG(LogSeaplaneFlight, Error, TEXT("FLIGHT_ACTIVATION_REFUSED missing data or authored mass/reference in legacy diagnostic"));
+        UE_LOG(LogSeaplaneFlight, Error, TEXT("FLIGHT_ACTIVATION_REFUSED missing data or authored mass/water/reference in legacy diagnostic"));
         bActivationFailed = true; bActive.Store(false); return;
     }
     if (!bLegacyDiagnostic)

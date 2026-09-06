@@ -37,6 +37,7 @@ struct FPanel
     FVec3 OffsetM;
     float VolumeM3 = 0, HeightM = 0, AreaM2 = 0;
     bool bPlaning = false;
+    FVec3 PlaningNormalBody{0,0,1}; // symmetric longitudinal strip; unit, Y=0, Z>0
 };
 struct FCurveKey { float AngleDeg = 0, Coefficient = 0; };
 constexpr std::uint32_t MaxBuoyancyVertices = 512, MaxBuoyancyTriangles = 1024;

@@ -1,0 +1,66 @@
+{
+  "version": 5,
+  "asset": "/Game/SeaplaneVR/Fixtures/Journey/DA_JourneyFixtureAircraft.DA_JourneyFixtureAircraft",
+  "before_sha256": "fe0b9cda3532c10918ce75a9d5e33e935685327a53b62a4f7ed9e79d036d365f",
+  "water_panel_normals_body": [
+    [
+      0.5286818672399775,
+      0.0,
+      0.8488200535164393
+    ],
+    [
+      0.2920086464892636,
+      0.0,
+      0.9564156786541655
+    ],
+    [
+      0.19565958254684643,
+      0.0,
+      0.9806718756840098
+    ],
+    [
+      -0.0,
+      0.0,
+      1.0
+    ],
+    [
+      -0.0,
+      0.0,
+      1.0
+    ],
+    [
+      -0.0776060145770582,
+      0.0,
+      0.9969841054407366
+    ],
+    [
+      -0.21440652844742597,
+      0.0,
+      0.9767445114046577
+    ],
+    [
+      -0.42716782992651725,
+      0.0,
+      0.904172353633902
+    ],
+    [
+      -0.004563856618088331,
+      0.0,
+      0.9999895855521543
+    ],
+    [
+      -0.004563856257474181,
+      0.0,
+      0.9999895855538002
+    ]
+  ],
+  "inputs": {
+    "docs/audits/2026-09-07-panel-datum/raw/gates/p3-panel-datum/panel-normal-survey-1/result.json": "9a373303ee1e26756aa7008ab093ac62578e09720973cce42e19ebf48f7c9756",
+    "docs/audits/2026-09-07-panel-datum/raw/gates/mcp/p3-panel-datum-audit-1/data-after.json": "2add4f3263de4c1b6a093b67aed169193bf8367dcc36530c4603c72f352c7634",
+    "artifacts/aircraft/tachometer-v1/cycle-1/S21_Tachometer.blend": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+    "scripts/game/hydrostatics/keel_pressure_profile.py": "407f4ff6eafb23a5bd09ed40456acf6fce931e03ee5110e4b63bdf2ce68a1e43"
+  },
+  "assumption": "Each existing pressure strip represents both sides of the keel. Use the measured longitudinal keel tangent with effective transverse normal zero; do not assign one-sided triangle/deadrise normals to a whole strip.",
+  "scope": "Pressure direction and local tangent incidence only. Keep v4 station coordinates, closed geometry, coefficients, areas, volume/heights, mass, powerplant and control limits.",
+  "whole_game_acceptance": false
+}

@@ -96,7 +96,8 @@ bool SeaplaneFlightSnapshots::CopyTuningOnGameThread(const USeaplaneAircraftData
     for (std::uint32_t I=0; I<Candidate.PanelCount; ++I)
     {
         const auto& P=Data.WaterPanels[I];
-        Candidate.Panels[I]={{P.OffsetM.X,P.OffsetM.Y,P.OffsetM.Z},P.VolumeM3,P.HeightM,P.AreaM2,P.bPlaning};
+        Candidate.Panels[I]={{P.OffsetM.X,P.OffsetM.Y,P.OffsetM.Z},P.VolumeM3,P.HeightM,P.AreaM2,P.bPlaning,
+            {P.PlaningNormalBody.X,P.PlaningNormalBody.Y,P.PlaningNormalBody.Z}};
     }
     for (std::uint32_t I=0; I<Candidate.CurveCount; ++I)
     {

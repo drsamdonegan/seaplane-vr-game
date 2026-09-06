@@ -157,7 +157,9 @@ bool ValidateTuning(const FTuningSnapshot& D) noexcept
     for (std::uint32_t I=0; I<D.PanelCount; ++I)
     {
         const auto& P=D.Panels[I];
-        if (!Finite(P.OffsetM) || !std::isfinite(P.VolumeM3) || P.VolumeM3<0
+        if (!Finite(P.PlaningNormalBody) || std::abs(Dot(P.PlaningNormalBody,P.PlaningNormalBody)-1)>1e-6
+            || std::abs(P.PlaningNormalBody.Y)>1e-8 || P.PlaningNormalBody.Z<=0
+            || !Finite(P.OffsetM) || !std::isfinite(P.VolumeM3) || P.VolumeM3<0
             || !std::isfinite(P.HeightM) || P.HeightM<=0 || !std::isfinite(P.AreaM2) || P.AreaM2<0) return false;
     }
     if (D.Curve[0].AngleDeg!=0 || D.Curve[0].Coefficient!=0) return false;
@@ -265,7 +267,7 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const SeaplanePowerplant
     }
     if (Water.Kind==EWaterKind::Flat)
     {
-        const FVec3 Forward=Rotate(Rotation,{1,0,0}), BottomNormal=Rotate(Rotation,{0,0,1});
+        const FVec3 Forward=Rotate(Rotation,{1,0,0});
         Out.PanelCount=D.PanelCount;
         for (std::uint32_t I=0; I<D.PanelCount; ++I)
         {
@@ -302,7 +304,12 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const SeaplanePowerplant
                     +0.5f*D.WaterDensity*D.WaterQuadDragCdA*Speed*Speed);
                 Force=Sub(Force,Scale(Horizontal,P.FormDragN/Speed));
             }
-            const float ForwardSpeed=static_cast<float>(Dot(RelVel,Forward));
+            const auto NormalB=Panel.PlaningNormalBody;
+            const FVec3 BottomNormal=Rotate(Rotation,NormalB);
+            // Cross(body right, normal) is the forward tangent of a longitudinal
+            // strip. Default (0,0,1) preserves the historical flat-panel basis.
+            const FVec3 BottomTangent=Rotate(Rotation,{NormalB.Z,0,-NormalB.X});
+            const float ForwardSpeed=static_cast<float>(Dot(RelVel,BottomTangent));
             const float IncomingSpeed=static_cast<float>(-Dot(RelVel,BottomNormal));
             P.WettedAreaM2=std::max(Panel.AreaM2,0.0f)*Contact;
             if (Panel.bPlaning && ForwardSpeed>0 && IncomingSpeed>0 && Dot(BottomNormal,Surface.NormalWorld)>0)

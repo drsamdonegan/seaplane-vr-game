@@ -16,12 +16,12 @@ impulse/lifecycle tests and a fresh production observation pass; controlled flig
 and water stability with this changed model remain required. Existing trim is
 unchanged: the steady calculation fits50m/s, but slower speeds need stick input.
 
-The [current-mass flight audit](audits/2026-09-07-mass-flight/README.md) now records
+The earlier [current-mass flight audit](audits/2026-09-07-mass-flight/README.md) records
 actual rendered failures on that saved model. Correcting both measured float volumes
 through Unreal MCP prevents capsize (maximum roll4.85deg), but full-power takeoff remains
 nose-down at about14.32m/s despite full elevator. Hull displacement and powered pitch
 balance require correction before flight acceptance. See [hydrodynamics v2](vr/hydrodynamics-v2.json).
-The campaign has used2/3 attempts; preserve the third until a measured correction is ready.
+Those were attempts1 and2; the third now tests the v5 correction described below.
 
 [Closed hull buoyancy](vr/HULL_BUOYANCY.md) is now implemented and saved through
 Unreal MCP as [hydrodynamics v3](vr/hydrodynamics-v3.json). The447-vertex/882-triangle
@@ -33,9 +33,16 @@ new model. [Hydrodynamics v4](vr/hydrodynamics-v4.json) now corrects the measure
 pressure-panel datum error through MCP, retaining every other setting. A shallow-contact
 native regression passes; stationary full-power running remains nose-down. The
 [datum audit](audits/2026-09-07-panel-datum/README.md) records the next measured mismatch:
-uniform pressure normals ignore the curved forebody keel. Validate a local pressure
-basis and powered planing/pitch before the reserved flight attempt. This is component
-progress, not playable/AAA acceptance.
+uniform pressure normals ignore the curved forebody keel. [Local keel pressure v5](vr/KEEL_PRESSURE.md)
+now corrects that basis through measured symmetric longitudinal strip normals. Native
+analytic/passivity checks and fresh MCP saved readback pass; the stationary force study
+finds an accelerating low-pitch branch through35m/s. Rendered cycle3 now reaches40m/s
+and100m in45.065s and completes its360-degree circuit at122.882s. Stable landing fails:
+first returning wet sample169.986s leaves only0.014s before the170s deadline. No force
+clamps/nonfinite state/engine limit intervention. The campaign is parked3/3; retain
+takeoff/circuit progress, carry approach timing into the next work pass, and do not
+extend deadlines or relabel a fourth attempt. Populated flight/return and AAA/PSVR2
+acceptance remain open.
 
 Current production map is `11301bda…`. Recent canopy normals/palette/culling, dock
 materials, gangway and instrument work are retained. The environment still falls
@@ -2074,6 +2081,7 @@ Author 6–12 probes or volume approximations per float/hull, distributed fore/a
 - normal damping;
 - maximum safe depth/force;
 - planing eligibility;
+- inward longitudinal keel normal for dynamic pressure (symmetric whole-strip body Y=0);
 - spray/wake marker relation.
 
 For each substep, evaluate height, normal, and surface velocity with the pure wave coefficients/exposure snapshot copied under section 9.4; never call `UWaterWorldSubsystem` from the callback. Use relative velocity against moving water. Buoyant force must grow smoothly with submersion and be capped with diagnostics to survive deep teleport/reset states.
@@ -2101,7 +2109,16 @@ Decompose velocity into water-surface normal, hull longitudinal, and lateral com
 - bounded suction/drag during takeoff release;
 - continuous air/water blend as probes leave the surface.
 
-Current bounded implementation (2026-09-06): the shared SI flight kernel adds a rudder-only
+Current water-force ownership (2026-09-07): [closed hull buoyancy](vr/HULL_BUOYANCY.md)
+uses submerged geometry once about the live COM. Version4 maps dynamic stations into
+the body datum. [Version5](vr/KEEL_PRESSURE.md) uses each strip's measured inward normal
+and longitudinal tangent for pressure direction and incidence. Only incoming forward
+water-relative flow produces planing pressure; its work must be nonpositive. The
+existing contact curve, vertical damping and skin/form/lateral drag remain separate.
+Normals are validated before snapshot publication; no UObject access occurs in the
+solver callback. These implementation tests do not replace taxi/takeoff/landing tests.
+
+The shared SI flight kernel also adds a rudder-only
 pressure increment `RudderPropwashFraction * thrust_N / (pi * PropDiameterM^2 / 4)` to its
 existing yaw-control moment. This follows the ideal actuator-disc far-wake relation in
 [NASA's propeller thrust derivation](https://www.grc.nasa.gov/WWW/K-12/BGP/propth.html).
@@ -2111,8 +2128,9 @@ validated DataAsset fields copied into the immutable solver snapshot. Zero engin
 neutral yaw or explicitly disabled coverage adds no moment. The term works at rest and
 rotates with the aircraft; it does not alter water drag, bypass the force owner, or move a
 pose. Existing free-stream stability/damping terms are retained. This effective moment
-approximation still needs flight/taxi calibration; it is not a resolved propeller/RPM or
-distributed tail-force model and does not satisfy the remaining engine-state contract.
+approximation still needs flight/taxi calibration and is not a distributed tail-force
+model. The separate version1 stateful powerplant now supplies shaft-driven thrust,
+completed RPM/phase, startup/coast and mount moments; its own flight acceptance remains open.
 
 Do not fake takeoff by toggling buoyancy off at a speed. The force balance should naturally release the floats.
 

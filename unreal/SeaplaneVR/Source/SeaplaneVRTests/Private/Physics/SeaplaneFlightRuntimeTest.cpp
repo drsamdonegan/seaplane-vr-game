@@ -6,6 +6,7 @@
 #include "Flight/SeaplaneFlightSnapshots.h"
 #include "SeaplanePowerplantTest.h"
 #include "SeaplaneBuoyancyGeometryTest.h"
+#include "SeaplaneKeelPressureTest.h"
 #include <limits>
 #include "Engine/World.h"
 #include "Engine/Engine.h"
@@ -24,6 +25,7 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
 {
     if (!TestSeaplanePowerplant(*this)) return false;
     if (!TestSeaplaneBuoyancyGeometry(*this)) return false;
+    if (!TestSeaplaneKeelPressure(*this)) return false;
     const auto Init = UWorld::InitializationValues().AllowAudioPlayback(false).RequiresHitProxies(false)
         .CreatePhysicsScene(true).ShouldSimulatePhysics(true).CreateNavigation(false)
         .CreateAISystem(false).CreateFXSystem(false).SetTransactional(false);

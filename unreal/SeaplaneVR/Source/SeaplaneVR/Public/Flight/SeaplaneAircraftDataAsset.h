@@ -17,6 +17,9 @@ struct FSeaplaneWaterPanel
     UPROPERTY(EditAnywhere, BlueprintReadOnly) float HeightM = 1.0f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly) float AreaM2 = 0.0f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly) bool bPlaning = false;
+    // Inward unit normal to the local longitudinal keel tangent. Each strip
+    // represents both sides of the keel, so its effective transverse normal is zero.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly) FVector PlaningNormalBody = FVector::UpVector;
 
     FSeaplaneWaterPanel() = default;
     FSeaplaneWaterPanel(FVector Position, float Volume, float Height, float Area, bool bPressure)

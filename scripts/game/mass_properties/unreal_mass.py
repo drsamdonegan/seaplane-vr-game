@@ -49,7 +49,7 @@ def design(data):
             names=re.findall(r'UPROPERTY\([^\n]+\) (?:double|int32) (\w+)\s*=',header[:header.index('class SEAPLANEVR_API USeaplaneAircraftDataAsset')])
             value[key]={snake(n):float(v.get_editor_property(snake(n))) for n in names}
         elif typ=='TArray<FSeaplaneWaterPanel>':
-            value[key]=[{**{k:float(p.get_editor_property(k)) for k in ('volume_m3','height_m','area_m2')},'offset_m':xyz(p.get_editor_property('offset_m')),'planing':bool(p.get_editor_property('planing'))} for p in v]
+            value[key]=[{**{k:float(p.get_editor_property(k)) for k in ('volume_m3','height_m','area_m2')},'offset_m':xyz(p.get_editor_property('offset_m')),'planing':bool(p.get_editor_property('planing')),'planing_normal_body':xyz(p.get_editor_property('planing_normal_body'))} for p in v]
         elif typ=='TArray<FVector2D>':value[key]=[[float(p.x),float(p.y)] for p in v]
         else:raise AssertionError('Unhandled aircraft property '+typ+' '+name)
     return value

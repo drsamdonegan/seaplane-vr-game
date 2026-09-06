@@ -910,6 +910,21 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def aircraft_keel_pressure(mode: str, run_id: str) -> str:
+        """Inspect/apply/audit measured local longitudinal pressure normals on the saved aircraft."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_aircraft_keel_pressure', SCRIPT_ROOT / 'hydrostatics' / 'unreal_keel_pressure.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def canopy_normals_scene(mode: str, run_id: str) -> str:
         """Fixed21 HISM normal derivative BEGIN/APPLY/CHECK/RESTORE/SAVE/AUDIT/FINISH; full-scene and cluster readback."""
         _identifier(run_id)

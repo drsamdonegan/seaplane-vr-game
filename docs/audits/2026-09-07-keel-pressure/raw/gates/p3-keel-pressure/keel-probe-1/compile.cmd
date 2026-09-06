@@ -1,0 +1,4 @@
+@echo off
+call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
+if errorlevel 1 exit /b 1
+cl /nologo /std:c++17 /EHsc /O2 /W4 /LD /I"C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Source\SeaplaneVR\Public" /I"C:\Users\User\Desktop\seaplane-vr-game\gates\p3-keel-pressure\keel-probe-1" "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Flight\SeaplaneFlightKernel.cpp" "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Flight\SeaplanePowerplant.cpp" "C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Flight\SeaplaneBuoyancyGeometry.cpp" "C:\Users\User\Desktop\seaplane-vr-game\scripts\game\hydrostatics\keel_probe.cpp" /Fe:"C:\Users\User\Desktop\seaplane-vr-game\gates\p3-keel-pressure\keel-probe-1\planing.dll"

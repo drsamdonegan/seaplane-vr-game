@@ -57,7 +57,10 @@ Hydrodynamics v4 now corrects the separately measured0.15m dynamic-station datum
 Only ten panel Z coordinates change; v3 closed geometry and force ownership remain.
 See the [datum audit](../audits/2026-09-07-panel-datum/README.md) and
 [v4 profile](hydrodynamics-v4.json). Actual saved-data native contact checks pass, but
-the stationary full-power branch remains nose-down. The next measured mismatch is
-the uniform body-up pressure normal versus the curved forebody keel. Its longitudinal
-slopes are0,4.45,12.38 and25.29degrees; measured normals are still unapplied. Verify a
-local longitudinal pressure basis and powered pitch/procedure before flight attempt3.
+the stationary v4 full-power branch remains nose-down. [Local keel pressure](KEEL_PRESSURE.md)
+is now implemented and saved as v5: measured longitudinal strip normals replace body-up
+pressure direction/incidence, while all closed buoyancy and v4 contact positions remain.
+Native analytic/passivity controls and fresh MCP readback pass. A stationary accelerating
+low-pitch branch exists through35m/s. Rendered cycle3 now proves isolated takeoff and
+a full circuit, but fails the stable landing deadline. Its3/3 cap remains binding;
+populated flight/return and headset acceptance are still open.
