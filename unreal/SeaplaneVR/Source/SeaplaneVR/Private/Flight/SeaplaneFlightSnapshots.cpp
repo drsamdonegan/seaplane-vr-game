@@ -20,6 +20,29 @@ bool SeaplaneFlightSnapshots::CopyTuningOnGameThread(const USeaplaneAircraftData
     { Error=TEXT("Unsupported powerplant design version"); return false; }
     if (!Data.MassProperties.Validate(Data.MassKg, Error)) return false;
     FTuningSnapshot Candidate{};
+    if (Data.BuoyancyGeometryVersion<0 || Data.BuoyancyGeometryVersion>1
+        || Data.BuoyancyVerticesM.Num()>static_cast<int32>(MaxBuoyancyVertices)
+        || Data.BuoyancyTriangles.Num()>static_cast<int32>(MaxBuoyancyTriangles))
+    { Error=TEXT("Buoyancy geometry version or capacity is invalid."); return false; }
+    auto& Geometry=Candidate.BuoyancyGeometry;
+    Geometry.Version=static_cast<std::uint32_t>(Data.BuoyancyGeometryVersion);
+    Geometry.VertexCount=static_cast<std::uint32_t>(Data.BuoyancyVerticesM.Num());
+    Geometry.TriangleCount=static_cast<std::uint32_t>(Data.BuoyancyTriangles.Num());
+    for (std::uint32_t I=0;I<Geometry.VertexCount;++I)
+    {
+        const auto P=Data.BuoyancyVerticesM[I];
+        Geometry.Vertices[I]={static_cast<float>(P.X),static_cast<float>(P.Y),static_cast<float>(P.Z)};
+    }
+    for (std::uint32_t I=0;I<Geometry.TriangleCount;++I)
+    {
+        const auto T=Data.BuoyancyTriangles[I];
+        if (T.X<0 || T.Y<0 || T.Z<0 || T.X>=Data.BuoyancyVerticesM.Num()
+            || T.Y>=Data.BuoyancyVerticesM.Num() || T.Z>=Data.BuoyancyVerticesM.Num())
+        { Error=TEXT("Buoyancy geometry triangle index is invalid."); return false; }
+        Geometry.Triangles[I]={static_cast<std::uint16_t>(T.X),static_cast<std::uint16_t>(T.Y),static_cast<std::uint16_t>(T.Z)};
+    }
+    if (!PrepareBuoyancyGeometry(Geometry))
+    { Error=TEXT("Buoyancy geometry must contain closed consistently outward boundaries."); return false; }
     Candidate.Powerplant=Data.PowerplantDesign.ToPOD();
     Candidate.Powerplant.DiameterM=Data.PropDiameterM;
     Candidate.Powerplant.RatedRpm=Data.PropRpmMax;

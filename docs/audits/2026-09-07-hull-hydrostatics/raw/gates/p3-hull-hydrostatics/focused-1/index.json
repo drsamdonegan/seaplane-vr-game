@@ -1,0 +1,141 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "508D8EAC4451618F82164A91F22A244D",
+			"instanceName": "DANS-PC-10856",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-17.42.35",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 1.617682933807373,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "FlightComponent",
+			"fullTestPath": "SeaplaneVR.Physics.FlightComponent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"508D8EAC4451618F82164A91F22A244D"
+			],
+			"duration": 1.617682933807373,
+			"dateTime": "2026.09.06-17.42.34",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "POWERPLANT_SCHEDULE hz=60 idle_rpm=597.844023 full_rpm=1924.318476 first_stop_rpm=630.839444 end_rpm=0.042370",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-17.42.34"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "POWERPLANT_SCHEDULE hz=90 idle_rpm=597.843164 full_rpm=1924.318476 first_stop_rpm=632.074594 end_rpm=0.042315",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-17.42.34"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "POWERPLANT_SCHEDULE hz=180 idle_rpm=597.843217 full_rpm=1924.318476 first_stop_rpm=633.314809 end_rpm=0.042283",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-17.42.34"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "BUOYANCY_PRODUCTION version=0 vertices=0 triangles=0 enclosed_m3=0.000000000000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-17.42.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "RUDDER_PROPWASH_KERNEL_PASS diameter_m=2.400 coverage=0.700 static_yaw_nm=202.465256",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-17.42.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "TRIM_SOLVER_PASS mixed_delta_trim=0.022667 limits=+/-0.200 rate=0.040 focus_retains=true",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-17.42.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "RECOVERY_PHYSICS_CORE twelve_cycles_requested rates=60,90,120 native_forces_constraints_and_retirement_observed",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-17.42.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "MASS_COMPONENT_LIFETIME_PASS configure recreate recalculate spatial_recovery neutral_ack",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-17.42.35"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

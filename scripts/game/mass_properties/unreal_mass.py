@@ -32,7 +32,7 @@ def mass_data(data):
         'principal_inertia_kgm2':xyz(p.get_editor_property('principal_inertia_kgm2')),
         'principal_axes_body':quat(p.get_editor_property('principal_axes_body'))}
 def design(data):
-    header=(ROOT/'unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h').read_text()
+    header=(ROOT/'unreal/SeaplaneVR/Source/SeaplaneVR/Public/Flight/SeaplaneAircraftDataAsset.h').read_text(encoding='utf-8')
     body=header[header.index('class SEAPLANEVR_API USeaplaneAircraftDataAsset'):]
     fields=re.findall(r'UPROPERTY\([^\n]+\)\s+(\w+(?:<\w+>)?)\s+(\w+)\s*(?:=|;)',body)
     assert len(fields)>40,'Incomplete aircraft property inventory'
@@ -40,7 +40,10 @@ def design(data):
     for typ,name in fields:
         key=snake(name);v=data.get_editor_property(key)
         if typ=='float':value[key]=float(v)
+        elif typ=='int32':value[key]=int(v)
         elif typ=='FVector':value[key]=xyz(v)
+        elif typ=='TArray<FVector>':value[key]=[xyz(p) for p in v]
+        elif typ=='TArray<FIntVector>':value[key]=[[int(p.x),int(p.y),int(p.z)] for p in v]
         elif typ=='FSeaplaneMassProperties':value[key]=mass_data(data)
         elif typ=='FSeaplanePowerplantDesign':
             names=re.findall(r'UPROPERTY\([^\n]+\) (?:double|int32) (\w+)\s*=',header[:header.index('class SEAPLANEVR_API USeaplaneAircraftDataAsset')])

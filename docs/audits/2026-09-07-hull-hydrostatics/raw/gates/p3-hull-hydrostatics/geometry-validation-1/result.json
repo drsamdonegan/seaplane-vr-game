@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "samples": 384,
+  "limits": {
+    "part_relative_volume": 0.02,
+    "relative_volume": 0.02,
+    "minimum_volume_budget_m3": 0.028,
+    "cb_m": 0.04,
+    "torque_nm": 274.68
+  },
+  "part_relative_errors": {
+    "Hull": 0.0023119245398968147,
+    "FloatL": 0.01180291442225112,
+    "FloatR": 0.011802732806268978
+  },
+  "max_volume_error": 0.016476226579465347,
+  "max_cb_error": 0.0074297513129448585,
+  "max_torque_error_nm": 178.98852248068755,
+  "failures": [],
+  "inputs": {
+    "gates\\p3-hull-hydrostatics\\geometry-derive-2\\geometry.json": "fdb6650700d3fc6bbedc3daba95d1adae1925c91f57ddc7c90f1444caa9a4a8c",
+    "docs\\audits\\2026-09-07-mass-flight\\raw\\gates\\p3-mass-flight\\blender-measure-1\\Hull.json": "b2097634974584d515540d891f9da0bf0ff338a6a808e285a26aeee80416fc36",
+    "docs\\audits\\2026-09-07-mass-flight\\raw\\gates\\p3-mass-flight\\blender-measure-1\\FloatL.json": "09047b7315d85542dafb65bb503374cd93dea88f8665b59a830cabc5a9f24cf8",
+    "docs\\audits\\2026-09-07-mass-flight\\raw\\gates\\p3-mass-flight\\blender-measure-1\\FloatR.json": "83d7983754a6207bc73b704c74b9d29d5ccf57a04a076ab3083bf513e8d29eef"
+  },
+  "script_sha256": "e8e6c1d46caa820770f462142d771051e4cf0b03d99129e2f0df63e95282c1c2",
+  "whole_game_acceptance": false
+}

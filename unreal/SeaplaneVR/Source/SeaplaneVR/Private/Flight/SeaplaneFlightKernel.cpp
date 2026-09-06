@@ -138,7 +138,8 @@ bool ValidateTuning(const FTuningSnapshot& D) noexcept
         D.MaxControlDeflectionDeg, D.MaxPitchTrim, D.PitchTrimPerSecond,
     };
     for (const float V : Values) if (!std::isfinite(V)) return false;
-    if (!SeaplanePowerplant::Validate(D.Powerplant) || !Finite(D.PropellerStationM) || !Finite(D.AeroMomentReferenceM)
+    if (!ValidateBuoyancyGeometry(D.BuoyancyGeometry)
+        || !SeaplanePowerplant::Validate(D.Powerplant) || !Finite(D.PropellerStationM) || !Finite(D.AeroMomentReferenceM)
         || !Finite(D.HullHalfExtentM) || D.HullHalfExtentM.X<=0 || D.HullHalfExtentM.Y<=0 || D.HullHalfExtentM.Z<=0
         || D.MassKg<=0 || D.WingAreaM2<=0 || D.WingSpanM<=0 || D.WingChordM<=0
         || D.AirDensity<=0 || D.CLAlphaPerRad<=0 || D.CLMax<=0 || D.CD0<0 || D.InducedK<0
@@ -285,9 +286,14 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const SeaplanePowerplant
             const float VolumeScale=Panel.VolumeM3/std::max(D.WaterReferenceVolumeM3,0.01f);
             Out.MaxImmersion=std::max(Out.MaxImmersion,P.Immersion);
             const FVec3 RelVel=P.RelativeVelocityWorldMps;
-            P.BuoyancyN=D.WaterDensity*9.81f*Panel.VolumeM3*P.Immersion;
+            const float LegacyBuoyancy=D.WaterDensity*9.81f*Panel.VolumeM3*P.Immersion;
+            P.BuoyancyN=D.BuoyancyGeometry.Version==1 ? 0 : LegacyBuoyancy;
             P.NormalDampingN=static_cast<float>(-D.ProbeDampingNsPerM*VolumeScale*Contact*Dot(RelVel,Surface.NormalWorld));
-            FVec3 Force=Scale(Surface.NormalWorld,std::max(0.0f,P.BuoyancyN+P.NormalDampingN));
+            // Retain the existing bounded damping contribution, but give closed
+            // geometry sole ownership of hydrostatic displacement and its arm.
+            const float NormalForce=std::max(0.0f,LegacyBuoyancy+P.NormalDampingN)
+                -(D.BuoyancyGeometry.Version==1 ? LegacyBuoyancy : 0.0f);
+            FVec3 Force=Scale(Surface.NormalWorld,NormalForce);
             const FVec3 Horizontal=Sub(RelVel,Scale(Surface.NormalWorld,Dot(RelVel,Surface.NormalWorld)));
             const float Speed=static_cast<float>(Length(Horizontal));
             if (Speed>Small)
@@ -334,8 +340,23 @@ bool Evaluate(const FRigidState& S, const FCommand& In, const SeaplanePowerplant
             // Preserve the original two additions to this float accumulator.
             Out.WaterFormAndSkinDragN+=P.FormDragN;
             Out.WaterFormAndSkinDragN+=P.SkinDragN;
-            Out.DisplacedVolumeM3+=Panel.VolumeM3*P.Immersion;
+            if (D.BuoyancyGeometry.Version==0) Out.DisplacedVolumeM3+=Panel.VolumeM3*P.Immersion;
             Out.WettedAreaM2+=P.WettedAreaM2;
+        }
+        if (D.BuoyancyGeometry.Version==1)
+        {
+            FWaterSample Surface; FBuoyancyVolume Displaced;
+            if (!SampleWater(Water,S.PositionWorldM,SimulationTimeSeconds,Surface)) return Fail(EStatus::InvalidWater,Out);
+            if (!SubmergedBuoyancyVolume(S,D.BuoyancyGeometry,Surface.HeightM,Displaced)) return Fail(EStatus::NonFiniteOutput,Out);
+            const FVec3 Force=Scale(Surface.NormalWorld,D.WaterDensity*9.81*Displaced.VolumeM3);
+            const FVec3 Arm=Add(Sub(S.PositionWorldM,S.CenterOfMassWorldM),Displaced.CenterRelativeWorldM);
+            Out.HydroForceWorldN=Add(Out.HydroForceWorldN,Force);
+            Out.HydroTorqueWorldNm=Add(Out.HydroTorqueWorldNm,Cross(Arm,Force));
+            Out.BuoyancyN=static_cast<float>(D.WaterDensity*9.81*Displaced.VolumeM3);
+            Out.DisplacedVolumeM3=static_cast<float>(Displaced.VolumeM3);
+            // A submerged boundary between sparse dynamic probes must not report
+            // dry flight. One volume contact is the fallback when all probes dry.
+            if (Displaced.VolumeM3>1e-9 && Out.WetProbes==0) Out.WetProbes=1;
         }
     }
     // Physical cross products use angular-vector axes directly. Aerodynamic

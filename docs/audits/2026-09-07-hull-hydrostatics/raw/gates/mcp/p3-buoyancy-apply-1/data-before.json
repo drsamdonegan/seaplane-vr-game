@@ -1,0 +1,246 @@
+{
+  "mass_kg": 1400.0,
+  "mass_properties": {
+    "enabled": true,
+    "version": 1,
+    "reference_mass_kg": 1400.0,
+    "center_of_mass_body_m": [
+      0.007243640932828624,
+      2.9021501274460107e-07,
+      0.7497549441650512
+    ],
+    "principal_inertia_kgm2": [
+      4015.065698683796,
+      4387.91998499452,
+      6604.241237327269
+    ],
+    "principal_axes_body": [
+      0.7056216482735272,
+      -0.7056183866359198,
+      -0.0458289186676855,
+      0.04583112635341877
+    ]
+  },
+  "hull_half_extent_m": [
+    4.099999904632568,
+    0.6000000238418579,
+    0.699999988079071
+  ],
+  "wing_area_m2": 17.850000381469727,
+  "wing_span_m": 10.5,
+  "wing_chord_m": 1.7000000476837158,
+  "air_density": 1.225000023841858,
+  "cl_alpha_per_rad": 5.0,
+  "cl_max": 1.399999976158142,
+  "cl0": 0.20000000298023224,
+  "cd0": 0.03500000014901161,
+  "induced_k": 0.05999999865889549,
+  "cy_beta": -0.5,
+  "aero_moment_reference_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cm0": 0.019999999552965164,
+  "cm_alpha": -0.800000011920929,
+  "cm_q": -12.0,
+  "cm_delta_e": 0.8999999761581421,
+  "cl_beta": -0.07999999821186066,
+  "cl_p": -0.44999998807907104,
+  "cl_delta_a": 0.1599999964237213,
+  "cn_beta": 0.09000000357627869,
+  "cn_r": -0.14000000059604645,
+  "cn_delta_r": 0.07999999821186066,
+  "pitch_torque_sign": -1.0,
+  "roll_torque_sign": -1.0,
+  "yaw_torque_sign": 1.0,
+  "powerplant_design": {
+    "version": 1.0,
+    "blade_count": 2.0,
+    "brake_power_w": 450000.0,
+    "idle_rpm": 600.0,
+    "warning_rpm": 2100.0,
+    "fuel_cut_rpm": 2200.0,
+    "limit_rpm": 2600.0,
+    "shaft_inertia_kgm2": 12.0,
+    "starter_torque_nm": 450.0,
+    "firing_rpm": 400.0,
+    "prime_seconds": 0.35,
+    "crank_timeout_seconds": 6.0,
+    "mechanical_drag_nm": 35.0,
+    "mechanical_drag_nm_per_radps2": 0.001,
+    "root_radius_fraction": 0.15,
+    "root_chord_m": 0.34,
+    "tip_chord_m": 0.18,
+    "pitch_m": 3.0,
+    "lift_slope_per_rad": 5.7,
+    "lift_limit": 1.35,
+    "drag0": 0.015,
+    "drag90": 1.7,
+    "rotation_sense": -1.0
+  },
+  "propeller_station_m": [
+    -1.05,
+    0.0,
+    1.95
+  ],
+  "thrust_max_n": 8000.0,
+  "thrust_falloff": 0.5,
+  "thrust_v_ref_mps": 90.0,
+  "prop_rpm_max": 1900.0,
+  "prop_diameter_m": 2.4000000953674316,
+  "rudder_propwash_fraction": 0.699999988079071,
+  "buoyancy_geometry_version": 0,
+  "buoyancy_vertices_m": [],
+  "buoyancy_triangles": [],
+  "water_density": 1000.0,
+  "water_panels": [
+    {
+      "volume_m3": 0.10367999970912933,
+      "height_m": 1.0,
+      "area_m2": 0.23038999736309052,
+      "offset_m": [
+        -3.5875000953674316,
+        0.0,
+        0.3201200067996979
+      ],
+      "planing": false
+    },
+    {
+      "volume_m3": 0.25266000628471375,
+      "height_m": 1.0,
+      "area_m2": 0.5614699721336365,
+      "offset_m": [
+        -2.5625,
+        0.0,
+        -0.07130999863147736
+      ],
+      "planing": false
+    },
+    {
+      "volume_m3": 0.39528000354766846,
+      "height_m": 1.0,
+      "area_m2": 0.8783900141716003,
+      "offset_m": [
+        -1.537500023841858,
+        0.0,
+        -0.3274900019168854
+      ],
+      "planing": false
+    },
+    {
+      "volume_m3": 0.5167400240898132,
+      "height_m": 1.0,
+      "area_m2": 1.148319959640503,
+      "offset_m": [
+        -0.512499988079071,
+        0.0,
+        -0.38999998569488525
+      ],
+      "planing": false
+    },
+    {
+      "volume_m3": 0.5534999966621399,
+      "height_m": 1.0,
+      "area_m2": 1.2300000190734863,
+      "offset_m": [
+        0.512499988079071,
+        0.0,
+        -0.550000011920929
+      ],
+      "planing": true
+    },
+    {
+      "volume_m3": 0.5509700179100037,
+      "height_m": 1.0,
+      "area_m2": 1.2243800163269043,
+      "offset_m": [
+        1.537500023841858,
+        0.0,
+        -0.5327100157737732
+      ],
+      "planing": true
+    },
+    {
+      "volume_m3": 0.4750800132751465,
+      "height_m": 1.0,
+      "area_m2": 1.0557299852371216,
+      "offset_m": [
+        2.5625,
+        0.0,
+        -0.3912400007247925
+      ],
+      "planing": true
+    },
+    {
+      "volume_m3": 0.21222999691963196,
+      "height_m": 1.0,
+      "area_m2": 0.47161999344825745,
+      "offset_m": [
+        3.5875000953674316,
+        0.0,
+        -0.014739999547600746
+      ],
+      "planing": true
+    },
+    {
+      "volume_m3": 0.15998375415802002,
+      "height_m": 0.4000000059604645,
+      "area_m2": 0.44999998807907104,
+      "offset_m": [
+        0.10000000149011612,
+        -4.400000095367432,
+        -0.550000011920929
+      ],
+      "planing": true
+    },
+    {
+      "volume_m3": 0.15998375415802002,
+      "height_m": 0.4000000059604645,
+      "area_m2": 0.44999998807907104,
+      "offset_m": [
+        0.10000000149011612,
+        4.400000095367432,
+        -0.550000011920929
+      ],
+      "planing": true
+    }
+  ],
+  "planing_wetting_depth_m": 0.15000000596046448,
+  "planing_lift_curve": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      0.02500000037252903
+    ],
+    [
+      4.0,
+      0.05000000074505806
+    ],
+    [
+      6.0,
+      0.07500000298023224
+    ],
+    [
+      10.0,
+      0.10999999940395355
+    ],
+    [
+      16.0,
+      0.11999999731779099
+    ]
+  ],
+  "planing_skin_friction_cd": 0.004000000189989805,
+  "water_lateral_drag_multiplier": 4.0,
+  "water_reference_volume_m3": 0.6000000238418579,
+  "probe_damping_ns_per_m": 2500.0,
+  "water_linear_drag_ns_per_m": 40.0,
+  "water_quad_drag_cd_a": 0.009999999776482582,
+  "max_probe_force_n": 60000.0,
+  "max_pitch_trim": 0.25,
+  "pitch_trim_per_second": 0.05000000074505806,
+  "max_control_deflection_deg": 20.0
+}

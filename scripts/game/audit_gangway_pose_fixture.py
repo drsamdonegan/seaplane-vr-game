@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / 'unreal/SeaplaneVR/Content'
 PRODUCTION = '/Game/SeaplaneVR/Maps/L_IslandJourney_V1'
 FIXTURE = '/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture'
-BASELINE = 'docs/audits/2026-09-07-mass-flight/baseline.json'
+BASELINE = 'docs/audits/2026-09-07-hull-hydrostatics/baseline.json'
 WORLDS = {
     PRODUCTION: 'docs/audits/2026-09-07-tachometer/raw/gates/mcp/p3-tachometer-audit-1/L_IslandJourney_V1.after.json',
     FIXTURE: 'docs/audits/2026-09-07-tachometer/raw/gates/mcp/p3-tachometer-audit-1/L_JourneyGangwayFixture.after.json',

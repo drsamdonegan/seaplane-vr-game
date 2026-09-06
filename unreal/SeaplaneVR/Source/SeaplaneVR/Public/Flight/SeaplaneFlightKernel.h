@@ -39,6 +39,29 @@ struct FPanel
     bool bPlaning = false;
 };
 struct FCurveKey { float AngleDeg = 0, Coefficient = 0; };
+constexpr std::uint32_t MaxBuoyancyVertices = 512, MaxBuoyancyTriangles = 1024;
+struct FBuoyancyVertex { float X = 0, Y = 0, Z = 0; };
+struct FBuoyancyTriangle { std::uint16_t A = 0, B = 0, C = 0; };
+struct FBuoyancyGeometry
+{
+    // Zero retains historical panel displacement. Version 1 is an outward closed
+    // boundary in body metres. Prepare on the game thread before publication.
+    std::uint32_t Version = 0, VertexCount = 0, TriangleCount = 0;
+    double TotalVolumeM3 = 0;
+    FBuoyancyVertex Vertices[MaxBuoyancyVertices]{};
+    FBuoyancyTriangle Triangles[MaxBuoyancyTriangles]{};
+};
+struct FBuoyancyVolume
+{
+    double VolumeM3 = 0;
+    FVec3 CenterRelativeWorldM; // relative to body origin, rotated to world axes
+};
+// Full closed-edge/orientation/volume check once at immutable snapshot creation.
+SEAPLANE_FLIGHT_KERNEL_API bool PrepareBuoyancyGeometry(FBuoyancyGeometry&) noexcept;
+// Cheap shape/finite/index checks for every callback; topology is immutable.
+SEAPLANE_FLIGHT_KERNEL_API bool ValidateBuoyancyGeometry(const FBuoyancyGeometry&) noexcept;
+SEAPLANE_FLIGHT_KERNEL_API bool SubmergedBuoyancyVolume(const FRigidState&,
+    const FBuoyancyGeometry&, double WaterHeightM, FBuoyancyVolume&) noexcept;
 struct FTuningSnapshot
 {
     float MassKg = 0;
@@ -86,6 +109,7 @@ struct FTuningSnapshot
     FVec3 PropellerStationM;
     FVec3 AeroMomentReferenceM;
     FVec3 HullHalfExtentM;
+    FBuoyancyGeometry BuoyancyGeometry;
     std::uint32_t PanelCount = 0, CurveCount = 0;
     FPanel Panels[MaxPanels]{};
     FCurveKey Curve[MaxCurveKeys]{};

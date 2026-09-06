@@ -1,0 +1,52 @@
+C:\Users\User\Desktop\seaplane-vr-game\.runtime_logs\blender-mcp-venv\Lib\site-packages\pydantic_settings\sources\utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+[09/07/26 03:26:18] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"schema\": \"buoyancy-boundary-derivation-v1\",\n    \"result\": \"DERIVED_UNAPPLIED\",\n    \"pid\": 38256,\n    \"vertices\": 447,\n    \"triangles\": 882,\n    \"parts\": [\n      {\n        \"name\": \"Hull\",\n        \"vertices\": 197,\n        \"triangles\": 390,\n        \"volume_m3\": 5.480432228051401\n      },\n      {\n        \"name\": \"FloatL\",\n        \"vertices\": 125,\n        \"triangles\": 246,\n        \"volume_m3\": 0.1580954794343149\n      },\n      {\n        \"name\": \"FloatR\",\n        \"vertices\": 125,\n        \"triangles\": 246,\n        \"volume_m3\": 0.15809550848986623\n      }\n    ],\n    \"source_sha256\": \"491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e\",\n    \"geometry_sha256\": \"fdb6650700d3fc6bbedc3daba95d1adae1925c91f57ddc7c90f1444caa9a4a8c\",\n    \"library_sha256\": \"4dc43e24c9525a9d4c275af7c76bc9df44f6e62803deca2fb5298a14856b108b\",\n    \"script_sha256\": \"05f9c1ec81c226f2d83161c925a4f182b82316ddef0f932eb84a46204e5bd217\",\n    \"profile_sha256\": \"29c98aec49a3170f8f06dcb83ced5ff50c8a45e51de05a8e6f896c41cbf95f97\",\n    \"source_preserved\": true,\n    \"whole_game_acceptance\": false\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "schema": "buoyancy-boundary-derivation-v1",
+      "result": "DERIVED_UNAPPLIED",
+      "pid": 38256,
+      "vertices": 447,
+      "triangles": 882,
+      "parts": [
+        {
+          "name": "Hull",
+          "vertices": 197,
+          "triangles": 390,
+          "volume_m3": 5.480432228051401
+        },
+        {
+          "name": "FloatL",
+          "vertices": 125,
+          "triangles": 246,
+          "volume_m3": 0.1580954794343149
+        },
+        {
+          "name": "FloatR",
+          "vertices": 125,
+          "triangles": 246,
+          "volume_m3": 0.15809550848986623
+        }
+      ],
+      "source_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+      "geometry_sha256": "fdb6650700d3fc6bbedc3daba95d1adae1925c91f57ddc7c90f1444caa9a4a8c",
+      "library_sha256": "4dc43e24c9525a9d4c275af7c76bc9df44f6e62803deca2fb5298a14856b108b",
+      "script_sha256": "05f9c1ec81c226f2d83161c925a4f182b82316ddef0f932eb84a46204e5bd217",
+      "profile_sha256": "29c98aec49a3170f8f06dcb83ced5ff50c8a45e51de05a8e6f896c41cbf95f97",
+      "source_preserved": true,
+      "whole_game_acceptance": false
+    }
+  },
+  "isError": false
+}

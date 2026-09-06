@@ -175,6 +175,11 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Engine|Propwash", meta = (ClampMin = "0.0", ClampMax = "1.0")) float RudderPropwashFraction = 0.7f;
 
     // ---- hydrodynamics: geometry-aware displacement and continuous planing -----------------
+    // Version 1 replaces panel displacement with these closed outward triangles.
+    // The panel pressure/drag/damping model remains independently configured.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water|Buoyancy") int32 BuoyancyGeometryVersion = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water|Buoyancy") TArray<FVector> BuoyancyVerticesM;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water|Buoyancy") TArray<FIntVector> BuoyancyTriangles;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Water") float WaterDensity = 1000.0f;
     // X forward / Y right / Z up. Keel samples follow the L1 hull's 8.2m envelope,
     // raised afterbody and -0.4m step. Effective volumes remain tuning candidates.

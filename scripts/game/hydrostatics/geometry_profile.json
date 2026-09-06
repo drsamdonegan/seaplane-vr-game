@@ -1,0 +1,20 @@
+{
+  "schema": "buoyancy-geometry-derivation-v1",
+  "source_blend": "artifacts/aircraft/tachometer-v1/cycle-1/S21_Tachometer.blend",
+  "source_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+  "datum_profile": "artifacts/aircraft/s21-runtime-boarding-source-v1/runtime-profile.json",
+  "meshes": [
+    "Hull",
+    "FloatL",
+    "FloatR"
+  ],
+  "decimate_ratio": {
+    "Hull": 0.05,
+    "FloatL": 0.1,
+    "FloatR": 0.1
+  },
+  "max_vertices": 512,
+  "max_triangles": 1024,
+  "scope": "Closed hydrostatic boundary only. Original visual/collision geometry, pressures, damping, drag and mass unchanged.",
+  "units": "body metres; subtract source datum and reflect Y exactly once"
+}

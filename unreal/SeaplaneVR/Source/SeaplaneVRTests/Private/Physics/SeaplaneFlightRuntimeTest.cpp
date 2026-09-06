@@ -5,6 +5,7 @@
 #include "Flight/FlightInputRouterComponent.h"
 #include "Flight/SeaplaneFlightSnapshots.h"
 #include "SeaplanePowerplantTest.h"
+#include "SeaplaneBuoyancyGeometryTest.h"
 #include <limits>
 #include "Engine/World.h"
 #include "Engine/Engine.h"
@@ -22,6 +23,7 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneFlightRuntimeTest, "SeaplaneVR.Physics
 bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
 {
     if (!TestSeaplanePowerplant(*this)) return false;
+    if (!TestSeaplaneBuoyancyGeometry(*this)) return false;
     const auto Init = UWorld::InitializationValues().AllowAudioPlayback(false).RequiresHitProxies(false)
         .CreatePhysicsScene(true).ShouldSimulatePhysics(true).CreateNavigation(false)
         .CreateAISystem(false).CreateFXSystem(false).SetTransactional(false);
@@ -372,6 +374,32 @@ bool FSeaplaneFlightRuntimeTest::RunTest(const FString&)
             && Body->GetPhysicsAngularVelocityInRadians().IsNearlyZero(1e-6));
     }
     AddInfo(TEXT("MASS_COMPONENT_LIFETIME_PASS configure recreate recalculate spatial_recovery neutral_ack"));
+    // Real component/solver impulse with geometry as the sole water-force owner.
+    // A centred one-metre cube displaces 0.5 m3 at rest; gravity is still disabled.
+    Data->BuoyancyGeometryVersion=1;
+    Data->BuoyancyVerticesM={FVector(-.5,-.5,-.5),FVector(.5,-.5,-.5),FVector(.5,.5,-.5),FVector(-.5,.5,-.5),
+        FVector(-.5,-.5,.5),FVector(.5,-.5,.5),FVector(.5,.5,.5),FVector(-.5,.5,.5)};
+    Data->BuoyancyTriangles={FIntVector(0,2,1),FIntVector(0,3,2),FIntVector(4,5,6),FIntVector(4,6,7),
+        FIntVector(0,1,5),FIntVector(0,5,4),FIntVector(1,2,6),FIntVector(1,6,5),
+        FIntVector(2,3,7),FIntVector(2,7,6),FIntVector(3,0,4),FIntVector(3,4,7)};
+    for (auto& Panel : Data->WaterPanels) Panel.OffsetM.Z=10;
+    Data->MassProperties.CenterOfMassBodyM=FVector::ZeroVector;
+    Data->MassProperties.PrincipalAxesBody=FQuat::Identity;
+    Router->SetEngineRunning(false); Router->SetThrottle(0);
+    Body->SetWorldTransform(FTransform::Identity,false,nullptr,ETeleportType::TeleportPhysics);
+    Body->SetPhysicsLinearVelocity(FVector::ZeroVector); Body->SetPhysicsAngularVelocityInRadians(FVector::ZeroVector);
+    Flight->Configure(Body,Data,Router,nullptr);
+    Tick(.001f); Tick(.001f); Tick(.001f);
+    const double WaterV0=Body->GetPhysicsLinearVelocity().Z*.01;
+    const double WaterZ0=Body->GetComponentLocation().Z*.01;
+    Tick(.01f);
+    const double WaterDeltaV=Body->GetPhysicsLinearVelocity().Z*.01-WaterV0;
+    const double ExpectedWaterDeltaV=9810*(.5-WaterZ0)/1000*.01;
+    TestTrue(TEXT("Native unlocked body receives one geometry buoyancy impulse in SI units"),
+        Flight->GetTelemetry().bCompletedPhysicsValid && Flight->GetTelemetry().BuoyancyN>4800
+        && FMath::Abs(WaterDeltaV-ExpectedWaterDeltaV)<.002*ExpectedWaterDeltaV
+        && Body->GetPhysicsAngularVelocityInRadians().IsNearlyZero(1e-6));
+    AddInfo(FString::Printf(TEXT("BUOYANCY_NATIVE_IMPULSE actual_delta_mps=%.12f expected_start_force_delta_mps=%.12f"),WaterDeltaV,ExpectedWaterDeltaV));
     TestTrue(TEXT("Component retirement detaches synchronously before world teardown"),Flight->RetirePhysics());
     Actor->Destroy();
     GEngine->DestroyWorldContext(World);

@@ -880,6 +880,21 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def aircraft_buoyancy_geometry(mode: str, run_id: str) -> str:
+        """Inspect/apply/audit the measured closed hull buoyancy boundary on the shared aircraft data."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_aircraft_buoyancy', SCRIPT_ROOT / 'hydrostatics' / 'unreal_geometry.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def canopy_normals_scene(mode: str, run_id: str) -> str:
         """Fixed21 HISM normal derivative BEGIN/APPLY/CHECK/RESTORE/SAVE/AUDIT/FINISH; full-scene and cluster readback."""
         _identifier(run_id)

@@ -23,6 +23,15 @@ nose-down at about14.32m/s despite full elevator. Hull displacement and powered 
 balance require correction before flight acceptance. See [hydrodynamics v2](vr/hydrodynamics-v2.json).
 The campaign has used2/3 attempts; preserve the third until a measured correction is ready.
 
+[Closed hull buoyancy](vr/HULL_BUOYANCY.md) is now implemented and saved through
+Unreal MCP as [hydrodynamics v3](vr/hydrodynamics-v3.json). The447-vertex/882-triangle
+boundary matches independently measured displacement/centres; native force ownership,
+Chaos impulse and27 editor tests pass. Fresh MCP reload verifies only the shared
+DataAsset changed; all3worlds and other1080 Content are preserved. No new flight attempt
+was used. All7 selected rendered campaigns are now historical/unverified against the
+new model. Next: the measured15cm pressure-panel datum error, then powered planing/pitch
+and the reserved flight attempt. This is component progress, not playable/AAA acceptance.
+
 Current production map is `11301bda…`. Recent canopy normals/palette/culling, dock
 materials, gangway and instrument work are retained. The environment still falls
 below the reference target. Neither mandatory milestone is accepted: there is no
