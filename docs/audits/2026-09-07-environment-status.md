@@ -6,6 +6,9 @@ style and rough lagoon/island form. Their dimensions are not acceptance measurem
 
 This page summarizes the saved environment after the EF3 transition rejection and restoration.
 The visible scene remains the grass/shore baseline from G2f920d84; the map was reserialized.
+The [pine material source checkpoint](2026-09-07-pine-material-source/README.md) now restores
+missing bark-blend and foliage inputs on four repaired LODs. Matched Blender views improve
+their shading; native import is pending. It does not change the saved views below.
 The [live state](../../../Seaplanes/docs/goals/GAME-STATE.md) owns subsequent work and engine
 ownership. The [runbook](../../../Seaplanes/docs/goals/GAME-RUNBOOK.md) owns execution order
 and experiment caps. Earlier dated audits retain their original evidence and scope.
@@ -30,7 +33,7 @@ visual quality, a complete PSVR2 journey or headset performance.
 
 | Area | Current evidence | What a finished result needs |
 |---|---|---|
-| Forest and coastal foliage | Fuller aerial coverage, but close forest crowns remain large polygon lobes; coastal leaves look pale. A source repair now removes the rejected pine's large bark triangles in a CPU comparison; it is not imported into the game yet. | Natural branch/leaf silhouettes and convincing shading from the shore and cockpit, with stable distant coverage. Native source-material parity, reviewed rollout and VR cost remain open. |
+| Forest and coastal foliage | Fuller aerial coverage, but close forest crowns remain large polygon lobes; coastal leaves look pale. Source repairs remove the rejected pine's large bark triangles and restore missing material inputs; matched Blender views improve. Neither correction is imported into the game yet. | Natural branch/leaf silhouettes and convincing shading from the shore and cockpit, with stable distant coverage. Native source-material parity, reviewed rollout and VR cost remain open. |
 | Limestone cliffs | Steeper walls and scanned relief help; repeated bands and abrupt scan edges dominate the pier view. Source inspection measures boundary gaps up to4.795m. A source taper failed its normal guard; the final native edge-extension trial produced dark flat strips and was restored. EF3 is parked3/3. | Irregular rock masses, believable strata and continuous joins. A later redesign must join scan relief to backing without flat skirts, preserve route clearance and improve native player views. Do not repeat the parked edge extension. |
 | Water and shore | Turquoise shallows are present. The pier view still reads as a broadly uniform rippled surface with a simple sand edge. | Visible shallow seabed detail, depth variation, credible shoreline contact and readable reflections in motion. |
 | Pier and aircraft | Timber texture and plank breaks are saved. The pier remains slab-like; the red aircraft exterior has simple shapes and large uniform surfaces. | Detailed supports/joins, weathering and convincing aircraft construction, finishes and cockpit presentation. |
@@ -48,6 +51,7 @@ Current focused evidence: [saved grass and fresh audit](2026-09-07-groundcover/R
 [shore rocks](2026-09-07-shore-rocks/README.md),
 [source conversion diagnosis](2026-09-07-canopy-parity/README.md),
 [source branch repair](2026-09-07-pine-branch-repair/README.md),
+[source material restoration](2026-09-07-pine-material-source/README.md),
 [cliff join diagnosis](2026-09-07-cliff-integration/README.md),
 [rejected transition and restored scene](2026-09-07-cliff-transition/README.md),
 [rejected pine and restored canopy](2026-09-07-pine-derivative/README.md).

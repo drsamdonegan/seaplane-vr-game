@@ -1861,3 +1861,19 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
             return module.main(mode, run_id)
         finally:
             _STATE['busy'] = False
+
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def pine_material_parity(mode: str, run_id: str) -> str:
+        """Inspect source-aware pine material preparation without changing the production scene."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_pine_material_native', SCRIPT_ROOT / 'pine_material_native.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False

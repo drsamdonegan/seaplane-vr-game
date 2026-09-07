@@ -228,3 +228,14 @@ docs/audits/2026-09-07-cliff-transition/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-cliff-transition/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-07-cliff-transition/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-07-cliff-transition/**/*.png filter=lfs diff=lfs merge=lfs -text
+
+# Repaired pine material inputs, matched CPU views and exact MCP evidence.
+scripts/game/*pine_material* -text whitespace=cr-at-eol
+scripts/game/probe_pine_blend_transfer.py -text whitespace=cr-at-eol
+scripts/game/build_pine_parity_materials.py -text whitespace=cr-at-eol
+artifacts/environment/pine-material-source-v1/** -text whitespace=cr-at-eol
+artifacts/environment/pine-material-source-v1/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/environment/pine-material-source-v1/textures/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-07-pine-material-source/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-pine-material-source/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-07-pine-material-source/*.png filter=lfs diff=lfs merge=lfs -text

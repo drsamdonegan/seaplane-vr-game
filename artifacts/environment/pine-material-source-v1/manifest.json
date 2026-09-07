@@ -1,0 +1,185 @@
+{
+  "result": "PINE_SOURCE_MATERIAL_INPUTS_SAVED",
+  "pid": 37552,
+  "source_pins": {
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\polyhaven-source\\pine_tree_01\\pine_tree_01_1k.blend": "db517cc486475860f308b8064673b841fee6f9ad2986446d8e02d1b81b22284d",
+    "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\pine-branch-repair-v1\\PineBranchRepair.blend": "c84d69c7af0dd5b4f9d9fc83b993da1995a99f2a674f5fc39c72888ac6121953"
+  },
+  "profile": {
+    "phase": "SOURCE_MATERIAL_PREPARATION_ONLY",
+    "source_directory": "artifacts/environment/pine-material-source-v1",
+    "original_blend": "artifacts/environment/polyhaven-source/pine_tree_01/pine_tree_01_1k.blend",
+    "repaired_blend": "artifacts/environment/pine-branch-repair-v1/PineBranchRepair.blend",
+    "existing_atlas_directory": "artifacts/environment/pine-derivative-v4/textures",
+    "source_object": "pine_tree_01_b_LOD2",
+    "asset_name": "SM_PineMaterial_B",
+    "destination": "/Game/SeaplaneVR/Environment/PineMaterialParity_V1",
+    "prototype_scale_xyz": [
+      0.76,
+      0.76,
+      0.336
+    ],
+    "source_blend_factor": "Closest original trunk triangle, barycentric linear Col R; UV1 U stores the factor for Unreal",
+    "preserve_geometry_uv0_normals": true,
+    "native_production_rollout_authorized_by_this_profile": false,
+    "previous_pine_campaign": "EF10_PARKED_3_OF_3_UNCHANGED",
+    "leaf_translucent_colour_formula": "linear_base_colour * linear_source_mask * 0.8 * 0.5",
+    "specular_conversion": "Unreal Specular = ((IOR-1)/(IOR+1))^2 * 2 * Blender Specular IOR Level / 0.08",
+    "mapping_note": "UV0 arrives in Unreal with V flipped; source bark scale must therefore include native V offset 1-scaleV. Dead branches retain identity mapping.",
+    "trunk_projection_note": "Recover original object-space metres from local position by inverse prototype scale and original ground offset; recover original normal by prototype scale; preserve box blend 0.333.",
+    "limits": "Matching material inputs does not prove complete BSDF equivalence, graphics quality, native LOD or stereo performance."
+  },
+  "ground_z_m": -0.08676454424858093,
+  "mask_atlas": {
+    "path": "artifacts/environment/pine-material-source-v1/textures/T_Pine_Leaves_Mask.png",
+    "sha256": "eb50d5c74ae7d241c6236fc0be9c0f30a21e712ef49f794b6dca012437284863",
+    "source_sha256": "75724986737faf6ea4d03eccce896eb59fb42636e12dfa72c0ed16f13a37e277",
+    "tiles": 27,
+    "encoded_texel_max_error": 0.0019532442092895508,
+    "native_srgb_required": true,
+    "outside_existing_alpha_mask_is_zero": true
+  },
+  "lods": [
+    {
+      "lod": 0,
+      "name": "SM_PineMaterial_B",
+      "triangles": 36184,
+      "triangles_by_role": [
+        14046,
+        7877,
+        13330,
+        931
+      ],
+      "bounds_unreal_cm": [
+        [
+          -270.806360244751,
+          -270.39713859558105,
+          -0.012626373791135848
+        ],
+        [
+          281.87549114227295,
+          311.9422435760498,
+          500.26259422302246
+        ]
+      ],
+      "source_transfer_distance_m_max": 0.002856291364878416,
+      "geometry_uv0_normals_preserved": true,
+      "uv_channels": 2,
+      "trunk_blend_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "lod": 1,
+      "name": "SM_PineMaterial_B_LOD1",
+      "triangles": 24234,
+      "triangles_by_role": [
+        14046,
+        3150,
+        6666,
+        372
+      ],
+      "bounds_unreal_cm": [
+        [
+          -267.41511821746826,
+          -272.2932815551758,
+          0.0664220831822604
+        ],
+        [
+          284.0263843536377,
+          313.86845111846924,
+          500.62971115112305
+        ]
+      ],
+      "source_transfer_distance_m_max": 0.006897826213389635,
+      "geometry_uv0_normals_preserved": true,
+      "uv_channels": 2,
+      "trunk_blend_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "lod": 2,
+      "name": "SM_PineMaterial_B_LOD2",
+      "triangles": 7762,
+      "triangles_by_role": [
+        5094,
+        984,
+        1668,
+        16
+      ],
+      "bounds_unreal_cm": [
+        [
+          -269.34845447540283,
+          -271.06189727783203,
+          0.13775982661172748
+        ],
+        [
+          270.07551193237305,
+          323.980975151062,
+          504.4773578643799
+        ]
+      ],
+      "source_transfer_distance_m_max": 0.01615249551832676,
+      "geometry_uv0_normals_preserved": true,
+      "uv_channels": 2,
+      "trunk_blend_range": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "lod": 3,
+      "name": "SM_PineMaterial_B_LOD3",
+      "triangles": 2082,
+      "triangles_by_role": [
+        1620,
+        236,
+        210,
+        16
+      ],
+      "bounds_unreal_cm": [
+        [
+          -229.27677631378174,
+          -259.54742431640625,
+          0.25390610098838806
+        ],
+        [
+          271.84009552001953,
+          243.59326362609863,
+          492.283296585083
+        ]
+      ],
+      "source_transfer_distance_m_max": 0.052056048065423965,
+      "geometry_uv0_normals_preserved": true,
+      "uv_channels": 2,
+      "trunk_blend_range": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "source_materials_restored": [
+    "pine_tree_01_bark",
+    "pine_tree_01_trunk_b",
+    "pine_tree_01_twig",
+    "pine_tree_01_dead_branches"
+  ],
+  "native_imported": false,
+  "AAA_accepted": false,
+  "files": {
+    "PineMaterialSource.blend": "67821ea7f6913be076c5e2343beea1e096c14263f38de4ff49018f6778af4850",
+    "SM_PineMaterial_B.fbx": "6883ed0bbad6fcde9e6385aaef7ce618da737bc3d58919e979c8227f9685eda7",
+    "SM_PineMaterial_B.npz": "831cba5e916bf3b06600691fd26df72a003262cd9ea454f91ba61437fe517baa",
+    "SM_PineMaterial_B_LOD1.fbx": "8e496e3739402757177b79f2b68155791e31c5bbb97d4ea9934e566e1fbd5820",
+    "SM_PineMaterial_B_LOD1.npz": "603cbfa6dc1de52044166daa1917f2bf470587120847fe59204de5a0ba45af50",
+    "SM_PineMaterial_B_LOD2.fbx": "126f0fbe2595a9a9f1444079feee2f0f1da7ba0e33e4d63af9b239d792dc3ca4",
+    "SM_PineMaterial_B_LOD2.npz": "3d9f83644ada7152968392c714d0906dc67fd15847ab4a2fa10b5f7d977f644e",
+    "SM_PineMaterial_B_LOD3.fbx": "7dff24b85585fcbb95065d26d9729cecac4f0ec0e445b67af080d10feafbc928",
+    "SM_PineMaterial_B_LOD3.npz": "570e4592667a692b535f06d7e9eebb1ebab9dae19bdd8cce5aa18bf92678e8bf",
+    "textures/T_Pine_Leaves_Mask.png": "eb50d5c74ae7d241c6236fc0be9c0f30a21e712ef49f794b6dca012437284863"
+  },
+  "export_identity_correction": "Temporary source mesh name reserved while canonical FBX geometry is created; first FBXs and manifest retained in evidence"
+}

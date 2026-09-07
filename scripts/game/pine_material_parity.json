@@ -1,0 +1,33 @@
+{
+  "phase": "PREPARE_UNASSIGNED_NATIVE_MATERIALS",
+  "native_material_builder_enabled": false,
+  "native_preparation_status": "PENDING: source bundle verified; old native assets inspected; editor released for requested headset test before native creation",
+  "source_directory": "artifacts/environment/pine-material-source-v1",
+  "original_blend": "artifacts/environment/polyhaven-source/pine_tree_01/pine_tree_01_1k.blend",
+  "repaired_blend": "artifacts/environment/pine-branch-repair-v1/PineBranchRepair.blend",
+  "existing_atlas_directory": "artifacts/environment/pine-derivative-v4/textures",
+  "source_object": "pine_tree_01_b_LOD2",
+  "asset_name": "SM_PineMaterial_B",
+  "destination": "/Game/SeaplaneVR/Environment/PineMaterialParity_V1",
+  "prototype_scale_xyz": [
+    0.76,
+    0.76,
+    0.336
+  ],
+  "source_blend_factor": "Closest original trunk triangle, barycentric linear Col R; UV1 U stores the factor for Unreal",
+  "preserve_geometry_uv0_normals": true,
+  "native_production_rollout_authorized_by_this_profile": false,
+  "previous_pine_campaign": "EF10_PARKED_3_OF_3_UNCHANGED",
+  "leaf_translucent_colour_formula": "linear_base_colour * linear_source_mask * 0.8 * 0.5",
+  "specular_conversion": "Unreal Specular = ((IOR-1)/(IOR+1))^2 * 2 * Blender Specular IOR Level / 0.08",
+  "mapping_note": "UV0 arrives in Unreal with V flipped; source bark scale must therefore include native V offset 1-scaleV. Dead branches retain identity mapping.",
+  "trunk_projection_note": "Recover original object-space metres from local position by inverse prototype scale and original ground offset. BOX weights use the converted mesh local normal, matching the prepared Blender material, with blend0.333. Original normal/proportion parity under the earlier anisotropic geometry bake is not asserted.",
+  "limits": "Matching material inputs does not prove complete BSDF equivalence, graphics quality, native LOD or stereo performance.",
+  "material_conversion_limits": "Native trunk parameter/normal blending approximates the original two-BSDF mix. Native two-sided foliage approximates the additive translucent closure. Matched-input setup still requires native appearance and stereo review.",
+  "lod_screens": [
+    1,
+    0.15,
+    0.05,
+    0.01
+  ]
+}
