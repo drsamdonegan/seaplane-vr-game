@@ -1,0 +1,257 @@
+{
+  "source_directory": "artifacts/environment/shore-rocks-v1",
+  "destination": "/Game/SeaplaneVR/Environment/ShoreRocks_V1",
+  "scene_prefix": "EF11_Shore_",
+  "scene_tag": "environment-finish:shore-rocks-v1",
+  "visual_cycles_used": 0,
+  "visual_status": "PREPARING",
+  "lod_screens": [
+    1.0,
+    0.28,
+    0.1,
+    0.035
+  ],
+  "assets": [
+    {
+      "source": "coast_rocks_05",
+      "object": "coast_rocks_05_LOD3",
+      "name": "SM_ShoreLedge_01",
+      "ratios": [
+        0.34,
+        0.13,
+        0.042,
+        0.012
+      ]
+    },
+    {
+      "source": "boulder_01",
+      "object": "boulder_01_LOD1",
+      "name": "SM_ShoreBoulder_01",
+      "ratios": [
+        1.0,
+        0.36,
+        0.11,
+        0.028
+      ]
+    }
+  ],
+  "survey_points_cm": [
+    [
+      10200,
+      -18300
+    ],
+    [
+      10900,
+      -17500
+    ],
+    [
+      11200,
+      -16600
+    ],
+    [
+      11400,
+      -15700
+    ],
+    [
+      11700,
+      -14600
+    ],
+    [
+      11400,
+      -13500
+    ],
+    [
+      11400,
+      -12500
+    ],
+    [
+      11600,
+      -11200
+    ],
+    [
+      10900,
+      -18700
+    ],
+    [
+      9900,
+      -19400
+    ],
+    [
+      9400,
+      -19300
+    ],
+    [
+      6500,
+      -20500
+    ],
+    [
+      6800,
+      -19800
+    ],
+    [
+      7100,
+      -19100
+    ],
+    [
+      5000,
+      -21500
+    ],
+    [
+      5500,
+      -20900
+    ]
+  ],
+  "placements": [
+    {
+      "sink_cm": 15,
+      "mesh": "SM_ShoreLedge_01",
+      "yaw": 35,
+      "xy_cm": [
+        10080,
+        -18220
+      ],
+      "scale": 1.3
+    },
+    {
+      "sink_cm": 12,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 133,
+      "xy_cm": [
+        10240,
+        -18090
+      ],
+      "scale": 1.15
+    },
+    {
+      "sink_cm": 5,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 256,
+      "xy_cm": [
+        9890,
+        -18170
+      ],
+      "scale": 0.65
+    },
+    {
+      "sink_cm": 8,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 79,
+      "xy_cm": [
+        10400,
+        -18250
+      ],
+      "scale": 0.72
+    },
+    {
+      "sink_cm": 5,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 200,
+      "xy_cm": [
+        10070,
+        -18510
+      ],
+      "scale": 0.4
+    },
+    {
+      "sink_cm": 18,
+      "mesh": "SM_ShoreLedge_01",
+      "yaw": 120,
+      "xy_cm": [
+        11350,
+        -15700
+      ],
+      "scale": 1.5
+    },
+    {
+      "sink_cm": 12,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 215,
+      "xy_cm": [
+        11570,
+        -15490
+      ],
+      "scale": 1.0
+    },
+    {
+      "sink_cm": 8,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 40,
+      "xy_cm": [
+        11220,
+        -15590
+      ],
+      "scale": 0.65
+    },
+    {
+      "sink_cm": 18,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 305,
+      "xy_cm": [
+        11610,
+        -15740
+      ],
+      "scale": 1.3
+    },
+    {
+      "sink_cm": 18,
+      "mesh": "SM_ShoreLedge_01",
+      "yaw": 255,
+      "xy_cm": [
+        11420,
+        -12830
+      ],
+      "scale": 1.8
+    },
+    {
+      "sink_cm": 22,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 115,
+      "xy_cm": [
+        11600,
+        -12620
+      ],
+      "scale": 1.6
+    },
+    {
+      "sink_cm": 14,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 20,
+      "xy_cm": [
+        11100,
+        -12680
+      ],
+      "scale": 0.9
+    },
+    {
+      "sink_cm": 12,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 180,
+      "xy_cm": [
+        11420,
+        -13120
+      ],
+      "scale": 0.7
+    },
+    {
+      "sink_cm": 10,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 37,
+      "xy_cm": [
+        9200,
+        -18850
+      ],
+      "scale": 0.85
+    },
+    {
+      "sink_cm": 5,
+      "mesh": "SM_ShoreBoulder_01",
+      "yaw": 89,
+      "xy_cm": [
+        9470,
+        -19020
+      ],
+      "scale": 0.35
+    }
+  ],
+  "baseline_world": "gates/mcp/ef11-shore-inspect-1/world-after.json.gz"
+}

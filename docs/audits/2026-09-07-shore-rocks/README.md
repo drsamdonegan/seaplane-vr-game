@@ -1,8 +1,40 @@
-# EF11 — shore rock preparation, native review pending
+# EF11 — scanned shore clusters saved; fresh reopen pending
 
-The environment remains below the user’s AAA target. This item prepares a source-faithful
-coastal ledge and closed boulder for natural beach clusters. It does not yet change the
-production scene or pass a visual gate. Rock visual cycles used: **0/3**.
+The environment remains below the user’s AAA target. Fifteen scanned rocks now form three
+uneven beach/tree clusters and two foreground accents. The native close view improves
+surface detail and breaks up the bare beach. Rock visual cycles used: **1/3**; accepted as
+a partial scene improvement, with fresh-editor persistence still pending the controls cook.
+
+![Native shoreline close view](native-1/shore-close.png)
+
+## Native result — 2026-09-07, 19:24 Sydney
+
+After the controls task released the slot, NoHMD editor23444 opened successfully. Serialized
+MCP discovery/description, INSPECT, IMPORT, PREVIEW, CLEARANCE and SAVE all passed. Ten native
+packages contain the two four-LOD meshes, two compiled materials and six textures. Fifteen
+rock actors were placed against the actual query ground; all529 unique open scan-edge
+samples per ledge instance are buried at least5cm. Full observations preserve all313 prior
+actors, including the existing ground, pier, aircraft, lighting and vegetation.
+
+Five held-camera Game View images were inspected: beach, pier, aerial, exterior and shore
+close. Rocks show useful scanned relief and contact with the sand, without an obvious open
+scan edge in the reviewed pixels. Their shaded faces are quite dark; material equivalence,
+moving stereo/LOD appearance and performance remain unaccepted. The broader scene still
+shows repetitive terraced cliffs, coarse/pale foliage, a flat pier approach and placeholder
+aircraft. These images do not pass the full visual gate.
+
+Both native positive rock collision queries hit, and additions-only dock/departure sweeps
+remain clear. Those checks cover the new rocks, not the complete flight journey. Explicit
+map save passed with no dirty packages. Camera and Game View were restored; editor23444
+closed normally and exit was verified at19:24:35Sydney. The slot was returned immediately
+for the waiting controls package. Fresh reopen is deliberately deferred until that cook ends.
+
+The saved map SHA-256 is `13ee9c838c95509eacf9536f01721b322d02662833b5e71f93a8ce684f94f3f1`.
+Of1191 native packages, ten are new, the map changed, and all1180 others match the source
+checkpoint. Six unrelated tracked files retain their exact hashes. `native-1/content-delta.json`
+records the comparison; `native-1/native-evidence.zip` preserves36 exact raw MCP, capture,
+source and process payloads, verified against disk. The pinned baseline and saved world
+observations are beside it and referenced by the production placement profile.
 
 ## Sources and authoring
 
@@ -39,7 +71,8 @@ A fixed `shore_rocks` MCP wrapper/helper is prepared for INSPECT, SURVEY, IMPORT
 CLEARANCE, SAVE, AUDIT and RESTORE. It requires a clean production editor, verifies source
 hashes, preserves existing observed actors, imports only its destination, compiles/saves
 materials, imports explicit LODs, and checks added collision separately from the existing route.
-Those native operations remain **unexecuted** at this checkpoint.
+INSPECT, IMPORT, PREVIEW, CLEARANCE and SAVE have now executed as recorded above. Fresh AUDIT
+is the next operation. The paragraphs below retain the earlier startup failure as history.
 
 Owned editor45208 started08:32:42UTC but stalled after loading TurnkeySupport, before any
 MCP connection. Discovery was refused while startup was incomplete. The concurrent controls
@@ -48,7 +81,7 @@ old packaged game was also running. No cause of the startup stall is proved. Clo
 returned false; the untouched owned editor was terminated and exit-verified. No asset or
 map mutation occurred. The launcher now has an optional `-NoHmd` switch for scene-only
 review, leaving its existing default unchanged. Its PowerShell syntax parses; native launch
-with the option remains to be checked.
+with the option subsequently succeeded in editor23444.
 
 Audio revisions7ac22894 and d9d902b7 belong to the separate audio task. Existing six unrelated
 tracked worktree changes are preserved. Full PSVR2/Sense journey, current package, native90Hz,
@@ -56,12 +89,10 @@ seven-row visual acceptance and user headset review remain open.
 
 ## Next operation
 
-After controls releases the native slot: launch the production map with `-NoHmd`, discover
-and describe MCP tools, run INSPECT/SURVEY, pin that complete world observation, import the
-ten native packages, then place a small supported cluster set outside dock/departure bounds.
-Enable Game View and retain held-camera beach/pier/exterior/aerial plus close shore views.
-Save only visible improvement; run native positive rock and additions-only route controls,
-then close/reopen and verify full world/asset persistence. This independently defined rock
-solution has at most three change/render/review cycles. EF10 and older parked caps stay closed.
-Low vegetation remains the next related finishing item; Grass Medium02 is only a researched
-candidate so far, not an authored/imported asset.
+After controls explicitly releases the native slot, launch hidden with `-NoHmd`, discover
+and describe MCP tools, then run `shore_rocks AUDIT` with a fresh run ID. Verify all328 actors
+against `native-1/saved-world.json.gz` and both mesh/material/LOD inventories, plus clean
+packages. Do not repeat the passed import or placement. Five Grass Medium02 variants are
+already authored and source-verified in the separate groundcover audit; their native import
+and small grass groups around these rocks/tree roots are next. EF10 and older parked caps
+stay closed. Full visual, PSVR2/Sense, native90Hz and current environment package gates remain open.
