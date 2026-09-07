@@ -6,6 +6,8 @@ style and rough lagoon/island form. Their dimensions are not acceptance measurem
 
 This page summarizes the saved environment after the [corrected-pine forest trial](2026-09-08-pine-forest-trial/README.md).64 existing rim trees now have finer branches and a greener foliage material, saved after two visual cycles and verified in a fresh Unreal session. Most of the production forest still uses coarse canopy assets. The [live state](../../../Seaplanes/docs/goals/GAME-STATE.md) owns subsequent work/GPU ownership and the [runbook](../../../Seaplanes/docs/goals/GAME-RUNBOOK.md) owns order/caps. Earlier dated audits retain their original scope.
 
+The [forest distance and cost audit](2026-09-08-pine-motion/README.md) now adds46native camera samples and visibility controls. At the80m editor view, the64-tree group adds1.72–1.80ms GPU time while still showing sparse crowns. Expansion is deferred until canopy coverage and distant rendering improve. All334actors and1215package bytes remain unchanged; this diagnostic consumes no visual change cycle.
+
 ## What is saved
 
 The production lagoon has clearer shallow/deep water colour, steeper terrain with matching collision, scanned cliff sections, textured sand and pier planks, a directional daylight rig, varied forest scale, fifteen coastal trees, fifteen shoreline rocks and581 grass clumps.64 repaired pines now replace existing rim trees while preserving their roots, rotations and heights. Fresh Unreal observation verifies334saved actors. There are1215Content packages: this trial changed the map and added one material;1213previous bytes are unchanged, and all1215saved bytes persist after restart.
