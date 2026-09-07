@@ -1,5 +1,8 @@
 # PSVR2 controls audit — September 7, 2026
 
+The later [flight-control follow-up](PSVR2_FLIGHT_CONTROLS.md) adds wrist tilt,
+reliable throttle alternatives and live engine/power/steering feedback.
+
 This follow-up addresses the player's failed L2 teleport and contradictory ramp
 instructions in the isolated `codex/psvr2-performance` checkout. The saved island
 checkpoint remains `759d620d` plus its verified dependency snapshot.

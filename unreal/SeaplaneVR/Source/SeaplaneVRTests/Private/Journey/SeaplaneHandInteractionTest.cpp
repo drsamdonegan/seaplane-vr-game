@@ -79,6 +79,9 @@ bool FSeaplaneFlightGuideTest::RunTest(const FString&)
     TestTrue(TEXT("Guide begins with the ramp"),Next(P)==EStep::Gangway);
     P.bGangwayStowed=true;TestTrue(TEXT("Mooring precedes throttle/engine"),Next(P)==EStep::Mooring);
     P.bMoored=false;TestTrue(TEXT("Engine instruction appears next"),Next(P)==EStep::Engine);
+    P.bStarting=true;TestTrue(TEXT("Startup asks the pilot to wait instead of toggling Cross off"),Next(P)==EStep::Starting);
+    P.bStartFailed=true;TestTrue(TEXT("Failed startup gives a retry instruction"),Next(P)==EStep::StartFailed);
+    P.bStarting=false;P.bStartFailed=false;
     P.bEngine=true;TestTrue(TEXT("Teach physical hands before departure"),Next(P)==EStep::Hands);
     P.bUsedStick=true;TestTrue(TEXT("Both controls must have been tried"),Next(P)==EStep::Hands);
     P.bUsedThrottle=true;TestTrue(TEXT("Departure follows hands"),Next(P)==EStep::Takeoff);

@@ -39,8 +39,9 @@ bool FSeaplanePromptLifecycleTest::RunTest(const FString&)
             Layer->TickComponent(.016f,LEVELTICK_All,nullptr);FlushRenderingCommands();
             TestTrue(TEXT("Instruction changes preserve the allocated texture resource"),Texture->GetResource()==OriginalResource);
         }
-        Layer->ShowPrompt(TEXT("Seated. Follow the flight guide below."),true);
-        Layer->ShowTutorial(SeaplaneFlightTutorial::Text(SeaplaneFlightTutorial::EStep::Hands));
+        Layer->ShowPrompt(TEXT("Engine starting. Wait for RUNNING and rising RPM. Cross again stops it."),true);
+        Layer->ShowTutorial(FString(TEXT("Engine RUNNING | RPM 1500 | Power 75% | Speed 28 km/h\nL1 throttle: HELD | R1 stick: reach + hold | Rudder +50%\n"))
+            +SeaplaneFlightTutorial::Text(SeaplaneFlightTutorial::EStep::Hands));
         Layer->TickComponent(.016f,LEVELTICK_All,nullptr);FlushRenderingCommands();
         FBufferArchive Png;
         TestTrue(TEXT("Rendered tutorial exports actual pixels"),FImageUtils::ExportRenderTarget2DAsPNG(Texture,Png));

@@ -69,6 +69,7 @@ public:
     UPROPERTY(EditDefaultsOnly, Category="Controls") float GripReleaseThreshold = 0.25f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float GrabReachCm = 12.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float StickTravelCm = 12.0f;
+    UPROPERTY(EditDefaultsOnly, Category="Controls") float StickTiltDegrees = 25.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float ThrottleTravelCm = 18.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float FallbackThrottlePerSecond = 0.5f;
     UPROPERTY(EditDefaultsOnly, Category="Boarding") float ApproachReachCm = 140.0f;
@@ -94,6 +95,7 @@ public:
 private:
     friend class FSeaplaneSenseReleaseTest;
     friend class FSeaplaneSenseMappedInputTest;
+    friend class FSeaplaneSenseFlightControlsTest;
     friend class USeaplaneTeleportComponent;
     friend class URecoveryWorldSubsystem;
     void HandleAction(const FInputActionValue& Value, EJourneyAction Id);
@@ -145,6 +147,10 @@ private:
     bool bGripArmed[2] = {false, false};
     bool bGrabbed[2] = {false, false};
     FVector GrabLocal[2] = {FVector::ZeroVector, FVector::ZeroVector};
+    FQuat StickRotationAtGrab = FQuat::Identity;
+    float FlightFeedbackSeconds = 0;
+    float EngineCommandSeconds = 0;
+    int32 FlightLogTicks = 0;
     float ThrottleAtGrab = 0, CommandThrottle = 0;
     bool bCommandEngine = false;
     bool bTurnArmed = true;

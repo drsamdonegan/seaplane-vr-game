@@ -1,4 +1,5 @@
 #include "Journey/VRExplorerCharacter.h"
+#include "Flight/FlightInputRouterComponent.h"
 
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -718,6 +719,7 @@ void AVRExplorerCharacter::ClearControls()
     TurnAxis = YawAxis = ThrottleRate = 0;
     bTurnArmed = false; // Shared teleport/turn stick must centre before another snap.
     CommandThrottle = 0; bCommandEngine = false;
+    EngineCommandSeconds = 0;
     LastDisplayedTrimPercent = 0;
     for (int32 I = 0; I < 2; ++I) { GripValues[I] = 0; bGripArmed[I] = false; bGrabbed[I] = false; }
     for (bool& Down : bActionDown) Down = false;
@@ -764,26 +766,38 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
         { bGripArmed[I] = true; bGrabbed[I] = false; }
         if (bGripArmed[I] && GripValues[I] >= GripAcquireThreshold)
         {
-            bGripArmed[I] = false;
             if (bReachClear && FVector::Dist(Local[I], Anchors[I].GetLocation()) <= GrabReachCm)
-            { bGrabbed[I] = true; GrabLocal[I] = Local[I]; if (I == 0) ThrottleAtGrab = CommandThrottle; }
+            {
+                bGripArmed[I] = false; bGrabbed[I] = true; GrabLocal[I] = Local[I];
+                if (I == 0) ThrottleAtGrab = CommandThrottle;
+                else StickRotationAtGrab = Physics.GetRotation().Inverse() * Grips[I]->GetComponentQuat();
+                UE_LOG(LogVRExplorer,Log,TEXT("COCKPIT_GRAB hand=%s"),I==0?TEXT("left_throttle"):TEXT("right_stick"));
+            }
         }
     }
     FJourneyControlFrame Frame;
     Frame.Epoch = InputEpoch; Frame.Sequence = ++InputSequence;
     // Physical grab wins per controlled axis; right stick returns to the fallback/neutral
     // on release. Left throttle retains its last position. Runtime axes are X forward/Y right.
-    Frame.Pitch = bGrabbed[1] ? -(Local[1].X - GrabLocal[1].X) / FMath::Max(StickTravelCm, 1.0f) : FlightAxis.Y;
-    Frame.Roll = bGrabbed[1] ? (Local[1].Y - GrabLocal[1].Y) / FMath::Max(StickTravelCm, 1.0f) : FlightAxis.X;
+    const FVector2D Stick = bGrabbed[1] ? SeaplaneCockpitControls::StickFromHand(GrabLocal[1], Local[1],
+        StickRotationAtGrab, Physics.GetRotation().Inverse() * RightGrip->GetComponentQuat(), StickTravelCm, StickTiltDegrees) : FlightAxis;
+    Frame.Pitch = Stick.Y; Frame.Roll = Stick.X;
     Frame.Yaw = YawAxis;
     Frame.PitchTrimRate = float(bActionDown[static_cast<uint8>(EJourneyAction::TrimUp)])
         - float(bActionDown[static_cast<uint8>(EJourneyAction::TrimDown)]);
     if (bGrabbed[0]) CommandThrottle = SeaplaneCockpitControls::ThrottleFromHand(RestAnchors[0], GrabLocal[0], Local[0], ThrottleAtGrab, ThrottleTravelCm);
-    else CommandThrottle += ThrottleRate * FallbackThrottlePerSecond * DeltaSeconds;
+    // The left thumbstick remains a usable power control even while L1 is held.
+    // Shift the physical grab baseline too, so releasing the thumbstick cannot snap it back.
+    const float BeforeThumbstick = CommandThrottle;
+    CommandThrottle = FMath::Clamp(CommandThrottle + ThrottleRate * FallbackThrottlePerSecond * DeltaSeconds, 0.0f, 1.0f);
+    if (bGrabbed[0]) ThrottleAtGrab += CommandThrottle - BeforeThumbstick;
     CommandThrottle = FMath::Clamp(CommandThrottle, 0.0f, 1.0f);
     Frame.Throttle = CommandThrottle; Frame.bEngine = bCommandEngine;
     if (!Aircraft->SubmitControls(this, Frame)) { Suspend(TEXT("Aircraft rejected control epoch/frame")); return; }
+    bTutorialUsedStick |= FMath::Abs(Frame.Pitch) > .15f || FMath::Abs(Frame.Roll) > .15f;
+    bTutorialUsedThrottle |= CommandThrottle > .1f;
     const auto& Applied = Aircraft->FlightModel->GetTelemetry();
+    EngineCommandSeconds = bCommandEngine ? EngineCommandSeconds + DeltaSeconds : 0;
     const int32 TrimPercent = FMath::RoundToInt(Applied.PitchTrim*100.0f);
     if (Applied.bControlsReady && TrimPercent != LastDisplayedTrimPercent)
     {
@@ -884,7 +898,15 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
         }
         break;
     case EJourneyAction::ExitVehicle: if (bPressed) RequestExit(); break;
-    case EJourneyAction::QuickStart: if (bPressed && State == EExplorerState::Seated) bCommandEngine = !bCommandEngine; break;
+    case EJourneyAction::QuickStart:
+        if (bPressed && State == EExplorerState::Seated)
+        {
+            bCommandEngine = !bCommandEngine;
+            EngineCommandSeconds = 0;
+            OnJourneyPrompt(State,bCommandEngine?TEXT("Engine starting. Wait for RUNNING and rising RPM. Cross again stops it.")
+                :TEXT("Engine stopped. Press Cross once to restart; wait for RUNNING."));
+        }
+        break;
     case EJourneyAction::MoorToggle:
         if (bPressed && State == EExplorerState::Seated && IsValid(Aircraft))
         {
@@ -1022,13 +1044,15 @@ void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
     {
         if(LeftAim->IsTracked()&&!bGrabbed[0])LeftPointer->UpdateRay(LeftAim->GetComponentTransform(),nullptr,80);
         else LeftPointer->Hide();
-        bTutorialUsedStick|=bGrabbed[1];bTutorialUsedThrottle|=bGrabbed[0];
         SeaplaneFlightTutorial::FProgress Progress;
         FString Reason;
         Progress.bGangwayStowed=!Aircraft->Gangway||Aircraft->Gangway->IsStowedAndClear(Reason);
         Progress.bMoored=Aircraft->DockFixture&&!Aircraft->DockFixture->IsBroken();
         const auto& Telemetry=Aircraft->FlightModel->GetTelemetry();
         Progress.bEngine=bCommandEngine&&Telemetry.EngineMode==static_cast<int32>(SeaplanePowerplant::EMode::Run);
+        Progress.bStarting=bCommandEngine&&!Progress.bEngine;
+        Progress.bStartFailed=Progress.bStarting&&EngineCommandSeconds>8
+            &&Telemetry.EngineMode==static_cast<int32>(SeaplanePowerplant::EMode::Off);
         Progress.bUsedStick=bTutorialUsedStick;Progress.bUsedThrottle=bTutorialUsedThrottle;
         if (auto* Water=GetWorld()->GetSubsystem<UWaterSurfaceSubsystem>())
         {
@@ -1038,7 +1062,23 @@ void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
         }
         const auto Step=SeaplaneFlightTutorial::Next(Progress);
         TutorialFlightSeconds=Step==SeaplaneFlightTutorial::EStep::Flight?TutorialFlightSeconds+DeltaSeconds:0;
-        PromptLayer->ShowTutorial(TutorialFlightSeconds<15?SeaplaneFlightTutorial::Text(Step):TEXT(""));
+        FlightFeedbackSeconds += DeltaSeconds;
+        if (FlightFeedbackSeconds >= .25f)
+        {
+            FlightFeedbackSeconds = 0;
+            const TCHAR* Engine = !bCommandEngine?TEXT("OFF"):Progress.bEngine?TEXT("RUNNING"):Progress.bStartFailed?TEXT("START FAILED"):TEXT("STARTING");
+            const FString Status = FString::Printf(TEXT("Engine %s | RPM %.0f | Power %d%% | Speed %.0f km/h\nL1 throttle: %s | R1 stick: %s | Rudder %+.0f%%"),
+                Engine,Telemetry.EngineRpm,FMath::RoundToInt(CommandThrottle*100),Telemetry.AirspeedMps*3.6,
+                bGrabbed[0]?TEXT("HELD"):TEXT("reach + hold"),bGrabbed[1]?TEXT("HELD"):TEXT("reach + hold"),YawAxis*100);
+            PromptLayer->ShowTutorial(Status+(TutorialFlightSeconds<15?FString(TEXT("\n"))+SeaplaneFlightTutorial::Text(Step):TEXT("")));
+            if (++FlightLogTicks >= 4)
+            {
+                FlightLogTicks = 0;
+                UE_LOG(LogVRExplorer,Log,TEXT("COCKPIT_FLIGHT engine_command=%d mode=%d rpm=%.0f throttle=%.3f pitch=%.3f roll=%.3f yaw=%.3f speed_mps=%.3f thrust_n=%.1f ready=%d moored=%d left_grab=%d right_grab=%d"),
+                    bCommandEngine,Telemetry.EngineMode,Telemetry.EngineRpm,CommandThrottle,Aircraft->InputRouter->GetPitch(),
+                    Aircraft->InputRouter->GetRoll(),YawAxis,Telemetry.AirspeedMps,Telemetry.ThrustN,Telemetry.bControlsReady,Progress.bMoored,bGrabbed[0],bGrabbed[1]);
+            }
+        }
         // The ramp is also an aimed R2 target while seated; physical grabs suppress the ray.
         const bool Selected=RightAim->IsTracked()&&!bGrabbed[1]&&!bGrabbed[0]
             &&Pointer->UpdateRay(RightAim->GetComponentTransform(),IsGangwayOperatorReady()?Aircraft->Gangway.Get():nullptr,PointerBoardingReachCm);
