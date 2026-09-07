@@ -124,3 +124,9 @@ scripts/game/environment_lighting_finish.py -text whitespace=cr-at-eol
 scripts/game/environment_lighting_finish.json -text whitespace=cr-at-eol
 docs/audits/2026-09-07-daylight/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-daylight/raw.zip filter=lfs diff=lfs merge=lfs -text
+
+# Canopy coverage source and native evidence retain exact bytes.
+scripts/game/environment_canopy_coverage.py -text whitespace=cr-at-eol
+scripts/game/environment_canopy_coverage.json -text whitespace=cr-at-eol
+docs/audits/2026-09-07-canopy-coverage/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-canopy-coverage/raw.zip filter=lfs diff=lfs merge=lfs -text

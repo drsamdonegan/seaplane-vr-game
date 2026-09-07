@@ -1,0 +1,50 @@
+{
+  "schema": "canopy-coverage-v1",
+  "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+  "purpose": "Larger varied forest crowns at unchanged EF7 root positions",
+  "tree_scale_xy_z": [
+    2.05,
+    1.85
+  ],
+  "small_tree_scale_xy_z": [
+    1.65,
+    1.6
+  ],
+  "variation": [
+    0.85,
+    1.15
+  ],
+  "maximum_visual_cycles": 3,
+  "baseline_world": "docs/audits/2026-09-07-canopy-coverage/baseline-world.json.gz",
+  "baseline_sha256": "22b326ecd8f9af61d806c421131aa10dfea526e0803d5a5481de4ccca4bebb52",
+  "bounds_contract": "docs/audits/2026-09-05-navigation-foliage-native-plan/native-contract.json",
+  "bounds_contract_sha256": "8f6f37e54a2f49141164ec57b94a68dd667d16fb6ebd6ada723b19752ecb6150",
+  "route_prisms_cm": [
+    {
+      "name": "departure",
+      "min": [
+        -1750,
+        -13524.336,
+        0
+      ],
+      "max": [
+        1750,
+        76975.665,
+        2000
+      ]
+    },
+    {
+      "name": "dock_approach",
+      "min": [
+        7930,
+        -19035,
+        120
+      ],
+      "max": [
+        8535,
+        -16165,
+        300
+      ]
+    }
+  ]
+}
