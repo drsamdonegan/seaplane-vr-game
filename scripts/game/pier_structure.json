@@ -1,0 +1,87 @@
+{
+  "source_blend": "artifacts/environment/pier-finish-v2/PierFinish.blend",
+  "source_sha256": "8bd6e16d96993d4f63b0a883d8675a61590e40c460b69d32406fddc96cce867a",
+  "source_directory": "artifacts/environment/pier-structure-v1",
+  "navigation_source": "artifacts/navigation/island-nav-900x30-runtime-v1/persisted",
+  "destination": "/Game/SeaplaneVR/Environment/PierStructure_V1",
+  "mesh": "SM_Pier_Understructure",
+  "stage": "SAVED_PARTIAL",
+  "existing_EF6_visual_cycles_used": 2,
+  "maximum_EF6_visual_cycles": 3,
+  "next_EF6_visual_cycle": 2,
+  "support_stations_m": [
+    155,
+    163,
+    171,
+    178
+  ],
+  "post_centers_x_m": [
+    78.93,
+    80.37
+  ],
+  "post_width_m": 0.24,
+  "cap_beam_width_m": 0.22,
+  "cap_beam_depth_m": 0.22,
+  "knee_width_m": 0.12,
+  "knee_depth_m": 0.14,
+  "longitudinal_beam_x_m": [
+    78.82,
+    80.48
+  ],
+  "longitudinal_beam_width_m": 0.22,
+  "longitudinal_beam_depth_m": 0.28,
+  "longitudinal_beam_joint_y_m": [
+    152.3,
+    155,
+    159,
+    163,
+    167,
+    171,
+    175,
+    178,
+    179.98
+  ],
+  "post_top_m": 1.125,
+  "longitudinal_beam_center_z_m": 0.995,
+  "cap_beam_center_z_m": 0.91,
+  "brace_lower_z_m": 0.2,
+  "brace_upper_z_m": 0.93,
+  "brace_longitudinal_reach_m": 1.05,
+  "bevel_m": 0.009,
+  "joint_gap_m": 0.004,
+  "bolt_stations_z_m": [
+    0.77,
+    0.96
+  ],
+  "bounds_x_m": [
+    78.65,
+    80.65
+  ],
+  "bounds_y_m": [
+    152.29,
+    180.0
+  ],
+  "maximum_z_m": 1.14,
+  "walking_plane_z_m": 1.2,
+  "lod_screen_sizes": [
+    1.0,
+    0.16,
+    0.05
+  ],
+  "materials": {
+    "PierWood": "/Game/SeaplaneVR/Environment/PierFinish_V1/MI_PierBoards",
+    "PierIron": "/Game/SeaplaneVR/Environment/PierFinish_V1/M_PierIron"
+  },
+  "scope": "One render-only understructure beneath the fixed neck. Reuse existing physical supports and keep all existing deck/physics/gangway components intact. Native clearance and appearance review required before save.",
+  "baseline_world": "gates/mcp/pier-structure-inspect-2/world-before.json.gz",
+  "baseline_world_sha256": "68520a786c1e98b9aff6e9614688e19d3daf5378c9bf851f843ed7b0a0c6ab8a",
+  "baseline_packages": "gates/mcp/pier-structure-inspect-2/packages.json",
+  "original_game_view": false,
+  "inspect_pid": 40912,
+  "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_84",
+  "visual_verdict": "IMPROVED",
+  "visual_review": "Six held matched views: thicker support posts, connected cross-beams and knee braces improve visible construction from shore/water and remain readable at distance. Standing deck remains intact. Existing straight deck, water/shore artifacts and aircraft simplicity remain below AAA; no moving/stereo/cost acceptance.",
+  "save_pid": 45232,
+  "saved_packages": "gates/mcp/pier-structure-collision-repair-3/result.json",
+  "collision_repair_run": "pier-structure-collision-repair-3"
+}

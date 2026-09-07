@@ -1973,3 +1973,19 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
             return module.main(mode, run_id)
         finally:
             _STATE['busy'] = False
+
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def review_pier_structure(mode: str, run_id: str) -> str:
+        """Inspect/import/review under-deck construction in existing EF6 cycle2."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_pier_structure_native', SCRIPT_ROOT / 'pier_structure_native.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False

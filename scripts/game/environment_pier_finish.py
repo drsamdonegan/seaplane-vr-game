@@ -89,6 +89,7 @@ def main(mode,run_id):
     r={'mode':mode,'pid':os.getpid(),'result':'FAIL','AAA_accepted':False}
     try:
         p=read(ROOT/'scripts/game/environment_pier_finish.json');source=ROOT/p['source_directory'];manifest=read(source/'manifest.json')
+        require(not p.get('superseded_by') or mode in ['INSPECT','AUDIT'],'Pier finishing continues in the recorded overlay; legacy mutations are closed')
         for name,h in manifest['files'].items():require(hashlib.sha256((source/name).read_bytes()).hexdigest()==h,'Source changed')
         N=module('_pier_nav','scripts/game/make_navigation_scene.py');O=module('_pier_observe','scripts/game/assign_production_cockpit.py');world=N.world(U)
         level=U.get_editor_subsystem(U.LevelEditorSubsystem);require(world.get_outermost().get_path_name()==MAP and not level.is_in_play_in_editor(),'Production editor required')
