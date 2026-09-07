@@ -1,0 +1,34 @@
+{
+  "stage": "SAVED_PARTIAL",
+  "baseline": "gates/mcp/shadow-cascade-cost-1",
+  "config": "unreal/SeaplaneVR/Config/DefaultEngine.ini",
+  "config_before_sha256": "4a4b4c3598c30f4ed63078b148a73e4d169a7a79b4b5de1a1e827a894791bcc0",
+  "cvar": "r.Shadow.LODDistanceFactor.CascadeScale",
+  "original": "0",
+  "candidate": "1",
+  "visual_cycles_used": 1,
+  "maximum_visual_cycles": 3,
+  "scope": "Production shadow-only LOD cascade scaling; factors1/2/3 with nearest factor1 and1200m range preserved. Main-pass geometry/materials and all caster flags remain unchanged. A new rendering-policy review, not another parked forest/cliff asset candidate.",
+  "cost_evidence": "gates/shadow-attribution/shadow-cascade-cost-1-performance.json",
+  "limits": "No AAA, full journey, packaged runtime or PSVR2/native90 acceptance from editor comparisons.",
+  "original_game_view": false,
+  "review_pid": 37712,
+  "visual_verdict": "PRESERVED_CLOSE_AND_WIDE",
+  "visual_review": {
+    "before": "gates/shadow-policy/before",
+    "candidate": "gates/shadow-policy/preview-1",
+    "views": [
+      "pier",
+      "aircraft-three-quarter",
+      "boarding-close",
+      "beach",
+      "aerial",
+      "exterior"
+    ],
+    "finding": "Close aircraft self-shadow, pier support/contact and nearby foliage/cliff shadows remain readable. Aerial/exterior cliff and forest depth remain visible at retained1200m range. Some far shadow detail changes are expected; no obvious shape loss in these held comparisons. Main-pass silhouettes/materials remain unchanged.",
+    "limits": "Static monoscopic review only; no moving cascade-transition, actual selected per-instance LOD, stereo or native90 acceptance."
+  },
+  "save_pid": 37712,
+  "saved_config_sha256": "6edc2cba849373e82f5c195aee5755ffccfd054e3a2672cf5846d29c74e4b69f",
+  "saved_receipt": "gates/mcp/shadow-policy-save-1/result.json"
+}

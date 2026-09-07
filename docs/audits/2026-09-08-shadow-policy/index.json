@@ -1,0 +1,621 @@
+{
+  "files": {
+    "docs/audits/2026-09-08-shadow-policy/DECISIONS.md": {
+      "bytes": 1789,
+      "sha256": "2e63f0e8d6979552321d2c6c65266effd658752178f98ea3cefad1dc3dbc6ad9"
+    },
+    "gates/mcp/shadow-attribution-inspect-1/result.json": {
+      "bytes": 281682,
+      "sha256": "68213e579b32e3aec4cbd5a84ac556510110726d6c40ead7e5a1c0b7b8d27786"
+    },
+    "gates/mcp/shadow-attribution-inspect-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-attribution-inspect-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-cascade-cost-1/result.json": {
+      "bytes": 3119387,
+      "sha256": "7fb47b91d4cfa3b819144c8c46b9cf11b06470c554af60166cc15d0772635f5e"
+    },
+    "gates/mcp/shadow-cascade-cost-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-cascade-cost-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-forest-cost-1/result.json": {
+      "bytes": 2792088,
+      "sha256": "5fccaa05048d33afa7433d2144c86ebd0e9bbfd37f1c081bb5f69dfd82ba4946"
+    },
+    "gates/mcp/shadow-forest-cost-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-forest-cost-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-forest-cost-2/result.json": {
+      "bytes": 334656,
+      "sha256": "d187136ca1f39ffba81fddaeab8a4bdf3e2e1e7794deecfd320ee6caf1aa4ddb"
+    },
+    "gates/mcp/shadow-forest-cost-2/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-forest-cost-2/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-forest-cost-3/result.json": {
+      "bytes": 3296258,
+      "sha256": "4fba5e953860d8a50c39638af894fa9b9103b504e50a1cd6922576c79e99b642"
+    },
+    "gates/mcp/shadow-forest-cost-3/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-forest-cost-3/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-pines-cost-1/result.json": {
+      "bytes": 2992824,
+      "sha256": "798955ee9c81f27596535299f490585be63194db420af5d05bf3ac2fcf587a66"
+    },
+    "gates/mcp/shadow-pines-cost-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-pines-cost-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-policy-baseline-1/result.json": {
+      "bytes": 171587,
+      "sha256": "c3e77cd427fae9c3526852218db8e9fc2c0dfa21a2cae5d3588cc370fd63d6fa"
+    },
+    "gates/mcp/shadow-policy-baseline-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-policy-baseline-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-policy-finish-1/result.json": {
+      "bytes": 171588,
+      "sha256": "4b0a6e36a6b71c67fe286b2fc79ea0675e0af9165c9b050d1f44bda0e155953d"
+    },
+    "gates/mcp/shadow-policy-finish-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-policy-finish-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-policy-fresh-audit-1/result.json": {
+      "bytes": 171620,
+      "sha256": "83f8348abe193d2fc8b072a033db5fe07246e5ceaba3f163d27dae49c9d3e5ad"
+    },
+    "gates/mcp/shadow-policy-fresh-audit-1/world-after.json.gz": {
+      "bytes": 1844340,
+      "sha256": "39e81d10c8674c48f00477cb71a2785f0a2eaa38c3f2821914565b6bcbd61755"
+    },
+    "gates/mcp/shadow-policy-fresh-audit-1/world-before.json.gz": {
+      "bytes": 1844340,
+      "sha256": "39e81d10c8674c48f00477cb71a2785f0a2eaa38c3f2821914565b6bcbd61755"
+    },
+    "gates/mcp/shadow-policy-fresh-finish-1/result.json": {
+      "bytes": 171588,
+      "sha256": "d9cdc1489b81a80668c1dba17f17d8cb280eef46149733bc4178a971aff70e46"
+    },
+    "gates/mcp/shadow-policy-fresh-finish-1/world-after.json.gz": {
+      "bytes": 1844340,
+      "sha256": "39e81d10c8674c48f00477cb71a2785f0a2eaa38c3f2821914565b6bcbd61755"
+    },
+    "gates/mcp/shadow-policy-fresh-finish-1/world-before.json.gz": {
+      "bytes": 1844340,
+      "sha256": "39e81d10c8674c48f00477cb71a2785f0a2eaa38c3f2821914565b6bcbd61755"
+    },
+    "gates/mcp/shadow-policy-fresh-view-1/result.json": {
+      "bytes": 171584,
+      "sha256": "8c232421a68bf9fec94d2abce2304f5d5f2b0b338b25bacc93a166b2ff76fe41"
+    },
+    "gates/mcp/shadow-policy-fresh-view-1/world-after.json.gz": {
+      "bytes": 1844340,
+      "sha256": "39e81d10c8674c48f00477cb71a2785f0a2eaa38c3f2821914565b6bcbd61755"
+    },
+    "gates/mcp/shadow-policy-fresh-view-1/world-before.json.gz": {
+      "bytes": 1844340,
+      "sha256": "39e81d10c8674c48f00477cb71a2785f0a2eaa38c3f2821914565b6bcbd61755"
+    },
+    "gates/mcp/shadow-policy-preview-1/result.json": {
+      "bytes": 171584,
+      "sha256": "efc0c69c1fef75aa0c8f4d309f88a749869f5b2775d20aa433f371269f2079f8"
+    },
+    "gates/mcp/shadow-policy-preview-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-policy-preview-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-policy-save-1/DefaultEngine-before.ini": {
+      "bytes": 4506,
+      "sha256": "4a4b4c3598c30f4ed63078b148a73e4d169a7a79b4b5de1a1e827a894791bcc0"
+    },
+    "gates/mcp/shadow-policy-save-1/result.json": {
+      "bytes": 171584,
+      "sha256": "d12e987e4fbeb8d39185e5493d3ef3305811f14f09ae387adad0233d4b532427"
+    },
+    "gates/mcp/shadow-policy-save-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/mcp/shadow-policy-save-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5b5a099386af77da27ba8cea05052ead939b6aa13b65c3f97f8efed7f6f4e08a"
+    },
+    "gates/shadow-attribution/builders.json": {
+      "bytes": 50903,
+      "sha256": "ede9c37cce485b9c90a9cc59a64702711ce31b2621d57ab9f9b2010cbb6fc548"
+    },
+    "gates/shadow-attribution/config-tools.json": {
+      "bytes": 6433,
+      "sha256": "8f2a71ed42c3883b8c27855240bc88ad9f0e36489e50cfd21d317e28f2de8a4e"
+    },
+    "gates/shadow-attribution/csv-file-lock-2/measurement-failure.json": {
+      "bytes": 481,
+      "sha256": "99d4af6f5363a862c751b33469734a22109bb1b4ee7b038b0d5e2bb34ea98d32"
+    },
+    "gates/shadow-attribution/csv-file-lock-2/shadow_attribution.json": {
+      "bytes": 16837,
+      "sha256": "38b4043437eec9fa744fb3c61b2acc57ed7f4e11307cece79317a80aaf64c008"
+    },
+    "gates/shadow-attribution/csv-file-lock-2/shadow_cost_runner.py": {
+      "bytes": 11081,
+      "sha256": "8b4233107835fc9235157a433a2d29780a5349138f920323ec064781919bc6ed"
+    },
+    "gates/shadow-attribution/editor-1/close-request.json": {
+      "bytes": 133,
+      "sha256": "4021480d14a191ae20b42e19ea3a2727f80032b14b673d204aae21a9aa0aea74"
+    },
+    "gates/shadow-attribution/editor-1/editor-process.json": {
+      "bytes": 847,
+      "sha256": "6b1df64095c03bb9ded85e2d9478572f1572bb975bd6212cec359961c84c5a87"
+    },
+    "gates/shadow-attribution/editor-1/editor.log": {
+      "bytes": 411153,
+      "sha256": "1399a2c8d40428133b0fa3ad63dc6652a58af7d5964ba37ceaee49f7800f45ba"
+    },
+    "gates/shadow-attribution/editor-1/exit.json": {
+      "bytes": 128,
+      "sha256": "1ead7143e0828e58508248eaa5831d632ca57966a50bf7204072d610652c81a3"
+    },
+    "gates/shadow-attribution/editor-tools.json": {
+      "bytes": 20428,
+      "sha256": "6286c81ff34026b9b58d017aad5d6d8bceb3cb99892e0b4a0d376c0fef536054"
+    },
+    "gates/shadow-attribution/engine-source-evidence.json": {
+      "bytes": 2048,
+      "sha256": "24bdeac298b0fb9602effe58c74d7605cca8d23ab40d56f4481247b35419e33e"
+    },
+    "gates/shadow-attribution/force-lod-cvar.json": {
+      "bytes": 136,
+      "sha256": "108976666c409a873a6b3d5eb73174c17ba6bde268e7a3034e018c54d5f08e9c"
+    },
+    "gates/shadow-attribution/helper-inspect.py": {
+      "bytes": 5353,
+      "sha256": "8aa1636d48e823ec800fa0e2c1d4c486c048f783e5af76350c94c51ec8f45187"
+    },
+    "gates/shadow-attribution/lod-cvars.json": {
+      "bytes": 325,
+      "sha256": "3cf12359628a2855098de0a671ce1b36ace5a0a07f9e4282533468b4f2858ae1"
+    },
+    "gates/shadow-attribution/shadow-cascade-cost-1-performance.json": {
+      "bytes": 24592,
+      "sha256": "c9c3c624b1704287ae80267a107afb9a4347f2d49d4f1b56220b2e385bd37825"
+    },
+    "gates/shadow-attribution/shadow-flags-profile.json": {
+      "bytes": 16837,
+      "sha256": "04f204311a809d1373ea8a3d19296f51a8bd45538927cd1292ca049402e2b75b"
+    },
+    "gates/shadow-attribution/shadow-flags-runner.py": {
+      "bytes": 11443,
+      "sha256": "eb2fe638c62dcd3b1a69690e75d7ec78b30ca2d7115dd5e90e9d5d7bd6334e17"
+    },
+    "gates/shadow-attribution/shadow-forest-cost-3-performance.json": {
+      "bytes": 26830,
+      "sha256": "44cdda0f7d4fd98e5e6991e1e4f6e6858550d5c313f03a55457cf9f28e325e90"
+    },
+    "gates/shadow-attribution/shadow-pines-cost-1-performance.json": {
+      "bytes": 24692,
+      "sha256": "202b4c5930a3da2a219d9e821c80383ec5bb2820443a552d423e99a5ac1cf13a"
+    },
+    "gates/shadow-attribution/toolsets.txt": {
+      "bytes": 13063,
+      "sha256": "ee5d718e930396891eeb5b9ec83be031c690eef118f20436f036c6bd292bf1b7"
+    },
+    "gates/shadow-attribution/wall-clock-capture-1/measurement-failure.json": {
+      "bytes": 595,
+      "sha256": "e163733228217926a4e5befb206d7f140477df304ced9c33175eafdb4713d8ec"
+    },
+    "gates/shadow-attribution/wall-clock-capture-1/shadow_attribution.json": {
+      "bytes": 16687,
+      "sha256": "428747433f76cb3c300f243d3494ca3b949f16e9c73e4ecf4927f81fbb01fd3f"
+    },
+    "gates/shadow-attribution/wall-clock-capture-1/shadow_cost_runner.py": {
+      "bytes": 10113,
+      "sha256": "9179423de2e51e2629ea2b33926d6786bf7095d9bcab1dc2a6059337a415f783"
+    },
+    "gates/shadow-policy/before/aerial-warmup.json": {
+      "bytes": 380,
+      "sha256": "435b7fd6a170ec588351f4c4498d140e6cbfb9ef5743d9412626abb63d34fd48"
+    },
+    "gates/shadow-policy/before/aerial.json": {
+      "bytes": 458,
+      "sha256": "69185bd0ee1591a7a0ab60a1d0a5e63f3471849c4c8584cd5a29d17ac07c5402"
+    },
+    "gates/shadow-policy/before/aerial.png": {
+      "bytes": 2159175,
+      "sha256": "33fb2d958ec603ea59dc0fdedab35c1fa6e00dc3c0ae61b5ab2f2547c5193c24"
+    },
+    "gates/shadow-policy/before/aircraft-three-quarter-warmup.json": {
+      "bytes": 383,
+      "sha256": "a54a35d1e5c63ba0b08cdbfb57c50ebff1cb205c26dbc0485acea4c8f0197a37"
+    },
+    "gates/shadow-policy/before/aircraft-three-quarter.json": {
+      "bytes": 461,
+      "sha256": "2be7df606f0f79b3a66faed492ef84c5482c831a8013d8005c785c70c27d18e5"
+    },
+    "gates/shadow-policy/before/aircraft-three-quarter.png": {
+      "bytes": 2951219,
+      "sha256": "4225e50008a9a7d9ba2bf6e7f8cec8ac3d2c2ee7afe7904c44b3dda079f02d56"
+    },
+    "gates/shadow-policy/before/beach-warmup.json": {
+      "bytes": 382,
+      "sha256": "4e215a005941b4ab113c915f7a24053227667a826889752f822910fa715d4f8d"
+    },
+    "gates/shadow-policy/before/beach.json": {
+      "bytes": 460,
+      "sha256": "368b366c37ef78b477f85952b47e7d9ad32892c57044e84c347b4830a8b9f71e"
+    },
+    "gates/shadow-policy/before/beach.png": {
+      "bytes": 2716857,
+      "sha256": "125b5a751fcda3bd1c80356999591dda40e9e24050155fffcb4cbcee3b356332"
+    },
+    "gates/shadow-policy/before/boarding-close-warmup.json": {
+      "bytes": 383,
+      "sha256": "629e2a9dfad9641cbad9ab4bb8fd5a6ec67387879987d8b389552e89038b0d78"
+    },
+    "gates/shadow-policy/before/boarding-close.json": {
+      "bytes": 461,
+      "sha256": "62ebf8218ec269f22ea7d1c81b90d80c3a9769139681618a64a309fe451744cb"
+    },
+    "gates/shadow-policy/before/boarding-close.png": {
+      "bytes": 2407921,
+      "sha256": "a11f1ef1151346c4da5729a762e9cb9bad1f58b358dcdfd711cd1a2768c81b9e"
+    },
+    "gates/shadow-policy/before/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0a3ab57d7f129747339d55fc5b0f611739da2061a12dad5cbf1724a932550701"
+    },
+    "gates/shadow-policy/before/exterior-warmup.json": {
+      "bytes": 350,
+      "sha256": "0c97bc9581e0b2219a28111eb2dc64d7457c392cea0f335b1af2183b12545ea2"
+    },
+    "gates/shadow-policy/before/exterior.json": {
+      "bytes": 428,
+      "sha256": "9fc9fb1c6e42d2bbc3cab5ea8f8e81e43b713d5b2a684d7210cc43b1696e70a2"
+    },
+    "gates/shadow-policy/before/exterior.png": {
+      "bytes": 1481898,
+      "sha256": "86d5141351a840bfef3de8892015b9b622257896436348f403ea2a78a4b61f75"
+    },
+    "gates/shadow-policy/before/pier-warmup.json": {
+      "bytes": 382,
+      "sha256": "46e4fb07115a41bbc0d23ae6a629786098ba56455f6b90edeff13dbd49a26ffc"
+    },
+    "gates/shadow-policy/before/pier.json": {
+      "bytes": 460,
+      "sha256": "d18c9b70a5aa053f81e9ea4d035ad3ca02bae27c5f3889c512677a00eb5c1729"
+    },
+    "gates/shadow-policy/before/pier.png": {
+      "bytes": 2870762,
+      "sha256": "1c17743dd9966e6488135f58e8c0cc561d507021b61d728c2b6c526cc36b83f2"
+    },
+    "gates/shadow-policy/final/aerial-warmup.json": {
+      "bytes": 380,
+      "sha256": "435b7fd6a170ec588351f4c4498d140e6cbfb9ef5743d9412626abb63d34fd48"
+    },
+    "gates/shadow-policy/final/aerial.json": {
+      "bytes": 458,
+      "sha256": "69185bd0ee1591a7a0ab60a1d0a5e63f3471849c4c8584cd5a29d17ac07c5402"
+    },
+    "gates/shadow-policy/final/aerial.png": {
+      "bytes": 2160608,
+      "sha256": "c1f04e9dd2a1807cad3509338e34175a1c0f1a68b9770dd2de856837477ff122"
+    },
+    "gates/shadow-policy/final/boarding-close-warmup.json": {
+      "bytes": 383,
+      "sha256": "629e2a9dfad9641cbad9ab4bb8fd5a6ec67387879987d8b389552e89038b0d78"
+    },
+    "gates/shadow-policy/final/boarding-close.json": {
+      "bytes": 461,
+      "sha256": "62ebf8218ec269f22ea7d1c81b90d80c3a9769139681618a64a309fe451744cb"
+    },
+    "gates/shadow-policy/final/boarding-close.png": {
+      "bytes": 2400723,
+      "sha256": "4a1e2eedbfd9bdb529a9a457ca388021430132d70e57856d0b0e4b7467e65ee4"
+    },
+    "gates/shadow-policy/final/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0a3ab57d7f129747339d55fc5b0f611739da2061a12dad5cbf1724a932550701"
+    },
+    "gates/shadow-policy/fresh-1/builders.json": {
+      "bytes": 50903,
+      "sha256": "ede9c37cce485b9c90a9cc59a64702711ce31b2621d57ab9f9b2010cbb6fc548"
+    },
+    "gates/shadow-policy/fresh-1/close-request.json": {
+      "bytes": 133,
+      "sha256": "54d484d71b0cd8669780f20bb9053378d0dca2746b15dd6678d93c67ebeeb367"
+    },
+    "gates/shadow-policy/fresh-1/editor-process.json": {
+      "bytes": 841,
+      "sha256": "47f301bf25d4af4f3226c3a247bac6ce0ce73bc93208c3f7246125ecefd15f4c"
+    },
+    "gates/shadow-policy/fresh-1/editor-tools.json": {
+      "bytes": 20428,
+      "sha256": "6286c81ff34026b9b58d017aad5d6d8bceb3cb99892e0b4a0d376c0fef536054"
+    },
+    "gates/shadow-policy/fresh-1/editor.log": {
+      "bytes": 325637,
+      "sha256": "f74ca0813912c991e4a53672c496af8761611a8c9d9101932b5161fe25468f1b"
+    },
+    "gates/shadow-policy/fresh-1/exit.json": {
+      "bytes": 128,
+      "sha256": "6cd9ae6d71967794e272206a91f3ea8d99e9601e3582ec617c71c37072d8d91c"
+    },
+    "gates/shadow-policy/fresh-1/toolsets.txt": {
+      "bytes": 13063,
+      "sha256": "3eac8dbb06b55da55e8d4f71faed6ba23a26fe8c864eedfe45027ab49a4a2c59"
+    },
+    "gates/shadow-policy/fresh-views.json": {
+      "bytes": 1488,
+      "sha256": "b1dedaa1a4319b0bd73f0a86dc4eea2a5fcd35718254be27d92c5d4162911812"
+    },
+    "gates/shadow-policy/helper-before-view.py": {
+      "bytes": 5456,
+      "sha256": "87a3c4e4c1be3252f03b4beb024949ce0452310f24b28cc22280ecf90b9d58de"
+    },
+    "gates/shadow-policy/preview-1/aerial-warmup.json": {
+      "bytes": 380,
+      "sha256": "435b7fd6a170ec588351f4c4498d140e6cbfb9ef5743d9412626abb63d34fd48"
+    },
+    "gates/shadow-policy/preview-1/aerial.json": {
+      "bytes": 458,
+      "sha256": "69185bd0ee1591a7a0ab60a1d0a5e63f3471849c4c8584cd5a29d17ac07c5402"
+    },
+    "gates/shadow-policy/preview-1/aerial.png": {
+      "bytes": 2161009,
+      "sha256": "2eaa1fab1013c486c3bc987dfa3199e472c76e8654aa5cf5ea6f55d17abcef95"
+    },
+    "gates/shadow-policy/preview-1/aircraft-three-quarter-warmup.json": {
+      "bytes": 383,
+      "sha256": "a54a35d1e5c63ba0b08cdbfb57c50ebff1cb205c26dbc0485acea4c8f0197a37"
+    },
+    "gates/shadow-policy/preview-1/aircraft-three-quarter.json": {
+      "bytes": 461,
+      "sha256": "2be7df606f0f79b3a66faed492ef84c5482c831a8013d8005c785c70c27d18e5"
+    },
+    "gates/shadow-policy/preview-1/aircraft-three-quarter.png": {
+      "bytes": 2947203,
+      "sha256": "e699ac431f2f840e68d0a7024da64175c1748004f4c4ecabc15dbed3dace5db6"
+    },
+    "gates/shadow-policy/preview-1/beach-warmup.json": {
+      "bytes": 382,
+      "sha256": "4e215a005941b4ab113c915f7a24053227667a826889752f822910fa715d4f8d"
+    },
+    "gates/shadow-policy/preview-1/beach.json": {
+      "bytes": 460,
+      "sha256": "368b366c37ef78b477f85952b47e7d9ad32892c57044e84c347b4830a8b9f71e"
+    },
+    "gates/shadow-policy/preview-1/beach.png": {
+      "bytes": 2717937,
+      "sha256": "c1262192f3ec82c59fc27c8b190b19f9c0401525ac5619f03635db3ebe2fae90"
+    },
+    "gates/shadow-policy/preview-1/boarding-close-warmup.json": {
+      "bytes": 383,
+      "sha256": "629e2a9dfad9641cbad9ab4bb8fd5a6ec67387879987d8b389552e89038b0d78"
+    },
+    "gates/shadow-policy/preview-1/boarding-close.json": {
+      "bytes": 461,
+      "sha256": "62ebf8218ec269f22ea7d1c81b90d80c3a9769139681618a64a309fe451744cb"
+    },
+    "gates/shadow-policy/preview-1/boarding-close.png": {
+      "bytes": 2406981,
+      "sha256": "e64f227fb3cd588d3251d519332d2d6b2a35b29dc2ded7a22f6e448a50b084db"
+    },
+    "gates/shadow-policy/preview-1/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0efb9390732df38b5dac1d409a951673f5541a03e7c050bce89dfea12eaa61f3"
+    },
+    "gates/shadow-policy/preview-1/exterior-warmup.json": {
+      "bytes": 350,
+      "sha256": "0c97bc9581e0b2219a28111eb2dc64d7457c392cea0f335b1af2183b12545ea2"
+    },
+    "gates/shadow-policy/preview-1/exterior.json": {
+      "bytes": 428,
+      "sha256": "9fc9fb1c6e42d2bbc3cab5ea8f8e81e43b713d5b2a684d7210cc43b1696e70a2"
+    },
+    "gates/shadow-policy/preview-1/exterior.png": {
+      "bytes": 1483371,
+      "sha256": "c3ea1ad9398e0da92adaaaadf4b8537c21a77533106d6f83d569cc6664ae04d5"
+    },
+    "gates/shadow-policy/preview-1/pier-warmup.json": {
+      "bytes": 382,
+      "sha256": "46e4fb07115a41bbc0d23ae6a629786098ba56455f6b90edeff13dbd49a26ffc"
+    },
+    "gates/shadow-policy/preview-1/pier.json": {
+      "bytes": 460,
+      "sha256": "d18c9b70a5aa053f81e9ea4d035ad3ca02bae27c5f3889c512677a00eb5c1729"
+    },
+    "gates/shadow-policy/preview-1/pier.png": {
+      "bytes": 2870655,
+      "sha256": "47e1a517ffa4e44f00b0f56824368e8b457721c357f4411bb6a4bf21e84d0068"
+    },
+    "gates/shadow-policy/views.json": {
+      "bytes": 4390,
+      "sha256": "dc5a95841017a9a69b275ac38f2bb468968f5e0057b1f0f3027f7684eb95616b"
+    },
+    "scripts/game/analyze_shadow_attribution.py": {
+      "bytes": 3914,
+      "sha256": "ecc0e102d219be567e464ef8faae32e47933468fea0206960e1dc37f06bfba9f"
+    },
+    "scripts/game/archive_shadow_policy.py": {
+      "bytes": 7316,
+      "sha256": "1cf6134e7b92dcf051bcdec90f9e927d5aa3582546df7654fa649eb84f27e05f"
+    },
+    "scripts/game/capture_environment_views.ps1": {
+      "bytes": 3407,
+      "sha256": "77790ed06ec56a317ede9bf945ade0452ad18c676fe5531714f7ec3546f783ad"
+    },
+    "scripts/game/shadow_attribution.json": {
+      "bytes": 18074,
+      "sha256": "3706354faa26e2cf174a6d12de77a6af8be04e9996441fd884ead9fb930c755c"
+    },
+    "scripts/game/shadow_attribution.py": {
+      "bytes": 6025,
+      "sha256": "61d9b75c021efb23b9c526e5934bbb3e320443665802e76770b3163ddf91726a"
+    },
+    "scripts/game/shadow_cost_runner.py": {
+      "bytes": 12479,
+      "sha256": "e11e58329681423315ce0b5098adcf87510cb57fa119ac76722531edef0d1fe0"
+    },
+    "scripts/game/shadow_policy.json": {
+      "bytes": 1895,
+      "sha256": "e5bf014f7a2affe77b73ec5b686fd6d78ec31fda11e5c2e9be3ba4fd892ed070"
+    },
+    "scripts/game/shadow_policy_review.py": {
+      "bytes": 5615,
+      "sha256": "3894081e25fe39e964c11c96a38f2bb831e8b7cd926eb1053017a9754e3b8ceb"
+    },
+    "unreal/SeaplaneVR/Config/DefaultEngine.ini": {
+      "bytes": 4549,
+      "sha256": "6edc2cba849373e82f5c195aee5755ffccfd054e3a2672cf5846d29c74e4b69f"
+    },
+    "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py": {
+      "bytes": 121986,
+      "sha256": "1c75f55248ac77ec0ef5c943ccc47189dd0b022450a453754be4e5b81d57e2fb"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-cascade-cost-1-0.csv": {
+      "bytes": 705438,
+      "sha256": "69a316a2a429652dda1560cfd4e3f2f15b96bb459ba57d1acb2bebd5d499e9ed"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-cascade-cost-1-1.csv": {
+      "bytes": 705879,
+      "sha256": "70afe4ec3fe07a09dab32ab28998d4846a297e953321f4ded37e85617468be81"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-cascade-cost-1-2.csv": {
+      "bytes": 706551,
+      "sha256": "a4b13f4b8c24421a44ec61727155fd7dc770e5cfafd8b50eedfc186f001a9f44"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-cascade-cost-1-3.csv": {
+      "bytes": 707700,
+      "sha256": "5be9774c597ef7afc6b3d0b3207b5e73201649a22ebd701bd04201a46584fd90"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-cascade-cost-1-4.csv": {
+      "bytes": 705435,
+      "sha256": "91aae59fd2ed7c4782e240b69c423144881f9c49332ba5d0e9d491c6bfc50bdc"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-cascade-cost-1-5.csv": {
+      "bytes": 706323,
+      "sha256": "470b283d51a515b14a54d741833c40596f09299fa14ffd572fc23f7168e7d21c"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-1-0.csv": {
+      "bytes": 46858,
+      "sha256": "f760aff3828a799924ab5e966fbbbbca14874945d36aa5e59b41f32f79db20a2"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-1-1.csv": {
+      "bytes": 1045783,
+      "sha256": "6133525cad7818877e3286457b219b1c8ca1fcb14c0ac07492137b99e38c58dc"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-1-2.csv": {
+      "bytes": 1043651,
+      "sha256": "5a65d37334b3130d3ea9cc292980b2f99320c6f714f07afe75ead7d655bdb8b7"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-1-3.csv": {
+      "bytes": 36464,
+      "sha256": "984837cdf786f4ae55bf679ed9247fb33fd8911b9d633b8c0c157bed6d089549"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-1-4.csv": {
+      "bytes": 669119,
+      "sha256": "f06c650779f3ba1612d890a258a71da65d5a05accd66d1d400674439333a033d"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-1-5.csv": {
+      "bytes": 1040207,
+      "sha256": "76be29d39fbdff0fdb6232baee3182f6cbac4dae1987fc5d4816fb90f5ae1411"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-2-0.csv": {
+      "bytes": 337228,
+      "sha256": "45dfcdb136ffbe4cc3cd1d15e61e0636aec0d86b6991399266c3caaaea8d14c2"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-3-0.csv": {
+      "bytes": 705170,
+      "sha256": "939bb3ab52cf9c771a0b355031a1f723a2d3c7b2d8e4dc5f8111ebacbfc92238"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-3-1.csv": {
+      "bytes": 707526,
+      "sha256": "cd0d389d62b10bf5ce30d752c49b4779d6c1a09f231c9c6f16c466e1fdeedd82"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-3-2.csv": {
+      "bytes": 708025,
+      "sha256": "ffc9bde3469b53d9cb8dcc0a227bfef35ad825776bca4cdad40d21fcfb10455c"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-3-3.csv": {
+      "bytes": 707077,
+      "sha256": "e71d111c978dfa76a04df5085531feedd80e121d1a1e5910f4ada4b7279839d7"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-3-4.csv": {
+      "bytes": 705883,
+      "sha256": "c7e101f319d071acc80381f58ef979238458035f2d71796237a0155305c5132b"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-forest-cost-3-5.csv": {
+      "bytes": 707361,
+      "sha256": "d6b92bf7807467a44fad82997565af97fbb49bc0cce43f213a1d6222b609077f"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-pines-cost-1-0.csv": {
+      "bytes": 705780,
+      "sha256": "0d30d005a7d972da73ba06d73272e8d2bc7a73fae5e1b328bd6811d8491e5d2b"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-pines-cost-1-1.csv": {
+      "bytes": 706898,
+      "sha256": "efe565fa4752e1022935c0b06f6fc88ae3c341a033a5b8ccad9686fcc72e9434"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-pines-cost-1-2.csv": {
+      "bytes": 704732,
+      "sha256": "1164307efce878b91b3cda9e3d299502aad1d3cd7b77f3418fc1cfc26978299e"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-pines-cost-1-3.csv": {
+      "bytes": 705319,
+      "sha256": "9c7e3932c835c38c7e995a97717b6e8536a21eac24018a79dc87101019bb08ed"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-pines-cost-1-4.csv": {
+      "bytes": 705904,
+      "sha256": "889eee67c4986f0e241b74b93ce6d075d159616bbd9601a48ac739fef8cd9cc3"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shadow-pines-cost-1-5.csv": {
+      "bytes": 705168,
+      "sha256": "a3bb27f9ea6873a50be092502b3b9b40d067a267dfad8de555c817b8142e428a"
+    }
+  },
+  "evidence_zip_sha256": "f1c6d94286147a10c92949bca58c6566bf5a368c6df4ea7b4b9f4fb778b07b73"
+}
