@@ -40,9 +40,11 @@ def camera_row(value):
     return dict(location_cm=[p.x,p.y,p.z],rotation_deg=[r.pitch,r.yaw,r.roll])
 
 
-def start(mode, run_id, out, r, world, level):
+def start(mode, run_id, out, r, world, level, allowed_dirty_packages=()):
     """Finite Slate task. No Content, component visibility, binding or pose edits."""
     S.require(not getattr(U,KEY,{}).get('active'), 'A native camera task already runs')
+    original_dirty=O.dirty_package_names(U)
+    S.require(set(original_dirty)==set(allowed_dirty_packages),'Diagnostic dirty-package scope differs')
     editor = U.get_editor_subsystem(U.UnrealEditorSubsystem)
     original = editor.get_level_viewport_camera_info()
     S.require(original, 'Native editor camera required')
@@ -111,7 +113,7 @@ def start(mode, run_id, out, r, world, level):
             S.compare_world(after,before,N.C)
             F.world_file(out/'world-after.json.gz',after)
             r['dirty_after']=O.dirty_package_names(U)
-            S.require(not r['dirty_after'],'Diagnostic must leave scene clean')
+            S.require(set(r['dirty_after'])==set(original_dirty),'Diagnostic changed dirty-package scope')
         except Exception as exc:
             failures.append(str(exc))
         r.update(result='DIAGNOSTIC_PASS' if not error and not failures else 'FAIL',

@@ -1,5 +1,6 @@
 # Serial native MCP viewport sequence; distinct from no-capture GPU diagnosis.
-param([ValidatePattern('^pine-motion-visual-[a-z0-9-]+$')][string]$RunId='pine-motion-visual-3')
+param([ValidatePattern('^pine-motion-visual-[a-z0-9-]+$')][string]$RunId='pine-motion-visual-3',
+    [ValidateSet('diagnose_pine_forest_motion','review_pine_forest_final')][string]$Tool='diagnose_pine_forest_motion')
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $mcp=Join-Path $root 'unreal/SeaplaneVR/BuildScripts/Invoke-UnrealMcp.ps1'
@@ -10,7 +11,7 @@ function Call-Native([string]$tool,$value){
     return ($reply|ConvertFrom-Json).returnValue
 }
 $options=(Get-Content -LiteralPath (Join-Path $root 'gates/pine-forest-trial/rim-views.json') -Raw|ConvertFrom-Json).views[0].arguments
-& $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool diagnose_pine_forest_motion -ArgumentsJson (@{mode='START_MOTION';run_id=$RunId}|ConvertTo-Json -Compress)
+& $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool $Tool -ArgumentsJson (@{mode='START_MOTION';run_id=$RunId}|ConvertTo-Json -Compress)
 $watch=[Diagnostics.Stopwatch]::StartNew()
 $frames=@()
 try {
@@ -29,10 +30,11 @@ try {
     }
     $frames|ConvertTo-Json -Depth 15|Set-Content -LiteralPath (Join-Path $dest 'capture-times.json')
     Start-Sleep -Seconds 3
-    & $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool diagnose_pine_forest_motion -ArgumentsJson (@{mode='STATUS';run_id=$RunId}|ConvertTo-Json -Compress)
+    & $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool $Tool -ArgumentsJson (@{mode='STATUS';run_id=$RunId}|ConvertTo-Json -Compress)
 }
 finally {
     # RESTORE is a no-op when the finite task has already restored itself.
-    & $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool diagnose_pine_forest_motion -ArgumentsJson (@{mode='RESTORE';run_id=$RunId}|ConvertTo-Json -Compress)
+    $restoreMode=if($Tool -eq 'review_pine_forest_final'){'RESTORE_DIAGNOSTIC'}else{'RESTORE'}
+    & $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool $Tool -ArgumentsJson (@{mode=$restoreMode;run_id=$RunId}|ConvertTo-Json -Compress)
 }
 Write-Output "Native captures: $($frames.Count)"

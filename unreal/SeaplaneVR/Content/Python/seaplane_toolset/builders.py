@@ -1957,3 +1957,19 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
             return module.main(mode, run_id)
         finally:
             _STATE['busy'] = False
+
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def review_pine_forest_final(mode: str, run_id: str) -> str:
+        """Run the existing64tree trial's final third cycle with the prepared five-role pine."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_pine_forest_final', SCRIPT_ROOT / 'pine_forest_final.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False

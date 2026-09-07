@@ -262,6 +262,8 @@ def main(mode,run_id):
     r = {'result':'FAIL','mode':mode,'pid':os.getpid(),'AAA_accepted':False,'broad_rollout':False}
     try:
         p = S.read(PROFILE)
+        S.require(p.get('phase')!='PARKED' or mode not in ['PREVIEW','TINT','SAVE','RESTORE'],
+            'This forest trial is parked after its final third cycle; scene/asset mutations are closed')
         S.require(p['maximum_trees']==64 and p['maximum_visual_cycles']==3,'Recorded bounded forest scope required')
         r['profile_sha256'],r['helper_sha256'] = S.sha(PROFILE),S.sha(Path(__file__))
         world = N.world(U)
