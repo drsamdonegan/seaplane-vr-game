@@ -97,3 +97,12 @@ artifacts/environment/beach-surface-v2/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/polyhaven-source/coast_sand_04/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-beach-surface/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-beach-surface/raw.zip filter=lfs diff=lfs merge=lfs -text
+
+# Pier source and reviewed environment capture evidence.
+scripts/game/author_pier_finish.py -text whitespace=cr-at-eol
+scripts/game/environment_pier_finish.py -text whitespace=cr-at-eol
+scripts/game/environment_pier_finish.json -text whitespace=cr-at-eol
+scripts/game/capture_environment_views.ps1 -text whitespace=cr-at-eol
+artifacts/environment/pier-finish-v2/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-pier-finish/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-pier-finish/raw.zip filter=lfs diff=lfs merge=lfs -text

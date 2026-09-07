@@ -1098,6 +1098,21 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def environment_pier_finish(mode: str, run_id: str) -> str:
+        """Inspect and prepare the fixed pier render finish through MCP."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_environment_pier_finish', SCRIPT_ROOT / 'environment_pier_finish.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def environment_beach_surface(mode: str, run_id: str) -> str:
         """Inspect and prepare the fixed production beach surface through MCP."""
         _identifier(run_id)
