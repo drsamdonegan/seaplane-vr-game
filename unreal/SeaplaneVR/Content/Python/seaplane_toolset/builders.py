@@ -1083,6 +1083,36 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def environment_cliff_finish(mode: str, run_id: str) -> str:
+        """Fixed IMPORT/PREVIEW/SAVE/AUDIT/RESTORE of five Blender-authored limestone cliff sections."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_environment_cliff_finish', SCRIPT_ROOT / 'environment_cliff_finish.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def environment_scanned_cliffs(mode: str, run_id: str) -> str:
+        """Fixed IMPORT/PREVIEW/SAVE/AUDIT/RESTORE of three Blender-authored scanned rock sections."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_environment_scanned_cliffs', SCRIPT_ROOT / 'environment_scanned_cliffs.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def water_backing_grid(mode: str, run_id: str) -> str:
         """Fixed backing grid PREFLIGHT/IMPORT/BEGIN/APPLY/RESTORE/SAVE/AUDIT/FINISH; explicit native geometry, scene and saved-content checks."""
         _identifier(run_id)

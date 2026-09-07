@@ -1,0 +1,49 @@
+{
+  "source_blend": "artifacts/navigation/island-nav-900x30-runtime-v1/Island_Navigable_Runtime.blend",
+  "source_directory": "artifacts/environment/cliff-finish-v3",
+  "destination": "/Game/SeaplaneVR/Environment/CliffFinish_V3",
+  "source_objects": [
+    "SM_NAV_InteriorCliff_01",
+    "SM_NAV_InteriorCliff_02_A",
+    "SM_NAV_InteriorCliff_02_B",
+    "SM_NAV_InteriorCliff_03",
+    "SM_NAV_InteriorCliff_04"
+  ],
+  "ray_origin_blender_xy_m": [
+    0,
+    80
+  ],
+  "min_height_m": 3.2,
+  "max_height_m": 48,
+  "course_height_range_m": [
+    0.8,
+    2.4
+  ],
+  "block_width_range_m": [
+    4,
+    8.5
+  ],
+  "joint_gap_m": 0.08,
+  "relief_range_m": [
+    0.3,
+    1.2
+  ],
+  "back_embed_m": 0.6,
+  "edge_cut_m": 0.09,
+  "max_radial_slope_change_m": 25,
+  "max_ray_distance_m": 400,
+  "max_total_triangles": 180000,
+  "material": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island",
+  "lod_fractions": [
+    0.55,
+    0.22
+  ],
+  "lod_screens": [
+    1,
+    0.18,
+    0.05
+  ],
+  "bundle_height_m": 8,
+  "profile_compression": 0.35,
+  "max_projection_m": 4
+}

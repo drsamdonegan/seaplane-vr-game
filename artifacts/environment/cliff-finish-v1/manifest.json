@@ -1,0 +1,318 @@
+{
+  "result": "BLENDER_CLIFF_FACES_SAVED",
+  "parameters": {
+    "source_blend": "artifacts/navigation/island-nav-900x30-runtime-v1/Island_Navigable_Runtime.blend",
+    "source_directory": "artifacts/environment/cliff-finish-v1",
+    "destination": "/Game/SeaplaneVR/Environment/CliffFinish_V1",
+    "source_objects": [
+      "SM_NAV_InteriorCliff_01",
+      "SM_NAV_InteriorCliff_02_A",
+      "SM_NAV_InteriorCliff_02_B",
+      "SM_NAV_InteriorCliff_03",
+      "SM_NAV_InteriorCliff_04"
+    ],
+    "ray_origin_blender_xy_m": [
+      0,
+      80
+    ],
+    "min_height_m": 3.2,
+    "max_height_m": 48,
+    "course_height_range_m": [
+      0.8,
+      2.4
+    ],
+    "block_width_range_m": [
+      2.8,
+      7.5
+    ],
+    "joint_gap_m": 0.08,
+    "relief_range_m": [
+      0.12,
+      1.05
+    ],
+    "back_embed_m": 0.6,
+    "edge_cut_m": 0.09,
+    "max_radial_slope_change_m": 6,
+    "max_ray_distance_m": 400,
+    "max_total_triangles": 180000,
+    "material": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island",
+    "lod_fractions": [
+      0.55,
+      0.22
+    ],
+    "lod_screens": [
+      1,
+      0.18,
+      0.05
+    ]
+  },
+  "source_sha256": "2aabed0fb74245bd38cca73bbb3821cd17098b7b9e6f2938d9d299b79124de56",
+  "source_facts": {
+    "SM_NAV_InteriorCliff_01": {
+      "vertices": 6951,
+      "triangles": 13499,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "SM_NAV_InteriorCliff_02_A": {
+      "vertices": 38306,
+      "triangles": 75451,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "SM_NAV_InteriorCliff_02_B": {
+      "vertices": 38230,
+      "triangles": 75451,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "SM_NAV_InteriorCliff_03": {
+      "vertices": 11673,
+      "triangles": 22609,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "SM_NAV_InteriorCliff_04": {
+      "vertices": 3399,
+      "triangles": 6494,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "assets": [
+    {
+      "name": "SM_Finish_InteriorCliff_01",
+      "source": "SM_NAV_InteriorCliff_01",
+      "blocks": 42,
+      "vertices": 1008,
+      "triangles": 1848,
+      "bounds_unreal_cm": [
+        [
+          7460.1318359375,
+          -7952.5604248046875,
+          324.0000009536743
+        ],
+        [
+          17008.32061767578,
+          6438.3331298828125,
+          4452.536773681641
+        ]
+      ]
+    },
+    {
+      "name": "SM_Finish_InteriorCliff_02_A",
+      "source": "SM_NAV_InteriorCliff_02_A",
+      "blocks": 155,
+      "vertices": 3720,
+      "triangles": 6820,
+      "bounds_unreal_cm": [
+        [
+          43.85208785533905,
+          -22061.3525390625,
+          324.0000009536743
+        ],
+        [
+          9885.436248779297,
+          -18537.583923339844,
+          3598.3333587646484
+        ]
+      ]
+    },
+    {
+      "name": "SM_Finish_InteriorCliff_02_B",
+      "source": "SM_NAV_InteriorCliff_02_B",
+      "blocks": 174,
+      "vertices": 4176,
+      "triangles": 7656,
+      "bounds_unreal_cm": [
+        [
+          9917.62924194336,
+          -22080.09490966797,
+          324.0000009536743
+        ],
+        [
+          17077.415466308594,
+          -8159.8785400390625,
+          4230.033493041992
+        ]
+      ]
+    },
+    {
+      "name": "SM_Finish_InteriorCliff_03",
+      "source": "SM_NAV_InteriorCliff_03",
+      "blocks": 297,
+      "vertices": 7128,
+      "triangles": 13068,
+      "bounds_unreal_cm": [
+        [
+          -17139.047241210938,
+          -20733.95538330078,
+          324.0000009536743
+        ],
+        [
+          -100.72091817855835,
+          -10056.700134277344,
+          3835.2577209472656
+        ]
+      ]
+    },
+    {
+      "name": "SM_Finish_InteriorCliff_04",
+      "source": "SM_NAV_InteriorCliff_04",
+      "blocks": 35,
+      "vertices": 840,
+      "triangles": 1540,
+      "bounds_unreal_cm": [
+        [
+          -17609.4970703125,
+          -7947.272491455078,
+          324.0000009536743
+        ],
+        [
+          -7870.961761474609,
+          6492.460632324219,
+          3190.158271789551
+        ]
+      ]
+    }
+  ],
+  "total_blocks": 703,
+  "rejected_spans": 1027,
+  "total_triangles": 30932,
+  "files": {
+    "CliffLimestone.blend": "2ed78748c3ce05fdd101730095223a4c30229a206d2cb465dfd9fc409ac55c88",
+    "SM_Finish_InteriorCliff_01.fbx": "c116fa21c51a0b52cf7f2fa65fbc8b783c7478be4645b2c2af4e47925e56e0b5",
+    "SM_Finish_InteriorCliff_01.npz": "09d331c34f8e38a3e28955e7c14a8090b832e2d42a07a408aabbd92dc607ea8a",
+    "SM_Finish_InteriorCliff_02_A.fbx": "ba870140fbb74ba89f443e88fc699c3632ddba62e5169d5240e39bef2dc6baaf",
+    "SM_Finish_InteriorCliff_02_A.npz": "d24b409eee87f24d83d6f8532baec7f223c2acb2141cc2068cfbcdf3fa9fda2b",
+    "SM_Finish_InteriorCliff_02_B.fbx": "dde8c84300517d1f8ebf479545932e0b251e37201d0fe7a543407af8fab4bb34",
+    "SM_Finish_InteriorCliff_02_B.npz": "97533d588232286944cbc5092bf9f4bb81357499057c5400fdedf1e53f9254ed",
+    "SM_Finish_InteriorCliff_03.fbx": "6456a55eb14d01c80f8da30c49a58cd20db2835da07b87a76f84fb6e327cec29",
+    "SM_Finish_InteriorCliff_03.npz": "331ca3c3f137ba4ca736b9f66726f9e575b75b0effe713bc8b9d04d47ffc9922",
+    "SM_Finish_InteriorCliff_04.fbx": "a1f80f00091bc8192aea8717132dc6663dbb904eaa4519544afdaa6e63226110",
+    "SM_Finish_InteriorCliff_04.npz": "17c9fcd947ae61542edaae90e586b596c5f37b919fb8a0db28a817f915c8f423"
+  },
+  "source_preserved": true,
+  "native_collision_and_clearance": "PENDING",
+  "visual_review": "PENDING"
+}

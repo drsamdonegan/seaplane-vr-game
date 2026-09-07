@@ -1,0 +1,307 @@
+{
+  "result": "PERSISTENCE_AND_ADDED_GEOMETRY_CHECKS_PASS",
+  "editor_pid": 37952,
+  "original_actors_and_added_bindings_equal": true,
+  "editable_actor_count": 291,
+  "full_observer_actor_count": 298,
+  "dirty_packages": [],
+  "assets": {
+    "SM_ScannedLagoon_01": {
+      "path": "/Game/SeaplaneVR/Environment/ScannedCliffs_V2/SM_ScannedLagoon_01.SM_ScannedLagoon_01",
+      "triangles": 306928,
+      "bounds": {
+        "min_cm": [
+          7261.1435546875,
+          -19058.251953125,
+          325.0
+        ],
+        "max_cm": [
+          22144.97265625,
+          7132.50439453125,
+          4579.54345703125
+        ],
+        "size_cm": [
+          14883.8291015625,
+          26190.75634765625,
+          4254.54345703125
+        ],
+        "centre_cm": [
+          14703.05810546875,
+          -5962.873779296875,
+          2452.271728515625
+        ]
+      },
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+      },
+      "lods": 4,
+      "material": "/Game/SeaplaneVR/Environment/ScannedCliffs_V1/M_ScannedLimestone.M_ScannedLimestone"
+    },
+    "SM_ScannedLagoon_02": {
+      "path": "/Game/SeaplaneVR/Environment/ScannedCliffs_V2/SM_ScannedLagoon_02.SM_ScannedLagoon_02",
+      "triangles": 306928,
+      "bounds": {
+        "min_cm": [
+          -15038.978515625,
+          -26655.81640625,
+          325.0
+        ],
+        "max_cm": [
+          12080.30859375,
+          -13084.92578125,
+          4554.96044921875
+        ],
+        "size_cm": [
+          27119.287109375,
+          13570.890625,
+          4229.96044921875
+        ],
+        "centre_cm": [
+          -1479.3349609375,
+          -19870.37109375,
+          2439.980224609375
+        ]
+      },
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+      },
+      "lods": 4,
+      "material": "/Game/SeaplaneVR/Environment/ScannedCliffs_V1/M_ScannedLimestone.M_ScannedLimestone"
+    },
+    "SM_ScannedLagoon_03": {
+      "path": "/Game/SeaplaneVR/Environment/ScannedCliffs_V2/SM_ScannedLagoon_03.SM_ScannedLagoon_03",
+      "triangles": 268562,
+      "bounds": {
+        "min_cm": [
+          -19977.08984375,
+          -16183.8671875,
+          325.0
+        ],
+        "max_cm": [
+          -6949.95263671875,
+          7113.05224609375,
+          4018.944580078125
+        ],
+        "size_cm": [
+          13027.13720703125,
+          23296.91943359375,
+          3693.944580078125
+        ],
+        "centre_cm": [
+          -13463.521240234375,
+          -4535.407470703125,
+          2171.9722900390625
+        ]
+      },
+      "collision": {
+        "simple_count": 0,
+        "convex_count": 0,
+        "non_convex_shape_counts": {
+          "sphere": 0,
+          "box": 0,
+          "capsule": 0,
+          "tapered_capsule": 0,
+          "level_set": 0,
+          "skinned_level_set": 0,
+          "ml_level_set": 0,
+          "skinned_triangle_mesh": 0
+        },
+        "convex_bounds": [],
+        "complexity": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+      },
+      "lods": 4,
+      "material": "/Game/SeaplaneVR/Environment/ScannedCliffs_V1/M_ScannedLimestone.M_ScannedLimestone"
+    }
+  },
+  "clearance_queries": [
+    {
+      "kind": "positive_scanned_rock",
+      "angle": 7,
+      "hit": {
+        "blocking_hit": true,
+        "initial_overlap": false,
+        "time": 0.348417729139328,
+        "distance_cm": 13936.708984375,
+        "location_cm": [
+          13832.827048833939,
+          -9698.457595236896,
+          1200.0
+        ],
+        "impact_point_cm": [
+          13832.827326241933,
+          -9698.457629298315,
+          1200.0
+        ],
+        "normal": [
+          -0.4589091879330862,
+          0.12594398293652162,
+          0.8795114953158262
+        ],
+        "impact_normal": [
+          -0.4589091879330862,
+          0.12594398293652162,
+          0.8795114953158262
+        ],
+        "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_49",
+        "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_49.StaticMeshComponent0",
+        "hit_bone_name": "None",
+        "bone_name": "None",
+        "item": -1,
+        "element_index": 0,
+        "face_index": 152465,
+        "trace_start_cm": [
+          0.0,
+          -8000.0,
+          1200.0
+        ],
+        "trace_end_cm": [
+          39701.84606565288,
+          -12874.773736205898,
+          1200.0
+        ],
+        "serialized_hit_result": "(FaceIndex=152465,Time=0.348418,Distance=13936.708984,Location=(X=13832.827049,Y=-9698.457595,Z=1200.000000),ImpactPoint=(X=13832.827326,Y=-9698.457629,Z=1200.000000),Normal=(X=-0.458909,Y=0.125944,Z=0.879511),ImpactNormal=(X=-0.458909,Y=0.125944,Z=0.879511),TraceStart=(X=0.000000,Y=-8000.000000,Z=1200.000000),TraceEnd=(X=39701.846066,Y=-12874.773736,Z=1200.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_49.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_49.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "kind": "positive_scanned_rock",
+      "angle": 77,
+      "hit": {
+        "blocking_hit": true,
+        "initial_overlap": false,
+        "time": 0.2786329686641693,
+        "distance_cm": 11145.318359375,
+        "location_cm": [
+          2507.1512030386384,
+          -18859.66494914436,
+          1200.0
+        ],
+        "impact_point_cm": [
+          2507.151091844408,
+          -18859.66446750924,
+          1200.0
+        ],
+        "normal": [
+          -0.28778304275954625,
+          0.23368307485484494,
+          0.9287481579128125
+        ],
+        "impact_normal": [
+          -0.28778304275954625,
+          0.23368307485484494,
+          0.9287481579128125
+        ],
+        "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_52",
+        "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_52.StaticMeshComponent0",
+        "hit_bone_name": "None",
+        "bone_name": "None",
+        "item": -1,
+        "element_index": 0,
+        "face_index": 59522,
+        "trace_start_cm": [
+          0.0,
+          -8000.0,
+          1200.0
+        ],
+        "trace_end_cm": [
+          8998.042173754597,
+          -46974.80259140941,
+          1200.0
+        ],
+        "serialized_hit_result": "(FaceIndex=59522,Time=0.278633,Distance=11145.318359,Location=(X=2507.151203,Y=-18859.664949,Z=1200.000000),ImpactPoint=(X=2507.151092,Y=-18859.664468,Z=1200.000000),Normal=(X=-0.287783,Y=0.233683,Z=0.928748),ImpactNormal=(X=-0.287783,Y=0.233683,Z=0.928748),TraceStart=(X=0.000000,Y=-8000.000000,Z=1200.000000),TraceEnd=(X=8998.042174,Y=-46974.802591,Z=1200.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_52.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_52.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "kind": "positive_scanned_rock",
+      "angle": 172,
+      "hit": {
+        "blocking_hit": true,
+        "initial_overlap": false,
+        "time": 0.3418382704257965,
+        "distance_cm": 13673.53125,
+        "location_cm": [
+          -13540.460955060486,
+          -9902.98768487934,
+          1200.0
+        ],
+        "impact_point_cm": [
+          -13540.461755328157,
+          -9902.987797349626,
+          1200.0
+        ],
+        "normal": [
+          0.1378630650604656,
+          0.07921217984718232,
+          0.987278687026106
+        ],
+        "impact_normal": [
+          0.1378630650604656,
+          0.07921217984718232,
+          0.987278687026106
+        ],
+        "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+        "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_53",
+        "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_53.StaticMeshComponent0",
+        "hit_bone_name": "None",
+        "bone_name": "None",
+        "item": -1,
+        "element_index": 0,
+        "face_index": 20938,
+        "trace_start_cm": [
+          0.0,
+          -8000.0,
+          1200.0
+        ],
+        "trace_end_cm": [
+          -39610.72274966281,
+          -13566.924038402612,
+          1200.0
+        ],
+        "serialized_hit_result": "(FaceIndex=20938,Time=0.341838,Distance=13673.531250,Location=(X=-13540.460955,Y=-9902.987685,Z=1200.000000),ImpactPoint=(X=-13540.461755,Y=-9902.987797,Z=1200.000000),Normal=(X=0.137863,Y=0.079212,Z=0.987279),ImpactNormal=(X=0.137863,Y=0.079212,Z=0.987279),TraceStart=(X=0.000000,Y=-8000.000000,Z=1200.000000),TraceEnd=(X=-39610.722750,Y=-13566.924038,Z=1200.000000),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_53.StaticMeshComponent0'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_53.StaticMeshComponent0'\",BoneName=\"\",MyBoneName=\"\")"
+      }
+    },
+    {
+      "kind": "departure_additions_only",
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    },
+    {
+      "kind": "dock_approach_additions_only",
+      "hit": {
+        "blocking_hit": false,
+        "hit": null
+      }
+    }
+  ],
+  "AAA_accepted": false,
+  "PSVR2_acceptance": "UNVERIFIED"
+}
