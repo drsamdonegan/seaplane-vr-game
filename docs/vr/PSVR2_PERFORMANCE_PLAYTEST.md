@@ -13,10 +13,9 @@ Start SteamVR with the PSVR2 and both Sense controllers connected, then run:
 & .\tools\psvr2\Launch-PSVR2.ps1 -PackagedBuild '<Windows archive directory>'
 ```
 
-On this machine `.local/machine.json` supplies the existing tested package when the
-argument is omitted. The archive is the September 7 berth checkpoint, which predates
-the latest environment/dock changes. Do not silently substitute another archive when
-comparing performance.
+On this machine `.local/machine.json` supplies the new controls/audio package when
+the argument is omitted. The historical measurements below used the earlier September
+7 berth archive. Record the chosen archive explicitly when comparing performance.
 
 The launcher refuses to launch while another game instance is open or while
 Unreal Editor/Blender/shader compilation is running. It never kills those processes.
@@ -43,6 +42,13 @@ Settings:
 After putting on the headset and closing the SteamVR dashboard, squeeze and fully
 release R2, hold still briefly, then press R2 again. Removing the headset or opening
 the dashboard suspends the game and requires explicit confirmation again.
+
+The launcher now defaults on this machine to the new controls/audio package at
+`tools/psvr2/.local/packages/controls-1/Windows`. See
+[the hand-interaction playtest record](PSVR2_HAND_INTERACTIONS.md) for L2 arc
+teleport, aimed R2 boarding, the flight guide, the instruction-layer crash fix,
+and the newer package's separate startup evidence. The measurements below describe
+the earlier package and do not establish this new package's performance.
 
 ## SteamVR Motion Smoothing
 
