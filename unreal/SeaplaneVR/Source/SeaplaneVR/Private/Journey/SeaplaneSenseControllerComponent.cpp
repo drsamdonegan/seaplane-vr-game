@@ -132,7 +132,6 @@ void USeaplaneSenseControllerComponent::Initialize(bool bLeftHand)
         const TArray<FVector> LineVertices={FVector(-.5,-.5,-.5),FVector(-.5,.5,-.5),FVector(-.5,.5,.5),FVector(-.5,-.5,.5),FVector(.5,-.5,-.5),FVector(.5,.5,-.5),FVector(.5,.5,.5),FVector(.5,-.5,.5)};
         const TArray<int32> LineIndices={0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7};
         auto* Leader=NewObject<UProceduralMeshComponent>(GetOwner());GetOwner()->AddInstanceComponent(Leader);Leader->SetupAttachment(this);
-        Leader->SetAbsolute(true,true,true);
         Leader->SetCollisionEnabled(ECollisionEnabled::NoCollision);Leader->SetCastShadow(false);Leader->SetOnlyOwnerSee(true);Leader->SetCanEverAffectNavigation(false);
         Leader->CreateMeshSection(0,LineVertices,LineIndices,TArray<FVector>(),TArray<FVector2D>(),TArray<FColor>(),TArray<FProcMeshTangent>(),false);
         auto* LineMaterial=UMaterialInstanceDynamic::Create(Parent,this);LineMaterial->SetVectorParameterValue(TEXT("Color"),FLinearColor(.2f,.5f,.7f));Leader->SetMaterial(0,LineMaterial);Leader->RegisterComponent();Leaders.Add(Leader);

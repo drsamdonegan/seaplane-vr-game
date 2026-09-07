@@ -72,12 +72,19 @@ callouts (45,751 left and 47,686 right vertices). Callouts face the viewer and
 remain beside the hand as the wrist turns; the labelled button itself highlights
 when raw input is received. Text appearance still depends on scene lighting.
 
-`editor-build-14.log` records a successful UE 5.8.2 editor build. The final
-`package-final-tests/index.json` records **17 successes, zero failures, zero test
+`editor-build-15.log` records a successful UE 5.8.2 editor build. The final
+`late-update-tests/index.json` records **17 successes, zero failures, zero test
 warnings, zero skipped**. The exported `PSVR2-sense-controls.png` and
 `PSVR2-ramp-guide.png` were visually checked: separate readable control columns and
 the full R2 ramp instruction fit. These are native offscreen renders, not images
 captured from the physical headset.
+
+The first `controls-2` archive built successfully and loaded both models in
+OpenXR, but its real headset startup exposed a handled late-update ensure:
+absolute child transforms are unsupported under motion controllers. The leader
+lines now retain normal attachment while their world transforms are updated.
+The render test directly exercises Unreal's `FLateUpdateManager::Setup` on each
+model hierarchy, including the same runtime validation that caught this issue.
 
 The earlier user's `controls-1` log confirms actual boarding, seated confirmation
 and ramp stowing without the previous swapchain crash during that sequence. It

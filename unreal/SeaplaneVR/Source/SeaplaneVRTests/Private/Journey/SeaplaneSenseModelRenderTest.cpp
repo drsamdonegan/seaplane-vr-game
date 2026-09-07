@@ -9,6 +9,7 @@
 #include "Engine/TextureRenderTarget2D.h"
 #include "Engine/World.h"
 #include "ImageUtils.h"
+#include "LateUpdateManager.h"
 #include "Misc/App.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
@@ -40,6 +41,11 @@ bool FSeaplaneSenseModelRenderTest::RunTest(const FString&)
         TestTrue(TEXT("Actual model contains detailed geometry"),Hand->GetVertexCount()>1000);
         TestEqual(TEXT("Five gameplay button callouts per Sense controller"),Hand->GetButtonCount(),5);
         Hand->Update(Eye,View.Vector(),nullptr,true,true,false);
+        // Exercise the same hierarchy collection used by real motion-controller
+        // rendering, including its rejection of absolute child transforms.
+        FLateUpdateManager LateUpdate;
+        LateUpdate.Setup(FTransform::Identity,Hand,false);
+        FlushRenderingCommands(); // Setup queues a command referencing this manager.
     }
     auto* Capture=NewObject<USceneCaptureComponent2D>(Actor);Capture->SetupAttachment(Root);Capture->bCaptureEveryFrame=false;Capture->bCaptureOnMovement=false;
     Capture->CaptureSource=ESceneCaptureSource::SCS_FinalColorLDR;Capture->FOVAngle=80;
