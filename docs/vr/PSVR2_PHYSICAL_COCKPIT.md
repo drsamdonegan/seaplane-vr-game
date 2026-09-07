@@ -66,6 +66,29 @@ production cockpit, verifies all switches and all three handles are selectable,
 and verifies a world blocker stops selection. The cockpit, rudder and updated Sense
 button-label renders were visually inspected.
 
+## Playable build
+
+Native controls are committed as `2822ec0f`. `package-1.log` records BUILD
+SUCCESSFUL and exit 0. All 150 recorded source/config/shader/project inputs match
+before and after packaging. Executable and container hashes are preserved in
+`package-files.json`. The machine launcher selects:
+
+`C:/Users/User/Desktop/seaplane-vr-playtest/tools/psvr2/.local/packages/physical-cockpit-1/Windows`
+
+This archive retains the prior island and quieter audio. The environment task's
+later grass and shore-rock checkpoints remain a separate asset handoff.
+
+The interactive renderer started at 20:54 Sydney as PID 35944 (bootstrap 42860).
+`headset-run-1/game.log` confirms seven switches, three handles, both labelled
+Sense models and the active flight solver. It is waiting at the normal initial
+grip/trigger release check. No late-update ensure or OpenXR swapchain error was
+observed; the existing nonfatal visibility-mask fallback remains.
+
+The 15-second SteamVR observer confirmed the correct SeaplaneVR scene process and
+90 Hz display configuration, with median app GPU time 13.77 ms. The headset was
+inactive during sampling: this is startup evidence, not a frame-rate or physical
+controller acceptance pass. The packaged game remains open for the player.
+
 The prior full-flight automation successfully took off and flew a circuit but failed
 its landing deadline. This change does not alter flight forces or remove that known
 failure. Physical PSVR2 acceptance of the new cockpit controls remains a user check.
