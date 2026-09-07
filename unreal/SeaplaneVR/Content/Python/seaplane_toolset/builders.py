@@ -1815,3 +1815,33 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
             return module.main(mode, run_id)
         finally:
             _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def groundcover_assets(mode: str, run_id: str) -> str:
+        """Inspect/import/audit five source-aware grass assets; never edits the production scene."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_groundcover_assets', SCRIPT_ROOT / 'import_groundcover.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def groundcover_scene(mode: str, run_id: str) -> str:
+        """Inspect/preview/save/audit/restore five bounded shoreline grass groups; preserves existing world."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_groundcover_scene', SCRIPT_ROOT / 'place_groundcover.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False

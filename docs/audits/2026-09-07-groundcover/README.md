@@ -72,7 +72,19 @@ pine/other experiment caps remain closed.
 
 ## Next
 
-Complete the queued EF11 rock placement first. Then import the grass with source-aware
+EF11 rock placement is now saved in G214a1d5b; its fresh reopen waits for the controls cook.
+`import_groundcover.py` and `place_groundcover.py` are prepared and Python syntax-checked,
+but **unexecuted in Unreal**. Their fixed `groundcover_assets` and `groundcover_scene` MCP
+wrappers were added without changing existing tool bodies. The asset recipe preserves the
+inspected source Value/IOR settings and adds a35–45m per-instance alpha fade. The placement
+recipe proposes at most590 clumps in eight irregular patches, split among five HISM groups,
+with0.85–1.3 scale variation. It resolves all ground roots and rock exclusions before spawning,
+uses the existing verified HISM construction order, disables plant collision, reads every
+generated pose back with float-instance tolerances and retains full existing-world observations.
+These are intended controls, not passed native evidence. Native grass visual cycles stay0/3.
+
+After the controls task explicitly returns the native slot, complete EF11 fresh AUDIT first.
+Then import the grass with source-aware
 masked foliage shading and explicit LODs, inspect the existing HISM Blueprint, and place
 small deterministic groups around the new rocks and existing tree roots. Use actual ground
 queries, preserve the clear dock approach, disable plant collision and inspect the native
