@@ -2005,3 +2005,19 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
             return module.main(mode, run_id)
         finally:
             _STATE['busy'] = False
+
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def review_aircraft_fittings(mode: str, run_id: str) -> str:
+        """Inspect and review thirteen render-only aircraft fittings."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_aircraft_fittings_native', SCRIPT_ROOT / 'aircraft_fittings_native.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False

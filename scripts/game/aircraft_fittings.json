@@ -1,0 +1,221 @@
+{
+  "stage": "SAVED_PARTIAL",
+  "source_blend": "artifacts/aircraft/exterior-finish-v1/S21_ExteriorFinish.blend",
+  "source_sha256": "579f354590d30e3513401c3a0f398adb77b86a6274f694696380c86b2ca94690",
+  "source_directory": "artifacts/aircraft/fittings-v1",
+  "destination": "/Game/SeaplaneVR/Aircraft/Fittings_V1",
+  "parts": [
+    "FloatL",
+    "FloatR",
+    "FloatStrutL",
+    "FloatStrutR",
+    "PropHub",
+    "Pylon",
+    "StrutL1",
+    "StrutL2",
+    "StrutL3",
+    "StrutR1",
+    "StrutR2",
+    "StrutR3",
+    "Windscreen"
+  ],
+  "visual_cycles_used": 1,
+  "maximum_visual_cycles": 3,
+  "atlas_size": 4096,
+  "uv_angle_degrees": 66,
+  "uv_margin": 0.012,
+  "bake_margin_pixels": 12,
+  "maximum_total_triangles": 24000,
+  "geometry": {
+    "support_radii_cm": [
+      2.8,
+      1.5
+    ],
+    "float_support_radii_cm": [
+      2.4,
+      1.4
+    ],
+    "tube_sides": 16,
+    "cable_radius_cm": 0.28,
+    "collar_scale": 1.22,
+    "collar_length_cm": 4,
+    "mount_plate_half_cm": [
+      5.5,
+      4.5
+    ],
+    "mount_plate_thickness_cm": 1.1,
+    "bolt_radius_cm": 0.65,
+    "bolt_thickness_cm": 0.35,
+    "pylon_radii_cm": [
+      12,
+      5.5
+    ],
+    "pylon_bottom_cm": -24,
+    "pylon_top_cm": 24,
+    "pylon_flange_half_cm": [
+      15,
+      10.5
+    ],
+    "pylon_flange_z_cm": [
+      -13.5,
+      22
+    ],
+    "windscreen_frame_radius_cm": 0.7,
+    "windscreen_frame_half_cm": [
+      34.3,
+      16.8
+    ],
+    "windscreen_corner_cm": 2.4,
+    "windscreen_mullion_radius_cm": 0.4,
+    "windscreen_glass_half_cm": [
+      33.6,
+      16.1
+    ],
+    "windscreen_glass_corner_cm": 1.7,
+    "windscreen_glass_half_depth_cm": 0.08
+  },
+  "materials": {
+    "Float": {
+      "base": [
+        0.043,
+        0.052,
+        0.061
+      ],
+      "roughness": 0.39,
+      "metallic": 0.2
+    },
+    "Metal": {
+      "base": [
+        0.19,
+        0.21,
+        0.23
+      ],
+      "roughness": 0.31,
+      "metallic": 0.9
+    },
+    "Steel": {
+      "base": [
+        0.034,
+        0.042,
+        0.05
+      ],
+      "roughness": 0.36,
+      "metallic": 0.85
+    },
+    "Wood": {
+      "base": [
+        0.19,
+        0.078,
+        0.024
+      ],
+      "roughness": 0.29,
+      "metallic": 0
+    },
+    "Glass": {
+      "base": [
+        0.02,
+        0.035,
+        0.045
+      ],
+      "roughness": 0.08,
+      "metallic": 0,
+      "alpha": 0.06
+    }
+  },
+  "scope": "Thirteen unpainted render components. Shape and attachment hardware for supports; framed windscreen; float surface and wood propeller finish. Retain current component pivots, physics body/collision, mass/flight data, input, cockpit and boarding contracts. Existing nine red surfaces remain unchanged. Native review required; source preparation is not AAA acceptance.",
+  "paint_specular": 0.5,
+  "source_manifest_sha256": "4e3c48e2cf2ba5453a5247630fad73d9fbe943a94ae5739778a1c11b9eb039d4",
+  "baseline_world": "gates/mcp/aircraft-fittings-inspect-1/world-before.json.gz",
+  "baseline_world_sha256": "8fc2bce4eab1da346cecae78edfc8a759d36d8b62ba95671794d9e6afce36dc8",
+  "baseline_packages": "gates/mcp/aircraft-fittings-inspect-1/packages.json",
+  "original_game_view": false,
+  "original_components": {
+    "FloatL": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.FloatL",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/FloatL_L1.FloatL_L1",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "FloatR": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.FloatR",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/FloatR_L1.FloatR_L1",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "FloatStrutL": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.FloatStrutL",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/FloatStrutL.FloatStrutL",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "FloatStrutR": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.FloatStrutR",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/FloatStrutR.FloatStrutR",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "PropHub": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.PropHub",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/PropHub_L1.PropHub_L1",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "Pylon": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Pylon",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Pylon.Pylon",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "StrutL1": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.StrutL1",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL1.StrutL1",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "StrutL2": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.StrutL2",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL2.StrutL2",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "StrutL3": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.StrutL3",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutL3.StrutL3",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "StrutR1": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.StrutR1",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR1.StrutR1",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "StrutR2": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.StrutR2",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR2.StrutR2",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "StrutR3": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.StrutR3",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/StrutR3.StrutR3",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    },
+    "Windscreen": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Windscreen",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Windscreen.Windscreen",
+      "uses_default_collision": false,
+      "profile": "Custom"
+    }
+  },
+  "visual_verdict": "IMPROVED",
+  "visual_review": {
+    "views": "gates/aircraft-fittings/preview-1",
+    "compared_to": "gates/aircraft-fittings/before",
+    "scope": "Modest partial construction/finish improvement: supports meet visible hull/float mounts, two float legs with bracing, thin windscreen frame, dark floats and wood propeller. Aircraft silhouette and cockpit still simplified; some metal surfaces read very dark and distant propeller reads pale. Floats remain submerged at unchanged saved pose. No AAA/stereo/performance/runtime acceptance.",
+    "next": "Diagnose hard-edged water colour patches seen around pier/aircraft with a bounded material/depth/surface inspection; preserve wave/provider and saved art contracts."
+  },
+  "save_pid": 42816,
+  "saved_receipt": "gates/mcp/aircraft-fittings-save-1/result.json"
+}
