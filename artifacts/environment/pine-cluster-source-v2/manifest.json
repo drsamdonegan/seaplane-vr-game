@@ -1,0 +1,231 @@
+{
+  "result": "SOURCE_CLUSTER_EXPORTED",
+  "pid": 42984,
+  "profile": {
+    "phase": "SOURCE_PREPARATION",
+    "source_blend": "artifacts/environment/pine-material-source-v1/PineMaterialSource.blend",
+    "source_sha256": "67821ea7f6913be076c5e2343beea1e096c14263f38de4ff49018f6778af4850",
+    "source_object": "SM_PineMaterial_B",
+    "source_leaf_role": 2,
+    "grid": [
+      5,
+      5,
+      4
+    ],
+    "cluster_count": 80,
+    "axes": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "tile_size": 256,
+    "tile_padding": 4,
+    "atlas_size": 4096,
+    "projection_margin": 1.04,
+    "cycles_samples": 8,
+    "cycles_threads": 6,
+    "transparent_bounces": 64,
+    "seed": 581209,
+    "normal_encoding": "Object-space normal RGB = normal * 0.5 + 0.5; normalize after decoding",
+    "packed_encoding": "R = source transmission mask, G = source roughness, B = 0",
+    "bake_colour": "Unlit original source base colour, no sun or tint baked into atlas",
+    "native_tint_for_preview": [
+      0.55,
+      0.78,
+      0.48
+    ],
+    "candidate_directory": "artifacts/environment/pine-cluster-source-v2",
+    "work_directory": "gates/pine-cluster-source-v2",
+    "native_scene_mutations_allowed": false,
+    "existing_trial_visual_cycles_used": 2,
+    "existing_trial_maximum_visual_cycles": 3,
+    "older_caps": "EF3_EF4_EF10_PARKED_3_OF_3_UNCHANGED",
+    "acceptance": "Source candidate only. Native appearance, actual LOD, cost, and stereo acceptance remain separate.",
+    "source_visual_cycles_used": 2,
+    "maximum_source_visual_cycles": 3,
+    "history": [
+      {
+        "version": 1,
+        "directory": "artifacts/environment/pine-cluster-source-v1",
+        "work": "gates/pine-cluster-source",
+        "verdict": "REJECTED_SOURCE_VISUAL",
+        "reason": "18 clusters produce conspicuous planar layers, fragmented projections and dark blocks in the aerial and enlarged views. Native trial unchanged2/3.",
+        "triangles": [
+          36184,
+          24234,
+          1980,
+          890
+        ]
+      }
+    ]
+  },
+  "source_sha256": "67821ea7f6913be076c5e2343beea1e096c14263f38de4ff49018f6778af4850",
+  "source_blend": "artifacts/environment/pine-cluster-source-v2/PineClusterSource.blend",
+  "blend_sha256": "33ff4359129c5dbc687efa7054ef057055070da32477825ba07dc1861f14ca18",
+  "textures": {
+    "base": {
+      "file": "artifacts/environment/pine-cluster-source-v2/textures/T_PineCluster_base.png",
+      "sha256": "2db1412682472ed39b399cb40406dd8472e24aa1c8a0787322f08c20b9859f0f",
+      "max_encoded_float_error": 0.0
+    },
+    "normal": {
+      "file": "artifacts/environment/pine-cluster-source-v2/textures/T_PineCluster_normal.png",
+      "sha256": "3666403d65e358215827183152f0673f657a804ed5a97c2d2f798e77605db373",
+      "max_encoded_float_error": 0.0
+    },
+    "packed": {
+      "file": "artifacts/environment/pine-cluster-source-v2/textures/T_PineCluster_packed.png",
+      "sha256": "5839d37e06e593d1aa66f32a256c766baacfcb21558ecefc9421e3eaab053b2d",
+      "max_encoded_float_error": 0.0
+    }
+  },
+  "lods": [
+    {
+      "name": "SM_PineCluster_B",
+      "lod": 0,
+      "triangles": 36184,
+      "triangles_by_role": [
+        14046,
+        7877,
+        13330,
+        931,
+        0
+      ],
+      "uv_channels": 2,
+      "near_source_arrays_exact": true,
+      "blender_col_matches_native_uv1": true,
+      "bounds_unreal_cm": [
+        [
+          -270.806360244751,
+          -270.39713859558105,
+          -0.012626373791135848
+        ],
+        [
+          281.87549114227295,
+          311.9422435760498,
+          500.26259422302246
+        ]
+      ]
+    },
+    {
+      "name": "SM_PineCluster_B_LOD1",
+      "lod": 1,
+      "triangles": 24234,
+      "triangles_by_role": [
+        14046,
+        3150,
+        6666,
+        372,
+        0
+      ],
+      "uv_channels": 2,
+      "near_source_arrays_exact": true,
+      "blender_col_matches_native_uv1": true,
+      "bounds_unreal_cm": [
+        [
+          -267.41511821746826,
+          -272.2932815551758,
+          0.0664220831822604
+        ],
+        [
+          284.0263843536377,
+          313.86845111846924,
+          500.62971115112305
+        ]
+      ]
+    },
+    {
+      "name": "SM_PineCluster_B_LOD2",
+      "lod": 2,
+      "triangles": 2352,
+      "triangles_by_role": [
+        1620,
+        236,
+        0,
+        16,
+        480
+      ],
+      "uv_channels": 2,
+      "near_source_arrays_exact": false,
+      "blender_col_matches_native_uv1": true,
+      "bounds_unreal_cm": [
+        [
+          -270.806360244751,
+          -270.39713859558105,
+          0.25390610098838806
+        ],
+        [
+          281.87551498413086,
+          311.9422435760498,
+          500.26259422302246
+        ]
+      ]
+    },
+    {
+      "name": "SM_PineCluster_B_LOD3",
+      "lod": 3,
+      "triangles": 1262,
+      "triangles_by_role": [
+        530,
+        236,
+        0,
+        16,
+        480
+      ],
+      "uv_channels": 2,
+      "near_source_arrays_exact": false,
+      "blender_col_matches_native_uv1": true,
+      "bounds_unreal_cm": [
+        [
+          -270.806360244751,
+          -270.39713859558105,
+          0.25390610098838806
+        ],
+        [
+          281.87551498413086,
+          311.9422435760498,
+          500.26259422302246
+        ]
+      ]
+    }
+  ],
+  "material_slots": [
+    "pine_tree_01_bark",
+    "pine_tree_01_trunk_b",
+    "pine_tree_01_twig",
+    "pine_tree_01_dead_branches",
+    "pine_tree_01_twig_cluster"
+  ],
+  "native_material_note": "Fifth slot is derived clustered foliage; original four slots preserve near geometry inputs. Object-space normals require RGB linear storage, not tangent-space normal compression.",
+  "accepted": false,
+  "native_imported": false,
+  "source_status": "PROVISIONAL_NATIVE_REVIEW_CANDIDATE",
+  "trunk_col_fix": "Recreated Blender Col from existing UV1; native values unchanged.",
+  "files": {
+    "PineClusterSource.blend": "33ff4359129c5dbc687efa7054ef057055070da32477825ba07dc1861f14ca18",
+    "PineClusterSource.blend1": "4c993a4ce55471c00f9e9f8aa6869e2e0e48caf77f3e1e090e52f5af09f7616b",
+    "SM_PineCluster_B.fbx": "218a4d0815a962d20d1c80553cf499c1d61e6a5bd59ca13dce7eace8aa4d2ae2",
+    "SM_PineCluster_B.npz": "831cba5e916bf3b06600691fd26df72a003262cd9ea454f91ba61437fe517baa",
+    "SM_PineCluster_B_LOD1.fbx": "2971c81577146a77924aae3dd08abc03f14afb0927183209f09d3364fa7436f9",
+    "SM_PineCluster_B_LOD1.npz": "603cbfa6dc1de52044166daa1917f2bf470587120847fe59204de5a0ba45af50",
+    "SM_PineCluster_B_LOD2.fbx": "e742a59ce8508fadf58dd81e3055ab374bc953c5a192adf3bbabb9edcd672072",
+    "SM_PineCluster_B_LOD2.npz": "92c2cd70efc346f6291d914661641918debd3990e943ec79daaa0dd4b703b171",
+    "SM_PineCluster_B_LOD3.fbx": "a16889cafb5b80859691f0681a0135ff1d786f2892074aaee27aa588ef492881",
+    "SM_PineCluster_B_LOD3.npz": "b09e2a46ce880660b991a36acedcad75db919fa0fabc9ef049c2af0eaf3da12b",
+    "textures/T_PineCluster_base.png": "2db1412682472ed39b399cb40406dd8472e24aa1c8a0787322f08c20b9859f0f",
+    "textures/T_PineCluster_normal.png": "3666403d65e358215827183152f0673f657a804ed5a97c2d2f798e77605db373",
+    "textures/T_PineCluster_packed.png": "5839d37e06e593d1aa66f32a256c766baacfcb21558ecefc9421e3eaab053b2d"
+  }
+}

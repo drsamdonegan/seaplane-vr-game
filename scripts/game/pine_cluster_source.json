@@ -1,0 +1,76 @@
+{
+  "phase": "PROVISIONAL_NATIVE_REVIEW_CANDIDATE",
+  "source_blend": "artifacts/environment/pine-material-source-v1/PineMaterialSource.blend",
+  "source_sha256": "67821ea7f6913be076c5e2343beea1e096c14263f38de4ff49018f6778af4850",
+  "source_object": "SM_PineMaterial_B",
+  "source_leaf_role": 2,
+  "grid": [
+    5,
+    5,
+    4
+  ],
+  "cluster_count": 80,
+  "axes": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "tile_size": 256,
+  "tile_padding": 4,
+  "atlas_size": 4096,
+  "projection_margin": 1.04,
+  "cycles_samples": 8,
+  "cycles_threads": 6,
+  "transparent_bounces": 64,
+  "seed": 581209,
+  "normal_encoding": "Object-space normal RGB = normal * 0.5 + 0.5; normalize after decoding",
+  "packed_encoding": "R = source transmission mask, G = source roughness, B = 0",
+  "bake_colour": "Unlit original source base colour, no sun or tint baked into atlas",
+  "native_tint_for_preview": [
+    0.55,
+    0.78,
+    0.48
+  ],
+  "candidate_directory": "artifacts/environment/pine-cluster-source-v2",
+  "work_directory": "gates/pine-cluster-source-v2",
+  "native_scene_mutations_allowed": false,
+  "existing_trial_visual_cycles_used": 2,
+  "existing_trial_maximum_visual_cycles": 3,
+  "older_caps": "EF3_EF4_EF10_PARKED_3_OF_3_UNCHANGED",
+  "acceptance": "Source candidate only. Native appearance, actual LOD, cost, and stereo acceptance remain separate.",
+  "source_visual_cycles_used": 2,
+  "maximum_source_visual_cycles": 3,
+  "history": [
+    {
+      "version": 1,
+      "directory": "artifacts/environment/pine-cluster-source-v1",
+      "work": "gates/pine-cluster-source",
+      "verdict": "REJECTED_SOURCE_VISUAL",
+      "reason": "18 clusters produce conspicuous planar layers, fragmented projections and dark blocks in the aerial and enlarged views. Native trial unchanged2/3.",
+      "triangles": [
+        36184,
+        24234,
+        1980,
+        890
+      ]
+    }
+  ],
+  "source_review": {
+    "v1": "REJECTED: large planar foliage layers and dark blocks.",
+    "v2": "PROVISIONAL: smaller groups reduce large sheets and preserve a fuller distant silhouette. Enlarged views still show planar layers; intended for distant LODs only.",
+    "native": "Not imported. Fifth material role/object-space normal transform and mip filtering need native verification before the existing trial final third cycle.",
+    "final_blend_sha256": "33ff4359129c5dbc687efa7054ef057055070da32477825ba07dc1861f14ca18"
+  }
+}
