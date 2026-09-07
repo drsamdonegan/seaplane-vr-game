@@ -24,8 +24,8 @@ public:
     UPROPERTY(Config) TArray<FString> Maps;
     // Independent edge pairs sampled from the accepted beach's waterline.
     UPROPERTY(Config) TArray<FVector> ShoreSegments;
-    UPROPERTY(Config) float WavesVolume = .65f;
-    UPROPERTY(Config) float BreezeVolume = .30f;
+    UPROPERTY(Config) float WavesVolume = .28f;
+    UPROPERTY(Config) float BreezeVolume = .09f;
     UPROPERTY(Config) float LeavesVolume = .45f;
     UPROPERTY(Config) float BirdVolume = .45f;
     UPROPERTY(Config) float EngineVolume = .65f;
@@ -33,6 +33,11 @@ public:
     UPROPERTY(Config) float TreeRangeCm = 2800;
     UPROPERTY(Config) float BirdRangeCm = 6500;
     UPROPERTY(Config) float BreezeRangeCm = 80000;
+    UPROPERTY(Config) float BreezeMinQuietSeconds = 18;
+    UPROPERTY(Config) float BreezeMaxQuietSeconds = 35;
+    UPROPERTY(Config) float BreezeMinGustSeconds = 6;
+    UPROPERTY(Config) float BreezeMaxGustSeconds = 10;
+    UPROPERTY(Config) int32 BreezeSeed = 92731;
     UPROPERTY(Config) float BirdMinSeconds = 16;
     UPROPERTY(Config) float BirdMaxSeconds = 35;
     UPROPERTY(Config) int32 BirdSeed = 42731;
@@ -50,9 +55,14 @@ private:
     TWeakObjectPtr<ASeaplaneJourneyAircraft> Aircraft;
     TArray<FVector> TreePoints;
     FRandomStream BirdRandom;
+    // Independent random stream preserves the existing bird timing and variation.
+    FRandomStream BreezeRandom;
+    float BreezeCountdown = 0, BreezeDuration = 0, BreezePeak = 1;
+    bool bBreezeGusting = false;
     float Accumulated = 0, BirdCountdown = 0;
     bool bActive = false, bWasStarting = false, bRunPlaying = false;
     int32 StartupCount = 0, BirdCount = 0;
     void GatherTrees();
+    float AdvanceBreeze(float DeltaSeconds);
     void UpdateEngine(float DeltaSeconds);
 };
