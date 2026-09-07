@@ -293,3 +293,13 @@ artifacts/environment/pier-structure-v1/*.npz filter=lfs diff=lfs merge=lfs -tex
 docs/audits/2026-09-08-pier-structure/** -text whitespace=cr-at-eol
 docs/audits/2026-09-08-pier-structure/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-08-pier-structure/*.png filter=lfs diff=lfs merge=lfs -text
+
+# Aircraft exterior source and native review evidence.
+scripts/game/*aircraft_exterior* -text whitespace=cr-at-eol
+scripts/game/measure_aircraft_retriangulation.py -text whitespace=cr-at-eol
+artifacts/aircraft/exterior-finish-v1/** -text whitespace=cr-at-eol
+artifacts/aircraft/exterior-finish-v1/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/aircraft/exterior-finish-v1/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-08-aircraft-exterior/** -text whitespace=cr-at-eol
+docs/audits/2026-09-08-aircraft-exterior/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-08-aircraft-exterior/*.png filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,332 @@
+{
+  "result": "PASS",
+  "scope": "Prepared source to native exact topology/roles/winding and existing position/UV/normal tolerances. Six parts have different old triangulations, explicitly retained as identity FAIL; sampled shape evidence is recorded separately.",
+  "parts": [
+    {
+      "part": "AileronL",
+      "checks": {
+        "original_geometry": {
+          "triangles": 136,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true
+        },
+        "source": {
+          "triangles": 136,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0
+        },
+        "render": {
+          "triangles": 136,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0,
+          "normal_component_error": 0.0038342326879501343
+        }
+      }
+    },
+    {
+      "part": "AileronR",
+      "checks": {
+        "original_geometry": {
+          "triangles": 136,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true
+        },
+        "source": {
+          "triangles": 136,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0
+        },
+        "render": {
+          "triangles": 136,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0,
+          "normal_component_error": 0.0038342326879501343
+        }
+      }
+    },
+    {
+      "part": "Elevator",
+      "checks": {
+        "original_geometry": {
+          "original_topology_identical": false,
+          "triangulation_identity_check": "FAIL",
+          "sampled_surface_comparison": {
+            "part": "Elevator",
+            "new_to_old": {
+              "max_distance_upper_bound_cm": 0.0054589374449960405,
+              "samples": 53760,
+              "mean_sample_distance_upper_bound_cm": 4.972887527935079e-05,
+              "samples_per_changed_triangle": 28
+            },
+            "old_to_new": {
+              "max_distance_upper_bound_cm": 0.005460527677755908,
+              "samples": 53760,
+              "mean_sample_distance_upper_bound_cm": 4.973082407260664e-05,
+              "samples_per_changed_triangle": 28
+            },
+            "area_relative_change": 1.0662319328160514e-07,
+            "vertex_positions_exact": true
+          },
+          "continuous_surface_bound_claimed": false
+        },
+        "source": {
+          "triangles": 4018,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0
+        },
+        "render": {
+          "triangles": 4018,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0,
+          "normal_component_error": 0.003936469554901123
+        }
+      }
+    },
+    {
+      "part": "Fin",
+      "checks": {
+        "original_geometry": {
+          "original_topology_identical": false,
+          "triangulation_identity_check": "FAIL",
+          "sampled_surface_comparison": {
+            "part": "Fin",
+            "new_to_old": {
+              "max_distance_upper_bound_cm": 0.015119457306226889,
+              "samples": 55832,
+              "mean_sample_distance_upper_bound_cm": 0.00020055819068938197,
+              "samples_per_changed_triangle": 28
+            },
+            "old_to_new": {
+              "max_distance_upper_bound_cm": 0.015061507962596522,
+              "samples": 55832,
+              "mean_sample_distance_upper_bound_cm": 0.00020098533350781144,
+              "samples_per_changed_triangle": 28
+            },
+            "area_relative_change": 2.860822585834986e-07,
+            "vertex_positions_exact": true
+          },
+          "continuous_surface_bound_claimed": false
+        },
+        "source": {
+          "triangles": 4114,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0
+        },
+        "render": {
+          "triangles": 4114,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0,
+          "normal_component_error": 0.003932498395442963
+        }
+      }
+    },
+    {
+      "part": "Hull",
+      "checks": {
+        "original_geometry": {
+          "original_topology_identical": false,
+          "triangulation_identity_check": "FAIL",
+          "sampled_surface_comparison": {
+            "part": "Hull",
+            "new_to_old": {
+              "max_distance_upper_bound_cm": 0.017338212836480734,
+              "samples": 5740,
+              "mean_sample_distance_upper_bound_cm": 5.5523338234682506e-06,
+              "samples_per_changed_triangle": 28
+            },
+            "old_to_new": {
+              "max_distance_upper_bound_cm": 0.010816908911175881,
+              "samples": 5740,
+              "mean_sample_distance_upper_bound_cm": 2.0230045944200494e-06,
+              "samples_per_changed_triangle": 28
+            },
+            "area_relative_change": 2.3634671378500292e-11,
+            "vertex_positions_exact": true
+          },
+          "continuous_surface_bound_claimed": false
+        },
+        "source": {
+          "triangles": 7832,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0
+        },
+        "render": {
+          "triangles": 7832,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0,
+          "normal_component_error": 0.003936767578125
+        }
+      }
+    },
+    {
+      "part": "Nacelle",
+      "checks": {
+        "original_geometry": {
+          "original_topology_identical": false,
+          "triangulation_identity_check": "FAIL",
+          "sampled_surface_comparison": {
+            "part": "Nacelle",
+            "new_to_old": {
+              "max_distance_upper_bound_cm": 0.007808491187261306,
+              "samples": 10080,
+              "mean_sample_distance_upper_bound_cm": 5.224017244932219e-06,
+              "samples_per_changed_triangle": 28
+            },
+            "old_to_new": {
+              "max_distance_upper_bound_cm": 0.006576129106315201,
+              "samples": 10080,
+              "mean_sample_distance_upper_bound_cm": 5.283626139196327e-06,
+              "samples_per_changed_triangle": 28
+            },
+            "area_relative_change": 0.0,
+            "vertex_positions_exact": true
+          },
+          "continuous_surface_bound_claimed": false
+        },
+        "source": {
+          "triangles": 764,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0
+        },
+        "render": {
+          "triangles": 764,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0,
+          "normal_component_error": 0.0039071738719940186
+        }
+      }
+    },
+    {
+      "part": "Rudder",
+      "checks": {
+        "original_geometry": {
+          "original_topology_identical": false,
+          "triangulation_identity_check": "FAIL",
+          "sampled_surface_comparison": {
+            "part": "Rudder",
+            "new_to_old": {
+              "max_distance_upper_bound_cm": 0.0051941173432961665,
+              "samples": 53760,
+              "mean_sample_distance_upper_bound_cm": 4.620787884967166e-05,
+              "samples_per_changed_triangle": 28
+            },
+            "old_to_new": {
+              "max_distance_upper_bound_cm": 0.00520338607999264,
+              "samples": 53760,
+              "mean_sample_distance_upper_bound_cm": 4.6220711216728876e-05,
+              "samples_per_changed_triangle": 28
+            },
+            "area_relative_change": 5.629274373349682e-07,
+            "vertex_positions_exact": true
+          },
+          "continuous_surface_bound_claimed": false
+        },
+        "source": {
+          "triangles": 4018,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0
+        },
+        "render": {
+          "triangles": 4018,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0,
+          "normal_component_error": 0.003932252526283264
+        }
+      }
+    },
+    {
+      "part": "Stabiliser",
+      "checks": {
+        "original_geometry": {
+          "original_topology_identical": false,
+          "triangulation_identity_check": "FAIL",
+          "sampled_surface_comparison": {
+            "part": "Stabiliser",
+            "new_to_old": {
+              "max_distance_upper_bound_cm": 0.0034220957809623785,
+              "samples": 53760,
+              "mean_sample_distance_upper_bound_cm": 8.642264922897923e-05,
+              "samples_per_changed_triangle": 28
+            },
+            "old_to_new": {
+              "max_distance_upper_bound_cm": 0.0034236620722117414,
+              "samples": 53760,
+              "mean_sample_distance_upper_bound_cm": 8.642237581013778e-05,
+              "samples_per_changed_triangle": 28
+            },
+            "area_relative_change": 1.8550186560185085e-08,
+            "vertex_positions_exact": true
+          },
+          "continuous_surface_bound_claimed": false
+        },
+        "source": {
+          "triangles": 4018,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0
+        },
+        "render": {
+          "triangles": 4018,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0,
+          "normal_component_error": 0.003931760787963867
+        }
+      }
+    },
+    {
+      "part": "Wing",
+      "checks": {
+        "original_geometry": {
+          "triangles": 652,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true
+        },
+        "source": {
+          "triangles": 652,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0
+        },
+        "render": {
+          "triangles": 652,
+          "position_error_cm": 0.0,
+          "oriented_topology_preserved": true,
+          "uv_error": 0.0,
+          "normal_component_error": 0.003911197185516357
+        }
+      }
+    }
+  ],
+  "candidate_packages": {
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/M_S21_Exterior.uasset": "7debe141da370a27377f37f16dcfd40659628f2f1d34a96e563b0424db64f516",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/SM_S21_Exterior_AileronL.uasset": "5e30fef2dc00ba013b8bd0a43ae6f981115b8c876b365ece0720488b536a0f25",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/SM_S21_Exterior_AileronR.uasset": "109978e9350926d295786793e639f4a6aff796a412b1a13c13c1cbf07ce14f3e",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/SM_S21_Exterior_Elevator.uasset": "4717576ec6268e1d6032f22c7737ef02b5a0e9e3ac5b26c420c075cc20ad9524",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/SM_S21_Exterior_Fin.uasset": "1be9051fdef17d4828f7b173918d2304aebe736844345f76c84e9625c89714be",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/SM_S21_Exterior_Hull.uasset": "dab2748d48bcb36aa069736e432de59ba9a80c27f7d39a9e90d2c47dbf62c4ec",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/SM_S21_Exterior_Nacelle.uasset": "f21ebda6772ca5c81145aa2fa86297e4e1627bc391a51c5842b9f5af6a92c77c",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/SM_S21_Exterior_Rudder.uasset": "6d6b390e716420e63b0231d797e437ae3f5dc0bacd63d780cf3a39f238a6a5a0",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/SM_S21_Exterior_Stabiliser.uasset": "43c8c22b1d3a2195be76338af6ed1b7177a1fbdd0b1eace77ad4cae06df011c3",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/SM_S21_Exterior_Wing.uasset": "95950ad76437c39b805cce19742c35613f9c2e3efbdc362d9653768017b033cf",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/T_S21_Exterior_Base.uasset": "662f8de110158bfaffbbd4b6df805e695066b1af7979eb99c89692cccc33681e",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/T_S21_Exterior_Normal.uasset": "761a1922e618f4d889adf2ab526128a0b916b578326e60b471db51e9bd8761f8",
+    "SeaplaneVR/Aircraft/ExteriorFinish_V1/T_S21_Exterior_ORM.uasset": "6f59f1a9fffca8b096954428d4381a3a7c040647eb19584302d2eb1022e50fb1"
+  },
+  "source_manifest_sha256": "d765b947f408b7f910dba1e5070afc00768088c85da2eaaac8f185676bcdf962",
+  "render_tangents_and_visual_stereo_not_accepted": true
+}

@@ -1,0 +1,112 @@
+{
+  "stage": "SAVED_PARTIAL",
+  "source_blend": "artifacts/aircraft/s21-runtime-boarding-source-v1/S21_RuntimeBoarding.blend",
+  "source_sha256": "a520d159234a16e2ba83bd37415b73d46cf905f7403136ddd9f5f90aae92ede9",
+  "source_directory": "artifacts/aircraft/exterior-finish-v1",
+  "destination": "/Game/SeaplaneVR/Aircraft/ExteriorFinish_V1",
+  "parts": [
+    "AileronL",
+    "AileronR",
+    "Elevator",
+    "Fin",
+    "Hull",
+    "Nacelle",
+    "Rudder",
+    "Stabiliser",
+    "Wing"
+  ],
+  "visual_cycles_used": 1,
+  "maximum_visual_cycles": 3,
+  "uv_angle_degrees": 66.0,
+  "uv_margin": 0.012,
+  "atlas_size": 4096,
+  "bake_margin_pixels": 12,
+  "paint_linear_rgb": [
+    0.42,
+    0.013,
+    0.009
+  ],
+  "paint_roughness": 0.34,
+  "paint_roughness_variation": 0.08,
+  "paint_metallic": 0.0,
+  "paint_specular": 0.5,
+  "panel_groove_depth_cm": 0.015,
+  "small_fastener_relief_cm": 0.035,
+  "scope": "Nine existing red exterior render parts, UV and painted-surface detail. Preserve source shapes and pivots, current PhysicsBody, physical/query meshes, flight mass/inertia, interaction anchors and cockpit/boarding contracts. First prepare a coherent full exterior finish; native appearance review required before any acceptance.",
+  "panel_seam_width_cm": 0.3,
+  "fastener_radius_cm": 0.45,
+  "source_manifest_sha256": "d765b947f408b7f910dba1e5070afc00768088c85da2eaaac8f185676bcdf962",
+  "baseline_world": "gates/mcp/aircraft-exterior-inspect-1/world-before.json.gz",
+  "baseline_world_sha256": "e2ca6f066454d2e868cb699482ff99bd8b67c1a25e01c054b306b5208f1b8e46",
+  "baseline_packages": "gates/mcp/aircraft-exterior-inspect-1/packages.json",
+  "original_game_view": false,
+  "original_components": {
+    "AileronL": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.AileronL",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/AileronL_L1.AileronL_L1",
+      "uses_default_collision": false,
+      "profile": "Custom",
+      "relative": "<Struct 'Transform' (0x00000178B0513F60) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -32.500000, y: -433.125031, z: 119.999999}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>"
+    },
+    "AileronR": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.AileronR",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/AileronR_L1.AileronR_L1",
+      "uses_default_collision": false,
+      "profile": "Custom",
+      "relative": "<Struct 'Transform' (0x00000178B0513F60) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -32.500000, y: 433.125031, z: 119.999999}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>"
+    },
+    "Elevator": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Elevator",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Elevator_L1_Tail.Elevator_L1_Tail",
+      "uses_default_collision": false,
+      "profile": "Custom",
+      "relative": "<Struct 'Transform' (0x00000178B0513F60) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -364.000000, y: 0.000000, z: 74.999999}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>"
+    },
+    "Fin": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Fin",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Fin_L1_Tail.Fin_L1_Tail",
+      "uses_default_collision": false,
+      "profile": "Custom",
+      "relative": "<Struct 'Transform' (0x00000178B0513F60) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -338.000000, y: 0.000000, z: 134.999999}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>"
+    },
+    "Hull": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Hull",
+      "mesh": "/Game/SeaplaneVR/Aircraft/Journey/SM_S21_JourneyHull.SM_S21_JourneyHull",
+      "uses_default_collision": false,
+      "profile": "Custom",
+      "relative": "<Struct 'Transform' (0x00000178B0513F60) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: 0.000000, y: 0.000000, z: 0.000000}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>"
+    },
+    "Nacelle": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Nacelle",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Nacelle_L1.Nacelle_L1",
+      "uses_default_collision": false,
+      "profile": "Custom",
+      "relative": "<Struct 'Transform' (0x00000178B0513F60) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: 0.000000, y: 0.000000, z: 194.999984}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>"
+    },
+    "Rudder": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Rudder",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Rudder_L1_Tail.Rudder_L1_Tail",
+      "uses_default_collision": false,
+      "profile": "Custom",
+      "relative": "<Struct 'Transform' (0x00000178B0513F60) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -371.000000, y: 0.000000, z: 134.999999}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>"
+    },
+    "Stabiliser": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Stabiliser",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Stabiliser_L1_Tail.Stabiliser_L1_Tail",
+      "uses_default_collision": false,
+      "profile": "Custom",
+      "relative": "<Struct 'Transform' (0x00000178B0513F60) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: -337.000000, y: 0.000000, z: 74.999999}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>"
+    },
+    "Wing": {
+      "path": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0.Wing",
+      "mesh": "/Game/SeaplaneVR/Aircraft/S21_L1/Wing_L1.Wing_L1",
+      "uses_default_collision": false,
+      "profile": "Custom",
+      "relative": "<Struct 'Transform' (0x00000178B0513F60) {rotation: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}, translation: {x: 10.000000, y: 0.000000, z: 119.999999}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>"
+    }
+  },
+  "visual_verdict": "IMPROVED",
+  "visual_review": "Six held native comparisons: panel construction is clearer at boarding/wing/pier distance, subtle at wider views. Modest surface improvement only; simple white struts/floats/propeller, nacelle, windscreen/cockpit and overall silhouette remain unfinished. AAA/stereo/performance unaccepted.",
+  "save_pid": 42800,
+  "saved_receipt": "gates/mcp/aircraft-exterior-save-1/result.json"
+}
