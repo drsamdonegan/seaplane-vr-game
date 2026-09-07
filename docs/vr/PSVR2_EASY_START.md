@@ -33,3 +33,18 @@ The new regression test exercises the actual player Tick with missing tracking
 and a real raw R2 release, automatic shore entry with held commands, head
 obstruction, interrupted readiness, and protection against auto-resuming later
 pauses. No source aircraft assets or flight forces changed.
+
+Native change: `350509d5`. `package-1.log` records BUILD SUCCESSFUL; all 152
+recorded source/config/shader/project hashes match before and after packaging.
+The machine launcher now selects `tools/psvr2/.local/packages/easy-start-1/Windows`.
+Executable/container hashes are in `package-files.json`.
+
+The replacement launched at 23:54 Sydney as renderer 38948, bootstrap 10152.
+`headset-run-1/game.log` confirms the physical cockpit hardware, Sense models,
+valid headset pose, input and floor. At startup, OpenXR session focus was absent
+and controller poses were untracked. The SteamVR observer confirmed the correct
+scene process but an inactive headset, with no dashboard visible. Consequently,
+live automatic shore entry is still awaiting the user's active-headset check;
+the startup observation is not proof of that physical transition or VR performance.
+The existing nonfatal visibility-mask fallback remains; no late-update ensure or
+swapchain error was observed. The replacement game is left running for the user.
