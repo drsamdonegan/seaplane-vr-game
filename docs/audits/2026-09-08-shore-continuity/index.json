@@ -1,0 +1,533 @@
+{
+  "files": {
+    "docs/audits/2026-09-08-shore-continuity/DECISIONS.md": {
+      "bytes": 2887,
+      "sha256": "0cdc4dca3e035bdbb9eb134d7403ca3f9976251ee7428b78ddd2ae55e378df96"
+    },
+    "gates/mcp/shore-continuity-finish-1/result.json": {
+      "bytes": 173416,
+      "sha256": "b99e894bca9b9505f87726ffa3a22da28b89b232dd6b974719acf68f4b193018"
+    },
+    "gates/mcp/shore-continuity-finish-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5bfcd91b4c2ee19567e0b9481bd633deb71d417964979a28fa238ce7b2269461"
+    },
+    "gates/mcp/shore-continuity-finish-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5bfcd91b4c2ee19567e0b9481bd633deb71d417964979a28fa238ce7b2269461"
+    },
+    "gates/mcp/shore-continuity-fresh-audit-1/result.json": {
+      "bytes": 173413,
+      "sha256": "ecc9462cde40a64cb27f0f614f19acef651382be963f105a544b917674a6e5bd"
+    },
+    "gates/mcp/shore-continuity-fresh-audit-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "859de78376e2f9b2b0b0cf1e98c689eb6e338398050c5163b0356ffce3172cef"
+    },
+    "gates/mcp/shore-continuity-fresh-audit-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "859de78376e2f9b2b0b0cf1e98c689eb6e338398050c5163b0356ffce3172cef"
+    },
+    "gates/mcp/shore-continuity-fresh-finish-1/result.json": {
+      "bytes": 173415,
+      "sha256": "c14f2abb08e95966f2ab746ce4f39e7b0416dc235523a39ff4f028d919a4b9b5"
+    },
+    "gates/mcp/shore-continuity-fresh-finish-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "859de78376e2f9b2b0b0cf1e98c689eb6e338398050c5163b0356ffce3172cef"
+    },
+    "gates/mcp/shore-continuity-fresh-finish-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "859de78376e2f9b2b0b0cf1e98c689eb6e338398050c5163b0356ffce3172cef"
+    },
+    "gates/mcp/shore-continuity-fresh-view-1/result.json": {
+      "bytes": 173411,
+      "sha256": "c0a97e97bac349423e033535ebd3ae1edfc78e7bf6a6acb4e8ff7af158cc6b46"
+    },
+    "gates/mcp/shore-continuity-fresh-view-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "859de78376e2f9b2b0b0cf1e98c689eb6e338398050c5163b0356ffce3172cef"
+    },
+    "gates/mcp/shore-continuity-fresh-view-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "859de78376e2f9b2b0b0cf1e98c689eb6e338398050c5163b0356ffce3172cef"
+    },
+    "gates/mcp/shore-continuity-inspect-1/result.json": {
+      "bytes": 173530,
+      "sha256": "8c641b2ac27a51df8759fe19e335c14cfdfa5af9cab3748d1c776fa1877aca3f"
+    },
+    "gates/mcp/shore-continuity-inspect-1/world-after.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/shore-continuity-inspect-1/world-before.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/shore-continuity-preview-1/result.json": {
+      "bytes": 173440,
+      "sha256": "1260918264c9d489d8bd4f21c03c6e2405290ebc902cab4a370452bab61f7332"
+    },
+    "gates/mcp/shore-continuity-preview-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5bfcd91b4c2ee19567e0b9481bd633deb71d417964979a28fa238ce7b2269461"
+    },
+    "gates/mcp/shore-continuity-preview-1/world-before.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/shore-continuity-save-1/result.json": {
+      "bytes": 173412,
+      "sha256": "a98a4082bc88f72588c8c400efb1288c216e73a216085b079f311b9c0695da0c"
+    },
+    "gates/mcp/shore-continuity-save-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5bfcd91b4c2ee19567e0b9481bd633deb71d417964979a28fa238ce7b2269461"
+    },
+    "gates/mcp/shore-continuity-save-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "5bfcd91b4c2ee19567e0b9481bd633deb71d417964979a28fa238ce7b2269461"
+    },
+    "gates/mcp/shore-continuity-view-1/result.json": {
+      "bytes": 173380,
+      "sha256": "f7ebc0f47308636dd44d5af8efc7fe18599f0131475cd393bb23efecf0b55a86"
+    },
+    "gates/mcp/shore-continuity-view-1/world-after.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/shore-continuity-view-1/world-before.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/water-discontinuity-finish-1/helper-control.py": {
+      "bytes": 7279,
+      "sha256": "8d25ab45465512a38c982901de4dcdf9853b65e0b85ead4988591031def8f2fc"
+    },
+    "gates/mcp/water-discontinuity-finish-1/result.json": {
+      "bytes": 242,
+      "sha256": "29d1ebdca1670e252c057f330b20623f4cba711053459cf7d152ac6a0df18949"
+    },
+    "gates/mcp/water-discontinuity-finish-1/world-after.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/water-discontinuity-finish-1/world-before.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/water-discontinuity-hide-1/result.json": {
+      "bytes": 254,
+      "sha256": "b44406efe7dd739ebca70ef4f36e691219e15125ffd582af81c32b8f1cc83ffa"
+    },
+    "gates/mcp/water-discontinuity-hide-1/world-after.json.gz": {
+      "bytes": 1844349,
+      "sha256": "319ffaeed8d099c2f3b7657c83dac5c78e7bb655edffb5a95cf177201b49ffeb"
+    },
+    "gates/mcp/water-discontinuity-hide-1/world-before.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/water-discontinuity-inspect-1/helper-inspect.py": {
+      "bytes": 4608,
+      "sha256": "994e7185acbf834c688eaf485d70da84dffe16ab62ed85168075aab07a498408"
+    },
+    "gates/mcp/water-discontinuity-inspect-1/meshes.json.gz": {
+      "bytes": 6982899,
+      "sha256": "8beb4dd7c21593f462f8106da56824d3faea844518fee5cba45e94333f34c5f1"
+    },
+    "gates/mcp/water-discontinuity-inspect-1/packages.json": {
+      "bytes": 168414,
+      "sha256": "76d2e31935d02dcc813e4376aabf8ab7d728e0f650ccac72e3cc485060c572c0"
+    },
+    "gates/mcp/water-discontinuity-inspect-1/result.json": {
+      "bytes": 215043,
+      "sha256": "37cee3bc7d88ee4dcb13989f05a6594862b08e0c56a093c3b25c0d28cef824d8"
+    },
+    "gates/mcp/water-discontinuity-inspect-1/world-after.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/water-discontinuity-inspect-1/world-before.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/water-discontinuity-restore-1/result.json": {
+      "bytes": 244,
+      "sha256": "e210ca50de3f5e6b76a5a20b0ce4643369a27c41405ef0452ce4184fdc582955"
+    },
+    "gates/mcp/water-discontinuity-restore-1/world-after.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/water-discontinuity-restore-1/world-before.json.gz": {
+      "bytes": 1844349,
+      "sha256": "319ffaeed8d099c2f3b7657c83dac5c78e7bb655edffb5a95cf177201b49ffeb"
+    },
+    "gates/mcp/water-discontinuity-view-1/result.json": {
+      "bytes": 239,
+      "sha256": "ba12cccce0e7ec78374fa099cb50c932a4b6f7700e6b874511eb328acfa4eb62"
+    },
+    "gates/mcp/water-discontinuity-view-1/world-after.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/mcp/water-discontinuity-view-1/world-before.json.gz": {
+      "bytes": 1844346,
+      "sha256": "1ed7fc269744dcaa73642c7ae72e8ef822cc4154627ab71dd40f8e13bfb8211a"
+    },
+    "gates/water-discontinuity/before/aircraft-three-quarter-warmup.json": {
+      "bytes": 383,
+      "sha256": "a54a35d1e5c63ba0b08cdbfb57c50ebff1cb205c26dbc0485acea4c8f0197a37"
+    },
+    "gates/water-discontinuity/before/aircraft-three-quarter.json": {
+      "bytes": 461,
+      "sha256": "2be7df606f0f79b3a66faed492ef84c5482c831a8013d8005c785c70c27d18e5"
+    },
+    "gates/water-discontinuity/before/aircraft-three-quarter.png": {
+      "bytes": 2952813,
+      "sha256": "2e8f1138ff0bcb50b22df2855e5db9f4e8589689173c700da4ad3c8bc8db28bf"
+    },
+    "gates/water-discontinuity/before/boarding-close-warmup.json": {
+      "bytes": 383,
+      "sha256": "629e2a9dfad9641cbad9ab4bb8fd5a6ec67387879987d8b389552e89038b0d78"
+    },
+    "gates/water-discontinuity/before/boarding-close.json": {
+      "bytes": 461,
+      "sha256": "62ebf8218ec269f22ea7d1c81b90d80c3a9769139681618a64a309fe451744cb"
+    },
+    "gates/water-discontinuity/before/boarding-close.png": {
+      "bytes": 2394538,
+      "sha256": "7904bf058b3fb871d5e2a315fce123e88435e90f5ccb4dd7130e51d2d14a3739"
+    },
+    "gates/water-discontinuity/before/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0a3ab57d7f129747339d55fc5b0f611739da2061a12dad5cbf1724a932550701"
+    },
+    "gates/water-discontinuity/before/pier-warmup.json": {
+      "bytes": 382,
+      "sha256": "46e4fb07115a41bbc0d23ae6a629786098ba56455f6b90edeff13dbd49a26ffc"
+    },
+    "gates/water-discontinuity/before/pier.json": {
+      "bytes": 460,
+      "sha256": "d18c9b70a5aa053f81e9ea4d035ad3ca02bae27c5f3889c512677a00eb5c1729"
+    },
+    "gates/water-discontinuity/before/pier.png": {
+      "bytes": 2851608,
+      "sha256": "d1723cb0c09f8d6417ae94f55284b265998b7d4a9a5125048f50553898d652a4"
+    },
+    "gates/water-discontinuity/before-wide/aerial-warmup.json": {
+      "bytes": 380,
+      "sha256": "435b7fd6a170ec588351f4c4498d140e6cbfb9ef5743d9412626abb63d34fd48"
+    },
+    "gates/water-discontinuity/before-wide/aerial.json": {
+      "bytes": 458,
+      "sha256": "69185bd0ee1591a7a0ab60a1d0a5e63f3471849c4c8584cd5a29d17ac07c5402"
+    },
+    "gates/water-discontinuity/before-wide/aerial.png": {
+      "bytes": 2158549,
+      "sha256": "dcb3656321a70b79df931c4adb828d37cd0e352ebb38a3329c1b46e7869b5c70"
+    },
+    "gates/water-discontinuity/before-wide/beach-warmup.json": {
+      "bytes": 382,
+      "sha256": "4e215a005941b4ab113c915f7a24053227667a826889752f822910fa715d4f8d"
+    },
+    "gates/water-discontinuity/before-wide/beach.json": {
+      "bytes": 460,
+      "sha256": "368b366c37ef78b477f85952b47e7d9ad32892c57044e84c347b4830a8b9f71e"
+    },
+    "gates/water-discontinuity/before-wide/beach.png": {
+      "bytes": 2716266,
+      "sha256": "5927e3f9328880b671ffbcc49e02230fe06a506bdbe0bed2357c56d7cfaef44a"
+    },
+    "gates/water-discontinuity/before-wide/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0efb9390732df38b5dac1d409a951673f5541a03e7c050bce89dfea12eaa61f3"
+    },
+    "gates/water-discontinuity/before-wide/exterior-warmup.json": {
+      "bytes": 350,
+      "sha256": "0c97bc9581e0b2219a28111eb2dc64d7457c392cea0f335b1af2183b12545ea2"
+    },
+    "gates/water-discontinuity/before-wide/exterior.json": {
+      "bytes": 428,
+      "sha256": "9fc9fb1c6e42d2bbc3cab5ea8f8e81e43b713d5b2a684d7210cc43b1696e70a2"
+    },
+    "gates/water-discontinuity/before-wide/exterior.png": {
+      "bytes": 1491490,
+      "sha256": "1aa06981efdf962fdd19dbf2ed1c5781f85009317b09d66aad7c1b03bde0c8f9"
+    },
+    "gates/water-discontinuity/editor-1/builders.json": {
+      "bytes": 50102,
+      "sha256": "b80f841bdc887fa0a8145729e630c540365a97e592fd3819827ef07ce0fe305e"
+    },
+    "gates/water-discontinuity/editor-1/close-request.json": {
+      "bytes": 48,
+      "sha256": "ae9784efb31168343a5a7e655a026be22f6f9590d3114ba2e8b828d9df0ef988"
+    },
+    "gates/water-discontinuity/editor-1/editor-process.json": {
+      "bytes": 848,
+      "sha256": "6d42a40a34947c26d99687c93e5792fb8d9f5514f25713ec92ed8901e3827696"
+    },
+    "gates/water-discontinuity/editor-1/editor-tools.json": {
+      "bytes": 20428,
+      "sha256": "6286c81ff34026b9b58d017aad5d6d8bceb3cb99892e0b4a0d376c0fef536054"
+    },
+    "gates/water-discontinuity/editor-1/editor.log": {
+      "bytes": 362670,
+      "sha256": "d97e0d608191ac5f0eea95bf8731ef68f8df6f76ff147254cf22bdfd782e6f48"
+    },
+    "gates/water-discontinuity/editor-1/exit.json": {
+      "bytes": 3060,
+      "sha256": "d3ff588881f03761f69cad04f85729640e5ba5aedb95fa232547e7bf66c6708f"
+    },
+    "gates/water-discontinuity/editor-1/toolsets.json": {
+      "bytes": 13063,
+      "sha256": "151238e305e98558afc2de3cb78e0faecc74cb8d05f34ed93dcfe0df96eba66e"
+    },
+    "gates/water-discontinuity/final/aerial-warmup.json": {
+      "bytes": 380,
+      "sha256": "435b7fd6a170ec588351f4c4498d140e6cbfb9ef5743d9412626abb63d34fd48"
+    },
+    "gates/water-discontinuity/final/aerial.json": {
+      "bytes": 458,
+      "sha256": "69185bd0ee1591a7a0ab60a1d0a5e63f3471849c4c8584cd5a29d17ac07c5402"
+    },
+    "gates/water-discontinuity/final/aerial.png": {
+      "bytes": 2156644,
+      "sha256": "116ea1d1e340cc075d84af8838885613729b76b0756a2065dda9e4bc2d550923"
+    },
+    "gates/water-discontinuity/final/aircraft-three-quarter-warmup.json": {
+      "bytes": 383,
+      "sha256": "a54a35d1e5c63ba0b08cdbfb57c50ebff1cb205c26dbc0485acea4c8f0197a37"
+    },
+    "gates/water-discontinuity/final/aircraft-three-quarter.json": {
+      "bytes": 461,
+      "sha256": "2be7df606f0f79b3a66faed492ef84c5482c831a8013d8005c785c70c27d18e5"
+    },
+    "gates/water-discontinuity/final/aircraft-three-quarter.png": {
+      "bytes": 2950376,
+      "sha256": "9875758899fa7fa0b90147bb98d7c45927ee3df76f1920332ad9351f788cc572"
+    },
+    "gates/water-discontinuity/final/boarding-close-warmup.json": {
+      "bytes": 383,
+      "sha256": "629e2a9dfad9641cbad9ab4bb8fd5a6ec67387879987d8b389552e89038b0d78"
+    },
+    "gates/water-discontinuity/final/boarding-close.json": {
+      "bytes": 461,
+      "sha256": "62ebf8218ec269f22ea7d1c81b90d80c3a9769139681618a64a309fe451744cb"
+    },
+    "gates/water-discontinuity/final/boarding-close.png": {
+      "bytes": 2405148,
+      "sha256": "318fd28cd3e70c2815e222d1cc9fb1f0bb69ce7a08e14ccb2e7f572066eac1fb"
+    },
+    "gates/water-discontinuity/final/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0a3ab57d7f129747339d55fc5b0f611739da2061a12dad5cbf1724a932550701"
+    },
+    "gates/water-discontinuity/fresh-1/builders.json": {
+      "bytes": 50102,
+      "sha256": "b80f841bdc887fa0a8145729e630c540365a97e592fd3819827ef07ce0fe305e"
+    },
+    "gates/water-discontinuity/fresh-1/close-request.json": {
+      "bytes": 47,
+      "sha256": "41f668828438a50a1d07dc5b28e54752eac66eae2ff638946d31505ba3ab6252"
+    },
+    "gates/water-discontinuity/fresh-1/editor-process.json": {
+      "bytes": 846,
+      "sha256": "e10749f2dc5b1e4307fb8ff3126cec7f78512c3f06294f029db3f48de4a1bd14"
+    },
+    "gates/water-discontinuity/fresh-1/editor-tools.json": {
+      "bytes": 20428,
+      "sha256": "6286c81ff34026b9b58d017aad5d6d8bceb3cb99892e0b4a0d376c0fef536054"
+    },
+    "gates/water-discontinuity/fresh-1/editor.log": {
+      "bytes": 326047,
+      "sha256": "63a3832175017b0b4735a12d5d9717fd479f23a065294c389eef4c602cb24ac8"
+    },
+    "gates/water-discontinuity/fresh-1/exit.json": {
+      "bytes": 3058,
+      "sha256": "efe6e74db21de354e88b2e866cec0df3983eb2c4eb18239fa20878f7fb3a8abd"
+    },
+    "gates/water-discontinuity/fresh-1/toolsets.json": {
+      "bytes": 13063,
+      "sha256": "b866ccb85d652b5df9b72550539ba2f0968f1680710cc514dd90b55400315f47"
+    },
+    "gates/water-discontinuity/fresh-views.json": {
+      "bytes": 2252,
+      "sha256": "8db3cd80a7ed9102adb2922a15beba0bd40df18bb77eb60468d3b2fe1dad115c"
+    },
+    "gates/water-discontinuity/no-water/aircraft-three-quarter-warmup.json": {
+      "bytes": 383,
+      "sha256": "a54a35d1e5c63ba0b08cdbfb57c50ebff1cb205c26dbc0485acea4c8f0197a37"
+    },
+    "gates/water-discontinuity/no-water/aircraft-three-quarter.json": {
+      "bytes": 461,
+      "sha256": "2be7df606f0f79b3a66faed492ef84c5482c831a8013d8005c785c70c27d18e5"
+    },
+    "gates/water-discontinuity/no-water/aircraft-three-quarter.png": {
+      "bytes": 2373494,
+      "sha256": "f5042c95a6babad5dd80442c108500ea6d427e17f339b7b5ce5ee82f17ce6f8c"
+    },
+    "gates/water-discontinuity/no-water/boarding-close-warmup.json": {
+      "bytes": 383,
+      "sha256": "629e2a9dfad9641cbad9ab4bb8fd5a6ec67387879987d8b389552e89038b0d78"
+    },
+    "gates/water-discontinuity/no-water/boarding-close.json": {
+      "bytes": 461,
+      "sha256": "62ebf8218ec269f22ea7d1c81b90d80c3a9769139681618a64a309fe451744cb"
+    },
+    "gates/water-discontinuity/no-water/boarding-close.png": {
+      "bytes": 1984074,
+      "sha256": "f72e5a66a608e7958188eb3aec2ffe68b141e56323e81f0336534b06fc0d9858"
+    },
+    "gates/water-discontinuity/no-water/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0efb9390732df38b5dac1d409a951673f5541a03e7c050bce89dfea12eaa61f3"
+    },
+    "gates/water-discontinuity/no-water/pier-warmup.json": {
+      "bytes": 382,
+      "sha256": "46e4fb07115a41bbc0d23ae6a629786098ba56455f6b90edeff13dbd49a26ffc"
+    },
+    "gates/water-discontinuity/no-water/pier.json": {
+      "bytes": 460,
+      "sha256": "d18c9b70a5aa053f81e9ea4d035ad3ca02bae27c5f3889c512677a00eb5c1729"
+    },
+    "gates/water-discontinuity/no-water/pier.png": {
+      "bytes": 2479259,
+      "sha256": "5e7c606867d555587f321acd156bb335cf8415c06b68ac4507df5656ec191923"
+    },
+    "gates/water-discontinuity/preview-1/aerial-warmup.json": {
+      "bytes": 380,
+      "sha256": "435b7fd6a170ec588351f4c4498d140e6cbfb9ef5743d9412626abb63d34fd48"
+    },
+    "gates/water-discontinuity/preview-1/aerial.json": {
+      "bytes": 458,
+      "sha256": "69185bd0ee1591a7a0ab60a1d0a5e63f3471849c4c8584cd5a29d17ac07c5402"
+    },
+    "gates/water-discontinuity/preview-1/aerial.png": {
+      "bytes": 2158961,
+      "sha256": "db3cc9a81bc93977390cc95080f6632c10ceada6bde24ae3bfde3d10c5fb51d9"
+    },
+    "gates/water-discontinuity/preview-1/aircraft-three-quarter-warmup.json": {
+      "bytes": 383,
+      "sha256": "a54a35d1e5c63ba0b08cdbfb57c50ebff1cb205c26dbc0485acea4c8f0197a37"
+    },
+    "gates/water-discontinuity/preview-1/aircraft-three-quarter.json": {
+      "bytes": 461,
+      "sha256": "2be7df606f0f79b3a66faed492ef84c5482c831a8013d8005c785c70c27d18e5"
+    },
+    "gates/water-discontinuity/preview-1/aircraft-three-quarter.png": {
+      "bytes": 2951291,
+      "sha256": "7d2278db21a4affcee0bc0bdd67e0ea28cf0975742544af8ff2aacd8d4c95e71"
+    },
+    "gates/water-discontinuity/preview-1/beach-warmup.json": {
+      "bytes": 382,
+      "sha256": "4e215a005941b4ab113c915f7a24053227667a826889752f822910fa715d4f8d"
+    },
+    "gates/water-discontinuity/preview-1/beach.json": {
+      "bytes": 460,
+      "sha256": "368b366c37ef78b477f85952b47e7d9ad32892c57044e84c347b4830a8b9f71e"
+    },
+    "gates/water-discontinuity/preview-1/beach.png": {
+      "bytes": 2715913,
+      "sha256": "5bcb1a0a4bceaffe4f6d10051a1951a177d36b081d5837263e4a730f0eecb713"
+    },
+    "gates/water-discontinuity/preview-1/boarding-close-warmup.json": {
+      "bytes": 383,
+      "sha256": "629e2a9dfad9641cbad9ab4bb8fd5a6ec67387879987d8b389552e89038b0d78"
+    },
+    "gates/water-discontinuity/preview-1/boarding-close.json": {
+      "bytes": 461,
+      "sha256": "62ebf8218ec269f22ea7d1c81b90d80c3a9769139681618a64a309fe451744cb"
+    },
+    "gates/water-discontinuity/preview-1/boarding-close.png": {
+      "bytes": 2403522,
+      "sha256": "f00e7426ce2aa1fbb5d155604d975e73db820e04cdc58f8c29b19bf99611535f"
+    },
+    "gates/water-discontinuity/preview-1/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0efb9390732df38b5dac1d409a951673f5541a03e7c050bce89dfea12eaa61f3"
+    },
+    "gates/water-discontinuity/preview-1/exterior-warmup.json": {
+      "bytes": 350,
+      "sha256": "0c97bc9581e0b2219a28111eb2dc64d7457c392cea0f335b1af2183b12545ea2"
+    },
+    "gates/water-discontinuity/preview-1/exterior.json": {
+      "bytes": 428,
+      "sha256": "9fc9fb1c6e42d2bbc3cab5ea8f8e81e43b713d5b2a684d7210cc43b1696e70a2"
+    },
+    "gates/water-discontinuity/preview-1/exterior.png": {
+      "bytes": 1482312,
+      "sha256": "130b309d3207622dde889c2bab057768b2459e35df9387c28dc3eb265b56d036"
+    },
+    "gates/water-discontinuity/preview-1/pier-warmup.json": {
+      "bytes": 382,
+      "sha256": "46e4fb07115a41bbc0d23ae6a629786098ba56455f6b90edeff13dbd49a26ffc"
+    },
+    "gates/water-discontinuity/preview-1/pier.json": {
+      "bytes": 460,
+      "sha256": "d18c9b70a5aa053f81e9ea4d035ad3ca02bae27c5f3889c512677a00eb5c1729"
+    },
+    "gates/water-discontinuity/preview-1/pier.png": {
+      "bytes": 2871331,
+      "sha256": "21b84180146f5f0a5e81a6c67c086398f2512611c6f8f0ea192447ffec352b66"
+    },
+    "gates/water-discontinuity/review-views.json": {
+      "bytes": 4392,
+      "sha256": "7fbb3f829d03a918ba63cc4f07d6a0eca9f1ea556ec8a25fe5df22af2608ae7f"
+    },
+    "gates/water-discontinuity/substrate-grid.json": {
+      "bytes": 791,
+      "sha256": "667001d66d5e39901bfb86095c47b5702351607cdd3b8fabda78e849e920cc04"
+    },
+    "gates/water-discontinuity/substrate-grid.npz": {
+      "bytes": 738968,
+      "sha256": "b32245da599becf92a2b888aea8add596e2423637fb718aff7a481a4e1ecf3e1"
+    },
+    "gates/water-discontinuity/views.json": {
+      "bytes": 2250,
+      "sha256": "b14b02cb067d84bae1c2cd1189575c6c34048ee57331af3417b04d2765b621a7"
+    },
+    "gates/water-discontinuity/wide-views.json": {
+      "bytes": 2166,
+      "sha256": "fa5e91dc007c752a264d4c29ce0749831201edfa2be19192097609aea3b91be4"
+    },
+    "scripts/game/archive_shore_continuity.py": {
+      "bytes": 4346,
+      "sha256": "27d9118d79ec6067978945f1db27b2a079deffaabdf06063fa5315d3ef3ec8c5"
+    },
+    "scripts/game/capture_environment_views.ps1": {
+      "bytes": 3407,
+      "sha256": "77790ed06ec56a317ede9bf945ade0452ad18c676fe5531714f7ec3546f783ad"
+    },
+    "scripts/game/measure_water_substrate.py": {
+      "bytes": 2309,
+      "sha256": "0bd9307fd3fbb101cb54dbf7a338884a72bf9a6d5efc1ed582778e5e64442716"
+    },
+    "scripts/game/probe_production_water.py": {
+      "bytes": 19548,
+      "sha256": "ddc1e971bfe824629de599115456e2444d4f443fa416d70128a7dd9f88598c8f"
+    },
+    "scripts/game/shore_material_continuity.json": {
+      "bytes": 4364,
+      "sha256": "a67ab4d0591b678800accd7d916fa71e50d266256339fa68cecf6eee522b234d"
+    },
+    "scripts/game/shore_material_continuity.py": {
+      "bytes": 5912,
+      "sha256": "203aadccab11325be0fb6c7019723cd91f52095de746d706d8d5e15f83c3a23a"
+    },
+    "scripts/game/water_discontinuity.json": {
+      "bytes": 577,
+      "sha256": "d0721b9acdd02f8f36419181faab6087064fca05683d8466906c9dec05541870"
+    },
+    "scripts/game/water_discontinuity.py": {
+      "bytes": 7409,
+      "sha256": "09aca4bd9fac96a31686843cbd31c366eea72432c0f76efdb0c03b15cacffbc8"
+    },
+    "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py": {
+      "bytes": 120679,
+      "sha256": "06c4074dc2f9b745a3e70641f5ee583de653ca17661ff0f1886ded4ffeb242fd"
+    }
+  },
+  "evidence_zip_sha256": "20d7db80a6718b9743c775fc4ebe8a01abb3fd738b9eed2be15f87ac4eb10d12"
+}

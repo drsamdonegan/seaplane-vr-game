@@ -1,0 +1,61 @@
+{
+  "stage": "SAVED_PARTIAL",
+  "baseline": "gates/mcp/water-discontinuity-inspect-1",
+  "labels": [
+    "NavRuntime_SM_NAV_DeepSeabed",
+    "NavRuntime_SM_NAV_EntranceSeabed",
+    "NavRuntime_SM_NAV_LagoonFloor",
+    "NavRuntime_SM_NAV_OuterShelf"
+  ],
+  "original_material": "/Game/SeaplaneVR/Environment/Finish_V1/MI_ShoreSand.MI_ShoreSand",
+  "material": "/Game/SeaplaneVR/Environment/BeachSurface_V1/MI_CoastSand.MI_CoastSand",
+  "visual_cycles_used": 1,
+  "maximum_visual_cycles": 3,
+  "scope": "Correct the material discontinuity introduced between the detailed beach and adjacent seabed. Reuse the existing world-space beach shader on four currently visible adjoining substrates. No shader, water, geometry, physics or gameplay changes.",
+  "basis": "Native water-hidden views expose the same jagged beach/floor border; 25cm native-geometry samples find matching heights on their common edge and no broad overlap. Beach and floor currently use different base textures, brightness, normals and wet roughness.",
+  "prior_campaign": "EF1 water depth-absorption 3/3 remains closed; this is a diagnosed beach/seabed binding integration correction, not water parameter retuning.",
+  "original_game_view": false,
+  "inspection_pid": 44580,
+  "inspected_targets": {
+    "NavRuntime_SM_NAV_DeepSeabed": {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_219",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_219.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_DeepSeabed.SM_NAV_DeepSeabed",
+      "material": "/Game/SeaplaneVR/Environment/Finish_V1/MI_ShoreSand.MI_ShoreSand",
+      "collision": "<CollisionEnabled.NO_COLLISION: 0>"
+    },
+    "NavRuntime_SM_NAV_EntranceSeabed": {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_224",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_224.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_EntranceSeabed.SM_NAV_EntranceSeabed",
+      "material": "/Game/SeaplaneVR/Environment/Finish_V1/MI_ShoreSand.MI_ShoreSand",
+      "collision": "<CollisionEnabled.NO_COLLISION: 0>"
+    },
+    "NavRuntime_SM_NAV_LagoonFloor": {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_230",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_230.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_LagoonFloor.SM_NAV_LagoonFloor",
+      "material": "/Game/SeaplaneVR/Environment/Finish_V1/MI_ShoreSand.MI_ShoreSand",
+      "collision": "<CollisionEnabled.NO_COLLISION: 0>"
+    },
+    "NavRuntime_SM_NAV_OuterShelf": {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_237",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_237.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Island/NavRuntime_V1/SM_NAV_OuterShelf.SM_NAV_OuterShelf",
+      "material": "/Game/SeaplaneVR/Environment/Finish_V1/MI_ShoreSand.MI_ShoreSand",
+      "collision": "<CollisionEnabled.NO_COLLISION: 0>"
+    }
+  },
+  "visual_verdict": "IMPROVED",
+  "visual_review": {
+    "views": "gates/water-discontinuity/preview-1",
+    "before": [
+      "gates/water-discontinuity/before",
+      "gates/water-discontinuity/before-wide"
+    ],
+    "finding": "The jagged dark/bright substrate border is removed in boarding and aircraft views; deep-blue/turquoise variation remains continuous. Wider aerial/exterior views retain the existing island/ocean coverage. Substrate is darker and less saturated; outer shelf geometric scalloping, repeated cliffs/coarse foliage and uniform water ripples remain.",
+    "limits": "No AAA, moving stereo, native90 or incremental GPU cost acceptance. The reused coast parent reports1398 pixel/357 vertex instructions and11 samplers in its native shader statistics; this is not frame timing."
+  },
+  "save_pid": 44580,
+  "saved_receipt": "gates/mcp/shore-continuity-save-1/result.json"
+}
