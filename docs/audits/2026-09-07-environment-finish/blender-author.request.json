@@ -1,0 +1,1 @@
+{"tool": "execute_blender_code", "arguments": {"code": "import importlib.util\np=r'C:/Users/User/Desktop/seaplane-vr-game/scripts/game/author_ground_finish.py'\ns=importlib.util.spec_from_file_location('ground_finish',p)\nm=importlib.util.module_from_spec(s)\ns.loader.exec_module(m)\nresult=m.main()"}}

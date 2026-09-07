@@ -1,6 +1,8 @@
 # PSVR2 PC Seaplane VR — implementation and verification plan
 
-Latest checkpoint (2026-09-07): [dock-relative access](audits/2026-09-07-dock-route/README.md).
+Latest environment checkpoint (2026-09-07): [EF1](audits/2026-09-07-environment-finish/README.md). User priority is AAA environment finishing. Nine production render material slots use new depth-driven water, underwater sand tint and Blender-authored ground litter. Seven new material/texture assets and one map were saved and verified after restart. Physics geometry, provider/MPC, renderer profile and C++ remain unchanged. DepthFade is a view-ray artistic absorption approximation; it does not replace the physical water provider. New materials require updated rendered diagnostic scopes and stereo GPU measurement before acceptance. AAA, PSVR2/Sense and package gates remain open.
+
+Latest gameplay checkpoint (2026-09-07): [dock-relative access](audits/2026-09-07-dock-route/README.md).
 The approach and both exit floors now bind to the fixed gangway hinge in all three
 affected levels. They retain their reviewed XY and the actual 120 cm deck top; approach
 height derives from the player's capsule. Exit resolution requires the actual lowered
