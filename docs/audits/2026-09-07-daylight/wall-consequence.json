@@ -1,0 +1,32 @@
+{
+  "roi_normalized_xyxy": [
+    0.06,
+    0.04,
+    0.36,
+    0.24
+  ],
+  "scope": "Matched wall-lighting consequence, not an AAA gate or image registration against the references",
+  "measurements": {
+    "before": {
+      "path": "docs/audits/2026-09-07-lagoon-reshape/final/beach.png",
+      "sha256": "210ecabadbf15d5245913aaa52ccbedc0c68b5012affd46fe9da73f31e05a5f8",
+      "wall_mean_luma_255": 33.276854587830705,
+      "wall_p95_luma_255": 56.016,
+      "wall_fraction_any_channel_ge_250": 0.0
+    },
+    "candidate": {
+      "path": "gates/environment-lighting/cycle-1/beach.png",
+      "sha256": "8916cc12d1083d2b2054885eb85df89457ec0c00529402028718187a88cb6300",
+      "wall_mean_luma_255": 137.95510098614017,
+      "wall_p95_luma_255": 190.03988999999982,
+      "wall_fraction_any_channel_ge_250": 0.0
+    },
+    "fresh": {
+      "path": "gates/environment-lighting/fresh-views/beach.png",
+      "sha256": "1d3fb21c9ea12c5cd9247d65585a8289ef1d8f503966ef6bfd6f23a0ea54ecfe",
+      "wall_mean_luma_255": 137.95379388634527,
+      "wall_p95_luma_255": 190.0258,
+      "wall_fraction_any_channel_ge_250": 0.0
+    }
+  }
+}

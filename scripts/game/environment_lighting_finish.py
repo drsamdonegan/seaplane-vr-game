@@ -1,0 +1,85 @@
+"""Serial Unreal MCP inspection and review of one global daylight rig."""
+from pathlib import Path
+import copy,gzip,hashlib,importlib.util,json,os,re,traceback
+import unreal as U
+ROOT=Path(__file__).resolve().parents[2]
+MAP='/Game/SeaplaneVR/Maps/L_IslandJourney_V1'
+def require(v,m):
+    if not v:raise RuntimeError(m)
+def read(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
+def module(n,p):
+    s=importlib.util.spec_from_file_location(n,ROOT/p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+def value(v):
+    if isinstance(v,(bool,int,float,str)) or v is None:return v
+    if isinstance(v,U.LinearColor):return [v.r,v.g,v.b,v.a]
+    if isinstance(v,U.Color):return [v.r,v.g,v.b,v.a]
+    if isinstance(v,U.Vector):return [v.x,v.y,v.z]
+    if isinstance(v,U.Vector4):return [v.x,v.y,v.z,v.w]
+    if isinstance(v,U.Rotator):return [v.pitch,v.yaw,v.roll]
+    if isinstance(v,U.Object):return v.get_path_name()
+    return str(v)
+def props(o,names):
+    return {n:value(o.get_editor_property(n)) for n in names}
+def inspect():
+    actors={a.get_actor_label():a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors()};sun=actors['Sun'];sky=actors['Sky'];pp=actors['PPV_Game'];fog=actors['HeightFog']
+    light=sun.get_component_by_class(U.DirectionalLightComponent);ambient=sky.get_component_by_class(U.SkyLightComponent)
+    result={'sun_actor':sun.get_path_name(),'sun_rotation':value(sun.get_actor_rotation()),'sun_forward':value(sun.get_actor_forward_vector()),
+        'sun':props(light,['intensity','light_color','use_temperature','temperature','light_source_angle','atmosphere_sun_light','mobility','cast_shadows','dynamic_shadow_distance_stationary_light','dynamic_shadow_cascades','indirect_lighting_intensity']),
+        'sky':props(ambient,['intensity','light_color','source_type','cubemap','real_time_capture','sky_distance_threshold','lower_hemisphere_is_black','lower_hemisphere_color','mobility']),
+        'post':props(pp.get_editor_property('settings'),['auto_exposure_method','auto_exposure_apply_physical_camera_exposure','auto_exposure_bias','auto_exposure_min_brightness','auto_exposure_max_brightness','camera_iso','camera_shutter_speed','depth_of_field_fstop','bloom_intensity','color_saturation','color_contrast']),
+        'fog':props(fog.get_component_by_class(U.ExponentialHeightFogComponent),['fog_density','start_distance','fog_max_opacity','fog_inscattering_luminance'])}
+    result['materials']={}
+    for path in ['/Game/SeaplaneVR/Environment/Materials/MI_Sky_Island','/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island','/Game/SeaplaneVR/Environment/Finish_V1/MI_Water_Depth']:
+        m=U.load_asset(path);require(isinstance(m,U.MaterialInstanceConstant),'Expected environment material');r={'parent':m.get_editor_property('parent').get_path_name()}
+        for kind in ['scalar','vector','texture']:
+            r[kind]={str(n):value(getattr(U.MaterialEditingLibrary,'get_material_instance_'+kind+'_parameter_value')(m,n)) for n in getattr(U.MaterialEditingLibrary,'get_'+kind+'_parameter_names')(m)}
+        result['materials'][path]=r
+    result['cvars']={n:U.SystemLibrary.get_console_variable_string_value(n) for n in ['r.EyeAdaptationQuality','r.DefaultFeature.AutoExposure','r.UsePreExposure','r.EyeAdaptation.PreExposureOverride']}
+    parent=U.load_asset('/Game/SeaplaneVR/Environment/Finish_V1/M_Water_Depth');result['water_direction_nodes']=[]
+    for node in U.MaterialEditingLibrary.get_material_expressions(parent):
+        cls=node.get_class().get_name()
+        if cls=='MaterialExpressionCollectionParameter':result['water_direction_nodes'].append({'name':node.get_name(),'class':cls,**props(node,['collection','parameter_name'])})
+        elif cls=='MaterialExpressionConstant3Vector':result['water_direction_nodes'].append({'name':node.get_name(),'class':cls,**props(node,['constant'])})
+        elif cls=='MaterialExpressionCustom':result['water_direction_nodes'].append({'name':node.get_name(),'class':cls,**props(node,['description','code'])})
+    return result
+def apply(p,restore=False):
+    actors={a.get_actor_label():a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors()};sun=actors['Sun']
+    math=module('_daylight_sun_math','scripts/unity_bridge/sun_math.py');bearing=p['original_bearing_deg'] if restore else p['sun_bearing_deg'];elevation=p['original_elevation_deg'] if restore else p['sun_elevation_deg']
+    pitch,yaw,roll=math.rotator_parts(bearing,elevation);rotation=U.Rotator();rotation.pitch=pitch;rotation.yaw=yaw;rotation.roll=roll
+    light=sun.get_component_by_class(U.DirectionalLightComponent);sky=actors['Sky'].get_component_by_class(U.SkyLightComponent)
+    require(light.get_editor_property('intensity')==p['intensity_lux'] and light.get_editor_property('temperature')==p['temperature_k'] and sky.get_editor_property('intensity')==p['sky_intensity'],'Inspected lighting calibration changed')
+    sun.modify();require(sun.set_actor_rotation(rotation,False),'Sun rotation failed');sky.recapture_sky()
+    expected=[-x for x in math.sun_dir_ue(bearing,elevation)];actual=value(sun.get_actor_forward_vector());require(max(abs(a-b) for a,b in zip(actual,expected))<1e-8,'Native sun direction differs from the shared convention')
+def verify_world(before,after,N,sun_path):
+    normal=copy.deepcopy(after);old=before['actors'][sun_path];now=normal['actors'][sun_path]
+    now['transform'][3:7]=old['transform'][3:7]
+    for cp,c in now['components'].items():
+        for key in ['relative_transform','world_transform']:
+            if key in c:c[key][3:7]=old['components'][cp][key][3:7]
+    N.C.equal(before,normal,'Only the global sun orientation may change')
+def main(mode,run_id):
+    require(mode in ['INSPECT','APPLY','SAVE','AUDIT','RESTORE'],'Fixed lighting mode required');require(re.fullmatch('[a-zA-Z0-9_-]{1,70}',run_id),'Safe fresh ID required')
+    out=ROOT/'gates/mcp'/run_id;require(not out.exists(),'Preserve earlier receipts');out.mkdir(parents=True)
+    r={'mode':mode,'pid':os.getpid(),'result':'FAIL','AAA_accepted':False}
+    try:
+        N=module('_light_nav','scripts/game/make_navigation_scene.py');O=module('_light_world','scripts/game/assign_production_cockpit.py');level=U.get_editor_subsystem(U.LevelEditorSubsystem)
+        require(N.world(U).get_outermost().get_path_name()==MAP and not level.is_in_play_in_editor(),'Production editor without PIE required')
+        require(set(O.dirty_package_names(U))<=({MAP} if mode in ['APPLY','SAVE','AUDIT','RESTORE'] else set()),'Unrelated dirty packages')
+        r['world_before']=O.observe(U,N);r['before']=inspect()
+        p=read(ROOT/'scripts/game/environment_lighting_finish.json');baseline_file=ROOT/p['baseline_receipt'];require(hashlib.sha256(baseline_file.read_bytes()).hexdigest()==p['baseline_sha256'],'Pinned lighting baseline changed')
+        baseline_record=json.loads(gzip.decompress(baseline_file.read_bytes()));baseline=baseline_record['world_after']
+        if mode in ['APPLY','RESTORE']:apply(p,mode=='RESTORE')
+        if mode in ['SAVE','RESTORE']:require(level.save_current_level(),'Explicit lighting map save failed')
+        r['after']=inspect();r['world_after']=O.observe(U,N)
+        if mode=='INSPECT':N.C.equal(r['world_before'],r['world_after'],'Read-only lighting inspection')
+        else:verify_world(baseline,r['world_after'],N,r['after']['sun_actor'])
+        original=baseline_record['lighting_state'];unchanged=copy.deepcopy(r['after']);unchanged['sun_rotation']=original['sun_rotation'];unchanged['sun_forward']=original['sun_forward']
+        N.C.equal(original,unchanged,'Lighting intensity, sky, materials, post and fog are preserved')
+        if mode!='INSPECT':
+            math=module('_daylight_readback_math','scripts/unity_bridge/sun_math.py');bearing=p['original_bearing_deg'] if mode=='RESTORE' else p['sun_bearing_deg'];elevation=p['original_elevation_deg'] if mode=='RESTORE' else p['sun_elevation_deg']
+            require(max(abs(a+b) for a,b in zip(r['after']['sun_forward'],math.sun_dir_ue(bearing,elevation)))<1e-8,'Saved daylight direction differs from profile')
+        r['dirty_after']=O.dirty_package_names(U);r['result']='ENVIRONMENT_LIGHTING_'+mode
+    except Exception as error:r.update(error=str(error),traceback=traceback.format_exc())
+    (out/'result.json').write_text(json.dumps(r,indent=2,default=str)+'\n')
+    require(r['result']!='FAIL',r.get('error','Lighting operation failed'))
+    return json.dumps({'result':r['result'],'pid':r['pid'],'receipt':str(out/'result.json'),'dirty_after':r['dirty_after']})

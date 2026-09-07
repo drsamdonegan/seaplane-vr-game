@@ -1098,6 +1098,21 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def environment_lighting_finish(mode: str, run_id: str) -> str:
+        """Inspect and prepare the global daylight rig through MCP."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_environment_lighting_finish', SCRIPT_ROOT / 'environment_lighting_finish.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def environment_lagoon_reshape(mode: str, run_id: str) -> str:
         """Inspect and prepare the fixed coherent lagoon terrain derivative through MCP."""
         _identifier(run_id)
