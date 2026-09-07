@@ -4,23 +4,23 @@
 is the sole playable runtime; Blender supplies assets. The seven photos define the visual
 style and rough lagoon/island form. Their dimensions are not acceptance measurements.
 
-This page summarizes the saved environment after the EF3 transition rejection and restoration. The visible scene remains the grass/shore baseline from G2f920d84; the map was reserialized. Source and native repairs prepare a finer four-LOD pine. The [island review](2026-09-08-pine-island-review/README.md) now shows improved branch silhouettes and saves a partial distance-opacity correction after two candidate cycles. These assets remain unassigned; the saved forest/views below are unchanged. The [live state](../../../Seaplanes/docs/goals/GAME-STATE.md) owns subsequent work/GPU ownership and the [runbook](../../../Seaplanes/docs/goals/GAME-RUNBOOK.md) owns order/caps. Earlier dated audits retain their original scope.
+This page summarizes the saved environment after the [corrected-pine forest trial](2026-09-08-pine-forest-trial/README.md).64 existing rim trees now have finer branches and a greener foliage material, saved after two visual cycles and verified in a fresh Unreal session. Most of the production forest still uses coarse canopy assets. The [live state](../../../Seaplanes/docs/goals/GAME-STATE.md) owns subsequent work/GPU ownership and the [runbook](../../../Seaplanes/docs/goals/GAME-RUNBOOK.md) owns order/caps. Earlier dated audits retain their original scope.
 
 ## What is saved
 
-The production lagoon has clearer shallow/deep water colour, steeper terrain with matching collision, scanned cliff sections, textured sand and pier planks, a directional daylight rig, varied forest scale, fifteen coastal trees, fifteen shoreline rocks and581 grass clumps. Fresh Unreal observation still verifies333saved actors. There are now1214Content packages, including six unassigned repaired pine packages, three opacity experiment packages and four rejected cliff candidates. All1211pre-preview bytes remain unchanged; the three new material/texture/reference facts persist after restart.
+The production lagoon has clearer shallow/deep water colour, steeper terrain with matching collision, scanned cliff sections, textured sand and pier planks, a directional daylight rig, varied forest scale, fifteen coastal trees, fifteen shoreline rocks and581 grass clumps.64 repaired pines now replace existing rim trees while preserving their roots, rotations and heights. Fresh Unreal observation verifies334saved actors. There are1215Content packages: this trial changed the map and added one material;1213previous bytes are unchanged, and all1215saved bytes persist after restart.
 
 These are partial improvements. Passing an import or persistence check does not establish
 visual quality, a complete PSVR2 journey or headset performance.
 
-![Saved pier and lagoon view](2026-09-07-groundcover/native-1/pier.png)
-![Saved aerial view](2026-09-07-groundcover/native-1/aerial.png)
+![Saved pier and lagoon view](2026-09-08-pine-forest-trial/pier.png)
+![Saved aerial view](2026-09-08-pine-forest-trial/aerial.png)
 
 ## Visual gaps, in order of impact
 
 | Area | Current evidence | What a finished result needs |
 |---|---|---|
-| Forest and coastal foliage | Existing forest crowns remain polygon lobes and coastal leaves look pale. The repaired pine removes broad branch triangles in island lighting; a saved opacity correction improves distance visibility. These assets remain unassigned. | Review a limited forest trial for natural silhouettes and coherent colour/coverage. Lowest-LOD crown retention, moving transitions and stereo cost remain open. |
+| Forest and coastal foliage |64 saved rim pines have finer branches and a greener tint. Most forest crowns remain polygon lobes; coastal leaves are pale. Sparse pine crowns and the boundary to coarse trees remain visible. | Convincing varied forest forms and continuous near/far coverage, supported by moving LOD/stereo cost before broad replacement. |
 | Limestone cliffs | Steeper walls and scanned relief help; repeated bands and abrupt scan edges dominate the pier view. Source inspection measures boundary gaps up to4.795m. A source taper failed its normal guard; the final native edge-extension trial produced dark flat strips and was restored. EF3 is parked3/3. | Irregular rock masses, believable strata and continuous joins. A later redesign must join scan relief to backing without flat skirts, preserve route clearance and improve native player views. Do not repeat the parked edge extension. |
 | Water and shore | Turquoise shallows are present. The pier view still reads as a broadly uniform rippled surface with a simple sand edge. | Visible shallow seabed detail, depth variation, credible shoreline contact and readable reflections in motion. |
 | Pier and aircraft | Timber texture and plank breaks are saved. The pier remains slab-like; the red aircraft exterior has simple shapes and large uniform surfaces. | Detailed supports/joins, weathering and convincing aircraft construction, finishes and cockpit presentation. |

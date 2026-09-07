@@ -1,0 +1,95 @@
+{
+  "schema": "corrected-pine-forest-trial-v1",
+  "maximum_trees": 64,
+  "maximum_visual_cycles": 3,
+  "visual_cycles_used": 2,
+  "phase": "SAVED_PARTIAL",
+  "previous_caps": "EF3_EF4_EF10_PARKED_3_OF_3_UNCHANGED",
+  "baseline_world": "gates/mcp/pine-island-fresh-audit-1/world-after.json.gz",
+  "baseline_sha256": "0f83bf93302e77993b4b15e849464743551da918fc7b80abf3ec5ddf751496df",
+  "assets": {
+    "mesh": "/Game/SeaplaneVR/Environment/PineMaterialParity_V1/SM_PineMaterial_B",
+    "leaves": "/Game/SeaplaneVR/Environment/PineDistance_V1/M_PineLeavesCoverage",
+    "opacity": "/Game/SeaplaneVR/Environment/PineDistance_V1/T_PineAlphaCoverage"
+  },
+  "asset_sha256": {
+    "mesh": "7432cc5eaf839de4471a5466708a66fb78706b0c691a7b209c82f612edd54784",
+    "leaves": "d7cefe9cd82c594f462a465f08443e41c9a77795ccbc749cb278c2c09cdd5f4d",
+    "opacity": "d0655138c84201233386267d358dcfa4bbce4703512e66395320b7730939bb39"
+  },
+  "selection_center_xy_cm": [
+    11000,
+    -17000
+  ],
+  "camera_survey_xy_cm": {
+    "forest-entry": [
+      10700,
+      -21100
+    ],
+    "forest-rim": [
+      12200,
+      -20200
+    ]
+  },
+  "scene_label": "Corrected_Pine_Forest_Trial_01",
+  "scene_tag": "corrected_pine_forest_trial_v1",
+  "instancing_seed": 34081,
+  "start_cull_distance_cm": 0,
+  "end_cull_distance_cm": 220000,
+  "cast_shadow": true,
+  "scope": "Replace at most64 existing tree poses, keeping roots/quaternions and original heights. One new HISM. Preserve all unselected scene state. No broad forest replacement or AAA acceptance.",
+  "plan_file": "gates/mcp/pine-forest-inspect-1/plan.json",
+  "plan_sha256": "88f92fbb9f114e9b9df64131bc019e5d1cd0bd13230481d5001be39390ee5249",
+  "original_game_view": false,
+  "original_selection": [],
+  "route_prisms_cm": [
+    {
+      "name": "departure",
+      "min": [
+        -1750,
+        -13524.336,
+        0
+      ],
+      "max": [
+        1750,
+        76975.665,
+        2000
+      ]
+    },
+    {
+      "name": "dock_approach",
+      "min": [
+        7930,
+        -19035,
+        120
+      ],
+      "max": [
+        8535,
+        -16165,
+        300
+      ]
+    }
+  ],
+  "tint_candidate": {
+    "material": "/Game/SeaplaneVR/Environment/PineForestTrial_V1/M_PineForest_Leaves",
+    "linear_rgb": [
+      0.55,
+      0.78,
+      0.48
+    ],
+    "scope": "Multiply leaf base colour and transmission colour together; preserve geometry, normal, opacity and all tree poses. Native overhead review found pale yellow foliage.",
+    "original_material": "/Game/SeaplaneVR/Environment/PineDistance_V1/M_PineLeavesCoverage"
+  },
+  "active_tint_material": "/Game/SeaplaneVR/Environment/PineForestTrial_V1/M_PineForest_Leaves",
+  "visual_verdict": "PARTIAL_IMPROVEMENT",
+  "visual_review": {
+    "cycle1": "Finer branches and narrower trunks improve rim detail; needles look pale/yellow from above.",
+    "cycle2": "Greener foliage tint improves coherence; fine silhouette retained. Sparse crowns, repeated tree form and surrounding coarse forest remain unfinished.",
+    "scope": "Seven matched native camera views; no moving/stereo/GPU or whole-forest acceptance."
+  },
+  "saved_receipt": "gates/mcp/pine-forest-save-1/result.json",
+  "saved_world": "gates/mcp/pine-forest-save-1/world-after.json.gz",
+  "saved_world_sha256": "c6c725f2f1ddd591dc83ae97f461ee2cb4a43570a31f8caf77bd06c99e66e0da",
+  "saved_map_sha256": "ce59929e94abd6d75c6d522613bdaae9df62fb5e2c117785a2f5b0435037cf43",
+  "saved_tint_sha256": "6fa952f3ca1f99ef52c9992d799838c85cb81dfabf1815fc65fbcb1f720d0aff"
+}
