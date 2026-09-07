@@ -1,0 +1,67 @@
+{
+  "source_blend": "artifacts/environment/polyhaven-source/pine_tree_01/pine_tree_01_1k.blend",
+  "source_object": "pine_tree_01_b_LOD2",
+  "source_directory": "artifacts/environment/pine-derivative-v4",
+  "atlas_size": 4096,
+  "atlas_cell_size": 512,
+  "atlas_padding": 8,
+  "asset_name": "SM_PineCanopy_B",
+  "destination": "/Game/SeaplaneVR/Environment/PineCanopy_V1",
+  "maximum_card_fit_error_m": 0.04,
+  "prototype_scale_xyz": [
+    0.76,
+    0.76,
+    0.336
+  ],
+  "wood_reduction": [
+    0.2,
+    0.08,
+    0.025,
+    0.006
+  ],
+  "twig_stride": [
+    1,
+    2,
+    8,
+    64
+  ],
+  "twig_size": [
+    1,
+    1.16,
+    2,
+    4
+  ],
+  "lod_screens": [
+    1,
+    0.15,
+    0.05,
+    0.01
+  ],
+  "leaf_alpha_clip": 0.33,
+  "leaf_subsurface": 0.35,
+  "maximum_visual_cycles": 3,
+  "visual_cycles_used": 3,
+  "visual_status": "PARKED",
+  "visual_note": "Atlas fault corrected; final close view still exposes broad pale branch triangles. Original EF9 canopy restored. No fourth current-pilot mutation; audit source material/geometry parity before any later pass.",
+  "pilot_prototype": "SM_Veg_broadleaf_a_00",
+  "baseline_world": "docs/audits/2026-09-07-pine-derivative/baseline-world.json.gz",
+  "wood_branch_keep": [
+    250,
+    250,
+    64,
+    12
+  ],
+  "wood_dead_keep": [
+    54,
+    54,
+    8,
+    2
+  ],
+  "wood_role_minimum_triangles": {
+    "0": 32,
+    "1": 128,
+    "3": 16
+  },
+  "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+  "baseline_sha256": "0eceb43d63e509ed8712c4fcbcc859dc314d4d66727267b96802a37fdd1820c3"
+}

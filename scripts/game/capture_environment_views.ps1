@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$OutputDirectory,
     [ValidateRange(1,10)][int]$SettleSeconds=2,
-    [string]$ExtraViewArguments
+    [string]$ExtraViewArguments,
+    [ValidatePattern('^[a-z0-9-]{1,40}$')][string]$ExtraViewName='deck-close'
 )
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
@@ -20,7 +21,7 @@ function Invoke-ViewTool([string]$name,$value){
 $before=Invoke-ViewTool 'GetCameraTransform' @{}
 $before|ConvertTo-Json -Depth 12|Set-Content -LiteralPath (Join-Path $dest 'camera-before.json')
 $views=@((Get-Content -LiteralPath (Join-Path $root 'docs/audits/2026-09-06-pass2-exit/views/manifest.json') -Raw|ConvertFrom-Json).views|Where-Object {$_.name -in @('beach','pier','aerial','exterior')})
-if($ExtraViewArguments){$views+=@{name='deck-close';arguments=(Get-Content -LiteralPath $ExtraViewArguments -Raw|ConvertFrom-Json)}}
+if($ExtraViewArguments){$views+=@{name=$ExtraViewName;arguments=(Get-Content -LiteralPath $ExtraViewArguments -Raw|ConvertFrom-Json)}}
 try {
     foreach($view in $views){
         # CaptureViewport only draws one frame at a temporary pose. Hold the real

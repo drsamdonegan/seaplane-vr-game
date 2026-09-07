@@ -138,3 +138,17 @@ artifacts/environment/polyhaven-source/pine_tree_01/*.blend filter=lfs diff=lfs 
 artifacts/environment/polyhaven-source/pine_tree_01/textures/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-07-pine-source/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-pine-source/raw.zip filter=lfs diff=lfs merge=lfs -text
+
+# Pine derivative source and complete native visual experiment.
+scripts/game/pine_foliage_cards.py -text whitespace=cr-at-eol
+scripts/game/bake_pine_card_atlas.py -text whitespace=cr-at-eol
+scripts/game/author_pine_derivative.py -text whitespace=cr-at-eol
+scripts/game/environment_pine_derivative.py -text whitespace=cr-at-eol
+scripts/game/environment_pine_derivative.json -text whitespace=cr-at-eol
+scripts/game/archive_pine_derivative.py -text whitespace=cr-at-eol
+scripts/game/verify_pine_atlas.py -text whitespace=cr-at-eol
+artifacts/environment/pine-derivative-v4/** -text whitespace=cr-at-eol
+artifacts/environment/pine-derivative-v4/textures/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-07-pine-derivative/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-pine-derivative/raw.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-07-pine-derivative/**/*.png filter=lfs diff=lfs merge=lfs -text
