@@ -197,3 +197,8 @@ docs/audits/2026-09-07-groundcover/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-07-groundcover/**/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-07-groundcover/**/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-07-groundcover/**/*.gz filter=lfs diff=lfs merge=lfs -text
+
+# Read-only canopy shader/geometry diagnosis and exact MCP source.
+scripts/game/inspect_canopy_parity.py -text whitespace=cr-at-eol
+docs/audits/2026-09-07-canopy-parity/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-canopy-parity/*.zip filter=lfs diff=lfs merge=lfs -text

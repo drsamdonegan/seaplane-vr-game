@@ -1,0 +1,47 @@
+# Environment status — 7 September 2026
+
+**The environment is an improved prototype, still below the requested AAA quality.** Unreal
+is the sole playable runtime; Blender supplies assets. The seven photos define the visual
+style and rough lagoon/island form. Their dimensions are not acceptance measurements.
+
+This page summarizes the saved environment at G81faf7c6 (map/assets from G2f920d84).
+The [live state](../../../Seaplanes/docs/goals/GAME-STATE.md) owns subsequent work and engine
+ownership. The [runbook](../../../Seaplanes/docs/goals/GAME-RUNBOOK.md) owns execution order
+and experiment caps. Earlier dated audits retain their original evidence and scope.
+
+## What is saved
+
+The production lagoon has clearer shallow/deep water colour, steeper terrain with matching
+collision, scanned cliff sections, textured sand and pier planks, a directional daylight rig,
+varied forest scale, fifteen coastal trees, fifteen shoreline rocks and581 grass clumps.
+The latest fresh Unreal inspection verifies333 observed actors and the grass material/LOD
+facts. All1201 saved Content packages remain unchanged after that inspection.
+
+These are partial improvements. Passing an import or persistence check does not establish
+visual quality, a complete PSVR2 journey or headset performance.
+
+![Saved pier and lagoon view](2026-09-07-groundcover/native-1/pier.png)
+![Saved aerial view](2026-09-07-groundcover/native-1/aerial.png)
+
+## Visual gaps, in order of impact
+
+| Area | Current evidence | What a finished result needs |
+|---|---|---|
+| Forest and coastal foliage | Fuller aerial coverage, but close forest crowns remain large polygon lobes; coastal leaves look pale. A rejected pine derivative adds detail but exposes branch artifacts. | Natural branch/leaf silhouettes and convincing shading from the shore and cockpit, with stable distant coverage. Source inspection now identifies flattened foliage and omitted material branches/mapping; a controlled source comparison is next. |
+| Limestone cliffs | Steeper walls and scanned relief help; repeated horizontal bands and visible transitions between scanned patches and backing dominate the pier view. | Irregular rock masses, believable strata and continuous material scale across the wall. Preserve terrain, query and aircraft-clearance agreement. |
+| Water and shore | Turquoise shallows are present. The pier view still reads as a broadly uniform rippled surface with a simple sand edge. | Visible shallow seabed detail, depth variation, credible shoreline contact and readable reflections in motion. |
+| Pier and aircraft | Timber texture and plank breaks are saved. The pier remains slab-like; the red aircraft exterior has simple shapes and large uniform surfaces. | Detailed supports/joins, weathering and convincing aircraft construction, finishes and cockpit presentation. |
+| Ground dressing | Scanned rocks and fine grass improve nearby shore detail. Grass becomes difficult to see around20m; the wider beach remains sparse. | Purposeful clusters, natural ground transitions and controlled distance behaviour. Diagnose alpha/LOD contribution before increasing grass density. |
+| Composition | The aerial view has a lagoon, forest and ocean outlet. It is broader and more open than the intimate reference cove. | Preserve the sheltered lagoon character and a safe takeoff route. Shape and dimensions may change when supported by visual and flight review. |
+
+## Acceptance still open
+
+Review a continuous shore-to-pier-to-cockpit route and the island during flight, then test
+moving stereo appearance and native90Hz performance on the actual PSVR2. Static editor
+captures do not supply those results. The controls task is working in a separate checkout;
+its package must receive the latest environment before combined game acceptance.
+
+Current focused evidence: [saved grass and fresh audit](2026-09-07-groundcover/README.md),
+[shore rocks](2026-09-07-shore-rocks/README.md),
+[source conversion diagnosis](2026-09-07-canopy-parity/README.md),
+[rejected pine and restored canopy](2026-09-07-pine-derivative/README.md).

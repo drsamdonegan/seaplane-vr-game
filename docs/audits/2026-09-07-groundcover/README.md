@@ -144,7 +144,8 @@ pine/other experiment caps remain closed.
 Fresh persistence is complete; do not rerun the saved placement or unchanged audit. A bounded
 clear-sightline check of alpha mip coverage and actual LOD contribution remains useful for
 the20m readability issue. Moving transitions and active stereo cost remain unaccepted.
-The larger next visual item is canopy source/material and geometry diagnosis through Blender
-MCP, coordinated with the controls task's native ownership. The parked EF10 pine pilot must
-not receive a fourth tuning cycle.
+The larger canopy source/material and geometry diagnosis through Blender MCP is now
+[recorded separately](../2026-09-07-canopy-parity/README.md). A controlled source comparison
+is next, coordinated with the controls task's native ownership. The parked EF10 pine pilot
+must not receive a fourth tuning cycle.
 Cliff repetition, pier/aircraft presentation and the full AAA/native90Hz/PSVR2 gates remain open.
