@@ -77,3 +77,13 @@ scripts/game/audit_navigation_scene.py -text whitespace=cr-at-eol
 scripts/game/make_navigation_scene.py -text whitespace=cr-at-eol
 scripts/game/navigation_scene_contract.py -text whitespace=cr-at-eol
 scripts/game/probe_journey_spawn.py -text whitespace=cr-at-eol
+
+# Coastal vegetation source, native receipts and exact authoring bytes.
+scripts/game/author_coastal_tree.py -text whitespace=cr-at-eol
+scripts/game/repair_coastal_tree_lod.py -text whitespace=cr-at-eol
+scripts/game/environment_coastal_trees.py -text whitespace=cr-at-eol
+scripts/game/environment_coastal_trees.json -text whitespace=cr-at-eol
+artifacts/environment/coastal-tree-v*/** -text whitespace=cr-at-eol
+artifacts/environment/polyhaven-source/island_tree_01/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-coastal-vegetation/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-coastal-vegetation/raw.zip filter=lfs diff=lfs merge=lfs -text
