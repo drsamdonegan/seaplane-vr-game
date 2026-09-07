@@ -258,6 +258,23 @@ bool ASeaplaneGangway::IsBoardPoseReady(FString& Reason) const
     if (State!=ESeaplaneGangwayState::Board) { Reason=TEXT("Lower the actual gangway to BOARD before boarding/exit"); return false; }
     return ReadPose(0,Reason);
 }
+FSeaplaneDockAccess ASeaplaneGangway::GetDockAccess() const
+{
+    FSeaplaneDockAccess Access;
+    if (!bReviewedDockAccess)
+    { Access.Reason=TEXT("Reviewed dock-frame approach and exit floors are required"); return Access; }
+    if (!IsBoardPoseReady(Access.Reason)) return Access;
+    for (const FTransform* Floor:{&ApproachFloorInHinge,&ExitLeftFloorInHinge,&ExitRightFloorInHinge})
+        if (!SeaplaneSeatMath::IsRigid(*Floor))
+        { Access.Reason=TEXT("Dock floor anchors must be finite, rigid and unit scale"); return Access; }
+    if (ExitLeftFloorInHinge.GetLocation().Equals(ExitRightFloorInHinge.GetLocation(),1.0))
+    { Access.Reason=TEXT("Distinct dock exit floors are required"); return Access; }
+    Access.ApproachFloorWorld=ApproachFloorInHinge*InitialHingeWorld;
+    Access.ExitLeftFloorWorld=ExitLeftFloorInHinge*InitialHingeWorld;
+    Access.ExitRightFloorWorld=ExitRightFloorInHinge*InitialHingeWorld;
+    Access.Support=CrossarmQuery;
+    Access.bValid=true;return Access;
+}
 bool ASeaplaneGangway::IsStowedAndClear(FString& Reason) const
 {
     if (State!=ESeaplaneGangwayState::Stowed) { Reason=TEXT("Raise the actual gangway and wait for STOW before M"); return false; }

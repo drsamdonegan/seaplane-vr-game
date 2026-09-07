@@ -5,6 +5,9 @@
 #include "Materials/Material.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/PackageName.h"
+#include "Journey/RecoveryWorldSubsystem.h"
+#include "Journey/SeaplaneGangway.h"
+#include "GameFramework/Character.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
@@ -34,6 +37,22 @@ TArray<FString> USeaplaneAuditLibrary::GetMountedContentRoots()
         false,
         true);
     return Roots;
+}
+
+FSeaplaneDockLandingAudit USeaplaneAuditLibrary::ResolveDockLanding(const ACharacter* Character,
+    const ASeaplaneGangway* Gangway,bool bRight,const FTransform& HeadInTracking,
+    const FQuat& FootBasis,double TrackingFloorZ)
+{
+    FSeaplaneDockLandingAudit Result;
+    if(!IsValid(Character)||!IsValid(Gangway)||Character->GetWorld()!=Gangway->GetWorld())
+    { Result.Reason=TEXT("Character and gangway must share the live world");return Result; }
+    const FSeaplaneDockAccess Access=Gangway->GetDockAccess();
+    if(!Access.bValid){Result.Reason=Access.Reason;return Result;}
+    Result.FloorWorld=bRight?Access.ExitRightFloorWorld:Access.ExitLeftFloorWorld;
+    Result.Support=Access.Support;
+    Result.bValid=URecoveryWorldSubsystem::ResolveDock(Character,Access.Support,Result.FloorWorld,
+        HeadInTracking,FootBasis,TrackingFloorZ,Result.CapsuleWorld,Result.OriginRelative,Result.Reason);
+    return Result;
 }
 
 #if WITH_DEV_AUTOMATION_TESTS

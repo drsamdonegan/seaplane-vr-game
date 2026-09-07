@@ -555,8 +555,8 @@ bool InitializeProbe(FBoardingProbe& State)
             { State.Failure = TEXT("one canonical released desktop M mooring mapping required"); return false; }
         }
     }
-    if (FVector::Dist(Explorer->GetActorLocation(), Aircraft->ApproachWorld()) > Explorer->ApproachReachCm
-        || FVector::Dist(Start->GetActorLocation(), Aircraft->ApproachWorld()) > Explorer->ApproachReachCm)
+    if (FVector::Dist(Explorer->GetActorLocation(), Aircraft->ApproachWorld(Explorer->GetCapsuleComponent()->GetScaledCapsuleHalfHeight())) > Explorer->ApproachReachCm
+        || FVector::Dist(Start->GetActorLocation(), Aircraft->ApproachWorld(Explorer->GetCapsuleComponent()->GetScaledCapsuleHalfHeight())) > Explorer->ApproachReachCm)
     { State.Failure = TEXT("dedicated fixture start must be near the authored approach; no teleport or production shore shortcut is permitted"); return false; }
     TArray<UMotionControllerComponent*> Hands; Explorer->GetComponents(Hands);
     TArray<UCameraComponent*> Cameras; Explorer->GetComponents(Cameras);

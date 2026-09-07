@@ -22,6 +22,7 @@
 #include "Journey/SeaplaneSeatMath.h"
 #include "Journey/SeaplaneTeleportComponent.h"
 #include "Journey/RecoveryWorldSubsystem.h"
+#include "Journey/SeaplaneGangway.h"
 #include "Journey/JourneyPromptPresentation.h"
 #include "Misc/CoreDelegates.h"
 #include "Misc/CommandLine.h"
@@ -325,7 +326,7 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
     {
         FString Reason;
         if (!IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason)
-            || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) > ApproachReachCm)
+            || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld(GetCapsuleComponent()->GetScaledCapsuleHalfHeight())) > ApproachReachCm)
         {
             SetActorTransform(SavedFootWorld, false, nullptr, ETeleportType::TeleportPhysics);
             VROrigin->SetRelativeTransform(SavedFootOrigin);
@@ -358,7 +359,7 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
     {
         FString Reason;
         const bool bCanApproach = IsValid(Aircraft) && Aircraft->CanUseBoardingAccess(Reason)
-            && FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) <= ApproachReachCm;
+            && FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld(GetCapsuleComponent()->GetScaledCapsuleHalfHeight())) <= ApproachReachCm;
         const EExplorerState Next = bCanApproach ? EExplorerState::Approaching : EExplorerState::OnFoot;
         if (State != Next) SetState(Next, bCanApproach
             ? (bFlatDevelopment ? TEXT("Press F to board") : TEXT("Press Use Right to board")) : TEXT("Walk to the aircraft"));
@@ -444,7 +445,7 @@ bool AVRExplorerCharacter::RequestBoard()
     if ((State != EExplorerState::Approaching && State != EExplorerState::OnFoot)
         || !bInputReady || !bFloorReady || !ReadViewPose(Head) || !HasFocusAndControllers()
         || Teleport->IsEngaged() || !IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason) || !GetCharacterMovement()->IsMovingOnGround()
-        || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld()) > ApproachReachCm) return false;
+        || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld(GetCapsuleComponent()->GetScaledCapsuleHalfHeight())) > ApproachReachCm) return false;
     if (!TryAdjustedSeatEye(Eye))
     {
         OnJourneyPrompt(State, TEXT("Seat adjustment is obstructed; boarding remains unavailable"));
@@ -620,6 +621,15 @@ void AVRExplorerCharacter::UpdateSeatAfterPhysics(float DeltaSeconds)
 bool AVRExplorerCharacter::FindSafeExit(FTransform& ExitCapsuleWorld) const
 {
     if (!IsValid(Aircraft)) return false;
+    if (IsValid(Aircraft->Gangway))
+    {
+        const auto Access=Aircraft->Gangway->GetDockAccess();FTransform Head,Origin;FString Reason;
+        if (!Access.bValid||!ReadViewPose(Head)) return false;
+        for (const FTransform* Floor:{&Access.ExitLeftFloorWorld,&Access.ExitRightFloorWorld})
+            if (URecoveryWorldSubsystem::ResolveDock(this,Access.Support,*Floor,Head,
+                SavedFootOrigin.GetRotation(),TrackingFloorZ,ExitCapsuleWorld,Origin,Reason)) return true;
+        return false;
+    }
     const float HalfHeight = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
     const float Radius = GetCapsuleComponent()->GetScaledCapsuleRadius();
     FCollisionQueryParams Query(SCENE_QUERY_STAT(JourneyExit), false, this);
@@ -670,6 +680,7 @@ void AVRExplorerCharacter::RestoreFootMovement()
     Move->bEnablePhysicsInteraction = bSavedPhysicsInteraction;
     Move->SetMovementMode(SavedMovementMode, SavedCustomMovementMode);
     Move->SetComponentTickEnabled(bSavedMovementTick);
+    Move->bForceNextFloorCheck=true;
 }
 
 void AVRExplorerCharacter::ClearControls()

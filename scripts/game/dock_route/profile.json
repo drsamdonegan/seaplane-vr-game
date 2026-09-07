@@ -1,0 +1,21 @@
+{
+  "schema": "dock-floor-anchors-v1",
+  "baseline": "docs/audits/2026-09-07-aircraft-collision/baseline.json",
+  "maps": [
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+    "/Game/SeaplaneVR/Maps/L_JourneyGangwayFixture",
+    "/Game/SeaplaneVR/Maps/L_JourneyRecoveryFixture"
+  ],
+  "hinge_world_cm": [8065.000152587891, -15219.999694824219, 120.00000476837158],
+  "floor_world_xy_cm": {
+    "approach_floor_in_hinge": [8525.0, -15270.0],
+    "exit_left_floor_in_hinge": [8525.0, -15270.0],
+    "exit_right_floor_in_hinge": [8410.0, -15220.0]
+  },
+  "floor_yaw_deg": 90,
+  "support_mesh": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_Dock_Crossarm.COLQ_SM_NAV_Dock_Crossarm",
+  "capsule_radius_cm": 30,
+  "capsule_half_height_cm": 88,
+  "max_cycles": 3,
+  "limits": "Preserve existing reviewed world XY and use actual deck top. No asset geometry, aircraft transform, mass, forces, constraint or seat changes. Native queries do not establish player journey, compliant mooring, PSVR2 or visual acceptance."
+}

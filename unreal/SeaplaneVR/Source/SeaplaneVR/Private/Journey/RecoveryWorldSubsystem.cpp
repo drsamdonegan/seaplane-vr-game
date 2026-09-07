@@ -26,12 +26,13 @@ DEFINE_LOG_CATEGORY_STATIC(LogSeaplaneRecovery,Log,All);
 namespace
 {
 const FName ShoreTag(TEXT("seaplane-recovery:shore"));
-bool SafeFloor(const FHitResult& Hit,const UCharacterMovementComponent* Move)
+bool SafeFloor(const FHitResult& Hit,const UCharacterMovementComponent* Move,const UPrimitiveComponent* DockSupport=nullptr)
 {
     const UPrimitiveComponent* C=Hit.GetComponent();
     return Hit.bBlockingHit&&!Hit.bStartPenetrating&&Move&&Move->IsWalkable(Hit)
         &&IsValid(C)&&C->IsRegistered()&&!C->IsSimulatingPhysics()
-        &&C->Mobility==EComponentMobility::Static&&C->GetCollisionProfileName()==TEXT("IslandTraversalQuery")
+        &&(DockSupport?C==DockSupport:C->Mobility==EComponentMobility::Static)
+        &&C->GetCollisionProfileName()==TEXT("IslandTraversalQuery")
         &&C->GetCollisionResponseToChannel(ECC_Pawn)==ECR_Block;
 }
 bool SameRigidPose(const FTransform& A,const FTransform& B,double Cm)
@@ -46,9 +47,9 @@ bool URecoveryWorldSubsystem::DoesSupportWorldType(EWorldType::Type Type) const
 bool URecoveryWorldSubsystem::IsActiveFor(const AVRExplorerCharacter* E) const
 { return Phase!=ESeaplaneRecoveryPhase::Idle&&Owner.Get()==E; }
 
-bool URecoveryWorldSubsystem::ResolveShore(ACharacter* E,const FTransform& Marker,
+static bool ResolveLanding(const ACharacter* E,const FTransform& Marker,
     const FTransform& Head,const FQuat& Basis,double TrackingFloorZ,
-    FTransform& CapsuleWorld,FTransform& Origin,FString& Reason)
+    FTransform& CapsuleWorld,FTransform& Origin,FString& Reason,UPrimitiveComponent* DockSupport)
 {
     auto Reject=[&](const TCHAR* Text) { Reason=Text;return false; };
     if (!IsValid(E)||!E->GetWorld()||!SeaplaneSeatMath::IsRigid(Marker)||!SeaplaneSeatMath::IsRigid(Head)
@@ -64,7 +65,7 @@ bool URecoveryWorldSubsystem::ResolveShore(ACharacter* E,const FTransform& Marke
     FHitResult Floor;
     const FVector Above=Marker.GetLocation()+FVector(0,0,10);
     if (!World->SweepSingleByChannel(Floor,Above,Above-FVector(0,0,25),FQuat::Identity,ECC_Pawn,Shape,Query)
-        ||!SafeFloor(Floor,Move)) return Reject(TEXT("Recovery beach has no safe standing floor"));
+        ||!SafeFloor(Floor,Move,DockSupport)) return Reject(TEXT("Destination has no safe standing floor"));
     auto* Water=World->GetSubsystem<UWaterSurfaceSubsystem>();
     if (!Water) return Reject(TEXT("Recovery shore water is unavailable"));
     const float WaterZ=Water->Sample(FVector2D(Floor.ImpactPoint)).Z;
@@ -82,10 +83,30 @@ bool URecoveryWorldSubsystem::ResolveShore(ACharacter* E,const FTransform& Marke
         FVector2D(0,Radius*.7),FVector2D(0,-Radius*.7)})
     {
         FHitResult Sole;const FVector Start=Center+FVector(Offset.X,Offset.Y,-Half+10);
-        if (!World->LineTraceSingleByChannel(Sole,Start,Start-FVector(0,0,40),ECC_Pawn,Query)||!SafeFloor(Sole,Move))
+        if (!World->LineTraceSingleByChannel(Sole,Start,Start-FVector(0,0,40),ECC_Pawn,Query)||!SafeFloor(Sole,Move,DockSupport))
             return Reject(TEXT("Recovery shore footing is incomplete"));
     }
     Reason.Reset();return true;
+}
+bool URecoveryWorldSubsystem::ResolveShore(ACharacter* E,const FTransform& Marker,
+    const FTransform& Head,const FQuat& Basis,double TrackingFloorZ,
+    FTransform& CapsuleWorld,FTransform& Origin,FString& Reason)
+{
+    return ResolveLanding(E,Marker,Head,Basis,TrackingFloorZ,CapsuleWorld,Origin,Reason,nullptr);
+}
+bool URecoveryWorldSubsystem::ResolveDock(const ACharacter* E,UPrimitiveComponent* Support,const FTransform& FloorMarker,
+    const FTransform& Head,const FQuat& Basis,double TrackingFloorZ,
+    FTransform& CapsuleWorld,FTransform& Origin,FString& Reason)
+{
+    if (!IsValid(E)||!E->GetWorld()||!E->GetCapsuleComponent()||!IsValid(Support)||Support->GetWorld()!=E->GetWorld()
+        ||!Support->IsRegistered()||Support->IsSimulatingPhysics()||!Support->IsQueryCollisionEnabled()
+        ||Support->GetCollisionProfileName()!=TEXT("IslandTraversalQuery")
+        ||Support->GetCollisionResponseToChannel(ECC_Pawn)!=ECR_Block
+        ||!SeaplaneSeatMath::IsRigid(FloorMarker))
+    { Reason=TEXT("The reviewed dock support is unavailable");return false; }
+    FTransform Marker=FloorMarker;
+    Marker.AddToTranslation(FVector(0,0,E->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+2));
+    return ResolveLanding(E,Marker,Head,Basis,TrackingFloorZ,CapsuleWorld,Origin,Reason,Support);
 }
 bool URecoveryWorldSubsystem::Validate(AVRExplorerCharacter* E,FTransform& Capsule,FTransform& Origin,FString& Reason) const
 {

@@ -6,6 +6,19 @@
 class ASeaplaneJourneyAircraft;
 class AVRExplorerCharacter;
 class UStaticMeshComponent;
+class UPrimitiveComponent;
+
+USTRUCT(BlueprintType)
+struct FSeaplaneDockAccess
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly,Category="Boarding") bool bValid=false;
+    UPROPERTY(BlueprintReadOnly,Category="Boarding") FString Reason;
+    UPROPERTY(BlueprintReadOnly,Category="Boarding") FTransform ApproachFloorWorld;
+    UPROPERTY(BlueprintReadOnly,Category="Boarding") FTransform ExitLeftFloorWorld;
+    UPROPERTY(BlueprintReadOnly,Category="Boarding") FTransform ExitRightFloorWorld;
+    UPROPERTY(BlueprintReadOnly,Category="Boarding") TObjectPtr<UPrimitiveComponent> Support;
+};
 
 UENUM(BlueprintType)
 enum class ESeaplaneGangwayState : uint8 { Board, MovingToStow, Stowed, MovingToBoard, Blocked, Fault };
@@ -30,6 +43,13 @@ public:
     UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Gangway") TObjectPtr<UStaticMeshComponent> BoardingStepQuery;
     UPROPERTY(VisibleAnywhere,BlueprintReadOnly,Category="Gangway") TObjectPtr<UStaticMeshComponent> BoardingStepVehicle;
     UPROPERTY(EditInstanceOnly,BlueprintReadOnly,Category="Gangway") TObjectPtr<ASeaplaneJourneyAircraft> Aircraft;
+    // Dock floor positions belong to the fixed hinge, never the moving aircraft
+    // or raised crossarm. Author from the reviewed deck in centimetres.
+    UPROPERTY(EditInstanceOnly,BlueprintReadOnly,Category="Boarding") FTransform ApproachFloorInHinge;
+    UPROPERTY(EditInstanceOnly,BlueprintReadOnly,Category="Boarding") FTransform ExitLeftFloorInHinge;
+    UPROPERTY(EditInstanceOnly,BlueprintReadOnly,Category="Boarding") FTransform ExitRightFloorInHinge;
+    UPROPERTY(EditInstanceOnly,BlueprintReadOnly,Category="Boarding") bool bReviewedDockAccess=false;
+    UFUNCTION(BlueprintPure,Category="Boarding") FSeaplaneDockAccess GetDockAccess() const;
     UFUNCTION(BlueprintPure,Category="Gangway") ESeaplaneGangwayState GetGangwayState() const { return State; }
     UFUNCTION(BlueprintPure,Category="Gangway") FString GetGangwayMessage() const { return Message; }
     bool RequestToggle(AVRExplorerCharacter* Producer,FString& Reason);

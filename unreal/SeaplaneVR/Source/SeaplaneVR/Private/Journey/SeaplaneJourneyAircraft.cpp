@@ -175,8 +175,15 @@ bool ASeaplaneJourneyAircraft::CanTransition(FString& Reason) const
     Reason.Reset(); return true;
 }
 
-FVector ASeaplaneJourneyAircraft::ApproachWorld() const
+FVector ASeaplaneJourneyAircraft::ApproachWorld(float CapsuleHalfHeightCm) const
 {
+    if (IsValid(Gangway))
+    {
+        const auto Access=Gangway->GetDockAccess();
+        if (Access.bValid) return Access.ApproachFloorWorld.GetLocation()+FVector(0,0,CapsuleHalfHeightCm);
+    }
+    // Retained nondeparting fixtures without a physical gangway use their legacy
+    // authored capsule-centre marker. CanUseBoardingAccess rejects invalid live docks.
     return SeaplaneSeatMath::Compose(PhysicsBody->GetComponentTransform(), ApproachInPhysics).GetLocation();
 }
 
@@ -187,7 +194,7 @@ bool ASeaplaneJourneyAircraft::CanUseBoardingAccess(FString& Reason) const
     // moving mechanism. It cannot depart. A bound moving gangway must actually be down.
     if (!Gangway && !bRequiresPhysicalGangway) return true;
     if (!IsValid(Gangway)) { Reason=TEXT("Bound gangway was removed"); return false; }
-    return Gangway->IsBoardPoseReady(Reason);
+    const auto Access=Gangway->GetDockAccess();Reason=Access.Reason;return Access.bValid;
 }
 bool ASeaplaneJourneyAircraft::CanOperateGangway(AVRExplorerCharacter* Producer,FString& Reason) const
 {

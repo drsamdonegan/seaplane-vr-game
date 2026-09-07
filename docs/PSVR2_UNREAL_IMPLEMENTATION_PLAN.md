@@ -1,6 +1,22 @@
 # PSVR2 PC Seaplane VR — implementation and verification plan
 
-Latest checkpoint (2026-09-07): [aircraft compound collision](audits/2026-09-07-aircraft-collision/README.md).
+Latest checkpoint (2026-09-07): [dock-relative access](audits/2026-09-07-dock-route/README.md).
+The approach and both exit floors now bind to the fixed gangway hinge in all three
+affected levels. They retain their reviewed XY and the actual 120 cm deck top; approach
+height derives from the player's capsule. Exit resolution requires the actual lowered
+BOARD mechanism and exact CrossarmQuery support, an upright capsule, five sole rays,
+water depth and the restored head sphere on Pawn and Camera channels. Revalidate under
+fade before committing, then force the next CharacterMovement floor check. Never use
+the aircraft's moving exit markers for a bound production gangway or silently accept a
+missing/unreviewed gangway. Preserve the existing measured tracking floor and foot basis.
+Focused cycle3 passes54 exits across27 real-mesh poses plus refusal/restoration controls.
+The27-test broader suite passes with one unrelated connectivity warning. Saved/fresh
+Unreal MCP and four live production queries pass. The latter supply synthetic head poses;
+the player remains Suspended without tracking. This is geometry/query evidence only.
+Physical Sense boarding/exit, dynamic mooring, recovery/full return, a current package,
+AAA visual approval and native90Hz are still open. Prior attempt caps are unchanged.
+
+Preceding checkpoint: [aircraft compound collision](audits/2026-09-07-aircraft-collision/README.md).
 The saved production aircraft now uses the existing 26-part cooked convex mesh on
 its single Chaos body. Blender/native source correspondence, full-volume berth and
 wing-obstacle checks, actual impact, mass/lifecycle checks and all 27 editor tests pass.
@@ -10,8 +26,8 @@ sleeps after 0.912 seconds. This resolves the observed false contact, not dynami
 Only the DataAsset collision reference changed; mass/forces/water/visuals/maps remain
 unchanged. [Runtime collision contract](vr/AIRCRAFT_COLLISION_IMPLEMENTATION.md).
 New convex derivation remains parked 3/3; its 2 cm fit gate did not pass. Existing-mesh
-reuse does not promote that gate. Next: dock-relative route/zone geometry, physical
-capsule support and compliant mooring/recovery. Exit floors remain above the dock.
+reuse does not promote that gate. Its raised exit floors are corrected by the later
+dock-relative access checkpoint above; complete route/zone and compliant mooring/recovery remain open.
 The package, three legacy clients and seven rendered campaigns require current
 verification; full journey, AAA visuals, PSVR2/Sense and native 90 Hz are still open.
 

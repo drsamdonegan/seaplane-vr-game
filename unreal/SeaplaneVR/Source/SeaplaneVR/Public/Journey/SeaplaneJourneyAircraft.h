@@ -85,7 +85,7 @@ public:
     bool ToggleGangway(AVRExplorerCharacter* Producer, FString& Reason);
     FTransform GetCompletedPhysicsWorld() const { return CompletedPhysicsWorld; }
     uint64 GetCompletedPhysicsFrame() const { return CompletedPhysicsFrame; }
-    FVector ApproachWorld() const;
+    FVector ApproachWorld(float CapsuleHalfHeightCm) const;
     uint64 ClaimControls(AVRExplorerCharacter* ControlProducer);
     void ReleaseControls(AVRExplorerCharacter* ControlProducer);
     bool SubmitControls(AVRExplorerCharacter* ControlProducer, const FJourneyControlFrame& Frame);

@@ -6,12 +6,14 @@
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "Misc/AutomationTest.h"
+#include "SeaplaneDockAccessTest.h"
 #include <limits>
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSeaplaneRecoveryCollisionTest,"SeaplaneVR.Journey.RecoveryCollision",
     EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
 bool FSeaplaneRecoveryCollisionTest::RunTest(const FString&)
 {
+    if(!TestSeaplaneDockAccess(*this))return false;
     const auto Init=UWorld::InitializationValues().AllowAudioPlayback(false).RequiresHitProxies(false)
         .CreatePhysicsScene(true).ShouldSimulatePhysics(false).CreateNavigation(false)
         .CreateAISystem(false).CreateFXSystem(false).SetTransactional(false);
