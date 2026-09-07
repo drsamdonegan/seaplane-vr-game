@@ -1,5 +1,9 @@
 # Canopy conversion diagnosis — 7 September 2026
 
+Follow-up: the [matched source comparison and branch repair](../2026-09-07-pine-branch-repair/README.md)
+now reproduce the large triangles before Unreal, locate them in reduced bark geometry and
+remove them in a saved source correction. Native import/rollout and shader parity remain open.
+
 **The existing pine derivative does not preserve its source shading.** Blender MCP reads
 of the original pine, saved derivative and original coastal tree identify specific omissions.
 This supplies a correction brief; it does not prove which omission caused the rejected

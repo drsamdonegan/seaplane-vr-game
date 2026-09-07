@@ -27,7 +27,7 @@ visual quality, a complete PSVR2 journey or headset performance.
 
 | Area | Current evidence | What a finished result needs |
 |---|---|---|
-| Forest and coastal foliage | Fuller aerial coverage, but close forest crowns remain large polygon lobes; coastal leaves look pale. A rejected pine derivative adds detail but exposes branch artifacts. | Natural branch/leaf silhouettes and convincing shading from the shore and cockpit, with stable distant coverage. Source inspection now identifies flattened foliage and omitted material branches/mapping; a controlled source comparison is next. |
+| Forest and coastal foliage | Fuller aerial coverage, but close forest crowns remain large polygon lobes; coastal leaves look pale. A source repair now removes the rejected pine's large bark triangles in a CPU comparison; it is not imported into the game yet. | Natural branch/leaf silhouettes and convincing shading from the shore and cockpit, with stable distant coverage. Native source-material parity, reviewed rollout and VR cost remain open. |
 | Limestone cliffs | Steeper walls and scanned relief help; repeated horizontal bands and visible transitions between scanned patches and backing dominate the pier view. | Irregular rock masses, believable strata and continuous material scale across the wall. Preserve terrain, query and aircraft-clearance agreement. |
 | Water and shore | Turquoise shallows are present. The pier view still reads as a broadly uniform rippled surface with a simple sand edge. | Visible shallow seabed detail, depth variation, credible shoreline contact and readable reflections in motion. |
 | Pier and aircraft | Timber texture and plank breaks are saved. The pier remains slab-like; the red aircraft exterior has simple shapes and large uniform surfaces. | Detailed supports/joins, weathering and convincing aircraft construction, finishes and cockpit presentation. |
@@ -44,4 +44,5 @@ its package must receive the latest environment before combined game acceptance.
 Current focused evidence: [saved grass and fresh audit](2026-09-07-groundcover/README.md),
 [shore rocks](2026-09-07-shore-rocks/README.md),
 [source conversion diagnosis](2026-09-07-canopy-parity/README.md),
+[source branch repair](2026-09-07-pine-branch-repair/README.md),
 [rejected pine and restored canopy](2026-09-07-pine-derivative/README.md).
