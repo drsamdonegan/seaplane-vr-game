@@ -22,7 +22,7 @@ inline const TCHAR* Text(EStep Step)
 {
     switch (Step)
     {
-    case EStep::Gangway: return TEXT("Flight guide 1/6: Release both grips. With engine off and throttle at idle, press L2 to raise the boarding ramp.");
+    case EStep::Gangway: return TEXT("Flight guide 1/6: Release L1 and R1. Keep engine off and throttle at idle. Point your RIGHT controller at the ramp; when green, pull R2 to raise it.");
     case EStep::Mooring: return TEXT("Flight guide 2/6: Keep throttle at idle. Press Square to release the mooring.");
     case EStep::Engine: return TEXT("Flight guide 3/6: Press Cross to start the engine. Keep throttle at idle while finding the controls.");
     case EStep::Hands: return TEXT("Flight guide 4/6: Hold R1 near the stick; pull back for nose up, move sideways to bank. Hold L1 near the throttle; push forward for power.");

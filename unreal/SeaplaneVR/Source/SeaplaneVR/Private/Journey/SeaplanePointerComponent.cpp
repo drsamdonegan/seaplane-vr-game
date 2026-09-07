@@ -15,8 +15,8 @@ void USeaplanePointerComponent::BeginPlay()
     auto* Parent=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/SeaplaneVR/Locomotion/M_TeleportPreview.M_TeleportPreview"));
     if (!Cylinder||!Sphere||!Parent) return;
     Material=UMaterialInstanceDynamic::Create(Parent,this);
-    Ray=NewObject<UStaticMeshComponent>(GetOwner(),TEXT("SelectionRay"));
-    Dot=NewObject<UStaticMeshComponent>(GetOwner(),TEXT("SelectionDot"));
+    Ray=NewObject<UStaticMeshComponent>(GetOwner(),FName(*(GetName()+TEXT("Ray"))));
+    Dot=NewObject<UStaticMeshComponent>(GetOwner(),FName(*(GetName()+TEXT("Dot"))));
     Ray->SetStaticMesh(Cylinder);Dot->SetStaticMesh(Sphere);
     for (auto* C : {Ray.Get(),Dot.Get()})
     {
@@ -73,7 +73,7 @@ bool USeaplanePointerComponent::UpdateRay(const FTransform& Aim,AActor* Target,f
     const FVector End=Hit.bBlockingHit?Hit.ImpactPoint:Start+Aim.GetRotation().GetForwardVector()*RangeCm;
     const FVector Delta=End-Start;const double Length=Delta.Size();
     if (Length<1) { Hide();return false; }
-    Material->SetVectorParameterValue(TEXT("Color"),bSelected?FLinearColor(.02f,.9f,.6f):FLinearColor(.22f,.35f,.45f));
+    Material->SetVectorParameterValue(TEXT("Color"),bSelected?FLinearColor(.02f,.9f,.6f):IdleColor);
     Ray->SetWorldTransform(FTransform(FQuat::FindBetweenNormals(FVector::UpVector,Delta/Length),
         (Start+End)*.5,FVector(.004,.004,Length/100)));
     Dot->SetWorldTransform(FTransform(FQuat::Identity,End-Delta.GetSafeNormal(),FVector(.025)));

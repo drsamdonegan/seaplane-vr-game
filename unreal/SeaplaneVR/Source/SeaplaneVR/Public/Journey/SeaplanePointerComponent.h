@@ -16,9 +16,11 @@ public:
     virtual void BeginPlay() override;
     bool UpdateRay(const FTransform& Aim, AActor* Target, float RangeCm);
     void Hide();
+    void SetIdleColor(const FLinearColor& Color) { IdleColor=Color; }
     static bool TraceSelectable(UWorld* World, AActor* Owner, const FTransform& Aim,
         AActor* Target, float RangeCm, FHitResult& Hit);
 private:
+    FLinearColor IdleColor=FLinearColor(.22f,.35f,.45f);
     UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Ray;
     UPROPERTY(Transient) TObjectPtr<UStaticMeshComponent> Dot;
     UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> Material;

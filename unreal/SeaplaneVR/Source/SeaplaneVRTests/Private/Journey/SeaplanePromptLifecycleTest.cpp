@@ -46,6 +46,11 @@ bool FSeaplanePromptLifecycleTest::RunTest(const FString&)
         TestTrue(TEXT("Rendered tutorial exports actual pixels"),FImageUtils::ExportRenderTarget2DAsPNG(Texture,Png));
         TestTrue(TEXT("Rendered guide image is nonempty"),Png.Num()>1000);
         TestTrue(TEXT("Save guide preview"),FFileHelper::SaveArrayToFile(Png,*(FPaths::ProjectLogDir()/TEXT("PSVR2-flight-guide.png"))));
+        Layer->ShowTutorial(SeaplaneFlightTutorial::Text(SeaplaneFlightTutorial::EStep::Gangway));
+        Layer->TickComponent(.016f,LEVELTICK_All,nullptr);FlushRenderingCommands();
+        FBufferArchive RampPng;
+        TestTrue(TEXT("Export revised R2 ramp guide"),FImageUtils::ExportRenderTarget2DAsPNG(Texture,RampPng));
+        TestTrue(TEXT("Save revised R2 ramp guide"),FFileHelper::SaveArrayToFile(RampPng,*(FPaths::ProjectLogDir()/TEXT("PSVR2-ramp-guide.png"))));
     }
     Actor->Destroy();FlushRenderingCommands();
     GEngine->DestroyWorldContext(World);World->DestroyWorld(false);World->ReleasePhysicsScene();

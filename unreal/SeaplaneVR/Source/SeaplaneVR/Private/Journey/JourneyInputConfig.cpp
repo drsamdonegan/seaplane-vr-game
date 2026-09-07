@@ -42,7 +42,7 @@ UInputMappingContext* UJourneyInputConfig::Context(EJourneyContext Id) const
 {
     const auto* Item = Contexts.Find(Id); return Item ? Item->Get() : nullptr;
 }
-bool UJourneyInputConfig::AreBoundKeysReleased(const UPlayerInput* PlayerInput, EJourneyAction Id, float Threshold) const
+bool UJourneyInputConfig::AreBoundKeysReleased(const UPlayerInput* PlayerInput, EJourneyAction Id, float Threshold, bool bXROnly) const
 {
     // Enhanced Input's bIgnoreAllPressedKeysUntilRelease explicitly covers Boolean actions
     // only. A canceled/consumed Axis1D action can report zero while its physical key is held.
@@ -57,6 +57,8 @@ bool UJourneyInputConfig::AreBoundKeysReleased(const UPlayerInput* PlayerInput, 
         for (const FEnhancedActionKeyMapping& Mapping : Entry.Value->GetMappings())
         {
             if (Mapping.Action != Target || !Mapping.Key.IsValid()) continue;
+            // Mouse capture or a desktop fallback key must not lock a Sense trigger.
+            if (bXROnly && !Mapping.Key.GetFName().ToString().StartsWith(TEXT("OculusTouch_"))) continue;
             const FKeyState* Key = PlayerInput->GetKeyState(Mapping.Key);
             if (!Key) continue;
             if (Key->bWasJustFlushed || Key->RawValue.ContainsNaN()

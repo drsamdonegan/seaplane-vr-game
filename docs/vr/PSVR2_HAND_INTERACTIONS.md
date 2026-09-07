@@ -17,10 +17,15 @@ No shared editor or SteamVR process is stopped by these changes.
   stable footing and clear seated head space are still required.
 - Sit comfortably, release R2, hold still briefly, then press R2 to confirm the seat.
 - A short flight guide advances from actual ramp/mooring/engine/hand/flight state:
-  **L2** raises the ramp, **Square** releases the mooring, **Cross** starts the engine,
+  Aim at the ramp and pull **R2** to raise it, **Square** releases the mooring, **Cross** starts the engine,
   **R1** grips the flight stick and **L1** grips the throttle. The left stick steers
   the rudder. Physical throttle travel forward adds power. Pulling the flight stick
-  back raises the nose. The seated ramp also supports aimed R2 selection.
+  back raises the nose. Release L1/R1, leave the engine off and keep throttle at idle
+  when operating the ramp. L2 is reserved for teleporting on foot.
+
+The follow-up [controls audit](PSVR2_CONTROLS_AUDIT.md) fixes L2 re-arming while
+looking around, adds a cyan left pointer, and displays labelled Sense controllers.
+The verification and package section below records the earlier `controls-1` build.
 
 The internal `UseLeft`/`UseRight` action asset names remain compatible with the existing
 package bindings. Their player-facing instructions use actual Sense button labels.

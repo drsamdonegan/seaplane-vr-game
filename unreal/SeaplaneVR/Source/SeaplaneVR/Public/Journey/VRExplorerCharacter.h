@@ -13,6 +13,7 @@ class UMotionControllerComponent;
 class UJourneyPromptLayer;
 class USeaplaneTeleportComponent;
 class USeaplanePointerComponent;
+class USeaplaneSenseControllerComponent;
 
 UENUM(BlueprintType)
 enum class EExplorerState : uint8
@@ -55,6 +56,9 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<UJourneyPromptLayer> PromptLayer;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<USeaplaneTeleportComponent> Teleport;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<USeaplanePointerComponent> Pointer;
+    UPROPERTY(VisibleAnywhere, Category="Journey") TObjectPtr<USeaplanePointerComponent> LeftPointer;
+    UPROPERTY(VisibleAnywhere, Category="XR") TObjectPtr<USeaplaneSenseControllerComponent> LeftSense;
+    UPROPERTY(VisibleAnywhere, Category="XR") TObjectPtr<USeaplaneSenseControllerComponent> RightSense;
     UPROPERTY(EditDefaultsOnly, Category="Input") TObjectPtr<UJourneyInputConfig> InputConfig;
     UPROPERTY(EditDefaultsOnly, Category="Input") bool bEnableDesktopFlightFallback = false;
     // Explicit -flat development camera. This is never a tracked HMD or a VR acceptance path.
@@ -88,6 +92,8 @@ public:
     void UpdateSeatAfterPhysics(float DeltaSeconds);
 
 private:
+    friend class FSeaplaneSenseReleaseTest;
+    friend class FSeaplaneSenseMappedInputTest;
     friend class USeaplaneTeleportComponent;
     friend class URecoveryWorldSubsystem;
     void HandleAction(const FInputActionValue& Value, EJourneyAction Id);
@@ -96,6 +102,7 @@ private:
     bool BeginBoarding(bool bPointed);
     bool SelectPointedObject();
     void UpdateInteractionGuide(float DeltaSeconds);
+    void UpdateSenseVisuals();
     void SetState(EExplorerState Next, const FString& Message);
     void ApplyContexts();
     void RemoveOwnedContexts();

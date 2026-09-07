@@ -36,7 +36,7 @@ public:
     bool Validate(FString& Reason) const;
     UInputAction* Action(EJourneyAction Id) const;
     UInputMappingContext* Context(EJourneyContext Id) const;
-    bool AreBoundKeysReleased(const UPlayerInput* PlayerInput, EJourneyAction Id, float Threshold) const;
+    bool AreBoundKeysReleased(const UPlayerInput* PlayerInput, EJourneyAction Id, float Threshold, bool bXROnly = false) const;
     static const TCHAR* ActionName(EJourneyAction Id);
     static EInputActionValueType ActionType(EJourneyAction Id);
     static const TCHAR* ContextName(EJourneyContext Id);
