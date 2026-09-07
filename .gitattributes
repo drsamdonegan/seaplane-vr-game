@@ -218,3 +218,13 @@ scripts/game/author_cliff_integration.py -text whitespace=cr-at-eol
 scripts/game/environment_cliff_integration.json -text whitespace=cr-at-eol
 docs/audits/2026-09-07-cliff-integration/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-cliff-integration/*.zip filter=lfs diff=lfs merge=lfs -text
+
+# Cliff transition source, rejected atlas evidence and final EF3 native review.
+scripts/game/*cliff_transition* -text whitespace=cr-at-eol
+scripts/game/finish_cliff_transition_roles.py -text whitespace=cr-at-eol
+artifacts/environment/cliff-transition-v*/** -text whitespace=cr-at-eol
+artifacts/environment/cliff-transition-v*/*.npz filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-07-cliff-transition/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-cliff-transition/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-07-cliff-transition/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-07-cliff-transition/**/*.png filter=lfs diff=lfs merge=lfs -text

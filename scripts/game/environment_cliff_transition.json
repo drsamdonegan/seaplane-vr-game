@@ -1,0 +1,52 @@
+{
+  "source_blend": "artifacts/environment/lagoon-reshape-v1/LagoonReshape.blend",
+  "source_sha256": "ce5d3d8bb1fade00d722bfd34b61cc5261be2aaea8084495796ee2fdf3f0423a",
+  "source_directory": "artifacts/environment/cliff-transition-v2",
+  "destination": "/Game/SeaplaneVR/Environment/CliffTransition_V1",
+  "center_m": [
+    0,
+    80
+  ],
+  "boundary_inset_m": 0.04,
+  "maximum_extension_m": 5.0,
+  "minimum_height_m": 3.2,
+  "maximum_additional_triangle_fraction": 0.033,
+  "lod_fractions": [
+    1.0,
+    0.5,
+    0.22,
+    0.08
+  ],
+  "lod_screens": [
+    1.0,
+    0.45,
+    0.2,
+    0.07
+  ],
+  "campaign": "EF3",
+  "native_cycles_already_used": 2,
+  "native_cycle_cap": 3,
+  "status": "PARKED_REJECTED_NATIVE_CYCLE_3_OF_3",
+  "source_geometry_directory": "artifacts/environment/cliff-transition-v1",
+  "transition_material": {
+    "name": "M_CliffTransition",
+    "source_role": "Transition_Limestone",
+    "base_texture": "/Game/Generated/Island/Materials/Textures/T_Limestone_Reference_BaseColor_v2.T_Limestone_Reference_BaseColor_v2",
+    "normal_texture": "/Game/Generated/Island/Materials/Textures/T_Limestone_Reference_Normal_v2.T_Limestone_Reference_Normal_v2",
+    "tile_size_cm": 1901.1407245481741,
+    "tint": [
+      1.159999966621399,
+      1.0,
+      0.7950000166893005,
+      1.0
+    ],
+    "brightness": 0.6299999952316284,
+    "roughness": 0.8199999928474426,
+    "specular": 0.2199999988079071,
+    "world_aligned_texture": "/Engine/Functions/Engine_MaterialFunctions01/Texturing/WorldAlignedTexture.WorldAlignedTexture",
+    "world_aligned_normal": "/Engine/Functions/Engine_MaterialFunctions01/Texturing/WorldAlignedNormal.WorldAlignedNormal"
+  },
+  "native_cycles_used": 3,
+  "visual_verdict": "REJECT_DARK_FLAT_TRANSITION_STRIPS",
+  "source_preparation_complete": true
+}

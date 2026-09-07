@@ -1845,3 +1845,19 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
             return module.main(mode, run_id)
         finally:
             _STATE['busy'] = False
+
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def cliff_transition(mode: str, run_id: str) -> str:
+        """Inspect the current EF3 cliff transition candidate and backing material; fixed reviewed operations only."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_cliff_transition', SCRIPT_ROOT / 'environment_cliff_transition.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False

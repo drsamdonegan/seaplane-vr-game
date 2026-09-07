@@ -4,7 +4,8 @@
 is the sole playable runtime; Blender supplies assets. The seven photos define the visual
 style and rough lagoon/island form. Their dimensions are not acceptance measurements.
 
-This page summarizes the saved environment at G81faf7c6 (map/assets from G2f920d84).
+This page summarizes the saved environment after the EF3 transition rejection and restoration.
+The visible scene remains the grass/shore baseline from G2f920d84; the map was reserialized.
 The [live state](../../../Seaplanes/docs/goals/GAME-STATE.md) owns subsequent work and engine
 ownership. The [runbook](../../../Seaplanes/docs/goals/GAME-RUNBOOK.md) owns execution order
 and experiment caps. Earlier dated audits retain their original evidence and scope.
@@ -15,7 +16,9 @@ The production lagoon has clearer shallow/deep water colour, steeper terrain wit
 collision, scanned cliff sections, textured sand and pier planks, a directional daylight rig,
 varied forest scale, fifteen coastal trees, fifteen shoreline rocks and581 grass clumps.
 The latest fresh Unreal inspection verifies333 observed actors and the grass material/LOD
-facts. All1201 saved Content packages remain unchanged after that inspection.
+facts. The fresh restoration audit also matches all333 actor observations. There are now1205 saved
+Content packages, including four unassigned rejected cliff candidates; all1205 bytes remain
+unchanged after fresh verification.
 
 These are partial improvements. Passing an import or persistence check does not establish
 visual quality, a complete PSVR2 journey or headset performance.
@@ -28,7 +31,7 @@ visual quality, a complete PSVR2 journey or headset performance.
 | Area | Current evidence | What a finished result needs |
 |---|---|---|
 | Forest and coastal foliage | Fuller aerial coverage, but close forest crowns remain large polygon lobes; coastal leaves look pale. A source repair now removes the rejected pine's large bark triangles in a CPU comparison; it is not imported into the game yet. | Natural branch/leaf silhouettes and convincing shading from the shore and cockpit, with stable distant coverage. Native source-material parity, reviewed rollout and VR cost remain open. |
-| Limestone cliffs | Steeper walls and scanned relief help; repeated bands and abrupt scan edges dominate the pier view. Source inspection measures some boundary gaps up to 4.795 m; an initial taper was rejected before saving. | Irregular rock masses, believable strata and continuous joins. Prepare a transition that preserves the scan relief and terrain/query/aircraft-clearance agreement. |
+| Limestone cliffs | Steeper walls and scanned relief help; repeated bands and abrupt scan edges dominate the pier view. Source inspection measures boundary gaps up to4.795m. A source taper failed its normal guard; the final native edge-extension trial produced dark flat strips and was restored. EF3 is parked3/3. | Irregular rock masses, believable strata and continuous joins. A later redesign must join scan relief to backing without flat skirts, preserve route clearance and improve native player views. Do not repeat the parked edge extension. |
 | Water and shore | Turquoise shallows are present. The pier view still reads as a broadly uniform rippled surface with a simple sand edge. | Visible shallow seabed detail, depth variation, credible shoreline contact and readable reflections in motion. |
 | Pier and aircraft | Timber texture and plank breaks are saved. The pier remains slab-like; the red aircraft exterior has simple shapes and large uniform surfaces. | Detailed supports/joins, weathering and convincing aircraft construction, finishes and cockpit presentation. |
 | Ground dressing | Scanned rocks and fine grass improve nearby shore detail. Grass becomes difficult to see around20m; the wider beach remains sparse. | Purposeful clusters, natural ground transitions and controlled distance behaviour. Diagnose alpha/LOD contribution before increasing grass density. |
@@ -46,4 +49,5 @@ Current focused evidence: [saved grass and fresh audit](2026-09-07-groundcover/R
 [source conversion diagnosis](2026-09-07-canopy-parity/README.md),
 [source branch repair](2026-09-07-pine-branch-repair/README.md),
 [cliff join diagnosis](2026-09-07-cliff-integration/README.md),
+[rejected transition and restored scene](2026-09-07-cliff-transition/README.md),
 [rejected pine and restored canopy](2026-09-07-pine-derivative/README.md).
