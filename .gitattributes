@@ -106,3 +106,15 @@ scripts/game/capture_environment_views.ps1 -text whitespace=cr-at-eol
 artifacts/environment/pier-finish-v2/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-pier-finish/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-pier-finish/raw.zip filter=lfs diff=lfs merge=lfs -text
+
+# Coherent lagoon terrain derivatives and native verification evidence.
+scripts/game/analyze_lagoon_reshape.py -text whitespace=cr-at-eol
+scripts/game/lagoon_reshape_field.py -text whitespace=cr-at-eol
+scripts/game/author_lagoon_reshape.py -text whitespace=cr-at-eol
+scripts/game/author_lagoon_foliage_migration.py -text whitespace=cr-at-eol
+scripts/game/environment_lagoon_reshape.py -text whitespace=cr-at-eol
+scripts/game/navigation_profiles/lagoon_steepening_v1.json -text whitespace=cr-at-eol
+artifacts/environment/lagoon-reshape-v1/** -text whitespace=cr-at-eol
+artifacts/environment/lagoon-reshape-v1/*.npz filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-07-lagoon-reshape/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-lagoon-reshape/raw.zip filter=lfs diff=lfs merge=lfs -text

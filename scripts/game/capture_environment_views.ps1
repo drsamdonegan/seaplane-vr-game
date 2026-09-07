@@ -27,11 +27,18 @@ try {
         # editor camera here first so streaming and temporal visibility can settle.
         Invoke-ViewTool 'SetCameraTransform' @{transform=$view.arguments.captureTransform}|Out-Null
         Start-Sleep -Seconds $SettleSeconds
+        # A newly imported scene can still show an incomplete first drawn view.
+        # Draw at the held pose before the retained capture, then let it settle.
+        $warmup=Invoke-ViewTool 'CaptureViewport' $view.arguments
+        $warmup.image.PSObject.Properties.Remove('data')
+        $warmup|ConvertTo-Json -Depth 15|Set-Content -LiteralPath (Join-Path $dest ($view.name+'-warmup.json'))
+        Start-Sleep -Seconds $SettleSeconds
         # Explicit optional values are retained: this UE MCP binder rejects omission.
         $native=Invoke-ViewTool 'CaptureViewport' $view.arguments
         [IO.File]::WriteAllBytes((Join-Path $dest ($view.name+'.png')),[Convert]::FromBase64String($native.image.data))
         $native.image.PSObject.Properties.Remove('data')
         $native|Add-Member -NotePropertyName held_camera_seconds -NotePropertyValue $SettleSeconds
+        $native|Add-Member -NotePropertyName warmup_capture_before_retained_image -NotePropertyValue $true
         $native|ConvertTo-Json -Depth 15|Set-Content -LiteralPath (Join-Path $dest ($view.name+'.json'))
     }
 }
