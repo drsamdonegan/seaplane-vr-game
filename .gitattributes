@@ -161,3 +161,19 @@ artifacts/audio/island-v1/source/*.mp3 filter=lfs diff=lfs merge=lfs -text
 # Upstream page snapshots are retained verbatim, including their whitespace.
 artifacts/audio/island-v1/source/*.html -diff -whitespace
 docs/audits/2026-09-07-island-audio/** -text whitespace=cr-at-eol
+
+# Shore rock source, MCP evidence and executed helper bytes.
+scripts/game/fetch_shore_sources.py -text whitespace=cr-at-eol
+scripts/game/inspect_shore_sources.py -text whitespace=cr-at-eol
+scripts/game/author_shore_rocks.py -text whitespace=cr-at-eol
+scripts/game/inspect_shore_derivatives.py -text whitespace=cr-at-eol
+scripts/game/verify_shore_fbx.py -text whitespace=cr-at-eol
+scripts/game/environment_shore_rocks.py -text whitespace=cr-at-eol
+scripts/game/environment_shore_rocks.json -text whitespace=cr-at-eol
+unreal/SeaplaneVR/BuildScripts/Start-UnrealMcp.ps1 -text whitespace=cr-at-eol
+artifacts/environment/shore-rocks-v1/** -text whitespace=cr-at-eol
+artifacts/environment/polyhaven-source/coast_rocks_05/** -text whitespace=cr-at-eol
+artifacts/environment/polyhaven-source/boulder_01/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-shore-rocks/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-shore-rocks/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-07-shore-rocks/**/*.png filter=lfs diff=lfs merge=lfs -text
