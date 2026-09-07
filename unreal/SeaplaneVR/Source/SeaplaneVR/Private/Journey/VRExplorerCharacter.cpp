@@ -152,7 +152,7 @@ void AVRExplorerCharacter::BeginPlay()
     SetState(EExplorerState::OnFoot, bFlatDevelopment ? TEXT("Desktop development: walk to the aircraft")
         : TEXT("Confirm the physical floor, then walk to the aircraft"));
     Suspend(bFlatDevelopment ? TEXT("Desktop: release F, hold the mouse still, then press F to begin")
-        : TEXT("Press and fully release L2 and R2 once. Hold still briefly, then press R2 to begin. Look at your controllers to see button names."));
+        : TEXT("Squeeze and fully release L1, L2, R1 and R2 once. Hold still briefly, then press R2 to begin. Look at your controllers to see button names."));
 }
 
 void AVRExplorerCharacter::Restart()
@@ -830,6 +830,11 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
             UE_LOG(LogVRExplorer,Log,TEXT("SENSE_INPUT_WAIT_RELEASE action=%s"),UJourneyInputConfig::ActionName(Id));
             if (!bFlatDevelopment && Id==EJourneyAction::UseLeft && (State==EExplorerState::OnFoot || State==EExplorerState::Approaching))
                 OnJourneyPrompt(State,TEXT("L2 detected. Fully release L2 once, then hold it again to aim the teleport arc."));
+            if (!bFlatDevelopment && State==EExplorerState::Seated)
+            {
+                if(Id==EJourneyAction::GrabLeft)OnJourneyPrompt(State,TEXT("L1 detected. Fully release L1 once, then hold it near the throttle to grab."));
+                if(Id==EJourneyAction::GrabRight)OnJourneyPrompt(State,TEXT("R1 detected. Fully release R1 once, then hold it near the flight stick to grab."));
+            }
         }
         return;
     }

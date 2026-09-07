@@ -9,7 +9,9 @@ checkpoint remains `759d620d` plus its verified dependency snapshot.
 - L2 release checks no longer require a still head. A desktop mouse/gamepad key
   cannot prevent the corresponding Sense control from re-arming in VR. Unknown,
   held, and freshly flushed raw input still cannot authorize an accidental action.
-  After a focus/context reset, squeeze and fully release L2/R2 once if requested.
+  Startup identifies L1/L2/R1/R2 for an initial squeeze and full release. After a
+  focus/context reset, a blocked first grip/trigger press names the required
+  release before trying again.
 - A cyan pointer shows where the left controller aims. Holding the front L2 trigger
   replaces it with the teleport arc. Release over a cyan valid destination to move;
   red means invalid. Focus/tracking loss cancels the arc and pending teleport.
@@ -70,8 +72,8 @@ callouts (45,751 left and 47,686 right vertices). Callouts face the viewer and
 remain beside the hand as the wrist turns; the labelled button itself highlights
 when raw input is received. Text appearance still depends on scene lighting.
 
-`editor-build-13.log` records a successful UE 5.8.2 editor build. The final
-`combined-final/index.json` records **17 successes, zero failures, zero test
+`editor-build-14.log` records a successful UE 5.8.2 editor build. The final
+`package-final-tests/index.json` records **17 successes, zero failures, zero test
 warnings, zero skipped**. The exported `PSVR2-sense-controls.png` and
 `PSVR2-ramp-guide.png` were visually checked: separate readable control columns and
 the full R2 ramp instruction fit. These are native offscreen renders, not images
