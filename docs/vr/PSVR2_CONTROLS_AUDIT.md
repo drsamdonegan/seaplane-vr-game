@@ -95,3 +95,24 @@ The audio task's quieter waves and occasional soft breeze from main commit
 `7ac22894` are included through the verified 11-file handoff. Birds and startup
 audio remain unchanged. The integrated audio commit is `60ff09c`; native audio
 checks do not establish subjective loudness.
+
+## Playable package
+
+The corrected archive is
+`C:/Users/User/Desktop/seaplane-vr-playtest/tools/psvr2/.local/packages/controls-3/Windows`.
+`package-2.log` records **BUILD SUCCESSFUL** and native exit 0. The final receipt
+verifies all 146 source/config/shader input hashes across packaging, plus the
+executable and archive-container hashes. Controls are committed through
+`120e4ed3`; the launcher machine config points to this archive.
+
+At 19:43 Sydney time the final package started as renderer PID 44844. Its native
+log at `headset-run-2/game.log` confirms both nine-part Sense models, five gameplay
+button callouts per hand, the initial L1/L2/R1/R2 release instruction, island audio,
+and the 4816 x 2456 OpenXR buffer with the existing 0.70 render profile and 4x MSAA.
+The corrected startup has no late-update ensure or swapchain call-order crash.
+Cooked files include the standard text font/material and teleport-preview material.
+
+The user has been asked to confirm the physical left pointer, L2 hold/release arc,
+and teleport. The game remains open for that check. Automated replay and startup
+verification do not establish physical teleport, grip alignment, takeoff, or
+whole-route frame-rate acceptance.
