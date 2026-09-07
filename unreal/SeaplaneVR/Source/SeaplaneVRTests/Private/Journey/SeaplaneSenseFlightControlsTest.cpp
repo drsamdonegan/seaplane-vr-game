@@ -39,6 +39,7 @@ bool FSeaplaneSenseFlightControlsTest::RunTest(const FString&)
     A->FlightModel->Configure(Body,D,A->InputRouter,A->Hydrodynamics);
     A->ThrottleGripInPhysics=FTransform(FVector(120,-45,55));
     A->StickGripInPhysics=FTransform(FVector(130,17,75));
+    A->CockpitControls->Initialize();
     E->Aircraft=A;E->State=EExplorerState::Seated;E->bFlatDevelopment=false;
     E->InputEpoch=A->ClaimControls(E);
     for(bool& Guard:E->bAnalogReleaseRequired)Guard=false;
@@ -80,24 +81,56 @@ bool FSeaplaneSenseFlightControlsTest::RunTest(const FString&)
     Left.X+=9;Input();
     TestTrue(TEXT("Moving the held lever halfway commands 50 percent power"),FMath::IsNearlyEqual(A->InputRouter->GetThrottle(),.5f));
     E->HandleAction(FInputActionValue(1.f),EJourneyAction::Throttle);Input(.5f);
-    TestTrue(TEXT("Left thumbstick adds power even while gripping the throttle"),FMath::IsNearlyEqual(A->InputRouter->GetThrottle(),.75f));
+    TestTrue(TEXT("Left thumbstick cannot add power while gripping the throttle"),FMath::IsNearlyEqual(A->InputRouter->GetThrottle(),.5f));
     E->HandleReleasedAction(FInputActionValue(0.f),EJourneyAction::Throttle);Input();
-    TestTrue(TEXT("Thumbstick release does not snap held lever power back"),FMath::IsNearlyEqual(A->InputRouter->GetThrottle(),.75f));
+    TestTrue(TEXT("Thumbstick release cannot change held lever power"),FMath::IsNearlyEqual(A->InputRouter->GetThrottle(),.5f));
+    Left.X+=4.5;Input();
     E->HandleReleasedAction(FInputActionValue(0.f),EJourneyAction::GrabLeft);
     E->HandleReleasedAction(FInputActionValue(0.f),EJourneyAction::GrabRight);Input();
     TestTrue(TEXT("Releasing the lever retains power"),FMath::IsNearlyEqual(A->InputRouter->GetThrottle(),.75f));
     TestTrue(TEXT("Release neutralizes physical pitch and roll"),FMath::IsNearlyZero(A->InputRouter->GetPitch())&&FMath::IsNearlyZero(A->InputRouter->GetRoll()));
     E->HandleAction(FInputActionValue(true),EJourneyAction::QuickStart);
+    TestFalse(TEXT("Face-button engine shortcut is disabled"),A->InputRouter->IsEngineRunning());
+    const auto AimAt=[&](int32 Hand,const FVector& Target)
+    {
+        const FTransform P=Body->GetComponentTransform();
+        const FVector From(110,Hand==0?-15:15,82);
+        auto* Aim=Hand==0?E->LeftAim.Get():E->RightAim.Get();
+        Aim->SetWorldTransform(FTransform((P.TransformPosition(Target)-P.TransformPosition(From)).Rotation(),P.TransformPosition(From)));
+    };
+    Left=FVector(110,-15,82);Right=FVector(110,15,82);Input();
+    AimAt(1,FVector(148,-28,57));FHitResult Selection;
+    const auto Ignition=E->PickCockpitControl(1,Selection);
+    TestTrue(TEXT("Right controller ray selects the physical ignition"),Ignition==ECockpitControl::Engine);
+    TestTrue(TEXT("The selected physical ignition starts the engine command"),E->ActivateCockpitControl(Ignition,1));
     for(int I=0;I<720;++I)Step();
     const auto Running=A->FlightModel->GetTelemetry();
-    TestTrue(TEXT("Cross and retained throttle start the real shaft and accelerate the body"),
+    TestTrue(TEXT("Physical ignition and retained throttle start the real shaft and accelerate the body"),
         Running.bControlsReady&&Running.EngineRpm>1000&&Running.ThrustN>100&&Running.AirspeedMps>2);
-    E->HandleAction(FInputActionValue(1.f),EJourneyAction::FlightYaw);
+    Left=A->CockpitControls->GripInPhysics(ECockpitControl::Rudder).GetLocation();Input();
+    E->HandleAction(FInputActionValue(.9f),EJourneyAction::GrabLeft);Input();
+    TestTrue(TEXT("The dedicated rudder lever can be grabbed beside the seat"),E->HandControl[0]==ECockpitControl::Rudder);
+    Left.Y+=10;Input();
     const double Heading=Body->GetComponentRotation().Yaw;
     for(int I=0;I<90;++I)Step();
-    TestTrue(TEXT("Left thumbstick rudder changes actual body heading under power"),
+    TestTrue(TEXT("Moving the grabbed rudder lever changes actual body heading under power"),
         FMath::FindDeltaAngleDegrees(Heading,double(Body->GetComponentRotation().Yaw))>.1);
-    E->HandleReleasedAction(FInputActionValue(0.f),EJourneyAction::FlightYaw);
+    E->HandleReleasedAction(FInputActionValue(0.f),EJourneyAction::GrabLeft);Input();
+    TestEqual(TEXT("Rudder centres when its handle is released"),A->InputRouter->GetYaw(),0.f);
+    Left=FVector(110,-15,82);Right=FVector(110,15,82);Input();
+    AimAt(1,FVector(125,38,66));
+    TestTrue(TEXT("Pointing at the trim rocker selects trim up"),E->PickCockpitControl(1,Selection)==ECockpitControl::TrimUp);
+    E->bActionDown[uint8(EJourneyAction::UseRight)]=true;
+    E->ActivateCockpitControl(E->PickCockpitControl(1,Selection),1);Input();
+    TestTrue(TEXT("Holding trigger on the cockpit trim rocker commands trim"),A->InputRouter->GetPitchTrimRate()>0);
+    E->HandleReleasedAction(FInputActionValue(0.f),EJourneyAction::UseRight);Input();
+    TestEqual(TEXT("Releasing the pointing trigger stops trim"),A->InputRouter->GetPitchTrimRate(),0.f);
+    AimAt(0,FVector(125,38,54));
+    E->bActionDown[uint8(EJourneyAction::UseLeft)]=true;
+    E->ActivateCockpitControl(E->PickCockpitControl(0,Selection),0);Input();
+    TestTrue(TEXT("Left pointing trigger can hold trim down"),A->InputRouter->GetPitchTrimRate()<0);
+    AimAt(0,FVector(148,-28,57));Input();
+    TestEqual(TEXT("Moving the pointer off the trim rocker stops trim"),A->InputRouter->GetPitchTrimRate(),0.f);
     E->ClearControls();
     TestTrue(TEXT("Focus/control reset still removes thrust command and steering"),
         !A->InputRouter->IsEngineRunning()&&A->InputRouter->GetThrottle()==0&&A->InputRouter->GetYaw()==0);

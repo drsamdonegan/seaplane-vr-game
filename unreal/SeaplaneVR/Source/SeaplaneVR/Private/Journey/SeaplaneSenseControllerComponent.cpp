@@ -117,11 +117,11 @@ void USeaplaneSenseControllerComponent::Initialize(bool bLeftHand)
         const int32 PartIndex=ModelParts.Add(Mesh);Materials.Add(Material);RestColors.Add(Color);VertexCount+=Vertices.Num();
         FString Key,Label,Foot,Seat;
         const FString Side=bLeft?TEXT("OculusTouch_Left_"):TEXT("OculusTouch_Right_");
-        if(FCString::Strcmp(Name,TEXT("trigger"))==0){Key=Side+TEXT("Trigger_Axis");Label=bLeft?TEXT("L2"):TEXT("R2");Foot=bLeft?TEXT("Hold: teleport"):TEXT("Point + select");Seat=bLeft?TEXT("Teleport on shore"):TEXT("Point + select ramp");}
-        if(FCString::Strcmp(Name,TEXT("button_grip"))==0){Key=Side+TEXT("Grip_Axis");Label=bLeft?TEXT("L1"):TEXT("R1");Foot=TEXT("Grip button");Seat=bLeft?TEXT("Hold: throttle"):TEXT("Hold: flight stick");}
-        if(FCString::Strcmp(Name,TEXT("thumbstick"))==0){Key=Side+TEXT("Thumbstick_Click");Label=bLeft?TEXT("L stick / L3"):TEXT("R stick / R3");Foot=bLeft?TEXT("Walk"):TEXT("Snap turn");Seat=bLeft?TEXT("Steer / power; L3: recenter"):TEXT("Pitch/bank; R3: exit");}
-        if(FCString::Strcmp(Name,TEXT("button_a"))==0){Key=Side+(bLeft?TEXT("X_Click"):TEXT("A_Click"));Label=bLeft?TEXT("SQUARE"):TEXT("CROSS (X)");Foot=bLeft?TEXT("Mooring in cockpit"):TEXT("Jump");Seat=bLeft?TEXT("Release / tie mooring"):TEXT("Start / stop engine");}
-        if(FCString::Strcmp(Name,TEXT("button_b"))==0){Key=Side+(bLeft?TEXT("Y_Click"):TEXT("B_Click"));Label=bLeft?TEXT("TRIANGLE"):TEXT("CIRCLE");Foot=TEXT("Trim in cockpit");Seat=bLeft?TEXT("Trim nose down"):TEXT("Trim nose up");}
+        if(FCString::Strcmp(Name,TEXT("trigger"))==0){Key=Side+TEXT("Trigger_Axis");Label=bLeft?TEXT("L2"):TEXT("R2");Foot=bLeft?TEXT("Hold: teleport"):TEXT("Point + select");Seat=TEXT("Point + select control");}
+        if(FCString::Strcmp(Name,TEXT("button_grip"))==0){Key=Side+TEXT("Grip_Axis");Label=bLeft?TEXT("L1"):TEXT("R1");Foot=TEXT("Grip button");Seat=TEXT("Hold: grab cockpit handle");}
+        if(FCString::Strcmp(Name,TEXT("thumbstick"))==0){Key=Side+TEXT("Thumbstick_Click");Label=bLeft?TEXT("L stick / L3"):TEXT("R stick / R3");Foot=bLeft?TEXT("Walk"):TEXT("Snap turn");Seat=TEXT("No flight action");}
+        if(FCString::Strcmp(Name,TEXT("button_a"))==0){Key=Side+(bLeft?TEXT("X_Click"):TEXT("A_Click"));Label=bLeft?TEXT("SQUARE"):TEXT("CROSS (X)");Foot=bLeft?TEXT("Unused on shore"):TEXT("Jump");Seat=TEXT("No flight action");}
+        if(FCString::Strcmp(Name,TEXT("button_b"))==0){Key=Side+(bLeft?TEXT("Y_Click"):TEXT("B_Click"));Label=bLeft?TEXT("TRIANGLE"):TEXT("CIRCLE");Foot=TEXT("Unused on shore");Seat=TEXT("No flight action");}
         if(Key.IsEmpty())continue;
         const auto Local=(*Part)->GetObjectField(TEXT("component_local"));
         FButton Button;Button.Key=FKey(*Key);Button.Name=Label;Button.FootAction=Foot;Button.SeatAction=Seat;

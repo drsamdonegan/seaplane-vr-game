@@ -68,17 +68,20 @@ bool USeaplanePointerComponent::UpdateRay(const FTransform& Aim,AActor* Target,f
 {
     FHitResult Hit;
     const bool bSelected=TraceSelectable(GetWorld(),GetOwner(),Aim,Target,RangeCm,Hit);
-    if (!Ray||!Dot||!Material||!SeaplaneSeatMath::IsRigid(Aim)) { Hide();return false; }
+    UpdateHitRay(Aim,Hit,bSelected,RangeCm);return bSelected;
+}
+void USeaplanePointerComponent::UpdateHitRay(const FTransform& Aim,const FHitResult& Hit,bool bSelected,float RangeCm)
+{
+    if (!Ray||!Dot||!Material||!SeaplaneSeatMath::IsRigid(Aim)) { Hide();return; }
     const FVector Start=Aim.GetLocation();
-    const FVector End=Hit.bBlockingHit?Hit.ImpactPoint:Start+Aim.GetRotation().GetForwardVector()*RangeCm;
+    const FVector End=Hit.bBlockingHit?FVector(Hit.ImpactPoint):Start+Aim.GetRotation().GetForwardVector()*RangeCm;
     const FVector Delta=End-Start;const double Length=Delta.Size();
-    if (Length<1) { Hide();return false; }
+    if (Length<1) { Hide();return; }
     Material->SetVectorParameterValue(TEXT("Color"),bSelected?FLinearColor(.02f,.9f,.6f):IdleColor);
     Ray->SetWorldTransform(FTransform(FQuat::FindBetweenNormals(FVector::UpVector,Delta/Length),
         (Start+End)*.5,FVector(.004,.004,Length/100)));
     Dot->SetWorldTransform(FTransform(FQuat::Identity,End-Delta.GetSafeNormal(),FVector(.025)));
     Ray->SetVisibility(true);Dot->SetVisibility(Hit.bBlockingHit);
-    return bSelected;
 }
 void USeaplanePointerComponent::Hide()
 {

@@ -1,5 +1,8 @@
 # PSVR2 flight-control follow-up — September 7, 2026
 
+**Historical controls:** the later [physical cockpit update](PSVR2_PHYSICAL_COCKPIT.md)
+replaces the thumbstick and face-button flight commands below.
+
 The player could release the mooring and move the stick but could not accelerate,
 steer or take off. The earlier `controls-1` log confirms mooring release followed
 by a cockpit head-collision suspension, but did not record engine/throttle/axis

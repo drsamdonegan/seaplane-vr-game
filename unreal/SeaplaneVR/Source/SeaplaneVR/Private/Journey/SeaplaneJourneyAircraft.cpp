@@ -1,4 +1,5 @@
 #include "Journey/SeaplaneJourneyAircraft.h"
+#include "Journey/SeaplaneCockpitInteractionComponent.h"
 
 #include "Components/BoxComponent.h"
 #include "Camera/CameraComponent.h"
@@ -59,6 +60,7 @@ ASeaplaneJourneyAircraft::ASeaplaneJourneyAircraft()
     InputRouter = CreateDefaultSubobject<UFlightInputRouterComponent>(TEXT("InputRouter"));
     FlightModel = CreateDefaultSubobject<USeaplaneFlightModelComponent>(TEXT("FlightModel"));
     Hydrodynamics = CreateDefaultSubobject<USeaplaneHydrodynamicsComponent>(TEXT("Hydrodynamics"));
+    CockpitControls = CreateDefaultSubobject<USeaplaneCockpitInteractionComponent>(TEXT("CockpitControls"));
     DockFixture = CreateDefaultSubobject<UPhysicsConstraintComponent>(TEXT("DockTransitionFixture"));
     DockFixture->SetupAttachment(PhysicsBody);
     DockFixture->SetLinearXLimit(LCM_Locked, 0);

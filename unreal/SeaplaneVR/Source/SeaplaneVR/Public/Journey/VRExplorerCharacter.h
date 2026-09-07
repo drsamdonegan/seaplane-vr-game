@@ -4,6 +4,7 @@
 #include "Components/ActorComponent.h"
 #include "GameFramework/Character.h"
 #include "Journey/JourneyInputConfig.h"
+#include "Journey/SeaplaneCockpitInteractionComponent.h"
 #include "VRExplorerCharacter.generated.h"
 
 class ASeaplaneJourneyAircraft;
@@ -103,6 +104,9 @@ private:
     void HandleCanceledAction(const FInputActionValue& Value, EJourneyAction Id);
     bool BeginBoarding(bool bPointed);
     bool SelectPointedObject();
+    bool SelectCockpitObject(int32 Hand);
+    bool ActivateCockpitControl(ECockpitControl Control, int32 Hand);
+    ECockpitControl PickCockpitControl(int32 Hand, FHitResult& Hit, bool GrabsOnly=false) const;
     void UpdateInteractionGuide(float DeltaSeconds);
     void UpdateSenseVisuals();
     void SetState(EExplorerState Next, const FString& Message);
@@ -146,6 +150,9 @@ private:
     bool bAnalogReleaseRequired[20] = {};
     bool bGripArmed[2] = {false, false};
     bool bGrabbed[2] = {false, false};
+    ECockpitControl HandControl[2] = {ECockpitControl::None,ECockpitControl::None};
+    ECockpitControl HeldSwitch[2] = {ECockpitControl::None,ECockpitControl::None};
+    ECockpitControl HoverControl[2] = {ECockpitControl::None,ECockpitControl::None};
     FVector GrabLocal[2] = {FVector::ZeroVector, FVector::ZeroVector};
     FQuat StickRotationAtGrab = FQuat::Identity;
     float FlightFeedbackSeconds = 0;

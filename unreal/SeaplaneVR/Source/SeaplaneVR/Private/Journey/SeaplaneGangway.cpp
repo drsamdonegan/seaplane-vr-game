@@ -219,8 +219,8 @@ bool ASeaplaneGangway::RequestToggle(AVRExplorerCharacter* Producer,FString& Rea
     Requester=Producer; AddTickPrerequisiteActor(Producer); TargetDegrees=Target;
     State=Target==90?ESeaplaneGangwayState::MovingToStow:ESeaplaneGangwayState::MovingToBoard;
     Reason=Message=Target==90
-        ?(Producer->IsFlatDevelopmentMode()?TEXT("Raising ramp; keep hands clear. M releases mooring after it is stowed."):TEXT("Raising ramp; keep hands clear. Square releases mooring after it is stowed."))
-        :(Producer->IsFlatDevelopmentMode()?TEXT("Lowering ramp; wait until lowered before X exits."):TEXT("Lowering ramp; wait until lowered before R3 exits."));
+        ?(Producer->IsFlatDevelopmentMode()?TEXT("Raising ramp; keep hands clear. M releases mooring after it is stowed."):TEXT("Raising ramp; keep hands clear. Select the cockpit MOORING control after it is stowed."))
+        :(Producer->IsFlatDevelopmentMode()?TEXT("Lowering ramp; wait until lowered before X exits."):TEXT("Lowering ramp; wait until lowered before selecting the cockpit EXIT control."));
     return true;
 }
 void ASeaplaneGangway::Tick(float DeltaSeconds)
@@ -229,7 +229,7 @@ void ASeaplaneGangway::Tick(float DeltaSeconds)
     if (State!=ESeaplaneGangwayState::MovingToBoard&&State!=ESeaplaneGangwayState::MovingToStow) return;
     FString Reason;
     const bool Desktop=Requester.IsValid()&&Requester->IsFlatDevelopmentMode();
-    const TCHAR* Retry=Desktop?TEXT("; restore safe conditions and left-click again"):TEXT("; restore safe conditions, aim at the ramp and pull R2 again");
+    const TCHAR* Retry=Desktop?TEXT("; restore safe conditions and left-click again"):TEXT("; restore safe conditions, select the cockpit RAMP switch again");
     if (!HasMotionAuthority(Reason)) { Stop(ESeaplaneGangwayState::Blocked,TEXT("Ramp stopped: ")+Reason+Retry); return; }
     if (!ReadPose(ProgressDegrees,Reason)) { Stop(ESeaplaneGangwayState::Fault,Reason); return; }
     if (ProgressDegrees==TargetDegrees)
@@ -239,8 +239,8 @@ void ASeaplaneGangway::Tick(float DeltaSeconds)
         if (!ArcIsClear(ProgressDegrees,ProgressDegrees,Reason)) { Stop(ESeaplaneGangwayState::Blocked,Reason); return; }
         Stop(TargetDegrees==90?ESeaplaneGangwayState::Stowed:ESeaplaneGangwayState::Board,
             TargetDegrees==90
-                ?(Desktop?TEXT("Ramp stowed. M releases mooring; I starts the engine."):TEXT("Ramp stowed. Square releases mooring; Cross starts the engine."))
-                :(Desktop?TEXT("Ramp lowered. X exits when the path is clear."):TEXT("Ramp lowered. R3 exits when the path is clear.")));
+                ?(Desktop?TEXT("Ramp stowed. M releases mooring; I starts the engine."):TEXT("Ramp stowed. Select MOORING to release; select ENGINE to start."))
+                :(Desktop?TEXT("Ramp lowered. X exits when the path is clear."):TEXT("Ramp lowered. Select EXIT when the path is clear.")));
         return;
     }
     const auto Step=Advance(ProgressDegrees,TargetDegrees,DeltaSeconds,true,true);

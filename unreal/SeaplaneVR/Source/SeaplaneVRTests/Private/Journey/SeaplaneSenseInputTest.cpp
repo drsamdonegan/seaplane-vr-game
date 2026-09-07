@@ -83,7 +83,9 @@ bool FSeaplaneSenseMappedInputTest::RunTest(const FString&)
     Tick(.9f);TestFalse(TEXT("Held mapped trigger does not commit"),E->Teleport->IsReleasePending());
     Tick(0);TestTrue(TEXT("Mapped trigger Completed event requests teleport on release"),E->Teleport->IsReleasePending());
     E->ClearControls();Tick(0);TestFalse(TEXT("Clear followed by mapped release never teleports"),E->Teleport->IsReleasePending());
-    E->State=EExplorerState::Seated;E->ApplyContexts();
+    E->State=EExplorerState::Seated;E->bEnableDesktopFlightFallback=true;E->ApplyContexts();
+    TestFalse(TEXT("Legacy cockpit shortcut context is never installed in VR"),E->OwnedContexts.Contains(EJourneyContext::VRCockpit));
+    TestFalse(TEXT("Serialized desktop fallback cannot enable VR aircraft shortcuts"),E->OwnedContexts.Contains(EJourneyContext::DesktopFlight));
     Sub->RequestRebuildControlMappings(Options,EInputMappingRebuildType::RebuildWithFlush);
     E->AnalogReleaseBarrierFrame=GFrameCounter-1;
     const auto Send=[&](const TCHAR* Name,float Value,bool Digital=false)
@@ -92,11 +94,11 @@ bool FSeaplaneSenseMappedInputTest::RunTest(const FString&)
         PlayerInput->ProcessInputStack(Stack,1.f/90,false);E->PollAnalogReleaseGuards();
     };
     Send(TEXT("OculusTouch_Right_A_Click"),0,true);Send(TEXT("OculusTouch_Right_A_Click"),1,true);
-    TestTrue(TEXT("Cross starts the engine command through its cockpit mapping"),E->bCommandEngine);
+    TestFalse(TEXT("Cross cannot start the engine in physical cockpit mode"),E->bCommandEngine);
     PlayerInput->ProcessInputStack(Stack,1.f/90,false);
-    TestTrue(TEXT("Holding Cross does not repeatedly toggle the engine"),E->bCommandEngine);
+    TestFalse(TEXT("Holding Cross has no flight action"),E->bCommandEngine);
     Send(TEXT("OculusTouch_Right_A_Click"),0,true);Send(TEXT("OculusTouch_Right_A_Click"),1,true);
-    TestFalse(TEXT("Second Cross press stops the engine command"),E->bCommandEngine);
+    TestFalse(TEXT("Repeated Cross presses cannot change the engine command"),E->bCommandEngine);
     Send(TEXT("OculusTouch_Right_A_Click"),0,true);
     for(int32 Hand=0;Hand<2;++Hand)
     {
@@ -109,19 +111,25 @@ bool FSeaplaneSenseMappedInputTest::RunTest(const FString&)
         TPair<EJourneyAction,const TCHAR*>(EJourneyAction::TrimDown,TEXT("OculusTouch_Left_Y_Click"))})
     {
         Send(Trim.Value,0,true);Send(Trim.Value,1,true);
-        TestTrue(TEXT("Circle/Triangle holds the correct cockpit trim action"),E->bActionDown[uint8(Trim.Key)]);
+        TestFalse(TEXT("Circle/Triangle cannot operate cockpit trim"),E->bActionDown[uint8(Trim.Key)]);
         Send(Trim.Value,0,true);TestFalse(TEXT("Releasing a trim button stops the trim command"),E->bActionDown[uint8(Trim.Key)]);
     }
-    Send(TEXT("OculusTouch_Left_Thumbstick_X"),.8f);TestTrue(TEXT("Left stick right commands positive rudder"),E->YawAxis>.5f);
+    Send(TEXT("OculusTouch_Left_Thumbstick_X"),.8f);TestEqual(TEXT("Left thumbstick cannot command rudder"),E->YawAxis,0.f);
     Send(TEXT("OculusTouch_Left_Thumbstick_X"),0);
-    Send(TEXT("OculusTouch_Left_Thumbstick_Y"),.8f);TestTrue(TEXT("Left stick forward increases fallback throttle"),E->ThrottleRate>.5f);
+    Send(TEXT("OculusTouch_Left_Thumbstick_Y"),.8f);TestEqual(TEXT("Left thumbstick cannot command throttle"),E->ThrottleRate,0.f);
     Send(TEXT("OculusTouch_Left_Thumbstick_Y"),0);
-    Send(TEXT("OculusTouch_Right_Thumbstick_X"),.8f);TestTrue(TEXT("Right stick right commands positive bank"),E->FlightAxis.X>.5f);
+    Send(TEXT("OculusTouch_Right_Thumbstick_X"),.8f);TestEqual(TEXT("Right thumbstick cannot command bank"),E->FlightAxis.X,0.0);
     Send(TEXT("OculusTouch_Right_Thumbstick_X"),0);
-    Send(TEXT("OculusTouch_Right_Thumbstick_Y"),-.8f);TestTrue(TEXT("Pulling right stick commands nose up"),E->FlightAxis.Y>.5f);
+    Send(TEXT("OculusTouch_Right_Thumbstick_Y"),-.8f);TestEqual(TEXT("Right thumbstick cannot command pitch"),E->FlightAxis.Y,0.0);
     Send(TEXT("OculusTouch_Right_Thumbstick_Y"),0);
-    Tick(0);Tick(.9f);TestFalse(TEXT("L2 in cockpit cannot start teleport or operate the ramp"),E->Teleport->IsEngaged());Tick(0);
-    // Audit the remaining physical controls against serialized game contexts.
+    E->HandleAction(FInputActionValue(FVector2D(1,1)),EJourneyAction::FlightPitchRoll);
+    E->HandleAction(FInputActionValue(1.f),EJourneyAction::Throttle);
+    E->HandleAction(FInputActionValue(1.f),EJourneyAction::FlightYaw);
+    E->HandleAction(FInputActionValue(true),EJourneyAction::QuickStart);
+    TestTrue(TEXT("Direct stale shortcut callbacks also cannot change VR flight commands"),E->FlightAxis.IsZero()&&E->ThrottleRate==0&&E->YawAxis==0&&!E->bCommandEngine);
+    Tick(0);Tick(.9f);TestFalse(TEXT("L2 in cockpit cannot start teleport"),E->Teleport->IsEngaged());Tick(0);
+    // Preserve the serialized compatibility inventory, including the legacy
+    // cockpit context that the native VR player deliberately never installs.
     const TPair<EJourneyAction,const TCHAR*> Expected[]={
         {EJourneyAction::UseLeft,TEXT("OculusTouch_Left_Trigger_Axis")},{EJourneyAction::UseRight,TEXT("OculusTouch_Right_Trigger_Axis")},
         {EJourneyAction::GrabLeft,TEXT("OculusTouch_Left_Grip_Axis")},{EJourneyAction::GrabRight,TEXT("OculusTouch_Right_Grip_Axis")},
@@ -132,7 +140,7 @@ bool FSeaplaneSenseMappedInputTest::RunTest(const FString&)
     {
         int32 Found=0;for(const auto& Context:E->InputConfig->Contexts)for(const auto& Mapping:Context.Value->GetMappings())
             if(Mapping.Action==E->InputConfig->Action(Pair.Key)&&Mapping.Key==FKey(Pair.Value))++Found;
-        TestEqual(FString::Printf(TEXT("Advertised Sense mapping exists exactly once: %s"),Pair.Value),Found,1);
+        TestEqual(FString::Printf(TEXT("Serialized compatibility mapping exists exactly once: %s"),Pair.Value),Found,1);
     }
     PC->UnPossess();E->Destroy();PC->Destroy();GI->RemoveLocalPlayer(LP);GI->Shutdown();
     GEngine->DestroyWorldContext(World);World->DestroyWorld(false);World->ReleasePhysicsScene();

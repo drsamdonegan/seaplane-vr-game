@@ -13,6 +13,7 @@ class USeaplaneFlightModelComponent;
 class USeaplaneHydrodynamicsComponent;
 class UStaticMeshComponent;
 class ASeaplaneGangway;
+class USeaplaneCockpitInteractionComponent;
 
 // Game-thread ingress for the one seated producer. The shared flight component
 // copies accepted values into the measured POD command queue at PrePhysics.
@@ -43,6 +44,7 @@ public:
     UPROPERTY(VisibleAnywhere, Category="Flight") TObjectPtr<UFlightInputRouterComponent> InputRouter;
     UPROPERTY(VisibleAnywhere, Category="Flight") TObjectPtr<USeaplaneFlightModelComponent> FlightModel;
     UPROPERTY(VisibleAnywhere, Category="Flight") TObjectPtr<USeaplaneHydrodynamicsComponent> Hydrodynamics;
+    UPROPERTY(VisibleAnywhere, Category="Controls") TObjectPtr<USeaplaneCockpitInteractionComponent> CockpitControls;
     UPROPERTY(VisibleAnywhere, Category="Boarding") TObjectPtr<UPhysicsConstraintComponent> DockFixture;
     UPROPERTY(VisibleAnywhere, Category="Boarding|Gangway") TObjectPtr<UBoxComponent> GangwayClearanceVolume;
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Boarding|Gangway") TObjectPtr<ASeaplaneGangway> Gangway;

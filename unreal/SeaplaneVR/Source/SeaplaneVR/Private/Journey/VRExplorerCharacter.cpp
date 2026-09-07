@@ -225,8 +225,7 @@ void AVRExplorerCharacter::ApplyContexts()
     if (State == EExplorerState::OnFoot || State == EExplorerState::Approaching) Desired.Add(EJourneyContext::VROnFoot);
     else if (State == EExplorerState::Seated)
     {
-        Desired.Add(EJourneyContext::VRCockpit);
-        if (bEnableDesktopFlightFallback) Desired.Add(EJourneyContext::DesktopFlight);
+        if (bFlatDevelopment && bEnableDesktopFlightFallback) Desired.Add(EJourneyContext::DesktopFlight);
     }
     else Desired.Add(EJourneyContext::UI);
     // The approach prompt alone does not rebuild contexts or cancel held locomotion.
@@ -248,8 +247,7 @@ void AVRExplorerCharacter::ApplyContexts()
     if (State == EExplorerState::OnFoot || State == EExplorerState::Approaching) Add(EJourneyContext::VROnFoot, 10);
     else if (State == EExplorerState::Seated)
     {
-        Add(EJourneyContext::VRCockpit, 10);
-        if (bEnableDesktopFlightFallback) Add(EJourneyContext::DesktopFlight, 5);
+        if (bFlatDevelopment && bEnableDesktopFlightFallback) Add(EJourneyContext::DesktopFlight, 5);
     }
     else Add(EJourneyContext::UI, 200);
     // IMC_Debug is part of the six-context asset inventory; this slice never enables it.
@@ -721,7 +719,9 @@ void AVRExplorerCharacter::ClearControls()
     CommandThrottle = 0; bCommandEngine = false;
     EngineCommandSeconds = 0;
     LastDisplayedTrimPercent = 0;
-    for (int32 I = 0; I < 2; ++I) { GripValues[I] = 0; bGripArmed[I] = false; bGrabbed[I] = false; }
+    for (int32 I = 0; I < 2; ++I)
+    { GripValues[I] = 0; bGripArmed[I] = false; bGrabbed[I] = false; HandControl[I]=HeldSwitch[I]=HoverControl[I]=ECockpitControl::None; }
+    if(IsValid(Aircraft)&&Aircraft->CockpitControls)Aircraft->CockpitControls->UpdateVisuals(false,0,0,0,ECockpitControl::None,ECockpitControl::None);
     for (bool& Down : bActionDown) Down = false;
     AnalogReleaseBarrierFrame = GFrameCounter;
     for (const EJourneyAction Id : {EJourneyAction::GrabLeft, EJourneyAction::GrabRight, EJourneyAction::UseLeft, EJourneyAction::UseRight, EJourneyAction::TrimUp, EJourneyAction::TrimDown, EJourneyAction::TeleportAim, EJourneyAction::TeleportCommit, EJourneyAction::Reset})
@@ -749,48 +749,66 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
 {
     if (!IsValid(Aircraft) || InputEpoch == 0) { Suspend(TEXT("Aircraft control ownership unavailable")); return; }
     UMotionControllerComponent* Grips[] = {LeftGrip, RightGrip};
-    const FTransform RestAnchors[] = {Aircraft->ThrottleGripInPhysics, Aircraft->StickGripInPhysics};
-    const FTransform Anchors[] = {SeaplaneCockpitControls::ThrottlePose(RestAnchors[0], CommandThrottle, ThrottleTravelCm), RestAnchors[1]};
+    auto* Hardware=Aircraft->CockpitControls.Get();
     FVector Local[2] = {FVector::ZeroVector, FVector::ZeroVector};
     const FTransform Physics = Aircraft->PhysicsBody->GetComponentTransform();
     for (int32 I = 0; I < 2; ++I)
     {
         if (bFlatDevelopment) { bGrabbed[I] = false; continue; }
         Local[I] = Physics.InverseTransformPosition(Grips[I]->GetComponentLocation());
-        const bool bReachClear = IsHandReachClear(Grips[I]->GetComponentLocation(), Physics.TransformPosition(Anchors[I].GetLocation()));
-        // The acquisition/occlusion target follows the lever. Keep the original
-        // hard hand-travel boundary measured from the reviewed idle anchor.
-        if (!bReachClear || FVector::Dist(Local[I], RestAnchors[I].GetLocation()) > 60.0f) bGrabbed[I] = false;
+        if(bGrabbed[I]&&Hardware)
+        {
+            const FVector Anchor=Hardware->GripInPhysics(HandControl[I],CommandThrottle,YawAxis).GetLocation();
+            if(!IsHandReachClear(Grips[I]->GetComponentLocation(),Physics.TransformPosition(Anchor))
+                ||FVector::Dist(Local[I],GrabLocal[I])>60)bGrabbed[I]=false;
+        }
         const auto GripId = I == 0 ? EJourneyAction::GrabLeft : EJourneyAction::GrabRight;
         if (!bAnalogReleaseRequired[static_cast<uint8>(GripId)] && GripValues[I] <= GripReleaseThreshold)
         { bGripArmed[I] = true; bGrabbed[I] = false; }
-        if (bGripArmed[I] && GripValues[I] >= GripAcquireThreshold)
+        if(!bGrabbed[I])HandControl[I]=ECockpitControl::None;
+        if (bGripArmed[I] && GripValues[I] >= GripAcquireThreshold && Hardware)
         {
-            if (bReachClear && FVector::Dist(Local[I], Anchors[I].GetLocation()) <= GrabReachCm)
+            FHitResult Hit;const auto Target=PickCockpitControl(I,Hit,true);
+            if(Target!=ECockpitControl::None&&HandControl[1-I]!=Target
+                &&FVector::Dist(Local[I],Hardware->GripInPhysics(Target,CommandThrottle,YawAxis).GetLocation())<=60)
             {
-                bGripArmed[I] = false; bGrabbed[I] = true; GrabLocal[I] = Local[I];
-                if (I == 0) ThrottleAtGrab = CommandThrottle;
-                else StickRotationAtGrab = Physics.GetRotation().Inverse() * Grips[I]->GetComponentQuat();
-                UE_LOG(LogVRExplorer,Log,TEXT("COCKPIT_GRAB hand=%s"),I==0?TEXT("left_throttle"):TEXT("right_stick"));
+                bGripArmed[I] = false; bGrabbed[I] = true; GrabLocal[I] = Local[I];HandControl[I]=Target;
+                HeldSwitch[I]=ECockpitControl::None;
+                if(Target==ECockpitControl::Throttle)ThrottleAtGrab=CommandThrottle;
+                if(Target==ECockpitControl::Stick)StickRotationAtGrab=Physics.GetRotation().Inverse()*Grips[I]->GetComponentQuat();
+                UE_LOG(LogVRExplorer,Log,TEXT("COCKPIT_GRAB hand=%d control=%s"),I,USeaplaneCockpitInteractionComponent::Name(Target));
             }
         }
     }
     FJourneyControlFrame Frame;
     Frame.Epoch = InputEpoch; Frame.Sequence = ++InputSequence;
-    // Physical grab wins per controlled axis; right stick returns to the fallback/neutral
-    // on release. Left throttle retains its last position. Runtime axes are X forward/Y right.
-    const FVector2D Stick = bGrabbed[1] ? SeaplaneCockpitControls::StickFromHand(GrabLocal[1], Local[1],
-        StickRotationAtGrab, Physics.GetRotation().Inverse() * RightGrip->GetComponentQuat(), StickTravelCm, StickTiltDegrees) : FlightAxis;
-    Frame.Pitch = Stick.Y; Frame.Roll = Stick.X;
-    Frame.Yaw = YawAxis;
-    Frame.PitchTrimRate = float(bActionDown[static_cast<uint8>(EJourneyAction::TrimUp)])
-        - float(bActionDown[static_cast<uint8>(EJourneyAction::TrimDown)]);
-    if (bGrabbed[0]) CommandThrottle = SeaplaneCockpitControls::ThrottleFromHand(RestAnchors[0], GrabLocal[0], Local[0], ThrottleAtGrab, ThrottleTravelCm);
-    // The left thumbstick remains a usable power control even while L1 is held.
-    // Shift the physical grab baseline too, so releasing the thumbstick cannot snap it back.
-    const float BeforeThumbstick = CommandThrottle;
-    CommandThrottle = FMath::Clamp(CommandThrottle + ThrottleRate * FallbackThrottlePerSecond * DeltaSeconds, 0.0f, 1.0f);
-    if (bGrabbed[0]) ThrottleAtGrab += CommandThrottle - BeforeThumbstick;
+    if(bFlatDevelopment)
+    {
+        Frame.Pitch=FlightAxis.Y;Frame.Roll=FlightAxis.X;Frame.Yaw=YawAxis;
+        Frame.PitchTrimRate=float(bActionDown[uint8(EJourneyAction::TrimUp)])-float(bActionDown[uint8(EJourneyAction::TrimDown)]);
+        CommandThrottle+=ThrottleRate*FallbackThrottlePerSecond*DeltaSeconds;
+    }
+    else for(int32 I=0;I<2;++I)
+    {
+        if(HandControl[I]==ECockpitControl::Stick)
+        {
+            const auto Stick=SeaplaneCockpitControls::StickFromHand(GrabLocal[I],Local[I],StickRotationAtGrab,
+                Physics.GetRotation().Inverse()*Grips[I]->GetComponentQuat(),StickTravelCm,StickTiltDegrees);
+            Frame.Pitch=Stick.Y;Frame.Roll=Stick.X;
+        }
+        if(HandControl[I]==ECockpitControl::Throttle)CommandThrottle=SeaplaneCockpitControls::ThrottleFromHand(
+            Aircraft->ThrottleGripInPhysics,GrabLocal[I],Local[I],ThrottleAtGrab,ThrottleTravelCm);
+        if(HandControl[I]==ECockpitControl::Rudder)Frame.Yaw=FMath::Clamp(float((Local[I].Y-GrabLocal[I].Y)/Hardware->RudderTravelCm),-1.f,1.f);
+        if(HeldSwitch[I]!=ECockpitControl::None)
+        {
+            FHitResult Hit;
+            if(!bGrabbed[I]&&bActionDown[uint8(I==0?EJourneyAction::UseLeft:EJourneyAction::UseRight)]&&PickCockpitControl(I,Hit)==HeldSwitch[I])
+                Frame.PitchTrimRate+=HeldSwitch[I]==ECockpitControl::TrimUp?1.f:-1.f;
+            else HeldSwitch[I]=ECockpitControl::None;
+        }
+    }
+    YawAxis=Frame.Yaw;
+    Frame.PitchTrimRate=FMath::Clamp(Frame.PitchTrimRate,-1.f,1.f);
     CommandThrottle = FMath::Clamp(CommandThrottle, 0.0f, 1.0f);
     Frame.Throttle = CommandThrottle; Frame.bEngine = bCommandEngine;
     if (!Aircraft->SubmitControls(this, Frame)) { Suspend(TEXT("Aircraft rejected control epoch/frame")); return; }
@@ -829,12 +847,19 @@ bool AVRExplorerCharacter::IsGangwayOperatorReady() const
         &&GripValues[0]<=GripReleaseThreshold&&GripValues[1]<=GripReleaseThreshold
         &&FlightAxis.IsNearlyZero(0.001f)&&FMath::Abs(YawAxis)<=0.001f&&FMath::Abs(ThrottleRate)<=0.001f
         &&!bActionDown[static_cast<uint8>(EJourneyAction::TrimUp)]&&!bActionDown[static_cast<uint8>(EJourneyAction::TrimDown)]
+        &&HeldSwitch[0]==ECockpitControl::None&&HeldSwitch[1]==ECockpitControl::None
         &&CommandThrottle<=0.001f&&!bCommandEngine
         &&IsValid(Aircraft)&&Aircraft->FlightModel&&!Aircraft->FlightModel->HasPropellerHazard();
 }
 void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourneyAction Id)
 {
     const uint8 Index = static_cast<uint8>(Id);
+    // Old serialized bindings and direct callbacks cannot bypass physical cockpit
+    // operation. Desktop diagnostics remain explicitly isolated behind -flat.
+    if(!bFlatDevelopment&&(Id==EJourneyAction::FlightPitchRoll||Id==EJourneyAction::FlightYaw||Id==EJourneyAction::Throttle
+        ||Id==EJourneyAction::QuickStart||Id==EJourneyAction::MoorToggle||Id==EJourneyAction::TrimUp||Id==EJourneyAction::TrimDown
+        ||Id==EJourneyAction::ExitVehicle||Id==EJourneyAction::Recenter))
+    {bActionDown[Index]=false;return;}
     // Completed/Canceled zero values are command neutralization, not raw key release proof.
     if (bAnalogReleaseRequired[Index])
     {
@@ -846,8 +871,8 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
                 OnJourneyPrompt(State,TEXT("L2 detected. Fully release L2 once, then hold it again to aim the teleport arc."));
             if (!bFlatDevelopment && State==EExplorerState::Seated)
             {
-                if(Id==EJourneyAction::GrabLeft)OnJourneyPrompt(State,TEXT("L1 detected. Fully release L1 once, then hold it near the throttle to grab."));
-                if(Id==EJourneyAction::GrabRight)OnJourneyPrompt(State,TEXT("R1 detected. Fully release R1 once, then hold it near the flight stick to grab."));
+                if(Id==EJourneyAction::GrabLeft)OnJourneyPrompt(State,TEXT("L1 detected. Fully release L1 once, then point at or reach for a cockpit handle and hold L1 to grab."));
+                if(Id==EJourneyAction::GrabRight)OnJourneyPrompt(State,TEXT("R1 detected. Fully release R1 once, then point at or reach for a cockpit handle and hold R1 to grab."));
             }
         }
         return;
@@ -881,6 +906,7 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
         if (State != EExplorerState::Seated) bActionDown[Index] = false;
         break;
     case EJourneyAction::UseRight:
+        if(!bDown)HeldSwitch[1]=ECockpitControl::None;
         if (bPressed)
         {
             if (bFoot) { if (bFlatDevelopment) RequestBoard(); else SelectPointedObject(); }
@@ -889,6 +915,8 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
         }
         break;
     case EJourneyAction::UseLeft:
+        if(!bDown)HeldSwitch[0]=ECockpitControl::None;
+        if(!bFlatDevelopment&&bPressed&&State==EExplorerState::Seated)SelectCockpitObject(0);
         if (bFoot&&!bFlatDevelopment) Teleport->SetTriggerHold(Value.Get<float>());
         if (bFlatDevelopment && bPressed && State==EExplorerState::Seated && IsValid(Aircraft))
         {
@@ -903,8 +931,7 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
         {
             bCommandEngine = !bCommandEngine;
             EngineCommandSeconds = 0;
-            OnJourneyPrompt(State,bCommandEngine?TEXT("Engine starting. Wait for RUNNING and rising RPM. Cross again stops it.")
-                :TEXT("Engine stopped. Press Cross once to restart; wait for RUNNING."));
+            OnJourneyPrompt(State,bCommandEngine?TEXT("Engine starting. Wait for RUNNING and rising RPM."):TEXT("Engine stopped."));
         }
         break;
     case EJourneyAction::MoorToggle:
@@ -1002,6 +1029,7 @@ void AVRExplorerCharacter::SetState(EExplorerState Next, const FString& Message)
 
 bool AVRExplorerCharacter::SelectPointedObject()
 {
+    if(State==EExplorerState::Seated&&!bFlatDevelopment)return SelectCockpitObject(1);
     if (!bInputReady||!HasFocusAndControllers()||!RightAim->IsTracked()||Teleport->IsEngaged()) return false;
     const bool bFoot=State==EExplorerState::OnFoot||State==EExplorerState::Approaching;
     AActor* Target=bFoot?static_cast<AActor*>(Aircraft.Get()):IsValid(Aircraft)?static_cast<AActor*>(Aircraft->Gangway.Get()):nullptr;
@@ -1016,6 +1044,46 @@ bool AVRExplorerCharacter::SelectPointedObject()
     FString Reason;
     const bool Result=State==EExplorerState::Seated&&Aircraft->ToggleGangway(this,Reason);
     OnJourneyPrompt(State,Reason);return Result;
+}
+
+ECockpitControl AVRExplorerCharacter::PickCockpitControl(int32 Hand,FHitResult& Hit,bool GrabsOnly) const
+{
+    if(Hand<0||Hand>1||!IsValid(Aircraft)||!Aircraft->CockpitControls)return ECockpitControl::None;
+    const auto* Aim=Hand==0?LeftAim.Get():RightAim.Get();const auto* Grip=Hand==0?LeftGrip.Get():RightGrip.Get();
+    return Aircraft->CockpitControls->Pick(const_cast<AVRExplorerCharacter*>(this),Aim->GetComponentTransform(),
+        Grip->GetComponentLocation(),CommandThrottle,YawAxis,Hit,GrabsOnly);
+}
+bool AVRExplorerCharacter::SelectCockpitObject(int32 Hand)
+{
+    if(Hand<0||Hand>1||State!=EExplorerState::Seated||!bInputReady||!HasFocusAndControllers()||bGrabbed[Hand])return false;
+    FHitResult Hit;return ActivateCockpitControl(PickCockpitControl(Hand,Hit),Hand);
+}
+bool AVRExplorerCharacter::ActivateCockpitControl(ECockpitControl Control,int32 Hand)
+{
+    if(State!=EExplorerState::Seated||InputEpoch==0||!IsValid(Aircraft)||Hand<0||Hand>1)return false;
+    FString Reason;bool Result=false;
+    switch(Control)
+    {
+    case ECockpitControl::Engine:
+        bCommandEngine=!bCommandEngine;EngineCommandSeconds=0;Result=true;
+        Reason=bCommandEngine?TEXT("Engine starting. Wait for RUNNING and rising RPM. Selecting ENGINE again stops it.")
+            :TEXT("Engine switched off. Select ENGINE to restart.");break;
+    case ECockpitControl::Mooring:Result=Aircraft->ToggleMooring(this,Reason);break;
+    case ECockpitControl::Ramp:Result=Aircraft->ToggleGangway(this,Reason);break;
+    case ECockpitControl::TrimUp:case ECockpitControl::TrimDown:
+        HeldSwitch[Hand]=Control;Reason=USeaplaneCockpitInteractionComponent::Instruction(Control);Result=true;break;
+    case ECockpitControl::Exit:Result=RequestExit();Reason=Result?TEXT("Exiting."):
+        TEXT("Exit needs a stopped, moored aircraft, lowered ramp, engine off and clear space.");break;
+    case ECockpitControl::Recenter:
+        ClearControls();StableSeconds=0;bStableAnchorSet=false;
+        SetState(EExplorerState::SeatedCalibrating,TEXT("Sit comfortably, release the trigger, then confirm your seated position."));FadeTo(1);return true;
+    case ECockpitControl::Throttle:case ECockpitControl::Stick:case ECockpitControl::Rudder:
+        Reason=USeaplaneCockpitInteractionComponent::Instruction(Control);break;
+    default:return false;
+    }
+    OnJourneyPrompt(State,Reason);
+    UE_LOG(LogVRExplorer,Log,TEXT("COCKPIT_SELECT hand=%d control=%s accepted=%d"),Hand,USeaplaneCockpitInteractionComponent::Name(Control),Result);
+    return Result;
 }
 
 void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
@@ -1042,8 +1110,16 @@ void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
     }
     if (State==EExplorerState::Seated&&IsValid(Aircraft))
     {
-        if(LeftAim->IsTracked()&&!bGrabbed[0])LeftPointer->UpdateRay(LeftAim->GetComponentTransform(),nullptr,80);
-        else LeftPointer->Hide();
+        for(int32 I=0;I<2;++I)
+        {
+            auto* Ray=I==0?LeftPointer.Get():Pointer.Get();auto* Aim=I==0?LeftAim.Get():RightAim.Get();
+            FHitResult Hit;const auto Target=(!bGrabbed[I]&&Aim->IsTracked())?PickCockpitControl(I,Hit):ECockpitControl::None;
+            if(bGrabbed[I]||!Aim->IsTracked())Ray->Hide();else Ray->UpdateHitRay(Aim->GetComponentTransform(),Hit,Target!=ECockpitControl::None,150);
+            if(Target!=HoverControl[I]&&Target!=ECockpitControl::None)OnJourneyPrompt(State,USeaplaneCockpitInteractionComponent::Instruction(Target));
+            HoverControl[I]=Target;
+        }
+        if(Aircraft->CockpitControls)Aircraft->CockpitControls->UpdateVisuals(bCommandEngine,CommandThrottle,YawAxis,
+            Aircraft->InputRouter->GetPitchTrimRate(),HoverControl[0],HoverControl[1]);
         SeaplaneFlightTutorial::FProgress Progress;
         FString Reason;
         Progress.bGangwayStowed=!Aircraft->Gangway||Aircraft->Gangway->IsStowedAndClear(Reason);
@@ -1067,9 +1143,9 @@ void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
         {
             FlightFeedbackSeconds = 0;
             const TCHAR* Engine = !bCommandEngine?TEXT("OFF"):Progress.bEngine?TEXT("RUNNING"):Progress.bStartFailed?TEXT("START FAILED"):TEXT("STARTING");
-            const FString Status = FString::Printf(TEXT("Engine %s | RPM %.0f | Power %d%% | Speed %.0f km/h\nL1 throttle: %s | R1 stick: %s | Rudder %+.0f%%"),
+            const FString Status = FString::Printf(TEXT("Engine %s | RPM %.0f | Power %d%% | Speed %.0f km/h\nLeft: %s | Right: %s | Rudder %+.0f%%"),
                 Engine,Telemetry.EngineRpm,FMath::RoundToInt(CommandThrottle*100),Telemetry.AirspeedMps*3.6,
-                bGrabbed[0]?TEXT("HELD"):TEXT("reach + hold"),bGrabbed[1]?TEXT("HELD"):TEXT("reach + hold"),YawAxis*100);
+                USeaplaneCockpitInteractionComponent::Name(HandControl[0]),USeaplaneCockpitInteractionComponent::Name(HandControl[1]),YawAxis*100);
             PromptLayer->ShowTutorial(Status+(TutorialFlightSeconds<15?FString(TEXT("\n"))+SeaplaneFlightTutorial::Text(Step):TEXT("")));
             if (++FlightLogTicks >= 4)
             {
@@ -1079,11 +1155,6 @@ void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
                     Aircraft->InputRouter->GetRoll(),YawAxis,Telemetry.AirspeedMps,Telemetry.ThrustN,Telemetry.bControlsReady,Progress.bMoored,bGrabbed[0],bGrabbed[1]);
             }
         }
-        // The ramp is also an aimed R2 target while seated; physical grabs suppress the ray.
-        const bool Selected=RightAim->IsTracked()&&!bGrabbed[1]&&!bGrabbed[0]
-            &&Pointer->UpdateRay(RightAim->GetComponentTransform(),IsGangwayOperatorReady()?Aircraft->Gangway.Get():nullptr,PointerBoardingReachCm);
-        if(bGrabbed[0]||bGrabbed[1]||!RightAim->IsTracked())Pointer->Hide();
-        if(Selected!=bPointerTargeted){bPointerTargeted=Selected;OnJourneyPrompt(State,Selected?TEXT("R2 - Raise / lower boarding ramp"):TEXT("Follow the flight guide. Look at your controllers to identify the buttons."));}
         return;
     }
     Pointer->Hide();LeftPointer->Hide();PromptLayer->ShowTutorial(TEXT(""));

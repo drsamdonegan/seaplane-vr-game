@@ -15,6 +15,7 @@ public:
     USeaplanePointerComponent();
     virtual void BeginPlay() override;
     bool UpdateRay(const FTransform& Aim, AActor* Target, float RangeCm);
+    void UpdateHitRay(const FTransform& Aim, const FHitResult& Hit, bool bSelected, float RangeCm);
     void Hide();
     void SetIdleColor(const FLinearColor& Color) { IdleColor=Color; }
     static bool TraceSelectable(UWorld* World, AActor* Owner, const FTransform& Aim,
