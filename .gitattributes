@@ -244,3 +244,11 @@ docs/audits/2026-09-07-pine-material-source/*.png filter=lfs diff=lfs merge=lfs 
 docs/audits/2026-09-08-pine-material-native/** -text whitespace=cr-at-eol
 docs/audits/2026-09-08-pine-material-native/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-08-pine-material-native/*.png filter=lfs diff=lfs merge=lfs -text
+
+# Isolated native pine review and exact helper/capture evidence.
+scripts/game/pine_island_preview.* -text whitespace=cr-at-eol
+scripts/game/pine_opacity_control.py -text whitespace=cr-at-eol
+scripts/game/archive_pine_island_review.py -text whitespace=cr-at-eol
+docs/audits/2026-09-08-pine-island-review/** -text whitespace=cr-at-eol
+docs/audits/2026-09-08-pine-island-review/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-08-pine-island-review/*.png filter=lfs diff=lfs merge=lfs -text

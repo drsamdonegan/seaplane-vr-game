@@ -1,0 +1,79 @@
+{
+  "scope": "80m fixed camera, crown ROI vs native hidden-tree control; contrast contribution is not literal geometric coverage or an AAA gate",
+  "image_dimensions": [
+    788,
+    2038,
+    3
+  ],
+  "comparisons": {
+    "source-water-lod0": {
+      "roi_xyxy": [
+        965,
+        338,
+        1090,
+        418
+      ],
+      "pixels_over_10": 1938,
+      "pixels_over_30": 966,
+      "mean_max_rgb_difference": 8.3843,
+      "control_region_mean_difference": 0.2889333333333333,
+      "control_pixels_over_10": 0
+    },
+    "opacity-mip0-control": {
+      "roi_xyxy": [
+        965,
+        338,
+        1090,
+        418
+      ],
+      "pixels_over_10": 2837,
+      "pixels_over_30": 1923,
+      "mean_max_rgb_difference": 17.1608,
+      "control_region_mean_difference": 0.2861111111111111,
+      "control_pixels_over_10": 0
+    },
+    "coverage-water-lod0": {
+      "roi_xyxy": [
+        965,
+        338,
+        1090,
+        418
+      ],
+      "pixels_over_10": 1216,
+      "pixels_over_30": 441,
+      "mean_max_rgb_difference": 4.336,
+      "control_region_mean_difference": 0.0,
+      "control_pixels_over_10": 0
+    },
+    "coverage-v2-water-lod0": {
+      "pixels_over_10": 3249,
+      "pixels_over_30": 2347,
+      "mean_max_rgb_difference": 23.4999,
+      "control_region_mean_difference": 0.28644444444444445,
+      "control_pixels_over_10": 0
+    }
+  },
+  "image_bindings": {
+    "background-water": {
+      "image_sha256": "d8deb612324f596137f31c35bd46ff10263568a0ba3f4db725366ab952c54be4",
+      "capture_sha256": "7b377e1732e04492ffe835fb8da412592460a3dd93793a0ae20cd16434ec0536"
+    },
+    "source-water-lod0": {
+      "image_sha256": "6af03c54696f8a42afffa774b06567e3ec8a54bee5c7f0f7042305e80c688efa",
+      "capture_sha256": "7b377e1732e04492ffe835fb8da412592460a3dd93793a0ae20cd16434ec0536"
+    },
+    "opacity-mip0-control": {
+      "image_sha256": "8f02e26352332aa5b5d7dc6dcd5b576575ca655a22b42ec10f7d5d303b303250",
+      "capture_sha256": "7b377e1732e04492ffe835fb8da412592460a3dd93793a0ae20cd16434ec0536"
+    },
+    "coverage-water-lod0": {
+      "image_sha256": "6f40889fb396dbf340fcf47572c562944078061d7576d8d5be5fd59836f3b96e",
+      "capture_sha256": "7b377e1732e04492ffe835fb8da412592460a3dd93793a0ae20cd16434ec0536"
+    },
+    "coverage-v2-water-lod0": {
+      "image_sha256": "81bd24410c461460a38515bcf2f5b2f3b9aaf45e30d28409ce837c00d6a9ff64",
+      "capture_sha256": "7b377e1732e04492ffe835fb8da412592460a3dd93793a0ae20cd16434ec0536"
+    }
+  },
+  "camera_metadata_equal": true
+}

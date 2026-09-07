@@ -1,0 +1,44 @@
+{
+  "result": "PINE_ISLAND_PARTIAL_IMPROVEMENT_SAVED_UNASSIGNED",
+  "compared": [
+    "rejected pine",
+    "repaired pine",
+    "existing forest asset",
+    "opacity mip0 diagnostic",
+    "two coverage candidates"
+  ],
+  "common_pose": {
+    "xy_cm": [
+      11000,
+      -17000
+    ],
+    "scale": 1.4,
+    "upright_yaw_degrees": 30
+  },
+  "improvement": "Repaired branch silhouettes remove broad flat bark triangles; second opacity candidate increases distant foliage visibility.",
+  "limitations": [
+    "Dark/sparse crown",
+    "LOD3 loses substantial coverage",
+    "Different source tree heights",
+    "Static automatic LOD indices unobserved",
+    "Moving stereo transitions and GPU cost unmeasured",
+    "No forest rollout",
+    "Environment remains below AAA"
+  ],
+  "native_views": [
+    "6m branch",
+    "20m complete crown",
+    "20/40/80m clear distance path",
+    "four forced mesh LODs"
+  ],
+  "excluded": [
+    "repaired-lod0 tilted pose",
+    "old diagonal40/80m cameras below terrain",
+    "12m images with crown top clipped for whole-crown claims"
+  ],
+  "candidate_visual_cycles_used": 2,
+  "maximum_candidate_visual_cycles": 3,
+  "production_rollout": false,
+  "AAA_accepted": false,
+  "parked_EF3_EF4_EF10_unchanged": true
+}

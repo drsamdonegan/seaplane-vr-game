@@ -1,0 +1,19 @@
+{
+  "scope": "Isolate opacity mip filtering with one duplicate foliage material on the owned transient tree, then evaluate a bounded coverage-preserving candidate if the control confirms the cause. No production assignment.",
+  "source_material": "/Game/SeaplaneVR/Environment/PineMaterialParity_V1/M_PineParity_Leaves",
+  "opacity_channel": "R",
+  "original_clip": 0.33000001311302185,
+  "original_scale_mips_for_alpha_coverage": false,
+  "diagnostic_control": "Force only opacity sample to mip0; all geometry, other material inputs and cameras fixed.",
+  "maximum_candidate_visual_cycles": 3,
+  "candidate_visual_cycles_used": 2,
+  "parked_EF3_EF4_EF10_unchanged": true,
+  "diagnostic_material_is_shipping_candidate": false,
+  "exit": "Keep only a visibly improved candidate with source assets untouched, native save/readback and fresh persistence. Broad rollout still needs moving stereo/performance review.",
+  "coverage_threshold": 0.75,
+  "cycle1_result": "REJECTED: mask cutoff threshold coverage preservation reduced distant contrast contribution",
+  "refine_reason": "Native material has alpha-to-coverage disabled, excluding that shader path. Texture.h suggests preservation thresholds0.5-0.9; test0.75 on R while retaining material clip0.33. This is an artistic mip correction, not exact source opacity parity.",
+  "cycle2_result": "SAVED_PARTIAL_IMPROVEMENT_UNASSIGNED",
+  "review_closed": true,
+  "next_scope": "At most64 existing forest poses in a recorded subsequent corrected-pine trial; moving LOD/stereo cost before broad rollout."
+}
