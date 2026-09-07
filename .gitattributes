@@ -7,6 +7,8 @@ artifacts/environment/pine-cluster-source-v*/textures/*.png filter=lfs diff=lfs 
 docs/audits/2026-09-08-pine-cluster-source/** -text whitespace=cr-at-eol
 docs/audits/2026-09-08-pine-cluster-source/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-08-pine-cluster-source/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-08-pine-cluster-native/** -text whitespace=cr-at-eol
+docs/audits/2026-09-08-pine-cluster-native/*.zip filter=lfs diff=lfs merge=lfs -text
 # Existing tracked binaries require an explicit, reviewed migration; this policy
 # prevents new Unreal/game artifacts from entering normal Git object storage.
 *.blend filter=lfs diff=lfs merge=lfs -text

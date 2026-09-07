@@ -1,0 +1,35 @@
+{
+  "phase": "PREPARED_UNASSIGNED",
+  "source_directory": "artifacts/environment/pine-cluster-source-v2",
+  "source_manifest_sha256": "bf253fee86c945fca3afbc2a91a74d3e79c2cb3df08f9a5ebd1845dbc3ae4d87",
+  "destination": "/Game/SeaplaneVR/Environment/PineCluster_V2",
+  "asset_name": "SM_PineCluster_B",
+  "material_name": "M_PineCluster_Leaves",
+  "baseline_world": "gates/mcp/pine-forest-save-1/world-after.json.gz",
+  "baseline_world_sha256": "c6c725f2f1ddd591dc83ae97f461ee2cb4a43570a31f8caf77bd06c99e66e0da",
+  "base_mesh": "/Game/SeaplaneVR/Environment/PineMaterialParity_V1/SM_PineMaterial_B",
+  "near_leaves": "/Game/SeaplaneVR/Environment/PineForestTrial_V1/M_PineForest_Leaves",
+  "tint": [
+    0.55,
+    0.78,
+    0.48
+  ],
+  "opacity_clip": 0.33,
+  "alpha_coverage_threshold": 0.33,
+  "lod_screens": [
+    1.0,
+    0.4,
+    0.15,
+    0.05
+  ],
+  "scope": "Unassigned native source preparation only. No scene placement or visual cycle. Existing64tree trial remains2/3.",
+  "preflight_run_id": "pine-cluster-inspect-3",
+  "native_scene_mutations_allowed": false,
+  "prepared_package_sha256": {
+    "SeaplaneVR/Environment/PineCluster_V2/M_PineCluster_Leaves.uasset": "48c3e7a8ab49e6f92d9e25b7729ca5b230d5af40ebe1a6f5e63b97109114d94d",
+    "SeaplaneVR/Environment/PineCluster_V2/SM_PineCluster_B.uasset": "f941a43c04681344caa221d7317595821b3c53e1d1f83cb4f256c39fbd56910c",
+    "SeaplaneVR/Environment/PineCluster_V2/T_PineCluster_base.uasset": "5bba46fe0e66d25a452773c1b966dd51dd9aaa841f8a69ed7d25f2287ed53096",
+    "SeaplaneVR/Environment/PineCluster_V2/T_PineCluster_normal.uasset": "143d485db335520bf28ed715677ec3b91576e7b146e720a56d3fb088ff9ae822",
+    "SeaplaneVR/Environment/PineCluster_V2/T_PineCluster_packed.uasset": "da0736f9ac6c2cae269cceec90513e2389c4f377a5e97134eb142f0df02c6082"
+  }
+}
