@@ -1,0 +1,1025 @@
+{
+  "files": {
+    "docs/audits/2026-09-08-shore-cost/DECISIONS.md": {
+      "bytes": 2721,
+      "sha256": "e90a700187d236a3bc4026d0544ccb3962528d3deffc8ff3a3405d09f64ff0cc"
+    },
+    "gates/mcp/shore-cost-boarding-1/result.json": {
+      "bytes": 1699719,
+      "sha256": "ad7e8f417179f4b0de5c54c5737fd26091bdc8f22ab47815b5b6cdd3ec1a9718"
+    },
+    "gates/mcp/shore-cost-boarding-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "76632bc25fa3f1f6427216e6e92ea95641e5c23d7077924f8bfb7c787dc77250"
+    },
+    "gates/mcp/shore-cost-boarding-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "76632bc25fa3f1f6427216e6e92ea95641e5c23d7077924f8bfb7c787dc77250"
+    },
+    "gates/mcp/shore-cost-inspect-1/result.json": {
+      "bytes": 173057,
+      "sha256": "cdd3d3e21bc705a332e9b988897f1fc6eaf2fe5998da9b07b6001cca8cc5986e"
+    },
+    "gates/mcp/shore-cost-inspect-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "76632bc25fa3f1f6427216e6e92ea95641e5c23d7077924f8bfb7c787dc77250"
+    },
+    "gates/mcp/shore-cost-pier-1/result.json": {
+      "bytes": 2349549,
+      "sha256": "028e2fb4e1a9b93d0b648003b7ca424dbbf505c501a47ba267ad9df98e7d9aef"
+    },
+    "gates/mcp/shore-cost-pier-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "76632bc25fa3f1f6427216e6e92ea95641e5c23d7077924f8bfb7c787dc77250"
+    },
+    "gates/mcp/shore-cost-pier-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "76632bc25fa3f1f6427216e6e92ea95641e5c23d7077924f8bfb7c787dc77250"
+    },
+    "gates/mcp/shore-motion-1/capture-times.json": {
+      "bytes": 22138,
+      "sha256": "24e084cee3ce74cba096a07f3bc92b88367ab4d28d87365b5869e961b59cc7dd"
+    },
+    "gates/mcp/shore-motion-1/native-000.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-000.png": {
+      "bytes": 2358324,
+      "sha256": "fea275f45df7e1489a021a832943d5aae40bcd5b58d7ad915a6d98dd801ce30c"
+    },
+    "gates/mcp/shore-motion-1/native-001.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-001.png": {
+      "bytes": 2358473,
+      "sha256": "dcc09ccbbd58dfdf7ec923f809d7b11e82e87cd2f87e4e0b27bb29bacfd9271b"
+    },
+    "gates/mcp/shore-motion-1/native-002.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-002.png": {
+      "bytes": 2358392,
+      "sha256": "9fed0f77ad46a59a402444c8f50f591e441ddaeb07cae77a4609b563effd6c16"
+    },
+    "gates/mcp/shore-motion-1/native-003.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-003.png": {
+      "bytes": 2357942,
+      "sha256": "d7350ea1ba3254c39052b991f3bb46367872a5438cb6911daae7196145821703"
+    },
+    "gates/mcp/shore-motion-1/native-004.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-004.png": {
+      "bytes": 2357344,
+      "sha256": "345b9f84c4fdb50f7a074ada60e281581f946bef51d0324b394cedb7c6b2f001"
+    },
+    "gates/mcp/shore-motion-1/native-005.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-005.png": {
+      "bytes": 2358467,
+      "sha256": "3d0d97631c5ebfe13be085c9e096cf731974bb6f141ee9554b400d8cd368a5e3"
+    },
+    "gates/mcp/shore-motion-1/native-006.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-006.png": {
+      "bytes": 2357523,
+      "sha256": "ee61d146200b49cbd66714cf44043cda3bd1df2c909e0402cb4e3e1c46b2d083"
+    },
+    "gates/mcp/shore-motion-1/native-007.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-007.png": {
+      "bytes": 2357060,
+      "sha256": "5cbc0c8e426a73a6195c5f9557a5f9560a3bcd7bc25d07b5a4256d7dd7d95661"
+    },
+    "gates/mcp/shore-motion-1/native-008.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-008.png": {
+      "bytes": 2358383,
+      "sha256": "a198cd824308c0676f1b972e8bcfc67669a371daaf058da7eaf57ccc793b1fd3"
+    },
+    "gates/mcp/shore-motion-1/native-009.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-009.png": {
+      "bytes": 2358234,
+      "sha256": "c388d9a346cadfc19ec33e1725615289c72700ef82a67fc883502087869821ab"
+    },
+    "gates/mcp/shore-motion-1/native-010.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-010.png": {
+      "bytes": 2357872,
+      "sha256": "ef8a8f2689f988f0c103196fe494a8310e165115ea11652c6da477bbef2f0fd0"
+    },
+    "gates/mcp/shore-motion-1/native-011.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-011.png": {
+      "bytes": 2357953,
+      "sha256": "c4c1cdcdc9a2eb51a3bc0c2d7ec2b0a4c644a91989606522abce0bfce7df1450"
+    },
+    "gates/mcp/shore-motion-1/native-012.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-012.png": {
+      "bytes": 2357536,
+      "sha256": "81e749506ac3c973b4425a02f46b7f420c54eacac48a755afb78dd99d03c832a"
+    },
+    "gates/mcp/shore-motion-1/native-013.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-013.png": {
+      "bytes": 2357410,
+      "sha256": "9c81517e15b1feff9b88d324350813b0c117c2bfbe449bf27bc81693a483fd49"
+    },
+    "gates/mcp/shore-motion-1/native-014.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-014.png": {
+      "bytes": 2358453,
+      "sha256": "759f5e968d051ccfd5a05cc4b42167efcf684a82c20656472680ac8c16c5f1d3"
+    },
+    "gates/mcp/shore-motion-1/native-015.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-015.png": {
+      "bytes": 2357707,
+      "sha256": "a559f02375c04ffab07d0c262a0f669ba566ed7a39e0460860409203a7654752"
+    },
+    "gates/mcp/shore-motion-1/native-016.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-016.png": {
+      "bytes": 2357759,
+      "sha256": "cb1f9f36942ba6b7f3f19ba62ff2a9bea1d42d3f31e95fa9a8a86bd5f6d0a4f1"
+    },
+    "gates/mcp/shore-motion-1/native-017.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-017.png": {
+      "bytes": 2356982,
+      "sha256": "f6b9c718d39ea09821ca5eb9883c8770ac6555f02c328ba55d706e43ce869c23"
+    },
+    "gates/mcp/shore-motion-1/native-018.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-018.png": {
+      "bytes": 2357882,
+      "sha256": "8c56556a241730b96f321eae8afc28902c2aa22eb4e60defcd9df63daa199738"
+    },
+    "gates/mcp/shore-motion-1/native-019.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-019.png": {
+      "bytes": 2357896,
+      "sha256": "9b108fbf7472fced54598319f34cc1ad5ba5d222c4b30100c9dd056647176289"
+    },
+    "gates/mcp/shore-motion-1/native-020.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-020.png": {
+      "bytes": 2356973,
+      "sha256": "c8dfbd41672ac7b1e176128989366730b0781968b61c8907991ecf556e43daa9"
+    },
+    "gates/mcp/shore-motion-1/native-021.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-021.png": {
+      "bytes": 2357174,
+      "sha256": "8217fe92f17098a444b471091fff83df017b7bbe398750db22a206b45730475d"
+    },
+    "gates/mcp/shore-motion-1/native-022.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-022.png": {
+      "bytes": 2357781,
+      "sha256": "3838bf819c999cce42a4b8c373ef4ddfc7bcf9b5e74fd32ce170b71371dd1877"
+    },
+    "gates/mcp/shore-motion-1/native-023.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-023.png": {
+      "bytes": 2358075,
+      "sha256": "e8c0f7d1a834e46781beef50223e8560f0e7f706e63e14dce18005ab2a7a46d1"
+    },
+    "gates/mcp/shore-motion-1/native-024.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-024.png": {
+      "bytes": 2357412,
+      "sha256": "981481185825576a0a14672b1a0c078d205ec7a5d0d37669dd72b91852415f81"
+    },
+    "gates/mcp/shore-motion-1/native-025.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-025.png": {
+      "bytes": 2357218,
+      "sha256": "27490868c7fc5f7299955639024ddea36a63a24c03845711ed1e4a4ee1a3386a"
+    },
+    "gates/mcp/shore-motion-1/native-026.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-026.png": {
+      "bytes": 2357694,
+      "sha256": "547beec8d174fab85b051686ea2421bbefd76f3e2aee11f33b163373ab254c44"
+    },
+    "gates/mcp/shore-motion-1/native-027.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-027.png": {
+      "bytes": 2358264,
+      "sha256": "ac25441f384f7faef58eaf25dc8a11b87c2dacfff0e6faeeaf7d63c866fa9584"
+    },
+    "gates/mcp/shore-motion-1/native-028.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-028.png": {
+      "bytes": 2358251,
+      "sha256": "294ae79c176f593cee266758f366603cf11d101c0cee4297d077b69fbc0e3130"
+    },
+    "gates/mcp/shore-motion-1/native-029.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-029.png": {
+      "bytes": 2357392,
+      "sha256": "7085fed31797359c0957b92167e343495c01e55d3256c39f34f68f06bfd282f8"
+    },
+    "gates/mcp/shore-motion-1/native-030.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-030.png": {
+      "bytes": 2357987,
+      "sha256": "ebbafb7d48c947a4cc1e2a3dd7aa62760d6a87ac3362e064e0a8daf1e263f195"
+    },
+    "gates/mcp/shore-motion-1/native-031.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-031.png": {
+      "bytes": 2357164,
+      "sha256": "a6350201a9e6f1bf137189d737e0dc2fcd300b651c91719a2c880594cae1937e"
+    },
+    "gates/mcp/shore-motion-1/native-032.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-032.png": {
+      "bytes": 2357938,
+      "sha256": "fedb0ecdc790add0aea16f86d696ae7ef935ed09961eaad5b0ac37109b8f3edc"
+    },
+    "gates/mcp/shore-motion-1/native-033.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-033.png": {
+      "bytes": 2357430,
+      "sha256": "8298620558918126704be76269da63edb08acf84e09d0b083ea47fd53d4b11de"
+    },
+    "gates/mcp/shore-motion-1/native-034.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-034.png": {
+      "bytes": 2357461,
+      "sha256": "48b7a2110a80474249091fd6052bee80321ed8510caaff615d38c076a65b29eb"
+    },
+    "gates/mcp/shore-motion-1/native-035.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-035.png": {
+      "bytes": 2357153,
+      "sha256": "bef68fba6557228b6186fb2410d5ebc2045ffa9b9828286453c60e3df55f01b6"
+    },
+    "gates/mcp/shore-motion-1/native-036.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-036.png": {
+      "bytes": 2357301,
+      "sha256": "4a2c39f70166667cc46d84c99750db39227231168d6b4aa76230ab3bc8acb9ac"
+    },
+    "gates/mcp/shore-motion-1/native-037.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-037.png": {
+      "bytes": 2357769,
+      "sha256": "020b81ba6f9e9f9bdc3c695cbf41c17c449b7585b3c59ee70768185b3ae20f69"
+    },
+    "gates/mcp/shore-motion-1/native-038.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-038.png": {
+      "bytes": 2358039,
+      "sha256": "f187396560c1e6409f208d1a8858e96ef3d1b909c7fa8b45c79107c568015c41"
+    },
+    "gates/mcp/shore-motion-1/native-039.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-039.png": {
+      "bytes": 2358423,
+      "sha256": "cde637bda43ee1e21be613486e1bf7fbd52fdc661d509aa5ae6eb5793c3d4104"
+    },
+    "gates/mcp/shore-motion-1/native-040.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-040.png": {
+      "bytes": 2357233,
+      "sha256": "5dc418fb4ae3384b53d5adf7fc6c8cf189b7c616d286d7a22f15550b86d78dbe"
+    },
+    "gates/mcp/shore-motion-1/native-041.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-041.png": {
+      "bytes": 2357375,
+      "sha256": "01a6d63fb601648670f2367e417c06d9eaeaa1116b3a0cc1f1eb9505e19c72ab"
+    },
+    "gates/mcp/shore-motion-1/native-042.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-042.png": {
+      "bytes": 2357640,
+      "sha256": "48fc08a160f09b1980df16a3538ba4ae7b478e44a4dd63d932fc6012dd35e2d4"
+    },
+    "gates/mcp/shore-motion-1/native-043.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-043.png": {
+      "bytes": 2358245,
+      "sha256": "43ef4e8c62d93bf8e4d209876ac4ca8b4e8f899f4fdd149044ba7a6f9d3c152e"
+    },
+    "gates/mcp/shore-motion-1/native-044.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-044.png": {
+      "bytes": 2357843,
+      "sha256": "3b44982f25f1656cb9eef1239a4073bf9bc4b3919e4f1583037cbf8081da038f"
+    },
+    "gates/mcp/shore-motion-1/native-045.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-045.png": {
+      "bytes": 2357130,
+      "sha256": "1951fb38d770ced38903bfaab7953f2fe995d5cbc287b0cad5aad10400d05a48"
+    },
+    "gates/mcp/shore-motion-1/native-046.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-046.png": {
+      "bytes": 2357163,
+      "sha256": "30a767872b1222c5505075f167475a9bee9fadaf9bab8ac1ba4699ecf6ebec54"
+    },
+    "gates/mcp/shore-motion-1/native-047.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-047.png": {
+      "bytes": 2356662,
+      "sha256": "62134bb89c2789f150b204a4c48d02c6092d3b94664db6d22adea0de4b2887da"
+    },
+    "gates/mcp/shore-motion-1/native-048.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-048.png": {
+      "bytes": 2356918,
+      "sha256": "d0f929b391eae1cb31e39e070b6562386622fab220bb217ce4bd0e6446c35c2e"
+    },
+    "gates/mcp/shore-motion-1/native-049.json": {
+      "bytes": 358,
+      "sha256": "7b68479f4b54d9a0b08a0ac063b4c15c9d69254b1003ab0aba66ba05072be290"
+    },
+    "gates/mcp/shore-motion-1/native-049.png": {
+      "bytes": 2357874,
+      "sha256": "31d1195b409562522cbf7aa196b3cdeae6e1ab83d6c7766dedc1517459c0e290"
+    },
+    "gates/mcp/shore-motion-1/result.json": {
+      "bytes": 160413,
+      "sha256": "dc794b9619c05f5583b347989327ce1f8be38776757d017b0daf21d3dfd2b978"
+    },
+    "gates/mcp/shore-motion-1/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "76632bc25fa3f1f6427216e6e92ea95641e5c23d7077924f8bfb7c787dc77250"
+    },
+    "gates/mcp/shore-motion-1/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "76632bc25fa3f1f6427216e6e92ea95641e5c23d7077924f8bfb7c787dc77250"
+    },
+    "gates/mcp/shore-motion-2/capture-times.json": {
+      "bytes": 26127,
+      "sha256": "da6cb44e5ce5246840fd1dd65ccaf2496eb50e8928436d288b171fd8fcdd6948"
+    },
+    "gates/mcp/shore-motion-2/native-000.json": {
+      "bytes": 421,
+      "sha256": "3cb1a9334f5bb9db9983ed56268d30a74e63de44a2354c39ccc5f4675439517e"
+    },
+    "gates/mcp/shore-motion-2/native-000.png": {
+      "bytes": 2868886,
+      "sha256": "20a0ed9711d1240a6259e0b564ba7702e6b8000a75c4ead5901208820522a38f"
+    },
+    "gates/mcp/shore-motion-2/native-001.json": {
+      "bytes": 420,
+      "sha256": "aa7c15f6def80da1700d7a3cc9ce8f419f0fd667eb0aa14697beaa7fc0e0fde4"
+    },
+    "gates/mcp/shore-motion-2/native-001.png": {
+      "bytes": 2868385,
+      "sha256": "636645b7e2ef81f3f1235d97769540ceda7ebbf3150f969f126a2e2634964223"
+    },
+    "gates/mcp/shore-motion-2/native-002.json": {
+      "bytes": 401,
+      "sha256": "47e6ae64723f2537f64924c969de7d095f620ab72e47ec75ef02d62340c95a7f"
+    },
+    "gates/mcp/shore-motion-2/native-002.png": {
+      "bytes": 2871900,
+      "sha256": "0dfc703ba284d25bbeaaa7ed02beb2fea00411ab316d17534a76dab4734204d3"
+    },
+    "gates/mcp/shore-motion-2/native-003.json": {
+      "bytes": 418,
+      "sha256": "4c88c249fd85f61580a7615580b138f2d1df9652fcde1ec442b96b0ed1b32390"
+    },
+    "gates/mcp/shore-motion-2/native-003.png": {
+      "bytes": 2871698,
+      "sha256": "35af2746d5dfe9a33b80f07ce1c07416db698aad3057ce37d77de2295f39446a"
+    },
+    "gates/mcp/shore-motion-2/native-004.json": {
+      "bytes": 420,
+      "sha256": "914a3cc60d2b36f4c87b6ed41d67697047a4a9240261715922feb66bcb570d03"
+    },
+    "gates/mcp/shore-motion-2/native-004.png": {
+      "bytes": 2866448,
+      "sha256": "a29761794cf4ecd0b62973a0f8e744b74b1c729ce8e2c3b82373bad5a9b7a1ab"
+    },
+    "gates/mcp/shore-motion-2/native-005.json": {
+      "bytes": 423,
+      "sha256": "ff7d6bf4546e37766505090336ccdccd0589480c5c9ad21b2b3c20a7ccb8f061"
+    },
+    "gates/mcp/shore-motion-2/native-005.png": {
+      "bytes": 2864531,
+      "sha256": "22f0b308f86bb9266522bd8034199ae0afd4b70fe965ba02008371c91fd4a3a3"
+    },
+    "gates/mcp/shore-motion-2/native-006.json": {
+      "bytes": 401,
+      "sha256": "2efdee34b0571612d5acdb836b5e9baa680916ffb6e4787177df7a1a77d7c523"
+    },
+    "gates/mcp/shore-motion-2/native-006.png": {
+      "bytes": 2866302,
+      "sha256": "7b14365ba5ab30f2c00bdf90a406c57490a91888800e26d2b1d43fabf229755a"
+    },
+    "gates/mcp/shore-motion-2/native-007.json": {
+      "bytes": 399,
+      "sha256": "9b90866c8e7daa796fec9babd04e4334a8ec49662e8d8506d1a654101e074ada"
+    },
+    "gates/mcp/shore-motion-2/native-007.png": {
+      "bytes": 2874338,
+      "sha256": "b5a073ed4405fcb01a6a5ab7cb57f010cb6539278275ff5e099c670a4e950b3f"
+    },
+    "gates/mcp/shore-motion-2/native-008.json": {
+      "bytes": 403,
+      "sha256": "bf15a37a512abe8ca764fcd7b3c10cf5e3f63ce4f1d7bf8218d14779849ab790"
+    },
+    "gates/mcp/shore-motion-2/native-008.png": {
+      "bytes": 2887067,
+      "sha256": "8b469da97630be4781323228c02f9551c8f058f6de91b6334f5a26c902c5bb72"
+    },
+    "gates/mcp/shore-motion-2/native-009.json": {
+      "bytes": 424,
+      "sha256": "139d56b59653a70ad7e3127cb5f12869bd8e0c1027f55dd4841f42824fceef7b"
+    },
+    "gates/mcp/shore-motion-2/native-009.png": {
+      "bytes": 2902373,
+      "sha256": "0f715633058bd2b49708226d6b2674d443b5dcbd95e356bdf7d640ededb5c828"
+    },
+    "gates/mcp/shore-motion-2/native-010.json": {
+      "bytes": 423,
+      "sha256": "8fee26a73ed7eb6ba7a2c0b0f421fca9fdff646a79972dbdc684153201fd3736"
+    },
+    "gates/mcp/shore-motion-2/native-010.png": {
+      "bytes": 2918103,
+      "sha256": "7eb13a5e413448b28cd244b244ef1338bc1083090dc55915ac9ed490f35273a1"
+    },
+    "gates/mcp/shore-motion-2/native-011.json": {
+      "bytes": 423,
+      "sha256": "7c07c29f041d7caff9cc096f99ccd7655c3589ecea6234dd29ebb6b9b5d36c64"
+    },
+    "gates/mcp/shore-motion-2/native-011.png": {
+      "bytes": 2930908,
+      "sha256": "8daaae0c8c46053e36ba88f489f745297e7e0fd4b31de7f6a7e85d01d50ce654"
+    },
+    "gates/mcp/shore-motion-2/native-012.json": {
+      "bytes": 403,
+      "sha256": "846cab258be04e2c81ac637db4739ba4f256c8ded0ed237e54e8a38b093dd172"
+    },
+    "gates/mcp/shore-motion-2/native-012.png": {
+      "bytes": 2936784,
+      "sha256": "d8d81dc30f6a6078a62a0492406d3d814064d916d7fa2c78ffb802bac69426c9"
+    },
+    "gates/mcp/shore-motion-2/native-013.json": {
+      "bytes": 421,
+      "sha256": "a8b1ceca6b82cdb08335912e71e8cd5431a7ba3173637409679a54d925367c87"
+    },
+    "gates/mcp/shore-motion-2/native-013.png": {
+      "bytes": 2938855,
+      "sha256": "49a0d020ce111b3c2926c5de1f97eda56d96e60815f6f2667412b5287cb93383"
+    },
+    "gates/mcp/shore-motion-2/native-014.json": {
+      "bytes": 422,
+      "sha256": "5cd78f3b0e9b3977fba15249cd353a1851197920bb49cb2b0865277a9d4702c5"
+    },
+    "gates/mcp/shore-motion-2/native-014.png": {
+      "bytes": 2940067,
+      "sha256": "7afa13de6ecb91d0955b95a5a93a0db28297f3188823bba994b6b577d6edb86d"
+    },
+    "gates/mcp/shore-motion-2/native-015.json": {
+      "bytes": 421,
+      "sha256": "d65a2049638f4dae3bea23267c39fe6f308f8ac8acc6c8f47f91d4f892ac9559"
+    },
+    "gates/mcp/shore-motion-2/native-015.png": {
+      "bytes": 2953215,
+      "sha256": "dfd34e7fa5a6fd5460599db19498174da071103e9b68356c072f97ad283945c1"
+    },
+    "gates/mcp/shore-motion-2/native-016.json": {
+      "bytes": 424,
+      "sha256": "4814d2a0c0da60e282179f788a270c002648da263b0b4027b6d921fc3108179d"
+    },
+    "gates/mcp/shore-motion-2/native-016.png": {
+      "bytes": 2961400,
+      "sha256": "3062378c460d23e6323a532a878b06872bf1376ebeea707cdba01ee9ff845524"
+    },
+    "gates/mcp/shore-motion-2/native-017.json": {
+      "bytes": 425,
+      "sha256": "5f310edf3c78bad181390490602a916ce9cd8bc397a073cf20f04e958b015f9d"
+    },
+    "gates/mcp/shore-motion-2/native-017.png": {
+      "bytes": 2956096,
+      "sha256": "9e6d0c5295d641eb651302e307e852d39be386558048f567e4f2b39cda6afe7f"
+    },
+    "gates/mcp/shore-motion-2/native-018.json": {
+      "bytes": 423,
+      "sha256": "b422e9575edf228f466e355c11def064da0d365310d90aebce5f69d64414fe30"
+    },
+    "gates/mcp/shore-motion-2/native-018.png": {
+      "bytes": 2948975,
+      "sha256": "1c2077f008a6dc54e6a6dc76af2c408949b923b00e79418d6cbd6690f958013b"
+    },
+    "gates/mcp/shore-motion-2/native-019.json": {
+      "bytes": 403,
+      "sha256": "7ee283f2eee136ddc4371a3fbd89b1044b4e3e409ecd188cbd609009740b8978"
+    },
+    "gates/mcp/shore-motion-2/native-019.png": {
+      "bytes": 2934269,
+      "sha256": "58f0b938d3caf94f600855c6dc08946bd2484f000e2396d3a89986934596842e"
+    },
+    "gates/mcp/shore-motion-2/native-020.json": {
+      "bytes": 401,
+      "sha256": "eeda44a308910aa46aab4e24778db93692ea6c1878ecc7f056e88be5eaa2b792"
+    },
+    "gates/mcp/shore-motion-2/native-020.png": {
+      "bytes": 2917068,
+      "sha256": "830f2f1ea8f281da3d420176f40b683a04573e0e71e8f6383fa12414b1e13211"
+    },
+    "gates/mcp/shore-motion-2/native-021.json": {
+      "bytes": 424,
+      "sha256": "be58b531bb171484941ce047118165394c396bf71b2aaf88bbd1ed0b17413391"
+    },
+    "gates/mcp/shore-motion-2/native-021.png": {
+      "bytes": 2894434,
+      "sha256": "9e6a94735a9f4bb49dd45d9780d9e60b5e770f0a9f7f4081494e767f0e2fda52"
+    },
+    "gates/mcp/shore-motion-2/native-022.json": {
+      "bytes": 402,
+      "sha256": "ac2f7f8c5a534fc3c26591e74454fd203ec2b21396a81fd4b5c78e0cefd783ba"
+    },
+    "gates/mcp/shore-motion-2/native-022.png": {
+      "bytes": 2873417,
+      "sha256": "13cb76e04b8ed58f6acfe0d2cd04504b10157af19f4c70bf1a43258c3b5c97e7"
+    },
+    "gates/mcp/shore-motion-2/native-023.json": {
+      "bytes": 403,
+      "sha256": "d08c4e07c98a237b06e0be902198adaa352dc704afcd2e53f148ac53742b020f"
+    },
+    "gates/mcp/shore-motion-2/native-023.png": {
+      "bytes": 2849157,
+      "sha256": "69b016d6b406258b9dfe910bcfe4f780d265e0e902b13fcd683d67282d5c38ba"
+    },
+    "gates/mcp/shore-motion-2/native-024.json": {
+      "bytes": 402,
+      "sha256": "b58a29387c235c9f92b8eeeb52177608b599788e0f9477b357d1f7539aa693e0"
+    },
+    "gates/mcp/shore-motion-2/native-024.png": {
+      "bytes": 2828607,
+      "sha256": "4a9345db49035f2462e3f8dfb8aeae127a85170fff977716da123d0ff63aac6c"
+    },
+    "gates/mcp/shore-motion-2/native-025.json": {
+      "bytes": 423,
+      "sha256": "89cffef324e7b7d4f4cfa02e42078324bb4d7cd0e748773033501b19d885de89"
+    },
+    "gates/mcp/shore-motion-2/native-025.png": {
+      "bytes": 2808747,
+      "sha256": "4932188d82abb104c6e017e95f2a5c9296b748041cd839c5147e6d09925a1aad"
+    },
+    "gates/mcp/shore-motion-2/native-026.json": {
+      "bytes": 425,
+      "sha256": "a3eff55395f8006cff65b5c965730b339d5aac7a37c59c2c19e24fbf7dac2fce"
+    },
+    "gates/mcp/shore-motion-2/native-026.png": {
+      "bytes": 2775365,
+      "sha256": "05df5b8f4bed8912471e0d11a3fd13edcc0b1e32bf5a42e7ed51cfca1f6c6844"
+    },
+    "gates/mcp/shore-motion-2/native-027.json": {
+      "bytes": 423,
+      "sha256": "0b1fad9938ba91f5d8e5c736a0325748732c60619e9892c51dfbfd340bda9d77"
+    },
+    "gates/mcp/shore-motion-2/native-027.png": {
+      "bytes": 2750097,
+      "sha256": "b9a7f505a13a649e787643b3a340a823b4429ef4cd39e1ad8808f0ae35eef781"
+    },
+    "gates/mcp/shore-motion-2/native-028.json": {
+      "bytes": 423,
+      "sha256": "e0a1820ba68554ed6119ed8c9b310f1399225f785ce9bd33d18bdb326edab274"
+    },
+    "gates/mcp/shore-motion-2/native-028.png": {
+      "bytes": 2721663,
+      "sha256": "dbcac3097c795dfe987a581df6ef9f305453ceb9e4c711ce48b2a0fe54987659"
+    },
+    "gates/mcp/shore-motion-2/native-029.json": {
+      "bytes": 403,
+      "sha256": "19a441585ab6e6fea8322bc61287688135abafb7edb67f28158ec1d91a57ca31"
+    },
+    "gates/mcp/shore-motion-2/native-029.png": {
+      "bytes": 2695392,
+      "sha256": "601c64077b844f19ed9400477905350e038f40c9dc5f0ae705daeb2a22264d74"
+    },
+    "gates/mcp/shore-motion-2/native-030.json": {
+      "bytes": 423,
+      "sha256": "82b05bcea52c839c2fafaac80b673325423a589e9948de7f8788732cc5979fd0"
+    },
+    "gates/mcp/shore-motion-2/native-030.png": {
+      "bytes": 2661557,
+      "sha256": "3fbae5d30a8612348c16acd5bab813a681324c850db2fc604b5c0c8516499184"
+    },
+    "gates/mcp/shore-motion-2/native-031.json": {
+      "bytes": 422,
+      "sha256": "2ecbf29ec2936667d9e3cbdf4e1b8b3c78643d57f9e38d3ac3ec994cff73a8f0"
+    },
+    "gates/mcp/shore-motion-2/native-031.png": {
+      "bytes": 2627145,
+      "sha256": "f64f311d108c75dba1c99b57b04c882c6b785c240fe2d7b7dcb8066a8805cded"
+    },
+    "gates/mcp/shore-motion-2/native-032.json": {
+      "bytes": 425,
+      "sha256": "1caecfce5a2f56439bfc8e424abe0db3465e4a37b83306b5061be875ba4c5bf2"
+    },
+    "gates/mcp/shore-motion-2/native-032.png": {
+      "bytes": 2582702,
+      "sha256": "d2c80bab7e4e1c1350fbc5084fe48e5fa3a116d466e67f3dc79b3405697687e2"
+    },
+    "gates/mcp/shore-motion-2/native-033.json": {
+      "bytes": 424,
+      "sha256": "7b19419cf6fca34712efa6362ffa807640196c6e8bc72d58341be596f0b171c5"
+    },
+    "gates/mcp/shore-motion-2/native-033.png": {
+      "bytes": 2530969,
+      "sha256": "5da1690aa0dec4e0bec23b4c27dd118f8431780c5272fc611a3d13689baa2697"
+    },
+    "gates/mcp/shore-motion-2/native-034.json": {
+      "bytes": 404,
+      "sha256": "762914e3449c713cdcc687d457a117e35778376f937b9fe9c7d29ad24aa53ea4"
+    },
+    "gates/mcp/shore-motion-2/native-034.png": {
+      "bytes": 2482178,
+      "sha256": "4f3fdde42d67f2714b8848040c3096f45f117d342f36e62c1d584a5019597e43"
+    },
+    "gates/mcp/shore-motion-2/native-035.json": {
+      "bytes": 428,
+      "sha256": "36f33e82ca826f8b1e4addfc70568ddac2f6568d28cff0fb6758c62edc3c3e83"
+    },
+    "gates/mcp/shore-motion-2/native-035.png": {
+      "bytes": 2444530,
+      "sha256": "1a7fb2f612041006efcb0930d599887448109200f1d007a955c319df9ef611e8"
+    },
+    "gates/mcp/shore-motion-2/native-036.json": {
+      "bytes": 425,
+      "sha256": "24f14e25a47dd56684209f38ff081e9b93332757b5ef3a344650a40cea2d1124"
+    },
+    "gates/mcp/shore-motion-2/native-036.png": {
+      "bytes": 2417012,
+      "sha256": "f828f01420abcab1252386785f0d00558bebf540e622f397d73e2e6ec41163b3"
+    },
+    "gates/mcp/shore-motion-2/native-037.json": {
+      "bytes": 401,
+      "sha256": "3c3e7f4645cb3365a8625f6ee4bd0d08193c8c1575348efa646150c1c25380fb"
+    },
+    "gates/mcp/shore-motion-2/native-037.png": {
+      "bytes": 2391619,
+      "sha256": "d178d77f8663ec1b82640f2a70bda3835be09afeb88371620b4c45dd89532eac"
+    },
+    "gates/mcp/shore-motion-2/native-038.json": {
+      "bytes": 401,
+      "sha256": "19468952d4b141f0643b95e2e0e07338cfca605960934b6c49c997136b8c9d04"
+    },
+    "gates/mcp/shore-motion-2/native-038.png": {
+      "bytes": 2363356,
+      "sha256": "1642f9b3565971e7cca8eb8e09421cbb36dc72ed804827c7de575c62fe0e9aac"
+    },
+    "gates/mcp/shore-motion-2/native-039.json": {
+      "bytes": 424,
+      "sha256": "59d5a79627f6ff6cce1386ad43f5d6097971e5692d13d0f6670b71b73774f487"
+    },
+    "gates/mcp/shore-motion-2/native-039.png": {
+      "bytes": 2348167,
+      "sha256": "e16b666d750e98a472fd535992cb1778b16a6be1df63625aada4ddf504916e73"
+    },
+    "gates/mcp/shore-motion-2/native-040.json": {
+      "bytes": 404,
+      "sha256": "018841c9583f3b451c432955fa3273bee89dd113f07f331ea04502479a89d6e1"
+    },
+    "gates/mcp/shore-motion-2/native-040.png": {
+      "bytes": 2344990,
+      "sha256": "174329c5888dcdb10a0d07325b9241fa7259482ad8f68e3ab3b765669c17ce5a"
+    },
+    "gates/mcp/shore-motion-2/native-041.json": {
+      "bytes": 427,
+      "sha256": "2bb89054aa8e651af90762f8d8c80c0387cb2a87aa0248d8775e8e8a52bc82d0"
+    },
+    "gates/mcp/shore-motion-2/native-041.png": {
+      "bytes": 2333076,
+      "sha256": "a9239a1d8230fcd57ee49a9d310ec2d8c7ec2f775ac31c5c61a1fb61144aedfc"
+    },
+    "gates/mcp/shore-motion-2/native-042.json": {
+      "bytes": 427,
+      "sha256": "74bdb70a77f0ff485d1a747e437ef6646c28861075ded0c306df1689a115a46e"
+    },
+    "gates/mcp/shore-motion-2/native-042.png": {
+      "bytes": 2323243,
+      "sha256": "d0c2c8d3741ad6ae0ff387b749bf8d709bd4da0a838026aecaff18dca90d070e"
+    },
+    "gates/mcp/shore-motion-2/native-043.json": {
+      "bytes": 405,
+      "sha256": "680f37f040ded721b11a31ad22abf359e7d0a92aab5aba0ba49535bddf8a2b92"
+    },
+    "gates/mcp/shore-motion-2/native-043.png": {
+      "bytes": 2313030,
+      "sha256": "9b903519be450e53e11ad8c57244912144d62a21f86bf79c27414453ed0e8031"
+    },
+    "gates/mcp/shore-motion-2/native-044.json": {
+      "bytes": 424,
+      "sha256": "672ddf189c77ba1e3fdd8c9e3dbbd568502b721df7f935df5b72e40c7ea1161a"
+    },
+    "gates/mcp/shore-motion-2/native-044.png": {
+      "bytes": 2306154,
+      "sha256": "63fb90140a370c6cd581c92a4c5e05024194587c84b5871432e7cfefe06b0840"
+    },
+    "gates/mcp/shore-motion-2/native-045.json": {
+      "bytes": 404,
+      "sha256": "bb3c6a46a1e32937975c78d82555b6358768ffc9165d6fa323876dd23a278a01"
+    },
+    "gates/mcp/shore-motion-2/native-045.png": {
+      "bytes": 2319052,
+      "sha256": "2b9ef624371f0e55eefa45cd69f62200fea0ee049213910fc4f5bd9cbb1b463e"
+    },
+    "gates/mcp/shore-motion-2/native-046.json": {
+      "bytes": 423,
+      "sha256": "fdefdb721eadc5881f3b06c5aeb871737ecf6bc7eb005215e847a27481b1cfa6"
+    },
+    "gates/mcp/shore-motion-2/native-046.png": {
+      "bytes": 2333192,
+      "sha256": "042005527ba8b107597c21af8615010186b2ba5177fbbd2a354cad23d9e17fb6"
+    },
+    "gates/mcp/shore-motion-2/native-047.json": {
+      "bytes": 425,
+      "sha256": "a53a067bf33247caaa3767f5f08d195791d3ef0d8c45c42f94a87167699312ba"
+    },
+    "gates/mcp/shore-motion-2/native-047.png": {
+      "bytes": 2353739,
+      "sha256": "5cb05fd8c63a9b0908229433983d0df17074f187ac2104fbdab818818576284a"
+    },
+    "gates/mcp/shore-motion-2/native-048.json": {
+      "bytes": 426,
+      "sha256": "be86b7c8dc3ac7fed7b0a34d8fd884dc3bd836160556c153e8e928c3c3409dfc"
+    },
+    "gates/mcp/shore-motion-2/native-048.png": {
+      "bytes": 2383250,
+      "sha256": "cbce428c5bacb60b5df723c0240a8188b62f91ba21313827ca24868d083ea995"
+    },
+    "gates/mcp/shore-motion-2/native-049.json": {
+      "bytes": 363,
+      "sha256": "1db409b5c49897a4a221692611458b3ed332ae5694200dc9c466403d1071d7ce"
+    },
+    "gates/mcp/shore-motion-2/native-049.png": {
+      "bytes": 2405118,
+      "sha256": "3c08f0b269f2189ee828cf8bdf9a66a1dc15e84e832d82669f7a39e77546deef"
+    },
+    "gates/mcp/shore-motion-2/native-050.json": {
+      "bytes": 363,
+      "sha256": "1db409b5c49897a4a221692611458b3ed332ae5694200dc9c466403d1071d7ce"
+    },
+    "gates/mcp/shore-motion-2/native-050.png": {
+      "bytes": 2406615,
+      "sha256": "d0c867aef6e5862231ee5052e18df8cfe401e6f8752f23a3d071e3722e650695"
+    },
+    "gates/mcp/shore-motion-2/native-051.json": {
+      "bytes": 363,
+      "sha256": "1db409b5c49897a4a221692611458b3ed332ae5694200dc9c466403d1071d7ce"
+    },
+    "gates/mcp/shore-motion-2/native-051.png": {
+      "bytes": 2406259,
+      "sha256": "1e23813db5fa815756827013038ed7d1c53714547af20df7441dd07dbc78cb74"
+    },
+    "gates/mcp/shore-motion-2/native-052.json": {
+      "bytes": 363,
+      "sha256": "1db409b5c49897a4a221692611458b3ed332ae5694200dc9c466403d1071d7ce"
+    },
+    "gates/mcp/shore-motion-2/native-052.png": {
+      "bytes": 2405996,
+      "sha256": "d6684a9d6fcec08da2d006a54935fbec1312bb8471871c7ea912878853fc5709"
+    },
+    "gates/mcp/shore-motion-2/result.json": {
+      "bytes": 1342858,
+      "sha256": "87b6bb5b1ed61dd4eee164c58f93b26bc537f6b441ada888add909d247a06a8b"
+    },
+    "gates/mcp/shore-motion-2/world-after.json.gz": {
+      "bytes": 1844339,
+      "sha256": "76632bc25fa3f1f6427216e6e92ea95641e5c23d7077924f8bfb7c787dc77250"
+    },
+    "gates/mcp/shore-motion-2/world-before.json.gz": {
+      "bytes": 1844339,
+      "sha256": "76632bc25fa3f1f6427216e6e92ea95641e5c23d7077924f8bfb7c787dc77250"
+    },
+    "gates/shore-cost-motion/analyze-before-header-fix.py": {
+      "bytes": 3500,
+      "sha256": "cb997fa8f78c924eda7104624953d17e07e3eaee2a95910925f78b6a0373cc9e"
+    },
+    "gates/shore-cost-motion/builders.json": {
+      "bytes": 50499,
+      "sha256": "e2af0e9cbea0eeca8a436235ad4d48eb8f64b8b3bd4211dbc724e15f124933f9"
+    },
+    "gates/shore-cost-motion/editor-1/close-request.json": {
+      "bytes": 133,
+      "sha256": "2712f239e7da2d9666e1e0f9edc73d960b3c063a21b77d3874c56d687ef69968"
+    },
+    "gates/shore-cost-motion/editor-1/editor-process.json": {
+      "bytes": 846,
+      "sha256": "0dbf0fb377ee0c19d7dce143b7b1c1ed0cd569ab15e079028fcd2322ce4d7de1"
+    },
+    "gates/shore-cost-motion/editor-1/editor.log": {
+      "bytes": 506745,
+      "sha256": "fa6ed22b564374f43e47b472d238a7ae538af722ca344fa89d1bd7451f71e6bf"
+    },
+    "gates/shore-cost-motion/editor-1/exit-first-observation.json": {
+      "bytes": 129,
+      "sha256": "051bba923dbec1457d5d67671ccda3c573b0b1c7067af9a733cc3f6fada6aead"
+    },
+    "gates/shore-cost-motion/editor-1/exit.json": {
+      "bytes": 391,
+      "sha256": "fccddda2949445174e30012084137650554169202ba3d3c48dc6890eb994e0da"
+    },
+    "gates/shore-cost-motion/editor-tools.json": {
+      "bytes": 20428,
+      "sha256": "6286c81ff34026b9b58d017aad5d6d8bceb3cb99892e0b4a0d376c0fef536054"
+    },
+    "gates/shore-cost-motion/failed-motion-1/capture_shore_motion.ps1": {
+      "bytes": 2453,
+      "sha256": "199e7080ae7499bb097cf78168af427c3b8292acc7da2a23a81e681c08167282"
+    },
+    "gates/shore-cost-motion/failed-motion-1/reason.json": {
+      "bytes": 588,
+      "sha256": "6f8e150da73d49297d9bc5af646cc167b3cb1d0137fdd124c28cd7d5e8764d80"
+    },
+    "gates/shore-cost-motion/failed-motion-1/shore_cost_motion.json": {
+      "bytes": 1810,
+      "sha256": "220eb6217eb01fe8dad08887dffeb77a81a3e86caa4329e3fc6e4f361de3ba21"
+    },
+    "gates/shore-cost-motion/failed-motion-1/shore_cost_motion.py": {
+      "bytes": 11411,
+      "sha256": "1d8306b5429057b25914c76faeb1b853988cb413538d021a93f44a87dd21d905"
+    },
+    "gates/shore-cost-motion/performance.json": {
+      "bytes": 54710,
+      "sha256": "f0a7c090d5080b2baf2e7f8229f9fed35dc7051c69bb5c1ef7525b1f80a15d0e"
+    },
+    "gates/shore-cost-motion/toolsets.json": {
+      "bytes": 13063,
+      "sha256": "3e6031932250c1f0319ee5d2a1780eb312a2aa52105d45e0a60c6c4412ddf1eb"
+    },
+    "scripts/game/analyze_shore_cost.py": {
+      "bytes": 3655,
+      "sha256": "967c556f9a251afb24cd1cd1b26c8882aad8b02478db7f7b6d842d7be92363a2"
+    },
+    "scripts/game/archive_shore_cost.py": {
+      "bytes": 5777,
+      "sha256": "7d8fb00a87dd194efae6f56e24eb38091b6d769a80ddf8213174041fed764dfb"
+    },
+    "scripts/game/capture_shore_motion.ps1": {
+      "bytes": 2794,
+      "sha256": "9016802479ced9df73f04e8efb3315c2da123222f2e6e8c4f763f8bcbc35bf0e"
+    },
+    "scripts/game/shore_cost_motion.json": {
+      "bytes": 2003,
+      "sha256": "3e9f703ab5f8a4fcb40254444ab8833bba74fa50ebb98a1b83ecb136aa79d674"
+    },
+    "scripts/game/shore_cost_motion.py": {
+      "bytes": 11446,
+      "sha256": "07261060b91c4a814db69476418daeb37c6882e1b79aeb55153c36707a2ef573"
+    },
+    "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py": {
+      "bytes": 121328,
+      "sha256": "dd04b66a2af4669d2dbbd37e78b15007157a7cea69b41c1777584cfc20fe1122"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-boarding-1-0.csv": {
+      "bytes": 662896,
+      "sha256": "e51543a1a3ad3ffa384a5e3c0e459b597e6bdd7cf4961ec1048c87f1453cb202"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-boarding-1-1.csv": {
+      "bytes": 660104,
+      "sha256": "997bc6bf6cf697b9723540af1320b9d4f32dcf709196b0ff4dde4484ba8b51d2"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-boarding-1-2.csv": {
+      "bytes": 666594,
+      "sha256": "9c40365d509ba01b6f337a762dec6ef7d0303202a6c5393f4cfb4525ee93bd05"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-boarding-1-3.csv": {
+      "bytes": 663807,
+      "sha256": "349dbd9b0d4024ae2a0ad2a45fb045820bb5f1a3d8b647531c2d1ff785e92d39"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-boarding-1-4.csv": {
+      "bytes": 665541,
+      "sha256": "629980009f0047145163e2a54017abd18c8f75de3be76d7afb36905faab9e682"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-boarding-1-5.csv": {
+      "bytes": 662952,
+      "sha256": "a496dc5ce92d0d1634fa6c30b5527ed567267a439b55f76aa8bd8830f28a332f"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-pier-1-0.csv": {
+      "bytes": 979779,
+      "sha256": "08bace194ecc84441ba3dd9c611964ceb8902cdba2c32fd78d4e3f2237cf9013"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-pier-1-1.csv": {
+      "bytes": 979907,
+      "sha256": "13184df596d2cab2876b30d82b3c94086b7a78d1dd89cac137aa603794f4cfee"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-pier-1-2.csv": {
+      "bytes": 994779,
+      "sha256": "76f169db18a017d487467dffc4f949876482c7a18765c7872f0d9433fa16a752"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-pier-1-3.csv": {
+      "bytes": 993301,
+      "sha256": "91f166daf01c5f67061b4180ab689b797b899526c7d27b475d38cbd012caaf73"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-pier-1-4.csv": {
+      "bytes": 985208,
+      "sha256": "192da50876e7a4ead3a6012902c561a31a3e93548320a459203dff206cd0536c"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/shore-cost-pier-1-5.csv": {
+      "bytes": 987412,
+      "sha256": "7aaf6aa32593929fe00f842799cfb8dec8bc52479def8639ef4fe80e514dc019"
+    }
+  },
+  "evidence_zip_sha256": "ba36afd6ee03a7fab12e3591c7a35e56ffcc13dc4458627ec98c438d41e3a843"
+}

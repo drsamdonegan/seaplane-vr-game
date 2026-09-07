@@ -1,0 +1,61 @@
+{
+  "components": [
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_219.StaticMeshComponent0",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_224.StaticMeshComponent0",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_230.StaticMeshComponent0",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_237.StaticMeshComponent0"
+  ],
+  "corrected_material": "/Game/SeaplaneVR/Environment/BeachSurface_V1/MI_CoastSand.MI_CoastSand",
+  "previous_material": "/Game/SeaplaneVR/Environment/Finish_V1/MI_ShoreSand.MI_ShoreSand",
+  "run_ids": {
+    "START_PIER": "shore-cost-pier-1",
+    "START_BOARDING": "shore-cost-boarding-1",
+    "START_MOTION": "shore-motion-2"
+  },
+  "orders": {
+    "START_PIER": [
+      "corrected",
+      "previous",
+      "previous",
+      "corrected",
+      "corrected",
+      "previous"
+    ],
+    "START_BOARDING": [
+      "previous",
+      "corrected",
+      "corrected",
+      "previous",
+      "previous",
+      "corrected"
+    ]
+  },
+  "views": {
+    "pier": {
+      "location_cm": [
+        8500,
+        -16200,
+        350
+      ],
+      "rotation_deg": [
+        -8,
+        76,
+        0
+      ]
+    },
+    "boarding": {
+      "location_cm": [
+        8370,
+        -15300,
+        230
+      ],
+      "rotation_deg": [
+        -21.913385138018178,
+        -28.474203610074365,
+        0
+      ]
+    }
+  },
+  "scope": "Two finite 60-second controlled material comparisons, 3 pairs per view; one 36-second moving-camera diagnosis. Reuse existing materials; restore all state. No asset save, shader retuning or visual trial reset.",
+  "motion_retry_reason": "Initial unquantized-rotation comparison rejected its first moving frame. Preserve failed attempt; compare to constructed native Rotator without changing tolerance."
+}

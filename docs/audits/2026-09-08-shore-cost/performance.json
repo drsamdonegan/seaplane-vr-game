@@ -1,0 +1,1420 @@
+{
+  "scope": "D3D11 SM5 monoscopic WindowsEditor. Two held views, 3 paired comparisons per view. No play/physics/stereo/native90 acceptance.",
+  "screen_percentage": 100,
+  "views": {
+    "pier": {
+      "profiles": [
+        {
+          "material": "corrected",
+          "file": "shore-cost-pier-1-0.csv",
+          "sha256": "08bace194ecc84441ba3dd9c611964ceb8902cdba2c32fd78d4e3f2237cf9013",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "099829964357558E5AAC149BD9900B8D",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818109",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "51.985000",
+            "[csvbench_customstat_ns]": "29.692500",
+            "[csvbench_duration_ms]": "3.267300",
+            "[endtimestamp]": "1788818115",
+            "[captureduration]": "5.985388",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 667,
+          "kept_frames": 657,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 8.6181,
+              "p95": 10.97605999999999,
+              "min": 8.2755,
+              "max": 14.9195
+            },
+            "GPUTime": {
+              "median": 8.7614,
+              "p95": 10.99718,
+              "min": 8.1131,
+              "max": 14.336
+            },
+            "GPU/Basepass": {
+              "median": 3.5328,
+              "p95": 4.1531199999999995,
+              "min": 3.5092,
+              "max": 4.4268
+            },
+            "GPU/ShadowDepths": {
+              "median": 1.6783,
+              "p95": 2.23962,
+              "min": 1.6722,
+              "max": 2.7412
+            },
+            "GPU/Prepass": {
+              "median": 1.2063,
+              "p95": 1.7615,
+              "min": 1.1878,
+              "max": 1.9364
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1167,
+              "p95": 0.1218,
+              "min": 0.1146,
+              "max": 0.7127
+            },
+            "GPU/SlateUI": {
+              "median": 0.5161,
+              "p95": 0.5326599999999999,
+              "min": 0.4956,
+              "max": 1.2575
+            },
+            "RHI/DrawCalls": {
+              "median": 1184.0,
+              "p95": 1186.0,
+              "min": 1183.0,
+              "max": 1188.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 1546.9453,
+              "p95": 1546.9453,
+              "min": 1546.9453,
+              "max": 1546.9453
+            }
+          }
+        },
+        {
+          "material": "previous",
+          "file": "shore-cost-pier-1-1.csv",
+          "sha256": "13184df596d2cab2876b30d82b3c94086b7a78d1dd89cac137aa603794f4cfee",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "A7E78D1543F23863851FAA8418008468",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818119",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "49.082500",
+            "[csvbench_customstat_ns]": "24.527500",
+            "[csvbench_duration_ms]": "2.944400",
+            "[endtimestamp]": "1788818125",
+            "[captureduration]": "5.994497",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 668,
+          "kept_frames": 658,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 8.5538,
+              "p95": 10.931985,
+              "min": 8.308,
+              "max": 14.5366
+            },
+            "GPUTime": {
+              "median": 8.684000000000001,
+              "p95": 11.304425,
+              "min": 7.8183,
+              "max": 14.1486
+            },
+            "GPU/Basepass": {
+              "median": 3.4795,
+              "p95": 4.101115,
+              "min": 3.4591,
+              "max": 4.4011
+            },
+            "GPU/ShadowDepths": {
+              "median": 1.665,
+              "p95": 2.3259949999999985,
+              "min": 1.6589,
+              "max": 4.8384
+            },
+            "GPU/Prepass": {
+              "median": 1.19605,
+              "p95": 1.7463,
+              "min": 1.1806,
+              "max": 1.9846
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1157,
+              "p95": 0.1209,
+              "min": 0.1116,
+              "max": 0.8396
+            },
+            "GPU/SlateUI": {
+              "median": 0.515,
+              "p95": 0.5300149999999999,
+              "min": 0.4853,
+              "max": 2.4013
+            },
+            "RHI/DrawCalls": {
+              "median": 1184.0,
+              "p95": 1187.0,
+              "min": 1183.0,
+              "max": 1189.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 1546.9453,
+              "p95": 1546.9453,
+              "min": 1546.9453,
+              "max": 1546.9453
+            }
+          }
+        },
+        {
+          "material": "previous",
+          "file": "shore-cost-pier-1-2.csv",
+          "sha256": "76f169db18a017d487467dffc4f949876482c7a18765c7872f0d9433fa16a752",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "88A784A34ADC337A459C45B2A4E9E9BE",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818129",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "48.637500",
+            "[csvbench_customstat_ns]": "31.032500",
+            "[csvbench_duration_ms]": "3.187400",
+            "[endtimestamp]": "1788818135",
+            "[captureduration]": "6.001653",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 678,
+          "kept_frames": 668,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 8.515699999999999,
+              "p95": 10.82476,
+              "min": 8.323,
+              "max": 13.9123
+            },
+            "GPUTime": {
+              "median": 8.6681,
+              "p95": 10.77473,
+              "min": 8.0825,
+              "max": 14.1527
+            },
+            "GPU/Basepass": {
+              "median": 3.4837,
+              "p95": 4.0967150000000006,
+              "min": 3.4642,
+              "max": 4.3684
+            },
+            "GPU/ShadowDepths": {
+              "median": 1.6661,
+              "p95": 2.230265,
+              "min": 1.6609,
+              "max": 4.0264
+            },
+            "GPU/Prepass": {
+              "median": 1.1991,
+              "p95": 1.7439,
+              "min": 1.1807,
+              "max": 1.9896
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1157,
+              "p95": 0.1208,
+              "min": 0.1136,
+              "max": 0.682
+            },
+            "GPU/SlateUI": {
+              "median": 0.5151,
+              "p95": 0.5284,
+              "min": 0.4956,
+              "max": 1.2708
+            },
+            "RHI/DrawCalls": {
+              "median": 1184.0,
+              "p95": 1186.0,
+              "min": 1183.0,
+              "max": 1188.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 1546.9453,
+              "p95": 1546.9453,
+              "min": 1546.9453,
+              "max": 1546.9453
+            }
+          }
+        },
+        {
+          "material": "corrected",
+          "file": "shore-cost-pier-1-3.csv",
+          "sha256": "91f166daf01c5f67061b4180ab689b797b899526c7d27b475d38cbd012caaf73",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "0719A4B84B94C8B18F4DB587407E65CB",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818139",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "48.975000",
+            "[csvbench_customstat_ns]": "24.822500",
+            "[csvbench_duration_ms]": "2.952300",
+            "[endtimestamp]": "1788818145",
+            "[captureduration]": "5.997044",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 678,
+          "kept_frames": 668,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 8.54105,
+              "p95": 10.686119999999999,
+              "min": 8.3098,
+              "max": 14.4525
+            },
+            "GPUTime": {
+              "median": 8.6984,
+              "p95": 10.71614,
+              "min": 8.0476,
+              "max": 13.9961
+            },
+            "GPU/Basepass": {
+              "median": 3.5082500000000003,
+              "p95": 4.1222650000000005,
+              "min": 3.4837,
+              "max": 4.3683
+            },
+            "GPU/ShadowDepths": {
+              "median": 1.6661,
+              "p95": 2.2268149999999998,
+              "min": 1.6599,
+              "max": 2.4658
+            },
+            "GPU/Prepass": {
+              "median": 1.1991,
+              "p95": 1.761215,
+              "min": 1.1796,
+              "max": 1.9681
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1157,
+              "p95": 0.1208,
+              "min": 0.1136,
+              "max": 0.7097
+            },
+            "GPU/SlateUI": {
+              "median": 0.515,
+              "p95": 0.5358149999999998,
+              "min": 0.4956,
+              "max": 1.2473
+            },
+            "RHI/DrawCalls": {
+              "median": 1184.0,
+              "p95": 1186.65,
+              "min": 1183.0,
+              "max": 1189.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 1546.9453,
+              "p95": 1546.9453,
+              "min": 1259.1562,
+              "max": 1546.9453
+            }
+          }
+        },
+        {
+          "material": "corrected",
+          "file": "shore-cost-pier-1-4.csv",
+          "sha256": "192da50876e7a4ead3a6012902c561a31a3e93548320a459203dff206cd0536c",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "858C11EC47E30A73B067A8A041FF3AD5",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818149",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "49.897500",
+            "[csvbench_customstat_ns]": "25.040000",
+            "[csvbench_duration_ms]": "2.998000",
+            "[endtimestamp]": "1788818155",
+            "[captureduration]": "5.993608",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 671,
+          "kept_frames": 661,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 8.5998,
+              "p95": 10.9015,
+              "min": 8.3085,
+              "max": 14.8307
+            },
+            "GPUTime": {
+              "median": 8.7357,
+              "p95": 10.8503,
+              "min": 8.1388,
+              "max": 14.2438
+            },
+            "GPU/Basepass": {
+              "median": 3.5266,
+              "p95": 4.135,
+              "min": 3.4878,
+              "max": 4.3746
+            },
+            "GPU/ShadowDepths": {
+              "median": 1.6752,
+              "p95": 2.2446,
+              "min": 1.6609,
+              "max": 2.4934
+            },
+            "GPU/Prepass": {
+              "median": 1.2042,
+              "p95": 1.7521,
+              "min": 1.1807,
+              "max": 2.09
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1158,
+              "p95": 0.1198,
+              "min": 0.1137,
+              "max": 0.7762
+            },
+            "GPU/SlateUI": {
+              "median": 0.5161,
+              "p95": 0.5335,
+              "min": 0.4985,
+              "max": 1.2667
+            },
+            "RHI/DrawCalls": {
+              "median": 1184.0,
+              "p95": 1187.0,
+              "min": 1183.0,
+              "max": 1188.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 1259.1562,
+              "p95": 1259.1562,
+              "min": 1259.1562,
+              "max": 1259.1562
+            }
+          }
+        },
+        {
+          "material": "previous",
+          "file": "shore-cost-pier-1-5.csv",
+          "sha256": "7aaf6aa32593929fe00f842799cfb8dec8bc52479def8639ef4fe80e514dc019",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "A7864D4C4CAA46AFE30A2BA8F18B8C94",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818159",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "56.277500",
+            "[csvbench_customstat_ns]": "28.462500",
+            "[csvbench_duration_ms]": "3.389800",
+            "[endtimestamp]": "1788818165",
+            "[captureduration]": "5.994168",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 673,
+          "kept_frames": 663,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 8.5877,
+              "p95": 10.73615,
+              "min": 8.3178,
+              "max": 14.1986
+            },
+            "GPUTime": {
+              "median": 8.7193,
+              "p95": 10.806049999999999,
+              "min": 8.0958,
+              "max": 13.4932
+            },
+            "GPU/Basepass": {
+              "median": 3.5021,
+              "p95": 4.1163,
+              "min": 3.4755,
+              "max": 4.3889
+            },
+            "GPU/ShadowDepths": {
+              "median": 1.6753,
+              "p95": 2.2434999999999996,
+              "min": 1.6619,
+              "max": 2.516
+            },
+            "GPU/Prepass": {
+              "median": 1.2042,
+              "p95": 1.76509,
+              "min": 1.1817,
+              "max": 2.0675
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1158,
+              "p95": 0.1209,
+              "min": 0.1136,
+              "max": 0.7762
+            },
+            "GPU/SlateUI": {
+              "median": 0.5161,
+              "p95": 0.5294,
+              "min": 0.4924,
+              "max": 1.3128
+            },
+            "RHI/DrawCalls": {
+              "median": 1184.0,
+              "p95": 1186.0,
+              "min": 1183.0,
+              "max": 1188.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 1259.1562,
+              "p95": 1259.1562,
+              "min": 1259.1562,
+              "max": 1259.1562
+            }
+          }
+        }
+      ],
+      "corrected_minus_previous_median_differences_ms": [
+        {
+          "GPUTime": 0.07739999999999903,
+          "GPU/Basepass": 0.053300000000000125,
+          "GPU/Prepass": 0.01024999999999987,
+          "GPU/ShadowDepths": 0.013299999999999867,
+          "GPU/PostProcessing": 0.0010000000000000009,
+          "GPU/SlateUI": 0.0010999999999999899
+        },
+        {
+          "GPUTime": 0.03029999999999866,
+          "GPU/Basepass": 0.024550000000000516,
+          "GPU/Prepass": 0.0,
+          "GPU/ShadowDepths": 0.0,
+          "GPU/PostProcessing": 0.0,
+          "GPU/SlateUI": -9.999999999998899e-05
+        },
+        {
+          "GPUTime": 0.016399999999999082,
+          "GPU/Basepass": 0.02450000000000019,
+          "GPU/Prepass": 0.0,
+          "GPU/ShadowDepths": -9.999999999998899e-05,
+          "GPU/PostProcessing": 0.0,
+          "GPU/SlateUI": 0.0
+        }
+      ],
+      "corrected_gpu_medians_ms": [
+        8.7614,
+        8.6984,
+        8.7357
+      ],
+      "previous_gpu_medians_ms": [
+        8.684000000000001,
+        8.6681,
+        8.7193
+      ]
+    },
+    "boarding": {
+      "profiles": [
+        {
+          "material": "previous",
+          "file": "shore-cost-boarding-1-0.csv",
+          "sha256": "e51543a1a3ad3ffa384a5e3c0e459b597e6bdd7cf4961ec1048c87f1453cb202",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "924D96644039086883F40195F1BFAF81",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818193",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "50.115000",
+            "[csvbench_customstat_ns]": "26.205000",
+            "[csvbench_duration_ms]": "3.053200",
+            "[endtimestamp]": "1788818199",
+            "[captureduration]": "6.00436",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 450,
+          "kept_frames": 440,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 13.0012,
+              "p95": 15.775129999999988,
+              "min": 9.7906,
+              "max": 19.5798
+            },
+            "GPUTime": {
+              "median": 12.9234,
+              "p95": 15.646954999999998,
+              "min": 12.2573,
+              "max": 18.9942
+            },
+            "GPU/Basepass": {
+              "median": 0.5018,
+              "p95": 0.511,
+              "min": 0.4915,
+              "max": 1.1888
+            },
+            "GPU/ShadowDepths": {
+              "median": 10.35725,
+              "p95": 10.613954999999999,
+              "min": 9.729,
+              "max": 10.71
+            },
+            "GPU/Prepass": {
+              "median": 0.1751,
+              "p95": 0.2171,
+              "min": 0.171,
+              "max": 0.7926
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1146,
+              "p95": 0.1168,
+              "min": 0.1116,
+              "max": 0.7977
+            },
+            "GPU/SlateUI": {
+              "median": 0.5212,
+              "p95": 0.5355,
+              "min": 0.5017,
+              "max": 1.2912
+            },
+            "RHI/DrawCalls": {
+              "median": 1039.0,
+              "p95": 1041.0,
+              "min": 1038.0,
+              "max": 1042.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 1259.4688,
+              "p95": 1259.4688,
+              "min": 1259.4688,
+              "max": 1259.4688
+            }
+          }
+        },
+        {
+          "material": "corrected",
+          "file": "shore-cost-boarding-1-1.csv",
+          "sha256": "997bc6bf6cf697b9723540af1320b9d4f32dcf709196b0ff4dde4484ba8b51d2",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "1E37F725406E83566A4B8DAA54A2EC67",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818203",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "50.662500",
+            "[csvbench_customstat_ns]": "24.920000",
+            "[csvbench_duration_ms]": "3.023500",
+            "[endtimestamp]": "1788818209",
+            "[captureduration]": "5.992621",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 448,
+          "kept_frames": 438,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 13.00145,
+              "p95": 15.902574999999999,
+              "min": 10.1108,
+              "max": 18.4512
+            },
+            "GPUTime": {
+              "median": 12.94285,
+              "p95": 15.604614999999999,
+              "min": 12.2593,
+              "max": 18.5129
+            },
+            "GPU/Basepass": {
+              "median": 0.513,
+              "p95": 0.5233,
+              "min": 0.5028,
+              "max": 1.1582
+            },
+            "GPU/ShadowDepths": {
+              "median": 10.369,
+              "p95": 10.6069,
+              "min": 9.7475,
+              "max": 11.1094
+            },
+            "GPU/Prepass": {
+              "median": 0.1751,
+              "p95": 0.2171,
+              "min": 0.171,
+              "max": 5.4149
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1147,
+              "p95": 0.1188,
+              "min": 0.1126,
+              "max": 0.7752
+            },
+            "GPU/SlateUI": {
+              "median": 0.5202,
+              "p95": 0.53265,
+              "min": 0.5028,
+              "max": 1.236
+            },
+            "RHI/DrawCalls": {
+              "median": 1039.0,
+              "p95": 1041.0,
+              "min": 1038.0,
+              "max": 1043.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 1259.4688,
+              "p95": 1259.4688,
+              "min": 1259.4688,
+              "max": 1259.4688
+            }
+          }
+        },
+        {
+          "material": "corrected",
+          "file": "shore-cost-boarding-1-2.csv",
+          "sha256": "9c40365d509ba01b6f337a762dec6ef7d0303202a6c5393f4cfb4525ee93bd05",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "07551FDC42492AD3110DC581E3606B3B",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818213",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "48.827500",
+            "[csvbench_customstat_ns]": "24.402500",
+            "[csvbench_duration_ms]": "2.929600",
+            "[endtimestamp]": "1788818219",
+            "[captureduration]": "5.99555",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 452,
+          "kept_frames": 442,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 12.97725,
+              "p95": 15.774434999999999,
+              "min": 11.0668,
+              "max": 19.2945
+            },
+            "GPUTime": {
+              "median": 12.92135,
+              "p95": 15.576585,
+              "min": 12.2439,
+              "max": 18.9471
+            },
+            "GPU/Basepass": {
+              "median": 0.514,
+              "p95": 0.5243,
+              "min": 0.5008,
+              "max": 1.1581
+            },
+            "GPU/ShadowDepths": {
+              "median": 10.3726,
+              "p95": 10.611545000000001,
+              "min": 9.7495,
+              "max": 10.7622
+            },
+            "GPU/Prepass": {
+              "median": 0.1751,
+              "p95": 0.2161,
+              "min": 0.17,
+              "max": 0.8437
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1147,
+              "p95": 0.1188,
+              "min": 0.1126,
+              "max": 0.7485
+            },
+            "GPU/SlateUI": {
+              "median": 0.5212,
+              "p95": 0.53555,
+              "min": 0.5049,
+              "max": 1.278
+            },
+            "RHI/DrawCalls": {
+              "median": 1039.0,
+              "p95": 1041.0,
+              "min": 1038.0,
+              "max": 1042.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 1259.4688,
+              "p95": 1259.4688,
+              "min": 1259.4688,
+              "max": 1259.4688
+            }
+          }
+        },
+        {
+          "material": "previous",
+          "file": "shore-cost-boarding-1-3.csv",
+          "sha256": "349dbd9b0d4024ae2a0ad2a45fb045820bb5f1a3d8b647531c2d1ff785e92d39",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "7CB5552C43A174FEE7EE8186350A62CE",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818223",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "49.127500",
+            "[csvbench_customstat_ns]": "24.727500",
+            "[csvbench_duration_ms]": "2.954400",
+            "[endtimestamp]": "1788818229",
+            "[captureduration]": "5.994507",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 451,
+          "kept_frames": 441,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 13.0155,
+              "p95": 15.8223,
+              "min": 9.702,
+              "max": 17.8189
+            },
+            "GPUTime": {
+              "median": 12.9474,
+              "p95": 15.616,
+              "min": 12.2531,
+              "max": 17.7766
+            },
+            "GPU/Basepass": {
+              "median": 0.5028,
+              "p95": 0.51,
+              "min": 0.4926,
+              "max": 1.1602
+            },
+            "GPU/ShadowDepths": {
+              "median": 10.3865,
+              "p95": 10.5739,
+              "min": 9.77,
+              "max": 10.7827
+            },
+            "GPU/Prepass": {
+              "median": 0.1751,
+              "p95": 0.2171,
+              "min": 0.172,
+              "max": 0.7117
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1137,
+              "p95": 0.1168,
+              "min": 0.1105,
+              "max": 0.7352
+            },
+            "GPU/SlateUI": {
+              "median": 0.5212,
+              "p95": 0.5355,
+              "min": 0.4864,
+              "max": 1.4008
+            },
+            "RHI/DrawCalls": {
+              "median": 1039.0,
+              "p95": 1041.0,
+              "min": 1038.0,
+              "max": 1042.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 1259.4688,
+              "p95": 1259.4688,
+              "min": 1259.4688,
+              "max": 1259.4688
+            }
+          }
+        },
+        {
+          "material": "previous",
+          "file": "shore-cost-boarding-1-4.csv",
+          "sha256": "629980009f0047145163e2a54017abd18c8f75de3be76d7afb36905faab9e682",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "08E686C44DFFEEB562326C8026686954",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818233",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "48.077500",
+            "[csvbench_customstat_ns]": "24.412500",
+            "[csvbench_duration_ms]": "2.899700",
+            "[endtimestamp]": "1788818239",
+            "[captureduration]": "5.999089",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 451,
+          "kept_frames": 441,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [
+            "FMsgLogf/FMsgLogfCount"
+          ],
+          "stats": {
+            "FrameTime": {
+              "median": 12.9588,
+              "p95": 15.8039,
+              "min": 8.3263,
+              "max": 18.9135
+            },
+            "GPUTime": {
+              "median": 12.927,
+              "p95": 15.5033,
+              "min": 12.2307,
+              "max": 17.664
+            },
+            "GPU/Basepass": {
+              "median": 0.5028,
+              "p95": 0.514,
+              "min": 0.4915,
+              "max": 1.1489
+            },
+            "GPU/ShadowDepths": {
+              "median": 10.3762,
+              "p95": 10.6619,
+              "min": 9.768,
+              "max": 10.7161
+            },
+            "GPU/Prepass": {
+              "median": 0.1751,
+              "p95": 0.2171,
+              "min": 0.171,
+              "max": 0.8427
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1146,
+              "p95": 0.1177,
+              "min": 0.1116,
+              "max": 0.7199
+            },
+            "GPU/SlateUI": {
+              "median": 0.5212,
+              "p95": 0.5417,
+              "min": 0.5028,
+              "max": 1.2831
+            },
+            "RHI/DrawCalls": {
+              "median": 1039.0,
+              "p95": 1041.0,
+              "min": 1038.0,
+              "max": 1043.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 768.2695,
+              "p95": 1259.4688,
+              "min": 768.2695,
+              "max": 1259.4688
+            }
+          }
+        },
+        {
+          "material": "corrected",
+          "file": "shore-cost-boarding-1-5.csv",
+          "sha256": "a496dc5ce92d0d1634fa6c30b5527ed567267a439b55f76aa8bd8830f28a332f",
+          "metadata": {
+            "[HasHeaderRowAtEnd]": "1",
+            "[EventTimestamps]": "1",
+            "[platform]": "Windows",
+            "[config]": "Development",
+            "[buildversion]": "++UE5+Release-5.8-CL-56702186",
+            "[engineversion]": "5.8.2-56702186+++UE5+Release-5.8",
+            "[enginereleaseversion]": "5.8.2",
+            "[os]": "Windows 10 (22H2) [10.0.19045.6466] ",
+            "[cpu]": "AuthenticAMD|AMD Ryzen 7 5800X 8-Core Processor",
+            "[pgoenabled]": "0",
+            "[pgoprofilingenabled]": "0",
+            "[ltoenabled]": "0",
+            "[asan]": "0",
+            "[mergedmodules]": "0",
+            "[compacttset]": "0",
+            "[loginid]": "f9c6591d46504bec2cccb4b075c4b533",
+            "[llm]": "0",
+            "[zenstreaming]": "0",
+            "[systemresolution.resx]": "1920",
+            "[systemresolution.resy]": "1080",
+            "[extradevelopmentmemorymb]": "0",
+            "[verbatimrhiname]": "D3D11",
+            "[rhiname]": "D3D11",
+            "[rhifeaturelevel]": "SM5",
+            "[shaderplatform]": "PCD3D_SM5",
+            "[gpu]": "NVIDIA GeForce RTX 3070",
+            "[gpudriver]": "560.94",
+            "[deviceprofile]": "WindowsEditor",
+            "[largeworldcoordinates]": "1",
+            "[raytracing]": "0",
+            "[streamingpoolsizemb]": "1000",
+            "[csvid]": "95B51BC344BE8EE23F4CA5989322747D",
+            "[targetframerate]": "60",
+            "[starttimestamp]": "1788818243",
+            "[namedevents]": "0",
+            "[hasgtstalls]": "0",
+            "[vsyncenabled]": "0",
+            "[csvbench_timingstat_ns]": "48.530000",
+            "[csvbench_customstat_ns]": "24.535000",
+            "[csvbench_duration_ms]": "2.922800",
+            "[endtimestamp]": "1788818249",
+            "[captureduration]": "5.994615",
+            "[csvmaxfilebytesreached]": "0",
+            "[commandline]": " C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\SeaplaneVR.uproject /Game/SeaplaneVR/Maps/L_IslandJourney_V1 -d3d11 -sm5 -NoSplash -NoSound -NoLiveCoding -unattended -ModelContextProtocolStartServer -ModelContextProtocolPort=8000 -ExecCmds=ModelContextProtocol.RefreshTools -abslog=C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\shore-cost-motion\\editor-1\\editor.log -nohmd"
+          },
+          "raw_frames": 449,
+          "kept_frames": 439,
+          "discard_first_and_last": 5,
+          "unreported_duplicate_columns": [],
+          "stats": {
+            "FrameTime": {
+              "median": 13.014,
+              "p95": 15.59746,
+              "min": 8.3318,
+              "max": 27.2611
+            },
+            "GPUTime": {
+              "median": 12.9577,
+              "p95": 15.573139999999999,
+              "min": 12.2726,
+              "max": 17.579
+            },
+            "GPU/Basepass": {
+              "median": 0.514,
+              "p95": 0.5253,
+              "min": 0.5017,
+              "max": 1.2268
+            },
+            "GPU/ShadowDepths": {
+              "median": 10.3823,
+              "p95": 10.60822,
+              "min": 9.7669,
+              "max": 11.1759
+            },
+            "GPU/Prepass": {
+              "median": 0.1751,
+              "p95": 0.2171,
+              "min": 0.171,
+              "max": 4.4185
+            },
+            "GPU/PostProcessing": {
+              "median": 0.1147,
+              "p95": 0.1178,
+              "min": 0.1106,
+              "max": 0.7014
+            },
+            "GPU/SlateUI": {
+              "median": 0.5212,
+              "p95": 0.5366,
+              "min": 0.4875,
+              "max": 2.8734
+            },
+            "RHI/DrawCalls": {
+              "median": 1039.0,
+              "p95": 1041.0,
+              "min": 1038.0,
+              "max": 1042.0
+            },
+            "GPUMem/LocalUsedMB": {
+              "median": 768.2695,
+              "p95": 768.2695,
+              "min": 768.2695,
+              "max": 768.2695
+            }
+          }
+        }
+      ],
+      "corrected_minus_previous_median_differences_ms": [
+        {
+          "GPUTime": 0.01944999999999908,
+          "GPU/Basepass": 0.011199999999999988,
+          "GPU/Prepass": 0.0,
+          "GPU/ShadowDepths": 0.011749999999999261,
+          "GPU/PostProcessing": 0.00010000000000000286,
+          "GPU/SlateUI": -0.0010000000000000009
+        },
+        {
+          "GPUTime": -0.026049999999999685,
+          "GPU/Basepass": 0.011199999999999988,
+          "GPU/Prepass": 0.0,
+          "GPU/ShadowDepths": -0.01389999999999958,
+          "GPU/PostProcessing": 0.0010000000000000009,
+          "GPU/SlateUI": 0.0
+        },
+        {
+          "GPUTime": 0.030700000000001282,
+          "GPU/Basepass": 0.011199999999999988,
+          "GPU/Prepass": 0.0,
+          "GPU/ShadowDepths": 0.006099999999999994,
+          "GPU/PostProcessing": 0.00010000000000000286,
+          "GPU/SlateUI": 0.0
+        }
+      ],
+      "corrected_gpu_medians_ms": [
+        12.94285,
+        12.92135,
+        12.9577
+      ],
+      "previous_gpu_medians_ms": [
+        12.9234,
+        12.9474,
+        12.927
+      ]
+    }
+  }
+}
