@@ -16,6 +16,41 @@ def module(name, file):
 S = module('_groundcover_shared', 'scripts/game/environment_shore_rocks.py')
 
 
+def material_facts(p, mat):
+    E=U.MaterialEditingLibrary
+    S.require(mat.get_editor_property('shading_model')==U.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE, 'Grass foliage shading differs')
+    S.require(abs(mat.get_editor_property('opacity_mask_clip_value')-p['alpha_clip'])<1e-6, 'Grass alpha threshold differs')
+    nodes=list(E.get_material_expressions(mat))
+    S.require(len(nodes)==9, 'Unexpected grass material expression inventory')
+    texture_nodes={}
+    for node in nodes:
+        if isinstance(node,U.MaterialExpressionTextureSample):
+            tex=node.get_editor_property('texture')
+            S.require(tex and tex.get_path_name().split('.')[0].startswith(p['destination']+'/T_ShoreGrass_'), 'Unexpected grass texture binding')
+            texture_nodes[tex.get_name().removeprefix('T_ShoreGrass_')]=node
+    S.require(set(texture_nodes)=={'Base','Normal','Rough','Alpha'}, 'Grass source texture roles differ')
+    def output(prop): return E.get_material_property_input_node(mat,prop)
+    def inputs(node): return [n for n in E.get_inputs_for_material_expression(mat,node) if n]
+    colour=output(U.MaterialProperty.MP_BASE_COLOR)
+    subsurface=output(U.MaterialProperty.MP_SUBSURFACE_COLOR)
+    mask=output(U.MaterialProperty.MP_OPACITY_MASK)
+    specular=output(U.MaterialProperty.MP_SPECULAR)
+    S.require(all(isinstance(n,U.MaterialExpressionMultiply) for n in [colour,subsurface,mask]), 'Source grass colour/translucency/fade operators differ')
+    S.require(inputs(colour)==[texture_nodes['Base']] and abs(colour.get_editor_property('const_b')-p['source_value'])<1e-6, 'Source Value is missing or differs')
+    S.require(inputs(subsurface)==[colour] and abs(subsurface.get_editor_property('const_b')-p['source_translucency'])<1e-6, 'Grass translucency differs')
+    fades=[n for n in nodes if isinstance(n,U.MaterialExpressionPerInstanceFadeAmount)]
+    S.require(len(fades)==1 and set(inputs(mask))=={texture_nodes['Alpha'],fades[0]}, 'Grass alpha/distance fade connections differ')
+    wanted_specular=2*p['source_specular_ior_level']*((p['source_ior']-1)/(p['source_ior']+1))**2/.08
+    S.require(isinstance(specular,U.MaterialExpressionConstant) and abs(specular.get_editor_property('r')-wanted_specular)<1e-6, 'IOR-derived grass specular differs')
+    for role,prop in [('Normal',U.MaterialProperty.MP_NORMAL),('Rough',U.MaterialProperty.MP_ROUGHNESS)]:
+        S.require(output(prop)==texture_nodes[role], 'Grass source output differs: '+role)
+    S.require(output(U.MaterialProperty.MP_EMISSIVE_COLOR) is None, 'Grass must not emit light')
+    return {'path':mat.get_path_name(),'shading_model':str(mat.get_editor_property('shading_model')),
+            'alpha_clip':mat.get_editor_property('opacity_mask_clip_value'),'source_value':colour.get_editor_property('const_b'),
+            'translucency':subsurface.get_editor_property('const_b'),'specular':specular.get_editor_property('r'),
+            'per_instance_fade_connected':True,'expression_count':len(nodes)}
+
+
 def asset_facts(p, manifest, I):
     sub = U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
     rows = {}
@@ -38,6 +73,7 @@ def asset_facts(p, manifest, I):
         build = [sub.get_lod_build_settings(mesh,lod) for lod in range(4)]
         S.require(all(v.get_editor_property('use_full_precision_u_vs') for v in build), 'Thin-blade UV precision differs')
         S.require(all(not v.get_editor_property('recompute_normals') for v in build), 'Preserve authored grass normals')
+        S.require(all(not v.get_editor_property('recompute_tangents') for v in build), 'Preserve exported grass tangents')
         rows[name] = {'triangles':triangles,'bounds':bounds,'screens':screens,
                       'uv_channels':[sub.get_num_uv_channels(mesh,lod) for lod in range(4)],
                       'material':mesh.get_material(0).get_path_name(),'collision':I.common.collision_facts(mesh)}
@@ -51,7 +87,7 @@ def asset_facts(p, manifest, I):
     mat = U.load_asset(p['destination']+'/M_ShoreGrass')
     S.require(mat and mat.get_editor_property('blend_mode') == U.BlendMode.BLEND_MASKED, 'Masked grass required')
     S.require(mat.get_editor_property('two_sided') and mat.get_editor_property('used_with_instanced_static_meshes'), 'Two-sided instanced grass required')
-    return {'meshes':rows,'textures':textures,'material':mat.get_path_name()}
+    return {'meshes':rows,'textures':textures,'material':material_facts(p,mat)}
 
 
 def create_assets(p,manifest,I,world):

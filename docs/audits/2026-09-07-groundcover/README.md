@@ -1,10 +1,52 @@
-# Low grass source preparation
+# EF12 — shoreline grass saved; fresh persistence pending
 
-Five grass clumps are authored and saved through Blender MCP. They are ready for native
-import and visual evaluation; **no Unreal grass assets or placements exist yet**. This work
-advanced while the separate controls task retained the serial Unreal test/cook/GPU slot.
-EF11 shore rock placement remains the first native environment action on that handoff.
-The full AAA environment and PSVR2 acceptance remain open.
+Five Blender-authored grass variants now populate eight shoreline patches in Unreal:
+**581 clumps in five HISM groups**, saved after one native visual cycle (**1/3**). Close views
+show thin, varied dry grass around the scanned rocks. The broader beach/pier composition
+changes little at distance; this is a small detail improvement, not AAA acceptance.
+Fresh-editor persistence, moving LOD/fade, private cluster readback and stereo cost remain open.
+
+![Native grass close view](native-1/grass-close.png)
+
+## Native checkpoint — 2026-09-07, 19:57 Sydney
+
+Hidden NoHMD editor31492 first passed the fresh EF11 shoreline audit, preserving all1191
+native package bytes. Grass asset INSPECT/IMPORT and scene INSPECT passed. Ten saved packages
+contain five four-LOD meshes, four textures and one masked Two Sided Foliage material. Native
+readback verifies source dimensions, LOD triangle/UV/material roles, full-precision UVs,
+preserved normals/tangents, disabled section collision, culls and the complete nine-node
+material recipe. Source Value0.49999991, translucency0.30000001, IOR-derived specular0.23701350,
+alpha clip0.42 and per-instance distance fade are present in the saved shader.
+
+The deterministic placement resolved actual query ground and conservative rock exclusions
+before spawning. Seven patches reached their requested counts; one reached76/85 because
+of spacing/exclusions, giving581/590 total. No accepted root missed the ground; source
+scales0.85–1.3 and0.4cm root burial were applied. All generated poses read back with zero
+position error and quaternion/scale error below1.4e-15. All328 previous actor observations
+remain fixed, including the rocks and route geometry. Grass components use NoCollision,
+no overlaps and no simulation. Public component bounds enclose every transformed mesh bound.
+
+The initial PREVIEW stopped only at the reused native tree inspector: that C++ function is
+deliberately restricted to21 frozen forest prototypes. Subsequent read-only diagnosis found
+that `NumBuiltInstances` is protected from Python (snake-case lookup also failed). No second
+placement or visual mutation was made. CURRENT3 then passed the appropriately scoped public
+instance/material/bounds readback. **Private cluster readiness and built-render counts are
+not verified**, and no C++ bypass or broader tree-audit pass is claimed. Initial source is
+committed in G6263fae1; final source and all failure receipts are retained. Intermediate
+read-only property-probe source revisions were not individually snapshotted.
+
+Five held-camera Game View images were inspected. The close shot shows separate narrow
+blades without the pine pilot's broad bright atlas cards. Grass remains sparse and subtle;
+this does not establish moving stereo quality, distance transitions or reference-level
+environment quality. SAVE passed with zero dirty packages. Camera/Game View were restored,
+editor31492 closed normally and exit was verified at19:57:09Sydney; the slot returned to the
+controls task for a user-reported acceleration/steering issue in its separate playtest checkout.
+
+The saved map hash is `dfd80d59b57809f95a118ec8b5313f7ca8213e0bfbbf4ee38a6646fb5664c4b0`.
+There are1201 native packages: ten new, the map changed, and all1190 other packages unchanged.
+Six unrelated tracked files preserve their exact hashes. `native-1/native-evidence.zip`
+contains39 verified raw/source/capture/process payloads; `content-delta.json` records the
+package comparison. No C++ changed or unchanged runtime suite was repeated.
 
 ## Source and geometry
 
@@ -72,20 +114,11 @@ pine/other experiment caps remain closed.
 
 ## Next
 
-EF11 rock placement is now saved in G214a1d5b; its fresh reopen waits for the controls cook.
-`import_groundcover.py` and `place_groundcover.py` are prepared and Python syntax-checked,
-but **unexecuted in Unreal**. Their fixed `groundcover_assets` and `groundcover_scene` MCP
-wrappers were added without changing existing tool bodies. The asset recipe preserves the
-inspected source Value/IOR settings and adds a35–45m per-instance alpha fade. The placement
-recipe proposes at most590 clumps in eight irregular patches, split among five HISM groups,
-with0.85–1.3 scale variation. It resolves all ground roots and rock exclusions before spawning,
-uses the existing verified HISM construction order, disables plant collision, reads every
-generated pose back with float-instance tolerances and retains full existing-world observations.
-These are intended controls, not passed native evidence. Native grass visual cycles stay0/3.
-
-After the controls task explicitly returns the native slot, complete EF11 fresh AUDIT first.
-Then import the grass with source-aware
-masked foliage shading and explicit LODs, inspect the existing HISM Blueprint, and place
-small deterministic groups around the new rocks and existing tree roots. Use actual ground
-queries, preserve the clear dock approach, disable plant collision and inspect the native
-close/player-height view, distant transition and fresh persistence before acceptance.
+After the controls task explicitly returns the native slot, launch hidden with NoHMD,
+list/describe tools and run `groundcover_assets AUDIT_ASSETS`, then `groundcover_scene AUDIT`
+with fresh run IDs. The profile pins `native-1/saved-world.json.gz` and `saved-receipt.json`;
+verify all333 observed actors,581 poses, native shader/asset facts and clean packages.
+Do not rerun the saved placement. Review near/mid/far transitions and active stereo cost
+before accepting grass rendering. The larger next visual item is canopy source/material
+and geometry diagnosis; the parked EF10 pine pilot must not receive a fourth tuning cycle.
+Cliff repetition, pier/aircraft presentation and the full AAA/native90Hz/PSVR2 gates remain open.

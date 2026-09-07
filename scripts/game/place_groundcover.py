@@ -87,7 +87,27 @@ def plan(p, manifest, actors, world, Q, r):
     return groups
 
 
-def inspect(owned,p,H):
+def instance_bounds(c, count, I):
+    # Legacy native audit is frozen to21 forest assets; its counters are protected.
+    # Verify public component bounds against every transformed all-LOD mesh corner.
+    def corners(low,high): return [U.Vector(x,y,z) for x in [low[0],high[0]] for y in [low[1],high[1]] for z in [low[2],high[2]]]
+    def xyz(v): return [v.x,v.y,v.z]
+    def bounds(points): return [[min(v[k] for v in points) for k in range(3)],[max(v[k] for v in points) for k in range(3)]]
+    mesh=I.common.mesh_bounds(c.static_mesh)
+    local=corners(mesh['min_cm'],mesh['max_cm'])
+    expected=bounds([xyz(c.get_instance_transform(i,True).transform_location(v)) for i in range(count) for v in local])
+    origin,extent,_=U.SystemLibrary.get_component_bounds(c)
+    component=[xyz(origin-extent),xyz(origin+extent)]
+    for enclosing in [component]:
+        S.require(all(math.isfinite(v) for row in enclosing for v in row), 'Non-finite grass bounds')
+        S.require(all(enclosing[0][k]<=expected[0][k]+.1 and enclosing[1][k]>=expected[1][k]-.1 for k in range(3)), 'Grass cached bounds miss an instance')
+    return {'public_instance_count':count,'component_world_bounds_cm':component,'expected_world_bounds_cm':expected,
+            'scope':'Public instance transforms and component bounds; private cluster counts/readiness are unverified',
+            'legacy_native_audit_unavailable':'Fixed forest scope rejects grass; NumBuiltInstances is protected from Python'}
+
+
+
+def inspect(owned,p,H,I):
     rows={}
     for actor in owned:
         scope=H.actor_primitive_scope(actor)
@@ -103,15 +123,14 @@ def inspect(owned,p,H):
         S.require(c.get_editor_property('cast_shadow') and c.get_editor_property('cast_dynamic_shadow'), 'Grass shadow policy differs')
         count=c.get_instance_count()
         S.require(count>0, 'Empty grass group')
-        tree=json.loads(U.SeaplaneFoliagePilotAuditLibrary.inspect_foliage_hism(c))
-        S.require(tree.get('ok') and tree.get('instances')==count, 'Native grass instance tree failed')
-        rows[mesh.get_name()]={'actor':actor.get_path_name(),'count':count,'poses':[H.observed_pose(c.get_instance_transform(i,True)) for i in range(count)],'primitive_scope':scope,'native_tree':tree}
+        bounds=instance_bounds(c,count,I)
+        rows[mesh.get_name()]={'actor':actor.get_path_name(),'count':count,'poses':[H.observed_pose(c.get_instance_transform(i,True)) for i in range(count)],'primitive_scope':scope,'instance_bounds':bounds}
     S.require(len(rows)==len(owned)==5, 'Exactly five grass groups required')
     return rows
 
 
 def main(mode,run_id):
-    S.require(mode in ['INSPECT','PREVIEW','SAVE','AUDIT','RESTORE'], 'Unknown fixed grass placement operation')
+    S.require(mode in ['INSPECT','CURRENT','PREVIEW','SAVE','AUDIT','RESTORE'], 'Unknown fixed grass placement operation')
     S.require(re.fullmatch('[A-Za-z0-9_-]{1,70}',run_id), 'Safe fresh run ID required')
     out=ROOT/'gates/mcp'/run_id
     S.require(not out.exists(), 'Retain previous receipt')
@@ -132,7 +151,7 @@ def main(mode,run_id):
         level=U.get_editor_subsystem(U.LevelEditorSubsystem)
         sub=U.get_editor_subsystem(U.EditorActorSubsystem)
         S.require(world.get_outermost().get_path_name()==S.MAP and not level.is_in_play_in_editor(), 'Production editor required')
-        S.require(set(O.dirty_package_names(U)) <= ({S.MAP} if mode in ['SAVE','AUDIT','RESTORE'] else set()), 'Unrelated dirty packages')
+        S.require(set(O.dirty_package_names(U)) <= ({S.MAP} if mode in ['CURRENT','SAVE','AUDIT','RESTORE'] else set()), 'Unrelated dirty packages')
         before=O.observe(U,N)
         actors=list(sub.get_all_level_actors())
         owned=[a for a in actors if a.get_actor_label().startswith(p['scene_prefix'])]
@@ -165,8 +184,8 @@ def main(mode,run_id):
                 r.setdefault('generated_pose_errors',{})[name]=verify_generated_poses(actual,[H.observed_pose(t) for t in transforms])
         if mode=='RESTORE':
             for actor in owned: S.require(sub.destroy_actor(actor), 'Grass actor removal failed')
-        elif mode in ['PREVIEW','SAVE','AUDIT']:
-            r['rows']=inspect(owned,p,H)
+        elif mode in ['CURRENT','PREVIEW','SAVE','AUDIT']:
+            r['rows']=inspect(owned,p,H,I)
             if mode=='AUDIT':
                 S.require(p.get('saved_world') and p.get('saved_receipt'), 'Pinned saved grass observations required for fresh audit')
                 saved=S.read(ROOT/p['saved_receipt'])
@@ -176,7 +195,7 @@ def main(mode,run_id):
         after=O.observe(U,N)
         S.compare_world(strip_grass(after,p['scene_prefix']),baseline,N.C)
         S.compare_world(strip_grass(after,p['scene_prefix']),strip_grass(before,p['scene_prefix']),N.C)
-        if mode in ['INSPECT','SAVE','AUDIT']: S.compare_world(after,before,N.C)
+        if mode in ['INSPECT','CURRENT','SAVE','AUDIT']: S.compare_world(after,before,N.C)
         if mode=='AUDIT': S.compare_world(after,json.loads(gzip.decompress((ROOT/p['saved_world']).read_bytes())),N.C)
         S.require(r['selected']==[a.get_path_name() for a in sub.get_selected_level_actors()], 'Editor selection changed')
         if mode in ['SAVE','RESTORE']: S.require(level.save_current_level(), 'Explicit grass map save failed')

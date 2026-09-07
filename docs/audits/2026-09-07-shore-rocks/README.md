@@ -1,11 +1,18 @@
-# EF11 — scanned shore clusters saved; fresh reopen pending
+# EF11 — scanned shore clusters saved and fresh-verified
 
 The environment remains below the user’s AAA target. Fifteen scanned rocks now form three
 uneven beach/tree clusters and two foreground accents. The native close view improves
 surface detail and breaks up the bare beach. Rock visual cycles used: **1/3**; accepted as
-a partial scene improvement, with fresh-editor persistence still pending the controls cook.
+a partial scene improvement, with fresh-editor persistence subsequently verified.
 
 ![Native shoreline close view](native-1/shore-close.png)
+
+Fresh NoHMD editor31492 passed `shore_rocks AUDIT` before the EF12 grass import: all328
+observed actors and both native rock asset inventories agree with the saved checkpoint,
+zero dirty packages, all1191 Content bytes and six unrelated tracked files unchanged.
+`fresh-1` retains the exact receipt/world/profile/process and host verification. That same
+editor subsequently saved five grass groups as recorded in the groundcover audit, then
+closed normally at19:57:09Sydney. Shoreline persistence is complete; full visual/VR gates are not.
 
 ## Native result — 2026-09-07, 19:24 Sydney
 
@@ -89,10 +96,8 @@ seven-row visual acceptance and user headset review remain open.
 
 ## Next operation
 
-After controls explicitly releases the native slot, launch hidden with `-NoHmd`, discover
-and describe MCP tools, then run `shore_rocks AUDIT` with a fresh run ID. Verify all328 actors
-against `native-1/saved-world.json.gz` and both mesh/material/LOD inventories, plus clean
-packages. Do not repeat the passed import or placement. Five Grass Medium02 variants are
-already authored and source-verified in the separate groundcover audit; their native import
-and small grass groups around these rocks/tree roots are next. EF10 and older parked caps
-stay closed. Full visual, PSVR2/Sense, native90Hz and current environment package gates remain open.
+The shore fresh audit is done. Follow the groundcover audit for fresh verification of the
+new333-actor world; the earlier328-actor shore observation remains its protected baseline.
+Do not rerun shore import/placement or compare the larger world directly to the earlier
+world without accounting for the five grass groups. EF10 and older parked caps stay closed.
+Full visual, PSVR2/Sense, native90Hz and current environment package gates remain open.
