@@ -1,0 +1,62 @@
+{
+  "scope": "Island audio only; no saved map/player/flight edits",
+  "config": "Merge config-overlay.ini sections into existing DefaultGame.ini; preserve dot-prefixed ShoreSegments entries and ClearArray. Do not copy all main config.",
+  "audio_test": "SeaplaneVR.Audio.Island",
+  "files": [
+    {
+      "path": "artifacts/audio/island-v1/config-overlay.ini",
+      "bytes": 7835,
+      "sha256": "de099c5f55ed65d3ac159e289b3ddcf00bcbca64b8705e7f8ca6927759a7c69b"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Audio/Island_V1/SW_BirdChirp.uasset",
+      "bytes": 295844,
+      "sha256": "96a1389baa8b8d7a8e44dbb9cc7e96bd7eaffc114b9d2564ba43d43a5489ea2e"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Audio/Island_V1/SW_EngineRun.uasset",
+      "bytes": 254111,
+      "sha256": "421f3557010ec20a75b1ea7fcd55fb0002746befda17a064f6473c8aad02da84"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Audio/Island_V1/SW_EngineStart.uasset",
+      "bytes": 791183,
+      "sha256": "52296314e3be996abcf2ff08f74064477f9c06273674e6f713c69998bdcd7ed8"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Audio/Island_V1/SW_GentleBreeze.uasset",
+      "bytes": 590039,
+      "sha256": "f31342c9a557a798f1bf9a3f26f2b120ed59484a255bf62676c90441418e205d"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Audio/Island_V1/SW_Leaves.uasset",
+      "bytes": 2760325,
+      "sha256": "fdf347a599055de58e4b2dabe6e942c02c24ae4eac802a9c33107a8fe7027407"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Audio/Island_V1/SW_ShallowWaves.uasset",
+      "bytes": 2360237,
+      "sha256": "3b54334702fd0013b3961c8fdb34b26187838fb8e2b9ec65549e845917c52fb0"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Private/Audio/SeaplaneIslandAudioSubsystem.cpp",
+      "bytes": 9015,
+      "sha256": "1515b9e7e0562c93f2ab94dd42afbf406367741ab2d7174f5bf15a76b22c8b30"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Audio/SeaplaneAudioMath.h",
+      "bytes": 1149,
+      "sha256": "b2279003b7a13be12e5446be78f5ac151d120ae746734dfe7b5abc127cefda88"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVR/Public/Audio/SeaplaneIslandAudioSubsystem.h",
+      "bytes": 2396,
+      "sha256": "17fe37bea83497304650f58e4e839bf19adb3cd493941ea1c2e7056828548a14"
+    },
+    {
+      "path": "unreal/SeaplaneVR/Source/SeaplaneVRTests/Private/Audio/SeaplaneIslandAudioTest.cpp",
+      "bytes": 5496,
+      "sha256": "7f65b5693ac9cc29dfc9a73027dd34bfd5dc4d1ea51c01e9b921f58bf3c5fa0d"
+    }
+  ]
+}

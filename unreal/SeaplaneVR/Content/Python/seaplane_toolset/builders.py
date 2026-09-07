@@ -1785,3 +1785,18 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
     def audit_journey_input(run_id: str) -> str:
         """Read-only verification of the fixed journey actions, contexts, modifiers and config references."""
         return _run("audit_journey_input", run_id)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def island_audio(mode: str, run_id: str) -> str:
+        """PREFLIGHT/IMPORT/AUDIT six fixed sounds; RUNTIME observes PIE; RECORD_START/RECORD_STOP capture its mix. Never saves maps."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_island_audio', SCRIPT_ROOT / 'audio' / 'unreal_audio.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False

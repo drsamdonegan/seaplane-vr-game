@@ -1,0 +1,185 @@
+#include "Audio/SeaplaneIslandAudioSubsystem.h"
+#include "Audio/SeaplaneAudioMath.h"
+#include "Components/AudioComponent.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "Flight/SeaplaneFlightModelComponent.h"
+#include "Flight/SeaplaneAircraftDataAsset.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/WorldSettings.h"
+#include "Journey/SeaplaneJourneyAircraft.h"
+#include "Sound/SoundWave.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogIslandAudio, Log, All);
+
+bool USeaplaneIslandAudioSubsystem::DoesSupportWorldType(EWorldType::Type Type) const
+{
+    return Type==EWorldType::Game || Type==EWorldType::PIE;
+}
+
+void USeaplaneIslandAudioSubsystem::OnWorldBeginPlay(UWorld& InWorld)
+{
+    Super::OnWorldBeginPlay(InWorld);
+    FString Map=InWorld.GetOutermost()->GetName();
+    // Strip only Unreal's PIE package prefix, preserving exact production map names.
+    Map=UWorld::RemovePIEPrefix(Map);
+    if (!bEnabled || !Maps.Contains(Map) || InWorld.GetNetMode()==NM_DedicatedServer) return;
+    if (ShoreSegments.Num()<2 || ShoreSegments.Num()%2!=0) return;
+    for (TActorIterator<ASeaplaneJourneyAircraft> It(&InWorld); It; ++It) { Aircraft=*It; break; }
+    GatherTrees();
+    const TCHAR* Names[]{TEXT("SW_ShallowWaves"),TEXT("SW_GentleBreeze"),TEXT("SW_Leaves"),
+        TEXT("SW_BirdChirp"),TEXT("SW_EngineStart"),TEXT("SW_EngineRun")};
+    for (int32 I=0; I<SourceCount; ++I)
+    {
+        const FString Path=FString::Printf(TEXT("/Game/SeaplaneVR/Audio/Island_V1/%s.%s"),Names[I],Names[I]);
+        USoundWave* Sound=LoadObject<USoundWave>(nullptr,*Path);
+        if (!Sound)
+        {
+            UE_LOG(LogIslandAudio,Error,TEXT("Missing island sound: %s"),*Path);
+            for (const auto& Existing:Sources) if (Existing) Existing->DestroyComponent();
+            Sources.Empty(); return;
+        }
+        UAudioComponent* C=NewObject<UAudioComponent>(InWorld.GetWorldSettings());
+        C->bAutoActivate=false; C->bAutoDestroy=false; C->bStopWhenOwnerDestroyed=true;
+        C->bAllowSpatialization=I!=Breeze; C->bOverrideAttenuation=true;
+        FSoundAttenuationSettings& A=C->AttenuationOverrides;
+        A.bAttenuate=I!=Breeze; A.bSpatialize=I!=Breeze;
+        A.bEnableOcclusion=false; A.bEnableReverbSend=false;
+        A.DistanceAlgorithm=EAttenuationDistanceModel::NaturalSound;
+        A.AttenuationShapeExtents=FVector(I>=EngineStart?250:400,0,0);
+        A.FalloffDistance=I==Waves?ShoreRangeCm:I==Leaves?TreeRangeCm:I==Bird?BirdRangeCm:30000;
+        A.NonSpatializedRadiusStart=100; A.NonSpatializedRadiusEnd=400;
+        C->SetSound(Sound); C->SetVolumeMultiplier(0); C->RegisterComponentWithWorld(&InWorld);
+        Sources.Add(C);
+    }
+    BirdRandom.Initialize(BirdSeed); BirdCountdown=BirdRandom.FRandRange(BirdMinSeconds,BirdMaxSeconds);
+    bActive=true;
+    UE_LOG(LogIslandAudio,Display,TEXT("ISLAND_AUDIO_READY sources=%d shore_segments=%d tree_points=%d aircraft=%s"),
+        Sources.Num(),ShoreSegments.Num()/2,TreePoints.Num(),*GetNameSafe(Aircraft.Get()));
+}
+
+void USeaplaneIslandAudioSubsystem::GatherTrees()
+{
+    TSet<FIntVector> Cells;
+    for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+    {
+        if (It->IsHidden()) continue;
+        TInlineComponentArray<UStaticMeshComponent*> Meshes(*It);
+        for (UStaticMeshComponent* C : Meshes)
+        {
+            if (!C->GetStaticMesh() || !C->IsVisible() || C->bHiddenInGame) continue;
+            const FString Name=C->GetStaticMesh()->GetName();
+            if (!Name.Contains(TEXT("Tree")) && !Name.Contains(TEXT("Pine")) && !Name.Contains(TEXT("Canopy"))
+                && !Name.Contains(TEXT("Broadleaf"))) continue;
+            auto Add=[&](const FTransform& T)
+            {
+                // Small fixed cells bound CPU work while following actual instance placement.
+                const FVector P=T.TransformPosition(C->GetStaticMesh()->GetBoundingBox().GetCenter());
+                const FIntVector Cell(FMath::FloorToInt(P.X/800),FMath::FloorToInt(P.Y/800),FMath::FloorToInt(P.Z/800));
+                if (!Cells.Contains(Cell)) { Cells.Add(Cell); TreePoints.Add(P); }
+            };
+            if (auto* Instances=Cast<UInstancedStaticMeshComponent>(C))
+            {
+                for (int32 I=0;I<Instances->GetInstanceCount();++I)
+                { FTransform T; if (Instances->GetInstanceTransform(I,T,true)) Add(T); }
+            }
+            else Add(C->GetComponentTransform());
+        }
+    }
+}
+
+UAudioComponent* USeaplaneIslandAudioSubsystem::GetSource(int32 Index) const
+{
+    return Sources.IsValidIndex(Index)?Sources[Index].Get():nullptr;
+}
+
+void USeaplaneIslandAudioSubsystem::Tick(float DeltaTime)
+{
+    if (!bActive) return;
+    Accumulated+=DeltaTime;
+    if (Accumulated<.1f) return;
+    const float Dt=Accumulated; Accumulated=0;
+    APlayerController* PC=GetWorld()->GetFirstPlayerController();
+    if (!PC) return;
+    FVector Listener,Front,Right; PC->GetAudioListenerPosition(Listener,Front,Right);
+    if (Listener.ContainsNaN()) return;
+    const FVector Shore=SeaplaneAudio::ClosestShore(Listener,ShoreSegments);
+    FVector Tree=Listener; double TreeDistance=TNumericLimits<double>::Max();
+    TArray<int32,TInlineAllocator<64>> Nearby;
+    for (int32 I=0;I<TreePoints.Num();++I)
+    {
+        const double D=FVector::Distance(Listener,TreePoints[I]);
+        if (D<TreeDistance) { TreeDistance=D; Tree=TreePoints[I]; }
+        if (D<BirdRangeCm) Nearby.Add(I);
+    }
+    auto Loop=[&](ESource Index,FVector Position,float Volume)
+    {
+        UAudioComponent* C=Sources[Index]; C->SetWorldLocation(Position);
+        C->SetVolumeMultiplier(FMath::FInterpTo(C->VolumeMultiplier,Volume,Dt,2));
+        if (Volume>0 && !C->IsPlaying()) C->FadeIn(.8f,1);
+    };
+    Loop(Waves,Shore,WavesVolume);
+    const float IslandGain=SeaplaneAudio::DistanceGain(FVector::Distance(Listener,Shore),BreezeRangeCm*.4,BreezeRangeCm);
+    Loop(Breeze,Listener,BreezeVolume*IslandGain);
+    Loop(Leaves,Tree,TreePoints.IsEmpty()?0:LeavesVolume);
+    BirdCountdown-=Dt;
+    if (BirdCountdown<=0)
+    {
+        BirdCountdown=BirdRandom.FRandRange(FMath::Max(5.f,BirdMinSeconds),FMath::Max(BirdMinSeconds,BirdMaxSeconds));
+        if (!Nearby.IsEmpty() && !Sources[Bird]->IsPlaying())
+        {
+            Sources[Bird]->SetWorldLocation(TreePoints[Nearby[BirdRandom.RandRange(0,Nearby.Num()-1)]]);
+            Sources[Bird]->SetVolumeMultiplier(BirdVolume); Sources[Bird]->SetPitchMultiplier(BirdRandom.FRandRange(.96f,1.04f));
+            Sources[Bird]->Play(); ++BirdCount;
+        }
+    }
+    UpdateEngine(Dt);
+}
+
+void USeaplaneIslandAudioSubsystem::UpdateEngine(float DeltaSeconds)
+{
+    auto* Plane=Aircraft.Get();
+    if (!Plane || !Plane->FlightModel)
+    {
+        Sources[EngineStart]->Stop(); Sources[EngineRun]->Stop(); bWasStarting=false; bRunPlaying=false; return;
+    }
+    const auto& T=Plane->FlightModel->GetTelemetry();
+    const bool Valid=T.bCompletedPhysicsValid && FMath::IsFinite(T.EngineRpm) && !T.CompletedBodyWorld.ContainsNaN();
+    const bool Starting=Valid && SeaplaneAudio::IsStarting(T.EngineMode);
+    const FVector Station=Plane->Data?Plane->Data->PropellerStationM*100:FVector::ZeroVector;
+    const FVector Position=Valid?T.CompletedBodyWorld.TransformPosition(Station):Plane->GetActorLocation();
+    Sources[EngineStart]->SetWorldLocation(Position); Sources[EngineRun]->SetWorldLocation(Position);
+    if (Starting && !bWasStarting)
+    {
+        Sources[EngineStart]->SetVolumeMultiplier(EngineVolume); Sources[EngineStart]->Play(); ++StartupCount;
+    }
+    const bool Running=Valid && T.EngineMode==static_cast<int32>(SeaplanePowerplant::EMode::Run);
+    if (!Starting && !Running && bWasStarting) Sources[EngineStart]->FadeOut(.25f,0);
+    const bool Audible=Valid && !Starting && T.EngineRpm>50;
+    if (Audible)
+    {
+        if (Running && bWasStarting) Sources[EngineStart]->FadeOut(.6f,0);
+        const float RpmGain=FMath::Clamp(static_cast<float>(T.EngineRpm/600),0.f,1.f);
+        const float LoadGain=FMath::Lerp(.55f,1.f,static_cast<float>(FMath::Clamp((T.EngineRpm-600)/1300,0.0,1.0)));
+        Sources[EngineRun]->SetVolumeMultiplier(EngineVolume*RpmGain*LoadGain);
+        Sources[EngineRun]->SetPitchMultiplier(FMath::FInterpTo(Sources[EngineRun]->PitchMultiplier,SeaplaneAudio::RpmPitch(T.EngineRpm),DeltaSeconds,3));
+        if (!bRunPlaying) { Sources[EngineRun]->FadeIn(.6f,1); bRunPlaying=true; }
+    }
+    else if (bRunPlaying) { Sources[EngineRun]->FadeOut(.3f,0); bRunPlaying=false; }
+    bWasStarting=Starting;
+}
+
+TStatId USeaplaneIslandAudioSubsystem::GetStatId() const
+{
+    RETURN_QUICK_DECLARE_CYCLE_STAT(USeaplaneIslandAudioSubsystem,STATGROUP_Tickables);
+}
+
+void USeaplaneIslandAudioSubsystem::Deinitialize()
+{
+    bActive=false;
+    for (const auto& C:Sources) if (C) { C->Stop(); C->DestroyComponent(); }
+    Sources.Empty(); TreePoints.Empty(); Aircraft.Reset();
+    Super::Deinitialize();
+}
