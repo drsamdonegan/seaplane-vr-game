@@ -1098,6 +1098,21 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def environment_beach_surface(mode: str, run_id: str) -> str:
+        """Inspect and prepare the fixed production beach surface through MCP."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_environment_beach_surface', SCRIPT_ROOT / 'environment_beach_surface.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def environment_coastal_trees(mode: str, run_id: str) -> str:
         """Import, survey, preview, save and audit the fixed coastal vegetation candidate."""
         _identifier(run_id)

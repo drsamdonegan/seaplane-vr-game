@@ -87,3 +87,13 @@ artifacts/environment/coastal-tree-v*/** -text whitespace=cr-at-eol
 artifacts/environment/polyhaven-source/island_tree_01/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-coastal-vegetation/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-coastal-vegetation/raw.zip filter=lfs diff=lfs merge=lfs -text
+
+# Beach surface source and MCP evidence retain exact bytes.
+scripts/game/author_beach_surface.py -text whitespace=cr-at-eol
+scripts/game/environment_beach_surface.py -text whitespace=cr-at-eol
+scripts/game/environment_beach_surface.json -text whitespace=cr-at-eol
+artifacts/environment/beach-surface-v2/** -text whitespace=cr-at-eol
+artifacts/environment/beach-surface-v2/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/environment/polyhaven-source/coast_sand_04/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-beach-surface/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-beach-surface/raw.zip filter=lfs diff=lfs merge=lfs -text
