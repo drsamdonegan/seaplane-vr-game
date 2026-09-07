@@ -177,3 +177,16 @@ artifacts/environment/polyhaven-source/boulder_01/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-shore-rocks/** -text whitespace=cr-at-eol
 docs/audits/2026-09-07-shore-rocks/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-07-shore-rocks/**/*.png filter=lfs diff=lfs merge=lfs -text
+
+# Groundcover source preparation and native-independent visual evidence.
+scripts/game/fetch_groundcover_source.py -text whitespace=cr-at-eol
+scripts/game/inspect_groundcover_source.py -text whitespace=cr-at-eol
+scripts/game/author_groundcover.py -text whitespace=cr-at-eol
+scripts/game/render_groundcover_preview.py -text whitespace=cr-at-eol
+scripts/game/verify_groundcover_exports.py -text whitespace=cr-at-eol
+scripts/game/environment_groundcover.json -text whitespace=cr-at-eol
+artifacts/environment/groundcover-v1/** -text whitespace=cr-at-eol
+artifacts/environment/polyhaven-source/grass_medium_02/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-groundcover/** -text whitespace=cr-at-eol
+docs/audits/2026-09-07-groundcover/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-07-groundcover/*.png filter=lfs diff=lfs merge=lfs -text
