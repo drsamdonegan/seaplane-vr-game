@@ -6,6 +6,8 @@
 #include "Flight/SeaplaneMassProperties.h"
 #include "SeaplaneAircraftDataAsset.generated.h"
 
+class UStaticMesh;
+
 // Effective volume and pressure-area samples. Positions describe the shaped keel, not
 // the four visual debug markers. SI units; eight hull strips and two tip-float panels.
 USTRUCT(BlueprintType)
@@ -123,7 +125,10 @@ public:
     // ---- mass and geometry ----------------------------------------------------------------
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mass") float MassKg = 1400.0f;
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mass") FSeaplaneMassProperties MassProperties;
-    // Collision box half-extents, metres about the body datum. The COM may differ.
+    // Optional cooked convex contact geometry in body-datum centimetres. It never
+    // supplies buoyancy, aerodynamic forces or authored mass properties.
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Collision") TObjectPtr<UStaticMesh> PhysicsCollisionMesh;
+    // Legacy fixture box half-extents, metres about the body datum. The COM may differ.
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mass") FVector HullHalfExtentM = FVector(4.1f, 0.6f, 0.7f);
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Wing") float WingAreaM2 = 17.85f;   // 10.5 x 1.7
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Wing") float WingSpanM = 10.5f;

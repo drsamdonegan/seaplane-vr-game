@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 5, in <module>\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\scripts\\\\game\\\\collision\\\\derive.py\\\", line 139, in main\\n    assert depth<cfg['max_split_depth'],(name,'exterior fit depth exhausted',error,lo,hi)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: ('Hull', 'exterior fit depth exhausted', 2.472724437713623, -410.0, -397.1875)\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 5, in <module>\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\collision\\derive.py\", line 139, in main\n    assert depth<cfg['max_split_depth'],(name,'exterior fit depth exhausted',error,lo,hi)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Hull', 'exterior fit depth exhausted', 2.472724437713623, -410.0, -397.1875)\n"
+  },
+  "isError": false
+}

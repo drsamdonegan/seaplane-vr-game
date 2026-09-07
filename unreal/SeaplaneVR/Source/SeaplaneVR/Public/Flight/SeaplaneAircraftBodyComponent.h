@@ -36,6 +36,14 @@ class SEAPLANEVR_API USeaplaneAircraftBodyComponent : public UBoxComponent
 public:
     FSeaplaneBeforeBodyDestroy BeforePhysicsStateDestroy;
     FSeaplaneBeforeBodyDestroy MassPropertiesChanged;
+    // Before attaching a flight callback. An explicit mesh must contain cooked,
+    // rigid, simple convex geometry; nullptr keeps the legacy box fixture.
+    bool ConfigureCollisionGeometry(class UStaticMesh* Mesh, const FVector& LegacyHalfExtentCm, FString& Error);
+    UFUNCTION(BlueprintPure, Category="Aircraft|Physics") UStaticMesh* GetCollisionMesh() const { return CollisionMesh; }
+    virtual UBodySetup* GetBodySetup() override;
+    virtual void UpdateBodySetup() override;
+    virtual FBoxSphereBounds CalcBounds(const FTransform& LocalToWorld) const override;
+    virtual FPrimitiveSceneProxy* CreateSceneProxy() override;
     // Configure only at a completed game-thread boundary, with the flight callback retired.
     bool ConfigureMassProperties(const FSeaplaneMassProperties& Candidate, double AircraftMassKg, FString& Error);
     bool VerifyMassProperties(double AircraftMassKg, FString& Error) const;
@@ -51,6 +59,7 @@ protected:
     virtual void OnCreatePhysicsState() override;
     virtual void OnDestroyPhysicsState() override;
 private:
+    UPROPERTY(Transient) TObjectPtr<UStaticMesh> CollisionMesh;
     UPROPERTY(Transient) FSeaplaneMassProperties ConfiguredMass;
     FDelegateHandle MassRecalculatedHandle;
     bool ApplyMassProperties();

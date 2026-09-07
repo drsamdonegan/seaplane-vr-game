@@ -1,0 +1,82 @@
+{
+  "schema": "aircraft-collision-comparison-v1",
+  "observations": [
+    {
+      "path": "gates/mcp/p3-berth-clearance-contact-2/result.json",
+      "sha256": "b6dda09e8fa636d6873896504c15f24c4d32a362920d5c6d6693dcd83f31bce0",
+      "contacts": 35,
+      "seconds": 20.002746470272534,
+      "first_sleep_s": 1.1107316687703133,
+      "final_pitch_deg": 4.919360637664795,
+      "final_roll_deg": 0.691601037979126,
+      "final_bow_z_cm": 59.39776807140899,
+      "anchors_world_cm": {
+        "seat_base_in_physics": [
+          8665.711560634645,
+          -15475.007979012025,
+          38.65291019065547
+        ],
+        "seat_eye_in_physics": [
+          8664.744223942691,
+          -15481.867525881233,
+          118.35240710474118
+        ],
+        "approach_in_physics": [
+          8523.520506793653,
+          -15281.579184106418,
+          240.61059023594157
+        ],
+        "exit_left_in_physics": [
+          8524.584577151343,
+          -15274.033682574822,
+          152.94114391547492
+        ],
+        "exit_right_in_physics": [
+          8409.605355627096,
+          -15224.070282277276,
+          155.8458381137686
+        ]
+      }
+    },
+    {
+      "path": "gates/mcp/p3-aircraft-collision-berth-1/result.json",
+      "sha256": "6641ada5b09f8293d4671114413116482e793b17eef252abc19bda5b5f49c2a0",
+      "contacts": 0,
+      "seconds": 20.003556571900845,
+      "first_sleep_s": 0.9116066731512538,
+      "final_pitch_deg": 4.89276647567749,
+      "final_roll_deg": -0.0017920027021318674,
+      "final_bow_z_cm": 59.27350402078123,
+      "anchors_world_cm": {
+        "seat_base_in_physics": [
+          8664.998863120207,
+          -15475.214363487241,
+          38.66794317403438
+        ],
+        "seat_eye_in_physics": [
+          8665.001342293848,
+          -15482.037653910496,
+          118.37642223077222
+        ],
+        "approach_in_physics": [
+          8525.005188262387,
+          -15281.872348324383,
+          242.23742809967078
+        ],
+        "exit_left_in_physics": [
+          8525.00246117139,
+          -15274.366728883204,
+          154.55810142231888
+        ],
+        "exit_right_in_physics": [
+          8410.00262867119,
+          -15224.548845535453,
+          158.8262419631103
+        ]
+      }
+    }
+  ],
+  "script_sha256": "6a42c580f37b3c710fcd6e0106bc75a321d7ec0d08ae11b9092fc23690127ef9",
+  "outcome": "No hit notifications in the changed26convex berth observation with production step collision enabled. Earlier box run recorded35. Both sleep quickly; this is not dynamic mooring, flight or route acceptance.",
+  "acceptance_eligible": false
+}

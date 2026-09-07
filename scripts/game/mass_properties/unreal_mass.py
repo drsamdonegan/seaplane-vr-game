@@ -42,6 +42,7 @@ def design(data):
         if typ=='float':value[key]=float(v)
         elif typ=='int32':value[key]=int(v)
         elif typ=='FVector':value[key]=xyz(v)
+        elif typ=='TObjectPtr<UStaticMesh>':value[key]=v.get_path_name() if v else None
         elif typ=='TArray<FVector>':value[key]=[xyz(p) for p in v]
         elif typ=='TArray<FIntVector>':value[key]=[[int(p.x),int(p.y),int(p.z)] for p in v]
         elif typ=='FSeaplaneMassProperties':value[key]=mass_data(data)

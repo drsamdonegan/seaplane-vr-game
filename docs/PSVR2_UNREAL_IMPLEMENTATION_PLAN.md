@@ -1,15 +1,19 @@
 # PSVR2 PC Seaplane VR — implementation and verification plan
 
-Latest checkpoint (2026-09-07): [berth contact and clearance audit](audits/2026-09-07-berth-clearance/README.md).
-An opt-in native collision recorder builds and passes its real-impact/lifecycle
-test and all27 editor regressions. Production SIE records35 boarding-step impacts;
-an explicit step-collision null records none and removes the0.69degree roll bias.
-Both observations sleep within1.12s, so20s of flat telemetry is not a buoyancy soak.
-Blender measures at least7.06cm sampled visible-hull clearance where the Unreal box
-proxy reaches the step. Resolve the collision representation and live route geometry
-before compliant boarding; never ship the diagnostic collision null. No saved asset
-changed. The existing Development archive and prior client/rendered receipts now
-predate this native/Content-Python revision and require current verification.
+Latest checkpoint (2026-09-07): [aircraft compound collision](audits/2026-09-07-aircraft-collision/README.md).
+The saved production aircraft now uses the existing 26-part cooked convex mesh on
+its single Chaos body. Blender/native source correspondence, full-volume berth and
+wing-obstacle checks, actual impact, mass/lifecycle checks and all 27 editor tests pass.
+Fresh-editor SIE records zero contacts with all dock collision enabled, compared with
+35 for the old box. Roll settles near zero; pitch remains 4.893 degrees and the body
+sleeps after 0.912 seconds. This resolves the observed false contact, not dynamic mooring.
+Only the DataAsset collision reference changed; mass/forces/water/visuals/maps remain
+unchanged. [Runtime collision contract](vr/AIRCRAFT_COLLISION_IMPLEMENTATION.md).
+New convex derivation remains parked 3/3; its 2 cm fit gate did not pass. Existing-mesh
+reuse does not promote that gate. Next: dock-relative route/zone geometry, physical
+capsule support and compliant mooring/recovery. Exit floors remain above the dock.
+The package, three legacy clients and seven rendered campaigns require current
+verification; full journey, AAA visuals, PSVR2/Sense and native 90 Hz are still open.
 
 The preceding [package and full audit](audits/2026-09-07-pass3-checkpoint/README.md)
 retains a successful build/cook, but legacy Flight.Smoke fails

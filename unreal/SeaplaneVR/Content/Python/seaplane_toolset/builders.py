@@ -880,6 +880,38 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def aircraft_collision(mode: str, run_id: str) -> str:
+        """Inspect/save/audit only the cooked contact mesh reference after native geometry tests pass."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_aircraft_collision', SCRIPT_ROOT / 'collision' / 'unreal_binding.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def probe_aircraft_collision(run_id: str) -> str:
+        """Observe the changed compound body at the production berth, with all step collision enabled; transient SIE, StopPIE afterwards."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _require(_STATE.get('compound_collision_probe') is None, 'One compound probe per editor')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_compound_collision_probe', SCRIPT_ROOT / 'collision' / 'probe.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            _STATE['compound_collision_probe'] = module
+            return module.start(run_id)
+        finally:
+            _STATE['busy'] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def probe_settled_berth(run_id: str) -> str:
         """Observe20 solved seconds after releasing only the transient SIE rigid fixture; no asset saves. StopPIE afterwards."""
         _identifier(run_id)

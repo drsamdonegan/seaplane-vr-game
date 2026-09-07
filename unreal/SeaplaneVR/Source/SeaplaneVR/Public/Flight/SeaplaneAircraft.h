@@ -82,7 +82,7 @@ protected:
 
 private:
     void AttachVisualParts();
-    void ConfigureMass();
+    bool ConfigureMass();
     void OnPitch(const FInputActionValue& Value);
     void OnRoll(const FInputActionValue& Value);
     void OnYaw(const FInputActionValue& Value);

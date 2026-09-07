@@ -158,7 +158,7 @@ void ASeaplaneAircraft::BeginPlay()
     }
     SpawnTransform = GetActorTransform();
 
-    ConfigureMass();
+    if (!ConfigureMass()) { PhysicsBody->SetSimulatePhysics(false); return; }
     AttachVisualParts();
     ConfigureSeatedTracking();
     FlightModel->Configure(PhysicsBody, Data, InputRouter, Hydro,
@@ -229,11 +229,15 @@ void ASeaplaneAircraft::ConfigureSeatedTracking()
     }
 }
 
-void ASeaplaneAircraft::ConfigureMass()
+bool ASeaplaneAircraft::ConfigureMass()
 {
     const FVector HalfCm = Data->HullHalfExtentM * CmPerM;
-    PhysicsBody->SetBoxExtent(HalfCm, true);
+    FString Error;
+    auto* ManagedBody=Cast<USeaplaneAircraftBodyComponent>(PhysicsBody);
+    if (!ManagedBody || !ManagedBody->ConfigureCollisionGeometry(Data->PhysicsCollisionMesh, HalfCm, Error))
+    { UE_LOG(LogSeaplaneAircraft, Error, TEXT("Aircraft collision rejected: %s"), *Error); return false; }
     PhysicsBody->SetMassOverrideInKg(NAME_None, Data->MassKg, true);
+    return true;
 }
 
 void ASeaplaneAircraft::AttachVisualParts()

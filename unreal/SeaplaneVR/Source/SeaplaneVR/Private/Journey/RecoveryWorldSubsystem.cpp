@@ -10,6 +10,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/TargetPoint.h"
+#include "Engine/OverlapResult.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Flight/FlightInputRouterComponent.h"
@@ -115,12 +116,12 @@ bool URecoveryWorldSubsystem::Validate(AVRExplorerCharacter* E,FTransform& Capsu
         It->GetConstrainedComponents(First,BoneA,Second,BoneB);
         if (First==A->PhysicsBody||Second==A->PhysicsBody) return Reject(TEXT("An external constraint still holds the aircraft"));
     }
-    FCollisionQueryParams Query(SCENE_QUERY_STAT(RecoveryBerth),false,A);Query.AddIgnoredActor(E);
+    FComponentQueryParams Query(SCENE_QUERY_STAT(RecoveryBerth),A);Query.AddIgnoredActor(E);
     // Per-channel overrides make the real body profile "Custom", which is not a
     // registered profile name. Query with its actual object type and response table.
-    if (GetWorld()->OverlapBlockingTestByChannel(A->OriginalBerthWorld.GetLocation(),A->OriginalBerthWorld.GetRotation(),
-        A->PhysicsBody->GetCollisionObjectType(),FCollisionShape::MakeBox(A->PhysicsBody->GetScaledBoxExtent()),Query,
-        FCollisionResponseParams(A->PhysicsBody->GetCollisionResponseToChannels())))
+    TArray<FOverlapResult> Overlaps;
+    if (A->PhysicsBody->ComponentOverlapMulti(Overlaps,GetWorld(),A->OriginalBerthWorld.GetLocation(),
+        A->OriginalBerthWorld.GetRotation(),A->PhysicsBody->GetCollisionObjectType(),Query))
         return Reject(TEXT("The aircraft recovery berth is obstructed"));
     auto* G=A->Gangway.Get();
     if (!IsValid(G)||G->Aircraft!=A||!G->ReadDefinition(Reason)||!G->ArcIsClear(0,0,Reason)) return false;

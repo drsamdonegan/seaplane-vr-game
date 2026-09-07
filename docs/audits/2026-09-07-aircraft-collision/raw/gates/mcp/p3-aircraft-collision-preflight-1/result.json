@@ -1,0 +1,12 @@
+{
+  "schema": "aircraft-collision-binding-v1",
+  "mode": "PREFLIGHT",
+  "run_id": "p3-aircraft-collision-preflight-1",
+  "pid": 25136,
+  "result": "FAIL",
+  "script_sha256": "40c059dbc12a9008321de5384fb0b0dc3651d44c47f3cf082a0636bc26bdae45",
+  "mutation_started": false,
+  "acceptance_eligible": false,
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\collision\\unreal_binding.py\", line 28, in main\n    assert Path(U.Paths.project_dir()).absolute()==(ROOT/'unreal/SeaplaneVR').absolute()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

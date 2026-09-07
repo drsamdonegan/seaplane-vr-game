@@ -1,0 +1,1 @@
+{"tool": "execute_blender_code", "arguments": {"code": "import bpy\nresult={\"path\":bpy.data.filepath,\"dirty\":bpy.data.is_dirty,\"parts\":[{\"name\":o.name,\"vertices\":len(o.data.vertices),\"dimensions_cm\":list(o.dimensions),\"modifiers\":len(o.modifiers),\"parent\":o.parent.name if o.parent else None} for o in bpy.data.objects if o.type==\"MESH\"]}"}}

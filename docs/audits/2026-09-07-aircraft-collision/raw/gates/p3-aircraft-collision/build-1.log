@@ -1,0 +1,145 @@
+UE candidate: 5.8.2 at C:\Program Files\Epic Games\UE_5.8
+UE candidate: 5.8.2 at C:\Program Files\Epic Games\UE_5.8
+ENGINE_API_AUDIT_DONE C:\Program Files\Epic Games\UE_5.8
+> C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SeaplaneVREditor Win64 Development C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\SeaplaneVR.uproject -WaitMutex -NoHotReloadFromIDE -NoUBA
+Log file: C:\Users\User\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Invalidating makefile for SeaplaneVREditor (source file added)
+UHT compiled-in object format Default
+Building SeaplaneVREditor...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35228 toolchain (C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from SeaplaneVRGauntlet unity file: SeaplaneVRGauntlet.cpp
+[Adaptive Build] Excluded from SeaplaneVR unity file: SeaplaneVR.cpp, SeaplaneFlightGameMode.cpp, SeaplaneVRGameModeBase.cpp, SeaplaneNullModeSubsystem.cpp, FlightInputRouterComponent.cpp, SeaplaneAircraft.cpp, SeaplaneAircraftBodyComponent.cpp, SeaplaneAircraftCollision.cpp, SeaplaneBodyContacts.cpp, SeaplaneBuoyancyGeometry.cpp, SeaplaneChaosAdapter.cpp, SeaplaneFlightKernel.cpp, SeaplaneFlightModelComponent.cpp, SeaplaneFlightRecovery.cpp, SeaplaneFlightRuntime.cpp, SeaplaneFlightSnapshots.cpp, SeaplanePowerplant.cpp, SeaplaneScriptedPilot.cpp, JourneyInputConfig.cpp, JourneyPromptPresentation.cpp, RecoveryWorldSubsystem.cpp, SeaplaneAircraftPresentationComponent.cpp, SeaplaneGangway.cpp, SeaplaneInstrumentComponent.cpp, SeaplaneJourneyAircraft.cpp, SeaplaneJourneyBootObserver.cpp, SeaplaneJourneyGameMode.cpp, SeaplaneMooringPhysics.cpp, SeaplaneTeleportComponent.cpp, VRExplorerCharacter.cpp, GeneratedWaterProvider.cpp, SeaplaneHydrodynamicsComponent.cpp, WaterSurfaceSubsystem.cpp, WaterWaveFacade.cpp
+[Adaptive Build] Excluded from SeaplaneVRTests unity file: SeaplaneVRTests.cpp, SeaplaneAuditLibrary.cpp, SeaplaneFoliagePilotAuditLibrary.cpp, SeaplaneNavigationAuditLibrary.cpp, NullModeTest.cpp, FlightChaosJourneyTest.cpp, FlightChaosJourneyWorld.cpp, FlightSmokeTest.cpp, InputContractTest.cpp, JourneyClientBoardingTest.cpp, JourneyClientRecoveryTest.cpp, JourneyClientTeleportTest.cpp, SeaplaneGangwayMathTest.cpp, SeaplaneMooringBindingTest.cpp, SeaplaneMooringPolicyTest.cpp, SeaplanePresentationMathTest.cpp, SeaplaneRecoveryTest.cpp, SeaplaneSeatMathTest.cpp, SeaplaneTeleportTest.cpp, SeaplaneChaosAdapterSpikeTest.cpp, SeaplaneChaosRegressionProbe.cpp, SeaplaneChaosRegressionTest.cpp, SeaplaneCommandBridgeTest.cpp, SeaplaneFlightRuntimeTest.cpp, WaterProviderTest.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 30 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.91 GB physical, 28.36 GB/40.38 GB committed
+  UBA Storage capacity 40 GB
+[1/30] Compile [x64] RecoveryWorldSubsystem.cpp [NoUba]
+C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Journey\RecoveryWorldSubsystem.cpp(185,61): warning C4996: 'ACharacter::SetBase': Movement base functions using UPrimitiveComponents have been deprecated. Use functions using the FMovementBaseInterfaceData struct instead. - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+    E->GetCharacterMovement()->StopMovementImmediately();E->SetBase(static_cast<UPrimitiveComponent*>(nullptr));
+                                                            ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Concepts\CompleteType.h(12,3): error C2027: use of undefined type 'FOverlapResult'
+		UE_STATIC_ASSERT_COMPLETE_TYPE(T, "Expected a complete type");
+		^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Public\WorldCollision.h(15,8): note: see declaration of 'FOverlapResult'
+struct FOverlapResult;
+       ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Concepts\CompleteType.h(12,3): note: the template instantiation context (the oldest one first) is
+		UE_STATIC_ASSERT_COMPLETE_TYPE(T, "Expected a complete type");
+		^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Public\WorldCollision.h(209,32): note: see reference to class template instantiation 'TArray<FOverlapResult,FDefaultAllocator>' being compiled
+	TArray<struct FOverlapResult> OutOverlaps;
+	                              ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1236,3): note: while compiling class template member function 'TArray<FOverlapResult,FDefaultAllocator>::~TArray(void)'
+	~TArray()
+	 ^
+C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Journey\RecoveryWorldSubsystem.cpp(121,28): note: see the first reference to 'TArray<FOverlapResult,FDefaultAllocator>::~TArray' in 'URecoveryWorldSubsystem::Validate'
+    TArray<FOverlapResult> Overlaps;
+                           ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1238,3): note: see reference to variable template 'const bool TIsTriviallyRelocatable_V<FOverlapResult>' being compiled
+		UE_STATIC_ASSERT_WARN(TIsTriviallyRelocatable_V<InElementType>, "TArray can only be used with trivially relocatable types");
+		^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\GCObject.h(226,15): note: while evaluating concept 'CDerivedFrom<FOverlapResult,FGCObject>'
+template <UE::CDerivedFrom<FGCObject> T>
+              ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Concepts\DerivedFrom.h(17,7): note: while evaluating concept 'CCompleteType<FOverlapResult>'
+		UE::CCompleteType<DerivedType> &&
+		    ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Concepts\CompleteType.h(30,53): note: see reference to function template instantiation 'bool UE::Private::CompleteType::CheckCompleteType<InElementType>(void)' being compiled
+        with
+        [
+            InElementType=FOverlapResult
+        ]
+	concept CCompleteType = UE::Private::CompleteType::CheckCompleteType<T>();
+	                                                   ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Concepts\CompleteType.h(12,3): error C2338: static_assert failed: 'Expected a complete type'
+		UE_STATIC_ASSERT_COMPLETE_TYPE(T, "Expected a complete type");
+		^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Concepts\DerivedFrom.h(19,8): error C2139: 'FOverlapResult': an undefined class is not allowed as an argument to compiler intrinsic type trait '__is_base_of'
+		std::is_base_of_v<BaseType, DerivedType> &&
+		     ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Public\WorldCollision.h(15,8): note: see declaration of 'FOverlapResult'
+struct FOverlapResult;
+       ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Concepts\DerivedFrom.h(19,8): note: the template instantiation context (the oldest one first) is
+		std::is_base_of_v<BaseType, DerivedType> &&
+		     ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Concepts\DerivedFrom.h(19,8): note: see reference to variable template 'const bool is_base_of_v<FGCObject,FOverlapResult>' being compiled
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1240,3): error C2672: 'DestructItems': no matching overloaded function found
+		DestructItems(GetData(), ArrayNum);
+		^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\MemoryOps.h(86,30): note: could be 'void DestructItems(ElementType *,SizeType)'
+FORCENOINLINE constexpr void DestructItems(ElementType* Element, SizeType Count)
+                             ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1240,3): note: the associated constraints are not satisfied
+		DestructItems(GetData(), ArrayNum);
+		^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\MemoryOps.h(85,12): note: use of undefined type 'FOverlapResult'
+	requires (sizeof(ElementType) > 0 && !std::is_trivially_destructible_v<ElementType>) // the sizeof here should improve the error messages we get when we try to call this function with incomplete types
+	          ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Public\WorldCollision.h(15,8): note: see declaration of 'FOverlapResult'
+struct FOverlapResult;
+       ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\MemoryOps.h(81,28): note: or       'void DestructItems(ElementType *,SizeType)'
+FORCEINLINE constexpr void DestructItems(ElementType* Element, SizeType Count)
+                           ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1240,3): note: the associated constraints are not satisfied
+		DestructItems(GetData(), ArrayNum);
+		^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\MemoryOps.h(80,12): note: use of undefined type 'FOverlapResult'
+	requires (sizeof(ElementType) > 0 && std::is_trivially_destructible_v<ElementType>) // the sizeof here should improve the error messages we get when we try to call this function with incomplete types
+	          ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Public\WorldCollision.h(15,8): note: see declaration of 'FOverlapResult'
+struct FOverlapResult;
+       ^
+[2/30] Compile [x64] Module.SeaplaneVR.cpp [NoUba]
+[3/30] Compile [x64] SeaplaneAircraft.cpp [NoUba]
+C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Flight\SeaplaneAircraft.cpp(236,23): error C2039: 'ConfigureCollisionGeometry': is not a member of 'UBoxComponent'
+    if (!PhysicsBody->ConfigureCollisionGeometry(Data->PhysicsCollisionMesh, HalfCm, Error))
+                      ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Classes\Components\BoxComponent.h(18,7): note: see declaration of 'UBoxComponent'
+class UBoxComponent : public UShapeComponent
+      ^
+[4/30] Compile [x64] SeaplaneAircraftBodyComponent.cpp [NoUba]
+[5/30] Compile [x64] SeaplaneAircraftCollision.cpp [NoUba]
+[6/30] Compile [x64] SeaplaneAircraftPresentationComponent.cpp [NoUba]
+[7/30] Compile [x64] SeaplaneBodyContacts.cpp [NoUba]
+[8/30] Compile [x64] SeaplaneFlightGameMode.cpp [NoUba]
+[9/30] Compile [x64] SeaplaneFlightModelComponent.cpp [NoUba]
+[10/30] Compile [x64] SeaplaneFlightRecovery.cpp [NoUba]
+[11/30] Compile [x64] SeaplaneFlightRuntime.cpp [NoUba]
+[12/30] Compile [x64] SeaplaneHydrodynamicsComponent.cpp [NoUba]
+[13/30] Compile [x64] SeaplaneFlightSnapshots.cpp [NoUba]
+[14/30] Compile [x64] SeaplaneJourneyAircraft.cpp [NoUba]
+C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\Source\SeaplaneVR\Private\Journey\SeaplaneJourneyAircraft.cpp(92,23): error C2039: 'ConfigureCollisionGeometry': is not a member of 'UBoxComponent'
+    if (!PhysicsBody->ConfigureCollisionGeometry(Data->PhysicsCollisionMesh, Data->HullHalfExtentM*100.0f, CollisionError))
+                      ^
+C:\Program Files\Epic Games\UE_5.8\Engine\Source\Runtime\Engine\Classes\Components\BoxComponent.h(18,7): note: see declaration of 'UBoxComponent'
+class UBoxComponent : public UShapeComponent
+      ^
+[15/30] Compile [x64] SeaplaneJourneyBootObserver.cpp [NoUba]
+[16/30] Compile [x64] SeaplaneJourneyGameMode.cpp [NoUba]
+[17/30] Compile [x64] SeaplaneNullModeSubsystem.cpp [NoUba]
+[18/30] Compile [x64] FlightSmokeTest.cpp [NoUba]
+[19/30] Compile [x64] FlightChaosJourneyTest.cpp [NoUba]
+[20/30] Compile [x64] InputContractTest.cpp [NoUba]
+[21/30] Compile [x64] JourneyClientBoardingTest.cpp [NoUba]
+[22/30] Compile [x64] SeaplaneFlightRuntimeTest.cpp [NoUba]
+[23/30] Compile [x64] SeaplaneChaosAdapterSpikeTest.cpp [NoUba]
+[24/30] Compile [x64] SeaplanePresentationMathTest.cpp [NoUba]
+[25/30] Compile [x64] SeaplaneMooringPolicyTest.cpp [NoUba]
+[26/30] Link [x64] UnrealEditor-SeaplaneVRTests.lib [NoUba]
+Total time in Unreal Build Accelerator local executor: 241.67 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 245.40 seconds
+Trace written to file C:\Users\User\AppData\Local\UnrealBuildTool\Trace.uba with size 34.1kb

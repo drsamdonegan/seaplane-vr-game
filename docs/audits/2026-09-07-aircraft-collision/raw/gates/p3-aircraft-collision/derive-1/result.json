@@ -1,0 +1,37 @@
+{
+  "schema": "aircraft-convex-collision-v1",
+  "pid": 38288,
+  "run_id": "derive-1",
+  "result": "FAIL",
+  "parts": [],
+  "hulls": [],
+  "attempted_fits": [
+    {
+      "part": "Hull",
+      "axis": 0,
+      "lo_cm": -410.0,
+      "hi_cm": 410.0,
+      "depth": 0,
+      "vertices": 70,
+      "exterior_error_cm": 53.54288101196289,
+      "samples": 2040
+    },
+    {
+      "part": "Hull",
+      "axis": 0,
+      "lo_cm": -410.0,
+      "hi_cm": 0.0,
+      "depth": 1,
+      "vertices": 61,
+      "exterior_error_cm": 41.16651153564453,
+      "samples": 1560
+    }
+  ],
+  "script_sha256": "c1c0f94bec931d7c1c82a6a15820208283498493f48f9c45e60cfedd257f6903",
+  "profile_sha256": "5ea1f07e27e86df6d050753b7e798362256eab34b56e4c24d4eb668ad70dc98c",
+  "source_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+  "whole_game_acceptance": false,
+  "error": "Float convex no longer encloses source",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\collision\\derive.py\", line 105, in main\n    vertices,faces,volume=fit(points,cfg['support_padding_cm'])\n                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\collision\\derive.py\", line 61, in fit\n    assert np.max(points@normals.T-np.einsum('ij,ij->i',normals,tri[:,0]))<=.002,'Float convex no longer encloses source'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Float convex no longer encloses source\n",
+  "source_preserved": true
+}

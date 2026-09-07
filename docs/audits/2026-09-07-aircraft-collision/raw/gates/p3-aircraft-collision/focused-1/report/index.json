@@ -1,0 +1,81 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DANS-PC",
+			"instance": "F74DD4CD465AF886BE3BF79A4B410D00",
+			"instanceName": "DANS-PC-28156",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 3070",
+			"cPUModel": "AMD Ryzen 7 5800X 8-Core Processor             ",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.09.06-23.45.13",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.11268320679664612,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MooringPolicy",
+			"fullTestPath": "SeaplaneVR.Journey.MooringPolicy",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"F74DD4CD465AF886BE3BF79A4B410D00"
+			],
+			"duration": 0.11268320679664612,
+			"dateTime": "2026.09.06-23.45.12",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "MOORING_NATIVE_TETHER heave_cm=40.000000969 roll_deg=1.858222307 pitch_deg=1.134011478 repeated_cycles=100 mass_kg=1400.0",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-23.45.12"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "CONTACT_CAPTURE_NATIVE records=1 actual_floor_hit=true",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-23.45.12"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "AIRCRAFT_COMPOUND_NATIVE convexes=26 impacts=1 real_impact=true",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.09.06-23.45.13"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

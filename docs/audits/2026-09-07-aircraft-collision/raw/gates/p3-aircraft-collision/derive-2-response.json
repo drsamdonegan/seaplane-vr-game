@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 5, in <module>\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\scripts\\\\game\\\\collision\\\\derive.py\\\", line 118, in main\\n    vertices,faces,volume,numerical=fit(points,cfg['support_padding_cm'])\\n                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\scripts\\\\game\\\\collision\\\\derive.py\\\", line 71, in fit\\n    assert displacement<=.1,('Numerical inflation exceeds1mm',displacement)\\n           ^^^^^^^^^^^^^^^^\\nAssertionError: ('Numerical inflation exceeds1mm', 70.1489855873443)\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 5, in <module>\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\collision\\derive.py\", line 118, in main\n    vertices,faces,volume,numerical=fit(points,cfg['support_padding_cm'])\n                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\collision\\derive.py\", line 71, in fit\n    assert displacement<=.1,('Numerical inflation exceeds1mm',displacement)\n           ^^^^^^^^^^^^^^^^\nAssertionError: ('Numerical inflation exceeds1mm', 70.1489855873443)\n"
+  },
+  "isError": false
+}

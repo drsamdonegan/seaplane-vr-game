@@ -1,0 +1,122 @@
+{
+  "schema": "aircraft-convex-collision-v1",
+  "pid": 38288,
+  "run_id": "derive-3",
+  "result": "FAIL",
+  "parts": [],
+  "hulls": [],
+  "attempted_fits": [
+    {
+      "part": "Hull",
+      "axis": 0,
+      "lo_cm": -410.0,
+      "hi_cm": 410.0,
+      "depth": 0,
+      "vertices": 96,
+      "exterior_error_cm": 29.336061477661133,
+      "samples": 2820,
+      "numerical": {
+        "max_serialized_cut_cm": -0.009665346751802417,
+        "fit_space": "normalized slab support polyhedron"
+      }
+    },
+    {
+      "part": "Hull",
+      "axis": 0,
+      "lo_cm": -410.0,
+      "hi_cm": 0.0,
+      "depth": 1,
+      "vertices": 96,
+      "exterior_error_cm": 14.522748947143555,
+      "samples": 2610,
+      "numerical": {
+        "max_serialized_cut_cm": -0.009954454024637016,
+        "fit_space": "normalized slab support polyhedron"
+      }
+    },
+    {
+      "part": "Hull",
+      "axis": 0,
+      "lo_cm": -410.0,
+      "hi_cm": -205.0,
+      "depth": 2,
+      "vertices": 96,
+      "exterior_error_cm": 9.157550811767578,
+      "samples": 2610,
+      "numerical": {
+        "max_serialized_cut_cm": -0.009990688373079593,
+        "fit_space": "normalized slab support polyhedron"
+      }
+    },
+    {
+      "part": "Hull",
+      "axis": 0,
+      "lo_cm": -410.0,
+      "hi_cm": -307.5,
+      "depth": 3,
+      "vertices": 96,
+      "exterior_error_cm": 6.267829895019531,
+      "samples": 2610,
+      "numerical": {
+        "max_serialized_cut_cm": -0.009967941761374277,
+        "fit_space": "normalized slab support polyhedron"
+      }
+    },
+    {
+      "part": "Hull",
+      "axis": 0,
+      "lo_cm": -410.0,
+      "hi_cm": -358.75,
+      "depth": 4,
+      "vertices": 96,
+      "exterior_error_cm": 7.559785842895508,
+      "samples": 2610,
+      "numerical": {
+        "max_serialized_cut_cm": -0.009972509467615964,
+        "fit_space": "normalized slab support polyhedron"
+      }
+    },
+    {
+      "part": "Hull",
+      "axis": 0,
+      "lo_cm": -410.0,
+      "hi_cm": -384.375,
+      "depth": 5,
+      "vertices": 96,
+      "exterior_error_cm": 3.320178270339966,
+      "samples": 2610,
+      "numerical": {
+        "max_serialized_cut_cm": -0.009987254938891965,
+        "fit_space": "normalized slab support polyhedron"
+      }
+    },
+    {
+      "part": "Hull",
+      "axis": 0,
+      "lo_cm": -410.0,
+      "hi_cm": -397.1875,
+      "depth": 6,
+      "vertices": 96,
+      "exterior_error_cm": 2.472724437713623,
+      "samples": 2610,
+      "numerical": {
+        "max_serialized_cut_cm": -0.009990446017070553,
+        "fit_space": "normalized slab support polyhedron"
+      }
+    }
+  ],
+  "script_sha256": "8abb6ff527cc9e22c59189325fe397fc00715563da645f9f2466f75385e462cc",
+  "profile_sha256": "5ea1f07e27e86df6d050753b7e798362256eab34b56e4c24d4eb668ad70dc98c",
+  "source_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+  "whole_game_acceptance": false,
+  "pending_fit": {
+    "part": "Hull",
+    "axis": 0,
+    "lo_cm": -410.0,
+    "hi_cm": -397.1875,
+    "depth": 6
+  },
+  "error": "('Hull', 'exterior fit depth exhausted', 2.472724437713623, -410.0, -397.1875)",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\scripts\\game\\collision\\derive.py\", line 139, in main\n    assert depth<cfg['max_split_depth'],(name,'exterior fit depth exhausted',error,lo,hi)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Hull', 'exterior fit depth exhausted', 2.472724437713623, -410.0, -397.1875)\n",
+  "source_preserved": true
+}

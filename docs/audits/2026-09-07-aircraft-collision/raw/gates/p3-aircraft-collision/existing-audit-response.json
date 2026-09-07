@@ -1,0 +1,42 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"schema\": \"existing-aircraft-ucx-survey-v1\",\n    \"result\": \"MEASURED\",\n    \"pid\": 38288,\n    \"source_sha256\": \"491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e\",\n    \"script_sha256\": \"393446d39488b8237b4e56d431d69726e7bc1da5d3455f270b64cf38942e9040\",\n    \"expectations_sha256\": \"07c7bdc57df9abd5e130099fe16cd784d8f5f6416889f6e333ef17b8fe5a78a9\",\n    \"observation_sha256\": \"81527f46f4d1901049ba19b2e5aa4932d3deb92741c64b0596df038843a3b163\",\n    \"source_preserved\": true,\n    \"objects\": 86,\n    \"ucx_count\": 26,\n    \"step_bounds_cm\": [\n      [\n        8575.0,\n        -15335.000610351562,\n        83.99999332427979\n      ],\n      [\n        8605.000274658203,\n        -15264.999389648438,\n        100.00000095367432\n      ]\n    ],\n    \"sampled_step_min_gap_cm\": 1.132537841796875,\n    \"sampled_step_max_gap_cm\": 11.656951904296875,\n    \"ray_count\": 135,\n    \"hit_count\": 135,\n    \"acceptance_eligible\": false,\n    \"limitations\": \"Source-only sampled distances include internal decomposition cut faces. Not exterior Hausdorff error, closed-volume overlap, swept clearance, native physics suitability or product acceptance.\"\n  }\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "ok",
+    "result": {
+      "schema": "existing-aircraft-ucx-survey-v1",
+      "result": "MEASURED",
+      "pid": 38288,
+      "source_sha256": "491bf41248f47881e28204bd1d48a7e4e1b2488daaa5095de7333ddcf749fe1e",
+      "script_sha256": "393446d39488b8237b4e56d431d69726e7bc1da5d3455f270b64cf38942e9040",
+      "expectations_sha256": "07c7bdc57df9abd5e130099fe16cd784d8f5f6416889f6e333ef17b8fe5a78a9",
+      "observation_sha256": "81527f46f4d1901049ba19b2e5aa4932d3deb92741c64b0596df038843a3b163",
+      "source_preserved": true,
+      "objects": 86,
+      "ucx_count": 26,
+      "step_bounds_cm": [
+        [
+          8575.0,
+          -15335.000610351562,
+          83.99999332427979
+        ],
+        [
+          8605.000274658203,
+          -15264.999389648438,
+          100.00000095367432
+        ]
+      ],
+      "sampled_step_min_gap_cm": 1.132537841796875,
+      "sampled_step_max_gap_cm": 11.656951904296875,
+      "ray_count": 135,
+      "hit_count": 135,
+      "acceptance_eligible": false,
+      "limitations": "Source-only sampled distances include internal decomposition cut faces. Not exterior Hausdorff error, closed-volume overlap, swept clearance, native physics suitability or product acceptance."
+    }
+  },
+  "isError": false
+}

@@ -1,0 +1,1 @@
+{"tool": "execute_blender_code", "arguments": {"code": "import importlib.util\nspec=importlib.util.spec_from_file_location(\"derive_collision\",'C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\scripts\\\\game\\\\collision\\\\derive.py')\nm=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(m)\nresult=m.main(\"derive-2\")"}}

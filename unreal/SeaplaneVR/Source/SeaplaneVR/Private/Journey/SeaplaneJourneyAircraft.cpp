@@ -88,7 +88,14 @@ void ASeaplaneJourneyAircraft::BeginPlay()
     }
     // One shared kernel and measured solver adapter; traversal collision never welds
     // into the force body. There is no legacy pawn/second flight path in this actor.
-    PhysicsBody->SetBoxExtent(Data->HullHalfExtentM * 100.0f, true);
+    FString CollisionError;
+    auto* ManagedBody=Cast<USeaplaneAircraftBodyComponent>(PhysicsBody);
+    if (!ManagedBody || !ManagedBody->ConfigureCollisionGeometry(Data->PhysicsCollisionMesh, Data->HullHalfExtentM*100.0f, CollisionError))
+    {
+        UE_LOG(LogJourneyAircraft, Error, TEXT("JOURNEY_NOT_READY %s"), *CollisionError);
+        PhysicsBody->SetSimulatePhysics(false);
+        return;
+    }
     PhysicsBody->SetMassOverrideInKg(NAME_None, Data->MassKg, true);
     FlightModel->Configure(PhysicsBody, Data, InputRouter, Hydrodynamics);
     FlightModel->AddPresentationPrerequisite(this);
