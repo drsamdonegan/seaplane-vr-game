@@ -1,4 +1,5 @@
 #include "Journey/VRExplorerCharacter.h"
+#include "Journey/SeaplaneVRStartup.h"
 #include "Flight/FlightInputRouterComponent.h"
 
 #include "Camera/CameraComponent.h"
@@ -152,8 +153,9 @@ void AVRExplorerCharacter::BeginPlay()
     FadeTo(1);
     SetState(EExplorerState::OnFoot, bFlatDevelopment ? TEXT("Desktop development: walk to the aircraft")
         : TEXT("Confirm the physical floor, then walk to the aircraft"));
+    bInitialVRStartPending=!bFlatDevelopment;
     Suspend(bFlatDevelopment ? TEXT("Desktop: release F, hold the mouse still, then press F to begin")
-        : TEXT("Squeeze and fully release L1, L2, R1 and R2 once. Hold still briefly, then press R2 to begin. Look at your controllers to see button names."));
+        : TEXT("Put on your headset and turn on both controllers. The island will open automatically. No button sequence needed."));
 }
 
 void AVRExplorerCharacter::Restart()
@@ -281,10 +283,36 @@ bool AVRExplorerCharacter::HasFocusAndControllers() const
         return bApplicationActive && PC && PC->IsLocalController() && Viewport
             && Viewport->HasFocus() && Viewport->IsForegroundWindow();
     }
-    bool bUseFocus = false, bHasFocus = false;
-    UHeadMountedDisplayFunctionLibrary::GetVRFocusState(bUseFocus, bHasFocus);
-    return bApplicationActive && (!bUseFocus || bHasFocus)
+    return HasRuntimeFocus()
         && LeftGrip->IsTracked() && RightGrip->IsTracked() && LeftAim->IsTracked() && RightAim->IsTracked();
+}
+bool AVRExplorerCharacter::HasRuntimeFocus() const
+{
+    bool Use=false,Has=false;
+    UHeadMountedDisplayFunctionLibrary::GetVRFocusState(Use,Has);
+    return SeaplaneVRStartup::HasFocus(bApplicationActive,Use,Has);
+}
+void AVRExplorerCharacter::ShowReadiness(const FString& Message)
+{
+    if(LastReadinessMessage==Message)return;
+    LastReadinessMessage=Message;OnJourneyPrompt(State,Message);
+    bool Use=false,Has=false;UHeadMountedDisplayFunctionLibrary::GetVRFocusState(Use,Has);
+    FTransform Head;
+    UE_LOG(LogVRExplorer,Display,TEXT("JOURNEY_READINESS head=%d app=%d uses_xr_focus=%d xr_focus=%d left_grip=%d left_aim=%d right_grip=%d right_aim=%d input=%d floor=%d detail=%s"),
+        ReadViewPose(Head),bApplicationActive,Use,Has,LeftGrip->IsTracked(),LeftAim->IsTracked(),RightGrip->IsTracked(),RightAim->IsTracked(),bInputReady,bFloorReady,*Message);
+}
+bool AVRExplorerCharacter::TryInitialVRStart(const FTransform& Head,bool Ready,float DeltaSeconds)
+{
+    if(!bInitialVRStartPending||bFlatDevelopment||State!=EExplorerState::Suspended||bFollowingSeat)return false;
+    InitialReadySeconds=Ready?InitialReadySeconds+FMath::Clamp(DeltaSeconds,0.f,.1f):0.f;
+    if(InitialReadySeconds<SeaplaneVRStartup::ReadySeconds)return false;
+    if(!IsHeadClear(SeaplaneSeatMath::Compose(VROrigin->GetComponentTransform(),Head).GetLocation()))
+    {ShowReadiness(TEXT("Move your head clear of nearby objects to enter the island."));return false;}
+    // Initial shore entry only. Preserve the tracked floor and clear every held
+    // command; later pauses and seated calibration still require confirmation.
+    ClearControls();RestoreFootMovement();bInitialVRStartPending=false;LastReadinessMessage.Reset();
+    SetState(EExplorerState::OnFoot,TEXT("Welcome. Hold L2 to aim the teleport arc; release to move. Point at the plane and click R2 to board."));
+    FadeTo(0);UE_LOG(LogVRExplorer,Display,TEXT("JOURNEY_AUTO_START initial_shore=true button_sequence=false"));return true;
 }
 bool AVRExplorerCharacter::IsHeadClear(const FVector& WorldHead) const
 {
@@ -306,6 +334,9 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     UpdateDesktopView();
     UpdateSenseVisuals();
+    // A real released raw key can be observed while tracking/focus is recovering.
+    // Do not deadlock release detection behind the readiness gate it helps unlock.
+    PollAnalogReleaseGuards();
     StateSeconds += DeltaSeconds;
     FTransform Head;
     const bool bTrackingReady = ReadViewPose(Head) && HasFocusAndControllers();
@@ -317,7 +348,6 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
             ||FMath::RadiansToDegrees(Head.GetRotation().AngularDistance(StableHeadAnchor.GetRotation()))>2)
         { StableHeadAnchor=Head;bStableAnchorSet=true;StableSeconds=0; }
         else StableSeconds+=DeltaSeconds;
-        if (bTrackingReady) PollAnalogReleaseGuards();
         Recovery->Advance(this,DeltaSeconds);
         return;
     }
@@ -325,8 +355,21 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
         || !FMath::IsNearlyEqual(GetWorld()->GetWorldSettings()->WorldToMeters, 100.0f))
     {
         StableSeconds = 0; bStableAnchorSet = false;
+        TryInitialVRStart(Head,false,DeltaSeconds);
         Suspend(bFlatDevelopment ? TEXT("Desktop input or focus unavailable; restore and press F to resume")
             : TEXT("Tracking or game focus was lost. Close the SteamVR dashboard, release R2, hold still briefly, then press R2 to resume."));
+        if(!bFlatDevelopment)
+        {
+            FString Why;
+            if(!bInputReady)Why=TEXT("Waiting for controller input to finish loading.");
+            else if(!bFloorReady)Why=TEXT("Complete the play-area setup in the PlayStation VR2 app.");
+            else if(!ReadViewPose(Head))Why=TEXT("Put on your headset. Waiting for headset tracking.");
+            else if(!HasRuntimeFocus())Why=TEXT("Close the SteamVR dashboard to return to the game.");
+            else if(!LeftGrip->IsTracked()||!LeftAim->IsTracked())Why=TEXT("Waiting for the left controller. Turn it on and hold it in view of the headset.");
+            else if(!RightGrip->IsTracked()||!RightAim->IsTracked())Why=TEXT("Waiting for the right controller. Turn it on and hold it in view of the headset.");
+            else Why=TEXT("World setup unavailable. Please restart the game.");
+            ShowReadiness(Why);
+        }
         return;
     }
     if (!bStableAnchorSet || FVector::Dist(Head.GetLocation(), StableHeadAnchor.GetLocation()) > 2.0f
@@ -335,7 +378,13 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
         StableHeadAnchor = Head; bStableAnchorSet = true; StableSeconds = 0;
     }
     else StableSeconds += DeltaSeconds;
-    PollAnalogReleaseGuards();
+    if(bInitialVRStartPending)
+    {
+        if(!TryInitialVRStart(Head,!bReferenceResetPending,DeltaSeconds)&&InitialReadySeconds<SeaplaneVRStartup::ReadySeconds)
+            ShowReadiness(TEXT("Headset and controllers ready. Opening the island automatically..."));
+    }
+    else if(State==EExplorerState::Suspended&&!bFlatDevelopment&&!bReferenceResetPending)
+        ShowReadiness(TEXT("Tracking is ready. Release R2, then press it once to resume."));
 
     if (State == EExplorerState::Boarding && StateSeconds >= FMath::Clamp(FadeSeconds, 0.15f, 0.30f))
     {
@@ -538,6 +587,7 @@ bool AVRExplorerCharacter::ConfirmSittingOrResume()
             if (!IsHeadClear(SeaplaneSeatMath::Compose(Candidate.TrackingWorld, Head).GetLocation())) return false;
         }
         ClearControls();
+        bInitialVRStartPending=false;LastReadinessMessage.Reset();
         if (bFollowingSeat && ResumeState == EExplorerState::Seated)
         {
             InputEpoch = IsValid(Aircraft) ? Aircraft->ClaimControls(this) : 0;
@@ -729,8 +779,8 @@ void AVRExplorerCharacter::ClearControls()
 }
 void AVRExplorerCharacter::PollAnalogReleaseGuards()
 {
-    // Releasing a button is independent of head motion. Tracking/focus are checked
-    // by Tick; only seated calibration/resume require a stable head pose.
+    // Releasing a button is independent of tracking, focus and head motion.
+    // Commands still require readiness; only known, unflushed raw zeros can arm.
     if (GFrameCounter <= AnalogReleaseBarrierFrame || !bInputReady || !InputConfig) return;
     const APlayerController* PC = Cast<APlayerController>(GetController());
     if (!PC || !PC->PlayerInput) return;
@@ -993,7 +1043,11 @@ void AVRExplorerCharacter::Suspend(const FString& Reason)
     GetCharacterMovement()->SetComponentTickEnabled(false);
     SetState(EExplorerState::Suspended, Reason); FadeTo(1);
 }
-void AVRExplorerCharacter::OnApplicationDeactivated() { bApplicationActive = false; Suspend(bFlatDevelopment?TEXT("Game focus lost. Return to the game and press F to resume."):TEXT("Game focus lost. Close the SteamVR dashboard, release R2, hold still, then press R2 to resume.")); }
+void AVRExplorerCharacter::OnApplicationDeactivated()
+{
+    bApplicationActive=false;
+    if(bFlatDevelopment||!HasRuntimeFocus())Suspend(bFlatDevelopment?TEXT("Game focus lost. Return to the game and press F to resume."):TEXT("Game focus lost. Close the SteamVR dashboard, release R2, then press R2 to resume."));
+}
 void AVRExplorerCharacter::OnApplicationReactivated() { bApplicationActive = true; StableSeconds = 0; bStableAnchorSet = false; }
 void AVRExplorerCharacter::OnReferenceSpaceReset()
 {
@@ -1020,6 +1074,8 @@ bool AVRExplorerCharacter::ConfirmMeasuredLocalFloor(float FloorZInTrackingCm)
 }
 void AVRExplorerCharacter::SetState(EExplorerState Next, const FString& Message)
 {
+    if(Next!=EExplorerState::Suspended)bInitialVRStartPending=false;
+    LastReadinessMessage.Reset();
     if (PromptLayer) PromptLayer->ShowTutorial(TEXT(""));
     if (Pointer) Pointer->Hide();
     if (LeftPointer) LeftPointer->Hide();

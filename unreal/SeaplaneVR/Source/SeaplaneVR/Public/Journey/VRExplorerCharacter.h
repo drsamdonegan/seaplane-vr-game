@@ -97,6 +97,7 @@ private:
     friend class FSeaplaneSenseReleaseTest;
     friend class FSeaplaneSenseMappedInputTest;
     friend class FSeaplaneSenseFlightControlsTest;
+    friend class FSeaplaneStartupTest;
     friend class USeaplaneTeleportComponent;
     friend class URecoveryWorldSubsystem;
     void HandleAction(const FInputActionValue& Value, EJourneyAction Id);
@@ -124,6 +125,9 @@ private:
     bool ReadViewPose(FTransform& Pose) const;
     void UpdateDesktopView();
     bool HasFocusAndControllers() const;
+    bool HasRuntimeFocus() const;
+    bool TryInitialVRStart(const FTransform& Head, bool Ready, float DeltaSeconds);
+    void ShowReadiness(const FString& Message);
     bool IsHeadClear(const FVector& WorldHead) const;
     bool IsHandReachClear(const FVector& GripWorld, const FVector& AnchorWorld) const;
     bool FindSafeExit(FTransform& ExitCapsuleWorld) const;
@@ -168,6 +172,9 @@ private:
     bool bLocalFloorFallback = false;
     bool bApplicationActive = true;
     bool bFlatDevelopment = false;
+    bool bInitialVRStartPending = false;
+    float InitialReadySeconds = 0;
+    FString LastReadinessMessage;
     bool bFollowingSeat = false;
     bool bSeatCalibrated = false;
     bool bPointerBoarding=false,bPointerTargeted=false;

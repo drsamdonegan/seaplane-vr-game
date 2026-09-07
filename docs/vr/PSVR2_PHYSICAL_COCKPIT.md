@@ -1,5 +1,8 @@
 # PSVR2 physical cockpit — September 7, 2026
 
+The later [automatic startup update](PSVR2_EASY_START.md) removes the initial
+four-button release checklist described in historical startup evidence below.
+
 This replaces the VR flight shortcuts described in the earlier
 [flight-control follow-up](PSVR2_FLIGHT_CONTROLS.md). The user requested that all
 aircraft commands come from cockpit hardware and selected a dedicated hand-operated
