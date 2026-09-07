@@ -1,4 +1,4 @@
-# Environment status — 7 September 2026
+# Environment status — updated 8 September 2026
 
 **The environment is an improved prototype, still below the requested AAA quality.** Unreal
 is the sole playable runtime; Blender supplies assets. The seven photos define the visual
@@ -8,7 +8,9 @@ This page summarizes the saved environment after the EF3 transition rejection an
 The visible scene remains the grass/shore baseline from G2f920d84; the map was reserialized.
 The [pine material source checkpoint](2026-09-07-pine-material-source/README.md) now restores
 missing bark-blend and foliage inputs on four repaired LODs. Matched Blender views improve
-their shading; native import is pending. It does not change the saved views below.
+their shading. The [native checkpoint](2026-09-08-pine-material-native/README.md) now saves
+six unassigned Unreal assets with four-LOD correspondence and fresh persistence verified.
+Its native asset preview removes broad branch patches. The saved forest/views below remain unchanged.
 The [live state](../../../Seaplanes/docs/goals/GAME-STATE.md) owns subsequent work and engine
 ownership. The [runbook](../../../Seaplanes/docs/goals/GAME-RUNBOOK.md) owns execution order
 and experiment caps. Earlier dated audits retain their original evidence and scope.
@@ -19,9 +21,9 @@ The production lagoon has clearer shallow/deep water colour, steeper terrain wit
 collision, scanned cliff sections, textured sand and pier planks, a directional daylight rig,
 varied forest scale, fifteen coastal trees, fifteen shoreline rocks and581 grass clumps.
 The latest fresh Unreal inspection verifies333 observed actors and the grass material/LOD
-facts. The fresh restoration audit also matches all333 actor observations. There are now1205 saved
-Content packages, including four unassigned rejected cliff candidates; all1205 bytes remain
-unchanged after fresh verification.
+facts. The fresh restoration audit also matches all333 actor observations. There are now1211 saved
+Content packages, including six unassigned prepared pine assets and four rejected cliff
+candidates. All1,205 earlier package bytes are unchanged; all1,211 persist after restart.
 
 These are partial improvements. Passing an import or persistence check does not establish
 visual quality, a complete PSVR2 journey or headset performance.
@@ -33,7 +35,7 @@ visual quality, a complete PSVR2 journey or headset performance.
 
 | Area | Current evidence | What a finished result needs |
 |---|---|---|
-| Forest and coastal foliage | Fuller aerial coverage, but close forest crowns remain large polygon lobes; coastal leaves look pale. Source repairs remove the rejected pine's large bark triangles and restore missing material inputs; matched Blender views improve. Neither correction is imported into the game yet. | Natural branch/leaf silhouettes and convincing shading from the shore and cockpit, with stable distant coverage. Native source-material parity, reviewed rollout and VR cost remain open. |
+| Forest and coastal foliage | Fuller aerial coverage, but close forest crowns remain large polygon lobes; coastal leaves look pale. Source repairs remove the rejected pine's large bark triangles and restore missing material inputs; matched Blender views improve. Both corrections are imported as a saved unassigned native pine; asset-editor comparison removes broad branch patches. The production forest is unchanged. | Natural branch/leaf silhouettes and convincing shading from the shore and cockpit, with stable distant coverage. Native source-material parity, reviewed rollout and VR cost remain open. |
 | Limestone cliffs | Steeper walls and scanned relief help; repeated bands and abrupt scan edges dominate the pier view. Source inspection measures boundary gaps up to4.795m. A source taper failed its normal guard; the final native edge-extension trial produced dark flat strips and was restored. EF3 is parked3/3. | Irregular rock masses, believable strata and continuous joins. A later redesign must join scan relief to backing without flat skirts, preserve route clearance and improve native player views. Do not repeat the parked edge extension. |
 | Water and shore | Turquoise shallows are present. The pier view still reads as a broadly uniform rippled surface with a simple sand edge. | Visible shallow seabed detail, depth variation, credible shoreline contact and readable reflections in motion. |
 | Pier and aircraft | Timber texture and plank breaks are saved. The pier remains slab-like; the red aircraft exterior has simple shapes and large uniform surfaces. | Detailed supports/joins, weathering and convincing aircraft construction, finishes and cockpit presentation. |
@@ -52,6 +54,7 @@ Current focused evidence: [saved grass and fresh audit](2026-09-07-groundcover/R
 [source conversion diagnosis](2026-09-07-canopy-parity/README.md),
 [source branch repair](2026-09-07-pine-branch-repair/README.md),
 [source material restoration](2026-09-07-pine-material-source/README.md),
+[native pine preparation and comparison](2026-09-08-pine-material-native/README.md),
 [cliff join diagnosis](2026-09-07-cliff-integration/README.md),
 [rejected transition and restored scene](2026-09-07-cliff-transition/README.md),
 [rejected pine and restored canopy](2026-09-07-pine-derivative/README.md).

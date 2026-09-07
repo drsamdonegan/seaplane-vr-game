@@ -39,7 +39,10 @@ class Graph:
         require(n,'Node creation failed');n.set_editor_property('desc','PineParity:'+name)
         for k,v in props.items():n.set_editor_property(k,v)
         self.nodes.append(n);return n
-    def link(self,a,output,b,pin):require(E.connect_material_expressions(a,output,b,pin),'Material connection failed: '+pin)
+    def link(self,a,output,b,pin):
+        names=list(E.get_material_expression_input_names(b))
+        require((names.count(pin)==1) if pin else len(names)==1,'Missing/ambiguous material pin '+pin+': '+str(names))
+        require(E.connect_material_expressions(a,output,b,pin),'Material connection failed: '+pin)
     def output(self,node,pin,prop):require(E.connect_material_property(node,pin,getattr(U.MaterialProperty,'MP_'+prop)),'Material output failed: '+prop)
     def scalar(self,value,name):return self.node(U.MaterialExpressionConstant,name,r=value)
     def custom(self,name,code,inputs,width):
@@ -77,14 +80,16 @@ if(a.x<(1.0-k)*(a.y+a.z)){float t=saturate((a.y/(a.y+a.z)-h)/B);return float3(0,
 if(a.y<(1.0-k)*(a.x+a.z)){float t=saturate((a.x/(a.x+a.z)-h)/B);return float3(t,0,1-t);}
 return ((2.0-k)*a+(k-1.0))/(2.0*k-1.0);'''
 
-def build(profile,manifest,mask_path):
+def build(profile,manifest,mask_path,role):
     require(profile.get('native_material_builder_enabled') is True,
             'Draft builder is disabled pending a coordinated Unreal MCP preparation step')
     require(profile['phase']=='PREPARE_UNASSIGNED_NATIVE_MATERIALS'
             and profile['native_production_rollout_authorized_by_this_profile'] is False,
             'This builder may prepare unassigned materials only')
+    source_roles={'Bark':'pine_tree_01_bark','Dead':'pine_tree_01_dead_branches','Leaves':'pine_tree_01_twig','Trunk':'pine_tree_01_trunk_b'}
+    require(role in source_roles,'One explicit material role per MCP operation')
     results={}
-    for role,source_role in [('Bark','pine_tree_01_bark'),('Dead','pine_tree_01_dead_branches'),('Leaves','pine_tree_01_twig'),('Trunk','pine_tree_01_trunk_b')]:
+    for role,source_role in [(role,source_roles[role])]:
         g=Graph(profile,role);sn=source_nodes(source_role)
         uv=g.node(U.MaterialExpressionTextureCoordinate,'UV0',coordinate_index=0)
         if role=='Bark':
@@ -110,27 +115,27 @@ def build(profile,manifest,mask_path):
             sc=profile['prototype_scale_xyz'];mapping=default(sn,'Mapping.001','Scale');z=manifest['ground_z_m']
             pos=g.custom('Prepared Blender object coordinates',f'return (P*float3({1/(100*sc[0]):.12g},{-1/(100*sc[1]):.12g},{1/(100*sc[2]):.12g})+float3(0,0,{z:.12g}))*float3({mapping[0]:.12g},{mapping[1]:.12g},{mapping[2]:.12g});',{'P':pos},3)
             normal=g.custom('Prepared Blender object normal','return N*float3(1,-1,1);',{'N':normal},3)
-            pi=g.node(U.MaterialExpressionVertexInterpolator,'Interpolate source coordinates');g.link(pos,'',pi,'Input')
-            ni=g.node(U.MaterialExpressionVertexInterpolator,'Interpolate source normal');g.link(normal,'',ni,'Input')
+            pi=g.node(U.MaterialExpressionVertexInterpolator,'Interpolate source coordinates');g.link(pos,'',pi,'')
+            ni=g.node(U.MaterialExpressionVertexInterpolator,'Interpolate source normal');g.link(normal,'',ni,'')
             weights=g.custom('Source box blend partition',BOX_WEIGHTS,{'N':ni,'B':g.scalar(.3330000042915344,'Source box blend')},3)
             formulas=['return float2(N.x<0?1.0-P.y:P.y,1.0-P.z);','return float2(N.y>0?1.0-P.x:P.x,1.0-P.z);','return float2(N.z>0?1.0-P.y:P.y,1.0-P.x);']
             projections=[g.custom('Source box UV '+str(i),code,{'P':pi,'N':ni},2) for i,code in enumerate(formulas)]
             factor_uv=g.node(U.MaterialExpressionTextureCoordinate,'Transferred trunk blend UV1',coordinate_index=1)
             factor=g.node(U.MaterialExpressionComponentMask,'Linear trunk blend factor',r=True,g=False,b=False,a=False)
-            g.link(factor_uv,'',factor,'Input')
+            g.link(factor_uv,'',factor,'')
             for kind,pin,prop in [('Base','RGB','BASE_COLOR'),('Normal','RGB','NORMAL'),('Rough','R','ROUGHNESS')]:
                 textures=[g.texture('Bark',kind,coords) for coords in projections]
                 values={}
                 for index,texture in enumerate(textures):
                     # Custom inputs take the explicitly selected sample output.
                     extract=g.node(U.MaterialExpressionComponentMask,kind+' projection '+str(index),r=True,g=kind!='Rough',b=kind!='Rough',a=False)
-                    g.link(texture,'RGB' if kind!='Rough' else 'R',extract,'Input');values['T'+str(index)]=extract
+                    g.link(texture,'RGB' if kind!='Rough' else 'R',extract,'');values['T'+str(index)]=extract
                 values['W']=weights
                 blended=g.custom('Source box '+kind,'return T0*W.x+T1*W.y+T2*W.z;',values,1 if kind=='Rough' else 3)
                 mix=g.node(U.MaterialExpressionLinearInterpolate,'Trunk '+kind+' material blend')
                 g.link(samples[kind],pin,mix,'A');g.link(blended,'',mix,'B');g.link(factor,'',mix,'Alpha')
                 if kind=='Normal':
-                    norm=g.node(U.MaterialExpressionNormalize,'Normalize mixed tangent normal');g.link(mix,'',norm,'VectorInput');mix=norm
+                    norm=g.node(U.MaterialExpressionNormalize,'Normalize mixed tangent normal');g.link(mix,'',norm,'');mix=norm
                 g.output(mix,'',prop)
             mix=g.node(U.MaterialExpressionLinearInterpolate,'Trunk source reflectivity blend')
             g.link(base_spec,'',mix,'A');g.link(g.scalar(specular(sn,'Principled BSDF.001'),'Bark IOR reflectivity'),'',mix,'B');g.link(factor,'',mix,'Alpha');g.output(mix,'','SPECULAR')
