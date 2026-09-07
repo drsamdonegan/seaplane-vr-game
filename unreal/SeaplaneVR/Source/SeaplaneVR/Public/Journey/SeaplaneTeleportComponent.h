@@ -39,6 +39,9 @@ public:
     virtual void BeginPlay() override;
     UPROPERTY(EditDefaultsOnly,Category="Teleport") FSeaplaneTeleportSettings Settings;
     void SetAim(const FVector2D& Value);
+    // L2 is held to preview, then released to commit. Context cancellation uses Cancel.
+    void SetTriggerHold(float Value);
+    bool IsReleasePending() const { return bTriggerRelease; }
     void RequestCommit();
     void Cancel();
     bool Update(float DeltaSeconds,const FTransform& HeadInTracking);
@@ -70,6 +73,7 @@ private:
     FTransform PendingSurfaceWorld;
     FVector Destination=FVector::ZeroVector;
     bool bCommitRequested=false,bValidDestination=false;
+    bool bTriggerAim=false,bTriggerRelease=false;
     int32 Phase=0;
     float PhaseSeconds=0;
     uint32 CompletedTransfers=0;

@@ -12,6 +12,7 @@ class UEnhancedInputComponent;
 class UMotionControllerComponent;
 class UJourneyPromptLayer;
 class USeaplaneTeleportComponent;
+class USeaplanePointerComponent;
 
 UENUM(BlueprintType)
 enum class EExplorerState : uint8
@@ -53,6 +54,7 @@ public:
     UPROPERTY(VisibleAnywhere, Category="XR") TObjectPtr<USeaplaneSeatFollowComponent> SeatFollow;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<UJourneyPromptLayer> PromptLayer;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<USeaplaneTeleportComponent> Teleport;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<USeaplanePointerComponent> Pointer;
     UPROPERTY(EditDefaultsOnly, Category="Input") TObjectPtr<UJourneyInputConfig> InputConfig;
     UPROPERTY(EditDefaultsOnly, Category="Input") bool bEnableDesktopFlightFallback = false;
     // Explicit -flat development camera. This is never a tracked HMD or a VR acceptance path.
@@ -66,6 +68,7 @@ public:
     UPROPERTY(EditDefaultsOnly, Category="Controls") float ThrottleTravelCm = 18.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float FallbackThrottlePerSecond = 0.5f;
     UPROPERTY(EditDefaultsOnly, Category="Boarding") float ApproachReachCm = 140.0f;
+    UPROPERTY(EditDefaultsOnly, Category="Boarding", meta=(ClampMin="140",ClampMax="1000")) float PointerBoardingReachCm = 800.0f;
     // Numeric limits are not a clearance promise. The actual simple cockpit/world
     // collision must accept the adjusted 10 cm head volume before calibration/follow.
     UPROPERTY(EditDefaultsOnly, Category="Boarding") FVector SeatAdjustmentCm = FVector::ZeroVector;
@@ -89,6 +92,10 @@ private:
     friend class URecoveryWorldSubsystem;
     void HandleAction(const FInputActionValue& Value, EJourneyAction Id);
     void HandleReleasedAction(const FInputActionValue& Value, EJourneyAction Id);
+    void HandleCanceledAction(const FInputActionValue& Value, EJourneyAction Id);
+    bool BeginBoarding(bool bPointed);
+    bool SelectPointedObject();
+    void UpdateInteractionGuide(float DeltaSeconds);
     void SetState(EExplorerState Next, const FString& Message);
     void ApplyContexts();
     void RemoveOwnedContexts();
@@ -143,6 +150,9 @@ private:
     bool bFlatDevelopment = false;
     bool bFollowingSeat = false;
     bool bSeatCalibrated = false;
+    bool bPointerBoarding=false,bPointerTargeted=false;
+    bool bTutorialUsedStick=false,bTutorialUsedThrottle=false;
+    float TutorialFlightSeconds=0;
     bool bReferenceResetPending = false;
     bool bHasLastWorldHead = false;
     bool bStableAnchorSet = false;

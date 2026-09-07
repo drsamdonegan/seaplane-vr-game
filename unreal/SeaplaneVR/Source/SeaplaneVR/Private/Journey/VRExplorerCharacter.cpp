@@ -12,6 +12,7 @@
 #include "Engine/LocalPlayer.h"
 #include "Engine/World.h"
 #include "Flight/SeaplaneFlightModelComponent.h"
+#include "Flight/SeaplanePowerplant.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/WorldSettings.h"
@@ -21,6 +22,10 @@
 #include "Journey/SeaplaneCockpitControlMath.h"
 #include "Journey/SeaplaneSeatMath.h"
 #include "Journey/SeaplaneTeleportComponent.h"
+#include "Journey/SeaplanePointerComponent.h"
+#include "Journey/SeaplaneFlightTutorial.h"
+#include "PhysicsEngine/PhysicsConstraintComponent.h"
+#include "Water/WaterSurfaceSubsystem.h"
 #include "Journey/RecoveryWorldSubsystem.h"
 #include "Journey/SeaplaneGangway.h"
 #include "Journey/JourneyPromptPresentation.h"
@@ -91,6 +96,7 @@ AVRExplorerCharacter::AVRExplorerCharacter()
     AddTickPrerequisiteComponent(RightAim);
     SeatFollow = CreateDefaultSubobject<USeaplaneSeatFollowComponent>(TEXT("PostPhysicsSeatFollow"));
     Teleport = CreateDefaultSubobject<USeaplaneTeleportComponent>(TEXT("TeleportLocomotion"));
+    Pointer = CreateDefaultSubobject<USeaplanePointerComponent>(TEXT("PointSelection"));
 }
 
 void AVRExplorerCharacter::BeginPlay()
@@ -136,7 +142,7 @@ void AVRExplorerCharacter::BeginPlay()
     SetState(EExplorerState::OnFoot, bFlatDevelopment ? TEXT("Desktop development: walk to the aircraft")
         : TEXT("Confirm the physical floor, then walk to the aircraft"));
     Suspend(bFlatDevelopment ? TEXT("Desktop: release F, hold the mouse still, then press F to begin")
-        : TEXT("Hold still and press Use Right to begin after floor/input/tracking checks"));
+        : TEXT("Release the triggers, hold still briefly, then press R2 to begin."));
 }
 
 void AVRExplorerCharacter::Restart()
@@ -147,7 +153,7 @@ void AVRExplorerCharacter::Restart()
     // Retain the saved on-foot mode, but keep the live capsule stopped until
     // the player explicitly resumes; a restart also invalidates held inputs.
     const bool bWasSuspended = State == EExplorerState::Suspended;
-    Suspend(TEXT("Controller restarted; hold still and confirm to resume"));
+    Suspend(bFlatDevelopment?TEXT("Release F, hold still briefly, then press F to resume."):TEXT("Release R2, hold still briefly, then press R2 to resume."));
     if (bWasSuspended) { ClearControls(); FadeTo(1); }
 }
 
@@ -156,7 +162,7 @@ void AVRExplorerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
     Super::SetupPlayerInputComponent(PlayerInputComponent);
     // BeginPlay may run before possession, when FadeTo has no camera manager. Reapply
     // the fade after possession; a live input rebind also requires explicit resume.
-    if (HasActorBegunPlay()) Suspend(TEXT("Input setup changed; hold still and confirm to resume"));
+    if (HasActorBegunPlay()) Suspend(bFlatDevelopment?TEXT("Release F, hold still briefly, then press F to begin."):TEXT("Release R2, hold still briefly, then press R2 to begin."));
     FadeTo(1);
     ClearControls();
     RemoveBindings();
@@ -174,11 +180,10 @@ void AVRExplorerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
         const auto Id = static_cast<EJourneyAction>(I);
         BindingHandles.Add(BoundInput->BindAction(InputConfig->Action(Id), ETriggerEvent::Triggered,
             this, &AVRExplorerCharacter::HandleAction, Id).GetHandle());
-        for (const ETriggerEvent Event : {ETriggerEvent::Completed, ETriggerEvent::Canceled})
-        {
-            BindingHandles.Add(BoundInput->BindAction(InputConfig->Action(Id), Event,
-                this, &AVRExplorerCharacter::HandleReleasedAction, Id).GetHandle());
-        }
+        BindingHandles.Add(BoundInput->BindAction(InputConfig->Action(Id), ETriggerEvent::Completed,
+            this, &AVRExplorerCharacter::HandleReleasedAction, Id).GetHandle());
+        BindingHandles.Add(BoundInput->BindAction(InputConfig->Action(Id), ETriggerEvent::Canceled,
+            this, &AVRExplorerCharacter::HandleCanceledAction, Id).GetHandle());
     }
     ApplyContexts();
     if (APlayerController* PC = Cast<APlayerController>(GetController()); PC && PC->IsLocalController())
@@ -311,7 +316,7 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
     {
         StableSeconds = 0; bStableAnchorSet = false;
         Suspend(bFlatDevelopment ? TEXT("Desktop input or focus unavailable; restore and press F to resume")
-            : TEXT("Tracking, focus, floor or canonical input is unavailable; restore and confirm to resume"));
+            : TEXT("Tracking or game focus was lost. Close the SteamVR dashboard, release R2, hold still briefly, then press R2 to resume."));
         return;
     }
     if (!bStableAnchorSet || FVector::Dist(Head.GetLocation(), StableHeadAnchor.GetLocation()) > 2.0f
@@ -326,7 +331,7 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
     {
         FString Reason;
         if (!IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason)
-            || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld(GetCapsuleComponent()->GetScaledCapsuleHalfHeight())) > ApproachReachCm)
+            || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld(GetCapsuleComponent()->GetScaledCapsuleHalfHeight())) > (bPointerBoarding?PointerBoardingReachCm:ApproachReachCm))
         {
             SetActorTransform(SavedFootWorld, false, nullptr, ETeleportType::TeleportPhysics);
             VROrigin->SetRelativeTransform(SavedFootOrigin);
@@ -336,7 +341,7 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
         BeginSeatFollow();
         SetState(EExplorerState::SeatedCalibrating, bFlatDevelopment
             ? TEXT("Desktop: release F, hold the mouse still, then press F to enter flight controls")
-            : TEXT("Sit comfortably, hold still, then release and press Use Right to confirm"));
+            : TEXT("Sit comfortably. Release R2, hold still briefly, then press R2 to confirm your seated position."));
         return;
     }
     if (State == EExplorerState::Exiting && StateSeconds >= FMath::Clamp(FadeSeconds, 0.15f, 0.30f))
@@ -362,10 +367,11 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
             && FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld(GetCapsuleComponent()->GetScaledCapsuleHalfHeight())) <= ApproachReachCm;
         const EExplorerState Next = bCanApproach ? EExplorerState::Approaching : EExplorerState::OnFoot;
         if (State != Next) SetState(Next, bCanApproach
-            ? (bFlatDevelopment ? TEXT("Press F to board") : TEXT("Press Use Right to board")) : TEXT("Walk to the aircraft"));
+            ? (bFlatDevelopment ? TEXT("Press F to board") : TEXT("Point your right controller at the plane and press R2 to board.")) : TEXT("Follow the beach toward the plane."));
         UpdateOnFoot(DeltaSeconds, Head);
     }
     if (State == EExplorerState::Seated) UpdateControls(DeltaSeconds);
+    UpdateInteractionGuide(DeltaSeconds);
 }
 
 void AVRExplorerCharacter::UpdateDesktopView()
@@ -441,16 +447,21 @@ void AVRExplorerCharacter::SaveFootState()
 }
 bool AVRExplorerCharacter::RequestBoard()
 {
+    return BeginBoarding(false);
+}
+bool AVRExplorerCharacter::BeginBoarding(bool bPointed)
+{
     FTransform Head, Eye; FString Reason;
     if ((State != EExplorerState::Approaching && State != EExplorerState::OnFoot)
         || !bInputReady || !bFloorReady || !ReadViewPose(Head) || !HasFocusAndControllers()
         || Teleport->IsEngaged() || !IsValid(Aircraft) || !Aircraft->CanUseBoardingAccess(Reason) || !GetCharacterMovement()->IsMovingOnGround()
-        || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld(GetCapsuleComponent()->GetScaledCapsuleHalfHeight())) > ApproachReachCm) return false;
+        || FVector::Dist(GetActorLocation(), Aircraft->ApproachWorld(GetCapsuleComponent()->GetScaledCapsuleHalfHeight())) > (bPointed?PointerBoardingReachCm:ApproachReachCm)) return false;
     if (!TryAdjustedSeatEye(Eye))
     {
         OnJourneyPrompt(State, TEXT("Seat adjustment is obstructed; boarding remains unavailable"));
         return false;
     }
+    bPointerBoarding=bPointed;
     SaveFootState(); ClearControls();
     GetCharacterMovement()->StopMovementImmediately();
     GetCharacterMovement()->DisableMovement();
@@ -549,7 +560,8 @@ bool AVRExplorerCharacter::ConfirmSittingOrResume()
     SeatCalibration = Head; bSeatCalibrated = true;
     SetState(EExplorerState::Seated, bFlatDevelopment
         ? TEXT("Desktop: left click raises/lowers gangway, M mooring, I engine, W/S pitch, A/D roll, Q/E rudder, Up/Down throttle, PageUp/PageDown trim, X exit")
-        : TEXT("Seated; Use Left raises/lowers gangway while moored with grips released. Grip right for stick and left for throttle"));
+        : TEXT("Seated. Follow the flight guide below; each step advances as you complete it."));
+    bTutorialUsedStick=false;bTutorialUsedThrottle=false;TutorialFlightSeconds=0;
     FadeTo(0); return InputEpoch != 0;
 }
 
@@ -686,6 +698,8 @@ void AVRExplorerCharacter::RestoreFootMovement()
 void AVRExplorerCharacter::ClearControls()
 {
     if (Teleport) Teleport->Cancel();
+    if (Pointer) Pointer->Hide();
+    bPointerTargeted=false;
     if (IsValid(Aircraft)) Aircraft->ReleaseControls(this);
     InputEpoch = 0; InputSequence = 0;
     MoveAxis = FlightAxis = FVector2D::ZeroVector;
@@ -772,6 +786,12 @@ void AVRExplorerCharacter::HandleReleasedAction(const FInputActionValue& Value, 
     Neutral.Reset();
     HandleAction(Neutral, Id);
 }
+void AVRExplorerCharacter::HandleCanceledAction(const FInputActionValue& Value,EJourneyAction Id)
+{
+    // Losing a mapping/focus while holding L2 must never behave like releasing it.
+    if (Id==EJourneyAction::UseLeft||Id==EJourneyAction::TeleportAim) Teleport->Cancel();
+    HandleReleasedAction(Value,Id);
+}
 bool AVRExplorerCharacter::IsGangwayOperatorReady() const
 {
     FTransform View;
@@ -797,8 +817,11 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
     {
     case EJourneyAction::Move: MoveAxis = bFoot ? Value.Get<FVector2D>() : FVector2D::ZeroVector; break;
     case EJourneyAction::Turn: TurnAxis = bFoot ? Value.Get<FVector2D>().X : 0; break;
-    case EJourneyAction::TeleportAim: Teleport->SetAim(bFoot?Value.Get<FVector2D>():FVector2D::ZeroVector);break;
-    case EJourneyAction::TeleportCommit: if (bFoot&&bPressed) Teleport->RequestCommit();break;
+    case EJourneyAction::TeleportAim:
+        if (bFlatDevelopment) Teleport->SetAim(bFoot?Value.Get<FVector2D>():FVector2D::ZeroVector);
+        else TurnAxis=bFoot?Value.Get<FVector2D>().X:0; // The right stick remains available for snap turning.
+        break;
+    case EJourneyAction::TeleportCommit: if (bFlatDevelopment&&bFoot&&bPressed) Teleport->RequestCommit();break;
     case EJourneyAction::GrabLeft: GripValues[0] = Value.Get<float>(); break;
     case EJourneyAction::GrabRight: GripValues[1] = Value.Get<float>(); break;
     case EJourneyAction::FlightPitchRoll: FlightAxis = State == EExplorerState::Seated ? Value.Get<FVector2D>() : FVector2D::ZeroVector; break;
@@ -811,8 +834,15 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
         if (State != EExplorerState::Seated) bActionDown[Index] = false;
         break;
     case EJourneyAction::UseRight:
-        if (bPressed) { if (bFoot) RequestBoard(); else ConfirmSittingOrResume(); } break;
+        if (bPressed)
+        {
+            if (bFoot) { if (bFlatDevelopment) RequestBoard(); else SelectPointedObject(); }
+            else if (State==EExplorerState::Seated&&!bFlatDevelopment) SelectPointedObject();
+            else ConfirmSittingOrResume();
+        }
+        break;
     case EJourneyAction::UseLeft:
+        if (bFoot&&!bFlatDevelopment) Teleport->SetTriggerHold(Value.Get<float>());
         if (bPressed && State==EExplorerState::Seated && IsValid(Aircraft))
         {
             FString Reason;
@@ -833,7 +863,7 @@ void AVRExplorerCharacter::HandleAction(const FInputActionValue& Value, EJourney
     case EJourneyAction::Jump: if (bFoot) { if (bPressed) Jump(); else if (!bDown) StopJumping(); } break;
     case EJourneyAction::Menu: if (bPressed) Suspend(bFlatDevelopment
         ? TEXT("Menu: F resumes; hold R for 1.5 seconds to return to shore")
-        : TEXT("Menu: confirm to resume; hold Reset for 1.5 seconds to return to shore")); break;
+        : TEXT("Paused: press R2 to resume; hold Circle for 1.5 seconds to return to shore.")); break;
     case EJourneyAction::Reset:
         if (bPressed)
         {
@@ -881,7 +911,7 @@ void AVRExplorerCharacter::Suspend(const FString& Reason)
     GetCharacterMovement()->SetComponentTickEnabled(false);
     SetState(EExplorerState::Suspended, Reason); FadeTo(1);
 }
-void AVRExplorerCharacter::OnApplicationDeactivated() { bApplicationActive = false; Suspend(TEXT("Application focus lost")); }
+void AVRExplorerCharacter::OnApplicationDeactivated() { bApplicationActive = false; Suspend(bFlatDevelopment?TEXT("Game focus lost. Return to the game and press F to resume."):TEXT("Game focus lost. Close the SteamVR dashboard, release R2, hold still, then press R2 to resume.")); }
 void AVRExplorerCharacter::OnApplicationReactivated() { bApplicationActive = true; StableSeconds = 0; bStableAnchorSet = false; }
 void AVRExplorerCharacter::OnReferenceSpaceReset()
 {
@@ -894,7 +924,7 @@ void AVRExplorerCharacter::OnReferenceSpaceReset()
         bReferenceResetPending = true;
     }
     StableSeconds = 0; bStableAnchorSet = false;
-    Suspend(TEXT("Runtime reference space changed; world head preserved, confirm to resume"));
+    Suspend(TEXT("Play-area origin changed. Hold still briefly, then press R2 to resume."));
 }
 bool AVRExplorerCharacter::ConfirmMeasuredLocalFloor(float FloorZInTrackingCm)
 {
@@ -908,12 +938,79 @@ bool AVRExplorerCharacter::ConfirmMeasuredLocalFloor(float FloorZInTrackingCm)
 }
 void AVRExplorerCharacter::SetState(EExplorerState Next, const FString& Message)
 {
+    if (PromptLayer) PromptLayer->ShowTutorial(TEXT(""));
+    if (Pointer) Pointer->Hide();
     State = Next; StateSeconds = 0; ApplyContexts(); OnJourneyPrompt(State, Message);
     UE_LOG(LogVRExplorer, Log, TEXT("JOURNEY_STATE state=%d detail=%s"), static_cast<int32>(State), *Message);
 }
+
+bool AVRExplorerCharacter::SelectPointedObject()
+{
+    if (!bInputReady||!HasFocusAndControllers()||!RightAim->IsTracked()||Teleport->IsEngaged()) return false;
+    const bool bFoot=State==EExplorerState::OnFoot||State==EExplorerState::Approaching;
+    AActor* Target=bFoot?static_cast<AActor*>(Aircraft.Get()):IsValid(Aircraft)?static_cast<AActor*>(Aircraft->Gangway.Get()):nullptr;
+    FHitResult Hit;
+    if (!Pointer||!USeaplanePointerComponent::TraceSelectable(GetWorld(),this,RightAim->GetComponentTransform(),Target,PointerBoardingReachCm,Hit)) return false;
+    if (bFoot)
+    {
+        if (BeginBoarding(true)) return true;
+        OnJourneyPrompt(State,TEXT("Boarding is unavailable here. Move closer on stable ground; the plane must be moored with its ramp lowered."));
+        return false;
+    }
+    FString Reason;
+    const bool Result=State==EExplorerState::Seated&&Aircraft->ToggleGangway(this,Reason);
+    OnJourneyPrompt(State,Reason);return Result;
+}
+
+void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
+{
+    if (bFlatDevelopment||!PromptLayer||!Pointer) return;
+    const bool bFoot=State==EExplorerState::OnFoot||State==EExplorerState::Approaching;
+    if (bFoot&&!Teleport->IsEngaged())
+    {
+        PromptLayer->ShowTutorial(TEXT("Hold L2 and aim your LEFT controller to show the arc; release to teleport. Point your RIGHT controller at the plane, then press R2 to board."));
+        FString Reason;
+        const bool bReach=IsValid(Aircraft)&&Aircraft->CanUseBoardingAccess(Reason)
+            &&FVector::Dist(GetActorLocation(),Aircraft->ApproachWorld(GetCapsuleComponent()->GetScaledCapsuleHalfHeight()))<=PointerBoardingReachCm;
+        const bool bTarget=RightAim->IsTracked()&&Pointer->UpdateRay(RightAim->GetComponentTransform(),bReach?Aircraft.Get():nullptr,PointerBoardingReachCm);
+        if (bTarget!=bPointerTargeted)
+        {
+            bPointerTargeted=bTarget;
+            OnJourneyPrompt(State,bTarget?TEXT("R2 - Board seaplane"):TEXT("Aim at the seaplane to select it."));
+        }
+        return;
+    }
+    if (State==EExplorerState::Seated&&IsValid(Aircraft))
+    {
+        bTutorialUsedStick|=bGrabbed[1];bTutorialUsedThrottle|=bGrabbed[0];
+        SeaplaneFlightTutorial::FProgress Progress;
+        FString Reason;
+        Progress.bGangwayStowed=!Aircraft->Gangway||Aircraft->Gangway->IsStowedAndClear(Reason);
+        Progress.bMoored=Aircraft->DockFixture&&!Aircraft->DockFixture->IsBroken();
+        const auto& Telemetry=Aircraft->FlightModel->GetTelemetry();
+        Progress.bEngine=bCommandEngine&&Telemetry.EngineMode==static_cast<int32>(SeaplanePowerplant::EMode::Run);
+        Progress.bUsedStick=bTutorialUsedStick;Progress.bUsedThrottle=bTutorialUsedThrottle;
+        if (auto* Water=GetWorld()->GetSubsystem<UWaterSurfaceSubsystem>())
+        {
+            const FVector Position=Aircraft->GetCompletedPhysicsWorld().GetLocation();
+            Progress.bAirborne=Telemetry.bControlsReady&&Telemetry.AirspeedMps>10
+                &&Position.Z-Water->Sample(FVector2D(Position)).Z>300;
+        }
+        const auto Step=SeaplaneFlightTutorial::Next(Progress);
+        TutorialFlightSeconds=Step==SeaplaneFlightTutorial::EStep::Flight?TutorialFlightSeconds+DeltaSeconds:0;
+        PromptLayer->ShowTutorial(TutorialFlightSeconds<15?SeaplaneFlightTutorial::Text(Step):TEXT(""));
+        // The ramp is also an aimed R2 target while seated; physical grabs suppress the ray.
+        if (RightAim->IsTracked()&&!bGrabbed[1]&&!bGrabbed[0])
+            Pointer->UpdateRay(RightAim->GetComponentTransform(),Aircraft->Gangway.Get(),PointerBoardingReachCm);
+        else Pointer->Hide();
+        return;
+    }
+    Pointer->Hide();PromptLayer->ShowTutorial(TEXT(""));
+}
 void AVRExplorerCharacter::OnJourneyPrompt_Implementation(EExplorerState NewState, const FString& Message)
 {
-    if (PromptLayer) PromptLayer->ShowPrompt(Message,
+    const FString Display=bFlatDevelopment?Message:Message.Replace(TEXT("Use Right"),TEXT("R2")).Replace(TEXT("Use Left"),TEXT("L2"));
+    if (PromptLayer) PromptLayer->ShowPrompt(Display,
         NewState != EExplorerState::OnFoot && NewState != EExplorerState::Seated);
 }
 void AVRExplorerCharacter::FadeTo(float Alpha)
