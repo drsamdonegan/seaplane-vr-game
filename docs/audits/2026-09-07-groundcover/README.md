@@ -1,12 +1,39 @@
-# EF12 — shoreline grass saved; fresh persistence pending
+# EF12 — shoreline grass saved and fresh-verified
 
 Five Blender-authored grass variants now populate eight shoreline patches in Unreal:
 **581 clumps in five HISM groups**, saved after one native visual cycle (**1/3**). Close views
 show thin, varied dry grass around the scanned rocks. The broader beach/pier composition
 changes little at distance; this is a small detail improvement, not AAA acceptance.
-Fresh-editor persistence, moving LOD/fade, private cluster readback and stereo cost remain open.
+Fresh-editor persistence passes. Distance readability, moving LOD/fade and stereo cost remain
+open; private cluster readback is unavailable through the current public inspection API.
 
 ![Native grass close view](native-1/grass-close.png)
+
+## Fresh verification and distance review — 20:25 Sydney
+
+Hidden NoHMD editor45196 passed `groundcover_assets AUDIT_ASSETS` and `groundcover_scene
+AUDIT`: all333 saved actor observations,581 instance poses, five groups, material/LOD facts
+and public component bounds persist with zero dirty packages. After normal editor close,
+all1201 Content package hashes and six unrelated tracked file hashes remain unchanged.
+Camera/Game View were restored. No scene, material or geometry changes were made; the
+visual change/review count remains **1/3**.
+
+Eight static Game View images were inspected. The first four distance views cross a rock
+ledge and are excluded from fade acceptance. A clearer northwest approach shows fine grass
+at5m, but it is not readily discernible at20m, before the configured35–45m fade range. It is
+absent in the40m/48m target views. These stills do not establish automatic LOD selection,
+smooth moving fade or the cause of the early loss. Thin blade coverage, texture mips and LOD
+contribution need a controlled check before changing density or claiming a shader defect.
+
+![Clear approach at five metres](fresh-1/near-5m.png)
+![Clear approach at twenty metres](fresh-1/mid-20m.png)
+
+`fresh-1/evidence.zip` retains46 verified raw/source/capture/process files; its index includes
+exact hashes. Both approaches and camera settings are retained. The capture helper now accepts
+an optional manifest of one to eight uniquely named views; its existing default views remain
+unchanged. A separate cockpit handoff inspection refused the newer Content baseline before
+mutation; that failure and the current actor/component snapshot are retained without weakening
+the historical guard. Native ownership returned to the controls task at20:25:21Sydney.
 
 ## Native checkpoint — 2026-09-07, 19:57 Sydney
 
@@ -114,11 +141,10 @@ pine/other experiment caps remain closed.
 
 ## Next
 
-After the controls task explicitly returns the native slot, launch hidden with NoHMD,
-list/describe tools and run `groundcover_assets AUDIT_ASSETS`, then `groundcover_scene AUDIT`
-with fresh run IDs. The profile pins `native-1/saved-world.json.gz` and `saved-receipt.json`;
-verify all333 observed actors,581 poses, native shader/asset facts and clean packages.
-Do not rerun the saved placement. Review near/mid/far transitions and active stereo cost
-before accepting grass rendering. The larger next visual item is canopy source/material
-and geometry diagnosis; the parked EF10 pine pilot must not receive a fourth tuning cycle.
+Fresh persistence is complete; do not rerun the saved placement or unchanged audit. A bounded
+clear-sightline check of alpha mip coverage and actual LOD contribution remains useful for
+the20m readability issue. Moving transitions and active stereo cost remain unaccepted.
+The larger next visual item is canopy source/material and geometry diagnosis through Blender
+MCP, coordinated with the controls task's native ownership. The parked EF10 pine pilot must
+not receive a fourth tuning cycle.
 Cliff repetition, pier/aircraft presentation and the full AAA/native90Hz/PSVR2 gates remain open.

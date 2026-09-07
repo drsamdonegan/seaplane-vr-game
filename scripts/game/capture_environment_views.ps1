@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory=$true)][string]$OutputDirectory,
     [ValidateRange(1,10)][int]$SettleSeconds=2,
+    [string]$ViewManifest,
     [string]$ExtraViewArguments,
     [ValidatePattern('^[a-z0-9-]{1,40}$')][string]$ExtraViewName='deck-close'
 )
@@ -20,8 +21,11 @@ function Invoke-ViewTool([string]$name,$value){
 }
 $before=Invoke-ViewTool 'GetCameraTransform' @{}
 $before|ConvertTo-Json -Depth 12|Set-Content -LiteralPath (Join-Path $dest 'camera-before.json')
-$views=@((Get-Content -LiteralPath (Join-Path $root 'docs/audits/2026-09-06-pass2-exit/views/manifest.json') -Raw|ConvertFrom-Json).views|Where-Object {$_.name -in @('beach','pier','aerial','exterior')})
+$manifestPath=if($ViewManifest){[IO.Path]::GetFullPath($ViewManifest)}else{Join-Path $root 'docs/audits/2026-09-06-pass2-exit/views/manifest.json'}
+$views=@((Get-Content -LiteralPath $manifestPath -Raw|ConvertFrom-Json).views)
+if(-not $ViewManifest){$views=@($views|Where-Object {$_.name -in @('beach','pier','aerial','exterior')})}
 if($ExtraViewArguments){$views+=@{name=$ExtraViewName;arguments=(Get-Content -LiteralPath $ExtraViewArguments -Raw|ConvertFrom-Json)}}
+if($views.Count -lt 1 -or $views.Count -gt 8 -or @($views|Where-Object {$_.name -notmatch '^[a-z0-9-]{1,40}$'}).Count -or @($views.name|Select-Object -Unique).Count -ne $views.Count){throw 'Use one to eight uniquely named review views'}
 try {
     foreach($view in $views){
         # CaptureViewport only draws one frame at a temporary pose. Hold the real
