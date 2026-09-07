@@ -55,6 +55,9 @@ void USeaplaneIslandAudioSubsystem::OnWorldBeginPlay(UWorld& InWorld)
         Sources.Add(C);
     }
     BirdRandom.Initialize(BirdSeed); BirdCountdown=BirdRandom.FRandRange(BirdMinSeconds,BirdMaxSeconds);
+    BreezeRandom.Initialize(BreezeSeed);
+    BreezeCountdown=BreezeRandom.FRandRange(FMath::Max(1.f,BreezeMinQuietSeconds),
+        FMath::Max(FMath::Max(1.f,BreezeMinQuietSeconds),BreezeMaxQuietSeconds));
     bActive=true;
     UE_LOG(LogIslandAudio,Display,TEXT("ISLAND_AUDIO_READY sources=%d shore_segments=%d tree_points=%d aircraft=%s"),
         Sources.Num(),ShoreSegments.Num()/2,TreePoints.Num(),*GetNameSafe(Aircraft.Get()));
@@ -122,7 +125,11 @@ void USeaplaneIslandAudioSubsystem::Tick(float DeltaTime)
     };
     Loop(Waves,Shore,WavesVolume);
     const float IslandGain=SeaplaneAudio::DistanceGain(FVector::Distance(Listener,Shore),BreezeRangeCm*.4,BreezeRangeCm);
-    Loop(Breeze,Listener,BreezeVolume*IslandGain);
+    const float BreezeGain=AdvanceBreeze(Dt)*IslandGain;
+    Sources[Breeze]->SetWorldLocation(Listener);
+    Sources[Breeze]->SetVolumeMultiplier(BreezeVolume*BreezeGain);
+    if (BreezeGain>0 && !Sources[Breeze]->IsPlaying()) Sources[Breeze]->Play();
+    else if (BreezeGain<=0 && Sources[Breeze]->IsPlaying()) Sources[Breeze]->Stop();
     Loop(Leaves,Tree,TreePoints.IsEmpty()?0:LeavesVolume);
     BirdCountdown-=Dt;
     if (BirdCountdown<=0)
@@ -136,6 +143,31 @@ void USeaplaneIslandAudioSubsystem::Tick(float DeltaTime)
         }
     }
     UpdateEngine(Dt);
+}
+
+float USeaplaneIslandAudioSubsystem::AdvanceBreeze(float DeltaSeconds)
+{
+    BreezeCountdown-=DeltaSeconds;
+    while (BreezeCountdown<=0)
+    {
+        bBreezeGusting=!bBreezeGusting;
+        if (bBreezeGusting)
+        {
+            const float Min=FMath::Max(2.f,BreezeMinGustSeconds);
+            BreezeDuration=BreezeRandom.FRandRange(Min,FMath::Max(Min,BreezeMaxGustSeconds));
+            BreezePeak=BreezeRandom.FRandRange(.7f,1.f);
+            BreezeCountdown+=BreezeDuration;
+        }
+        else
+        {
+            const float Min=FMath::Max(1.f,BreezeMinQuietSeconds);
+            BreezeCountdown+=BreezeRandom.FRandRange(Min,FMath::Max(Min,BreezeMaxQuietSeconds));
+        }
+    }
+    if (!bBreezeGusting) return 0;
+    // Rounded fade in/out over the entire gust, with silence between gusts.
+    const float Phase=FMath::Clamp(1-BreezeCountdown/BreezeDuration,0.f,1.f);
+    return BreezePeak*FMath::Square(FMath::Sin(PI*Phase));
 }
 
 void USeaplaneIslandAudioSubsystem::UpdateEngine(float DeltaSeconds)

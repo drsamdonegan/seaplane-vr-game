@@ -31,3 +31,20 @@ Headset listening balance remains a separate check. Visual launchers use `-NoSou
 Controls integration update: task `Test PSVR2 controls in game` reports all 11 handoff files copied and SHA-verified in its separate checkout, the exact config overlay merged, an editor build passing in 51.72 s, and all 14 combined tests passing (12 Journey, Audio.Island and rendered PromptLifecycle).
 
 The controls task subsequently built and launched the combined package at `C:/Users/User/Desktop/seaplane-vr-playtest/tools/psvr2/.local/packages/controls-1/Windows`. Its startup log at `C:/Users/User/Desktop/seaplane-vr-playtest/logs/psvr2-controls/headset-run-1/game.log` confirms `ISLAND_AUDIO_READY sources=6 shore_segments=78 tree_points=10341 aircraft=BP_S21_JourneyFixture_C_0`. That package uses saved environment checkpoint `759d620d`, audio integration commit `3fc5ef86`, and controller/panel fixes `75764665`; credits are retained. The different tree-point count reflects its earlier saved environment. The headset was in standby, so perceptual sound levels and a performed boarding/flight journey remain unverified.
+
+## Softer mix after user listening
+
+The user subsequently listened to the package, liked the birds and engine startup, and requested less intense small waves plus a quieter, occasional breeze. Wave gain changes from 0.65 to 0.28 (−7.3 dB). Breeze peak gain changes from 0.30 to 0.09 (−10.5 dB), with a sine-squared envelope lasting 6–10 seconds and 18–35 seconds of silence between gusts. Each gust varies between 70–100% of that peak. The breeze component stops during silence; its independent random stream leaves bird timing, placement choices and pitch variation unchanged. Leaves retain their existing mix.
+
+All six SoundWave assets and the engine/bird source logic remain unchanged. Engine sound follows completed simulated RPM in pitch and volume, with smoothed pitch transitions. It does not follow aircraft acceleration directly or blend separate recordings for engine load; the single 3.65-second run loop can sound repetitive at steady RPM. The startup recording is preserved as requested.
+
+Revision verification:
+
+- Editor target build passed in 147.82 seconds.
+- `SeaplaneVR.Audio.Island` passed in 0.1606 seconds with no errors or warnings. Added coverage advances 240 seconds of gusts, checking duration/gap ranges, smooth transitions, bounded gain, silence for most of the time, and unchanged bird random state/countdown. The test also checks the actual engine AudioComponent increases both pitch and volume as solved RPM rises from 600 to 1900.
+- The three related tests listed above passed again, with no errors or warnings.
+- Production PIE showed waves at 0.28. Breeze was exactly zero and stopped in quiet periods, playing at gain 0.04149 during the third gust at 113.60 game seconds, and stopped again at 127.09 seconds. This verifies live scheduling and settings; it is not a new subjective headset audition.
+- Before/after MCP audits verified all six sound assets and a clean map. Map SHA256 remained `49c5b5f002e9db42367bd77cb7f4e0f8b29219e015ea37430b4dfed8c10f708f`, the environment task's saved checkpoint after its earlier pine work. No map/assets were saved by this revision.
+- NoHMD editor 40408 exited normally at 08:31:06 UTC; the running controls-1 headset game was left with its owner. The updated 11-file, 7,081,937-byte handoff was supplied to the controls task for its next combined package.
+
+Receipts are in [soft-mix](soft-mix/); raw build/editor logs are in `gates/island-audio/soft-mix`. The original selection preview and master recording retain the initial mix as historical evidence.

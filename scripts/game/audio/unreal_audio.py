@@ -30,7 +30,7 @@ def main(mode,run_id):
         require(len(comps)==6,'Expected six runtime audio components')
         if mode=='RECORD_START': U.AudioMixerLibrary.start_recording_output(game,45.0)
         if mode=='RECORD_STOP': U.AudioMixerLibrary.stop_recording_output(game,U.AudioRecordingExportType.WAV_FILE,'Island_runtime',str(ROOT/'gates/island-audio'))
-        result={'mode':mode,'subsystem':sub.get_path_name(),
+        result={'mode':mode,'subsystem':sub.get_path_name(),'game_seconds':U.GameplayStatics.get_time_seconds(game),
                 'sources':[{'sound':c.get_editor_property('sound').get_path_name(),
                  'playing':c.is_playing(),'volume':c.get_editor_property('volume_multiplier'),
                  'pitch':c.get_editor_property('pitch_multiplier'),'location':str(c.get_world_location())} for c in comps]}

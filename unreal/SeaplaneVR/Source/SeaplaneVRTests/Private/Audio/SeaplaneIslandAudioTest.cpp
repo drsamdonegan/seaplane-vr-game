@@ -53,6 +53,34 @@ bool FSeaplaneIslandAudioTest::RunTest(const FString&)
         TestEqual(TEXT("Native surf attenuation is silent far inland"),Attenuation.Evaluate(Origin,FVector(10000,0,0)),0.f);
         const auto& TreeAttenuation=Audio->GetSource(2)->AttenuationOverrides;
         TestEqual(TEXT("Native leaves attenuation is silent away from trees"),TreeAttenuation.Evaluate(Origin,FVector(5000,0,0)),0.f);
+        const int32 BirdRandomBefore=Audio->BirdRandom.GetCurrentSeed();
+        const float BirdCountdownBefore=Audio->BirdCountdown;
+        int32 QuietFrames=0,Gusts=0;
+        float PreviousGain=0,PreviousTransition=0;
+        bool WasGusting=false,BoundsValid=true,TransitionsSmooth=true,IntervalsValid=true;
+        for (int32 Frame=1;Frame<=2400;++Frame)
+        {
+            const float Gain=Audio->AdvanceBreeze(.1f);
+            BoundsValid &= Gain>=0 && Gain<=1;
+            TransitionsSmooth &= FMath::Abs(Gain-PreviousGain)<.06f;
+            if (Gain==0) ++QuietFrames;
+            if (WasGusting!=Audio->bBreezeGusting)
+            {
+                const float Elapsed=Frame*.1f-PreviousTransition;
+                const float Min=WasGusting?Audio->BreezeMinGustSeconds:Audio->BreezeMinQuietSeconds;
+                const float Max=WasGusting?Audio->BreezeMaxGustSeconds:Audio->BreezeMaxQuietSeconds;
+                IntervalsValid &= Elapsed>=Min-.11f && Elapsed<=Max+.11f;
+                PreviousTransition=Frame*.1f;
+                if (Audio->bBreezeGusting) ++Gusts;
+            }
+            WasGusting=Audio->bBreezeGusting; PreviousGain=Gain;
+        }
+        TestTrue(TEXT("Breeze has several occasional gusts and is silent most of the time"),Gusts>=4 && QuietFrames>1440);
+        TestTrue(TEXT("Gusts remain within their gain ceiling"),BoundsValid);
+        TestTrue(TEXT("Gusts enter and leave silence gently"),TransitionsSmooth);
+        TestTrue(TEXT("Quiet gaps and gust durations respect the configured ranges"),IntervalsValid);
+        TestEqual(TEXT("Breeze does not consume bird randomness"),Audio->BirdRandom.GetCurrentSeed(),BirdRandomBefore);
+        TestEqual(TEXT("Breeze does not change bird countdown"),Audio->BirdCountdown,BirdCountdownBefore);
         // Inject completed snapshots only into this isolated, non-simulating test aircraft.
         auto& T=const_cast<FSeaplaneFlightTelemetry&>(Plane->FlightModel->GetTelemetry());
         T.bCompletedPhysicsValid=true;T.CompletedBodyWorld=FTransform(FVector(100,200,300));
@@ -63,6 +91,12 @@ bool FSeaplaneIslandAudioTest::RunTest(const FString&)
         TestEqual(TEXT("Prime/crank produces exactly one startup"),Audio->GetStartupCount(),1);
         T.EngineMode=3;T.EngineRpm=600;Audio->UpdateEngine(.1f);
         TestTrue(TEXT("Run bed engages with solved running state"),Audio->bRunPlaying);
+        const float IdlePitch=Audio->GetSource(5)->PitchMultiplier;
+        const float IdleVolume=Audio->GetSource(5)->VolumeMultiplier;
+        T.EngineRpm=1900;
+        for (int32 I=0;I<10;++I) Audio->UpdateEngine(.1f);
+        TestTrue(TEXT("Actual engine voice gains pitch and volume as solved RPM rises"),
+            Audio->GetSource(5)->PitchMultiplier>IdlePitch && Audio->GetSource(5)->VolumeMultiplier>IdleVolume);
         T.EngineMode=4;T.EngineRpm=300;Audio->UpdateEngine(.1f);
         TestTrue(TEXT("Stopping rotor remains audible during coast"),Audio->bRunPlaying);
         T.EngineMode=0;T.EngineRpm=0;Audio->UpdateEngine(.1f);
