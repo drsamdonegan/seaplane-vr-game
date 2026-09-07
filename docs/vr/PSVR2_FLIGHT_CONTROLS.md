@@ -54,3 +54,33 @@ RPM/thrust/acceleration and powered rudder heading response. It uses saved aircr
 data in an isolated dry, gravity-free test; full water takeoff is checked separately.
 
 These are automated checks. Physical PSVR2 takeoff acceptance remains pending.
+
+`Flight.ChaosJourney` was also run first uncapped in the standalone editor client,
+then in the fresh packaged game with `t.MaxFPS=90`. Both runs took off, passed
+the 40 m/s and 100 m climb requirement, completed a 360-degree circuit and kept
+finite physics without water force clamps. Both **failed the complete test**:
+the automated engine-off return did not establish two seconds of wet contact by
+170 simulation seconds. This landing-automation limit remains unresolved; no gate
+or flight-model tuning was changed to conceal it.
+
+The packaged run entered climb at 26.47 seconds, passed the climb requirement at
+45.03 seconds, and completed the circuit at 122.85 seconds. Maximum altitude was
+124.74 m and maximum speed 52.82 m/s. `packaged-flight-summary.json`, the report,
+and the full trajectory retain the evidence. The 90 Hz cap describes the test
+client, not a measured headset performance pass.
+
+## Playable build
+
+Controls are committed as `079c56f0`. `package-1.log` records BUILD SUCCESSFUL
+with native exit 0. All 156 source/config/shader/project input hashes remained
+unchanged across packaging; executable/container hashes are in `package-files.json`.
+The machine launcher now selects:
+
+`C:/Users/User/Desktop/seaplane-vr-playtest/tools/psvr2/.local/packages/flight-controls-1/Windows`
+
+The interactive build launched at 20:09 Sydney as renderer PID 44804. Its
+`headset-run-1/game.log` confirms both labelled Sense models, the initial button
+release check and the active aircraft solver. The startup retains the known
+visibility-mask fallback; no late-update ensure or OpenXR swapchain error was
+observed. This package preserves the previous island and quieter audio inputs;
+the environment task's subsequent grass checkpoint is a separate pending handoff.
