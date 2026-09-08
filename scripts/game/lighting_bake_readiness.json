@@ -1,5 +1,5 @@
 {
-  "stage": "CLIFF_LOD0_NATIVE_PILOT_VERIFIED",
+  "stage": "CLIFF_FOUR_LOD_PILOT_VERIFIED_ALLOCATION_REVIEW_PENDING",
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
   "inspection": "gates/mcp/lighting-readiness-1/result.json",
   "affected_components": "gates/lighting-readiness/affected.json",
@@ -43,22 +43,66 @@
     "docs/ART_MATCH_GOAL.md"
   ],
   "history_note": "Two retired L_Island attempts are counted conservatively against the original cap3. Their booleans do not prove a usable bake; the second script ignores the build method return and reports savedFalse. No current-map bake has been attempted.",
-  "uv_repair_priority": "Prepare the three lower LOD lightmap channels for InteriorCliff02_A through Blender MCP, then import/read back all four LODs in the unbound pilot through Unreal MCP. Explicitly disable lower-LOD generated UVs/recomputed normals/tangents and enable full UV precision after import_lod, addressing inspected defaults in environment_lagoon_reshape.py. Verify source/render correspondence and per-LOD mapping before production adoption. Continue other affected cliff/shore/pier assets and foliage/water preparation before the one remaining C-L1 bake attempt; preserve all parked art caps.",
+  "uv_repair_priority": "Review aggregate lightmap allocation, texture limits and memory/streaming budget before production adoption or wider allocation. Native Lightmass halves map dimensions for each authored lower LOD; this pilot needs base8192 to maintain area-density4 at every LOD. Preserve the gate; do not silently apply8192 across the island or claim a VR budget pass. Then extend verified source UV preparation to remaining cliff/shore/pier meshes and check foliage/volumetric/water exclusions. Corrected importer now reapplies source settings after authored LOD import. No bake attempted; C-L1 one remains and all parked art caps remain.",
   "cliff_pilot": {
-    "source": "artifacts/environment/cliff-lightmap-uv-v4/CliffLightmapUV.blend",
-    "export": "artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCliff_02_A.fbx",
-    "verification": "gates/cliff-lightmap-uv/repaired/layout-verification.json",
-    "padding": "gates/cliff-lightmap-uv/padding.json",
-    "lod": 0,
-    "provisional_resolution": 2048,
-    "minimum_area_density_texels_m": 5.138459622872497,
-    "minimum_directional_density_texels_m": 3.7495876848100416,
-    "native_verified": true,
+    "source": "artifacts/environment/cliff-lightmap-lods-v2/CliffLightmapLODs.blend",
+    "lod0_export": "artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCliff_02_A.fbx",
+    "lower_lod_export_directory": "artifacts/environment/cliff-lightmap-lods-v2/export",
     "native_asset": "/Game/SeaplaneVR/Environment/LightmapPilot_V1/SM_NAV_InteriorCliff_02_A",
-    "native_minimum_area_density_texels_m": 5.132176823336102,
-    "native_minimum_directional_density_texels_m": 3.7310352560653826,
+    "native_verified": true,
     "production_bound": false,
-    "native_verification_scope": "LOD0 geometry and UV0-2 match export; current production render normals/tangents/bitangents and original UV0/UV1 remain bit-exact; raw FBX tangent mismatch is pre-existing and not accepted as corrected."
+    "lod_triangles": [
+      75451,
+      37725,
+      18861,
+      7545
+    ],
+    "provisional_base_resolution": 8192,
+    "native_integration": "gates/cliff-lightmap-lods/native-integration.json",
+    "fresh_verification": "gates/cliff-lightmap-lods/fresh-verification.json",
+    "lod_measurements": [
+      {
+        "lod": 0,
+        "source_sha256": "fc3ef9321640cf3e2b2d95af7a4433312d12dadbd223baf762d3695023015128",
+        "render_sha256": "c6685c167c9366cf989656bba0e4dd79625d9109e467827c07eaf70e98a2f96e",
+        "effective_resolution": 8192,
+        "minimum_area_density": 20.528707293344407,
+        "overlapping_pairs": 0,
+        "padding": "PASS",
+        "correspondence": "PASS"
+      },
+      {
+        "lod": 1,
+        "source_sha256": "bae554cc576ab3ad7e78ad1ae8241e9d3d99fc3386014523a9a75851d80a0272",
+        "render_sha256": "85b56df3a314485b442b7dd058f54d46a457c6b3a400cca1bcfea3178f7f8163",
+        "effective_resolution": 4096,
+        "minimum_area_density": 14.463096430565201,
+        "overlapping_pairs": 0,
+        "padding": "PASS",
+        "correspondence": "PASS"
+      },
+      {
+        "lod": 2,
+        "source_sha256": "9be788139683a3a6ef61fa083b3ef2258709dc4bc43fcf4cf0c5da423d1c4d87",
+        "render_sha256": "a7242f6951f79061ac83a62091b1bef9a66674cfc95595fc689c0024b1fe34a7",
+        "effective_resolution": 2048,
+        "minimum_area_density": 7.883485707149341,
+        "overlapping_pairs": 0,
+        "padding": "PASS",
+        "correspondence": "PASS"
+      },
+      {
+        "lod": 3,
+        "source_sha256": "f0ab61c373287afd589b3da61363488e8103d67d9c94927d80c8758f57261f4c",
+        "render_sha256": "be37795dd33229f905dcba52627c2cfedfe1a350bee6d2b8144fc6e2abf60149",
+        "effective_resolution": 1024,
+        "minimum_area_density": 4.355952326871761,
+        "overlapping_pairs": 0,
+        "padding": "PASS",
+        "correspondence": "PASS"
+      }
+    ],
+    "allocation_or_VR_memory_accepted": false
   },
-  "current_baseline": "gates/mcp/cliff-lightmap-fresh-close-1/result.json"
+  "current_baseline": "gates/mcp/cliff-lods-fresh-close-1/result.json"
 }

@@ -11,7 +11,7 @@ FBX=ROOT/'artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCl
 
 def main(run,out):
     folder=ROOT/'gates/mcp'/run;receipt=json.loads((folder/'result.json').read_text());e=F.parse(FBX)
-    assert receipt['result']=='CLIFF_LIGHTMAP_READ_PASS'
+    assert receipt['result']=='CLIFF_LIGHTMAP_READ_PASS' or (receipt['result'].startswith('CLIFF_LODS_READ_') and receipt['result'].endswith('_PASS'))
     root,_=sys.modules['_canopy_binary_fbx.parse_fbx'].parse(str(FBX));g=next(x for x in F.child(root,'Objects').elems if x.id==b'Geometry')
     p=e['vertices_cm']*[1,-1,1];normal=e['corner_normals'].reshape(-1,3,3)*[1,-1,1]
     tangent=layer_values(g,'LayerElementTangent','Tangents',e['faces'],3).reshape(-1,3,3)*[1,-1,1]
@@ -35,12 +35,29 @@ def main(run,out):
         row=dict(triangles=len(actual),position_error_cm=float(delta[:,:,:3].max()),uv_errors=[float(delta[:,:,offset+2*i:offset+2*i+2].max()) for i in range(3)],winding_agrees=bool((np.sum(cross*ac,axis=1)>0).all()))
         if stage=='render':
             row.update(normal_component_error=float(delta[:,:,3:6].max()),tangent_component_error=float(delta[:,:,6:9].max()),bitangent_component_error=float(delta[:,:,9:12].max()))
+            sn,st,sb=want[:,:,3:6],want[:,:,6:9],want[:,:,9:12]
+            nn,nt,nb=have[:,:,3:6],have[:,:,6:9],have[:,:,9:12]
+            defined=np.linalg.norm(st,axis=2)>1e-8;defined_b=np.linalg.norm(sb,axis=2)>1e-8
+            assert np.array_equal(defined,defined_b),'Partially undefined FBX basis needs investigation'
+            sign=np.sign(np.sum(np.cross(sn,st)*sb,axis=2))
+            expected_b=np.cross(nn,nt)*sign[:,:,None]
+            fallback=~defined
+            fallback_ok=True
+            if fallback.any():
+                vectors=[nn[fallback],nt[fallback],nb[fallback]]
+                fallback_ok=all(bool(((np.linalg.norm(v,axis=1)>.99)&(np.linalg.norm(v,axis=1)<1.01)).all()) for v in vectors)
+                fallback_ok &= all(bool((np.abs(np.sum(a*b,axis=1))<.02).all()) for a,b in [(vectors[0],vectors[1]),(vectors[0],vectors[2]),(vectors[1],vectors[2])])
+            row.update(zero_source_tangent_corners=int(fallback.sum()),fallback_basis_valid=bool(fallback_ok),
+                       defined_tangent_component_error=float(delta[:,:,6:9][defined].max(initial=0)),
+                       bitangent_from_native_nt_error=float(np.abs(expected_b[defined]-nb[defined]).max(initial=0)))
         row['pass']=row['position_error_cm']<.02 and max(row['uv_errors'])<2e-6 and row['winding_agrees']
-        if stage=='render':row['pass'] &= max(row['normal_component_error'],row['tangent_component_error'],row['bitangent_component_error'])<.004
+        if stage=='render':row['pass'] &= row['normal_component_error']<.004 and row['defined_tangent_component_error']<.004 and row['bitangent_from_native_nt_error']<1e-6 and row['fallback_basis_valid']
         rows[stage]=row
     report=dict(status='PASS' if all(r['pass'] for r in rows.values()) else 'FAIL',run=run,fbx_sha256=hashlib.sha256(FBX.read_bytes()).hexdigest(),rows=rows,
-                scope='All LOD0 source positions/UV0-2 and actual render positions, normal/tangent/bitangent basis and UV0-2. No visual bake, lower LOD or PSVR2 acceptance.')
+                scope='All triangles of the specified LOD: source positions/UV0-2 and render positions, normal/tangent/bitangent basis and UV0-2. Defined FBX tangents must match quantization; bitangents must retain source handedness and equal native N cross T. Explicit zero FBX tangents require a finite near-unit orthogonal fallback. No visual bake or PSVR2 acceptance.')
     (ROOT/out).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report));assert report['status']=='PASS'
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--run',default='cliff-lightmap-read-2');p.add_argument('--out',default='gates/cliff-lightmap-native/correspondence.json');a=p.parse_args();main(a.run,a.out)
+    p=argparse.ArgumentParser();p.add_argument('--run',default='cliff-lightmap-read-2');p.add_argument('--out',default='gates/cliff-lightmap-native/correspondence.json');p.add_argument('--fbx',type=Path);a=p.parse_args()
+    if a.fbx:FBX=a.fbx.resolve()
+    main(a.run,a.out)

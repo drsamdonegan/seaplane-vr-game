@@ -42,6 +42,15 @@ def import_assets(p,manifest,bindings):
             require(sub.set_lods(mesh,options)==4,'Four scanned cliff LODs required');screens=[1,.45,.2,.07]
         else:
             for row in rows[1:]:require(sub.import_lod(mesh,row['lod'],str(source/(row['name']+'.fbx')))==row['lod'],'Terrain LOD import failed')
+            # import_lod supplies fresh defaults. Reapply the authored-source contract
+            # to every LOD; otherwise it regenerates UVs and the shading basis.
+            for row in rows:
+                build=sub.get_lod_build_settings(mesh,row['lod'])
+                build.generate_lightmap_u_vs=False
+                build.recompute_normals=False
+                build.recompute_tangents=False
+                build.use_full_precision_u_vs=True
+                sub.set_lod_build_settings(mesh,row['lod'],build)
             screens=[r['screen_size'] for r in nav['assets'][name]['lods']]
         # LOD imports may append a default slot when the source slot name differs.
         require(len(original.get_editor_property('static_materials'))<=1,'Reviewed one-slot terrain required')

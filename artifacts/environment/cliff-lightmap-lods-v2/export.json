@@ -1,0 +1,56 @@
+{
+  "status": "FRESH_SOURCE_EXPORT_PASS",
+  "lods": [
+    {
+      "lod": 1,
+      "name": "SM_NAV_InteriorCliff_02_A_LOD1",
+      "fbx_sha256": "9d8bb4c1542036b52a48f30ae747124f8fa413c581c0cb5f18611e97ad41a8b2",
+      "arrays_sha256": "590f32e7277cd729fa27378626c3b0a457f63c2b65291ebed999b2be6f037e06"
+    },
+    {
+      "lod": 2,
+      "name": "SM_NAV_InteriorCliff_02_A_LOD2",
+      "fbx_sha256": "c33c8265a09543d1ecfab4e0a2f3b50c04d0001f97af3e6961889c94f7a07cab",
+      "arrays_sha256": "9f400fe9c7bc342485226cd703554f77e70d0171e08f8e8a5717b1e43dd9c630"
+    },
+    {
+      "lod": 3,
+      "name": "SM_NAV_InteriorCliff_02_A_LOD3",
+      "fbx_sha256": "d9ad4089e80d9fb75d4881fb0a1a4219cdea14e6605277119322b710743ca576",
+      "arrays_sha256": "615a807efa948b625e2ffead5c791b4a6916e589ca15b27c3aadee4c72e86393"
+    }
+  ],
+  "lod0_preserved": true,
+  "allocation": {
+    "base_resolution_required": 8192,
+    "scope": "Includes built-in Lightmass per-LOD halving and requires area-based minimum4 at every LOD. Allocation candidate, not VR memory/bake acceptance.",
+    "lods": [
+      {
+        "lod": 1,
+        "overlaps": 0,
+        "min_at_2048": 7.2315541100584975,
+        "base_required_for_four_texels_at_this_LOD": 4096,
+        "effective_resolution": 4096,
+        "actual_min_density": 14.463108220116995
+      },
+      {
+        "lod": 2,
+        "overlaps": 0,
+        "min_at_2048": 7.883512390683731,
+        "base_required_for_four_texels_at_this_LOD": 8192,
+        "effective_resolution": 2048,
+        "actual_min_density": 7.883512390683731
+      },
+      {
+        "lod": 3,
+        "overlaps": 0,
+        "min_at_2048": 8.71189287360996,
+        "base_required_for_four_texels_at_this_LOD": 8192,
+        "effective_resolution": 1024,
+        "actual_min_density": 4.35594643680498
+      }
+    ]
+  },
+  "native_verified": false,
+  "dirty": false
+}
