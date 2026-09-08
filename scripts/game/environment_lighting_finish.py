@@ -58,6 +58,12 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode=='READ_ROCK_GI':
+        return module('_rock_bitangents','scripts/game/read_shore_bitangents.py').main(run_id,gi_only=True)
+    if mode=='READ_ROCK_BITANGENTS':
+        return module('_rock_bitangents','scripts/game/read_shore_bitangents.py').main(run_id)
+    if mode in ['FLAT_INSPECT','FLAT_CONTROL','FLAT_RESTORE']:
+        return module('_rock_flat','scripts/game/rock_flat_normal.py').main({'FLAT_INSPECT':'INSPECT','FLAT_CONTROL':'FLAT','FLAT_RESTORE':'RESTORE'}[mode],run_id)
     if mode in ['SAVE_ROCK_LODS','CLOSE_ROCK_LODS']:
         return module('_shore_shading_save','scripts/game/save_shore_shading.py').main('SAVE' if mode=='SAVE_ROCK_LODS' else 'CLOSE',run_id)
     if mode=='READ_FIXED_ROCKS':
