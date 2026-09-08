@@ -1,6 +1,6 @@
 # Environment status — updated 8 September 2026
 
-Latest: [distant canopy trial](2026-09-08-crown-far/README.md) is rejected and restored at native 3/3. The saved distance-policy improvement remains; forest-floor material and trunk contacts are next.
+Latest: [forest floor and root contacts](2026-09-08-forest-floor/README.md) save physical-scale leaf litter on four terrain meshes and blend the existing64-crown root skirts. Source2/3/native2/3; fresh persistence passes for336actors/1271packages. Close-grove added material cost is0.14–0.30ms in monoscopic editor measurements. Three fresh views are reviewed separately. Coarse canopy/cliffs and full AAA/stereo/native90 acceptance remain open. The earlier distant canopy trial remains rejected at3/3; its caps are unchanged.
 
 **The environment is an improved prototype, still below the requested AAA quality.** Unreal
 is the sole playable runtime; Blender supplies assets. The seven photos define the visual

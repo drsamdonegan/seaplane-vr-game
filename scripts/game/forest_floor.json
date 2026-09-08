@@ -1,0 +1,32 @@
+{
+  "stage": "SAVED",
+  "source_cycles_used": 2,
+  "native_visual_cycles_used": 2,
+  "destination": "/Game/SeaplaneVR/Environment/ForestFloor_V1",
+  "tile_cm": 230,
+  "normal_strength": 0.7,
+  "baseline_receipt": "gates/mcp/crown-impostor-cleanup-1/result.json",
+  "baseline_world": "gates/mcp/crown-impostor-cleanup-1/world-after.json.gz",
+  "scope": "Four plateau/ridge surface bindings, plus contact-only material on the saved64-crown trunk role. Preserve tree geometry, foliage shading, HISM policy, collision and routes. No canopy rollout or parked cliff retune.",
+  "visual_verdict": "IMPROVED",
+  "inspect_pid": 22968,
+  "original_game_view": false,
+  "source_verdict": "Leaf detail and root skirt blend improved in two source views; native review required",
+  "partial_receipt": "gates/mcp/floor-partial-inspect-2/result.json",
+  "prepared_receipt": "gates/mcp/floor-encoding-1/result.json",
+  "colour_encoding": "8bit sRGB",
+  "visual_review": {
+    "cycle": 2,
+    "views_seen": 8,
+    "finding": "Physical-scale leaf litter replaces stretched ridge texture;64 trunk skirts blend into ground. Plateau detail is sharper and browner; aerial pale gaps reduce. Existing cliff/coarse canopy/lighting limitations remain."
+  },
+  "rejected_cycle_1": "16bit sRGB source imported as RGBA16 linear made substrate pale; restored before verified8bit conversion.",
+  "cost_view": "plateau-ground",
+  "save_pid": 22968,
+  "saved_receipt": "gates/mcp/floor-save-1/result.json",
+  "fresh_receipt": "gates/mcp/floor-fresh-1/result.json",
+  "cost_receipts": [
+    "gates/mcp/floor-cost-grove-1/result.json",
+    "gates/mcp/floor-cost-plateau-1/result.json"
+  ]
+}
