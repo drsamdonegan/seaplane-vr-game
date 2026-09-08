@@ -1,5 +1,8 @@
 # GAME-RUNBOOK — step by step, for the agent that implements the plan
 
+**Current beach shading diagnosis — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-rock-shading/README.md). Native Slate viewport Unlit is now verified by UI readback and images: rock base colour is readable; shading substantially darkens faces. Final EF8 intensity1-to3 comparison rejected for pale sand/cliffs and unresolved contrast; baseline restored, EF8 PARKED3/3. Native44420 closes with368actors/1309packages unchanged and clean. Next inspect rock normals/tangents and normal-map contribution with source/native evidence; no fourth lighting trial or fresh relabelled campaign. FullAAA/current packaging/actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
 **Current beach lighting diagnosis — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-lighting/README.md). EF8 lower-hemisphere fill comparison rejected and fully restored; total2/3 visual cycles. Cliff undersides lift but rock darkness remains. Attempted console unlit diagnostic is INVALID: images remain lit; no albedo inference. Native43864 closes with all368actors/1309packages unchanged and clean. Next discover and verify native viewport view-mode control before a valid unlit/material diagnosis. Preserve saved beach gravel, terrain, routes, background forest and all prior caps. FullAAA/current packaging/actualPSVR2journey remain open. Earlier next steps below are historical.
 
 

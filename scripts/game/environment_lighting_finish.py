@@ -58,6 +58,8 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode in ['SKY_PREVIEW','SKY_RESTORE']:
+        return module('_beach_sky','scripts/game/beach_skylight_balance.py').main('BOUNCE_PREVIEW' if mode=='SKY_PREVIEW' else 'BOUNCE_RESTORE',run_id)
     if mode in ['BOUNCE_PREVIEW','BOUNCE_RESTORE','READ_UNLIT','READ_LIT']:
         return module('_beach_bounce','scripts/game/beach_lighting_bounce.py').main(mode,run_id)
     require(mode in ['CURRENT_INSPECT','INSPECT','APPLY','SAVE','AUDIT','RESTORE'],'Fixed lighting mode required');require(re.fullmatch('[a-zA-Z0-9_-]{1,70}',run_id),'Safe fresh ID required')
