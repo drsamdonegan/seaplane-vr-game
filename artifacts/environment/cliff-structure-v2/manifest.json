@@ -1,0 +1,40 @@
+{
+  "source_cycle": 2,
+  "source_cap": 3,
+  "native_cycles": 0,
+  "changed_vertices": 6466,
+  "max_displacement_m": 0.30801982723823274,
+  "line_search": [
+    {
+      "alpha": 1,
+      "faces_rotated_over_87_degrees": 12,
+      "faces_under_tenth_original_area": 1
+    },
+    {
+      "alpha": 0.75,
+      "faces_rotated_over_87_degrees": 6,
+      "faces_under_tenth_original_area": 1
+    },
+    {
+      "alpha": 0.5,
+      "faces_rotated_over_87_degrees": 3,
+      "faces_under_tenth_original_area": 1
+    },
+    {
+      "alpha": 0.25,
+      "faces_rotated_over_87_degrees": 0,
+      "faces_under_tenth_original_area": 0
+    }
+  ],
+  "accepted_step": 0.25,
+  "boundary_vertices_preserved": 1162,
+  "shore_rim_and_sector_exterior_preserved": true,
+  "topology_unchanged": true,
+  "source_sha256": "564670c7eb80b31732e249cfbefa9c768533137032abcf7813b71d5bcdf2d821",
+  "candidate_sha256": "1fd4ad4ad7c425bee4764e47a0f14276a37442dedceeda7a7b31dd438872b067",
+  "verdict": "REJECTED",
+  "runtime_collision_accepted": false,
+  "reason": "Insufficient visible change after the face-quality line search restricts displacement to0.308m.",
+  "study_stage": "PARKED",
+  "source_cycles_used": 3
+}

@@ -1,5 +1,15 @@
 # Base cliff structural diagnosis
 
+## Final outcome — parked at source 3/3, native 0/3
+
+Trial 2 replaces the discontinuous first-hit vertex mask with a continuous radial deformation. A numerical face-quality line search rejects full, 0.75 and 0.5 steps, then passes at 0.25: no face rotates beyond 87 degrees or shrinks below one tenth of its original area. Maximum displacement is only 0.308 m. The matched neutral image leaves the shelves largely intact, so this candidate is rejected. The numerical line search is not a set of additional visual trials.
+
+Trial 3 replaces one connected patch's 12,930 triangles with 13,536 triangles. A constrained triangulation retains all 356 seam vertices, 62,521 outside faces and the original open edges, adding no non-manifold edges. Maximum radial profile change is 2.297 m. The first preparation fails on Vector/NumPy subtraction before any candidate is saved; converting the input to an array resolves it, with the raw failure retained. Neutral and matched colour renders show rounded relief rather than fractured limestone and no sufficient overall improvement. Reject before Unreal import. The colour comparison uses the same source triplanar shader on both shapes, with no normals; it is not native shader parity. Lightmap UVs are provisional and collision is unqualified.
+
+Both final derivatives reopen clean; every other cliff's vertex array matches the source. The accepted LagoonReshape source remains byte-identical and reopens clean. No Unreal scene, native asset, collision or gameplay changes occurred in this structural study. Blender was used through MCP. Raw requests, responses, topology diagnostics, views, helpers and final proof are hash-indexed in `final-evidence.zip`; the source blends and manifests are saved separately in `artifacts/environment/cliff-structure-v2` and `cliff-structure-v3`.
+
+The next available beach work begins with a native diagnosis of the abrupt sand-to-water contact visible in the saved beach view. The current sand shader already defines wetness controls (70 cm top/fade), so inspect actual beach heights, material coverage and water rendering before choosing a change. This is not authorization to repeat the capped sand-base or water-absorption tuning. Beach-gravel detail remains accepted at source/native 1/3. Grove work remains deferred. All cliff studies remain parked and the AAA cliff outcome remains open.
+
 ## Structural source trial 1 — rejected
 
 The first base-wall trial moves 6,465 vertices in 02_A, at most 1.50001 metres, within the 57–84 degree sector from (0,100) and heights 5–34 metres. All 1,162 open-boundary vertices, shoreline and upper-rim vertices remain fixed. Topology is unchanged. This is a distinct base-profile experiment; old material and overlay caps stay closed. Structural cycles are now source 1/3, native 0/3.
