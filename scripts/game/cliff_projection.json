@@ -1,6 +1,6 @@
 {
   "stage": "PREPARED",
-  "source_cycles_used": 1,
+  "source_cycles_used": 3,
   "native_visual_cycles_used": 1,
   "source_cycle_cap": 3,
   "native_visual_cycle_cap": 3,
@@ -58,5 +58,8 @@
   },
   "prepared_receipt": "gates/mcp/cliff-projection-prepare-1/result.json",
   "visual_verdict": "REJECTED_CYCLE_1",
-  "visual_reason": "World-aligned colour/normal sharpens detail but diagonal ledge marks and repetitive masonry/shelves remain; not a sufficient overall improvement."
+  "visual_reason": "World-aligned colour/normal sharpens detail but diagonal ledge marks and repetitive masonry/shelves remain; not a sufficient overall improvement.",
+  "slope_source_blend": "artifacts/environment/cliff-slope-v3/CliffSlope.blend",
+  "slope_source_sha256": "cdbc0e1345dd72651fdeb6bf6361ce1ac8e87fb972c9ed5934dd7e5de990a398",
+  "source_revision_verdict": "Full eroded replacement loses bedding; slope/patch blend selected for native cycle2 comparison, not accepted art. Source cap3 reached; no further source trials in this study."
 }
