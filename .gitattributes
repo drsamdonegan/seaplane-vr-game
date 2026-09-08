@@ -341,3 +341,12 @@ scripts/game/*limestone* -text whitespace=cr-at-eol
 docs/audits/2026-09-08-limestone-source/** -text whitespace=cr-at-eol
 docs/audits/2026-09-08-limestone-source/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-08-limestone-source/*.zip filter=lfs diff=lfs merge=lfs -text
+
+# Bounded scanned wall source studies; exact helpers and archived evidence.
+scripts/game/*coastal_wall* -text whitespace=cr-at-eol
+scripts/game/*rock_wall* -text whitespace=cr-at-eol
+scripts/game/review_rock_faces.py -text whitespace=cr-at-eol
+scripts/game/archive_scanned_wall.py -text whitespace=cr-at-eol
+docs/audits/2026-09-08-scanned-wall-source/** -text whitespace=cr-at-eol
+docs/audits/2026-09-08-scanned-wall-source/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-08-scanned-wall-source/*.png filter=lfs diff=lfs merge=lfs -text

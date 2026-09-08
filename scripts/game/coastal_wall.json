@@ -1,0 +1,180 @@
+{
+  "stage": "PARKED_SOURCE_3_OF_3",
+  "source_blend": "artifacts/environment/coastal-cliff-source/coastal_cliff_01_8k.blend",
+  "source_sha256": "ad32eab9bec85de868a21378770b5bfc5b84a034a437e98b9ae806dbca126c63",
+  "backing_blend": "artifacts/environment/lagoon-reshape-v1/LagoonReshape.blend",
+  "backing_sha256": "ce5d3d8bb1fade00d722bfd34b61cc5261be2aaea8084495796ee2fdf3f0423a",
+  "output": "artifacts/environment/coastal-wall-v1",
+  "center_m": [
+    0,
+    80
+  ],
+  "angle_range_deg": [
+    -50,
+    75
+  ],
+  "bottom_m": -4.0,
+  "grid_angle_step_deg": 0.25,
+  "grid_height_step_m": 0.25,
+  "scan_depth_scale": 0.8,
+  "front_offset_m": 5.2,
+  "edge_fade_degrees": 5.0,
+  "lower_fade_start_m": -4.0,
+  "lower_fade_end_m": 5.0,
+  "upper_fade_start_fraction": 0.88,
+  "material_saturation": 0.55,
+  "material_gain": [
+    1.5,
+    1.41,
+    1.25,
+    1.0
+  ],
+  "preview_backing_color": [
+    0.36,
+    0.32,
+    0.26,
+    1.0
+  ],
+  "review_sun_source": [
+    -35,
+    -60,
+    45
+  ],
+  "review_sun_energy": 3.0,
+  "review_world_color": [
+    0.55,
+    0.7,
+    1.0,
+    1.0
+  ],
+  "review_world_strength": 0.8,
+  "render_samples": 24,
+  "source_cycles_used": 3,
+  "source_cycle_cap": 3,
+  "native_visual_cycles_used": 0,
+  "native_visual_cycle_cap": 3,
+  "scope": "Same bounded full-scanned-wall campaign: source1 rejected contour stretch; source2 uses intact Rock Face01/02 with rigid rotations and uniform scale. Maximum3 source/3 native visual cycles across this campaign. No production acceptance before coherent shore/ridge/route/collision and native pixels.",
+  "verdict": "Rejected all three source studies: contour stretch distorts; intact assembly1 buried; upright assembly2 leaves separate slabs, exposed perimeters and repeating joins. No export or native mutation. Preserve scans as licensed source references; no fourth full-scanned-wall trial.",
+  "next_action": "Inspect taller rock-face sources before another full-height asset fit; do not repeat this deformation.",
+  "assembly": {
+    "output": "artifacts/environment/east-wall-rocks-v2",
+    "material_saturation": 0.25,
+    "material_gain": [
+      1.65,
+      1.55,
+      1.35,
+      1
+    ],
+    "modules": [
+      {
+        "asset": "rock_face_01",
+        "angle_deg": -44,
+        "scale": 5.1974,
+        "inset_m": 7,
+        "base_z_m": -2,
+        "yaw_offset_deg": 1,
+        "local_backing_top_m": 34.0
+      },
+      {
+        "asset": "rock_face_02",
+        "angle_deg": -30,
+        "scale": 6.3903,
+        "inset_m": 7,
+        "base_z_m": -2,
+        "yaw_offset_deg": -2,
+        "local_backing_top_m": 34.25
+      },
+      {
+        "asset": "rock_face_01",
+        "angle_deg": -16,
+        "scale": 5.4573,
+        "inset_m": 7,
+        "base_z_m": -2,
+        "yaw_offset_deg": 2,
+        "local_backing_top_m": 35.75
+      },
+      {
+        "asset": "rock_face_02",
+        "angle_deg": -2,
+        "scale": 6.7982,
+        "inset_m": 7,
+        "base_z_m": -2,
+        "yaw_offset_deg": 0,
+        "local_backing_top_m": 36.5
+      },
+      {
+        "asset": "rock_face_01",
+        "angle_deg": 12,
+        "scale": 6.6453,
+        "inset_m": 7,
+        "base_z_m": -2,
+        "yaw_offset_deg": -1,
+        "local_backing_top_m": 43.75
+      },
+      {
+        "asset": "rock_face_02",
+        "angle_deg": 26,
+        "scale": 6.4356,
+        "inset_m": 7,
+        "base_z_m": -2,
+        "yaw_offset_deg": 1,
+        "local_backing_top_m": 34.5
+      },
+      {
+        "asset": "rock_face_01",
+        "angle_deg": 40,
+        "scale": 5.2717,
+        "inset_m": 7,
+        "base_z_m": -2,
+        "yaw_offset_deg": 0,
+        "local_backing_top_m": 34.5
+      }
+    ],
+    "views": [
+      {
+        "name": "assembly-wide",
+        "eye": [
+          -10,
+          80,
+          25
+        ],
+        "target": [
+          135,
+          80,
+          22
+        ],
+        "lens": 21
+      },
+      {
+        "name": "assembly-pier",
+        "eye": [
+          85,
+          162,
+          3.5
+        ],
+        "target": [
+          145,
+          80,
+          20
+        ],
+        "lens": 24
+      },
+      {
+        "name": "assembly-close",
+        "eye": [
+          105,
+          85,
+          15
+        ],
+        "target": [
+          132,
+          85,
+          20
+        ],
+        "lens": 28
+      }
+    ],
+    "pitch_deg": 35
+  },
+  "assembly_v1_verdict": "Rejected: native backing hides most slanted source faces. Backing-hidden null exposes intact forms and gaps. Final source cycle rotates intact scans35degrees upright, overlaps seven full masses, and keeps tops below measured nearby backing ridge."
+}
