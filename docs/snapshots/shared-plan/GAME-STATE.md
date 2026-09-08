@@ -1,5 +1,8 @@
 # GAME-STATE — the source of truth for what to do next
 
+**GPU ownership — 2026-09-09 00:26 Sydney:** The user requested another headset test in task `01a079f4-9895-73d2-a05f-c2502386fe4c` (Test PSVR2 controls in game). Environment editors26312/44116 are saved and closed; native beach checkpoint78deb169 is verified on remote main. Engine-feel-1 headset test is now live, renderer44764/bootstrap45228 observed, with log `../seaplane-vr-playtest/logs/psvr2-engine-feel/headset-run-20260909-002536/game.log`. Keep Blender, Unreal authoring, packaging and GPU previews closed until explicit test-finished handoff. CPU-only source/audit work may continue. Revalidate the actual processes/task on continuation; this record alone is not proof a wait is still live.
+
+
 **Current native beach lightmap pilot — 2026-09-09:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-09-beach-lightmap-native/README.md). Saved unbound four-LOD beach pilot,UV2/provisional2048base. All source/render FBX checks and direct production surface preservation pass; native overlap/collapse/padding checks pass at2048/1024/512/256, minimum area densities4.976/2.473/1.215/0.583explicit. Fresh44116 verifies identical payloads,368actors/1311packages clean,then closes; original1310packages unchanged. Next remaining pier/shore/cliff UV and importance/VLM preparation, starting with invalid pier layouts. Allocation exceptions,cliff strategy,bake/fullAAA/current package/actualPSVR2acceptance remain open. No bake/art cycle consumed; C-L1 one remaining and parked caps unchanged. Earlier next steps below are historical.
 
 
