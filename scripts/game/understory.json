@@ -1,0 +1,170 @@
+{
+  "stage": "SAVED",
+  "source_cycles_used": 1,
+  "native_visual_cycles_used": 1,
+  "source_directory": "artifacts/environment/understory-v1",
+  "destination": "/Game/SeaplaneVR/Environment/Understory_V1",
+  "baseline_receipt": "gates/mcp/floor-fresh-close-1/result.json",
+  "baseline_world": "gates/mcp/floor-fresh-close-1/world-after.json.gz",
+  "plants": {
+    "shrub_04": {
+      "role": "Shrub",
+      "source_lods": 3,
+      "source_height_m": [
+        0.195,
+        0.281
+      ],
+      "scale_range": [
+        1.5,
+        2.5
+      ],
+      "lod_screens": [
+        1.0,
+        0.08,
+        0.025
+      ]
+    },
+    "fern_02": {
+      "role": "Fern",
+      "source_lods": 1,
+      "source_height_m": [
+        0.213,
+        0.428
+      ],
+      "scale_range": [
+        0.85,
+        1.3
+      ],
+      "lod_screens": [
+        1.0
+      ]
+    }
+  },
+  "preview": {
+    "threads": 12,
+    "samples": 32,
+    "resolution": [
+      1600,
+      900
+    ]
+  },
+  "scope": "New bounded low shrub/fern patches at existing forest and rock edges. Preserve terrain, routes, saved trees/grass and all prior closed caps. Source silhouette review precedes placement; retain existing source LODs and measure native cost before rollout.",
+  "max_instances": 80,
+  "start_cull_distance_cm": 3500,
+  "end_cull_distance_cm": 4500,
+  "alpha_clip": 0.4,
+  "root_burial_cm": 0.4,
+  "AAA_accepted": false,
+  "export_directory": "artifacts/environment/understory-v1/triangulated",
+  "source_verdict": "Four varied shrubs and four ferns have intact silhouettes in front/overhead source views; native review pending.",
+  "inspect_pid": 44228,
+  "original_game_view": false,
+  "prepared_receipt": "gates/mcp/understory-meshes-1/result.json",
+  "save_pid": 44228,
+  "scene_prefix": "Understory_Trial_",
+  "scene_tag": "understory_trial_v1",
+  "instancing_seed": 160908,
+  "spacing_cm": {
+    "Shrub": 45,
+    "Fern": 70
+  },
+  "tree_root_clearance_cm": 90,
+  "patches": [
+    {
+      "role": "Shrub",
+      "xy_cm": [
+        9810,
+        -18370
+      ],
+      "radii_cm": [
+        200,
+        200
+      ],
+      "count": 8,
+      "z_range_cm": [
+        50,
+        200
+      ]
+    },
+    {
+      "role": "Shrub",
+      "xy_cm": [
+        10380,
+        -17950
+      ],
+      "radii_cm": [
+        200,
+        200
+      ],
+      "count": 8,
+      "z_range_cm": [
+        50,
+        200
+      ]
+    },
+    {
+      "role": "Shrub",
+      "xy_cm": [
+        11400,
+        -15280
+      ],
+      "radii_cm": [
+        200,
+        200
+      ],
+      "count": 8,
+      "z_range_cm": [
+        50,
+        200
+      ]
+    },
+    {
+      "role": "Fern",
+      "xy_cm": [
+        7830,
+        -21500
+      ],
+      "radii_cm": [
+        300,
+        350
+      ],
+      "count": 28,
+      "z_range_cm": [
+        4000,
+        6000
+      ]
+    },
+    {
+      "role": "Fern",
+      "xy_cm": [
+        8450,
+        -21700
+      ],
+      "radii_cm": [
+        300,
+        350
+      ],
+      "count": 28,
+      "z_range_cm": [
+        4000,
+        6000
+      ]
+    }
+  ],
+  "plan_receipt": "gates/mcp/understory-plan-3/result.json",
+  "visual_verdict": "IMPROVED",
+  "visual_review": {
+    "native_cycle": 1,
+    "matched_views": 6,
+    "finding": "Open shrubs add distinct leaves and stems around existing shore rocks; ferns break up bare grove floor. Existing coarse canopy, cliff repetition and uniform water remain.",
+    "excluded": "Two initial farther grove cameras are occluded by existing coarse canopy, and do not establish fade/distance quality."
+  },
+  "cost_view": "grove-close",
+  "cost_receipts": [
+    "gates/mcp/understory-cost-shore-1/result.json",
+    "gates/mcp/understory-cost-grove-1/result.json"
+  ],
+  "saved_receipt": "gates/mcp/understory-save-1/result.json",
+  "saved_world": "gates/mcp/understory-save-1/world-after.json.gz",
+  "fresh_receipt": "gates/mcp/understory-fresh-1/result.json"
+}
