@@ -21,4 +21,3 @@ for i in [0,2,4]:
     pairs.append({k:pair['candidate']['stats'][k]['median']-pair['previous']['stats'][k]['median'] for k in keys})
 r=dict(scope=receipt['scope'],view=receipt['view'],profiles=profiles,candidate_minus_previous=pairs,candidate_gpu_medians_ms=[v['stats']['GPUTime']['median'] for v in profiles if v['material']=='candidate'])
 out=ROOT/'gates/beach-composition'/(args.run+'-performance.json');assert not out.exists();out.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({k:v for k,v in r.items() if k!='profiles'},indent=2))
-
