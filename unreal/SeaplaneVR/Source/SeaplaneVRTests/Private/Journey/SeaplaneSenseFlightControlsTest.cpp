@@ -118,7 +118,11 @@ bool FSeaplaneSenseFlightControlsTest::RunTest(const FString&)
     const auto PreviousSeat=E->SeatCalibration,PreviousOrigin=E->VROrigin->GetRelativeTransform();
     const uint64 PreviousEpoch=E->InputEpoch;
     const float PreviousThrottle=A->InputRouter->GetThrottle();
+    const uint64 PreviousMessageSequence=E->GetJourneyMessageSequence();
     TestFalse(TEXT("Seat adjustment cannot enter calibration without a safe dock transition"),E->ApplySeatRecenter(FTransform(FVector(0,0,160))));
+    TestTrue(TEXT("Rejected seat adjustment publishes a fresh diagnostic without restoring the panel"),
+        E->GetJourneyMessageSequence()==PreviousMessageSequence+1&&E->GetLastJourneyMessage().Contains(TEXT("mooring"))
+        &&!E->PromptLayer->IsVisible()&&!E->PromptLayer->IsPromptVisible()&&E->PromptLayer->GetPromptText().IsEmpty());
     TestTrue(TEXT("Rejected seat adjustment stays seated and preserves the visible tracking basis"),
         E->State==EExplorerState::Seated&&E->SeatCalibration.Equals(PreviousSeat)&&E->VROrigin->GetRelativeTransform().Equals(PreviousOrigin));
     TestTrue(TEXT("Rejected adjustment cannot shut down flight or invalidate controls"),

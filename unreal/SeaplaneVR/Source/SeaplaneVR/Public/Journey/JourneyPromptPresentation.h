@@ -8,8 +8,8 @@
 class UCanvas;
 class UCanvasRenderTarget2D;
 
-// The confirmation prompt is composed independently of the world camera fade.
-// It never accepts input or changes journey/tracking/control state.
+// Reflected compatibility component for saved assets. All prompt surfaces are
+// permanently disabled; gameplay diagnostics belong to the explorer instead.
 UCLASS(ClassGroup=(Journey), meta=(BlueprintSpawnableComponent))
 class SEAPLANEVR_API UJourneyPromptLayer : public UStereoLayerComponent
 {

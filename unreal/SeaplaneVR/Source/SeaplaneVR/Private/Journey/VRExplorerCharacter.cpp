@@ -1311,6 +1311,8 @@ void AVRExplorerCharacter::UpdateSenseVisuals()
 }
 void AVRExplorerCharacter::OnJourneyPrompt_Implementation(EExplorerState NewState, const FString& Message)
 {
+    LastJourneyMessage = Message;
+    ++JourneyMessageSequence;
     const FString Display=bFlatDevelopment?Message:Message.Replace(TEXT("Use Right"),TEXT("R2")).Replace(TEXT("Use Left"),TEXT("L2"))
         .Replace(TEXT("hold Reset"),TEXT("hold Circle for 1.5 seconds")).Replace(TEXT("release Reset"),TEXT("release Circle"));
     if (PromptLayer) PromptLayer->ShowPrompt(Display,

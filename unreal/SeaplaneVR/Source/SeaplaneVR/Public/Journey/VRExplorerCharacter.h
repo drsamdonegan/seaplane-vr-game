@@ -82,6 +82,9 @@ public:
     UPROPERTY(EditDefaultsOnly, Category="Boarding") FVector SeatAdjustmentCm = FVector::ZeroVector;
 
     UFUNCTION(BlueprintPure, Category="Journey") EExplorerState GetJourneyState() const { return State; }
+    // Gameplay diagnostics stay available when the player disables every prompt surface.
+    const FString& GetLastJourneyMessage() const { return LastJourneyMessage; }
+    uint64 GetJourneyMessageSequence() const { return JourneyMessageSequence; }
     UFUNCTION(BlueprintPure, Category="Journey") bool IsFlatDevelopmentMode() const { return bFlatDevelopment; }
     UFUNCTION(BlueprintCallable, Category="Journey") void SetApproachAircraft(ASeaplaneJourneyAircraft* Candidate);
     UFUNCTION(BlueprintCallable, Category="Journey") bool RequestBoard();
@@ -150,6 +153,8 @@ private:
     TArray<uint32> BindingHandles;
     TArray<EJourneyContext> OwnedContexts;
     EExplorerState State = EExplorerState::OnFoot;
+    FString LastJourneyMessage;
+    uint64 JourneyMessageSequence = 0;
     EExplorerState ResumeState = EExplorerState::OnFoot;
     FVector2D MoveAxis = FVector2D::ZeroVector;
     FVector2D FlightAxis = FVector2D::ZeroVector;
