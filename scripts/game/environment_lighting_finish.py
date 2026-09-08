@@ -58,6 +58,8 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode=='READ_LIGHTMAP_BUDGET':
+        return module('_lightmap_budget','scripts/game/read_lightmap_budget.py').main(run_id)
     if mode.startswith('CLIFF_LM_LODS_'):
         return module('_cliff_lightmap_lods_native','scripts/game/cliff_lightmap_lods_native.py').main(mode[len('CLIFF_LM_LODS_'):],run_id)
     if mode.startswith('CLIFF_LM_'):
