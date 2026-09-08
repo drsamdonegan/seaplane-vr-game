@@ -350,3 +350,10 @@ scripts/game/archive_scanned_wall.py -text whitespace=cr-at-eol
 docs/audits/2026-09-08-scanned-wall-source/** -text whitespace=cr-at-eol
 docs/audits/2026-09-08-scanned-wall-source/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-08-scanned-wall-source/*.png filter=lfs diff=lfs merge=lfs -text
+
+# Coastal broadleaf source, native trial and cost evidence.
+scripts/game/*broadleaf* -text whitespace=cr-at-eol
+scripts/game/review_forest_sources.py -text whitespace=cr-at-eol
+docs/audits/2026-09-08-broadleaf-forest/** -text whitespace=cr-at-eol
+docs/audits/2026-09-08-broadleaf-forest/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-08-broadleaf-forest/*.png filter=lfs diff=lfs merge=lfs -text

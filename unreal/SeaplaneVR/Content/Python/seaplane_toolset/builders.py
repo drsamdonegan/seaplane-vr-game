@@ -2069,3 +2069,35 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
             return module.main(mode, run_id)
         finally:
             _STATE['busy'] = False
+
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def review_broadleaf_crown(mode: str, run_id: str) -> str:
+        """Prepare the inspected coastal crown source without changing the level."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_broadleaf_native', SCRIPT_ROOT / 'broadleaf_native.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False
+
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def review_broadleaf_forest(mode: str, run_id: str) -> str:
+        """Inspect and preview at most 64 prepared coastal crowns; preserve routes and unrelated scene state."""
+        _identifier(run_id)
+        _require(not _STATE['busy'], 'Another builder is active')
+        _STATE['busy'] = True
+        try:
+            spec = importlib.util.spec_from_file_location('_broadleaf_trial', SCRIPT_ROOT / 'broadleaf_trial.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE['busy'] = False

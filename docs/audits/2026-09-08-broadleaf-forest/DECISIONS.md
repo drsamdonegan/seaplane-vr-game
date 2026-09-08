@@ -1,0 +1,7 @@
+# Coastal crown decisions — 8 September 2026
+
+The independent crown is based on the licensed Island Tree02 source. Preserve its concave leaf outlines, surviving UV coordinates and normals; deterministic whole-leaf thinning supplies four LODs. Source camera-dependent colour variation is replaced by a fixed green tint. The native Two Sided Foliage transmission is an explicit adaptation, not Blender shader parity.
+
+The former pine scale guard (0.8–3.5) applies to that different source geometry. Applying it to the broadleaf source caused a read-only inspection failure before any mutation. Fresh native broadleaf all-LOD height is 340.856140cm. Selected original native heights are 623.484863–1217.295735cm, requiring uniform scales 1.829173–3.571289. The independent planner therefore checks unchanged roots/quaternions and reconstructed native height within 0.00001cm, positive finite scale, exactly64 original trees and unchanged route-clearance bounds. No visual, runtime or performance threshold is relaxed; the original pine helper/cap remains unchanged. User references are style/rough shape rather than scale measurements.
+
+Native cycle1 is limited to64 original CanopyNormals trees near [8000,-23000]cm. The previously saved64 corrected pines, all collision and runtime contracts remain protected. A complete native-world comparison verifies all other actors/components/poses, and all1265 native package bytes are checked before placement. Broad rollout requires improved native distance/movement and rendering-cost evidence.

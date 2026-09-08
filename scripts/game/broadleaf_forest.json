@@ -1,0 +1,185 @@
+{
+  "stage": "SAVED",
+  "assets": [
+    "tree_small_02",
+    "island_tree_02"
+  ],
+  "review_directory": "artifacts/environment/forest-source-review",
+  "source_cycles_used": 1,
+  "source_cycle_cap": 3,
+  "native_visual_cycles_used": 1,
+  "native_visual_cycle_cap": 3,
+  "scope": "Independent detailed broadleaf crown representation for the original coarse forest. Prior pine and coastal15-tree trials stay parked. Inspect source silhouette, leaf density and native material contract before a bounded original-tree replacement with current roots/routes. No broad rollout or AAA acceptance from source images.",
+  "review": {
+    "samples": 24,
+    "sun_energy": 3.0,
+    "sun_source": [
+      -35,
+      -60,
+      45
+    ],
+    "world_color": [
+      0.55,
+      0.7,
+      1,
+      1
+    ],
+    "world_strength": 0.8,
+    "views": [
+      {
+        "name": "front",
+        "eye": [
+          5,
+          -9,
+          3.5
+        ],
+        "target": [
+          0,
+          -0.6,
+          2.3
+        ]
+      },
+      {
+        "name": "overhead",
+        "eye": [
+          3,
+          -6,
+          9
+        ],
+        "target": [
+          0,
+          -0.6,
+          2.3
+        ]
+      }
+    ]
+  },
+  "selected_source": "island_tree_02",
+  "source_directory": "artifacts/environment/coastal-crown-v1",
+  "leaf_stride": [
+    1,
+    2,
+    4,
+    10
+  ],
+  "leaf_size": [
+    1.12,
+    1.45,
+    1.95,
+    2.9
+  ],
+  "trunk_reduction": [
+    0.8,
+    0.45,
+    0.25,
+    0.12
+  ],
+  "branch_reduction": [
+    0.12,
+    0.06,
+    0.025,
+    0.01
+  ],
+  "leaf_tint": [
+    0.5,
+    0.68,
+    0.38,
+    1
+  ],
+  "lod_screens": [
+    1,
+    0.35,
+    0.16,
+    0.065
+  ],
+  "destination": "/Game/SeaplaneVR/Environment/CoastalCrown_V1",
+  "qualification": "Both front/overhead source views inspected. Island02 chosen for denser spreading crown. Rectangular leaves would expose extra opaque pixels; preserve original concave UV outlines and boundary positions. TreeSmall02 remains qualified reference only; do not flatten its strongly nonplanar leaves.",
+  "leaf_alpha_clip": 0.42,
+  "leaf_subsurface": 0.25,
+  "specular": {
+    "Trunk": 0.4217,
+    "Leaves": 0.253,
+    "Branches": 0.1729
+  },
+  "source_verdict": "Source1 preserves detailed irregular crown, usable for bounded native comparison. LOD3 large leaves and all-forest cost still need native review. Source material is explicitly adapted, no full Blender/Unreal shader equivalence claim.",
+  "baseline_packages": "gates/mcp/broadleaf-inspect-1/packages.json",
+  "original_game_view": false,
+  "save_pid": 40776,
+  "maximum_trees": 64,
+  "selection_center_xy_cm": [
+    8000,
+    -23000
+  ],
+  "camera_survey_xy_cm": {
+    "crown-near": [
+      8000,
+      -24500
+    ],
+    "crown-edge": [
+      8000,
+      -21000
+    ]
+  },
+  "scene_label": "Coastal_Crown_Forest_Trial_01",
+  "scene_tag": "coastal_crown_forest_trial_v1",
+  "instancing_seed": 580202,
+  "start_cull_distance_cm": 0,
+  "end_cull_distance_cm": 220000,
+  "cast_shadow": true,
+  "route_prisms_cm": [
+    {
+      "name": "departure",
+      "min": [
+        -1750,
+        -13524.336,
+        0
+      ],
+      "max": [
+        1750,
+        76975.665,
+        2000
+      ]
+    },
+    {
+      "name": "dock_approach",
+      "min": [
+        7930,
+        -19035,
+        120
+      ],
+      "max": [
+        8535,
+        -16165,
+        300
+      ]
+    }
+  ],
+  "trial_baseline_world": "gates/mcp/broadleaf-readback-3/world-after.json.gz",
+  "trial_plan": "gates/mcp/broadleaf-forest-inspect-2/plan.json",
+  "trial_plan_sha256": "33de33af72a3aa25e9c4bd8b63978d6bebd2f0c80aa298364c76d5d6941134a8",
+  "original_selection": [],
+  "native_visual_verdict": "PARTIAL_IMPROVEMENT",
+  "native_visual_review": {
+    "cycle1": "Eight matched2038x788 native Game View comparisons. Two ground views substantially improve textured branching trunks and individual leaves. Overhead canopy is finer but noisy/pale, with residual original small trees and exposed tiled ground. At80m the candidate retains a finer coherent crown outline. Pier/beach/wide island composition is preserved. Keep bounded64 improvement; no whole-forest/AAA/stereo/performance acceptance.",
+    "limitations": "Repeated tree form, thick trunks at matched original heights, pale fine twigs/root-foot material seam and distance noise remain. Full forest rollout deferred for cost/moving LOD evidence."
+  },
+  "trial_saved_receipt": "gates/mcp/broadleaf-forest-save-1/result.json",
+  "trial_save_pid": 42420,
+  "cost_review": {
+    "run": "broadleaf-cost-1",
+    "enabled_minus_hidden_gpu_ms": [
+      6.3748,
+      6.3196,
+      6.36355
+    ],
+    "whole_scene_enabled_gpu_ms": [
+      20.63865,
+      20.6095,
+      20.61155
+    ],
+    "scope": "RTX3070/D3D11/SM5 monoscopic held80m editor, screen percentage100. Includes shadow contribution; does not measure candidate minus original64 or predict fullforest/stereo.",
+    "decision": "No broad rollout. Optimize distant geometry/LOD before expansion; preserve near geometry and saved partial. Basepass2.76-3.04ms, shadows2.43-2.44ms and prepass1.29ms contributions are measured. Actual per-instance selected LOD has not been identified."
+  },
+  "fresh_audit": "gates/mcp/broadleaf-forest-fresh-1/result.json",
+  "fresh_finish": "gates/mcp/broadleaf-forest-finish-1/result.json"
+}
