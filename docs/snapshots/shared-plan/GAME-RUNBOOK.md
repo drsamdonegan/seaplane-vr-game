@@ -1,5 +1,8 @@
 # GAME-RUNBOOK — step by step, for the agent that implements the plan
 
+**Current beach lighting diagnosis — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-lighting/README.md). EF8 lower-hemisphere fill comparison rejected and fully restored; total2/3 visual cycles. Cliff undersides lift but rock darkness remains. Attempted console unlit diagnostic is INVALID: images remain lit; no albedo inference. Native43864 closes with all368actors/1309packages unchanged and clean. Next discover and verify native viewport view-mode control before a valid unlit/material diagnosis. Preserve saved beach gravel, terrain, routes, background forest and all prior caps. FullAAA/current packaging/actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
 **Current beach contact checkpoint — 2026-09-08:** [gravel extension audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-gravel-extension/README.md). Saved gravel coverage at the 24 new cliff-foot rocks; existing gravel study source1/native2 of cap3. Three comparative and two fresh views show improved contacts, not AAA acceptance. Fresh41204 verifies368actors/1309packages clean; mapSHA c58a5186455bb8b9e7fa6b9186b382475ba76fcbca92ae7f1431c6e3b1c478a4. Base-pass increase0.002–0.011ms, zero added draws in mono desktop A/B; no stereo90 claim. Editors closed.
 
 Next inspect beach-height lighting, ambient fill and exposure before selecting a correction for dark rock faces; check existing runbook budgets and preserve all parked caps, terrain, rock poses, routes and forest. Larger cliff repetition, fullAAA, current packaging and actualPSVR2journey remain open. Earlier next steps below are historical.

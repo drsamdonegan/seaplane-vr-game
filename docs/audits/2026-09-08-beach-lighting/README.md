@@ -1,0 +1,7 @@
+# Beach lighting diagnosis
+
+Native inspection confirms the saved global sun, stationary captured-scene skylight with intensity1 and black lower hemisphere, and inactive physical-camera exposure under r.EyeAdaptationQuality=0. A temporary lower-hemisphere colour of linear(0.15,0.13,0.10) is recaptured and reviewed in two held beach views. Some cliff undersides lift, but the dark rock faces barely improve. Reject this candidate as an insufficient correction; saved map reload restores all inspected lighting/world values, and the final full package/world check passes clean. EF8 has now used2/3 visual cycles, including the earlier saved sun-direction trial. No package is saved or changed.
+
+The subsequent attempted console 'viewmode unlit' diagnostic is INVALID: retained captures still show direct lighting and shadows. The helper's READ_UNLIT_PASS establishes only unchanged inspected scene state and successful command dispatch, not viewport-mode acceptance. Do not infer albedo, normal or lighting causes from those images. READ_LIT restores the requested lit mode; the editor closes normally. No performance, runtime, packaging or PSVR2 acceptance is claimed.
+
+Next discover a supported native viewport view-mode/show-flag control with readback and prove an unlit diagnostic before changing the rock materials or consuming EF8's final visual trial. Check source albedo and actual native normal/material paths if necessary. Keep the beach/cliff priority and every previous cap; full AAA and complete current PSVR2 journey remain open.

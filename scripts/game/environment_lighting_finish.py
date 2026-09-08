@@ -58,7 +58,9 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
-    require(mode in ['INSPECT','APPLY','SAVE','AUDIT','RESTORE'],'Fixed lighting mode required');require(re.fullmatch('[a-zA-Z0-9_-]{1,70}',run_id),'Safe fresh ID required')
+    if mode in ['BOUNCE_PREVIEW','BOUNCE_RESTORE','READ_UNLIT','READ_LIT']:
+        return module('_beach_bounce','scripts/game/beach_lighting_bounce.py').main(mode,run_id)
+    require(mode in ['CURRENT_INSPECT','INSPECT','APPLY','SAVE','AUDIT','RESTORE'],'Fixed lighting mode required');require(re.fullmatch('[a-zA-Z0-9_-]{1,70}',run_id),'Safe fresh ID required')
     out=ROOT/'gates/mcp'/run_id;require(not out.exists(),'Preserve earlier receipts');out.mkdir(parents=True)
     r={'mode':mode,'pid':os.getpid(),'result':'FAIL','AAA_accepted':False}
     try:
@@ -66,6 +68,15 @@ def main(mode,run_id):
         require(N.world(U).get_outermost().get_path_name()==MAP and not level.is_in_play_in_editor(),'Production editor without PIE required')
         require(set(O.dirty_package_names(U))<=({MAP} if mode in ['APPLY','SAVE','AUDIT','RESTORE'] else set()),'Unrelated dirty packages')
         r['world_before']=O.observe(U,N);r['before']=inspect()
+        if mode=='CURRENT_INSPECT':
+            r['after']=inspect();r['world_after']=O.observe(U,N)
+            N.C.equal(r['world_before'],r['world_after'],'Read-only current lighting inspection')
+            N.C.equal(r['before'],r['after'],'Read-only lighting properties')
+            r['dirty_after']=O.dirty_package_names(U)
+            require(not r['dirty_after'],'Inspection must leave clean packages')
+            r['result']='ENVIRONMENT_LIGHTING_CURRENT_INSPECT'
+            (out/'result.json').write_text(json.dumps(r,indent=2,default=str)+'\n')
+            return json.dumps({'result':r['result'],'pid':r['pid'],'receipt':str(out/'result.json')})
         p=read(ROOT/'scripts/game/environment_lighting_finish.json');baseline_file=ROOT/p['baseline_receipt'];require(hashlib.sha256(baseline_file.read_bytes()).hexdigest()==p['baseline_sha256'],'Pinned lighting baseline changed')
         baseline_record=json.loads(gzip.decompress(baseline_file.read_bytes()));baseline=baseline_record['world_after']
         if mode in ['APPLY','RESTORE']:apply(p,mode=='RESTORE')
