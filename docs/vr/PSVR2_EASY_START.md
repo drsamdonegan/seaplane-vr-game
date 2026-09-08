@@ -1,5 +1,7 @@
 # PSVR2 automatic startup
 
+The follow-up [floor-reset fix](PSVR2_FLOOR_RESET.md) addresses the false play-area setup message when SteamVR refreshes tracking as the headset wakes.
+
 The initial four-button squeeze/release checklist is removed. Put on the headset
 and turn on both controllers; initial shore entry opens automatically after 0.35
 seconds of valid tracking, runtime focus, floor and input readiness. Looking around

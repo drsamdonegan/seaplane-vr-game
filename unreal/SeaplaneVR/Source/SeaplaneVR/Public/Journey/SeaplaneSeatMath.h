@@ -45,4 +45,21 @@ inline FTransform CalibrationForTrackingWorld(const FTransform& PhysicsWorld,
 {
     return Compose(TrackingWorld.Inverse(), Compose(PhysicsWorld, EyeInPhysics));
 }
+
+// A floor reference remains gravity-aligned even if the person tilts their head
+// or changes height between the reset notification and the next usable pose.
+// Preserve horizontal placement/heading and the old floor plane, not stale head
+// pitch, roll or height. Works in an aircraft's banked tracking basis as well.
+inline FTransform PreserveFloorAcrossReferenceReset(const FTransform& OldTrackingWorld,
+    const FTransform& OldHeadWorld,const FTransform& NewHeadInTracking,double OldFloorZ,double NewFloorZ)
+{
+    const FTransform OldHead=Compose(OldTrackingWorld.Inverse(),OldHeadWorld);
+    const FVector OldForward=OldHead.GetUnitAxis(EAxis::X),NewForward=NewHeadInTracking.GetUnitAxis(EAxis::X);
+    const double Yaw=(OldForward.SizeSquared2D()>.01&&NewForward.SizeSquared2D()>.01)
+        ?FMath::FindDeltaAngleDegrees(NewForward.Rotation().Yaw,OldForward.Rotation().Yaw):0.;
+    const FQuat Rotation=FRotator(0,Yaw,0).Quaternion();
+    const FVector RotatedHead=Rotation.RotateVector(NewHeadInTracking.GetLocation());
+    const FVector Offset(OldHead.GetLocation().X-RotatedHead.X,OldHead.GetLocation().Y-RotatedHead.Y,OldFloorZ-NewFloorZ);
+    return Compose(OldTrackingWorld,FTransform(Rotation,Offset));
+}
 }

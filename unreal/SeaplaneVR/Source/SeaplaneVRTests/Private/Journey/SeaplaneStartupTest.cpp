@@ -1,6 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Journey/VRExplorerCharacter.h"
 #include "Journey/SeaplaneVRStartup.h"
+#include "Journey/SeaplaneSeatMath.h"
 #include "Journey/SeaplaneTeleportComponent.h"
 #include "Components/BoxComponent.h"
 #include "Engine/Engine.h"
@@ -41,7 +42,14 @@ bool FSeaplaneStartupTest::RunTest(const FString&)
         TestFalse(TEXT("Actual Tick accepts released R2 even without headset/controller tracking"),E->bAnalogReleaseRequired[uint8(EJourneyAction::UseRight)]);
         TestTrue(TEXT("Tracking loss still prevents entry despite release"),E->State==EExplorerState::Suspended);
     }
-    const FTransform Head(FVector(0,0,160));
+    const FTransform Head(FRotator(-18,65,12),FVector(30,-20,160));
+    E->bHasLastWorldHead=true;E->LastTrackingWorld=E->VROrigin->GetComponentTransform();
+    E->LastWorldHead=SeaplaneSeatMath::Compose(E->LastTrackingWorld,FTransform(FRotator(55,10,-25),FVector(5,12,30)));
+    const FTransform BeforeWake=E->VROrigin->GetComponentTransform();
+    E->HandleReferenceSpaceReset(true);
+    TestTrue(TEXT("Headset wake retains the runtime's existing floor"),E->bFloorReady&&E->TrackingFloorZ==0);
+    TestFalse(TEXT("Initial wake never schedules a reset against an old off-head pose"),E->bReferenceResetPending);
+    TestTrue(TEXT("Initial floor refresh preserves the authored tracking basis"),E->VROrigin->GetComponentTransform().Equals(BeforeWake));
     E->TryInitialVRStart(Head,true,.1f);E->TryInitialVRStart(Head,false,.1f);
     TestEqual(TEXT("Interrupted readiness resets automatic entry"),E->InitialReadySeconds,0.f);
     auto* Blocker=World->SpawnActor<AActor>();auto* Box=NewObject<UBoxComponent>(Blocker);
@@ -61,6 +69,15 @@ bool FSeaplaneStartupTest::RunTest(const FString&)
     E->Suspend(TEXT("Test later pause"));
     for(int I=0;I<10;++I)E->TryInitialVRStart(Head,true,.1f);
     TestTrue(TEXT("Automatic startup never silently resumes a later pause"),E->State==EExplorerState::Suspended);
+    E->bHasLastWorldHead=true;E->LastTrackingWorld=E->VROrigin->GetComponentTransform();
+    E->LastWorldHead=SeaplaneSeatMath::Compose(E->LastTrackingWorld,Head);
+    const FVector FloorUp=E->LastTrackingWorld.GetUnitAxis(EAxis::Z);
+    E->HandleReferenceSpaceReset(true);
+    const FTransform MovedHead(FRotator(25,-30,-9),FVector(-40,50,174));
+    TestTrue(TEXT("Later recenter resolves while the user changes head pitch, roll and height"),E->ResolveReferenceSpaceReset(MovedHead,true));
+    TestTrue(TEXT("Recenter keeps the SteamVR floor valid and level"),E->bFloorReady&&E->TrackingFloorZ==0&&E->VROrigin->GetComponentTransform().GetUnitAxis(EAxis::Z).Equals(FloorUp,.0001));
+    TestFalse(TEXT("Resolved reset cannot leave an entry-blocking pending flag"),E->bReferenceResetPending);
+    TestTrue(TEXT("Later recenter still waits for deliberate resume"),E->State==EExplorerState::Suspended);
     E->bInitialVRStartPending=true;E->SetState(EExplorerState::Recovering,TEXT("Explicit recovery during startup"));
     TestFalse(TEXT("Explicit recovery also ends the initial automatic-entry opportunity"),E->bInitialVRStartPending);
     PC->UnPossess();E->Destroy();PC->Destroy();GEngine->DestroyWorldContext(World);World->DestroyWorld(false);World->ReleasePhysicsScene();

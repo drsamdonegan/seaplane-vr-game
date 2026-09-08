@@ -43,6 +43,15 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogVRExplorer, Log, All);
 
+namespace
+{
+bool RuntimeHasFloor()
+{
+    const auto Origin=UHeadMountedDisplayFunctionLibrary::GetTrackingOrigin();
+    return Origin==EHMDTrackingOrigin::LocalFloor||Origin==EHMDTrackingOrigin::Stage;
+}
+}
+
 USeaplaneSeatFollowComponent::USeaplaneSeatFollowComponent()
 {
     PrimaryComponentTick.bCanEverTick = true;
@@ -362,9 +371,9 @@ void AVRExplorerCharacter::Tick(float DeltaSeconds)
         {
             FString Why;
             if(!bInputReady)Why=TEXT("Waiting for controller input to finish loading.");
-            else if(!bFloorReady)Why=TEXT("Complete the play-area setup in the PlayStation VR2 app.");
+            else if(!bFloorReady)Why=TEXT("Waiting for SteamVR floor tracking to become available.");
             else if(!ReadViewPose(Head))Why=TEXT("Put on your headset. Waiting for headset tracking.");
-            else if(!HasRuntimeFocus())Why=TEXT("Close the SteamVR dashboard to return to the game.");
+            else if(!HasRuntimeFocus())Why=TEXT("Put on the headset and return to the game in SteamVR. Close its dashboard if open.");
             else if(!LeftGrip->IsTracked()||!LeftAim->IsTracked())Why=TEXT("Waiting for the left controller. Turn it on and hold it in view of the headset.");
             else if(!RightGrip->IsTracked()||!RightAim->IsTracked())Why=TEXT("Waiting for the right controller. Turn it on and hold it in view of the headset.");
             else Why=TEXT("World setup unavailable. Please restart the game.");
@@ -647,24 +656,7 @@ void AVRExplorerCharacter::UpdateSeatAfterPhysics(float DeltaSeconds)
     { Suspend(TEXT("Seat adjustment is obstructed; previous tracking pose retained")); return; }
     if (bReferenceResetPending && bHeadValid && HasFocusAndControllers() && StableSeconds >= 0.5f)
     {
-        const FTransform Tracking = SeaplaneSeatMath::PreserveHeadAcrossReferenceReset(ReferenceHeadWorld, Head);
-        const FVector OldFloorWorld = ReferenceTrackingWorld.TransformPosition(FVector(0, 0, ReferenceFloorZ));
-        const FVector NewFloorNormal = Tracking.InverseTransformVectorNoScale(ReferenceTrackingWorld.GetUnitAxis(EAxis::Z));
-        if (!NewFloorNormal.Equals(FVector::UpVector, 0.001f))
-        {
-            bFloorReady = false;
-            Suspend(TEXT("Reference reset changed floor tilt; floor calibration needs explicit review"));
-            return;
-        }
-        TrackingFloorZ = Tracking.InverseTransformPosition(OldFloorWorld).Z;
-        if (bFollowingSeat && bSeatCalibrated)
-            SeatCalibration = SeaplaneSeatMath::CalibrationForTrackingWorld(Aircraft->GetCompletedPhysicsWorld(), Eye, Tracking);
-        else
-        {
-            VROrigin->SetWorldTransform(Tracking);
-            SavedFootOrigin = VROrigin->GetRelativeTransform();
-        }
-        bReferenceResetPending = false;
+        if(!ResolveReferenceSpaceReset(Head,RuntimeHasFloor()))return;
     }
     if (bFollowingSeat)
     {
@@ -1051,7 +1043,24 @@ void AVRExplorerCharacter::OnApplicationDeactivated()
 void AVRExplorerCharacter::OnApplicationReactivated() { bApplicationActive = true; StableSeconds = 0; bStableAnchorSet = false; }
 void AVRExplorerCharacter::OnReferenceSpaceReset()
 {
+    HandleReferenceSpaceReset(RuntimeHasFloor());
+}
+void AVRExplorerCharacter::HandleReferenceSpaceReset(bool bRuntimeHasFloor)
+{
     if (bFlatDevelopment) return;
+    // SteamVR commonly refreshes its reference spaces when the headset wakes.
+    // Before initial entry there is no accepted world pose to preserve. Do not
+    // calibrate against an old off-head pose captured while the headset was idle.
+    if(bInitialVRStartPending&&!bFollowingSeat&&bRuntimeHasFloor)
+    {
+        bFloorReady=true;bLocalFloorFallback=false;TrackingFloorZ=0;
+        bReferenceResetPending=false;bHasLastWorldHead=false;
+        InitialReadySeconds=0;StableSeconds=0;bStableAnchorSet=false;
+        ClearControls();
+        ShowReadiness(TEXT("SteamVR floor recognised. Opening the island when tracking is ready."));
+        UE_LOG(LogVRExplorer,Display,TEXT("JOURNEY_FLOOR_RESET initial=true runtime_floor=true stale_head_ignored=true"));
+        return;
+    }
     if (!bReferenceResetPending && bHasLastWorldHead)
     {
         ReferenceHeadWorld = LastWorldHead;
@@ -1061,6 +1070,33 @@ void AVRExplorerCharacter::OnReferenceSpaceReset()
     }
     StableSeconds = 0; bStableAnchorSet = false;
     Suspend(TEXT("Play-area origin changed. Hold still briefly, then press R2 to resume."));
+}
+bool AVRExplorerCharacter::ResolveReferenceSpaceReset(const FTransform& Head,bool bRuntimeHasFloor)
+{
+    if(!bReferenceResetPending||!SeaplaneSeatMath::IsRigid(Head))return false;
+    const FTransform Tracking=bRuntimeHasFloor
+        ?SeaplaneSeatMath::PreserveFloorAcrossReferenceReset(ReferenceTrackingWorld,ReferenceHeadWorld,Head,ReferenceFloorZ,0)
+        :SeaplaneSeatMath::PreserveHeadAcrossReferenceReset(ReferenceHeadWorld,Head);
+    const FVector OldFloorWorld=ReferenceTrackingWorld.TransformPosition(FVector(0,0,ReferenceFloorZ));
+    const FVector NewFloorNormal=Tracking.InverseTransformVectorNoScale(ReferenceTrackingWorld.GetUnitAxis(EAxis::Z));
+    if(!NewFloorNormal.Equals(FVector::UpVector,.001f))
+    {
+        bFloorReady=false;Suspend(TEXT("Tracking origin changed; a measured floor needs to be confirmed."));return false;
+    }
+    TrackingFloorZ=bRuntimeHasFloor?0:Tracking.InverseTransformPosition(OldFloorWorld).Z;
+    if(bRuntimeHasFloor){bFloorReady=true;bLocalFloorFallback=false;}
+    if(bFollowingSeat&&bSeatCalibrated)
+    {
+        FTransform Eye;if(!IsValid(Aircraft)||!TryAdjustedSeatEye(Eye))return false;
+        SeatCalibration=SeaplaneSeatMath::CalibrationForTrackingWorld(Aircraft->GetCompletedPhysicsWorld(),Eye,Tracking);
+    }
+    else
+    {
+        VROrigin->SetWorldTransform(Tracking);SavedFootOrigin=VROrigin->GetRelativeTransform();
+    }
+    bReferenceResetPending=false;
+    UE_LOG(LogVRExplorer,Display,TEXT("JOURNEY_FLOOR_RESET initial=false runtime_floor=%d floor_ready=%d floor_z=%.3f"),bRuntimeHasFloor,bFloorReady,TrackingFloorZ);
+    return true;
 }
 bool AVRExplorerCharacter::ConfirmMeasuredLocalFloor(float FloorZInTrackingCm)
 {

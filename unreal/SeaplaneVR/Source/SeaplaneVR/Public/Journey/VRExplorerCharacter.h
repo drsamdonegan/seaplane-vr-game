@@ -122,6 +122,8 @@ private:
     void OnApplicationDeactivated();
     void OnApplicationReactivated();
     void OnReferenceSpaceReset();
+    void HandleReferenceSpaceReset(bool bRuntimeHasFloor);
+    bool ResolveReferenceSpaceReset(const FTransform& Head, bool bRuntimeHasFloor);
     bool ReadViewPose(FTransform& Pose) const;
     void UpdateDesktopView();
     bool HasFocusAndControllers() const;
