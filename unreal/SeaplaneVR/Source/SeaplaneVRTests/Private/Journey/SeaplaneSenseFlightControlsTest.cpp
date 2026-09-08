@@ -53,6 +53,7 @@ bool FSeaplaneSenseFlightControlsTest::RunTest(const FString&)
         E->RightGrip->SetWorldLocationAndRotation(P.TransformPosition(Right),P.GetRotation()*Wrist);
     };
     const auto Input=[&](float Dt=1.f/90){Pose();E->UpdateControls(Dt);};
+    const auto SettleHand=[&](){for(int I=0;I<35;++I)Input();};
     const auto Step=[&]()
     {
         constexpr float Dt=1.f/90;
@@ -72,11 +73,16 @@ bool FSeaplaneSenseFlightControlsTest::RunTest(const FString&)
     TestTrue(TEXT("Arbitrary wrist angle at acquisition gives neutral pitch/roll"),
         FMath::IsNearlyZero(A->InputRouter->GetPitch())&&FMath::IsNearlyZero(A->InputRouter->GetRoll()));
     Wrist=FRotator(12.5,0,0).Quaternion()*WristRest;Input();
-    TestTrue(TEXT("Wrist tilt alone gives nose-up elevator through the actual router"),A->InputRouter->GetPitch()>.45f);
-    Wrist=FQuat(FVector::ForwardVector,FMath::DegreesToRadians(-12.5))*WristRest;Input();
-    TestTrue(TEXT("Wrist tilt right gives right bank"),A->InputRouter->GetRoll()>.45f);
-    Wrist=WristRest;Right.X-=6;Input();
-    TestTrue(TEXT("Translating the physical stick still commands nose up"),FMath::IsNearlyEqual(A->InputRouter->GetPitch(),.5f));
+    TestTrue(TEXT("Sudden wrist motion is softened on its first frame"),A->InputRouter->GetPitch()>0&&A->InputRouter->GetPitch()<.1f);
+    SettleHand();
+    TestTrue(TEXT("Half wrist travel gives progressive nose-up elevator"),A->InputRouter->GetPitch()>.25f&&A->InputRouter->GetPitch()<.35f);
+    Wrist=FQuat(FVector::ForwardVector,FMath::DegreesToRadians(-12.5))*WristRest;SettleHand();
+    TestTrue(TEXT("Wrist tilt right gives a progressive right bank"),A->InputRouter->GetRoll()>.25f&&A->InputRouter->GetRoll()<.35f);
+    Wrist=WristRest;Right.X-=6;SettleHand();
+    TestTrue(TEXT("Half translated stick travel is less sensitive than the previous 50 percent command"),A->InputRouter->GetPitch()>.25f&&A->InputRouter->GetPitch()<.32f);
+    Right.X-=6;SettleHand();
+    TestTrue(TEXT("Full travel retains full takeoff elevator authority"),A->InputRouter->GetPitch()>.99f);
+    Right.X+=6;
     Right.X+=6;Input();
     Left.X+=9;Input();
     TestTrue(TEXT("Moving the held lever halfway commands 50 percent power"),FMath::IsNearlyEqual(A->InputRouter->GetThrottle(),.5f));

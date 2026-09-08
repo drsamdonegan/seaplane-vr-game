@@ -71,6 +71,8 @@ public:
     UPROPERTY(EditDefaultsOnly, Category="Controls") float GrabReachCm = 12.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float StickTravelCm = 12.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float StickTiltDegrees = 25.0f;
+    FVector2D SmoothedHandStick = FVector2D::ZeroVector;
+    double SmoothedHandRudder = 0;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float ThrottleTravelCm = 18.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float FallbackThrottlePerSecond = 0.5f;
     UPROPERTY(EditDefaultsOnly, Category="Boarding") float ApproachReachCm = 140.0f;

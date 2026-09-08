@@ -759,6 +759,7 @@ void AVRExplorerCharacter::ClearControls()
     TurnAxis = YawAxis = ThrottleRate = 0;
     bTurnArmed = false; // Shared teleport/turn stick must centre before another snap.
     CommandThrottle = 0; bCommandEngine = false;
+    SmoothedHandStick=FVector2D::ZeroVector;SmoothedHandRudder=0;
     EngineCommandSeconds = 0;
     LastDisplayedTrimPercent = 0;
     for (int32 I = 0; I < 2; ++I)
@@ -823,6 +824,9 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
         }
     }
     FJourneyControlFrame Frame;
+    const auto& Completed=Aircraft->FlightModel->GetTelemetry();
+    const double ControlAirspeed=Completed.bCompletedPhysicsValid?Completed.AirspeedMps:0;
+    bool bHandStick=false,bHandRudder=false;
     Frame.Epoch = InputEpoch; Frame.Sequence = ++InputSequence;
     if(bFlatDevelopment)
     {
@@ -836,11 +840,23 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
         {
             const auto Stick=SeaplaneCockpitControls::StickFromHand(GrabLocal[I],Local[I],StickRotationAtGrab,
                 Physics.GetRotation().Inverse()*Grips[I]->GetComponentQuat(),StickTravelCm,StickTiltDegrees);
-            Frame.Pitch=Stick.Y;Frame.Roll=Stick.X;
+            bHandStick=true;
+            SmoothedHandStick.X=SeaplaneCockpitControls::SmoothAxis(SmoothedHandStick.X,
+                SeaplaneCockpitControls::ProgressiveAxis(Stick.X,ControlAirspeed),DeltaSeconds);
+            SmoothedHandStick.Y=SeaplaneCockpitControls::SmoothAxis(SmoothedHandStick.Y,
+                SeaplaneCockpitControls::ProgressiveAxis(Stick.Y,ControlAirspeed),DeltaSeconds);
+            Frame.Pitch=static_cast<float>(SmoothedHandStick.Y);Frame.Roll=static_cast<float>(SmoothedHandStick.X);
         }
         if(HandControl[I]==ECockpitControl::Throttle)CommandThrottle=SeaplaneCockpitControls::ThrottleFromHand(
             Aircraft->ThrottleGripInPhysics,GrabLocal[I],Local[I],ThrottleAtGrab,ThrottleTravelCm);
-        if(HandControl[I]==ECockpitControl::Rudder)Frame.Yaw=FMath::Clamp(float((Local[I].Y-GrabLocal[I].Y)/Hardware->RudderTravelCm),-1.f,1.f);
+        if(HandControl[I]==ECockpitControl::Rudder)
+        {
+            bHandRudder=true;
+            const double Lever=(Local[I].Y-GrabLocal[I].Y)/Hardware->RudderTravelCm;
+            SmoothedHandRudder=SeaplaneCockpitControls::SmoothAxis(SmoothedHandRudder,
+                SeaplaneCockpitControls::ProgressiveAxis(Lever,ControlAirspeed),DeltaSeconds);
+            Frame.Yaw=static_cast<float>(SmoothedHandRudder);
+        }
         if(HeldSwitch[I]!=ECockpitControl::None)
         {
             FHitResult Hit;
@@ -849,6 +865,9 @@ void AVRExplorerCharacter::UpdateControls(float DeltaSeconds)
             else HeldSwitch[I]=ECockpitControl::None;
         }
     }
+    // Releasing a handle or losing ownership must never leave a filtered command.
+    if(!bHandStick)SmoothedHandStick=FVector2D::ZeroVector;
+    if(!bHandRudder)SmoothedHandRudder=0;
     YawAxis=Frame.Yaw;
     Frame.PitchTrimRate=FMath::Clamp(Frame.PitchTrimRate,-1.f,1.f);
     CommandThrottle = FMath::Clamp(CommandThrottle, 0.0f, 1.0f);

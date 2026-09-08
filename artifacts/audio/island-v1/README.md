@@ -1,5 +1,7 @@
 # Island audio — first ambient pass
 
+The [September 8 engine-drone update](../../../docs/vr/PSVR2_ENGINE_AND_CONTROL_FEEL.md) replaces `SW_EngineRun` at runtime with continuous native synthesis driven by completed RPM/load telemetry. The original run recording and its provenance remain archived; startup and island ambience continue using the recordings below.
+
 Six 48 kHz, 16-bit mono WAV files prepared for spatial playback in Unreal. All source recordings are CC0. These are edits of Freesound's publicly available HQ MP3 previews, not the lossless originals. The original page snapshots and preview bytes are retained in `source/`; `manifest.json` records URLs, hashes, processing and durations.
 
 | Use | Recording and creator | Changes |

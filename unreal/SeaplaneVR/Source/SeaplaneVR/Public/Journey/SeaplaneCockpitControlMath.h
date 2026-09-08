@@ -3,6 +3,25 @@
 
 namespace SeaplaneCockpitControls
 {
+// Virtual mechanical feel for controllers without a spring-loaded stick. Keep
+// full travel available; use a gentle centre and more precision at cruise speed.
+// Airspeed changes this input curve only; the solver still owns aerodynamic loads.
+inline double ProgressiveAxis(double Value,double AirspeedMps)
+{
+    if(!FMath::IsFinite(Value)||!FMath::IsFinite(AirspeedMps))return 0;
+    constexpr double DeadZone=.025;
+    const double X=FMath::Clamp((FMath::Abs(Value)-DeadZone)/(1-DeadZone),0.,1.);
+    const double Cruise=FMath::Clamp((AirspeedMps-20)/35,0.,1.);
+    const double CubicWeight=FMath::Lerp(.55,.72,Cruise);
+    return FMath::Sign(Value)*FMath::Lerp(X,X*X*X,CubicWeight);
+}
+inline double SmoothAxis(double Current,double Target,double DeltaSeconds)
+{
+    if(!FMath::IsFinite(Current)||!FMath::IsFinite(Target)||!FMath::IsFinite(DeltaSeconds))return 0;
+    // Short, frame-rate-independent hand jitter filter; 90% response in 0.16s.
+    return FMath::Lerp(Current,Target,1-FMath::Exp(-FMath::Clamp(DeltaSeconds,0.,.1)/.07));
+}
+
 // Both a translated hand and a wrist tilted about the acquired grip operate the
 // stick. Measure in the aircraft frame, relative to acquisition, so banking the
 // aircraft or grabbing with a different wrist orientation cannot add a command.
