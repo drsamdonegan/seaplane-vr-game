@@ -1,6 +1,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Audio/SeaplaneIslandAudioSubsystem.h"
 #include "Audio/SeaplaneAudioMath.h"
+#include "Audio/SeaplaneEngineSynthComponent.h"
 #include "Components/AudioComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -91,12 +92,16 @@ bool FSeaplaneIslandAudioTest::RunTest(const FString&)
         TestEqual(TEXT("Prime/crank produces exactly one startup"),Audio->GetStartupCount(),1);
         T.EngineMode=3;T.EngineRpm=600;Audio->UpdateEngine(.1f);
         TestTrue(TEXT("Run bed engages with solved running state"),Audio->bRunPlaying);
-        const float IdlePitch=Audio->GetSource(5)->PitchMultiplier;
-        const float IdleVolume=Audio->GetSource(5)->VolumeMultiplier;
-        T.EngineRpm=1900;
+        const auto Idle=Audio->EngineDrone->GetParameters();
+        T.EngineRpm=1900;T.EngineTorqueNm=2100;T.PropellerLoadNm=2000;
         for (int32 I=0;I<10;++I) Audio->UpdateEngine(.1f);
-        TestTrue(TEXT("Actual engine voice gains pitch and volume as solved RPM rises"),
-            Audio->GetSource(5)->PitchMultiplier>IdlePitch && Audio->GetSource(5)->VolumeMultiplier>IdleVolume);
+        const auto Cruise=Audio->EngineDrone->GetParameters();
+        TestTrue(TEXT("Continuous engine voice receives solved RPM and actual torque load"),Cruise.Rpm>Idle.Rpm&&Cruise.Load>Idle.Load);
+        TestEqual(TEXT("Engine sample playback pitch stays neutral; synthesis owns frequency"),Audio->GetSource(5)->PitchMultiplier,1.f);
+        T.WetProbes=4;T.WaterFormAndSkinDragN=3000;Audio->UpdateEngine(.1f);
+        TestTrue(TEXT("Actual hull drag adds water sound"),Audio->EngineDrone->GetParameters().Water>.5);
+        T.WetProbes=0;T.AirspeedMps=40;Audio->UpdateEngine(.1f);
+        TestTrue(TEXT("Liftoff clears hull sound and exposes airflow"),Audio->EngineDrone->GetParameters().Water==0&&Audio->EngineDrone->GetParameters().Air>0);
         T.EngineMode=4;T.EngineRpm=300;Audio->UpdateEngine(.1f);
         TestTrue(TEXT("Stopping rotor remains audible during coast"),Audio->bRunPlaying);
         T.EngineMode=0;T.EngineRpm=0;Audio->UpdateEngine(.1f);
@@ -105,6 +110,8 @@ bool FSeaplaneIslandAudioTest::RunTest(const FString&)
         TestEqual(TEXT("A later ignition triggers a new startup"),Audio->GetStartupCount(),2);
         T.bCompletedPhysicsValid=false;Audio->UpdateEngine(.1f);
         TestFalse(TEXT("Invalid telemetry cannot keep run sound alive"),Audio->bRunPlaying);
+        const auto Silent=Audio->EngineDrone->GetParameters();
+        TestTrue(TEXT("Invalid telemetry also clears water and airflow targets"),Silent.Rpm==0&&Silent.Water==0&&Silent.Air==0);
     }
     World->DestroyWorld(false);
     TestEqual(TEXT("Teardown releases all sound components"),Audio->GetSourceCount(),0);

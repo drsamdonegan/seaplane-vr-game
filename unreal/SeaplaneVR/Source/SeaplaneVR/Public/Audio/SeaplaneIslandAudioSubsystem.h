@@ -5,6 +5,7 @@
 #include "SeaplaneIslandAudioSubsystem.generated.h"
 
 class UAudioComponent;
+class USeaplaneEngineSynthComponent;
 class ASeaplaneJourneyAircraft;
 
 // Presentation only: observes the listener and completed engine telemetry.
@@ -52,6 +53,7 @@ private:
     friend class FSeaplaneIslandAudioTest;
     enum ESource { Waves, Breeze, Leaves, Bird, EngineStart, EngineRun, SourceCount };
     UPROPERTY(Transient) TArray<TObjectPtr<UAudioComponent>> Sources;
+    UPROPERTY(Transient) TObjectPtr<USeaplaneEngineSynthComponent> EngineDrone;
     TWeakObjectPtr<ASeaplaneJourneyAircraft> Aircraft;
     TArray<FVector> TreePoints;
     FRandomStream BirdRandom;

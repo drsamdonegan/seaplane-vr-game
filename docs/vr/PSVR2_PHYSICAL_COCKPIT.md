@@ -1,5 +1,7 @@
 # PSVR2 physical cockpit — September 7, 2026
 
+The [engine and control-feel update](PSVR2_ENGINE_AND_CONTROL_FEEL.md) adds a gentler stick centre and brief hand-motion smoothing while preserving full travel and these physical controls.
+
 The later [automatic startup update](PSVR2_EASY_START.md) removes the initial
 four-button release checklist described in historical startup evidence below.
 

@@ -11,6 +11,7 @@ public class SeaplaneVR : ModuleRules
         PublicDependencyModuleNames.AddRange(new[]
         {
             "Core",
+            "AudioMixer",
             "CoreUObject",
             "Engine",
             "InputCore",
