@@ -379,3 +379,9 @@ scripts/game/*understory* -text whitespace=cr-at-eol
 docs/audits/2026-09-08-understory/** -text whitespace=cr-at-eol
 docs/audits/2026-09-08-understory/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-08-understory/*.png filter=lfs diff=lfs merge=lfs -text
+
+# Saved beach gravel/contact material source and native evidence.
+scripts/game/*beach_detail* -text whitespace=cr-at-eol
+docs/audits/2026-09-08-beach-detail/** -text whitespace=cr-at-eol
+docs/audits/2026-09-08-beach-detail/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-08-beach-detail/*.png filter=lfs diff=lfs merge=lfs -text

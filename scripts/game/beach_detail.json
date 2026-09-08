@@ -1,0 +1,40 @@
+{
+  "stage": "SAVED",
+  "native_visual_cycles_used": 1,
+  "baseline_receipt": "gates/mcp/understory-fresh-close-1/result.json",
+  "baseline_world": "gates/mcp/understory-fresh-close-1/world-after.json.gz",
+  "material": "/Game/SeaplaneVR/Environment/BeachSurface_V1/MI_CoastSand.MI_CoastSand",
+  "destination": "/Game/SeaplaneVR/Environment/BeachDetail_V1",
+  "scope": "Beach-level sand and natural shoreline/rock contact, preserving terrain, collision, routes, water and current background grove. User prioritizes beach and cliffs over forest work. Inspect current inputs before defining the bounded material candidate.",
+  "AAA_accepted": false,
+  "inspect_pid": 46592,
+  "original_game_view": false,
+  "source_cycles_used": 1,
+  "source_directory": "artifacts/environment/beach-detail-v1",
+  "source_verdict": "Reviewed physical 3m gravel has distinct shell fragments and pebbles. Use localized blending around existing beach rocks; broad tiling stays visible in source, so do not replace the whole beach.",
+  "tile_cm": 300,
+  "gravel_tint": [
+    0.6,
+    0.63,
+    0.72
+  ],
+  "gravel_normal_strength": 0.65,
+  "gravel_coverage": 0.92,
+  "rock_receipt": "gates/mcp/beach-detail-rocks-1/result.json",
+  "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_216.StaticMeshComponent0",
+  "prepared_receipt": "gates/mcp/beach-detail-prepare-1/result.json",
+  "visual_verdict": "IMPROVED",
+  "visual_review": {
+    "cycle": 1,
+    "views": "gates/beach-detail/candidate-1",
+    "before": "gates/beach-detail/before",
+    "finding": "Fine gravel and shell fragments form irregular darker transitions around fifteen existing shore rocks. Close/mid views gain ground variation; beach/pier/aerial composition remains essentially unchanged. The flat wider beach and repeated cliff bands/joins still fall short of AAA. No geometry or water changes.",
+    "limits": "Static mono views only; no stereo or native 90 Hz acceptance."
+  },
+  "cost_view": "shore-close",
+  "cost_receipt": "gates/mcp/beach-detail-cost-1/result.json",
+  "cost_summary": "Added base pass 0.159-0.161 ms; whole-scene differences -0.098/+0.039/-0.001 ms vary around zero. Whole candidate 8.262-8.322 ms, no added draw calls. Mono editor, no stereo/native90 acceptance.",
+  "save_pid": 46060,
+  "saved_receipt": "gates/mcp/beach-detail-save-1/result.json",
+  "fresh_receipt": "gates/mcp/beach-detail-fresh-1/result.json"
+}

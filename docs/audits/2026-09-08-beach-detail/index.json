@@ -1,0 +1,535 @@
+{
+  "result": "SAVED_BEACH_DETAIL_FRESH_VERIFIED",
+  "actors": 344,
+  "packages": 1295,
+  "source_cycles": 1,
+  "native_visual_cycles": 1,
+  "map_sha256": "505893d4085b1ec992582d0c57340c9591dd1026fcee31da05d364ceb7e99bb3",
+  "changed_previous": [
+    "SeaplaneVR/Maps/L_IslandJourney_V1.umap"
+  ],
+  "added_native": [
+    "SeaplaneVR/Environment/BeachDetail_V1/MI_BeachGravel.uasset",
+    "SeaplaneVR/Environment/BeachDetail_V1/M_BeachGravel.uasset",
+    "SeaplaneVR/Environment/BeachDetail_V1/T_Gravel_ARM.uasset",
+    "SeaplaneVR/Environment/BeachDetail_V1/T_Gravel_Base.uasset",
+    "SeaplaneVR/Environment/BeachDetail_V1/T_Gravel_Normal.uasset"
+  ],
+  "files": {
+    "artifacts/environment/beach-detail-source/coast_sand_03_arm_4k.png": {
+      "bytes": 25245821,
+      "sha256": "84de3655863019d5b3747d8dd46514d8b4fdecd10aa7392cfe4eac9b2795ebfd"
+    },
+    "artifacts/environment/beach-detail-source/coast_sand_03_diff_4k.jpg": {
+      "bytes": 15179829,
+      "sha256": "97306c7aabbda3f8c20c09e5f4d40c532867cd44b99fe266dca471825cb9cbe5"
+    },
+    "artifacts/environment/beach-detail-source/coast_sand_03_nor_dx_4k.png": {
+      "bytes": 37884431,
+      "sha256": "749ca8403b7d1ddf4c1cfc44fb22dc010f32e9860a1cd1438623ed16ec6b2969"
+    },
+    "artifacts/environment/beach-detail-source/provenance.json": {
+      "bytes": 1270,
+      "sha256": "b3d6ff71853cc7df4716e2ae47793e919cf995f83cdb95055b6f9deae4193407"
+    },
+    "artifacts/environment/beach-detail-v1/CoastalGravel.blend": {
+      "bytes": 98800,
+      "sha256": "b20af44271a67b175e5c6325599787e1cfb9e1b8bbfd75369650b968e4a54f22"
+    },
+    "artifacts/environment/beach-detail-v1/manifest.json": {
+      "bytes": 988,
+      "sha256": "906fc319ee810ca8698b5cc5c857aea205e81229d6a51ef4eab4ee5a5e54a4ac"
+    },
+    "docs/audits/2026-09-07-shore-rocks/unrelated-preserved.json": {
+      "bytes": 857,
+      "sha256": "e44dd4217b7754e40a2c5754c20b7581d29ac6e1c25ea4470b64fa9c4ee8d468"
+    },
+    "gates/beach-detail/beach-detail-cost-1-performance.json": {
+      "bytes": 23429,
+      "sha256": "556a5606b68c1365968aa278439ae6c033ae196ff066d78a890521c33dcab387"
+    },
+    "gates/beach-detail/before/aerial-warmup.json": {
+      "bytes": 380,
+      "sha256": "435b7fd6a170ec588351f4c4498d140e6cbfb9ef5743d9412626abb63d34fd48"
+    },
+    "gates/beach-detail/before/aerial.json": {
+      "bytes": 458,
+      "sha256": "69185bd0ee1591a7a0ab60a1d0a5e63f3471849c4c8584cd5a29d17ac07c5402"
+    },
+    "gates/beach-detail/before/aerial.png": {
+      "bytes": 2148581,
+      "sha256": "f3f584a1794ace4d1b75c83edafcc8bd45e7b6d74ff6437ec4225b7a4a77e528"
+    },
+    "gates/beach-detail/before/beach-warmup.json": {
+      "bytes": 382,
+      "sha256": "4e215a005941b4ab113c915f7a24053227667a826889752f822910fa715d4f8d"
+    },
+    "gates/beach-detail/before/beach.json": {
+      "bytes": 460,
+      "sha256": "368b366c37ef78b477f85952b47e7d9ad32892c57044e84c347b4830a8b9f71e"
+    },
+    "gates/beach-detail/before/beach.png": {
+      "bytes": 2716786,
+      "sha256": "b9b112ff6943a76ecbf72142509dbda950383663b81a7473ccd24e19d60a3714"
+    },
+    "gates/beach-detail/before/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0a3ab57d7f129747339d55fc5b0f611739da2061a12dad5cbf1724a932550701"
+    },
+    "gates/beach-detail/before/pier-warmup.json": {
+      "bytes": 382,
+      "sha256": "46e4fb07115a41bbc0d23ae6a629786098ba56455f6b90edeff13dbd49a26ffc"
+    },
+    "gates/beach-detail/before/pier.json": {
+      "bytes": 460,
+      "sha256": "d18c9b70a5aa053f81e9ea4d035ad3ca02bae27c5f3889c512677a00eb5c1729"
+    },
+    "gates/beach-detail/before/pier.png": {
+      "bytes": 2870053,
+      "sha256": "6cd455b012bd4549b57ad39b48f5348505f91611cbca3f3e1c0c9b32baebec13"
+    },
+    "gates/beach-detail/before/shore-close-warmup.json": {
+      "bytes": 361,
+      "sha256": "0190c5fc96220281c7906ed42f2efcdd28f49cd3d45954b766a589953ebb63b2"
+    },
+    "gates/beach-detail/before/shore-close.json": {
+      "bytes": 439,
+      "sha256": "897e70690db25d808e9c606dc9394a5ab666f6f166eea86b073dff82bbcd25cf"
+    },
+    "gates/beach-detail/before/shore-close.png": {
+      "bytes": 3114095,
+      "sha256": "cb0bec33006aaca35014f9ddef196b2a2a0ff58f7345c7f78beed1237cf9e84a"
+    },
+    "gates/beach-detail/before/shore-mid-warmup.json": {
+      "bytes": 361,
+      "sha256": "e2d18adac7a832a11511738c42d8d9dd2acec4f144f6fec344cef41cc058e52b"
+    },
+    "gates/beach-detail/before/shore-mid.json": {
+      "bytes": 439,
+      "sha256": "dc84174240921e0cce6be685ff7c63199a6d0cec2b3561e8311d47a825dd5835"
+    },
+    "gates/beach-detail/before/shore-mid.png": {
+      "bytes": 3037951,
+      "sha256": "6ec47014ee6944abccfa89e31ff8c0b72a2d7deb6de11916f8066a205ca0963e"
+    },
+    "gates/beach-detail/candidate-1/aerial-warmup.json": {
+      "bytes": 380,
+      "sha256": "435b7fd6a170ec588351f4c4498d140e6cbfb9ef5743d9412626abb63d34fd48"
+    },
+    "gates/beach-detail/candidate-1/aerial.json": {
+      "bytes": 458,
+      "sha256": "69185bd0ee1591a7a0ab60a1d0a5e63f3471849c4c8584cd5a29d17ac07c5402"
+    },
+    "gates/beach-detail/candidate-1/aerial.png": {
+      "bytes": 2148480,
+      "sha256": "f91fc33d401c032cd2d73ba2c132632115eb97e7cf96291af19ead10b9370b16"
+    },
+    "gates/beach-detail/candidate-1/beach-warmup.json": {
+      "bytes": 382,
+      "sha256": "4e215a005941b4ab113c915f7a24053227667a826889752f822910fa715d4f8d"
+    },
+    "gates/beach-detail/candidate-1/beach.json": {
+      "bytes": 460,
+      "sha256": "368b366c37ef78b477f85952b47e7d9ad32892c57044e84c347b4830a8b9f71e"
+    },
+    "gates/beach-detail/candidate-1/beach.png": {
+      "bytes": 2717924,
+      "sha256": "fedf4f5aae7461a804bc235616fde18def6be73c3fe4f82fa82491fab25da7b3"
+    },
+    "gates/beach-detail/candidate-1/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0a3ab57d7f129747339d55fc5b0f611739da2061a12dad5cbf1724a932550701"
+    },
+    "gates/beach-detail/candidate-1/pier-warmup.json": {
+      "bytes": 382,
+      "sha256": "46e4fb07115a41bbc0d23ae6a629786098ba56455f6b90edeff13dbd49a26ffc"
+    },
+    "gates/beach-detail/candidate-1/pier.json": {
+      "bytes": 460,
+      "sha256": "d18c9b70a5aa053f81e9ea4d035ad3ca02bae27c5f3889c512677a00eb5c1729"
+    },
+    "gates/beach-detail/candidate-1/pier.png": {
+      "bytes": 2868423,
+      "sha256": "e2859317c21b750d7ea7582b93e7a39b96253aa81b3504e343ad5e2ec4cb62f7"
+    },
+    "gates/beach-detail/candidate-1/shore-close-warmup.json": {
+      "bytes": 361,
+      "sha256": "0190c5fc96220281c7906ed42f2efcdd28f49cd3d45954b766a589953ebb63b2"
+    },
+    "gates/beach-detail/candidate-1/shore-close.json": {
+      "bytes": 439,
+      "sha256": "897e70690db25d808e9c606dc9394a5ab666f6f166eea86b073dff82bbcd25cf"
+    },
+    "gates/beach-detail/candidate-1/shore-close.png": {
+      "bytes": 3194564,
+      "sha256": "16744b138631d039dc647a45b6b8bdf07832b15014c60c995de0c0d14224c101"
+    },
+    "gates/beach-detail/candidate-1/shore-mid-warmup.json": {
+      "bytes": 361,
+      "sha256": "e2d18adac7a832a11511738c42d8d9dd2acec4f144f6fec344cef41cc058e52b"
+    },
+    "gates/beach-detail/candidate-1/shore-mid.json": {
+      "bytes": 439,
+      "sha256": "dc84174240921e0cce6be685ff7c63199a6d0cec2b3561e8311d47a825dd5835"
+    },
+    "gates/beach-detail/candidate-1/shore-mid.png": {
+      "bytes": 3047270,
+      "sha256": "c52d5d5e90ccea9da0377ab71cc3c1e32b9bc86af29bed7cdaf0719ace895c2a"
+    },
+    "gates/beach-detail/editor-1/editor-process.json": {
+      "bytes": 841,
+      "sha256": "e4233adc7830ec701b6584acf89e043f446d674ad3333b75037b5d90a064ef49"
+    },
+    "gates/beach-detail/editor-1/editor.log": {
+      "bytes": 328007,
+      "sha256": "2af0a50b9919377385ed0fee5b577995a812c7446956217b7c8caa2e7d9376a7"
+    },
+    "gates/beach-detail/editor-2/editor-process.json": {
+      "bytes": 841,
+      "sha256": "c3a1d6a2ebc66494d2740c30a88d0ffbf8882aa2b7f9465ce44fdbae2eece4f0"
+    },
+    "gates/beach-detail/editor-2/editor.log": {
+      "bytes": 365918,
+      "sha256": "20fa011ea02f28f42c97d08f80f3abb5589e51f23c113bdb5e50e4e659468856"
+    },
+    "gates/beach-detail/editor-3/editor-process.json": {
+      "bytes": 841,
+      "sha256": "06bf57236b18a322aa83728fb06646e82989b129a69169875931aa9a8fcc24e6"
+    },
+    "gates/beach-detail/editor-3/editor.log": {
+      "bytes": 324562,
+      "sha256": "fcfdcd61fab56209eb0faa04e3dcdd5fde094c0cba1bd6f834e8323e15cdfd4d"
+    },
+    "gates/beach-detail/fresh/beach-warmup.json": {
+      "bytes": 382,
+      "sha256": "4e215a005941b4ab113c915f7a24053227667a826889752f822910fa715d4f8d"
+    },
+    "gates/beach-detail/fresh/beach.json": {
+      "bytes": 460,
+      "sha256": "368b366c37ef78b477f85952b47e7d9ad32892c57044e84c347b4830a8b9f71e"
+    },
+    "gates/beach-detail/fresh/beach.png": {
+      "bytes": 2716989,
+      "sha256": "b12b63622a9db45784efc8c84a2527a4a07b766577ebb6ade297c9be767fc77d"
+    },
+    "gates/beach-detail/fresh/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0a3ab57d7f129747339d55fc5b0f611739da2061a12dad5cbf1724a932550701"
+    },
+    "gates/beach-detail/fresh/pier-warmup.json": {
+      "bytes": 382,
+      "sha256": "46e4fb07115a41bbc0d23ae6a629786098ba56455f6b90edeff13dbd49a26ffc"
+    },
+    "gates/beach-detail/fresh/pier.json": {
+      "bytes": 460,
+      "sha256": "d18c9b70a5aa053f81e9ea4d035ad3ca02bae27c5f3889c512677a00eb5c1729"
+    },
+    "gates/beach-detail/fresh/pier.png": {
+      "bytes": 2871678,
+      "sha256": "2056b57c9cffdd0fcb1dc00d41ccf67eb4faa85b1234370095df04ab66a18e64"
+    },
+    "gates/beach-detail/fresh/shore-close-warmup.json": {
+      "bytes": 361,
+      "sha256": "0190c5fc96220281c7906ed42f2efcdd28f49cd3d45954b766a589953ebb63b2"
+    },
+    "gates/beach-detail/fresh/shore-close.json": {
+      "bytes": 439,
+      "sha256": "897e70690db25d808e9c606dc9394a5ab666f6f166eea86b073dff82bbcd25cf"
+    },
+    "gates/beach-detail/fresh/shore-close.png": {
+      "bytes": 3193746,
+      "sha256": "6dc498f2b4d2ab724319852efea276b7525d672e878b6ac2fd33f3a2ea4c723c"
+    },
+    "gates/beach-detail/fresh-views.json": {
+      "bytes": 2194,
+      "sha256": "1ed7ce1156bfd1cffe6b90b8a108dd06c7aa322910eb9f57940d731acf9d138c"
+    },
+    "gates/beach-detail/source/author-request.json": {
+      "bytes": 286,
+      "sha256": "c88ada347d980fdb728cb28b637eaff876ca1c8bf3649fcf84ac132aa0e63369"
+    },
+    "gates/beach-detail/source/author-result-2.json": {
+      "bytes": 2477,
+      "sha256": "fda19e437de15eab70a51ec23f61ac007bc4926553bf293452a7b1a547620e26"
+    },
+    "gates/beach-detail/source/author-result.json": {
+      "bytes": 1600,
+      "sha256": "7f6e86a43f7342cf473fdc91cf796b34e0de8b63c70425e3b2179e758523ee88"
+    },
+    "gates/beach-detail/source/blender-tools.json": {
+      "bytes": 27340,
+      "sha256": "fc940be5b9bf55386020fe906d7733c09d2518b15af93ad6677ab19e0c0634c3"
+    },
+    "gates/beach-detail/source/coast_sand_03-files.json": {
+      "bytes": 32884,
+      "sha256": "a1e0044a63b07bf3ef3fe3db40d21515c0c55982d322feaada40d06b51d9b84b"
+    },
+    "gates/beach-detail/source/coast_sand_03-info.json": {
+      "bytes": 1043,
+      "sha256": "2743122ab45ac5fe3b3829a3b7501db1849aad8e96555002eb0c1d2b54dbeb4d"
+    },
+    "gates/beach-detail/source/failed-author-helper.py": {
+      "bytes": 4824,
+      "sha256": "1593d873d7164176fff9263faa8cd16fb92656da5a96296f84151061f08c9d21"
+    },
+    "gates/beach-detail/source/gravel-review.png": {
+      "bytes": 3110578,
+      "sha256": "ca45841522e77d62a9d6298885eef04929eae062167120c6aedf9b518aef2359"
+    },
+    "gates/beach-detail/views.json": {
+      "bytes": 3649,
+      "sha256": "0bdf26c79c1a384d6a15282b71e76d69ff3592d5d73e11eccf3c73f796e43952"
+    },
+    "gates/mcp/beach-detail-cliff-facts-1/executed-helper.py": {
+      "bytes": 10723,
+      "sha256": "b7c8e78e48f0e5dae9cc4199406fb6e3f9f4348c45334c3cb26527dd51c2b0cf"
+    },
+    "gates/mcp/beach-detail-cliff-facts-1/result.json": {
+      "bytes": 212108,
+      "sha256": "6dfd8de56a8fc7faf18ccf17726e397e579790fcedf3eb91d856419527029881"
+    },
+    "gates/mcp/beach-detail-cliff-facts-1/world-after.json.gz": {
+      "bytes": 1851561,
+      "sha256": "6e2a491920bc46bab1f3f7694cf4f49a1c42ff6de6498d1451f544fa5a7b1d01"
+    },
+    "gates/mcp/beach-detail-cost-1/executed-helper.py": {
+      "bytes": 9277,
+      "sha256": "a95aa8f79cb6272b0fdcf3f15ed13cb0812da58e5c65114643bf5f207fcdabc0"
+    },
+    "gates/mcp/beach-detail-cost-1/result.json": {
+      "bytes": 627715,
+      "sha256": "8b1efe2069a26179fc2d48c347d2d3908c17f21807123bdffb317ac750bdff28"
+    },
+    "gates/mcp/beach-detail-cost-1/world-after.json.gz": {
+      "bytes": 1851559,
+      "sha256": "5c3f757e803dfc94cbbd52778399f28bf7244d55aa5cfe8c3c5ec7e1e1c2513b"
+    },
+    "gates/mcp/beach-detail-encoding-1/executed-helper.py": {
+      "bytes": 3983,
+      "sha256": "37ca537f9d099edd048291bc45060b4786ca4fe5c7b4164b66919ca34f890a3c"
+    },
+    "gates/mcp/beach-detail-encoding-1/result.json": {
+      "bytes": 191783,
+      "sha256": "d127d87967de90298a076ec59161363310f9b48d35d40013ef3253908534c6b3"
+    },
+    "gates/mcp/beach-detail-encoding-1/world-after.json.gz": {
+      "bytes": 1851539,
+      "sha256": "1b237ae0694d978a8a92d889a7137d96c33e79435095f4597890b2a19efd0841"
+    },
+    "gates/mcp/beach-detail-fresh-1/executed-helper.py": {
+      "bytes": 9430,
+      "sha256": "98fb0972cd6af769d0b5383a1e6ca8113794aeae70740bdbff22669dc10a8478"
+    },
+    "gates/mcp/beach-detail-fresh-1/result.json": {
+      "bytes": 190885,
+      "sha256": "24841bb01dcf14660a60c3f0a605d41c98449d5edc879b33dd8692f158447f1c"
+    },
+    "gates/mcp/beach-detail-fresh-1/world-after.json.gz": {
+      "bytes": 1851561,
+      "sha256": "6e2a491920bc46bab1f3f7694cf4f49a1c42ff6de6498d1451f544fa5a7b1d01"
+    },
+    "gates/mcp/beach-detail-fresh-close-1/executed-helper.py": {
+      "bytes": 10723,
+      "sha256": "b7c8e78e48f0e5dae9cc4199406fb6e3f9f4348c45334c3cb26527dd51c2b0cf"
+    },
+    "gates/mcp/beach-detail-fresh-close-1/result.json": {
+      "bytes": 190490,
+      "sha256": "cd67cdd0142d6ec4a2d5c4fd84c90f17bd5a2dcc3be428d26713b1aeaf3707d4"
+    },
+    "gates/mcp/beach-detail-fresh-close-1/world-after.json.gz": {
+      "bytes": 1851561,
+      "sha256": "6e2a491920bc46bab1f3f7694cf4f49a1c42ff6de6498d1451f544fa5a7b1d01"
+    },
+    "gates/mcp/beach-detail-fresh-show-1/executed-helper.py": {
+      "bytes": 9430,
+      "sha256": "98fb0972cd6af769d0b5383a1e6ca8113794aeae70740bdbff22669dc10a8478"
+    },
+    "gates/mcp/beach-detail-fresh-show-1/result.json": {
+      "bytes": 190488,
+      "sha256": "ff703fc8a363a9e5e20560224a2d522cd0f382a426fd5b99164e1760eb8ad689"
+    },
+    "gates/mcp/beach-detail-fresh-show-1/world-after.json.gz": {
+      "bytes": 1851561,
+      "sha256": "6e2a491920bc46bab1f3f7694cf4f49a1c42ff6de6498d1451f544fa5a7b1d01"
+    },
+    "gates/mcp/beach-detail-inspect-1/executed-helper.py": {
+      "bytes": 3254,
+      "sha256": "5fdc48307647c94cd6fd889966f50e93ce857c831a55ff371e2f9016a136ac22"
+    },
+    "gates/mcp/beach-detail-inspect-1/result.json": {
+      "bytes": 543639,
+      "sha256": "ed313856d70d3c9380dbd8655c5d3638a8c6027400ac193189ff53caaddcd1bf"
+    },
+    "gates/mcp/beach-detail-inspect-1/world-after.json.gz": {
+      "bytes": 1851539,
+      "sha256": "1b237ae0694d978a8a92d889a7137d96c33e79435095f4597890b2a19efd0841"
+    },
+    "gates/mcp/beach-detail-inspect-close-1/executed-helper.py": {
+      "bytes": 3983,
+      "sha256": "37ca537f9d099edd048291bc45060b4786ca4fe5c7b4164b66919ca34f890a3c"
+    },
+    "gates/mcp/beach-detail-inspect-close-1/result.json": {
+      "bytes": 189813,
+      "sha256": "47634eaa48ac3463db7faa217a57275c47d79a255d0f4f01359fbc95e38bbfd7"
+    },
+    "gates/mcp/beach-detail-inspect-close-1/world-after.json.gz": {
+      "bytes": 1851539,
+      "sha256": "1b237ae0694d978a8a92d889a7137d96c33e79435095f4597890b2a19efd0841"
+    },
+    "gates/mcp/beach-detail-prepare-1/executed-helper.py": {
+      "bytes": 9277,
+      "sha256": "a95aa8f79cb6272b0fdcf3f15ed13cb0812da58e5c65114643bf5f207fcdabc0"
+    },
+    "gates/mcp/beach-detail-prepare-1/result.json": {
+      "bytes": 192710,
+      "sha256": "fe0c893e77ffeb25d452858687ef0a1ae726fa5ab79beca959361737915a5527"
+    },
+    "gates/mcp/beach-detail-prepare-1/world-after.json.gz": {
+      "bytes": 1851538,
+      "sha256": "c972f2195b9533b4821792a0f48257515d1c5b5278376b868dec372ef7c2f5ac"
+    },
+    "gates/mcp/beach-detail-preview-1/executed-helper.py": {
+      "bytes": 9277,
+      "sha256": "a95aa8f79cb6272b0fdcf3f15ed13cb0812da58e5c65114643bf5f207fcdabc0"
+    },
+    "gates/mcp/beach-detail-preview-1/result.json": {
+      "bytes": 190546,
+      "sha256": "3f30ec880780be820bec590e8f68d3494af483d9526786029ad287c35108a155"
+    },
+    "gates/mcp/beach-detail-preview-1/world-after.json.gz": {
+      "bytes": 1851559,
+      "sha256": "5c3f757e803dfc94cbbd52778399f28bf7244d55aa5cfe8c3c5ec7e1e1c2513b"
+    },
+    "gates/mcp/beach-detail-rocks-1/executed-helper.py": {
+      "bytes": 4937,
+      "sha256": "1bea9c6b61a44afb1c1c604a04764a50194fd0654a00005f32703d879a44cd6b"
+    },
+    "gates/mcp/beach-detail-rocks-1/result.json": {
+      "bytes": 197242,
+      "sha256": "06f9d6306d5383014bf6acc738b369862cdc6b6b9421b501f8f1ee80d273a789"
+    },
+    "gates/mcp/beach-detail-rocks-1/world-after.json.gz": {
+      "bytes": 1851538,
+      "sha256": "c972f2195b9533b4821792a0f48257515d1c5b5278376b868dec372ef7c2f5ac"
+    },
+    "gates/mcp/beach-detail-save-1/executed-helper.py": {
+      "bytes": 9430,
+      "sha256": "98fb0972cd6af769d0b5383a1e6ca8113794aeae70740bdbff22669dc10a8478"
+    },
+    "gates/mcp/beach-detail-save-1/result.json": {
+      "bytes": 190488,
+      "sha256": "4173ef1a85707f41c2745b6cadb759ce0d4941f84ac59c309736e5e563535b29"
+    },
+    "gates/mcp/beach-detail-save-1/world-after.json.gz": {
+      "bytes": 1851559,
+      "sha256": "5c3f757e803dfc94cbbd52778399f28bf7244d55aa5cfe8c3c5ec7e1e1c2513b"
+    },
+    "gates/mcp/beach-detail-save-close-1/executed-helper.py": {
+      "bytes": 9430,
+      "sha256": "98fb0972cd6af769d0b5383a1e6ca8113794aeae70740bdbff22669dc10a8478"
+    },
+    "gates/mcp/beach-detail-save-close-1/result.json": {
+      "bytes": 190490,
+      "sha256": "01ebedb022b1735168c8dcfa1e322d05c285d59af33a66674731bb3347007791"
+    },
+    "gates/mcp/beach-detail-save-close-1/world-after.json.gz": {
+      "bytes": 1851559,
+      "sha256": "5c3f757e803dfc94cbbd52778399f28bf7244d55aa5cfe8c3c5ec7e1e1c2513b"
+    },
+    "gates/mcp/beach-detail-show-1/executed-helper.py": {
+      "bytes": 3254,
+      "sha256": "5fdc48307647c94cd6fd889966f50e93ce857c831a55ff371e2f9016a136ac22"
+    },
+    "gates/mcp/beach-detail-show-1/result.json": {
+      "bytes": 189811,
+      "sha256": "0fd7a9f0d93e599b1bfc8ed1ad330a065f342e887f9ce62185f9c923f8fc83d7"
+    },
+    "gates/mcp/beach-detail-show-1/world-after.json.gz": {
+      "bytes": 1851539,
+      "sha256": "1b237ae0694d978a8a92d889a7137d96c33e79435095f4597890b2a19efd0841"
+    },
+    "gates/mcp/understory-fresh-close-1/result.json": {
+      "bytes": 176620,
+      "sha256": "80f202add97bf4ad1f09e12925e0fefe09c57ff946e53f753aa667b880aa2db1"
+    },
+    "gates/mcp/understory-fresh-close-1/world-after.json.gz": {
+      "bytes": 1851538,
+      "sha256": "c8d85d43393fef1b511500749e12bbbd3c11b336e9d7361700a04c51d092161b"
+    },
+    "scripts/game/analyze_beach_detail_cost.py": {
+      "bytes": 2206,
+      "sha256": "be9f4bdff9c7957996be37964bb2782b0e581bb4f02d2424814fd9d4c71cd3ca"
+    },
+    "scripts/game/archive_beach_detail.py": {
+      "bytes": 4086,
+      "sha256": "a564488692b79d0c6ffe83dc1e3519114f3e92aa153f42bf958d15c48f90b6ac"
+    },
+    "scripts/game/author_beach_detail.py": {
+      "bytes": 4831,
+      "sha256": "6971675425461bf7c65595bf08ba4b35f3a4249dc589403dfc3b7a4f42c1ca86"
+    },
+    "scripts/game/beach_detail.json": {
+      "bytes": 2479,
+      "sha256": "59e4d1d09ee1980845b75efc677c71f73ec1849ad6d485967e3118fa4ad4c66c"
+    },
+    "scripts/game/beach_detail_cost.py": {
+      "bytes": 7417,
+      "sha256": "79def6b1946e21f28a48a793cbfd1a6b66071ef73939cbe74bca97be0c50c9f1"
+    },
+    "scripts/game/beach_detail_native.py": {
+      "bytes": 10723,
+      "sha256": "b7c8e78e48f0e5dae9cc4199406fb6e3f9f4348c45334c3cb26527dd51c2b0cf"
+    },
+    "scripts/game/build_beach_detail_material.py": {
+      "bytes": 6342,
+      "sha256": "0448647604cd1eb42d13b0cc0e8eb58f8c3b91da3eca66e50e59059670a4f3de"
+    },
+    "scripts/game/fetch_beach_detail_source.py": {
+      "bytes": 1546,
+      "sha256": "59dffc77c56ce5ecfb756e422c919b107eb365aace45e7962bb53adda1e9fa23"
+    },
+    "scripts/game/record_beach_detail_checkpoint.py": {
+      "bytes": 4951,
+      "sha256": "46049a7c9a8db5d678f8e0c8213236a08f993bd1ff1a20cbeb8e632405e49c89"
+    },
+    "unreal/SeaplaneVR/Content/Python/seaplane_toolset/builders.py": {
+      "bytes": 125306,
+      "sha256": "69bf8f1c34ceee5fd4114933c521cd88aca892ac0f379bf54155b5234e4d10bf"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/beach-detail-cost-1-0.csv": {
+      "bytes": 361410,
+      "sha256": "b8fa2e65621082024672cfa792da83963d7e5f38bf7645ecf42b6bc79f5ad494"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/beach-detail-cost-1-1.csv": {
+      "bytes": 361951,
+      "sha256": "7db20f7d0a23660815a2754e16f0dbe0e4a5f90607a685a0a604cde61e4a728a"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/beach-detail-cost-1-2.csv": {
+      "bytes": 362327,
+      "sha256": "1646072dfd7b317e223b434542ae1b9323cce7e4c98c23e442d6c63b8c98efba"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/beach-detail-cost-1-3.csv": {
+      "bytes": 362368,
+      "sha256": "0e45c3f89b854f11922c91e84b8a5ee30d4cb12f5e68a8ee4e592408344c4693"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/beach-detail-cost-1-4.csv": {
+      "bytes": 361086,
+      "sha256": "613d41eb5c8bd3c8145cc10ede2f738cd88946b2b314b72af1e8cbfbbc7e053d"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/beach-detail-cost-1-5.csv": {
+      "bytes": 360833,
+      "sha256": "2a9dc5d8fe86a8e1f924d60308be286bb76ecd6c23bec894ed80e1a45f9d7f55"
+    }
+  },
+  "payloads": 126,
+  "bytes": 153185628,
+  "evidence_zip_sha256": "96ac598d82ea1706d3ecbac2b996fd055c527ac48d2a213fbbac813123412948",
+  "unrelated_preserved": {
+    "docs/audits/2026-09-05-foliage-native-rollout/cycle-2/host-controls.json": "5db78ac58bd07fa48f84239fb2c330605a81386556df154f902e81e34749f3d4",
+    "docs/audits/2026-09-05-foliage-native-rollout/placement-cycle-2/host-controls.json": "ba692f71763ea2c87e797886ac92280d561b28ddd46e419b0227a69dd36ed928",
+    "docs/audits/2026-09-05-foliage-native-rollout/placement-cycle-3/host-controls.json": "cb2febbaea4983a7458db0d51d4178f208a1bd871e7c4cb268d9b7a422576654",
+    "docs/audits/2026-09-05-foliage-native-rollout/placement-next-pass-bindings/host-controls.json": "20f7a8525d035f1a8b176dea34f87b3405cb3b73f2846a7196a36dc3ebcd2c16",
+    "tools/unreal_art/grade_log.json": "e361af026a05dd47390be49cb152c9a84a04ce1659107768659d02a4fadef7f7",
+    "unreal/SeaplaneVR/Config/DefaultEditor.ini": "29de25176ec98fd71b9ccb10b94ab6af5a062e43dbe98253433efc2d838fabb4"
+  }
+}
