@@ -25,10 +25,13 @@ def parse(path):
     byid={o.props[0]:name(o) for o in objects if o.id==b'Material'};materials=[byid[src] for _,src,dst in connections if src in byid and dst==model.props[0]]
     layer=child(g,'LayerElementMaterial');assert child(layer,'MappingInformationType').props[0] in (b'ByPolygon',b'AllSame');mi=np.array(child(layer,'Materials').props[0])
     if len(mi)==1:mi=np.repeat(mi,len(faces))
-    layer=child(g,'LayerElementNormal');normal=np.array(child(layer,'Normals').props[0]).reshape(-1,3);assert child(layer,'MappingInformationType').props[0]==b'ByPolygonVertex'
+    layer=child(g,'LayerElementNormal');normal=np.array(child(layer,'Normals').props[0]).reshape(-1,3)
     reference=child(layer,'ReferenceInformationType').props[0]
     if reference==b'IndexToDirect':normal=normal[np.array(child(layer,'NormalsIndex').props[0])]
     else:assert reference==b'Direct'
+    mapping=child(layer,'MappingInformationType').props[0]
+    if mapping in (b'ByVertice',b'ByVertex'):normal=normal[faces.reshape(-1)]
+    else:assert mapping==b'ByPolygonVertex'
     gp=properties(child(root,'GlobalSettings'))
     return {'model':name(model),'geometry':name(g),'vertices_cm':v,'faces':faces,'material_slots':materials,'material_indices':mi,'corner_normals':normal,
       'uv_count':sum(o.id==b'LayerElementUV' for o in g.elems),'color_count':sum(o.id==b'LayerElementColor' for o in g.elems),

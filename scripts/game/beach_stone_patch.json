@@ -1,0 +1,21 @@
+{
+  "stage": "EXPORTED_FOR_NATIVE_PILOT",
+  "source_cycles_used": 3,
+  "source_cycle_cap": 3,
+  "native_visual_cycles_used": 0,
+  "native_visual_cycle_cap": 3,
+  "source_directory": "artifacts/environment/beach-stone-patch-conformed-v2",
+  "export_directory": "artifacts/environment/beach-stone-patch-export-v4",
+  "destination": "/Game/SeaplaneVR/Environment/BeachStonePatch_V1",
+  "baseline_receipt": "gates/mcp/beach-contact-close-1/result.json",
+  "baseline_world": "gates/mcp/beach-contact-close-1/world-after.json.gz",
+  "actor_location_cm": [6500, -18400, 0],
+  "lod_screens_proposed": [1.0, 0.24, 0.075],
+  "scope": "One 4.6m connected coastal-stone patch fitted to measured beach triangles, beside the dock approach. Existing terrain, vegetation, water, aircraft and controls remain protected. No wider scatter before native visual, clearance and cost checks.",
+  "material_plan": "Duplicate the existing CoastSand parent/instance and blend the scan's diffuse, tangent normal and roughness using imported StoneBlend.R. Preserve current sand parameters; validate vertex colours and shader compile before preview. The Blender source material is approximate, not native parity.",
+  "source_verdict": "Promising grounded stone forms with reduced visible patch edge; all three FBXs pass position/topology/UV/colour and bounded normal-angle correspondence after normal correction.",
+  "source_preflight": "gates/beach-scatter/export-preflight.json",
+  "native_accepted": false,
+  "AAA_accepted": false,
+  "next": "Through serial Unreal MCP, inspect clean baseline and destination, import and verify one mesh with three LODs plus source textures/material, then preview the single pilot. Verify dock/departure clearance, ground contacts, near/far views and incremental GPU cost before any explicit production save. No fourth source trial."
+}

@@ -1,0 +1,117 @@
+{
+  "stage": "PREPARED_FOR_SOURCE_REVIEW",
+  "source_cycle": 1,
+  "source_cycle_cap": 3,
+  "native_cycles": 0,
+  "source": "sand_rocks_small_01",
+  "source_sha256": "354b5580762aecfbecab044766dbca41fba9ffe899e5cb40085ae5afe68efe22",
+  "candidate_sha256": "865ac0e22a061b70f9e0167018ef9e7be662eac7649eee7497ef3e4bd9a35e6f",
+  "lods": [
+    {
+      "lod": 0,
+      "name": "SM_BeachStonePatch",
+      "triangles": 19999,
+      "vertices": 10101,
+      "bounds_m": [
+        [
+          -2.474949598312378,
+          -1.9664069414138794,
+          -0.10504592955112457
+        ],
+        [
+          2.151331901550293,
+          1.918352484703064,
+          0.43063682317733765
+        ]
+      ],
+      "boundary_edges": 205,
+      "boundary_z_m": [
+        -0.10504592955112457,
+        0.04917704313993454
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "source_to_derivative_distance_m": {
+        "0.5": 0.001088920165784657,
+        "0.95": 0.0034105699160136282,
+        "0.99": 0.00464209271129221,
+        "1": 0.009383630007505417
+      },
+      "distance_samples": 10008,
+      "minimum_triangle_area_m2": 1.2545643585326616e-05
+    },
+    {
+      "lod": 1,
+      "name": "SM_BeachStonePatch_LOD1",
+      "triangles": 5999,
+      "vertices": 3048,
+      "bounds_m": [
+        [
+          -2.4782354831695557,
+          -1.9676475524902344,
+          -0.10088139772415161
+        ],
+        [
+          2.151331901550293,
+          1.918352484703064,
+          0.4341268837451935
+        ]
+      ],
+      "boundary_edges": 99,
+      "boundary_z_m": [
+        -0.10088139772415161,
+        0.04697448015213013
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "source_to_derivative_distance_m": {
+        "0.5": 0.0026738886954262853,
+        "0.95": 0.008698954200372097,
+        "0.99": 0.012061302661895755,
+        "1": 0.021115828305482864
+      },
+      "distance_samples": 10008,
+      "minimum_triangle_area_m2": 8.128493936965242e-05
+    },
+    {
+      "lod": 2,
+      "name": "SM_BeachStonePatch_LOD2",
+      "triangles": 1500,
+      "vertices": 773,
+      "bounds_m": [
+        [
+          -2.4782354831695557,
+          -1.9644598960876465,
+          -0.10088139772415161
+        ],
+        [
+          2.155383348464966,
+          1.9198672771453857,
+          0.44603925943374634
+        ]
+      ],
+      "boundary_edges": 48,
+      "boundary_z_m": [
+        -0.10088139772415161,
+        0.04354078695178032
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "source_to_derivative_distance_m": {
+        "0.5": 0.007485835580155253,
+        "0.95": 0.025029882229864596,
+        "0.99": 0.034953914657235165,
+        "1": 0.07095691561698914
+      },
+      "distance_samples": 10008,
+      "minimum_triangle_area_m2": 0.0003366798919159919
+    }
+  ],
+  "source_uv_material_preserved": true,
+  "ground_conformed": false,
+  "native_imported": false,
+  "scope": "One connected stone/sand patch at publisher scale; lower detail meshes measured against sampled LOD0 points. Distances are one-way samples, not complete Hausdorff or texture-distortion proof."
+}

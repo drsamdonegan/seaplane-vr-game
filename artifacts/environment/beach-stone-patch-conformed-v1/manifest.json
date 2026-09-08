@@ -1,0 +1,94 @@
+{
+  "stage": "CONFORMED_SOURCE_REVIEW",
+  "source_cycles_used": 2,
+  "source_cycle_cap": 3,
+  "native_cycles_used": 0,
+  "centre_unreal_cm": [
+    6500,
+    -18400,
+    0
+  ],
+  "source_ground_plane": [
+    0.0036990466746589946,
+    0.013142807361792169,
+    -0.015733458497745823
+  ],
+  "meshes": [
+    {
+      "name": "SM_BeachStonePatch",
+      "triangles": 19999,
+      "boundary_vertices": 205,
+      "boundary_burial_cm": 1.5,
+      "ground_z_m": [
+        1.2111053466796875,
+        1.2580947875976562
+      ],
+      "world_bounds_cm": [
+        [
+          6252.505040168762,
+          -18591.835248470306,
+          119.66851806640626
+        ],
+        [
+          6715.133190155029,
+          -18203.359305858612,
+          170.56874743139736
+        ]
+      ],
+      "xy_and_uv_preserved": true,
+      "normals_recomputed": true
+    },
+    {
+      "name": "SM_BeachStonePatch_LOD1",
+      "triangles": 5999,
+      "boundary_vertices": 99,
+      "boundary_burial_cm": 1.5,
+      "ground_z_m": [
+        1.2116012573242188,
+        1.2580032348632812
+      ],
+      "world_bounds_cm": [
+        [
+          6252.176451683044,
+          -18591.835248470306,
+          119.67843627929689
+        ],
+        [
+          6715.133190155029,
+          -18203.235244750977,
+          170.9150931994979
+        ]
+      ],
+      "xy_and_uv_preserved": true,
+      "normals_recomputed": true
+    },
+    {
+      "name": "SM_BeachStonePatch_LOD2",
+      "triangles": 1500,
+      "boundary_vertices": 48,
+      "boundary_burial_cm": 1.5,
+      "ground_z_m": [
+        1.212188720703125,
+        1.2581863403320312
+      ],
+      "world_bounds_cm": [
+        [
+          6252.176451683044,
+          -18591.98672771454,
+          119.71887207031251
+        ],
+        [
+          6715.538334846497,
+          -18203.554010391235,
+          172.10884161429368
+        ]
+      ],
+      "xy_and_uv_preserved": true,
+      "normals_recomputed": true
+    }
+  ],
+  "native_beach_sha256": "8beb4dd7c21593f462f8106da56824d3faea844518fee5cba45e94333f34c5f1",
+  "candidate_sha256": "4af4449d987ddb8ae5e76e1fe91a14db0c63f0a90e0cc9a2218dfa0976345633",
+  "native_collision_clearance_accepted": false,
+  "source_material_note": "Same sand base image,3.9m world scale and0.28 brightness; source preview omits full native sand graph and normal blending. Not native parity."
+}
