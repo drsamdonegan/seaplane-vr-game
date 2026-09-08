@@ -1,5 +1,8 @@
 # GAME-RUNBOOK — step by step, for the agent that implements the plan
 
+**Current lighting build-readiness audit — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-lighting-readiness/README.md). Native Sun has92unbuilt primitives across41meshes, including beach/cliffs/rocks; all92effective lightmap resolutions are4.10affected unique meshes have onlyUV0. D-G3/P1.C baked indirect requirement remains unfinished. Next current-scene density/UV preflight and bake preparation through MCP; preserve source geometry/materialUV0/normals/routes, validate foliage volume and water exclusion. Original C-L1 cap3 retained; reconcile past attempts before dispatch, no bake attempted here and no EF8 reset. Correct production map is L_IslandJourney_V1. Native19480 closes with368actors/1309packages unchanged clean. FullAAA/current package/actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
 **Current rock normal-map diagnosis — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-rock-normal-map/README.md). Temporary flat normals on39rock components remove detail but do not cure broad darkness; restored and deleted both unsaved diagnostic materials. Actual GeometryScript render bitangents match source across8LODs, zero opposed corners/max0.462degree; prior ProcMesh flip flag is unsuitable for handedness. Native GI method0/forward1/staticLighting1/forceNoPrecomputedfalse; production MapBuildData read unavailable, so no proof of absent bake. Next inspect unbuilt-light interactions and actual lightmap/build-data readiness through supported editor diagnostics; no fourth EF8/intensity trial. Editor44064 closed with368actors/1309packages unchanged clean. Original normal maps and all prior caps remain. FullAAA/current package/actualPSVR2journey open. Earlier next steps below are historical.
 
 
@@ -626,7 +629,7 @@ renderer/permutation against a minimal material and correlate with measured GPU 
    the budget allows); water excluded from lightmaps; **the GUI editor closed** (it holds
    `L_Island_BuiltData.uasset`).
 2. Bake headless: `UnrealEditor-Cmd.exe PROJ -run=ResavePackages -BuildLighting -Quality=Medium
-   -Map=/Game/SeaplaneVR/Maps/L_Island -AllowCommandletRendering -unattended`. If GPU Lightmass
+   -Map=/Game/SeaplaneVR/Maps/L_IslandJourney_V1 -AllowCommandletRendering -unattended`. If GPU Lightmass
    is wanted (needs DX12 + DXR, i.e. the driver update the user was asked for), run it in the
    editor via a Python `-ExecCmds` script instead; CPU Lightmass is the fallback and is fine
    for a fixed sun.

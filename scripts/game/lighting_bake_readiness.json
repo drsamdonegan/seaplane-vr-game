@@ -1,0 +1,29 @@
+{
+  "stage": "PREPARATION_REQUIRED",
+  "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+  "inspection": "gates/mcp/lighting-readiness-1/result.json",
+  "affected_components": "gates/lighting-readiness/affected.json",
+  "unbuilt_lights": 1,
+  "unbuilt_primitives": 92,
+  "affected_unique_meshes": 41,
+  "effective_lightmap_resolution_all_affected": 4,
+  "affected_single_uv_meshes": 10,
+  "minimum_cliff_texels_per_metre": 4,
+  "original_bake_cycle_cap": 3,
+  "bake_attempted_in_this_inspection": false,
+  "bake_history_reconciliation_required": true,
+  "preconditions": [
+    "Measure current sector surface areas, assigned lightmap UV coverage, overlap and padding; select density from the existing plan requirement.",
+    "Audit ten affected single-UV meshes; add a separate lightmap channel where necessary without changing material UV0 or source-matched normals and tangents.",
+    "Preserve the saved global Sun and Sky, exposure, materials, source geometry, collision, actors and gameplay routes.",
+    "Check foliage mobility and volumetric-lightmap coverage; exclude water from surface lightmaps.",
+    "Reconcile earlier bake attempts against the original C-L1 cap; do not reset capped EF8 intensity or art studies.",
+    "Prepare and verify through Unreal MCP, save explicitly, close the editor, then use the runbook CPU Lightmass command on the current production map."
+  ],
+  "acceptance": [
+    "Completed bake with retained logs, production build-data provenance and no relevant unbuilt lighting interactions.",
+    "Fresh beach, pier, cliff and cockpit review for indirect fill, leaks, seams and LOD transitions.",
+    "Current packaged runtime and PSVR2 stereo performance/comfort verification; an editor bake alone does not pass the full goal."
+  ],
+  "AAA_accepted": false
+}

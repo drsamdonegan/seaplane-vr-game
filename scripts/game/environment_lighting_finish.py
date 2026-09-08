@@ -58,6 +58,8 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode=='READ_LIGHTING_READINESS':
+        return module('_lighting_readiness','scripts/game/read_lighting_readiness.py').main(run_id)
     if mode=='READ_ROCK_GI':
         return module('_rock_bitangents','scripts/game/read_shore_bitangents.py').main(run_id,gi_only=True)
     if mode=='READ_ROCK_BITANGENTS':
