@@ -2168,6 +2168,21 @@ class SeaplaneBuilderTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def review_beach_gravel_extension(mode: str, run_id: str) -> str:
+        """Extend the existing gravel coverage to the saved cliff-foot rocks."""
+        _identifier(run_id)
+        _require(not _STATE["busy"], "Another builder is active")
+        _STATE["busy"] = True
+        try:
+            spec = importlib.util.spec_from_file_location("_beach_gravel_extension", SCRIPT_ROOT / "beach_gravel_extension.py")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module.main(mode, run_id)
+        finally:
+            _STATE["busy"] = False
+
+    @toolset_registry.tool_call
+    @staticmethod
     def review_beach_talus(mode: str, run_id: str) -> str:
         """Inspect and preview the existing shore-rock campaign's landward banks."""
         _identifier(run_id)

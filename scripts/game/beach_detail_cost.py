@@ -15,7 +15,7 @@ def main(mode,run_id):
 def camera_row(value):
     p,r=value;return dict(location_cm=[p.x,p.y,p.z],rotation_deg=[r.pitch,r.yaw,r.roll])
 
-def start(run_id,out,r,p,world,level,components,before,packages):
+def start(run_id,out,r,p,world,level,components,before,packages,view_manifest=None):
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cost still active')
     base=json.loads(gzip.decompress((ROOT/p['baseline_world']).read_bytes()))
     dirty_before=O.dirty_package_names(U)
@@ -25,7 +25,7 @@ def start(run_id,out,r,p,world,level,components,before,packages):
     editor=U.get_editor_subsystem(U.UnrealEditorSubsystem);original=editor.get_level_viewport_camera_info();S.require(original,'Viewport required')
     perf=U.get_default_object(U.load_class(None,'/Script/UnrealEd.EditorPerformanceSettings'));throttle=perf.get_editor_property('bThrottleCPUWhenNotForeground')
     cvars={name:U.SystemLibrary.get_console_variable_string_value(name) for name in ['r.GPUCsvStatsEnabled','r.ScreenPercentage','r.VSyncEditor','t.MaxFPS']};S.require(all(cvars.values()),'Known reversible CVars required')
-    view=next(v for v in S.read(ROOT/'gates/beach-detail/views.json')['views'] if v['name']==p['cost_view'])['arguments']['captureTransform'];pos,rot=view['location'],view['rotation'];camera=(U.Vector(pos['x'],pos['y'],pos['z']),U.Rotator(pitch=rot['pitch'],yaw=rot['yaw'],roll=rot['roll']))
+    view=next(v for v in S.read(ROOT/(view_manifest or 'gates/beach-detail/views.json'))['views'] if v['name']==p['cost_view'])['arguments']['captureTransform'];pos,rot=view['location'],view['rotation'];camera=(U.Vector(pos['x'],pos['y'],pos['z']),U.Rotator(pitch=rot['pitch'],yaw=rot['yaw'],roll=rot['roll']))
     order=['candidate','previous','previous','candidate','candidate','previous']
     r.update(result='RUNNING',view=p['cost_view'],scope='Material assignment A/B only, mono RTX3070 D3D11 SM5 editor. No stereo/native90 claim.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_throttle=throttle,original_cvars=cvars,stages=[],events=[],samples=[],bindings=[dict(component=c.get_path_name(),candidate=new.get_path_name(),previous=old.get_path_name()) for c,new,old in pairs])
     state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)

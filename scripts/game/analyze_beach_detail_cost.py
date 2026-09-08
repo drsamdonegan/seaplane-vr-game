@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,csv,hashlib,json,math,statistics
 ROOT=Path(__file__).resolve().parents[2]
-parser=argparse.ArgumentParser();parser.add_argument('--run',choices=['beach-detail-cost-1'],required=True);args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--run',choices=['beach-detail-cost-1','beach-gravel-extension-cost-1'],required=True);args=parser.parse_args()
 receipt=json.loads((ROOT/'gates/mcp'/args.run/'result.json').read_text())
 assert receipt['result']=='BEACH_DETAIL_COST_PASS' and not receipt['restore_errors'] and len(receipt['stages'])==6
 keys=['GPUTime','GPU/Basepass','GPU/ShadowDepths','GPU/Prepass','GPU/PostProcessing','GPU/SlateUI','RHI/DrawCalls','GPUMem/LocalUsedMB'];profiles=[]
@@ -20,4 +20,5 @@ for i in [0,2,4]:
     pair={v['material']:v for v in profiles[i:i+2]};assert set(pair)=={'candidate','previous'}
     pairs.append({k:pair['candidate']['stats'][k]['median']-pair['previous']['stats'][k]['median'] for k in keys})
 r=dict(scope=receipt['scope'],view=receipt['view'],profiles=profiles,candidate_minus_previous=pairs,candidate_gpu_medians_ms=[v['stats']['GPUTime']['median'] for v in profiles if v['material']=='candidate'])
-out=ROOT/'gates/beach-detail'/(args.run+'-performance.json');assert not out.exists();out.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({k:v for k,v in r.items() if k!='profiles'},indent=2))
+folder='gates/beach-gravel-extension' if args.run=='beach-gravel-extension-cost-1' else 'gates/beach-detail'
+out=ROOT/folder/(args.run+'-performance.json');assert not out.exists();out.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({k:v for k,v in r.items() if k!='profiles'},indent=2))

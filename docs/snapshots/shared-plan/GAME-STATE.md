@@ -1,5 +1,10 @@
 # GAME-STATE — the source of truth for what to do next
 
+**Current beach contact checkpoint — 2026-09-08:** [gravel extension audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-gravel-extension/README.md). Saved gravel coverage at the 24 new cliff-foot rocks; existing gravel study source1/native2 of cap3. Three comparative and two fresh views show improved contacts, not AAA acceptance. Fresh41204 verifies368actors/1309packages clean; mapSHA c58a5186455bb8b9e7fa6b9186b382475ba76fcbca92ae7f1431c6e3b1c478a4. Base-pass increase0.002–0.011ms, zero added draws in mono desktop A/B; no stereo90 claim. Editors closed.
+
+Next inspect beach-height lighting, ambient fill and exposure before selecting a correction for dark rock faces; check existing runbook budgets and preserve all parked caps, terrain, rock poses, routes and forest. Larger cliff repetition, fullAAA, current packaging and actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
 **Current beach/cliff-foot checkpoint — 2026-09-08:** [talus audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-talus/README.md). Added 24 existing shore-rock instances in three landward banks; EF11 total source/native2/3. Fixed and verified a positional Rotator import error before grading the source-matched views. 24 collision positives and both isolated new-rock corridor sweeps pass; added base-pass0.074–0.103ms, shadow0.353–0.644ms, +20 draws; mono whole8.233–8.344ms, no stereo90 claim. Fresh46444 verifies368actors/1307packages clean and two views confirm persistence; mapSHA f6d8bfa36a6c8dc1805e386cfea14d2671b89235d456b4bcf064086ad10fbf0b. All non-map packages unchanged. Editors closed. Dry beach near dock measures22–26m, so island shrink is not justified.
 
 Next inspect and extend the existing beach-gravel contact study at the new rocks (its source/native1/3 remains available). Preserve all39 shore rocks, terrain, routes and prior caps. FullAAA, larger cliff repetition/dark rock palette, current packaging and actualPSVR2journey remain open. Earlier next steps below are historical.
