@@ -2,14 +2,14 @@
   "schema": "foliage-placement-reconstruction-controls-v1",
   "status": "HOST_RECONSTRUCTION_CONTROLS_PASS",
   "acceptance_eligible": false,
-  "count": 29,
+  "count": 30,
   "checks": [
     "live replacement component retains all requested instances",
     "body copy sets flags without touching owner-backed view",
     "editor notifications replace component and are reacquired",
     "all editor writes precede public setters and addition",
     "overlap disabled without an unavailable Python method",
-    "AddInstances is final mutating call",
+    "native bounds refresh follows population at unchanged scale",
     "live count trace is empty until final addition",
     "live seed and cull survive",
     "identity trace distinguishes wrappers even when paths remain equal",
@@ -32,6 +32,7 @@
     "class capability preflight detects missing set_cull_distances",
     "class capability preflight detects missing set_material",
     "class capability preflight detects missing add_instances",
+    "class capability preflight detects missing set_bounds_scale",
     "excluded BlueprintSetter is not a required method"
   ],
   "positive_steps": [
@@ -349,11 +350,22 @@
       "instance_start_cull_distance": 0,
       "instance_end_cull_distance": 150000,
       "same_python_wrapper_as_write_target": true
+    },
+    {
+      "stage": "bounds_refreshed:after",
+      "actor": "synthetic_actor",
+      "component": "synthetic_actor.HISM",
+      "instance_count": 3,
+      "mesh": "/Game/FixedMesh.FixedMesh",
+      "instancing_random_seed": 42173,
+      "instance_start_cull_distance": 0,
+      "instance_end_cull_distance": 150000,
+      "same_python_wrapper_as_write_target": true
     }
   ],
   "source_sha256": {
-    "foliage_placement_reconstruction_selftest.py": "188165a31264e2381c19e7a8f5c3595c6cb24d35e14e3a4542265abfc91291ba",
-    "place_foliage_rollout.py": "358b7df3c35a3cd57a68cf8e9951b8b31b7f2b3b88dce7cddf311caac3889d4a"
+    "foliage_placement_reconstruction_selftest.py": "1cf0bf198e1892ab754081bb43c50c5a4001214976d0a23d6ae5563d9ba4eb53",
+    "place_foliage_rollout.py": "7bd510de98ac2d2de80cb3c5cf73efff75fc5cbd5a09e06f83873953cd9d051b"
   },
   "limits": "Synthetic replacement/stale-wrapper and class-capability controls only; no native Python exposure, population, save/reload or visual/performance pass. Placement remains parked at three attempts this pass."
 }

@@ -3,6 +3,13 @@ param()
 $ErrorActionPreference = 'Stop'
 $gameRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $config = Get-Content -LiteralPath (Join-Path $gameRoot 'scripts/game/env.json') -Raw | ConvertFrom-Json
+$activeVrProcesses = @(Get-Process -Name 'SeaplaneVR*' -ErrorAction SilentlyContinue)
+if ($activeVrProcesses.Count -gt 0) {
+    throw "SeaplaneVR test processes $($activeVrProcesses.Id -join ', ') own the GPU. Wait for the test handoff before starting Blender MCP."
+}
+if (Get-Process -Name 'UnrealEditor*','blender' -ErrorAction SilentlyContinue) {
+    throw 'An editor or Blender already owns the authoring session. Inspect it before launching another.'
+}
 $logs = Join-Path $gameRoot '.runtime_logs'
 $occupied = Get-NetTCPConnection -State Listen -LocalPort 9876 -ErrorAction SilentlyContinue
 if ($occupied) { throw "Port 9876 is already owned by process $($occupied.OwningProcess); inspect or reuse that MCP session." }

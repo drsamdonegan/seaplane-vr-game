@@ -1,0 +1,336 @@
+{
+  "result": "INTACT_ROCK_ASSEMBLY_SOURCE_SAVED",
+  "pid": 38512,
+  "dirty_after_save": true,
+  "parameters": {
+    "output": "artifacts/environment/east-wall-rocks-v1",
+    "material_saturation": 0.25,
+    "material_gain": [
+      1.65,
+      1.55,
+      1.35,
+      1
+    ],
+    "modules": [
+      {
+        "asset": "rock_face_01",
+        "angle_deg": -40,
+        "scale": 7.3,
+        "inset_m": 12,
+        "base_z_m": -2,
+        "yaw_offset_deg": 1
+      },
+      {
+        "asset": "rock_face_02",
+        "angle_deg": -22,
+        "scale": 7.8,
+        "inset_m": 12,
+        "base_z_m": -2,
+        "yaw_offset_deg": -2
+      },
+      {
+        "asset": "rock_face_01",
+        "angle_deg": -4,
+        "scale": 7.0,
+        "inset_m": 12,
+        "base_z_m": -2,
+        "yaw_offset_deg": 2
+      },
+      {
+        "asset": "rock_face_02",
+        "angle_deg": 14,
+        "scale": 8.0,
+        "inset_m": 12,
+        "base_z_m": -2,
+        "yaw_offset_deg": -1
+      },
+      {
+        "asset": "rock_face_01",
+        "angle_deg": 32,
+        "scale": 7.1,
+        "inset_m": 12,
+        "base_z_m": -2,
+        "yaw_offset_deg": 0
+      }
+    ],
+    "views": [
+      {
+        "name": "assembly-wide",
+        "eye": [
+          -10,
+          80,
+          25
+        ],
+        "target": [
+          135,
+          80,
+          22
+        ],
+        "lens": 21
+      },
+      {
+        "name": "assembly-pier",
+        "eye": [
+          85,
+          162,
+          3.5
+        ],
+        "target": [
+          145,
+          80,
+          20
+        ],
+        "lens": 24
+      },
+      {
+        "name": "assembly-close",
+        "eye": [
+          105,
+          85,
+          15
+        ],
+        "target": [
+          132,
+          85,
+          20
+        ],
+        "lens": 28
+      }
+    ]
+  },
+  "assets": [
+    {
+      "name": "SM_EastWall_Rock_01",
+      "source": "rock_face_01",
+      "triangles": 20174,
+      "matrix": [
+        [
+          -4.594038486480713,
+          5.673166275024414,
+          0.0,
+          83.9262924194336
+        ],
+        [
+          -5.673166275024414,
+          -4.594038486480713,
+          0.0,
+          9.577478408813477
+        ],
+        [
+          0.0,
+          0.0,
+          7.300000190734863,
+          -2.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds_m": [
+        [
+          65.08869171142578,
+          -24.214195251464844,
+          -2.4284050464630127
+        ],
+        [
+          120.30484771728516,
+          29.73993492126465,
+          33.92878723144531
+        ]
+      ],
+      "source_geometry_normals_unchanged": true
+    },
+    {
+      "name": "SM_EastWall_Rock_02",
+      "source": "rock_face_02",
+      "triangles": 29566,
+      "matrix": [
+        [
+          -3.17254638671875,
+          7.125654697418213,
+          0.0,
+          102.83285522460938
+        ],
+        [
+          -7.125654697418213,
+          -3.17254638671875,
+          0.0,
+          38.45283126831055
+        ],
+        [
+          0.0,
+          0.0,
+          7.800000190734863,
+          -2.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds_m": [
+        [
+          95.68115234375,
+          18.202335357666016,
+          -2.7660770416259766
+        ],
+        [
+          135.0658721923828,
+          51.1623420715332,
+          34.16095733642578
+        ]
+      ],
+      "source_geometry_normals_unchanged": true
+    },
+    {
+      "name": "SM_EastWall_Rock_03",
+      "source": "rock_face_01",
+      "triangles": 20174,
+      "matrix": [
+        [
+          -0.24429623782634735,
+          6.995736122131348,
+          0.0,
+          114.08277130126953
+        ],
+        [
+          -6.995736122131348,
+          -0.24429623782634735,
+          0.0,
+          72.0225601196289
+        ],
+        [
+          0.0,
+          0.0,
+          7.0,
+          -2.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds_m": [
+        [
+          108.50079345703125,
+          46.46137237548828,
+          -2.410799264907837
+        ],
+        [
+          147.42189025878906,
+          95.8617935180664,
+          32.4522590637207
+        ]
+      ],
+      "source_geometry_normals_unchanged": true
+    },
+    {
+      "name": "SM_EastWall_Rock_04",
+      "source": "rock_face_02",
+      "triangles": 29566,
+      "matrix": [
+        [
+          1.7996083498001099,
+          7.7949604988098145,
+          0.0,
+          121.65790557861328
+        ],
+        [
+          -7.7949604988098145,
+          1.7996083498001099,
+          0.0,
+          110.33272552490234
+        ],
+        [
+          0.0,
+          0.0,
+          8.0,
+          -2.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds_m": [
+        [
+          118.71324920654297,
+          94.63953399658203,
+          -2.785719871520996
+        ],
+        [
+          144.03883361816406,
+          138.57595825195312,
+          35.08816146850586
+        ]
+      ],
+      "source_geometry_normals_unchanged": true
+    },
+    {
+      "name": "SM_EastWall_Rock_05",
+      "source": "rock_face_01",
+      "triangles": 20174,
+      "matrix": [
+        [
+          3.7624268531799316,
+          6.021141529083252,
+          0.0,
+          126.40302276611328
+        ],
+        [
+          -6.021141529083252,
+          3.7624268531799316,
+          0.0,
+          158.98536682128906
+        ],
+        [
+          0.0,
+          0.0,
+          7.099999904632568,
+          -2.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bounds_m": [
+        [
+          110.40860748291016,
+          136.08351135253906,
+          -2.416667938232422
+        ],
+        [
+          161.8551025390625,
+          193.0216827392578,
+          32.944435119628906
+        ]
+      ],
+      "source_geometry_normals_unchanged": true
+    }
+  ],
+  "native_scene_changed": false,
+  "clearance_accepted": false,
+  "files": {
+    "assembly-close.png": "604d0e0d4e50ef9c70345785110dea5c3e17ad59919728af1d1c81c0f7c60f92",
+    "assembly-pier.png": "459526b0f6114265d67f57208468bcb9861597fcf589fd8ee69f5a840b280ab8",
+    "assembly-wide.png": "4feb9d6f6978e3267938b01cdf5dd9653c2ffd051a7030abba21ff734f0d9aa2",
+    "EastWallRockAssembly.blend": "ed4fbf4ce0603d212efa7632fde56d232805161f879271bc351515bdd9ecd386",
+    "SM_EastWall_Rock_01.npz": "509f56f1f6bc45caa5dca63b0d1ede44efc8c7e8c856147dcbe1c1e4ac52e0e8",
+    "SM_EastWall_Rock_02.npz": "c32e63eae76b6d2933816690668fcf9350d67836b08a27f06d00adc780046ce0",
+    "SM_EastWall_Rock_03.npz": "188627e9a83de63e64bb67c21268f0755c899c8e99dbd9a20e4ebc2cc65af833",
+    "SM_EastWall_Rock_04.npz": "173f704a06834b3b5b9b2f9a763ab3637f2e75bf40f172db3818c84fd95d731b",
+    "SM_EastWall_Rock_05.npz": "99b24538ebb27cb81ef12fa42449f2e756d57fe56551e5de664510c0fcc44adc"
+  }
+}

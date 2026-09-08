@@ -16,6 +16,10 @@ $projectFile = Get-SeaplaneProjectPath
 $resolvedEngine = Resolve-SeaplaneEngineRoot -EngineRoot $EngineRoot
 $editor = Join-Path $resolvedEngine "Engine\Binaries\Win64\UnrealEditor.exe"
 
+$activeVrProcesses = @(Get-Process -Name 'SeaplaneVR*' -ErrorAction SilentlyContinue)
+if ($activeVrProcesses.Count -gt 0) {
+    throw "SeaplaneVR test processes $($activeVrProcesses.Id -join ', ') own the GPU. Wait for the test handoff before starting Unreal MCP."
+}
 if (Get-Process -Name 'UnrealEditor*','blender' -ErrorAction SilentlyContinue) {
     throw 'An editor or Blender already owns the authoring session. Inspect it before launching another.'
 }

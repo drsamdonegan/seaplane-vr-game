@@ -385,3 +385,515 @@ scripts/game/*beach_detail* -text whitespace=cr-at-eol
 docs/audits/2026-09-08-beach-detail/** -text whitespace=cr-at-eol
 docs/audits/2026-09-08-beach-detail/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-08-beach-detail/*.png filter=lfs diff=lfs merge=lfs -text
+
+# Cliff projection inspection and GPU handoff retain executed bytes.
+scripts/game/*cliff_projection* -text whitespace=cr-at-eol
+scripts/mcp/Start-BlenderMcp.ps1 -text whitespace=cr-at-eol
+unreal/SeaplaneVR/BuildScripts/Start-UnrealMcp.ps1 -text whitespace=cr-at-eol
+docs/audits/2026-09-08-cliff-projection/** -text whitespace=cr-at-eol
+docs/audits/2026-09-08-cliff-projection/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/snapshots/*.bundle filter=lfs diff=lfs merge=lfs -text
+
+# Newly saved source and native support binaries (no existing blob migration).
+"artifacts/environment/beach-detail-source/coast_sand_03_arm_4k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/beach-detail-source/coast_sand_03_diff_4k.jpg" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/beach-detail-source/coast_sand_03_nor_dx_4k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/beach-surface-v1/T_CoastSand_Base.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_00-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_00_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_00_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_00_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_01-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_01_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_01_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_01_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_02-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_02_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_02_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_02_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_03-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_03_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_03_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_03_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_04-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_04_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_04_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_04_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_05-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_05_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_05_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_a_05_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_00-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_00_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_00_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_00_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_01-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_01_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_01_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_01_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_02-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_02_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_02_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_02_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_03-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_03_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_03_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_03_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_04-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_04_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_04_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_04_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_05-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_05_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_05_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_b_05_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_00-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_00_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_00_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_00_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_01-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_01_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_01_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_01_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_02-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_02_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_02_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_02_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_03-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_03_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_03_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_03_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_04-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_04_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_04_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_04_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_05-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_05_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_05_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_broadleaf_rim_05_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_00-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_00_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_00_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_00_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_01-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_01_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_01_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_01_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_02-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_02_LOD1-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_02_LOD2-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/SM_Veg_small_tree_02_LOD3-normals.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_small_tree_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_small_tree_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_small_tree_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_small_tree_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_small_tree_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_small_tree_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_small_tree_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_small_tree_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_small_tree_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_small_tree_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_small_tree_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_small_tree_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_small_tree_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_small_tree_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_small_tree_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_small_tree_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_small_tree_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_small_tree_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_03.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_04.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_05.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_small_tree_00.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_small_tree_00.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_small_tree_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_small_tree_01.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_small_tree_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_small_tree_02.serialized.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-cliff-source/textures/coastal_cliff_01_diff_8k.jpg" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/CrownFar_Base.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/CrownFar_Normal.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/far-front.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/far-overhead.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/far-reverse.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/near-front.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/near-overhead.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/near-reverse.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/side0-Base.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/side0-Normal.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/side135-Base.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/side135-Normal.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/side45-Base.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/side45-Normal.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/side90-Base.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/side90-Normal.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/top-Base.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-far-v1/top-Normal.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-v1/SM_CoastalCrown_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-v1/SM_CoastalCrown_02_LOD1.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-v1/SM_CoastalCrown_02_LOD2.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-v1/SM_CoastalCrown_02_LOD3.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-v1/lod0-front.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-v1/lod0-overhead.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-v1/lod2-front.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-v1/lod2-overhead.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-v1/lod3-front.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-crown-v1/lod3-overhead.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-wall-v1/SM_CoastalEastWall_LOD0.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-wall-v1/SM_CoastalEastWall_LOD1.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-wall-v1/SM_CoastalEastWall_LOD2.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-wall-v1/SM_CoastalEastWall_LOD3.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-wall-v1/backing-contours.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-wall-v1/wall-close.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-wall-v1/wall-pier.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/coastal-wall-v1/wall-wide.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v1/SM_EastWall_Rock_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v1/SM_EastWall_Rock_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v1/SM_EastWall_Rock_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v1/SM_EastWall_Rock_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v1/SM_EastWall_Rock_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v1/assembly-close.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v1/assembly-pier.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v1/assembly-wide.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v2/SM_EastWall_Rock_01.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v2/SM_EastWall_Rock_02.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v2/SM_EastWall_Rock_03.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v2/SM_EastWall_Rock_04.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v2/SM_EastWall_Rock_05.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v2/SM_EastWall_Rock_06.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v2/SM_EastWall_Rock_07.npz" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v2/assembly-close.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v2/assembly-pier.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/east-wall-rocks-v2/assembly-wide.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-floor-encoding-v1/ForestFloor_Base_sRGB8.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-floor-source/forest_leaves_03/forest_leaves_03_arm_4k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-floor-source/forest_leaves_03/forest_leaves_03_diff_4k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-floor-source/forest_leaves_03/forest_leaves_03_nor_gl_4k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-floor-v1/ground.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-floor-v1/overhead.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-floor-v2/ground.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-floor-v2/overhead.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source-review/island_tree_02-front.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source-review/island_tree_02-overhead.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source-review/tree_small_02-front.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source-review/tree_small_02-overhead.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/island_tree_02/textures/island_tree_02_branches_diff_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/island_tree_02/textures/island_tree_02_branches_nor_gl_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/island_tree_02/textures/island_tree_02_branches_rough_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/island_tree_02/textures/island_tree_02_diff_2k.jpg" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/island_tree_02/textures/island_tree_02_leaves_alpha_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/island_tree_02/textures/island_tree_02_leaves_diff_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/island_tree_02/textures/island_tree_02_leaves_nor_gl_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/island_tree_02/textures/island_tree_02_leaves_rough_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_branch_diff_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_branch_nor_gl_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_branch_rough_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_diff_2k.jpg" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_leaves_alpha_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_leaves_diff_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_leaves_nor_gl_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_leaves_rough_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-rock-source/rock_06_diff_4k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-rock-source/rock_06_nor_gl_4k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-rock-source/rock_06_rough_4k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-source-review/daylight/source-close.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-source-review/daylight/source-wide.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-source-review/source-close.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-source-review/source-wide.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-surface-v1/surface-close.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-surface-v1/surface-wide.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-surface-v2/surface-close.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-surface-v2/surface-wide.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-surface-v3/surface-close.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/limestone-surface-v3/surface-wide.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/rock-face-review/rock_face_01-front.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/rock-face-review/rock_face_01-oblique.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/rock-face-review/rock_face_02-front.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/rock-face-review/rock_face_02-oblique.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/rock-face-source/rock_face_01/textures/rock_face_01_diff_4k.jpg" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/rock-face-source/rock_face_02/textures/rock_face_02_diff_4k.jpg" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-source/fern_02/textures/fern_02_alpha_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-source/fern_02/textures/fern_02_arm_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-source/fern_02/textures/fern_02_diff_2k.jpg" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-source/fern_02/textures/fern_02_nor_dx_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-source/shrub_04/textures/shrub_04_alpha_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-source/shrub_04/textures/shrub_04_arm_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-source/shrub_04/textures/shrub_04_diff_2k.jpg" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-source/shrub_04/textures/shrub_04_mask_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-source/shrub_04/textures/shrub_04_nor_dx_2k.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-v1/colour/Shrub_Base_sRGB8.png" filter=lfs diff=lfs merge=lfs -text
+"artifacts/environment/understory-v1/colour/Shrub_Subsurface_sRGB8.png" filter=lfs diff=lfs merge=lfs -text
+"textures/generated/T_Limestone_Reference_BaseColor_v2.png" filter=lfs diff=lfs merge=lfs -text
+"textures/generated/T_Limestone_Reference_Normal_v2.png" filter=lfs diff=lfs merge=lfs -text
+"textures/generated/T_Limestone_Reference_Roughness_v2.png" filter=lfs diff=lfs merge=lfs -text
+"textures/generated/T_PebbleBeach_Reference_BaseColor_v1.png" filter=lfs diff=lfs merge=lfs -text
+"textures/generated/T_SurfFoamMask_Reference_v1.png" filter=lfs diff=lfs merge=lfs -text
+"textures/generated/T_TropicalLeafCluster_RGBA_v1.png" filter=lfs diff=lfs merge=lfs -text
+
+# Preserve newly backed-up text receipts and readable snapshots byte for byte.
+"artifacts/environment/beach-detail-source/provenance.json" -text whitespace=cr-at-eol
+"artifacts/environment/beach-detail-v1/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/author.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_a_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_b_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_broadleaf_rim_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_small_tree_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_small_tree_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD0/SM_Veg_small_tree_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_a_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_b_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_broadleaf_rim_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_small_tree_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_small_tree_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD1/SM_Veg_small_tree_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_a_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_b_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_broadleaf_rim_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_small_tree_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_small_tree_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD2/SM_Veg_small_tree_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_a_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_b_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_03.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_04.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_broadleaf_rim_05.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_small_tree_00.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_small_tree_01.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-1/LOD3/SM_Veg_small_tree_02.json" -text whitespace=cr-at-eol
+"artifacts/environment/canopy-normals-v1/cycle-2/export-verification.json" -text whitespace=cr-at-eol
+"artifacts/environment/coastal-cliff-source/provenance.json" -text whitespace=cr-at-eol
+"artifacts/environment/coastal-crown-far-v1/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/coastal-crown-v1/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/coastal-wall-v1/result.json" -text whitespace=cr-at-eol
+"artifacts/environment/east-wall-rocks-v1/result.json" -text whitespace=cr-at-eol
+"artifacts/environment/east-wall-rocks-v2/result.json" -text whitespace=cr-at-eol
+"artifacts/environment/forest-floor-encoding-v1/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/forest-floor-source/forest_leaves_03/files.json" -text whitespace=cr-at-eol
+"artifacts/environment/forest-floor-source/forest_leaves_03/info.json" -text whitespace=cr-at-eol
+"artifacts/environment/forest-floor-source/forest_leaves_03/provenance.json" -text whitespace=cr-at-eol
+"artifacts/environment/forest-floor-v1/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/forest-floor-v2/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/forest-source-review/result.json" -text whitespace=cr-at-eol
+"artifacts/environment/forest-source/island_tree_02/provenance.json" -text whitespace=cr-at-eol
+"artifacts/environment/forest-source/tree_small_02/provenance.json" -text whitespace=cr-at-eol
+"artifacts/environment/limestone-rock-source/provenance.json" -text whitespace=cr-at-eol
+"artifacts/environment/limestone-source-review/daylight/result.json" -text whitespace=cr-at-eol
+"artifacts/environment/limestone-source-review/result.json" -text whitespace=cr-at-eol
+"artifacts/environment/limestone-surface-v1/result.json" -text whitespace=cr-at-eol
+"artifacts/environment/limestone-surface-v2/result.json" -text whitespace=cr-at-eol
+"artifacts/environment/limestone-surface-v3/result.json" -text whitespace=cr-at-eol
+"artifacts/environment/pier-finish-v1/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/pine-derivative-v1/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/pine-derivative-v3/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/rock-face-source/rock_face_01/provenance.json" -text whitespace=cr-at-eol
+"artifacts/environment/rock-face-source/rock_face_02/provenance.json" -text whitespace=cr-at-eol
+"artifacts/environment/understory-source/fern_02/provenance.json" -text whitespace=cr-at-eol
+"artifacts/environment/understory-source/shrub_04/provenance.json" -text whitespace=cr-at-eol
+"artifacts/environment/understory-v1/colour/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/understory-v1/manifest.json" -text whitespace=cr-at-eol
+"artifacts/environment/understory-v1/triangulated/manifest.json" -text whitespace=cr-at-eol
+"docs/snapshots/Seaplanes-2026-09-08.json" -text whitespace=cr-at-eol
+"docs/snapshots/shared-plan/GAME-PLAN.md" -text whitespace=cr-at-eol
+"docs/snapshots/shared-plan/GAME-RUNBOOK.md" -text whitespace=cr-at-eol
+"docs/snapshots/shared-plan/GAME-STATE.md" -text whitespace=cr-at-eol
+"exports/foliage/t3_reference_trees.csv" -text whitespace=cr-at-eol
+unreal/SeaplaneVR/Config/DefaultEditor.ini -text whitespace=cr-at-eol

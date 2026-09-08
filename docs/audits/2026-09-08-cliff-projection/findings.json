@@ -1,0 +1,148 @@
+{
+  "result": "CLIFF_PROJECTION_OFFLINE_PREPARATION_PASS",
+  "new_native_graph_inspection_executed": false,
+  "source_candidates_authored": 0,
+  "native_visual_cycles": 0,
+  "AAA_accepted": false,
+  "recent_native_facts": {
+    "path": "gates/mcp/beach-detail-cliff-facts-1/result.json",
+    "sha256": "6dfd8de56a8fc7faf18ccf17726e397e579790fcedf3eb91d856419527029881"
+  },
+  "historical_graph": {
+    "path": "gates/mcp/ef3-transition-inspect-1/result.json",
+    "sha256": "cd5930d76a2a5a509116686f46836c9cbd29152fb555fbcc15cd8cddaa43bf36",
+    "exact_all_graph_semantics_verified": false
+  },
+  "material_sha256": "2707f1965550ef51b0a4cfd2902b510ba4692d30c3cc2d224bc00bbdd40ff102",
+  "native_parameters": {
+    "textures": {
+      "RockBaseA": "/Game/Generated/Island/Materials/Textures/T_Limestone_Reference_BaseColor_v2.T_Limestone_Reference_BaseColor_v2",
+      "RockBaseB": "/Game/Generated/Island/Materials/Textures/T_Limestone_Reference_BaseColor_v2.T_Limestone_Reference_BaseColor_v2",
+      "RockNrmA": "/Game/Generated/Island/Materials/Textures/T_Limestone_Reference_Normal_v2.T_Limestone_Reference_Normal_v2",
+      "RockNrmB": "/Game/Generated/Island/Materials/Textures/T_Limestone_Reference_Normal_v2.T_Limestone_Reference_Normal_v2"
+    },
+    "scalars": {
+      "RockWorldScale": 0.0005259999888949096,
+      "RockEps": 0.0010000000474974513,
+      "RockBrightness": 0.6299999952316284,
+      "RockCavityAmount": 0.0,
+      "RockCavityCurve": 1.0,
+      "RockZSRockAbsorbDepth": -1.0,
+      "RockAbsorbDepth": 1250.0,
+      "RockZSRockDeepDepth": -1.0,
+      "RockDeepDepth": 2100.0,
+      "RockDeepCurve": 1.0499999523162842,
+      "RockNormalStrength": 3.200000047683716,
+      "RockRoughScale": 1.0499999523162842,
+      "RockSpecular": 0.2199999988079071,
+      "RockDryRoughness": 0.8199999928474426
+    }
+  },
+  "inferred_tile_period_cm": 1901.1407245481741,
+  "physical_source_dimensions_measured": false,
+  "historical_normal_path": {
+    "tangent_space_normal": true,
+    "output": {
+      "node": "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionMultiply_7",
+      "output": ""
+    },
+    "nodes": [
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionLinearInterpolate_1",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionTextureSampleParameter2D_2",
+          "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionTextureSampleParameter2D_3",
+          "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionDivide_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionTextureSampleParameter2D_2",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionTextureSampleParameter2D_3",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionDivide_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionMultiply_7",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionLinearInterpolate_1",
+          "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionScalarParameter_10"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionLinearInterpolate_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionScalarParameter_10",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Rock_Island.M_Rock_Island:MaterialExpressionScalarParameter_10",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "RockNormalStrength",
+          "default_value": 1.2000000476837158,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      }
+    ]
+  },
+  "current_packages_match_native_close": 1295,
+  "protected_unrelated_files": {
+    "docs/audits/2026-09-05-foliage-native-rollout/cycle-2/host-controls.json": "5db78ac58bd07fa48f84239fb2c330605a81386556df154f902e81e34749f3d4",
+    "docs/audits/2026-09-05-foliage-native-rollout/placement-cycle-2/host-controls.json": "ba692f71763ea2c87e797886ac92280d561b28ddd46e419b0227a69dd36ed928",
+    "docs/audits/2026-09-05-foliage-native-rollout/placement-cycle-3/host-controls.json": "cb2febbaea4983a7458db0d51d4178f208a1bd871e7c4cb268d9b7a422576654",
+    "docs/audits/2026-09-05-foliage-native-rollout/placement-next-pass-bindings/host-controls.json": "20f7a8525d035f1a8b176dea34f87b3405cb3b73f2846a7196a36dc3ebcd2c16",
+    "tools/unreal_art/grade_log.json": "e361af026a05dd47390be49cb152c9a84a04ce1659107768659d02a4fadef7f7",
+    "unreal/SeaplaneVR/Config/DefaultEditor.ini": "29de25176ec98fd71b9ccb10b94ab6af5a062e43dbe98253433efc2d838fabb4"
+  },
+  "builder_prefix_bytes_preserved": 125306,
+  "python_syntax": "PASS"
+}

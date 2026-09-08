@@ -1,0 +1,99 @@
+{
+  "result": "SOURCE_FRACTURE_STUDY_SAVED",
+  "pid": 44128,
+  "parameters": {
+    "source": "artifacts/environment/limestone-surface-v2/LimestoneSurface.blend",
+    "output": "artifacts/environment/limestone-surface-v3",
+    "bed_height_range_m": [
+      0.42,
+      1.4
+    ],
+    "block_width_range_m": [
+      1.15,
+      3.95
+    ],
+    "block_relief_range_m": [
+      0.18,
+      0.7
+    ],
+    "edge_bevel_m": 0.14,
+    "vertical_joint_m": 0.055,
+    "horizontal_joint_m": 0.035,
+    "macro_relief_m": 0.7,
+    "medium_relief_m": 0.28,
+    "surface_relief_m": 0.055,
+    "dark_limestone_linear": [
+      0.32,
+      0.26,
+      0.18,
+      1.0
+    ],
+    "light_limestone_linear": [
+      0.61,
+      0.54,
+      0.4,
+      1.0
+    ],
+    "normal_strength": 0.8,
+    "source_sample_cycle": 3,
+    "source_sample_cap": 3,
+    "native_visual_cycles_used": 0,
+    "scope": "Final bounded source study: irregular bed spacing, staggered fractures, angular erosion and multiscale relief; same continuous topology, two-map material, views and lighting. No native scene or collision edits."
+  },
+  "vertices": 140868,
+  "triangles": 280200,
+  "bounds_m": [
+    [
+      -21.0,
+      -1.2229948043823242,
+      0.0
+    ],
+    [
+      21.0,
+      0.5600568056106567,
+      27.0
+    ]
+  ],
+  "views": [
+    {
+      "name": "surface-wide",
+      "eye": [
+        16,
+        -66,
+        18
+      ],
+      "target": [
+        0,
+        0,
+        13
+      ],
+      "resolution": [
+        1500,
+        1000
+      ]
+    },
+    {
+      "name": "surface-close",
+      "eye": [
+        -8,
+        -13,
+        7
+      ],
+      "target": [
+        -8,
+        0,
+        8
+      ],
+      "resolution": [
+        1400,
+        1000
+      ]
+    }
+  ],
+  "native_scene_changed": false,
+  "files": {
+    "LimestoneSurface.blend": "6685b212e2df35494f7b45462594d41ebb06cf9c80c9b255ffa912bbf392594c",
+    "surface-close.png": "91d0bf7fbb309635dd1420561ee8769a6f718e1f9ddcdf70077ef8f83bef8034",
+    "surface-wide.png": "6b16324b3bd64da29ead50ef897b62cfacd8e6f964e68ab4c4ee74db901c8c82"
+  }
+}

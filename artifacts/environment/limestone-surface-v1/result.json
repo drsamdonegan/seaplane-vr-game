@@ -1,0 +1,128 @@
+{
+  "result": "SOURCE_SURFACE_SAMPLE_SAVED",
+  "pid": 44128,
+  "vertices": 140868,
+  "triangles": 280200,
+  "bounds_m": [
+    [
+      -21.0,
+      -0.9998602867126465,
+      0.0
+    ],
+    [
+      21.0,
+      1.2120815515518188,
+      27.0
+    ]
+  ],
+  "parameters": {
+    "stage": "SOURCE_SAMPLE_DEFINED",
+    "source_directory": "artifacts/environment/limestone-surface-v1",
+    "texture_directory": "artifacts/environment/limestone-rock-source",
+    "width_m": 42.0,
+    "height_m": 27.0,
+    "grid_step_m": 0.09,
+    "texture_tile_m": 3.0,
+    "texture_relief_m": 0.5,
+    "macro_relief_m": 1.35,
+    "medium_relief_m": 0.45,
+    "bed_height_m": 1.3,
+    "bed_joint_depth_m": 0.16,
+    "fracture_depth_m": 0.32,
+    "base_color_saturation": 0.25,
+    "base_color_gain": [
+      1.3,
+      1.23,
+      1.09,
+      1.0
+    ],
+    "render_samples": 32,
+    "native_visual_cycles_used": 0,
+    "maximum_native_visual_cycles": 3,
+    "scope": "Independent continuous heightfield surface with photographic detail and irregular geological relief. Source sample only. No repeated cladding blocks, scan patch skirts, island mutation or collision acceptance. Current EF7 shell remains authoritative until a reviewed migration is defined.",
+    "parked_approaches_preserved": [
+      "EF2 cladding",
+      "EF3 scan edge extension",
+      "final pine trial"
+    ]
+  },
+  "views": [
+    {
+      "name": "surface-wide",
+      "eye": [
+        16,
+        -66,
+        18
+      ],
+      "target": [
+        0,
+        0,
+        13
+      ],
+      "resolution": [
+        1500,
+        1000
+      ]
+    },
+    {
+      "name": "surface-close",
+      "eye": [
+        -8,
+        -13,
+        7
+      ],
+      "target": [
+        -8,
+        0,
+        8
+      ],
+      "resolution": [
+        1400,
+        1000
+      ]
+    }
+  ],
+  "source_provenance": {
+    "asset": "rock_06",
+    "source": "https://polyhaven.com/a/rock_06",
+    "author": "Rob Tuytel",
+    "license": "CC0",
+    "license_url": "https://polyhaven.com/license",
+    "files": {
+      "Diffuse": {
+        "file": "rock_06_diff_4k.png",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/rock_06/rock_06_diff_4k.png",
+        "bytes": 32792303,
+        "sha256": "53e17b2a604be2c3caa1dd4f248a40fed053d1930a21972d5195c799268dc2d5",
+        "md5": "dd43e03124b22ff65778182afbe23d07"
+      },
+      "Displacement": {
+        "file": "rock_06_disp_4k.exr",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/4k/rock_06/rock_06_disp_4k.exr",
+        "bytes": 5748118,
+        "sha256": "8de9cd7ce19a400519c6a9a708c55e7d7ecf5704e1ab1ff8157f971f6214d637",
+        "md5": "715e4c277beca55d0ed27ff9cba6c747"
+      },
+      "nor_gl": {
+        "file": "rock_06_nor_gl_4k.png",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/rock_06/rock_06_nor_gl_4k.png",
+        "bytes": 24429085,
+        "sha256": "6ff921bc57097ea99c3b6551b5d5d3dde371e5310a7ee5bfa9e765f75c80fa96",
+        "md5": "c3695205773b01c15a7711fc94e3df7b"
+      },
+      "Rough": {
+        "file": "rock_06_rough_4k.png",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/4k/rock_06/rock_06_rough_4k.png",
+        "bytes": 29823849,
+        "sha256": "ca5b5435b2524f6255b44eb858c726ee255e9e30076accaa9cc2e0235a069bc5",
+        "md5": "a1a40a52a44e79f73d832bfb82c2330e"
+      }
+    }
+  },
+  "native_scene_changed": false,
+  "files": {
+    "LimestoneSurface.blend": "a98cbdaa5d303dfa0f63afe3dd03af1da9a1100b4bef588fae8a0db22fe8774e",
+    "surface-close.png": "13f25d6188d32dd0f2187f3e52db8a95891b1d8cdcff813b4fc418b9b2da63fa",
+    "surface-wide.png": "517a67f44ee40a57ad6c9bb407078d1241516a7a2567c56c353892db355a00a8"
+  }
+}

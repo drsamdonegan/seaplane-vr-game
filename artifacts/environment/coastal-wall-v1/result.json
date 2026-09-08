@@ -1,0 +1,216 @@
+{
+  "result": "COASTAL_WALL_SOURCE_PREVIEW_SAVED",
+  "pid": 38512,
+  "parameters": {
+    "stage": "SOURCE_PREVIEW_DEFINED",
+    "source_blend": "artifacts/environment/coastal-cliff-source/coastal_cliff_01_8k.blend",
+    "source_sha256": "ad32eab9bec85de868a21378770b5bfc5b84a034a437e98b9ae806dbca126c63",
+    "backing_blend": "artifacts/environment/lagoon-reshape-v1/LagoonReshape.blend",
+    "backing_sha256": "ce5d3d8bb1fade00d722bfd34b61cc5261be2aaea8084495796ee2fdf3f0423a",
+    "output": "artifacts/environment/coastal-wall-v1",
+    "center_m": [
+      0,
+      80
+    ],
+    "angle_range_deg": [
+      -50,
+      75
+    ],
+    "bottom_m": -4.0,
+    "grid_angle_step_deg": 0.25,
+    "grid_height_step_m": 0.25,
+    "scan_depth_scale": 0.8,
+    "front_offset_m": 5.2,
+    "edge_fade_degrees": 5.0,
+    "lower_fade_start_m": -4.0,
+    "lower_fade_end_m": 5.0,
+    "upper_fade_start_fraction": 0.88,
+    "material_saturation": 0.55,
+    "material_gain": [
+      1.5,
+      1.41,
+      1.25,
+      1.0
+    ],
+    "preview_backing_color": [
+      0.36,
+      0.32,
+      0.26,
+      1.0
+    ],
+    "review_sun_source": [
+      -35,
+      -60,
+      45
+    ],
+    "review_sun_energy": 3.0,
+    "review_world_color": [
+      0.55,
+      0.7,
+      1.0,
+      1.0
+    ],
+    "review_world_strength": 0.8,
+    "render_samples": 24,
+    "source_cycles_used": 0,
+    "source_cycle_cap": 3,
+    "native_visual_cycles_used": 0,
+    "native_visual_cycle_cap": 3,
+    "scope": "Full-height continuous coastal scan bent to measured east-wall contours. Original topology and UV charts retained; all source faces are rebased as one surface. No added flat edge strips or procedural block courses. Source review only before collision, ridge/root and native material/import scope is proven."
+  },
+  "assets": [
+    {
+      "name": "SM_CoastalEastWall_LOD0",
+      "lod": 0,
+      "vertices": 232192,
+      "triangles": 461824,
+      "bounds_m": [
+        [
+          27.651409149169922,
+          -21.703510284423828,
+          -4.0
+        ],
+        [
+          144.86856079101562,
+          201.18019104003906,
+          48.22385025024414
+        ]
+      ],
+      "uv_and_topology_unchanged": true,
+      "source_custom_normals": false
+    },
+    {
+      "name": "SM_CoastalEastWall_LOD1",
+      "lod": 1,
+      "vertices": 116351,
+      "triangles": 230912,
+      "bounds_m": [
+        [
+          27.65178680419922,
+          -21.70340919494629,
+          -4.001545429229736
+        ],
+        [
+          144.87237548828125,
+          201.18019104003906,
+          48.2225456237793
+        ]
+      ],
+      "uv_and_topology_unchanged": true,
+      "source_custom_normals": false
+    },
+    {
+      "name": "SM_CoastalEastWall_LOD2",
+      "lod": 2,
+      "vertices": 58358,
+      "triangles": 115455,
+      "bounds_m": [
+        [
+          27.647972106933594,
+          -21.705724716186523,
+          -3.9958691596984863
+        ],
+        [
+          144.80242919921875,
+          201.18170166015625,
+          48.232887268066406
+        ]
+      ],
+      "uv_and_topology_unchanged": true,
+      "source_custom_normals": false
+    },
+    {
+      "name": "SM_CoastalEastWall_LOD3",
+      "lod": 3,
+      "vertices": 29313,
+      "triangles": 57726,
+      "bounds_m": [
+        [
+          27.643939971923828,
+          -21.705724716186523,
+          -3.941797971725464
+        ],
+        [
+          144.30056762695312,
+          201.19801330566406,
+          48.26279067993164
+        ]
+      ],
+      "uv_and_topology_unchanged": true,
+      "source_custom_normals": false
+    }
+  ],
+  "views": [
+    {
+      "name": "wall-wide",
+      "eye": [
+        -10,
+        80,
+        25
+      ],
+      "target": [
+        135,
+        80,
+        22
+      ],
+      "lens": 21,
+      "resolution": [
+        1500,
+        900
+      ]
+    },
+    {
+      "name": "wall-pier",
+      "eye": [
+        85,
+        162,
+        3.5
+      ],
+      "target": [
+        145,
+        80,
+        20
+      ],
+      "lens": 24,
+      "resolution": [
+        1500,
+        900
+      ]
+    },
+    {
+      "name": "wall-close",
+      "eye": [
+        105,
+        85,
+        15
+      ],
+      "target": [
+        132,
+        85,
+        20
+      ],
+      "lens": 28,
+      "resolution": [
+        1400,
+        900
+      ]
+    }
+  ],
+  "ridge_height_range_m": [
+    33.75,
+    48.75
+  ],
+  "native_scene_changed": false,
+  "clearance_accepted": false,
+  "files": {
+    "backing-contours.npz": "dab09eaabeff391459a12fa9ee02bce1e4dd1f3a6a85acb889329f0280d23824",
+    "CoastalEastWall.blend": "495902e9af0e81d9de6fe275dc850aa02a281ef9572241e51859b837d80ee249",
+    "SM_CoastalEastWall_LOD0.npz": "602c42e645bda2bd1ca961fc8b48c612b5208cf3b9012428932dc284bd232869",
+    "SM_CoastalEastWall_LOD1.npz": "21ad96c7481e7c61262e4a7c5a137aba1704e5cc5e723fce6f1ec7a097a6ad70",
+    "SM_CoastalEastWall_LOD2.npz": "6c293af38295a6a961cc5038251860db0af155dba48cf28c8b987089591fd87f",
+    "SM_CoastalEastWall_LOD3.npz": "cbafd2d2f6ed9746ff2f7e04a3466ab38ddf362b086a34535c04bdb27e5eff95",
+    "wall-close.png": "d3d4c68c65bf544c82ce1d27c60468550818af8f56086128875689779a551c9a",
+    "wall-pier.png": "ac0676bf888e95263af325988c62360c2e8c5b5cda09202bbc2bb036eeb8801a",
+    "wall-wide.png": "3d4db8117ae2eedc3a77b5b92d4f8e8b9defcc51688b7b1172b576b583505d6c"
+  }
+}
