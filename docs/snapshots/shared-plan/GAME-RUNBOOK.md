@@ -1,5 +1,8 @@
 # GAME-RUNBOOK — step by step, for the agent that implements the plan
 
+**Current cliff lightmap native pilot — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-cliff-lightmap-native/README.md). Saved one unbound LOD0 asset,channel2/res2048; native full overlap/padding and area density5.132texels/m pass. Exact production render basis and original UV0/UV1 preserved; raw FBX tangent mismatch is pre-existing and remains recorded FAIL. Fresh38760 confirms identical payloads,368actors/1310packages clean,then closes. Next Blender MCP preparation of three lower LOD UV channels and native import with explicit build-setting correction: current production LOD1–3 regenerate UVs/normals/tangents and lose full UV precision. Production cliff unchanged. One C-L1 bake remains; all parked caps,fullAAA,current package and PSVR2acceptance remain open. Earlier next steps below are historical.
+
+
 **Current cliff lightmap source — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-cliff-lightmap-source/README.md). UV-only v4/export-v2 LOD0 pilot passes full source overlap, four-pixel padding and FBX production-basis checks;2048 minimum area density5.138texels/m, directional3.750. Original geometry/UV0/UV1 preserved. Rejected v1–v3 and first export retained. Next Unreal MCP unbound import/readback, then all lower-LOD and other affected asset UV/density preparation before production adoption. No new bake; C-L1 one remaining, EF8parked3/3 and all caps unchanged. Blender46428 closed clean. Production scene/lighting unchanged; AAA/current package/actualPSVR2journey remain open. Earlier next steps below are historical.
 
 

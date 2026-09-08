@@ -1,5 +1,5 @@
 {
-  "stage": "CLIFF_PILOT_SOURCE_READY",
+  "stage": "CLIFF_LOD0_NATIVE_PILOT_VERIFIED",
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
   "inspection": "gates/mcp/lighting-readiness-1/result.json",
   "affected_components": "gates/lighting-readiness/affected.json",
@@ -43,7 +43,7 @@
     "docs/ART_MATCH_GOAL.md"
   ],
   "history_note": "Two retired L_Island attempts are counted conservatively against the original cap3. Their booleans do not prove a usable bake; the second script ignores the build method return and reports savedFalse. No current-map bake has been attempted.",
-  "uv_repair_priority": "Native unbound pilot import and source/render readback for v4 export-v2 through Unreal MCP. Verify three UV channels, production FBX normals/tangents, topology and units. Prepare all lower LOD channels before production adoption; inspect actual per-LOD Lightmass mapping. Then remaining cliff/shore/pier UV and density preparation, foliage mobility/volumetric policy and water exclusions. Preserve C-L1 one remaining attempt and all parked art caps.",
+  "uv_repair_priority": "Prepare the three lower LOD lightmap channels for InteriorCliff02_A through Blender MCP, then import/read back all four LODs in the unbound pilot through Unreal MCP. Explicitly disable lower-LOD generated UVs/recomputed normals/tangents and enable full UV precision after import_lod, addressing inspected defaults in environment_lagoon_reshape.py. Verify source/render correspondence and per-LOD mapping before production adoption. Continue other affected cliff/shore/pier assets and foliage/water preparation before the one remaining C-L1 bake attempt; preserve all parked art caps.",
   "cliff_pilot": {
     "source": "artifacts/environment/cliff-lightmap-uv-v4/CliffLightmapUV.blend",
     "export": "artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCliff_02_A.fbx",
@@ -53,6 +53,12 @@
     "provisional_resolution": 2048,
     "minimum_area_density_texels_m": 5.138459622872497,
     "minimum_directional_density_texels_m": 3.7495876848100416,
-    "native_verified": false
-  }
+    "native_verified": true,
+    "native_asset": "/Game/SeaplaneVR/Environment/LightmapPilot_V1/SM_NAV_InteriorCliff_02_A",
+    "native_minimum_area_density_texels_m": 5.132176823336102,
+    "native_minimum_directional_density_texels_m": 3.7310352560653826,
+    "production_bound": false,
+    "native_verification_scope": "LOD0 geometry and UV0-2 match export; current production render normals/tangents/bitangents and original UV0/UV1 remain bit-exact; raw FBX tangent mismatch is pre-existing and not accepted as corrected."
+  },
+  "current_baseline": "gates/mcp/cliff-lightmap-fresh-close-1/result.json"
 }
