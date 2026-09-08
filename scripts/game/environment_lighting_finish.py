@@ -58,6 +58,14 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode in ['SAVE_ROCK_LODS','CLOSE_ROCK_LODS']:
+        return module('_shore_shading_save','scripts/game/save_shore_shading.py').main('SAVE' if mode=='SAVE_ROCK_LODS' else 'CLOSE',run_id)
+    if mode=='READ_FIXED_ROCKS':
+        return module('_shore_shading','scripts/game/read_shore_shading.py').main(run_id,postfix=True)
+    if mode=='ROCK_DIRTY_STATE':
+        return module('_shore_shading','scripts/game/read_shore_shading.py').main(run_id,state_only=True)
+    if mode in ['READ_ROCK_NORMALS','FIX_ROCK_LODS']:
+        return module('_shore_shading','scripts/game/read_shore_shading.py').main(run_id,mode=='FIX_ROCK_LODS')
     if mode in ['SKY_PREVIEW','SKY_RESTORE']:
         return module('_beach_sky','scripts/game/beach_skylight_balance.py').main('BOUNCE_PREVIEW' if mode=='SKY_PREVIEW' else 'BOUNCE_RESTORE',run_id)
     if mode in ['BOUNCE_PREVIEW','BOUNCE_RESTORE','READ_UNLIT','READ_LIT']:

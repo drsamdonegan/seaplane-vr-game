@@ -1,0 +1,11 @@
+# Saved shore-rock LOD correction
+
+Native readback finds a concrete source-correspondence fault: both LOD0s preserve exported normals/tangent X/full-precision UVs, but all six lower LODs recompute normals/tangents and store half-precision UVs. Native maximum normal-component errors reach1.7569, tangent errors1.6784 and UV errors0.0002442. The legacy import_lod path leaves default build settings; the importer now applies the intended source-preserving settings to every LOD.
+
+Unreal MCP corrects only those six build settings in the two existing shore meshes. The first post-check rejects level dirt caused by the mesh rebuild. Read-only follow-up confirms only the two meshes and map are dirty, with every disk package unchanged. A scoped follow-up reads the completed correction without repeating mutation. A host wrapper import-path error is corrected by explicit verifier CLI arguments. No partial save occurs.
+
+All eight corrected and fresh LODs exactly preserve positions and oriented triangles; normal and tangent-X component errors are below0.004 and UV error below3e-8. Fresh settings all preserve source normals/tangents and full UV precision. Tangent handedness and decoded normal-map pixels remain unverified by this check. Matched before/after and fresh beach images show no broad darkness cure; this is an import fidelity correction, not a new art variation or AAA acceptance. Existing source/native art budgets remain unchanged, including EF8 PARKED3/3.
+
+Only SM_ShoreLedge_01 and SM_ShoreBoulder_01 are explicitly saved. The level is reloaded to discard rebuild dirt; the production map hash remains c58a5186455bb8b9e7fa6b9186b382475ba76fcbca92ae7f1431c6e3b1c478a4. Fresh editor45972 verifies368actors/1309packages clean and all eight source comparisons; both editors close normally. Source topology, collision geometry, routes, materials and LOD distances are unchanged. Full-precision lower-LOD UV storage increases; no new stereo performance acceptance is claimed. No C++/Blueprint edits or repeated runtime test suite.
+
+Next isolate normal-map contribution with a temporary flat-normal material control and verify tangent handedness against source. Keep the existing rock poses/material colour/lighting and all caps. Full beach/cliff AAA quality, current combined package and actual PSVR2 journey remain open.

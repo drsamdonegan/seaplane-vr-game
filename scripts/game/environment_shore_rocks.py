@@ -135,6 +135,11 @@ def import_assets(p, manifest, I, world):
             require(sub.import_lod(mesh, lod['lod'], str(source / (lod['name'] + '.fbx'))) == lod['lod'], 'Custom LOD import failed')
         mesh.set_material(0, mat)
         for lod in range(4):
+            settings = sub.get_lod_build_settings(mesh, lod)
+            settings.recompute_normals = False
+            settings.recompute_tangents = False
+            settings.use_full_precision_u_vs = True
+            sub.set_lod_build_settings(mesh, lod, settings)
             sub.enable_section_collision(mesh, True, lod, 0)
         mesh.get_editor_property('body_setup').set_editor_property('collision_trace_flag', U.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
         require(sub.set_lod_screen_sizes(mesh, p['lod_screens']), 'LOD thresholds failed')

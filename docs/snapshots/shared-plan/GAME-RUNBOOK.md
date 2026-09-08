@@ -1,5 +1,8 @@
 # GAME-RUNBOOK — step by step, for the agent that implements the plan
 
+**Current shore-rock LOD correction — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-rock-lod-correction/README.md). Corrected six lower-LOD build settings in two saved shore meshes; importer now preserves source normals/tangents/full UV precision for every LOD. Fresh45972 confirms all8LODs source-correspondent: position0cm, normal/tangent component<0.004, UV<3e-8, matching winding;368actors/1309packages clean. Only2meshpackages changed; map unchanged. Broad darkness persists; this is an integration correction, not a new art variation or AAA pass. EF8 staysPARKED3/3 and prior caps remain. Next verify normal-map contribution via a temporary flat-normal control and source/native tangent handedness. FullAAA/current package/actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
 **Current beach shading diagnosis — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-rock-shading/README.md). Native Slate viewport Unlit is now verified by UI readback and images: rock base colour is readable; shading substantially darkens faces. Final EF8 intensity1-to3 comparison rejected for pale sand/cliffs and unresolved contrast; baseline restored, EF8 PARKED3/3. Native44420 closes with368actors/1309packages unchanged and clean. Next inspect rock normals/tangents and normal-map contribution with source/native evidence; no fourth lighting trial or fresh relabelled campaign. FullAAA/current packaging/actualPSVR2journey remain open. Earlier next steps below are historical.
 
 
