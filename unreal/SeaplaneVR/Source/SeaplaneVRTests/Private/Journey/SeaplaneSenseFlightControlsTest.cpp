@@ -3,6 +3,7 @@
 #include "Journey/SeaplaneJourneyAircraft.h"
 #include "Journey/SeaplaneCockpitControlMath.h"
 #include "Journey/JourneyInputConfig.h"
+#include "Journey/JourneyPromptPresentation.h"
 #include "MotionControllerComponent.h"
 #include "Components/BoxComponent.h"
 #include "Flight/SeaplaneAircraftBodyComponent.h"
@@ -113,6 +114,17 @@ bool FSeaplaneSenseFlightControlsTest::RunTest(const FString&)
     const auto Running=A->FlightModel->GetTelemetry();
     TestTrue(TEXT("Physical ignition and retained throttle start the real shaft and accelerate the body"),
         Running.bControlsReady&&Running.EngineRpm>1000&&Running.ThrustN>100&&Running.AirspeedMps>2);
+    E->bSeatCalibrated=true;
+    const auto PreviousSeat=E->SeatCalibration,PreviousOrigin=E->VROrigin->GetRelativeTransform();
+    const uint64 PreviousEpoch=E->InputEpoch;
+    const float PreviousThrottle=A->InputRouter->GetThrottle();
+    TestFalse(TEXT("Seat adjustment cannot enter calibration without a safe dock transition"),E->ApplySeatRecenter(FTransform(FVector(0,0,160))));
+    TestTrue(TEXT("Rejected seat adjustment stays seated and preserves the visible tracking basis"),
+        E->State==EExplorerState::Seated&&E->SeatCalibration.Equals(PreviousSeat)&&E->VROrigin->GetRelativeTransform().Equals(PreviousOrigin));
+    TestTrue(TEXT("Rejected adjustment cannot shut down flight or invalidate controls"),
+        E->InputEpoch==PreviousEpoch&&A->InputRouter->IsEngineRunning()&&A->InputRouter->GetThrottle()==PreviousThrottle);
+    E->PromptLayer->ShowTutorial(TEXT("Flight guide old overlay"));E->UpdateInteractionGuide(.3f);
+    TestFalse(TEXT("Cockpit immediately removes the tutorial overlay"),E->PromptLayer->GetPromptText().Contains(TEXT("Flight guide")));
     Left=A->CockpitControls->GripInPhysics(ECockpitControl::Rudder).GetLocation();Input();
     E->HandleAction(FInputActionValue(.9f),EJourneyAction::GrabLeft);Input();
     TestTrue(TEXT("The dedicated rudder lever can be grabbed beside the seat"),E->HandControl[0]==ECockpitControl::Rudder);

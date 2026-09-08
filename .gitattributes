@@ -349,7 +349,6 @@ docs/audits/2026-09-08-beach-detail/*.png filter=lfs diff=lfs merge=lfs -text
 # Cliff projection inspection and GPU handoff retain executed bytes.
 scripts/game/*cliff_projection* -text whitespace=cr-at-eol
 scripts/mcp/Start-BlenderMcp.ps1 -text whitespace=cr-at-eol
-unreal/SeaplaneVR/BuildScripts/Start-UnrealMcp.ps1 -text whitespace=cr-at-eol
 docs/audits/2026-09-08-cliff-projection/** -text whitespace=cr-at-eol
 docs/audits/2026-09-08-cliff-projection/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/snapshots/*.bundle filter=lfs diff=lfs merge=lfs -text
@@ -906,3 +905,5 @@ artifacts/environment/beach-lightmap-uv-v1/*.npz filter=lfs diff=lfs merge=lfs -
 artifacts/environment/beach-lightmap-uv-v1/export/*.fbx filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-09-beach-lightmap-source/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-09-beach-lightmap-native/evidence.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

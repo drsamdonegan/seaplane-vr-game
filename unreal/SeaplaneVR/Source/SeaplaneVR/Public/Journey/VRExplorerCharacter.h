@@ -109,6 +109,8 @@ private:
     bool SelectPointedObject();
     bool SelectCockpitObject(int32 Hand);
     bool ActivateCockpitControl(ECockpitControl Control, int32 Hand);
+    bool RequestSeatRecenter();
+    bool ApplySeatRecenter(const FTransform& Head);
     ECockpitControl PickCockpitControl(int32 Hand, FHitResult& Hit, bool GrabsOnly=false) const;
     void UpdateInteractionGuide(float DeltaSeconds);
     void UpdateSenseVisuals();
