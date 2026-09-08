@@ -1,6 +1,6 @@
 {
-  "stage": "INSPECTED",
-  "source_cycles_used": 0,
+  "stage": "SOURCE_COLOUR_REVIEWED",
+  "source_cycles_used": 1,
   "native_visual_cycles_used": 0,
   "source_cycle_cap": 3,
   "native_visual_cycle_cap": 3,
@@ -48,5 +48,8 @@
       "material": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
     }
   ],
-  "original_game_view": false
+  "original_game_view": false,
+  "source_blend": "artifacts/environment/cliff-projection-v1/CliffProjection.blend",
+  "source_blend_sha256": "564670c7eb80b31732e249cfbefa9c768533137032abcf7813b71d5bcdf2d821",
+  "source_review": "Colour projection only: less ledge stretching/ghosting, repetitive shelving remains. Normal correction requires native comparison. No AAA or Unreal parity acceptance."
 }
