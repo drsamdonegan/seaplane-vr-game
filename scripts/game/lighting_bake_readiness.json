@@ -1,5 +1,5 @@
 {
-  "stage": "CLIFF_FOUR_LOD_PILOT_VERIFIED_ALLOCATION_REVIEW_PENDING",
+  "stage": "BEACH_FOUR_LOD_SOURCE_VERIFIED_NATIVE_PENDING",
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
   "inspection": "gates/mcp/lighting-readiness-1/result.json",
   "affected_components": "gates/lighting-readiness/affected.json",
@@ -43,7 +43,7 @@
     "docs/ART_MATCH_GOAL.md"
   ],
   "history_note": "Two retired L_Island attempts are counted conservatively against the original cap3. Their booleans do not prove a usable bake; the second script ignores the build method return and reports savedFalse. No current-map bake has been attempted.",
-  "uv_repair_priority": "Review aggregate lightmap allocation, texture limits and memory/streaming budget before production adoption or wider allocation. Native Lightmass halves map dimensions for each authored lower LOD; this pilot needs base8192 to maintain area-density4 at every LOD. Preserve the gate; do not silently apply8192 across the island or claim a VR budget pass. Then extend verified source UV preparation to remaining cliff/shore/pier meshes and check foliage/volumetric/water exclusions. Corrected importer now reapplies source settings after authored LOD import. No bake attempted; C-L1 one remains and all parked art caps remain.",
+  "uv_repair_priority": "Next unbound Unreal MCP beach import/readback of all four verified source LODs. Allocation review rejects naive P05 rollout and blind cliff partitioning. Preserve cliff density gate, geometry/routes and all caps; do not bake until allocation exceptions, remaining UVs and importance/VLM coverage are resolved.",
   "cliff_pilot": {
     "source": "artifacts/environment/cliff-lightmap-lods-v2/CliffLightmapLODs.blend",
     "lod0_export": "artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCliff_02_A.fbx",
@@ -104,5 +104,13 @@
     ],
     "allocation_or_VR_memory_accepted": false
   },
-  "current_baseline": "gates/mcp/cliff-lods-fresh-close-1/result.json"
+  "current_baseline": "gates/mcp/cliff-lods-fresh-close-1/result.json",
+  "allocation_review": "docs/audits/2026-09-09-beach-lightmap-source/README.md",
+  "beach_source": {
+    "path": "artifacts\\environment\\beach-lightmap-uv-v1",
+    "verified": true,
+    "native_verified": false,
+    "production_bound": false,
+    "allocation_accepted": false
+  }
 }

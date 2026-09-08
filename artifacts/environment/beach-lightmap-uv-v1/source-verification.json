@@ -1,0 +1,79 @@
+{
+  "status": "SOURCE_AND_FBX_PASS_NATIVE_PENDING",
+  "lods": [
+    {
+      "lod": 0,
+      "resolution": 2048,
+      "minimum_area_density": 4.97627046113438,
+      "minimum_directional_density": 4.727036586976307,
+      "padding": {
+        "status": "PASS",
+        "source_sha256": "77e9c79d2eaf53919f29ef60dcf8b6b01528d5dd4d7ff927f6c81ecf0279b789",
+        "resolution": 2048,
+        "required_padding_pixels": 4,
+        "charts": 1,
+        "boundary_edges": 927,
+        "candidate_boundary_pairs": 0,
+        "violating_boundary_pairs": 0,
+        "minimum_separation_pixels_capped_at_requirement": 4.0,
+        "method": "Exact shared mesh vertex plus UV endpoints define charts. Expanded bbox bins include all boundary pairs within the required gap; point-segment distances and segment crossings test distinct charts. Tolerance 1e-7 UV."
+      }
+    },
+    {
+      "lod": 1,
+      "resolution": 1024,
+      "minimum_area_density": 2.4729704345265473,
+      "minimum_directional_density": 2.3622306221815608,
+      "padding": {
+        "status": "PASS",
+        "source_sha256": "a307e1e6cf6cca3ebbfb7aac0cd85b1bf0857060f4342eedbe4af657f5246bc1",
+        "resolution": 1024,
+        "required_padding_pixels": 4,
+        "charts": 1,
+        "boundary_edges": 927,
+        "candidate_boundary_pairs": 0,
+        "violating_boundary_pairs": 0,
+        "minimum_separation_pixels_capped_at_requirement": 4.0,
+        "method": "Exact shared mesh vertex plus UV endpoints define charts. Expanded bbox bins include all boundary pairs within the required gap; point-segment distances and segment crossings test distinct charts. Tolerance 1e-7 UV."
+      }
+    },
+    {
+      "lod": 2,
+      "resolution": 512,
+      "minimum_area_density": 1.2146032143169194,
+      "minimum_directional_density": 1.1511445023326266,
+      "padding": {
+        "status": "PASS",
+        "source_sha256": "f9bbb14ca5fc243f5e4de88238f424b827ec9f80516df50d7674b2e776cb4559",
+        "resolution": 512,
+        "required_padding_pixels": 4,
+        "charts": 2,
+        "boundary_edges": 933,
+        "candidate_boundary_pairs": 0,
+        "violating_boundary_pairs": 0,
+        "minimum_separation_pixels_capped_at_requirement": 4.0,
+        "method": "Exact shared mesh vertex plus UV endpoints define charts. Expanded bbox bins include all boundary pairs within the required gap; point-segment distances and segment crossings test distinct charts. Tolerance 1e-7 UV."
+      }
+    },
+    {
+      "lod": 3,
+      "resolution": 256,
+      "minimum_area_density": 0.5833325099487517,
+      "minimum_directional_density": 0.5575789569743602,
+      "padding": {
+        "status": "PASS",
+        "source_sha256": "27016c8f4e13cf3b1481d362aa99f0b028bf543cde5564c5ed1000d58be1a516",
+        "resolution": 256,
+        "required_padding_pixels": 4,
+        "charts": 3,
+        "boundary_edges": 939,
+        "candidate_boundary_pairs": 0,
+        "violating_boundary_pairs": 0,
+        "minimum_separation_pixels_capped_at_requirement": 4.0,
+        "method": "Exact shared mesh vertex plus UV endpoints define charts. Expanded bbox bins include all boundary pairs within the required gap; point-segment distances and segment crossings test distinct charts. Tolerance 1e-7 UV."
+      }
+    }
+  ],
+  "production_bound": false,
+  "allocation_accepted": false
+}
