@@ -5,9 +5,9 @@
     "island_tree_02"
   ],
   "review_directory": "artifacts/environment/forest-source-review",
-  "source_cycles_used": 1,
+  "source_cycles_used": 2,
   "source_cycle_cap": 3,
-  "native_visual_cycles_used": 2,
+  "native_visual_cycles_used": 3,
   "native_visual_cycle_cap": 3,
   "scope": "Independent detailed broadleaf crown representation for the original coarse forest. Prior pine and coastal15-tree trials stay parked. Inspect source silhouette, leaf density and native material contract before a bounded original-tree replacement with current roots/routes. No broad rollout or AAA acceptance from source images.",
   "review": {
@@ -520,5 +520,216 @@
     "inspection_game_view": true,
     "fresh_audit": "gates/mcp/crown-policy-fresh-1/result.json",
     "fresh_finish": "gates/mcp/crown-policy-fresh-finish-1/result.json"
+  },
+  "far_canopy": {
+    "stage": "REJECTED_SOURCE",
+    "source_cycle": 2,
+    "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\environment\\coastal-crown-v1\\CoastalCrown.blend",
+    "source_sha256": "8bf55648b16716196eeed66fb7b0212b9443eb93523a464064ddeffc61da0e97",
+    "tile_pixels": 512,
+    "atlas_tiles": [
+      4,
+      2
+    ],
+    "grid": 16,
+    "source_alpha_clip": 0.42,
+    "views": [
+      "side0",
+      "side45",
+      "side90",
+      "side135",
+      "top"
+    ],
+    "far_only": true,
+    "triangles": 848,
+    "directory": "artifacts/environment/coastal-crown-far-v1",
+    "verdict": "Five intersecting masked cards produce dark centres, duplicate trunks and vertical fins in all three paired source views. Reject before native import. Keep source2/3, native2/3. Inspect installed Unreal ImpostorBaker hemisphere blend as the fallback; no new cap."
+  },
+  "impostor": {
+    "stage": "ARCHIVED_REJECTED",
+    "destination": "/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1",
+    "mesh": "/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/SM_CoastalCrown_Far",
+    "settings": {
+      "frames XY": 12,
+      "resolution": 2048,
+      "scene Capture Resolution": 512,
+      "impostor Type": "Upper Hemisphere Only",
+      "captureUsingGBuffer": false,
+      "orthographic": true,
+      "new Asset Path": "/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1",
+      "use Relative Path": false,
+      "new Asset Texture Prefix": "T_CrownFar",
+      "new Asset MIC Prefix": "MI_CrownFar",
+      "existingImpostorFoundBehavior": "Add New LOD",
+      "parallax Mode": "Single Sample Parallax",
+      "shading Model Override": "Two Sided Foliage",
+      "constant Roughness": 0.82,
+      "constant Specular": 0.25,
+      "subsurface Color": {
+        "r": 0.25,
+        "g": 0.25,
+        "b": 0.25,
+        "a": 1
+      },
+      "color Maps to Render": [
+        "BaseColor",
+        "Normal",
+        "Subsurface"
+      ],
+      "channel Packed Masks": [
+        {
+          "r": "Roughness",
+          "g": "Specular",
+          "b": "Metallic",
+          "a": "None"
+        }
+      ]
+    },
+    "scope": "Built-in hemisphere baker on a copy, with capture switches on copied materials for the fixed forward renderer. Saved near source/production map remain unchanged. Third native visual cycle is reserved for the rendered candidate.",
+    "native_facts": {
+      "mesh": "/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/SM_CoastalCrown_Far.SM_CoastalCrown_Far",
+      "near_render_buffers": [
+        {
+          "sha256": "9f0813262d329af9b9d164e1ffc27be7dc517b08ac759b5f7f2f27cc771d308c",
+          "sections": [
+            {
+              "vertices": 6538,
+              "indices": 32751,
+              "material_slot": 0
+            },
+            {
+              "vertices": 309263,
+              "indices": 720231,
+              "material_slot": 1
+            },
+            {
+              "vertices": 14122,
+              "indices": 23046,
+              "material_slot": 2
+            }
+          ],
+          "triangles": 258676
+        },
+        {
+          "sha256": "f93544c8c16608a0b010d93fae41952430a806888b3e039c0eeb6fcaa4fd10bd",
+          "sections": [
+            {
+              "vertices": 3946,
+              "indices": 18420,
+              "material_slot": 0
+            },
+            {
+              "vertices": 154618,
+              "indices": 360096,
+              "material_slot": 1
+            },
+            {
+              "vertices": 8307,
+              "indices": 11523,
+              "material_slot": 2
+            }
+          ],
+          "triangles": 130013
+        },
+        {
+          "sha256": "55622e53d6f96da14a0e4649906ecef3a3584ab1987d3050179fc618799b5d15",
+          "sections": [
+            {
+              "vertices": 2390,
+              "indices": 10236,
+              "material_slot": 0
+            },
+            {
+              "vertices": 77316,
+              "indices": 180048,
+              "material_slot": 1
+            },
+            {
+              "vertices": 7986,
+              "indices": 10980,
+              "material_slot": 2
+            }
+          ],
+          "triangles": 67088
+        },
+        {
+          "sha256": "c505b99c046ee81ad4b054c6a5256181331c2b559aa4c37668dd7da987709998",
+          "sections": [
+            {
+              "vertices": 1340,
+              "indices": 4911,
+              "material_slot": 0
+            },
+            {
+              "vertices": 30955,
+              "indices": 72093,
+              "material_slot": 1
+            },
+            {
+              "vertices": 7986,
+              "indices": 10980,
+              "material_slot": 2
+            }
+          ],
+          "triangles": 29328
+        }
+      ],
+      "last_render_buffers": {
+        "sha256": "071af52108d994a27102e41d3fd7b70c89679fc3a20424061f6bd74bbb8d33fb",
+        "sections": [
+          {
+            "vertices": 0,
+            "indices": 0,
+            "material_slot": 0
+          },
+          {
+            "vertices": 0,
+            "indices": 0,
+            "material_slot": 1
+          },
+          {
+            "vertices": 0,
+            "indices": 0,
+            "material_slot": 2
+          },
+          {
+            "vertices": 9,
+            "indices": 24,
+            "material_slot": 3
+          }
+        ],
+        "triangles": 8
+      },
+      "last_material": "/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/MI_CrownFar_SM_CoastalCrown_Far.MI_CrownFar_SM_CoastalCrown_Far",
+      "screens": [
+        1.0,
+        0.3499999940395355,
+        0.1599999964237213,
+        0.06499999761581421,
+        0.02199999988079071
+      ],
+      "assets": "[\"/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/M_Capture_Branches.M_Capture_Branches\", \"/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/M_Capture_Leaves.M_Capture_Leaves\", \"/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/M_Capture_Trunk.M_Capture_Trunk\", \"/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/MI_CrownFar_SM_CoastalCrown_Far.MI_CrownFar_SM_CoastalCrown_Far\", \"/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/SM_CoastalCrown_Far.SM_CoastalCrown_Far\", \"/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/T_CrownFar_SM_CoastalCrown_Far_BaseColor.T_CrownFar_SM_CoastalCrown_Far_BaseColor\", \"/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/T_CrownFar_SM_CoastalCrown_Far_Normal.T_CrownFar_SM_CoastalCrown_Far_Normal\", \"/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/T_CrownFar_SM_CoastalCrown_Far_PackedMasks_1.T_CrownFar_SM_CoastalCrown_Far_PackedMasks_1\", \"/Game/SeaplaneVR/Environment/CoastalCrown_Impostor_V1/T_CrownFar_SM_CoastalCrown_Far_Subsurface.T_CrownFar_SM_CoastalCrown_Far_Subsurface\"]"
+    },
+    "inspect_pid": 47172,
+    "original_game_view": false,
+    "native_archive": {
+      "file": "gates/crown-impostor/rejected-native-assets.zip",
+      "sha256": "1681c83635cfd46932746542615bb4676b78c6b1044597a06dc7b198c64a23f8",
+      "packages": {
+        "SeaplaneVR/Environment/CoastalCrown_Impostor_V1/MI_CrownFar_SM_CoastalCrown_Far.uasset": "2ce21cf13970027854a59d2d206dad008a2a19a25b1105d28e83bd1f907e7df7",
+        "SeaplaneVR/Environment/CoastalCrown_Impostor_V1/M_Capture_Branches.uasset": "03a90b7b7c66a412f1b53277613d56eaaf982e595168aabd96e4ce9960252889",
+        "SeaplaneVR/Environment/CoastalCrown_Impostor_V1/M_Capture_Leaves.uasset": "bb784ec992f21f84ba8be7ae36971e5868074cf657ce1804d5f689d0d9a11d17",
+        "SeaplaneVR/Environment/CoastalCrown_Impostor_V1/M_Capture_Trunk.uasset": "17e0e42cda0d82de3c1c1847fd417cbf0a405c225714cd1f97acdf000be862ab",
+        "SeaplaneVR/Environment/CoastalCrown_Impostor_V1/SM_CoastalCrown_Far.uasset": "61b1ea3122d9e06d4356f8bc78fc17b0c731e9e01efd11532acb45a2d3ac96a0",
+        "SeaplaneVR/Environment/CoastalCrown_Impostor_V1/T_CrownFar_SM_CoastalCrown_Far_BaseColor.uasset": "28f6eed893e688077252893c08c2d2740951505bca0396ba789b10208072cc39",
+        "SeaplaneVR/Environment/CoastalCrown_Impostor_V1/T_CrownFar_SM_CoastalCrown_Far_Normal.uasset": "e79a10f92707838e883fb5ad5023532846ff63c167643e72a98832da5dbbc72e",
+        "SeaplaneVR/Environment/CoastalCrown_Impostor_V1/T_CrownFar_SM_CoastalCrown_Far_PackedMasks_1.uasset": "e31abf348380b3d558b5cc7299008b5af8c4d3a4547eeca757a230150301cb85",
+        "SeaplaneVR/Environment/CoastalCrown_Impostor_V1/T_CrownFar_SM_CoastalCrown_Far_Subsurface.uasset": "d395cf3f25badebc6f0fce93b9cd392a899f628b9f8761dc65ba0e76ab59284b"
+      }
+    },
+    "verdict": "REJECTED",
+    "review": "All eight candidate views inspected, with three exact far-view baselines. Near views retain detailed geometry. At250m/500m the grove becomes conspicuously pale; overhead crowns wash out to yellow-white. Reject final native3/3, restore saved mesh and scale0.2, archive and remove nine unassigned trial assets via MCP. No cost/motion run on a failed visual candidate. Underlying capture/shading mismatch is not diagnosed.",
+    "restoration": "gates/mcp/crown-impostor-trial-restore-1/result.json",
+    "cleanup": "gates/mcp/crown-impostor-cleanup-1/result.json"
   }
 }

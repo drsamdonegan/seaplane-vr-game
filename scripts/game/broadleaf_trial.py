@@ -53,6 +53,10 @@ def candidate(p,plan,actor):
     return dict(actor=actor.get_path_name(),poses=poses,pose_errors=errors,materials=mats,bounds=G.instance_bounds(c,64,I),lod_triangles=[c.static_mesh.get_num_triangles(i) for i in range(4)],screen_sizes=list(U.get_editor_subsystem(U.StaticMeshEditorSubsystem).get_lod_screen_sizes(c.static_mesh)))
 
 def main(mode,run_id):
+    if mode.startswith('FAR_'):
+        spec=importlib.util.spec_from_file_location('_crown_far_trial',ROOT/'scripts/game/broadleaf_impostor_trial.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module.main(mode[4:],run_id)
+    if mode.startswith('IMP_'):
+        spec=importlib.util.spec_from_file_location('_crown_impostor',ROOT/'scripts/game/broadleaf_impostor.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module.main(mode[4:],run_id)
     if mode.startswith('DIST_'):
         spec=importlib.util.spec_from_file_location('_crown_distance',ROOT/'scripts/game/broadleaf_distance.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module.main(mode[5:],run_id)
     if mode.startswith('COST_'):

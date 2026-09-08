@@ -1,5 +1,7 @@
 # Environment status — updated 8 September 2026
 
+Latest: [distant canopy trial](2026-09-08-crown-far/README.md) is rejected and restored at native 3/3. The saved distance-policy improvement remains; forest-floor material and trunk contacts are next.
+
 **The environment is an improved prototype, still below the requested AAA quality.** Unreal
 is the sole playable runtime; Blender supplies assets. The seven photos define the visual
 style and rough lagoon/island form. Their dimensions are not acceptance measurements.

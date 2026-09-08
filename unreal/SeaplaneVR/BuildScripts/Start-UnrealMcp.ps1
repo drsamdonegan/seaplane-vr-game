@@ -3,7 +3,8 @@ param(
     [string]$EngineRoot,
     [ValidateSet(8000)][int]$Port = 8000,
     [string]$EvidenceDirectory,
-    [switch]$NoHmd
+    [switch]$NoHmd,
+    [switch]$ImpostorBaker
 )
 
 $ErrorActionPreference = "Stop"
@@ -44,6 +45,7 @@ $arguments = @(
 )
 if ($record) { $arguments += '-abslog="' + (Join-Path $evidenceRoot 'editor.log') + '"' }
 if ($NoHmd) { $arguments += '-nohmd' }
+if ($ImpostorBaker) { $arguments += '-EnablePlugins=ImpostorBaker' }
 
 Write-Host "Starting Unreal Editor: $editor"
 Write-Host "MCP endpoint: http://127.0.0.1:$Port/mcp"
