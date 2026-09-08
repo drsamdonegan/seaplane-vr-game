@@ -58,6 +58,8 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('READ_LIGHTMAP_UVS_'):
+        return module('_lightmap_uvs','scripts/game/read_lightmap_uvs.py').main(run_id,int(mode.rsplit('_',1)[1]))
     if mode=='READ_LIGHTING_READINESS':
         return module('_lighting_readiness','scripts/game/read_lighting_readiness.py').main(run_id)
     if mode=='READ_ROCK_GI':

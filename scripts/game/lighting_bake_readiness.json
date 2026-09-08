@@ -1,5 +1,5 @@
 {
-  "stage": "PREPARATION_REQUIRED",
+  "stage": "UV_REPAIR_REQUIRED",
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
   "inspection": "gates/mcp/lighting-readiness-1/result.json",
   "affected_components": "gates/lighting-readiness/affected.json",
@@ -11,7 +11,7 @@
   "minimum_cliff_texels_per_metre": 4,
   "original_bake_cycle_cap": 3,
   "bake_attempted_in_this_inspection": false,
-  "bake_history_reconciliation_required": true,
+  "bake_history_reconciliation_required": false,
   "preconditions": [
     "Measure current sector surface areas, assigned lightmap UV coverage, overlap and padding; select density from the existing plan requirement.",
     "Audit ten affected single-UV meshes; add a separate lightmap channel where necessary without changing material UV0 or source-matched normals and tangents.",
@@ -25,5 +25,23 @@
     "Fresh beach, pier, cliff and cockpit review for indirect fill, leaks, seams and LOD transitions.",
     "Current packaged runtime and PSVR2 stereo performance/comfort verification; an editor bake alone does not pass the full goal."
   ],
-  "AAA_accepted": false
+  "AAA_accepted": false,
+  "native_uv_batches": [
+    "gates/mcp/lightmap-uvs-0/result.json",
+    "gates/mcp/lightmap-uvs-1/result.json",
+    "gates/mcp/lightmap-uvs-2/result.json",
+    "gates/mcp/lightmap-uvs-3/result.json",
+    "gates/mcp/lightmap-uvs-4/result.json",
+    "gates/mcp/lightmap-uvs-5/result.json"
+  ],
+  "density_report": "gates/lightmap-preflight/density.json",
+  "historical_attempts_identified": 2,
+  "bake_attempts_remaining_conservatively": 1,
+  "historical_evidence": [
+    "tools/unreal_art/out/do_bake.json",
+    "tools/unreal_art/out/bake2.json",
+    "docs/ART_MATCH_GOAL.md"
+  ],
+  "history_note": "Two retired L_Island attempts are counted conservatively against the original cap3. Their booleans do not prove a usable bake; the second script ignores the build method return and reports savedFalse. No current-map bake has been attempted.",
+  "uv_repair_priority": "Inspect a derivative UV-only layout for SM_NAV_InteriorCliff_02_A with Blender MCP, preserving topology/positions/UV0/normals and existing UV1; compare packing and minimum density before rollout. Repair separate lightmap channels on the invalid pier assets. Keep source geometry, scene and lighting intact."
 }
