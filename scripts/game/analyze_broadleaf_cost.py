@@ -1,10 +1,12 @@
 """Summarize fixed240-frame native crown visibility comparisons."""
 from pathlib import Path
-import csv,hashlib,json,math,statistics
+import argparse,csv,hashlib,json,math,re,statistics
 ROOT=Path(__file__).resolve().parents[2]
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-receipt=json.loads((ROOT/'gates/mcp/broadleaf-cost-1/result.json').read_text())
+parser=argparse.ArgumentParser();parser.add_argument('--run',default='broadleaf-cost-1');args=parser.parse_args()
+assert re.fullmatch('(broadleaf-cost|crown-policy-cost)-[0-9]+',args.run)
+receipt=json.loads((ROOT/'gates/mcp'/args.run/'result.json').read_text())
 assert receipt['result']=='BROADLEAF_COST_PASS' and not receipt['restore_errors'] and not receipt['dirty_after']
 assert receipt['restored_camera']==receipt['original_camera'] and len(receipt['stages'])==6
 profiles=[]
@@ -26,5 +28,5 @@ for i in [0,2,4]:
     pair={v['visibility']:v for v in profiles[i:i+2]};assert set(pair)=={'enabled','disabled'}
     pairs.append({k:pair['enabled']['stats'][k]['median']-pair['disabled']['stats'][k]['median'] for k in keys})
 result=dict(scope=receipt['cost_scope'],runtime='RTX3070/D3D11/SM5 monoscopic WindowsEditor, screen percentage100; no stereo/native90 acceptance.',profiles=profiles,enabled_minus_disabled=pairs,enabled_gpu_medians_ms=[v['stats']['GPUTime']['median'] for v in profiles if v['visibility']=='enabled'])
-out=ROOT/'gates/forest-native/performance.json';assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n')
+out=ROOT/('gates/crown-distance/performance.json' if args.run.startswith('crown-policy') else 'gates/forest-native/performance.json');assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({k:v for k,v in result.items() if k!='profiles'},indent=2))

@@ -7,7 +7,7 @@
   "review_directory": "artifacts/environment/forest-source-review",
   "source_cycles_used": 1,
   "source_cycle_cap": 3,
-  "native_visual_cycles_used": 1,
+  "native_visual_cycles_used": 2,
   "native_visual_cycle_cap": 3,
   "scope": "Independent detailed broadleaf crown representation for the original coarse forest. Prior pine and coastal15-tree trials stay parked. Inspect source silhouette, leaf density and native material contract before a bounded original-tree replacement with current roots/routes. No broad rollout or AAA acceptance from source images.",
   "review": {
@@ -181,5 +181,344 @@
     "decision": "No broad rollout. Optimize distant geometry/LOD before expansion; preserve near geometry and saved partial. Basepass2.76-3.04ms, shadows2.43-2.44ms and prepass1.29ms contributions are measured. Actual per-instance selected LOD has not been identified."
   },
   "fresh_audit": "gates/mcp/broadleaf-forest-fresh-1/result.json",
-  "fresh_finish": "gates/mcp/broadleaf-forest-finish-1/result.json"
+  "fresh_finish": "gates/mcp/broadleaf-forest-finish-1/result.json",
+  "distance_policy": {
+    "stage": "SAVED",
+    "original_scale": 1.0,
+    "candidate_scale": 0.2,
+    "scope": "Second native cycle of current broadleaf campaign. Only64-crown HISM LOD distance scale changes; preserve mesh/material bytes, near source geometry, roots, routes and saved pines. Engine predicts transition distances11.46/25.08/61.73m at2038x788/FOV90; actual cluster selection requires native visual/motion evidence.",
+    "inspect_pid": 38416,
+    "baseline_policies": {
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_0.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_1.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_2.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_3.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_4.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_5.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_6.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_7.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_8.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_9.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_10.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_11.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_12.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_13.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_14.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_15.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_16.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_17.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_18.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_19.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_20.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_21.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_22.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_23.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_24.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_25.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_26.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_27.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_28.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_29.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_30.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_31.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_32.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_33.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_34.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_35.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_36.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_37.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_38.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_39.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_40.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_41.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_42.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_43.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_44.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_45.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_46.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_47.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_48.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_49.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_50.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_51.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_52.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_53.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_54.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_55.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_56.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_57.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_58.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_59.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_60.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_61.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_62.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_63.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_64.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_65.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_66.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_67.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_68.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_69.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_70.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_71.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_72.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_73.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_74.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_75.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      },
+      "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_76.HISM": {
+        "scale": 1.0,
+        "forced": 0
+      }
+    },
+    "original_game_view": false,
+    "visual_verdict": "IMPROVED",
+    "cost_verdict": "IMPROVED",
+    "visual_review": "Eight held views retain near trunks/leaves; overhead and80m views reduce pale fine noise and retain coherent green crowns.52 moving native captures30.46\u2013180m retained;12 spaced/transition-adjacent frames reviewed. First30m frame intersects/occludes with an original coarse crown and cannot prove an unobstructed near approach. Remaining reviewed frames keep whole crown silhouette. No continuous video or stereo smoothness claim.",
+    "motion_run": "crown-policy-motion-1",
+    "cost_run": "crown-policy-cost-1",
+    "cost_gpu_visible_minus_hidden_ms": [
+      1.4945,
+      1.58415,
+      1.5186
+    ],
+    "whole_scene_gpu_ms": [
+      15.7486,
+      15.851,
+      15.7911
+    ],
+    "cost_review": "About75percent lower incremental64-crown cost than prior6.32\u20136.37ms. Same held80m/2038x788/D3D11SM5/RTX3070/screen100 visibility-pair protocol, separate editor process. Still no wholeforest or native90/stereo acceptance. CurrentLOD3 has29328triangles; fullforest requires a substantially cheaper farther representation.",
+    "saved_receipt": "gates/mcp/crown-policy-save-1/result.json",
+    "save_pid": 38416,
+    "inspection_game_view": true,
+    "fresh_audit": "gates/mcp/crown-policy-fresh-1/result.json",
+    "fresh_finish": "gates/mcp/crown-policy-fresh-finish-1/result.json"
+  }
 }

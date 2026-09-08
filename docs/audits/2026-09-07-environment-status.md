@@ -4,6 +4,8 @@
 is the sole playable runtime; Blender supplies assets. The seven photos define the visual
 style and rough lagoon/island form. Their dimensions are not acceptance measurements.
 
+The [saved grove LOD policy](2026-09-08-crown-distance/README.md) now reduces the64-tree80m contribution to1.49–1.58ms while retaining reviewed close detail and distant silhouette. Source1/3/native2/3,336actors/1265packages, all1264non-map bytes preserved; fresh native policy persistence passes. A substantially cheaper far representation is still needed before broader forest replacement. Earlier first-cycle costs below retain their historical scope.
+
 Latest saved checkpoint: the [coastal broadleaf grove](2026-09-08-broadleaf-forest/README.md) replaces64 coarse original trees with detailed branching trunks and individual leaves. Native cycle1/3 is saved and fresh-verified:336actors/1265packages, all1250previous non-map packages preserved. The64 saved corrected pines remain. This improves close detail, but the new grove adds6.32–6.37ms at the held80m desktop view (whole scene20.61–20.64ms), so wider rollout is deferred for a cheaper distant representation. Pale/noisy distant foliage, repeated forms and poor ground integration remain. Source/import/fresh checks pass; stereo/native90 and AAA acceptance do not.
 
 Earlier checkpoints follow in their original scope.

@@ -1,5 +1,7 @@
 # Coastal broadleaf grove — 8 September 2026
 
+Latest: the [second-cycle LOD policy](../2026-09-08-crown-distance/README.md) lowers the grove's80m contribution to1.49–1.58ms and is fresh-verified. This page retains the first source/placement checkpoint and its original cost evidence.
+
 **64 coarse forest trees now have textured branching trunks and individual leaves. This is a saved partial visual improvement, with a significant rendering-cost limitation.** The rest of the island remains below the user's AAA target. Source cycle1/3 and native visual cycle1/3 are used; no full-forest rollout is accepted.
 
 The grove replaces64 original CanopyNormals trees around [8000,-23000]cm. Existing roots, quaternions and native heights (6.235–12.173m) are preserved. The saved64 corrected pines and all other scene observations remain unchanged. One new render-only HISM brings the world to336 actors; fourteen prepared assets bring Content to1265 packages. All1250 previous non-map packages and six unrelated tracked edits are byte-identical. The map is now `26476ddfa8451beb9dcd5fa486e64826f291b3d2786846f5847908ec73b6a763`.

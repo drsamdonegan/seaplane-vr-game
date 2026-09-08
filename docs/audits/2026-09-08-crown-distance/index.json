@@ -1,0 +1,938 @@
+{
+  "result": "SAVED_BROADLEAF_POLICY_2_OF_3",
+  "source_cycles": 1,
+  "native_visual_cycles": 2,
+  "actors": 336,
+  "packages": 1265,
+  "unchanged_nonmap_packages": 1264,
+  "files": {
+    "artifacts/environment/coastal-crown-v1/manifest.json": {
+      "bytes": 4391,
+      "sha256": "1accd53640470082a7aaa808c69aee5d1bfbebf0b980a0cd93b1adda775f2b09"
+    },
+    "gates/crown-distance/auto-1.json": {
+      "bytes": 207,
+      "sha256": "580875b847e840607e866bbbb9c7ddd9bca548510ddc187f4432bef1216b79e9"
+    },
+    "gates/crown-distance/candidate-2/aerial-warmup.json": {
+      "bytes": 380,
+      "sha256": "435b7fd6a170ec588351f4c4498d140e6cbfb9ef5743d9412626abb63d34fd48"
+    },
+    "gates/crown-distance/candidate-2/aerial.json": {
+      "bytes": 458,
+      "sha256": "69185bd0ee1591a7a0ab60a1d0a5e63f3471849c4c8584cd5a29d17ac07c5402"
+    },
+    "gates/crown-distance/candidate-2/aerial.png": {
+      "bytes": 2161361,
+      "sha256": "33971d1e65a84bb550b6e5874cce47e366353f7a82e145fd1e1c3db3a3154191"
+    },
+    "gates/crown-distance/candidate-2/beach-warmup.json": {
+      "bytes": 382,
+      "sha256": "4e215a005941b4ab113c915f7a24053227667a826889752f822910fa715d4f8d"
+    },
+    "gates/crown-distance/candidate-2/beach.json": {
+      "bytes": 460,
+      "sha256": "368b366c37ef78b477f85952b47e7d9ad32892c57044e84c347b4830a8b9f71e"
+    },
+    "gates/crown-distance/candidate-2/beach.png": {
+      "bytes": 2717682,
+      "sha256": "82b493809e5f96917940205e42efecd99f48143de67c43d80c5fb8627cc3a693"
+    },
+    "gates/crown-distance/candidate-2/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0efb9390732df38b5dac1d409a951673f5541a03e7c050bce89dfea12eaa61f3"
+    },
+    "gates/crown-distance/candidate-2/crown-distance-warmup.json": {
+      "bytes": 347,
+      "sha256": "2291038a128cc4f042703b8bd8baab3f0d6c9e9bf615625acf5b187c15116b91"
+    },
+    "gates/crown-distance/candidate-2/crown-distance.json": {
+      "bytes": 425,
+      "sha256": "fb3ec316044aed9592af9f5e9fcf058cfda11f3900d08291cef97715909ce18d"
+    },
+    "gates/crown-distance/candidate-2/crown-distance.png": {
+      "bytes": 2308624,
+      "sha256": "41daf3257e6620a3ba3e5f7e6e66e6e9c951e19f0416d4c216b01272e3712422"
+    },
+    "gates/crown-distance/candidate-2/crown-edge-warmup.json": {
+      "bytes": 374,
+      "sha256": "9d821f52e08fec33f8553c2304cfcb8d8459a490ebff56ce3d17e658268dbe9f"
+    },
+    "gates/crown-distance/candidate-2/crown-edge.json": {
+      "bytes": 452,
+      "sha256": "7c0029f5d6f6d0dacbd076f010d7228462226b7e8e183dde81e109fdade7a708"
+    },
+    "gates/crown-distance/candidate-2/crown-edge.png": {
+      "bytes": 3313224,
+      "sha256": "748a01892220bd4eed01d5df0d2a9457e88445190451b43600b775f820676474"
+    },
+    "gates/crown-distance/candidate-2/crown-near-warmup.json": {
+      "bytes": 375,
+      "sha256": "9d0d03359a6a6f8d08610aeede8f3424a0f367759e2adb5faaf1e69f5ca3658d"
+    },
+    "gates/crown-distance/candidate-2/crown-near.json": {
+      "bytes": 453,
+      "sha256": "5f1d0457946a1e2701e781363ceec4c4cb7647bd57d9c771cca36a0080dc1e7b"
+    },
+    "gates/crown-distance/candidate-2/crown-near.png": {
+      "bytes": 3447333,
+      "sha256": "ac8f6893901c4365c509d8e018a28e3c03538fb60750c612a620d3302080a87e"
+    },
+    "gates/crown-distance/candidate-2/crown-overhead-warmup.json": {
+      "bytes": 367,
+      "sha256": "97c4b1e5321aab740d6e5595b2366d982e0f7f63db38d5b38df39cd850c18f1d"
+    },
+    "gates/crown-distance/candidate-2/crown-overhead.json": {
+      "bytes": 445,
+      "sha256": "a7cacfd187d2f996b7258ed35346fad8f510effe015c5dc9d03e5bd90196f856"
+    },
+    "gates/crown-distance/candidate-2/crown-overhead.png": {
+      "bytes": 3498823,
+      "sha256": "e4edcf34c9481ac4d043695b0843c3ee814d13e323eee18f8c7d29d91670631f"
+    },
+    "gates/crown-distance/candidate-2/exterior-warmup.json": {
+      "bytes": 350,
+      "sha256": "0c97bc9581e0b2219a28111eb2dc64d7457c392cea0f335b1af2183b12545ea2"
+    },
+    "gates/crown-distance/candidate-2/exterior.json": {
+      "bytes": 428,
+      "sha256": "9fc9fb1c6e42d2bbc3cab5ea8f8e81e43b713d5b2a684d7210cc43b1696e70a2"
+    },
+    "gates/crown-distance/candidate-2/exterior.png": {
+      "bytes": 1484718,
+      "sha256": "ececca268566e30a37e1dd720e114ad48ddb9f432c17d45455c886ce4bf0d9f8"
+    },
+    "gates/crown-distance/candidate-2/pier-warmup.json": {
+      "bytes": 382,
+      "sha256": "46e4fb07115a41bbc0d23ae6a629786098ba56455f6b90edeff13dbd49a26ffc"
+    },
+    "gates/crown-distance/candidate-2/pier.json": {
+      "bytes": 460,
+      "sha256": "d18c9b70a5aa053f81e9ea4d035ad3ca02bae27c5f3889c512677a00eb5c1729"
+    },
+    "gates/crown-distance/candidate-2/pier.png": {
+      "bytes": 2870508,
+      "sha256": "f52fabbbb6fe9e4e1c3c6e8b220be7083eebdf0154e1feed5739ac464943b7f2"
+    },
+    "gates/crown-distance/control-views.json": {
+      "bytes": 1500,
+      "sha256": "3029a56095792c3ef4ea00b0859868f8b06950c6daca50568f754049af546d16"
+    },
+    "gates/crown-distance/cost-start-1.json": {
+      "bytes": 184,
+      "sha256": "63853a00decf82a3cd0228ba0bc81c0808e447fadc753840b6fec3871898124c"
+    },
+    "gates/crown-distance/description.json": {
+      "bytes": 51738,
+      "sha256": "c1956a1120223dfd8d03c80019532ea5fbd78afb6b455f478742c07a996e3522"
+    },
+    "gates/crown-distance/editor-1/close-request.json": {
+      "bytes": 223,
+      "sha256": "e94e6df9323633167eec21aa5c777c796f4e2fbfc962348e4166329e558d2ab3"
+    },
+    "gates/crown-distance/editor-1/editor-process.json": {
+      "bytes": 843,
+      "sha256": "66141f5900f892a996c67e589237394a4892a408062397326cd750ef3fcb01ef"
+    },
+    "gates/crown-distance/editor-1/editor.log": {
+      "bytes": 423745,
+      "sha256": "52dba085592879a5626351672051be1fca221b57d844c66c5162456584ab01b2"
+    },
+    "gates/crown-distance/editor-2/close-request.json": {
+      "bytes": 223,
+      "sha256": "5aaf1af00a9dd1ce1f1befc5029681b5b001dc2657484bd0572b625e51e83051"
+    },
+    "gates/crown-distance/editor-2/editor-process.json": {
+      "bytes": 843,
+      "sha256": "484ae63c7b51071543ee73887d982ea0384d7c2f4ee962dc7f043ed317c17eff"
+    },
+    "gates/crown-distance/editor-2/editor.log": {
+      "bytes": 325441,
+      "sha256": "ba1241c41ee2753802d051dc5a01c022f794800d8118062367d5c72b44373fbd"
+    },
+    "gates/crown-distance/engine-sources.json": {
+      "bytes": 678,
+      "sha256": "fefcb91065dc2830dbf01761a3653d427fe9c014da2b225d74297a935c1e2070"
+    },
+    "gates/crown-distance/fresh/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0a3ab57d7f129747339d55fc5b0f611739da2061a12dad5cbf1724a932550701"
+    },
+    "gates/crown-distance/fresh/crown-distance-warmup.json": {
+      "bytes": 347,
+      "sha256": "2291038a128cc4f042703b8bd8baab3f0d6c9e9bf615625acf5b187c15116b91"
+    },
+    "gates/crown-distance/fresh/crown-distance.json": {
+      "bytes": 425,
+      "sha256": "fb3ec316044aed9592af9f5e9fcf058cfda11f3900d08291cef97715909ce18d"
+    },
+    "gates/crown-distance/fresh/crown-distance.png": {
+      "bytes": 2308866,
+      "sha256": "ec4d23d8e68565278124fbef383d5541b63666f2785889e355acb7186d810884"
+    },
+    "gates/crown-distance/fresh/crown-edge-warmup.json": {
+      "bytes": 374,
+      "sha256": "9d821f52e08fec33f8553c2304cfcb8d8459a490ebff56ce3d17e658268dbe9f"
+    },
+    "gates/crown-distance/fresh/crown-edge.json": {
+      "bytes": 452,
+      "sha256": "7c0029f5d6f6d0dacbd076f010d7228462226b7e8e183dde81e109fdade7a708"
+    },
+    "gates/crown-distance/fresh/crown-edge.png": {
+      "bytes": 3313169,
+      "sha256": "0efc9ce58e0ef052b94dfdf68c14fe875b0c3b5da284a5b43d186c60f8f97114"
+    },
+    "gates/crown-distance/fresh-audit-1.json": {
+      "bytes": 205,
+      "sha256": "9791a39b813db45d1bf8ef5457f031ab44bc0e5d5c0ed1f11a687d95d35fa937"
+    },
+    "gates/crown-distance/fresh-description.json": {
+      "bytes": 51738,
+      "sha256": "c1956a1120223dfd8d03c80019532ea5fbd78afb6b455f478742c07a996e3522"
+    },
+    "gates/crown-distance/fresh-finish-1.json": {
+      "bytes": 220,
+      "sha256": "79e21998ece6812df65ba0a7095e9568b9efe06ab9c9e08a8322efc6a9b8e9c3"
+    },
+    "gates/crown-distance/fresh-toolsets.txt": {
+      "bytes": 13063,
+      "sha256": "b174c56fdeda9f39fd3973b4a0efe8d0a6e2a9a17461e3fd2b53d37674de9cc4"
+    },
+    "gates/crown-distance/fresh-view-1.json": {
+      "bytes": 216,
+      "sha256": "cec9db7db5ff7dfc109167cb5a8349e0602f38945fdadab0364a5591fed27aa5"
+    },
+    "gates/crown-distance/inspect-1.json": {
+      "bytes": 213,
+      "sha256": "dce130b89732730e3a0df3a84764edd904b9a5f9ba73d32cb140be2ed08713b2"
+    },
+    "gates/crown-distance/last/camera-before.json": {
+      "bytes": 234,
+      "sha256": "0a3ab57d7f129747339d55fc5b0f611739da2061a12dad5cbf1724a932550701"
+    },
+    "gates/crown-distance/last/crown-distance-warmup.json": {
+      "bytes": 347,
+      "sha256": "2291038a128cc4f042703b8bd8baab3f0d6c9e9bf615625acf5b187c15116b91"
+    },
+    "gates/crown-distance/last/crown-distance.json": {
+      "bytes": 425,
+      "sha256": "fb3ec316044aed9592af9f5e9fcf058cfda11f3900d08291cef97715909ce18d"
+    },
+    "gates/crown-distance/last/crown-distance.png": {
+      "bytes": 2309828,
+      "sha256": "c6df95f83c4ce3593b4f0dd397d547c5fbf24ac86bcf950e6854cfd1061ae105"
+    },
+    "gates/crown-distance/last/crown-overhead-warmup.json": {
+      "bytes": 367,
+      "sha256": "97c4b1e5321aab740d6e5595b2366d982e0f7f63db38d5b38df39cd850c18f1d"
+    },
+    "gates/crown-distance/last/crown-overhead.json": {
+      "bytes": 445,
+      "sha256": "a7cacfd187d2f996b7258ed35346fad8f510effe015c5dc9d03e5bd90196f856"
+    },
+    "gates/crown-distance/last/crown-overhead.png": {
+      "bytes": 3478968,
+      "sha256": "d13f263cfbe83a7a272bc1c847b5a32c15f46624d7ddee8d92363159e57a3ee6"
+    },
+    "gates/crown-distance/last-1.json": {
+      "bytes": 207,
+      "sha256": "01c921490b2d3b42081457300e044e986f04500dec226bc1ebf1626adcb55d6e"
+    },
+    "gates/crown-distance/motion-host-1.txt": {
+      "bytes": 601,
+      "sha256": "e6162928bb63baced99b4e0d410cfa3a3f545c3025c3ff332409c718b52ab695"
+    },
+    "gates/crown-distance/performance.json": {
+      "bytes": 23857,
+      "sha256": "d8d2dfbea94cc3a4f0a055f40c74f04bb831f0a45f2a0c3e61c5d97357a9a8f1"
+    },
+    "gates/crown-distance/policy-apply-1.json": {
+      "bytes": 205,
+      "sha256": "36487149f77288f869500d0cd6a9a1d7d5d3a6149d882459d80843f6bb8132c4"
+    },
+    "gates/crown-distance/policy-check-1.json": {
+      "bytes": 205,
+      "sha256": "aeea9923849acaf124cb6b02f33bd0919357beb068fc2949b3b3b1ca74f5af4e"
+    },
+    "gates/crown-distance/policy-finish-1.json": {
+      "bytes": 214,
+      "sha256": "ef8b2fa6b63bd6c90426f93482e322879b11472baebca313494c4fb0f6388f3c"
+    },
+    "gates/crown-distance/policy-inspect-1.json": {
+      "bytes": 216,
+      "sha256": "65d1913922ca7921384089c4ba3650b71cbcb86fb7ddd6a692ed25c0475d3190"
+    },
+    "gates/crown-distance/policy-save-1.json": {
+      "bytes": 203,
+      "sha256": "d09a83f222cf53cddb1697f25321ad7eee244ea110b7ee98252c03f80c279777"
+    },
+    "gates/crown-distance/process-exits.json": {
+      "bytes": 701,
+      "sha256": "e79817a7ca4f6f271ca8f231b001a1735b76691c8ead5605ed16a9c8278bd395"
+    },
+    "gates/crown-distance/toolsets.txt": {
+      "bytes": 13063,
+      "sha256": "da0954b9adeec7d57389d44f4960629bccc8f00e079011959d035f429e9620a2"
+    },
+    "gates/forest-native/performance.json": {
+      "bytes": 23827,
+      "sha256": "5010ec1a301e3e9d7235db7004005021c29308ebb7d458a983566c980117b897"
+    },
+    "gates/forest-native/views.json": {
+      "bytes": 5847,
+      "sha256": "6a3b4b48bdf28505128c567146a0e5608056b596bebde2ca33c86648f48b8678"
+    },
+    "gates/mcp/broadleaf-forest-save-1/result.json": {
+      "bytes": 192900,
+      "sha256": "8762a93f7c6ef0d5fa8b4bdba4d99e22e8a1cf4f73d21ba5e7625b04e75e00c7"
+    },
+    "gates/mcp/broadleaf-forest-save-1/world-after.json.gz": {
+      "bytes": 1844360,
+      "sha256": "0f4dd1e7e6c1d117d81f1829d95d81d4a4c8f7f304471697077a6fa02495ddbd"
+    },
+    "gates/mcp/crown-distance-auto-1/result.json": {
+      "bytes": 243,
+      "sha256": "6bf9aa03b96d38cdbb3a70b99dd9412ddaebb537c3fced1c237c79907569f308"
+    },
+    "gates/mcp/crown-distance-auto-1/world-after.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-distance-auto-1/world-before.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-distance-inspect-1/result.json": {
+      "bytes": 20911,
+      "sha256": "f94eb0182ac239da85f396d261d009e68c0f220e73793f75963cb37f9f12f3b0"
+    },
+    "gates/mcp/crown-distance-inspect-1/world-after.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-distance-inspect-1/world-before.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-distance-last-1/result.json": {
+      "bytes": 243,
+      "sha256": "e043331afe83476bf55655cd2099b48d456aeaa8724c964e101328b9aac72dbf"
+    },
+    "gates/mcp/crown-distance-last-1/world-after.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-distance-last-1/world-before.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-apply-1/result.json": {
+      "bytes": 216408,
+      "sha256": "45f1ffb1fc2ffcbd1c5efc3df107d9e95b28d32a10b332f6b8807898882f4046"
+    },
+    "gates/mcp/crown-policy-apply-1/world-after.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-apply-1/world-before.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-check-1/result.json": {
+      "bytes": 216424,
+      "sha256": "300f4c998cf1389cb5aa0f294313a20855ee39c461322d34ef817ce84070120b"
+    },
+    "gates/mcp/crown-policy-check-1/world-after.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-check-1/world-before.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-cost-1/result.json": {
+      "bytes": 1843679,
+      "sha256": "3692218c93fba530c05c03464b49511ba214b21c50566df5ce38326725e90e82"
+    },
+    "gates/mcp/crown-policy-cost-1/world-after.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-cost-1/world-before.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-finish-1/result.json": {
+      "bytes": 216440,
+      "sha256": "f504e626c9d87d2ab4af004f8d6d1dc1c8b22273e54b93c2bc122278033ea17f"
+    },
+    "gates/mcp/crown-policy-finish-1/world-after.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-finish-1/world-before.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-fresh-1/result.json": {
+      "bytes": 216424,
+      "sha256": "dd10c1036771f2d0db0ebd73faed1ba7c991fba5c12669dfcf53a0aa48bc8af4"
+    },
+    "gates/mcp/crown-policy-fresh-1/world-after.json.gz": {
+      "bytes": 1844359,
+      "sha256": "49e7b532467543b48f2df8a46c196888082ee129bf10ba3e4fd450afea0afcf2"
+    },
+    "gates/mcp/crown-policy-fresh-1/world-before.json.gz": {
+      "bytes": 1844359,
+      "sha256": "49e7b532467543b48f2df8a46c196888082ee129bf10ba3e4fd450afea0afcf2"
+    },
+    "gates/mcp/crown-policy-fresh-finish-1/result.json": {
+      "bytes": 216440,
+      "sha256": "f44afc280a7b93ae4a335058c58269ed49a2e310ba9d6bc6d5271208766a60b3"
+    },
+    "gates/mcp/crown-policy-fresh-finish-1/world-after.json.gz": {
+      "bytes": 1844359,
+      "sha256": "49e7b532467543b48f2df8a46c196888082ee129bf10ba3e4fd450afea0afcf2"
+    },
+    "gates/mcp/crown-policy-fresh-finish-1/world-before.json.gz": {
+      "bytes": 1844359,
+      "sha256": "49e7b532467543b48f2df8a46c196888082ee129bf10ba3e4fd450afea0afcf2"
+    },
+    "gates/mcp/crown-policy-fresh-view-1/result.json": {
+      "bytes": 216436,
+      "sha256": "aea778b351388a8da0f09cc8e8ec94290640e49768a70ae2618d07995629548c"
+    },
+    "gates/mcp/crown-policy-fresh-view-1/world-after.json.gz": {
+      "bytes": 1844359,
+      "sha256": "49e7b532467543b48f2df8a46c196888082ee129bf10ba3e4fd450afea0afcf2"
+    },
+    "gates/mcp/crown-policy-fresh-view-1/world-before.json.gz": {
+      "bytes": 1844359,
+      "sha256": "49e7b532467543b48f2df8a46c196888082ee129bf10ba3e4fd450afea0afcf2"
+    },
+    "gates/mcp/crown-policy-inspect-1/result.json": {
+      "bytes": 216394,
+      "sha256": "8f286507c53df18e555ba5507fb94926e42d4467ee5f90ce755abce6220f5cd8"
+    },
+    "gates/mcp/crown-policy-inspect-1/world-after.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-inspect-1/world-before.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-motion-1/capture-times.json": {
+      "bytes": 23755,
+      "sha256": "6695898b004346e229fa7bee721816eeb9dc40c3a81ef59bc8f4aa739ada3a33"
+    },
+    "gates/mcp/crown-policy-motion-1/native-000.json": {
+      "bytes": 372,
+      "sha256": "985a7d9b50d10a9011080f91c572cc658d56d9f22948ea1ffec9c270be3275d2"
+    },
+    "gates/mcp/crown-policy-motion-1/native-000.png": {
+      "bytes": 2790603,
+      "sha256": "6cc0ea86b127471ad484586799971b2958b314215180872708814e7bfb783b1c"
+    },
+    "gates/mcp/crown-policy-motion-1/native-001.json": {
+      "bytes": 373,
+      "sha256": "de1ffb68b17b3ddfbd2bfafd4f9c4b845d6ebd118e77ac03ed66758188cc9fff"
+    },
+    "gates/mcp/crown-policy-motion-1/native-001.png": {
+      "bytes": 3107110,
+      "sha256": "9ac60937ef502a65be8fe6217d4fb102ab0d09ca09e2713ed98153337f4c2073"
+    },
+    "gates/mcp/crown-policy-motion-1/native-002.json": {
+      "bytes": 372,
+      "sha256": "ae787a7c61d37ef12a0de99c69c8b9bdd366e3e3b47cb3c2a73fbc0f1e9be1bf"
+    },
+    "gates/mcp/crown-policy-motion-1/native-002.png": {
+      "bytes": 2878510,
+      "sha256": "49d24388bfd8d95981b85c0e9159eb50eade704067cff84ac571e65c6d4b8b68"
+    },
+    "gates/mcp/crown-policy-motion-1/native-003.json": {
+      "bytes": 372,
+      "sha256": "8df6c926011add10f23d7658d896dc4b855e8d6da863de1502a53e5e2a9c07c7"
+    },
+    "gates/mcp/crown-policy-motion-1/native-003.png": {
+      "bytes": 2529336,
+      "sha256": "73cdf045dad8f76586c8eeb3be848688602d0c8182c2a3f17dfdfaf18f269a38"
+    },
+    "gates/mcp/crown-policy-motion-1/native-004.json": {
+      "bytes": 372,
+      "sha256": "ff2e41225905c863638d99e458e61fefe7d151e33a0c03d60baa2c2bde6c9d44"
+    },
+    "gates/mcp/crown-policy-motion-1/native-004.png": {
+      "bytes": 2357313,
+      "sha256": "5f8540bde64b926d96f9c35f0dd417193a87b31d068a1c45f0a88dca8e8616cf"
+    },
+    "gates/mcp/crown-policy-motion-1/native-005.json": {
+      "bytes": 372,
+      "sha256": "264d6fbf19d4cb0f11ec4018f0f93ce57d22d320295d15dbdae18a2283956e3b"
+    },
+    "gates/mcp/crown-policy-motion-1/native-005.png": {
+      "bytes": 2306785,
+      "sha256": "fbd9779cce09c9ba6ef9617a21e4bcb3f04cf8cde81ced43fa18abe5cf4e964c"
+    },
+    "gates/mcp/crown-policy-motion-1/native-006.json": {
+      "bytes": 371,
+      "sha256": "a2c7f8f47ae72d04d9bd97f1bc8874f0985cece1cd553059750f604c8f1fcb7d"
+    },
+    "gates/mcp/crown-policy-motion-1/native-006.png": {
+      "bytes": 2256432,
+      "sha256": "226d3febeca4b07d59028bd017997f1e7d6edd75a09164cd889dd07f8f1c7d0f"
+    },
+    "gates/mcp/crown-policy-motion-1/native-007.json": {
+      "bytes": 369,
+      "sha256": "8892f84294fcc19d22fdfc801fc1e13e9caf18226304564b48d812631190013c"
+    },
+    "gates/mcp/crown-policy-motion-1/native-007.png": {
+      "bytes": 2228253,
+      "sha256": "a8aa984af50a296f592c1158f864ac52ec520da4fdcdadd263835e681ae0153c"
+    },
+    "gates/mcp/crown-policy-motion-1/native-008.json": {
+      "bytes": 371,
+      "sha256": "b0e2a4d8a6ebfb4da7a22ae520cc94f4afe8a87292afcc4c960dcc47f9e119bb"
+    },
+    "gates/mcp/crown-policy-motion-1/native-008.png": {
+      "bytes": 2223523,
+      "sha256": "14ac6010e082db4e1be212eae8b310c0f338e70d33557ba69b9b740ae2261f0a"
+    },
+    "gates/mcp/crown-policy-motion-1/native-009.json": {
+      "bytes": 371,
+      "sha256": "aafddccb58db955e34f0c1d2f57cdfde2afa3d42df8c01d89ac4e85af92edc6a"
+    },
+    "gates/mcp/crown-policy-motion-1/native-009.png": {
+      "bytes": 2222181,
+      "sha256": "000b84e995632b2932aaf151f5baff3916cb06ac1cc45e85261913a9007a1c22"
+    },
+    "gates/mcp/crown-policy-motion-1/native-010.json": {
+      "bytes": 371,
+      "sha256": "c58e50cd0da94f6c6d080824740666db5f7ed0601b491637dd842434796d5a04"
+    },
+    "gates/mcp/crown-policy-motion-1/native-010.png": {
+      "bytes": 2220933,
+      "sha256": "f28e935f9b4fa03dd40a34b3ad5ed7b1e7e163059022f2c58ec7ba4454685470"
+    },
+    "gates/mcp/crown-policy-motion-1/native-011.json": {
+      "bytes": 371,
+      "sha256": "6516ac23a3f2ba58b4cdbcccec1c00e772899129e1f89f485a4845fcdbf4f1ac"
+    },
+    "gates/mcp/crown-policy-motion-1/native-011.png": {
+      "bytes": 2219248,
+      "sha256": "8c08f82ad8dd90df3427c30532ede9077337d1998788f98c712af2c5144dd747"
+    },
+    "gates/mcp/crown-policy-motion-1/native-012.json": {
+      "bytes": 372,
+      "sha256": "4ee0f9e83c5048988f37be618c792ad77d5e8a63f0c185407f402daab42061b5"
+    },
+    "gates/mcp/crown-policy-motion-1/native-012.png": {
+      "bytes": 2231648,
+      "sha256": "dc8a1fbd36a45bb69277212f0ec69fa4f74ec8965bb4d230de039d72bfabc2ec"
+    },
+    "gates/mcp/crown-policy-motion-1/native-013.json": {
+      "bytes": 373,
+      "sha256": "40424ec8e08d7fd54dd35bb2092b9dc4fd936ac444ece6307c6e08daea0fc9d2"
+    },
+    "gates/mcp/crown-policy-motion-1/native-013.png": {
+      "bytes": 2246524,
+      "sha256": "2a83ae92fb60f3fbee607800b8bd1724c460a55679b134775d058aa89c7144c1"
+    },
+    "gates/mcp/crown-policy-motion-1/native-014.json": {
+      "bytes": 371,
+      "sha256": "44cbad5a416d192e46ec05ec28a921881210aaed9a28ae5bde11e769f8bac319"
+    },
+    "gates/mcp/crown-policy-motion-1/native-014.png": {
+      "bytes": 2261030,
+      "sha256": "2943de44f3e32e7e1cb3694ee61837b874094e491ba358dde0f9c602d1caf375"
+    },
+    "gates/mcp/crown-policy-motion-1/native-015.json": {
+      "bytes": 372,
+      "sha256": "aac3795639f34b657406d7b0f2731f87119fd028756ec421b1bab9eec4b60b18"
+    },
+    "gates/mcp/crown-policy-motion-1/native-015.png": {
+      "bytes": 2289704,
+      "sha256": "f78c0ba821bab3670afbef028d09147feacf8687d32d77c9880c43e9296875e9"
+    },
+    "gates/mcp/crown-policy-motion-1/native-016.json": {
+      "bytes": 372,
+      "sha256": "475fa1d1341c9bc037cb19f82336296b8026d7b52cfafeebe37fce0899aee2e5"
+    },
+    "gates/mcp/crown-policy-motion-1/native-016.png": {
+      "bytes": 2308627,
+      "sha256": "774d757a6757e8984d10c21145c83f301015a852ab76f5ca8b16db0d02c91a44"
+    },
+    "gates/mcp/crown-policy-motion-1/native-017.json": {
+      "bytes": 372,
+      "sha256": "e0bc20812175ada668a14a6e99ac1f9ca6ed545eac24820dec3b7dc1c645ec09"
+    },
+    "gates/mcp/crown-policy-motion-1/native-017.png": {
+      "bytes": 2302720,
+      "sha256": "b32657430c4092b9a71ba47d0e10514db68ac6d957e96a7a0baf0e5fc05459a2"
+    },
+    "gates/mcp/crown-policy-motion-1/native-018.json": {
+      "bytes": 370,
+      "sha256": "e5b6fc12de4ae86c0c16cf9dfb69b21f0a3fd8ab264cd38b4283d0521b9a2123"
+    },
+    "gates/mcp/crown-policy-motion-1/native-018.png": {
+      "bytes": 2300548,
+      "sha256": "f2462b9fcf79d29757652de7e018d98ea984b47447d31c22f33440d535577240"
+    },
+    "gates/mcp/crown-policy-motion-1/native-019.json": {
+      "bytes": 371,
+      "sha256": "46ba29de0641756df62346c38bb9d9e3671c0f52f9e1ff6fd2648af3a7a2db6d"
+    },
+    "gates/mcp/crown-policy-motion-1/native-019.png": {
+      "bytes": 2304228,
+      "sha256": "9f9eef38baf95d33cb12952dde66f7edf09ed68b0b1482969c0f0f6202d9ead5"
+    },
+    "gates/mcp/crown-policy-motion-1/native-020.json": {
+      "bytes": 372,
+      "sha256": "3cc2f30351951ab5517ac9ab6e22e644724bf6c7929ef57935f3c168e3cada7c"
+    },
+    "gates/mcp/crown-policy-motion-1/native-020.png": {
+      "bytes": 2307240,
+      "sha256": "c66001e7e8bff79b6d7cd0775f19b345fc8c2b7f9e30304daaf9fca3d014f386"
+    },
+    "gates/mcp/crown-policy-motion-1/native-021.json": {
+      "bytes": 372,
+      "sha256": "3baea616e7235771470f68de6e3818768d06bf3c8646955ea6d00d67e4e60902"
+    },
+    "gates/mcp/crown-policy-motion-1/native-021.png": {
+      "bytes": 2310559,
+      "sha256": "394d72555f86d155e971cf379c2681e09152249ef3f7a6415fd13f2a97e19419"
+    },
+    "gates/mcp/crown-policy-motion-1/native-022.json": {
+      "bytes": 372,
+      "sha256": "2e6e1fc41235e4370e3049793b63aa86981ff70bcb24a64388cdaad29ce2fa2e"
+    },
+    "gates/mcp/crown-policy-motion-1/native-022.png": {
+      "bytes": 2313262,
+      "sha256": "8aee998ba613a524a11458216a437b6728fc32d66b9a8ff17ef18d94288978ef"
+    },
+    "gates/mcp/crown-policy-motion-1/native-023.json": {
+      "bytes": 372,
+      "sha256": "3af8f40f3c82daaa2b31cca3dce8f00e94307d9f875f546bd5622174de3b31d5"
+    },
+    "gates/mcp/crown-policy-motion-1/native-023.png": {
+      "bytes": 2319054,
+      "sha256": "1e4495b002b37d46724309f6269fb3975bd617c612f7d04d001143b2bbe3e4b8"
+    },
+    "gates/mcp/crown-policy-motion-1/native-024.json": {
+      "bytes": 371,
+      "sha256": "182fa757283fcf0acb3d407ecae5fef481874cd06606c9f35538476acf48e153"
+    },
+    "gates/mcp/crown-policy-motion-1/native-024.png": {
+      "bytes": 2318877,
+      "sha256": "aa6efea452c90ad4e1fb3847fe50d0828fb989a99582f0439452c81a6367de7e"
+    },
+    "gates/mcp/crown-policy-motion-1/native-025.json": {
+      "bytes": 370,
+      "sha256": "4a11e3cb73abb768c87a20a70d1f9d059227d6cf4e40ccfb9f63e628dd8d4911"
+    },
+    "gates/mcp/crown-policy-motion-1/native-025.png": {
+      "bytes": 2315090,
+      "sha256": "50f9081809f719a3a32107a8dfd503288877611d4fb590163763ab356ffa163b"
+    },
+    "gates/mcp/crown-policy-motion-1/native-026.json": {
+      "bytes": 371,
+      "sha256": "a12ce523db9fc6b587e416df0b066dc7ddcba156075bad0916c32f1ec29ad075"
+    },
+    "gates/mcp/crown-policy-motion-1/native-026.png": {
+      "bytes": 2315589,
+      "sha256": "e3933c32af74dcb7d77a8aa49101b2a721365b050ce4f172cdd1205d2316cd96"
+    },
+    "gates/mcp/crown-policy-motion-1/native-027.json": {
+      "bytes": 372,
+      "sha256": "f0ca0db1b73a46becad790edf7f29073d61a1acd3b97df41f7030e5b7eb1f401"
+    },
+    "gates/mcp/crown-policy-motion-1/native-027.png": {
+      "bytes": 2318130,
+      "sha256": "952412428d596cbc94cb4d66c14ddc0bda01f755e853549b6d76c4e7fe593b4a"
+    },
+    "gates/mcp/crown-policy-motion-1/native-028.json": {
+      "bytes": 371,
+      "sha256": "a5777d59bd810526974b14305745dc6a01e0ea68601ea01993aaf567d8798314"
+    },
+    "gates/mcp/crown-policy-motion-1/native-028.png": {
+      "bytes": 2321236,
+      "sha256": "66f10c5ddd67d6e7699f81a5cba7f132a5d78e8b04c5677e8c7fbfadc2eeec6b"
+    },
+    "gates/mcp/crown-policy-motion-1/native-029.json": {
+      "bytes": 371,
+      "sha256": "1f44fa746f135eaf126297979853c9502c9574dcedf4c98d66fc61012b9d08f5"
+    },
+    "gates/mcp/crown-policy-motion-1/native-029.png": {
+      "bytes": 2321386,
+      "sha256": "83ca2938c4f6d670f50e71f329991cc6ecdadc77818dc20106751b9f8ada75de"
+    },
+    "gates/mcp/crown-policy-motion-1/native-030.json": {
+      "bytes": 371,
+      "sha256": "53a1d0a3bd15e3aeef44ab53c9e9d0728581e759953605c1c8d6d329592e3463"
+    },
+    "gates/mcp/crown-policy-motion-1/native-030.png": {
+      "bytes": 2342607,
+      "sha256": "1a46e5e007190e5ec7d1bc03978ba7ffad1807bac2287f70e8946905e5d60f04"
+    },
+    "gates/mcp/crown-policy-motion-1/native-031.json": {
+      "bytes": 372,
+      "sha256": "a55423be68ade2b8baf0e77771fc65ee000d4910b5d23e39894c03c44b5e8a93"
+    },
+    "gates/mcp/crown-policy-motion-1/native-031.png": {
+      "bytes": 2361777,
+      "sha256": "6e5588a6efbeb11076363cc5c5662fd17b105584f58a1973b07ed1f2fc4946db"
+    },
+    "gates/mcp/crown-policy-motion-1/native-032.json": {
+      "bytes": 371,
+      "sha256": "8f7b08c7ad5b4b21d046f989235c12bddfa5a3a818040b5809e03c9f27f37607"
+    },
+    "gates/mcp/crown-policy-motion-1/native-032.png": {
+      "bytes": 2373103,
+      "sha256": "2bece976459b00eed3587609fb9cd1f3263e11d479eb9eb836c6c5798b15a957"
+    },
+    "gates/mcp/crown-policy-motion-1/native-033.json": {
+      "bytes": 371,
+      "sha256": "aaa5ab86f26e551c45503fcb9fadda1dff3f40fae308a9edccd9e875b16f350b"
+    },
+    "gates/mcp/crown-policy-motion-1/native-033.png": {
+      "bytes": 2380439,
+      "sha256": "0bf9724feddadafb84804971fe6db00e2c078a108450739a3763933df85b5cf7"
+    },
+    "gates/mcp/crown-policy-motion-1/native-034.json": {
+      "bytes": 371,
+      "sha256": "8682dce648dcb482ed5ba041861ea050a7e95097a35ee19585aaa010d3a9107d"
+    },
+    "gates/mcp/crown-policy-motion-1/native-034.png": {
+      "bytes": 2386119,
+      "sha256": "5db90013395e9d2cdd6e1b0e0a6e5587ab688ba934fc10d2827c462ba9fbf262"
+    },
+    "gates/mcp/crown-policy-motion-1/native-035.json": {
+      "bytes": 372,
+      "sha256": "21dbc1acd2a4eaeec7d918b73f7a53a939225b3d6243d09e05c7119677ff293c"
+    },
+    "gates/mcp/crown-policy-motion-1/native-035.png": {
+      "bytes": 2390142,
+      "sha256": "9232253d0887e587d2a653c6c28ed201637847a3b2d03815b5ce33f42fd3556e"
+    },
+    "gates/mcp/crown-policy-motion-1/native-036.json": {
+      "bytes": 372,
+      "sha256": "73e071d76563297cee466d32665904f9464625118e319cb61037ce2021ddc3b6"
+    },
+    "gates/mcp/crown-policy-motion-1/native-036.png": {
+      "bytes": 2400665,
+      "sha256": "49db636f97bcc82326b9d987768a78a3cc98d8e6b1d78e651b6b37e0f8ef3708"
+    },
+    "gates/mcp/crown-policy-motion-1/native-037.json": {
+      "bytes": 371,
+      "sha256": "6593cb3dfbd6ef9baa063b219f6bdaa732a70ceb3dca27fa0c0d8daf9772835e"
+    },
+    "gates/mcp/crown-policy-motion-1/native-037.png": {
+      "bytes": 2401392,
+      "sha256": "834b9f16ac799c72d6023be8242d0f845a626cc19d1a86cc11715e9ebc31e942"
+    },
+    "gates/mcp/crown-policy-motion-1/native-038.json": {
+      "bytes": 371,
+      "sha256": "e8e96b0f886ae191a2a7b625b1c92e3ff8b8d29e606a9f460db0efbc84305578"
+    },
+    "gates/mcp/crown-policy-motion-1/native-038.png": {
+      "bytes": 2402931,
+      "sha256": "3e33f50c3964647e788ab2ea8e5c69bbb5a59f05e175a100933bc4a2086af28c"
+    },
+    "gates/mcp/crown-policy-motion-1/native-039.json": {
+      "bytes": 371,
+      "sha256": "42fc0f6b705cb375f6d755a48ad6a2ea70f3ac050d46d2d8962fc492041a3ba3"
+    },
+    "gates/mcp/crown-policy-motion-1/native-039.png": {
+      "bytes": 2400658,
+      "sha256": "59fede4000a421a129071674b18b8d822ee35ddf3d19548690e5eace3b497a0b"
+    },
+    "gates/mcp/crown-policy-motion-1/native-040.json": {
+      "bytes": 369,
+      "sha256": "68994a2923cd0842e00ca6a81715a678348cacf71fc2c868feccb8c2c4818e28"
+    },
+    "gates/mcp/crown-policy-motion-1/native-040.png": {
+      "bytes": 2404130,
+      "sha256": "937b4798378a8da285d2cffab3cccec864cfdb6bad24dd8cd31d6af49022b230"
+    },
+    "gates/mcp/crown-policy-motion-1/native-041.json": {
+      "bytes": 372,
+      "sha256": "aee17e00fdad7ee5fa7d911b2d3cd5864b77fafb40846dd99fccdabbf9eed83b"
+    },
+    "gates/mcp/crown-policy-motion-1/native-041.png": {
+      "bytes": 2413271,
+      "sha256": "31921e730119c56e0355db0d6e4ecef9b83a87fcd5b0789a78c2acef1d89cbf1"
+    },
+    "gates/mcp/crown-policy-motion-1/native-042.json": {
+      "bytes": 371,
+      "sha256": "b2758ac19327831cee2b11fc23e1846aa1360fc2d6ac8252b2a7a5b63f4a0d12"
+    },
+    "gates/mcp/crown-policy-motion-1/native-042.png": {
+      "bytes": 2421105,
+      "sha256": "8f7da50c044c71e8d82a07bf0cc062cd12366a38f3bb94fbefa13572bfaf40dd"
+    },
+    "gates/mcp/crown-policy-motion-1/native-043.json": {
+      "bytes": 370,
+      "sha256": "9d4c80aa4d9f8a2425f31bfa9122558f8a283bc957c67f3e6e8d8f1f6afc39f4"
+    },
+    "gates/mcp/crown-policy-motion-1/native-043.png": {
+      "bytes": 2426151,
+      "sha256": "0d471b1b22145f9be6da17fd3e7db7b6fb77adfde6b7eef07804cc923e66318b"
+    },
+    "gates/mcp/crown-policy-motion-1/native-044.json": {
+      "bytes": 372,
+      "sha256": "70409fcfee6a624821e872cf32ea9ed6c483940048df512378b28f7d6900fa33"
+    },
+    "gates/mcp/crown-policy-motion-1/native-044.png": {
+      "bytes": 2429314,
+      "sha256": "0c324c7e95fbd07296095f1003e50d0398479a5c6e562993c6b973be1472113d"
+    },
+    "gates/mcp/crown-policy-motion-1/native-045.json": {
+      "bytes": 372,
+      "sha256": "b140ba50b6e1cb27662f379df2bf39b7b00397695b2bbc2b6dc00bba03f8289f"
+    },
+    "gates/mcp/crown-policy-motion-1/native-045.png": {
+      "bytes": 2430038,
+      "sha256": "b976892e5e723495dc6ca76ebb4596f690f36870e7538538d709cd8623f7a4b4"
+    },
+    "gates/mcp/crown-policy-motion-1/native-046.json": {
+      "bytes": 371,
+      "sha256": "2d929a5ebc37b7a7e6a0cf7680e660bd18428553a7652fb30f998c1fb6ca7a67"
+    },
+    "gates/mcp/crown-policy-motion-1/native-046.png": {
+      "bytes": 2438677,
+      "sha256": "1b04cf86a61009e0715af494865822bef7994039bca540ecb6d3560a241827f7"
+    },
+    "gates/mcp/crown-policy-motion-1/native-047.json": {
+      "bytes": 371,
+      "sha256": "c46dfbc5635f778f9ef07f1aad62f2a5d246cd4a7663961047670c167ba804b9"
+    },
+    "gates/mcp/crown-policy-motion-1/native-047.png": {
+      "bytes": 2441952,
+      "sha256": "3fc3c2e86175526d6a300e4a7525665553547cb4913d99c22c3ac45ec92a4809"
+    },
+    "gates/mcp/crown-policy-motion-1/native-048.json": {
+      "bytes": 371,
+      "sha256": "6c182b4c15271685ee7416c2449b15200e45135a33d7f7c0ceeaf1d97f81149d"
+    },
+    "gates/mcp/crown-policy-motion-1/native-048.png": {
+      "bytes": 2447028,
+      "sha256": "5b653ca6841276c715cbde8add495322a0443ed79f0ceb4523730c9fe9a095c7"
+    },
+    "gates/mcp/crown-policy-motion-1/native-049.json": {
+      "bytes": 371,
+      "sha256": "6c182b4c15271685ee7416c2449b15200e45135a33d7f7c0ceeaf1d97f81149d"
+    },
+    "gates/mcp/crown-policy-motion-1/native-049.png": {
+      "bytes": 2447581,
+      "sha256": "e18d27b20e366af8da4248f881b143050b239fc359aa140f578bfc71eac33ac3"
+    },
+    "gates/mcp/crown-policy-motion-1/native-050.json": {
+      "bytes": 371,
+      "sha256": "6c182b4c15271685ee7416c2449b15200e45135a33d7f7c0ceeaf1d97f81149d"
+    },
+    "gates/mcp/crown-policy-motion-1/native-050.png": {
+      "bytes": 2446730,
+      "sha256": "78c8a2ea25a60ec93a95fcc686f02b2151db048bc971f6490a7446e52cf22113"
+    },
+    "gates/mcp/crown-policy-motion-1/native-051.json": {
+      "bytes": 371,
+      "sha256": "6c182b4c15271685ee7416c2449b15200e45135a33d7f7c0ceeaf1d97f81149d"
+    },
+    "gates/mcp/crown-policy-motion-1/native-051.png": {
+      "bytes": 2447529,
+      "sha256": "7b5e4f1d7d8b6d66e1d16e6b11fbab6a0965185418651e09762047cc2e04a7a2"
+    },
+    "gates/mcp/crown-policy-motion-1/result.json": {
+      "bytes": 586118,
+      "sha256": "989156727a86cce934e66b4b81cdaa8f02b9bf2253fddb9be83ae86e61e28693"
+    },
+    "gates/mcp/crown-policy-motion-1/world-after.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-motion-1/world-before.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-save-1/result.json": {
+      "bytes": 216422,
+      "sha256": "7c89cf904b1aff3200a9dd697c81830e9a7e2692f79c73f90f59c07ef1572f0e"
+    },
+    "gates/mcp/crown-policy-save-1/world-after.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "gates/mcp/crown-policy-save-1/world-before.json.gz": {
+      "bytes": 1844358,
+      "sha256": "bf48d007ea049b453b2b8308c1a929236dfa27a112cdf7a289f039dfea813b46"
+    },
+    "scripts/game/analyze_broadleaf_cost.py": {
+      "bytes": 2566,
+      "sha256": "872fd4005955c5866eb9dd6bd44d4af50c675ab5302c234f17aadd02ae2658aa"
+    },
+    "scripts/game/archive_broadleaf_distance.py": {
+      "bytes": 3579,
+      "sha256": "fd8fb8bd62fa84158e7112a07162ad5a0497bf5e407e3b06ccd1630a11e88b40"
+    },
+    "scripts/game/broadleaf_cost.py": {
+      "bytes": 12423,
+      "sha256": "85cabcdf8af7c8d77083133bbe6b1197ce013a4f0c2a8e6f1f23ea6bb17fe9cd"
+    },
+    "scripts/game/broadleaf_distance.py": {
+      "bytes": 12469,
+      "sha256": "f62b4263a8d756e20cb931eea8772f9f47f3767629802eaad6ead61d32201c64"
+    },
+    "scripts/game/broadleaf_forest.json": {
+      "bytes": 19992,
+      "sha256": "3cb1b98c26f6a261d1e1110aa10451a636f98a975dbfebbf5f8f21769cc18c04"
+    },
+    "scripts/game/broadleaf_trial.py": {
+      "bytes": 13091,
+      "sha256": "a3c21513406c5b536543da366a0a9d3db82fb3b9b06258477a7dabf62444ae8d"
+    },
+    "scripts/game/capture_broadleaf_motion.ps1": {
+      "bytes": 2504,
+      "sha256": "0f8af3064373a54d09c0520a648ddb66330862a1b52f47fcdd1fa8f089cf0378"
+    },
+    "scripts/game/pine_forest_motion.py": {
+      "bytes": 13633,
+      "sha256": "92c38a65a668ec212c18e1175ffc33d1f8582567eee854331349e9e443a46ec5"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/crown-policy-cost-1-0.csv": {
+      "bytes": 362978,
+      "sha256": "a83137e72ed999b2d523987291166fbdd310d7a9d5735b77659223bae40818fb"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/crown-policy-cost-1-1.csv": {
+      "bytes": 362994,
+      "sha256": "6c65889329aa128feb87af64914ebd5fa44a82b8a272e0547d0f43112292d69b"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/crown-policy-cost-1-2.csv": {
+      "bytes": 362500,
+      "sha256": "47fd2484024de4ee0b03e860ad11fefe4cf79b8445b5236c8662651264b0e56c"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/crown-policy-cost-1-3.csv": {
+      "bytes": 362471,
+      "sha256": "51d65ad8d6b02f97dc4a64244f78a07c493e84de3c3044dc9697de7b54c11301"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/crown-policy-cost-1-4.csv": {
+      "bytes": 363272,
+      "sha256": "5bcf71e6be3a7c8c4728ef7f0fda0b9b841b7814416d93a462c7e42ea81f518d"
+    },
+    "unreal/SeaplaneVR/Saved/Profiling/CSV/crown-policy-cost-1-5.csv": {
+      "bytes": 362884,
+      "sha256": "4f476f7e971a5db416dc16c775282fdf6d9fbe7007ae66e6568ed873a7d87006"
+    }
+  },
+  "payloads": 229,
+  "bytes": 214420937,
+  "evidence_zip_sha256": "5044440f65c4a928f9610c24cdddeda87479693c1445c67cad5e3a18739be0f4",
+  "map_sha256": "fceb7845b4f60204334854f1fa3263f6574b6e10c29bcbcea95b7581a7b4f666",
+  "unrelated_preserved": {
+    "docs/audits/2026-09-05-foliage-native-rollout/cycle-2/host-controls.json": "5db78ac58bd07fa48f84239fb2c330605a81386556df154f902e81e34749f3d4",
+    "docs/audits/2026-09-05-foliage-native-rollout/placement-cycle-2/host-controls.json": "ba692f71763ea2c87e797886ac92280d561b28ddd46e419b0227a69dd36ed928",
+    "docs/audits/2026-09-05-foliage-native-rollout/placement-cycle-3/host-controls.json": "cb2febbaea4983a7458db0d51d4178f208a1bd871e7c4cb268d9b7a422576654",
+    "docs/audits/2026-09-05-foliage-native-rollout/placement-next-pass-bindings/host-controls.json": "20f7a8525d035f1a8b176dea34f87b3405cb3b73f2846a7196a36dc3ebcd2c16",
+    "tools/unreal_art/grade_log.json": "e361af026a05dd47390be49cb152c9a84a04ce1659107768659d02a4fadef7f7",
+    "unreal/SeaplaneVR/Config/DefaultEditor.ini": "29de25176ec98fd71b9ccb10b94ab6af5a062e43dbe98253433efc2d838fabb4"
+  }
+}
