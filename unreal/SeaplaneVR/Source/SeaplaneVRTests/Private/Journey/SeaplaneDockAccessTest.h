@@ -8,7 +8,9 @@
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "Misc/AutomationTest.h"
+#if WITH_EDITOR
 #include "StaticMeshCompiler.h"
+#endif
 
 inline bool TestSeaplaneDockAccess(FAutomationTestBase& Test)
 {
@@ -18,7 +20,9 @@ inline bool TestSeaplaneDockAccess(FAutomationTestBase& Test)
     // LoadObject can leave editor meshes compiling. StaticMeshComponent deliberately
     // skips native physics creation until that work finishes (UE5.8).
     Test.AddInfo(FString::Printf(TEXT("DOCK_MESH_LOAD deck_compiling=%d aircraft_compiling=%d"),DeckMesh->IsCompiling(),PlaneMesh->IsCompiling()));
+#if WITH_EDITOR
     UStaticMesh* Pending[]={DeckMesh,PlaneMesh};FStaticMeshCompilingManager::Get().FinishCompilation(Pending);
+#endif
     if(!Test.TestFalse(TEXT("Saved deck compilation completed"),DeckMesh->IsCompiling())
         ||!Test.TestFalse(TEXT("Saved aircraft compilation completed"),PlaneMesh->IsCompiling()))return false;
     const auto Init=UWorld::InitializationValues().AllowAudioPlayback(false).RequiresHitProxies(false)

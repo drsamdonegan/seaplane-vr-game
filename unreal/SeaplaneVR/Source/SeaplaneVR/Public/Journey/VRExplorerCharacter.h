@@ -4,6 +4,7 @@
 #include "Components/ActorComponent.h"
 #include "GameFramework/Character.h"
 #include "Journey/JourneyInputConfig.h"
+#include "Journey/SeaplaneCockpitInteractionComponent.h"
 #include "VRExplorerCharacter.generated.h"
 
 class ASeaplaneJourneyAircraft;
@@ -12,6 +13,8 @@ class UEnhancedInputComponent;
 class UMotionControllerComponent;
 class UJourneyPromptLayer;
 class USeaplaneTeleportComponent;
+class USeaplanePointerComponent;
+class USeaplaneSenseControllerComponent;
 
 UENUM(BlueprintType)
 enum class EExplorerState : uint8
@@ -53,6 +56,10 @@ public:
     UPROPERTY(VisibleAnywhere, Category="XR") TObjectPtr<USeaplaneSeatFollowComponent> SeatFollow;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<UJourneyPromptLayer> PromptLayer;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<USeaplaneTeleportComponent> Teleport;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Journey") TObjectPtr<USeaplanePointerComponent> Pointer;
+    UPROPERTY(VisibleAnywhere, Category="Journey") TObjectPtr<USeaplanePointerComponent> LeftPointer;
+    UPROPERTY(VisibleAnywhere, Category="XR") TObjectPtr<USeaplaneSenseControllerComponent> LeftSense;
+    UPROPERTY(VisibleAnywhere, Category="XR") TObjectPtr<USeaplaneSenseControllerComponent> RightSense;
     UPROPERTY(EditDefaultsOnly, Category="Input") TObjectPtr<UJourneyInputConfig> InputConfig;
     UPROPERTY(EditDefaultsOnly, Category="Input") bool bEnableDesktopFlightFallback = false;
     // Explicit -flat development camera. This is never a tracked HMD or a VR acceptance path.
@@ -63,9 +70,11 @@ public:
     UPROPERTY(EditDefaultsOnly, Category="Controls") float GripReleaseThreshold = 0.25f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float GrabReachCm = 12.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float StickTravelCm = 12.0f;
+    UPROPERTY(EditDefaultsOnly, Category="Controls") float StickTiltDegrees = 25.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float ThrottleTravelCm = 18.0f;
     UPROPERTY(EditDefaultsOnly, Category="Controls") float FallbackThrottlePerSecond = 0.5f;
     UPROPERTY(EditDefaultsOnly, Category="Boarding") float ApproachReachCm = 140.0f;
+    UPROPERTY(EditDefaultsOnly, Category="Boarding", meta=(ClampMin="140",ClampMax="1000")) float PointerBoardingReachCm = 800.0f;
     // Numeric limits are not a clearance promise. The actual simple cockpit/world
     // collision must accept the adjusted 10 cm head volume before calibration/follow.
     UPROPERTY(EditDefaultsOnly, Category="Boarding") FVector SeatAdjustmentCm = FVector::ZeroVector;
@@ -85,10 +94,22 @@ public:
     void UpdateSeatAfterPhysics(float DeltaSeconds);
 
 private:
+    friend class FSeaplaneSenseReleaseTest;
+    friend class FSeaplaneSenseMappedInputTest;
+    friend class FSeaplaneSenseFlightControlsTest;
+    friend class FSeaplaneStartupTest;
     friend class USeaplaneTeleportComponent;
     friend class URecoveryWorldSubsystem;
     void HandleAction(const FInputActionValue& Value, EJourneyAction Id);
     void HandleReleasedAction(const FInputActionValue& Value, EJourneyAction Id);
+    void HandleCanceledAction(const FInputActionValue& Value, EJourneyAction Id);
+    bool BeginBoarding(bool bPointed);
+    bool SelectPointedObject();
+    bool SelectCockpitObject(int32 Hand);
+    bool ActivateCockpitControl(ECockpitControl Control, int32 Hand);
+    ECockpitControl PickCockpitControl(int32 Hand, FHitResult& Hit, bool GrabsOnly=false) const;
+    void UpdateInteractionGuide(float DeltaSeconds);
+    void UpdateSenseVisuals();
     void SetState(EExplorerState Next, const FString& Message);
     void ApplyContexts();
     void RemoveOwnedContexts();
@@ -101,9 +122,14 @@ private:
     void OnApplicationDeactivated();
     void OnApplicationReactivated();
     void OnReferenceSpaceReset();
+    void HandleReferenceSpaceReset(bool bRuntimeHasFloor);
+    bool ResolveReferenceSpaceReset(const FTransform& Head, bool bRuntimeHasFloor);
     bool ReadViewPose(FTransform& Pose) const;
     void UpdateDesktopView();
     bool HasFocusAndControllers() const;
+    bool HasRuntimeFocus() const;
+    bool TryInitialVRStart(const FTransform& Head, bool Ready, float DeltaSeconds);
+    void ShowReadiness(const FString& Message);
     bool IsHeadClear(const FVector& WorldHead) const;
     bool IsHandReachClear(const FVector& GripWorld, const FVector& AnchorWorld) const;
     bool FindSafeExit(FTransform& ExitCapsuleWorld) const;
@@ -130,7 +156,14 @@ private:
     bool bAnalogReleaseRequired[20] = {};
     bool bGripArmed[2] = {false, false};
     bool bGrabbed[2] = {false, false};
+    ECockpitControl HandControl[2] = {ECockpitControl::None,ECockpitControl::None};
+    ECockpitControl HeldSwitch[2] = {ECockpitControl::None,ECockpitControl::None};
+    ECockpitControl HoverControl[2] = {ECockpitControl::None,ECockpitControl::None};
     FVector GrabLocal[2] = {FVector::ZeroVector, FVector::ZeroVector};
+    FQuat StickRotationAtGrab = FQuat::Identity;
+    float FlightFeedbackSeconds = 0;
+    float EngineCommandSeconds = 0;
+    int32 FlightLogTicks = 0;
     float ThrottleAtGrab = 0, CommandThrottle = 0;
     bool bCommandEngine = false;
     bool bTurnArmed = true;
@@ -141,8 +174,14 @@ private:
     bool bLocalFloorFallback = false;
     bool bApplicationActive = true;
     bool bFlatDevelopment = false;
+    bool bInitialVRStartPending = false;
+    float InitialReadySeconds = 0;
+    FString LastReadinessMessage;
     bool bFollowingSeat = false;
     bool bSeatCalibrated = false;
+    bool bPointerBoarding=false,bPointerTargeted=false;
+    bool bTutorialUsedStick=false,bTutorialUsedThrottle=false;
+    float TutorialFlightSeconds=0;
     bool bReferenceResetPending = false;
     bool bHasLastWorldHead = false;
     bool bStableAnchorSet = false;

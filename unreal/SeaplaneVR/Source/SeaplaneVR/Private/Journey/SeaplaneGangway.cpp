@@ -200,7 +200,7 @@ void ASeaplaneGangway::BeginPlay()
     Super::BeginPlay(); InitialHingeWorld=GetActorTransform();
     FString Reason;
     if (!ReadPose(0,Reason)) { Stop(ESeaplaneGangwayState::Fault,Reason); return; }
-    Stop(ESeaplaneGangwayState::Board,TEXT("Gangway lowered; seated Use Left raises it"));
+    Stop(ESeaplaneGangwayState::Board,TEXT("Ramp lowered; select it from the cockpit to raise it"));
 }
 void ASeaplaneGangway::EndPlay(const EEndPlayReason::Type Reason)
 {
@@ -218,7 +218,9 @@ bool ASeaplaneGangway::RequestToggle(AVRExplorerCharacter* Producer,FString& Rea
     if (!ArcIsClear(ProgressDegrees,First,Reason)) return false;
     Requester=Producer; AddTickPrerequisiteActor(Producer); TargetDegrees=Target;
     State=Target==90?ESeaplaneGangwayState::MovingToStow:ESeaplaneGangwayState::MovingToBoard;
-    Reason=Message=Target==90?TEXT("Raising gangway; keep hands clear. M releases only after STOW."):TEXT("Lowering gangway; wait for BOARD before X exit.");
+    Reason=Message=Target==90
+        ?(Producer->IsFlatDevelopmentMode()?TEXT("Raising ramp; keep hands clear. M releases mooring after it is stowed."):TEXT("Raising ramp; keep hands clear. Select the cockpit MOORING control after it is stowed."))
+        :(Producer->IsFlatDevelopmentMode()?TEXT("Lowering ramp; wait until lowered before X exits."):TEXT("Lowering ramp; wait until lowered before selecting the cockpit EXIT control."));
     return true;
 }
 void ASeaplaneGangway::Tick(float DeltaSeconds)
@@ -226,7 +228,9 @@ void ASeaplaneGangway::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     if (State!=ESeaplaneGangwayState::MovingToBoard&&State!=ESeaplaneGangwayState::MovingToStow) return;
     FString Reason;
-    if (!HasMotionAuthority(Reason)) { Stop(ESeaplaneGangwayState::Blocked,TEXT("Gangway stopped: ")+Reason+TEXT("; restore conditions and press Use Left again")); return; }
+    const bool Desktop=Requester.IsValid()&&Requester->IsFlatDevelopmentMode();
+    const TCHAR* Retry=Desktop?TEXT("; restore safe conditions and left-click again"):TEXT("; restore safe conditions, select the cockpit RAMP switch again");
+    if (!HasMotionAuthority(Reason)) { Stop(ESeaplaneGangwayState::Blocked,TEXT("Ramp stopped: ")+Reason+Retry); return; }
     if (!ReadPose(ProgressDegrees,Reason)) { Stop(ESeaplaneGangwayState::Fault,Reason); return; }
     if (ProgressDegrees==TargetDegrees)
     {
@@ -234,7 +238,9 @@ void ASeaplaneGangway::Tick(float DeltaSeconds)
         // synchronous scene step. An assigned transform alone never establishes STOW.
         if (!ArcIsClear(ProgressDegrees,ProgressDegrees,Reason)) { Stop(ESeaplaneGangwayState::Blocked,Reason); return; }
         Stop(TargetDegrees==90?ESeaplaneGangwayState::Stowed:ESeaplaneGangwayState::Board,
-            TargetDegrees==90?TEXT("Gangway STOW verified; M releases mooring, I starts engine separately"):TEXT("Gangway BOARD verified; X exits when the floor and capsule path are clear"));
+            TargetDegrees==90
+                ?(Desktop?TEXT("Ramp stowed. M releases mooring; I starts the engine."):TEXT("Ramp stowed. Select MOORING to release; select ENGINE to start."))
+                :(Desktop?TEXT("Ramp lowered. X exits when the path is clear."):TEXT("Ramp lowered. Select EXIT when the path is clear.")));
         return;
     }
     const auto Step=Advance(ProgressDegrees,TargetDegrees,DeltaSeconds,true,true);
@@ -245,7 +251,7 @@ void ASeaplaneGangway::Tick(float DeltaSeconds)
     {
         const double From=FMath::Lerp(Start,Step.Degrees,static_cast<double>(I)/Segments);
         const double To=FMath::Lerp(Start,Step.Degrees,static_cast<double>(I+1)/Segments);
-        if (!ArcIsClear(From,To,Reason)) { Stop(ESeaplaneGangwayState::Blocked,Reason+TEXT("; clear it and press Use Left again")); return; }
+        if (!ArcIsClear(From,To,Reason)) { Stop(ESeaplaneGangwayState::Blocked,Reason+Retry); return; }
     }
     if (Step.bMove)
     {

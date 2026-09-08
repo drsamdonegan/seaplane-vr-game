@@ -57,6 +57,19 @@ bool FSeaplaneJourneySeatMathTest::RunTest(const FString& Parameters)
                 OldHeadWorld.TransformPosition(Point), 0.001));
     }
     const FTransform Scaled(FQuat::Identity, FVector::ZeroVector, FVector(1, 1, 2));
+    const FTransform TiltedNewHead(FRotator(35,-50,-20),FVector(-20,37,175));
+    const FTransform FloorReset=SeaplaneSeatMath::PreserveFloorAcrossReferenceReset(Frame.TrackingWorld,OldHeadWorld,TiltedNewHead,12,0);
+    const FVector FloorUp=Frame.TrackingWorld.GetUnitAxis(EAxis::Z);
+    TestTrue(TEXT("Head movement cannot rotate a floor reference, including a banked aircraft basis"),FloorReset.GetUnitAxis(EAxis::Z).Equals(FloorUp,.0001));
+    for(const FVector P:{FVector::ZeroVector,FVector(80,-40,0),FVector(-30,90,0)})
+        TestTrue(TEXT("Runtime floor points stay on the previously accepted floor plane"),
+            FMath::Abs(FVector::DotProduct(FloorReset.TransformPosition(P)-Frame.TrackingWorld.TransformPosition(FVector(0,0,12)),FloorUp))<.001);
+    const FVector HeadInOldBasis=Frame.TrackingWorld.InverseTransformPosition(FloorReset.TransformPosition(TiltedNewHead.GetLocation()));
+    const FVector OldHeadInOldBasis=Frame.TrackingWorld.InverseTransformPosition(OldHeadWorld.GetLocation());
+    TestTrue(TEXT("Recenter preserves horizontal head placement"),FVector2D(HeadInOldBasis).Equals(FVector2D(OldHeadInOldBasis),.001));
+    TestTrue(TEXT("Real head height above the runtime floor remains visible"),FMath::IsNearlyEqual(HeadInOldBasis.Z-12,TiltedNewHead.GetLocation().Z,.001));
+    const FTransform OldReset=SeaplaneSeatMath::PreserveHeadAcrossReferenceReset(OldHeadWorld,TiltedNewHead);
+    TestFalse(TEXT("Fixture reproduces the old full-head solve's false floor tilt"),OldReset.GetUnitAxis(EAxis::Z).Equals(FloorUp,.001));
     TestFalse(TEXT("Nonrigid socket rejected"), SeaplaneSeatMath::IsRigid(Scaled));
     // Repeated solves have no accumulated attachment/relative-transform state.
     for (int32 Cycle = 0; Cycle < 100; ++Cycle)

@@ -20,15 +20,18 @@ public:
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
     virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
     void ShowPrompt(const FString& Text, bool bPersistent);
+    void ShowTutorial(const FString& Text);
     bool IsPromptVisible() const;
     bool IsDesktopPrompt() const { return bDesktop; }
-    const FString& GetPromptText() const { return Message; }
+    FString GetPromptText() const;
     static void DrawPrompt(UCanvas* Canvas, const FString& Text, FVector2D Origin, FVector2D Size);
 
 private:
     UFUNCTION() void Paint(UCanvas* Canvas, int32 Width, int32 Height);
     UPROPERTY(Transient) TObjectPtr<UCanvasRenderTarget2D> PromptTexture;
     FString Message;
+    FString Tutorial,LastPaintedText;
+    bool bPaintPending=false;
     double HideAtSeconds = 0;
     bool bHold = true, bDesktop = false;
 };

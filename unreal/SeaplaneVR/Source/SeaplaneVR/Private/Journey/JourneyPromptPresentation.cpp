@@ -18,28 +18,31 @@ UJourneyPromptLayer::UJourneyPromptLayer(const FObjectInitializer& ObjectInitial
     StereoLayerType = SLT_FaceLocked;
     Shape = ObjectInitializer.CreateDefaultSubobject<UStereoLayerShapeQuad>(this, TEXT("PromptQuad"));
     SetRelativeLocation(FVector(150, 0, -25));
-    SetQuadSize(FVector2D(110, 27.5));
+    SetQuadSize(FVector2D(110, 34.375));
     SetPriority(100);
     bSupportsDepth = false;
     bNoAlphaChannel = true;
-    bLiveTexture = false;
+    // Instructions change throughout play. OpenXR static-image swapchains may
+    // only be acquired once; updating one again can cause CALL_ORDER_INVALID.
+    bLiveTexture = true;
     SetVisibility(false);
 }
 
 void UJourneyPromptLayer::BeginPlay()
 {
+    bLiveTexture = true; // Also override a previously serialized component default.
     Super::BeginPlay();
     bDesktop = FParse::Param(FCommandLine::Get(), TEXT("flat"));
     // No render resource is allocated for commandlet/NullRHI physics fixtures.
     if (!bDesktop && FApp::CanEverRender())
     {
-        PromptTexture = UCanvasRenderTarget2D::CreateCanvasRenderTarget2D(this, UCanvasRenderTarget2D::StaticClass(), 1024, 256);
+        PromptTexture = UCanvasRenderTarget2D::CreateCanvasRenderTarget2D(this, UCanvasRenderTarget2D::StaticClass(), 1024, 320);
         if (PromptTexture)
         {
             PromptTexture->ClearColor = FLinearColor(0.015f, 0.025f, 0.035f, 1);
             PromptTexture->OnCanvasRenderTargetUpdate.AddDynamic(this, &UJourneyPromptLayer::Paint);
             SetTexture(PromptTexture);
-            PromptTexture->UpdateResource();
+            PromptTexture->FastUpdateResource();
             MarkTextureForUpdate();
         }
     }
@@ -60,21 +63,40 @@ void UJourneyPromptLayer::ShowPrompt(const FString& Text, bool bPersistent)
     Message = Text;
     bHold = bPersistent;
     HideAtSeconds = GetWorld() ? GetWorld()->GetRealTimeSeconds() + 8.0 : 0;
-    if (bChanged && PromptTexture)
-    {
-        PromptTexture->UpdateResource();
-        MarkTextureForUpdate();
-    }
+    bPaintPending |= bChanged;
     SetVisibility(!bDesktop && PromptTexture && IsPromptVisible());
 }
 
 bool UJourneyPromptLayer::IsPromptVisible() const
 {
-    return !Message.IsEmpty() && (bHold || (GetWorld() && GetWorld()->GetRealTimeSeconds() < HideAtSeconds));
+    return !GetPromptText().IsEmpty();
+}
+
+void UJourneyPromptLayer::ShowTutorial(const FString& Text)
+{
+    bPaintPending |= Tutorial!=Text;
+    Tutorial=Text;
+}
+
+FString UJourneyPromptLayer::GetPromptText() const
+{
+    const bool bMessageVisible=bHold||(GetWorld()&&GetWorld()->GetRealTimeSeconds()<HideAtSeconds);
+    const FString Current=bMessageVisible?Message:FString();
+    return Current.IsEmpty()?Tutorial:Tutorial.IsEmpty()?Current:Current+TEXT("\n\n")+Tutorial;
 }
 
 void UJourneyPromptLayer::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
+    // Coalesce multiple state/pointer/tutorial messages into one repaint per frame.
+    // Keep the same RHI texture rather than reallocating it on each instruction.
+    const FString Displayed=GetPromptText();
+    if (Displayed!=LastPaintedText) bPaintPending=true;
+    if (bPaintPending&&PromptTexture)
+    {
+        PromptTexture->FastUpdateResource();
+        MarkTextureForUpdate();
+        LastPaintedText=Displayed;bPaintPending=false;
+    }
     SetVisibility(!bDesktop && PromptTexture && IsPromptVisible());
     Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 }
@@ -89,23 +111,28 @@ void UJourneyPromptLayer::DrawPrompt(UCanvas* Canvas, const FString& Text, FVect
     if (!Font) return;
     const float Scale = FMath::Clamp(static_cast<float>(Size.X / 1024.0), 0.65f, 1.25f) * 1.35f;
     const float Margin = 24.0f * Scale;
-    TArray<FString> Words;
-    Text.ParseIntoArrayWS(Words);
+    TArray<FString> Paragraphs;
+    Text.ParseIntoArray(Paragraphs,TEXT("\n"),false);
     TArray<FString> Lines;
-    FString Current;
     float TextWidth = 0, TextHeight = 0;
-    for (const FString& Word : Words)
+    for (const FString& Paragraph : Paragraphs)
     {
-        const FString Candidate = Current.IsEmpty() ? Word : Current + TEXT(" ") + Word;
-        Canvas->StrLen(Font, Candidate, TextWidth, TextHeight, true);
-        if (!Current.IsEmpty() && TextWidth * Scale > Size.X - Margin * 2)
+        TArray<FString> Words;Paragraph.ParseIntoArrayWS(Words);
+        FString Current;
+        if (Words.IsEmpty()) { Lines.Add(TEXT(""));continue; }
+        for (const FString& Word : Words)
         {
-            Lines.Add(Current);
-            Current = Word;
+            const FString Candidate = Current.IsEmpty() ? Word : Current + TEXT(" ") + Word;
+            Canvas->StrLen(Font, Candidate, TextWidth, TextHeight, true);
+            if (!Current.IsEmpty() && TextWidth * Scale > Size.X - Margin * 2)
+            {
+                Lines.Add(Current);
+                Current = Word;
+            }
+            else Current = Candidate;
         }
-        else Current = Candidate;
+        if (!Current.IsEmpty()) Lines.Add(Current);
     }
-    if (!Current.IsEmpty()) Lines.Add(Current);
     float Y = Origin.Y + Margin;
     for (const FString& Line : Lines)
     {
@@ -117,7 +144,7 @@ void UJourneyPromptLayer::DrawPrompt(UCanvas* Canvas, const FString& Text, FVect
 
 void UJourneyPromptLayer::Paint(UCanvas* Canvas, int32 Width, int32 Height)
 {
-    DrawPrompt(Canvas, Message, FVector2D::ZeroVector, FVector2D(Width, Height));
+    DrawPrompt(Canvas, GetPromptText(), FVector2D::ZeroVector, FVector2D(Width, Height));
 }
 
 void AJourneyPromptHUD::DrawHUD()

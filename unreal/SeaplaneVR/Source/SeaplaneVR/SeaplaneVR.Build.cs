@@ -29,6 +29,7 @@ public class SeaplaneVR : ModuleRules
             "NavigationSystem",
             "PhysicsCore",
             "Projects",
+            "ProceduralMeshComponent",
             "RenderCore"
         });
     }

@@ -48,6 +48,8 @@ MAPPINGS = {
         ("Turn", "Gamepad_Right2D", ["deadzone"]), ("Jump", "SpaceBar", []),
         ("Jump", "Gamepad_FaceButton_Top", []),
     ],
+    # Legacy serialized inventory. Native VR no longer installs this context;
+    # flight is operated through cockpit hardware. Kept for asset compatibility.
     "VRCockpit": [
         ("FlightPitchRoll", "OculusTouch_Right_Thumbstick_2D", ["deadzone", "negate_y"]),
         ("FlightYaw", "OculusTouch_Left_Thumbstick_X", ["deadzone"]),

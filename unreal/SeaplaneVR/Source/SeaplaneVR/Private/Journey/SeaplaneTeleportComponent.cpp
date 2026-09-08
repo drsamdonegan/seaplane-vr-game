@@ -61,8 +61,23 @@ void USeaplaneTeleportComponent::BeginPlay()
 }
 void USeaplaneTeleportComponent::SetAim(const FVector2D& Value)
 {
+    if (bTriggerAim || Phase!=0) return;
     Aim=Value.ContainsNaN()?FVector2D::ZeroVector:Value.GetClampedToMaxSize(1);
     if (Aim.Y<=0.5f) { bValidDestination=false;HidePreview(); }
+}
+void USeaplaneTeleportComponent::SetTriggerHold(float Value)
+{
+    if (!FMath::IsFinite(Value)) { Cancel();return; }
+    if (Phase!=0 || bTriggerRelease) return;
+    if (!bTriggerAim && Value>=.75f)
+    {
+        bTriggerAim=true;Aim=FVector2D(0,1);
+    }
+    else if (bTriggerAim && Value<=.25f)
+    {
+        // Keep aim alive until Update rechecks the landing using the latest hand pose.
+        bTriggerRelease=true;
+    }
 }
 void USeaplaneTeleportComponent::RequestCommit() { if (Phase==0&&Aim.Y>0.5f) bCommitRequested=true; }
 void USeaplaneTeleportComponent::HidePreview()
@@ -73,6 +88,7 @@ void USeaplaneTeleportComponent::HidePreview()
 void USeaplaneTeleportComponent::Cancel()
 {
     Aim=FVector2D::ZeroVector;bCommitRequested=false;bValidDestination=false;Phase=0;PhaseSeconds=0;
+    bTriggerAim=false;bTriggerRelease=false;
     PendingHit=FHitResult();HidePreview();
 }
 int32 USeaplaneTeleportComponent::GetPreviewSegments() const { return Arc?Arc->GetInstanceCount():0; }
@@ -205,9 +221,10 @@ bool USeaplaneTeleportComponent::Update(float DeltaSeconds,const FTransform& Hea
     if (Aim.Y<=.5f) { bCommitRequested=false;bValidDestination=false;HidePreview();return false; }
     Owner->GetCharacterMovement()->StopMovementImmediately();
     if (!Arc||!Marker||!Material||!Owner->GetCharacterMovement()->IsMovingOnGround())
-    { bCommitRequested=false;HidePreview();Prompt(TEXT("Teleport requires stable footing and a visible preview"));return true; }
-    const FTransform AimWorld=Owner->IsFlatDevelopmentMode()?Owner->HMD->GetComponentTransform():Owner->RightAim->GetComponentTransform();
-    if (!SeaplaneSeatMath::IsRigid(AimWorld)||(!Owner->IsFlatDevelopmentMode()&&!Owner->RightAim->IsTracked()))
+    { bCommitRequested=false;bValidDestination=false;if(bTriggerRelease)Cancel();HidePreview();Prompt(TEXT("Teleport requires stable footing and a visible preview"));return true; }
+    const auto* Hand=bTriggerAim?Owner->LeftAim.Get():Owner->RightAim.Get();
+    const FTransform AimWorld=Owner->IsFlatDevelopmentMode()?Owner->HMD->GetComponentTransform():Hand->GetComponentTransform();
+    if (!SeaplaneSeatMath::IsRigid(AimWorld)||(!Owner->IsFlatDevelopmentMode()&&!Hand->IsTracked()))
     { Cancel();return true; }
     const FVector Velocity=AimWorld.GetRotation().GetForwardVector()*Settings.LaunchSpeedCmS;
     TArray<FVector> Points;Points.Reserve(Settings.ArcSegments+1);Points.Add(AimWorld.GetLocation());
@@ -226,8 +243,8 @@ bool USeaplaneTeleportComponent::Update(float DeltaSeconds,const FTransform& Hea
     FString Reason;
     bValidDestination=ResolveLanding(GetWorld(),Owner,Hit,HeadOffset,Settings,Destination,Reason);
     Preview(Points,Hit,bValidDestination);Prompt(bValidDestination
-        ?(Owner->IsFlatDevelopmentMode()?TEXT("Press Enter to teleport; release T to cancel"):TEXT("Press the right stick to teleport; centre it to cancel")):Reason);
-    const bool bCommit=bCommitRequested;bCommitRequested=false;
+        ?(Owner->IsFlatDevelopmentMode()?TEXT("Press Enter to teleport; release T to cancel"):TEXT("Release L2 to teleport here. Aim at red to cancel.")):Reason);
+    const bool bCommit=bCommitRequested||bTriggerRelease;bCommitRequested=false;
     if (bCommit&&bValidDestination)
     {
         const FHitResult Accepted=Hit;const FTransform SurfaceWorld=Hit.GetComponent()->GetComponentTransform();
@@ -237,5 +254,6 @@ bool USeaplaneTeleportComponent::Update(float DeltaSeconds,const FTransform& Hea
         Phase=1;PhaseSeconds=0;HidePreview();Owner->FadeTo(1);
         Prompt(TEXT("Teleporting"));
     }
+    else if (bTriggerRelease) { Cancel();Prompt(Reason); }
     return true;
 }
