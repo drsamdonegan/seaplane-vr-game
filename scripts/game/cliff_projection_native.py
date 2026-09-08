@@ -25,11 +25,11 @@ def expected_world(p,base):
     if p['stage']=='PREVIEW':
         for row in p['targets']:
             c=value['actors'][row['actor']]['components'][row['component']]
-            for field in ['materials','override_materials']:c[field][0]=p['destination']+'/MI_CliffProjection.MI_CliffProjection'
+            for field in ['materials','override_materials']:c[field][0]=p.get('candidate_material',p['destination']+'/MI_CliffProjection.MI_CliffProjection')
     return value
 
 def main(mode,run_id):
-    S.require(mode in ['INSPECT','PREPARE','PREVIEW','RESTORE','SHOW','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Known cliff operation required')
+    S.require(mode in ['INSPECT','PREPARE','PREPARE_SLOPE','PREVIEW','RESTORE','SHOW','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Known cliff operation required')
     out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Preserve previous receipt');out.mkdir(parents=True)
     (out/'executed-helper.py').write_bytes(Path(__file__).read_bytes());r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False)
     try:
@@ -63,11 +63,20 @@ def main(mode,run_id):
             S.require(set(added)==expected_names,'Exactly two isolated candidate assets required')
             p.update(stage='PREPARED',prepared_packages=added,prepared_receipt=(out/'result.json').relative_to(ROOT).as_posix())
             expected_pins=dict(pins,**added)
+        elif mode=='PREPARE_SLOPE':
+            S.require(p['stage'] in ['PREPARED','INSPECTED'] and p['native_visual_cycles_used']==1 and p.get('visual_verdict')=='REJECTED_CYCLE_1','Restored first trial required')
+            builder=ROOT/'scripts/game/build_cliff_slope_material.py';(out/'executed-material-builder.py').write_bytes(builder.read_bytes())
+            r['prepared']=F.module('_cliff_slope_material','build_cliff_slope_material.py').main(p,S,F)
+            now=A.packages();S.require(all(now.get(k)==v for k,v in expected_pins.items()),'Existing assets changed during slope preparation')
+            added={k:v for k,v in now.items() if k not in expected_pins};dest=r['prepared']['destination'].removeprefix('/Game/')
+            S.require(set(added)=={dest+'/'+name+'.uasset' for name in ['M_CliffSlope','MI_CliffSlope','T_CliffEroded_Base','T_CliffEroded_Normal']},'Four isolated slope assets required')
+            p['prepared_packages'].update(added);expected_pins.update(added)
+            p.update(stage='PREPARED',candidate_material=r['prepared']['material'],slope_prepared_receipt=(out/'result.json').relative_to(ROOT).as_posix())
         elif mode in ['PREVIEW','RESTORE']:
             preview=mode=='PREVIEW'
             S.require(p['stage']==('PREPARED' if preview else 'PREVIEW'),'Expected bounded preview state')
             S.require(not preview or p['native_visual_cycles_used']<p['native_visual_cycle_cap'],'Native visual cycle cap reached')
-            material=U.load_asset(p['destination']+'/MI_CliffProjection' if preview else p['material']);S.require(material,'Scoped material required')
+            material=U.load_asset(p.get('candidate_material',p['destination']+'/MI_CliffProjection') if preview else p['material']);S.require(material,'Scoped material required')
             for row in p['targets']:
                 c=U.find_object(None,row['component']);S.require(c and c.static_mesh.get_path_name()==row['mesh'],'Inspected component required')
                 # Runtime-style component override, deliberately no editor transaction

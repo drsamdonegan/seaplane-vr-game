@@ -1,7 +1,7 @@
 {
-  "stage": "PREPARED",
+  "stage": "PARKED",
   "source_cycles_used": 3,
-  "native_visual_cycles_used": 1,
+  "native_visual_cycles_used": 2,
   "source_cycle_cap": 3,
   "native_visual_cycle_cap": 3,
   "baseline_receipt": "gates/mcp/beach-detail-fresh-close-1/result.json",
@@ -10,7 +10,7 @@
   "destination": "/Game/SeaplaneVR/Environment/CliffProjection_V1",
   "scope": "Correct world texture/normal projection and introduce surface variation on existing main lagoon cliff components. No mesh, cladding, collision, route or vegetation changes. Independent material projection work; prior cladding, flat extensions, scan assemblies and heightfield source campaigns remain closed.",
   "AAA_accepted": false,
-  "inspect_pid": 17200,
+  "inspect_pid": 39376,
   "targets": [
     {
       "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_225",
@@ -54,12 +54,18 @@
   "source_review": "Colour projection only: less ledge stretching/ghosting, repetitive shelving remains. Normal correction requires native comparison. No AAA or Unreal parity acceptance.",
   "prepared_packages": {
     "SeaplaneVR/Environment/CliffProjection_V1/MI_CliffProjection.uasset": "1ec2876caeb29a4b8b902e07c9c00b94b60c37b736fd75afd22cdee6506ee7b6",
-    "SeaplaneVR/Environment/CliffProjection_V1/M_CliffProjection.uasset": "9e87b1832b9310ec4d03b199615f6952412426af96e568575bae4fd832f41ea4"
+    "SeaplaneVR/Environment/CliffProjection_V1/M_CliffProjection.uasset": "9e87b1832b9310ec4d03b199615f6952412426af96e568575bae4fd832f41ea4",
+    "SeaplaneVR/Environment/CliffProjection_V2/MI_CliffSlope.uasset": "f754bd1ec4b96da5ffe60cd236226086c17bf6d5359c3007c474187ce0e6bb95",
+    "SeaplaneVR/Environment/CliffProjection_V2/M_CliffSlope.uasset": "c9aec81c2bf5793468a897313035b27cc32b38ce8f968f059363fb9955a7a13e",
+    "SeaplaneVR/Environment/CliffProjection_V2/T_CliffEroded_Base.uasset": "6a3ad3a0f949f3b0e446b69a4e45b0cec865f10f9dbee71df3542c4ec7d6f2ba",
+    "SeaplaneVR/Environment/CliffProjection_V2/T_CliffEroded_Normal.uasset": "541037e90e116b6bc3bc8664c1d1189c80d770c4638c24d6f0c652bfd7d77839"
   },
   "prepared_receipt": "gates/mcp/cliff-projection-prepare-1/result.json",
-  "visual_verdict": "REJECTED_CYCLE_1",
-  "visual_reason": "World-aligned colour/normal sharpens detail but diagonal ledge marks and repetitive masonry/shelves remain; not a sufficient overall improvement.",
+  "visual_verdict": "REJECTED_CYCLE_2",
+  "visual_reason": "Slope blend removes diagonal ledge pattern but flattens and pales the backing wall beside scanned patches. Broad regular shelves and isolated cladding joins remain. Original bindings restored; material study parked at source3/native2.",
   "slope_source_blend": "artifacts/environment/cliff-slope-v3/CliffSlope.blend",
   "slope_source_sha256": "cdbc0e1345dd72651fdeb6bf6361ce1ac8e87fb972c9ed5934dd7e5de990a398",
-  "source_revision_verdict": "Full eroded replacement loses bedding; slope/patch blend selected for native cycle2 comparison, not accepted art. Source cap3 reached; no further source trials in this study."
+  "source_revision_verdict": "Full eroded replacement loses bedding; slope/patch blend selected for native cycle2 comparison, not accepted art. Source cap3 reached; no further source trials in this study.",
+  "candidate_material": "/Game/SeaplaneVR/Environment/CliffProjection_V2/MI_CliffSlope.MI_CliffSlope",
+  "slope_prepared_receipt": "gates/mcp/cliff-slope-prepare-1/result.json"
 }
