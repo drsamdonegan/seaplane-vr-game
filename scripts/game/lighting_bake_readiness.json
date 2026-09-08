@@ -1,5 +1,5 @@
 {
-  "stage": "UV_REPAIR_REQUIRED",
+  "stage": "CLIFF_PILOT_SOURCE_READY",
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
   "inspection": "gates/mcp/lighting-readiness-1/result.json",
   "affected_components": "gates/lighting-readiness/affected.json",
@@ -43,5 +43,16 @@
     "docs/ART_MATCH_GOAL.md"
   ],
   "history_note": "Two retired L_Island attempts are counted conservatively against the original cap3. Their booleans do not prove a usable bake; the second script ignores the build method return and reports savedFalse. No current-map bake has been attempted.",
-  "uv_repair_priority": "Inspect a derivative UV-only layout for SM_NAV_InteriorCliff_02_A with Blender MCP, preserving topology/positions/UV0/normals and existing UV1; compare packing and minimum density before rollout. Repair separate lightmap channels on the invalid pier assets. Keep source geometry, scene and lighting intact."
+  "uv_repair_priority": "Native unbound pilot import and source/render readback for v4 export-v2 through Unreal MCP. Verify three UV channels, production FBX normals/tangents, topology and units. Prepare all lower LOD channels before production adoption; inspect actual per-LOD Lightmass mapping. Then remaining cliff/shore/pier UV and density preparation, foliage mobility/volumetric policy and water exclusions. Preserve C-L1 one remaining attempt and all parked art caps.",
+  "cliff_pilot": {
+    "source": "artifacts/environment/cliff-lightmap-uv-v4/CliffLightmapUV.blend",
+    "export": "artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCliff_02_A.fbx",
+    "verification": "gates/cliff-lightmap-uv/repaired/layout-verification.json",
+    "padding": "gates/cliff-lightmap-uv/padding.json",
+    "lod": 0,
+    "provisional_resolution": 2048,
+    "minimum_area_density_texels_m": 5.138459622872497,
+    "minimum_directional_density_texels_m": 3.7495876848100416,
+    "native_verified": false
+  }
 }
