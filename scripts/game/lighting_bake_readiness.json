@@ -1,5 +1,5 @@
 {
-  "stage": "BEACH_FOUR_LOD_SOURCE_VERIFIED_NATIVE_PENDING",
+  "stage": "BEACH_FOUR_LOD_NATIVE_PILOT_VERIFIED_REMAINING_PREPARATION",
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
   "inspection": "gates/mcp/lighting-readiness-1/result.json",
   "affected_components": "gates/lighting-readiness/affected.json",
@@ -43,7 +43,7 @@
     "docs/ART_MATCH_GOAL.md"
   ],
   "history_note": "Two retired L_Island attempts are counted conservatively against the original cap3. Their booleans do not prove a usable bake; the second script ignores the build method return and reports savedFalse. No current-map bake has been attempted.",
-  "uv_repair_priority": "Next unbound Unreal MCP beach import/readback of all four verified source LODs. Allocation review rejects naive P05 rollout and blind cliff partitioning. Preserve cliff density gate, geometry/routes and all caps; do not bake until allocation exceptions, remaining UVs and importance/VLM coverage are resolved.",
+  "uv_repair_priority": "Prepare remaining lightmap-invalid pier/shore/cliff meshes and importance/VLM coverage, starting with wrapping/collapsed pier layouts. Beach four-LOD pilot saved and fresh-verified but unbound; production allocations/exceptions and cliff memory strategy still unresolved. Preserve geometry/routes, cliff density gate and all caps. No bake until prerequisites pass.",
   "cliff_pilot": {
     "source": "artifacts/environment/cliff-lightmap-lods-v2/CliffLightmapLODs.blend",
     "lod0_export": "artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCliff_02_A.fbx",
@@ -104,13 +104,16 @@
     ],
     "allocation_or_VR_memory_accepted": false
   },
-  "current_baseline": "gates/mcp/cliff-lods-fresh-close-1/result.json",
+  "current_baseline": "gates/mcp/beach-lm-fresh-close-1/result.json",
   "allocation_review": "docs/audits/2026-09-09-beach-lightmap-source/README.md",
   "beach_source": {
     "path": "artifacts\\environment\\beach-lightmap-uv-v1",
     "verified": true,
-    "native_verified": false,
+    "native_verified": true,
     "production_bound": false,
-    "allocation_accepted": false
+    "allocation_accepted": false,
+    "native_asset": "/Game/SeaplaneVR/Environment/LightmapPilot_V1/SM_NAV_Beach",
+    "native_integration": "gates/beach-lightmap-native/integration.json",
+    "fresh_verification": "gates/beach-lightmap-native/fresh-verification.json"
   }
 }

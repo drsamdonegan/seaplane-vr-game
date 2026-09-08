@@ -5,8 +5,8 @@ from scipy.spatial import cKDTree
 from verify_pine_material_native import canonical
 ROOT=Path(__file__).resolve().parents[2]
 
-def main(run,out):
-    pilot=ROOT/'gates/mcp'/run;base=ROOT/'gates/mcp/cliff-lightmap-baseline-read-1'
+def main(run,out,baseline='cliff-lightmap-baseline-read-1'):
+    pilot=ROOT/'gates/mcp'/run;base=ROOT/'gates/mcp'/baseline
     pr=json.loads((pilot/'result.json').read_text());br=json.loads((base/'result.json').read_text())
     rows={}
     for stage in ['source','render']:

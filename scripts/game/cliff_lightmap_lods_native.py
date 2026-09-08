@@ -11,13 +11,13 @@ BASE=ROOT/'gates/mcp/cliff-lightmap-fresh-close-1'
 SOURCE=ROOT/'artifacts/environment/cliff-lightmap-lods-v2'
 PACKAGE='SeaplaneVR/Environment/LightmapPilot_V1/'+C.NAME+'.uasset'
 
-def read_lod(mesh,lod,out,S,F):
+def read_lod(mesh,lod,out,S,F,channels=3):
     d=mesh.get_static_mesh_description(lod);triangles=[]
     for index in range(d.get_triangle_count()):
         tid=U.TriangleID(id_value=index);S.require(d.is_triangle_valid(tid),'Dense source triangles required');corners=[]
         for c in d.get_triangle_vertex_instances(tid):
             p=d.get_vertex_position(d.get_vertex_instance_vertex(c));v=[p.x,p.y,p.z]
-            for channel in range(3):q=d.get_vertex_instance_uv(c,channel);v.extend([q.x,q.y])
+            for channel in range(channels):q=d.get_vertex_instance_uv(c,channel);v.extend([q.x,q.y])
             corners.append(v)
         triangles.append(corners)
     F.world_file(out/'source.json.gz',dict(triangles=triangles))
@@ -28,7 +28,7 @@ def read_lod(mesh,lod,out,S,F):
         valid,a,b,c=U.GeometryScript_MeshQueries.get_triangle_positions(dynamic,index)
         dynamic,basis,n,t,bt=U.GeometryScript_MeshQueries.get_triangle_normal_tangents(dynamic,index);S.require(valid and basis,'Complete basis required')
         corners=[[p.x,p.y,p.z,nn.x,nn.y,nn.z,tt.x,tt.y,tt.z,bb.x,bb.y,bb.z] for p,nn,tt,bb in zip([a,b,c],[n.vector0,n.vector1,n.vector2],[t.vector0,t.vector1,t.vector2],[bt.vector0,bt.vector1,bt.vector2])]
-        for channel in range(3):
+        for channel in range(channels):
             u,v,w,valid_uv=U.GeometryScript_MeshQueries.get_triangle_u_vs(dynamic,channel,index);S.require(valid_uv,'All UV channels required')
             for row,q in zip(corners,[u,v,w]):row.extend([q.x,q.y])
         triangles.append(corners)

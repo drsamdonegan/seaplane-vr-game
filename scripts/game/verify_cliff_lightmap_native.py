@@ -11,7 +11,7 @@ FBX=ROOT/'artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCl
 
 def main(run,out):
     folder=ROOT/'gates/mcp'/run;receipt=json.loads((folder/'result.json').read_text());e=F.parse(FBX)
-    assert receipt['result']=='CLIFF_LIGHTMAP_READ_PASS' or (receipt['result'].startswith('CLIFF_LODS_READ_') and receipt['result'].endswith('_PASS'))
+    assert receipt['result']=='CLIFF_LIGHTMAP_READ_PASS' or (receipt['result'].startswith(('CLIFF_LODS_READ_','BEACH_LIGHTMAP_READ_')) and receipt['result'].endswith('_PASS'))
     root,_=sys.modules['_canopy_binary_fbx.parse_fbx'].parse(str(FBX));g=next(x for x in F.child(root,'Objects').elems if x.id==b'Geometry')
     p=e['vertices_cm']*[1,-1,1];normal=e['corner_normals'].reshape(-1,3,3)*[1,-1,1]
     tangent=layer_values(g,'LayerElementTangent','Tangents',e['faces'],3).reshape(-1,3,3)*[1,-1,1]
