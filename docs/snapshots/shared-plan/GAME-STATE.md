@@ -1,5 +1,10 @@
 # GAME-STATE — the source of truth for what to do next
 
+**Current beach/cliff-foot checkpoint — 2026-09-08:** [talus audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-talus/README.md). Added 24 existing shore-rock instances in three landward banks; EF11 total source/native2/3. Fixed and verified a positional Rotator import error before grading the source-matched views. 24 collision positives and both isolated new-rock corridor sweeps pass; added base-pass0.074–0.103ms, shadow0.353–0.644ms, +20 draws; mono whole8.233–8.344ms, no stereo90 claim. Fresh46444 verifies368actors/1307packages clean and two views confirm persistence; mapSHA f6d8bfa36a6c8dc1805e386cfea14d2671b89235d456b4bcf064086ad10fbf0b. All non-map packages unchanged. Editors closed. Dry beach near dock measures22–26m, so island shrink is not justified.
+
+Next inspect and extend the existing beach-gravel contact study at the new rocks (its source/native1/3 remains available). Preserve all39 shore rocks, terrain, routes and prior caps. FullAAA, larger cliff repetition/dark rock palette, current packaging and actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
 **Current beach-stone native checkpoint — 2026-09-08:** [native audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-stone-native/README.md). Pilot rejected after two native comparisons; source/native 3/2, PARKED. Six unbound candidate assets retained; all original 1,301 packages and 344-actor world restored unchanged, no dirty assets or map save. Editor 40536 closed. Next inspect broad beach composition and cliff-to-beach transition with measured route/flight constraints before a distinct proposal. Small isolated patches do not resolve the broad empty beach or regular cliff shelves. All older caps, full AAA, current packaging and actual PSVR2 journey acceptance remain open. Earlier next steps below are historical.
 
 

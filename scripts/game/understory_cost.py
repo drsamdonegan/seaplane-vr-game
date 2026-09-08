@@ -15,16 +15,17 @@ def main(mode,run_id):
 def camera_row(value):
     p,r=value;return dict(location_cm=[p.x,p.y,p.z],rotation_deg=[r.pitch,r.yaw,r.roll])
 
-def start(run_id,out,r,p,world,level,components,before,packages):
+def start(run_id,out,r,p,world,level,components,before,packages,view_manifest=None,scope=None,result_name='UNDERSTORY_COST_PASS'):
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cost still active')
     S.require(all(c.get_editor_property('visible') for c in components), 'Visible candidate required')
     dirty_before=O.dirty_package_names(U)
     editor=U.get_editor_subsystem(U.UnrealEditorSubsystem);original=editor.get_level_viewport_camera_info();S.require(original,'Viewport required')
     perf=U.get_default_object(U.load_class(None,'/Script/UnrealEd.EditorPerformanceSettings'));throttle=perf.get_editor_property('bThrottleCPUWhenNotForeground')
     cvars={name:U.SystemLibrary.get_console_variable_string_value(name) for name in ['r.GPUCsvStatsEnabled','r.ScreenPercentage','r.VSyncEditor','t.MaxFPS']};S.require(all(cvars.values()),'Known reversible CVars required')
-    view=next(v for v in S.read(ROOT/'gates/understory-native/views.json')['views'] if v['name']==p['cost_view'])['arguments']['captureTransform'];pos,rot=view['location'],view['rotation'];camera=(U.Vector(pos['x'],pos['y'],pos['z']),U.Rotator(pitch=rot['pitch'],yaw=rot['yaw'],roll=rot['roll']))
+    view=next(v for v in S.read(ROOT/(view_manifest or 'gates/understory-native/views.json'))['views'] if v['name']==p['cost_view'])['arguments']['captureTransform'];pos,rot=view['location'],view['rotation'];camera=(U.Vector(pos['x'],pos['y'],pos['z']),U.Rotator(pitch=rot['pitch'],yaw=rot['yaw'],roll=rot['roll']))
     order=['candidate','previous','previous','candidate','candidate','previous']
     r.update(result='RUNNING',view=p['cost_view'],scope='Understory visibility A/B only, mono RTX3070 D3D11 SM5 editor. No stereo/native90 claim.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_throttle=throttle,original_cvars=cvars,stages=[],events=[],samples=[],components=[c.get_path_name() for c in components])
+    if scope:r['scope']=scope
     state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)
     def command(text):
         U.SystemLibrary.execute_console_command(world,text);r['events'].append(dict(command=text,seconds=time.perf_counter()-state['started']))
@@ -48,7 +49,7 @@ def start(run_id,out,r,p,world,level,components,before,packages):
             after=O.observe(U,N);S.compare_world(after,before,N.C);F.world_file(out/'world-after.json.gz',after)
             S.require(O.dirty_package_names(U)==dirty_before and A.packages()==packages,'Native bytes/clean state changed')
         except Exception as e:failures.append(str(e))
-        r.update(result='UNDERSTORY_COST_PASS' if not error and not failures else 'FAIL',error=error,restore_errors=failures,elapsed_seconds=time.perf_counter()-state['started']);F.write(out/'result.json',r)
+        r.update(result=result_name if not error and not failures else 'FAIL',error=error,restore_errors=failures,elapsed_seconds=time.perf_counter()-state['started']);F.write(out/'result.json',r)
     state['finish']=finish
     try:
         perf.set_editor_property('bThrottleCPUWhenNotForeground',False);level.editor_set_game_view(True)
