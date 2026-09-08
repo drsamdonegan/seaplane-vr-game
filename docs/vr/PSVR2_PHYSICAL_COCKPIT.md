@@ -31,7 +31,7 @@ hand can operate any handle; one handle cannot be owned by both hands at once.
 | RUDDER | Grab the yellow lever beside the left thigh; move left/right to steer. Release to centre. |
 | TRIM UP / TRIM DOWN | Point and hold the front trigger. Release or aim away to stop adjusting trim. |
 | EXIT | Click when stopped, moored, engine off and the ramp lowered. |
-| SEAT POSITION | Click to repeat seated calibration; flight commands are cleared. |
+| SEAT POSITION | With the plane stopped, moored and engine off, sit comfortably and click once to adjust. An unavailable adjustment leaves your view and controls unchanged. |
 
 Raise the ramp, release the mooring, start the engine and wait for RUNNING. Advance
 the throttle modestly and use the rudder lever to line up with clear water. Release

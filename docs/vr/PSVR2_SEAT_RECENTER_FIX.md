@@ -7,3 +7,7 @@ Both the cockpit switch and the desktop recenter action now use one validation p
 The seated cockpit no longer displays the flight guide or the persistent engine/hand status tutorial panel. Physical labels, pointer selection hints, boarding prompts and diagnostic flight logging remain available.
 
 The expanded `Journey.Sense.HandsDrivePhysics` test checks that a refused transition cannot enter calibration, move the tracking origin, shut down the engine, change throttle or invalidate the control epoch. It also verifies removal of a pre-existing cockpit tutorial. Existing seat-transform and clearance tests continue to cover the transform primitives. Native build/test/package evidence is in `logs/psvr2-seat-recenter/`; physical acceptance remains the next headset test.
+
+Both editor builds pass. `tests-1/index.json` records 18 successful Journey/PromptLifecycle checks, zero failures or skips. The second incremental editor build includes the final successful-adjustment grip-release change.
+
+Package `seat-recenter-1` succeeds from `f95595e3`; all 166 source/config/shader/project input hashes are unchanged during packaging and the archived renderer matches the built executable. Fresh `headset-run-1` launched with bootstrap 35284 and renderer 38796. SteamVR confirms the game as scene owner, audio initialized and floor readiness=1. The headset is initially in standby with controllers disconnected; physical seat-switch acceptance awaits the user. The previous engine drone and progressive controls remain included.
