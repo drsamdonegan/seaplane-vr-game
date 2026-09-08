@@ -1,5 +1,5 @@
 {
-  "stage": "NEW",
+  "stage": "INSPECTED",
   "source_cycles_used": 0,
   "native_visual_cycles_used": 0,
   "source_cycle_cap": 3,
@@ -9,5 +9,44 @@
   "material": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island",
   "destination": "/Game/SeaplaneVR/Environment/CliffProjection_V1",
   "scope": "Correct world texture/normal projection and introduce surface variation on existing main lagoon cliff components. No mesh, cladding, collision, route or vegetation changes. Independent material projection work; prior cladding, flat extensions, scan assemblies and heightfield source campaigns remain closed.",
-  "AAA_accepted": false
+  "AAA_accepted": false,
+  "inspect_pid": 45864,
+  "targets": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_225",
+      "label": "NavRuntime_SM_NAV_InteriorCliff_01",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_225.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/SM_NAV_InteriorCliff_01.SM_NAV_InteriorCliff_01",
+      "material": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_226",
+      "label": "NavRuntime_SM_NAV_InteriorCliff_02_A",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_226.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/SM_NAV_InteriorCliff_02_A.SM_NAV_InteriorCliff_02_A",
+      "material": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_227",
+      "label": "NavRuntime_SM_NAV_InteriorCliff_02_B",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_227.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/SM_NAV_InteriorCliff_02_B.SM_NAV_InteriorCliff_02_B",
+      "material": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_228",
+      "label": "NavRuntime_SM_NAV_InteriorCliff_03",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_228.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/SM_NAV_InteriorCliff_03.SM_NAV_InteriorCliff_03",
+      "material": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_229",
+      "label": "NavRuntime_SM_NAV_InteriorCliff_04",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_229.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/SM_NAV_InteriorCliff_04.SM_NAV_InteriorCliff_04",
+      "material": "/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island"
+    }
+  ],
+  "original_game_view": false
 }

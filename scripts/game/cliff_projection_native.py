@@ -8,6 +8,18 @@ A,S,N,O,F,D=B.A,B.S,B.N,B.O,B.F,B.D
 E=U.MaterialEditingLibrary
 PROFILE=ROOT/'scripts/game/cliff_projection.json'
 
+def compare_saved_baseline(actual,baseline):
+    # The reviewed controls merge adds this non-rendered native component.
+    # Account for that exact constructor addition; preserve every other field.
+    expected=copy.deepcopy(baseline)
+    actor=S.MAP+'.L_IslandJourney_V1:PersistentLevel.BP_S21_JourneyFixture_C_0'
+    component=actor+'.CockpitControls'
+    payload=dict(actor=actor,**{'class':'/Script/SeaplaneVR.SeaplaneCockpitInteractionComponent'},tags=[])
+    S.require(component not in expected['actors'][actor]['components'],'Expected pre-controls baseline')
+    N.C.equal(actual['actors'][actor]['components'].get(component),payload,'Reviewed native cockpit component')
+    expected['actors'][actor]['components'][component]=payload
+    S.compare_world(actual,expected,N.C)
+
 def main(mode,run_id):
     S.require(mode in ['INSPECT','SHOW','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Known cliff operation required')
     out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Preserve previous receipt');out.mkdir(parents=True)
@@ -15,7 +27,8 @@ def main(mode,run_id):
     try:
         p=S.read(PROFILE);level=U.get_editor_subsystem(U.LevelEditorSubsystem)
         S.require(N.world(U).get_outermost().get_path_name()==S.MAP and not level.is_in_play_in_editor() and not O.dirty_package_names(U),'Clean production editor required')
-        before=O.observe(U,N);base=json.loads(gzip.decompress((ROOT/p['baseline_world']).read_bytes()));S.compare_world(before,base,N.C)
+        before=O.observe(U,N);F.world_file(out/'world-before.json.gz',before)
+        base=json.loads(gzip.decompress((ROOT/p['baseline_world']).read_bytes()));compare_saved_baseline(before,base)
         pins=S.read(ROOT/p['baseline_receipt'])['packages'];S.require(A.packages()==pins,'Native baseline differs')
         policies=D.policies();N.C.equal(policies,S.read(ROOT/'gates/mcp/beach-detail-inspect-1/result.json')['policies'],'Saved foliage policies')
         if mode=='INSPECT':
