@@ -1,0 +1,64 @@
+{
+  "result": "PASS",
+  "archive": "C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-straight-nose-1/archive/Windows",
+  "package_receipt": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\build-straight-nose-1\\package.json",
+  "package_receipt_sha256": "0df27cca3289d65e41d2eb333873243566f3ebeb033b325d15b749c0a82852d4",
+  "startup": {
+    "exit_code": 0,
+    "markers": [
+      "JOURNEY_BOOT_SOURCE_SLICE one_possessed_explorer=true one_independent_aircraft=true",
+      "COCKPIT_HARDWARE_READY switches=7 handles=3",
+      "SEAPLANE_PRESENTATION_READY"
+    ],
+    "executable_sha256": "5596835450D7C23F4EDF28FAC52016DDCF3EA3BBACCCDF6B21789A20392C81DC",
+    "result": "PASS",
+    "physical_headset_test": false,
+    "scope": "Packaged desktop startup only"
+  },
+  "launchers": [
+    {
+      "config": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\machine.json",
+      "before": "C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-reference-aircraft-1/archive/Windows",
+      "after": "C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-straight-nose-1/archive/Windows"
+    },
+    {
+      "config": "C:\\Users\\User\\Desktop\\seaplane-vr-playtest\\tools\\psvr2\\.local\\machine.json",
+      "before": "C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-reference-aircraft-1/archive/Windows",
+      "after": "C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-straight-nose-1/archive/Windows"
+    }
+  ],
+  "physical_headset_test": false,
+  "native_summary": {
+    "result": "PASS",
+    "actors": 381,
+    "packages": 1353,
+    "changed_packages": [
+      "SeaplaneVR/Aircraft/Reference_V1/DA_ReferenceAircraft.uasset",
+      "SeaplaneVR/Aircraft/Reference_V1/SM_Reference_FloatFittingsL.uasset",
+      "SeaplaneVR/Aircraft/Reference_V1/SM_Reference_FloatFittingsR.uasset",
+      "SeaplaneVR/Aircraft/Reference_V1/SM_Reference_FloatL.uasset",
+      "SeaplaneVR/Aircraft/Reference_V1/SM_Reference_FloatR.uasset",
+      "SeaplaneVR/Aircraft/Reference_V1/SM_Reference_FloatStrutL.uasset",
+      "SeaplaneVR/Aircraft/Reference_V1/SM_Reference_FloatStrutR.uasset",
+      "SeaplaneVR/Aircraft/Reference_V1/SM_Reference_Hull.uasset",
+      "SeaplaneVR/Aircraft/Reference_V1/SM_Reference_Pylon.uasset",
+      "SeaplaneVR/Aircraft/Reference_V1/SM_Reference_Traversal.uasset",
+      "SeaplaneVR/Maps/L_IslandJourney_V1.umap"
+    ],
+    "map_sha256": "a595f41184ef129bff40016dbc41aab789d884e97bd25039bea725a8c8565ac3",
+    "inner_cockpit_collision_exact": true,
+    "unrelated_environment_preserved": true,
+    "fresh_process_audit": "PASS",
+    "fresh_pid": 1400
+  },
+  "focused_tests": {
+    "succeeded": 19,
+    "failed": 0
+  },
+  "flight": {
+    "result": "PASS",
+    "target_reached_s": 43.48788327164948,
+    "circuit_degrees": 360.002197265625,
+    "stable_landing_s": 162.75828433560673
+  }
+}
