@@ -29,12 +29,20 @@ def inventory():
     return groups,lods
 
 
+def write_colors(mesh,lod,name,out,S,F):
+    dynamic=U.new_object(U.DynamicMesh);dynamic,outcome=U.GeometryScript_AssetUtils.copy_mesh_from_static_mesh_v2(mesh,dynamic,U.GeometryScriptCopyMeshFromAssetOptions(),U.GeometryScriptMeshReadLOD(lod_type=U.GeometryScriptLODType.RENDER_DATA,lod_index=lod),False);S.require(outcome==U.GeometryScriptOutcomePins.SUCCESS,'Render colour copy')
+    dynamic,colors,valid,gaps=U.GeometryScript_VertexColors.get_mesh_per_vertex_colors(dynamic,False);S.require(valid and not gaps,'Complete native colours');values=[]
+    for i,c in enumerate(U.GeometryScript_List.convert_color_list_to_array(colors)):
+        p,valid=U.GeometryScript_MeshQueries.get_vertex_position(dynamic,i);S.require(valid,'Dense colour vertices');values.append([p.x,p.y,p.z,c.r,c.g,c.b,c.a])
+    F.world_file(out/(name+'.json.gz'),dict(vertices=values))
+
+
 def main(mode,run_id):
     W=module('_flat_world','water_discontinuity.py');A,S,N,O,F=W.A,W.S,W.N,W.O,W.F
     C=module('_flat_facts','cliff_lightmap_native.py');L=module('_flat_lod','cliff_lightmap_lods_native.py')
     groups,lods=inventory();paths=[g['path'] for g in groups]
-    match=re.fullmatch(r'(IMPORT|COLORS|READ_BASE|READ)_(0|[1-9][0-9]*)',mode)
-    S.require(mode in ['INSPECT','PREVIEW','CHECK','SAVE','AUDIT','CLOSE','COST_BEACH','COST_AERIAL'] or bool(match and int(match[2])<(36 if match[1].startswith('READ') else 15)),'Bounded flat operation')
+    match=re.fullmatch(r'(IMPORT|COLORS|READ_BASE|READ|PAIR)_(0|[1-9][0-9]*)',mode)
+    S.require(mode in ['INSPECT','PREVIEW','CHECK','SAVE','AUDIT','CLOSE','COST_BEACH','COST_AERIAL'] or bool(match and int(match[2])<(36 if match[1].startswith('READ') or match[1]=='PAIR' else 15)),'Bounded flat operation')
     S.require(re.fullmatch('[a-z0-9-]{1,70}',run_id),'Safe receipt name')
     profile=S.read(PROFILE);S.require(profile['native_ready'],'Await final preceding integration baseline')
     base=ROOT/profile['baseline'];prefix=profile['prefix'];receipt=S.read(base/'result.json')
@@ -82,15 +90,17 @@ def main(mode,run_id):
     if mode.startswith('READ_'):
         row=lods[int(mode.split('_')[-1])];g=groups[row['group']];original=mode.startswith('READ_BASE_');mesh=originals[row['group']] if original else U.load_asset(g['path'])
         r.update(readback=L.read_lod(mesh,row['lod'],out,S,F,2 if original else 4),mesh=mesh.get_path_name(),lod=row['lod'])
+    if mode.startswith('PAIR_'):
+        row=lods[int(mode.split('_')[-1])];g=groups[row['group']];r['readbacks']={}
+        for label,mesh,name,channels in [('base',originals[row['group']],row['object_name'],2),('candidate',U.load_asset(g['path']),row['name'],4)]:
+            folder=out/label;folder.mkdir();r['readbacks'][label]=L.read_lod(mesh,row['lod'],folder,S,F,channels)
+            write_colors(mesh,row['lod'],name,out,S,F)
+        r.update(lod=row['lod'],name=row['name'])
     if mode.startswith('COLORS_'):
         index=int(mode.split('_')[-1]);g=groups[index]
         for row in g['rows']:
             for mesh,name in [(originals[index],row['object_name']),(U.load_asset(g['path']),row['name'])]:
-                dynamic=U.new_object(U.DynamicMesh);dynamic,outcome=U.GeometryScript_AssetUtils.copy_mesh_from_static_mesh_v2(mesh,dynamic,U.GeometryScriptCopyMeshFromAssetOptions(),U.GeometryScriptMeshReadLOD(lod_type=U.GeometryScriptLODType.RENDER_DATA,lod_index=row['lod']),False);S.require(outcome==U.GeometryScriptOutcomePins.SUCCESS,'Render colour copy')
-                dynamic,colors,valid,gaps=U.GeometryScript_VertexColors.get_mesh_per_vertex_colors(dynamic,False);S.require(valid and not gaps,'Complete native colours');values=[]
-                for i,c in enumerate(U.GeometryScript_List.convert_color_list_to_array(colors)):
-                    p,valid=U.GeometryScript_MeshQueries.get_vertex_position(dynamic,i);S.require(valid,'Dense colour vertices');values.append([p.x,p.y,p.z,c.r,c.g,c.b,c.a])
-                F.world_file(out/(name+'.json.gz'),dict(vertices=values))
+                write_colors(mesh,row['lod'],name,out,S,F)
     if mode.startswith('COST_'):
         S.require(S.read(SOURCE/'native-verification.json')['status']=='PASS','All native LODs verified')
         return module('_flat_cost','lighting_sectors_cost.py').start(run_id,out,r,N.world(U),level,actors[0],[U.load_asset(p) for p in paths],before,pins,mode[5:].lower(),sum(g['rows'][0]['triangles'] for g in groups),actors,candidate_description='lighting derivatives preserving all authored LODs')
