@@ -1,0 +1,72 @@
+"""Review and persist the UV-only rock bindings, including real physics traces."""
+from pathlib import Path
+import copy,gzip,json,os,re
+import unreal as U
+from importlib.util import spec_from_file_location,module_from_spec
+ROOT=Path(__file__).resolve().parents[2]
+BASE=ROOT/'gates/mcp/lighting-sector-scene-fresh-close-1'
+DEST='/Game/SeaplaneVR/Environment/ShoreRockLightmaps_V1'
+OLD='/Game/SeaplaneVR/Environment/ShoreRocks_V1'
+def module(name,file):
+    s=spec_from_file_location(name,ROOT/'scripts/game'/file);m=module_from_spec(s);s.loader.exec_module(m);return m
+def main(mode,run_id):
+    W=module('_rock_scene_world','water_discontinuity.py');A,S,N,O,F=W.A,W.S,W.N,W.O,W.F
+    S.require(mode in ['BASE_TRACES','PREVIEW','CHECK','SAVE','AUDIT','CLOSE'],'Bounded rock scene operation')
+    S.require(re.fullmatch('[a-z0-9-]{1,70}',run_id),'Safe receipt name');out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Keep prior evidence');out.mkdir(parents=True)
+    before=json.loads(gzip.decompress((BASE/'world-after.json.gz').read_bytes()));pins=S.read(BASE/'result.json')['packages']
+    profile=S.read(ROOT/'scripts/game/shore_rock_lightmaps.json');names=list(profile['assets']);paths=[DEST+'/'+n for n in names]
+    saved=mode in ['AUDIT','CLOSE'];expected=S.read(ROOT/'gates/mcp/shore-rock-lm-scene-save-1/result.json')['packages'] if saved else pins
+    S.require(A.packages()==expected,'Pinned current saved packages');S.require(set(O.dirty_package_names(U))<=set(paths)|{S.MAP},'Only owned mesh/map dirt')
+    level=U.get_editor_subsystem(U.LevelEditorSubsystem);S.require(not level.is_in_play_in_editor(),'Editor only');level.editor_set_game_view(True)
+    targets=[]
+    for ap,row in before['actors'].items():
+        for cp,c in row['components'].items():
+            if c.get('mesh') in [OLD+'/'+n+'.'+n for n in names]:
+                a=U.find_object(None,ap);component=U.find_object(None,cp);S.require(component and a.get_editor_property('root_component')==component,'Inspected root mesh component')
+                targets.append((a,component,c['mesh'].split('.')[-1]))
+    S.require(len(targets)==39,'All original shore rocks')
+    for name in names:S.require(sum(n==name for a,c,n in targets)==profile['assets'][name]['instances'],'Exact instance inventory')
+    def verify(candidate):
+        observed=O.observe(U,N);normal=copy.deepcopy(observed)
+        for a,c,n in targets:
+            S.require(c.static_mesh.get_path_name()==(DEST if candidate else OLD)+'/'+n+'.'+n,'Exact current rock binding')
+            normal['actors'][a.get_path_name()]['components'][c.get_path_name()]['mesh']=OLD+'/'+n+'.'+n
+        S.compare_world(normal,before,N.C);return observed
+    def traces():
+        plan=S.read(ROOT/'gates/shore-rock-lightmaps/collision-rays.json');rows=[]
+        for a,c,n in targets:
+            transform=a.get_actor_transform();hits=0;tests=[]
+            for complex_trace in [False,True]:
+                for ray in plan[n]:
+                    value=c.line_trace_component(transform.transform_location(U.Vector(*ray[0])),transform.transform_location(U.Vector(*ray[1])),complex_trace,False,False)
+                    if value is None:tests.append(None)
+                    else:
+                        p,normal,bone,hit=value;tests.append([p.x,p.y,p.z,normal.x,normal.y,normal.z,str(bone)]);hits+=1
+            S.require(hits>=2,'Positive collision controls for '+a.get_actor_label());rows.append(dict(actor=a.get_path_name(),tests=tests,hits=hits))
+        return rows
+    if mode in ['BASE_TRACES','PREVIEW']:verify(False)
+    if mode=='PREVIEW':
+        proof=S.read(ROOT/profile.get('native_verification','gates/shore-rock-lightmaps/native-v1/integration.json'));S.require(proof['status']=='PASS' and len(proof['lods'])==8,'All native LODs verified')
+        for a,c,n in targets:a.modify();c.modify();S.require(c.set_static_mesh(U.load_asset(DEST+'/'+n)),'Bind exact verified derivative')
+    observed=verify(mode!='BASE_TRACES');F.world_file(out/'world-after.json.gz',observed)
+    if mode in ['BASE_TRACES','PREVIEW','CHECK','AUDIT']:
+        current_traces=traces();F.write(out/'traces.json',current_traces)
+        if mode!='BASE_TRACES':
+            baseline=S.read(ROOT/'gates/mcp/shore-rock-lm-base-traces-2/traces.json')
+            N.C.equal(current_traces,baseline,'Exact original/candidate physics hits and normals')
+    if mode=='SAVE':
+        S.require(S.read(ROOT/'gates/mcp/shore-rock-lm-scene-check-1/result.json')['result']=='SHORE_ROCK_SCENE_CHECK_PASS','Verified production traces')
+        S.require(S.read(ROOT/'gates/shore-rock-lightmaps/scene-review.json')['status']=='ACCEPT_LIGHTING_PREPARATION','Actual held-view review and allocation decision')
+        for path in paths:S.require(U.EditorAssetLibrary.save_asset(path,False),'Explicit mesh save')
+        S.require(level.save_current_level(),'Explicit map save')
+    current=A.packages()
+    if mode=='SAVE':
+        additions={'SeaplaneVR/Environment/ShoreRockLightmaps_V1/'+n+'.uasset' for n in names}
+        S.require(set(current)-set(pins)==additions and set(pins)<=set(current),'Exactly two added packages')
+        S.require(all(current[k]==v for k,v in pins.items() if k!=A.MAPFILE),'Unrelated saved packages unchanged')
+    else:S.require(current==expected,'Only SAVE changes saved packages')
+    if saved or mode=='SAVE':S.require(not O.dirty_package_names(U),'Clean saved state')
+    result=dict(result='SHORE_ROCK_SCENE_'+mode+'_PASS',pid=os.getpid(),actors=len(observed['actors']),packages=current,dirty=O.dirty_package_names(U),bake_attempted=False)
+    F.write(out/'result.json',result)
+    if mode=='CLOSE':U.SystemLibrary.execute_console_command(N.world(U),'QUIT_EDITOR')
+    return json.dumps({k:v for k,v in result.items() if k!='packages'})

@@ -9,15 +9,19 @@ DEST='/Game/SeaplaneVR/Environment/ShoreRockLightmaps_V1'
 def module(name,file):
     s=importlib.util.spec_from_file_location(name,ROOT/'scripts/game'/file);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 def main(mode,run_id):
+    global SOURCE
     W=module('_shore_lm_world','water_discontinuity.py');A,S,N,O,F=W.A,W.S,W.N,W.O,W.F
-    S.require(mode in ['INSPECT','IMPORT'] or re.fullmatch(r'READ_(ORIGINAL|CANDIDATE)_[0-7]',mode),'Fixed UV-only native operation')
+    S.require(mode in ['INSPECT','IMPORT','DISCARD_CLOSE'] or re.fullmatch(r'READ_(ORIGINAL|CANDIDATE)_[0-7]',mode),'Fixed UV-only native operation')
     S.require(re.fullmatch('[a-z0-9-]{1,70}',run_id),'Safe receipt name');out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Retain evidence');out.mkdir(parents=True)
     expected=json.loads(gzip.decompress((BASE/'world-after.json.gz').read_bytes()));pins=S.read(BASE/'result.json')['packages'];S.require(A.packages()==pins,'Exact saved environment baseline');S.compare_world(O.observe(U,N),expected,N.C)
-    profile=S.read(ROOT/'scripts/game/shore_rock_lightmaps.json');names=list(profile['assets']);paths=[DEST+'/'+n for n in names]
+    profile=S.read(ROOT/'scripts/game/shore_rock_lightmaps.json');names=list(profile['assets']);paths=[DEST+'/'+n for n in names];SOURCE=ROOT/profile['candidate_directory']
     S.require(set(O.dirty_package_names(U))<=set(paths),'Only owned lightmap derivatives may be dirty')
     C=module('_shore_lm_facts','cliff_lightmap_native.py');L=module('_shore_lm_lods','cliff_lightmap_lods_native.py');sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
     originals=[U.load_asset('/Game/SeaplaneVR/Environment/ShoreRocks_V1/'+n) for n in names]
-    body_properties=['double_sided_geometry','generate_mirrored_collision','generate_non_mirrored_collision','never_needs_cooked_collision_data','build_scale3d','phys_material','default_instance','collision_trace_flag']
+    # UE5.8 Python exposes only editor-visible BodySetup properties. Mirrored
+    # cook flags and BuildScale3D are private import/build implementation data;
+    # preserve source/build settings and verify actual component traces instead.
+    body_properties=['double_sided_geometry','never_needs_cooked_collision_data','phys_material','default_instance','collision_trace_flag']
     def body_facts(m):
         body=m.get_editor_property('body_setup');r={}
         for prop in body_properties:
@@ -36,7 +40,7 @@ def main(mode,run_id):
         r['line_trace_component_doc']=U.PrimitiveComponent.line_trace_component.__doc__
     if mode=='IMPORT':
         S.require(not r['assets'] and not O.dirty_package_names(U),'Import into inspected empty destination')
-        inspected=S.read(ROOT/'gates/mcp/shore-rock-lm-inspect-1/result.json');N.C.equal(r['originals'],inspected['originals'],'Exact original mesh settings')
+        inspected=S.read(ROOT/profile.get('native_inspection','gates/mcp/shore-rock-lm-inspect-2')/'result.json');N.C.equal(r['originals'],inspected['originals'],'Exact original mesh settings')
         proof=S.read(SOURCE/'fbx-verification.json');S.require(proof['status']=='PASS' and len(proof['lods'])==8,'Every original FBX payload preserved')
         I=module('_shore_lm_import','import_navigation_runtime.py');I.common.enable_interchange_fbx()
         for name,original in zip(names,originals):
@@ -60,5 +64,11 @@ def main(mode,run_id):
         r['imported']={n:facts(U.load_asset(p)) for n,p in zip(names,paths)}
     if mode.startswith('READ_'):
         _,kind,index=mode.split('_');index=int(index);asset,lod=divmod(index,4);mesh=originals[asset] if kind=='ORIGINAL' else U.load_asset(paths[asset]);S.require(mesh is not None,'Expected mesh')
-        r.update(name=names[asset],lod=lod,readback=L.read_lod(mesh,lod,out,S,F,1 if kind=='ORIGINAL' else 2))
-    S.require(A.packages()==pins,'No save allowed before native verification');S.compare_world(O.observe(U,N),expected,N.C);r.update(result='SHORE_ROCK_LIGHTMAP_'+mode+'_PASS',dirty=O.dirty_package_names(U));F.write(out/'result.json',r);return json.dumps({k:v for k,v in r.items() if k not in ['originals','imported']})
+        r.update(name=names[asset],lod=lod,readback=L.read_lod(mesh,lod,out,S,F,1 if kind=='ORIGINAL' else (3 if profile.get('guard_channel')==2 else 2)))
+    if mode=='DISCARD_CLOSE':
+        S.require(set(r['assets'])=={p+'.'+p.split('/')[-1] for p in paths},'Only two owned unsaved imports')
+        for p in paths:S.require(U.EditorAssetLibrary.delete_asset(p),'Discard rejected unbound mesh')
+        S.require(not O.dirty_package_names(U),'Clean original scene after discard')
+    S.require(A.packages()==pins,'No save allowed before native verification');S.compare_world(O.observe(U,N),expected,N.C);r.update(result='SHORE_ROCK_LIGHTMAP_'+mode+'_PASS',dirty=O.dirty_package_names(U));F.write(out/'result.json',r)
+    if mode=='DISCARD_CLOSE':U.SystemLibrary.execute_console_command(N.world(U),'QUIT_EDITOR')
+    return json.dumps({k:v for k,v in r.items() if k not in ['originals','imported']})
