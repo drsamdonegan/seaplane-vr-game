@@ -58,6 +58,10 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('OUTER_NAV_LM_'):
+        return module('_outer_nav_lighting','scripts/game/outer_cliff_lighting_native.py').main('nav',mode[len('OUTER_NAV_LM_'):],run_id)
+    if mode.startswith('OUTER_REAR_L_LM_'):
+        return module('_outer_rear_lighting','scripts/game/outer_cliff_lighting_native.py').main('rear_l',mode[len('OUTER_REAR_L_LM_'):],run_id)
     if mode.startswith('RIDGE_LM_'):
         return module('_ridge_lighting','scripts/game/ridge_lighting_native.py').main(mode[len('RIDGE_LM_'):],run_id)
     if mode.startswith('BEACH_LM_SCENE_'):

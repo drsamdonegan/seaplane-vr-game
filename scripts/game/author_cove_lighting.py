@@ -26,7 +26,7 @@ def inspect():
 
 def author():
     assert not OUT.exists() and not bpy.data.is_dirty and Path(bpy.data.filepath).resolve()==SOURCE.resolve()
-    inspected=json.loads((PLAN/INSPECTION_FILE).read_text());assert inspected['source_sha256']==hashlib.sha256(SOURCE.read_bytes()).hexdigest();h=module('_cove_snapshot','author_cliff_lightmap_uv.py');OUT.mkdir();groups=[]
+    inspected=json.loads((PLAN/INSPECTION_FILE).read_text());assert inspected['source_sha256']==hashlib.sha256(SOURCE.read_bytes()).hexdigest();h=module('_cove_snapshot','author_cliff_lightmap_uv.py');OUT.mkdir(parents=True);groups=[]
     for name in NAMES:
         p=json.loads((PLAN/name/'plan.json').read_text());original=bpy.data.objects[name];m=original.data;d=h.snapshot(m);faces=d['loops'].reshape(-1,3);folder=OUT/name;folder.mkdir();rows=[]
         for row in p['sectors']:

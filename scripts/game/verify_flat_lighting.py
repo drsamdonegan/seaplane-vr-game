@@ -14,7 +14,7 @@ def main():
         sub=folder/row['name'];file=sub/(row['name']+'.npz');assert hashlib.sha256(file.read_bytes()).hexdigest()==row['npz_sha256']
         if args.mode=='exports':
             assert hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest()==row['source_sha256']
-            result=verify(sub,ROOT/row['source'],1)
+            result=verify(sub,ROOT/row['source'],1,expect_no_colors=row['original_name'].startswith('SM_NAV_Support_'))
         else:
             d=dict(np.load(file));r=check(d['uv2'].reshape(-1,3,2).astype(float),d['vertices'][d['loops'].reshape(-1,3)].astype(float))
             with contextlib.redirect_stdout(io.StringIO()):padding(file,sub/'padding.json',row['resolution'],4,'uv2')
