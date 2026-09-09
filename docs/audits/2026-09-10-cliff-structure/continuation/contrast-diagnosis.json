@@ -1,0 +1,22 @@
+{
+  "status": "READ_ONLY_DIAGNOSIS",
+  "source": {
+    "linear_luminance_p05_p50_p95": [
+      0.03124952268787877,
+      0.08220049917829814,
+      0.1722726782227076
+    ],
+    "p95_to_p05_ratio": 5.512809905718324
+  },
+  "rejected_shader": {
+    "linear_luminance_p05_p50_p95": [
+      0.23454104140833673,
+      0.306104822608166,
+      0.43254494461514015
+    ],
+    "p95_to_p05_ratio": 1.8442185726551712
+  },
+  "observation": "The rejected additive tint raises the dark values and compresses relative luminance contrast before lighting. This supports removing the additive lift in a future permitted material comparison; it does not itself demonstrate a visual fix.",
+  "saved_assets_changed": false,
+  "new_art_cycle": false
+}
