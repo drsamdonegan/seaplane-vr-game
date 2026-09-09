@@ -1,0 +1,31 @@
+{
+  "status": "ACCEPT_LIGHTING_PREPARATION",
+  "actual_views_before": "gates/shore-rock-lightmaps/views-guard-fresh",
+  "actual_views_after": "gates/lightmap-allocation/beach-scene-preview-views",
+  "views": [
+    "toe-overview",
+    "beach",
+    "aerial"
+  ],
+  "review": "Matching native views retain the original beach silhouette, cliff-foot contacts, material scale and pier/aircraft composition. No new visible discontinuity. Broad cliff shadows, terraces and flat grazing water remain unresolved. These unbaked views do not accept baked quality or AAA fidelity.",
+  "native_payloads": "All four beach-lm-scene-read-0..3 source and render payloads exactly equal the previously verified saved pilot.",
+  "allocation": {
+    "base_resolution": 1024,
+    "effective_lod_resolutions": [
+      1024,
+      512,
+      256,
+      128
+    ],
+    "minimum_area_densities": [
+      2.4881179,
+      1.2364803,
+      0.60728974,
+      0.291665865
+    ],
+    "reason": "Existing native layout passes non-overlap, non-collapse, unit bounds and four-pixel chart separation at these resolutions. The fixed layout at half these allocations loses required padding. The flat beach is not the cliff-face 4 texels/m gate. This exception above512 is preparation only; actual bake/contact quality and whole-scene runtime memory remain required.",
+    "relative_texels_to_provisional_2048": 0.25
+  },
+  "bake_attempted": false,
+  "aaa_accepted": false
+}

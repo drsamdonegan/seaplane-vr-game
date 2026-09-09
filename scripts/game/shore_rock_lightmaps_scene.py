@@ -27,6 +27,7 @@ def main(mode,run_id):
                 targets.append((a,component,c['mesh'].split('.')[-1]))
     S.require(len(targets)==39,'All original shore rocks')
     for name in names:S.require(sum(n==name for a,c,n in targets)==profile['assets'][name]['instances'],'Exact instance inventory')
+    for a,c,n in targets:S.require(not c.get_editor_property('override_light_map_res') and c.get_editor_property('lightmap_type')==U.LightmapType.DEFAULT,'Inspected per-mesh surface lightmap policy')
     def verify(candidate):
         observed=O.observe(U,N);normal=copy.deepcopy(observed)
         for a,c,n in targets:
@@ -50,12 +51,21 @@ def main(mode,run_id):
         proof=S.read(ROOT/profile.get('native_verification','gates/shore-rock-lightmaps/native-v1/integration.json'));S.require(proof['status']=='PASS' and len(proof['lods'])==8,'All native LODs verified')
         for a,c,n in targets:a.modify();c.modify();S.require(c.set_static_mesh(U.load_asset(DEST+'/'+n)),'Bind exact verified derivative')
     observed=verify(mode!='BASE_TRACES');F.world_file(out/'world-after.json.gz',observed)
+    if saved:
+        prior=S.read(ROOT/'gates/mcp/shore-rock-lm-guard-import-1/result.json')['imported'];C=module('_rock_scene_facts','cliff_lightmap_native.py');sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);facts={}
+        for name,path in zip(names,paths):
+            mesh=U.load_asset(path);actual=C.facts(mesh);N.C.equal(actual,{k:prior[name][k] for k in actual},'Fresh persisted mesh settings and topology')
+            N.C.equal([mesh.get_num_vertices(i) for i in range(4)],prior[name]['render_vertices'],'Fresh rendered vertex counts');N.C.equal(list(sub.get_lod_screen_sizes(mesh)),prior[name]['screens'],'Fresh LOD screen sizes');facts[name]=actual
+        F.write(out/'mesh-facts.json',facts)
     if mode in ['BASE_TRACES','PREVIEW','CHECK','AUDIT']:
         current_traces=traces();F.write(out/'traces.json',current_traces)
         if mode!='BASE_TRACES':
             baseline=S.read(ROOT/'gates/mcp/shore-rock-lm-base-traces-2/traces.json')
             S.require(len(current_traces)==len(baseline),'All fixed-ray actors retained');position_error=0.;normal_error=0.
-            for actual,old in zip(current_traces,baseline):
+            prior_by_actor={row['actor']:row for row in baseline};S.require(len(prior_by_actor)==len(baseline),'Unique baseline actors')
+            S.require({row['actor'] for row in current_traces}==set(prior_by_actor),'Same fixed-ray actors')
+            for actual in current_traces:
+                old=prior_by_actor[actual['actor']]
                 S.require(actual['actor']==old['actor'] and len(actual['tests'])==len(old['tests']) and actual['hits']==old['hits'],'Identical fixed-ray inventory and hit counts')
                 for hit,prior in zip(actual['tests'],old['tests']):
                     S.require((hit is None)==(prior is None),'Identical simple/complex hit masks')
@@ -67,6 +77,7 @@ def main(mode,run_id):
             # roundoff while the separate native geometry comparison stays exact.
             S.require(position_error<=.01 and normal_error<=1e-5,'Physics surface preservation')
             F.write(out/'trace-comparison.json',dict(status='PASS',rays=4212,hit_masks_exact=True,max_position_error_cm=position_error,max_normal_component_error=normal_error,position_tolerance_cm=.01,normal_tolerance=1e-5))
+    if mode=='CHECK':U.SystemLibrary.execute_console_command(N.world(U),'DumpUnbuiltLightInteractions')
     if mode=='SAVE':
         S.require(S.read(ROOT/'gates/mcp/shore-rock-lm-scene-check-1/result.json')['result']=='SHORE_ROCK_SCENE_CHECK_PASS','Verified production traces')
         S.require(S.read(ROOT/'gates/shore-rock-lightmaps/scene-review.json')['status']=='ACCEPT_LIGHTING_PREPARATION','Actual held-view review and allocation decision')

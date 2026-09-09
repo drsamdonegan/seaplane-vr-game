@@ -21,3 +21,9 @@ Next prepare remaining pier/shore/cliff UVs and importance/volumetric-lightmap c
 The existing authored beach UV2 can be retained at1024/512/256/128: actual native render-data layouts still have zero overlap/collapse, four-pixel chart separation and5.87–5.98px borders. [Native measurements](allocation-1024-layout.json) pin all four rendered payloads. No additional unwrap, mesh partition or scene change was performed.
 
 Minimum area densities become2.4881/1.2365/0.6073/0.2917texels/m. These are explicitly below the earlier2048 pilot's near-view density; the cliff-face4texels/m requirement stays unchanged. This is a lower-memory beach allocation candidate requiring native property/binding, fresh persistence and final bake/distance review, not completed lighting acceptance. At fixed layout/format the texture texel count is one quarter of the2048 candidate; this is not measured process residency.
+
+## Production beach integration
+
+The production beach now uses the saved pilot at1024base, with effectiveLOD allocations1024/512/256/128. Four native source/render readbacks exactly match the previously verified pilot payloads; only lightmap allocation and the one NoCollision renderer binding changed. Matching toe/beach/aerial views preserve surface shape, contacts and material scale. [Allocation review](scene-review.json) records the explicit lower beach density and accepts preparation only, pending baked appearance and memory.
+
+Save and fresh-editor25824 audits pass375actors/1346packages clean. Only the beach mesh and map changed from the freshly verified shore baseline. Current mapSHA77d008ab73ea3e3f42010841cf500a224b3145cd0ea4d6ccf712aa54fac9e057. Evidence: `gates/mcp/beach-lm-scene-{save,fresh-audit}-1`, `gates/lightmap-allocation/beach-scene-fresh-views`. No bake or AAA/headset acceptance. The immutable aircraft package predates this beach/shore integration and is not the current environment package.

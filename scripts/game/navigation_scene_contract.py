@@ -79,7 +79,7 @@ def stable_color_repr(value):
     the type and complete field payload byte-for-byte; arbitrary strings stay exact.
     """
     if isinstance(value, str):
-        match = re.fullmatch(r"<Struct '(Color|LinearColor)' \(0x[0-9A-Fa-f]+\) (\{[^<>]+\})>", value)
+        match = re.fullmatch(r"<Struct '(Color|LinearColor)' \((?:0x[0-9A-Fa-f]+|native)\) (\{[^<>]+\})>", value)
         if match:
             return "<Struct '" + match.group(1) + "' " + match.group(2) + ">"
     return value

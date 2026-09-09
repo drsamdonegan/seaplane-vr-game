@@ -1,5 +1,5 @@
 {
-  "stage": "GUARD_SOURCE_VERIFIED_NATIVE_PENDING",
+  "stage": "VERIFIED_SCENE_LIGHTING_PREPARATION",
   "projection_angle_degrees": 75,
   "provisional_base_resolution": 1024,
   "minimum_density": 4,
@@ -60,7 +60,10 @@
   "candidate_export_directory": "export-v2",
   "guard_channel": 2,
   "guard_scale": 16777216,
-  "native_inspection": "gates/mcp/shore-rock-lm-guard-inspect-1",
+  "native_inspection": "gates/mcp/shore-rock-lm-guard-inspect-2",
   "native_verification": "gates/shore-rock-lightmaps/native-v2/integration.json",
-  "native_baseline_status": "Await final aircraft package baseline and explicit GPU release"
+  "native_baseline_status": "Final aircraft baseline preserved;39guarded rock bindings saved and fresh verified",
+  "native_baseline": "gates/mcp/reference-final-fresh-1",
+  "native_scene_fresh": "gates/mcp/shore-rock-lm-scene-fresh-audit-1",
+  "allocation_review": "gates/shore-rock-lightmaps/scene-review.json"
 }
