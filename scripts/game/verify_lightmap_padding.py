@@ -3,8 +3,8 @@ from pathlib import Path
 import argparse, json, hashlib
 import numpy as np
 
-def main(source,out,resolution=2048,pixels=4):
-    d=np.load(source);uv=d['uv2'].reshape(-1,3,2).astype(float);verts=d['loops'].reshape(-1,3)
+def main(source,out,resolution=2048,pixels=4,uv_channel='uv2'):
+    d=np.load(source);uv=d[uv_channel].reshape(-1,3,2).astype(float);verts=d['loops'].reshape(-1,3)
     parent=list(range(len(uv)))
     def root(a):
         while parent[a]!=a:parent[a]=parent[parent[a]];a=parent[a]

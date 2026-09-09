@@ -58,6 +58,8 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('SHORE_ROCK_LM_'):
+        return module('_shore_rock_lightmaps','scripts/game/shore_rock_lightmaps_native.py').main(mode[len('SHORE_ROCK_LM_'):],run_id)
     if mode=='READ_SECTOR_LIGHTING_READINESS':
         return module('_sector_lighting_readiness','scripts/game/read_lighting_readiness.py').main(run_id,'gates/mcp/lighting-sector-scene-save-1')
     if mode.startswith('SECTOR_SCENE_'):

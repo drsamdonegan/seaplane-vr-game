@@ -1,0 +1,59 @@
+{
+  "stage": "SOURCE_VERIFIED_NATIVE_PENDING",
+  "projection_angle_degrees": 75,
+  "provisional_base_resolution": 1024,
+  "minimum_density": 4,
+  "minimum_padding_pixels": 4,
+  "assets": {
+    "SM_ShoreLedge_01": {
+      "source_sha256": "c357ab3924a54fe2144562c3dca74e80296238dbaa8135ba3b27ca13a1f33c5b",
+      "triangles": [
+        32798,
+        12540,
+        4050,
+        1156
+      ],
+      "conservative_scale": [
+        1.8,
+        1.8,
+        1.8
+      ],
+      "original_fbx_sha256": {
+        "SM_ShoreLedge_01": "7349ac3b3b24b9c58b9b67396bedec3bdb41a17ecde62ccb9d83a74865d494b2",
+        "SM_ShoreLedge_01_LOD1": "fc59b27a1c209b1fb76df34ce7e14fc431822bf39b1d95f9ab937da07dd3ee94",
+        "SM_ShoreLedge_01_LOD2": "402954cf6d9e5661fc3130ed1dfaeb7d4bf0ae49f19ecd48cd71369ace200f9e",
+        "SM_ShoreLedge_01_LOD3": "b8f7497e204e0940cf2ea68024126ff2d9d8dbaf4c092647bf2154f842fbf657"
+      },
+      "instances": 21
+    },
+    "SM_ShoreBoulder_01": {
+      "source_sha256": "a9567298e4098050a4997b868b497fa779bd3e7b41f381cd6a80b606da36601b",
+      "triangles": [
+        33060,
+        11900,
+        3636,
+        924
+      ],
+      "conservative_scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "original_fbx_sha256": {
+        "SM_ShoreBoulder_01": "92b47e4d73e013cf2c3dd8b04227e8c816bca12bc1ace89294a92b50262a5b0c",
+        "SM_ShoreBoulder_01_LOD1": "58e2dfed18d656a35cda6d18456035e0c734c2e5570b9e88a9231563cfa6b068",
+        "SM_ShoreBoulder_01_LOD2": "5c10161453d22a4278119428202bb4e522c72aed8a0459758182875c8b27a0aa",
+        "SM_ShoreBoulder_01_LOD3": "f953fdcd0cd2aea46e23866aff96ccab5af698834bf2607ccf1cd25f8d9d80ef"
+      },
+      "instances": 18
+    }
+  },
+  "reason": "ConformalUV1 plus bounded separation of actual overlapping faces. All source geometry and originalUV0 unchanged.1024 remains provisional until full padding/density and native collision/basis checks.",
+  "candidate_directory": "artifacts/environment/shore-rock-lightmaps-v3",
+  "unwrap_method": "ANGLE_BASED",
+  "candidate_source_sha256": {
+    "SM_ShoreLedge_01": "c8f9ac82ccaf7c64c607fbcc56f611926b7ceff62691113432c029229eef1a12",
+    "SM_ShoreBoulder_01": "f097876c8b9a549ffe5987606e998939eb33d2759da03887b5ec4960dc4a3b29"
+  },
+  "allocation_status": "Provisional1024. Current layouts fail four-pixel separation if halved; native density/collision/render checks and whole-scene memory review are required before production acceptance."
+}
