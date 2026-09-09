@@ -1,16 +1,16 @@
 {
-  "stage": "READY_FOR_LAST_CURRENT_SCENE_BAKE",
+  "stage": "C_L1_PARKED_FALLBACK_SAVED",
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
-  "inspection": "gates/mcp/final-prebake-lighting-readiness-1/result.json",
+  "inspection": "gates/mcp/bake-fallback-fresh-audit-1/result.json",
   "affected_components": "gates/lighting-readiness/affected.json",
-  "unbuilt_lights": 1,
-  "unbuilt_primitives": 203,
+  "unbuilt_lights": 0,
+  "unbuilt_primitives": 0,
   "affected_unique_meshes": 166,
   "effective_lightmap_resolution_all_affected": null,
   "affected_single_uv_meshes": 0,
   "minimum_cliff_texels_per_metre": 4,
   "original_bake_cycle_cap": 3,
-  "bake_attempted_in_this_inspection": false,
+  "bake_attempted_in_this_inspection": true,
   "bake_history_reconciliation_required": false,
   "preconditions": [
     "Measure current sector surface areas, assigned lightmap UV coverage, overlap and padding; select density from the existing plan requirement.",
@@ -36,14 +36,14 @@
   ],
   "density_report": "gates/lightmap-preflight/density.json",
   "historical_attempts_identified": 2,
-  "bake_attempts_remaining_conservatively": 1,
+  "bake_attempts_remaining_conservatively": 0,
   "historical_evidence": [
     "tools/unreal_art/out/do_bake.json",
     "tools/unreal_art/out/bake2.json",
     "docs/ART_MATCH_GOAL.md"
   ],
-  "history_note": "Two retired L_Island attempts are counted conservatively against the original cap3. Their booleans do not prove a usable bake; the second script ignores the build method return and reports savedFalse. No current-map bake has been attempted.",
-  "uv_repair_priority": "Current receiver geometry/UV/allocation/policy preparation is complete and fresh verified. Use the one remaining C-L1 bake, then review actual indirect light, streaming, current package and PSVR2. Historical pilot sections below retain their earlier states; production bindings are documented by the current report and audits.",
+  "history_note": "Two retired L_Island attempts plus the current-map attempt exhaust cap3. Current attempt manually aborted for sustained host resource pressure, native exit1; no native OOM or completed bake was observed. No fourth attempt.",
+  "uv_repair_priority": "Preparation is retained. C-L1 is exhausted; the documented movable sun/sky fallback is saved and fresh verified. Continue visible art and current runtime review; no further bake.",
   "cliff_pilot": {
     "source": "artifacts/environment/cliff-lightmap-lods-v2/CliffLightmapLODs.blend",
     "lod0_export": "artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCliff_02_A.fbx",
@@ -139,5 +139,23 @@
     "deep_ocean_native": "gates/mcp/deep-ocean-policy-save-1/result.json"
   },
   "current_prebake_report": "gates/lightmap-allocation/final-prebake-readiness.json",
-  "current_saved_baseline": "gates/mcp/final-prebake-clean-close-1"
+  "current_saved_baseline": "gates/mcp/bake-fallback-fresh-audit-1",
+  "current_bake": {
+    "pid": 12484,
+    "status": "MANUALLY_ABORTED_RESOURCE_PRESSURE",
+    "conservative_cycle": 3,
+    "run": "gates/lighting-bake/cl1-current-map-1",
+    "outcome": "gates/lighting-bake/cl1-current-map-1/outcome.json"
+  },
+  "fallback": {
+    "status": "SAVED_FRESH_VERIFIED_INTERIM",
+    "native": "gates/mcp/bake-fallback-fresh-audit-1/result.json",
+    "sun_and_sky_mobility": "Movable",
+    "effective_shadow_distance_cm": 120000,
+    "existing_material_and_cavity_data_preserved": true,
+    "baked_indirect_present": false,
+    "unbuilt_lights": 0,
+    "unbuilt_primitives": 0,
+    "AAA_accepted": false
+  }
 }

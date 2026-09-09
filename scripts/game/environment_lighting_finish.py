@@ -58,6 +58,12 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('BAKE_FALLBACK_COST_'):
+        return module('_bake_fallback_cost','scripts/game/lighting_fallback_cost.py').main(mode[len('BAKE_FALLBACK_COST_'):].lower(),run_id)
+    if mode.startswith('BAKE_FALLBACK_'):
+        return module('_bake_fallback','scripts/game/lighting_bake_fallback.py').main(mode[len('BAKE_FALLBACK_'):],run_id)
+    if mode=='POST_BAKE_INSPECT':
+        return module('_post_bake_inspect','scripts/game/inspect_baked_lighting.py').main(run_id)
     if mode.startswith('SCAN_LM_'):
         return module('_scan_lighting','scripts/game/scan_lighting_native.py').main(mode[len('SCAN_LM_'):],run_id)
     if mode.startswith('DEEP_OCEAN_POLICY_'):
