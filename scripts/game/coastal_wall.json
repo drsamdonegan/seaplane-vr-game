@@ -1,5 +1,5 @@
 {
-  "stage": "PARKED_SOURCE_3_OF_3",
+  "stage": "PARKED_SOURCE_6_OF_6",
   "source_blend": "artifacts/environment/coastal-cliff-source/coastal_cliff_01_8k.blend",
   "source_sha256": "ad32eab9bec85de868a21378770b5bfc5b84a034a437e98b9ae806dbca126c63",
   "backing_blend": "artifacts/environment/lagoon-reshape-v1/LagoonReshape.blend",
@@ -49,13 +49,13 @@
   ],
   "review_world_strength": 0.8,
   "render_samples": 24,
-  "source_cycles_used": 3,
-  "source_cycle_cap": 3,
+  "source_cycles_used": 6,
+  "source_cycle_cap": 6,
   "native_visual_cycles_used": 0,
   "native_visual_cycle_cap": 3,
   "scope": "Same bounded full-scanned-wall campaign: source1 rejected contour stretch; source2 uses intact Rock Face01/02 with rigid rotations and uniform scale. Maximum3 source/3 native visual cycles across this campaign. No production acceptance before coherent shore/ridge/route/collision and native pixels.",
   "verdict": "Rejected all three source studies: contour stretch distorts; intact assembly1 buried; upright assembly2 leaves separate slabs, exposed perimeters and repeating joins. No export or native mutation. Preserve scans as licensed source references; no fourth full-scanned-wall trial.",
-  "next_action": "Inspect taller rock-face sources before another full-height asset fit; do not repeat this deformation.",
+  "next_action": "Retain original production geometry. Remove visibly misplaced repeated outcrops through the explicitly reopened EF3 native comparison if actual views improve; then use remaining base-wall structural scope for replacement surface rather than another overlay fit.",
   "assembly": {
     "output": "artifacts/environment/east-wall-rocks-v2",
     "material_saturation": 0.25,
@@ -176,5 +176,12 @@
     ],
     "pitch_deg": 35
   },
-  "assembly_v1_verdict": "Rejected: native backing hides most slanted source faces. Backing-hidden null exposes intact forms and gaps. Final source cycle rotates intact scans35degrees upright, overlaps seven full masses, and keeps tops below measured nearby backing ridge."
+  "assembly_v1_verdict": "Rejected: native backing hides most slanted source faces. Backing-hidden null exposes intact forms and gaps. Final source cycle rotates intact scans35degrees upright, overlaps seven full masses, and keeps tops below measured nearby backing ridge.",
+  "renewed_approval": {
+    "date": "2026-09-10",
+    "scope": "Specific renewed user instruction to correct unnatural repeating cliff outcrops, with continuing full authorization. Retain source1-3 rejected, allow up to3 further source reviews of coherent scanned replacement; no relabelling or gate changes."
+  },
+  "trial4": "CoastalCliff02 connected face has promising natural relief but 7m projection exposes an underside above beach and slab perimeter; rejected before Unreal import. Initial profile coverage guard rejected z35 sample before geometry mutation; retained and bounded below valid ridge.",
+  "trial5": "Reduces radial projection and joins side/top into backing, but starting the solid scan above eye height still exposes a broad underside. Close camera also found inside original wall; exclude that view and correct using measured first-hit radius. Final revision must bury source lower edge below shore while preserving original wall position throughout walking-height band.",
+  "trial6": "Lower source edge extends below shore, with unchanged original radial position through walking-height band. Corrected submerged-fit bound after first implementation mistakenly included underwater ledges. Verified close view shows natural relief, but beach view still exposes stretched undersides and intersecting fragments; rejected before native import. Full scanned assembly remains unsuitable; retain source and all failures."
 }
