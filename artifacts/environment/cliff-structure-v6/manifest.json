@@ -1,0 +1,64 @@
+{
+  "source_cycle": 6,
+  "source_cap": 6,
+  "native_cycles": 0,
+  "profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.13,
+    "seam_blend_m": 1.8,
+    "reason": "Final authorized source revision: smaller irregular beds, asymmetric fracture depths and warped fracture edges, retaining the exact outer seam. Larger mass variation and restrained fine erosion reduce graphic polygon plates.",
+    "domain_analysis": "gates/cliff-reopen/domain-analysis.json",
+    "fracture_spacing_m": [
+      0.75,
+      0.32
+    ],
+    "row_height_m": [
+      0.18,
+      0.6
+    ],
+    "column_width_m": [
+      0.3,
+      1.65
+    ],
+    "face_relief_m": [
+      0.025,
+      0.2
+    ],
+    "joint_depth_m": 0.035,
+    "bevel_width": 0.15,
+    "sharp_angle_degrees": 48,
+    "erosion_m": 0.14,
+    "macro_variation_m": 0.65,
+    "feature_aligned_topology": true,
+    "chart_warp_m": [
+      0.12,
+      0.055
+    ]
+  },
+  "source_sha256": "ce5d3d8bb1fade00d722bfd34b61cc5261be2aaea8084495796ee2fdf3f0423a",
+  "candidate_sha256": "f7b28ee55668920ddcddfde4705ce444614a5fa4853e06dc923093fdca8cbb4b",
+  "removed_faces": 20895,
+  "new_faces": 305463,
+  "precision_welded_vertices": 2,
+  "collapsed_precision_triangles": 4,
+  "duplicate_precision_triangles": 0,
+  "original_seam_vertices": 483,
+  "original_open_edges_preserved": true,
+  "new_nonmanifold_edges": 0,
+  "unchanged_faces": 54556,
+  "max_profile_change_m": 2.3980539421830542,
+  "verdict": "PENDING_SOURCE_VISUAL_REVIEW",
+  "radial_miss_chart_fallbacks": 0,
+  "max_projected_fallback_distance_m": 0,
+  "lower_lods_current": false,
+  "lightmap_uv_qualified": false,
+  "runtime_collision_accepted": false,
+  "note": "All other source objects, original boundary positions and outside triangles preserved. This revision covers the actual beach-spawn wall. Material UVs on changed faces are provisional; no native import yet."
+}

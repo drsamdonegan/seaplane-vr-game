@@ -1,0 +1,35 @@
+{
+  "source_cycle": 4,
+  "source_cap": 6,
+  "native_cycles": 0,
+  "profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.18,
+    "seam_blend_m": 1.8,
+    "reason": "Covers the actual player-facing wall while avoiding eight projected boundary crossings in the larger proposed domain. CPU analysis gives one boundary loop and zero projected self-intersections; native seam checks remain mandatory.",
+    "domain_analysis": "gates/cliff-reopen/domain-analysis.json"
+  },
+  "source_sha256": "ce5d3d8bb1fade00d722bfd34b61cc5261be2aaea8084495796ee2fdf3f0423a",
+  "candidate_sha256": "9a26f95e5e2936301ffdc7b01cadbfd611cf91d1ea50255f67a7f937723af43b",
+  "removed_faces": 20895,
+  "new_faces": 116317,
+  "original_seam_vertices": 483,
+  "original_open_edges_preserved": true,
+  "new_nonmanifold_edges": 0,
+  "unchanged_faces": 54556,
+  "max_profile_change_m": 2.930066992553293,
+  "verdict": "PENDING_SOURCE_VISUAL_REVIEW",
+  "radial_miss_chart_fallbacks": 0,
+  "max_projected_fallback_distance_m": 0,
+  "lower_lods_current": false,
+  "lightmap_uv_qualified": false,
+  "runtime_collision_accepted": false,
+  "note": "All other source objects, original boundary positions and outside triangles preserved. This revision covers the actual beach-spawn wall. Material UVs on changed faces are provisional; no native import yet."
+}

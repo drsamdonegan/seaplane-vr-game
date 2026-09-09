@@ -1,21 +1,114 @@
 {
-  "stage": "REOPENED_BY_EXPLICIT_USER_APPROVAL",
-  "source_cycles_used": 3,
+  "stage": "PARKED",
+  "source_cycles_used": 6,
   "source_cycle_cap": 6,
   "native_visual_cycles_used": 0,
   "native_visual_cycle_cap": 3,
   "scope": "Base-wall profile and topology within a bounded beach-facing section of InteriorCliff_02_A. Distinct from earlier capped material, cladding, scan-assembly and heightfield studies; their caps remain closed.",
-  "verdict": "REJECTED_ALL_SOURCE_TRIALS",
+  "verdict": "REJECTED_ALL_SIX_SOURCE_TRIALS",
   "trial1": "Isolated visible-vertex deformation creates pinched slivers and 29 faces rotated beyond 90 degrees.",
   "trial2": "Continuous deformation requires a 0.25 step to avoid severe face rotation/collapse; maximum 0.308m movement leaves the broad shelves visually intact.",
   "trial3": "Connected patch retopology preserves all356 seam vertices, original open edges and62521 outside faces, but neutral and matched colour views show rounded relief and no convincing fractured limestone. No native import justified.",
   "AAA_accepted": false,
   "production_changed": false,
   "audit": "docs/audits/2026-09-08-cliff-structure/README.md",
-  "next": "Prepare and inspect a fractured player-facing wall revision through Blender MCP, then integrate a source-accepted candidate through Unreal MCP with affected LOD/collision/UV validation. Prior three failures remain rejected.",
+  "next": "Retain original production cliffs. Finish existing lighting allocation/bake preparation; any further cliff structural source revision requires a new explicit exception.",
   "approval": {
     "date": "2026-09-09",
     "user_text": "I approve all, just get it done",
     "scope": "The pending exception: up to three further source revisions and three Unreal reviews. Total source cap is now6 with3 already used; native reviews remain limited to3. Other caps and visual/runtime completion criteria are unchanged."
-  }
+  },
+  "revision4_profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.18,
+    "seam_blend_m": 1.8,
+    "reason": "Covers the actual player-facing wall while avoiding eight projected boundary crossings in the larger proposed domain. CPU analysis gives one boundary loop and zero projected self-intersections; native seam checks remain mandatory.",
+    "domain_analysis": "gates/cliff-reopen/domain-analysis.json"
+  },
+  "trial4": "Seam-safe 483-vertex connected patch reaches player wall, but regular bevelled blocks and flat triangle facets fail close and wide source review. No native import.",
+  "revision5_profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.13,
+    "seam_blend_m": 1.8,
+    "reason": "Same verified boundary, varied geological bed thickness and broken joint spacing, shallow irregular bevels, fine surface erosion and angle-limited normals.",
+    "domain_analysis": "gates/cliff-reopen/domain-analysis.json",
+    "fracture_spacing_m": [
+      1.3,
+      0.55
+    ],
+    "row_height_m": [
+      0.28,
+      0.95
+    ],
+    "column_width_m": [
+      0.55,
+      2.5
+    ],
+    "face_relief_m": [
+      -0.08,
+      0.27
+    ],
+    "joint_depth_m": 0.08,
+    "bevel_width": 0.085,
+    "sharp_angle_degrees": 32,
+    "erosion_m": 0.07,
+    "macro_variation_m": 0.22,
+    "feature_aligned_topology": true
+  },
+  "trial5": "Same-profile edge tessellation repair passes topology after excluding crossing perimeter constraints and duplicate Voronoi floor edges. Close and wide render still show graphic polygonal plate faces and insufficient natural fracture variation; no native import.",
+  "revision6_profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.13,
+    "seam_blend_m": 1.8,
+    "reason": "Final authorized source revision: smaller irregular beds, asymmetric fracture depths and warped fracture edges, retaining the exact outer seam. Larger mass variation and restrained fine erosion reduce graphic polygon plates.",
+    "domain_analysis": "gates/cliff-reopen/domain-analysis.json",
+    "fracture_spacing_m": [
+      0.75,
+      0.32
+    ],
+    "row_height_m": [
+      0.18,
+      0.6
+    ],
+    "column_width_m": [
+      0.3,
+      1.65
+    ],
+    "face_relief_m": [
+      0.025,
+      0.2
+    ],
+    "joint_depth_m": 0.035,
+    "bevel_width": 0.15,
+    "sharp_angle_degrees": 48,
+    "erosion_m": 0.14,
+    "macro_variation_m": 0.65,
+    "feature_aligned_topology": true,
+    "chart_warp_m": [
+      0.12,
+      0.055
+    ]
+  },
+  "trial6": "Smaller warped fractures and larger mass variation retain all483 seam vertices and zero new nonmanifold/open edges, but close/wide source views remain artificially fragmented and visibly polygonal. Rejected before native import."
 }
