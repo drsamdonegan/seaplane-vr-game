@@ -1,8 +1,24 @@
 {
   "native_ready": true,
-  "stage": "SOURCE_EXPORT_VERIFIED_AWAITING_NATIVE",
-  "baseline": "gates/mcp/outer-rear-l-lm-scene-fresh-audit-1",
+  "stage": "VERIFIED_SCENE_LIGHTING_PREPARATION",
+  "baseline": "gates/mcp/plateau-lod-correction-save-1",
   "prefix": "flat-lm",
   "cost_review": "gates/lightmap-allocation/flat-cost-review.json",
-  "scene_review": "gates/lightmap-allocation/flat-scene-review.json"
+  "scene_review": "gates/lightmap-allocation/flat-scene-review.json",
+  "pair_runs": {
+    "16": "flat-lm-pair-16-v2"
+  },
+  "original_build_correction": "gates/mcp/plateau-lod-correction-save-1",
+  "corrected_original_reads": {
+    "25": "plateau-lod-correction-read-0",
+    "26": "plateau-lod-correction-read-1",
+    "27": "plateau-lod-correction-read-2",
+    "29": "plateau-lod-correction-read-3",
+    "30": "plateau-lod-correction-read-4",
+    "31": "plateau-lod-correction-read-5",
+    "33": "plateau-lod-correction-read-6",
+    "34": "plateau-lod-correction-read-7",
+    "35": "plateau-lod-correction-read-8"
+  },
+  "saved_baseline": "gates/mcp/flat-lm-fresh-audit-1"
 }

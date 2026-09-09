@@ -58,6 +58,8 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('PLATEAU_LOD_CORRECTION_'):
+        return module('_plateau_lod_correction','scripts/game/plateau_lod_correction.py').main(mode[len('PLATEAU_LOD_CORRECTION_'):],run_id)
     if mode in ['READ_PREBAKE_LIGHTING_READINESS','READ_PREBAKE_LIGHTMAP_BUDGET']:
         profile=read(ROOT/'scripts/game/flat_lighting_profile.json')
         require(profile['stage']=='VERIFIED_SCENE_LIGHTING_PREPARATION','Complete saved terrain integration before pre-bake audit')

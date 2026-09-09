@@ -1,0 +1,15 @@
+# Flat terrain lighting integration
+
+Fifteen source-preserving lighting derivatives are bound in the production map: seven broad seabed/shelf/plateau surfaces with four LODs and eight single-LOD supports. All 36 native LODs pass exact geometry, winding, full shading basis, original UV0/UV1 and colour checks, plus authored lighting UV/padding checks. Original LOD thresholds and separate collision remain intact.
+
+The first strict comparison exposed legacy build defaults on nine original plateau LODs. A separate correction disables regenerated normals/tangents/lightmap UVs and enables full UV precision on those LODs. Stored source data remains unchanged; corrected render data matches the authored derivatives exactly. All twelve matching forced-LOD captures were inspected without new regression. The original failure and corrected proof are retained. Colourless support meshes are explicitly checked as colourless on both sides; initialized empty colour query data is not treated as authored colours.
+
+Seven broad flat surfaces use base1024 with512/256/128 lower LODs; eight supports use64. Their individual minimum densities are in scene-review.json. This named broad-indirect allocation does not replace the4texels/m gate on primary cliff faces. Final baked lighting and aggregate memory still require review.
+
+Three paired samples per view show zero added draws and maximum0.01485ms beach/0.0686ms aerial GPU increase in the repeated beach and initial aerial tests. First beach test retained: two pairs showed2.25/2.23ms increases and variable extra draws, not reproduced in the repeat; cause unproven. Zero per-pass GPU counters are unavailable evidence. Full mono editor medians9.34-9.37ms beach/17.08-17.14ms aerial are not PSVR2 acceptance.
+
+Explicit save and fresh-editor audit pass with499actors/1499packages and no dirty assets. Map SHA bfe41834ac7f6f6ee2b450f332ded5d5547d4d2fdf659f105ed985e5b0438ffd. Exactly15newmesh packages plus the map changed from the corrected-original baseline; the three original plateau corrections are separately accounted for. All unrelated packages, including cockpit-fit aircraft, remain unchanged.
+
+Six matching before/preview PNGs and fresh beach/aerial PNGs were opened and inspected. No new surface, boundary or silhouette regression is visible. The first baseline capture included editor guides and is retained as invalid comparison evidence; flat-before-game-views is the actual baseline. Regular terraces, broad dark cliff bands, plain pier, water discontinuities and repetitive canopy remain belowAAA. No bake or art-cap reset occurred. Current combined packaging, motion/stereo and target PSVR2 performance remain open.
+
+Evidence.zip contains585 SHA-indexed raw native receipts/readbacks, original failures, timing CSVs and captures. Source/export provenance is in the preceding remaining-lighting-source audit and artifacts/environment/flat-lighting-v1. The new full-scene pre-bake inspection found three scanned cliff patches still needing valid lightmap preparation; these must be resolved before consuming the remaining bake.

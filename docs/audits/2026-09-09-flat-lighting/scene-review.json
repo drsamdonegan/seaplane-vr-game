@@ -1,0 +1,235 @@
+{
+  "status": "ACCEPT_PREPARATION_ONLY",
+  "before": "gates/lightmap-allocation/flat-before-game-views",
+  "candidate": "gates/lightmap-allocation/flat-preview-views",
+  "views": [
+    "beach",
+    "toe-overview",
+    "aerial"
+  ],
+  "review": "All six matching native PNGs inspected. No new seabed boundary, cliff-foot contact, surface or silhouette regression; existing broad black cliff bands, regular terrace patterns, plain pier and water/canopy weaknesses remain. Actor and separate collision contracts preserved.",
+  "allocation": "Seven broad seabed/shelf/plateau surfaces use1024/512/256/128 and eight small supports64. These receive broad indirect illumination beneath water or distant canopy; detailed primary cliff faces retain separate >=4texels/m layouts. Accept this named flat-surface allocation for preparation with actual baked lighting visual review still required. No claim these low-density flat faces meet the cliff gate.",
+  "densities": [
+    {
+      "name": "SM_LM_Flat_DeepSeabed",
+      "lod": 0,
+      "resolution": 1024,
+      "minimum_texels_per_m": 0.346556272315009
+    },
+    {
+      "name": "SM_LM_Flat_DeepSeabed_LOD1",
+      "lod": 1,
+      "resolution": 512,
+      "minimum_texels_per_m": 0.15137886804597966
+    },
+    {
+      "name": "SM_LM_Flat_DeepSeabed_LOD2",
+      "lod": 2,
+      "resolution": 256,
+      "minimum_texels_per_m": 0.07890739235533029
+    },
+    {
+      "name": "SM_LM_Flat_DeepSeabed_LOD3",
+      "lod": 3,
+      "resolution": 128,
+      "minimum_texels_per_m": 0.04033904148602903
+    },
+    {
+      "name": "SM_LM_Flat_EntranceSeabed",
+      "lod": 0,
+      "resolution": 1024,
+      "minimum_texels_per_m": 1.9545010730708823
+    },
+    {
+      "name": "SM_LM_Flat_EntranceSeabed_LOD1",
+      "lod": 1,
+      "resolution": 512,
+      "minimum_texels_per_m": 0.9733009918750241
+    },
+    {
+      "name": "SM_LM_Flat_EntranceSeabed_LOD2",
+      "lod": 2,
+      "resolution": 256,
+      "minimum_texels_per_m": 0.48049453822389204
+    },
+    {
+      "name": "SM_LM_Flat_EntranceSeabed_LOD3",
+      "lod": 3,
+      "resolution": 128,
+      "minimum_texels_per_m": 0.2317183457279191
+    },
+    {
+      "name": "SM_LM_Flat_LagoonFloor",
+      "lod": 0,
+      "resolution": 1024,
+      "minimum_texels_per_m": 2.423759747604672
+    },
+    {
+      "name": "SM_LM_Flat_LagoonFloor_LOD1",
+      "lod": 1,
+      "resolution": 512,
+      "minimum_texels_per_m": 1.2050895966487767
+    },
+    {
+      "name": "SM_LM_Flat_LagoonFloor_LOD2",
+      "lod": 2,
+      "resolution": 256,
+      "minimum_texels_per_m": 0.7235732553743219
+    },
+    {
+      "name": "SM_LM_Flat_LagoonFloor_LOD3",
+      "lod": 3,
+      "resolution": 128,
+      "minimum_texels_per_m": 0.35312195374144356
+    },
+    {
+      "name": "SM_LM_Flat_OuterShelf",
+      "lod": 0,
+      "resolution": 1024,
+      "minimum_texels_per_m": 0.8492477758843208
+    },
+    {
+      "name": "SM_LM_Flat_OuterShelf_LOD1",
+      "lod": 1,
+      "resolution": 512,
+      "minimum_texels_per_m": 0.41966024907051674
+    },
+    {
+      "name": "SM_LM_Flat_OuterShelf_LOD2",
+      "lod": 2,
+      "resolution": 256,
+      "minimum_texels_per_m": 0.20558705196158733
+    },
+    {
+      "name": "SM_LM_Flat_OuterShelf_LOD3",
+      "lod": 3,
+      "resolution": 128,
+      "minimum_texels_per_m": 0.09365444048295828
+    },
+    {
+      "name": "SM_LM_Flat_Support_0_L",
+      "lod": 0,
+      "resolution": 64,
+      "minimum_texels_per_m": 8.374929885486463
+    },
+    {
+      "name": "SM_LM_Flat_Support_0_R",
+      "lod": 0,
+      "resolution": 64,
+      "minimum_texels_per_m": 8.687282772693651
+    },
+    {
+      "name": "SM_LM_Flat_Support_1_L",
+      "lod": 0,
+      "resolution": 64,
+      "minimum_texels_per_m": 12.329921126362683
+    },
+    {
+      "name": "SM_LM_Flat_Support_1_R",
+      "lod": 0,
+      "resolution": 64,
+      "minimum_texels_per_m": 11.90046390917649
+    },
+    {
+      "name": "SM_LM_Flat_Support_2_L",
+      "lod": 0,
+      "resolution": 64,
+      "minimum_texels_per_m": 31.923912741909845
+    },
+    {
+      "name": "SM_LM_Flat_Support_2_R",
+      "lod": 0,
+      "resolution": 64,
+      "minimum_texels_per_m": 31.22651828471744
+    },
+    {
+      "name": "SM_LM_Flat_Support_3_L",
+      "lod": 0,
+      "resolution": 64,
+      "minimum_texels_per_m": 63.67998123169081
+    },
+    {
+      "name": "SM_LM_Flat_Support_3_R",
+      "lod": 0,
+      "resolution": 64,
+      "minimum_texels_per_m": 63.6799870757916
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_L",
+      "lod": 0,
+      "resolution": 1024,
+      "minimum_texels_per_m": 0.6195093445444831
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_L_LOD1",
+      "lod": 1,
+      "resolution": 512,
+      "minimum_texels_per_m": 0.27047010078996486
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_L_LOD2",
+      "lod": 2,
+      "resolution": 256,
+      "minimum_texels_per_m": 0.14272607783436372
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_L_LOD3",
+      "lod": 3,
+      "resolution": 128,
+      "minimum_texels_per_m": 0.024799411710337754
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_R",
+      "lod": 0,
+      "resolution": 1024,
+      "minimum_texels_per_m": 0.4323711110438562
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_R_LOD1",
+      "lod": 1,
+      "resolution": 512,
+      "minimum_texels_per_m": 0.05781188464845833
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_R_LOD2",
+      "lod": 2,
+      "resolution": 256,
+      "minimum_texels_per_m": 0.09745843179095132
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_R_LOD3",
+      "lod": 3,
+      "resolution": 128,
+      "minimum_texels_per_m": 0.012818151211241396
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_Rear",
+      "lod": 0,
+      "resolution": 1024,
+      "minimum_texels_per_m": 1.2926848529298813
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_Rear_LOD1",
+      "lod": 1,
+      "resolution": 512,
+      "minimum_texels_per_m": 0.5408486814013984
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_Rear_LOD2",
+      "lod": 2,
+      "resolution": 256,
+      "minimum_texels_per_m": 0.2903419329776426
+    },
+    {
+      "name": "SM_LM_Flat_Plateau_Rear_LOD3",
+      "lod": 3,
+      "resolution": 128,
+      "minimum_texels_per_m": 0.1535619146086572
+    }
+  ],
+  "native_proof": "artifacts/environment/flat-lighting-v1/native-verification.json",
+  "cost_review": "gates/lightmap-allocation/flat-cost-review.json",
+  "bake_attempted": false,
+  "AAA_accepted": false,
+  "PSVR2_accepted": false
+}

@@ -31,10 +31,15 @@ def inventory():
 
 def write_colors(mesh,lod,name,out,S,F):
     dynamic=U.new_object(U.DynamicMesh);dynamic,outcome=U.GeometryScript_AssetUtils.copy_mesh_from_static_mesh_v2(mesh,dynamic,U.GeometryScriptCopyMeshFromAssetOptions(),U.GeometryScriptMeshReadLOD(lod_type=U.GeometryScriptLODType.RENDER_DATA,lod_index=lod),False);S.require(outcome==U.GeometryScriptOutcomePins.SUCCESS,'Render colour copy')
-    dynamic,colors,valid,gaps=U.GeometryScript_VertexColors.get_mesh_per_vertex_colors(dynamic,False);S.require(valid and not gaps,'Complete native colours');values=[]
-    for i,c in enumerate(U.GeometryScript_List.convert_color_list_to_array(colors)):
-        p,valid=U.GeometryScript_MeshQueries.get_vertex_position(dynamic,i);S.require(valid,'Dense colour vertices');values.append([p.x,p.y,p.z,c.r,c.g,c.b,c.a])
-    F.world_file(out/(name+'.json.gz'),dict(vertices=values))
+    dynamic,colors,valid,gaps=U.GeometryScript_VertexColors.get_mesh_per_vertex_colors(dynamic,False)
+    # UE's implementation returns false when the copied mesh has no primary colour
+    # overlay. Its initialized transparent list is not authored colour data.
+    support=bool(re.fullmatch(r'SM_(?:NAV|LM_Flat)_Support_[0-3]_[LR]',name))
+    S.require(not gaps and (valid or support),'Complete native colours or named colourless support');values=[]
+    if valid:
+        for i,c in enumerate(U.GeometryScript_List.convert_color_list_to_array(colors)):
+            p,position_valid=U.GeometryScript_MeshQueries.get_vertex_position(dynamic,i);S.require(position_valid,'Dense colour vertices');values.append([p.x,p.y,p.z,c.r,c.g,c.b,c.a])
+    F.world_file(out/(name+'.json.gz'),dict(vertices=values,colors_present=bool(valid)))
 
 
 def main(mode,run_id):
@@ -42,7 +47,7 @@ def main(mode,run_id):
     C=module('_flat_facts','cliff_lightmap_native.py');L=module('_flat_lod','cliff_lightmap_lods_native.py')
     groups,lods=inventory();paths=[g['path'] for g in groups]
     match=re.fullmatch(r'(IMPORT|COLORS|READ_BASE|READ|PAIR)_(0|[1-9][0-9]*)',mode)
-    S.require(mode in ['INSPECT','PREVIEW','CHECK','SAVE','AUDIT','CLOSE','COST_BEACH','COST_AERIAL'] or bool(match and int(match[2])<(36 if match[1].startswith('READ') or match[1]=='PAIR' else 15)),'Bounded flat operation')
+    S.require(mode in ['INSPECT','VIEW','PREVIEW','CHECK','SAVE','AUDIT','CLOSE','COST_BEACH','COST_AERIAL'] or bool(match and int(match[2])<(36 if match[1].startswith('READ') or match[1]=='PAIR' else 15)),'Bounded flat operation')
     S.require(re.fullmatch('[a-z0-9-]{1,70}',run_id),'Safe receipt name')
     profile=S.read(PROFILE);S.require(profile['native_ready'],'Await final preceding integration baseline')
     base=ROOT/profile['baseline'];prefix=profile['prefix'];receipt=S.read(base/'result.json')
@@ -69,6 +74,9 @@ def main(mode,run_id):
     observe(scene)
     r=dict(mode=mode,pid=os.getpid(),originals={g['name']:C.facts(m) for g,m in zip(groups,originals)},screens={g['name']:list(sub.get_lod_screen_sizes(m)) for g,m in zip(groups,originals)},bake_attempted=False)
     if mode=='INSPECT':S.require(not U.EditorAssetLibrary.list_assets(DEST,True,False) and not O.dirty_package_names(U),'Clean empty destination')
+    if mode=='VIEW':
+        r['game_view_before']=bool(level.editor_get_game_view());level.editor_set_game_view(True)
+        r['game_view_after']=bool(level.editor_get_game_view());S.require(r['game_view_after'],'Verified Game View')
     if mode.startswith('IMPORT_'):
         inspected=S.read(ROOT/f'gates/mcp/{prefix}-inspect-1/result.json');S.require(inspected['result']=='FLAT_INSPECT_PASS','Inspection first');N.C.equal(r['originals'],inspected['originals'],'Original meshes unchanged')
         index=int(mode.split('_')[-1]);g=groups[index];original=originals[index];S.require(not U.EditorAssetLibrary.does_asset_exist(g['path']),'Never replace imports')
@@ -124,6 +132,9 @@ def main(mode,run_id):
             S.require(level.save_current_level(),'Explicit map save')
         if saved:
             for i,g in enumerate(groups):N.C.equal(C.facts(U.load_asset(g['path'])),S.read(ROOT/f'gates/mcp/{prefix}-import-{i}/result.json')['imported'][g['path']],'Fresh asset metadata')
+            if profile.get('original_build_correction'):
+                correction=S.read(ROOT/profile['original_build_correction']/'result.json');S.require(correction['result']=='PLATEAU_LOD_SAVE_PASS','Verified original-source correction')
+                for name,facts in correction['after'].items():N.C.equal(C.facts(U.load_asset(facts['path'])),facts,'Fresh corrected original metadata')
     else:observe(False)
     current=A.packages()
     if mode=='SAVE':
