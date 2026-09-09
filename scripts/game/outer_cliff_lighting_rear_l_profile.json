@@ -1,0 +1,12 @@
+{
+  "stage": "SOURCE_ADAPTER_PREPARED_AWAITING_GPU",
+  "native_ready": false,
+  "baseline": "gates/mcp/ridge-lm-scene-fresh-close-1",
+  "native_run_prefix": "outer-rear-l-lm",
+  "source": "artifacts/environment/outer-cliff-lighting-v1/rear_l",
+  "reason": "Controls owns GPU for cockpit-fit correction. Source group not authored. Pin final controls baseline after explicit release, then require source/export verification before enabling native work.",
+  "actor_tag": "outer-rear-l-lighting:v1",
+  "component_tag_prefix": "outer-rear-l-lighting:",
+  "cost_review": "gates/lightmap-allocation/outer-rear-l-cost-review.json",
+  "scene_review": "gates/lightmap-allocation/outer-rear-l-scene-review.json"
+}
