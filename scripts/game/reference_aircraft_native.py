@@ -17,6 +17,13 @@ ANCHORS=['seat_base_in_physics','seat_eye_in_physics','stick_grip_in_physics','t
 def write(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,indent=2)+'\n')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def canonical(value):
+    # Some engine struct reprs include a process-local address. Preserve their
+    # actual values while allowing an exact saved-world comparison after restart.
+    if isinstance(value,dict):return {k:canonical(v) for k,v in value.items()}
+    if isinstance(value,list):return [canonical(v) for v in value]
+    if isinstance(value,str) and value.startswith("<Struct '"):return re.sub(r'\(0x[0-9a-fA-F]+\)', '(native)',value)
+    return value
 def module(name,file):s=importlib.util.spec_from_file_location(name,ROOT/'scripts/game'/file);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 T=module('_reference_import','import_journey_traversal.py');N=module('_reference_world','make_navigation_scene.py');O=module('_reference_observer','assign_production_cockpit.py');D=module('_reference_design','mass_properties/unreal_mass.py')
 E=U.MaterialEditingLibrary
@@ -102,12 +109,16 @@ def bind(actor,manifest):
     physics=read(OUT/'physics.json');where=actor.get_actor_location();where.z=physics['initial_height_cm'];rotation=actor.get_actor_rotation();rotation.pitch=physics['initial_pitch_degrees'];actor.set_actor_location_and_rotation(where,rotation,False,True)
     for row in manifest['parts']:
         c=comp(actor,ALIASES.get(row['part'],row['part']));assert isinstance(c,U.StaticMeshComponent) and c.get_collision_enabled()==U.CollisionEnabled.NO_COLLISION;c.modify();c.set_static_mesh(U.load_asset(DEST+'/'+row['name']));c.set_editor_property('override_materials',[]);c.set_material(0,material(row['material']))
+    query=actor.get_editor_property('traversal_collision');query.modify();query.set_static_mesh(U.load_asset(DEST+'/SM_Reference_Traversal'));query.set_editor_property('relative_location',U.Vector());query.set_editor_property('relative_rotation',U.Rotator());query.set_editor_property('relative_scale3d',U.Vector(1,1,1))
+    # Finish all mesh/material assignments before setting the persisted pivots:
+    # an assignment may reconstruct other Blueprint components from their templates.
+    for row in manifest['parts']:
+        c=comp(actor,ALIASES.get(row['part'],row['part']));c.modify()
         # Editor property writes register persistent instance overrides. Runtime
         # SetRelativeTransform alone can be reset by later construction reruns.
         c.set_editor_property('relative_location',U.Vector(*row['pivot_unreal_cm']));c.set_editor_property('relative_rotation',U.Rotator());c.set_editor_property('relative_scale3d',U.Vector(1,1,1));c.set_editor_property('visible',True);c.set_editor_property('hidden_in_game',False)
         if row['material']=='Glass':c.set_cast_shadow(False)
     for name in HIDE:c=comp(actor,name);c.modify();c.set_visibility(False,False);c.set_hidden_in_game(True,False)
-    query=actor.get_editor_property('traversal_collision');query.modify();query.set_static_mesh(U.load_asset(DEST+'/SM_Reference_Traversal'));query.set_editor_property('relative_location',U.Vector());query.set_editor_property('relative_rotation',U.Rotator());query.set_editor_property('relative_scale3d',U.Vector(1,1,1))
     assert anchors(actor)==protected
     # World poses move with the new floating height; local cockpit parts stay exact.
     for name,before in cockpit.items():
@@ -119,7 +130,7 @@ def bind(actor,manifest):
     return dict(anchors=anchors(actor),height_cm=where.z,pitch_degrees=rotation.pitch,data=data().get_path_name())
 
 def main(mode,run_id):
-    assert mode in ['INSPECT','TEXTURES','MATERIALS','MESHES','COLLISION','DATA','REVISE_FLOATS','BIND','AUDIT','CHECK','VIEW'] and re.fullmatch('[a-zA-Z0-9_-]{1,80}',run_id)
+    assert mode in ['INSPECT','TEXTURES','MATERIALS','MESHES','COLLISION','DATA','REVISE_FLOATS','REFRESH_FINISH','BIND','AUDIT','CHECK','VIEW'] and re.fullmatch('[a-zA-Z0-9_-]{1,80}',run_id)
     run=ROOT/'gates/mcp'/run_id;run.mkdir(parents=True,exist_ok=False);report=dict(mode=mode,result='FAIL',pid=os.getpid())
     try:
         assert Path(U.Paths.project_dir()).resolve()==(ROOT/'unreal/SeaplaneVR').resolve(),'Wrong loaded project'
@@ -128,13 +139,16 @@ def main(mode,run_id):
         if mode=='BIND':assert set(O.dirty_package_names(U)) <= {MAP}, 'Unrelated unsaved work'
         else:N.clean(U)
         assert N.world(U).get_outermost().get_path_name()==MAP
-        actor=planes();before=O.observe(U,N);write(run/'world-before.json',before);manifest=read(OUT/'manifest.json');assert all(sha(OUT/name)==value for name,value in manifest['files'].items()),'Export source changed after manifest'
+        actor=planes();before=canonical(O.observe(U,N));write(run/'world-before.json',before);manifest=read(OUT/'manifest.json');assert all(sha(OUT/name)==value for name,value in manifest['files'].items()),'Export source changed after manifest'
         if mode=='INSPECT':
             state=dict(actor=actor.get_path_name(),baseline_world=str(run/'world-before.json'),baseline_packages=packages(),anchors=anchors(actor),manifest_sha256=sha(OUT/'manifest.json'),stage='INSPECTED',data_source=actor.get_editor_property('data').get_path_name());write(STATE,state);write(run/'data-before.json',D.design(actor.get_editor_property('data')));report.update(aircraft=state['actor'],anchors=state['anchors'],existing_assets=list(U.EditorAssetLibrary.list_assets(DEST,True,False)),overlap_api=U.SystemLibrary.component_overlap_components.__doc__)
         else:
-            state=read(STATE);assert state['actor']==actor.get_path_name() and state['manifest_sha256']==sha(OUT/'manifest.json');assert anchors(actor)==state['anchors'];baseline=read(Path(state['baseline_world']))
+            state=read(STATE);assert state['actor']==actor.get_path_name() and state['manifest_sha256']==sha(OUT/'manifest.json');assert anchors(actor)==state['anchors'];baseline=canonical(read(Path(state['baseline_world'])))
             assert {k:v for k,v in before['actors'].items() if k!=state['actor']}=={k:v for k,v in baseline['actors'].items() if k!=state['actor']},'Environment changed since this editor inspection'
             if mode=='TEXTURES':report['textures']=texture_import()
+            elif mode=='REFRESH_FINISH':
+                assert actor.get_editor_property('data')==data()
+                report['texture_before']={kind:dict(asset=U.load_asset(DEST+'/T_Reference_'+kind).get_path_name(),srgb=U.load_asset(DEST+'/T_Reference_'+kind).get_editor_property('srgb')) for kind in ['Base','ORM','Normal']};write(run/'texture-before.json',report['texture_before']);report['textures']=texture_import(True)
             elif mode=='MATERIALS':report['materials']=materials()
             elif mode=='MESHES':report['meshes']=[import_mesh(row) for row in manifest['parts']]
             elif mode=='COLLISION':report['collision']=import_mesh(read(OUT/'collision.json'),True)
@@ -149,15 +163,15 @@ def main(mode,run_id):
             elif mode=='BIND':report['binding']=bind(actor,manifest);state['stage']='BOUND';state['bound_world']=str(run/'world-after.json');write(STATE,state)
             elif mode=='AUDIT':
                 report['meshes']=[mesh_facts(row) for row in manifest['parts']];report['collision']=mesh_facts(read(OUT/'collision.json'),True);report['data']=D.design(data());assert state['stage']=='BOUND' and actor.get_editor_property('data')==data()
-                assert before==read(Path(state['bound_world'])),'Saved aircraft component state differs'
+                assert before==canonical(read(Path(state['bound_world']))),'Saved aircraft component state differs'
             elif mode=='CHECK':
                 query=actor.get_editor_property('traversal_collision');types=[getattr(U.ObjectTypeQuery,'OBJECT_TYPE_QUERY'+str(i)) for i in range(1,7)];hits=U.SystemLibrary.component_overlap_components(query,query.get_world_transform(),types,U.PrimitiveComponent,[actor]) or []
                 report['berth_overlaps']=[dict(component=h.get_path_name(),profile=str(h.get_collision_profile_name()),object_type=str(h.get_collision_object_type())) for h in hits]
             elif mode=='VIEW':
                 world=actor.get_actor_transform();eye=U.MathLibrary.transform_location(world,U.Vector(1100,-1200,620));target=U.MathLibrary.transform_location(world,U.Vector(0,0,10));U.EditorLevelLibrary.set_level_viewport_camera_info(eye,U.MathLibrary.find_look_at_rotation(eye,target));U.get_editor_subsystem(U.LevelEditorSubsystem).editor_set_game_view(True)
-        after=O.observe(U,N);write(run/'world-after.json',after);assert {k:v for k,v in before['actors'].items() if k!=actor.get_path_name()}=={k:v for k,v in after['actors'].items() if k!=actor.get_path_name()},'Unrelated scene mutation'
+        after=canonical(O.observe(U,N));write(run/'world-after.json',after);assert {k:v for k,v in before['actors'].items() if k!=actor.get_path_name()}=={k:v for k,v in after['actors'].items() if k!=actor.get_path_name()},'Unrelated scene mutation'
         if mode not in ['BIND','VIEW']:assert before==after,'Unexpected scene mutation during asset operation'
-        if mode=='REVISE_FLOATS' and O.dirty_package_names(U):
+        if mode in ['REVISE_FLOATS','REFRESH_FINISH'] and O.dirty_package_names(U):
             assert set(O.dirty_package_names(U))=={MAP};assert U.get_editor_subsystem(U.LevelEditorSubsystem).save_current_level()
         N.clean(U);current=packages();allowed_prefix=DEST.removeprefix('/Game/')+'/';changed=[k for k,v in current.items() if state['baseline_packages'].get(k)!=v];assert all(k.startswith(allowed_prefix) or k==MAP.removeprefix('/Game/')+'.umap' for k in changed),'Unrelated package change'
         assert all(k in current for k in state['baseline_packages']),'Unexpected deleted package';report.update(result='PASS',changed_packages=changed,actors=len(after['actors']));write(run/'packages.json',current)

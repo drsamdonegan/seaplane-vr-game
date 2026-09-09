@@ -45,7 +45,9 @@ def graph(material,part,role):
         d1=calc('SQRT',calc('ADD',calc('POWER',distance(a,pa,11.5),2),calc('POWER',distance(b,6.5),2)))
         d2=calc('SQRT',calc('ADD',calc('POWER',distance(b,pb,7.5),2),calc('POWER',distance(a,6.5),2)))
         rivet=calc('SUBTRACT',1,ramp(.24,.6,calc('MINIMUM',d1,d2)))
-        edge=calc('SUBTRACT',1,ramp(.5,2.7,calc('MINIMUM',da,db)))
+        # Panel seams stay dark. Most exposed-metal wear belongs to actual access
+        # and leading edges, not a uniform bright grid over every panel.
+        edge=calc('MULTIPLY',.12,calc('MULTIPLY',ramp(.5,.75,broad),calc('SUBTRACT',1,ramp(.5,2.7,calc('MINIMUM',da,db)))))
         if part=='Hull':
             repair=calc('MULTIPLY',band(x,-97,-42),calc('MULTIPLY',band(z,12,49),ramp(35,52,y)))
             color=mix(color,(.28,.019,.012,1),repair)
@@ -65,7 +67,7 @@ def graph(material,part,role):
         chip=calc('MULTIPLY',edge,ramp(.48,.65,fine));chips=calc('MULTIPLY',chip,ramp(.32,.61,grain))
         color=mix(color,(.16,.155,.125,1),chip);color=mix(color,(.38,.39,.35,1),calc('MULTIPLY',chips,.8))
         color=mix(color,(.026,.015,.008,1),calc('MULTIPLY',seam,.86));color=mix(color,(.13,.12,.09,1),calc('MULTIPLY',rivet,.65))
-        rough=calc('ADD',P['paint_roughness'],calc('ADD',calc('MULTIPLY',broad,.19),calc('MULTIPLY',chip,.12)));metal=calc('ADD',.12,calc('MULTIPLY',chips,.58));height=calc('ADD',calc('MULTIPLY',seam,-.028),calc('MULTIPLY',rivet,.032))
+        rough=calc('ADD',P['paint_roughness'],calc('ADD',calc('MULTIPLY',broad,.19),calc('MULTIPLY',chip,.12)));metal=calc('ADD',.12,calc('MULTIPLY',chips,.46));height=calc('ADD',calc('MULTIPLY',seam,-.009),calc('MULTIPLY',rivet,.014))
         if part in ['FloatL','FloatR']:
             water=calc('ADD',P['float_waterline_cm'],calc('MULTIPLY',calc('SUBTRACT',broad,.5),5));depth=calc('SUBTRACT',water,z);stain=ramp(-1,9,depth)
             color=mix(color,(.071,.061,.025,1),calc('MULTIPLY',stain,.64));salt=calc('MULTIPLY',band(depth,-3,1,1),ramp(.43,.7,fine));color=mix(color,(.4,.36,.24,1),calc('MULTIPLY',salt,.6));rough=calc('ADD',rough,calc('MULTIPLY',stain,.14))
