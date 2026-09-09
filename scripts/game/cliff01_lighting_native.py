@@ -7,6 +7,10 @@ SOURCE=ROOT/'artifacts/environment/cliff01-lighting-v1'
 BASE=ROOT/'gates/mcp/beach-lm-scene-fresh-close-1'
 ORIGINAL='/Game/SeaplaneVR/Environment/LagoonReshape_V1/SM_NAV_InteriorCliff_01'
 DEST='/Game/SeaplaneVR/Environment/Cliff01Lighting_V1'
+EXPECTED_SECTORS=7
+ORIGINAL_TRIANGLES=13499
+PREFIX='cliff01-lm'
+RESULT_PREFIX='CLIFF01'
 
 
 def module(name,file):
@@ -16,16 +20,16 @@ def module(name,file):
 def main(mode,run_id):
     W=module('_cliff01_world','water_discontinuity.py');A,S,N,O,F=W.A,W.S,W.N,W.O,W.F
     C=module('_cliff01_facts','cliff_lightmap_native.py');L=module('_cliff01_lod','cliff_lightmap_lods_native.py')
-    S.require(mode in ['INSPECT','IMPORT','READ_BASE','COLORS','COST_BEACH','COST_AERIAL'] or re.fullmatch('READ_[0-6]',mode),'Bounded unbound candidate operation')
+    S.require(mode in ['INSPECT','IMPORT','READ_BASE','COLORS','COST_BEACH','COST_AERIAL'] or (re.fullmatch(r'READ_[0-9]+',mode) and int(mode.split('_')[-1])<EXPECTED_SECTORS),'Bounded unbound candidate operation')
     S.require(re.fullmatch('[a-z0-9-]{1,70}',run_id),'Safe receipt');out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Retain previous evidence');out.mkdir(parents=True)
     pins=S.read(BASE/'result.json')['packages'];world=json.loads(gzip.decompress((BASE/'world-after.json.gz').read_bytes()));S.require(A.packages()==pins,'Pinned saved production');S.compare_world(O.observe(U,N),world,N.C)
-    proof=S.read(SOURCE/'fbx-verification.json');S.require(proof['status']=='PASS' and len(proof['sectors'])==7,'Exact verified source exports');rows=proof['sectors'];paths=[DEST+'/'+r['name'] for r in rows]
+    proof=S.read(SOURCE/'fbx-verification.json');S.require(proof['status']=='PASS' and len(proof['sectors'])==EXPECTED_SECTORS,'Exact verified source exports');rows=proof['sectors'];paths=[DEST+'/'+r['name'] for r in rows]
     S.require(set(O.dirty_package_names(U))<=set(paths),'Only new candidate mesh dirt');original=U.load_asset(ORIGINAL);sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
-    targets=[ap for ap,a in world['actors'].items() if any(c.get('mesh')==ORIGINAL+'.SM_NAV_InteriorCliff_01' for c in a['components'].values())];S.require(len(targets)==1,'One original renderer');actor=U.find_object(None,targets[0]);component=actor.get_component_by_class(U.StaticMeshComponent);S.require(component.get_collision_enabled()==U.CollisionEnabled.NO_COLLISION,'Preserve separate collision geometry')
+    targets=[ap for ap,a in world['actors'].items() if any(c.get('mesh')==ORIGINAL+'.'+ORIGINAL.rsplit('/',1)[-1] for c in a['components'].values())];S.require(len(targets)==1,'One original renderer');actor=U.find_object(None,targets[0]);component=actor.get_component_by_class(U.StaticMeshComponent);S.require(component.get_collision_enabled()==U.CollisionEnabled.NO_COLLISION,'Preserve separate collision geometry')
     assets=list(U.EditorAssetLibrary.list_assets(DEST,True,False));r=dict(mode=mode,pid=os.getpid(),original=C.facts(original),actor=targets[0],assets_before=assets,bake_attempted=False,production_bound=False)
     if mode in ['INSPECT','IMPORT']:S.require(not assets and not O.dirty_package_names(U),'Empty inspected destination')
     if mode=='IMPORT':
-        S.require(S.read(ROOT/'gates/mcp/cliff01-lm-inspect-1/result.json')['result']=='CLIFF01_INSPECT_PASS','Inspection first');I=module('_cliff01_import','import_navigation_runtime.py');I.common.enable_interchange_fbx()
+        S.require(S.read(ROOT/f'gates/mcp/{PREFIX}-inspect-1/result.json')['result']==RESULT_PREFIX+'_INSPECT_PASS','Inspection first');I=module('_cliff01_import','import_navigation_runtime.py');I.common.enable_interchange_fbx()
         for row,path in zip(rows,paths):
             file=SOURCE/'export'/(row['name']+'.fbx');S.require(S.sha(file)==row['sha256'],'Pinned source file');override,settings=I.pipeline(file);task=U.AssetImportTask();task.filename=str(file);task.destination_path=DEST;task.automated=True;task.save=False;task.replace_existing=False;task.options=override
             U.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task]);U.InterchangeManager.get_interchange_manager_scripted().wait_until_all_tasks_done(False);S.require(len(task.imported_object_paths)==1,'One source mesh');mesh=U.load_asset(task.imported_object_paths[0]);S.require(mesh.get_path_name()==path+'.'+row['name'],'Exact imported identity')
@@ -35,7 +39,7 @@ def main(mode,run_id):
             S.require(mesh.get_num_lods()==1 and mesh.get_num_triangles(0)==row['triangles'],'Exact source triangle count')
         r['imported']={p:C.facts(U.load_asset(p)) for p in paths}
     if mode.startswith('READ_'):
-        mesh=original if mode=='READ_BASE' else U.load_asset(paths[int(mode[-1])]);r['readback']=L.read_lod(mesh,0,out,S,F,2 if mode=='READ_BASE' else 4);r['mesh']=mesh.get_path_name()
+        mesh=original if mode=='READ_BASE' else U.load_asset(paths[int(mode.split('_')[-1])]);r['readback']=L.read_lod(mesh,0,out,S,F,2 if mode=='READ_BASE' else 4);r['mesh']=mesh.get_path_name()
     if mode=='COLORS':
         records=[]
         for path in [ORIGINAL]+paths:
@@ -47,5 +51,5 @@ def main(mode,run_id):
         r['colors']=records
     if mode.startswith('COST_'):
         S.require(S.read(SOURCE/'native-verification.json')['status']=='PASS','Native preservation and layout before cost')
-        return module('_cliff01_cost','lighting_sectors_cost.py').start(run_id,out,r,N.world(U),U.get_editor_subsystem(U.LevelEditorSubsystem),actor,[U.load_asset(p) for p in paths],world,pins,mode[5:].lower(),13499)
-    S.compare_world(O.observe(U,N),world,N.C);S.require(A.packages()==pins,'No saved mutation');r.update(result='CLIFF01_'+mode+'_PASS',dirty=O.dirty_package_names(U));F.write(out/'result.json',r);return json.dumps({k:v for k,v in r.items() if k not in ['original','imported','colors']})
+        return module('_cliff01_cost','lighting_sectors_cost.py').start(run_id,out,r,N.world(U),U.get_editor_subsystem(U.LevelEditorSubsystem),actor,[U.load_asset(p) for p in paths],world,pins,mode[5:].lower(),ORIGINAL_TRIANGLES)
+    S.compare_world(O.observe(U,N),world,N.C);S.require(A.packages()==pins,'No saved mutation');r.update(result=RESULT_PREFIX+'_'+mode+'_PASS',dirty=O.dirty_package_names(U));F.write(out/'result.json',r);return json.dumps({k:v for k,v in r.items() if k not in ['original','imported','colors']})
