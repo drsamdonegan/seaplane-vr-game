@@ -8,6 +8,7 @@ PLAN=ROOT/'gates/lightmap-allocation/cliff01-partition-1'
 OUT=ROOT/'artifacts/environment/cliff01-lighting-v1'
 SOURCE=ROOT/'artifacts/environment/lagoon-reshape-v1/LagoonReshape.blend'
 NAME='SM_NAV_InteriorCliff_01'
+BLEND_NAME='Cliff01Lighting.blend'
 
 
 def helper():
@@ -19,7 +20,8 @@ def inspect():
     assert not bpy.data.is_dirty
     bpy.ops.wm.open_mainfile(filepath=str(SOURCE),use_scripts=False,load_ui=False)
     obj=bpy.data.objects[NAME];m=obj.data
-    assert not obj.modifiers and len(m.polygons)==13499 and len(m.uv_layers)==2
+    plan=json.loads((PLAN/'plan.json').read_text())
+    assert not obj.modifiers and len(m.polygons)==plan['original_triangles'] and len(m.uv_layers)==2
     result=dict(source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),name=NAME,triangles=len(m.polygons),uv_layers=[x.name for x in m.uv_layers],color_layers=[dict(name=x.name,domain=x.domain,type=x.data_type) for x in m.color_attributes],transform=[list(row) for row in obj.matrix_world],objects=len(bpy.data.objects))
     (PLAN/'blender-inspection.json').write_text(json.dumps(result,indent=2)+'\n');return result
 
@@ -55,16 +57,16 @@ def author():
         rows.append(dict(**row,metrics=metrics,npz_sha256=hashlib.sha256((OUT/(row['name']+'.npz')).read_bytes()).hexdigest()))
         obj.hide_render=False;obj.hide_set(False)
     original.hide_render=True
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'Cliff01Lighting.blend'))
-    result=dict(status='AUTHORED_REQUIRES_EXPORT_NATIVE_REVIEW',source_sha256=inspection['source_sha256'],candidate_sha256=hashlib.sha256((OUT/'Cliff01Lighting.blend').read_bytes()).hexdigest(),sectors=rows,original_objects=inspection['objects'],bake_attempted=False,production_changed=False)
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/BLEND_NAME))
+    result=dict(status='AUTHORED_REQUIRES_EXPORT_NATIVE_REVIEW',source_sha256=inspection['source_sha256'],candidate_sha256=hashlib.sha256((OUT/BLEND_NAME).read_bytes()).hexdigest(),sectors=rows,original_objects=inspection['objects'],metric_isolated_faces=plan.get('metric_isolated_faces',[]),bake_attempted=False,production_changed=False)
     (OUT/'manifest.json').write_text(json.dumps(result,indent=2)+'\n');return result
 
 
 def fresh():
     assert not bpy.data.is_dirty
     proof=json.loads((OUT/'manifest.json').read_text())
-    assert hashlib.sha256((OUT/'Cliff01Lighting.blend').read_bytes()).hexdigest()==proof['candidate_sha256']
-    bpy.ops.wm.open_mainfile(filepath=str(OUT/'Cliff01Lighting.blend'),use_scripts=False,load_ui=False);h=helper()
+    assert hashlib.sha256((OUT/BLEND_NAME).read_bytes()).hexdigest()==proof['candidate_sha256']
+    bpy.ops.wm.open_mainfile(filepath=str(OUT/BLEND_NAME),use_scripts=False,load_ui=False);h=helper()
     for row in proof['sectors']:
         m=bpy.data.objects[row['name']].data;d=dict(np.load(OUT/(row['name']+'.npz')));got=h.snapshot(m)
         got.update(uv2=h.array(m.uv_layers[2].data,'uv',2),uv3=h.array(m.uv_layers[3].data,'uv',2))

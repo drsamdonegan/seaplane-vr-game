@@ -15,15 +15,18 @@ def main(mode,run_id):
 def camera_row(value):
     p,r=value;return dict(location_cm=[p.x,p.y,p.z],rotation_deg=[r.pitch,r.yaw,r.roll])
 
-def start(run_id,out,r,world,level,original_actor,meshes,before,packages,view_name,original_triangles=75451):
+def start(run_id,out,r,world,level,original_actor,meshes,before,packages,view_name,original_triangles=75451,mesh_source_actors=None):
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cost still active')
     dirty_before=O.dirty_package_names(U)
     actors=U.get_editor_subsystem(U.EditorActorSubsystem)
-    old=original_actor.get_component_by_class(U.StaticMeshComponent)
-    S.require(old.get_editor_property('visible') and str(old.get_collision_profile_name())=='NoCollision','Expected original render-only actor')
+    mesh_source_actors=mesh_source_actors or [original_actor]*len(meshes)
+    S.require(len(mesh_source_actors)==len(meshes),'One original actor for each derivative')
+    original_actors={a.get_path_name():a for a in mesh_source_actors}
+    old_components=[a.get_component_by_class(U.StaticMeshComponent) for a in original_actors.values()]
+    S.require(all(c.get_editor_property('visible') and str(c.get_collision_profile_name())=='NoCollision' for c in old_components),'Expected original render-only actors')
     clones=[]
-    for mesh in meshes:
-        actor=actors.duplicate_actor(original_actor,world,U.Vector(0,0,0));S.require(actor is not None,'Duplicate exact original render settings')
+    for mesh,source_actor in zip(meshes,mesh_source_actors):
+        actor=actors.duplicate_actor(source_actor,world,U.Vector(0,0,0));S.require(actor is not None,'Duplicate exact original render settings')
         actor.set_actor_label('TEMP_LightingCost_'+mesh.get_name());component=actor.get_component_by_class(U.StaticMeshComponent)
         S.require(component.set_static_mesh(mesh),'Diagnostic sector binding');component.set_visibility(False,False);clones.append((actor,component))
     S.require(sum(m.get_num_triangles(0) for m in meshes)==original_triangles,'Exact retained surface count')
@@ -37,7 +40,7 @@ def start(run_id,out,r,world,level,original_actor,meshes,before,packages,view_na
     def command(text):
         U.SystemLibrary.execute_console_command(world,text);r['events'].append(dict(command=text,seconds=time.perf_counter()-state['started']))
     def binding(name):
-        old.set_visibility(name=='previous',False)
+        for old in old_components:old.set_visibility(name=='previous',False)
         for actor,c in clones:c.set_visibility(name=='candidate',False)
     def finish(error=None):
         if not state['active']:return

@@ -1,8 +1,9 @@
 """Summarize native original-versus-lighting-sector CSV captures."""
 from pathlib import Path
-import argparse,csv,hashlib,json,math,statistics
+import argparse,csv,hashlib,json,math,re,statistics
 ROOT=Path(__file__).resolve().parents[2]
-parser=argparse.ArgumentParser();parser.add_argument('--run',choices=['lighting-sectors-cost-beach-1','lighting-sectors-cost-aerial-1','cliff01-lm-cost-beach-1','cliff01-lm-cost-aerial-1'],required=True);args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--run',required=True);args=parser.parse_args()
+assert re.fullmatch(r'(lighting-sectors|cliff01-lm|cove-lm(?:-v[0-9]+)?)-cost-(beach|aerial)-[0-9]+',args.run),'Bounded cost receipt name'
 receipt=json.loads((ROOT/'gates/mcp'/args.run/'result.json').read_text())
 assert receipt['result']=='LIGHTING_SECTORS_COST_PASS' and not receipt['restore_errors'] and len(receipt['stages'])==6
 keys=['GPUTime','GPU/Basepass','GPU/ShadowDepths','GPU/Prepass','GPU/PostProcessing','GPU/SlateUI','RHI/DrawCalls','GPUMem/LocalUsedMB'];profiles=[]

@@ -7,11 +7,13 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'artifacts/environment/cliff01-lighting-v1'
 
 
-def main():
-    assert not bpy.data.is_dirty and Path(bpy.data.filepath).resolve()==(OUT/'Cliff01Lighting.blend').resolve()
+def main(OUT=OUT,original=None,blend_file=None):
+    original=original or ROOT/'artifacts/environment/lagoon-reshape-v1/SM_NAV_InteriorCliff_01.fbx'
+    blend_file=blend_file or OUT/'Cliff01Lighting.blend'
+    assert not bpy.data.is_dirty and Path(bpy.data.filepath).resolve()==blend_file.resolve()
     proof=json.loads((OUT/'layout-verification.json').read_text());assert proof['status']=='PASS'
     spec=importlib.util.spec_from_file_location('_cliff01_export',ROOT/'scripts/game/export_pier_lightmap_channel.py');h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h);child=h.child
-    original=ROOT/'artifacts/environment/lagoon-reshape-v1/SM_NAV_InteriorCliff_01.fbx';tree,version=parse_fbx.parse(str(original));old=next(e for e in child(tree,b'Objects').elems if e.id==b'Geometry')
+    tree,version=parse_fbx.parse(str(original));old=next(e for e in child(tree,b'Objects').elems if e.id==b'Geometry')
     raw=np.asarray(child(old,b'PolygonVertexIndex').props[0]).reshape(-1,3);faces=np.where(raw<0,-raw-1,raw);vertices=np.asarray(child(old,b'Vertices').props[0]).reshape(-1,3)
     folder=OUT/'export';assert not folder.exists() or not any(folder.iterdir());folder.mkdir(exist_ok=True);rows=[]
     def encoded_property(kind,value):

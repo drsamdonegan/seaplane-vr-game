@@ -7,8 +7,8 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'artifacts/environment/cliff01-lighting-v1'
 
 
-def main():
-    base,g=geometry(ROOT/'artifacts/environment/lagoon-reshape-v1/SM_NAV_InteriorCliff_01.fbx')
+def verify(OUT=OUT,original=None,expected_count=7):
+    base,g=geometry(original or ROOT/'artifacts/environment/lagoon-reshape-v1/SM_NAV_InteriorCliff_01.fbx')
     fields=[('LayerElementNormal','Normals','NormalsIndex',3),('LayerElementTangent','Tangents','',3),('LayerElementBinormal','Binormals','',3),('LayerElementColor','Colors','ColorIndex',4)]
     originals={k:values(g,k,f,i,w) for k,f,i,w in fields};seen=[];rows=[]
     for file in sorted((OUT/'export').glob('*.fbx')):
@@ -20,9 +20,10 @@ def main():
             if channel<2:checks['original_uv'+str(channel)]=np.array_equal(actual,values(g,'LayerElementUV','UV','UVIndex',2,channel)[corners])
         assert all(checks.values()),(file.stem,checks)
         rows.append(dict(name=file.stem,triangles=len(ids),checks=checks,sha256=hashlib.sha256(file.read_bytes()).hexdigest()))
-    assert len(rows)==7 and sorted(seen)==list(range(len(base['faces'])))
+    assert len(rows)==expected_count and sorted(seen)==list(range(len(base['faces'])))
     result=dict(status='PASS',all_original_triangles_once=True,sectors=rows,native_verified=False)
-    (OUT/'fbx-verification.json').write_text(json.dumps(result,indent=2)+'\n');print('Seven FBX files preserve all original fields and four UV channels')
+    (OUT/'fbx-verification.json').write_text(json.dumps(result,indent=2)+'\n');print(f'{len(rows)} FBX files preserve all original fields and four UV channels')
+    return result
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':verify()

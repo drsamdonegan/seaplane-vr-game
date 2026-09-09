@@ -21,7 +21,7 @@ def packer():
     return scope['charts'], scope['pack']
 
 
-def calculate(SOURCE=SOURCE,OUT=OUT,name_prefix='SM_LM_Cliff01',minimum_density=4.1,max_sectors=16):
+def calculate(SOURCE=SOURCE,OUT=OUT,name_prefix='SM_LM_Cliff01',minimum_density=4.1,max_sectors=16,metric_isolated_faces=()):
     assert not OUT.exists(), 'Retain earlier allocation evidence'
     base = F.parse(SOURCE)
     tree, _ = sys.modules['_canopy_binary_fbx.parse_fbx'].parse(str(SOURCE))
@@ -32,6 +32,14 @@ def calculate(SOURCE=SOURCE,OUT=OUT,name_prefix='SM_LM_Cliff01',minimum_density=
     assert F.child(layer,'ReferenceInformationType').props[0] == b'IndexToDirect'
     uv = uv[np.asarray(F.child(layer,'UVIndex').props[0])].reshape(-1,3,2)
     points = base['vertices_cm'][base['faces']].astype(float)*.01
+    # A diagnosed distorted face may receive its own isometric lighting chart.
+    # This modifies only the calculated new UV layout; original FBX UV0/UV1 and
+    # every source triangle remain the preservation targets during authoring.
+    for index in metric_isolated_faces:
+        p=points[index];a=p[1]-p[0];b=p[2]-p[0];length=np.linalg.norm(a)
+        x=np.dot(b,a)/length;y=np.linalg.norm(np.cross(a,b))/length
+        assert length>0 and y>0
+        uv[index]=np.array([[0,0],[length,0],[x,y]])+10
     centers = points.mean(1)
     charts, pack = packer()
     rows = []
@@ -74,7 +82,7 @@ def calculate(SOURCE=SOURCE,OUT=OUT,name_prefix='SM_LM_Cliff01',minimum_density=
         if mask.any():partition(np.flatnonzero(mask),label)
     all_ids=np.concatenate([np.load(OUT/(r['name']+'.npz'))['original_faces'] for r in rows])
     assert np.array_equal(np.sort(all_ids),np.arange(len(points)))
-    report=dict(status='ALLOCATION_CALCULATED_NOT_AUTHORED',source=str(SOURCE.relative_to(ROOT)),source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),original_triangles=len(points),sectors=rows,all_original_faces_once=True,policy='One nearby original cliff; partition only on existing triangle boundaries. Native LOD0 retention, draw cost, collision/material preservation, UV overlap/padding and fresh scene review required before acceptance. No unrelated LOD removal.',bake_attempted=False)
+    report=dict(status='ALLOCATION_CALCULATED_NOT_AUTHORED',source=str(SOURCE.relative_to(ROOT)),source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),original_triangles=len(points),sectors=rows,all_original_faces_once=True,metric_isolated_faces=list(metric_isolated_faces),policy='One original surface; partition only on existing triangle boundaries. Native LOD0 retention, draw cost, collision/material preservation, UV overlap/padding and fresh scene review required before acceptance. No unrelated LOD removal.',bake_attempted=False)
     (OUT/'plan.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
     return report
