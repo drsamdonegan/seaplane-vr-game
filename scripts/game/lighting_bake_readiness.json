@@ -1,13 +1,13 @@
 {
-  "stage": "PIER_AND_SCENE_LIGHTING_POLICY_INTEGRATED_REMAINING_UV_ALLOCATION",
+  "stage": "READY_FOR_LAST_CURRENT_SCENE_BAKE",
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
-  "inspection": "gates/mcp/lighting-readiness-1/result.json",
+  "inspection": "gates/mcp/final-prebake-lighting-readiness-1/result.json",
   "affected_components": "gates/lighting-readiness/affected.json",
   "unbuilt_lights": 1,
-  "unbuilt_primitives": 77,
-  "affected_unique_meshes": 41,
+  "unbuilt_primitives": 203,
+  "affected_unique_meshes": 166,
   "effective_lightmap_resolution_all_affected": null,
-  "affected_single_uv_meshes": 10,
+  "affected_single_uv_meshes": 0,
   "minimum_cliff_texels_per_metre": 4,
   "original_bake_cycle_cap": 3,
   "bake_attempted_in_this_inspection": false,
@@ -43,7 +43,7 @@
     "docs/ART_MATCH_GOAL.md"
   ],
   "history_note": "Two retired L_Island attempts are counted conservatively against the original cap3. Their booleans do not prove a usable bake; the second script ignores the build method return and reports savedFalse. No current-map bake has been attempted.",
-  "uv_repair_priority": "Cliff/shore UV layouts and aggregate allocations remain unresolved; retain density gate and parked art caps. Pier production bindings and foliage/water/coverage policy are integrated. No bake until remaining prerequisites pass.",
+  "uv_repair_priority": "Current receiver geometry/UV/allocation/policy preparation is complete and fresh verified. Use the one remaining C-L1 bake, then review actual indirect light, streaming, current package and PSVR2. Historical pilot sections below retain their earlier states; production bindings are documented by the current report and audits.",
   "cliff_pilot": {
     "source": "artifacts/environment/cliff-lightmap-lods-v2/CliffLightmapLODs.blend",
     "lod0_export": "artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCliff_02_A.fbx",
@@ -135,6 +135,9 @@
     "importance_volumes": 1,
     "density_volumes": 4,
     "baked_coverage_verified": false,
-    "physical_VR_or_performance_accepted": false
-  }
+    "physical_VR_or_performance_accepted": false,
+    "deep_ocean_native": "gates/mcp/deep-ocean-policy-save-1/result.json"
+  },
+  "current_prebake_report": "gates/lightmap-allocation/final-prebake-readiness.json",
+  "current_saved_baseline": "gates/mcp/final-prebake-clean-close-1"
 }
