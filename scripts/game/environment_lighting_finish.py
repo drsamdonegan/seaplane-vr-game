@@ -58,6 +58,11 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode in ['READ_PREBAKE_LIGHTING_READINESS','READ_PREBAKE_LIGHTMAP_BUDGET']:
+        profile=read(ROOT/'scripts/game/flat_lighting_profile.json')
+        require(profile['stage']=='VERIFIED_SCENE_LIGHTING_PREPARATION','Complete saved terrain integration before pre-bake audit')
+        file='read_lighting_readiness.py' if mode.endswith('READINESS') else 'read_lightmap_budget.py'
+        return module('_prebake_read','scripts/game/'+file).main(run_id,profile['saved_baseline'])
     if mode.startswith('FLAT_LM_'):
         return module('_flat_lighting','scripts/game/flat_lighting_native.py').main(mode[len('FLAT_LM_'):],run_id)
     if mode.startswith('OUTER_NAV_LM_'):
