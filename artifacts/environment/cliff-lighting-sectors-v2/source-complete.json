@@ -1,0 +1,23 @@
+{
+  "status": "SOURCE_COLOR_RESTORATION_PASS",
+  "source": "artifacts\\environment\\cliff-lighting-sectors-v2\\CliffLightingSectorsComplete.blend",
+  "sha256": "aa4570b010c1fc8e366aa933e6423be5ce5cadfbd3cd06b15708810e4ffb3a8f",
+  "sectors": [
+    {
+      "name": "SM_LM_CliffAboveWater",
+      "vertices": 15883,
+      "colors_exact": true
+    },
+    {
+      "name": "SM_LM_CliffSubmergedEast",
+      "vertices": 13097,
+      "colors_exact": true
+    },
+    {
+      "name": "SM_LM_CliffSubmergedWest",
+      "vertices": 9629,
+      "colors_exact": true
+    }
+  ],
+  "note": "FBX exports already preserve the original ColorIndex and Colors payloads. This also retains MASKS in the saved Blender derivative; no exported geometry or UV change."
+}

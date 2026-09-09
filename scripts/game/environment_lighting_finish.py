@@ -58,6 +58,14 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode=='READ_SECTOR_LIGHTING_READINESS':
+        return module('_sector_lighting_readiness','scripts/game/read_lighting_readiness.py').main(run_id,'gates/mcp/lighting-sector-scene-save-1')
+    if mode.startswith('SECTOR_SCENE_'):
+        return module('_lighting_sector_scene','scripts/game/lighting_sectors_scene.py').main(mode[len('SECTOR_SCENE_'):],run_id)
+    if mode.startswith('SECTORS_'):
+        return module('_lighting_sectors','scripts/game/lighting_sectors_native.py').main(mode[len('SECTORS_'):],run_id)
+    if mode.startswith('SHARED_LODS_'):
+        return module('_lighting_shared_lods','scripts/game/lighting_shared_lods.py').main(mode[len('SHARED_LODS_'):],run_id)
     if mode.startswith('COVERAGE_'):
         return module('_lighting_coverage','scripts/game/lighting_coverage.py').main(mode[len('COVERAGE_'):],run_id)
     if mode.startswith('SCENE_POLICY_'):
