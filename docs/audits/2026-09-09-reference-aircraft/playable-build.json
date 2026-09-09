@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "archive": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\build-reference-aircraft-1\\archive\\Windows",
+  "package_receipt": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\build-reference-aircraft-1\\package.json",
+  "package_receipt_sha256": "818fe0b372af7839cc050e013d83a6c6c48e8028b524a160cb372098fa44964d",
+  "renderer_sha256": "5596835450d7c23f4edf28fac52016ddcf3ea3bbacccdf6b21789a20392c81dc",
+  "startup_smoke": {
+    "result": "PASS",
+    "scope": "packaged_desktop_startup_only",
+    "markers": [
+      "JOURNEY_BOOT_SOURCE_SLICE one_possessed_explorer=true one_independent_aircraft=true",
+      "COCKPIT_HARDWARE_READY switches=7 handles=3",
+      "SEAPLANE_PRESENTATION_READY"
+    ],
+    "physical_headset_test": false,
+    "flight_route_test": false
+  },
+  "launcher_updates": [
+    {
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\machine.json",
+      "before": {},
+      "after": {
+        "packaged_build": "C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-reference-aircraft-1/archive/Windows"
+      }
+    },
+    {
+      "file": "C:\\Users\\User\\Desktop\\seaplane-vr-playtest\\tools\\psvr2\\.local\\machine.json",
+      "before": {
+        "packaged_build": "C:/Users/User/Desktop/seaplane-vr-playtest/tools/psvr2/.local/packages/cockpit-hardware-1/Windows"
+      },
+      "after": {
+        "packaged_build": "C:/Users/User/Desktop/seaplane-vr-game/gates/journey-package/build-reference-aircraft-1/archive/Windows"
+      }
+    }
+  ],
+  "physical_headset_test": false
+}
