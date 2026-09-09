@@ -14,8 +14,9 @@ def main():
     for g in proof['groups']:
         folder=OUT/g['name'];rows=[]
         if args.exports:
-            assert hashlib.sha256((ROOT/'artifacts/environment/lagoon-reshape-v1'/(g['name']+'.fbx')).read_bytes()).hexdigest()==g['source_fbx_sha256']
-            result=verify(folder,ROOT/'artifacts/environment/lagoon-reshape-v1'/(g['name']+'.fbx'),len(g['sectors']))
+            original=ROOT/g.get('source_fbx','artifacts/environment/lagoon-reshape-v1/'+g['name']+'.fbx')
+            assert hashlib.sha256(original.read_bytes()).hexdigest()==g['source_fbx_sha256']
+            result=verify(folder,original,len(g['sectors']))
         else:
             for row in g['sectors']:
                 file=folder/(row['name']+'.npz');d=dict(np.load(file));uv=d['uv2'].reshape(-1,3,2).astype(float);p=d['vertices'][d['loops'].reshape(-1,3)].astype(float);r=check(uv,p)
