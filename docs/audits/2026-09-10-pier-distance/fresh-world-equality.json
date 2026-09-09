@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "scope": "Complete captured world equality, excluding only the process-specific address in DirectionalLight_0 light_color struct repr; exact white RGBA verified before replacement.",
+  "raw_difference_count": 1,
+  "raw_values": [
+    "<Struct 'Color' (0x000001F540F508B8) {b: 255, g: 255, r: 255, a: 255}>",
+    "<Struct 'Color' (0x000001CA18BD20B8) {b: 255, g: 255, r: 255, a: 255}>"
+  ],
+  "inputs": [
+    {
+      "path": "gates/mcp/pier-distance-save-1/world-after.json.gz",
+      "sha256": "8ebb96e489061f3699276baf98e88c480f43dd6a53311d64c219bb06f6f87147"
+    },
+    {
+      "path": "gates/mcp/pier-distance-fresh-audit-1/world-after.json.gz",
+      "sha256": "d39f5da527e1a22bf473d3fc1ccf49a965282cab4997171993cc602a16097186"
+    }
+  ]
+}
