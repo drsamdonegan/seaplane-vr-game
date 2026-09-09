@@ -36,6 +36,20 @@ was regenerated for this visual fit.
   all 415 actors' observed state and all other 1,386 packages remain exact.
 - The physical aircraft DataAsset and traversal collision asset are byte exact;
   berth overlap check is empty.
+- Final fresh editor readback passes at 415 actors/1,393 packages. The saved map
+  SHA256 is `0b39662fcc0e1ff36b8bd2177ef75175ec941b0547a2feb823970ca6b6dc031a`.
+- All 19 focused Journey, PromptLifecycle and CockpitControls automation tests
+  pass with zero failures. C++ and flight physics did not change.
+- `build-cockpit-fit-1` packages successfully. Its desktop startup exits with code
+  zero and confirms one possessed explorer, one independent aircraft, seven
+  cockpit switches, three handles and presentation readiness.
+- Both local PSVR2 launcher selectors use this immutable archive; the launcher's
+  dry run passes. No physical headset session or new flight test was run.
+
+The current archive is
+`gates/journey-package/build-cockpit-fit-1/archive/Windows`. All native package
+hashes remain exact after cooking and the desktop smoke test. The earlier
+straight-nose archive remains available.
 
 The regular full-aircraft `BIND` normalizes redundant material overrides. This
 visual-only revision instead uses `FIT_COCKPIT_BIND` to retain those saved
