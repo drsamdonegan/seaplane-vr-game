@@ -130,7 +130,7 @@ def bind(actor,manifest):
     return dict(anchors=anchors(actor),height_cm=where.z,pitch_degrees=rotation.pitch,data=data().get_path_name())
 
 def main(mode,run_id):
-    assert mode in ['INSPECT','TEXTURES','MATERIALS','MESHES','COLLISION','DATA','REVISE_FLOATS','REFRESH_FINISH','BIND','AUDIT','CHECK','VIEW'] and re.fullmatch('[a-zA-Z0-9_-]{1,80}',run_id)
+    assert mode in ['INSPECT','TEXTURES','MATERIALS','MESHES','COLLISION','DATA','REVISE_FLOATS','REVISE_NOSE','REFRESH_FINISH','BIND','AUDIT','CHECK','VIEW','SIDE_VIEW'] and re.fullmatch('[a-zA-Z0-9_-]{1,80}',run_id)
     run=ROOT/'gates/mcp'/run_id;run.mkdir(parents=True,exist_ok=False);report=dict(mode=mode,result='FAIL',pid=os.getpid())
     try:
         assert Path(U.Paths.project_dir()).resolve()==(ROOT/'unreal/SeaplaneVR').resolve(),'Wrong loaded project'
@@ -160,6 +160,14 @@ def main(mode,run_id):
                 report['texture_before']={kind:dict(asset=U.load_asset(DEST+'/T_Reference_'+kind).get_path_name(),srgb=U.load_asset(DEST+'/T_Reference_'+kind).get_editor_property('srgb')) for kind in ['Base','ORM','Normal']};write(run/'texture-before.json',report['texture_before']);report['textures']=texture_import(True)
                 report['meshes']=[import_mesh(row,replace=True) for row in rows];report['collision']=import_mesh(read(OUT/'collision.json'),True,True)
                 report['data']=build_data(actor,True);write(run/'data-after.json',report['data']['derived'])
+            elif mode=='REVISE_NOSE':
+                parts=['Hull','FloatL','FloatR','FloatFittingsL','FloatFittingsR','FloatStrutL','FloatStrutR','Pylon']
+                rows=[row for row in manifest['parts'] if row['part'] in parts];assert len(rows)==len(parts)
+                report['mesh_before']={row['name']:dict(bounds=T.common.mesh_bounds(U.load_asset(DEST+'/'+row['name'])),collision=T.common.collision_facts(U.load_asset(DEST+'/'+row['name']))) for row in rows+[read(OUT/'collision.json')]}
+                write(run/'mesh-before.json',report['mesh_before']);write(run/'data-before.json',D.design(data()))
+                report['meshes']=[import_mesh(row,replace=True) for row in rows]
+                report['collision']=import_mesh(read(OUT/'collision.json'),True,True)
+                report['data']=build_data(actor,True);write(run/'data-after.json',report['data']['derived'])
             elif mode=='BIND':report['binding']=bind(actor,manifest);state['stage']='BOUND';state['bound_world']=str(run/'world-after.json');write(STATE,state)
             elif mode=='AUDIT':
                 report['meshes']=[mesh_facts(row) for row in manifest['parts']];report['collision']=mesh_facts(read(OUT/'collision.json'),True);report['data']=D.design(data());assert state['stage']=='BOUND' and actor.get_editor_property('data')==data()
@@ -167,11 +175,11 @@ def main(mode,run_id):
             elif mode=='CHECK':
                 query=actor.get_editor_property('traversal_collision');types=[getattr(U.ObjectTypeQuery,'OBJECT_TYPE_QUERY'+str(i)) for i in range(1,7)];hits=U.SystemLibrary.component_overlap_components(query,query.get_world_transform(),types,U.PrimitiveComponent,[actor]) or []
                 report['berth_overlaps']=[dict(component=h.get_path_name(),profile=str(h.get_collision_profile_name()),object_type=str(h.get_collision_object_type())) for h in hits]
-            elif mode=='VIEW':
-                world=actor.get_actor_transform();eye=U.MathLibrary.transform_location(world,U.Vector(1100,-1200,620));target=U.MathLibrary.transform_location(world,U.Vector(0,0,10));U.EditorLevelLibrary.set_level_viewport_camera_info(eye,U.MathLibrary.find_look_at_rotation(eye,target));U.get_editor_subsystem(U.LevelEditorSubsystem).editor_set_game_view(True)
+            elif mode in ['VIEW','SIDE_VIEW']:
+                world=actor.get_actor_transform();eye=U.MathLibrary.transform_location(world,U.Vector(0,-1200,10) if mode=='SIDE_VIEW' else U.Vector(800,-1000,430));target=U.MathLibrary.transform_location(world,U.Vector(0,0,10));U.EditorLevelLibrary.set_level_viewport_camera_info(eye,U.MathLibrary.find_look_at_rotation(eye,target));U.get_editor_subsystem(U.LevelEditorSubsystem).editor_set_game_view(True)
         after=canonical(O.observe(U,N));write(run/'world-after.json',after);assert {k:v for k,v in before['actors'].items() if k!=actor.get_path_name()}=={k:v for k,v in after['actors'].items() if k!=actor.get_path_name()},'Unrelated scene mutation'
-        if mode not in ['BIND','VIEW']:assert before==after,'Unexpected scene mutation during asset operation'
-        if mode in ['REVISE_FLOATS','REFRESH_FINISH'] and O.dirty_package_names(U):
+        if mode not in ['BIND','VIEW','SIDE_VIEW']:assert before==after,'Unexpected scene mutation during asset operation'
+        if mode in ['REVISE_FLOATS','REVISE_NOSE','REFRESH_FINISH'] and O.dirty_package_names(U):
             assert set(O.dirty_package_names(U))=={MAP};assert U.get_editor_subsystem(U.LevelEditorSubsystem).save_current_level()
         N.clean(U);current=packages();allowed_prefix=DEST.removeprefix('/Game/')+'/';changed=[k for k,v in current.items() if state['baseline_packages'].get(k)!=v];assert all(k.startswith(allowed_prefix) or k==MAP.removeprefix('/Game/')+'.umap' for k in changed),'Unrelated package change'
         assert all(k in current for k in state['baseline_packages']),'Unexpected deleted package';report.update(result='PASS',changed_packages=changed,actors=len(after['actors']));write(run/'packages.json',current)

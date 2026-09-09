@@ -43,8 +43,11 @@ def main():
     def evaluate(z,pitch,roll):
         rot=Rotation.from_euler('YX',[-pitch,-roll],degrees=True).as_matrix();volume,first=clip_volume(v[t]@rot.T+[0,0,z]);centre=rot@com+[0,0,z];torque=rot.T@np.cross(first-volume*centre,[0,0,9810]);return np.array([volume*9810-mass*9.8,-torque[1],-torque[0],volume])
     rows=[]
+    # The equilibrium search is relative to the float datum, not an old absolute
+    # height. Translating intact floats must translate the bracket by the same amount.
+    datum_offset=P.get('float_support_lowering_cm',0)*.01
     for roll in [-20,-10,-5,-1,0,1,5,10,20]:
-        fit=least_squares(lambda x:evaluate(*x,roll)[:2]/(mass*9.8),[.93,0],bounds=([.5,-15],[1.4,15]),xtol=1e-11,ftol=1e-11,gtol=1e-11);force=evaluate(*fit.x,roll)
+        fit=least_squares(lambda x:evaluate(*x,roll)[:2]/(mass*9.8),[.93+datum_offset,0],bounds=([.5+datum_offset,-15],[1.4+datum_offset,15]),xtol=1e-11,ftol=1e-11,gtol=1e-11);force=evaluate(*fit.x,roll)
         assert np.max(abs(force[:2]))<.05 and (roll==0 or force[2]*roll<0),'Stable hydrostatic equilibrium required'
         rows.append(dict(roll_degrees=roll,height_m=float(fit.x[0]),pitch_degrees=float(fit.x[1]),roll_moment_nm=float(force[2]),displaced_m3=float(force[3]),residual=max(abs(force[:2]))))
     upright=next(r for r in rows if r['roll_degrees']==0)

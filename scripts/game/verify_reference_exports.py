@@ -21,6 +21,15 @@ def seal():
 def main():
     manifest=json.loads((SOURCE/'manifest.json').read_text());rows=[]
     assert all(hashlib.sha256((SOURCE/name).read_bytes()).hexdigest()==sha for name,sha in manifest['files'].items())
+    if 'nose_centre_z_cm' in P:
+        centre=P['nose_centre_z_cm']
+        assert all(abs(s[3]-centre)<.001 for s in P['hull_stations'] if s[0]>=165), 'Forebody must remain straight'
+        for part in ['Nacelle','PropHub']:
+            row=next(r for r in manifest['parts'] if r['part']==part)
+            assert abs(row['pivot_unreal_cm'][2]-centre)<.001, 'Nose and propeller axes must align'
+        physics=json.loads((SOURCE/'physics.json').read_text());pitch=np.radians(physics['initial_pitch_degrees'])
+        prop=P['propeller_centre'];clearance=physics['initial_height_cm']+prop[0]*np.sin(pitch)+(prop[2]-P['propeller_radius'])*np.cos(pitch)
+        assert clearance>=15, 'The complete rotating propeller must clear the water'
     for row in manifest['parts']:
         file=SOURCE/(row['name']+'.fbx');fbx=F.parse(file);a=np.load(SOURCE/(row['name']+'.npz'))
         assert np.array_equal(fbx['vertices_cm'],a['xyz']) and np.array_equal(fbx['faces'],a['faces'])

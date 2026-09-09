@@ -86,7 +86,7 @@ def hull():
     return m.create('Hull')
 
 def nose():
-    m=Mesh(); rows=[(310,53),(320,55),(340,53),(356,48),(363,40),(363,29),(346,29)]; sides=64; z=43
+    m=Mesh(); rows=[(310,53),(320,55),(340,53),(356,48),(363,40),(363,29),(346,29)]; sides=64; z=P['nose_centre_z_cm']
     for x,r in rows:
         for j in range(sides): t=j*math.tau/sides; m.v.append((x,r*math.sin(t),z+r*math.cos(t)))
     for i in range(len(rows)-1):
@@ -160,15 +160,16 @@ def floats():
     write(OUT/'buoyancy.json',buoy); return objs
 
 def supports():
+    lowering=P['float_support_lowering_cm']
     for cy,side in [(125,'L'),(-125,'R')]:
         m=Mesh()
         for x,bx in [(210,155),(-95,-35)]:
-            a=Vector((x,cy,-56)); b=Vector((bx,math.copysign(46,cy),-20)); d=(b-a).normalized(); m.tube(a,b,5,'Red',16,ry=2.8)
+            a=Vector((x,cy,-56-lowering)); b=Vector((bx,math.copysign(46,cy),-20)); d=(b-a).normalized(); m.tube(a,b,5,'Red',16,ry=2.8)
             for c in [a,b]: m.tube(c-d*3,c+d*3,6,'Metal',16,ry=3.4)
-        m.tube((-95,cy,-55),(160,math.copysign(43,cy),-20),1.3,'Metal',10)
+        m.tube((-95,cy,-55-lowering),(160,math.copysign(43,cy),-20),1.3,'Metal',10)
         m.create('FloatStrut'+side)
     m=Mesh()
-    for x in [-110,195]: m.tube((x,-125,-57),(x,125,-57),2.4,'Red',12)
+    for x in [-110,195]: m.tube((x,-125,-57-lowering),(x,125,-57-lowering),2.4,'Red',12)
     m.create('Pylon')
 
 def tail():
