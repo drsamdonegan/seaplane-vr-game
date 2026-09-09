@@ -15,3 +15,9 @@ Next prepare remaining pier/shore/cliff UVs and importance/volumetric-lightmap c
 ## Headset handoff
 
 **GPU ownership — 2026-09-09 00:26 Sydney:** The user requested another headset test in task `01a079f4-9895-73d2-a05f-c2502386fe4c` (Test PSVR2 controls in game). Environment editors26312/44116 are saved and closed; native beach checkpoint78deb169 is verified on remote main. Engine-feel-1 headset test is now live, renderer44764/bootstrap45228 observed, with log `../seaplane-vr-playtest/logs/psvr2-engine-feel/headset-run-20260909-002536/game.log`. Keep Blender, Unreal authoring, packaging and GPU previews closed until explicit test-finished handoff. CPU-only source/audit work may continue. Revalidate the actual processes/task on continuation; this record alone is not proof a wait is still live.
+
+## 1024 allocation preflight — 2026-09-09 16:01 Sydney
+
+The existing authored beach UV2 can be retained at1024/512/256/128: actual native render-data layouts still have zero overlap/collapse, four-pixel chart separation and5.87–5.98px borders. [Native measurements](allocation-1024-layout.json) pin all four rendered payloads. No additional unwrap, mesh partition or scene change was performed.
+
+Minimum area densities become2.4881/1.2365/0.6073/0.2917texels/m. These are explicitly below the earlier2048 pilot's near-view density; the cliff-face4texels/m requirement stays unchanged. This is a lower-memory beach allocation candidate requiring native property/binding, fresh persistence and final bake/distance review, not completed lighting acceptance. At fixed layout/format the texture texel count is one quarter of the2048 candidate; this is not measured process residency.
