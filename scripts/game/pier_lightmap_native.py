@@ -21,6 +21,8 @@ def module(name, file):
 
 
 def main(mode, run_id):
+    if mode.startswith('LOD_'):
+        return review_lods(mode[4:],run_id)
     if mode not in ['INSPECT','CLOSE']:
         return candidate(mode,run_id)
     W = module('_pier_uv_world', 'water_discontinuity.py')
@@ -70,6 +72,63 @@ def main(mode, run_id):
     if mode == 'CLOSE':
         U.SystemLibrary.execute_console_command(N.world(U), 'QUIT_EDITOR')
     return json.dumps({k:v for k,v in result.items() if k not in ['packages','meshes']})
+
+
+def review_lods(mode, run_id):
+    """Inspect and temporarily isolate existing deck LODs; never save assets."""
+    import gzip, traceback
+    W=module('_pier_lod_world','water_discontinuity.py')
+    A,S,N,O,F=W.A,W.S,W.N,W.O,W.F
+    S.require(mode in ['INSPECT','FIRST','LAST','NO_SHADOW','RESTORE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Fixed deck LOD review')
+    out=ROOT/'gates/mcp'/run_id; S.require(not out.exists(),'Fresh receipt');out.mkdir(parents=True)
+    r=dict(result='FAIL',mode=mode,pid=os.getpid(),diagnostic_only=True)
+    try:
+        base=ROOT/'gates/mcp/bake-fallback-fresh-audit-1'
+        pins=S.read(base/'result.json')['packages']
+        baseline=json.loads(gzip.decompress((base/'world-after.json.gz').read_bytes()))
+        level=U.get_editor_subsystem(U.LevelEditorSubsystem)
+        S.require(N.world(U).get_outermost().get_path_name()==S.MAP and not level.is_in_play_in_editor(),'Production editor required')
+        S.require(A.packages()==pins and not O.dirty_package_names(U),'Clean saved fallback required')
+        key='_seaplane_pier_lod_review';state=getattr(U,key,{})
+        def verify_world():
+            observed=O.observe(U,N)
+            for path in state.get('original',{}):
+                actor=path.rsplit('.',1)[0]
+                component=observed['actors'][actor]['components'][path]
+                S.require(component['cast_shadow']==(not state.get('shadow_off',False)),'Expected diagnostic shadow state')
+                component['cast_shadow']=True
+            S.compare_world(observed,baseline,N.C)
+        verify_world()
+        actors=N.actors(U)[0];components=[];sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
+        for name,number in PARTS.items():
+            if name=='SM_Pier_Understructure':continue
+            c=actors[S.MAP+'.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_'+str(number)].get_component_by_class(U.StaticMeshComponent)
+            S.require(c.static_mesh.get_path_name()==DEST+'/'+name+'.'+name and c.get_collision_enabled()==U.CollisionEnabled.NO_COLLISION,'Exact render-only deck binding')
+            components.append(c)
+        def facts():
+            return {c.get_path_name():dict(mesh=c.static_mesh.get_path_name(),forced=c.get_editor_property('forced_lod_model'),cast_shadow=c.get_editor_property('cast_shadow'),screens=list(sub.get_lod_screen_sizes(c.static_mesh)),triangles=[c.static_mesh.get_num_triangles(i) for i in range(c.static_mesh.get_num_lods())],materials=[c.get_material(i).get_path_name() for i in range(c.get_num_materials())]) for c in components}
+        r['before']=facts()
+        if mode=='INSPECT':
+            S.require(not state and all(v['forced']==0 and v['cast_shadow'] and len(v['triangles'])==2 for v in r['before'].values()),'Original automatic two-LOD deck')
+            state=dict(pid=os.getpid(),original=r['before'],active=0)
+            r['setter_doc']=components[0].set_forced_lod_model.__doc__
+            setattr(U,key,state)
+        else:
+            S.require(state.get('pid')==os.getpid() and all(v['forced']==state['active'] for v in r['before'].values()),'Same inspected LOD session')
+            target={'FIRST':1,'LAST':2,'NO_SHADOW':0,'RESTORE':0}[mode]
+            for c in components:c.set_forced_lod_model(target)
+            state['active']=target
+            for c in components:c.set_cast_shadow(mode!='NO_SHADOW')
+            state['shadow_off']=mode=='NO_SHADOW'
+        r['after']=facts()
+        S.require(all(v['forced']==state['active'] for v in r['after'].values()),'Forced LOD readback')
+        verify_world()
+        S.require(A.packages()==pins and not O.dirty_package_names(U),'No save or unrelated scene mutation')
+        r.update(result='PIER_LOD_'+mode+'_PASS',all_packages_unchanged=True,dirty=[])
+        if mode=='RESTORE':delattr(U,key)
+    except Exception as error:r.update(error=str(error),traceback=traceback.format_exc())
+    F.write(out/'result.json',r);S.require(r['result']!='FAIL',r.get('error','Deck LOD review failed'))
+    return json.dumps(r)
 
 
 def candidate(mode,run_id):
