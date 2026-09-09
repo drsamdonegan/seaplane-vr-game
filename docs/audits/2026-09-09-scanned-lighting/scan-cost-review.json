@@ -1,0 +1,21 @@
+{
+  "status": "ACCEPT_BOUNDED_GEOMETRY_COST",
+  "scope": "Three scan lighting derivatives preserve882418LOD0 triangles and all12 runtime LODs, original thresholds and collision.",
+  "measurements": [
+    "scan-lm-cost-beach-1",
+    "scan-lm-cost-aerial-1"
+  ],
+  "beach_paired_GPU_ms": [
+    0.1490000000000009,
+    0.11774999999999913,
+    0.1142000000000003
+  ],
+  "aerial_paired_GPU_ms": [
+    -0.08960000000000079,
+    0.05939999999999657,
+    0.04049999999999798
+  ],
+  "draw_delta_all_pairs": 0,
+  "reason": "Beach increase0.1142\u20130.149ms and aerial-0.0896\u20130.0594ms with no extra draws support this bounded lighting preparation. These are full GPU frame medians from six240-frame captures per view,230retained per capture.",
+  "limitations": "Per-pass GPU counters are zero/unavailable, not proof of zero pass cost. Both original and candidate buffers are loaded during the visibility comparison; memory differences do not measure final asset residency. Full mono beach9.33\u20139.37ms and aerial16.94\u201317.08ms do not prove target PSVR2 performance. No baked-memory or final image acceptance."
+}

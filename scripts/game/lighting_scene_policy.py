@@ -7,7 +7,9 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT/'gates/mcp/pier-lm-save-1'
 TREE_LABELS = {'EF4_Coastal_%02d' % i for i in range(16) if i != 3}
 
-def main(mode, run_id):
+def main(mode, run_id, baseline=None, prefix="lighting-policy", target_labels=None):
+    base=Path(baseline) if baseline is not None else BASE
+    wanted_labels=set(target_labels) if target_labels is not None else TREE_LABELS|{"GEN_Sea"}
     spec = importlib.util.spec_from_file_location('_lighting_policy_shared', ROOT/'scripts/game/water_discontinuity.py')
     W = importlib.util.module_from_spec(spec); spec.loader.exec_module(W)
     A,S,N,O,F = W.A,W.S,W.N,W.O,W.F
@@ -15,13 +17,13 @@ def main(mode, run_id):
     S.require(re.fullmatch('[a-z0-9-]{1,70}',run_id), 'Safe evidence ID')
     out = ROOT/'gates/mcp'/run_id
     S.require(not out.exists(), 'Retain previous receipts'); out.mkdir(parents=True)
-    expected = json.loads(gzip.decompress((BASE/'world-after.json.gz').read_bytes()))
-    pins = S.read(BASE/'result.json')['packages']
+    expected = json.loads(gzip.decompress((base/'world-after.json.gz').read_bytes()))
+    pins = S.read(base/'result.json')['packages']
     before = O.observe(U,N)
     applied = mode in ['SAVE','AUDIT','CLOSE']
     if applied:
         for row in expected['actors'].values():
-            if row['label'] in TREE_LABELS|{'GEN_Sea'}:
+            if row['label'] in wanted_labels:
                 for c in row['components'].values():
                     S.require(c['class']=='/Script/Engine.StaticMeshComponent', 'Only root mesh components')
                     c['mobility']=str(U.ComponentMobility.MOVABLE)
@@ -31,7 +33,7 @@ def main(mode, run_id):
               'Production editor without PIE required')
     disk=A.packages(); mapfile='SeaplaneVR/Maps/L_IslandJourney_V1.umap'
     if mode in ['AUDIT','CLOSE']:
-        S.require(disk==S.read(ROOT/'gates/mcp/lighting-policy-save-1/result.json')['packages'], 'Exact saved policy packages')
+        S.require(disk==S.read(ROOT/f'gates/mcp/{prefix}-save-1/result.json')['packages'], 'Exact saved policy packages')
     else:S.require(disk==pins, 'Saved baseline required before explicit save')
     S.require(set(disk)==set(pins) and all(disk[k]==v for k,v in pins.items() if k!=mapfile), 'Preserve every asset')
     dirty=O.dirty_package_names(U)
@@ -40,8 +42,8 @@ def main(mode, run_id):
         return {k:str(obj.get_editor_property(k)) for k in names}
     def xyz(v): return [v.x,v.y,v.z]
     actors = list(U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors())
-    targets = {a.get_actor_label():a for a in actors if a.get_actor_label() in TREE_LABELS|{'GEN_Sea'}}
-    S.require(set(targets)==TREE_LABELS|{'GEN_Sea'}, 'Exact coastal foliage and sea inventory')
+    targets = {a.get_actor_label():a for a in actors if a.get_actor_label() in wanted_labels}
+    S.require(set(targets)==wanted_labels, 'Exact coastal foliage and sea inventory')
     rows = {}
     for label,actor in targets.items():
         c = actor.get_component_by_class(U.StaticMeshComponent)
@@ -59,7 +61,7 @@ def main(mode, run_id):
             rows[label]['materials'].append(dict(chain=chain,properties=props(material,
                  ['blend_mode','shading_model','two_sided','use_material_attributes'])))
     if mode!='INSPECT':
-        prior=S.read(ROOT/'gates/mcp/lighting-policy-inspect-1/result.json')['targets']
+        prior=S.read(ROOT/f'gates/mcp/{prefix}-inspect-1/result.json')['targets']
         wanted=copy.deepcopy(prior)
         if applied:
             for row in wanted.values():row['properties']['mobility']=str(U.ComponentMobility.MOVABLE)

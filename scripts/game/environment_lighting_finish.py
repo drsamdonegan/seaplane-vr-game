@@ -58,6 +58,17 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('SCAN_LM_'):
+        return module('_scan_lighting','scripts/game/scan_lighting_native.py').main(mode[len('SCAN_LM_'):],run_id)
+    if mode.startswith('DEEP_OCEAN_POLICY_'):
+        return module('_deep_ocean_policy','scripts/game/lighting_scene_policy.py').main(mode[len('DEEP_OCEAN_POLICY_'):],run_id,ROOT/'gates/mcp/scan-lm-scene-save-1','deep-ocean-policy',{'GEN_DeepOcean'})
+    if mode.startswith('SCAN_SCENE_'):
+        return module('_scan_lighting_scene','scripts/game/scan_lighting_scene.py').main(mode[len('SCAN_SCENE_'):],run_id)
+    if mode in ['READ_FINAL_PREBAKE_LIGHTING_READINESS','READ_FINAL_PREBAKE_LIGHTMAP_BUDGET']:
+        baseline='gates/mcp/deep-ocean-policy-audit-1'
+        require(read(ROOT/baseline/'result.json')['result']=='LIGHTING_POLICY_AUDIT_PASS','Saved final water policy required')
+        file='read_lighting_readiness.py' if mode.endswith('READINESS') else 'read_lightmap_budget.py'
+        return module('_final_prebake_read','scripts/game/'+file).main(run_id,baseline)
     if mode.startswith('PLATEAU_LOD_CORRECTION_'):
         return module('_plateau_lod_correction','scripts/game/plateau_lod_correction.py').main(mode[len('PLATEAU_LOD_CORRECTION_'):],run_id)
     if mode in ['READ_PREBAKE_LIGHTING_READINESS','READ_PREBAKE_LIGHTMAP_BUDGET']:

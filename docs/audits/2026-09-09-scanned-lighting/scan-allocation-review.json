@@ -1,0 +1,30 @@
+{
+  "status": "ACCEPT_BOUNDED_PREBAKE_ALLOCATION",
+  "scope": "Only SM_LM_Scan_01, SM_LM_Scan_02 and SM_LM_Scan_03, each retaining all four original runtime LODs, geometry, shading basis, UV0, colour absence and original LOD thresholds. This records the required named allocation exception above1024; it grants no unrelated allocation or LOD changes.",
+  "base_resolution": 8192,
+  "effective_resolutions": [
+    8192,
+    4096,
+    2048,
+    1024
+  ],
+  "minimum_density": 4.4376428944329085,
+  "reason": "The preserved lowest LODs require1024 to meet the unchanged4texels/m and4pxpadding gates. Their minimum densities at512 would be below4. The native shared-resolution policy halves each successive LOD, requiring8192base. All12 native layouts and exact original surface/basis/UV checks pass.",
+  "texture_dimension_review": "Installed UE5.8 non-VT LightMap.cpp uses a2:1 allocation canvas and top/bottom coefficient storage; an8192square mapping can require a16384square coefficient texture, within verified Windows/WindowsEditor Lightmap MaxLODSize16384. No larger mapping is authorized.",
+  "storage_scenarios": [
+    "gates/lightmap-allocation/scan-allocation-scenario.json",
+    "gates/lightmap-allocation/scan-whole-scene-allocation-scenario.json"
+  ],
+  "memory_review": "Three scans nominal coefficient-pair full mips340.0003\u2013680.0006MiB depending8/16-byte blocks, before atlas capacity and other layers. Whole-scene conservative four-LOD-everywhere coefficient-pair scenario673.996\u20131347.992MiB; twofold atlas-capacity scenario1347.992\u20132695.983MiB. These are storage scenarios, not a total VRAM bound or resident use. Sky occlusion, shadowmaps, AO where enabled, VLM and other game resources are additional. All-full-mip residency is not the runtime plan.",
+  "streaming": "Retain current enabled streaming and1000MB editor pool. Engine default Medium/High texture tiers use600/800MB; verify actual packaged profiles. No pool increase or target relaxation authorized by this review.",
+  "conditions": [
+    "Measured native geometry cost and actual matching views must pass before save.",
+    "DeepOcean lighting exclusion and final aggregate readiness must pass before the remaining bake.",
+    "Use the existing D: working storage for bake scratch and review Lightmass concurrency against32GiB RAM; preserve prior settings.",
+    "After baking inspect actual atlas dimensions/formats/contents, streaming demand and resident mips, including close beach, shaded cliff, pier and cockpit views.",
+    "Current packaged PSVR2 High<=6GiB and Medium<=4GiB plus native90Hz requirements remain mandatory. Revert or revise allocation within authorized scope if residency or visible streaming fails."
+  ],
+  "baked_quality_accepted": false,
+  "PSVR2_accepted": false,
+  "bake_attempts_consumed": 0
+}

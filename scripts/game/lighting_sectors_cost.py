@@ -15,7 +15,7 @@ def main(mode,run_id):
 def camera_row(value):
     p,r=value;return dict(location_cm=[p.x,p.y,p.z],rotation_deg=[r.pitch,r.yaw,r.roll])
 
-def start(run_id,out,r,world,level,original_actor,meshes,before,packages,view_name,original_triangles=75451,mesh_source_actors=None,candidate_description='original-surface LOD0 lighting sectors'):
+def start(run_id,out,r,world,level,original_actor,meshes,before,packages,view_name,original_triangles=75451,mesh_source_actors=None,candidate_description='original-surface LOD0 lighting sectors',scanned_collision=False):
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cost still active')
     dirty_before=O.dirty_package_names(U)
     actors=U.get_editor_subsystem(U.EditorActorSubsystem)
@@ -23,11 +23,15 @@ def start(run_id,out,r,world,level,original_actor,meshes,before,packages,view_na
     S.require(len(mesh_source_actors)==len(meshes),'One original actor for each derivative')
     original_actors={a.get_path_name():a for a in mesh_source_actors}
     old_components=[a.get_component_by_class(U.StaticMeshComponent) for a in original_actors.values()]
-    S.require(all(c.get_editor_property('visible') and str(c.get_collision_profile_name())=='NoCollision' for c in old_components),'Expected original render-only actors')
+    if scanned_collision:
+        S.require({c.static_mesh.get_name() for c in old_components}=={'SM_ScannedLagoon_01','SM_ScannedLagoon_02','SM_ScannedLagoon_03'},'Only the three inspected scanned cliffs')
+        S.require(all(c.get_editor_property('visible') and str(c.get_collision_profile_name())=='BlockAll' and c.get_collision_enabled()==U.CollisionEnabled.QUERY_AND_PHYSICS for c in old_components),'Preserve inspected scan physics')
+    else:S.require(all(c.get_editor_property('visible') and str(c.get_collision_profile_name())=='NoCollision' for c in old_components),'Expected original render-only actors')
     clones=[]
     for mesh,source_actor in zip(meshes,mesh_source_actors):
         actor=actors.duplicate_actor(source_actor,world,U.Vector(0,0,0));S.require(actor is not None,'Duplicate exact original render settings')
         actor.set_actor_label('TEMP_LightingCost_'+mesh.get_name());component=actor.get_component_by_class(U.StaticMeshComponent)
+        if scanned_collision:component.set_collision_enabled(U.CollisionEnabled.NO_COLLISION)
         S.require(component.set_static_mesh(mesh),'Diagnostic sector binding');component.set_visibility(False,False);clones.append((actor,component))
     S.require(sum(m.get_num_triangles(0) for m in meshes)==original_triangles,'Exact retained surface count')
     editor=U.get_editor_subsystem(U.UnrealEditorSubsystem);original=editor.get_level_viewport_camera_info();S.require(original,'Viewport required')
