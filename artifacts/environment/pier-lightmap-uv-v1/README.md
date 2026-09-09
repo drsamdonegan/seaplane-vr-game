@@ -1,0 +1,1 @@
+Rejected UV preparation: smart-35 plus automatic packing produced collapsed/overlapping or out-of-range layouts. No production mesh was bound. Retained for diagnosis; use v4/export-channel for the accepted UV-only derivative.

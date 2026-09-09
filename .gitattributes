@@ -1,4 +1,7 @@
 # Authoritative binary sources and generated delivery artifacts use Git LFS.
+artifacts/environment/pier-lightmap-uv-v*/*.npz filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-09-pier-lightmap/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-09-pier-lightmap/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-08-main-editor-build/** -text whitespace=cr-at-eol
 # Distant pine source trials and exact Blender MCP evidence.
 scripts/game/*pine_cluster* -text whitespace=cr-at-eol
