@@ -4,7 +4,7 @@
 #include "SeaplaneCockpitInteractionComponent.generated.h"
 
 class ASeaplaneJourneyAircraft;
-class UStaticMeshComponent;
+class UPrimitiveComponent;
 class UTextRenderComponent;
 class UMaterialInstanceDynamic;
 
@@ -35,10 +35,12 @@ private:
     {
         ECockpitControl Id=ECockpitControl::None;
         FVector Position=FVector::ZeroVector, Extent=FVector(3,6,4);
-        TWeakObjectPtr<UStaticMeshComponent> Moving;
-        TWeakObjectPtr<UStaticMeshComponent> Stem;
-        TWeakObjectPtr<UMaterialInstanceDynamic> Material;
-        TWeakObjectPtr<UTextRenderComponent> Label;
+        TWeakObjectPtr<UPrimitiveComponent> Moving;
+        TWeakObjectPtr<UPrimitiveComponent> Stem;
+        TWeakObjectPtr<UMaterialInstanceDynamic> CueMaterial;
+        FTransform Rest=FTransform::Identity;
+        bool bFollowsImportedHandle=false;
+        bool bHovered=false;
     };
     TArray<FControl> Controls;
     UPROPERTY(Transient) TArray<TObjectPtr<UActorComponent>> Hardware;

@@ -1,0 +1,15 @@
+# Physical cockpit hardware presentation
+
+The cockpit uses aircraft-style fittings in place of the seven large, identical button blocks. The four front controls share a metal mounting rail below the existing instruments: a rotary ignition selector, a ribbed mooring T-handle, a guarded ramp toggle and a red exit latch. The right console carries a double-ended pitch-trim rocker and a knurled seat-adjustment wheel. The rudder has a compact T-grip and a marked lateral gate. The existing animated throttle and stick remain, with tactile grip accents and an idle-to-full throttle scale.
+
+Cream markings identify the usable parts. Only those accents turn mint while either hand points at or engages the control; metal and rubber retain their finishes. The selector rotates with the engine command, the mooring handle extends when released, the ramp toggle follows the gangway's stow/deploy state, and the trim rocker depresses while held. These are presentation effects, not new sources of input or forces.
+
+The existing controls remain: a front trigger selects switches or holds trim; a grip button acquires the throttle, stick or rudder. Flight commands still come exclusively from physical cockpit interaction. All tips, tutorials and the grey text panel remain disabled. Short fixed labels belong to the cockpit surfaces and never follow the headset.
+
+Geometry is generated once by native C++ using turned profiles, rings, rods and clipped metal housings. Fixed fittings are combined by material. It reuses the existing cockpit PBR material with metal, rubber, paint and ivory parameters; no map or imported content package changes. Decorative parts have no collision, welding, navigation or shadow passes. Idle hover parameters and transforms are not rewritten each frame. Stick and throttle accents attach to the imported animated parts so that they have one transform owner.
+
+Validation uses the production aircraft's saved seat, grip anchors, meshes and query shell in the transient `SeaplaneVR.Render.CockpitControls` test. It checks all ten selectable controls, occlusion, rudder travel endpoints, following grip accents, hover/state separation and a geometry budget of 40,000 triangles / 40 material sections. It exports seated, left-console, close and hovered views. `SeaplaneVR.Journey.Sense.HandsDrivePhysics` covers the input/physics contract; `SeaplaneVR.Render.PromptLifecycle` covers the permanently disabled UI.
+
+Build, render, test and package evidence is recorded under `logs/psvr2-cockpit-hardware/`. Physical PSVR2 visual comfort and readability still require the next headset session.
+
+The editor build succeeds. All 19 focused journey, cockpit and disabled-prompt checks passed in `tests-1`; visual inspection then corrected mesh winding, trim-face alignment and stick-cuff fit. The final cockpit rerun passes in `tests-4`, including the new winding/tangent checks. The final geometry is 14,356 triangles in 29 material sections. Reviewed images are `cockpit.png`, `rudder.png`, `detail.png` and `hover.png` in the evidence directory.

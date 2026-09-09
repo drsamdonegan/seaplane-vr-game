@@ -1266,7 +1266,7 @@ void AVRExplorerCharacter::UpdateInteractionGuide(float DeltaSeconds)
             HoverControl[I]=Target;
         }
         if(Aircraft->CockpitControls)Aircraft->CockpitControls->UpdateVisuals(bCommandEngine,CommandThrottle,YawAxis,
-            Aircraft->InputRouter->GetPitchTrimRate(),HoverControl[0],HoverControl[1]);
+            Aircraft->InputRouter->GetPitchTrimRate(),bGrabbed[0]?HandControl[0]:HoverControl[0],bGrabbed[1]?HandControl[1]:HoverControl[1]);
         SeaplaneFlightTutorial::FProgress Progress;
         FString Reason;
         Progress.bGangwayStowed=!Aircraft->Gangway||Aircraft->Gangway->IsStowedAndClear(Reason);
