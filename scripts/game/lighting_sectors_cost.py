@@ -15,7 +15,7 @@ def main(mode,run_id):
 def camera_row(value):
     p,r=value;return dict(location_cm=[p.x,p.y,p.z],rotation_deg=[r.pitch,r.yaw,r.roll])
 
-def start(run_id,out,r,world,level,original_actor,meshes,before,packages,view_name,original_triangles=75451,mesh_source_actors=None):
+def start(run_id,out,r,world,level,original_actor,meshes,before,packages,view_name,original_triangles=75451,mesh_source_actors=None,candidate_description='original-surface LOD0 lighting sectors'):
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cost still active')
     dirty_before=O.dirty_package_names(U)
     actors=U.get_editor_subsystem(U.EditorActorSubsystem)
@@ -35,7 +35,7 @@ def start(run_id,out,r,world,level,original_actor,meshes,before,packages,view_na
     cvars={name:U.SystemLibrary.get_console_variable_string_value(name) for name in ['r.GPUCsvStatsEnabled','r.ScreenPercentage','r.VSyncEditor','t.MaxFPS']};S.require(all(cvars.values()),'Known reversible CVars required')
     view=next(v for v in S.read(ROOT/'gates/beach-detail/views.json')['views'] if v['name']==view_name)['arguments']['captureTransform'];pos,rot=view['location'],view['rotation'];camera=(U.Vector(pos['x'],pos['y'],pos['z']),U.Rotator(pitch=rot['pitch'],yaw=rot['yaw'],roll=rot['roll']))
     order=['candidate','previous','previous','candidate','candidate','previous']
-    r.update(result='RUNNING',view=view_name,scope=f'Original automatic-LOD mesh versus {len(meshes)} original-surface LOD0 lighting sectors retaining {original_triangles} triangles, mono RTX3070 D3D11 SM5 editor. No stereo/native90 claim.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_throttle=throttle,original_cvars=cvars,stages=[],events=[],samples=[],bindings=[dict(component=c.get_path_name(),mesh=c.static_mesh.get_path_name()) for actor,c in clones])
+    r.update(result='RUNNING',view=view_name,scope=f'Original automatic-LOD mesh versus {len(meshes)} {candidate_description} retaining {original_triangles} LOD0 triangles, mono RTX3070 D3D11 SM5 editor. No stereo/native90 claim.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_throttle=throttle,original_cvars=cvars,stages=[],events=[],samples=[],bindings=[dict(component=c.get_path_name(),mesh=c.static_mesh.get_path_name()) for actor,c in clones])
     state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)
     def command(text):
         U.SystemLibrary.execute_console_command(world,text);r['events'].append(dict(command=text,seconds=time.perf_counter()-state['started']))
