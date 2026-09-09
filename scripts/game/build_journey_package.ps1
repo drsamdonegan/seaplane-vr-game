@@ -1,7 +1,8 @@
 # One new Development archive. No editor tests or gameplay campaign is launched here.
 param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[A-Za-z0-9_-]{1,80}$')][string]$RunId,
-    [Parameter(Mandatory=$true)][string]$EngineRoot
+    [Parameter(Mandatory=$true)][string]$EngineRoot,
+    [switch]$NoUba
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
@@ -31,6 +32,7 @@ try {
     $script=Join-Path $gameRoot 'unreal/SeaplaneVR/BuildScripts/PackageWin64.ps1'
     $arguments=@('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',$script,
         '-EngineRoot',$EngineRoot,'-Configuration','Development','-ArchiveDirectory',$archive,'-SkipTests','-LooseCookEvidence')
+    if ($NoUba) { $arguments += '-NoUba' }
     $quoted=@($arguments | ForEach-Object {
         Assert-JourneyEvidence ($_ -notmatch '["\r\n]' -and -not $_.EndsWith('\')) 'Unsafe command argument'
         '"' + $_ + '"'
