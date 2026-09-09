@@ -1,0 +1,16 @@
+{
+  "status": "ACCEPT_PREPARATION_ONLY",
+  "before": "gates/lightmap-allocation/beach-scene-fresh-views",
+  "after": "gates/lightmap-allocation/cliff01-preview-views",
+  "held_views": [
+    "toe-overview",
+    "beach",
+    "aerial"
+  ],
+  "review": "All three native views inspected. No added gaps, contact failures, material-scale differences or conspicuous new silhouette changes. Original cliff terraces and broad black shade remain; the partition is lighting preparation only. Compared again with photo-2: the current scene still lacks its richly lit limestone relief, clear close-range water and detailed timber impression. No AAA acceptance.",
+  "native_surface": "All13,499original native triangles occur once with exact winding, full basis, UV0/UV1 and colors. Added UV2 is exact, nonoverlapping and padded; no collision meshes changed.",
+  "allocation_exception": "Seven1024base LOD0 surfaces. Each current fixed layout needs its four-pixel gutter; half-resolution scaling breaks padding and several density minima. This does not assert that a new smaller repack could never fit. Retained original triangles are scoped to this one cliff with measured native geometry cost; no unrelated LOD changes.",
+  "performance_review": "gates/lightmap-allocation/cliff01-cost-review.json",
+  "bake_attempted": false,
+  "stereo_accepted": false
+}

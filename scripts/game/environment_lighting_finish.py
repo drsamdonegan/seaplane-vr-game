@@ -60,6 +60,10 @@ def verify_world(before,after,N,sun_path):
 def main(mode,run_id):
     if mode.startswith('BEACH_LM_SCENE_'):
         return module('_beach_lightmap_scene','scripts/game/beach_lightmap_scene.py').main(mode[len('BEACH_LM_SCENE_'):],run_id)
+    if mode.startswith('CLIFF01_LM_'):
+        if mode.startswith('CLIFF01_LM_SCENE_'):
+            return module('_cliff01_scene','scripts/game/cliff01_lighting_scene.py').main(mode[len('CLIFF01_LM_SCENE_'):],run_id)
+        return module('_cliff01_lightmap','scripts/game/cliff01_lighting_native.py').main(mode[len('CLIFF01_LM_'):],run_id)
     if mode.startswith('SHORE_ROCK_LM_'):
         if mode.startswith('SHORE_ROCK_LM_SCENE_'):
             return module('_shore_rock_lightmap_scene','scripts/game/shore_rock_lightmaps_scene.py').main(mode[len('SHORE_ROCK_LM_SCENE_'):],run_id)
