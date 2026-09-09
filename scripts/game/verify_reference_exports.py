@@ -1,5 +1,6 @@
 """Independent binary FBX readback before Unreal import; no authoring API."""
 from pathlib import Path
+from collections import Counter
 import hashlib,json,sys
 import numpy as np
 import canopy_fbx as F
@@ -13,6 +14,7 @@ def seal():
     names=[row['name']+suffix for row in manifest['parts'] for suffix in ['.fbx','.npz']]
     names += ['T_Reference_'+kind+'.png' for kind in ['Base','ORM','Normal']]
     names += ['SM_Reference_Traversal.fbx','collision.json','physics.json','buoyancy.json','uv.json','protected-cockpit-preview.json']
+    if (SOURCE/'cockpit-fit.json').exists():names.append('cockpit-fit.json')
     manifest['files']={name:hashlib.sha256((SOURCE/name).read_bytes()).hexdigest() for name in sorted(names)}
     manifest['source_sha256']=hashlib.sha256((SOURCE/'ReferenceFloatplane-finished.blend').read_bytes()).hexdigest()
     manifest['contact_source_sha256']=hashlib.sha256((SOURCE/'ReferenceFloatplane-contact.blend').read_bytes()).hexdigest()
@@ -21,6 +23,18 @@ def seal():
 def main():
     manifest=json.loads((SOURCE/'manifest.json').read_text());rows=[]
     assert all(hashlib.sha256((SOURCE/name).read_bytes()).hexdigest()==sha for name,sha in manifest['files'].items())
+    if (SOURCE/'cockpit-fit.json').exists():
+        fit=json.loads((SOURCE/'cockpit-fit.json').read_text());hull=np.load(SOURCE/'SM_Reference_Hull.npz')
+        # One boundary follows the actual padded cockpit rim. Every old opening
+        # edge now has two incident faces, rather than a floating overlay.
+        xyz=hull['xyz'];counts=Counter(tuple(sorted(e)) for f in hull['faces'] for e in [(f[0],f[1]),(f[1],f[2]),(f[2],f[0])])
+        boundary={v for e,n in counts.items() if n==1 for v in e}
+        inner=np.array(fit['coaming_ring_body_cm']);outer=np.array(fit['outer_ring_body_cm'])
+        assert len(boundary)==len(inner)==37 and max(counts.values())==2
+        for point in inner:assert np.linalg.norm(xyz[list(boundary)]-point,axis=1).min()<.001,'Coaming join gap'
+        indices=[int(np.argmin(np.linalg.norm(xyz-p,axis=1))) for p in outer]
+        assert all(np.linalg.norm(xyz[i]-p)<.001 for i,p in zip(indices,outer))
+        assert all(counts[tuple(sorted((a,b)))]==2 for a,b in zip(indices,indices[1:]+indices[:1])),'Exterior join is open'
     if 'nose_centre_z_cm' in P:
         centre=P['nose_centre_z_cm']
         assert all(abs(s[3]-centre)<.001 for s in P['hull_stations'] if s[0]>=165), 'Forebody must remain straight'

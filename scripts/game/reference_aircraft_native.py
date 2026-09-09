@@ -130,7 +130,7 @@ def bind(actor,manifest):
     return dict(anchors=anchors(actor),height_cm=where.z,pitch_degrees=rotation.pitch,data=data().get_path_name())
 
 def main(mode,run_id):
-    assert mode in ['INSPECT','TEXTURES','MATERIALS','MESHES','COLLISION','DATA','REVISE_FLOATS','REVISE_NOSE','REFRESH_FINISH','BIND','AUDIT','CHECK','VIEW','SIDE_VIEW'] and re.fullmatch('[a-zA-Z0-9_-]{1,80}',run_id)
+    assert mode in ['INSPECT','TEXTURES','MATERIALS','MESHES','COLLISION','DATA','REVISE_FLOATS','REVISE_NOSE','FIT_COCKPIT','FIT_COCKPIT_BIND','REFRESH_FINISH','BIND','AUDIT','CHECK','VIEW','SIDE_VIEW','COCKPIT_VIEW','PILOT_VIEW'] and re.fullmatch('[a-zA-Z0-9_-]{1,80}',run_id)
     run=ROOT/'gates/mcp'/run_id;run.mkdir(parents=True,exist_ok=False);report=dict(mode=mode,result='FAIL',pid=os.getpid())
     try:
         assert Path(U.Paths.project_dir()).resolve()==(ROOT/'unreal/SeaplaneVR').resolve(),'Wrong loaded project'
@@ -168,6 +168,27 @@ def main(mode,run_id):
                 report['meshes']=[import_mesh(row,replace=True) for row in rows]
                 report['collision']=import_mesh(read(OUT/'collision.json'),True,True)
                 report['data']=build_data(actor,True);write(run/'data-after.json',report['data']['derived'])
+            elif mode=='FIT_COCKPIT':
+                rows=[row for row in manifest['parts'] if row['part'] in ['Hull','Windscreen','WindscreenGlass']];assert len(rows)==3
+                report['mesh_before']={row['name']:dict(bounds=T.common.mesh_bounds(U.load_asset(DEST+'/'+row['name'])),collision=T.common.collision_facts(U.load_asset(DEST+'/'+row['name']))) for row in rows}
+                protected_data=D.design(data());protected_contacts=sha(ROOT/'unreal/SeaplaneVR/Content'/((DEST+'/SM_Reference_Traversal').removeprefix('/Game/')+'.uasset'))
+                report['textures']=texture_import(True)
+                report['meshes']=[import_mesh(row,replace=True) for row in rows]
+                assert protected_data==D.design(data())
+                assert protected_contacts==sha(ROOT/'unreal/SeaplaneVR/Content'/((DEST+'/SM_Reference_Traversal').removeprefix('/Game/')+'.uasset'))
+                report['physics_and_contacts_exact']=True
+            elif mode=='FIT_COCKPIT_BIND':
+                # Visual reimports need no gameplay rebind. Retain even redundant
+                # saved material overrides, which SetMaterial can otherwise clear.
+                original=baseline['actors'][state['actor']]['components']
+                for row in manifest['parts']:
+                    c=comp(actor,ALIASES.get(row['part'],row['part']));expected=original[c.get_path_name()]
+                    assert before['actors'][state['actor']]['components'][c.get_path_name()]['materials']==expected['materials']
+                    c.modify();c.set_editor_property('override_materials',[U.load_asset(p) if p else None for p in expected['override_materials']])
+                assert canonical(O.observe(U,N))==baseline,'Cockpit fit changed saved gameplay state'
+                assert U.get_editor_subsystem(U.LevelEditorSubsystem).save_current_level()
+                state['stage']='BOUND';state['bound_world']=str(run/'world-after.json');write(STATE,state)
+                report['world_and_aircraft_state_exact']=True
             elif mode=='BIND':report['binding']=bind(actor,manifest);state['stage']='BOUND';state['bound_world']=str(run/'world-after.json');write(STATE,state)
             elif mode=='AUDIT':
                 report['meshes']=[mesh_facts(row) for row in manifest['parts']];report['collision']=mesh_facts(read(OUT/'collision.json'),True);report['data']=D.design(data());assert state['stage']=='BOUND' and actor.get_editor_property('data')==data()
@@ -175,11 +196,12 @@ def main(mode,run_id):
             elif mode=='CHECK':
                 query=actor.get_editor_property('traversal_collision');types=[getattr(U.ObjectTypeQuery,'OBJECT_TYPE_QUERY'+str(i)) for i in range(1,7)];hits=U.SystemLibrary.component_overlap_components(query,query.get_world_transform(),types,U.PrimitiveComponent,[actor]) or []
                 report['berth_overlaps']=[dict(component=h.get_path_name(),profile=str(h.get_collision_profile_name()),object_type=str(h.get_collision_object_type())) for h in hits]
-            elif mode in ['VIEW','SIDE_VIEW']:
-                world=actor.get_actor_transform();eye=U.MathLibrary.transform_location(world,U.Vector(0,-1200,10) if mode=='SIDE_VIEW' else U.Vector(800,-1000,430));target=U.MathLibrary.transform_location(world,U.Vector(0,0,10));U.EditorLevelLibrary.set_level_viewport_camera_info(eye,U.MathLibrary.find_look_at_rotation(eye,target));U.get_editor_subsystem(U.LevelEditorSubsystem).editor_set_game_view(True)
+            elif mode in ['VIEW','SIDE_VIEW','COCKPIT_VIEW','PILOT_VIEW']:
+                eye_local,target_local={'VIEW':((800,-1000,430),(0,0,10)),'SIDE_VIEW':((0,-1200,10),(0,0,10)),'COCKPIT_VIEW':((350,-320,265),(118,0,52)),'PILOT_VIEW':((85,0,108),(220,0,62))}[mode]
+                world=actor.get_actor_transform();eye=U.MathLibrary.transform_location(world,U.Vector(*eye_local));target=U.MathLibrary.transform_location(world,U.Vector(*target_local));U.EditorLevelLibrary.set_level_viewport_camera_info(eye,U.MathLibrary.find_look_at_rotation(eye,target));U.get_editor_subsystem(U.LevelEditorSubsystem).editor_set_game_view(True)
         after=canonical(O.observe(U,N));write(run/'world-after.json',after);assert {k:v for k,v in before['actors'].items() if k!=actor.get_path_name()}=={k:v for k,v in after['actors'].items() if k!=actor.get_path_name()},'Unrelated scene mutation'
-        if mode not in ['BIND','VIEW','SIDE_VIEW']:assert before==after,'Unexpected scene mutation during asset operation'
-        if mode in ['REVISE_FLOATS','REVISE_NOSE','REFRESH_FINISH'] and O.dirty_package_names(U):
+        if mode not in ['BIND','FIT_COCKPIT_BIND','VIEW','SIDE_VIEW','COCKPIT_VIEW','PILOT_VIEW']:assert before==after,'Unexpected scene mutation during asset operation'
+        if mode in ['REVISE_FLOATS','REVISE_NOSE','FIT_COCKPIT','REFRESH_FINISH'] and O.dirty_package_names(U):
             assert set(O.dirty_package_names(U))=={MAP};assert U.get_editor_subsystem(U.LevelEditorSubsystem).save_current_level()
         N.clean(U);current=packages();allowed_prefix=DEST.removeprefix('/Game/')+'/';changed=[k for k,v in current.items() if state['baseline_packages'].get(k)!=v];assert all(k.startswith(allowed_prefix) or k==MAP.removeprefix('/Game/')+'.umap' for k in changed),'Unrelated package change'
         assert all(k in current for k in state['baseline_packages']),'Unexpected deleted package';report.update(result='PASS',changed_packages=changed,actors=len(after['actors']));write(run/'packages.json',current)
