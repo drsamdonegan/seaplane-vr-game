@@ -1,7 +1,7 @@
 {
-  "stage": "PARKED",
+  "stage": "REOPENED_BY_EXPLICIT_USER_APPROVAL",
   "source_cycles_used": 3,
-  "source_cycle_cap": 3,
+  "source_cycle_cap": 6,
   "native_visual_cycles_used": 0,
   "native_visual_cycle_cap": 3,
   "scope": "Base-wall profile and topology within a bounded beach-facing section of InteriorCliff_02_A. Distinct from earlier capped material, cladding, scan-assembly and heightfield studies; their caps remain closed.",
@@ -12,5 +12,10 @@
   "AAA_accepted": false,
   "production_changed": false,
   "audit": "docs/audits/2026-09-08-cliff-structure/README.md",
-  "next": "Inspect the current native beach-to-water contact and wetness coverage before defining further beach work. Do not reopen this structural campaign or earlier material campaigns by renaming a trial."
+  "next": "Prepare and inspect a fractured player-facing wall revision through Blender MCP, then integrate a source-accepted candidate through Unreal MCP with affected LOD/collision/UV validation. Prior three failures remain rejected.",
+  "approval": {
+    "date": "2026-09-09",
+    "user_text": "I approve all, just get it done",
+    "scope": "The pending exception: up to three further source revisions and three Unreal reviews. Total source cap is now6 with3 already used; native reviews remain limited to3. Other caps and visual/runtime completion criteria are unchanged."
+  }
 }
