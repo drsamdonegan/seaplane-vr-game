@@ -1,12 +1,12 @@
 {
-  "stage": "BEACH_FOUR_LOD_NATIVE_PILOT_VERIFIED_REMAINING_PREPARATION",
+  "stage": "PIER_AND_SCENE_LIGHTING_POLICY_INTEGRATED_REMAINING_UV_ALLOCATION",
   "map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
   "inspection": "gates/mcp/lighting-readiness-1/result.json",
   "affected_components": "gates/lighting-readiness/affected.json",
   "unbuilt_lights": 1,
-  "unbuilt_primitives": 92,
+  "unbuilt_primitives": 77,
   "affected_unique_meshes": 41,
-  "effective_lightmap_resolution_all_affected": 4,
+  "effective_lightmap_resolution_all_affected": null,
   "affected_single_uv_meshes": 10,
   "minimum_cliff_texels_per_metre": 4,
   "original_bake_cycle_cap": 3,
@@ -43,7 +43,7 @@
     "docs/ART_MATCH_GOAL.md"
   ],
   "history_note": "Two retired L_Island attempts are counted conservatively against the original cap3. Their booleans do not prove a usable bake; the second script ignores the build method return and reports savedFalse. No current-map bake has been attempted.",
-  "uv_repair_priority": "Prepare remaining lightmap-invalid pier/shore/cliff meshes and importance/VLM coverage, starting with wrapping/collapsed pier layouts. Beach four-LOD pilot saved and fresh-verified but unbound; production allocations/exceptions and cliff memory strategy still unresolved. Preserve geometry/routes, cliff density gate and all caps. No bake until prerequisites pass.",
+  "uv_repair_priority": "Cliff/shore UV layouts and aggregate allocations remain unresolved; retain density gate and parked art caps. Pier production bindings and foliage/water/coverage policy are integrated. No bake until remaining prerequisites pass.",
   "cliff_pilot": {
     "source": "artifacts/environment/cliff-lightmap-lods-v2/CliffLightmapLODs.blend",
     "lod0_export": "artifacts/environment/cliff-lightmap-uv-v4/export-v2/SM_NAV_InteriorCliff_02_A.fbx",
@@ -104,7 +104,7 @@
     ],
     "allocation_or_VR_memory_accepted": false
   },
-  "current_baseline": "gates/mcp/beach-lm-fresh-close-1/result.json",
+  "current_baseline": "gates/mcp/lighting-coverage-save-1/result.json",
   "allocation_review": "docs/audits/2026-09-09-beach-lightmap-source/README.md",
   "beach_source": {
     "path": "artifacts\\environment\\beach-lightmap-uv-v1",
@@ -115,5 +115,26 @@
     "native_asset": "/Game/SeaplaneVR/Environment/LightmapPilot_V1/SM_NAV_Beach",
     "native_integration": "gates/beach-lightmap-native/integration.json",
     "fresh_verification": "gates/beach-lightmap-native/fresh-verification.json"
+  },
+  "pier_native": {
+    "production_bound": true,
+    "directory": "/Game/SeaplaneVR/Environment/PierLightmap_V1",
+    "base_resolutions": [
+      256,
+      128,
+      512,
+      512
+    ],
+    "audit": "docs/audits/2026-09-09-pier-lightmap/README.md"
+  },
+  "scene_policy": {
+    "movable_coastal_trees": 15,
+    "movable_water": true,
+    "native": "gates/mcp/lighting-policy-save-1/result.json",
+    "coverage": "gates/mcp/lighting-coverage-save-1/result.json",
+    "importance_volumes": 1,
+    "density_volumes": 4,
+    "baked_coverage_verified": false,
+    "physical_VR_or_performance_accepted": false
   }
 }

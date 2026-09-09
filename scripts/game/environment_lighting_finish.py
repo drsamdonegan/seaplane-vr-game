@@ -58,8 +58,12 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('COVERAGE_'):
+        return module('_lighting_coverage','scripts/game/lighting_coverage.py').main(mode[len('COVERAGE_'):],run_id)
+    if mode.startswith('SCENE_POLICY_'):
+        return module('_lighting_scene_policy','scripts/game/lighting_scene_policy.py').main(mode[len('SCENE_POLICY_'):],run_id)
     if mode=='READ_CURRENT_LIGHTING_READINESS':
-        return module('_current_lighting_readiness','scripts/game/read_lighting_readiness.py').main(run_id,'gates/mcp/pier-lm-save-1')
+        return module('_current_lighting_readiness','scripts/game/read_lighting_readiness.py').main(run_id,'gates/mcp/lighting-coverage-save-1')
     if mode.startswith('PIER_LM_'):
         return module('_pier_lightmap_native','scripts/game/pier_lightmap_native.py').main(mode[len('PIER_LM_'):],run_id)
     if mode.startswith('BEACH_LM_'):
