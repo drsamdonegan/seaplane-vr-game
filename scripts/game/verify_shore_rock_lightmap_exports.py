@@ -13,10 +13,10 @@ def equal(a,b):
     for x,y in zip(a.elems,b.elems):equal(x,y)
 def main():
     global SOURCE
-    parser=argparse.ArgumentParser();parser.add_argument('--version',type=int,choices=[3,4],default=3);args=parser.parse_args();SOURCE=ROOT/f'artifacts/environment/shore-rock-lightmaps-v{args.version}'
-    source=json.loads((SOURCE/'export.json').read_text(encoding='utf-8'));rows=[]
+    parser=argparse.ArgumentParser();parser.add_argument('--version',type=int,choices=[3,4],default=3);parser.add_argument('--export-folder',choices=['export','export-v2'],default='export');args=parser.parse_args();SOURCE=ROOT/f'artifacts/environment/shore-rock-lightmaps-v{args.version}'
+    source=json.loads((SOURCE/(args.export_folder+'.json')).read_text(encoding='utf-8'));rows=[]
     for row in source['lods']:
-        name=row['name'];oldfile=ROOT/'artifacts/environment/shore-rocks-v1'/(name+'.fbx');file=SOURCE/'export'/(name+'.fbx')
+        name=row['name'];oldfile=ROOT/'artifacts/environment/shore-rocks-v1'/(name+'.fbx');file=SOURCE/args.export_folder/(name+'.fbx')
         assert hashlib.sha256(oldfile.read_bytes()).hexdigest()==row['original_sha256'] and hashlib.sha256(file.read_bytes()).hexdigest()==row['fbx_sha256']
         old=F.parse(oldfile);new=F.parse(file);parser=sys.modules['_canopy_binary_fbx.parse_fbx'];a,av=parser.parse(str(oldfile));b,bv=parser.parse(str(file));assert av==bv
         geometry=next(x for x in F.child(b,'Objects').elems if x.id==b'Geometry')

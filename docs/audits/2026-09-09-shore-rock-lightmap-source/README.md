@@ -45,3 +45,11 @@ Main editor22144 imported both derivatives without binding them. All eight nativ
 Both unsaved, unbound imports were explicitly discarded through MCP. Editor22144 exits clean15:47:43, production375actors/1318packages and mapSHA87b74f667e711b18223488e2287784ada8ecb1cbbbe07ad1563b39533510cdd3 unchanged. No bake. GPU returned to controls for its isolated aircraft correction.
 
 Prepared source correction: append unused UV2 containing UV1 scaled by2^24, so distinct UV1 corners cannot meet the engine welding tolerance. Existing source geometry, materialUV0 and lightmapUV1 stay exact; the render retains the lightmap at channel1. The [numeric separation prediction](guard-separation-prediction.json) passes all8LODs, but the correction is not authored/exported/native-verified yet. Author through Blender MCP, verify fresh source/export, then repeat native layout/collision/render checks before saving. Additional vertex-buffer cost must be recorded.
+
+## Guard source completed — 16:16 Sydney
+
+Blender MCP9996 authors the unused UV2 guard in `artifacts/environment/shore-rock-lightmaps-v4`. All eight source objects preserve exact geometry, basis, material assignments, UV0 and lightmapUV1. Guard coordinates preserve distinct float32 UV1 values beyond Unreal's1/1024 merge tolerance. Both four-object source files reopen clean with all arrays verified. Final source hashes: ledge `e4a0c55fb140fa33ae8205e5a09c358bf33d6272df1a6ab0ddd4fdbcbdbce3f4`; boulder `1a3d5549ca45b06899a49cbc0854f6d16a0ed09ee84499710929eadaf62a6ada`.
+
+Use **v4/export-v2 only**. The first export omitted UV2 due to a source-revision/FBX-version variable shadow; it is retained as rejected evidence. Corrected exports independently verify all original FBX nodes byte-exact after removing only appended UV1/UV2 bindings; both new channels equal the saved source arrays. Native import and guard effectiveness remain unproven. Editor/physics/bake gates are unchanged.
+
+Blender9996 closes after the fresh clean check16:16:58; graphics returned to controls for final aircraft wear/tests/package. Main aircraft baseline is changing under controls ownership, so native shore helpers must pin its final receipt before running. A beach binding helper is also prepared, unregistered and unexecuted; the verified1024 candidate still needs a native allocation/bake review.

@@ -13,8 +13,10 @@ def main(mode,run_id):
     W=module('_shore_lm_world','water_discontinuity.py');A,S,N,O,F=W.A,W.S,W.N,W.O,W.F
     S.require(mode in ['INSPECT','IMPORT','DISCARD_CLOSE'] or re.fullmatch(r'READ_(ORIGINAL|CANDIDATE)_[0-7]',mode),'Fixed UV-only native operation')
     S.require(re.fullmatch('[a-z0-9-]{1,70}',run_id),'Safe receipt name');out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Retain evidence');out.mkdir(parents=True)
-    expected=json.loads(gzip.decompress((BASE/'world-after.json.gz').read_bytes()));pins=S.read(BASE/'result.json')['packages'];S.require(A.packages()==pins,'Exact saved environment baseline');S.compare_world(O.observe(U,N),expected,N.C)
-    profile=S.read(ROOT/'scripts/game/shore_rock_lightmaps.json');names=list(profile['assets']);paths=[DEST+'/'+n for n in names];SOURCE=ROOT/profile['candidate_directory']
+    profile=S.read(ROOT/'scripts/game/shore_rock_lightmaps.json');base=ROOT/profile.get('native_baseline',str(BASE.relative_to(ROOT)))
+    world_file=base/'world-after.json.gz';expected=json.loads(gzip.decompress(world_file.read_bytes())) if world_file.exists() else S.read(base/'world-after.json')
+    pins=S.read(base/'packages.json') if (base/'packages.json').exists() else S.read(base/'result.json')['packages'];S.require(A.packages()==pins,'Exact saved environment baseline');S.compare_world(O.observe(U,N),expected,N.C)
+    names=list(profile['assets']);paths=[DEST+'/'+n for n in names];SOURCE=ROOT/profile['candidate_directory'];exports=SOURCE/profile.get('candidate_export_directory','export')
     S.require(set(O.dirty_package_names(U))<=set(paths),'Only owned lightmap derivatives may be dirty')
     C=module('_shore_lm_facts','cliff_lightmap_native.py');L=module('_shore_lm_lods','cliff_lightmap_lods_native.py');sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
     originals=[U.load_asset('/Game/SeaplaneVR/Environment/ShoreRocks_V1/'+n) for n in names]
@@ -45,10 +47,10 @@ def main(mode,run_id):
         I=module('_shore_lm_import','import_navigation_runtime.py');I.common.enable_interchange_fbx()
         for name,original in zip(names,originals):
             for lod in range(4):
-                key=name+('_LOD'+str(lod) if lod else '');row=next(x for x in proof['lods'] if x['name']==key);S.require(S.sha(SOURCE/'export'/(key+'.fbx'))==row['fbx_sha256'],'Pinned verified export')
-            file=SOURCE/'export'/(name+'.fbx');override,settings=I.pipeline(file);task=U.AssetImportTask();task.filename=str(file);task.destination_path=DEST;task.automated=True;task.save=False;task.replace_existing=False;task.options=override
+                key=name+('_LOD'+str(lod) if lod else '');row=next(x for x in proof['lods'] if x['name']==key);S.require(S.sha(exports/(key+'.fbx'))==row['fbx_sha256'],'Pinned verified export')
+            file=exports/(name+'.fbx');override,settings=I.pipeline(file);task=U.AssetImportTask();task.filename=str(file);task.destination_path=DEST;task.automated=True;task.save=False;task.replace_existing=False;task.options=override
             U.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task]);U.InterchangeManager.get_interchange_manager_scripted().wait_until_all_tasks_done(False);S.require(len(task.imported_object_paths)==1,'One imported base mesh');mesh=U.load_asset(task.imported_object_paths[0]);S.require(mesh.get_name()==name,'Original mesh name')
-            for lod in range(1,4):S.require(sub.import_lod(mesh,lod,str(SOURCE/'export'/(name+'_LOD'+str(lod)+'.fbx')))==lod,'Original authored LOD import')
+            for lod in range(1,4):S.require(sub.import_lod(mesh,lod,str(exports/(name+'_LOD'+str(lod)+'.fbx')))==lod,'Original authored LOD import')
             mesh.set_editor_property('static_materials',original.get_editor_property('static_materials'))
             for lod in range(4):
                 build=sub.get_lod_build_settings(original,lod);build.generate_lightmap_u_vs=False;sub.set_lod_build_settings(mesh,lod,build)
