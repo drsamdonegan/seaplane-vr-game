@@ -926,5 +926,13 @@ artifacts/aircraft/reference-v1/*.npz filter=lfs diff=lfs merge=lfs -text
 scripts/game/*reference* -text whitespace=cr-at-eol
 docs/audits/2026-09-09-reference-aircraft/** -text whitespace=cr-at-eol
 docs/audits/2026-09-09-reference-aircraft/*.png filter=lfs diff=lfs merge=lfs -text
+# Reviewed connected cliff replacement and collision evidence.
+artifacts/environment/cliff-structure-v8/**/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/environment/cliff-scan-surface-v2/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/environment/cliff-scan-surface-v2/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/environment/coastal-cliff-02-source/textures/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-10-cliff-structure/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/2026-09-10-cliff-structure/*.png filter=lfs diff=lfs merge=lfs -text
+scripts/game/*cliff_structure* -text whitespace=cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

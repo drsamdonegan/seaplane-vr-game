@@ -1,0 +1,45 @@
+{
+  "source": "artifacts\\environment\\coastal-cliff-02-source\\coastal_cliff_02_4k.blend",
+  "source_sha256": "b38b8a80abe97966fba86a78e1294e7c7c912fa560e9ff25ee84b21d9f37907e",
+  "profile": {
+    "domain": [
+      45,
+      85,
+      2,
+      31,
+      180,
+      94
+    ],
+    "grid_step_m": 0.16,
+    "seam_blend_m": 2.5,
+    "source": "artifacts/environment/coastal-cliff-02-source/coastal_cliff_02_4k.blend",
+    "atlas_bounds_xz": [
+      -12,
+      12,
+      0.6,
+      7.6
+    ],
+    "atlas_resolution": [
+      3072,
+      896
+    ],
+    "scan_relief_scale": 0.55,
+    "max_relief_m": 1.7,
+    "reason": "Replace connected base-wall faces, preserving the seam and all outside geometry. Relief and colour from one frontmost photogrammetric surface, never a closed scan overlay; no procedural fracture/heightfield retry. Source and native visual review required before integration.",
+    "atlas_preparation_failure": "Initial top crop included empty sky (coverage92.18%). Preserved in cliff-scan-surface-v1; crop lowered to measured continuous surface before structural geometry work."
+  },
+  "coverage": 1.0,
+  "source_changed": false,
+  "native_changed": false,
+  "license": "CC0",
+  "author": "Rob Tuytel",
+  "source_url": "https://polyhaven.com/a/coastal_cliff_02",
+  "purpose": "Measured front surface for structural cycle7; not a new full-scan overlay trial.",
+  "files": {
+    "BaseColor.png": "6535c3ca6e4c194f2e5899917d0ba6607548c22f10d82c883e9e07692eb95bba",
+    "CliffScanSurface.blend": "641a9ea75155f545169b4d4521e89bfdc03d1b0f4b9564b099187af27936ea0d",
+    "NormalLinear.exr": "ba4676408189a03bf18f678a46482d290045428e51f3768ffd2ba877c46eb31b",
+    "surface.npz": "3964d2fff947d44b039ae1b0dae61cee4188f7678df0a0b8a4b5990e75a71d0b",
+    "SurfaceY.exr": "11da4cf1f6c490e28036bc7c23287afd4cf1fa907dbf76ad8f63132222d3928e"
+  }
+}

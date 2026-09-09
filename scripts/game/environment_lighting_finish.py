@@ -118,6 +118,8 @@ def main(mode,run_id):
         return module('_lighting_scene_policy','scripts/game/lighting_scene_policy.py').main(mode[len('SCENE_POLICY_'):],run_id)
     if mode=='READ_CURRENT_LIGHTING_READINESS':
         return module('_current_lighting_readiness','scripts/game/read_lighting_readiness.py').main(run_id,'gates/mcp/lighting-coverage-save-1')
+    if mode.startswith('CLIFF_STRUCTURE_'):
+        return module('_cliff_structure','scripts/game/cliff_structure_native.py').main(mode[len('CLIFF_STRUCTURE_'):],run_id)
     if mode.startswith('CLIFF_CLEANUP_'):
         return module('_cliff_cleanup','scripts/game/cliff_cleanup_native.py').main(mode[len('CLIFF_CLEANUP_'):],run_id)
     if mode.startswith('CLIFF_NATURAL_'):
