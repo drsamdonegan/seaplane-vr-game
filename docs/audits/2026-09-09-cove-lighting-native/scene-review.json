@@ -1,0 +1,22 @@
+{
+  "status": "ACCEPT_PREPARATION_ONLY",
+  "before": "gates/lightmap-allocation/cove-v2-before-game-views",
+  "candidate": "gates/lightmap-allocation/cove-v2-preview-views",
+  "views": [
+    "beach",
+    "toe-overview",
+    "aerial"
+  ],
+  "review": "Actual PNGs inspected against the same held cameras and reference photos. No new visible surface breaks, material changes, cliff-foot contact changes or silhouette regressions. All29sections are present once; separate collision and every unrelated world component are preserved. This integrates valid lighting data coordinates for the existing surfaces; it does not visibly solve the unbaked dark bands.",
+  "remaining_visible_defects": [
+    "Regular broad cliff terraces and conspicuous material repetition",
+    "Broad dark bands and underlit cliff-foot rocks",
+    "Flat blue water at standing eye height, weak depth/reflection reading",
+    "Plain continuous pier surface and repetitive distant canopy"
+  ],
+  "native_proof": "artifacts/environment/cove-lighting-v1/native-verification.json",
+  "cost_review": "gates/lightmap-allocation/cove-cost-review.json",
+  "bake_attempted": false,
+  "AAA_accepted": false,
+  "PSVR2_accepted": false
+}

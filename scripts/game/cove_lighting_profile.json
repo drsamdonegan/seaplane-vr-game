@@ -1,10 +1,11 @@
 {
-  "stage": "SOURCE_VERIFIED_AWAITING_CONTROLS_RELEASE",
-  "baseline": "gates/mcp/cliff01-lm-scene-fresh-close-1",
-  "native_ready": false,
+  "stage": "VERIFIED_SCENE_LIGHTING_PREPARATION",
+  "baseline": "gates/mcp/straight-nose-fresh-1",
+  "native_ready": true,
   "native_run_prefix": "cove-lm-v2",
-  "reason": "Editor32872 disappeared after29unsaved unbound imports. All1353saved packages match the fresh Cliff01 baseline; no cove destination exists on disk. Controls owns GPU for the user-requested nose correction. Pin its final baseline and explicit release before enabling native work.",
+  "reason": "Controls explicitly released GPU and tracked writes after straight-nose package PASS. All 1353 current package hashes verified against final receipt; only aircraft and map changed from previous environment baseline.",
   "source": "artifacts/environment/cove-lighting-v1",
   "previous_import_receipts": "gates/mcp/cove-lm-import-0..4",
-  "handoff": "gates/lightmap-allocation/cove-gpu-handoff-1.json"
+  "handoff": "gates/lightmap-allocation/cove-gpu-handoff-1.json",
+  "saved_baseline": "gates/mcp/cove-lm-v2-scene-fresh-close-1"
 }

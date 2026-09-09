@@ -31,7 +31,7 @@ def inventory(S):
 
 def main(mode,run_id):
     W=module('_cove_world','water_discontinuity.py');A,S,N,O,F=W.A,W.S,W.N,W.O,W.F;C=module('_cove_facts','cliff_lightmap_native.py');L=module('_cove_read','cliff_lightmap_lods_native.py')
-    S.require(mode in ['INSPECT','COLORS','COST_BEACH','COST_AERIAL'] or re.fullmatch(r'IMPORT_[0-4]|READ_BASE_[0-4]|READ_([0-9]|1[0-9]|2[0-8])',mode),'Bounded cove operation');S.require(re.fullmatch('[a-z0-9-]{1,70}',run_id),'Safe receipt');out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Preserve evidence');out.mkdir(parents=True)
+    S.require(mode in ['INSPECT','VIEW','COLORS','COST_BEACH','COST_AERIAL'] or re.fullmatch(r'IMPORT_[0-4]|READ_BASE_[0-4]|READ_([0-9]|1[0-9]|2[0-8])',mode),'Bounded cove operation');S.require(re.fullmatch('[a-z0-9-]{1,70}',run_id),'Safe receipt');out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Preserve evidence');out.mkdir(parents=True)
     profile,pins,before=baseline(S);prefix=profile['native_run_prefix'];groups,rows=inventory(S);paths=[r['path'] for r in rows];S.require(A.packages()==pins,'Pinned production');S.compare_world(O.observe(U,N),before,N.C);S.require(set(O.dirty_package_names(U))<=set(paths),'Only candidate asset dirt')
     actors=[];originals=[]
     for g in groups:
@@ -39,6 +39,7 @@ def main(mode,run_id):
     r=dict(mode=mode,pid=os.getpid(),originals={g['name']:C.facts(m) for g,m in zip(groups,originals)},actors={g['name']:a.get_path_name() for g,a in zip(groups,actors)},bake_attempted=False,production_bound=False)
     sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
     if mode=='INSPECT':S.require(not U.EditorAssetLibrary.list_assets(DEST,True,False) and not O.dirty_package_names(U),'Clean empty destination inspection')
+    if mode=='VIEW':U.get_editor_subsystem(U.LevelEditorSubsystem).editor_set_game_view(True)
     if mode.startswith('IMPORT_'):
         inspected=S.read(ROOT/f'gates/mcp/{prefix}-inspect-1/result.json');S.require(inspected['result']=='COVE_INSPECT_PASS','Inspection first');N.C.equal(r['originals'],inspected['originals'],'Original mesh metadata preserved');group=int(mode[-1]);I=module('_cove_import','import_navigation_runtime.py');I.common.enable_interchange_fbx();facts={}
         for row in [v for v in rows if v['group']==group]:
