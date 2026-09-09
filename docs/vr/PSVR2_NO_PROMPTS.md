@@ -1,5 +1,7 @@
 # All tips and grey panel disabled
 
+**Current combined package — September 10:** `gates/journey-package/build-environment-finish-1/archive/Windows` includes the saved lighting/pier/environment and latest cockpit fit. Strict build/cook/archive provenance and desktop startup pass; both local PSVR2 selectors now choose it. The runtime executable matches the reviewed cockpit-fit build. No physical headset/journey/performance acceptance follows: the current host probe finds two Sense controllers but no headset. See `docs/audits/2026-09-10-combined-environment-package/README.md`. Earlier package references below are historical.
+
 The user explicitly requested removal of ALL tips and the entire grey text box, permanently, on September 9. This supersedes earlier guides describing visible boarding, tracking, selection, seat, recovery and flight prompts.
 
 `UJourneyPromptLayer` remains as a reflected compatibility component for saved assets, but allocates no render target, exposes no prompt text and never becomes visible. Both prompt/tutorial entry points discard text. Its tick forces it hidden even after an external visibility change. The desktop HUD and static drawing helper also draw no panel. Controller callouts retain only button names, with action tips removed.
