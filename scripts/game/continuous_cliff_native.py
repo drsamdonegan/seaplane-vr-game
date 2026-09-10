@@ -20,9 +20,13 @@ def originals():
 def bound_originals(p):
     return [U.load_object(None,path) for path in p['original_materials']] if p.get('original_materials') else originals()
 
-def owned():return [a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if TAG in [str(t) for t in a.tags]]
+def owned(p=None):
+    p=p if p is not None else S.read(PROFILE)
+    if p.get('replacement_actor'):
+        return [U.load_object(None,p['replacement_actor'])] if p['stage'] in ['PREVIEW','SAVED'] else []
+    return [a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if TAG in [str(t) for t in a.tags]]
 def verify(p,baseline):
-    observed=O.observe(U,N);normal=copy.deepcopy(observed);actors=owned()
+    observed=O.observe(U,N);normal=copy.deepcopy(observed);actors=owned(p)
     S.require(len(actors)==int(p['stage'] in ['PREVIEW','SAVED']),'Declared preview ownership')
     if actors:
         a=actors[0];c=a.static_mesh_component
@@ -30,7 +34,15 @@ def verify(p,baseline):
         S.require(c.static_mesh.get_path_name()==PATH+'.'+NAME and c.get_collision_enabled()==(U.CollisionEnabled.QUERY_AND_PHYSICS if p.get('collision_ready') else U.CollisionEnabled.NO_COLLISION),'Declared comparison collision')
         expected=DEST+'/MI_Continuous' if p.get('material_preview') else p.get('material','/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront')
         S.require(all(c.get_material(i).get_path_name()==expected+'.'+expected.rsplit('/',1)[1] for i in range(c.get_num_materials())),'Declared preview surface')
-        normal['actors'].pop(a.get_path_name())
+        if p.get('replacement_actor'):
+            row=normal['actors'][a.get_path_name()]['components'][c.get_path_name()]
+            old=baseline['actors'][a.get_path_name()]['components'][c.get_path_name()]
+            for key in ['mesh','collision_enabled','collision_profile','collision_responses']:
+                row[key]=copy.deepcopy(old[key])
+            if p.get('replacement_tag'):
+                S.require([str(t) for t in a.tags]==[TAG],'Current geometry provenance tag')
+                normal['actors'][a.get_path_name()]['tags']=copy.deepcopy(baseline['actors'][a.get_path_name()]['tags'])
+        else:normal['actors'].pop(a.get_path_name())
     if p.get('original_materials'):
         for c in bound_originals(p):
             row=normal['actors'][c.get_owner().get_path_name()]['components'][c.get_path_name()]
@@ -54,11 +66,11 @@ def main(mode,run_id):
         S.require(set(O.dirty_package_names(U))<=({S.MAP} if p['stage']=='PREVIEW' else set()),'Owned preview dirt only')
         F.world_file(out/'world-before.json.gz',verify(p,baseline))
         if mode in ['COST_BEACH','COST_CLOSE']:
-            S.require(REV==7 and p.get('visual_selected'),'Reviewed jointed face required')
+            S.require(REV in [7,8,10] and p.get('visual_selected'),'Reviewed jointed face required')
             return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
         if mode.startswith('COLLISION_'):
-            S.require(REV==7,'Reviewed jointed face only')
+            S.require(REV in [7,8,10],'Reviewed jointed face only')
             module('_jointed_collision','jointed_cliff_collision.py').operation(__import__('types').SimpleNamespace(S=S,N=N,F=F,ROOT=ROOT,SOURCE=SOURCE,NAME=NAME,owned=owned,module=module),mode,p,r,out)
         elif mode=='SAVE':
             S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')
@@ -94,8 +106,12 @@ def main(mode,run_id):
             r['readback']=L.read_lod(mesh,0,out,S,F,sub.get_num_uv_channels(mesh,0));r['readback']['uv_channels']=sub.get_num_uv_channels(mesh,0);p['readback']=str(out.relative_to(ROOT))
         elif mode=='PREVIEW':
             S.require(p['stage']=='IMPORTED' and p.get('transport_verified'),'Verified transport required')
-            a=U.get_editor_subsystem(U.EditorActorSubsystem).spawn_actor_from_class(U.StaticMeshActor,U.Vector(0,-5700,0),U.Rotator(),False)
-            a.set_actor_scale3d(U.Vector(.7,.7,1));a.set_actor_label(NAME);a.tags=[U.Name(TAG)]
+            if p.get('replacement_actor'):
+                a=U.load_object(None,p['replacement_actor']);S.require(a is not None,'Inspected existing cliff actor');a.modify()
+                if p.get('replacement_tag'):a.tags=[U.Name(TAG)]
+            else:
+                a=U.get_editor_subsystem(U.EditorActorSubsystem).spawn_actor_from_class(U.StaticMeshActor,U.Vector(0,-5700,0),U.Rotator(),False)
+                a.set_actor_scale3d(U.Vector(.7,.7,1));a.set_actor_label(NAME);a.tags=[U.Name(TAG)]
             c=a.static_mesh_component;c.set_mobility(U.ComponentMobility.STATIC);c.set_static_mesh(U.load_asset(PATH));c.set_editor_property('use_default_collision',False);c.set_collision_profile_name(U.Name('NoCollision'),True);B.visibility(c,True)
             p['stage']='PREVIEW';level.editor_set_game_view(True)
         elif mode=='BASELINE_SURFACE':
@@ -163,7 +179,10 @@ def main(mode,run_id):
             owned()[0].static_mesh_component.set_material(0,U.load_asset(DEST+'/MI_Continuous'));p['material_preview']=True
         elif mode=='RESTORE':
             S.require(p['stage']=='PREVIEW','Only owned unsaved preview')
-            for a in owned():S.require(U.get_editor_subsystem(U.EditorActorSubsystem).destroy_actor(a),'Remove owned preview')
+            if p.get('replacement_actor'):
+                S.require(U.EditorLoadingAndSavingUtils.load_map(S.MAP),'Reload saved geometry before preview replacement')
+            else:
+                for a in owned():S.require(U.get_editor_subsystem(U.EditorActorSubsystem).destroy_actor(a),'Remove owned preview')
             if p.get('original_materials'):
                 for c in bound_originals(p):c.set_editor_property('override_materials',[U.load_asset(m) if m else None for m in p['original_materials'][c.get_path_name()]])
                 p.pop('original_materials')

@@ -29,7 +29,7 @@ def operation(B,mode,p,r,out):
         S.require('USE_COMPLEX_AS_SIMPLE' in facts['complexity'].upper() and facts['simple_count']==0,'Exact complex static surface')
         S.require(all(sub.is_section_collision_enabled(mesh,0,s) for s in range(mesh.get_num_sections(0))),'All collision sections enabled')
         S.require(body.get_editor_property('double_sided_geometry'),'Double-sided open cliff surface')
-        manifest=S.read(B.ROOT/'gates/cliff-continuous/collision-rays7.json')
+        manifest=S.read(B.ROOT/p.get('collision_rays','gates/cliff-continuous/collision-rays7.json'))
         S.require(manifest['fbx_sha256']==S.sha(B.SOURCE/(B.NAME+'.fbx')),'Independent rays match verified source')
         Q=B.module('_jointed_hit','probe_journey_spawn.py');world=N.world(U)
         ignored=[a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if a!=actor]
@@ -52,4 +52,4 @@ def operation(B,mode,p,r,out):
             observed=Q.hit_record(U,U.SystemLibrary.box_trace_single_by_profile(world,U.Vector(*start),U.Vector(*end),U.Vector(*size),U.Rotator(),U.Name(profile),False,ignored,U.DrawDebugTrace.NONE,False))
             S.require(not observed['blocking_hit'],'Added face obstructs '+name);r['routes'].append(dict(name=name,hit=observed))
         p['collision_verified']=True
-        r['collision_scope']='240 native ray comparisons, including misses, and four isolated added-collider route sweeps. Existing world/collision independently preserved; not a played or stereo journey.'
+        r['collision_scope']=str(len(r['rays']))+' native ray comparisons, including misses, and four isolated candidate-collider route sweeps. Other world/collision independently preserved; not a played or stereo journey.'

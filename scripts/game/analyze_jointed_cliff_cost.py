@@ -3,11 +3,13 @@ from pathlib import Path
 import csv,hashlib,json,math,statistics
 ROOT=Path(__file__).resolve().parents[2]
 
-def main():
+def main(revision=7,beach_attempt=1):
     keys=['GPUTime','GPU/Basepass','GPU/ShadowDepths','GPU/Prepass','GPU/PostProcessing','GPU/SlateUI','RHI/DrawCalls','GPUMem/LocalUsedMB']
     result=dict(scope='Mono RTX 3070 / D3D11 / SM5 editor, 100% screen percentage. Three balanced geometry visibility pairs per view; all other scene state unchanged. Not headset timing.',views={})
+    if revision in [8,10]:result['scope']='Mono RTX3070 / D3D11 / SM5 editor, 100%. Three balanced source'+str(revision)+'/source7 mesh pairs per view, same actor and material; other scene state unchanged. Not headset timing.'
     for view in ['beach','close']:
-        folder=ROOT/'gates/mcp'/('jointed7-cost-'+view+'-1');receipt=json.loads((folder/'result.json').read_text())
+        attempt=beach_attempt if view=='beach' else 1
+        folder=ROOT/'gates/mcp'/('jointed'+str(revision)+'-cost-'+view+'-'+str(attempt));receipt=json.loads((folder/'result.json').read_text())
         assert receipt['result']=='JOINTED_CLIFF_COST_PASS' and not receipt['restore_errors'] and len(receipt['stages'])==6
         rows=[]
         for stage in receipt['stages']:
@@ -28,7 +30,10 @@ def main():
             pair={row['material']:row for row in rows[i:i+2]};assert set(pair)=={'candidate','previous'}
             pairs.append({key:pair['candidate']['stats'][key]['median']-pair['previous']['stats'][key]['median'] for key in keys})
         result['views'][view]=dict(profiles=rows,candidate_minus_previous_median=pairs,candidate_gpu_medians_ms=[row['stats']['GPUTime']['median'] for row in rows if row['material']=='candidate'])
-    out=ROOT/'gates/cliff-continuous/jointed7-cost.json';assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n')
+    suffix='' if beach_attempt==1 else '-beach'+str(beach_attempt)
+    out=ROOT/('gates/cliff-continuous/jointed'+str(revision)+'-cost'+suffix+'.json');assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:{'candidate_gpu_medians_ms':v['candidate_gpu_medians_ms'],'gpu_deltas_ms':[p['GPUTime'] for p in v['candidate_minus_previous_median']]} for k,v in result['views'].items()},indent=2))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import sys
+    main(int(sys.argv[1]) if len(sys.argv)>1 else 7,int(sys.argv[2]) if len(sys.argv)>2 else 1)
