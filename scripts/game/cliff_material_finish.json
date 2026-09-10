@@ -1,35 +1,26 @@
 {
-  "stage": "SAVED",
-  "baseline": "gates/mcp/continuous-cliff-purge-3",
-  "destination": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7",
-  "reviews": 9,
-  "prior_material_reviews": 6,
-  "coherent_bedding_reviews": 3,
-  "prior_structural_reviews": 3,
+  "reviews": 11,
   "authorization": "2026-09-10 user authorizes brief changes as necessary to fix limestone and reports physicalPSVR2testing complete.",
-  "surface": {
-    "source": "artifacts/environment/limestone-material-source/cliff_side",
-    "tile_cm": 400,
-    "normal_strength": 0.55,
-    "albedo_gain": 1.25,
-    "projection": "coherent vertical wall-facing projection; preserve prior ledge/roof material"
-  },
+  "input_material": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront",
+  "cost_view_manifest": "gates/cliff-continuous/fresh7-views.json",
+  "cost_close_view": "face-close",
+  "stage": "SAVED",
+  "baseline": "gates/mcp/cliff-material8-restore-1",
+  "destination": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V9",
   "builder": "build_limestone_bedded_material.py",
-  "input_material": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront",
+  "bedding_revision": 4,
   "AAA_accepted": false,
-  "prepared_receipt": "gates/mcp/continuous-cliff-publish-material-3/result.json",
-  "cost_view_manifest": "gates/cliff-continuous/review-views.json",
-  "cost_close_view": "wall-study",
+  "intent": "Restore natural limestone tonal detail without hard highlights clipping; preserve established wall/ledge projection.",
   "targets": [
     {
       "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_217",
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_217.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_L_AboveL.SM_LM_Cave_L_AboveL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -37,10 +28,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_218.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_R_AboveL.SM_LM_Cave_R_AboveL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -48,10 +39,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_223.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_EntranceCliffs_AboveL.SM_LM_EntranceCliffs_AboveL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -59,10 +50,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_225.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/Cliff01Lighting_V1/SM_LM_Cliff01_AboveLL.SM_LM_Cliff01_AboveLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -70,10 +61,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_227.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_02_B_AboveLL.SM_LM_InteriorCliff_02_B_AboveLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -81,10 +72,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_228.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_03_AboveLL.SM_LM_InteriorCliff_03_AboveLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -92,10 +83,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_229.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_04_AboveL.SM_LM_InteriorCliff_04_AboveL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -103,10 +94,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_231.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_F_L_Above.SM_LM_OuterCliff_F_L_Above",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -114,10 +105,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_232.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_F_R_Above.SM_LM_OuterCliff_F_R_Above",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -125,10 +116,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_233.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_AboveLL.SM_LM_OuterCliff_L_AboveLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -136,10 +127,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_234.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_AboveLL.SM_LM_OuterCliff_R_AboveLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -147,10 +138,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_235.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_AboveLL.SM_LM_OuterCliff_Rear_L_AboveLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -158,10 +149,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_236.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_AboveLL.SM_LM_OuterCliff_Rear_R_AboveLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -169,10 +160,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_111.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/Cliff01Lighting_V1/SM_LM_Cliff01_AboveLRL.SM_LM_Cliff01_AboveLRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -180,10 +171,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_112.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/Cliff01Lighting_V1/SM_LM_Cliff01_AboveLRR.SM_LM_Cliff01_AboveLRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -191,10 +182,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_113.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/Cliff01Lighting_V1/SM_LM_Cliff01_AboveR.SM_LM_Cliff01_AboveR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -202,10 +193,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_114.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/Cliff01Lighting_V1/SM_LM_Cliff01_SubmergedLL.SM_LM_Cliff01_SubmergedLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -213,10 +204,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_115.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/Cliff01Lighting_V1/SM_LM_Cliff01_SubmergedLR.SM_LM_Cliff01_SubmergedLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -224,10 +215,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_116.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/Cliff01Lighting_V1/SM_LM_Cliff01_SubmergedR.SM_LM_Cliff01_SubmergedR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -235,10 +226,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_117.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_L_AboveR.SM_LM_Cave_L_AboveR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -246,10 +237,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_118.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_L_SubmergedLL.SM_LM_Cave_L_SubmergedLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -257,10 +248,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_119.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_L_SubmergedLR.SM_LM_Cave_L_SubmergedLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -268,10 +259,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_120.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_L_SubmergedRL.SM_LM_Cave_L_SubmergedRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -279,10 +270,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_121.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_L_SubmergedRR.SM_LM_Cave_L_SubmergedRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -290,10 +281,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_122.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_R_AboveR.SM_LM_Cave_R_AboveR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -301,10 +292,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_123.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_R_SubmergedLL.SM_LM_Cave_R_SubmergedLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -312,10 +303,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_124.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_R_SubmergedLR.SM_LM_Cave_R_SubmergedLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -323,10 +314,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_125.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_R_SubmergedRL.SM_LM_Cave_R_SubmergedRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -334,10 +325,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_126.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_R_SubmergedRR.SM_LM_Cave_R_SubmergedRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -345,10 +336,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_127.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_02_B_AboveLR.SM_LM_InteriorCliff_02_B_AboveLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -356,10 +347,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_128.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_02_B_AboveR.SM_LM_InteriorCliff_02_B_AboveR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -367,10 +358,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_129.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_02_B_SubmergedL.SM_LM_InteriorCliff_02_B_SubmergedL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -378,10 +369,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_130.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_02_B_SubmergedR.SM_LM_InteriorCliff_02_B_SubmergedR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -389,10 +380,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_131.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_03_AboveLR.SM_LM_InteriorCliff_03_AboveLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -400,10 +391,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_132.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_03_AboveR.SM_LM_InteriorCliff_03_AboveR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -411,10 +402,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_133.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_03_SubmergedLLL.SM_LM_InteriorCliff_03_SubmergedLLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -422,10 +413,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_134.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_03_SubmergedLLR.SM_LM_InteriorCliff_03_SubmergedLLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -433,10 +424,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_135.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_03_SubmergedLR.SM_LM_InteriorCliff_03_SubmergedLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -444,10 +435,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_136.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_03_SubmergedR.SM_LM_InteriorCliff_03_SubmergedR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -455,10 +446,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_137.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_04_AboveR.SM_LM_InteriorCliff_04_AboveR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -466,10 +457,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_138.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_04_SubmergedLL.SM_LM_InteriorCliff_04_SubmergedLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -477,10 +468,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_139.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_04_SubmergedLR.SM_LM_InteriorCliff_04_SubmergedLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -488,10 +479,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_140.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CoveLighting_V1/SM_LM_InteriorCliff_04_SubmergedR.SM_LM_InteriorCliff_04_SubmergedR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -499,10 +490,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_255.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_EntranceCliffs_AboveR.SM_LM_EntranceCliffs_AboveR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -510,10 +501,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_256.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_F_L_SubmergedLL.SM_LM_OuterCliff_F_L_SubmergedLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -521,10 +512,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_257.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_F_L_SubmergedLR.SM_LM_OuterCliff_F_L_SubmergedLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -532,10 +523,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_258.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_F_L_SubmergedRL.SM_LM_OuterCliff_F_L_SubmergedRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -543,10 +534,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_259.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_F_L_SubmergedRRL.SM_LM_OuterCliff_F_L_SubmergedRRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -554,10 +545,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_260.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_F_L_SubmergedRRR.SM_LM_OuterCliff_F_L_SubmergedRRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -565,10 +556,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_261.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_F_R_SubmergedL.SM_LM_OuterCliff_F_R_SubmergedL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -576,10 +567,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_262.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_F_R_SubmergedRL.SM_LM_OuterCliff_F_R_SubmergedRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -587,10 +578,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_263.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_F_R_SubmergedRR.SM_LM_OuterCliff_F_R_SubmergedRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -598,10 +589,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_264.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_AboveLR.SM_LM_OuterCliff_L_AboveLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -609,10 +600,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_265.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_AboveRL.SM_LM_OuterCliff_L_AboveRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -620,10 +611,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_266.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_AboveRR.SM_LM_OuterCliff_L_AboveRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -631,10 +622,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_267.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedLLL.SM_LM_OuterCliff_L_SubmergedLLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -642,10 +633,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_268.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedLLR.SM_LM_OuterCliff_L_SubmergedLLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -653,10 +644,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_269.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedLRLL.SM_LM_OuterCliff_L_SubmergedLRLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -664,10 +655,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_270.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedLRLRL.SM_LM_OuterCliff_L_SubmergedLRLRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -675,10 +666,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_271.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedLRLRR.SM_LM_OuterCliff_L_SubmergedLRLRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -686,10 +677,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_272.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedLRRL.SM_LM_OuterCliff_L_SubmergedLRRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -697,10 +688,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_273.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedLRRR.SM_LM_OuterCliff_L_SubmergedLRRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -708,10 +699,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_274.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedRLL.SM_LM_OuterCliff_L_SubmergedRLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -719,10 +710,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_275.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedRLR.SM_LM_OuterCliff_L_SubmergedRLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -730,10 +721,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_276.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedRRL.SM_LM_OuterCliff_L_SubmergedRRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -741,10 +732,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_277.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedRRRLL.SM_LM_OuterCliff_L_SubmergedRRRLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -752,10 +743,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_278.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedRRRLR.SM_LM_OuterCliff_L_SubmergedRRRLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -763,10 +754,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_279.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedRRRRL.SM_LM_OuterCliff_L_SubmergedRRRRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -774,10 +765,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_280.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_L_SubmergedRRRRR.SM_LM_OuterCliff_L_SubmergedRRRRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -785,10 +776,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_281.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_AboveLR.SM_LM_OuterCliff_R_AboveLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -796,10 +787,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_282.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_AboveRL.SM_LM_OuterCliff_R_AboveRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -807,10 +798,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_283.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_AboveRR.SM_LM_OuterCliff_R_AboveRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -818,10 +809,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_284.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedLLLL.SM_LM_OuterCliff_R_SubmergedLLLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -829,10 +820,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_285.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedLLLR.SM_LM_OuterCliff_R_SubmergedLLLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -840,10 +831,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_286.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedLLRL.SM_LM_OuterCliff_R_SubmergedLLRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -851,10 +842,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_287.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedLLRR.SM_LM_OuterCliff_R_SubmergedLLRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -862,10 +853,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_288.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedLRL.SM_LM_OuterCliff_R_SubmergedLRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -873,10 +864,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_289.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedLRR.SM_LM_OuterCliff_R_SubmergedLRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -884,10 +875,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_290.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedRLLL.SM_LM_OuterCliff_R_SubmergedRLLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -895,10 +886,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_291.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedRLLR.SM_LM_OuterCliff_R_SubmergedRLLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -906,10 +897,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_292.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedRLRL.SM_LM_OuterCliff_R_SubmergedRLRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -917,10 +908,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_293.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedRLRR.SM_LM_OuterCliff_R_SubmergedRLRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -928,10 +919,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_294.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedRRL.SM_LM_OuterCliff_R_SubmergedRRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -939,10 +930,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_295.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_R_SubmergedRRR.SM_LM_OuterCliff_R_SubmergedRRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -950,10 +941,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_296.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_AboveLR.SM_LM_OuterCliff_Rear_R_AboveLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -961,10 +952,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_297.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_AboveRL.SM_LM_OuterCliff_Rear_R_AboveRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -972,10 +963,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_298.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_AboveRRL.SM_LM_OuterCliff_Rear_R_AboveRRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -983,10 +974,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_299.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_AboveRRR.SM_LM_OuterCliff_Rear_R_AboveRRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -994,10 +985,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_300.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLLLLLL.SM_LM_OuterCliff_Rear_R_SubmergedLLLLLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1005,10 +996,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_301.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLLLLLR.SM_LM_OuterCliff_Rear_R_SubmergedLLLLLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1016,10 +1007,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_302.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLLLLRL.SM_LM_OuterCliff_Rear_R_SubmergedLLLLRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1027,10 +1018,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_303.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLLLLRR.SM_LM_OuterCliff_Rear_R_SubmergedLLLLRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1038,10 +1029,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_304.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLLLRL.SM_LM_OuterCliff_Rear_R_SubmergedLLLRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1049,10 +1040,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_305.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLLLRR.SM_LM_OuterCliff_Rear_R_SubmergedLLLRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1060,10 +1051,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_306.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLLRL.SM_LM_OuterCliff_Rear_R_SubmergedLLRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1071,10 +1062,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_307.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLLRR.SM_LM_OuterCliff_Rear_R_SubmergedLLRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1082,10 +1073,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_308.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLRLL.SM_LM_OuterCliff_Rear_R_SubmergedLRLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1093,10 +1084,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_309.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLRLR.SM_LM_OuterCliff_Rear_R_SubmergedLRLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1104,10 +1095,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_310.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLRRL.SM_LM_OuterCliff_Rear_R_SubmergedLRRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1115,10 +1106,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_311.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedLRRR.SM_LM_OuterCliff_Rear_R_SubmergedLRRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1126,10 +1117,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_312.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedRLLLL.SM_LM_OuterCliff_Rear_R_SubmergedRLLLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1137,10 +1128,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_313.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedRLLLR.SM_LM_OuterCliff_Rear_R_SubmergedRLLLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1148,10 +1139,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_314.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedRLLR.SM_LM_OuterCliff_Rear_R_SubmergedRLLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1159,10 +1150,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_315.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedRLR.SM_LM_OuterCliff_Rear_R_SubmergedRLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1170,10 +1161,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_316.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedRRLL.SM_LM_OuterCliff_Rear_R_SubmergedRRLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1181,10 +1172,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_317.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedRRLR.SM_LM_OuterCliff_Rear_R_SubmergedRRLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1192,10 +1183,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_318.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedRRRL.SM_LM_OuterCliff_Rear_R_SubmergedRRRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1203,10 +1194,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_319.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_Nav_V1/SM_LM_OuterCliff_Rear_R_SubmergedRRRR.SM_LM_OuterCliff_Rear_R_SubmergedRRRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1214,10 +1205,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_320.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_AboveLR.SM_LM_OuterCliff_Rear_L_AboveLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1225,10 +1216,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_321.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_AboveRL.SM_LM_OuterCliff_Rear_L_AboveRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1236,10 +1227,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_322.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_AboveRR.SM_LM_OuterCliff_Rear_L_AboveRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1247,10 +1238,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_323.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedLLLL.SM_LM_OuterCliff_Rear_L_SubmergedLLLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1258,10 +1249,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_324.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedLLLR.SM_LM_OuterCliff_Rear_L_SubmergedLLLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1269,10 +1260,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_325.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedLLRL.SM_LM_OuterCliff_Rear_L_SubmergedLLRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1280,10 +1271,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_326.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedLLRR.SM_LM_OuterCliff_Rear_L_SubmergedLLRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1291,10 +1282,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_327.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedLRLLL.SM_LM_OuterCliff_Rear_L_SubmergedLRLLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1302,10 +1293,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_328.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedLRLLR.SM_LM_OuterCliff_Rear_L_SubmergedLRLLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1313,10 +1304,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_329.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedLRLR.SM_LM_OuterCliff_Rear_L_SubmergedLRLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1324,10 +1315,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_330.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedLRRL.SM_LM_OuterCliff_Rear_L_SubmergedLRRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1335,10 +1326,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_331.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedLRRR.SM_LM_OuterCliff_Rear_L_SubmergedLRRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1346,10 +1337,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_332.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedRLL.SM_LM_OuterCliff_Rear_L_SubmergedRLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1357,10 +1348,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_333.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedRLRL.SM_LM_OuterCliff_Rear_L_SubmergedRLRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1368,10 +1359,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_334.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedRLRRL.SM_LM_OuterCliff_Rear_L_SubmergedRLRRL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1379,10 +1370,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_335.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedRLRRR.SM_LM_OuterCliff_Rear_L_SubmergedRLRRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1390,10 +1381,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_336.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedRRLL.SM_LM_OuterCliff_Rear_L_SubmergedRRLL",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1401,10 +1392,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_337.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedRRLR.SM_LM_OuterCliff_Rear_L_SubmergedRRLR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1412,10 +1403,10 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_338.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/OuterCliffLighting_RearL_V1/SM_LM_OuterCliff_Rear_L_SubmergedRRR.SM_LM_OuterCliff_Rear_L_SubmergedRRR",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
     },
     {
@@ -1423,41 +1414,62 @@
       "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_353.StaticMeshComponent0",
       "mesh": "/Game/SeaplaneVR/Environment/CliffStructure_V8/SM_CliffStructure_02A.SM_CliffStructure_02A",
       "materials": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront",
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront",
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ],
       "overrides": [
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront",
-        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront.MI_CliffFront"
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront",
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
       ]
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_354",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_354.StaticMeshComponent0",
+      "mesh": "/Game/SeaplaneVR/Environment/ContinuousCliff_V7/SM_ContinuousCliff_02B.SM_ContinuousCliff_02B",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.MI_CliffFront"
+      ],
+      "overrides": []
     }
   ],
   "motion_path_cm": [
     [
-      6300,
-      -18100,
+      6400,
+      -18400,
       295
     ],
     [
-      9100,
-      -16900,
+      8400,
+      -17800,
       295
     ]
   ],
   "motion_rotation_start": [
-    15,
-    40,
+    10,
+    -10,
     0
   ],
   "motion_rotation_end": [
-    18,
-    22,
+    8,
+    -31,
     0
   ],
-  "cost_verified": true,
-  "cost_receipt": "gates/cliff-continuous/material-cost.json",
   "visual_improved": true,
-  "visual_review": "Coherent small sedimentary bedding improves the original cliffs in close and broad views; sparse motion frames 000,026,052 inspected. Large regular terraces, dark recess bands and distant repetition remain unfinished.",
+  "visual_notes": "V9 preserves stronger tonal variation and less washed pale stone. Foot geometry and dark cavities remain; V8 diagonal undersides rejected.",
+  "cost_verified": true,
+  "cost_receipt": "gates/cliff-continuous/material9-cost.json",
+  "motion_reviewed": true,
+  "motion_receipt": "gates/mcp/cliff-material9-motion-1/result.json",
+  "reviewed_views": [
+    "beach",
+    "wall-study",
+    "face-close",
+    "pier",
+    "cockpit-outward",
+    "water-level-beach",
+    "face-up",
+    "face-end"
+  ],
   "saved_packages": {
     "Generated/Island/Cinematics/LS_Island_Walkthrough_AAA.uasset": "d00cea5d27e35516b73ff0a5f10fb1f09794597d642439134218330f0467192c",
     "Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_00.uasset": "03f0919ff17e91926d4aa9058c67aeb14d2d1f66a3587729e225368026abcdab",
@@ -2241,6 +2253,10 @@
     "SeaplaneVR/Environment/CliffMaterialFinish_V6/M_CliffFront.uasset": "9b0831d21297da2e3cfbbc2316ce40a6d0353d193c3d9eb1c987273f0b95e64d",
     "SeaplaneVR/Environment/CliffMaterialFinish_V7/MI_CliffFront.uasset": "5737e7dfec81e3f5392419195ff6395c17d026e4b90ecab30bafc81cdcfc2e5d",
     "SeaplaneVR/Environment/CliffMaterialFinish_V7/M_CliffFront.uasset": "c99e4c3bc08f0ba80d04548322540c7b0a1a6a645650b9ef8daf3909c7ab42d2",
+    "SeaplaneVR/Environment/CliffMaterialFinish_V8/MI_CliffFront.uasset": "8b41c0b84151c004f82f891bf09b0b9c571de11cea898ff5fcfdae2504184231",
+    "SeaplaneVR/Environment/CliffMaterialFinish_V8/M_CliffFront.uasset": "aa3af03adadd6369f8ffc5f26cedb0c157003cf33661cd8059dd2e0023f4d2e5",
+    "SeaplaneVR/Environment/CliffMaterialFinish_V9/MI_CliffFront.uasset": "cf2cf62958b5734d7e892cdd3eb67272716aaf4c8aa2566e8620ae98629cfb4e",
+    "SeaplaneVR/Environment/CliffMaterialFinish_V9/M_CliffFront.uasset": "1f981d5d11e09979ad291fe3425614a20d6d87c654652cdc55342f751f872642",
     "SeaplaneVR/Environment/CliffProjection_V1/MI_CliffProjection.uasset": "1ec2876caeb29a4b8b902e07c9c00b94b60c37b736fd75afd22cdee6506ee7b6",
     "SeaplaneVR/Environment/CliffProjection_V1/M_CliffProjection.uasset": "9e87b1832b9310ec4d03b199615f6952412426af96e568575bae4fd832f41ea4",
     "SeaplaneVR/Environment/CliffProjection_V2/MI_CliffSlope.uasset": "f754bd1ec4b96da5ffe60cd236226086c17bf6d5359c3007c474187ce0e6bb95",
@@ -2287,6 +2303,7 @@
     "SeaplaneVR/Environment/CoastalTree_V1/T_Coastal_Trunk_Base.uasset": "bd5e494376854a33634756bdee9d17e1184f7cb6d9f81ca81b34ebc8bd466cc5",
     "SeaplaneVR/Environment/CoastalTree_V1/T_Coastal_Trunk_Normal.uasset": "664a9dd761173c7a545ddf5e19713e6690bdc62d52da9e1f34e1ce028994fece",
     "SeaplaneVR/Environment/CoastalTree_V1/T_Coastal_Trunk_Rough.uasset": "c17afdd1f21692d3782ba4354de4de5d83f0bbfeba5e3974b60b30c8c12c80b0",
+    "SeaplaneVR/Environment/ContinuousCliff_V7/SM_ContinuousCliff_02B.uasset": "b10d773c92b1a87c7c3384c3b2b3dbf05c516b49e5db64783451bdce28a7d1e7",
     "SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_L_AboveL.uasset": "15d723573b56613e96eac3b2db9fd121a8dd7d981ccd6e0ab0b2379b180fb6bc",
     "SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_L_AboveR.uasset": "5adbcde70879d4cce46033a86aee7daeb96643bea6e9c6a0f3a55a943558bcff",
     "SeaplaneVR/Environment/CoveLighting_V1/SM_LM_Cave_L_SubmergedLL.uasset": "f93d9c0300b53308ea9af2d0327392782cb78e65097a6b0c11868f97b12f7503",
@@ -2829,7 +2846,7 @@
     "SeaplaneVR/Maps/L_FlightTest.umap": "50cdd0a1b05562495e1443b8890f70f3e88be2c7d4a17f48f9588c3ca3206caf",
     "SeaplaneVR/Maps/L_IntegratedTest.umap": "89a642059c14db7f86aa2b75f1e9cae5556f48339376a0bddfda1b39364a817b",
     "SeaplaneVR/Maps/L_Island.umap": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f",
-    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "2ec96434e74bc5ef45f7379a514d56caf358087f4998e2a766adecf3bd173462",
+    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "39d339e3f52180316a243d3d54c0eb168546d67d7774234319d4d4e675e2091d",
     "SeaplaneVR/Maps/L_IslandTraversal.umap": "b9c201d422d26d15e66f13290342845c905fbc22a9bdebfa63504419ab21f859",
     "SeaplaneVR/Maps/L_JourneyClientFixture.umap": "12cde18511c6aef95a1130893244d4ebf2ff598fa5ab7572dda1d9ef3217faaf",
     "SeaplaneVR/Maps/L_JourneyGangwayFixture.umap": "1418820a6f2a5d903712550cc76b76e6b7e7284a3221b61643b98f2495facc72",
@@ -3006,5 +3023,5 @@
     "XRMannequins/Textures/Quinn/T_Quinn_02_CCRCCPlastic_MSK.uasset": "d2391cc32aa179d27444916e55976f4db6e8d9ce272665e0f130cf8c310d1776",
     "XRMannequins/Textures/Shared/T_UE_Logo_M.uasset": "ee5a5ba197a1760a11bc8c3b37e70b6a8abb9905102a852641e980c4abfc0441"
   },
-  "save_pid": 18288
+  "save_pid": 20992
 }

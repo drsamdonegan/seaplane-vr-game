@@ -11,7 +11,7 @@ def camera(value):
     p,r=value;return [p.x,p.y,p.z,r.pitch,r.yaw,r.roll]
 
 def main(mode,run_id):
-    S.require(mode in ['START','STATUS','CANCEL'] and run_id in ['cliff-material3-motion-1','cliff-material7-motion-1'],'One final cliff approach review')
+    S.require(mode in ['START','STATUS','CANCEL'] and run_id in ['cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1'],'One final cliff approach review')
     state=getattr(U,KEY,{})
     if mode!='START':
         S.require(state and state['run_id']==run_id,'Known motion session')

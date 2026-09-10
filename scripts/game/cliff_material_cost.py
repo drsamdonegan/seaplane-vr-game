@@ -15,7 +15,7 @@ def camera_row(value):
 
 
 def main(view_name,run_id,p,baseline,out):
-    S.require(view_name in ['beach','close'] and re.fullmatch('cliff-material[3567]-cost-'+view_name+'-[0-9]+',run_id),'Bounded held-view cliff cost')
+    S.require(view_name in ['beach','close'] and re.fullmatch('cliff-material[35679]-cost-'+view_name+'-[0-9]+',run_id),'Bounded held-view cliff cost')
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cliff timing is active')
     pins=S.read(ROOT/p['baseline']/'result.json')['packages'];S.require(p['stage']=='PREVIEW','Measure the unsaved cliff preview')
     world=N.world(U);level=U.get_editor_subsystem(U.LevelEditorSubsystem)

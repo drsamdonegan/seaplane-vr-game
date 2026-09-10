@@ -37,9 +37,11 @@ def main(dest,S,F,revision=1):
                 sample=g.node('TextureSample',texture=textures[role],sampler_type=U.MaterialSamplerType.SAMPLERTYPE_COLOR if role=='Base' else U.MaterialSamplerType.SAMPLERTYPE_NORMAL)
                 g.link(coord,sample,'UVs');samples[role].append(sample)
         raw=g.custom('Coherent bedding across wall orientations','return A.rgb*W.x+B.rgb*W.y;',dict(A=samples['Base'][0],B=samples['Base'][1],W=weight),3)
-        colour=g.custom('Warm pale bedded limestone','float y=max(dot(C.rgb,float3(.2126,.7152,.0722)),.008);return min(pow(y,.6)*1.25,.6)*float3(1.06,1.02,.93);',dict(C=raw),3)
+        colour=g.custom('Warm pale bedded limestone',('float y=max(dot(C.rgb,float3(.2126,.7152,.0722)),.008);return pow(y,.65)*.82*float3(1.06,1.02,.93);' if revision>=4 else 'float y=max(dot(C.rgb,float3(.2126,.7152,.0722)),.008);return min(pow(y,.6)*1.25,.6)*float3(1.06,1.02,.93);'),dict(C=raw),3)
         mapped=g.custom('Wall-normal bedding projection','float3 n=normalize(N);float3 d=float3(0,X.x*sign(N.x),-X.y)*W.x+float3(-Y.x*sign(N.y),0,-Y.y)*W.y;d-=n*dot(d,n);return normalize(n+d*.55);',dict(N=gn,W=weight,X=samples['Normal'][0],Y=samples['Normal'][1]),3)
     if revision>=2:
+        if revision>=4:
+            old_color=g.custom('Restrained sloping limestone albedo','return C.rgb*.72;',dict(C=old_color),3)
         mask=g.custom('Keep unlayered roof and ledge shading','return 1-smoothstep(.55,.85,abs(N.z));',dict(N=gn),1)
         colour=g.lerp(old_color,colour,mask);mapped=g.lerp(old_normal,mapped,mask)
     g.out(colour,'BASE_COLOR');g.out(mapped,'NORMAL');g.out(g.node('Constant',r=.86),'ROUGHNESS');g.out(g.node('Constant',r=.25),'SPECULAR')

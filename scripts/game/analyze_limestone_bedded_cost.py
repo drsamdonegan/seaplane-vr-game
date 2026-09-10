@@ -1,13 +1,13 @@
-"""Compare the selected material with V3 at the current compact player cameras."""
+"""Compare a material candidate with its recorded baseline at fixed player cameras."""
 from pathlib import Path
 import csv,hashlib,json,math,statistics
 ROOT=Path(__file__).resolve().parents[2]
 
-def main():
+def main(revision=7,output='gates/cliff-continuous/material-cost.json'):
     keys=['GPUTime','GPU/Basepass','GPU/ShadowDepths','GPU/Prepass','GPU/PostProcessing','GPU/SlateUI','RHI/DrawCalls','GPUMem/LocalUsedMB']
     result=dict(scope='Mono RTX 3070 / D3D11 / SM5 editor, 100% screen percentage. Three balanced material pairs per view. Geometry and all other scene state unchanged; not headset timing.',views={})
     for view in ['beach','close']:
-        folder=ROOT/'gates/mcp'/('cliff-material7-cost-'+view+'-1');receipt=json.loads((folder/'result.json').read_text())
+        folder=ROOT/'gates/mcp'/('cliff-material'+str(revision)+'-cost-'+view+'-1');receipt=json.loads((folder/'result.json').read_text())
         assert receipt['result']=='CLIFF_MATERIAL_COST_PASS' and not receipt['restore_errors'] and len(receipt['stages'])==6
         rows=[]
         for stage in receipt['stages']:
@@ -28,7 +28,10 @@ def main():
             pair={row['material']:row for row in rows[i:i+2]};assert set(pair)=={'candidate','previous'}
             pairs.append({key:pair['candidate']['stats'][key]['median']-pair['previous']['stats'][key]['median'] for key in keys})
         result['views'][view]=dict(profiles=rows,candidate_minus_previous_median=pairs,candidate_gpu_medians_ms=[row['stats']['GPUTime']['median'] for row in rows if row['material']=='candidate'])
-    out=ROOT/'gates/cliff-continuous/material-cost.json';assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n')
+    out=ROOT/output;assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:{'candidate_gpu_medians_ms':v['candidate_gpu_medians_ms'],'gpu_deltas_ms':[p['GPUTime'] for p in v['candidate_minus_previous_median']]} for k,v in result['views'].items()},indent=2))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--revision',type=int,choices=[7,9],default=7);parser.add_argument('--output',default='gates/cliff-continuous/material-cost.json');args=parser.parse_args()
+    main(args.revision,args.output)

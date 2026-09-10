@@ -58,6 +58,8 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('CLIFF_BOUNCE_'):
+        return module('_cliff_bounce_light','scripts/game/cliff_bounce_light.py').main(mode[len('CLIFF_BOUNCE_'):],run_id)
     if mode.startswith('JOINTED_CLIFF_MOTION_'):
         return module('_jointed_cliff_motion','scripts/game/jointed_cliff_motion.py').main(mode[len('JOINTED_CLIFF_MOTION_'):],run_id)
     if mode.startswith('CONTINUOUS_CLIFF_'):
