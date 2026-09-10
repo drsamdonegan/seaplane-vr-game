@@ -1,10 +1,5 @@
 {
-  "stage": "SAVED",
-  "revision": 20,
   "name": "SM_CliffMass_Cave_L",
-  "source_directory": "artifacts/environment/cliff-mass-v24/native-export",
-  "baseline": "gates/mcp/entrance23-fresh-close-1",
-  "protected_receipt": "gates/mcp/entrance23-fresh-close-1/result.json",
   "original_ids": [
     217,
     117,
@@ -19,6 +14,7 @@
     150,
     184
   ],
+  "material": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V9/MI_CliffFront",
   "collision_angle_range": [
     -125,
     -92
@@ -36,55 +32,80 @@
     30,
     35
   ],
-  "material": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V9/MI_CliffFront",
-  "user_authorization": "Continue realistic limestone on the opposite entrance face using source24, preserving heights, boundaries, terminal end and compact gameplay routes; saved right entrance23 and other cliff improvements remain unchanged.",
-  "readback": "gates\\mcp\\entrance24-fresh-read-1",
+  "stage": "SAVED",
+  "revision": 21,
+  "source_directory": "artifacts/environment/cliff-mass-v26/native-export",
+  "baseline": "gates/mcp/cliff-material10-close-1",
+  "protected_receipt": "gates/mcp/cliff-material10-close-1/result.json",
+  "replacement_actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_358",
+  "replacement_tag": true,
+  "user_authorization": "User-authorized natural cliff continuation: curved terminal reshaping, preserve source24 inner face and compact routes; source26 needs actual native review.",
+  "readback": "gates\\mcp\\terminal26-fresh-read-1",
   "transport_verified": true,
-  "transport_receipt": "gates/cliff-continuous/entrance24-native-verification.json",
+  "transport_receipt": "gates/cliff-continuous/terminal26-native-verification.json",
   "visual_selected": true,
-  "verdict": "Selected as opposite entrance-front improvement after six actual matched views and a lower contact review. Broad terraces reduced, irregular bedding reads in existing shade. Diagonal ledge remains conspicuous but appears connected in the lower view; review again during motion. Terminal buttress retains original shape. Material repetition and overall AAA remain unfinished.",
-  "collision_rays": "gates/cliff-continuous/eastern-collision-rays20.json",
-  "cost_view_manifest": "gates/cliff-continuous/entrance24-views.json",
+  "verdict": "Selected incremental terminal improvement after five matched actual Unreal views. Large end shelves reduced on both side and open-sea views. Inner face remains unchanged. Upper sawtooth join and adjoining broad ledges predate this trial and remain unfinished. Motion must check the tip waterline before saving.",
+  "collision_rays": "gates/cliff-continuous/eastern-collision-rays21.json",
+  "collision_seaward": {
+    "x_stations_cm": [
+      -8000,
+      -1800,
+      21
+    ],
+    "start_y_cm": 25000,
+    "length_cm": 14000,
+    "heights_m": [
+      -2,
+      0.5,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ]
+  },
+  "cost_view_manifest": "gates/cliff-continuous/terminal26-views.json",
   "cost_view_names": {
     "beach": "beach",
-    "close": "entrance-close"
+    "close": "terminal-front"
   },
   "motion_path_cm": [
     [
       0,
-      -3000,
-      295
+      15300,
+      180
     ],
     [
-      -1500,
-      4500,
-      295
+      -4550,
+      21950,
+      200
     ]
   ],
   "motion_rotation_start": [
-    8,
-    180,
+    0,
+    175,
     0
   ],
   "motion_rotation_end": [
-    10,
-    190,
+    4.93,
+    254.845,
     0
   ],
   "original_collision_meshes": {
-    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_150.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/COLQ_SM_NAV_Cave_L.COLQ_SM_NAV_Cave_L",
-    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_184.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/COLV_SM_NAV_Cave_L.COLV_SM_NAV_Cave_L"
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_150.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V20/SM_CliffMass_Cave_L.SM_CliffMass_Cave_L",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_184.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V20/SM_CliffMass_Cave_L.SM_CliffMass_Cave_L"
   },
   "collision_inspected": true,
   "collision_ready": true,
   "collision_verified": true,
   "cost_verified": true,
-  "cost_receipt": "gates/cliff-continuous/jointed20-cost.json",
-  "cost_verdict": "Mono editor beach deltas +0.386 to +0.505 ms; close -0.994/+0.576/+0.669 ms is variable. Measurement reviewed, no headset timing or speedup claim.",
+  "cost_receipt": "gates/cliff-continuous/jointed21-cost.json",
+  "cost_verdict": "Three balanced mono pairs per view: beach added0.205\u20130.307ms (candidate12.41\u201312.47ms), open-sea terminal added0.422\u20130.620ms (candidate24.05\u201324.29ms). This view is expensive in both baseline and candidate; no headset or final performance acceptance.",
   "motion_reviewed": true,
-  "motion_receipt": "gates/mcp/jointed20-motion-1/result.json",
-  "motion_verdict": "Viewed native-000/006/012/018/023 from 24 sparse captures. No new holes or detached ledge exposed along this 76.5 m editor-camera approach. Diagonal lower ledge connected; original terminal buttress and repeated material remain unfinished. Not played traversal, continuous video or stereo proof.",
-  "save_pid": 14568,
+  "motion_receipt": "gates/mcp/jointed21-motion-1/result.json",
+  "motion_verdict": "Reviewed native000/006/012/018/023 of24 sparse captures along80.6m around the terminal. Reduced side and end shelves stay connected; no new detached layer in selected views. Waterline remains continuous along reviewed primary face; existing undercut, upper sawtooth seam and other broad shelves remain unfinished. Not played traversal, stereo or continuous video proof.",
+  "save_pid": 14196,
   "saved_packages": {
     "Generated/Island/Cinematics/LS_Island_Walkthrough_AAA.uasset": "d00cea5d27e35516b73ff0a5f10fb1f09794597d642439134218330f0467192c",
     "Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_00.uasset": "03f0919ff17e91926d4aa9058c67aeb14d2d1f66a3587729e225368026abcdab",
@@ -923,6 +944,7 @@
     "SeaplaneVR/Environment/ContinuousCliff_V16/SM_CliffMass_04.uasset": "16d7b96a946aa6b4d182e0fd3098c6a5dc0d4db65406e836a73ae1b6f04445a9",
     "SeaplaneVR/Environment/ContinuousCliff_V19/SM_CliffMass_Cave_R.uasset": "d9ff6b586a2e6dace89cf71cc4fd015c3226d94da38b27d38aa4802c873186a8",
     "SeaplaneVR/Environment/ContinuousCliff_V20/SM_CliffMass_Cave_L.uasset": "428621743263f4f1162baee9c2ed937bdf45161886c2d2acd00c92ec6b659491",
+    "SeaplaneVR/Environment/ContinuousCliff_V21/SM_CliffMass_Cave_L.uasset": "08c5cff0c46ae9bfc834b32589ed5470cad1f2cd5258413efb5ed299023f8869",
     "SeaplaneVR/Environment/ContinuousCliff_V7/SM_ContinuousCliff_02B.uasset": "b10d773c92b1a87c7c3384c3b2b3dbf05c516b49e5db64783451bdce28a7d1e7",
     "SeaplaneVR/Environment/ContinuousCliff_V8/SM_ContinuousCliff_02B.uasset": "4fe4a7e24a43a7346ddb8c4eb5563c205f10ab852897f2a5391d0db7822d85b2",
     "SeaplaneVR/Environment/ContinuousCliff_V9/SM_ContinuousCliff_02B.uasset": "001834cdd8c3029e66089580ca251b09d3ab8e7ac8e0cdf769b0e508d7f6b34c",
@@ -1468,7 +1490,7 @@
     "SeaplaneVR/Maps/L_FlightTest.umap": "50cdd0a1b05562495e1443b8890f70f3e88be2c7d4a17f48f9588c3ca3206caf",
     "SeaplaneVR/Maps/L_IntegratedTest.umap": "89a642059c14db7f86aa2b75f1e9cae5556f48339376a0bddfda1b39364a817b",
     "SeaplaneVR/Maps/L_Island.umap": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f",
-    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "1d1885f92533a9e3d6bd9d635ff6281b08912ff0b7804c85534c0597172811a7",
+    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "092a2a33aad66e629801223b680df179f1edfdba16004b797caa45785741ba73",
     "SeaplaneVR/Maps/L_IslandTraversal.umap": "b9c201d422d26d15e66f13290342845c905fbc22a9bdebfa63504419ab21f859",
     "SeaplaneVR/Maps/L_JourneyClientFixture.umap": "12cde18511c6aef95a1130893244d4ebf2ff598fa5ab7572dda1d9ef3217faaf",
     "SeaplaneVR/Maps/L_JourneyGangwayFixture.umap": "1418820a6f2a5d903712550cc76b76e6b7e7284a3221b61643b98f2495facc72",

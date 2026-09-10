@@ -33,8 +33,8 @@ def main(view_name,run_id,p,baseline,out):
     order=['candidate','previous','previous','candidate','candidate','previous']
     r=dict(result='RUNNING',pid=os.getpid(),view=view_name,scope='Added continuous face visible versus hidden; original wall and all gameplay state remain unchanged. All other world state and held camera identical. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_cvars=cvars,stages=[],events=[],samples=[],AAA_accepted=False)
     if p.get('replacement_actor'):
-        r['scope']='Replacement source'+str(B.REV)+' versus saved source7 on the same actor; identical material, lighting, camera and all other scene state. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
-    if p.get('replace_original_sectors'):
+        r['scope']='Native replacement'+str(B.REV)+' versus the baseline mesh on the same actor; identical material, lighting, camera and collision roles. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
+    elif p.get('replace_original_sectors'):
         r['scope']='Complete cliff replacement versus original '+str(len(B.IDS))+' render sectors; same held camera, material, lighting, collision bindings and all other scene state. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)
 

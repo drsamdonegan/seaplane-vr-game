@@ -19,6 +19,15 @@ def main():
             v=q@direction*inv;t=np.einsum('ij,ij->i',e2,q)*inv;valid=(abs(det)>1e-10)&(u>=0)&(v>=0)&(u+v<=1)&(t>=0)&(t<=length)
             point=start+direction*t[valid].min() if valid.any() else None
             rays.append(dict(angle=float(angle),height_m=z,start=start.tolist(),end=end.tolist(),blocking_hit=bool(valid.any()),point_cm=point.tolist() if point is not None else None))
+    if p.get('collision_seaward'):
+        cfg=p['collision_seaward'];direction=np.array([0.,-1.,0.]);h=np.cross(direction,e2);det=np.einsum('ij,ij->i',e1,h)
+        inv=np.divide(1,det,out=np.zeros_like(det),where=np.abs(det)>1e-10);length=cfg['length_cm'];assert 0<length<=50000
+        for x in np.linspace(*cfg['x_stations_cm']):
+            for z in cfg['heights_m']:
+                start=np.array([x,cfg['start_y_cm'],z*100]);end=start+length*direction;s=start-a;u=np.einsum('ij,ij->i',s,h)*inv;q=np.cross(s,e1)
+                v=q@direction*inv;t=np.einsum('ij,ij->i',e2,q)*inv;valid=(abs(det)>1e-10)&(u>=0)&(v>=0)&(u+v<=1)&(t>=0)&(t<=length)
+                point=start+direction*t[valid].min() if valid.any() else None
+                rays.append(dict(kind='seaward',angle=90.,station_x_cm=float(x),height_m=z,start=start.tolist(),end=end.tolist(),blocking_hit=bool(valid.any()),point_cm=point.tolist() if point is not None else None))
     out=ROOT/f"gates/cliff-continuous/eastern-collision-rays{p['revision']}.json";assert not out.exists()
     result=dict(fbx_sha256=hashlib.sha256(fbx.read_bytes()).hexdigest(),scope='Independent double-sided FBX triangle intersections in current compact placement, including outside-domain misses and low cliff-foot samples.',rays=rays)
     out.write_text(json.dumps(result,indent=2)+'\n');print(dict(rays=len(rays),hits=sum(r['blocking_hit'] for r in rays),output=str(out.relative_to(ROOT))))

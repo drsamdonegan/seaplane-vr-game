@@ -92,11 +92,11 @@ def main(mode,run_id):
             F.write(out/'result.json',r)
             return json.dumps(dict(result=r['result'],pid=r['pid'],receipt=str(out/'result.json')))
         if mode in ['COST_BEACH','COST_CLOSE']:
-            S.require(REV in [7,8,10,15,16,19,20] and p.get('visual_selected'),'Reviewed jointed face required')
+            S.require(REV in [7,8,10,15,16,19,20,21] and p.get('visual_selected'),'Reviewed jointed face required')
             return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
         if mode.startswith('COLLISION_'):
-            S.require(REV in [7,8,10,15,16,19,20],'Reviewed jointed face only')
+            S.require(REV in [7,8,10,15,16,19,20,21],'Reviewed jointed face only')
             collision_operation(mode,p,r,out)
         elif mode=='SAVE':
             S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')
@@ -109,6 +109,9 @@ def main(mode,run_id):
         elif mode=='INSPECT':
             S.require(p['stage']=='DEFINED' and not U.EditorAssetLibrary.does_asset_exist(PATH),'New destination')
             r['originals']=[dict(actor=c.get_owner().get_actor_label(),mesh=c.static_mesh.get_path_name(),facts=B.C.facts(c.static_mesh)) for c in originals()]
+            if p.get('replacement_actor'):
+                a=U.load_object(None,p['replacement_actor']);S.require(a is not None,'Current replacement actor exists')
+                r['replacement_baseline']=dict(actor=a.get_path_name(),mesh=a.static_mesh_component.static_mesh.get_path_name(),facts=B.C.facts(a.static_mesh_component.static_mesh))
             p['stage']='INSPECTED';level.editor_set_game_view(True)
         elif mode=='IMPORT':
             S.require(p['stage']=='INSPECTED','Inspect first')
