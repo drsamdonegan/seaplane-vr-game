@@ -1,0 +1,36 @@
+# Actual packaged viewport, including UI, after 300 rendered engine ticks.
+# Uses the installed engine's DEFER queue and ordinary SHOT; no forced LOD or scene edits.
+param(
+    [Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]{1,70}$')][string]$BuildRun,
+    [Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]{1,70}$')][string]$RunId,
+    [switch]$DiagnosticCamera
+)
+$ErrorActionPreference='Stop'
+$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+$run=Join-Path $root ('gates/journey-package/'+$RunId)
+if(Test-Path -LiteralPath $run){throw 'Preserve prior runtime evidence'}
+if(@(Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.ProcessName -match '^(UnrealEditor|Blender|SeaplaneVR|UnrealBuildTool)'}).Count){throw 'GPU owner must be free'}
+$exe=Join-Path $root ('gates/journey-package/build-'+$BuildRun+'/archive/Windows/SeaplaneVR/Binaries/Win64/SeaplaneVR.exe')
+if(-not(Test-Path -LiteralPath $exe)){throw 'Current package executable missing'}
+$null=New-Item -ItemType Directory -Path $run
+$shot=Join-Path $run 'startup.png'
+$shotCommand=('DEFER '*300)+'SHOT SHOWUI filename='+$shot.Replace('\','/')+' -nosuffix'
+$quitCommand=('DEFER '*360)+'QUIT'
+$commands=$shotCommand+','+$quitCommand
+if($DiagnosticCamera){$commands=(('DEFER '*60)+'ToggleDebugCamera,')+$commands}
+$arguments=@('-flat','-NoHMD','-RenderOffscreen','-nosound','-unattended','-nosplash','-d3d11','-sm5','-windowed','-ResX=1600','-ResY=900','-FORCELOGFLUSH',"-abslog=$run/game.log","-userdir=$run/User",('-ExecCmds="'+$commands+'"'))
+$process=Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory (Split-Path $exe) -WindowStyle Hidden -PassThru
+@{executable=$exe;arguments=$arguments;pid=$process.Id;diagnostic_camera=[bool]$DiagnosticCamera;scope='Offscreen desktop packaged viewport, native UI included. Optional debug camera is visual inspection only; no traversal, controls, flight or stereo acceptance.'}|ConvertTo-Json -Depth 5|Set-Content -Encoding utf8 (Join-Path $run 'launch.json')
+$deadline=[DateTime]::UtcNow.AddSeconds(120)
+while(-not $process.WaitForExit(1000)){
+    if([DateTime]::UtcNow -gt $deadline){
+        $live=Get-CimInstance Win32_Process -Filter "ProcessId=$($process.Id)"
+        if($live.ExecutablePath -ne $exe){throw 'Deadline reached with unexpected process owner'}
+        Stop-Process -Id $process.Id
+        throw 'Runtime capture deadline; owned process stopped, evidence retained'
+    }
+}
+$process.Refresh()
+@{pid=$process.Id;exit_code=$process.ExitCode;screenshot_exists=(Test-Path -LiteralPath $shot);ended_utc=[DateTime]::UtcNow.ToString('o')}|ConvertTo-Json|Set-Content -Encoding utf8 (Join-Path $run 'process.json')
+if($process.ExitCode -ne 0 -or -not(Test-Path -LiteralPath $shot)){throw 'Native runtime exit or screenshot failed'}
+Get-FileHash -LiteralPath $shot -Algorithm SHA256 | Select-Object Path,Hash
