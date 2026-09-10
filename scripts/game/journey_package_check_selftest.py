@@ -56,12 +56,33 @@ try:
     refuse("mixed archive root", lambda: C.platform_archive(archive_root))
     platform = archive_root / "Windows"
     for name in ("SeaplaneVR.exe", "SeaplaneVR/Binaries/Win64/SeaplaneVR.exe",
-                 "Manifest_UFSFiles_Win64.txt", "SeaplaneVR/Content/Paks/game.pak",
-                 "SeaplaneVR/Content/Paks/game.utoc", "SeaplaneVR/Content/Paks/game.ucas"):
+                 "Manifest_UFSFiles_Win64.txt", "SeaplaneVR/Content/Paks/SeaplaneVR-Windows.pak",
+                 "SeaplaneVR/Content/Paks/SeaplaneVR-Windows.utoc", "SeaplaneVR/Content/Paks/SeaplaneVR-Windows.ucas"):
         path = platform / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"package fixture")
+    manifest = platform / "Manifest_NonUFSFiles_Win64.txt"
+    manifest.write_text("SeaplaneVR.exe\t2026-09-10\n", encoding="utf-8")
     baseline = C.package_inventory(platform)
+    # A valid global container must not hide a missing game container.
+    for suffix in (".utoc", ".ucas"):
+        (platform / ("SeaplaneVR/Content/Paks/global"+suffix)).write_bytes(b"global fixture")
+    game_data = platform / "SeaplaneVR/Content/Paks/SeaplaneVR-Windows.ucas"
+    game_data.unlink()
+    refuse("game UCAS missing despite global UCAS", lambda: C.package_inventory(platform))
+    game_data.write_bytes(b"package fixture")
+    manifest.write_text("missing.dll\t2026-09-10\n", encoding="utf-8")
+    refuse("missing manifested runtime DLL", lambda: C.package_inventory(platform))
+    manifest.write_text("SeaplaneVR.exe\t2026-09-10\n", encoding="utf-8")
+    baseline = C.package_inventory(platform)
+    staged = C.relative_inventory(platform, baseline)
+    pass_case("complete staged archive copy", lambda: C.check_archive_copy(platform, baseline, staged))
+    changed = deepcopy(staged); changed["SeaplaneVR.exe"]["sha256"] = "0"*64
+    refuse("same-length copy corruption", lambda: C.check_archive_copy(platform, baseline, changed))
+    changed = deepcopy(staged); changed["missing.dll"] = dict(bytes=1,sha256="0"*64)
+    refuse("missing staged file", lambda: C.check_archive_copy(platform, baseline, changed))
+    for marker in ["SafeCopyFile Exception", "Failed to copy game.ucas", "There is not enough space on the disk."]:
+        refuse("archive failure " + marker, lambda: C.clean_log(marker))
     runtime_manifest = platform / "Engine/Saved/Config/Windows/Manifest.ini"
     runtime_manifest.parent.mkdir(parents=True)
     runtime_manifest.write_bytes(b"generated config cache")
