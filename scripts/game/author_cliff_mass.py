@@ -82,7 +82,7 @@ def main(revision=1):
 def render(revision=1, review_suffix="", replaces_wall=False):
     global OUT
     OUT=ROOT/('artifacts/environment/cliff-mass-v'+str(revision))
-    s=bpy.context.scene;candidate=bpy.data.objects['SM_CliffMass_01'];wall=bpy.data.objects['SM_NAV_InteriorCliff_01']
+    s=bpy.context.scene;candidate=bpy.data.objects['SM_CliffMass_04' if revision==15 else 'SM_CliffMass_01'];wall=bpy.data.objects['SM_NAV_InteriorCliff_04' if revision==15 else 'SM_NAV_InteriorCliff_01']
     for o in s.objects:o.hide_render=True
     wall.hide_render=False
     mat=bpy.data.materials.new('MassReviewClay');mat.use_nodes=True
@@ -91,7 +91,10 @@ def render(revision=1, review_suffix="", replaces_wall=False):
     s.view_layers[0].material_override=mat
     cam=bpy.data.objects.new('MassReviewCamera',bpy.data.cameras.new('MassReviewCamera'));s.collection.objects.link(cam);s.camera=cam
     cam.location=(62,108,5);cam.rotation_euler=(Vector((150,-10,19))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.lens=30
+    if revision==15:
+        cam.location=(-10,32,5);cam.rotation_euler=(Vector((-140,20,19))-cam.location).to_track_quat('-Z','Y').to_euler()
     sun=bpy.data.objects.new('MassReviewSun',bpy.data.lights.new('MassReviewSun','SUN'));s.collection.objects.link(sun);sun.data.energy=3;sun.rotation_euler=Vector((.5,-.2,-.8)).to_track_quat('-Z','Y').to_euler()
+    if revision==15:sun.rotation_euler=Vector((-.5,-.2,-.8)).to_track_quat('-Z','Y').to_euler()
     s.world=bpy.data.worlds.new('MassReviewWorld');s.world.use_nodes=True;s.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.55
     s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=12;s.render.threads_mode='FIXED';s.render.threads=8
     s.render.resolution_x=1400;s.render.resolution_y=850;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.view_settings.view_transform='AgX'

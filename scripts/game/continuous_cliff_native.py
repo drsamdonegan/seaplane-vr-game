@@ -71,7 +71,7 @@ def verify(p,baseline):
     S.compare_world(normal,baseline,N.C)
     return observed
 def main(mode,run_id):
-    S.require(mode in ['INSPECT','IMPORT','READ','PREVIEW','CHECK','COLLISION_INSPECT','COLLISION_BIND','COLLISION_CHECK','SAVE','AUDIT','COST_BEACH','COST_CLOSE','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
+    S.require(mode in ['IDENTIFY','INSPECT','IMPORT','READ','PREVIEW','CHECK','COLLISION_INSPECT','COLLISION_BIND','COLLISION_CHECK','SAVE','AUDIT','COST_BEACH','COST_CLOSE','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
     out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Preserve evidence');out.mkdir(parents=True)
     r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False,collision_accepted=False)
     try:
@@ -83,12 +83,20 @@ def main(mode,run_id):
         S.require(N.world(U).get_outermost().get_path_name()==S.MAP and not level.is_in_play_in_editor(),'Production editor without PIE')
         S.require(set(O.dirty_package_names(U))<=({S.MAP} if p['stage']=='PREVIEW' else set()),'Owned preview dirt only')
         F.world_file(out/'world-before.json.gz',verify(p,baseline))
+        if mode=='IDENTIFY':
+            S.require(p['stage']=='SAVED','Identify against a clean saved cliff checkpoint')
+            module('_adjoining_cliff_inspection','inspect_adjoining_cliff.py').inspect(S,N,r,out)
+            F.world_file(out/'world-after.json.gz',verify(p,baseline))
+            S.require(A.packages()==packages and not O.dirty_package_names(U),'Read-only cliff inspection')
+            r.update(result='ADJOINING_CLIFF_INSPECTION_PASS',packages=packages,dirty=[])
+            F.write(out/'result.json',r)
+            return json.dumps(dict(result=r['result'],pid=r['pid'],receipt=str(out/'result.json')))
         if mode in ['COST_BEACH','COST_CLOSE']:
-            S.require(REV in [7,8,10,15] and p.get('visual_selected'),'Reviewed jointed face required')
+            S.require(REV in [7,8,10,15,16] and p.get('visual_selected'),'Reviewed jointed face required')
             return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
         if mode.startswith('COLLISION_'):
-            S.require(REV in [7,8,10,15],'Reviewed jointed face only')
+            S.require(REV in [7,8,10,15,16],'Reviewed jointed face only')
             collision_operation(mode,p,r,out)
         elif mode=='SAVE':
             S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')

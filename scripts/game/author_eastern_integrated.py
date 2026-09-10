@@ -12,7 +12,7 @@ def smooth(t):
 
 def main(revision=11):
     global SOURCE,OUT
-    assert revision in [11,12,13,14]
+    assert revision in [11,12,13,14,15]
     if revision>=12:SOURCE=ROOT/'artifacts/environment/cliff-structure-v8/CliffStructure.blend'
     OUT=ROOT/('artifacts/environment/cliff-mass-v'+str(revision))
     assert Path(bpy.data.filepath).resolve()==SOURCE.resolve() and not bpy.data.is_dirty
@@ -32,9 +32,11 @@ def main(revision=11):
         if fraction>.82:
             t=smooth((fraction-.82)/.18);v=v*(1-t)+strip(band+1,0)*t
         return float(v)*(.55 if revision>=13 else 1)
-    amin,amax=(-69,-7) if revision==13 else (-64,-11)
+    amin,amax=(-169,-116) if revision==15 else ((-69,-7) if revision==13 else (-64,-11))
+    original_name='SM_NAV_InteriorCliff_04' if revision==15 else 'SM_NAV_InteriorCliff_01'
+    candidate_name='SM_CliffMass_04' if revision==15 else 'SM_CliffMass_01'
     if revision>=12:
-        wall=bpy.data.objects['SM_NAV_InteriorCliff_01'];o=wall.copy();o.data=wall.data.copy();o.name='SM_CliffMass_01';bpy.context.scene.collection.objects.link(o)
+        wall=bpy.data.objects[original_name];o=wall.copy();o.data=wall.data.copy();o.name=candidate_name;bpy.context.scene.collection.objects.link(o)
         angles=[];fits=[]
         for a in np.arange(amin-2,amax+.01,.5):
             d=Vector((math.cos(math.radians(a)),math.sin(math.radians(a)),0));rows=[]
@@ -74,11 +76,11 @@ def main(revision=11):
         if revision>=12:weight*=smooth(distance[i]/3.5)
         weights.append(weight)
         if not weight:continue
-        arc=math.radians(angle+64)*100
+        arc=math.radians(angle-amin)*100+27.4 if revision==15 else math.radians(angle+64)*100
         shift=sample(arc,z)*weight/.7
         if revision>=12:
             fitted=np.interp(angle,angles,fits[:,0])*z+np.interp(angle,angles,fits[:,1])
-            broad=np.interp(angle,[-66,-59,-53,-47,-39,-34,-27,-20,-9],[0,-.6,-2.4,.8,-1.7,-2.9,1.2,-1.5,0])
+            broad=np.interp(angle,[-171,-161,-155,-148,-139,-132,-126,-120,-114],[0,-1.2,.4,-1.8,-.7,1.1,-1.4,.6,0]) if revision==15 else np.interp(angle,[-66,-59,-53,-47,-39,-34,-27,-20,-9],[0,-.6,-2.4,.8,-1.7,-2.9,1.2,-1.5,0])
             shift+=(fitted+.025*(r-fitted)+broad-r)*weight
         after[i,0]+=shift*x/r;after[i,1]+=shift*(y-100)/r
     m.vertices.foreach_set('co',after.ravel())
@@ -89,9 +91,12 @@ def main(revision=11):
     m.update();assert np.isfinite(after).all()
     assert np.array_equal(before[np.array(weights)==0],after[np.array(weights)==0])
     if revision>=12:assert np.array_equal(before[sorted(boundary)],after[sorted(boundary)])
+    assert np.array_equal(before[:,2],after[:,2]),'Preserve every height'
+    if revision==15:assert np.linalg.norm(after-before,axis=1).max()<15,'Bounded removal of existing terraces'
     OUT.mkdir()
     for image in bpy.data.images:
         if image.filepath:image.filepath=bpy.path.abspath(image.filepath)
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'CliffMass.blend'))
     result=dict(result='SOURCE_CANDIDATE',triangles=len(m.polygons),vertices=len(m.vertices),base_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),scan_sha256=hashlib.sha256(SCAN.read_bytes()).hexdigest(),max_detail_displacement_m=float(np.linalg.norm(after-before,axis=1).max()),scan_missing_filled=missing,boundary_vertices=len(boundary),boundary_positions_preserved=revision>=12,new_nonmanifold_edges=0 if revision>=12 else None,erosion_scale=dict(horizontal=1.15 if revision>=13 else 1.8,vertical=.85 if revision>=13 else 1.6,depth_multiplier=.55 if revision>=13 else 1),angle_range=[amin,amax],scope='Full cliff with metre-scale scanned erosion. Revision12+ starts from the original manifold source and preserves every subdivided boundary point. Source review required; no native acceptance.')
+    result.update(original_object=original_name,candidate_object=candidate_name,all_heights_preserved=True)
     (OUT/'manifest.json').write_text(json.dumps(result,indent=2)+'\n');return result

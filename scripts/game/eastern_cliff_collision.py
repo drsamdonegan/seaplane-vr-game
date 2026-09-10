@@ -2,13 +2,13 @@
 import math
 import unreal as U
 
-def components(B):
+def components(B,p):
     actors=B.N.actors(U)[0]
-    return [actors[B.S.MAP+'.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_'+str(i)].static_mesh_component for i in [158,192]]
+    return [actors[B.S.MAP+'.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_'+str(i)].static_mesh_component for i in p.get('collision_role_ids',[158,192])]
 
 def operation(B,mode,p,r,out):
     S,N,F=B.S,B.N,B.F;sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
-    actor=B.owned()[0];mesh=actor.static_mesh_component.static_mesh;roles=components(B)
+    actor=B.owned()[0];mesh=actor.static_mesh_component.static_mesh;roles=components(B,p)
     I=B.module('_eastern_collision_import','import_navigation_runtime.py');body=mesh.get_editor_property('body_setup')
     S.require(p.get('replace_original_sectors') and p.get('existing_collision_roles'),'Complete eastern replacement only')
     for c,profile in zip(roles,['IslandTraversalQuery','IslandAircraftSafety']):

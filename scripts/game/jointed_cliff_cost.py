@@ -35,7 +35,7 @@ def main(view_name,run_id,p,baseline,out):
     if p.get('replacement_actor'):
         r['scope']='Replacement source'+str(B.REV)+' versus saved source7 on the same actor; identical material, lighting, camera and all other scene state. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     if p.get('replace_original_sectors'):
-        r['scope']='Complete eastern replacement versus original seven render sectors; same held camera, material, lighting, collision bindings and all other scene state. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
+        r['scope']='Complete cliff replacement versus original '+str(len(B.IDS))+' render sectors; same held camera, material, lighting, collision bindings and all other scene state. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)
 
     def command(text):

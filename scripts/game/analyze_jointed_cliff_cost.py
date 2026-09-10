@@ -8,6 +8,7 @@ def main(revision=7,beach_attempt=1,close_attempt=1):
     result=dict(scope='Mono RTX 3070 / D3D11 / SM5 editor, 100% screen percentage. Three balanced geometry visibility pairs per view; all other scene state unchanged. Not headset timing.',views={})
     if revision in [8,10]:result['scope']='Mono RTX3070 / D3D11 / SM5 editor, 100%. Three balanced source'+str(revision)+'/source7 mesh pairs per view, same actor and material; other scene state unchanged. Not headset timing.'
     if revision==15:result['scope']='Mono RTX3070 / D3D11 / SM5 editor,100%. Three balanced complete eastern-face replacement/original-seven-sector pairs per view; same held camera, material, lighting and collision bindings. Not headset timing.'
+    if revision==16:result['scope']='Mono RTX3070 / D3D11 / SM5 editor,100%. Three balanced opposite-face replacement/original-five-sector pairs per view; same held camera, material, lighting and collision bindings. Not headset timing.'
     for view in ['beach','close']:
         attempt=beach_attempt if view=='beach' else close_attempt
         folder=ROOT/'gates/mcp'/('jointed'+str(revision)+'-cost-'+view+'-'+str(attempt));receipt=json.loads((folder/'result.json').read_text())
