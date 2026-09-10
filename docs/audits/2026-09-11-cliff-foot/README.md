@@ -18,4 +18,10 @@ Saved map SHA: `393e024131c0df01eea0a29710d4a2d5e10e63d70ff3b11c417ec85569ee734a
 Selected mesh SHA: `1203c02e448607981050f815395f6eeb5e857150f9eceab051d6de5db0e7ffb1`.
 Source FBX SHA: `13d436d882e7aaf93cd0f552d1af87598ff805c2b07b7dd26b3cbc45c1d6670f`.
 
-Fresh Unreal Editor PID14188 reloaded the saved map cleanly. Source/render payload hashes match the initial import, the full world audit passes, and there are zero unbuilt lighting interactions. The reopened beach, wall-study and face-close images were inspected. The editor then closed cleanly. The verified `cliff-jointed-tones-1` package still contains source7 until the next combined package is produced.
+Fresh Unreal Editor PID14188 reloaded the saved map cleanly. Source/render payload hashes match the initial import, the full world audit passes, and there are zero unbuilt lighting interactions. The reopened beach, wall-study and face-close images were inspected. The editor then closed cleanly. The new `cliff-foot10-1` package now contains this source10 checkpoint.
+
+## Playable package
+
+Build-cliff-foot10-1/archive/Windows, source18629ba2, completed BuildCookRun in168.09seconds with native exit0. Complete source/cook/archive/staging checks passed before and after startup. There are1572cooked package headers and51archive files totalling2,288,831,373bytes. ReceiptSHA c574cc13f2a19751dc7c4d1736b92d6cf75699435466b0f80e3e694b9e0ac177. Runtime executableSHA0f773d4c030adb518eba70bfa73d6dbc92c64b42525fa413b470260d5cbde39a remains unchanged, preserving controls.
+
+Offscreen diagnostic startup PID1344 exited0 and verified one explorer, one aircraft, seven switches and three handles without native errors. Its888x500debug-camera environment image was inspected. This is packaged art and startup binding evidence, not a played route, normal HUD or stereo test. The previously established flat foreground/focus safeguard remains unchanged. Both main and playtest launchers now select this archive; both dry runs report no busy processes. Package evidence is retained with hashes in package-evidence.zip.
