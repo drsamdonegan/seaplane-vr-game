@@ -6,8 +6,8 @@ ROOT=Path(__file__).resolve().parents[2]
 def main(revision=8):
     source=ROOT/('artifacts/environment/cliff-mass-v'+str(revision));out=source/'native-export'
     assert Path(bpy.data.filepath).resolve()==(source/'CliffMass.blend').resolve() and not bpy.data.is_dirty
-    assert not out.exists();name='SM_CliffMass_04' if revision==15 else 'SM_CliffMass_01';candidate=bpy.data.objects[name];m=candidate.data
     manifest=json.loads((source/'manifest.json').read_text())
+    assert not out.exists();name=manifest.get('candidate_object','SM_CliffMass_01');candidate=bpy.data.objects[name];m=candidate.data
     assert len(m.polygons)==manifest['triangles'] and all(len(f.vertices)==3 for f in m.polygons)
     normals=np.array([n.vector[:] for n in m.corner_normals],np.float32)
     vertices=np.array([v.co[:] for v in m.vertices],np.float32);faces=np.array([p.vertices[:] for p in m.polygons],np.int32)
