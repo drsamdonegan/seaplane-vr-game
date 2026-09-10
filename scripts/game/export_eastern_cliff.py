@@ -14,6 +14,8 @@ def main(revision=8):
     out.mkdir();np.savez_compressed(out/'source.npz',vertices=vertices,faces=faces,normals=normals)
     dup=candidate.copy();dup.data=m.copy();dup.name='Export_EasternCliff';bpy.context.scene.collection.objects.link(dup)
     for v in dup.data.vertices:v.co*=100
+    prior_normals=dup.data.attributes.get('custom_normal')
+    if prior_normals:dup.data.attributes.remove(prior_normals)
     dup.data.attributes.new('custom_normal','FLOAT_VECTOR','CORNER').data.foreach_set('vector',normals.ravel());dup.data.update()
     bpy.ops.object.select_all(action='DESELECT');dup.select_set(True);bpy.context.view_layer.objects.active=dup
     bpy.context.scene.unit_settings.system='METRIC';bpy.context.scene.unit_settings.scale_length=.01

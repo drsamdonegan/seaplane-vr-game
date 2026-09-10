@@ -79,12 +79,13 @@ def main(revision=1):
     result=dict(result='SOURCE_CANDIDATE',source=str(SOURCE.relative_to(ROOT)),source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),vertices=len(old),triangles=len(mesh.polygons),changed_vertices=int(np.count_nonzero(weights)),max_shift_m=float(np.linalg.norm(changed-old,axis=1).max()),unchanged_boundary=True,native_changed=False)
     (OUT/'manifest.json').write_text(json.dumps(result,indent=2)+'\n');return result
 
-def render(revision=1, review_suffix="", replaces_wall=False):
+def render(revision=1, review_suffix="", replaces_wall=False, context_objects=()):
     global OUT
     OUT=ROOT/('artifacts/environment/cliff-mass-v'+str(revision))
     manifest=json.loads((OUT/'manifest.json').read_text())
     s=bpy.context.scene;candidate=bpy.data.objects[manifest.get('candidate_object','SM_CliffMass_01')];wall=bpy.data.objects[manifest.get('original_object','SM_NAV_InteriorCliff_01')]
     for o in s.objects:o.hide_render=True
+    for name in context_objects:bpy.data.objects[name].hide_render=False
     wall.hide_render=False
     mat=bpy.data.materials.new('MassReviewClay');mat.use_nodes=True
     mat.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.45,.42,.36,1)
