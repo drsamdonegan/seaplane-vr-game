@@ -10,10 +10,10 @@ def smooth(x):
     x=float(np.clip(x,0,1));return x*x*(3-2*x)
 
 def main(revision=19):
-    assert revision in [19,20,21,22,23]
+    assert revision in [19,20,21,22,23,24]
     assert Path(bpy.data.filepath).resolve()==SOURCE.resolve() and not bpy.data.is_dirty
     side='R' if revision in [19,21,22,23] else 'L';sign=1 if side=='R' else -1
-    submerged=revision in [21,22,23]
+    submerged=revision in [21,22,23,24]
     ymin,ymax=(-318,-36) if side=='R' else (-359,-34)
     out=ROOT/f'artifacts/environment/cliff-mass-v{revision}';assert not out.exists()
     wall=bpy.data.objects['SM_NAV_Cave_'+side]
@@ -39,7 +39,7 @@ def main(revision=19):
             hit,point,normal,face=wall.ray_cast(Vector((0,float(y),float(z))),Vector((sign,0,0)),distance=250)
             if hit:rows.append((z,point.x*sign))
         if len(rows)>=6:
-            rows=np.array(rows);fit_rows=rows[rows[:,0]>=-1] if revision in [22,23] else rows
+            rows=np.array(rows);fit_rows=rows[rows[:,0]>=-1] if revision in [22,23,24] else rows
             if len(fit_rows)<6:continue
             fit=np.polyfit(fit_rows[:,0],fit_rows[:,1],1)
             profiles.append((float(y),rows[:,0],rows[:,1],fit))
@@ -67,7 +67,7 @@ def main(revision=19):
         # The terminal buttress wraps around the longitudinal chart and has
         # several surfaces at one (y,z). Preserve it and blend into the
         # supported entrance face; reshaping that end requires its own chart.
-        if revision==23:weight*=smooth((y+285)/35)
+        if revision in [23,24]:weight*=smooth((y-(ymin+33))/35)
         if not weight:weights.append(0);continue
         j=min(max(int(np.searchsorted(ys,y))-1,0),len(profiles)-2);a,b=profiles[j:j+2]
         low=max(a[1][0],b[1][0]);high=min(a[1][-1],b[1][-1]);weight*=smooth((z-low)/1.5)*smooth((high-z)/2)

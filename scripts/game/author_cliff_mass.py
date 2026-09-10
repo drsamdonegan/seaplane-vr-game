@@ -96,10 +96,11 @@ def render(revision=1, review_suffix="", replaces_wall=False):
         cam.location=(-10,32,5);cam.rotation_euler=(Vector((-140,20,19))-cam.location).to_track_quat('-Z','Y').to_euler()
     if 'Cave_' in wall.name:
         side=1 if wall.name.endswith('_R') else -1;cam.location=(14.2857*side,-102.8571,5);cam.rotation_euler=(Vector((110*side,-120,19))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.lens=18
-        if review_suffix=='-seaward':
-            cam.location=(0,-260,1.8);cam.rotation_euler=(Vector((100*side,-268.75,1.8))-cam.location).to_track_quat('-Z','Y').to_euler()
+        if review_suffix.startswith('-seaward'):
+            end_y=-260 if side==1 else -300
+            cam.location=(0,end_y,1.8);cam.rotation_euler=(Vector((100*side,end_y-8.75,1.8))-cam.location).to_track_quat('-Z','Y').to_euler()
     sun=bpy.data.objects.new('MassReviewSun',bpy.data.lights.new('MassReviewSun','SUN'));s.collection.objects.link(sun);sun.data.energy=3;sun.rotation_euler=Vector((.5,-.2,-.8)).to_track_quat('-Z','Y').to_euler()
-    if revision==15:sun.rotation_euler=Vector((-.5,-.2,-.8)).to_track_quat('-Z','Y').to_euler()
+    if revision==15 or (wall.name.endswith('Cave_L') and review_suffix.endswith('-lit')):sun.rotation_euler=Vector((-.5,-.2,-.8)).to_track_quat('-Z','Y').to_euler()
     s.world=bpy.data.worlds.new('MassReviewWorld');s.world.use_nodes=True;s.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.55
     s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=12;s.render.threads_mode='FIXED';s.render.threads=8
     s.render.resolution_x=1400;s.render.resolution_y=850;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.view_settings.view_transform='AgX'

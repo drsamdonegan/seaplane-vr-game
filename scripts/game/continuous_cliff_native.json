@@ -1,29 +1,29 @@
 {
   "stage": "SAVED",
-  "revision": 19,
-  "name": "SM_CliffMass_Cave_R",
-  "source_directory": "artifacts/environment/cliff-mass-v23/native-export",
-  "baseline": "gates/mcp/entrance21-purge-1",
-  "protected_receipt": "gates/mcp/entrance21-purge-1/result.json",
+  "revision": 20,
+  "name": "SM_CliffMass_Cave_L",
+  "source_directory": "artifacts/environment/cliff-mass-v24/native-export",
+  "baseline": "gates/mcp/entrance23-fresh-close-1",
+  "protected_receipt": "gates/mcp/entrance23-fresh-close-1/result.json",
   "original_ids": [
-    218,
-    122,
-    123,
-    124,
-    125,
-    126
+    217,
+    117,
+    118,
+    119,
+    120,
+    121
   ],
   "replace_original_sectors": true,
   "existing_collision_roles": true,
   "collision_role_ids": [
-    151,
-    185
+    150,
+    184
   ],
   "collision_angle_range": [
-    -88,
-    -56
+    -125,
+    -92
   ],
-  "collision_length_cm": 30000,
+  "collision_length_cm": 35000,
   "collision_heights_m": [
     -2,
     0.5,
@@ -37,14 +37,14 @@
     35
   ],
   "material": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V9/MI_CliffFront",
-  "user_authorization": "Continue natural entrance limestone. Source23 repairs the connected front through the waterline, preserves all heights/boundaries and blends out before the terminal buttress. Preserve compact lagoon, saved cliff checkpoints and controls.",
-  "readback": "gates\\mcp\\entrance23-fresh-read-1",
+  "user_authorization": "Continue realistic limestone on the opposite entrance face using source24, preserving heights, boundaries, terminal end and compact gameplay routes; saved right entrance23 and other cliff improvements remain unchanged.",
+  "readback": "gates\\mcp\\entrance24-fresh-read-1",
   "transport_verified": true,
-  "transport_receipt": "gates/cliff-continuous/entrance23-native-verification.json",
+  "transport_receipt": "gates/cliff-continuous/entrance24-native-verification.json",
   "visual_selected": true,
-  "verdict": "Selected as entrance-front improvement after six actual Unreal comparisons: finer eroded bedding and reduced smooth terraces, no new thin layers at the preserved terminal buttress. The original buttress/adjacent faces, material repetition, water and vegetation still need refinement; not AAA completion.",
-  "collision_rays": "gates/cliff-continuous/eastern-collision-rays19.json",
-  "cost_view_manifest": "gates/cliff-continuous/entrance23-views.json",
+  "verdict": "Selected as opposite entrance-front improvement after six actual matched views and a lower contact review. Broad terraces reduced, irregular bedding reads in existing shade. Diagonal ledge remains conspicuous but appears connected in the lower view; review again during motion. Terminal buttress retains original shape. Material repetition and overall AAA remain unfinished.",
+  "collision_rays": "gates/cliff-continuous/eastern-collision-rays20.json",
+  "cost_view_manifest": "gates/cliff-continuous/entrance24-views.json",
   "cost_view_names": {
     "beach": "beach",
     "close": "entrance-close"
@@ -56,45 +56,35 @@
       295
     ],
     [
-      1500,
+      -1500,
       4500,
       295
     ]
   ],
   "motion_rotation_start": [
     8,
-    0,
+    180,
     0
   ],
   "motion_rotation_end": [
     10,
-    -10,
+    190,
     0
   ],
   "original_collision_meshes": {
-    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_151.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/COLQ_SM_NAV_Cave_R.COLQ_SM_NAV_Cave_R",
-    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_185.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/COLV_SM_NAV_Cave_R.COLV_SM_NAV_Cave_R"
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_150.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/COLQ_SM_NAV_Cave_L.COLQ_SM_NAV_Cave_L",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_184.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/COLV_SM_NAV_Cave_L.COLV_SM_NAV_Cave_L"
   },
   "collision_inspected": true,
   "collision_ready": true,
   "collision_verified": true,
   "cost_verified": true,
-  "cost_receipts": [
-    "gates/cliff-continuous/jointed19-cost.json",
-    "gates/cliff-continuous/jointed19-cost-beach2.json"
-  ],
-  "cost_scope": "Measured and reviewed mono editor pairs; initial beach instability retained, one beach repeat. Not PSVR2 acceptance.",
+  "cost_receipt": "gates/cliff-continuous/jointed20-cost.json",
+  "cost_verdict": "Mono editor beach deltas +0.386 to +0.505 ms; close -0.994/+0.576/+0.669 ms is variable. Measurement reviewed, no headset timing or speedup claim.",
   "motion_reviewed": true,
-  "motion_receipt": "gates/mcp/jointed19-motion-1/result.json",
-  "motion_frames_inspected": [
-    0,
-    6,
-    12,
-    18,
-    23
-  ],
-  "motion_scope": "Five inspected samples from sparse 24-capture native editor-camera approach. No continuous-video, played journey or stereo claim.",
-  "save_pid": 6896,
+  "motion_receipt": "gates/mcp/jointed20-motion-1/result.json",
+  "motion_verdict": "Viewed native-000/006/012/018/023 from 24 sparse captures. No new holes or detached ledge exposed along this 76.5 m editor-camera approach. Diagonal lower ledge connected; original terminal buttress and repeated material remain unfinished. Not played traversal, continuous video or stereo proof.",
+  "save_pid": 14568,
   "saved_packages": {
     "Generated/Island/Cinematics/LS_Island_Walkthrough_AAA.uasset": "d00cea5d27e35516b73ff0a5f10fb1f09794597d642439134218330f0467192c",
     "Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_00.uasset": "03f0919ff17e91926d4aa9058c67aeb14d2d1f66a3587729e225368026abcdab",
@@ -932,6 +922,7 @@
     "SeaplaneVR/Environment/ContinuousCliff_V15/SM_CliffMass_01.uasset": "03fee9ab7197b61c97e65506e511c64a8aad7534f8b8a8b453b922e953510779",
     "SeaplaneVR/Environment/ContinuousCliff_V16/SM_CliffMass_04.uasset": "16d7b96a946aa6b4d182e0fd3098c6a5dc0d4db65406e836a73ae1b6f04445a9",
     "SeaplaneVR/Environment/ContinuousCliff_V19/SM_CliffMass_Cave_R.uasset": "d9ff6b586a2e6dace89cf71cc4fd015c3226d94da38b27d38aa4802c873186a8",
+    "SeaplaneVR/Environment/ContinuousCliff_V20/SM_CliffMass_Cave_L.uasset": "428621743263f4f1162baee9c2ed937bdf45161886c2d2acd00c92ec6b659491",
     "SeaplaneVR/Environment/ContinuousCliff_V7/SM_ContinuousCliff_02B.uasset": "b10d773c92b1a87c7c3384c3b2b3dbf05c516b49e5db64783451bdce28a7d1e7",
     "SeaplaneVR/Environment/ContinuousCliff_V8/SM_ContinuousCliff_02B.uasset": "4fe4a7e24a43a7346ddb8c4eb5563c205f10ab852897f2a5391d0db7822d85b2",
     "SeaplaneVR/Environment/ContinuousCliff_V9/SM_ContinuousCliff_02B.uasset": "001834cdd8c3029e66089580ca251b09d3ab8e7ac8e0cdf769b0e508d7f6b34c",
@@ -1477,7 +1468,7 @@
     "SeaplaneVR/Maps/L_FlightTest.umap": "50cdd0a1b05562495e1443b8890f70f3e88be2c7d4a17f48f9588c3ca3206caf",
     "SeaplaneVR/Maps/L_IntegratedTest.umap": "89a642059c14db7f86aa2b75f1e9cae5556f48339376a0bddfda1b39364a817b",
     "SeaplaneVR/Maps/L_Island.umap": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f",
-    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "2eeee39fb7084f238e5ce7cabe194087a58c1efc4a58e08ff582e693512c0bf6",
+    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "1d1885f92533a9e3d6bd9d635ff6281b08912ff0b7804c85534c0597172811a7",
     "SeaplaneVR/Maps/L_IslandTraversal.umap": "b9c201d422d26d15e66f13290342845c905fbc22a9bdebfa63504419ab21f859",
     "SeaplaneVR/Maps/L_JourneyClientFixture.umap": "12cde18511c6aef95a1130893244d4ebf2ff598fa5ab7572dda1d9ef3217faaf",
     "SeaplaneVR/Maps/L_JourneyGangwayFixture.umap": "1418820a6f2a5d903712550cc76b76e6b7e7284a3221b61643b98f2495facc72",
