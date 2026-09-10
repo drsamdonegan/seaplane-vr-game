@@ -1,0 +1,50 @@
+{
+  "result": "PASS",
+  "source_commit": "aa47a9d1",
+  "archive": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\gates\\journey-package\\build-lagoon-compact-1\\archive\\Windows",
+  "build_seconds": 409.54,
+  "native_exit_code": 0,
+  "archive_files": 51,
+  "archive_bytes": 2239812346,
+  "cooked_headers": 1569,
+  "runtime_executable_sha256": "0f773d4c030adb518eba70bfa73d6dbc92c64b42525fa413b470260d5cbde39a",
+  "startup": {
+    "result": "PASS",
+    "exit_code": 0,
+    "executable_sha256": "0f773d4c030adb518eba70bfa73d6dbc92c64b42525fa413b470260d5cbde39a",
+    "markers": [
+      "JOURNEY_BOOT_SOURCE_SLICE one_possessed_explorer=true one_independent_aircraft=true",
+      "COCKPIT_HARDWARE_READY switches=7 handles=3",
+      "SEAPLANE_PRESENTATION_READY",
+      "Ramp lowered; select it from the cockpit to raise it"
+    ],
+    "missing": [],
+    "errors": [],
+    "gangway": [
+      "[2026.09.10-01.51.25:202][  0]LogSeaplaneGangway: Display: GANGWAY_STATE state=0 progress_deg=0.000000 reason=Ramp lowered; select it from the cockpit to raise it"
+    ],
+    "physical_headset_testing": "User reports complete; not repeated",
+    "gameplay_journey_accepted": false,
+    "scope": "Packaged startup, production gangway lowered pose and hardware readiness"
+  },
+  "files": {
+    "gates/journey-package/build-lagoon-compact-1/build-inputs.json": "5a02558fa48cda7e4568dd3dda810e16a641ac72991c95e1533a9a9cae961eec",
+    "gates/journey-package/build-lagoon-compact-1/build-process.json": "7c5782f1cb44a004ab8887071d53888c83973065223a30ff1afd53b113350a98",
+    "gates/journey-package/build-lagoon-compact-1/build.log": "86d23e79b99f057aeb47179a60ecefec67e15cd775632815249f97e46596741d",
+    "gates/journey-package/build-lagoon-compact-1/build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gates/journey-package/build-lagoon-compact-1/cook-response.txt": "74195431a84549ba0858396e4bf917566188c0f7b97cea502c96d84d5f5dff4d",
+    "gates/journey-package/build-lagoon-compact-1/file-open-order/CookerOpenOrder.log": "69d6f88343028ae663125dc90997180dc734bfab82ea4366292be4e228a4df12",
+    "gates/journey-package/build-lagoon-compact-1/file-open-order/EditorOpenOrder.log": "0b18d8a3713e81d2070c137cefdf97406f79eb0527d2acb8ce1d79b2c8c17ef8",
+    "gates/journey-package/build-lagoon-compact-1/package.json": "a3e85e41b57d852f29ae236a7816f2da6087a4c28a5be72163ffadce8947078e",
+    "gates/journey-package/startup-lagoon-compact-1/game.log": "bbf87f29f1bb4f0868486922c12d9279f7ee63b5af982d000ceeadc244dd42f4",
+    "gates/journey-package/startup-lagoon-compact-1/launch.json": "7235ee1578dea1f47279a0bc47e7404091c6e8d25afb55b73b3f6dc7f3fe1f54",
+    "gates/journey-package/startup-lagoon-compact-1/launchers.json": "fb995d941d79b4e257f20d77ebb9a695222b36da288851eff99b026e0d0a6f31",
+    "gates/journey-package/startup-lagoon-compact-1/package-recheck.json": "d8d78e794806b1e19ef6600bfea4de4e64b995fa870ba545eb4365cc517784e5",
+    "gates/journey-package/startup-lagoon-compact-1/process.json": "b68c6f37185944d0c82e71749cccf4f40ddef0790e8daee3fe2e24082b097bcb",
+    "gates/journey-package/startup-lagoon-compact-1/result.json": "2308f3d7a126966bfc370f0a728b71467b9631a8000072b6346580e527bdf441",
+    "gates/lagoon-compact/gameplay-pose-proof.json": "0ccb2ff4903a6287ae2233426428c8b857e8ef16a4cec5c7e0af615cbb4c3de7",
+    "gates/lagoon-compact/run-startup.ps1": "c7cd7eaaffbbe8604d1b0ef27ee26292851fa11bb678148835520460dda404b1"
+  },
+  "evidence_zip_sha256": "40c57eb111d64b952d4581fb51605461a09e4df2ec967499e3e7e6c2a557652b",
+  "AAA_accepted": false
+}
