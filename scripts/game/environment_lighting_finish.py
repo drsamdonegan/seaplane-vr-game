@@ -58,6 +58,8 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('CONTINUOUS_CLIFF_'):
+        return module('_continuous_cliff_native','scripts/game/continuous_cliff_native.py').main(mode[len('CONTINUOUS_CLIFF_'):],run_id)
     if mode.startswith('CLIFF_BEDDING_'):
         return module('_cliff_bedding_native','scripts/game/cliff_bedding_native.py').main(mode[len('CLIFF_BEDDING_'):],run_id)
     if mode.startswith('LAGOON_COMPACT_'):

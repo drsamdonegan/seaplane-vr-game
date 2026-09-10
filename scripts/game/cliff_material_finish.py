@@ -69,6 +69,7 @@ def main(mode,run_id):
             S.require(p['stage']=='PREVIEW' and p.get('visual_improved') and p.get('cost_verified'),'Visible improvement and cost evidence required');S.require(level.save_current_level(),'Save reviewed material');p.update(stage='SAVED',saved_packages=A.packages(),save_pid=os.getpid())
         elif mode=='AUDIT':
             S.require(p['stage']=='SAVED' and p['save_pid']!=os.getpid(),'Fresh saved review');level.editor_set_game_view(True)
+            U.log('CLIFF_MATERIAL_BUILD_VALIDITY_BEGIN '+run_id);U.SystemLibrary.execute_console_command(N.world(U),'DumpUnbuiltLightInteractions');U.log('CLIFF_MATERIAL_BUILD_VALIDITY_END '+run_id)
         elif mode=='CLOSE':S.require(not O.dirty_package_names(U),'Save or restore before close')
         after=verify(p,baseline);F.world_file(out/'world-after.json.gz',after);F.write(PROFILE,p)
         r.update(result='CLIFF_MATERIAL_'+mode+'_PASS',packages=A.packages(),actors=len(after['actors']),dirty=O.dirty_package_names(U),stage=p['stage'])

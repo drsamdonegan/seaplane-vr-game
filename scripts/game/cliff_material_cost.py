@@ -15,8 +15,8 @@ def camera_row(value):
 
 
 def main(view_name,run_id,p,baseline,out):
-    S.require(view_name in ['beach','close'] and re.fullmatch('cliff-material[356]-cost-'+view_name+'-[0-9]+',run_id),'Bounded held-view pier cost')
-    S.require(not getattr(U,KEY,{}).get('active'),'Previous pier timing is active')
+    S.require(view_name in ['beach','close'] and re.fullmatch('cliff-material[3567]-cost-'+view_name+'-[0-9]+',run_id),'Bounded held-view cliff cost')
+    S.require(not getattr(U,KEY,{}).get('active'),'Previous cliff timing is active')
     pins=S.read(ROOT/p['baseline']/'result.json')['packages'];S.require(p['stage']=='PREVIEW','Measure the unsaved cliff preview')
     world=N.world(U);level=U.get_editor_subsystem(U.LevelEditorSubsystem)
     S.require(world.get_outermost().get_path_name()==S.MAP and not level.is_in_play_in_editor(),'Production editor without PIE')
@@ -26,10 +26,10 @@ def main(view_name,run_id,p,baseline,out):
     editor=U.get_editor_subsystem(U.UnrealEditorSubsystem);original=editor.get_level_viewport_camera_info()
     perf=U.get_default_object(U.load_class(None,'/Script/UnrealEd.EditorPerformanceSettings'));throttle=perf.get_editor_property('bThrottleCPUWhenNotForeground')
     cvars={name:U.SystemLibrary.get_console_variable_string_value(name) for name in ['r.GPUCsvStatsEnabled','r.ScreenPercentage','r.VSyncEditor','t.MaxFPS']};S.require(all(cvars.values()),'Known reversible measurement CVars')
-    view=next(v for v in S.read(ROOT/'gates/cliff-natural/structural-final-views.json')['views'] if v['name']==('cliff-close' if view_name=='close' else view_name))['arguments']['captureTransform']
+    view=next(v for v in S.read(ROOT/p.get('cost_view_manifest','gates/cliff-natural/structural-final-views.json'))['views'] if v['name']==(p.get('cost_close_view','cliff-close') if view_name=='close' else view_name))['arguments']['captureTransform']
     pos,rot=view['location'],view['rotation'];camera=(U.Vector(pos['x'],pos['y'],pos['z']),U.Rotator(pitch=rot['pitch'],yaw=rot['yaw'],roll=rot['roll']))
     order=['candidate','previous','previous','candidate','candidate','previous']
-    r=dict(result='RUNNING',pid=os.getpid(),view=view_name,scope='Saved rock material versus continuous physical-scale stochastic limestone material; geometry and collision unchanged. All other world state and held camera identical. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_cvars=cvars,stages=[],events=[],samples=[],AAA_accepted=False)
+    r=dict(result='RUNNING',pid=os.getpid(),view=view_name,scope='Previous cliff material versus the candidate limestone material; geometry and collision unchanged. All other world state and held camera identical. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_cvars=cvars,stages=[],events=[],samples=[],AAA_accepted=False)
     state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)
 
     def command(text):

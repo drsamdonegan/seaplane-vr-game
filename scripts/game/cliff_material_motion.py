@@ -11,7 +11,7 @@ def camera(value):
     p,r=value;return [p.x,p.y,p.z,r.pitch,r.yaw,r.roll]
 
 def main(mode,run_id):
-    S.require(mode in ['START','STATUS','CANCEL'] and run_id=='cliff-material3-motion-1','One final cliff approach review')
+    S.require(mode in ['START','STATUS','CANCEL'] and run_id in ['cliff-material3-motion-1','cliff-material7-motion-1'],'One final cliff approach review')
     state=getattr(U,KEY,{})
     if mode!='START':
         S.require(state and state['run_id']==run_id,'Known motion session')
@@ -22,7 +22,7 @@ def main(mode,run_id):
     before=B.verify(p,base);packages=A.packages();dirty=O.dirty_package_names(U)
     level=U.get_editor_subsystem(U.LevelEditorSubsystem);editor=U.get_editor_subsystem(U.UnrealEditorSubsystem);original=editor.get_level_viewport_camera_info();game=level.editor_get_game_view()
     out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Fresh motion evidence');out.mkdir(parents=True)
-    r=dict(result='RUNNING',pid=os.getpid(),scope='Continuous native editor-camera approach at standing eye height, sparse serial mono viewport captures; no playable collision, continuous video or stereo acceptance.',path_cm=[[4880.409,-18466.071,295],[5480.409,-18000.071,295]],rotation_deg_start=[14,-65,0],rotation_deg_end=[35,-65,0],warmup_seconds=4,movement_seconds=30,hold_seconds=3,original_camera=camera(original),samples=[],AAA_accepted=False)
+    r=dict(result='RUNNING',pid=os.getpid(),scope='Continuous native editor-camera approach at standing eye height, sparse serial mono viewport captures; no playable collision, continuous video or stereo acceptance.',path_cm=p.get('motion_path_cm',[[4880.409,-18466.071,295],[5480.409,-18000.071,295]]),rotation_deg_start=p.get('motion_rotation_start',[14,-65,0]),rotation_deg_end=p.get('motion_rotation_end',[35,-65,0]),warmup_seconds=4,movement_seconds=30,hold_seconds=3,original_camera=camera(original),samples=[],AAA_accepted=False)
     state=dict(active=True,run_id=run_id,r=r,started=time.perf_counter(),handle=None,last_sample=-1,in_tick=False);setattr(U,KEY,state)
     def finish(error=None):
         if not state['active']:return
@@ -42,7 +42,7 @@ def main(mode,run_id):
         try:
             now=time.perf_counter()-state['started']
             if now>=37:finish();return
-            t=max(0,min(1,(now-4)/30));pose=(U.Vector(4880.409+600*t,-18466.071+466*t,295),U.Rotator(pitch=14+21*t,yaw=-65,roll=0))
+            t=max(0,min(1,(now-4)/30));pos=[a+(b-a)*t for a,b in zip(*r['path_cm'])];rot=[a+(b-a)*t for a,b in zip(r['rotation_deg_start'],r['rotation_deg_end'])];pose=(U.Vector(*pos),U.Rotator(pitch=rot[0],yaw=rot[1],roll=rot[2]))
             editor.set_level_viewport_camera_info(*pose);level.editor_invalidate_viewports()
             if now-state['last_sample']>=.2:r['samples'].append(dict(seconds=now,pose=camera(pose),engine_frame=U.SystemLibrary.get_frame_count()));state['last_sample']=now
         except Exception:finish(traceback.format_exc())
