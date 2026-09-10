@@ -8,10 +8,15 @@ DEST='/Game/SeaplaneVR/Environment/CliffStructure_V7'
 
 
 def main(p,S,F):
+    global DEST
+    DEST=p.get('destination',DEST)
     G=F.module('_cliff_surface_graph','build_forest_floor_materials.py')
     profile=p['surface'];atlas=ROOT/profile['atlas'];pins=S.read(atlas/'manifest.json')['files'];textures={}
     for role,filename in [('Base','BaseColor.png'),('Normal','NormalLinear.exr')]:
         file=atlas/filename;S.require(S.sha(file)==pins[filename],'Frozen scan surface')
+        if p.get('texture_source'):
+            t=U.load_asset(p['texture_source']+'/T_CliffFront_'+role);S.require(t is not None,'Inspected existing scan texture')
+            textures[role]=t;continue
         path=DEST+'/T_CliffFront_'+role;S.require(not U.EditorAssetLibrary.does_asset_exist(path),'New texture only')
         task=U.AssetImportTask();task.filename=str(file);task.destination_path=DEST;task.destination_name='T_CliffFront_'+role;task.automated=True;task.save=False;task.replace_existing=False;task.factory=U.TextureFactory()
         U.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task]);S.require(len(task.imported_object_paths)==1,'One texture')

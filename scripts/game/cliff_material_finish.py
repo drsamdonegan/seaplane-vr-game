@@ -1,0 +1,78 @@
+"""User-authorized limestone material revisions on saved structural geometry."""
+from pathlib import Path
+import copy,gzip,json,os,re,traceback,importlib.util
+import unreal as U
+ROOT=Path(__file__).resolve().parents[2]
+spec=importlib.util.spec_from_file_location('_finish_structure',ROOT/'scripts/game/cliff_structure_native.py');B=importlib.util.module_from_spec(spec);spec.loader.exec_module(B)
+A,S,N,O,F=B.A,B.S,B.N,B.O,B.F
+PROFILE=ROOT/'scripts/game/cliff_material_finish.json'
+OLD='/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island'
+
+
+def targets(p):
+    return [U.load_object(None,row['component']) for row in p.get('targets',[])]
+
+
+def verify(p,baseline):
+    world=O.observe(U,N);normal=copy.deepcopy(world)
+    if p['stage'] in ['PREVIEW','SAVED']:
+        for item in p['targets']:
+            row=normal['actors'][item['actor']]['components'][item['component']]
+            S.require(row['materials']==[p['destination']+'/MI_CliffFront.MI_CliffFront']*len(item['materials']),'Only declared cliff materials')
+            prior=baseline['actors'][item['actor']]['components'][item['component']]
+            for key in ['materials','override_materials']:row[key]=prior[key]
+    S.compare_world(normal,baseline,N.C);return world
+
+
+def main(mode,run_id):
+    if mode.startswith('MOTION_'):return B.module('_limestone_motion','cliff_material_motion.py').main(mode[7:],run_id)
+    S.require(mode in ['INSPECT','BUILD','PREVIEW','RESTORE','SAVE','AUDIT','COST_BEACH','COST_CLOSE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,80}',run_id),'Fixed material operation')
+    out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Fresh evidence');out.mkdir(parents=True)
+    r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False)
+    try:
+        p=S.read(PROFILE);base=ROOT/p['baseline'];baseline=json.loads(gzip.decompress((base/'world-after.json.gz').read_bytes()));pins=S.read(base/'result.json')['packages']
+        packages=A.packages();expected=p.get('saved_packages',pins)
+        S.require(all(packages.get(k)==v for k,v in expected.items()),'Protected saved content unchanged')
+        additions=set(packages)-set(pins);prefix=p['destination'][len('/Game/'):]
+        S.require(all(k.startswith(prefix+'/') for k in additions),'Only declared material assets')
+        level=U.get_editor_subsystem(U.LevelEditorSubsystem);S.require(N.world(U).get_outermost().get_path_name()==S.MAP and not level.is_in_play_in_editor(),'Saved production map without PIE')
+        S.require(set(O.dirty_package_names(U))<=({S.MAP} if p['stage']=='PREVIEW' else set()),'Only material preview dirt')
+        before=verify(p,baseline);F.world_file(out/'world-before.json.gz',before)
+        if mode=='INSPECT':
+            S.require(p['stage'] in ['DEFINED','BUILT'],'Fresh material continuation');prior_stage=p['stage']
+            p['targets']=[]
+            for ap,a in before['actors'].items():
+                for cp,c in a.get('components',{}).items():
+                    if any(word in str(c.get('mesh','')).lower() for word in ['cliff','cave']) and c.get('visible') and not c.get('hidden_in_game') and c.get('materials') and all(m==p.get('input_material',OLD) for m in c['materials']):
+                        obj=U.load_object(None,cp);S.require(obj is not None,'Live cliff component')
+                        p['targets'].append(dict(actor=ap,component=cp,mesh=c['mesh'],materials=c['materials'],overrides=c['override_materials']))
+            S.require(len(p['targets'])>1,'Continuous cliff coverage');r['targets']=p['targets']
+            p['stage']='BUILT' if prior_stage=='BUILT' else 'INSPECTED'
+        elif mode=='BUILD':
+            S.require(p['stage']=='INSPECTED','Inspect first')
+            r['material']=B.module('_finish_material_build',p.get('builder','build_limestone_material.py')).main(p,S,F);p['stage']='BUILT'
+        elif mode=='PREVIEW':
+            S.require(p['stage']=='BUILT','Compiled material required')
+            material=U.load_asset(p['destination']+'/MI_CliffFront')
+            for c in targets(p):
+                c.modify()
+                for i in range(c.get_num_materials()):c.set_material(i,material)
+            p.update(stage='PREVIEW',reviews=p['reviews']+1);level.editor_set_game_view(True)
+        elif mode=='RESTORE':
+            S.require(p['stage']=='PREVIEW','Existing material comparison')
+            for c,item in zip(targets(p),p['targets']):
+                c.modify();c.set_editor_property('override_materials',[U.load_asset(v) if v else None for v in item['overrides']])
+            p['stage']='RESTORED';S.require(level.save_current_level(),'Restore saved bindings');p['saved_packages']=A.packages()
+        elif mode.startswith('COST_'):
+            return B.module('_limestone_cost','cliff_material_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
+        elif mode=='SAVE':
+            S.require(p['stage']=='PREVIEW' and p.get('visual_improved') and p.get('cost_verified'),'Visible improvement and cost evidence required');S.require(level.save_current_level(),'Save reviewed material');p.update(stage='SAVED',saved_packages=A.packages(),save_pid=os.getpid())
+        elif mode=='AUDIT':
+            S.require(p['stage']=='SAVED' and p['save_pid']!=os.getpid(),'Fresh saved review');level.editor_set_game_view(True)
+        elif mode=='CLOSE':S.require(not O.dirty_package_names(U),'Save or restore before close')
+        after=verify(p,baseline);F.world_file(out/'world-after.json.gz',after);F.write(PROFILE,p)
+        r.update(result='CLIFF_MATERIAL_'+mode+'_PASS',packages=A.packages(),actors=len(after['actors']),dirty=O.dirty_package_names(U),stage=p['stage'])
+        if mode=='CLOSE':U.SystemLibrary.execute_console_command(N.world(U),'QUIT_EDITOR')
+    except Exception as e:r.update(error=str(e),traceback=traceback.format_exc())
+    F.write(out/'result.json',r);S.require(r['result']!='FAIL',r.get('error','Material operation failed'))
+    return json.dumps(dict(result=r['result'],receipt=str(out/'result.json'),pid=os.getpid()))

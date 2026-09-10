@@ -1,0 +1,13 @@
+# Limestone material checkpoint â€” 2026-09-10
+
+The user authorizes changes to the environment brief and reports physical PSVR2 testing complete. The brief and shared planning records now give that amendment precedence over historical cliff caps and headset prerequisites. No measured headset figures are invented.
+
+128 visible cliff and cave components now share a pale natural rock surface with physical 2m mapping and stochastic patch offsets. This is selected review 3, saved through Unreal MCP. It removes the square tile lattice of review 2 and the rectangular scan-material transition of review 1. All 514 actors, geometry, collision, controls, lighting and routes remain unchanged by this material operation; exact world comparisons permit only declared component material fields. Five matched native views were inspected. This is an intermediate visual improvement, not completed limestone or AAA acceptance.
+
+Reviews 4â€“6 tested a more stratified source. Explicit texture derivatives removed small filtering artifacts, but the distant walls still showed an unacceptable repeated surface rhythm. Those trials were restored; their assets and evidence remain unbound. Review 3 remains selected.
+
+The selected material compiles. Three paired 240-frame samples at each held editor view show +0.146â€“0.189ms at the beach and +0.548â€“0.602ms close to the wall, with unchanged draw counts. These are incremental mono RTX3070 editor measurements. The absolute close-view medians remain about16ms; user-reported physical testing does not turn these into headset measurements.
+
+The remaining dominant failure is geometry: long even terraces and smooth broad wall sections. A smaller measured-relief source trial at near-original scan scale was reviewed in neutral clay and rejected for rounded melted shapes; it was never imported. Broader cliff structure remains the next art problem. Material evidence is preserved in evidence.zip; index.json hashes every payload. Fresh editor14844 verifies all514actors/1541packages clean and exact saved bindings; map SHA3aa840fb3b43487d3bfec04cda6efe9e722db20ab2f6b40ec5207c12e0139d5c. Fresh beach/wall/close views inspected. A finite7.6m editor camera approach captured53sparse frames; frames0/26/52were inspected with no new visible cracks or tile-boundary artifacts. Packaged verification follows separately.
+
+Sources: [Poly Haven rock_boulder_dry](https://polyhaven.com/a/rock_boulder_dry) and rejected [cliff_side](https://polyhaven.com/a/cliff_side), CC0. Download metadata, checksums and original files are kept in artifacts/environment/limestone-material-source.

@@ -2,6 +2,12 @@
 
 Paste this prompt into a new chat opened in `C:/Users/User/Desktop/seaplane-vr-game`.
 
+## User amendment — 2026-09-10
+
+The user reports that physical PSVR2 testing is complete and instructs the agent to ignore that dependency for this work. Record it as user-reported acceptance, without inventing measured frame times or memory figures. Do not request or repeat headset tests as a prerequisite for fixing the cliffs.
+
+The user explicitly authorizes changing this brief as necessary to fix the limestone cliffs. Prior cliff material, geometry, projection and scan iteration caps are historical records, not blockers to this authorized continuation. Preserve their results and counters; continue evidence-led revisions without repeated approval requests. Review after each meaningful visual change, discard regressions, and change approach when an attempt fails. Keep saved rollback checkpoints and preserve the current aircraft, controls, routes and collision contracts. Do not lower the visual fidelity target or treat another audit as completion. This amendment takes precedence over conflicting cap/headset instructions below and in older planning records.
+
 ## Goal
 
 Create and finish a realistic, beautiful, coherent island, beach and lagoon environment in the actual playable Unreal Engine seaplane game, using the seven reference photographs as the visual direction. Prioritize the experience at human eye height on the beach, beside the cliffs, walking onto the pier, approaching the red seaplane and looking out from its cockpit. The result should withstand close inspection and movement in PSVR2, with the richness, natural materials, lighting, composition and environmental consistency expected of a high-quality AAA game. It must also remain beautiful from the water, during lagoon departure and on an island flyover.
