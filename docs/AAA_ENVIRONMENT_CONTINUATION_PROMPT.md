@@ -4,6 +4,8 @@ Paste this prompt into a new chat opened in `C:/Users/User/Desktop/seaplane-vr-g
 
 ## User amendment — 2026-09-10
 
+The user also requests a smaller overall lagoon, closer to the references' cosy enclosure. Reduce the horizontal extent of the cove coherently, bringing its surrounding limestone walls closer while retaining substantial cliff heights, full-sized aircraft and a usable beach-to-pier-to-plane journey. Carry terrain, shoreline, vegetation contacts and matching collision together; validate departure and return clearance in the revised layout. Dimensions may change under this explicit authorization.
+
 The user reports that physical PSVR2 testing is complete and instructs the agent to ignore that dependency for this work. Record it as user-reported acceptance, without inventing measured frame times or memory figures. Do not request or repeat headset tests as a prerequisite for fixing the cliffs.
 
 The user explicitly authorizes changing this brief as necessary to fix the limestone cliffs. Prior cliff material, geometry, projection and scan iteration caps are historical records, not blockers to this authorized continuation. Preserve their results and counters; continue evidence-led revisions without repeated approval requests. Review after each meaningful visual change, discard regressions, and change approach when an attempt fails. Keep saved rollback checkpoints and preserve the current aircraft, controls, routes and collision contracts. Do not lower the visual fidelity target or treat another audit as completion. This amendment takes precedence over conflicting cap/headset instructions below and in older planning records.

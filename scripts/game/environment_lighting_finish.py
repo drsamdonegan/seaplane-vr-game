@@ -58,6 +58,8 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('LAGOON_COMPACT_'):
+        return module('_lagoon_compact','scripts/game/lagoon_compact.py').main(mode[len('LAGOON_COMPACT_'):],run_id)
     if mode.startswith('BAKE_FALLBACK_COST_'):
         return module('_bake_fallback_cost','scripts/game/lighting_fallback_cost.py').main(mode[len('BAKE_FALLBACK_COST_'):].lower(),run_id)
     if mode.startswith('BAKE_FALLBACK_'):

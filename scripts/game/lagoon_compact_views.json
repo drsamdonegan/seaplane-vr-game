@@ -1,0 +1,275 @@
+{
+  "scope": "Post-bake inspection cameras; no visual acceptance yet",
+  "cockpit": "Current native nominal pilot-eye position; fixed outward editor direction, not headset evidence",
+  "source_sha256": {
+    "docs/audits/2026-09-06-pass2-exit/views/manifest.json": "c525b1a5669db3fcafd8816c494a4e7065ebf2a4e48e06c5c936b26afce0569a",
+    "gates/beach-contact/views.json": "77ebc34b45a552c3042b36f913cce290f292d13c0f1f1bdc20427c8a210622ad",
+    "gates/lightmap-allocation/sector-views.json": "1033615138ee45c5bfeae527ba4417b8cb310ac1d7e81e8be28bd555bc2c0ce6"
+  },
+  "views": [
+    {
+      "name": "beach",
+      "arguments": {
+        "captureTransform": {
+          "rotation": {
+            "yaw": 78,
+            "pitch": -3,
+            "roll": 0
+          },
+          "scale": {
+            "z": 1,
+            "x": 1,
+            "y": 1
+          },
+          "location": {
+            "z": 295,
+            "x": 5575.5,
+            "y": -19000
+          }
+        },
+        "bShowUI": false,
+        "annotations": {
+          "maxLabelDistance": 0,
+          "gridHeight": 0,
+          "gridSpacing": 0,
+          "classFilter": {
+            "refPath": ""
+          },
+          "gridExtent": 0,
+          "maxLabels": 0
+        }
+      }
+    },
+    {
+      "name": "toe-overview",
+      "arguments": {
+        "captureTransform": {
+          "rotation": {
+            "yaw": 180,
+            "pitch": 0,
+            "roll": 0
+          },
+          "scale": {
+            "z": 1,
+            "x": 1,
+            "y": 1
+          },
+          "location": {
+            "x": 5575.5,
+            "y": -19000,
+            "z": 295
+          }
+        },
+        "bShowUI": false,
+        "annotations": {
+          "maxLabelDistance": 0,
+          "gridHeight": 0,
+          "gridSpacing": 0,
+          "classFilter": {
+            "refPath": ""
+          },
+          "gridExtent": 0,
+          "maxLabels": 0
+        }
+      }
+    },
+    {
+      "name": "waterline-close",
+      "arguments": {
+        "captureTransform": {
+          "rotation": {
+            "yaw": 90,
+            "pitch": -20,
+            "roll": 0
+          },
+          "scale": {
+            "z": 1,
+            "x": 1,
+            "y": 1
+          },
+          "location": {
+            "y": -17600,
+            "z": 240,
+            "x": 5610.5
+          }
+        },
+        "bShowUI": false,
+        "annotations": {
+          "maxLabelDistance": 0,
+          "gridHeight": 0,
+          "gridSpacing": 0,
+          "classFilter": {
+            "refPath": ""
+          },
+          "gridExtent": 0,
+          "maxLabels": 0
+        }
+      }
+    },
+    {
+      "name": "pier-approach",
+      "arguments": {
+        "captureTransform": {
+          "rotation": {
+            "yaw": 78,
+            "pitch": -22,
+            "roll": 0
+          },
+          "scale": {
+            "z": 1,
+            "x": 1,
+            "y": 1
+          },
+          "location": {
+            "z": 295,
+            "x": 5575.5,
+            "y": -19000
+          }
+        },
+        "bShowUI": false,
+        "annotations": {
+          "maxLabelDistance": 0,
+          "gridHeight": 0,
+          "gridSpacing": 0,
+          "classFilter": {
+            "refPath": ""
+          },
+          "gridExtent": 0,
+          "maxLabels": 0
+        }
+      }
+    },
+    {
+      "name": "pier",
+      "arguments": {
+        "captureTransform": {
+          "rotation": {
+            "yaw": 76,
+            "pitch": -8,
+            "roll": 0
+          },
+          "scale": {
+            "z": 1,
+            "x": 1,
+            "y": 1
+          },
+          "location": {
+            "z": 350,
+            "x": 6110.5,
+            "y": -16200
+          }
+        },
+        "bShowUI": false,
+        "annotations": {
+          "maxLabelDistance": 0,
+          "gridHeight": 0,
+          "gridSpacing": 0,
+          "classFilter": {
+            "refPath": ""
+          },
+          "gridExtent": 0,
+          "maxLabels": 0
+        }
+      }
+    },
+    {
+      "name": "water-level-beach",
+      "arguments": {
+        "captureTransform": {
+          "rotation": {
+            "yaw": -90,
+            "pitch": -2,
+            "roll": 0
+          },
+          "scale": {
+            "z": 1,
+            "x": 1,
+            "y": 1
+          },
+          "location": {
+            "z": 180,
+            "x": 6275.5,
+            "y": -12000
+          }
+        },
+        "bShowUI": false,
+        "annotations": {
+          "maxLabelDistance": 0,
+          "gridHeight": 0,
+          "gridSpacing": 0,
+          "classFilter": {
+            "refPath": ""
+          },
+          "gridExtent": 0,
+          "maxLabels": 0
+        }
+      }
+    },
+    {
+      "name": "departure",
+      "arguments": {
+        "captureTransform": {
+          "rotation": {
+            "yaw": 90,
+            "pitch": -2,
+            "roll": 0
+          },
+          "scale": {
+            "z": 1,
+            "x": 1,
+            "y": 1
+          },
+          "location": {
+            "z": 1300,
+            "x": 0.0,
+            "y": 4100.0
+          }
+        },
+        "bShowUI": false,
+        "annotations": {
+          "maxLabelDistance": 0,
+          "gridHeight": 0,
+          "gridSpacing": 0,
+          "classFilter": {
+            "refPath": ""
+          },
+          "gridExtent": 0,
+          "maxLabels": 0
+        }
+      }
+    },
+    {
+      "name": "cockpit-outward",
+      "arguments": {
+        "captureTransform": {
+          "rotation": {
+            "pitch": -8,
+            "yaw": 90,
+            "roll": 0
+          },
+          "scale": {
+            "z": 1,
+            "x": 1,
+            "y": 1
+          },
+          "location": {
+            "x": 6275.500152587891,
+            "y": -15480.622876485671,
+            "z": 217.11991219386474
+          }
+        },
+        "bShowUI": false,
+        "annotations": {
+          "maxLabelDistance": 0,
+          "gridHeight": 0,
+          "gridSpacing": 0,
+          "classFilter": {
+            "refPath": ""
+          },
+          "gridExtent": 0,
+          "maxLabels": 0
+        }
+      }
+    }
+  ]
+}

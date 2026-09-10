@@ -1,4 +1,5 @@
 #include "Journey/SeaplaneGangway.h"
+#include "Journey/SeaplaneIslandLayout.h"
 #include "Journey/SeaplaneGangwayMath.h"
 #include "Journey/SeaplaneGangwayPose.h"
 #include "Journey/SeaplaneJourneyAircraft.h"
@@ -64,7 +65,9 @@ FQuat ASeaplaneGangway::RotationAt(double Degrees)
 
 bool ASeaplaneGangway::ReadDefinition(FString& Reason) const
 {
-    const FTransform Pinned(FQuat::Identity,SourceHingeCm);
+    const bool bCompactIsland = GetWorld() && GetWorld()->GetOutermost()->GetName().EndsWith(TEXT("L_IslandJourney_V1"));
+    const FVector LayoutOffset(bCompactIsland ? SeaplaneIslandLayout::BerthTranslationXcm : 0.0, 0, 0);
+    const FTransform Pinned(FQuat::Identity,SourceHingeCm + LayoutOffset);
     if (!GetWorld()||!IsValid(Aircraft)||!IsValid(HingeRoot)||!IsValid(MovingRoot)||Aircraft->Gangway!=this||GetRootComponent()!=HingeRoot
         ||!SamePose(GetActorTransform(),Pinned)||!SamePose(GetActorTransform(),InitialHingeWorld)
         ||MovingRoot->GetAttachParent()!=HingeRoot)
