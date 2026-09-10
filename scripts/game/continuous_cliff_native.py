@@ -23,11 +23,11 @@ def bound_originals(p):
 def owned():return [a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if TAG in [str(t) for t in a.tags]]
 def verify(p,baseline):
     observed=O.observe(U,N);normal=copy.deepcopy(observed);actors=owned()
-    S.require(len(actors)==int(p['stage']=='PREVIEW'),'Declared preview ownership')
+    S.require(len(actors)==int(p['stage'] in ['PREVIEW','SAVED']),'Declared preview ownership')
     if actors:
         a=actors[0];c=a.static_mesh_component
         S.require(max(abs(x-y) for x,y in zip([a.get_actor_location().x,a.get_actor_location().y,a.get_actor_location().z],[0,-5700,0]))<.001 and max(abs(x-y) for x,y in zip([a.get_actor_scale3d().x,a.get_actor_scale3d().y,a.get_actor_scale3d().z],[.7,.7,1]))<.001,'Compact scene transform')
-        S.require(c.static_mesh.get_path_name()==PATH+'.'+NAME and c.get_collision_enabled()==U.CollisionEnabled.NO_COLLISION,'Render-only comparison')
+        S.require(c.static_mesh.get_path_name()==PATH+'.'+NAME and c.get_collision_enabled()==(U.CollisionEnabled.QUERY_AND_PHYSICS if p.get('collision_ready') else U.CollisionEnabled.NO_COLLISION),'Declared comparison collision')
         expected=DEST+'/MI_Continuous' if p.get('material_preview') else p.get('material','/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront')
         S.require(all(c.get_material(i).get_path_name()==expected+'.'+expected.rsplit('/',1)[1] for i in range(c.get_num_materials())),'Declared preview surface')
         normal['actors'].pop(a.get_path_name())
@@ -41,19 +41,34 @@ def verify(p,baseline):
     S.compare_world(normal,baseline,N.C)
     return observed
 def main(mode,run_id):
-    S.require(mode in ['INSPECT','IMPORT','READ','PREVIEW','CHECK','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
+    S.require(mode in ['INSPECT','IMPORT','READ','PREVIEW','CHECK','COLLISION_INSPECT','COLLISION_BIND','COLLISION_CHECK','SAVE','AUDIT','COST_BEACH','COST_CLOSE','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
     out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Preserve evidence');out.mkdir(parents=True)
     r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False,collision_accepted=False)
     try:
         p=S.read(PROFILE);baseline=json.loads(gzip.decompress((BASE/'world-after.json.gz').read_bytes()));pins=S.read(ROOT/p.get('protected_receipt','gates/mcp/lagoon-compact-fresh-audit-4/result.json'))['packages']
+        if p['stage']=='SAVED':pins=p['saved_packages']
         if mode=='PURGE_REJECTED':pins=S.read(BASE/'result.json')['packages']
         packages=A.packages();S.require(all(packages.get(k)==v for k,v in pins.items()),'Saved compact baseline unchanged')
         level=U.get_editor_subsystem(U.LevelEditorSubsystem)
         S.require(N.world(U).get_outermost().get_path_name()==S.MAP and not level.is_in_play_in_editor(),'Production editor without PIE')
         S.require(set(O.dirty_package_names(U))<=({S.MAP} if p['stage']=='PREVIEW' else set()),'Owned preview dirt only')
         F.world_file(out/'world-before.json.gz',verify(p,baseline))
+        if mode in ['COST_BEACH','COST_CLOSE']:
+            S.require(REV==7 and p.get('visual_selected'),'Reviewed jointed face required')
+            return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
-        if mode=='INSPECT':
+        if mode.startswith('COLLISION_'):
+            S.require(REV==7,'Reviewed jointed face only')
+            module('_jointed_collision','jointed_cliff_collision.py').operation(__import__('types').SimpleNamespace(S=S,N=N,F=F,ROOT=ROOT,SOURCE=SOURCE,NAME=NAME,owned=owned,module=module),mode,p,r,out)
+        elif mode=='SAVE':
+            S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')
+            S.require(level.save_current_level(),'Save integrated face map');p.update(stage='SAVED',save_pid=os.getpid(),saved_packages=A.packages());pins=p['saved_packages']
+        elif mode=='AUDIT':
+            S.require(p['stage']=='SAVED' and p['save_pid']!=os.getpid() and not O.dirty_package_names(U),'Fresh saved face required')
+            level.editor_set_game_view(True)
+            module('_jointed_collision','jointed_cliff_collision.py').operation(__import__('types').SimpleNamespace(S=S,N=N,F=F,ROOT=ROOT,SOURCE=SOURCE,NAME=NAME,owned=owned,module=module),'COLLISION_CHECK',p,r,out)
+            U.log('JOINTED_CLIFF_BUILD_VALIDITY_BEGIN '+run_id);U.SystemLibrary.execute_console_command(N.world(U),'DumpUnbuiltLightInteractions');U.log('JOINTED_CLIFF_BUILD_VALIDITY_END '+run_id)
+        elif mode=='INSPECT':
             S.require(p['stage']=='DEFINED' and not U.EditorAssetLibrary.does_asset_exist(PATH),'New destination')
             r['originals']=[dict(actor=c.get_owner().get_actor_label(),mesh=c.static_mesh.get_path_name(),facts=B.C.facts(c.static_mesh)) for c in originals()]
             p['stage']='INSPECTED';level.editor_set_game_view(True)
@@ -74,7 +89,7 @@ def main(mode,run_id):
             S.require(U.EditorAssetLibrary.save_loaded_asset(mesh,False),'Explicit unbound mesh save')
             p['stage']='IMPORTED'
         elif mode=='READ':
-            S.require(p['stage']=='IMPORTED','Read unbound candidate')
+            S.require(p['stage'] in ['IMPORTED','PREVIEW','SAVED'],'Read imported or verified scene candidate')
             mesh=U.load_asset(PATH);L=module('_bedding_read','cliff_lightmap_lods_native.py')
             r['readback']=L.read_lod(mesh,0,out,S,F,sub.get_num_uv_channels(mesh,0));r['readback']['uv_channels']=sub.get_num_uv_channels(mesh,0);p['readback']=str(out.relative_to(ROOT))
         elif mode=='PREVIEW':

@@ -1,0 +1,55 @@
+"""Unreal MCP: verify the added face's collision against independent source rays."""
+import math
+import unreal as U
+
+
+def operation(B,mode,p,r,out):
+    S,N,F=B.S,B.N,B.F
+    sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
+    actor=B.owned()[0];c=actor.static_mesh_component;mesh=c.static_mesh
+    I=B.module('_jointed_import','import_navigation_runtime.py')
+    body=mesh.get_editor_property('body_setup')
+    if mode=='COLLISION_INSPECT':
+        S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and not p.get('collision_ready'),'Reviewed render-only face')
+        r['collision_before']=dict(facts=I.common.collision_facts(mesh),profile=str(c.get_collision_profile_name()),double_sided=body.get_editor_property('double_sided_geometry'))
+        p['collision_inspected']=True
+    elif mode=='COLLISION_BIND':
+        S.require(p.get('collision_inspected') and not p.get('collision_ready'),'Inspect collision first')
+        body.set_editor_property('collision_trace_flag',U.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+        body.set_editor_property('double_sided_geometry',True)
+        for section in range(mesh.get_num_sections(0)):sub.enable_section_collision(mesh,True,0,section)
+        settings=sub.get_lod_build_settings(mesh,0);sub.set_lod_build_settings(mesh,0,settings)
+        S.require(U.EditorAssetLibrary.save_loaded_asset(mesh,False),'Save candidate collision explicitly')
+        c.modify();c.set_static_mesh(None);c.set_static_mesh(mesh)
+        c.set_editor_property('use_default_collision',False);c.set_collision_profile_name(U.Name('BlockAll'),True)
+        p['collision_ready']=True
+    elif mode=='COLLISION_CHECK':
+        S.require(p.get('collision_ready'),'Bound collision required')
+        facts=I.common.collision_facts(mesh)
+        S.require('USE_COMPLEX_AS_SIMPLE' in facts['complexity'].upper() and facts['simple_count']==0,'Exact complex static surface')
+        S.require(all(sub.is_section_collision_enabled(mesh,0,s) for s in range(mesh.get_num_sections(0))),'All collision sections enabled')
+        S.require(body.get_editor_property('double_sided_geometry'),'Double-sided open cliff surface')
+        manifest=S.read(B.ROOT/'gates/cliff-continuous/collision-rays7.json')
+        S.require(manifest['fbx_sha256']==S.sha(B.SOURCE/(B.NAME+'.fbx')),'Independent rays match verified source')
+        Q=B.module('_jointed_hit','probe_journey_spawn.py');world=N.world(U)
+        ignored=[a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if a!=actor]
+        r['rays']=[]
+        for profile in ['Pawn','PhysicsActor']:
+            for expected in manifest['rays']:
+                observed=Q.hit_record(U,U.SystemLibrary.line_trace_single_by_profile(world,U.Vector(*expected['start']),U.Vector(*expected['end']),U.Name(profile),False,ignored,U.DrawDebugTrace.NONE,False))
+                S.require(observed['blocking_hit']==expected['blocking_hit'],'Native/source collision hit agreement')
+                error=None
+                if expected['blocking_hit']:
+                    S.require(observed['component']==c.get_path_name(),'Owned face hit')
+                    error=math.dist(observed['impact_point_cm'],expected['point_cm']);S.require(error<.25,'Collision/render surface agreement within 2.5 mm')
+                r['rays'].append(dict(profile=profile,angle=expected['angle'],height_m=expected['height_m'],error_cm=error,hit=observed))
+        r['routes']=[]
+        for name,start,end,size,profile in [
+            ('beach-pier',[5575.5,-19000,211],[6110.5,-16200,211],[35,35,90],'Pawn'),
+            ('wall-approach',[6400,-18400,295],[8400,-17800,295],[35,35,90],'Pawn'),
+            ('departure',[0,-13274.336,1000],[0,76725.665,1000],[1750,250,1000],'PhysicsActor'),
+            ('taxi',[6275.5,-15570,1000],[0,-14000,1000],[700,650,500],'PhysicsActor')]:
+            observed=Q.hit_record(U,U.SystemLibrary.box_trace_single_by_profile(world,U.Vector(*start),U.Vector(*end),U.Vector(*size),U.Rotator(),U.Name(profile),False,ignored,U.DrawDebugTrace.NONE,False))
+            S.require(not observed['blocking_hit'],'Added face obstructs '+name);r['routes'].append(dict(name=name,hit=observed))
+        p['collision_verified']=True
+        r['collision_scope']='240 native ray comparisons, including misses, and four isolated added-collider route sweeps. Existing world/collision independently preserved; not a played or stereo journey.'
