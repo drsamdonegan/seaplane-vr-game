@@ -7,7 +7,7 @@ OUT=ROOT/'artifacts/environment/continuous-cliff-v1'
 
 def main(revision=1):
     global OUT
-    assert revision in [1,2,3]
+    assert revision in [1,2,3,4,5]
     OUT=ROOT/('artifacts/environment/continuous-cliff-v'+str(revision))
     assert not OUT.exists(),'Keep prior reviews'
     assert Path(bpy.data.filepath).resolve()==(ROOT/'artifacts/environment/cliff-structure-v8/CliffStructure.blend').resolve()
@@ -15,33 +15,38 @@ def main(revision=1):
     assert len(wall.data.polygons)==75451 and len(scan.data.polygons)==768962
     # Measured centreline in compact world metres. Arc length is Euclidean,
     # rather than the previous angle*100 chart approximation.
-    angles=np.radians(np.arange(-5,45.01,.25));radii=[]
+    angles=np.radians(np.arange(-5,44.51 if revision==5 else 45.01,.25));radii=[]
     for a in angles:
-        hit,p,n,f=wall.ray_cast(Vector((0,100,20)),Vector((math.cos(a),math.sin(a),0)),distance=300)
+        hit,p,n,f=wall.ray_cast(Vector((0,100,2.5 if revision==5 else 20)),Vector((math.cos(a),math.sin(a),0)),distance=300)
         assert hit,'Continuous measured wall required'
         radii.append(math.hypot(p.x,p.y-100)*.7)
     radii=np.array(radii);radii=np.convolve(np.pad(radii,8,mode='edge'),np.ones(17)/17,mode='valid')
     xy=radii[:,None]*np.stack((np.cos(angles),np.sin(angles)),axis=1)
     arc=np.r_[0,np.cumsum(np.linalg.norm(np.diff(xy,axis=0),axis=1))]
-    start=float(np.interp(math.radians(2),angles,arc));scale=3.2;xmin,xmax=-44.,-24.
+    start_angle=18 if revision>=4 else 2
+    start=float(np.interp(math.radians(start_angle),angles,arc));scale=2.5 if revision>=4 else 3.2
+    xmin,xmax=(-27.,-9.) if revision>=4 else (-44.,-24.)
+    bottom=3.8 if revision>=4 else .8
+    depth_scale=1.25 if revision>=4 else scale*(.4 if revision>=3 else 1)
+    anchor=3 if revision>=4 else 6
     assert start+(xmax-xmin)*scale<arc[-1]
     candidate=scan.copy();candidate.data=scan.data.copy();candidate.name='SM_ContinuousCliff_02B';bpy.context.scene.collection.objects.link(candidate)
     bm=bmesh.new();bm.from_mesh(candidate.data)
     for co,no in [((xmin,0,0),(1,0,0)),((xmax,0,0),(-1,0,0))]:
         bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=1e-6,plane_co=co,plane_no=no,clear_inner=True,clear_outer=False)
     if revision>=3:
-        bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=1e-6,plane_co=(0,0,.8),plane_no=(0,0,1),clear_inner=True,clear_outer=False)
+        bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=1e-6,plane_co=(0,0,bottom),plane_no=(0,0,1),clear_inner=True,clear_outer=False)
     bmesh.ops.triangulate(bm,faces=list(bm.faces));bm.to_mesh(candidate.data);bm.free()
     original=np.array([tuple(v.co) for v in candidate.data.vertices]);transformed=[]
     for x,y,z in original:
         s=start+(x-xmin)*scale;a=float(np.interp(s,arc,angles));r=float(np.interp(s,arc,radii))
-        # One uniform scale before bending; only the two cut ends bury into
-        # the existing wall over 3.2 m to hide the cropped scan boundary.
+        # Preserve the declared face/depth scales; bury the two cropped ends.
         edge=min(x-xmin,xmax-x);t=float(np.clip(edge,0,1));t=t*t*(3-2*t)
-        radial=(y-6)*scale*(.4 if revision>=3 else 1)-1.5
+        radial=(y-anchor)*depth_scale-(.8 if revision>=4 else 1.5)
         radial=radial*t+(max(radial,1.0))*(1-t)
         world_r=r+radial
-        transformed.append((world_r*math.cos(a)/.7,100+world_r*math.sin(a)/.7,z*scale-2))
+        height=(z-bottom)*scale+.5 if revision>=4 else z*scale-2
+        transformed.append((world_r*math.cos(a)/.7,100+world_r*math.sin(a)/.7,height))
     candidate.data.vertices.foreach_set('co',np.asarray(transformed).ravel())
     for key in ['custom_normal','sharp_edge']:
         attr=candidate.data.attributes.get(key)
@@ -69,7 +74,7 @@ def main(revision=1):
     bpy.context.scene.unit_settings.system='METRIC';bpy.context.scene.unit_settings.scale_length=.01
     fbx=out/'SM_ContinuousCliff_02B.fbx'
     bpy.ops.export_scene.fbx(filepath=str(fbx),use_selection=True,object_types={'MESH'},global_scale=1,apply_unit_scale=True,apply_scale_options='FBX_SCALE_UNITS',use_mesh_modifiers=False,mesh_smooth_type='FACE',use_tspace=True,add_leaf_bones=False,bake_anim=False,axis_forward='X',axis_up='Z',use_space_transform=False,bake_space_transform=False,path_mode='STRIP',embed_textures=False)
-    result=dict(winding_corrected=revision>=2,triangles=len(m.polygons),vertices=len(m.vertices),face_scale=scale,depth_scale=scale*(.4 if revision>=3 else 1),bottom_cut_source_z=.8 if revision>=3 else None,crop_x=[xmin,xmax],measured_arc_m=[start,start+(xmax-xmin)*scale],angles_degrees=[2,float(np.degrees(np.interp(start+(xmax-xmin)*scale,arc,angles)))],placement='Unbound continuous lower-wall overlay; original scene/collision untouched',fbx_sha256=hashlib.sha256(fbx.read_bytes()).hexdigest(),source_sha256=hashlib.sha256((OUT/'ContinuousCliff.blend').read_bytes()).hexdigest(),uv_channels=len(m.uv_layers),compact_transform=[.7,.7,1],bounds_source=[np.min(transformed,axis=0).tolist(),np.max(transformed,axis=0).tolist()])
+    result=dict(winding_corrected=revision>=2,triangles=len(m.polygons),vertices=len(m.vertices),face_scale=scale,depth_scale=depth_scale,bottom_cut_source_z=bottom if revision>=3 else None,crop_x=[xmin,xmax],measured_arc_m=[start,start+(xmax-xmin)*scale],angles_degrees=[start_angle,float(np.degrees(np.interp(start+(xmax-xmin)*scale,arc,angles)))],placement='Unbound continuous lower-wall overlay; original scene/collision untouched',fbx_sha256=hashlib.sha256(fbx.read_bytes()).hexdigest(),source_sha256=hashlib.sha256((OUT/'ContinuousCliff.blend').read_bytes()).hexdigest(),uv_channels=len(m.uv_layers),compact_transform=[.7,.7,1],bounds_source=[np.min(transformed,axis=0).tolist(),np.max(transformed,axis=0).tolist()])
     (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     bpy.ops.wm.open_mainfile(filepath=str(OUT/'ContinuousCliff.blend'),use_scripts=False,load_ui=False)
     return result

@@ -30,7 +30,7 @@ def main(run='cliff-structure-read-2',colour_run='cliff-structure-colors-1',outp
         if stage=='render':
             ne=float(np.abs(wanted[:,:,3:6]-observed[:,:,3:6]).max());assert ne<.02,ne;rows[stage]['normal_error']=ne
     result=dict(status='PASS',source_fbx_sha256=hashlib.sha256((source/'SM_ContinuousCliff_02B.fbx').read_bytes()).hexdigest(),readback=rb,checks=rows,
-                scope='Every source/render triangle, winding, position, corner normal, UV. Existing V3 material has no vertex-mask dependency; no tangent-space texture or collision acceptance.')
+                scope='Every source/render triangle, winding, position, corner normal and UV; no material appearance, tangent-space texture or collision acceptance.')
     out=ROOT/output;assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 

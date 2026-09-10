@@ -11,7 +11,7 @@ PROFILE=ROOT/'scripts/game/continuous_cliff_native.json'
 REV=json.loads(PROFILE.read_text()).get('revision',1)
 DEST='/Game/SeaplaneVR/Environment/ContinuousCliff_V'+str(REV)
 NAME='SM_ContinuousCliff_02B';PATH=DEST+'/'+NAME;TAG='continuous-cliff:'+str(REV)
-BASE=ROOT/'gates/mcp/lagoon-compact-fresh-audit-4'
+BASE=ROOT/json.loads(PROFILE.read_text()).get('baseline','gates/mcp/lagoon-compact-fresh-audit-4')
 SOURCE=ROOT/('artifacts/environment/continuous-cliff-v'+str(REV)+'/native-export')
 IDS=[127,128,129,130,227]
 def originals():
@@ -157,7 +157,7 @@ def main(mode,run_id):
             S.require(not O.dirty_package_names(U),'Clean restored scene')
         elif mode=='PURGE_REJECTED':
             S.require(p['stage']=='RESTORED' and not owned() and not O.dirty_package_names(U),'Restored production map required')
-            archive=S.read(ROOT/'gates/cliff-continuous/rejected-native-assets.json')
+            archive=S.read(ROOT/p.get('rollback_receipt','gates/cliff-continuous/rejected-native-assets.json'))
             S.require(S.sha(ROOT/archive['archive'])==archive['sha256'],'Verified rollback archive')
             declared={'/Game/'+name[:-7] for name in archive['packages']}
             for name,sha in archive['packages'].items():S.require(packages.get(name)==sha,'Unchanged rejected asset '+name)
@@ -169,7 +169,7 @@ def main(mode,run_id):
             order=sorted(declared,key=lambda x:(0 if '/SM_' in x else 1 if '/MI_' in x else 2,x))
             for asset in order:S.require(U.EditorAssetLibrary.delete_asset(asset),'Delete archived rejected asset '+asset)
             S.require(A.packages()==dict(pins,**p.get('production_packages',{})) and not O.dirty_package_names(U),'Exact original packages plus reviewed production material')
-            p.update(stage='PURGED',all_cliff_material_preview=False,protected_receipt='gates/mcp/lagoon-compact-fresh-audit-4/result.json',verdict='Continuous section rejected; original compact scene and packages restored, with only two selected production material assets retained.')
+            p.update(stage='PURGED',all_cliff_material_preview=False,protected_receipt=str((BASE/'result.json').relative_to(ROOT)),verdict='Continuous section rejected; protected saved scene and packages restored.')
         elif mode=='CLOSE':S.require(not O.dirty_package_names(U),'Clean editor required')
         F.world_file(out/'world-after.json.gz',verify(p,baseline))
         packages=A.packages();S.require(all(packages.get(k)==v for k,v in pins.items()),'All original packages preserved')
