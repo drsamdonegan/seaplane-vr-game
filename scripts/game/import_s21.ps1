@@ -5,8 +5,8 @@ param(
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $gameRoot = (Resolve-Path (Join-Path $here "..\..")).Path
-$siblingRoot = (Resolve-Path (Join-Path $gameRoot "..\Seaplanes")).Path
 $config = Get-Content -LiteralPath (Join-Path $here "env.json") -Raw | ConvertFrom-Json
+$siblingRoot = (Resolve-Path -LiteralPath $config.seaplanes).Path
 $commandlet = Join-Path $config.ue "Binaries\Win64\UnrealEditor-Cmd.exe"
 $pythonScript = Join-Path $here "import_s21.py"
 $harnessScript = $MyInvocation.MyCommand.Path

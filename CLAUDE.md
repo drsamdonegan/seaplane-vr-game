@@ -4,14 +4,20 @@
 
 Production world source: the accepted Blender bundle in this repo (D-G2). Unreal is the only
 playable runtime, confirmed by the user on 2026-09-05; Blender may author assets as needed.
-Use Blender MCP and Unreal MCP for asset/scene changes. ../Seaplanes retains historical Unity
-work and shared art/tools/docs; no Unity runtime is required. scripts/game is the active runtime
+Use Blender MCP and Unreal MCP for asset/scene changes. Historical Unity work is archived in
+artifacts/retired-repositories; no Unity runtime is required. scripts/game is the active runtime
 pipeline; scripts/unity_bridge is historical look-dev.
 
-Authority: ../Seaplanes/docs/goals/GAME-PLAN.md owns product/tracks/gates/exits/stop;
+Authority: docs/goals/GAME-PLAN.md owns product/tracks/gates/exits/stop;
 GAME-RUNBOOK.md owns exact order/commands/verification/caps/fallbacks; GAME-STATE.md owns live
 queue/ownership/evidence. docs/PSVR2_UNREAL_IMPLEMENTATION_PLAN.md owns runtime contracts;
 its old phase order is superseded. Old stills queues are backlogs, not work orders.
+
+The user retired the sibling Seaplanes repository on 2026-09-10. All active planning is now
+under docs/goals here. legacy/Seaplanes retains the historical look tools and references used
+by the diagnostic scripts; scripts/game/env.json points there. The verified retirement ZIP
+preserves the old repository, Git history and unsaved files, excluding its generated Library.
+The historical two-repository paths below are historical records, not current instructions.
 
 User outcome: a high-quality island and lagoon, beach/pier movement, boarding and realistic
 Sense cockpit operation to fly out of the lagoon and return. The seven reference photos are

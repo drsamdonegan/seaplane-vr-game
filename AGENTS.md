@@ -15,4 +15,4 @@
 
 ## Project orientation
 
-This repo is one half of a two-repository project — the world is generated in `../Seaplanes` and only rendered here. Read `CLAUDE.md` in this directory first; it explains the seam, the load-bearing pipeline order in `scripts/unity_bridge/`, and where the traps and the work queue live.
+Read `CLAUDE.md` first. This repository owns the production Blender source and Unreal runtime; `scripts/game` is the active pipeline. `docs/goals/GAME-PLAN.md`, `GAME-RUNBOOK.md` and `GAME-STATE.md` own the plan, execution order and current queue. The sibling Unity repository is retired and archived under `artifacts/retired-repositories`; preserved historical look tools live in `legacy/Seaplanes`. Do not run the retired `scripts/unity_bridge` world builders.

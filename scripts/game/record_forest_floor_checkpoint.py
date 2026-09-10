@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 ROOT=Path(__file__).resolve().parents[2]
-SHARED=ROOT.parent/'Seaplanes/docs/goals'
+SHARED=ROOT/'docs/goals'
 
 def insert_after_title(path,text):
     data=path.read_bytes();marker=b'\n';idx=data.index(marker)+1

@@ -1,0 +1,2147 @@
+# GAME-STATE — the source of truth for what to do next
+
+**Repository consolidation — 2026-09-10:** This file is now authoritative in `seaplane-vr-game/docs/goals`. The user authorized retirement of the sibling Unity repository. Its original Git history, files and unsaved planning state are preserved in the verified retirement ZIP. Old cross-repository paths and `G/` references below are historical; `G/` means this main repository. Continue with Blender MCP / Unreal MCP and `scripts/game`.
+
+**Current cleanup:** Native cache compression has recovered working space. The saved compact lagoon/material checkpoint remains `267ef985`; the incomplete `limestone-bedded-1` archive is rejected and the compact launcher package is preserved. Automatic deletion was blocked despite explicit authorization. `tools/maintenance/Free-WorkspaceSpace.ps1` is prepared for user-run removal of the backed-up sibling repository, old playtest packages and two worktree compiler caches. Dirty worktrees and the main project are preserved. Next environment step: fix the incomplete-archive checker, rebuild/startup the saved material, then continue natural cliff geometry. Full AAA remains incomplete; no headset prerequisite.
+
+
+**Current limestone bedding checkpoint — 2026-09-10 (supersedes historical status below):** Main `267ef985` saves the compact lagoon with `CliffMaterialFinish_V7` on 128 cliff/cave components. Selected material adds clearer sedimentary beds with 4m world-facing planar projections and preserves prior horizontal ledge/roof shading. Same 514 actors; 1546 native packages; map SHA `2ec96434e74bc5ef45f7379a514d56caf358087f4998e2a766adecf3bd173462`. Fresh Unreal11780 verifies all world state except declared material bindings, clean packages and zero unbuilt lighting interactions; all eight compact player views inspected. Three paired mono editor comparisons give beach GPU changes −0.046..+0.089ms and close-cliff +0.052..+0.207ms. Sparse 53-frame approach is not stereo/continuous-video evidence. Three CoastalCliff04 section trials were rejected: reversed winding, intrusive apron/overhang, then unnatural broad recess after base trim/depth compression. All three shapes removed; 13 trial assets archived locally and purged through Unreal MCP. Only the two selected material assets remain. Audit `G/docs/audits/2026-09-10-limestone-bedding-material` retains 105 hashed evidence payloads. All authoring/build processes are closed. Package limestone-bedded-1 is rejected: disk full (0 bytes free). Native exit0 and PASS receipt were false assurance; direct comparison with51staged files found missing game UCAS and onnxruntime.dll. No startup or launcher change. Automatic policy blocked cache deletion; compression failed without space. Next: free disk space, fix archive completeness validation, rebuild/startup/update launchers, then correct broad cliff terraces and recesses. Coarse canopy and water boundaries remain lower-priority defects. Full AAA goal remains active/incomplete; physical testing is user-reported complete, and full cliff authorization persists without cap/headset approval blockers. Preserve 0.7XY terrain, −57mY translation, full-size berth/aircraft and current routes/controls.
+
+**Current broad-cliff continuation — 2026-09-10:** Three actual Unreal bedding geometry trials and one matching material trial were rejected and fully restored. Source1 produced black chipped slots; source2 too smooth; corrected-sign source3 still pitted/regular. Exact native183,987triangle/3UV/normal checks passed but do not imply visual acceptance. Five trial assets archived with verified hashes, then deleted through UnrealMCP after checking external references. Fresh15656 verifies original514actor world and complete1544package set unchanged; map fbd1165ac952444085394e29725eccf69e19de696186a36cd9f523f032a35280. Current compact package source/cook/archive recheck passes; both launchers unchanged. No Unreal/Blender/game/VR/build process remains. RTX3070/8GiB reverified. Audit G/docs/audits/2026-09-10-cliff-bedding; native profile PURGED. Full goal remains active/incomplete; user physical testing completion accepted and cliff authorization persists. Next: fit/review a continuous natural cliff section from the newly downloaded CC0 CoastalCliff04 source, G/artifacts/environment/coastal-cliff-04-source. Source MCP renders inspected,86.77m wide/11m high,LOD0 1,537,429triangles; large fallen blocks and low height require careful section choice. Preserve proportions and use measured arc length; do not repeat height-field tuning, vertically stretch a low scan across the entire tall wall, or scatter repeated outcrops. It is source preparation only, not a native improvement yet. Preserve compact terrain0.7XY/-57mY and full-size berth translation−23.895m, current routes/controls/package.
+
+
+**Current smaller-lagoon work — 2026-09-10:** User explicitly requests a cosier lagoon and authorizes dimensions. Saved native candidate4 reduces terrain horizontal footprint to70% each axis while retaining height; translates full-size berth/pier/start/recovery together23.895m west. This centres the smaller entrance on the existing flight lane. Prior3layout variants restored after clearance/contact failures; no cap blocker. Same514actors,1544packages, original1540non-map packages unchanged, three new far-offshore seabed derivatives. MapSHA fbd1165ac952444085394e29725eccf69e19de696186a36cd9f523f032a35280. Native35m-wide900m departure sweep clear,111bed samples allhit/min6.2297m,152pierground samplescontinuous/max6.6845cmrise. New runtime layout pins compiled successfully442.57s; focused GangwayMath and MooringBinding pass. Fresh16124 passes full-world/native bed/route audits and three fresh views; all100gameplay component world poses and attached local poses independently preserved. Main aa47a9d1 saves source/assets. Current archive G/gates/journey-package/build-lagoon-compact-1/archive/Windows built409.54s/native0; strict source/cook/archive checks pass after startup21120. Runtime0f773d4c... starts1explorer/1aircraft/7switches/3handles and correctly lowered translated gangway. Both launcher selectors now point to it; dry-run busy[]. All Unreal/Blender/game/build processes are closed. Next: improve broader limestone forms on this smaller scene. Use G/scripts/game/lagoon_compact_views.json and fresh compact world evidence; old cliff source coordinates now render through0.7XYscale/-57mYtranslation. FullAAA remains incomplete, especially broad terraces. G/docs/audits/2026-09-10-compact-lagoon.
+
+
+**Current limestone continuation — 2026-09-10:** User amendment above historical notes removes cliff-cap and physical-headset blockers. Material review3 selected after6reviews:128cliff/cave components, same514actors and preserved geometry/collision/controls/light. Reviews1/2/4/5/6rejected/restored. Saved native map now uses CliffMaterialFinish_V3; all extra material assets retained unbound. Audit G/docs/audits/2026-09-10-limestone-material. Current playable archive is G/gates/journey-package/build-build-limestone-material3-1/archive/Windows; both launchers select it. Build168.06s/native0,1569cooked headers,51archivefiles/2,239,756,979bytes; complete source/cook/archive check passes after startup. Runtime55968354... unchanged, readiness1explorer/1aircraft/7switches/3handles passes. Source-only physical-relief-v1 was rejected after neutral-clay review for rounded melted forms; it was never imported. Blender18460 and fresh Unreal14844 are closed. Fresh selected material3 audit passes514actors/1541packages clean, map3aa840fb..., with53sparse camera-motion captures (0/26/52inspected). Main0d74fa0a commits the selected material, amended brief, source assets and309hashed audit payloads. Build and startup are complete; no Unreal/Blender/game/build process owns the GPU. Brief authorization persists; the full goal remains active/incomplete. Next work is a visibly different solution for broader cliff forms, not another capped-material permission request or physical headset prerequisite. Broader terraces and overall AAA remain incomplete. Continue actual cliff correction without asking for another cap/headset approval.
+
+
+**User authorization supersedes prior blocker — 2026-09-10:** User reports physicalPSVR2testing done and says to ignore that dependency. User explicitly authorizes changing the brief as necessary to fix limestone cliffs. Prior cliff caps remain historical counters, not blockers; no repeated permission request is needed for this continuation. Preserve gameplay, matching collision, controls and rollback checkpoints, critically review each actual Unreal change, reject regressions and change approach when needed. Current task resumes material contrast/repetition correction on saved source8; broader cliff correction follows visible evidence. User-reported headset completion is not invented numerical performance evidence. Updated G/docs/AAA_ENVIRONMENT_CONTINUATION_PROMPT.md takes precedence over old blocked/cap/headset instructions.
+
+
+**Goal blocked audit — 2026-09-10:** Same unresolved cliff-cap constraint verified across three consecutive goal turns: saved/package checkpoint (eecc411b/a6ecf950), contrast diagnosis with explicit extension request (c0e2e286), and current live-state recheck. Structural native3/3, original projection source3/native2PARKED, full scan source6/6PARKED; no approval response or authorized new visual revision. No live Unreal/Blender/game/build process exists to wait on. Goal marked blocked, not complete. Resume requires resolution of the pending three-review material extension; physical headset interaction is also required for PSVR2 acceptance. Preserve the current build, exact saved geometry/collision, all parked budgets and controls fixes. No further repeated status-only continuation.
+
+
+**Current continuation dependency — 2026-09-10:** Saved/package checkpoint above remains authoritative; all GPU authoring/game processes are closed. User question pending for three additional material-only native reviews, because the explicit cliff native3/3cap is exhausted. No new art trial or cap reset. Read-only source/shader comparison identifies additive albedo lift compressing luminance contrast5.513:1to1.844:1; next permitted material review should preserve source contrast on the same saved geometry/collision. Windows probe sees both Sense controllers and SteamVR OpenXR, no matching headset device; no VR readiness/tracking claim. Proposal/probe/contrast evidence in G/docs/audits/2026-09-10-cliff-structure/continuation. Full goal remains active/incomplete; do not relabel this diagnosis as art delivery.
+
+
+**Current packaged cliff checkpoint — 2026-09-10:** G eecc411b plus package audit delivers build-cliff-structure8-1/archive/Windows. BuildCookRun140.67s/native0; complete source/cook/archive check passes after desktop startup,1565cooked package headers (3newV8meshes),51archivefiles/2,195,530,386bytes. Runtime55968354... unchanged controls/no-overlay baseline; startup readiness passes, not gameplay/PSVR2. Both launcher selectors choose current cliff build; dry-run passes. No Unreal/Blender/game/build GPU owner remains. Saved map a105ce33...;514actors/1524packages clean/fresh, zero unbuilt lights/primitives. The23repeated outcrops and nearby broad shelf are removed, but masonry-like texture, wider terraces, water/foliage and close performance remain inadequate. Structural native3/3PARKED, source8/9; overlay6/6, C-L1 and pier3/3 unchanged. Next unresolved work is realistic limestone surface/wider cliff forms under the brief's explicit cap constraints, plus physical PSVR2/current journey/stereo/performance. No new art trial or headset acceptance is implied by packaging. See G/docs/audits/2026-09-10-cliff-structure.
+
+
+**Current cliff checkpoint — 2026-09-10:** G main eecc411b saves the continuous source8 beach-facing wall and matching traversal/physical collision after cleanupff909e2d removed23repeated outcrops. Fresh9372:514actors/1524packages clean, zero unbuilt lights/primitives, five clean actual views inspected. Original limestone material remains; source8 removes the nearby dark shelf/source7teeth but repeating texture and wider terraces still failAAA. Native source/render/collision/corridor checks pass; paired mono close cost+0.261..+0.273ms, total15.645..15.719ms (not PSVR2acceptance). Sparse7.60m camera move reviewed at three samples, not player/stereo proof. Audit G/docs/audits/2026-09-10-cliff-structure. Structural source8/9,native3/3PARKED; no fourth aesthetic revision. Source/collision integration did not reset any cap. Unreal9372closed; no Blender/game owner. Building immutable current archive build-cliff-structure8-1 next; old environment-finish archive preserved. Physicalheadset/current journey/targetmemory/fullAAA remain open.
+
+
+**Current cliff integration — 2026-09-10:** Unreal9416 exclusively owns GPU; Blender11568 closed clean. Source8 selected as a bounded geometric improvement after five actual Unreal views: broad dark shelf and source7 saw-tooth edges removed; masonry-like texture and wider regular walls still fail AAA. Structural source8/9 and native3/3; no fourth visual revision. Same candidate resumed after collision authoring (not a new art attempt). New physical collider76710triangles preserves9208outside faces and108seam vertices;17996independent core samples max0.109m versus previous2.457m, seam retains pre-existing mismatch. Native source/render geometry matches exactly for both query315783tri and physical76710tri;24positive collision rays and2isolated affected-collider route sweeps pass. Preview remains unsaved pending paired mono cost, motion and fresh-load checks. Repeated23outcrops remain disabled in committed cleanupff909e2d. Current package predates cliff changes; physical PSVR2/fullAAA remain unproven.
+
+
+**Active work - realistic limestone faces:** Saved cleanup removes23 repeated outcrops (three scan groups), including their collision. Fresh18188 verifies513actors/1516packages clean, all1515non-map packages and all other captured world state preserved, zero unbuilt interactions. Three matched and three fresh views inspected; smooth terraces, masonry-like texture and dark bands still fail realism. Audit G/docs/audits/2026-09-10-cliff-cleanup. Current immutable build-environment-finish-1 predates this new art; headset acceptance remains pending. Full goal is incomplete.
+
+**Current ownership - 2026-09-10:** Unreal11800 exclusively owns the GPU, with source8 in an unsaved final structural preview. All315783native source/render triangles and3UVchannels match transport; zero position error, normal component error0.003937, alpha mask error0.003922. Source8 preserves483seam vertices/54556outside faces, softens the saw-tooth discontinuities, and uses the existing limestone material. Source8/9 and native3/3; no further native visual revision is authorized under this structural budget. Inspect five held views, then either complete collision/route/cost/persistence for this candidate or restore it. Source7 and its failed material remain saved/unbound; its restored cleanup world is513actors/1521packages, mapSHA9ebebf0a5a8895f80fc8c54594531079045a07633f939ecb3b4d2c09db4d4ac3. C-L1, pier, other parked caps and the full AAA/physical-headset criteria remain unchanged.
+
+**Current saved pier:** Fresh2052 validates513actors/1516packages clean, zero unbuilt interactions, all25 source/render/colour payloads identical to the reviewed candidate. MapSHA678cb4359f5767e9b6faef916449b4f5e54d1d707bf311780946b481251faf0d. Fourteen new render-only section/bearer meshes preserve7,992 close triangles and remove distant plank-gap dots; all1501previous non-map packages, physical/query deck, gangway, controls and aircraft remain unchanged. Complete captured-world equality differs only by a verified process address inside identical white sun colour. Three matched views, two fresh views and sparse33.7m mono approach captures inspected; this is not player collision traversal or stereo acceptance. Beach pairedGPU-0.024..+0.048ms/+27draws, closepier-0.041..+0.019ms/+23draws; close shadowpass+0.096..+0.294ms. Audit G/docs/audits/2026-09-10-pier-distance retains543 evidence payloads plus exact world comparison. The lighting fallback below is preserved.
+
+**Saved lighting fallback:** Sun and Sky are Movable, with unchanged intensities/direction/exposure/fog/materials and preserved effective shadow distance120000cm. Fresh8108 validates499actors/1502packages clean, all1501non-map hashes unchanged, zero unbuilt lights/primitives. MapSHA378c9e699e880f4c458e3c9b2d9545008462425f5fa2e2585e5d0248fb36637c. Ten matched before/after views and two fresh views inspected: cockpit readability improves; broad dark cliff bands, terraces/patch joins and underwater rectangles remain. Mono beach GPU+0.031–0.069ms/+31draws; aerial-0.059–+0.011ms/-14draws. Whole aerial17.149–17.185ms is not PSVR2/native90 acceptance. Audit G/docs/audits/2026-09-10-lighting-fallback retains154 SHA-verified evidence files. Bake terminal resource/exit/config restoration facts remain in G/gates/lighting-bake/cl1-current-map-1/outcome.json and audit.
+
+**Accepted pre-bake checkpoint:** Main6cbf2aa follows scanned integration23cd161a. DeepOcean mobility-only correction saved/fresh11408, all1501non-map package hashes preserved;499actors/1502packages,mapSHA24b9923deb0392e5cbe51e90ec6c92a16d6e1f00a2c2eb8fb74ba199d11e0a16. Audit G/docs/audits/2026-09-10-deep-ocean-lighting,62-file39.71MiB verified evidence. Final native inventory:203static lighting receivers/166meshes, all channels/resolutions valid,358runtime LOD mappings total459.1914Mipix; both sea layers Movable, sky unlit,5lighting volumes, unchanged globalSun/Sky/exposure/materials. Nominal coefficient-pair full-mip storage612.255/1224.510MiB before atlas capacity/other layers; actual streaming, baked image and PSVR2 remain unproved. G/gates/lightmap-allocation/final-prebake-readiness.json and scripts/game/lighting_bake_readiness.json carry current state.
+
+**Scanned preparation preserved:** Main23cd161a retains all12original LOD surfaces/882418LOD0 triangles, exact native basis/UV0/colour absence, new lighting/guard channels, minimum4.4376texels/m/4pxpadding. Fixed3108collision rays exact after fresh load. Beach GPU+0.1142–0.149ms, aerial-0.0896–0.0594ms, zero added draws, mono only. Nine images reviewed without new regression. Named three-mesh8192base exception and aggregate/streaming limits in RUNBOOK/audit. First FBX rounding failure retained and corrected through UnrealMCP-dispatched encoding plus native UV restoration; no gate relaxed. G/docs/audits/2026-09-09-scanned-lighting contains519-file1022.15MiB verified evidence.
+
+**Current combined package:** G/gates/journey-package/build-environment-finish-1/archive/Windows passes BuildCookRun142.70s/native0 and strict unchanged source/cook/archive provenance:1564cooked packages,9maps,27input packages,3teleport dependencies,14newpiermeshes,51archivefiles/2,180,987,412bytes. Single desktop startup passes explorer/aircraft/cockpit readiness, no native errors; executable5596835450d7c23f4edf28fac52016ddcf3ea3bbaccdf6b21789a20392c81dc matches cockpit-fit. Both PSVR2selectors now choose this archive; dry-run passes. Current host probe: SteamVR OpenXR selected, two Sense controllers, no HMD detected. No headset session launched. Audit G/docs/audits/2026-09-10-combined-environment-package.
+
+**Next / exact dependency:** Physical PSVR2 journey, moving stereo, target performance/memory and visual review require the connected headset and user interaction; a concise readiness question is pending in the environment task. Current startup is not a pass of the parked interactive observer or any gameplay campaign. Remaining boarding/gangway attempts require fresh fixture/provenance and real foreground conditions before launch; no blind retry. Regular cliff terraces/dark bands/patch joins and underwater rectangles still fail the brief. Preserve all exhausted caps; no AAA completion claim or relabelled art attempt.
+
+**Combined candidate source — 2026-09-09:** Environment main now contains controls commits f95595e3/18524d28/611b99ba/702b50d3 as 464275be/85751a97/69a728df/0612b4c3. Source matched the controls branch exactly after those picks; no Content or renderer config changed. Additional source commit eaab7308 migrates the existing boarding/gangway harness to permanently hidden prompts and fresh gameplay diagnostics, retaining all physical/input/fade/obstruction checks. The native obstruction assertion requires a diagnostic sequence newer than the mapped press and the actual inserted component path, so a no-op cannot pass. Source review, editor build and focused HandsDrivePhysics, FlightGuide and PromptLifecycle tests pass; tests-1 has zero failures and one unrelated HTTP warning. Rendered-client harness execution remains pending its existing caps. The current editor/source includes the controls fixes; the fresh production review and integrated pier repair above supersede the earlier queue. The preserved no-prompts-1 package remains in the isolated playtest checkout and lacks current environment art. Current combined package, moving stereo, user visual/journey approval and spec 6.5 performance remain unproven (High VRAM target <= 6 GiB, Medium <= 4 GiB under spec 12.7). See G/docs/vr/PSVR2_NO_PROMPTS.md.
+
+
+**Current native beach lightmap pilot — 2026-09-09:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-09-beach-lightmap-native/README.md). Saved unbound four-LOD beach pilot,UV2/provisional2048base. All source/render FBX checks and direct production surface preservation pass; native overlap/collapse/padding checks pass at2048/1024/512/256, minimum area densities4.976/2.473/1.215/0.583explicit. Fresh44116 verifies identical payloads,368actors/1311packages clean,then closes; original1310packages unchanged. Next remaining pier/shore/cliff UV and importance/VLM preparation, starting with invalid pier layouts. Allocation exceptions,cliff strategy,bake/fullAAA/current package/actualPSVR2acceptance remain open. No bake/art cycle consumed; C-L1 one remaining and parked caps unchanged. Earlier next steps below are historical.
+
+
+**Current beach lightmap source — 2026-09-09:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-09-beach-lightmap-source/README.md). Blender MCP four-LOD UV2 derivative verified: no overlap/collapse, four-pixel padding at provisional2048/1024/512/256, all188source objects preserved, all FBX payloads/source normals exact. Native import and production allocation remain pending; no production changes. Next unbound beach import/readback through Unreal MCP, then save/fresh verification. Cliff allocation review rejects naive P05 rollout and blind spatial partitioning; density gate and >1024 exception requirements remain. Importance/VLM coverage, pier UVs, whole-scene budget and bake remain open. Unreal34916 and Blender20304 closed clean. C-L1 one remaining; all parked caps/fullAAA/current packaging/actualPSVR2acceptance remain open. Earlier next steps below are historical.
+
+
+**Current four-LOD cliff lightmap pilot — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-cliff-lightmap-lods/README.md). Saved unbound four-LOD pilot with authored UV2 and corrected source build settings; fresh33908 validates all payloads,368actors/1310packages clean,then closes. Native Lightmass halves each LOD map: provisional8192base yields8192/4096/2048/1024 with minimum area densities20.529/14.463/7.883/4.356 and full overlap/padding passes. Allocation is NOT memory/VR/bake accepted. Next whole-environment allocation/memory/texture-limit review before adoption or wider preparation; retain density gate. Importer future authored-LOD defaults fixed. Prior raw tangent discrepancy is one undefined LOD0 source tangent with valid production-identical fallback; all defined bases pass. No bake/art-cycle reset; C-L1 one remains,all parked caps/fullAAA/current package/PSVR2acceptance remain open. Earlier next steps below are historical.
+
+
+**Current cliff lightmap native pilot — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-cliff-lightmap-native/README.md). Saved one unbound LOD0 asset,channel2/res2048; native full overlap/padding and area density5.132texels/m pass. Exact production render basis and original UV0/UV1 preserved; raw FBX tangent mismatch is pre-existing and remains recorded FAIL. Fresh38760 confirms identical payloads,368actors/1310packages clean,then closes. Next Blender MCP preparation of three lower LOD UV channels and native import with explicit build-setting correction: current production LOD1–3 regenerate UVs/normals/tangents and lose full UV precision. Production cliff unchanged. One C-L1 bake remains; all parked caps,fullAAA,current package and PSVR2acceptance remain open. Earlier next steps below are historical.
+
+
+**Current cliff lightmap source — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-cliff-lightmap-source/README.md). UV-only v4/export-v2 LOD0 pilot passes full source overlap, four-pixel padding and FBX production-basis checks;2048 minimum area density5.138texels/m, directional3.750. Original geometry/UV0/UV1 preserved. Rejected v1–v3 and first export retained. Next Unreal MCP unbound import/readback, then all lower-LOD and other affected asset UV/density preparation before production adoption. No new bake; C-L1 one remaining, EF8parked3/3 and all caps unchanged. Blender46428 closed clean. Production scene/lighting unchanged; AAA/current package/actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
+**Current lightmap UV preflight — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-lightmap-preflight/README.md). Read41meshes/1,701,377triangles unchanged. Five lightmap layouts exceed0..1; three pier meshes have collapsedUVfaces. InteriorCliff02_A occupies only0.14189summedUVarea for21398m2; current resolution4 is inadequate. Density-derived2048–16384figures are provisional P05 diagnostics, not allocation/minimum-density/overlap acceptance. Next Blender MCP UV-only derivative of InteriorCliff02_A preserving positions/topology/UV0/normals/originalUV1; improve packing/density and verify native before rollout. Invalid pier UVs need separate lightmap channels; foliage policy remains to check. Two retired L_Island bake attempts counted conservatively against C-L1cap3: one remaining; no current bake or EF8 reset. Editor47120 closed368actors/1309packages unchanged clean. FullAAA/current package/actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
+**Current lighting build-readiness audit — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-lighting-readiness/README.md). Native Sun has92unbuilt primitives across41meshes, including beach/cliffs/rocks; all92effective lightmap resolutions are4.10affected unique meshes have onlyUV0. D-G3/P1.C baked indirect requirement remains unfinished. Next current-scene density/UV preflight and bake preparation through MCP; preserve source geometry/materialUV0/normals/routes, validate foliage volume and water exclusion. Original C-L1 cap3 retained; reconcile past attempts before dispatch, no bake attempted here and no EF8 reset. Correct production map is L_IslandJourney_V1. Native19480 closes with368actors/1309packages unchanged clean. FullAAA/current package/actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
+**Current rock normal-map diagnosis — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-rock-normal-map/README.md). Temporary flat normals on39rock components remove detail but do not cure broad darkness; restored and deleted both unsaved diagnostic materials. Actual GeometryScript render bitangents match source across8LODs, zero opposed corners/max0.462degree; prior ProcMesh flip flag is unsuitable for handedness. Native GI method0/forward1/staticLighting1/forceNoPrecomputedfalse; production MapBuildData read unavailable, so no proof of absent bake. Next inspect unbuilt-light interactions and actual lightmap/build-data readiness through supported editor diagnostics; no fourth EF8/intensity trial. Editor44064 closed with368actors/1309packages unchanged clean. Original normal maps and all prior caps remain. FullAAA/current package/actualPSVR2journey open. Earlier next steps below are historical.
+
+
+**Current shore-rock LOD correction — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-rock-lod-correction/README.md). Corrected six lower-LOD build settings in two saved shore meshes; importer now preserves source normals/tangents/full UV precision for every LOD. Fresh45972 confirms all8LODs source-correspondent: position0cm, normal/tangent component<0.004, UV<3e-8, matching winding;368actors/1309packages clean. Only2meshpackages changed; map unchanged. Broad darkness persists; this is an integration correction, not a new art variation or AAA pass. EF8 staysPARKED3/3 and prior caps remain. Next verify normal-map contribution via a temporary flat-normal control and source/native tangent handedness. FullAAA/current package/actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
+**Current beach shading diagnosis — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-rock-shading/README.md). Native Slate viewport Unlit is now verified by UI readback and images: rock base colour is readable; shading substantially darkens faces. Final EF8 intensity1-to3 comparison rejected for pale sand/cliffs and unresolved contrast; baseline restored, EF8 PARKED3/3. Native44420 closes with368actors/1309packages unchanged and clean. Next inspect rock normals/tangents and normal-map contribution with source/native evidence; no fourth lighting trial or fresh relabelled campaign. FullAAA/current packaging/actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
+**Current beach lighting diagnosis — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-lighting/README.md). EF8 lower-hemisphere fill comparison rejected and fully restored; total2/3 visual cycles. Cliff undersides lift but rock darkness remains. Attempted console unlit diagnostic is INVALID: images remain lit; no albedo inference. Native43864 closes with all368actors/1309packages unchanged and clean. Next discover and verify native viewport view-mode control before a valid unlit/material diagnosis. Preserve saved beach gravel, terrain, routes, background forest and all prior caps. FullAAA/current packaging/actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
+**Current beach contact checkpoint — 2026-09-08:** [gravel extension audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-gravel-extension/README.md). Saved gravel coverage at the 24 new cliff-foot rocks; existing gravel study source1/native2 of cap3. Three comparative and two fresh views show improved contacts, not AAA acceptance. Fresh41204 verifies368actors/1309packages clean; mapSHA c58a5186455bb8b9e7fa6b9186b382475ba76fcbca92ae7f1431c6e3b1c478a4. Base-pass increase0.002–0.011ms, zero added draws in mono desktop A/B; no stereo90 claim. Editors closed.
+
+Next inspect beach-height lighting, ambient fill and exposure before selecting a correction for dark rock faces; check existing runbook budgets and preserve all parked caps, terrain, rock poses, routes and forest. Larger cliff repetition, fullAAA, current packaging and actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
+**Current beach/cliff-foot checkpoint — 2026-09-08:** [talus audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-talus/README.md). Added 24 existing shore-rock instances in three landward banks; EF11 total source/native2/3. Fixed and verified a positional Rotator import error before grading the source-matched views. 24 collision positives and both isolated new-rock corridor sweeps pass; added base-pass0.074–0.103ms, shadow0.353–0.644ms, +20 draws; mono whole8.233–8.344ms, no stereo90 claim. Fresh46444 verifies368actors/1307packages clean and two views confirm persistence; mapSHA f6d8bfa36a6c8dc1805e386cfea14d2671b89235d456b4bcf064086ad10fbf0b. All non-map packages unchanged. Editors closed. Dry beach near dock measures22–26m, so island shrink is not justified.
+
+Next inspect and extend the existing beach-gravel contact study at the new rocks (its source/native1/3 remains available). Preserve all39 shore rocks, terrain, routes and prior caps. FullAAA, larger cliff repetition/dark rock palette, current packaging and actualPSVR2journey remain open. Earlier next steps below are historical.
+
+
+**Current beach-stone native checkpoint — 2026-09-08:** [native audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-stone-native/README.md). Pilot rejected after two native comparisons; source/native 3/2, PARKED. Six unbound candidate assets retained; all original 1,301 packages and 344-actor world restored unchanged, no dirty assets or map save. Editor 40536 closed. Next inspect broad beach composition and cliff-to-beach transition with measured route/flight constraints before a distinct proposal. Small isolated patches do not resolve the broad empty beach or regular cliff shelves. All older caps, full AAA, current packaging and actual PSVR2 journey acceptance remain open. Earlier next steps below are historical.
+
+
+**Current beach-stone checkpoint — 2026-09-08 19:40 Sydney:** [source audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-stone-source/README.md). One ground-conformed pilot is ready for native preflight: source3/3, native0/3,19,999/5,999/1,500triangles, actor[6500,-18400,0]cm. Final source is beach-stone-patch-conformed-v2; use export-v4 only. Final source reopens clean; FBX topology/position/UV/colour and<0.05degree normal-angle checks pass after fixing opposing smooth normals. Native scene remains unchanged. Earlier export revisions and failures are retained. Blender39468 is closed.
+
+Next inspect the clean latest native baseline and empty destination, import/verify the three LODs and source textures, compile a current-CoastSand/stone blend using vertex colour R, and preview one pilot through Unreal MCP. Check native buffer/mask fidelity, sand contacts, held near/far views, dock/departure sweeps and GPU cost before saving; no wider scatter or fourth source trial. scripts/game/beach_stone_patch.json owns this bounded pilot. Full AAA, complete current package and actual PSVR2 acceptance remain open. Previous next-step statements below are historical.
+
+
+**Current environment checkpoint — 2026-09-08 19:12 Sydney:** [beach contact audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-contact/README.md). Native inspection and held close view rule out the suspected wetness-height integration fault: water z=0, wetness connected to beach colour/roughness, several sampled wet bands3.3–4.9m along world Y, and smooth close contact. No retuning, save or production change;344actors/1301packages preserved, editor44780 closed normally19:08:24. Capped water/sand studies stay closed.
+
+Next prepare a small ground-conforming beach-stone pilot from inspected CC0 Sand Rocks Small01 (Rob Tuytel/Rico Cilliers). Source is4.6266m wide, one connected sand/stone patch; supplied LODs run739469→92432triangles, so reduce and verify source shape/UVs and blend ground edges before a native trial. No authored candidate yet. Keep walking/boarding/takeoff clearances and current accepted gravel1/1. Blender37552 is stopped after the review returns to the original unchanged publisher file; its opening dirty=true is recorded, not claimed clean. Cliff material3/2 and structural3/0 remain parked; forest remains background. Full AAA/packaging/actualPSVR2 acceptance remain open. Earlier next-step entries below are historical.
+
+
+**Current environment checkpoint — 2026-09-08 18:55 Sydney:** [structural audit](../../../seaplane-vr-game/docs/audits/2026-09-08-cliff-structure/README.md). Base-wall structural study is PARKED at source3/3, native0/3. Trial1 folds faces; trial2's safe displacement is visually insufficient; trial3 preserves the connected seam but produces rounded relief, not convincing fractured limestone. All are rejected before native import. Original accepted terrain, production map and runtime remain unchanged; saved derivatives reopen clean. Earlier material3/2, scanned-wall3/0, heightfield and cladding caps remain closed. Grove remains reasonable background; beach/cliff quality is still below AAA.
+
+Next inspect the native beach-to-water contact from the saved beach and pier views: measure shoreline heights, current wetness coverage and water rendering before defining a candidate. Existing sand wetness controls already specify70cm top/fade, so diagnose the actual cause of the abrupt visible edge. Do not reset capped sand-base/water-absorption studies. Accepted beach-gravel source/native1/3 remains intact. Full PSVR2 journey, current combined package and actual headset acceptance remain open. Blender helper38616 was stopped after accepted-source clean reopen; no active authoring session remains. Older next-step statements below are historical.
+
+
+**Current checkpoint — 2026-09-08 18:27 Sydney (supersedes earlier next-step entries):** Native cliff cycle 2 rejected; production restored. The slope blend removes diagonal ledge marks but makes the backing wall flat and pale beside scanned patches. Broad regular shelves and patch joins remain below the requested AAA quality. Source cycles stay 3/3 and native cycles 2/3; park this material study without spending the remaining trial on unchanged tuning. All prior scan, cladding and heightfield caps remain closed.
+
+Unreal MCP preparation compiles the candidate with 8 samplers, 1582 pixel instructions and 357 vertex instructions. Four matched baseline/candidate views were reviewed. RESTORE and CLOSE pass with the original 1,295 package hashes and world bindings preserved, no dirty assets and no map save. Four V2 candidate packages and two earlier V1 packages are retained unbound for reproducibility. Editor 39376 exits normally at 18:27:14 Sydney. No runtime cost or physical headset acceptance is claimed. Main's already completed 21 focused audio-enabled tests remain the latest code validation.
+
+Next: read-only Blender MCP diagnosis of the base cliff profile from the beach and pier, with neutral clay views and measured rim, waterline and walking-route constraints. Determine whether one continuous beach-facing wall section can lose the regular stair profile while preserving the accepted boundary and collision contracts. Document a distinct structural proposal before starting any new geometry campaign; do not relabel earlier capped overlay trials. Keep the grove as reasonable background and focus on beach/cliff quality.
+
+
+**Controls integrated; final cliff source blend ready — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-cliff-slope-source/README.md). Mainbc3097b0 merges audio/control through2d1f7102 cleanly, source equal; build27actions PASS873.03s;21focused tests with audio enabled PASS, zero failures/warnings/skips. No new main headset/package acceptance. Generated irregular limestone source baked through Blender MCP to2048base/approximate OpenGLnormal. Source2 full replacement loses bedding; source3 slope/patch blend retains stratified faces and eroded ledges, selected only for native comparison. Exact geometry hashes preserved; CliffSlope.blend SHA cdbc0e1345dd72651fdeb6bf6361ce1ac8e87fb972c9ed5934dd7e5de990a398 saved/reopened clean. Blender44360 stopped; no authoring process. Source cap3/3 reached, native1/3; next implement/inspect native slope candidate and cycle2 held views, cost/save/fresh only if improved. No fourth source variation. Original production world/material remains restored; two unused native candidate assets retained. Forest work deferred; fullAAA/PSVR2 journey and prior caps remain open.
+
+**Cliff native projection cycle1 rejected/restored — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-cliff-native/README.md). Native material compiles with world-aligned colour/normals and preserved tint/depth chain; two isolated assets created, no map save. Four held comparisons sharpen detail but show diagonal ledge bedding and persistent masonry repetition/regular shelves; insufficient overall improvement. RESTORE/CLOSE pass with all original1,295 package hashes, world, foliage and bindings preserved; two unbound candidate materials retained,1,297 packages total. Editor17200 exits. Source/native cycles1/3 each; no runtime-cost or production-save gate claimed. Next source revision must address ledge material content and repetition before another native cycle; do not repeat unchanged mapping/strength tweaks. Controls completed audio/control73eaac39 with evidence2d1f7102 in isolated branch, not yet merged; plan coordinated integration/build/tests. No headset running; GPU returned by controls before this native comparison. Forest detail deferred; old cliff caps remain closed.
+
+**Cliff source colour comparison — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-cliff-source/README.md). Blender MCP compares two-axis and three-axis mapping on all five unchanged production cliff meshes, four held renders. Tile19.0114m/tint/light match, normal maps disabled for colour isolation. Three-axis mapping reduces ledge stretching/ghosting but repetitive texture and regular shelves remain; no AAA/native parity claim. Source cycle1/3, native visual0/3. Derivative CliffProjection.blend saved/reopened clean, SHA564670c7eb80b31732e249cfbefa9c768533137032abcf7813b71d5bcdf2d821; original source unchanged, positions/topology verified. Blender40236 stopped after clean save; GPU handed to controls task for focused audio/flight tests at17:31Sydney. Wait for returned handoff before native material comparison. Forest detail deferred; prior cliff caps unchanged.
+
+**Main validation and cliff inspection passed — 2026-09-08:** [receipt](../../../seaplane-vr-game/docs/audits/2026-09-08-main-handoff/README.md). Main's rebuilt modules pass17/17 Journey and PromptLifecycle tests, zero failures/warnings/skips. Native editor45864 confirms the reviewed controls constructor adds only CockpitControls to the prior observed world; every other field and all1,295 native package hashes remain preserved. Current cliff graph inspection passes, confirms the projection/normal concern, and creates no art candidate. Native CLOSE passes and editor exits normally17:21:10Sydney. GPU released for Blender MCP source-material review on existing cliff geometry. Source/native visual cycles remain0/3; forest detail stays deferred. Earlier pending-test/editor statements below are historical.
+
+**GPU handoff and remote save — 2026-09-08:** The user ended the floor-reset-1 headset test; controls closed renderer46372 normally and bootstrap39440 exited. This task independently finds no SeaplaneVR processes and claims the GPU for main focused tests, then cliff inspection and coordinated Blender material review. GitHub main is verified equal local G7fb901cb, including all saved environment assets, the controls merge, build evidence and companion repository bundle through S05bdf17. An initial GH008 rejection was resolved by explicitly uploading the checksum-verified updated70MB bundle; the retry passed. Main focused Journey plus PromptLifecycle tests are now running in session91307 (editor37896); results are pending. No cliff candidate or visual cycle has been used. Earlier statements below about an active headset/upload are historical.
+
+**Current visual priority — 2026-09-08:** The user expects little time among the trees. Keep the grove reasonable as background and direct art work to AAA beach and lagoon cliffs, judged from walking, pier and aircraft views. Further forest planting and close-grove/fade work are deferred; performance and the full Unreal/PSVR2 goal remain open.
+
+**Main editor rebuild passed — 2026-09-08:** G source4eb2c0f9 builds61/61 actions, native2030.65s, finished16:39:06Sydney. [Build receipt and module fingerprints](../../../seaplane-vr-game/docs/audits/2026-09-08-main-editor-build/README.md) retain25C4305 and1C4996 warnings. Controls branch17focused tests are independently read as passing; main's newly built modules still require focused checks after headset handoff. No editor/automation/Blender session opened; no native art change. Live test39440/46372 remains preserved. Main Git/LFS upload is still active; verify it before any follow-up checkpoint push. The next art operation remains cliff INSPECT after focused checks and GPU release, source/native cycles0/3.
+
+**Cliff projection preparation — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-cliff-projection/README.md). The original shader uses A/B as XZ/YZ projection directions; matching textures are intentional, not evidence of a binding fault. Native RockWorldScale implies a19.01m mapping period, not a measured source scale. Prior graph/code expose stretched ledges and a normal-basis concern; a new read-only native inspection is prepared but not executed. No cliff candidate or new art cycle yet. Both authoring launchers now refuse to start over a live SeaplaneVR process; live refusal checks passed. Controls owns the GPU for the current replacement headset test. After verified release: native graph inspection, Blender MCP material review on existing cliff geometry, bounded beach/pier comparisons, cost and saved persistence only after visible improvement. Keep forest work deferred and old cliff caps closed.
+
+**Beach gravel transitions saved — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-beach-detail/README.md). Blender MCP reviews a measured 3 m coastal gravel source; Unreal MCP blends it around fifteen existing shore rocks. One beach material binding and five new assets are saved, source/native cycle 1/3. Five matched views improve close ground detail; three fresh views confirm persistence. Fresh editor 44988 verifies 344 actors, 1,295 package hashes, clean assets and all foliage policies. All 1,289 previous non-map packages and six unrelated edits remain unchanged. Added base-pass cost is 0.159–0.161 ms with no extra draw calls; this is a desktop measurement, not headset acceptance. The wider beach, cliff repetition/joins, water and aircraft still need substantial work. Next: inspect the main cliff material projection and source scale; both rock colour channels currently use the same generated limestone image, and both normal channels use the same normal. Use that evidence to define a backing-material correction, preserving routes and existing geometry while retaining all parked cladding/scan/heightfield caps. Do not repeat the completed beach comparisons or return to forest detailing.
+
+
+**Low shrubs and ferns saved — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-understory/README.md). Blender MCP prepares four shrub and four fern variants; Unreal MCP saves 24 shrubs and 56 ferns in eight groups across five patches. Source cycle 1/3, native cycle 1/3. Six matched views show improved close vegetation; two obstructed distant grove views are excluded. All 16 native mesh levels pass position/topology/UV/normal correspondence, both materials compile, and fresh editor 41964 verifies 344 actors and 1,290 packages clean. All 1,270 previous non-map packages, routes, tree/grass policies and six unrelated edits remain intact. Map SHA256: `493c1bd078e49e2cb244efc5d85371bdac55561f3193d1d8c5b36b38135764dc`. Twelve 240-frame visibility controls measure added grove GPU cost of 0.015/0.144/0.204 ms; shore +0.008/+0.226/-0.112 ms. Whole-scene GPU time is 18.803–18.863 ms in the grove and 8.326–8.610 ms at the shore on RTX 3070/D3D11 SM5/mono; native 90 Hz and stereo remain open. Original sources remain intact; both editors exit normally, last 09/08/26 14:26:20 Sydney. 233 payloads totaling 142,841,918 bytes are archived and hash-verified. Whole environment remains below AAA: broader forest, limestone, ground transitions, water motion and aircraft/cockpit still need work. Current combined package and full PSVR2 journey remain open. Next: improve the rock-to-sand ground transitions around the three shrub patches with a bounded native material/contact study. Inspect current surface bindings and root/contact views first; preserve existing plants, terrain, collision and walking/boarding routes. Then review moving plant readability and fade before wider planting. Keep understory source/native cycles at 1/3, floor cycles at 2/3 and all prior canopy/cliff caps; do not repeat passing import, timing or fresh checks unchanged.
+
+
+**Forest floor and root contacts saved — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-forest-floor/README.md). Blender MCP identifies the grove's untreated RearRidge surface, previews a 2.3m scanned leaf-litter tile, and blends the existing crown's pale ground skirt below local12cm. Unreal MCP prepares six assets and changes only four terrain material slots plus the existing64-crown trunk slot. Source2/3, native2/3; first native preview is too pale because the16-bit sRGB PNG is imported as RGBA16 linear. Explicit8-bit sRGB conversion preserves decoded source colour within max0.002517/mean0.000328; second native preview improves detail and root contacts across eight held views. Two preparation API failures are retained and corrected before scene mutation. Twelve240-frame material A/B captures give added close-grove GPU medians0.1725/0.2959/0.14085ms; plateau +0.26525/-0.08090/+0.07830ms. Whole candidate17.344–17.488ms grove,8.182–8.465ms plateau, RTX3070/D3D11SM5/mono; no native90/stereo claim. Saved map a60cdfbe50a5a20456764d0e1a635f068260d0aac8f80992ee48c90faecd7d4a,336actors/1271packages; all1264previous non-map bytes, geometry/collision/routes, tree poses/LODs/foliage shading and six unrelated edits remain intact. Fresh25876 verifies the saved world, materials, texture settings and all bytes clean. Original terrain/crown sources unchanged. Coarse forest, limestone joins, undergrowth, lighting/water motion, aircraft/cockpit and AAA/current combined package/fullPSVR2journey remain open. Next independent environment item: varied low understory and natural ground transitions in the shore-to-pier/rim views, using a reviewed licensed small shrub/ground plant source before native placement; preserve routes and measure added cost. Prior canopy and cliff caps remain closed; no unchanged floor retune, fourth canopy render, broad crown rollout or repeated passing audit.
+
+
+*Read `GAME-PLAN.md` first. Update this file after every item, before starting the next. This
+file, not the conversation, is the memory across sessions and compaction.*
+
+ACTIVE: root01a08190 / task 01a08190-2661-7253-975b-068f6b20dcb2, 2026-09-09T01:12+10:00, owns environment continuation in G/main and S/GAME-STATE after verifying prior environment owner idle. GPU handoff received 2026-09-09 10:07 Sydney; combined build and focused tests precede native authoring. No new visual or bake cycle yet. The current top checkpoint supersedes older queues and PIDs. Preserve all parked caps and the full AAA/playable/PSVR2 goal.
+
+Beach gravel commit: G `e1d5c567`. Archive: 126 payloads / 153,185,628 bytes; ZIP `96ac598d82ea1706d3ecbac2b996fd055c527ac48d2a213fbbac813123412948`. Final fresh editor closes normally at 15:01:16 Sydney.
+
+Understory commit: G `cda428b6`. Archive: 233 payloads / 142,841,918 bytes; ZIP `588b7ac8e528d6a0b3ef142a438932ec813943a5b3a5489cb63512fa5b7b4b20`. Fresh saved map and normal editor shutdown verified at 14:26:20 Sydney.
+
+Forest floor commit: G `5c47d505`. Archive: 229 payloads / 899,808,843 bytes; ZIP `4142bd87f1801ade457c2314683c410b3cfbe2ea757af47cecb3d91036f94fa8`. Both Unreal editors exited normally, last at 13:34:17 Sydney. No engine is left open.
+
+Checkpoint commits: G `fe2193f7` (saved grove distance policy and audit).
+
+Far-canopy audit commit: G `22b3984e`. Archive: 154 payloads / 169,079,325 bytes; ZIP `23e85de82fa56f352104c728bf02c7e2aae4868de6cba0befe9651e84c8a7fec`. Both Unreal editors exited normally; last at 12:39:19 Sydney.
+
+**Distant canopy trial closed — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-crown-far/README.md). Blender source cycle 2/3 rejects five intersecting projection cards (848 triangles). Unreal native cycle 3/3 uses the installed hemisphere baker on copied materials/mesh, preserving exact render buffers for four near levels and appending an eight-triangle far level. Three matched distant baselines and eight candidate views expose pale/washed-out crowns at 250/500m and overhead; reject without cost/motion acceptance. The output-path repair and retained empty LOD sections are recorded. MCP restores the saved grove/scale0.2 and all 336 observations; nine generated assets are byte-archived, checked for external referencers and removed. All 1,265 production packages, renderer configuration, six unrelated edits and 136 installed plugin files remain unchanged. No fourth native canopy trial or cap reset. Next independent environment item: forest-floor material scale/variation and trunk contacts on the existing terrain; inspect bindings and Blender UV/geometry, preserve roots/collision/routes, then a bounded material/ground-cover study with player/wide review and cost only if visually improved. Broader forest replacement, cliffs, AAA, current combined packaging and complete PSVR2 journey remain open.
+
+**Coastal grove distance policy saved — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-crown-distance/README.md). Nativecycle2/3 changes only the64-crown HISM LOD distance scale1→0.2. Source1/3, geometry/material/source bytes unchanged. Installed5.8.2 source/currentbounds predict old57/125/309m transitions; forced-last control supports earlier transitions, then forcedLOD restores0. Eight held views and12reviewed frames from52 moving captures30.46–180m preserve close detail/distant silhouette with less pale noise. Initial30m view is partly occluded by original coarse foliage; no continuous/stereo claim. Paired240-frame visibility costs drop from6.32–6.37ms to1.4945/1.58415/1.5186ms; whole scene15.749–15.851ms on RTX3070/D3D11SM5/screen100. Different editor processes, same held80m protocol; no wholeforest/native90 acceptance. Fresh46224 explicitly verifies0.200000003 and all other HISM LOD policies,336observed actors/1265packages clean, all1264non-map bytes and six unrelated edits preserved. Mapfceb7845b4f60204334854f1fa3263f6574b6e10c29bcbcea95b7581a7b4f666. Both editors normal exit, last11:41:46Sydney.229payloads/214420937bytes archived, ZIP5044440f65c4a928f9610c24cdddeda87479693c1445c67cad5e3a18739be0f4. Next preserve near geometry and scale0.2; use Blender MCP to prepare a substantially cheaper far-canopy representation because currentLOD3 still has29328triangles. Source-baked silhouette/depth/overhead coverage should permit far lower geometry cost. Review source before the remaining third native cycle, then native far held/moving views and cost before any broader forest replacement. No reset of broadleaf source/native counters or prior parked pine/cliff caps. No repeat of passing policy/source/import/readback/fresh checks unchanged. AAA/current combined package/PSVR2fulljourney remain open.
+
+**Coastal broadleaf grove saved — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-broadleaf-forest/README.md). Blender MCP source1/3 and serial Unreal MCP native1/3 save64 original-tree replacements around [8000,-23000]cm, preserving roots/quaternions/heights, saved64pines, routes and other scene fields. Four native render geometry/UV/normal/role checks PASS; fourteen prepared assets,336actors/1265packages, all1250previous non-map bytes and six unrelated edits preserved. Map26476ddfa8451beb9dcd5fa486e64826f291b3d2786846f5847908ec73b6a763. Eight native comparisons improve textured branching trunks/individual leaves; overhead remains noisy/pale with tiled ground and original small trees. Fresh44892 checks all saved observations/native bytes clean, and two fresh views confirm appearance. Six240-frame visible/hidden captures at80m measure6.375/6.320/6.364ms incremental GPU, whole scene20.610–20.639ms, RTX3070/D3D11SM5 editor. This is too expensive for broad rollout; no stereo/native90 or full-forest claim. Full restoration passes; three Unreal editors close normally, last11:04:31Sydney. Blender38512 explicitly stopped after saved/clean inspection. Initial source-specific scale guard failure preserved; independent planner enforces original native height, oldpine gate unchanged. Next preserve near geometry and prepare a cheaper distant representation under remaining source/native cycles, guided by current LOD/screen-size facts. Review held80m/far moving silhouette and temporal noise, then incremental GPU cost; actual per-instance selected LOD is not yet identified. No repeat of passing source/import/buffer/fresh campaigns unchanged; prior pine/scanned-wall/limestone caps stay parked. AAA/current combined package/full PSVR2 journey remain open.
+
+**Scanned east-wall source campaign closed — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-scanned-wall-source/README.md). Three Blender MCP source attempts are rejected: full Coastal01 contour stretch distorts, intact five-mass assembly is buried, final seven-mass upright assembly leaves separate slabs and open joins. Backing-hidden null identifies burial/gaps. Source3/3 PARKED; native0/3, no export/import/scene mutation. 95 payloads/234739513bytes archived and hash-verified, including original Rock Face01/02 files and maps, saved blends, eleven source images, raw failures and helpers. Rock review/assembly saves retain dirty=true; scoped geometry/UV/normal/transform/camera reopen equality is recorded without a clean-state or full-graph claim. Native map22c926bb/config6edc2cba/current335actors1251packages and six unrelated edits preserved. Next qualify an independent forest representation that improves original coarse crowns while preserving prior pine/EF3 caps. Source silhouette and density first, then bounded native held-view/cost review with current roots/routes. No fourth scanned-wall trial; the cliff outcome remains open.
+
+**Limestone source studies closed — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-limestone-source/README.md). Blender MCP44128 inspects the current EF7 source and licensed Coastal Cliff01. A separate connected42x27m Rock06 surface study has140868vertices/280200triangles. V1 has repeated texture/mottling; V2 has smooth regular bands; V3 still resembles constructed stone. All three are rejected, source cap3/3 PARKED, zero native visual cycles/imports. Ten source images are reviewed, including the initial exposure-3 preview and its explicit daylight correction. The final study is saved/clean; exact owned background Blender44128 stopped09:23:35Sydney. 56 payloads/144632749bytes archived, including three blends, scanned surface maps, scripts, requests/results and pinned CC0 provenance. Current EF7 source, map22c926bb, shadow config6edc2cba and six unrelated edits preserved. No Unreal launched during these studies. This is rejected source evidence, not delivered art. Next evaluate a complete scanned cliff representation whose large forms remain real geometry. The inspected Coastal Cliff01 may supply relief, but its92m-wide/10m-high aspect and dominant undercuts require a coherent whole-wall design. Review a small source example with corner, shore and ridge joins; define any collision/root migration before a native replacement. Do not make a fourth procedural heightfield study, retune the parked cladding or flat edge extensions, or repeat completed shadow/substrate cost controls. Keep the current world until source quality and held native player/wide views improve it. Then address the coarse forest. Use Blender MCP and serial Unreal MCP; preserve existing source/native caps.
+
+**Shadow policy saved and fresh-verified — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-shadow-policy/README.md). r.Shadow.LODDistanceFactor.CascadeScale=1 reduces paired boarding whole-scene GPU medians by 2.985/2.964/2.947 ms (about 23%); candidate 10.009–10.062 ms on RTX3070/D3D11/SM5 monoscopic editor, screen percentage100. Six matched views preserve close/wide shadow shape and two fresh views confirm appearance. Forest shadow controls attribute 4.478–4.526 ms to 18,303 original instances and 0.949–1.069 ms to 64 corrected pines; these separate effects are not additive. All335 actor observations/1251 Content bytes/six unrelated edits preserved; only the sun Color memory address is normalized across processes. Config SHA6edc2cba849373e82f5c195aee5755ffccfd054e3a2672cf5846d29c74e4b69f; map22c926bb5fae946448db231c44fb07e2b9c009d87a236d0933910f3fe00c77dc unchanged. Fresh40716 loads the setting automatically; both editors close normally, last08:50:10Sydney. 154 raw payloads archived, including initial truncated/locked CSV failures. Visual policy1/3 saved partial. AAA/moving cascade transitions/stereo/native90/current combined package/full PSVR2 journey remain open. Next author a coherent limestone surface in Blender MCP, using the current EF7 shell and measured scan joins as source constraints. Inspect the source, define a continuous geological representation with irregular strata and relief, and review a small textured source section before any native replacement. This must address the underlying surface; the parked cladding and flat edge-extension approaches remain closed. Preserve shore/boarding/departure clearance, collision and vegetation grounding; record any required source migration before mutation. Once a source candidate is credible, import through serial Unreal MCP, review held player and wide views, and save only visible improvement with fresh persistence. Maximum three native visual cycles for a documented independent solution. Then address the coarse forest. Do not repeat completed shadow/substrate timing or unchanged persistence campaigns.
+
+**Shore cost/motion complete — 2026-09-08:** [shore cost audit](../../../seaplane-vr-game/docs/audits/2026-09-08-shore-cost/README.md): At the pier, corrected-minus-previous GPU median differences are +0.077/+0.030/+0.016 ms; at boarding +0.019/-0.026/+0.031 ms. Corrected whole-scene medians are 8.698-8.761 ms and 12.921-12.958 ms respectively. Boarding ShadowDepths is about 10.3 ms. RTX3070/D3D11/SM5 monoscopic editor, screen percentage 100; no native 90 Hz/stereo acceptance. A successful 53-image camera sequence retains the continuous shore finish but exposes uniform water, repeated cliffs and simplified aircraft. Initial camera precision failure is excluded; constructed-native-pose readback passes unchanged tolerance. Two cost runs were not repeated. All 335 actor observations, 1,251 native package bytes and six unrelated edits remain unchanged; no visual cycle used. Map 22c926bb5fae946448db231c44fb07e2b9c009d87a236d0933910f3fe00c77dc. Editor 25404 exits normally at 08:03:04 Sydney. Next inspect the directional-light cascade policy and native shadow-casting component groups at boarding through Unreal MCP. Then run a bounded same-view shadow attribution control with full restoration of bindings, shadow flags, camera, Game View, CVars and package bytes. The 10.3 ms ShadowDepths measurement identifies a pass, not a responsible actor. Use that evidence to define the larger cliff/canopy source redesign while preserving nearby contact shadows and all parked visual caps. Do not repeat the completed substrate comparisons or camera sequence.
+
+**Shore material continuity saved — 2026-09-08:** [Shore continuity audit](../../../seaplane-vr-game/docs/audits/2026-09-08-shore-continuity/README.md): The angular lagoon colour patches are corrected. A native water-hidden control exposed the beach/seabed material border; four adjoining substrate components now reuse existing MI_CoastSand. Six matched close/wide views and three fresh views show a continuous finish. Fresh editor 9996 verifies 335 actors, zero dirty packages and all 1,251 packages; only the map changes, with all 1,250 non-map bytes and six unrelated edits preserved. No new assets, water shader, geometry, physics, cockpit or control changes. Map 22c926bb5fae946448db231c44fb07e2b9c009d87a236d0933910f3fe00c77dc. Both owned editors exited normally. Binding correction cycle 1/3; EF1 depth absorption remains closed 3/3. AAA, moving stereo/native 90, current combined packaging and full PSVR2 journey remain open. Next measure the four corrected substrate bindings' incremental GPU cost at held pier/boarding views and review the shore in motion. Use bounded serial Unreal MCP original/corrected comparisons, preserving and restoring current bindings, camera, Game View, CVars and every package byte. Shader statistics of 1,398 pixel instructions, 357 vertex instructions and 11 samplers are not frame timing. Refresh water diagnostic material scope before broader native null-mode acceptance. Do not repeat successful seam/binding/persistence work. Then address the larger cliff/canopy visual gaps with an independently evidenced solution; preserve parked caps.
+
+**Aircraft fittings saved — 2026-09-08:** [Aircraft fittings audit](../../../seaplane-vr-game/docs/audits/2026-09-08-aircraft-fittings/README.md): Thirteen aircraft render fittings now have shaped supports and mounts, paired float braces, dark float finish, wood propeller finish and a thin framed windscreen. Blender MCP source/export and serial Unreal MCP import/material/scene checks pass. Cycle 1/3 is saved and fresh-verified: 335 actors / 1,251 packages, zero dirty packages, all 1,233 previous non-map bytes and six unrelated edits preserved. Revised source has 13,772 triangles; native positions/UVs are exact and rendered normal error is at most 0.0039371. Only thirteen mesh/material assignments change; physics, cockpit, controls, pivots, traversal and gangway observations are unchanged. This is a partial visual improvement; the aircraft and whole environment remain below AAA. Map 1a5befb783bf10af39c4c3de4a9312f1500879652cbae355da0c93a610e051f1. Fresh editor40460 exited normally at07:07:22Sydney. Next diagnose the hard-edged water colour patches around the pier/aircraft. Inspect current material/depth inputs, surface geometry and bindings through Unreal MCP, then use one bounded control to establish the cause before editing. Preserve the physical water provider, wave/MPC parity, saved art and boarding contracts. Define any correction and its maximum three visual cycles before mutation; save only improved held player views and verify persistence. Keep fittings/red finish 1/3, EF6 pier 2/3 and finalforest/EF3/EF4/EF10 parked 3/3. Do not repeat successful source/import/readback/fresh campaigns unchanged.
+
+**Aircraft exterior saved — 2026-09-08:** [Aircraft exterior audit](../../../seaplane-vr-game/docs/audits/2026-09-08-aircraft-exterior/README.md): nine red render parts now have shared 4K paint, panel seams, fasteners and roughness variation. Cycle1/3 is saved and fresh-verified with 335 actors / 1,234 packages and zero dirty packages. All 1,220 previous non-map bytes and six unrelated edits are preserved. Original vertices/pivots are exact; six old triangulations differ and identity remains FAIL, with separate sampled surface evidence below 0.017339 cm. Prepared-source/native topology, UVs and normals pass unchanged limits. Physics, cockpit, controls, traversal and gangway observations are unchanged. The change is a modest close-range improvement; basic unpainted fittings and overall silhouette remain simplified. AAA/stereo/native90/current combined package/full PSVR2 journey remain open. Map e0087e166818f35cfa41911bf6d58fa717785edb45be3c584a7f9f6eb25f31b7. Fresh editor 45624 exited normally at 06:22:43 Sydney after exceeding the initial 20-second close observation. Next inspect current PropHub, floats, struts/pylon and windscreen against the accepted Blender source and native material/geometry facts. Define one coherent construction/material candidate before edits, at most 3 native visual cycles. Preserve collision, mass/inertia, control pivots, interaction anchors, cockpit and boarding. Use Blender MCP and serial Unreal MCP; require source/bounds/material correspondence, held pier/boarding/exterior views, visible improvement before save and fresh persistence. Do not repeat the successful painted-source/import/readback/fresh campaign. Keep the red-finish cap 1/3, EF6 pier 2/3 and finalforest/EF3/EF4/EF10 parked 3/3. Larger cliff/canopy/water gaps remain open.
+
+**Pier structure saved — EF6 cycle2/3:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-pier-structure/README.md). Blender MCP authors posts/cross-beams/stringers/knee braces/fasteners; one new native mesh has3LODs2,672/1,456/624triangles and reuses existing wood/metal. Six matched native views show clearer construction; two final fresh views confirm appearance. Geometry stays below114cm within fixed deck footprint; original walking/query/physics and six gangway bindings preserved. Source export1 normal drift is corrected with exact custom corner normals; all native positions/UVs/roles/winding pass, rendered normal error<=.003935. Serialized FBX sRGB colours match8bit storage; no source-linear float identity claim. First native colour getter unavailable; public Geometry Script copies succeed. Fresh1 catches default collision inheritance; explicit NoCollision profile repair persists in fresh41264 with335complete world observations/zero dirty/all1221package hashes. Two repair comparisons first rejected the intended profile/response changes; raw failures and executed helpers retained, no visual cap increment.1219prior non-map bytes/six unrelated files preserved. Final map65755ca518497f7a0beef9c929f9c0b0e0027d1e7895b7f539c362992c05932e.166payloads archived/hash-verified. Old pier mutation tool is superseded by pier_structure.json; no unchanged source/import/fresh campaign rerun. Next inspect aircraft exterior/source and define cosmetic improvement scope preserving physics, control pivots, anchors and boarding. AAA/stereo/native90/current combined package/full journey remain open.
+
+**Final canopy trial closed — PARKED3/3 (pier queue below subsequently completed):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-pine-forest-final/README.md). Seven held views/48native30–180m samples show detached distant foliage patches and weak silhouettes. Candidate64-group GPU contribution improves to1.070/1.101/1.082ms versus historical1.724/1.734/1.803ms, but appearance rejects it. Serial MCP restores oldmesh/tint/poses and saves; fresh38416 passes complete334world observations, clean state and zero rejected-mesh referencers.1219non-map bytes unchanged, total1220; restored map53383d973a6fa25e238084d533f26390f61ffef9ddf217f3ca59fddcedc19354. Both editors exit normally.180payloads archived/hash-verified. Guards close new trial mutations; no cap reset or broad rollout. Next EF6 pier structure/detail second candidate; preserve walk/boarding contracts. Whole AAA/stereo/native90/current package/full journey remain open.
+
+**Historical distant pine native preparation (final trial supersedes its queue):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-pine-cluster-native/README.md). Serial Unreal MCP saves three4K BC7 atlases, compiled per-instance world-normal foliage material and five-role four-LOD mesh36,184/24,234/2,352/1,262. Manual screens[1,.4,.15,.05] are unreviewed. Four readbacks match positions/UVs exactly and rendered normal error<=.003937; local polygon groups are correlated to independent rendered sections by every native triangle. Initial global-slot assumption failed only the source-group check; corrected verifier passes unchanged limits/assets. Fresh34420 audit passes after moving texture compilation barrier after all texture loads; first32px fallback receipt retained. Ninetyraw/source/process payloads archived. No level referencers or scene edits; no native visual/cost acceptance. ProfilePREPARED_UNASSIGNED pins5packages and closes import/material mutations. Next extend the existing64tree trial guard for five roles and all1220packages, preserving poses/heights/routes; consume only its final third visual cycle. Restore saved partial if appearance/cost do not improve, then independent shore/pier/aircraft work. Full AAA/stereo/native90/current package/journey open.
+
+**Distant pine source checkpoint:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-pine-cluster-source/README.md). Blender MCP derives80 spatial foliage groups/240planes in three4K atlases. V1's18groups were rejected; V2 reduces large sheet artifacts and retains a fuller distant silhouette but remains provisional. LODs36,184/24,234/2,352/1,262; close arrays exact and whole distant branches retained. Four five-slot FBXs/UV0+UV1/normals/roles pass serialized readback; final source reopened clean.1,038payloads archived including failed controls. No native import or cost/appearance acceptance. Source helper mutations disabled. Next prepare fifth native material, correct instance/object-space normal transform, alpha mips and LOD section/threshold guards. Old frozen four-role guards do not cover this candidate. Only after preparation passes use the same64-tree trial's final third cycle; restore saved partial if it fails and advance independent shore/pier/aircraft work. All1215native bytes/six unrelated files preserved.
+
+**User-directed next priority — environment finishing:** Qualify an independent forest representation that improves the original coarse crowns. Preserve the parked64-pine and distant-cluster caps. Review whole source silhouette/density before native preparation, then a bounded native comparison at fixed close/wide views with original roots/routes and measured cost. Scanned-wall source3/3 is now parked; full cliff and AAA outcomes remain open.
+
+
+**Current environment review:** [saved views and gaps](../../../seaplane-vr-game/docs/audits/2026-09-07-environment-status.md). 335 actors / 1,251 packages remain current. The jagged beach/seabed colour border is corrected; water motion/shore contact, cliff joins, coarse forest and aircraft silhouette/cockpit still fall below AAA. Photos are style/rough shape only; scale is flexible. Current package/full PSVR2/native 90 acceptance remains open.
+
+**Latest diagnostic checkpoint — 2026-09-08:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-08-pine-motion/README.md). D3D11/SM5 RTX3070 editor at2038x788, screen percentage100: whole-scene GPU medians18.47/20.26/19.58ms at30/80/180m. Three80m visible/hidden comparisons of only the64-tree HISM add1.724/1.734/1.803ms. No per-tree or whole-island scaling inference.46serial native captures over1179engine frames document thin crowns/old-forest boundary; image sampling~1.5fps cannot prove transition smoothness and actual selected per-instanceLOD remains unobserved. High-resolution screenshot attempts were excluded after Slate reentry/compile stalls; ordinary MCP viewport capture succeeded. Camera/GameView/throttle/CVars/visibility and full world restored. No Content/config save, trial2/3 unchanged,139raw payloads archived. Do not rerun unchanged diagnosis/source/import/persistence checks. Native editor39300 is closed; no GPU/session approval remains pending.
+
+**Pine native preparation saved and fresh-verified (G9a1bb4f9, 2026-09-08):** [native audit and Unreal comparisons](../../../seaplane-vr-game/docs/audits/2026-09-08-pine-material-native/README.md). Six unassigned assets: four source-aware compiled materials, sRGB4096 mask, four-LOD mesh36184/24234/7762/2082triangles. All four native topology/roles/winding/positions/UV readbacks pass; render-normal error at most0.003937. Fresh44084/43300 reproduce mesh/material/texture/reference facts with333actors/zero dirty; all1211package hashes persist,1205prior bytes and six unrelated files unchanged. New mesh has no referencers; production forest unchanged. Static Mesh Editor comparison removes broad flat branch patches; island lighting, whole-crown/distance/moving LOD/stereo/GPU quality remain open. The first fresh mask check failed before reporting values; a compilation barrier and diagnostic values were added, retry and another fresh session pass without asset edits or relaxed thresholds.118evidence payloads archived. Preparation mutations are disabled; do not repeat successful source/import/readback/persistence work. Prior [source checkpoint](../../../seaplane-vr-game/docs/audits/2026-09-07-pine-material-source/README.md) remains immutable evidence. No new production visual cycle or AAA acceptance; record the subsequent foliage scope before placement, preserve parked caps.
+
+**Final EF3 transition rejected; restoration verified (Gfe314eb0):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-cliff-transition/README.md). Source extension preserves original scan geometry/UV/normals and adds23,980triangles (+2.7175%). Initial unfolded atlas fails textured CPU review; V2 isolates new faces for native three-axis limestone. Material compiles;3meshes have4LODs/two role sections. Native cycle3/3 exposes broad dark flat undersides and hard vertical patch sides; rejected and restored, no candidate clearance/flight claim. Fresh22324 matches all333original actor observations and clean saved state.1205packages:1200earlier bytes unchanged, map reserialized after restoring,4candidate assets with no external saved referencers. All1205fresh bytes/six unrelated files preserved. Camera/Game View restored, all root engines closed22:46:23. Exact finished-test35944/42860 closed22:04:25 with user authorization; controls checkout/package untouched. Profile/tool now refuse new mutations. EF3 joins EF4/EF10 parked3/3. Next native source-material parity for the repaired pine, then a recorded later visual pass, not a renamed fourth trial. AAA/current combined package/actual PSVR2/native90/full journey remain open.
+
+**Canopy source diagnosis and branch repair complete (Gda869c94):** [source repair audit](../../../seaplane-vr-game/docs/audits/2026-09-07-pine-branch-repair/README.md). Matched original/rejected/repaired CPU views prove the broad branch patches are conversion geometry, reproduced before Unreal. Original bark maximum triangle area0.003973m² versus rejected0.482392m²;46 reduced polygons have samples more than5cm from source. Four corrected LODs preserve whole source branches and all other role geometry/UVs. Triangles36,184/24,234/7,762/2,082; free float corner-normal storage passes unchanged tolerance (max2.981e-8), and serialized FBX indices/normals exactly match source. Saved blend reopened; three failed pre-save normal attempts retained, no gate weakened. Missing Col/ramp/box-blend properties now captured. All root Blender processes closed21:22:36Sydney;56 evidence payloads archived. Not imported into Unreal and not a new native visual cycle. EF10/EF4 remain parked3/3; hold source correction for a recorded subsequent visual work pass with native material/LOD/stereo review, not a renamed fourth attempt. Next independent unfinished cliff integration uses current EF7 geometry; grass distance quality remains open.
+
+**Earlier cliff join diagnosis (G4ce0e989; superseded by final transition review above):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-cliff-integration/README.md). Blender MCP inspects the current EF7 source:14,306open-boundary vertices all project to backing;3,666sit more than0.5m toward the lagoon, maximum4.795m. The6m geodesic taper stopped on the first scan before any mesh mutation/save/export:3,019face normals rotated by at least90degrees. The follow-up array calculation finds no new degenerate triangles and four radial sign changes on nearly tangential faces; rotation alone does not prove a fold. Conservative guard retained; candidate not accepted. Original74-object source remains clean/byte-identical, candidate directory absent. Rejected helper is fail-closed,24raw/source/process payloads archived, six unrelated files preserved. Blender22100 closed21:42:47Sydney. EF3 native cycles remain2/3; next source transition should preserve original scan relief, then native review/clearance/persistence when GPU access is coordinated. Full environment/VR acceptance remains open.
+
+**Historical low-grass source checkpoint (Ge01198c; superseded by EF12 below):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-groundcover/README.md). Five licensed Grass Medium02 static clumps,15.7-40.3cm high, authored via background Blender MCP42656 while controls owns Unreal.20 FBXs/four LODs per variant preserve whole blade geometry and exact surviving UVs; source normals differ at most0.00336 per component after reconstruction. All bounds/triangle/material/unit checks pass; saved source reopened. CPU-only contact sheet shows distinct wispy clumps without visible rectangular atlas patches; diagnostic actors discarded and Blender closed. Source material's nested Value0.49999991 must carry into the native recipe; native shader/tangent/LOD/stereo equivalence remains unverified. Initial addon readiness and changed Blender5.2 modifier-property API failures retained. All1181 Content/six unrelated files unchanged.0/3 native visual cycles. Resume EF11 rock placement first on controls release, then source-aware grass material and small HISM groups around rocks/tree roots; preserve route and inspect fresh pixels. This does not pass the AAA gate.
+
+**EF12 grass saved and fresh-verified (map baseline G2f920d84):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-groundcover/README.md). Ten packages, five four-LOD meshes, source-aware masked foliage material,581clumps/5HISMs. Fresh45196 asset/scene audits PASS:333saved observations,581poses, native shader/LOD facts, public bounds, zero dirty packages. All1201native package bytes and6unrelated files unchanged after exit. Legacy private cluster counters remain unavailable; no bypass or tree-inspector pass claimed. First distance approach crosses a ledge and is excluded; clearer approach shows grass at5m but little at20m, before35–45m fade. Static40/48m absence does not prove smooth fade/actualLOD selection; cause unproven. No new mutation, cycle1/3.46raw/source/process/capture files archived in fresh-1. Camera/Game View restored, editor exited20:25:21Sydney. Controls headset game remains open; source canopy diagnosis/repair is now complete as recorded above. Grass distance/stereo quality remains open. Not AAA acceptance.
+
+**EF11 shoreline persistence verified (initialG214a1d5b; fresh receipt in audit):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-shore-rocks/README.md). Hidden NoHMD31492 AUDIT passes all328saved actor observations and both four-LOD rock assets, clean. All1191native package bytes and6unrelated hashes unchanged before EF12 grass import. Fifteen rocks remain saved after one visual cycle; added collision positive controls and dock/departure sweeps passed previously. The same editor subsequently saved5grass groups while preserving all328prior observations, then closed. Follow EF12 for current333actor world; do not repeat old shore AUDIT against a larger world without accounting for additions. Full visual/device/package gates remain open.
+
+**Audio listening revision (G7ac22894):** User-requested softer waves and quiet occasional breeze implemented by the audio task. Waves reduced7.3dB, peak breeze10.5dB with silent stopped gaps; native build/focused checks and live schedule readback pass. Birds/engine unchanged. Controls task is incorporating the revised audio into its replacement package; this does not accept headset mix or environment quality.
+
+**Latest experiment — EF10 pine pilot PARKED 3/3 (G7bd924d0):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-pine-derivative/README.md). Blender MCP derives four LODs25,838/13,888/3,558/652 triangles from licensed Pine Tree01 B. Native cycles1/2 expose white atlas leakage; a shading-model control does not fix it. Source UV-union mask atlas fixes that defect in cycle3, but close review exposes broad pale branch triangles; whole pine rejected. Render-buffer section counts/UV ranges match roles, remaining material/geometry cause unresolved. Original 1,241 pilot bindings restored. Fresh43352 matches all313 actor observations after verified editor-icon identity/Color-address normalization; unused candidate native facts persist.1181packages:1160previous unchanged, map reserialized after restoration,14unassigned pine assets,6separate audio assets. Six unrelated tracked files preserved; all three pine editors/two Blender sessions closed. Profile/tool guard enforces PARKED. Next shore boulders/low scrub; later source material/geometry parity audit, no fourth current pilot. Full forest/AAA/native90/current package/Sense/journey open.
+
+**Separate authorized audio checkpoint:** [audio audit](../../../seaplane-vr-game/docs/audits/2026-09-07-island-audio/README.md). Audio task saves six CC0 SoundWaves and a production-only native subsystem. Its editor build, focused audio test and three related tests pass clean; fresh assets,78shore segments,10,763tree points and a nonzero live master mix are verified. It changes no production map, saved actors or physics. Headset mix, a performed engine-start journey and packaged integration remain separate. Serial engine handoffs completed and both audio editors closed. Audio files are outside the pine commit.
+
+**Historical tree asset source inspection (superseded by EF10 below):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-pine-source/README.md). Complete CC0 Pine Tree 01 and 18 texture dependencies downloaded/hash-verified (627 MB); Blender MCP 35788 inspected all 62 objects with scripts disabled and left source clean. Three supplied lowest LODs still have 416,451 / 267,343 / 347,991 triangles. Variant B foliage has 6,665 connected pieces and unchanged UVMap/opacity mapping; prepare efficient twig geometry plus distant LODs before any rollout. No source authoring, native scene change or visual cycle used. Metadata User-Agent correction and unavailable modifier IDProperties probe retained. Blender closed; the old procedural twig pilot stays PARKED 3/3.
+
+**Latest environment checkpoint — EF9 (G8c1fd38e):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-canopy-coverage/README.md). Unreal MCP saves scale variation across 21 groups / 18,367 trees; median height 4.71 to 8.70 m. All EF7 roots/rotations and all other scene fields remain fixed. Four Game View comparisons improve forest coverage and skyline; close view still exposes coarse polygon foliage. One visual cycle used. Fresh 31860 matches all 313 actors and native mesh/LOD/cull facts. Only map changes among 1,161 packages; 1,160 others and six unrelated tracked files preserved. All three editors closed. Conservative all-LOD bounds avoid dock/departure prisms; this is not flight or collision-query acceptance. Increased LOD/overdraw cost needs stereo measurement. Initial decorated captures retained/excluded. Next finer tree assets, then shoreline dressing; full AAA/package/PSVR2/Sense/journey/native 90 Hz remain open.
+
+**Previous environment checkpoint — EF8 (Gdf5f0329):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-daylight/README.md). One global daylight rig now uses bearing 225°, elevation 48°, illuminating the beach-facing cliffs and native water highlights. Intensity, sky, materials, terrain and runtime fields are preserved. One visual cycle saved; four fresh views reviewed. Fresh editor 39576 matches all 313 observed actors and extended lighting state. Of 1,161 Content packages, only the map changed; 1,160 others and six unrelated tracked files are unchanged. Both editors closed cleanly. Stored EV13.5 is inactive under observed r.EyeAdaptationQuality=0; no exposure calibration or headset comfort claim. Full AAA, package, PSVR2/Sense, journey and native 90 Hz acceptance remain open. Next canopy coverage/asset quality, then shoreline dressing.
+
+**Previous environment checkpoint - EF7 (G759d620d):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-lagoon-reshape/README.md). Blender MCP saved 74 source objects/38 terrain and scanned parts with a shared continuous reshape across render/query/aircraft-safety surfaces. Shoreline vertices <=3.2m and heights unchanged; no new degenerates. 4,519 existing HISM instances and 12 coastal trees follow original ground triangles, with no source ground misses. Native three wall positive controls, two changed-geometry route sweeps and 33 root ground samples PASS; maximum ground error 0.001296cm. Profile uses 12m top retreat versus 53-136m old shelves and smooth plateau/entrance transitions. Import naming and LOD material slots repaired; derived instance digest normalized after full pose verification. One geometry/render/review cycle saved. Fresh 45768 verifies 313 actors/all 38 native asset facts; 1,161 packages = 38 new + map changed + 1,122 unchanged. Six unrelated tracked files preserved; both editors/Blender closed. Capture helper now draws a warm-up at the held camera before retaining an image; incomplete first beach capture retained separately. Wall silhouette improves but remains below AAA. No C++ or unchanged broad runtime suite; package, physical PSVR2/native90 and full journey open. Next lighting/sky/water highlights, then varied canopy and shore dressing.
+
+**Previous environment checkpoint — EF6:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-pier-finish/README.md). Blender/Unreal MCP saved138 fixed deck planks, bevels and recessed fasteners;3 render meshes/6 materials and instances. Native LOD0 triangles1040/368/6584; each LOD1=12. One visual cycle saved.13 material components change;3 fixed visual meshes change. All physical and moving gangway meshes/fields preserved. Fresh32392 verifies313 observed actors, native geometry/LODs/tints;1123 packages:9new+map,1113others unchanged. No C++/build/unchanged runtime suite. Both editors and Blender closed. Instant-pose CaptureViewport caused observed far-cliff holes; holding the actual camera before capture removes them on identical assets. New scripts/game/capture_environment_views.ps1 holds2s per pose and restores camera. Five reviewed held-camera views retained. Environment remains below AAA; next broad cliff/canopy quality and shoreline dressing. Package/stereo/Sense/full journey open.
+
+**Previous environment checkpoint — EF5:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-beach-surface/README.md). Blender/Unreal MCP prepared and saved scanned 4K sand, tree-root litter and a wet shore transition on one beach slot. Three visual cycles consumed: pale first, brighter-detail second, third saved at brightness 0.28. Fresh38120 verifies all313 observed actors and shader values; Color/LinearColor allocation addresses normalized only.1114 packages:5 new+map;1108 others byte-identical. No geometry/collision/runtime change or unchanged native build/tests. Both editors and Blender closed. Far-cliff holes in first editor disappear after fresh reopen; streamed captures retained, cause unproven. Near sand improves, but terrain/canopy/pier/aircraft/lighting remain below AAA. Next pier construction/detail and shoreline dressing. Package/stereo/Sense/full journey remain open.
+
+**Previous environment checkpoint — EF4 (G8ae531f9):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-coastal-vegetation/README.md). Blender/Unreal MCP prepared and saved15 licensed coastal trees:3 beach/12 cliff and plateau,10 textures/3 compiled materials/1 mesh. Four LODs127587/64579/26306/12493 triangles. Three visual cycles:1 wrong pitch/poor framing;2 named yaw and surveyed beach poses;3 restores missing distant trunk while preserving closer FBX bytes. All LODs retain three material roles and wood-only collision. Source-derived positive trunk ray hits; added-only dock/departure sweeps clear. Fresh14076 reads exact saved native values and all298 previous actor observations (Color allocation address normalized only);313 full/306 editable actors, clean.1109packages:14new+map;1094others byte-identical. Two Blender/three Unreal sessions closed, second editor required clean owned termination. No C++ or unchanged runtime tests rerun. Three visual cycles consumed; old pine pilot remains separately PARKED3/3. Navigation-only exporter refused this destination; no full native-buffer export claim. Saved near views improve; bare sand, root integration, coarse canopy, terrain terraces/pier/aircraft and lighting/water still below AAA. Next ground/litter/scrub/shoreline and pier dressing; package/stereo/Sense/full journey remain open.
+
+**Previous environment checkpoint — EF3 (G663e6550):** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-scanned-cliffs/README.md). Three scanned rock sections and a compiled 4K PBR material add irregular lagoon wall detail. Cycle1 exposed reversed winding; wall-visibility and two-sided controls diagnosed it and were restored. Cycle2 corrected winding in Blender without vertex/triangle-membership changes; streamed native captures show the saved improvement. Four LODs; lowest added vertex325cm. Three native positive collision controls hit the additions, while added-only departure/dock sweeps are clear; conservative source prism check also passes.1095packages:7new+map;1087other EF1 packages and all original actor observations unchanged. This remains below AAA; broad terraces, patch joins, sparse/coarse canopy and bare shore/pier/aircraft need work. Package, diagnostic scopes and stereo performance remain unverified/stale. Next canopy/shore finishing. EF2 cladding is PARKED3/3; all15failed native meshes and3backward scanned candidates archived/deleted after zero referencers. Fresh37952 reopen confirms all saved observed fields, three source-bound meshes, four LODs and repeated added-only native query passes; final291editable actors/298full-observer actors are clean, all editors/Blender closed.
+
+**Previous environment checkpoint — EF1:** [audit](../../../seaplane-vr-game/docs/audits/2026-09-07-environment-finish/README.md). The new depth-driven sea material removes the square seabed boundary in matched aerial/exterior views; five underwater sand slots now give turquoise shallows. Blender MCP authored original 2048-square soil/litter/grit and normal textures; Unreal MCP applied irregular ground cover to three plateau meshes. Seven new assets, one map, nine material slots changed; other1080 Content packages and all other exposed fields on410components unchanged. Both material shaders compile; fresh30768 readback has0observation errors and clean map; seven Game View captures retained. Water3/3 new depth/substrate cycles saved, ground1/3 saved. This is visible progress, **not AAA acceptance**. Cliffs remain uniformly terraced, canopy still coarse/sparse, beach/pier dressing unfinished; stereo GPU cost unmeasured, package and old diagnostic material scopes stale. Next Blender-authored irregular limestone masses/ledges for the beach/pier view, preserving route and physical collision; then canopy and shore dressing. No new native gameplay test/build required for these material-only edits.
+
+**Previous Pass3.I dock-access checkpoint (G766f3fdd):** G/docs/audits/2026-09-07-dock-route/README.md
+supersedes the raised-exit finding below. Approach and two exit floors now bind to the
+fixed dock hinge in production/gangway/recovery maps: deck Z120cm, both native standing
+centres Z210cm. Only four fields on each gangway changed;1078other Content packages,
+mass/forces/geometry/seat markers remain unchanged. All1081packages match the new audit
+baseline. Build1/2/3 native0 (102.12/10.24/6.47s), proofca45f7e1. Focus1 fails58checks
+because both loaded meshes are still compiling; focus2 finishes compilation and passes
+54exits/27poses, but2controls fail after losing the collision profile during a null.
+Focus3 restores the full profile and passes0errors/warnings in0.030784s;3cycles consumed.
+Broader37952 native0,27/27PASS with one unrelated LogHttp connectivity timeout warning.
+MCP preflight1 read-only fails on a Color allocation address;2uses existing normalizer.
+APPLY1 saves only3maps; fresh39836 AUDIT1 verifies all observed fields. LIVE1 uses the
+actual production player and exact native runtime queries:2exits x2supplied head heights
+pass, no player/body pose writes. Player is Suspended without tracking; this does not
+execute movement/boarding/calibration/fade/Sense/exit actions. Geometry grid is not
+permission/proof of compliant motion. StopPIE restores clean288actors; all3editors close.
+Coverage27valid editor/3stale legacy clients remains FAIL/productUNVERIFIED; seven
+rendered campaigns and package are stale/unverified. AAA/native90Hz/full journey open.
+No fourth focus, parked component, flight, wrapper, art, startup, taxi, depth or convex
+attempt. Next actual zone/motion requirements and automatic recovery within I/J; later
+integration must prove the complete player/mooring/fade/return transaction. Goal active.
+
+**Preceding Pass3.I compound-collision checkpoint (Gbb4ccc19):** G/docs/audits/2026-09-07-aircraft-collision retains295payloads11,463,529bytes/150active sources;448actual Git-index entries including4LFS objects verified, six unrelated tracked changes preserved. It retains the failed new-convex derivation3/3 (enclosure0.006365cm; inflation70.149cm refused; depth6 tail fit2.472724cm exceeds2cm), no saved derived asset/source mutation. Existing26 UCX Blender audit and fresh native audit PASS; no generator-gate promotion. Managed single-body cooked collision and actual-geometry recovery queries implemented. Build1 native6 typing/include failures; build2 native0/71.19s/proofac707a3b. Focused1 native0/0.112683s:26native shapes on one actor, full-step clearance, wing obstruction, actual impact, invalid-input/mass/recreation checks. Broader40168 and post-save39952 both native0/27clean/inputs unchanged. MCP preflight1 relative-path normalization failure before mutation; preflight2 PASS; APPLY1 saves only DataAsset collision reference8256bc40→1eb679788fcb52e5b8deaaf9993a81e9c7a0b26f4922c46824a1ded6371eea58. All other fields and1080other Content unchanged; asset4216b5fe unchanged. Fresh24948 AUDIT1 PASS. Changed-body berth1 collects200samples/20.003557solved seconds,0hits with all dock collision enabled, mass1400kg/COM/principal frame/inertia intact; finalroll-0.001792deg/pitch4.892766deg/bowZ59.273504cm. Firstsleep0.911607s: no dynamic bob/soak or full route acceptance. StopPIE, clean288actor inspection, all3editors normal close. Comparison analyzer retained2legacy-schema failures thenthird PASS; no native repeat. Exit floor points154.558/158.826cm remain above120cm dock. Current baseline is the compound audit; current coverage27valid editor/3stale legacy clients = FAIL/productUNVERIFIED, seven rendered campaigns/package stale. Next route/zone/capsule support and semantic mooring/recovery; preserve all earlier caps. No AAA/Sense/native90Hz/full journey acceptance. Goal active.
+
+
+
+**Pass3.I berth-clearance checkpoint (G006a0e8d):** G/docs/audits/2026-09-07-berth-clearance retains238payloads8,657,374bytes/139active sources, all match actual disk/Git index; script-byte attributes preserve executed mixed endings without editing code after build. Build1 native0/530.795s, focused1 native0/0.089717s real-floor contact and bounded lifecycle cleanPASS; broad40648 native0/27clean/inputs unchanged, proof97449598. Probe1 unsupported Python sparse delegate fails before release; production2 MCP39192 records35BoardingStepVehicle hits, summed vertical impulse-427.769Ns, firstsleep1.110732s, roll0.691601deg/bowZ59.397768cm. Explicitstep-null3 MCP12012 has0hits, firstsleep0.941162s, roll-0.001843deg/bowZ59.405133cm. All other collision retained; notification/step flags restored, StopPIE, clean288actor inspection and normal editor closes. Both200sample/20s traces mostly asleep: no dynamic bob/equilibrium/boarding acceptance. Blender8380 survey1 unchanged86objects/source491bf412;135rays/134Hullhits, sampled gap7.061..56.556cm where broad box reaches step edge. Exact prior Hull vertices/triangles match. Both shore exits rise to154.660/158.943cm versus120cm dock top; measured collision/route design required, no global box shrink or shipping null. All1081Content unchanged, six unrelated preserved, no asset save. Current coverage27valid editor/3stale clients = FAIL/productUNVERIFIED; seven rendered campaigns/package stale. Diagnostic sequence complete3/3, no fourth; older component/flight/wrapper/art/startup/taxi/depth caps preserved. Next independent collision representation and actual dock/route/zone work; semantic mooring/recovery and populated return remain open. Goal active.
+
+**Pass3.H JSBSim assessment checkpoint (Gc1bd2842):** G/docs/audits/2026-09-07-jsbsim-assessment retains official revision506773ad3790a5a621445631613faf51a15284e7. Unmodified library build1 native0/18.494s with4807 warning lines;135 headers/416 resources match source. UE5.8.2 wrapper attempts1/2/3 native6 at UHT: reflected EngineCommand collision, missing categories, then our invalid trailing comma in an empty UPROPERTY. Wrapper PARKED3/3; corrected candidate retained unbuilt, no C++ wrapper compile/load/package success. Independent public-model force probes1/2 native0: two instances each10800 fixed1/180s steps, maximum force error2.8422e-14lbf, JSBSim pose/velocity/rates exactly unchanged. Probe2's separate variable-dt diagnostic confirms cached filter timing:0.5s executive time yields0.863911454 lag versus0.632120559, error0.231790895. Arithmetic fixture only; no authored S.21, allocation instrumentation, Chaos callback, runtime integration or headset acceptance. All130 active native sources/1081Content/six unrelated changes unchanged; strict current source/config/cooked/archive package check PASS, no launch. Audit60payloads21,363,171bytes includes303 pinned source files, DLL/importlib/probes, attempted wrappers/logs and manifests. Stock component owns actor pose and game-thread ground callbacks; prospective air provider must retain one Chaos integration, hydro/powerplant, exact COM/axes and lifetime/time contracts. Assessment recorded before more custom-air tuning. Next independent zone/player/clearance/recovery work within existing caps; diagnosed fallback adaptation belongs to an explicit later integration boundary. No fourth wrapper attempt or reset of earlier caps. Goal active.
+
+**Pass3 current-package/full-audit checkpoint (G4eb3ee52):** G/docs/audits/2026-09-07-pass3-checkpoint retains build1/native0 in484.934s; strict1272-package/nine-map/27-input/three-teleport cook and51-file1,647,743,140byte archive PASS. Package receipt24030fa1. Exact packaged Flight.Smoke nativeUAT152/FAIL at11.8m/s1m; InputReplay/Lifetime native0PASS with warnings. Fullaudit1 238.720s:45PASS/15FAIL/71SKIP,131rows,27editor+2legacy clients cleanPASS,Flight.Smoke native255FAIL2errors; allinputsunchanged, proofc04e716b. Coverage30identities valid is29passes, seven rendered selections UNVERIFIED. MCP3944 initial7captures lackedGameView, retaineddiagnostics; explicitGameViewsecond7opened/reviewed, sixstyleFAIL/VRUNVERIFIED. All1081Content unchanged; originalGameView restored, finalclean288actors, normalclose. Strictpost-test package andlauncherDryRunPASS; no startup/Sense attempt. D-G5fallback overdue, PLAN consolidated current statuses and restored fallback requirement; upstreamcompatibilitychecked, localintegrationnotdone. Archive270payloads45,411,628bytes/130active sources verifies actual disk/index/LFS.62 pre-existing LF-index/CRLF-working differences are pinned via rootattributes and exactindex refresh; compiled workingbytes unchanged. Next pinned-source fallback assessment beforemorecustom-air tuning, thenremainingmooring/player/clearance/route. Allcaps preserved; no L3/release/headset/AAA acceptance. Goal active.
+
+**Pass3.I component/berth checkpoint:** G/docs/audits/2026-09-07-mooring-component retains candidate source and3failed focused attempts: build1 PASS98.30s then abstract requester fixture ensure; build2 PASS7.08s then combined completion assertion/cleanup warning; build3 PASS7.92s then split exact-zero force/trim assertion,0warnings. First capture passes actual World tick PostPhysics/next-frame PrePhysics validation/application and resulting fresh pose/neutral router/reused joint;200 intended transitions and lifecycle cases do not complete. Twelve-decimal diagnostic renders all three failing-predicate scalar values as zero, so exact residual source remains unresolved. Candidate PARKED3/3, no fourth. Active native bytes restored to Ge07d37b9; restore build39.79s/proofa3e6c283733959c5377894456514d89da9dc3d165ae62440302cb9dfbdf3f0d0; restored broad PID5304/native0,27/27clean,inputs unchanged. Independent fresh MCP6640 stationary probe1 releases only transient fixture, records200rows/20.004279sim: body(8665.824934,-15563.832051,20.971063)cm, bow(8665.857669,-15175.697017,59.392338)cm, pitch4.918795deg/roll0.702050deg; bodyZ+9.304062cm/bowZ+42.725338cm. Final4.983434s zero motion, buoyancy13864.835N, native1400kg/conditioningfalse. Existing collision retained; sleep/contact state, natural equilibrium, soak and boarding clearance unverified. StopPIE, all3worlds/all1081 Content saved audit and final clean inspection pass. Owned close requires verified termination; no process remains. Audit69payloads31,923,227bytes, five active source bindings; candidate is retained evidence, not active runtime. No saved geometry/anchor/asset, package, rendered campaign or headset change. Next J package current restored runtime and pass audit; retain all parked caps and goal active.
+
+**Pass3.I adapter bridge checkpoint (Ge07d37b9):** New neutral-epoch POD mooring edges return generation/epoch/sequence/kind tokens; adapter requires completed acknowledgement, a later external frame and explicit GT completion before neutral resume. Duplicate application, stale identity, normal-reset cancellation, rejected publication/output faults and retirement are refused; no UObject/constraint enters Chaos. Build1 PASS176.04s/existing SetBase deprecation; host proof noncanonical snapshot-path refusal recovered from unchanged original canonical prebuild snapshot, proof1e16cb0d. Review adds immediate producer-fault revoke; build2 PASS18.21s/proofba7551091437adacb5372b470cf792f8f3d25b948103fb495e757ad2e3e1ebfa. Focused physics1 native0/2.474628s:8 successful tests,7clean/1FlightComponent external Google HTTP timeout warning; AdapterExecution and ResetBarrier clean. Broad PID27112 native0,27/27 clean,inputs unchanged. Native adapter100 alternating token completions/103 observed events include cancellation, rejected-publication and retirement controls; these are100 transitions, not100 physical moor/release cycles. Explicit isolated external frames only, no actual scene application/player fade/production component scheduling. Audit G/docs/audits/2026-09-07-mooring-bridge retains30payloads6,768,115bytes/5active sources, all match disk/actual Git index/LFS, current saved asset verified. All1081 Content and six unrelated tracked changes unchanged. Engine-relative report path normalized without resolving Saved junction; verified misplaced copy/empty parents removed and native report unchanged. No native owner, rendered campaign, package or asset edit. Next flight-component semantic ingress/hold/completion, native zone/component and actual scene/player/recovery integration. Prior fresh MCP12652 remains latest production observation: actual body conditioning=false but rigid world fixture persists. All7 rendered selections stay UNVERIFIED, historical outcomes/caps retained. Goal active; populated return/Sense/AAA/stereo/native90Hz remain open.
+
+**Pass3.I mooring/inertia checkpoint (Gac0ec59f):** build1 PASS9.77s/focused1 PASS0.071308s; conditioning correction build2 PASS60.66s/focused2 PASS0.067170s; broad PID4680 native0,27/27 clean,zero warnings/errors,inputs unchanged. Current proof39f660d7b7ce11163cfbddff7dc627e8a2d7deb8ecfa433faee7225096afa623. Native separate two-body tether permits40.000000969cm heave,1.858222307deg roll/1.134011478deg pitch and100 mechanical bind/release cycles with one joint/unchanged mass/release velocities. Full-tensor capture checks72.625J→47.5J and rejects coupled-inertia energy increase. Negative control actually enables conditioning, verification refuses; correction/recreation retain nativefalse. Fresh Unreal MCP12652 SIE verifies nativefalse,1400kg/fullmassframe; production still has all six axes locked to world/null secondbody, joint mass conditioning/projection=true. Bow body(390,0,5)cm; held bodyZ11.667cm produces20011.594N buoyancy versus13729.31N weight, so measure settled berth/gangway geometry before integration. Saved-data audit verifies all3worlds/all1081 Content unchanged; baseline remains keel-pressure/DA8256bc40 and maps11301bda/a4cfe514/5c6bb6ec. Editor closes normally, no native owner remains. Audit G/docs/audits/2026-09-07-mooring-primitives retains65payloads31,033,674bytes/16active sources, all match disk and actual Git index/LFS; current asset index verified. Two unchanged Journey/recovery sources need byte-preserving attributes/exact restaging; no compiled bytes or behavior changed during staging. All7 selected rendered receipts now UNVERIFIED against current sources, historical outcomes retained. No rendered flight/package/asset mutation this checkpoint. Queued capture/release, actualzone/component/fade/clearance,10min buoyantbob,100semanticcycles, compliant recovery/populated return/Sense/AAA/stereo/native90Hz remain open. Prior flight/taxi/depth/startup/gangway/art caps unchanged; goal active.
+
+**Pass3.H local keel pressure checkpoint (Gb63e4893):** v5 saves10 measured longitudinal symmetric-strip normals; kernel uses local tangent/incidence and inward pressure direction, retaining mass/powerplant/controls/v4 positions/closed buoyancy/drag/damping. Build1 PASS85.86s; focused FlightComponent1 PASS1.621552s/0 test warnings/errors, analytic5334.154707N and81 passivity samples/55 positive. MCP24068 PREFLIGHT/APPLY1 and fresh35368 AUDIT1 verify shared DA8256bc40f77351a2515afc804177545d5440a7eb7ad163e49d35fcf761fb2611, all3worlds and other1080 Content unchanged. Initial discovery before server readiness refuses connection; later discovery succeeds. Both clean editors require verified owned termination after ignored normal close; no owner remains. Saved-input build2 PASS1.14s/proofc6bc94a99d8f8435834c0129b40a84398ce48098be9aa8e6bb4db0bf91fc6358. Broad13528 native0/inputs unchanged:27 successful assertions,26clean/1AdapterExecution external3s HTTP timeout warning. Stationary keel-balance1 completes24rows/18 converged unclamped; all24 flat-normal control states exactly match historical v4 DLL. Full-power low-pitch branch has+2930N forward at35m/s. Rendered p3-mass-flight cycle3 PID25520 FAIL170.000615sim/native255: takeoff40m/s+100m45.065s,360.002deg circuit/engine cut122.882s, peak52.817m/s/124.742m; stable landing missing. First returning wet sample169.986220s, only0.014395s observed contact before deadline; final31.691m/s, descent1.041m/s,pitch9.801deg,roll0.101deg. No clamps/nonfinite/engine-limit intervention; all inputs unchanged and body detached. Native failure string empty but Automation names stable-wet assertion. Campaign now PARKED3/3; do not extend deadline or relabel a fourth attempt. Canonical Content baseline G/docs/audits/2026-09-07-keel-pressure/baseline.json; maps remain11301bda/a4cfe514/5c6bb6ec. Audit113payloads131,894,880bytes/19active sources; all match disk and actual Git index/LFS (3 LFS objects verified including current saved asset). Current selected Chaos CURRENT_FAIL, six others UNVERIFIED. Six unrelated tracked modifications preserved. No package,populated return,physical Sense,moving stereo/AAA/full-route90Hz acceptance. Next independent I/J work and retained approach/flare timing diagnosis for next work pass; all parked caps preserved, goal active.
+
+**Pass3.H panel datum checkpoint:** Gdc31e3e5 corrects10 dynamic station Z coordinates by-0.150000009537m (measured Blender physics-datum shift); all other settings/closed buoyancy retained. MCP35072 PREFLIGHT/APPLY1 saves shared DAa313f14b→fe0b9cda3532c10918ce75a9d5e33e935685327a53b62a4f7ed9e79d036d365f; fresh7412 AUDIT1 verifies exact readback, all3worlds and other1080 Content unchanged. Build1 PASS7.92s/prooff1f07f79b8911a44cb32fc8c6615960ae246c5c19c0fa9172d3590ca5f15a9b3. Focused FlightComponent1 PASS1.640s/zero test warnings: prescribed shallow pose yields10530.48N planing versus retired-datum0, unchanged485.35N geometry buoyancy/no clamp; external HTTP timeout after test queue completion retained. Broad28708 native0/inputs unchanged:27 assertions succeed,26clean and1AdapterExecution external3s HTTP timeout warning. Stationary native branch study1 retains20rows then aborts on clamped search guess; exact diagnosis native0/one clamp. Study2 resumes20 without reevaluation, records clamped search evaluations, completes144rows/97converged/no endpoint clamps; nonconverged rows not accepted. Study now2/3,no unchanged third. Full-power negative-pitch branch remains:15m/s -5.77deg/+668Nforward;20m/s -8.71deg/-4222Nforward,zero planing. No successful acceleration/flight proof. Read-only normal survey finds forebody keel slopes0/4.45/12.38/25.29deg versus uniform body-up pressure normal; three ray spacings agree, transverse triangle normals retained but not suitable as one-sided whole-strip forces. This remains unapplied. First editor clean owned termination after ignored close; second normal close; no native process remains. Canonical Content baseline G/docs/audits/2026-09-07-panel-datum/baseline.json; maps/world baselines remain tachometer. Audit92payloads88,576,385bytes and13active sources match disk/actual Git index/LFS; current saved asset and all1081 Content verified; six unrelated tracked changes preserved. Same flight campaign2/3/all7rendered receipts UNVERIFIED. No package,populated return,Sense,AAA,moving stereo/full-route90Hz acceptance. Next measured longitudinal pressure basis and native/powered verification, then reserved flight3; all parked caps preserved; goal active.
+
+**Pass3.H closed hull buoyancy checkpoint:** Ge4ed307 implements geometry version1/hydrodynamicsv3. Blender MCP38256 derivation1 loses2.79% float volume;2 PASS447vertices/882triangles, original86-object source491bf412 preserved. Compact/full384 comparisons PASS (maxCB7.43mm,moment178.99Nm); native/independent384 PASS(max2.58e-14); invalid/analytic controls and real unit-cube Chaos impulse PASS(actual0.04903749 vs0.04904711m/s). Build1 PASS80.03s with existing SetBase deprecation; focused1 PASS1.620s before saved enable. MCP36664 PREFLIGHT/APPLY1 changes only three buoyancy fields on shared DA,c4df83fd→a313f14bda878eec99c31452d48a87bc33d737dbbf01ad13758929fd76ec3d9b. Build2 PASS6.85s/proof0261b7fbff2ba356d22f73c9275b93a52285f2fbecda035a7f4bc76e4b206ab3; focused2 PASS1.614s/production enclosed5.796623216m3. Fresh14868 AUDIT1 verifies exact saved geometry, all3worlds and other1080 Content unchanged. Broad30436 native0,27/27 PASS,zero test warnings/errors,inputs unchanged. Background Blender/first editor closed by verified owned termination; second editor normal close; no native owner remains. Canonical Content baseline G/docs/audits/2026-09-07-hull-hydrostatics/baseline.json; all map/world baselines remain tachometer. Audit136payloads90,561,406bytes and30active sources match disk/actual Git index/LFS; current saved asset and all1081 Content verified. Raw-output whitespace and one metadata line-ending normalization were handled without changing native inputs. Initial powered static study64CSV rows completed but JSON serialization failed; recovered report retains nonconverged flags, no repeated force calculation. It does not prove full-power takeoff. Read-only panel-datum-survey1 independently measures every dynamic station0.15m above actual mesh bottom, matching old datum shift; still unapplied. Geometry derivation2/3; no new rendered flight attempt, same campaign2/3; all7 selected rendered receipts UNVERIFIED. No package, populated return, physical Sense, moving stereo/AAA or90Hz acceptance. Next measured panel-datum correction through MCP, native planing/powered pitch/procedure verification, then reserved flight3. All parked caps and six unrelated tracked modifications preserved; goal active.
+
+**Pass3.H current-mass flight checkpoint:** Rendered campaign now loads the actual shared DataAsset/full mass frame and records engine observations; speed PI replaces retired-thrust pilot feedforward. Build1 PASS7.99s/proof03cc6097. Cycle1 PID24896 FAIL60.0003sim/native255: capsizes during acceleration,17.157m/s peak. Blender MCP23188 measures unchanged86-object source: closed Hull5.493131935m3, each float0.159983754m3 versus native0.08. Independent BMesh volumes agree; static production-kernel and closed-mesh clipping controls show inadequate righting moment. MCP31472 PREFLIGHT/APPLY1 and fresh38832 AUDIT1 preserve all3worlds and other1080 Content; only two float volumes change. Shared DAc4df83fdf6929ae0043b3eb9ee26050aadeb724405d9879d50ba21557322fbbe; mass/engine/panels/drag/geometry unchanged otherwise. Build2 PASS7.56s/proof13d0ede3bfd03e4867f9da7a05bae50021a8b6d94b89aa9b7ee84ab68200c339. Cycle2 PID29724 FAIL60.0012sim/native255: no capsize,roll within4.851deg, but14.322m/s peak and-8.26deg pitch despite full elevator; zero planing at endpoint. Both clients preserve inputs/no observed engine limit/overspeed. Broad13320 native0:27 successful assertions,26clean and1AdapterExecution warning from external HTTP timeout; not warning-free. Host40reader/13reporting controls PASS. Selected Chaos CURRENT_FAIL, six other rendered campaigns UNVERIFIED. Full Content baseline now G/docs/audits/2026-09-07-mass-flight/baseline.json; maps11301bda/a4cfe514/5c6bb6ec retain tachometer world baselines. No native owner remains. Same flight campaign2/3; reserve3 for a measured correction. Next hull hydrostatics/powered pitch: current static datum sits0.287m below closed-mesh equilibrium; elevatorZ0.72..0.78m barely meets prop disc bottom0.75m, so do not invent strong uniform elevator propwash. No new runtime C++ force, package, populated return, Sense/AAA/stereo/90Hz acceptance. Prior worksheet3invocations and all parked taxi/depth/water/detail/startup/gangway caps remain. G2bcf6512 retains G/docs/audits/2026-09-07-mass-flight:129 payloads120,612,688bytes match disk and actual Git index/LFS;18 active byte-bound sources and all1081 Content verified. Six unrelated tracked modifications preserved. Goal active.
+
+**Pass3.G/H mass/balance checkpoint:** Initial SIE2872 measures live1,400kg,COM0 and uniform-box inertia396.667/8073.333/8012.666kg m2. Blender MCP28388 derivation1 fails float quaternion reconstruction;2 PASS double precision with unchanged86-object source491bf412. Estimated operating-weight candidate COM(0.007243641,0.000000290,0.749754944)m and full tensor includesIxz284.282kg m2. Native managed body preserves mass/principal frame on recreation/recalculation; flight neutral generation and spatial recovery tested. Kernel transfers aerodynamic reference moments to liveCOM exactly once, retaining distinct prop/hydro terms. Build1 FAIL92.21s missing include/shadow names;2 PASS19.54s/proof4a3393162921535cc734fa702e3f871f829ad4cb194b44f0bb1b27454968ac60. TorqueComImpulse1 PASS0.034876s (3rotated impulses, invalid/ignored-frame controls); FlightComponent1 PASS1.630567s (force/moment identity and lifecycle). MCP19832 PREFLIGHT1 PASS; APPLY1 saves then fails exact quaternion readback; APPLY2 reflected-double repair PASS. Fresh38420 AUDIT1/SIE live2 PASS actual mass/frame. Only shared DA changesd4530e1e→5451ed0825be6662cbfca45fac879c6f86c750405d315614a3d29be93d2075ef; full3worlds/all1081 Content verified; maps11301bda/a4cfe514/5c6bb6ec unchanged. Worksheet1 host-path FAIL,2 box PASS,3 newmass PASS:12balanced/5outside trim/3no power/1no attached lift; maxresidual0.001096N/0.000567Nm; no fourth worksheet. Existing trim retained5degrees;50m/s needs4.724degrees,40m/s7.511degrees requires stick. Pitch neutral acceleration around-50deg/s2 remains a dynamic-validation concern. Broader27/27 PASS0test warnings/errors, native24260 exit0/inputs unchanged. All owned processes exited cleanly or by verified owned termination; editor3 closes normally. Current Content baseline advanced, old world baselines retained. No new package, actual controlled flight on this model, populated return, physical Sense, moving stereo/AAA or90Hz acceptance. Preserve all7 historical/unverified rendered campaigns and parked taxi/depth/water/detail/old startup/gangway caps. G2ef5452c retains G/docs/audits/2026-09-07-aircraft-balance:187 payloads110,934,164bytes all match disk and actual Git index/LFS;28 active byte-bound paths checked. Exact executed Python recipe retained before a one-space cleanup; no native input changed in staging. Next changed-model flight/water-stability validation, then populated route and remaining visual/device work; goal active.
+
+**Pass3.G/I tachometer checkpoint:** Blender MCP25284 preflight/author/export/preview1 PASS: preserved84 other objects/12,874 Panel polygons, replaced990 RPM lettering polygons, added0–3000 scale/2100 warning arc and sixth needle. Saved source491bf412, exportf1043d8b, two meshes23,180triangles. Clean background Blender owned termination. Unreal MCP8256 inspected12 maps; exactly production/gangway/recovery have presenters. Import1/apply1 PASS; fresh36952 audit1 verifies all3 complete worlds and1,081 Content. Only2 new assets+3 maps differ; five needles/DATA/materials/controls/physics preserved. Maps11301bda/a4cfe514/5c6bb6ec. Native presenter consumes completed EngineRpm, rejects negative/nonfinite values and shares Panel bounds/invalid-data behavior. Build1 PASS15.08s/proofce788880123ea930fde5670b3f8c49af8c6d4c4ffbfae2fd3cea19209e20ca00; focused PresentationMath1 PASS0.366432s with1,080 real six-needle observations (RPM0..1561.030822) and180 engine-off coast observations1547.524185→585.107522. Broader27/27 PASS0test warnings/errors,37592 exit0/inputs unchanged. Fresh SIE actual world scheduling at rest, six visible needles and matching completed RPM; inspected nominal-eye Game View image. Stationary diagnostic camera, not boarded/HMD/moving-pixel proof. Both Unreal editors close normally. Current binding/gangway audit baseline advanced explicitly and verified. Panel tangent/bi-normal messages and exact native corner/stereo/AAA gaps remain. Audit G/docs/audits/2026-09-07-tachometer retains146 payloads218,872,132bytes; all146 match disk and actual Git index/LFS bytes. Committed G9f14ce0a. Hash-preserving attributes keep three MCP/export recipes byte-identical in the index; the initial normalized index was corrected without a native rerun. No new force model, package, physical Sense, full populated flight/return, AAA or90Hz acceptance. Preserve all parked caps and all7 historical/unverified rendered campaigns. Next changed powerplant production mass/COM/inertia and thrust-height pitch/trim/water/flight validation, plus moving rendered hub/RPM and stereo. Goal remains active.
+
+**Pass3.G/H stateful powerplant checkpoint:** Production now integrates version1 estimated450kW/1900rpm/12kg·m² torque/inertia and blade-element/momentum loads in the existing solver callback. Off/Prime/Crank/Run/Stop, actual shaft phase/RPM, propeller-position moment, mount reaction and gyroscopic cross product feed one SI wrench. Ordinary off/neutral epochs retain coast/windmill; new-body spatial recovery explicitly initializes the shaft. Boarding/exit, gangway and mooring require switch/throttle neutral plus fresh completed shaft state; actual zero-RPM producer-stall refusal/recovery is native-tested. Hub consumes completed phase; tachometer remains INOP. Standalone1 FAIL577.692rpm at8s,2 PASS with12s observation/applied-load accounting,3 PASS with authored physical-X rotation sign:17763checks0failures, idle597.843/full1924.318/first-off633.315/final0.0423rpm,50m/s windmill964.547rpm. No fourth model probe. Three editor builds PASS147.04/22.55/74.90s, final proof1329f17f86c3701a2405d69432b60859153e2723769c6698eba3a05c730b1a98. Focused FlightComponent1 PASS1.6431s, final2 PASS1.6108s; AdapterExecution PASS0.7099s; native torque/COM PASS0.0308s proves61.659N thrust,1.75m live COM arm,107.903Nm physical+Y and283.328Nm+X response using actual inertia. Both broader suites27/27 PASS0test warnings/errors; final15172 native0/inputs unchanged. No all37 coverage claim. Unreal MCP30272 clean inspection2 after reused-run-ID refusal; actual production DataAsset read matches25 design parameters,28 changed-field negative controls rejected. Both complete worlds/all1079 Content unchanged, productionff410933/fixture67342b71. No asset mutation; exact reflected defaults already present. Clean editor normal close ignored, then verified owned termination. Three host archive errors (compact receipt key, relative path, Saved junction to D:) corrected as bookkeeping without more native campaigns. G67046c49 commits runtime/docs/audit124 payloads33,811,115bytes, all disk/actual-index verified. Six unrelated tracked G paths remain unstaged. Design is fictional/unaccepted; real thrust height requires new engineering/trim/water/flight validation. Historical flight PASS is not current force-model acceptance; seven rendered receipts remain unverified. No package, moving hub/tachometer pixels/stereo, full populated return, physical Sense, AAA or90Hz acceptance. Next asset/presentation work and required engineering validation; parked taxi/depth/water/detail/old startup/gangway caps remain binding.
+
+
+**Pass3.G/H powerplant preflight:** Native editor11028/MCP verifies actual production DataAsset:1400kg,1.225kg/m3,8000N,falloff0.5/reference90m/s,visual1900RPM,2.4m disc; actual PropHub(-0.95,0,1.95)m, saved COM nudge0. Initial generic hub query cannot read AttachParent; corrected read2 and existing fixed world audit1 PASS, both complete maps/all1079 Content unchanged. Final inspect clean; normal close ignored, verified owned PID terminated. Host identity guard first refuses a DateTime/string timezone conversion; exact native/receipt starts agree before corrected close. Engineering worksheet1 FAIL repo-parent index;2 equations PASS but title encoding corrupt;3 equations and inspected plot PASS. Independent momentum/energy/static identities agree; T*V-only negative control rejected. Minimum ideal shaft power214.929kW static,340.062kW at50m/s,375.383kW at90m/s; full-thrust tail above90 has unbounded power demand. Assuming design box-origin COM, missing thrust-position pitch moment15.600kNm static/11.267kNm at50m/s. Current kernel applies thrust at COM, no shaft state/load/reaction; visual RPM reconstructs thrust. No C++/runtime/asset change or engine acceptance; proof0ee62a66 still valid. BuildScripts/Engineering/powerplant_preflight.py and docs/vr/POWERPLANT_IMPLEMENTATION.md define the next required migration. Worksheet scope complete3 invocations; stateful engine implementation has not begun. Preserve parked taxi/depth/water/detail/startup and prior native flight result. Gd793cf49 commits audit G/docs/audits/2026-09-06-powerplant-preflight:45 payloads/20,471,874bytes all match disk and actual Git index. Six unrelated G tracked modifications preserved; goal incomplete.
+
+**Pass3.G/I instrument motion checkpoint:** Fresh read-only MCP binding1 PASS in editor27612 verifies seven saved meshes/poses, one presenter, complete production world and all1079 Content. Normal close ignored; clean owned PID terminated. Three build invocations:1 no-op after host authoring assertion,2 compile FAIL pointer conditional,3 narrow common-base repair PASS9.21s/4actions. First native PresentationMath PASS0.141862s: actual production DataAsset/meshes/presenter follow1080 completed Chaos observations at60/90/120Hz via normal router; independent unit/mesh-pose checks and real producer stall/neutral-reset recovery pass. Airspeed0.11..68.48kt, altitude328.08..504.37ft, VSI0..3302.27fpm (dial clamps), heading0.001..47.87deg and beta-25.02..19.67deg. Dry zero-gravity/manual boundary fixture is component evidence only; no rendered moving pixels, world scheduling, normal player input or headset acceptance. Broader9 Journey tests PASS0warnings/errors. Current proof0ee62a66 validates; all1079 Content unchanged after tests, productionff410933/fixture67342b71. Mooring text now factual; existing8s visible expiry was already present, earlier stale text was retained telemetry. No control/physics/asset change beyond this notice. All seven selected rendered campaigns now UNVERIFIED against the enlarged source inventory, with native historical results/caps retained. G4503b49f commits audit G/docs/audits/2026-09-06-instrument-motion, 54 retained payloads/11,883,619bytes all verified on disk and actual Git index. Six unrelated G tracked modifications remain preserved. No new package or AAA/device acceptance. Next: moving rendered/stereo instrument evidence and actual engine/RPM/control work, preserving all parked caps.
+
+**Pass3.H powered taxi / propwash checkpoint:** New ClientTaxi makes seven rendered campaigns/37 total identities. Cycle1 native FAIL19.993s: full rudder,~5deg heading change/28.50m travel, first-turn path refusal. Shared SI kernel now adds rudder-only ideal far-wake pressure from actual2.4m disc and bounded0.7 coverage candidate; no extra pose/force owner or water tuning. Build2 PASS341.53s/28actions, focused FlightComponent PASS0.1491s and27/27 editor PASS0test warnings/errors. Cycle2 FAIL75.831s after both turns/162.27m route progress/184.05m sampled travel: engine-off stopx3.184m/heading84.347deg misses2m/5deg limits. Test-pilot slower approach and real lateral/yaw cut guard: build3 PASS13.60s/4actions;9 Journey PASS. Cycle3 FAIL76.038s/184.65m travel: shutdown guard never fully agrees, continued powered movement exceeds endpoint corridor. PARKED3/3, no fourth attempt or relaxed thresholds. All three clients exit255; inputs unchanged. Fresh serial MCP26592/39784/34192 verifies complete worlds/1079 Content, latter two actual DataAsset/geometry; productionff410933/fixture67342b71 unchanged. First editor closes normally, latter clean owned terminations. Existing isolated rendered Chaos campaign2 PID18416 PASS160.802sim/161.622wall seconds,360.0004deg circuit,120.495m/50.628mps peak, engine-off stable landing;130245 completed records, actual new data fields, native0/inputs unchanged. No further flight repeat needed. Current proof11e141e8; selected reader CURRENT_PASS Chaos/CURRENT_FAIL Taxi, five UNVERIFIED historical receipts. Host74 completion/29 reader/13 gate/23 coverage pass; first missing-Taxi gate loop failure retained. No populated takeoff/return, physical Sense, current package or AAA/device acceptance. Audit G/docs/audits/2026-09-06-powered-taxi retains407 payloads117,679,098bytes, all verified against disk and actual Git-index bytes. G51e62b25 commits runtime/test/harness and archive; six unrelated G tracked modifications remain preserved. Retained mooring-release text was observed in taxi telemetry; subsequent source audit confirms the visible notice already expires after8s. The factual wording correction is tracked above.
+
+
+**Pass3.H departure survey checkpoint:** G/docs/audits/2026-09-06-departure-clearance retains three attempts:1 native Python signature failure;2 incorrect direct-parent assumption for nested propeller disc;3 native sweeps/depth collected, full survey FAIL because30/111 rays have no bed within20m. Four straight900m PhysicsActor box sweeps (hull, full aircraft bounds, both runway edges) clear; exact real dock collider negative control detected.81 bed hits7.2896–19.9196m; no hit shallower than6m, but deeper water versus absent bed collision remains unresolved. No rotating turn, berth connection, aircraft movement or flight acceptance. All1079 Content bytes unchanged, productionff410933. Editors29892/39580 inspected clean then owned termination after ignored normal close; no process remains. Python audit only, no C++/asset edits or rebuild; c934e862 compiled provenance still validates. PARK this survey3/3, no fourth attempt. Next independent powered taxi after mapped board/STOW/unmoor, including actual berth-to-lane turn, then populated flight/moving gauges and return. Existing water/detail/old Pass2 startup/gangway caps preserved. G4f22aea3 retains42 payloads1,653,570bytes, all matched against disk and actual Git-index bytes. Six unrelated G tracked modifications preserved.
+
+
+**Pass3.G throttle target checkpoint:** Actual saved rail18cm versus static acquisition radius12cm meant the full-power lever lay beyond its idle grab target. Shared ThrottlePose now drives acquisition and presentation; hand delta projects onto the authored rail. Retains0.75/0.25 hysteresis, release barriers,12cm acquisition,4cm clearance query and60cm hard travel from idle. Native regression reproduces the old mismatch, checks five retained settings/no jump,9cm pull to half power, transverse motion, clamps and a banked/moving body basis. Build1 PASS48.19s/8actions; focused PresentationMath1 PASS0.008048s; broader9/9 editor Journey PASS0warnings/errors. Provenancec934e862 validates after work. Fresh serial MCP20212 AUDIT1 reads the actual CockpitClose_V1/Throttle direct PhysicsBody parent/nonphysical state, idle origin approximately(120.000008,-45,40)cm, matching18cm presenter/explorer travel and12cm reach; full saved world/all1079 Content unchanged, productionff410933. Derived rail rows are predictions, not tracked-hand observations. Editor normal close ignored, then only verified-clean owned PID terminated; no owned process remains. No asset/screenshot/new package/physical grip loop/moving-flight/AAA/device acceptance. Current six rendered receipts all UNVERIFIED against new source inventory; native historical passes preserved without repeat. Next populated departure/moving gauges and real tracked-control acceptance. Audit G/docs/audits/2026-09-06-throttle-regrab retains39 payloads1,554,569bytes, all verified against disk and actual Git-index bytes. Committed Ge9880456; six unrelated tracked modifications preserved.
+
+
+**Pass3.I full STOW/unmoor checkpoint:** Added the sixth explicit rendered campaign ClientUnmoor, preserving27 editor/common+3 legacy tests (36 identities overall). Build1 PASS28.83s/4actions; native client1 PID9156 FAIL near vertical/native255/9.954766s, bound inputs unchanged. Installed Quat::Rotator pole branch and SceneComponent Euler regeneration reproduce the snap at89.95deg in an actual transient hierarchy. Single-axis public rotation-cache repair retains0.02cm/1e-4rad/rigid/collision limits; build2 PASS55.24s/7actions; native GangwayMath PASS0.011958s/zero warnings, including2,001 real hierarchy moves89..90..89. Current provenanceead348cf. Fresh MCP38388/9556 verifies complete saved worlds/clear supported start/all1079 Content hashes. Both clean owned editors ignored normal close and were then terminated with PID/start checks. Client2 PID20044 PASS11.545367s/native0/zero test warnings: full90deg/all6 scene+4 native poses, held raise barrier, actual mapped M release, reset epoch2→3 acknowledged,255 distinct completed frames neutral with held/released M and no recapture. Both native clients exited; inputs unchanged. No screenshot/taxi/flight/compliant tether/shore return/AAA/package/Sense/90Hz acceptance.64 completion,28 reader,13 gate and23 coverage host controls pass; old five-count assertion and early/host MCP orchestration failures retained. New Unmoor CURRENT_PASS; explicitly selected prior Pass3 Gangway PASS is correctly STALE after source change, other four UNVERIFIED. Do not repeat passing scope or use cycle3. G/docs/audits/2026-09-06-gangway-unmoor retains98 payloads43,412,322bytes; all98 verified against disk and actual Git-index bytes. Committed Gbae4f7eb. Six unrelated tracked modifications preserved. Next populated departure/moving controls and gauges; full return/capture/lower/exit, compliant mooring and PSVR2 remain required.
+
+
+**Pass3.I gangway precision checkpoint:** Validate finite/rigid transforms first, then normalize before angular comparison; original0.02cm/1e-4rad limits retained. Exact retained false-fail pair,91 actual float conversions, quaternion sign, below/above-limit real angular/position errors and corrupt nonunit/scale regressions pass native GangwayMath. Build1 PASS247.60s/8actions; focused test1 refused missing EngineRoot, test2 PASS0.007737s/zero test warnings. Provenance preflight2 refused noncanonical snapshot; canonical up-to-date build3 PASS1.01s, provenance1f78d2fe. Fresh MCP18424 AUDIT1 matches full production/fixture worlds, clear supported capsule and1079 Content hashes; no asset changes. Direct launch auto-review blocked generically; guarded project launcher succeeds. Normal close ignored, then only verified-clean owned editor terminated. Native ClientGangway Pass3 cycle1 PID36748 PASS9.7658s/native0/inputs unchanged: obstruction refusal/removal, actual15.1505degree raise, all6 scene/4 native poses agree, actual minimization/198 stopped frames; mooring stays engaged. No screenshot/full STOW/unmoor/focus restoration/Sense/full journey or package acceptance. Retain passing campaign without repeat; next independent full-STOW/unmoor sub-item. G/docs/audits/2026-09-06-gangway-pose retains53 payloads22,013,069bytes; all53 verified against disk and actual Git-index bytes. Committed G6a910c10. Six unrelated tracked modifications preserved.
+
+
+**Pass3.F detail pilot parked:** Five CC0 pine textures retained with exact source provenance. AUTHOR1 numeric type failure after four unaccepted texture outputs; AUTHOR2 refused after blocked factory reset; supported home-file reset succeeds; AUTHOR3 fails visible RGB round-trip0.287145 versus0.01 before geometry. Read-only null identifies double sRGB interpretation: linear median0.0599536→0.00489159, alpha maxerror0.000007645. No tree/export/Unreal import/placement. Profile blocks a fourth attempt. G/docs/audits/2026-09-06-canopy-detail retains raw calls/failures and asset provenance. Production1079 Content files unchanged; Blender39672 exited. Next independent native gangway pose repair in Pass3.I; all visual/device/journey acceptance stays open.
+
+
+**Normals archive/commit verified:** Gc394ed09 retains913 raw/source payloads298,051,551bytes. All913 match disk; actual Git-index ordinary bytes/LFS objects additionally verify all913 payloads plus22 saved Content changes (935 entries:828 ordinary,107 LFS). Six unrelated tracked modifications remain preserved in G; no owned engine process remains. No pass exit/tag or whole-game completion claim.
+
+**Pass3.F normals saved/fresh checkpoint:** AUTHOR2 candidate1938abe1 preserves originals and smooths2969 supported lobes/117226 polygons;80 unrepresentable lobes remain original. EXPORT1 all84 FBXs pass actual serialized normals (maxerror0), eight negative controls rejected. Native collector adds explicit CanopyNormals_V1 scope while retaining old scopes; editor build373.33s/5actions PASS, SeaplaneTools.FoliageCollectorScope PASS0warnings/errors (tool-only test; unchanged27 product inventory). Unreal34368 pilot/rest imports21 assets; all84 MeshDescription/render streams and per-triangle materials pass host correspondence. Fresh32984 audits all saved assets/LODs. Scene APPLY/RESTORE/reapply/SAVE1 changes only21 mesh references, preserving18367 poses, palette,0/220000cm culls, automatic4LODs, all other scene fields. Final28868 AUDIT matches complete saved world/all1079 package hashes/native completed HISM trees.14 Game View images opened: closed lobes shade more smoothly; coarse leaf cards/silhouettes, repetitive trunks, streaked ground, water boundary/shallows and aircraft/dock quality remain AAA FAIL. Map f6daa676→ff410933ff46e82279ddff1ed554f0033dd00a880684194b1fdbe0140ef64ceb;21 new packages, all1057 other originals unchanged. One visual control used; no new package, populated route or PSVR2/performance claim. Archive G/docs/audits/2026-09-06-canopy-normals being finalized. Next F detail candidate must improve pixels materially, not repeat normal tuning.
+
+**Pass3.F normals derivative:** Blender MCP38828 opens exactcd76d3aa84-object source. Preflight2 bounds requested normal change to60deg; first unrestricted calculation/failure retained. AUTHOR1 refuses before saving because5 first-tree corners differ by up to0.005187 from requested normals. Update/input feedback/sharp-flag probes do not resolve it; no tolerance is widened. AUTHOR2 preserves each entire disconnected lobe that fails0.002 native conversion, including its original normals/smooth/edge flags. Saves/reopens1938abe1 candidate:2969 authored lobes/117226 polygons,80 lobes preserved, all84 meshes with geometry/topology/UV/colour/material/transform unchanged; native max0.001993. EXPORT1 all84 FBXs in explicit cm/axes, triangulation only on temporary copies, oriented topology/materials and normals compared before export. Actual serialized FBX/native import/render verification pending. Originalcd76d3aa source remains byte-identical. No visual or gameplay acceptance; current Content unchanged. Evidence gates/p3-canopy-normals and artifacts/environment/canopy-normals-v1/cycle-2 (not yet archived).
+
+**Pass3.F source/LOD diagnosis:** Blender MCP6676 opens exact9b33bc0b source read-only:21 prototypes,106,906 flat leaf polygons,320,718 effective corner normals within0.041deg of face normals (100% under0.1deg), no modifiers/unit scale. Source remains clean/byte-identical; Blender exits. Native BEGIN1 counted49 hidden historic groups as active and refused before mutation; BEGIN2 verifies49/8086 hidden groups and21/18367 visible groups explicitly. Unreal38256 FORCE0/RESTORE-1/FINISH pass; three close Game View images inspected, foreground faceting remains. Actual per-draw GPU LOD/normal buffers were not captured. One visual diagnostic used. Native complete scene/all1058 saved Content unchanged, normal automatic LOD/camera/Game View restored, clean editor exits. No saved asset/runtime change. Archive G/docs/audits/2026-09-06-canopy-shape retains57 raw/source payloads10,313,282bytes. Committed Ga4c4d7e; all57 raw payloads verified against disk and actual Git-index bytes, all1058 saved Content hashes rechecked unchanged. Next inspect closed lobes versus flat cards before a source normal/detail derivative; no unchanged LOD null repeat. Shape/coverage/full journey/AAA/PSVR2 remain open.
+
+
+**Pass3.F palette checkpoint:** Native CREATE2, APPLY1/RESTORE1/reapply/SAVE1 and fresh AUDIT1 PASS. Two MI_Leaves_Mid duplicates change only three vector parameters each;32 base fields,16 disabled overrides, parent/scalar/texture values verified.28 slots across21 groups gain olive/deep roles; Mid/bark unchanged. All18,367 transforms, geometry, collision/LOD and0/220000cm culls preserved. Only map and two new assets differ; other1055 original Content files unchanged. Saved map f6daa6761ddc67e897869f8a08a45298db6a9fcddcd6839409c822c00218841e; fresh31712 matches39336 complete world/all1058 hashes.15 Game View images inspected; closer restoration control isolates warmer/deeper variation, but chunky leaf lobes, repetitive trunks and streaked ground remain below target. One visual candidate used; no second tuning required for this scoped change. Both editors restore camera/Game View and exit cleanly. CREATE1's vector setter false-return stopped before save; installed C++ and readback prove unconditional false after write. One unsaved duplicate discarded with39396, all1056 original Content bytes unchanged; exact failure/source retained. Read-only39780 also exited. Archive G/docs/audits/2026-09-06-canopy-palette retains129 raw/source payloads68,547,541bytes. Committed G62e45928; all129 raw payloads verified against disk and actual Git-index bytes, all three saved Content LFS pointers verified. Current package/native runtime receipts predate these assets; no new suite/package or PSVR2/AAA acceptance.
+
+
+**Pass3.F distance checkpoint:** native unlimited-distance null restores far exterior canopy; restoring1500m reproduces its disappearance. Bounded2200m candidate saved and verified in fresh editor37948 after17888. All21 HISM groups/18,367 transforms, materials, collision and geometry preserved; only map changes to a00e0d43464dfb65940249d97656856f4e727a04ea0cb403dc02b262b181e2c8, other1055 Content files unchanged. Native getter/property readbacks agree; root+fullLOD bounds reach1824.126m in three pinned framings, baseline guard fails and saved/fresh passes.15 native Game View images inspected. Camera/Game View restored, both editors exited. Scoped culling PASS2/3; no third repeat needed. Archive G/docs/audits/2026-09-06-canopy-distance retains104 exact raw/source payloads190,441,875bytes. Committed Gd85f009; all104 raw payloads verified against disk and actual Git-index bytes, current map LFS pointer verified. No new runtime suite/package, moving-pop, stereo or cost acceptance.
+
+**Pass3.F composition orientation:** current transforms match21 source prototypes/18,367 unit-scale instances. Weighted equivalent XY bound diameter p50=5.288m/p90=6.718m; height p50=4.702m; nearest-root spacing p50=4.088m. Bounds are not measured crown silhouette coverage. All leaf roles map to MI_Leaves_Mid. Host audit1 stopped on a duplicated complete object path before output; corrected audit2 passes, source retained. Continue actual shape/colour/coverage diagnosis; altered footprints require renewed ground/route clearance. Historical foliage_runtime_v1 remains frozen; game_tunables now points to the saved canopy_distance.json overlay. No clean-clone reproduction claim.
+
+
+**Pass3.E control3 —14:10:** Blender MCP35744 authors/exports40,401-point80,000tri backing grid, exact native original affine UVs. Unreal preflight1 refuses unavailable procedural-mesh reader before mutation; preflight2 uses actual MeshDescription. Import1 PID36684/fresh asset BEGIN38200 pass: all source triangles/lattice/UVs agree, maxposition0.000001908cm/UV0.000000043. GPU-buffer normals/UVs remain unverified. Sole mesh APPLY1/RESTORE1/FINISH1 pass full world and Content guards; nine Game View images inspected. Grid reduces exterior wash but retains/inverts aerial square; grey shallows unchanged. Rejected scene assignment, original Engine Plane restored, no map save. One unused grid asset saved; all1055 original Content bytes unchanged, total1056. Native camera/Game View restored, owned editors36684/38200 and clean Blender35744 exited. Archive G/docs/audits/2026-09-06-water-backing retains147 exact raw/source payloads397,403,234bytes, plus canonical diagnostic source/assets. Water visuals PARKED3/3; no fourth tuning control. Committed G58535c9; all147 raw payloads verified against disk and actual Git-index bytes, all four candidate files/pointers match exact hashes. Next F. No new suite/package or gameplay/device acceptance.
+
+**Pass3.E control2 —13:50:** Native PID34260 reads r.VertexFoggingForOpaque=1 (string/int agree). BEGIN/MATCH/RESTORE/FINISH verified: only GEN_DeepOcean material temporarily matches MI_Sand_Island; full world outside its material arrays and all1055 saved Content bytes unchanged. Nine explicit Game View images inspected; square boundary persists, grey pier shallows unchanged. Original MI_DeepOcean, camera and Game View restored, editor clean. No persistent material match accepted. Raw/source copies under G/gates/p3-water-backing and gates/mcp/p3-water-backing-*. One water visual control remains: subdivide the opaque backing to test vertex fog interpolation, without changing global fog or physics.
+
+**Pass3.E diagnosis1 —13:36:** Native probe PID19184 COMPLETE_EXPOSED_FIELDS/zero observation errors; water per-pixel fog still true, existing graph/neutral MPC/FlatWaterProvider0cm. Surface colour is constant, opacity0.44→0.94 by Fresnel; no depth absorption branch. Source/native projection pins the visible exterior corner to2.4km SM_NAV_DeepSeabed at normalized screen(0.41217,0.27777), whereas20km sea corner lies(0.35240,0.11384). Control1 hides only observed render component219, then restores exact visibility/mesh/material properties; square disappears while near-pier grey shallows remain, and restored exterior reproduces square. Seven editor diagnostic images inspected; Game View not verified, editor decorations visible, no formal visual/stereo acceptance. Only map dirty after native visibility toggle; editor discarded without save. All1055 saved Content bytes match dock checkpoint. G/docs/audits/2026-09-06-water-boundary retains54 payloads16,453,927bytes (Gba398941; disk and actual Git-index bytes verified). UE source defines read-only r.VertexFoggingForOpaque default1 and forward shader/platform selection; actual process value not yet read. Sparse opaque backing fog versus material response is the next hypothesis, not a proven root mechanism. No global fog, geometry, physics or persistent scene change; no new suite/package. Keep two remaining controls in this Pass3 water campaign.
+
+**Pass3 B/D checkpoint —13:12:** B native snapshot verifies zero gen:perf,288editable/295total actors,21canopy groups/18,367instances and clear supported shore capsule. D native preflight2/import2/fresh asset AUDIT1 PASS; all32 fields equal same-parent defaults and16 override flags off. Scene preflight1 refused unavailable transform accessor before mutation; corrected preflight2/APPLY1/fresh AUDIT1 pass. Only13 render material arrays change, complete scene state otherwise preserved. Current map91038c1c25f7949ea5dab32387716957440834c92b68ed5bb50577de768f3625; five new assets saved, verified and tracked with Git LFS. Nine matched native views retained; fresh pier/cockpit/deck inspected. Wood grain/seams improve, but pale repetitive wood and solid block geometry remain below target. Shader observations1313pixel/354vertex instructions/8samplers are not VR-cost acceptance; moving/stereo UV check open. Camera/Game View restored. G/docs/audits/2026-09-06-dock-wood retains129 raw payloads131,568,561bytes including failures. Exact source for first failed native override control was not separately snapshotted; native output/hash retained. No C++ changes/build needed.
+
+**Post-wood host-only audit —13:12:**13 PASS/44 FAIL/72 SKIP across129 rows, all reviewed. Earlier30 native test outcomes remain PASS but exact Content bindings omit five new assets and reference old map; coverage now FAIL/UNVERIFIED. All five selected campaigns UNVERIFIED against current Content, including earlier successful Chaos/recovery. A's48/11/70 and2/5 remain its pre-wood snapshot, not current acceptance. No new runtime regression inferred; no engine launched or passing campaign repeated. Retained package p2-recovery-1 also predates wood. Prior Pass2 gangway/startup stay PARKED3/3. C bake prerequisite remains open; E is next. Committed G4784393c; all129 archive payloads verified against disk and actual Git-index bytes, all six saved Content LFS pointers match their native hashes/lengths. Six unrelated tracked modifications preserved.
+
+**Pass3.D wood — preflight2 PASS, import1 FAIL before save:** all32 native fields match same-parent defaults, all16 override flags disabled. Native flag/nested-value controls now use detached struct copies; preflight1 exposed owner-backed refresh and was retained.143 source/25 registration controls pass. Import1 in38580 imported three textures/created master but refused unexposed MaterialInstanceConstantFactoryNew.InitialParent before instance creation. Native inspector confirmed only those four new assets dirty, zero saved files, all1050 existing Content bytes preserved. Owned38580 force-exited to discard them. Installed Factory header confirms InitialParent has no editor visibility; remove that redundant write and use existing verified MaterialEditingLibrary.set_material_instance_parent in build_instance. Next fresh-editor import2/3; no scene assignment or visual acceptance yet. All failures retained under gates/mcp/p3-dock-wood-*.
+
+**Pass3.B scoped fresh inspection PASS —12:48:** serial Unreal MCP discovery/inspect/recovery AUDIT1/inspect PID38580. Full production graph agrees with the saved authoring checkpoint;288 editable/295 total native actors (seven engine-managed actors), zero gen:perf,21 active canopy groups/18,367instances. Production4549fc45 and all1050 Content packages preserved. Actual native shore capsule query has blocking floor/no initial overlap/no blockers. Full per-component render/collision/material/transforms retained; registered state unavailable/null, no new geometry correspondence or moving route acceptance. Evidence gates/p3-world-preflight and gates/mcp/p3-production-world-audit-1. Source900x30m departure corridor remains historical geometric evidence; full route depends on I. C bake remains prerequisite-parked until surface/foliage/assembly changes settle; no stale34-count claim as new measurement. Next independent D: compare all32 native base-property fields (including nested displacement fields) against same-parent defaults; preserve every override guard and transient negative controls before wood import. Existing tool names unchanged; no C++ changes or native build needed.
+
+**Pass3.A completed scope —12:39:** strict selected-receipt reader passes27 synthetic/13 gate/7 retained-build controls. Recovery CURRENT_PASS with original46b4601e archived proof, complete current source/products unchanged. New rendered Chaos campaign1 PID8400 native0/zero warnings,164.244wall/160.964sim seconds, climb36.792s,360.003degree circuit/engine cut111.764s, stable wet landing160.964s. Peak50.627m/s/120.483m; pitch−0.017..11.433degrees;127,587 finite ordered native records, no clamps, maxphysics0.005555556s. Trajectory opened/reviewed; isolated source-default body and feedback pilot only, not player/populated lagoon/Sense/stop/mooring/visual/perf acceptance. Host-only aggregate48 PASS/11 FAIL/70 SKIP, current30/30 automated+2/5 campaigns; Boarding/Gangway/Teleport remain UNVERIFIED for incomplete current bindings. No automatic launch or restamp.160 raw payloads39,778,046bytes retained under G/docs/audits/2026-09-06-current-campaigns. Legacy capture/world/package adapter gaps named; B supplies current production-map/absence-of-gen:perf proof, J current package/startup contract. No unchanged native suite or old capped campaign rerun.
+
+**Pass3.A started:** Replace five unconditional pending campaign rows with a strict read of explicitly selected evidence. Existing Boarding/Gangway/Teleport/Recovery receipts use journey-client-launch-v1; older Boarding lacks the scenario field, and historical ChaosJourney was produced in an isolated B checkout. Stale/foreign/incomplete records must remain unverified, and a native failure must never become PASS. Current build provenance was refreshed by the Pass2 audit; no historical receipt is silently restamped. Keep native run IDs, all source/assets/output hashes, scene/PID/identity checks and separate scopes.
+
+**Pass2 work exit — 11:50:** Corrected full suite cycle2 runs01:42:22–01:45:58UTC:47 PASS/13 FAIL/69 SKIP across129 gates. Native27 editor+3 clients PASS0warnings, current exact30/30 source-bound coverage PASS; five separate campaigns remain UNVERIFIED. Flight.Smoke86.3m/s/454.5m, pitch-79.9..69.4deg is not controlled-flight acceptance. Current build provenanceaab4ca0a. Static Unreal MCP review39616 has288 clean actors, seven views, all1050 Content assets unchanged, production4549fc45. All images opened: six visual rows FAIL, VR integration UNVERIFIED; repeated cliff bands, plain sand/pier/aircraft, sparse uniform canopy and square ocean edge persist. DATA INOP in static editor has no completed runtime data; earlier live-needle proof remains separate. Camera/Game View restored; editor exited11:50:28. Full-suite archives cycle1/2 retain146+148files,4,950,727+4,982,647bytes; current view evidence under G/docs/audits/2026-09-06-pass2-exit. Pass2 is an unfinished work snapshot; all inherited L1/L2 gates remain mandatory. New caps start only after the recorded pass-2 boundary, not from re-labelling a fourth attempt.
+
+**Pass2 exit audit — started:** Reconcile the complete current 30-test automated suite plus five separately required campaigns, retain producer evidence and review current production pixels. Run `G/scripts/game/run_gates.ps1 -NoUba` once with current source and all gates printed; refusals remain evidence. Static MCP views do not supply the missing moving stereo route. Advance the work queue only as an unfinished snapshot with explicit carried failures, not L2 acceptance.
+
+**Pass2 exit audit cycle1:** Native27 editor+3 client tests pass, but aggregate19 PASS/41 FAIL/69 SKIP because run_editor_tests omitted SeaplaneRecoveryTest.cpp from its explicit source hash inventory. Full native/host evidence archived before edits (146 files4,950,727bytes). Corrected that one source row; host inventory checks now compare all source paths and reject a missing recovery row,23/23 controls PASS. Cycle2 repeats the full suite with unchanged runtime/assets; graded capture/performance prerequisites and five current-campaign adapter remain open. No gangway or packaged startup retry.
+
+**Current package — p2-recovery-1 PASS:** BuildCookRun418.40s/native0; strict host PASS,51files1,607,929,485bytes,1264packages including nine maps/27input packages/3teleport dependencies. Path `G/gates/journey-package/build-p2-recovery-1/archive/Windows`. Contains tested manual recovery, production shore marker and prior teleport/instrument/art changes. Public -Flat launcher dry-run resolves the production default and this archive. No new startup/headset run: startup remains PARKED3/3, last19-check startup PASS remains p2-trim-1 shore2. All engine/build/client processes exited. G/docs/audits/2026-09-06-recovery retains current evidence and exact launch/control instructions.
+
+**Manual recovery checkpoint — 11:13, scoped PASS2/3:** Unreal MCP PREFLIGHT/APPLY1 PID30628 adds only one native shore TargetPoint to production and to a separate recovery fixture. Saved production4549fc45 and recovery70871724 each288actors; parked gangway fixture67342b71 unchanged. Fresh AUDIT1/2/3 verify full worlds and all other Content, latestPID22132. New URecoveryWorldSubsystem routes existing menu Hold Reset with shore/water/body/head and actual berth response-table checks, persistent rig/seat teardown, managed physics recreation, same fixed berth constraint, actual BOARD readback and completed neutral stabilization. Build3/5 and both nine-test Journey batches PASS0warnings; final metadata-only build6 provenance46b4601e. Client1 PID25704 returns three times but ten Custom-profile query warnings expose a real clearance defect; retained and superseded. Corrected Client2 PID24260 PASS34.416237s/native0/zero warnings/all bound inputs unchanged: mapped boarding/engine/trim, shore and berth obstruction/refusal/removal, distant inverted moving aircraft under fade, three actual returns with generations2/3/4 and zero thrust/trim/pending retirements, retained rig/components/constraint, held Reset across menus and actual minimization holding before commit. Native shore screenshot2 visually reviewed: AAA FAIL (coarse repetitive cliffs, simple shoreline/water, placeholder pier and aircraft). No gangway raise or startup retry. Automatic hazard detection, safe-air preset, compliant mooring, actual focus restoration/Sense/90Hz/full journey remain open. Source/evidence: G/docs/audits/2026-09-06-recovery (Gfd2a745;245 retained payloads206,840,684bytes, all SHA verified). Required inventory is27 editor+3 legacy clients+5 current campaigns=35; aggregate campaign adapter remains UNVERIFIED. Next: Pass2 exit review and carry parked defects into the next work pass.
+
+
+**Recovery physics dependency scoped PASS1/3:** Editor build535.44s, provenance d45102fb; native FlightComponent PID30036 PASS0.149715s/native0/zero warnings. Twelve real scene resets at60/90/120Hz clear queued forces/torque, motion and engine/trim, preserve actor/root/components/mass/collision and acknowledge a fresh neutral generation with zero pending retirement tickets. Invalid target and another actor's live constraint refuse without mutating state. Evidence G/docs/audits/2026-09-06-recovery-core. Player Reset, validated shore/berth, common seat teardown and comfort/focus flow remain next; existing package predates this primitive. Gangway/startup remain PARKED3/3.
+
+**Pass2.I clearance derivative saved; gangway campaign PARKED3/3:** Blender author1 crashed in libraries.write; source preserved. Author2 saves the underside-only4cm derivative and preserves185 other objects. First collider export was empty because source objects were hidden; export3 includes them. Unreal import2 preserves the verified render partial and imports the two colliders. Exact native source/render topology, winding, normals, UVs and position comparisons PASS, zero position error. Apply1 PID21404 changes only three mesh references per map; production e7d4d95b, fixture67342b71,287actors each. Fresh AUDIT1 PID14532 verifies all scene semantics and identical native corner bytes. Native coherent step-path contract added, collision/pose tolerances unchanged. Build133.00s/7actions PASS;6 Journey tests PASS0warnings; provenance2ffc4c85. Client3 PID23784 FAIL8.277562s/native255: initial obstruction/refusal/removal/fresh press pass; clears aircraft and moves0.475872deg, then native pose check faults. All inputs unchanged and actual focus true; focus-loss phase, full STOW/unmoor and journey remain unverified. Retained four native bodies have zero position difference; normalized angular error5.012e-10rad, but raw AngularDistance returns0.00039948rad against0.0001rad. Carry normalization of finite/rigid quaternions plus a real-error regression into the next work pass; do not widen tolerances or relabel a fourth campaign attempt. Committed Gaff3ae7. Evidence G/docs/audits/2026-09-06-gangway-clearance:115 raw/source payloads163,510,101bytes, every hash verified. No new package/startup attempt. Continue independent teleport/reset coverage now.
+
+**Previous package and teleport audit (Gcf7b3530):** `G/gates/journey-package/build-p2-teleport-2/archive/Windows`,83.09s BuildCookRun/native0, strict host PASS;51files1,607,413,261bytes,1264 cooked packages with nine maps/27 input packages/3 preview dependencies. Package1 retained FAIL after417.12s BuildCookRun/native0 because preview material was omitted; the one-line explicit Locomotion cook folder fixes inclusion without changing tested runtime/assets. No current packaged startup retry or physical PSVR2/whole journey acceptance. Archive `G/docs/audits/2026-09-06-teleport`:155 raw/source payloads60,746,021bytes, all SHA verified; final native screenshot shows arc and destination disc. Desktop launch/control instructions are in README. Latest native build provenance6d6aa001 remains valid after packaging-config-only edit. Next item reset/recovery: preserve one tracked rig and acknowledged physics/input teardown; RequestNeutralReset alone is not spatial recovery.
+
+**Pass2 teleport scoped PASS3/3:** Fresh MCP AUDIT3 PID17040 preserves full production scene e7d4d95b and two saved assets; no Blender or map mutation needed. Final build7 PASS14.06s,8 Journey tests PASS0warnings, provenance6d6aa001. Client3 PID22788 PASS11.279676s/native0, all inputs unchanged: actual mapped transfer, obstruction refusal/removal, fade/native floor/unchanged tracking, release/menu barriers and real focus suspension. Native screenshot3 reviewed: teal arc and landing disc now both visible; prior eye clipping and lower prompt obstruction corrected. Desktop holdT/Enter, gamepad shoulders; existing Touch candidate right stick forward/click is unverified for Sense. OnFoot11→17 mappings, total57→63. Native packaged boot mapping catalogue and strict host checker now63, required cooked preview material/Cylinder/Sphere included in package contract. Host controls45+8+23+7+38 PASS. Functional desktop scope passes; AAA visuals, complete route, real headset/90Hz remain open. Package1 BuildCookRun417.12s succeeds but host rejects missing runtime-loaded preview material; both engine meshes are present. DefaultGame now explicitly cooks only the new Locomotion folder, with strict inclusion/config controls. Package2 PASS83.09s; no runtime/asset change or startup retry. Next reset/recovery preflight: aircraft RequestNeutralReset only neutralizes/acknowledges controls; it is not spatial recovery. Do not wire IA_Reset to it and claim recovery. Implement the spec's valid shore/mooring recovery with persistent rig and physics/lifetime barriers.
+
+**Pass2 teleport client2/3 PASS (scoped):** Build5 PASS14.62s,8 Journey tests PASS0warnings; fresh MCP AUDIT2 PID22408 preserves scene and saved mappings/material. Client2 PID26268 PASS11.311593s/native0, inputs unchanged:4.23m transfer, live obstruction refusal/removal, fade/native footing/unchanged tracking, held-input and menu barriers, actual minimization suspends state6 and holds capsule under full fade. Preview's near-eye cyan disc is removed. Screenshot review finds the existing lower desktop instruction panel covers the landing marker; move this prompt to the upper view, then same campaign cycle3. Do not spend another attempt on a passing functional theory. No new package/full route/Sense/AAA acceptance yet.
+
+**Pass2 teleport client1/3 — scoped transfer PASS, campaign FAIL:** New runtime arc/landing/fade/tracking and six mappings/one material saved. Build4 PASS12.56s,8 Journey tests PASS0warnings; fresh MCP AUDIT1 PID18900 preserves production e7d4d95b. Client1 PID31056 transfers4.23m and passes obstruction/removal, native floor, fade, tracked pose, held-key and menu/resume controls; fails14.901s/native255 because actual minimized window does not suspend the explorer. The old flat focus guard checked local possession/application lifecycle only. All inputs unchanged; screenshot captured and reviewed: first arc segment clips at the eye into a large cyan disc. Correct real viewport focus polling and skip only near-head visual segments (keep all collision queries), then same campaign cycle2. No full journey/Sense/AAA acceptance; no new package. Gangway/startup remain PARKED3/3.
+
+**Historical teleport preflight (superseded by implementation above):** Read-only source audit confirms both TeleportAim/TeleportCommit actions have the correct canonical types but are reserved/unbound in journey_input_profile.py and have no HandleAction cases. Reset has a1.5s Hold trigger and UI mappings but also no handler. DefaultEngine defines VRHand and AircraftBody; the spec's TeleportSurface trace channel is not configured. Existing accurate COLQ surfaces use IslandTraversalQuery/Pawn/Visibility/VRHand. A teleport implementation needs a documented valid-surface/arc query, slope and full-capsule/head clearance, fade and tracking-space preservation, cancellation/release/focus barriers, visible destination feedback, and actual mapped client evidence. Inspect existing context consumption before adding mappings; retain observed-profile discipline for PSVR2. No teleport/reset source or asset changes yet. Gangway native normalization repair remains parked for the next work pass; do not mix it into this independent sub-item. Gaff3ae7/Sf89523f retain the clearance checkpoint.
+**Historical predecessor — superseded by the saved derivative and cycle3 above:**
+**Pass2.I gangway campaign2/3 — real departure blocker found:** Separate populated fixture934e2e11 saved via MCP; CREATE1 saved copy but stopped on Save As selection assumption; RECOVER2 saved only PlayerStart then failed the final Python Vector.equals overload. Fresh AUDIT1 PID14652 and AUDIT2 PID1992 verify full saved semantics, supported start and unchanged production494413d3. Client1 PID27112 fails7.376s after mapped boarding because test omitted initial LeftMouseButton release. Test-only correction: build421.71s/4actions PASS,6 Journey editor tests PASS0warnings, provenancec1aa6446. Client2 PID1064 fails8.276s/native255: actual obstruction/refusal/removal and fresh mapped press pass; aircraft PhysicsBody blocks raising. Inputs unchanged. Read-only native SIE probe16144 confirms step lower corner intersects hull box at0.1deg. Proposed underside-only +4cm derivative retains step top/footprint and yields2.333cm hull gap, at least2.132cm with existing conservative arc boxes. Not authored/imported/applied yet. Next: Blender MCP derivative + matching render/query/vehicle exports, Unreal MCP explicit derivative imports/assignments and fresh audits, then same campaign client3. Never ignore aircraft collision or relax gates. No third client attempt has run; focus-stop and full raise/stow/unmoor remain unverified. Evidence G/docs/audits/2026-09-06-gangway-client. All owned processes exited. Committed Gf4fced3: source/fixture/test and95 raw/source payloads,107,661,119bytes, all hashes verified. The third client attempt remains unused until the clearance derivative is ready.
+
+**Current Pass2.G lettering — scoped PASS (Gfc972b5/G86cb309):** Blender MCP author2 preserves all84 non-Panel objects; sourcec17e3058. Export3 produces one21896tri Panel (previous33220); manifest76d4ddf6. Arial Bold labels1.0cm/numbers0.90cm, shorter units; native Blender text bounds have no overlaps. Unreal preflight/import3/apply1 PASS37484; one new asset e6a42d0c, map1124ae75→494413d3. Full world differs only in Panel mesh. Fresh30672 AUDIT PASS, same asset/map hashes/full scene. Both actual SIE Game Views retain all5 needles and valid completed data; seated labels are visibly clearer, actual stereo remains unverified. Native Panel near-zero tangent/bi-normal warnings persist. No C++/input/physics/needle/Blender anchor changes. All owned processes exited. Evidence G/docs/audits/2026-09-06-instrument-lettering:97 raw/source payloads,94,583,112bytes, every SHA verified. Next: gameplay control gaps and moving instrument/full journey verification. No startup retry; existing campaign stays PARKED3/3.
+
+**Latest Pass2.G culling correction PASS (G3b2e0f9); cockpit still PARTIAL:** native runtime nulls isolate the missing lower needles to hardware occlusion queries. Panel-only hide keeps data valid but does not recover them; isolating needles recovers all5; hiding CockpitWell alone recovers sideslip; queries0 recovers all5 with full aircraft, queries1 reproduces failure. Every null explicitly restored, no saved asset changes. Native fix validates full360-degree needle/static DATA enclosure, then shares Panel bounds across6 children. Build70.85s/8actions PASS;6 Journey tests PASS0warnings. Fresh15208 shows5 needles in close/eye/angled views; fresh30088 explicitly sets and verifies Game View and retains5 in close/eye. Global culling stays enabled. Full fresh world, map1124ae75 and7 asset hashes unchanged. Evidence G/docs/audits/2026-09-06-instrument-culling:126 payloads/40,589,582bytes, all SHA verified.
+
+**Previous package:** p2-lettering-1 build/cook/archive and host PASS81.83s,51files/1,606,946,493bytes,1263 packages including the new Panel and unchanged needle assets. Location G/gates/journey-package/build-p2-lettering-1/archive/Windows. Contains lettering, culling, trim, canopy and fog correction. No startup retry: previous campaign stays PARKED3/3; full journey and PSVR2/Sense unverified. Public desktop launch is in the lettering audit. Moored readings are verified; moving-range proof, coarse cockpit/exterior/dock/environment, actual flight return and90Hz headset proof remain open. RPM stays INOP. Successful lettering author2/export3/import3, scene apply1/fresh audit1 and unrelated campaign caps retain their counts.
+
+
+**Earlier Pass2.G instruments — PARTIAL Gea3eec0, diagnosis superseded by G3b2e0f9 above:** all owned Blender/editor/PIE processes exited; final editor28944 clean,287actors. Author1 preserves78 non-Panel objects, candidate906c7d4b. Export1/import1 refused UV expectation before save; export2/import2 saves seven meshes/34124tri with explicit metric face UVs, manifest8533ab60. Panel/placard near-zero tangent warnings remain. Editor build1 PASS426.71s; first Journey batch5PASS/1FAIL exposed float-PI axis normalisation. Double-precision fix: build2 PASS10.59s, all6 Journey tests PASS0warnings. Production preflight/apply1 PASS23132; map466e7f6d→1124ae75. Fresh28944 verifies all7 asset hashes and full world observation; only Panel reference and7 new components changed. Actual PIE/SIE moored readbacks match all5 readings/rotations, flag hidden, presenter ready. **Visual FAIL:** only airspeed/altitude needles appear; lower VSI/heading/sideslip absent even in closer SIE capture. No packaging until diagnosed. One PIE Panel RenderInMainPass null reconstructed the component, invalidated its parent and revealed DATA INOP; this is not an occlusion proof. Discarded via StopPIE, saved map1124 unchanged. Evidence G/docs/audits/2026-09-06-live-instruments (147 raw/source payloads). Next: narrow native runtime/render/depth diagnosis, then moving readings and legibility; do not assume enabled flags prove pixels. RPM stays INOP. No agents. Current package remains p2-water-fog-1; full journey/PSVR2/AAA acceptance open.
+
+**Pass2.E fog correction PASS (G633716c); remaining water look open:** three bounded controls after canopy:
+1) WaterSpec0 reduced distant reflections but left grey shallows; original slot restored;
+2) hidden-surface null exposed dark seabed, then visibility restored;
+3) per-pixel fog removed the large-plane fog wash. Native compile/save PASS, fresh editor
+PID10484 confirms true; eight exposed scope groups and map466e7f6d remain unchanged.
+Parent material changes f02da046 ->851d935f. Aerial lagoon sample luma116.5->61.4;
+three fresh Game View captures retain the darker pool. This is a saved rendering fix,
+not AAA approval or PSVR2 performance proof. Remaining water look is carried forward at
+3/3 controls; do not add another current-pass tuning cycle. Package p2-water-fog-1 build/cook/archive PASS in97.26s (51files/1,606,469,850bytes);
+no startup retry (existing foreground campaign stays parked3/3). Evidence:
+G/docs/audits/2026-09-06-water-fog. Next independent item G: exterior/instruments.
+
+**04:49 package checkpoint:** Gcc36d5b corrects only the stale observer control-status label. p2-trim-2 build/cook/archive PASS in1m53s, 51files/1,606,453,466bytes; editor rebuild8.58s +6 Journey tests PASS. Current-source shore3 PID27932 FAIL17/19 at30.001s: viewport focus=true, foreground=false; dependent advance never starts. Computer Use selected exact returned current-package window39257420, but activation/refresh returned foreground-window/no-process-id; activation unconfirmed, no keys/player movement injected. No editor/client remains. Startup is PARKED3/3; no fourth attempt. Last all19 startup PASS remains p2-trim-1 shore2 PID25680 in3.290s (171 completed samples/1.047s); no activation occurred then. Both builds contain the tested trim; p2-trim-1 differs only in an obsolete informational label. Preserve it as the last startup-passed development build. G/docs/audits/2026-09-06-pitch-trim-package retains all outcomes and launch instructions. Full journey/PSVR2/quality/device acceptance remain open. Continue other Pass2 work; foreground needs diagnosis before a future permitted campaign.
+
+**04:24 trim sub-item PASS:** Editor build30 actions/426.55s; 12 focused native tests PASS (0 warnings), fresh MCP fixture auditPID33660 PASS with actual trim defaults0.25/0.05 and unchanged map/data. New trim campaign cycle1 refused before launch because the caller used the UE parent instead of Engine directory; cycle2 PID37588 PASS in11.865s (native0, inputs unchanged). Mapped up/down, both-button cancellation, hold, menu with trim held, held-key resume suppression and release/repress all pass. No third attempt required. G/docs/audits/2026-09-06-pitch-trim retains44 raw payloads. Runtime trim is implemented; cruise stability/physical Sense/pixel readability remain open. Next J creates a current trim package. Previous p2-boarding-canopy-1 remains last verified package and predates trim.
+
+**03:51 last verified package (before trim):** build-p2-boarding-canopy-1 PASS, native BuildCookRun6m11s,
+51 files/1,606,364,266 bytes. Boot1 failed only foreground readiness/dependent advance;
+boot2 PID25696 PASS all19 checks in3.243s with184 distinct completed samples/1.053s.
+No Computer Use activation or input occurred. Public -Flat launcher also started the
+correct world/rig/prompt, but direct Windows capture twice failed SetIsBorderRequired
+0x80004002; no resume/walk was injected. Native startupPNG shows readable F prompt,
+full fade and34 unbuilt-lighting warnings. G/docs/audits/2026-09-06-current-package.
+This package is current for saved canopy and boarding fix; full journey/PSVR2/quality open.
+
+**Latest runtime result:** rendered ClientBoarding3 PASS PID28648,6.71s, zero warnings:
+mapped resume, board, seated calibration/confirmation, pitch and neutral release.
+Moving tick prerequisites to aircraft selection fixed the transition suspension;
+the same-frame completed-pose guard stays enabled. Fresh fixture AUDIT16928 PASS,
+six focused Journey tests PASS, inputs unchanged. See
+G/docs/audits/2026-09-06-boarding-transition (25 retained payloads).
+Package p2-boarding-canopy-1 now passes build and scoped native shore startup. Actual shore route, gangway campaign,
+missing actions, full packaged PSVR2 journey and AAA/device acceptance remain open.
+
+**03:27 checkpoint:** Flight.Smoke cycle2 PASS after correcting its extra default-pawn
+collider and wall/component/physics clock mismatch. Same four control keys and flight
+thresholds; actual completed Chaos observations now drive commands and deadlines.
+Cycle1 rejected the noncolliding spectator before spawning; cycle2 checks actual
+simulation shapes. Max86.3m/s/454.5m, pitch-79.9..69.4deg: scoped smoke only, not a
+controlled landing or lagoon journey. Evidence G/docs/audits/2026-09-06-flight-smoke.
+Pass2 ClientBoarding1 refused before process launch because the prior fixture receipt
+bound an older runtime DLL. Fresh read-only Unreal MCP fixture AUDIT5376 PASS,
+map/data unchanged. Cycle2 PID28616 passed all four resume-held predicates and entered
+Boarding, then suspended at the first seat-follow transition with completed-pose
+unavailable. Cycle3 source establishes both tick prerequisites at aircraft selection
+instead of adding them during PrePhysics Tick; keeps the exact same-frame guard and
+adds native frame/sequence diagnostics. Build and six focused Journey tests PASS.
+Rendered consequence pending. No package/headset claim.
+
+**Historical canopy scene result:** full canopy placement saved and fresh-editor verified (21groups/18,367instances), current map466e7f6d. See G/docs/audits/2026-09-06-foliage-placement. The new p2-boarding-canopy-1 package includes current Content; pre-canopy packages remain historical. Dock preflight is PARKED3/3 with raw failures. Goal remains active; complete journey, reference quality and device performance unaccepted.
+
+CURRENT PASS: **3 — inherited L1/L2 gaps before release work**. No playable/visual acceptance milestone passed.
+
+**Pass1 exit:** 42 PASS /15 FAIL /67 SKIP across124 rows in376s. Clean build and24 editor tests PASS; legacy input replay/lifetime PASS; Flight.Smoke FAIL with0m/s/1.1m altitude/0degree pitch. All27 automated identities executed; three current campaigns UNVERIFIED. Current package/19 shore checks PASS separately. Performance refused an unproved production flight workload. Seven native Game View images inspected: bare canopy, repetitive cliffs, placeholder dock, pale water, square water boundary; provisional departure camera shows fragments requiring placement/geometry diagnosis. G-JOURNEY UNVERIFIED, manual G-VISUAL FAIL. Full evidence, checklist, all caps and carry-forward are in the exit report.
+
+Dated checkpoints below are history; the topmost current checkpoint and Queue — Pass 3 take precedence.
+
+**Current foliage checkpoint:** All21 saved derivatives pass RECOVER2/fresh AUDIT1 and
+host correspondence (G9fd082e). Placement1 failed editor decoration classification;
+placement2 failed live-instance retention after component reconstruction. Cycle3
+Gd19d905 fixed ordering/reacquisition and passed14 host controls, but native Python
+has no set_generate_overlap_events method. Reflected BlueprintSetter functions are
+excluded from Python method export. The source/API review missed that distinction.
+No instances were added in cycle3, no prototype row passed and no candidate was saved.
+
+PID20668 closed cleanly. G445bb90 retains15 failure/source/baseline-image payloads;
+map39b and all1033 protected Content packages hash unchanged. Placement is PARKED3/3;
+no fourth current-pass attempt. A prepares next-pass capability-preflight/source only.
+Forest appearance, culling and frame timing remain unverified. The fresh dock image
+still shows absent canopy, pale water, placeholder timber and coarse aircraft exterior.
+
+**Current harness checkpoint:** G50ac58f/ba2bb82/f0bcdd5 select Journey production defaults,
+public URL and cook map, retain neutral Base fallback for explicit test/diagnostic maps,
+and give packaged legacy tests an explicit neutral FlightTest map. Root host controls
+PASS34 runtime/default,23 coverage,7 client-campaign,24 PERF and22 LOOK. Coverage now
+names24 editor plus3 legacy client tests and separately shows3 current client campaigns
+UNVERIFIED; all30 identities remain required. Old stills/perf cannot satisfy Journey.
+These are source/host results, not a current cooked package or native production boot.
+
+**Current water checkpoint:** Native AUTHOR1/APPLY1 PASS in PID31376, sole OpacityEdge.94
+versus.60. Root and independent review reject the actual matched images: warmer/brighter
+beige floor, no useful jade/teal/deep-channel gain. ROLLBACK1 PASS restores original sea
+slot and full AUTHOR world semantics after explicit save/reload; original materials and
+all protected Content unchanged. PID31376 closed cleanly. G63821fc retains28 payloads,
+unused child MIC and restored map. No fresh-process AUDIT of the rejected candidate ran.
+Current saved map SHA5a73e28e98b9edb144384015b2d1fda881333eebef39de2c074a886f42cb6bca;
+raw39b baseline and203408 candidate retained. Original slot is active; no new water look
+was accepted. Future foliage needs renewed fresh scene/surface proof against map5a73;
+old39b receipt must not bypass the map guard. G4510386 next-pass Python binding correction
+passes29 host controls; placement remains PARKED3/3 and is not rerun this pass.
+
+**Current package checkpoint — 6 September:** Build14/six Journey tests and Build15/
+FlightComponent test PASS. Package creation cycle1 failed standalone C4459, fixed by
+Gfbdc3b5 local constant rename. Cycle2 native BuildCookRun PASS but host refused Zen
+virtual cooked paths. Cycle3 uses installed SkipZenStore cook storage and the actual
+Windows archive nesting: native/host PASS G45cb5d7,1,597,520,538 bytes/51 files,
+1236 IoStore packages including9 maps and27 Journey input packages.
+
+Native shore boot1 PID35780 verifies actual default Journey world/mode, sole possessed
+explorer/independent aircraft, nonpenetrating supported floor, authored shore rotation,
+mooring, exact57 mappings/activeGlobal100+UI200, Flat0 and completed neutral physics.
+Readiness FAIL: ACharacter::Restart reset MOVE_Walking after initial Suspend; viewport
+focus composite false, so dependent progression/capture did not pass. No screenshot.
+Windows graceful exit returned0 despite explicit native FAIL; never infer readiness
+from process status alone. All original package/source bytes unchanged; one generated
+Engine/Saved/Config/Windows/Manifest.ini caused the additional host refusal.
+
+G29e631d archives raw failure and enforces suspended movement after Restart without
+replacing SavedFootState. Normal GameOnly input mode is selected; OS foreground is not
+forced. Native focus/foreground/size/tick observations added, unchanged thresholds.
+Exact generated Manifest.ini excluded from immutable package payload; other Engine/Saved
+files remain tracked.37 host controls PASS. Build16 passes12 actions in499s with inputs unchanged; six
+focused Journey tests PASS PID33476 (G3334b97). UBA appeared stalled, but resumed before
+termination ownership validation; no processes were killed and no NoUBA retry ran.
+Refreshed package startup-fix-1 native/host PASS Gb9efa92. Boot2 PID29348 confirms
+MOVE_None, tick disabled, viewport focus and1280x720; OS foreground=false alone blocks
+readiness, and dependent progression/capture remain unpassed. Root uses the initialized
+Computer Use skill to explicitly activate the uniquely returned owned game window in
+boot3/3; no F, resume or player movement will be injected. Package/source bytes unchanged. Resolved
+package-creation step is complete; no fourth same-step retry. ClientBoarding/foliage caps
+remain3/3. Current package becomes historical as source changes; full journey/PSVR2,
+frame budget, visuals and teleport/trim/reset work remain open.
+
+**Native shore checkpoint:** boot3 PID5928 passes all19 predicates and completes one
+1280x720 capture in3.1417s;636 distinct completed physics observations span1.0100s.
+Host verification passes current source/cook/package hashes and exact input mappings.
+Root pixel review reads the release-F/hold-mouse/press-F prompt and sees34 unbuilt-lighting
+objects. Computer Use discovery only; no activation/input action occurred. Native foreground
+was true in this run without an established cause. Full run_gates -NoUba suite is running with pre-run evidence retained under
+gates/pass1-full-20260906; startup PASS does not advance G-JOURNEY/G-VISUAL or reset parked boarding/foliage campaigns.
+
+
+The dated checkpoints below are history; the topmost current checkpoint and Queue — Pass 3 take precedence.
+
+**Foliage cycle2 checkpoint:** G627ff17/a8b366f integrates the triangle-bounds supplement
+and fixed recovery method. Root346 host controls PASS; separate partial-host verification
+PASS for exact16 saved derivatives. Native RECOVER2 PID30740 PASS: audited saved16 first,
+created only absent5, preserved all prior package/world bytes. Full21 host correspondence
+PASS. PID30740 closed cleanly; fresh PID15664 AUDIT is next before fixed HISM placement.
+Original cycle1 remains FAIL/archived; no geometry/appearance/performance acceptance
+is inferred from the source/readback proof.
+
+
+**Current visual checkpoint:** Native PID26188 requests AA method3 after G4131063
+replaces obsolete r.DefaultFeature.AntiAliasing with r.AntiAliasingMethod. Matched seat
+and oblique views show substantially more complete gauge numerals/labels and switch
+text; root and independent review agree. Map39b and16 saved foliage assets unchanged.
+G4752f59 retains images/native probe/manifest. Actual view AA/sample allocation, stereo,
+motion and performance remain unverified. Previous method4 was a request, not proof
+that the image actually rendered TSR. Keep corrected selection; no text mesh repair now.
+
+Water native probe1 PASS COMPLETE_EXPOSED_FIELDS, all observations/source inputs
+unchanged: SurfaceForwardShading, Flat0.44/Edge0.94, dark WaterColor, FlatWaterProvider Z0.
+R prepares a single OpacityEdge0.60 derived MIC experiment; do not mutate the map until
+fixed foliage placement has consumed the fresh aircraft-surface baseline.
+
+Foliage failure is a source measurement defect: rim04 LOD1 includes4 unused control
+points; triangles reach512.8085cm while unused point reaches516.0078cm. Native source
+and render triangle correspondence pass; no triangle loss. All63 lower LODs inspected,
+only this bounds row differs. A prepares separate triangle-referenced bounds supplement
+with unchanged0.02cm tolerance, exact failed-run binding, read-only revalidation of16
+saved derivatives, then only5 absent imports, followed by all21 host/fresh audit.
+PID10408 closed cleanly; failed unsaved rim04 discarded, clean current editor confirmed.
+
+
+**Current checkpoint — aircraft surfaces and foliage rollout:** Build12 PASS (4 actions,
+11.97s), six focused Journey editor tests PASS with no failures/warnings/skips. The initial
+unpossessed movement fix is compiled; its rendered client consequence remains unmeasured
+and ClientBoarding campaign3/3 remains parked. Build/test archive Gbbf2e50.
+
+Aircraft surface AUTHOR2/APPLY1 PASS PID14480, fresh AUDIT1 PASS PID10408. Production map
+39b119da5dc841857a152f7e121b3873b39318e12b90f4ca25d44488941a1ff6 retains ten overrides,
+two saved owned materials and the preserved scene. Fresh receipt SHA
+515fb8bbdf6db99d37c4e48f8b5a9fd4b19286cd396d1f1ab4aec6a6afec7113.
+Matched Game View images show clearer glass and stronger red paint; the clean before
+image was already coral-red, so older grey appearance did not prove lost source colour.
+Raw receipts/images/source are in G/docs/audits/2026-09-05-aircraft-surfaces/verified-surfaces-1.
+Oblique/stereo glass and cockpit text remain unaccepted. B diagnosis Ga7090d0 finds authored
+coaming stitches and pilot-facing text, with no duplicate/opposed source triangles;
+actual AA settings need a native probe before geometry changes.
+
+Foliage fullbatch source G96cff1b, native corrected profile Ge13dee8/build12, fixed MCP
+methods and canonical starting tuning Ge1b5fbb. Root312 host controls PASS. Native
+PREFLIGHT1 PASS all21 prototypes in PID10408; IMPORT1 failed at rim04 LOD1 after15 new saved derivatives; pilot plus15 retained, only rim04 unsaved. All preexisting Content bytes unchanged;462 raw/source payloads archived under G/docs/audits/2026-09-05-foliage-native-rollout/partial-import-1 (G16286fa). Fixed recovery and all21 verification required; no placement. Source/DLL
+and existing Content bytes frozen through IMPORT and fresh all21 AUDIT. Only then may
+fixed21 HISM/18367-instance placement run against the fresh surface receipt above.
+Current forest placement, water look, frame budget, package and actual PSVR2 journey
+remain open. Water source audit G9727861 prepares read-only native material/render probes.
+
+
+**21:55 checkpoint:** Build11 FAIL native exit6, frozen inputs unchanged. New foliage
+outer FString Name shadows existing per-triangle FName Name (C4456); no other compiler
+error was reported. Runtime movement and test objects compiled, but this partial build
+is not accepted and no editor reopened. G31d8caa renames only that outer local and its
+references to PrototypeName. Build12 now runs4 actions; source/profile correction
+is coordinated with A. Focused Journey editor contracts follow full build success.
+
+**21:50 checkpoint:** Build11 starts with frozen C++ inputs: G2977ffa initializes
+native default movement only before the initial unpossessed MOVE_None snapshot;
+G50c7df7 records the four unchanged ClientBoarding predicates separately. This is
+source-supported correction, not a measured/re-run Client3 result; campaign3/3
+remains parked. G696eecc extends only the dedicated foliage collector to42 fixed
+mesh paths and21 read-only HISM bounds checks; independent installed-API review found
+no blocker. Existing107 navigation helper unchanged. Build and native execution pending.
+
+Material helper G59ee7ce corrects the hidden enum check with explicit fixed-construction
+and saved-package proof, not an invented direct hidden-input query. All remaining used
+enums were checked against installed source;9 operation host controls still pass.
+Cycle2 awaits the rebuilt editor. No persistent aircraft materials have been created.
+Pilot thumbnail looks gray/faceted despite custom MI_Leaves_Mid/MI_Bark_Island slots;
+it is not evidence of the same shade in a placed HISM scene. Placement/visual check next.
+
+**21:41 checkpoint:** Production-map PIE PID35168 emitted one_possessed_explorer=true
+and one_independent_aircraft=true at the beach; initial state remains Suspended.
+No input injected, walking or boarding claim; black startup screenshot retained.
+PIE stopped and production map bytes unchanged. Gcddfa02 preserves8 payloads.
+This was a separate production spawn observation, not a fourth ClientBoarding run.
+
+Surface operation G639c625/8037c48 prepares two materials/ten overrides;9 host controls
+PASS. AUTHOR1 on PID37308 failed during transient verification because hidden
+MaterialProperty.MP_PIXEL_DEPTH_OFFSET is unavailable in Python. Zero persistent
+materials, protected/current inputs unchanged. Gffba18b retains raw refusal/source.
+R corrects the API check before cycle2. No material or visual improvement claimed.
+
+**21:23 checkpoint:** First foliage prototype IMPORT PID32432 and fresh AUDIT
+PID35168 both pass host/native source correspondence for four LODs (5814/2396/1572/330
+triangles). Original LOD0 preserved; lower oriented corners/normals/colors/material
+membership match. Saved derivative SHA d7fd195aee6a172a9d521d8e862b80196c154d8eb0f48714dee61b363ffecf8f.
+G0cad57e retains the actual asset and 56 raw/source payloads. This proves one mesh,
+not HISM placement, forest appearance, culling, performance or a playable result.
+A prepares remaining20 prototypes and21 batches; B prepares aircraft surface operation.
+
+**21:15 checkpoint:** Build10 PASS6actions/441.07s, compiled inputs unchanged.
+Rendered Client3 PID17272 verifies initial public F release and0.75s stable pose;
+runtime logs Resumed state0 then Approaching state1/Press F to board. The corrected
+input driver works. Composite ResumeHeld assertion still fails (context, ground,
+held-key); these individual predicates were not recorded. Native exit255, clean
+redirect finalization, unchanged inputs. G e8764f5 preserves exact build/test proof.
+Campaign3/3 is PARKED: no fourth client attempt this pass. Source diagnosis may
+prepare the next pass while root advances first foliage prototype and exterior materials.
+
+Latest XR audit corrects the old version blocker: successful OpenXR1.0 fallback and
+SteamVR/OpenXR2.16.7 initialization precede xrStringToPath conformance failure.
+Keep conformance check enabled; version pinning does not fix that failure. Actual
+PSVR2-ready system/session and head/Sense profile/pose verification remain pending.
+
+**21:05 checkpoint:** Read-only cockpit recovery PASS PID14260, run
+cockpit-instance-recovery-1 SHA9a83cfb8f09ddeb6c04d07bf020b3fffd2ab664018d1d87a052f3fbd1fcbe0bd.
+Exact saved eb46 candidate has all5 new references, all28 native BP template/instance
+contracts and full266+7/107 scene contracts. Original packages unchanged. The crashed
+APPLY remains incomplete; this is a distinct successful read-only recovery. Actual
+seat viewport shows improved panel but old imported white-looking windscreen blocks
+forward view. Native glass is already Translucent/Opacity0.3 and paint has the source
+red parameters; both share the legacy FBX Phong parent. Cause is not yet isolated.
+R prepares owned explicit PBR red/glass materials with original mesh packages preserved.
+
+Build10 now runs6 actions for the test-only initial F-release correction (Gabbaa3e)
+and dedicated foliage collector (G4756d9f). Existing107 navigation helper unchanged.
+Foliage pilot Python source Ge576377 has68 host controls PASS but no native import yet.
+
+**20:50 checkpoint:** Client2's unchanged Suspended state has a source-supported
+test-driver cause: first F event was Pressed, so startup's known-release guard never
+cleared. Rce4ba1d supplies public Released and observes later raw-release/stable view
+before the next Pressed. No runtime guard weakened; build10 remains required.
+
+Cockpit assignment1 refused before mutation: expected named NoCollision but all5
+native parts are Custom with collision disabled/no weld/no simulation. G663b2f1
+preserves those exact flags. Assignment2 wrote five references, passed pre-save
+checks and saved map eb46bbab852fc292587628ba05d1e815b0790acbb77cdfdca7876da8d6cda263,
+then crashed on reload: Python reference collector held the target Package. The
+local dirty-package list spans reload in the recipe. No final builder receipt exists;
+wrapper RUNNING is retained as incomplete. Gf1ffafe archives exact original/candidate,
+source and crash log. Fresh read-only recovery is next, never a fabricated APPLY PASS.
+
+**20:38 checkpoint:** Production exact repair PASS PID5636; fresh read-only AUDIT
+PASS PID8628. Map SHA5caa67cec7c56fa7bed9e60723e364910e1fc9b8f65ce73ee21ed9bc7b210016,
+receipt d06a0e596e9db575b286c9532a6ac431e8cd5075869e62401d41af6ed2dff0c6.
+All266+7 composition/107 component checks persist; original L_Island unchanged.
+Actual dock viewport inspected: coarse gray plane, placeholder orange dock, pale
+water, incomplete vegetation. No visual-quality acceptance. Production cockpit
+assignment recipe is in preparation against this exact successful rotation audit.
+
+**20:33 checkpoint:** Fixture fresh rotation AUDIT PID3896 PASS/no-op, and normal
+p1j-corrected-fixture-fresh-audit-1 PASS with map12cde185…17faaf. The canonical
+receipt SHA f64d9c3d88047ab9fdf7d937600bde8b79f78ab93fc41254edc0bbec8d3e7389
+now binds production prerequisites. Rendered ClientBoarding2 PID37588 boots one
+possessed explorer and independent aircraft on supported dock: spawn failure fixed.
+The next assertion fails: mapped F hold/release remains in state6 rather than
+resuming near-approach. Native exit255 is captured, all inputs unchanged, redirected
+streams drained and no finalization errors. Do not rerun unchanged; investigate
+the transition before cycle3. Root is repairing production's two rotations in parallel.
+
+**20:30 checkpoint:** Exact retained fixture repair PASS through Unreal MCP,
+run journey-rotation-fixture-repair-1 PID36416. Both existing actors now use
+semantic pitch0/yaw90/roll0 with independent native basis verification; StartZ210
+uses the measured2cm margin. Save/reload PASS, other state preserved. Map SHA
+12cde18511c6aef95a1130893244d4ebf2ff598fa5ab7572dda1d9ef3217faaf.
+G073cad2/dab58a2 source and17 focused host controls PASS. Fresh PID3896 is opening;
+inputs are frozen through audit. This does not yet establish runtime spawn/boarding.
+
+**20:16 checkpoint:** Actual editor contact probe2 PASS PID36360. At sourceZ208,
+Crossarm sweep reports initial overlap and0.000006cm penetration; atZ210 (+2cm),
+sweep has no initial overlap, upward walkable normal and no blocking object overlap.
+This is editor measurement; the rendered GameMode must still pass. Exact repair
+will correct both world rotations, add measured fixture-only2cm start margin and
+update its authored tag. Production beach position has no new native offset proof.
+
+All13 new cockpit packages pass a different-PID fresh AUDIT with unchanged bytes,
+PID25852 import to36360 audit; G b30ea0f preserves actual assets and raw evidence.
+Three dock preflights are parked with zero persistent mutation: enum exposure,
+noneditable compression flag, then graph UV input-name failure. All requested
+texture properties passed on cycle3. Next source correction does not authorize
+an unchanged fourth cycle; current timber remains a placeholder. Client launcher
+8 actual host I/O +39 evidence controls PASS in G; client2 awaits scene repair.
+
+
+**20:01 corrective checkpoint:** Native production ASSEMBLE exposed a shared
+pose-authoring bug: Unreal Python Rotator positional arguments follow Roll/Pitch/Yaw,
+while the fixture helper supplied semantic Pitch/Yaw/Roll. Native root properties
+confirm BOTH retained fixture and production aircraft/PlayerStart are pitch90,
+yaw0. Earlier fixture pose PASS used the same constructor and is invalid as
+orientation evidence; persisted collision/current-Hull results remain scoped facts.
+No playable or visual acceptance is supported by those earlier editor receipts.
+R is preparing named-argument authoring, independent quaternion/axis checks and
+exact in-place repairs; no actor/map recreation is authorized by the old PASS.
+
+Production COPY passed PID25852 after ignoring only Color/LinearColor allocation
+addresses in historical repr. The exact300-actor copy is archived before assembly.
+First ASSEMBLE retired137 and added103 (266 editable total), then failed pose
+verification before saving. Root saved that candidate through native Unreal MCP
+for diagnostic preservation only: map SHA a79d9cf598b0cda3265b6681d7f1c7f396b0d4582bfd46eef59016855391c8dc.
+The failed-assembly-1 archive retains9payloads. The original L_Island is unchanged.
+
+Native cockpit preflight and actual five-mesh/eight-material import PASS,
+run cockpit-close-import-1; fresh reopen pending. Dockpreflight1 made no persistent
+mutation, failed unavailable TextureSourceColorSpace wrapper; B corrects the
+unsupported transient factory field while retaining explicit saved color settings.
+Client output-stream/DisablePython source fix integrated G4e5f960; no second client.
+A's foliage LOD source G604e863 and fixed native plan are retained; native pilot
+preparation is underway. No foliage/gameplay/AAA/headset promotion.
+
+
+**19:42 checkpoint:** The first actual one-component repair passed PID13596;
+the two preceding exact guard refusals made no mutation. FreshPID28852 strict
+AUDIT passes/no-op with canonical Hull resolution, stable authored identity and
+persistent named NoCollision. Saved map b5837cf3d802f423183484ee77339d58ca4cb58b9c1bec2fcda64c6dd0cf868d;
+data d4530e1e remains unchanged. G a6833de preserves13 raw/source/map payloads
+and tracks the actual fixture map/data. Original L_Island and107 meshes unchanged.
+
+Rendered ClientBoarding cycle1 actually ran PID24480. The GameMode refused
+PlayerStart because its capsule lacked clear supported floor; no explorer spawned,
+so native test FAIL before boarding/input assertions. Log records native exit255.
+Launcher output hashing hit a stdout sharing violation during finalization, leaving
+the manifest INCOMPLETE; no host verification is claimed. Preserve both defects.
+R is diagnosing exact query/geometry; B is fixing finalization and editor-only
+Python startup in the client. No unchanged automatic retry; cycle2 awaits a fix.
+Dock PBR source G3145b42/88dfb07 cockpit compile completion correction integrated;
+143 dock and25 cockpit host controls PASS, native imports remain unrun.
+
+**19:24 checkpoint:** Build9PASS14actions/530.02s with frozen compiled inputs;
+raw archive Gafdbd67. Native GangwayMath and MooringBinding bothPASS PID15200,
+exit0/zero test errors and warnings; G a9ebb6c archives the7raw payloads.
+FreshPID25556 AUDIT resolved canonical Hull and recognized exact saved fixture
+identity, then found a second reload defect: visible Crossarm persisted Custom/
+QueryAndPhysics/auto_weld=true. Correct hidden query remains QueryOnly.
+G2f7d458 archives native proof and adds exact archived-pair REPAIR_RENDER:
+NoCollision named profile/body flags on that component, stable identity tag,
+save/reload; no actors or packages recreated. FreshPID13596 is opening to execute.
+The original3creation-cycle cap remains parked; this is a separate component fix.
+No rendered boarding, actual moving gangway, production map or headset pass yet.
+
+**19:10 checkpoint:** G e5ad997 integrates the durable current-owned Hull resolver
+and exact saved-fixture legacy identity recognition;12 host identity controls PASS.
+Build9 is running14actions with this fix and G2a372c2 physical gangway. Fresh native
+MooringBinding/GangwayMath checks and saved fixture/client execution are next.
+G a0f0fe7/e3ebc6b imports/registers the five-part/eight-material cockpit recipe;
+25 source controls PASS, actual native preflight/import not yet run.
+
+A foliage source is retained in G a32ff81:18,367 trees/21 batches, source grounding
+and lane/route/berth checks PASS. Both valid source views were inspected; sparse,
+coarse canopy fails the visual target. LOD derivative is separate and underway.
+Root downloaded and inspected three original4K wood PBR maps from Poly Haven,
+with source/CC0 provenance and byte hashes. Dedicated MCP material recipe is in
+preparation; no native assignment or visual-quality promotion. Current L_Island,
+saved fixture and107 navigation meshes remain unchanged.
+
+**18:48 checkpoint:** The third actual fixture creation assembled six actors and
+passed checks before save, then failed saved reload: MooringSocketSource=None.
+Complete map7cca609f and data d4530e1e plus raw proof are archived under G
+`docs/audits/2026-09-05-journey-client-fixture/failed-create-5`. Further recreation
+is parked. A durable current-owned Hull resolver and separate authored/execution
+identity will allow strict read-only validation of the retained map after rebuild.
+ClientBoarding remains unrun. Original L_Island and all107 imported meshes unchanged.
+
+R read-only scene audit passed in freshPID31792:300 editable plus7 world actors;
+136 proposed retirements and171 protected actors. Raw inventory/material queries
+are archived by Gfac1af9. B gangway c728c103 is integrated as G2a372c2 with47 host
+math checks; still unbuilt. G50e3ea0 prepares two focused native checks after build9.
+A saved/reopened18,367 correctly supported tree instances;98.8million worst-case
+LOD0 triangle-instances require runtime LOD/culling work. Three source composition
+previews are underway. No AAA/VR performance or user-headset acceptance is claimed.
+
+**18:14 checkpoint:** Build8PASS15actions/531.90seconds, active-provider getter
+and ClientBoarding assertions compiled. The dedicated fixture has not passed:
+create1 stopped before mutation on an unavailable Python library; corrected world-
+owned ObjectIterator lookup reads the actual provider. Create2 then saved only
+blankmapSHA348fbb89 and dataSHA392af3ce before collision enum lookup failed.
+Both packages and failures are archived. Dirty transient aircraft edits were
+normally discarded; freshPID32920 observes clean canonical300actor L_Island.
+R is preparing exact partial recovery and preflight of all collision enum names.
+
+The live eleven-track Pass1 queue is now reconciled with actual progress; Pass0
+rows are explicitly historical. A retained cockpit cycle3 source with supported
+panel, shaped controls and foot plates; only source CPU preview is accepted as
+progress. New terrain foliage placement and physical gangway source continue.
+Actual client, island journey, current package, visuals and PSVR2 remain open.
+
+**17:54 checkpoint:** Full107 native import+host correspondence+fresh reopen
+collection PASS (initialPID12928, freshPID18144). All saved packages are unchanged;
+aggregate retains acceptance_eligible:false. G3da4c93 saves107 packages and the
+complete raw geometry collection; the follow-up commit force-tracks ignored receipt
+paths. Archive manifest binds444 payloads including historical native module.
+
+Fresh socket, traversal and fixture visual AUDITs all pass/no-op inPID18144. G0ca4714
+saves the query mesh and fixture visual; its archive includes26 raw payloads and
+build7/focused3. Actual fixture bindings now select those three fresh receipts and
+fresh native Crossarm render/query proofs. Build8 is running before map authoring.
+The fixture and rendered ClientBoarding test have not yet executed.
+
+**17:47 checkpoint:** Native navigation imports nav-first-3 plus nav-full-01..13
+cover all107 assets; all host correspondence checks pass. The sole bad initial
+EntranceCliffs package was archived, checked and recovered with corrected FBX
+bake settings. Lower LODs contain129 opposite-winding source triangle pairs;
+strict corner-attribute matching proves faithful import while retaining the source
+quality issue. No LOD0/dock/query/vehicle collision source has that ambiguity.
+Fresh-process exact107 collection is next; no level placement or navigation pass.
+
+Mooring socket fresh AUDIT passed PID12928 with unchanged saved bytes. Cockpit
+traversal import and separate Hull-relative fixture visual Blueprint creation pass;
+26 query convex pieces and the left throttle are verified, but their fresh AUDITs
+and actual boarding scene are pending. The active-water getter/client assertion
+source is integrated but unbuilt; current editor still uses build7 binaries.
+
+The reconciled water-hidden diagnostic achieved native2-of-2 scope proof for all
+three shots, but its whole batch was rejected after bound Python source/cache
+changed during capture. It is not promoted. Python bytecode caches are now excluded;
+authored source/assets remain bound. One frozen-input retry remains pending.
+Pine visual cycles are capped and parked below AAA quality; A is making a separate
+cockpit detail candidate. Headset reply remains pending; no PSVR2/AAA gate passed.
+
+**17:14 checkpoint:** Actual base Blueprint fresh verification passed PID6060 with
+unchanged f3a38e37 package. Mooring socket creation passed third cycle PID7892;
+JourneyHull SHA50605c38, exact source-derived local socket (390,0,4.9999990463)cm.
+Earlier socket failures were protected inventory access and an unexposed import
+flag; only an unsaved duplicate was discarded. The final recipe reads actual
+socket inventory/transform and explicitly relies on constructor policy for the
+unexposed flag. Original32 L1, base Blueprint and map bytes remain unchanged.
+
+Seat-obstruction rejection G47ee91f builds successfully (build7, ten actions,
+233.60seconds); focused3 PID37204 passes exact12 component tests, native0 and
+zero test errors/warnings. Actual imported-collider/client rejection still pending.
+The complete eight-file cockpit source bundle is staged and verified (source-only).
+
+Navigation preflight first refused the offloaded DLL path; fixed containment keeps
+source inputs inside G while binding the exact resolved native DLL separately.
+First actual import nav-first-2 saved only EntranceCliffs, then its native readback
+detected a -90-degree yaw. The exact bad package (8ca15c15), binary and failure
+receipts are archived before recovery. R diagnosed scene-transform baking on
+already baked world vertices; a bounded settings/verifier correction is next.
+No navigation mesh or scene acceptance follows from the failed import.
+
+Read-only water audit PID7892 observes GEN_Sea/GEN_DeepOcean and all three retired
+hidden legacy surfaces, with no unknown observable fields. The new water-only
+diagnostic scope binds this map/receipt, expects2 components and removes the
+hidden-only foam material. Native registration/full-predicate validation remains
+the next capture's responsibility; normal materials/map/captures are unchanged.
+The headset connection question remains pending. No PSVR2 or AAA gate is passed.
+
+**16:49 checkpoint:** G 11b3eef saves the actual visual Blueprint after the third
+creation cycle and archives 64 raw MCP payloads plus 28 package pins. It has 28
+visual parts and one presentation component; no boarding clearance or flight setup
+is assigned. Blueprint SHA256 is f3a38e371339b2172ce26ce3d02581be3da6b85a7360145a83e36516d6e785eb.
+Fresh-process readback remains next. Mooring socket derivative recipe is registered
+but has not run. Build 4 compiled ClientBoarding then failed its motion-controller
+link; G 8753ba1 supplies the missing HeadMountedDisplay dependency. Build 5 stopped
+before UnrealBuildTool because EngineRoot was omitted. Build 6 with the explicit
+engine path passes five actions in 23.93 seconds, including the new navigation
+readback library (G 9155c9e). Focused component checks cycle 2 are running.
+
+A freezes navigation source at 3b94912f, profile 7908d1c3, final blend 2aabed0f.
+The staged G import profile 80609458 binds 889 files / 107 assets / 176 FBXs;
+all staged hashes match. First scoped native import and independent correspondence
+are pending; no level replacement is claimed. A's separate cockpit source has a
+real opening and left-side throttle derivative. Normal seated head/hand checks
+pass, but 25/245 upper seat-adjustment samples hit the wing; B is adding actual
+collision rejection before accepting calibration. Hull-relative versus root-relative
+anchor frames must be explicitly reconciled before fixture authoring.
+
+The water-hidden diagnostic refused its outdated 3-component scope after finding
+2 eligible components; no material/visibility change or useful diagnostic image
+is claimed. G 37f2bdd fixes native capture exit-handle retention, tested with actual
+exit codes 0 and 7. Current level and three accepted-as-evidence captures remain
+unchanged and visibly below the requested quality. A fresh native water-component
+inventory is required before retrying. The headset connection question is pending.
+
+**16:18 checkpoint:** Native MCP input authoring passed in PID 10540; fresh PID 37056
+verified twenty actions, six contexts and config with all 27 package hashes unchanged.
+The first unsaved input attempt failed the Python library name; correction dc85d6d
+uses the installed `InputLibrary` ScriptName and validates keys before allocating assets.
+Aircraft Blueprint authoring has two actual creation cycles: first compiled but failed
+the parent getter; second compiled but found repeated SDS handles for the same template.
+The intervening run ID 2 was refused before execution because of unsaved packages.
+Native ActorTools/ObjectTools readback shows 36 unique components, including 28 correctly
+tagged visual parts and one presentation component. G 43d10ef deduplicates exact object
+paths and compares resolved parent objects, retaining rejection of distinct duplicate
+parts. Third actual creation cycle is pending; no Blueprint package is saved yet.
+
+**16:06 checkpoint:** G c6ace44 integrates B runtime; G 7bc4ff3 integrates native
+prompts; G f1900c7/6668edf integrates aircraft presentation and its UHT declaration
+correction. Build 1 passed 45 actions; presentation build 2 failed the header parser;
+build 3 passed eight actions in 13.73 seconds. PID 28924 passed all twelve focused
+editor identities, zero test errors/warnings, native zero and unchanged bound inputs.
+G `docs/audits/2026-09-05-populated-journey-integration` preserves all failures and passes.
+The actual input assets and visual Blueprint remain unauthored; G e5dbab5 adds the
+native presentation component to their MCP recipe. No rendered or headset pass follows.
+
+A's UV-only correction passed independent UV1 overlap checks on 105 meshes, with
+unchanged route geometry. Fresh navigation sampling retains the 900 x 30 m lane,
+minimum 7.23118 m depth and supported 43.683 m walking route. Final FBX verification
+found lower-LOD normal defects; export correction is pending before bundle freeze.
+B f8fd1eb adds a source-only, rendered-client boarding test; it requires a separate
+authored near-approach fixture and real focus. The production shore route is separate.
+The headset connection question remains pending; independent construction continues.
+
+**15:46 checkpoint:** L1 cycle2 native MCP recovery PASS in PID28244. All28 meshes,
+47,840 triangles, four materials, exact section roles and five source UCX hulls passed
+before metadata saves. Fresh PID27300 no-op PASS, all32package bytes unchanged, original
+300actor map/selection preserved, no dirty packages. Assets still need runtime assembly,
+separate cockpit traversal collision, animations and visual review. G c1d976f prepares
+the visual Blueprint recipe; it has not run. G b5fa7b0 retains fresh sky parameter proof.
+
+B0226ddbf passes build3 and all11 focused identities, zero errors/warnings. Actual
+ChaosJourney client2 PASS/native0:40m/s+100m at36.7891s, full360.0004-degree circuit at
+111.8280s, engine cut then stable two-second wet landing at161.0222s. Max50.626m/s and
+120.481m, minCG-0.1353m, no clamps. The19missing visual-mesh warnings belong to the sparse
+physics fixture; no populated island/shore/Sense run is accepted. Re-mooring now checks
+an actual reviewed mesh bow socket within50cm of its original berth socket.
+
+D2c8d5c3/e27e314 prepares native confirmation prompts: VR compositor layer and desktop
+HUD, with unchanged state/input guards. Source is not compiled yet. A's176mesh navigable
+source has23sectors and conventional LODs with zero boundary displacement; independent
+UV1 overlap detection found a defect and a UV-only repair is underway before acceptance.
+The15:33device-name check finds both Sense controllers, no headset match. User reply and
+actual OpenXR/headset verification remain pending.
+
+**15:21 checkpoint:** First L1 native MCP cycle saved 32 packages in S21_L1, then failed:
+Interchange uses FBX Geometry names (Hull_L1, AileronL_L1), whereas the initial profile
+expected canonical Model names (Hull, AileronL). No provenance metadata was stamped and
+no map/actor changed. Root retains the exact failure and saved hashes; the correction
+derives Geometry/Model links from the pinned binary and independently matches Blender's
+parser. Thirty-three host controls pass, including exact partial-import recovery refusals.
+Engine geometry/section/UCX checks must pass before any metadata save; cycle 2 and fresh
+no-op are pending. This does not yet replace the runtime aircraft.
+
+Fresh editor 13520 confirms the persisted photographic sky, brightness 1.55 and unchanged
+tint (0.93,0.99,1.16,1). B's pending MoorToggle is separate from engine start and requires
+seated owner, low speed/tilt, zero throttle and explicitly reviewed STOW/clear gangway
+fixture plus live clearance. Re-moor is restricted to the original berth; no teleport.
+R's upcoming client test measures actual Chaos takeoff, circuit and engine-off landing.
+A is preparing bounded near-route detail/LODs/query and aircraft collision; the 900 x 30 m
+lane, original berth and lifting gangway remain fixed. No headset reply or device pass yet.
+
+**15:05 checkpoint:** G b116dbf/434bc0a retains the photographic sky comparison and all 58
+raw evidence payloads. Three fresh images inspected; oversized procedural cloud shapes are
+gone, but little photographic cloud detail is visible in the current framing. Full sun/
+horizon/stereo review remains open. Map bytes are unchanged; capture manifest is
+`088c893d261def646fdb69c6257c95c50fe83f58cfb81d1d2938074ffa88760e`.
+Water colour, seabed edge, coarse trees and cliff repetition remain major visual defects.
+
+B 21bf82e closes the awake adapter spike: 121 actual force callbacks across 60/90/120 Hz
+and hitch scenarios, eight body recreations and four queued scene retirements pass.
+Production integration checkpoint 1cdb36c then builds and passes all eight focused native
+identities (zero errors/warnings). Sleeping-neutral, wake-on-command, reset barrier, completed
+body pose, recreation and measured torque/COM impulse pass. Source is still isolated in B;
+no real takeoff/circuit/landing or PSVR2 journey is accepted. Explicit desktop development
+camera source 43b1bdf is included in B as 466ddb8, without changing the VR tracking guards.
+G 022beab prepares twenty input actions/six contexts and a fixed MCP builder; assets and
+Sense mapping verification remain pending. Teleport is reserved/unbound; several loop actions
+are still being implemented. A headset connection question is pending; independent work continues.
+
+R's default-flat generated-water facade e6a2af0 is integrated in B source but not activated.
+R L1 importer abe0fc4 is integrated in G as edad186; 26 host controls pass. The seven protected
+aircraft inputs are staged under artifacts/aircraft/S21-L1-recovered-12234a1-v1. Native MCP
+import is next, with a separate S21_L1 destination. This does not solve the legacy solid
+UCX hull's cockpit query clearance. A's pine source has 10,702/4,416/1,122/4 triangles and
+finer needle silhouettes, but dark/procedural appearance and runtime costs remain unaccepted.
+
+**14:32 checkpoint (supersedes pending claims below):** D3 is retained at G a473a97;
+all three captures were inspected. Bypassing sediment-as-AO restores pale limestone and
+reduces the measured cove rock contrast from 91.91:1 to 8.32:1. The three rock cycles are
+closed; other sand/prop/detail work remains. F is retained at af1ef9b: named used-FBX-slot
+resolution corrected 24 of 41 foliage components (20,271 instances). Fresh-editor verification
+and the final saved-map comparison preserve instance transforms, meshes, collision and all
+other recorded component state. Twelve focused host checks pass. Three new images show
+green crowns and visible trunks; coarse leaves, repetitive cliffs, pale water and cartoon
+clouds remain. The legacy diagnostic is incomplete at 54/55 identities (37 PASS/17 FAIL),
+not visual acceptance. Current map SHA256 is
+`7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f`;
+capture manifest SHA256 is
+`007b0dd143bb1fcb2c898cf336e3b7a7af758377bc012b9994d7ab65a0cc336e`.
+G a1e9059 preserves all 81 D2/D3/F archive payloads byte-exact in Git.
+
+B has compiled the boarding candidate, pure flight kernel and Chaos bridge in isolation.
+The adapter remains inactive in production. Its first three bounded runs passed five
+protocol identities but exposed a required empty PreSimulate override, then an initial reset
+failure: the zero-gravity fixture sleeps after two worker-thread PreIntegrate callbacks
+(each 0.005555556 s), making the body unavailable. B now owns one narrowly scoped correction
+for a never-sleep timing fixture; real sleeping-body activation remains an explicit runtime
+contract to test. No cadence, force, teardown or gameplay pass is inferred yet.
+
+R's wave source bad13210 passes 528 host golden cases, MSVC/DXC compilation and continuity/
+coordinate-shift controls. It is a generated zero-horizontal-displacement heightfield,
+not accepted GPU/material/runtime water. The facade remains default-flat until integration.
+A's navigation candidate b07c43e has a sampled 900 x 30 m lane and corrected lifting gangway;
+runtime interlock, final sectors/LODs/collision and Unreal traversal remain unimplemented.
+A's tree preflight 55f4d19 rejects the 416,451-triangle whole pine for mass foliage and retains
+its 238-triangle twig as input to one compact crown/atlas candidate. No scatter was replaced.
+
+**14:01 material checkpoint:** D2 pale texture set retained at G 3506ea9 with 31 archived
+payloads; all three images inspected. The incomplete legacy diagnostic improves to
+35 PASS/19 FAIL (54/55 identities), still no G-VISUAL pass. D3 corrects a proven semantic
+defect: the pinned sector FBX carries sediment/sand in MASKS.A, whereas M_Rock interpreted
+it as cavity openness. Current dry plateau alpha is zero; outer cliff means are 0.148–0.175.
+Native MCP sets only RockCavityAmount 0.85 -> 0 and saves. The first fresh cove image shows
+pale limestone restored; the remaining images and final measurement are pending.
+A's independent source audit is c046eee; proper cavity export remains separate future work.
+R's pure flight kernel d090ca7 passes 312 host comparison cases and deliberate mutations;
+it remains unwired/uncompiled in Unreal. The existing flight failure is not promoted.
+
+**13:46 checkpoint:** the fresh editor confirms RockDryRoughness 0.82 is the saved roughness
+connection. D2 changes only the four MI_Rock base/normal texture overrides to the existing
+T_Limestone_Reference_*_v2 assets; capture review is pending. No map/exposure change.
+F preflight passes on 41 HISM / 20,271 instances; 24 components need material corrections.
+The independent binary FBX audit now accounts for Interchange pruning unused material slots.
+Two failed read-only preflights made no scene changes; 12 focused host controls pass. F apply
+and fresh-process verification remain due after the isolated D2 comparison and E work.
+Boarding candidate 8ae862f passes its editor build and both focused native tests (24.83 s,
+zero errors/warnings); no Sense mappings or physical journey acceptance yet.
+A recovered the current aircraft after an isolated sparse-checkout operation removed ignored
+exports. Protected recovery commit 12234a1 contains newly verified blend/FBX identities (157
+FBX checks and three mutation controls); original sidecar bytes are restored, original binary
+hashes are not. The accepted G bundle was unaffected. Coarse navigation is now being measured
+from Blender geometry, not yet imported into Unreal.
+
+**13:22 surface checkpoint:** P1.D cycle 1 replaces the confirmed albedo-red-channel roughness
+connection with configurable RockDryRoughness 0.82 through native Unreal MCP material tools.
+Compile/save/editor readback PASS; all three fresh captures inspected. Blue-white glossy crack
+highlights are removed, but colour/texture repetition and other scene defects remain. Retain
+the improvement; fresh-editor graph check due next. G/docs/audits/2026-09-05-rock-roughness/
+binds 27 payloads. Standalone legacy grading returned 54/55 identities (32 PASS/22 FAIL), missing
+ue02 saturation-in-water; exact-catalogue consumer must reject completeness. No visual gate passes.
+B boarding editor build passed cycle 2; focused tests are running, not yet passed. F named-slot
+repair is integrated as source only (11 host checks); canopy/bark inversion is proven in FBX.
+
+**13:04 checkpoint:** all three normal captures completed against map `b78932f8…ff76f8`.
+The P1.C sky regression is corrected through Unreal MCP: the builder now accepts only the
+configured Engine sphere, spawns it when absent, and verifies its 16000 scale, material,
+visibility and NoCollision after reopen. The wrongly adopted legacy arch was restored to its
+hidden rock state. The cove image confirms a visible sky; coarse clouds, glossy brown cliffs,
+brown canopy and pale water still fail the visual target. No exposure/material values were
+changed for this sky correction. Evidence: G/gates/mcp/p1c-sky-r1/ and renders/game/_manifest.json.
+P1.B's prior three images and all import/repair receipts are preserved byte-for-byte in
+G/docs/audits/2026-09-05-world-mcp/ (67 payloads). WORLD.build/repeat-build/LOD/navigation
+remain UNVERIFIED after the three-import cap. P1.C bake/cascade acceptance also remains
+UNVERIFIED: generated-sector lightmap density/LODs and the replacement departure layout
+need preparation before an expensive production bake. Continue independent surface work.
+
+Isolated source candidates: aircraft cockpit `6f8d7cb` (94 persisted export checks; static
+dials only), route audit `ebe0165` (900 x 30 m analytical departure proposal, unmeshed), and
+boarding `4e5d251` (uncompiled, currently receiving review fixes). None is runtime acceptance.
+
+P1.B cycle 1 (12:12–12:17): Unreal MCP preflight/cleanup PASS; fresh editor import resolved
+all 46 sector / 49 prop / 41 foliage meshes from their current tasks. Bounds then rejected
+a 100x scale error before spawning generated world actors. The frozen FBXs have centimetre
+metadata and model scale ~100; the importer applied another 100 offset. Cycle 2 changes only
+the FBX offset to identity, retaining manifest/CSV metres-to-centimetres conversion and all
+bounds checks. Full Content backup remains available; saved imported assets currently reflect
+the rejected oversized attempt until reimport. Lighting was removed by cleanup and must be
+restored through its deterministic builder before appearance review. Evidence:
+G/gates/mcp/p1b-r1-{preflight,cleanup,build}/. No world gate is promoted yet.
+
+Cycle 2 passed the real bounds check, then failed at the first foliage transform because UE
+5.8's Transform constructor takes Rotator rather than Quat. The 95 partial generated actors
+were unsaved and discarded on editor close; the next fresh inspect restored 157 actors with
+no dirty packages. Cycle 3 uses Quat.rotator() at that constructor boundary. Native preflight
+proves identity and tilted rotation/translation/scale preservation (quaternion agreement 1
+and 0.9999999999999999). Resolver host controls remain 27/27 PASS. A passing third build still
+requires the no-change repeat/save-reopen verification; another functional failure reaches
+this integration step's cap and must be parked with a usable scene restored.
+
+## 2026-09-05 audit checkpoint — read before the historical log
+
+**12:04 update supersedes pending full-suite claims:** the no-skip-flags attempt completed
+in 466.06 seconds, with all 106 unique rows: 71 PASS / 32 FAIL / 3 SKIP. All 13 required
+tests executed (12 PASS / Flight.Smoke FAIL), and the fresh 55-row look result is 34/21.
+PERF.run refused at 18% background GPU use before capture. Four numeric PERF rows consumed
+an older summary; none is accepted, including the reported CPU PASS. The consumer correction
+now marks them UNVERIFIED (24 host controls PASS in both PowerShell versions; focused report
+106 unique rows, 65 PASS / 31 FAIL / 10 SKIP). The complete raw report, 29-file hash-verified archive and corrected
+execution interpretation are in G/docs/audits/2026-09-05-full-suite.md. This is an attempted
+suite timing, not proof that every required stage executed or that performance passes.
+
+The previous task briefly resumed and wrote coverage provenance/state-whitelist/stderr fixes
+around 11:19–11:23. Those changes are preserved; the 11:45 suite used them. At 12:04 the prior
+task was verified idle/interrupted and both relevant children completed, with no Unreal/build
+process running. Current ownership continues under runbook §1. A bounded read-only review
+reconciled those changes: 23/23 coverage host controls and the actual PowerShell 5.1 stderr
+and snapshot-mutation controls passed. No user handoff approval is pending.
+
+P1.A1 functional null modes, exact test coverage, capture freshness and level inventory have
+actual evidence. Clean performance measurement remains parked on ambient GPU load. Advance
+to P1.B after the focused perf-consumer check, retaining the full 845-file Content backup.
+Do not repeat all diagnostics merely to refresh hashes that the world rebuild will supersede.
+
+**11:49 update supersedes earlier pending diagnostic/test claims:** all 13 required tests
+ran; coverage PASS, product FAIL (12 PASS / Flight.Smoke FAIL). The bound checkpoint is
+G/docs/audits/2026-09-05-test-coverage-13.md. Five visual diagnostic sets completed (15 PNGs),
+and kinematic mode produced 600 stationary post-warm-up camera samples with zero span.
+Its explicit busy-GPU run is functional proof only: ambient GPU 23%, no performance acceptance.
+G/docs/audits/2026-09-05-null-mode-diagnostics.md preserves the effects and limitations.
+Fresh level audit 4BB5A1FA…D4DBB passes surfaces/foliage/integrity; map ec36c09b… and content
+remain unchanged. Null scope was rechecked (water 3, rock 16, flat water 1, plants 32/7,624)
+before rebinding only the audit hash in tunables. Full suite timing/report remains pending.
+
+Host probe sees two Sense controllers and SteamVR as active OpenXR runtime, but no HMD.
+No physical PSVR2 acceptance is claimed. Analytical flight diagnosis reproduces the observed
+20.96 m/s terminal equilibrium; water drag balances thrust and lift is insufficient. Timing
+repair and pitch-sign correction alone cannot solve takeoff. See
+G/docs/audits/2026-09-05-flight-equilibrium.md for source-bound predictions and P1.H experiments.
+
+**10:10 runtime update supersedes freshness/status claims below:** a clean build and all ten
+required test identities ran. Coverage PASS, product FAIL (nine PASS; Flight.Smoke FAIL at
+21.0 m/s / 1.1 m altitude). The previous one-test/overwritten-flight-report defect is closed.
+G/docs/audits/2026-09-05-test-coverage.md and its bound archive retain the evidence.
+The clean build changes DLL bindings: previous level audits and three-shot captures are
+historical until refreshed. Current focused aggregate correctly rejects those bindings;
+the visual inventory repair is committed at game `814a0cf`. A focused run retains all 55
+visual identities as SKIP/UNVERIFIED, with 101 unique total rows and no duplicate identities.
+The three new null-mode contract tests expand the next required suite to 13 identities;
+all three passed in-engine at 10:49 after the diagnostic build. The expanded full suite
+started at 11:10 after correcting its remaining seven-editor-test guard. No current full
+suite, packaged journey or PSVR2 acceptance is claimed.
+
+**11:11 null-mode checkpoint:** four diagnostic material copies were created, compiled and
+saved through Unreal MCP and read back after a restart; production map/material hashes are
+unchanged. Runtime effects still require actual captures. The first disabled capture was
+correctly rejected for an input mutation during the run. Host validation now independently
+checks selected before/after effects and water state (134 controls PASS); unselected component
+invariance relies on the reviewed C++ whole-world comparator. All sources are frozen for
+runtime verification. A hash-verified backup of all 845 Content files is retained at
+G/backups/2026-09-05-p1b-before-world before any P1.B import can overwrite assets.
+
+User priority: high-quality environment; references are style/rough shape, not metre-scale
+targets. Shore movement, boarding, Sense cockpit controls and lagoon departure are mandatory.
+See [audit](../../../seaplane-vr-game/docs/audits/2026-09-05-execution-audit.md) and
+[style brief](../../../seaplane-vr-game/docs/reference/style-2026-09-05/README.md).
+
+- Pass 0 is a tagged work snapshot: six recorded L0 tracks, five parked; no successful takeoff
+  or complete PSVR2 journey is evidenced.
+- Last no-skip suite snapshot remains 07:05: 60 PASS / 32 FAIL / 1 SKIP / 1 INFO, with 21
+  old-look reds. Latest focused aggregate (90 rows) is 57 PASS / 28 FAIL / 4 SKIP / 1 INFO;
+  it used a one-test report and skipped build/capture/perf, so it is not a replacement full suite.
+- The implementation session completed P1.A1 level-audit recovery during this audit, at game
+  commit 2acfb6c. Refreshed level evidence 8602ef65…54415 has current source bindings, 19/19
+  integrity, 7/7 surfaces and 11/11 foliage. Preserve that progress; null/coverage work remains.
+- Game commit 059d7ff and docs commit c92e37d close source-bound capture freshness. The current
+  schema-2 manifest binds map ec36c09b…, both checkouts, engine/runtime, bundle, all reachable
+  inputs and the exact three PNGs; 13/13 negative-control self-tests and independent review pass.
+  The unchanged 34/55 look result is now current, honest product evidence rather than a stale set.
+- Flight.Smoke is ClientContext and absent from the editor report. flight_test.json PASS
+  belongs to Input.Pass0Replay. CSV presence is not flight acceptance; P1.A1 owns this repair.
+- Physics callback still dereferences Data Asset/hydro/subsystem objects contrary to spec §9.4.
+  P1.H must establish the POD bridge, lifetime fence and simulation-time tests.
+- Follow-up source audit: UE 5.8.2 AddCustomPhysics invokes its delegate immediately with the
+  scene frame delta. Existing callback counts do not prove substeps. P1.H must first measure
+  and select the integration adapter; PreIntegrate is untested. Evidence:
+  G/docs/audits/2026-09-05-chaos-execution-path.md. Runtime gate status remains unchanged.
+- No engine, package or headset test was run by this documentation audit. The other task's
+  runtime ownership, commits and dirty paths are preserved; no gameplay gate was promoted.
+- User clarification received 2026-09-05: Unreal is the only playable runtime; Blender may
+  create assets. Unity is not required. Blender MCP and Unreal MCP are the requested asset/scene
+  authoring interfaces. U-7 is resolved; no product gate is promoted by this scope correction.
+
+Product acceptance: G-JOURNEY **UNVERIFIED / implementation incomplete**;
+G-VISUAL **FAIL on inspected diagnostics / current formal review pending**;
+G-PERF device **UNVERIFIED**, proxy baseline **over budget**.
+Parking preserves evidence and work order; required outcomes cannot be parked into completion.
+
+## Isolated MCP preparation — 2026-09-05 09:10 +10:00
+
+Session 01a06e5e keeps the existing ACTIVE owner above. Independent work is prepared in
+`C:/Users/User/Desktop/seaplane-vr-assets-mcp`, branch `codex/mcp-aircraft-source-repair`,
+commit `8343683` (base 059d7ff). Main aircraft content and gameplay code remain unchanged.
+
+- Official Blender Lab MCP is installed in an isolated local profile. Setup/restart and a
+  deliberate execution-error control passed. See G/scripts/mcp/README.md. Its dedicated
+  addon uses 127.0.0.1:9876; process facts are in G/.runtime_logs/blender-mcp-process.json.
+- Blender MCP generated/saved the prepared aircraft. Source-only validation is 29/29 PASS:
+  centimetre vertices, 1050 cm span, preserved hinge/UCX/pivot/sidecar data, red Hull shader
+  data and all 33 smoothing layers. Four viewport colours previously exported grey; the
+  shader fix is included. See G/docs/audits/2026-09-05-aircraft-source-repair.md.
+- P1.G integration still requires Unreal MCP import, fresh-process reload/no-op, compile/save,
+  geometry/collision and visual checks. The prepared aircraft is still a primitive blockout;
+  G-AIRCRAFT and G-VISUAL are not promoted. Importer provenance should also bind its own hash.
+- P1.B preparation: current task-owned import results should replace destination-wide suffix
+  matching for 46 sectors / 49 props / 41 foliage meshes. All 41 old foliage meshes are still
+  referenced; do not relocate them before replacement-world proof. See
+  G/docs/audits/2026-09-05-world-import-resolution.md.
+- P1.H source audit and corrected runtime contract require the actual substep adapter spike
+  before tuning. No solver API candidate is declared tested.
+- At 09:10 a handoff choice was pending. It was resolved at 09:58 by verified idle/interrupted
+  prior-session status and an empty Unreal/build process inventory, as allowed by runbook §1.
+  The new owner preserves the prior task's dirty implementation rather than discarding it.
+
+## Isolated aircraft geometry checkpoint — 2026-09-05 09:38 +10:00
+
+Session 01a06e5e completed source preparation in the same isolated asset worktree, commit
+`29dc60f` on `codex/mcp-aircraft-source-repair` (after 8343683). ACTIVE ownership and the
+runtime queue above remain unchanged; this is not an Unreal import or an L1 gate promotion.
+
+- Blender MCP built, saved and reopened an L1 candidate with a curved hull, actual cockpit
+  cutout/lining, cambered wing and separated ailerons. Original physical parameters/pivots
+  are preserved. Five changed meshes pass manifold, degeneracy and positive-volume checks.
+- Independent persisted-FBX verification is 32/32 PASS: 28 render meshes, five UCX helpers,
+  45 model/marker transforms and hierarchy, centimetre units, four materials, 9,976 render
+  triangles and current source hashes. FBX SHA-256 7122e358…ae9a1.
+- Two fixed-light CPU studio views were rendered through Blender MCP and inspected. They
+  show the new curves/opening, but primitive floats, tail, engine, prop and cockpit controls
+  remain visible. This is below the aircraft visual target; G-VISUAL stays unpassed.
+- The source FBX/blend and baseline are under the asset worktree's
+  `exports/aircraft/L1_candidate/`. Reproduction scripts, MCP setup and numeric/render evidence
+  are committed. Main review copy: G/docs/audits/2026-09-05-aircraft-l1-candidate.md.
+- Primitive UCX_Hull and the runtime PhysicsRoot still occupy the cockpit. Boarding, complete
+  runtime assembly, the explicit L1 import contract and fresh Unreal MCP import/reload checks
+  remain required. Do not import this candidate as an implicitly accepted gameplay replacement.
+- Blender MCP was left on the clean saved candidate (45 objects, root scale 1). Preview-only
+  metre scaling is confined to separate saved review scenes; the source hashes are unchanged.
+- Follow-up source audit is committed at `4776eb5`: G/docs/audits/2026-09-05-boarding-runtime-gap.md.
+  It maps the aircraft-owned tracked rig, solid cockpit root box, seven-action input route and
+  missing shore/seat/exit ownership to the P1.I implementation and test sequence. No runtime
+  changes or headset tests were made; branch HEAD is now 4776eb5, aircraft step remains 29dc60f.
+
+## Verified runtime handoff — 2026-09-05 09:58 +10:00
+
+`wait_threads` returned prior thread 01a06b8d idle and its turn interrupted/completed;
+the last tool marker was completed. CIM found no UnrealEditor, game, UnrealBuildTool or
+AutomationTool process. Session 01a06e5e therefore claims the existing checkout under §1;
+no user approval remains necessary merely because the old ACTIVE timestamp was recent.
+
+Preserved inherited work: scripts/game README, run_flight_test, run_gates, required_tests,
+run_editor_tests, run_test_coverage, test_coverage and its selftest, test_evidence_common,
+test_input_snapshot_selftest, plus BuildScripts/BuildEditor.ps1. The prior task's latest
+19/19 Python controls and PowerShell mutation control passed, but its clean real editor/client
+evidence run had not executed and build provenance was still missing. Review and continue
+that run before claiming P1.A1 coverage completion. The run subsequently completed at 10:10;
+see the runtime update above. Documentation and unrelated dirty art
+files remain preserved. Isolated aircraft/importer work stays separate until its ordered step.
+
+## Historical Pass 0 track table
+
+The current Pass 1 queue below supersedes these historical measurements.
+
+| track | level | best-known-good | notes |
+|---|---|---|---|
+| A Harness | **L0 done** | A3 manifest PASS; three 1920×1080 captures; A2 exact 5400-frame stereo denominator reproduced | A1 one-command report and A3 honest captures are done. A2 has two D3D11/SM5 4000×2040 sequence runs with 5,100 post-warm-up samples each, 340.015 m motion, background GPU 0%, and critical frame/GPU/render/RHI statistics agreeing within 0.54% |
+| B World | **L0 PARKED** | bundle `island-6a94452fb58f8072` valid; preflight green; A3 map restored SHA `4BFB4BE…D9` | three importer cycles exhausted before actor assembly: persisted collision-profile override, Python `async_` wrapper mismatch, then strict rejection of 49 ambiguous prefixed/unprefixed prop assets; next B pass must select only the current Interchange import result and delete/relocate stale generated assets in a separate proved transaction |
+| C Light | **L0 done** | one Stationary sun at bearing 92° / elevation 62°; cove side-flip consequence PASS | one Sky, one manual EV100 13.5 PPV, one captured-scene sky, no fills or rock emissive parameter; final honest captures 34/21 with unchanged thresholds |
+| D Surfaces | **L0 done** | full-editor D3D11/SM5 surface section 7/7 PASS; 33 render / 35 used interfaces | all render materials resolved, non-default and statistically measurable; role table below; no content package changed |
+| E Water | **L0 done** | flat provider test green; current-map `MPC_Water` neutral binding 10/10 PASS | active sea parent reads the five required collection parameters through one owned WPO branch; post-boundary APPLY and fresh reload were both no-ops, amplitude 0 gives exactly 0 cm displacement, and map/MPC/material/MI hashes stayed stable |
+| F Vegetation | **L0 done** | 49 HISM components / 8,086 instances / 27 meshes; serialized ISM usage 49/49; collision disabled 49/49 | exact-map repair changed only the forbidden HISM collision fields, preserved all instances and render state, and passed fresh-process semantic verification; a new full-renderer audit closes every F1 check. One LOD, unlimited 0/0 culls and 4 shadow casters are measured P1 defects, not L0 targets |
+| G Aircraft | **L0 PARKED** | exact 28 meshes + 4 materials import; five named convex owners; Wing 10.5 uu instead of 1050 uu | deterministic source/topology is sound, but UE Interchange imports render and collision geometry exactly 100× too small; Hull is also wood rather than red and the FBX emits 33 smoothing-group warnings; fix source/import contract together in P1.G |
+| H Flight | **L0 PARKED** | cycle 2 water run: 20.96 m/s, 1.05 m altitude, 1.3° pitch, no NaN | simple model and four-probe hydro run; original G-FLIGHT-0 remains red after three cycles; P1.H starts with measured drag, stability and test-map defects |
+| I VR player | **L0 done** | seated aircraft hierarchy; strict seven-action contract/replay; current-map G-VR-0 24/24 PASS | the post-boundary stereo refresh shows a recognizable cove, water, legacy aircraft and blockout cockpit in two lit, different eyes. It remains proxy art and emulated stereo rather than live-headset proof; packaged start and the hardware checklist remain cross-gated |
+| J Loop | **L0 PARKED** | fresh 1.33 GB archive; scoped packaged loop 51/51 PASS; flat/default boots 22.90/22.61 s; its 50 source dependencies are now tracked by `5c88744` | default-VR attempt and explicit flat launcher both boot the cove/cockpit and exit cleanly; four staged smoke tests pass. The retained archive predates final map `ec36c09b…` and the repository boundary, so it is stale rather than upgraded to G-BUILD. A fresh package still has to prove current source/artifact bindings, the global eight-test contract and HMD path; physical pier alignment remains cross-blocked by parked B2 |
+| K Performance | **L0 PARKED** | A2 fixed-camera stereo denominator accepted; no accepted packaged-flight denominator yet | two reproducible 5,400-frame A2 runs establish the untuned renderer baseline (run-2 GPU median 20.907 ms, render median 19.536 ms, frame p99 22.595 ms). The scripted aircraft still strikes the intended `COLV_IslandMass` safety proxy 4.777 s into the bounded route and cannot fly the required 60 s circuit, so K1 has no valid packaged-flight trace or named offender yet |
+
+## Queue — Pass 0 (work top to bottom; ≤ 3 cycles each; park with a reason)
+
+| id | item | status | result / reason |
+|---|---|---|---|
+| P0.A1 | `scripts/game/run_gates.ps1` — one command, whole list, report file | **done** 2026-09-04 | `run_gates.ps1` prints the whole gate list and writes `gates/latest.json`. `shot_stats.py --gates-json` added; `env_check.ps1` fixed for PS 5.1 `.Count` on null; named JSON artifacts report their own PASS/FAIL instead of mere presence. Pass-exit preflight also found that a refused `perf_probe.ps1` used `exit 3`, which could terminate the parent runner while its invocation was labelled PASS unconditionally. The runner now launches that probe in a child shell and requires child exit 0 plus a freshly written PASS summary. A focused missing-actor test completes all 89 rows and records `PERF.run FAIL exit 3` with the exact refusal, proving fail-closed continuation. |
+| P0.A2 | `perf_probe.ps1` — `-emulatestereo` at 4000×2040, scripted path, CSV → `perf/latest.json`; record the denominator | **done** 2026-09-05 | Two consecutive exact UE 5.8.2 D3D11/SM5 editor sequence captures passed every harness check with background GPU 0%, distinct nonces, identical map/sequence/spec hashes, exact 5,400 raw / 5,100 post-warm-up samples, and 340.015 m verified camera span. Run 1/run 2: frame median 20.914/20.925 ms, p95 22.278/22.273, p99 22.575/22.595; GPU median 20.892/20.907, p95 22.215/22.206, p99 22.359/22.364; render median 19.541/19.536; RHI median 18.332/18.354; game median 0.892/0.865. Critical frame/GPU/render/RHI median/p95/p99 values reproduce within 0.54% and GPU medians within 0.07%. GameThread p95 alone differs 13.38% (1.347/1.188 ms) at a sub-1.4 ms tail; recorded, not hidden. This establishes the fixed-camera stereo denominator, not a K1 flight result, and is far above the proxy budget. Evidence: `perf/summary-20260905-062520760.json` (`aa08761b…8711c4`) and `perf/summary-20260905-062757193.json` / `perf/latest.json` (`40cb2f7c…10a91`). The transient actor was then removed exactly once; `perf_actor_removed.json` proves 162 actors and actor-free map `ec36c09b…`. A read-only post-save role audit reproduces inventory `219933f4…`, 109/44/3 roles, zero violations and zero unclassified colliders. |
+| P0.A3 | `capture_shots.ps1` — `-game` captures at REF_A/C/E poses → `renders/game/`; `shot_stats.py` on them; DECISIONS baseline entry | **done** 2026-09-04 | Transactional D3D11/SM5 game capture: three fresh 1920×1080 PNGs, exact 15-frame holds, clean logs, MSAA4/manual exposure, fixed map hash and PASS manifest. Cycle 2's prescribed pre-reframe 88°/68°/39° baseline scored 35/20; the single bracket restored committed matched REF_C/A positions and LS_Compare's 84° framing, winning visually and scoring **38 PASS / 17 FAIL** (ue01 12/8, ue02 9/5, ue03 17/4). All 55 unchanged-threshold rows, provenance, hashes, visual caveats and the provisional retained REF_E pose are in `DECISIONS.md`. Game harness commit `54cf690`. |
+| P0.B1 | Blender pipeline runs on this host; bundle with build ID | **done (partial)** 2026-09-04 | `40_runtime_export.sh` ran under Git Bash with `SEAPLANE_BLENDER_BIN` = Blender 5.2: build ID `island-6a94452fb58f8072` computed from current sources, artifact present and validated (`RUNTIME_EXPORT_ALREADY_VALID`, 2 s). The Blender stages did not execute because the bundle was already valid — a full regeneration on Windows is unproven; Pass 1 B item |
+| P0.B2 | `rebuild_world.ps1` — idempotent `L_Island` from the bundle; collision from the same geometry; sea to horizon; boot map loads it | **PARKED after 3 cycles** 2026-09-04 | Preflight is green: pinned bundle hashes, FBX Interchange feature flag, all 20 pipeline properties, `AssetImportTask.async_` blocking contract, 162-actor inventory and 153 narrow legacy-retirement candidates. Cycle 1 hid those candidates but reopen proved old sector collision persisted; cycle 2 added the `NoCollision` profile and cleanup passed, then rejected the nonexistent Python property `async`; required API null test proved the wrapper name is `async_`. Cycle 3 imported 46 sector assets plus new unprefixed prop/foliage assets, then the strict resolver refused **49 ambiguous props** rather than guess between historical `Lagoon_Props_*` and new exact names. No generated actors were assembled; the dirty A3 map was restored byte-identically from `backups/2026-09-04-b2-prebuild/L_Island.umap` (SHA-256 `4BFB4BE73492436FBCA84FF43DEE2FA33AC41708FE987620F710A4F5372C5DD9`). Diagnostic imported UAssets remain untracked and unreferenced; generated content is not committed before a pass boundary. Harness/config files are retained; `GameDefaultMap` now names `L_Island` and the two D-011 collision profiles/channels are defined. |
+| P0.C1 | one sun + skylight + manual exposure in `game_tunables.json`; delete per-shot suns / fills / emissive bounce; DECISIONS entry | **done** 2026-09-04 | `game_tunables.json` freezes bearing 92° / elevation 62°, 10 lux / 5800 K, one captured-scene Sky, manual physical EV100 13.5, neutral PPV and fog. Reopened inventory: one Sun, one Sky, one PPV, one fog, five `gen:light`, no fills or `gen:perf`; rock parent exposes no emissive/bounce/fill parameter. Deliberate 272°→92° bearing-only flip reverses cove broad ROIs from 92.2/161.7 to 162.7/95.3 left/right; ideal is 127.6/63.9. Final fresh game captures are 34 PASS / 21 FAIL on all 55 unchanged gates; aerial/key-light regressions and full list are recorded in DECISIONS, not tuned away. Harness commit `74bf456`; the pre-existing dirty map binary remains intentionally outside the exact-path item commit and is evidence-bound by SHA-256. |
+| P0.E1 | `IWaterSurfaceProvider` flat + unit test; sea plane bound to it | **done** 2026-09-04 | C++ flat provider/subsystem is compiled and `SeaplaneVR.Water.FlatProvider` is **Success**. The owned 18-node WPO graph has exact bindings `wave_amplitude→WaveAmplitude=0`, `wave_length→WaveLength=1000`, `wave_speed→WaveSpeed=0`, `wave_dir→WaveDir=(1,0,0,0)`, and `time→Time=0`; compile errors and visible displacement are zero. Post-boundary refresh on map `ec36c09b…` passes all 10 composite checks: APPLY `noop`, fresh reload `noop`, five bindings reachable, topology exact, map stable. MPC/material/MI hashes remain `85fca25b…` / `f02da046…` / `486e5a8d…`; composite `eca15d83…0bc245`. `A_Island_Ocean` uses `MI_Water_Island`, is now explicitly NoCollision, and the deep plane is excluded. Harness/content commits `14917de`, `5c88744`. |
+| P0.G1 | `scripts/aircraft/build_s21.py` boxy S.21, named nodes + sockets, import + assert | **PARKED after 3 cycles** 2026-09-04 | A clean UE 5.8 Interchange import repeatedly produced the exact 28 render meshes, four material assets, no helper assets, one convex on each of Hull/Wing/FloatL/FloatR/Nacelle and none elsewhere. Cycle 1 exposed the absent commandlet subsystem; cycle 2 exposed non-reflected `KConvexElem` fields; the required null test proved `export_text()` and all aggregate arrays. Cycle 3 then measured the real blocker: Hull local X is −4.1…4.1 uu versus required −410…410, and Wing span is 10.5 uu versus 1050. The FBX also assigns wood to Hull and emits 33 unique smoothing-group warnings. Strict schema-2 evidence remains FAIL; no reload/no-op proof was accepted. Generated S21 UAssets remain untracked. The retained harness audits exact inventory, pivots/handedness, bounds, all collision representations and convex transforms/vertices, materials/source paths, and requires per-mesh package replacement before stamping provenance. Independent review cleared the parked harness; game commit `d26e43c`. P1.G must correct the unit contract, red Hull and smoothing export as separately measured changes before re-running the two-process proof. |
+| P0.H1 | `ASeaplaneAircraft` simple force model + 4-point buoyancy; gamepad flies; reset | **PARKED after 3 cycles** 2026-09-04 | Cycle 1: full thrust stalled at **7.5 m/s**, max altitude 1.1 m, max pitch 1.3° because 400 N·s/m per-probe water drag consumed ~7 kN. Cycle 2 changed that one constant 400 → 40 and reached **20.96 m/s**, max altitude **1.05 m**, max pitch **1.3°**, no NaN. Measured plateau: 7,068 N thrust versus ~1,886 N linear water drag + ~4,941 N quadratic water drag + ~171 N aero drag; four probes stay wet and pitch stays −1.12°. Cycle 3 was the required null test: airborne at 45 m/s, the force path reaches 53.7 m/s and 308 m but is unstable (pitch −90…90°, final altitude −10.2 m); the float case stops on level collision at 1.05 m with zero wet probes, so it does not test the provider. The invalid replacement tests were removed, the original `G-FLIGHT-0` source restored, and the editor target compiles. PARK reason: Pass-0 hydro needs a takeoff transition and the pitch stability/sign path needs repair; neither can be honestly fixed by one remaining scalar. P1.H begins with `WaterQuadDragCdA`/wetted-area, `L_FlightTest` collision-vs-provider, pilot/test timebase, and POD physics-bridge work. | `Flight/SeaplaneAircraft` (pawn on a physics box sized from the data asset, visual parts attached at `origins_m` pivots when imported, seat camera `bLockToHmd`), `SeaplaneFlightModelComponent` (one force + one torque per substep), `SeaplaneHydrodynamicsComponent` (four probes), `SeaplaneScriptedPilot`, `FlightInputRouterComponent`, `SeaplaneAircraftDataAsset`. Original `G-FLIGHT-0` remains: 40 m/s + 100 m by 60 s, back on the water, never below −3 m, no NaN, nose-up input raises the nose. Gamepad input needs `make_input.py` (editor) |
+| P0.I1 | seated VR pawn at seat socket; `IMC_Gamepad`; stereo pair; `bStartInVR` packaged | **done** 2026-09-05 | The D-G10 aircraft pawn has one seat-relative XR basis, HMD-locked camera, distinct Grip controllers and visible non-colliding 3 cm-radius sphere hands. The strict seven-action/20-mapping input contract survives APPLY → fresh no-op APPLY → read-only AUDIT with all eight package hashes stable; the compiled structural test and a live client replay pass through real Enhanced Input, including one-second reset and exactly-once recenter. The post-boundary D3D11/SM5 G-VR-0 refresh is 24/24 PASS on exact 2000×1020, final map `ec36c09b…` unchanged: left/right luma 127.501/138.897, mean absolute difference 46.805, image `74e4a973…01e0da`, composite `0f467f6e…915fa2`. Visual inspection now shows the cove, water, legacy aircraft and seven-part cockpit proxy in both eyes; this closes the prior black/clipped composition caveat but remains emulated stereo/blockout art, not live-headset proof. Packaged startup remains cross-gated at P0.J1. Game commits `bd09664`, `5c88744`. |
+| P0.J1 | `launch.ps1`; package; boot moored in the cove | **PARKED after 3 cycles** 2026-09-05 | Scoped packaged loop PASS: package mechanics 20/20, dependency traversal 8/8 and runtime composite 51/51; both public launcher modes boot a visible cove/cockpit in <23 s and exit cleanly, and four exact staged smoke tests pass. At the cap, full G-BUILD was red because all 50 cooked `L_Island` dependencies were untracked, only four of the global gate's eight smoke tests were exercised, no live HMD was available, and pier alignment was cross-blocked by B2. Boundary commit `5c88744` now tracks those exact 50 dependencies, but the retained archive predates final map `ec36c09b…`; it must be freshly packaged and re-proved before the provenance red can clear. Game commits `33236a0`, `1822771`, `898ec50`, `5c88744`. |
+| P0.K1 | perf on the packaged build with the box-plane loop; name the top offender | **PARKED after 2 cycles; 0/2 accepted runs** | The launch/profiler harness is hardened and quiet-GPU preflight is 0%, but no truthful packaged-flight denominator exists. Cycle 1 fixed native exit capture, UE's packaged CSV shutdown workaround, editor GameMode selection, and the visual ocean's forbidden collision. Cycle 2 used bounded hit evidence to repair all 49 foliage HISM and then the exact 109 visual / 44 `COLQ` / 3 `COLV` static-mesh role partition; fresh-process verification and a separate audit are green on map `9145e199…`. The final 600-frame editor consequence exits 0 and moves continuously, but after warm-up spans only 902.082 cm on its largest axis (1,032.703 cm maximum 3D separation) and therefore fails the unchanged ≥1,000 cm gate. At 4.777 s the first of 20 bounded contacts is with the now-correct `IslandAircraftSafety` `COLV_IslandMass`; by 8.000 s the route remains in repeated island-mass contact. PARK reason: the crude flight model/scripted path cannot fly the required 60 s takeoff–circuit–approach without hitting safety geometry, consistent with parked H1; recooking or accepting 19.020 ms frame / 19.024 ms GPU diagnostic medians would manufacture a denominator. No Insights offender is named until a valid flight exists. Evidence: `perf/summary-20260905-061357275.json`, matching stdout log, `gates/collision_role_repair.json`, and `gates/collision_roles_post_repair.json`. Temporary C++ hit instrumentation was removed and `SeaplaneVREditor Win64 Development` rebuilt successfully. |
+| P0.D1 | surfaces survived the rebuild; material instruction/sampler table recorded | **done** 2026-09-05 | Fresh UE 5.8.2 D3D11/SM5 full-editor audit: surface section 7/7 PASS over 33 render / 35 used interfaces; all resolved, non-default, positive pixel instruction counts and clean packages. Role stats: bark 1235/5, leaves 1324/6 and 1233/6, rock 1300/9, sand 1284/7, water 1063/8 (pixel instructions/samplers). `WorldGridMaterial` has 47 non-render-eligible consumers and zero render consumers. All three retained captures still pass the no-broken-material pixel gate. Composite LEVEL remains red only because loading the unused legacy `Generated/UnityIsland/Materials/M_Island_Water` logs its pre-existing SM5 sampler-type compiler failure; it is not a render-eligible `L_Island` surface. Evidence nonce `d72403ac-7981-4ac9-8414-2a0106427256`, raw SHA-256 `91E754F1…698C`, engine log `7B4C3A56…DBD5`; 820 project content files unchanged. |
+| P0.F1 | foliage survived the rebuild; `bUsedWithInstancedStaticMeshes` verified; instance count recorded | **done** 2026-09-05 | The original single audit measured 49 HISM components, 8,086 instances, 27 unique meshes and serialized ISM usage 49/49, but parked on forbidden collision. K1's independently justified collision repair later changed only profile/enabled on those exact 49 components and preserved every transform/custom-data hash, mesh, material, count, cull, tag and render/shadow field. Fresh UE 5.8.2 D3D11/SM5 closure audit now reports FOLIAGE PASS on all 11 checks: collision disabled 49/49, every component render-eligible/nonempty, every mesh/material resolved, usage serialized, packages clean, LOD present and cull values valid. The full composite remains red only at the already-recorded unused legacy `M_Island_Water` compiler warning; all 820 content files were unchanged. One LOD, unlimited 0/0 culls and 4/49 shadow casters remain honest P1 measurements, not F-L0 failures. Evidence nonce `20aace1f-68b6-4dfd-9771-a8464193671f`, raw SHA-256 `05AC9A17…AA37`, engine log `04E70976…DE35`. |
+
+**Pass 0 exit deliverables:** three captures in `renders/game/`, the diagnostic packaged build path,
+`perf/latest.json`, the full gate report and the headset checklist below. The boundary is ready for
+the `pass-0` tag in both repos; the tag is an honest walking-skeleton snapshot, not a green-suite claim.
+
+Latest no-skip exit report: `../seaplane-vr-game/gates/latest.json`, SHA-256
+`434bf6351b950582a698e20bb7ffe7f72344c796519ac9c4b83eeb104698c7cf`, 2026-09-05
+07:05:43 +10:00, **94 rows = 60 PASS / 32 FAIL / 1 SKIP / 1 INFO**. The editor target rebuilt,
+all six discovered automation tests passed, and current G-VR-0 and water-MPC composites passed.
+The 32 reds comprise 21 unchanged-threshold look rows; the fail-closed stale transient-perf run and
+three deliberately untuned budget rows; stale package/provenance; parked world and aircraft builds;
+and the level composite plus its propagated surface/foliage rows. `WORLD.collision` is the one skip;
+`FLIGHT.smoke` is informational because its automation gate owns acceptance. This is a truth snapshot.
+
+Repository boundary after that snapshot: game commit `5c8874411b6914386a7a49ecdd98e4073f88dd92`
+contains exactly 68 reviewed paths: 12 harness/collision scripts and 56 Unreal Git LFS objects
+(86,733,963 bytes). A fresh Asset Registry traversal against actor-free map `ec36c09b…` passes
+8/8 and still finds the same 50 reachable package dependencies, all through `L_Island`, with zero
+unmatched; evidence SHA-256 `2b446859…02cf189`. Those 50 sources are now tracked, but the retained
+package and the 94-row report predate this final map/repository state. This removes the missing-source
+cause prospectively; it does not make the old package current or turn the red suite green. The 363
+diagnostic/off-plan Unreal assets outside the allowlist remain untracked by
+design, including the parked B2 sector/prop/foliage imports and underscaled G1 S.21 import.
+
+Current user-independent evidence refresh: G-VR-0 is 24/24 PASS (`0f467f6e…915fa2`) and
+water-MPC is 10/10 PASS with APPLY/reload both no-op (`eca15d83…0bc245`). P1.A1 recovery commit
+`2acfb6c` makes the refreshed full-renderer level audit composite PASS 19/19 (`8602ef65…54415`,
+nonce `57a2f7d6-58ce-46a5-bc8d-2ef87dca79ef`) on unchanged map `ec36c09b…` and all 820 unchanged
+package files. It preloads only the 48 level-reachable project materials, obtains complete primitive
+materials through a tested native `GetUsedMaterials` bridge, and applies positive BasePass pixel
+statistics only to surface domains. SURFACES remains 7/7 PASS over 35 interfaces and FOLIAGE 11/11
+PASS over 49 HISM / 8,086 instances. The focused native automation test passes and independent
+re-review returned GO. Game commit `059d7ff` plus docs commit `c92e37d` add strict schema-2 capture
+publication and validation: 868 bound inputs (836 Content files, six Config files and the three
+canonical shots), exact output identities/hashes, fingerprint `7e95f789…de9ce`, manifest
+`634e7450…fe722`, and 13/13 stale/foreign/substitution negative controls. The refreshed capture
+retains all 55 look rows at 34 PASS / 21 FAIL. A focused 90-row aggregate consumes LOOK.manifest,
+LEVEL.audit, SURFACE.audit and FOLIAGE.audit as PASS (57 PASS / 28 FAIL / 4 SKIP / 1 INFO,
+`53808465…70b`); because build/capture/perf were skipped it is not the no-skip suite. P1.A1 now
+proceeds to named client-flight coverage, then null modes and diff/timing closure; existing product
+reds stay queued and were not reclassified.
+
+## Queue — Pass 3 (current work pass; inherited gaps first)
+
+No L3 or release acceptance is implied. Work in track order, at most three cycles
+per independent step. Prior campaign failures remain immutable evidence.
+
+| Track | Next action / required consequence |
+|---|---|
+| A | Current dock build proofca45f7e1/focus3 actual geometry54exits plus refusal controls PASS; post-save27editor identities PASS with one unrelated HTTP connectivity warning. Coverage FAIL/productUNVERIFIED because3legacy clients are stale;7rendered selections UNVERIFIED. Prior full audit45PASS/15FAIL/71SKIP is historical. Retain evidence/caps; rebind integration/package checks when inputs are final. |
+| B | Saved dock-frame approach/exits in production/gangway/recovery maps; fresh MCP verifies all three, other1078 Content unchanged. Current1081-package baseline is2026-09-07-dock-route. Compound DataAsset1eb67978/mesh4216b5fe unchanged. Historical four900m runway sweeps and berth turns retained; depth survey PARKED3/3 with30/111 unresolved rays beyond20m. Full populated route/rebuild/depth acceptance remains open. |
+| C | Resolve bake readiness after material/foliage/assembly state is known.34 unbuilt objects is the last observed startup count, not a new count from static views. Current light/exposure/device acceptance stays open. |
+| D | Wood assets/13 render assignments saved and fresh verified; native preflight2/import2/asset audit1, scene preflight2/apply1/audit1 PASS. All32 base fields and16 override flags guarded; failures retained. Fresh views improve grain/seams but pale repetition/solid deck geometry remain; moving UV/stereo/VR cost open. Bare sand and repetitive rock remain visual FAIL. Archive2026-09-06-dock-wood; advance E. |
+| E | PARKED3/3. Control1 pins2.4km seabed contribution. Control2 material match fails visually; control3 grid reduces exterior wash but aerial square persists/inverts. Both scene assignments restored, all1055 original Content unchanged; one unused grid package adds1056th. Native opaque fog=1; sparse backing interpolation contributes but is not the whole residual seam. Preserve per-pixel surface fog/shared water contract and thresholds. No fourth tuning control; later pass needs seabed/backing continuity plus separate shallow/wave work. Archive2026-09-06-water-backing. |
+| F | Distance/palette/normals saved and fresh verified:21 groups/18,367 poses,0/220000cm,28 olive/deep role slots and84 LODs, checkpoint mapff410933. Detail authoring pilot PARKED3/3 at RGB round-trip failure; no accepted detail tree. Preserve source/provenance and corrected normals. Coarse silhouette, moving/stereo/cost and AAA acceptance remain open; no fourth detail attempt. |
+| G | Six solved-data instruments, shaft RPM/startup/coast and trim/throttle acquisition are implemented. Current static Game View remains visually unfinished; DATA INOP is expected without solved runtime data. Moving rendered/stereo legibility, tracked grips and hero aircraft/cockpit finish remain open. |
+| H | D-G5 pinned assessment complete; fallback not integrated. Official DLL builds/stages, fixed-step public force API fixture PASS without a second pose. Stock wrapper PARKED3/3 at UHT; third failure is our malformed category patch, corrected candidate unbuilt. Native diagnostic confirms cached FCS dt mismatch with variable executive dt. Need resident air provider, actual Chaos/lifetime/allocation/axes tests and authored S.21 calibration at a later explicit integration boundary; no further custom-air tuning. Historical legacy Flight.Smoke fails11.8m/s/1m; receipt now stale. Production v5 takeoff/circuit and failed stable landing stay historical; p3-mass-flight PARKED3/3. All taxi/depth caps unchanged. |
+| I | Dock-relative marker defect corrected: actual deck floors120cm/standing centres210cm;54native queries across27aircraft poses and4complete-world supplied-head queries PASS. Named support/sole/head/water/fade rechecks implemented. No actual player/Sense transition acceptance; LIVE player Suspended. Next actual berth zone/motion requirements, followed by player/fade/mooring/recovery integration at a later explicit boundary. Fixed berth remains active; component candidate/new-convex derivation PARKED3/3. Dynamic bob,100semantic pairs/lifecycle and complete route remain open. |
+| J | Current manual recovery uses actual compound-body berth queries; dock access is saved/fresh verified. Automatic hazards/deep-water/crash/out-of-bounds and safe-air recovery remain independent open work. Retained p3-berth-checkpoint-1 archive51files/1,647,743,140bytes is stale against current native/Python/three maps. Historical packagedFlight FAIL; InputReplay/Lifetime PASS with warnings. No new package or parked startup/client campaign retry. Complete current package/full journey, compliant recovery, AAA and clean-clone delivery remain open. |
+| K | Remains prerequisite-gated: valid populated flight workload and current native route denominator, then named costs,90Hz/headroom/soak on the actual device. Static review images cannot provide performance acceptance. |
+
+
+## Queue — Pass 2 (closed work snapshot; target gates remain incomplete)
+
+| Track | Current action / status |
+|---|---|
+| A | Final aggregate47 PASS/13 FAIL/69 SKIP. Corrected source-list omission;23 host controls and exact30/30 native suite PASS. Required inventory27 editor/common+3 legacy clients+5 separate campaigns=35; five-campaign adapter remains UNVERIFIED. Full report and two-cycle raw archive retained. |
+| B | Lane-centre native recapture has no fragments; earlier x86.65m camera was outside the measured x0 +/-15m lane. No mesh repair from that image. Current runtime route remains unverified. |
+| C | PARKED assembly prerequisite: bake after final foliage/dock assembly;34 unbuilt-lighting objects remain open. No bake/performance acceptance. |
+| D | PARKED3/3: preflight1 rejected false native scalar setter return (installed C++ always returns false);2/3 reject base-property struct equality. Even a same-parent transient comparison fails; inspect actual struct fields/Python comparison semantics next pass. No persistent assets or scene assignment.143 source/25 registration controls PASS. Rock/dock appearance stays open. |
+| E | Fog sub-item PASS: per-pixel fog on the sparse20km plane, native compile/save and fresh PID10484 verification; map/graph/parameters/neutral MPC unchanged. Aerial lagoon luma116.5->61.4, three fresh Game Views inspected. Specular0 and hidden-surface controls restored. Comparison cap3/3 reached; remaining shallow-water colour/ocean boundary/waves/parity/VR cost carry forward. |
+| F | Saved placement PASS:21 groups/18,367 instances; APPLY31024 and freshAUDIT32808 verify exact poses/native bounds/materials. Current map466e7f6d. First immediate-bounds failure fixed by public SetBoundsScale(1); first fresh check corrected only inert editor-sprite aliases.30+25+5 host controls PASS. Canopy visible but sparse/uniform; visual/device L1 acceptance open. |
+| G | PARTIAL: five live instruments and local culling fix PASS; larger lettering saved/reload/package PASS (map494413d3). Moving readings, real RPM, cockpit/exterior finish and stereo acceptance remain open. |
+| H | Flight.Smoke cycle2 PASS with corrected collider-free fixture and completed physics clock; max86.3m/s/454.5m. Large pitch/descent remains outside controlled-landing acceptance. Full populated route/envelope still required. |
+| I | Mapped boarding/trim PASS; teleport scoped PASS3/3 and manual recovery scoped PASS2/3 (client2 zero warnings, same rig, shore/berth obstruction checks, three returns, neutral generations, held Reset and real focus hold). Gangway underside derivative remains saved; STOW precision fault PARKED3/3 and its normalization repair belongs to the next work pass. Actual full shore route, cruise trim, focus restoration and physical PSVR2 remain open. |
+| J | Manual shore/berth recovery PASS2/3 with fixed berth fixture; automatic hazards/safe-air/compliant mooring/full loop open. Current p2-recovery-1 build/cook/archive PASS418.40s,51files/1,607,929,485bytes. Last all19 startup PASS stays p2-trim-1 shore2. Current startup campaign PARKED3/3; no fourth attempt. |
+| K | PARKED prerequisite: valid current flight workload then measured route/device budget. |
+
+## Queue — Pass 1 (work top to bottom; ≤ 3 cycles per item/sub-item; park with numbers)
+
+| id | item | status | starting evidence / required consequence |
+|---|---|---|---|
+| P1.A1 | Harness to L1: config-driven diagnostics, source-bound capture manifest, named client-flight coverage, diffable report, and ≤30 min full-suite timing | **full suite executed; product FAIL, scoped startup PASS** | G50ac58f/ba2bb82/f0bcdd5 select Journey launch/cook while preserving neutral diagnostic fallback. Root110 host controls PASS. Required inventory is24 editor/common +3 legacy client +3 separate current client campaigns; the latter remain UNVERIFIED. Legacy capture/perf do not satisfy Journey. Earlier13-test/106-row/466s suite is historical. Full6 September suite:42 PASS/15 FAIL/67 SKIP in376s,24 editor+2 legacy tests pass and Flight.Smoke fails. Current separate package/shore proof passes; legacy aggregate bindings remain red. |
+| P1.B1 | World to L1: deterministic rebuild, LOD0–3, ≥6 m channel, connected shore/boarding route and measured departure corridor, one island generation | **107 native assets and saved production composition verified; runtime route open** | G3da4c93 retains107 mesh native/fresh evidence. Full266+7/107 scene and five cockpit replacements persisted; native surface overlays were verified later. Water control rollback G63821fc restores full world semantics with current saved map5a73; renew fresh scene hash evidence before placement. Source900x30m lane/min7.23118m depth/43.683m shore route remains measured. Production PIE observed one possessed explorer/one aircraft; actual full route remains unverified. Canonical L_Island preserved. |
+| P1.C1 | Light to L1: scripted bake preparation, headless Medium bake, reference-paired cove measurements, 2/3/4-cascade cost bracket | **photographic sky retained; bake/cascade acceptance unverified** | Kloppenheim05 sky at brightness1.55 is saved/fresh verified; three inspected captures remove the earlier oversized procedural cloud pattern. Map7ad26db2 remains unchanged. Final sun/horizon/stereo, indirect bake and cascade cost remain open; no L1 lighting acceptance. |
+| P1.D1 | Surfaces to L1: one capped triplanar limestone material, wet/dry sand and seabed, real jetty/tent materials | **rock tuning and dock preflights capped; remaining surface quality open** | Three rock cycles retained, no fourth this pass. Dock material used3 native preflights without creating assets; UV correction is source-only and dock remains placeholder. Aircraft explicit paint/glass improved separately. Sand/seabed response is still pale in actual dock imagery; surface costs and reference-level quality remain unaccepted. |
+| P1.E1 | Water to L1: seeded four-wave provider and identical generated material sum, analytic normals/velocity, subdivided sea, parity gate | **flat runtime retained; grazing look control rejected/rolled back** | Native water probe1 observes current surface graph/neutral MPC/FlatWaterProvider0. Single OpacityEdge.94→.60 AUTHOR/APPLY1 passed, but matched images expose brighter beige shallows without useful teal/depth gain; root+independent review reject. Native ROLLBACK1 restores original slot/full world, G63821fc archive28 payloads. Generated waves remain disabled; Gerstner/GPU parity, wake, water look and VR costs open. |
+| P1.F1 | Vegetation to L1: pine proportions, three LODs + billboard, measured culls/shadow distance, ≥10 m rim ramp, zero floaters | **all21 native/fresh mesh proofs PASS; placement PARKED3/3** | G9fd082e retains all21 LOD0–3 derivatives and601 native/source payloads. Source18367 trees/21HISM groups unplaced: cycle1 editor Billboard classification, cycle2 reconstructed component losing instances, cycle3 Python BlueprintSetter method unavailable. All three candidates failed before save and were discarded. G445bb90 retains final failure. Next-pass G4510386 capability check/overlap editor-write correction has29 host controls PASS, no fourth run; fresh scene proof must bind map5a73. No canopy, cull/shadow/frame or zero-floater acceptance. |
+| P1.G1 | Aircraft to L1: correctly scaled scripted S.21 with lofted hull/aerofoil wing/details/cockpit, ≤4 materials and ≤6 draw calls | **detailed cockpit, red paint and clearer glass saved; AAA/control/performance open** | Five cockpit replacements and all28 native part/physics/anchor contracts preserved. Gc0de319 records fresh10 material overrides/2 owned materials; stronger red/clearer glass observed. Correct registered MSAA selection G4131063/G4752f59 improves gauge text in matched views. Current water rollback preserves full aircraft semantics. Exterior remains coarse; full63501 triangles/17 sections/eight cockpit materials need measured budget work. Gauges/switches are decorative; stereo, live controls and quality unaccepted. |
+| P1.H1 | Flight to L1: per-surface aero, prop model, planing hydro, spec §9.4 POD bridge and synchronous max-1/180-s substeps (record actual deltas), stable full envelope and circuit | **physics integration and isolated native flight pass; world/envelope acceptance open** | G runtime uses the POD bridge/Chaos adapter with measured force callbacks, recreation and completed-body pose. Focused3 exact12 component identities pass. Isolated ChaosJourney reached40m/s+100m at36.789s,360degree circuit111.828s, engine-off wet landing161.022s without clamps. Actual populated island collision/departure/return, full envelope and headset proof are still missing. |
+| P1.I1 | VR player to L1: persistent explorer; shore locomotion, boarding/calibration, the 20 canonical actions, physical controls, exit/recovery | **initial movement correction compiled; ClientBoarding PARKED3/3** | Client3 verifies initial released/stable F and reaches Approaching; composite context/ground/held-key assertion fails before boarding. Build14 includes the initial default-movement correction and separate predicate diagnostics; six focused Journey editor tests PASS. No fourth client run this pass. Current20 actions/6 contexts/57 mappings exist, while teleport/trim/reset branches remain unimplemented. OpenXR1.0 fallback succeeds before instance path conformance failure; actual PSVR2 system/session/Sense proof pending. |
+| P1.J1 | Loop to L1: beach-to-cockpit-to-flight/return/exit G-JOURNEY, spec mooring, recoveries, G-LOOP and current package | **current package and19 native shore checks PASS; complete journey open** | Gb9efa92 refreshed Development package/source/cook PASS. Native boot3 PID5928 observes all19 predicates plus completed1280x720 capture in3.14s. Readable startup prompt;34 unbuilt-lighting objects visible. Boot1 movement/foreground and boot2 foreground failures retained; G29e631d restart correction observed. No F/resume/boarding/flight/return/exit/PSVR2 acceptance is inferred. |
+| P1.K1 | Performance to L1: identify the top three costs with Insights evidence on a valid packaged AutoFly loop, measure one change at a time, reach 85% proxy budget | **PARKED: current route/performance preflight refused** | Fixed-camera baseline is GPU 20.907 ms / render 19.536 ms / frame p99 22.595 ms; it is not a flight trace. Do not claim costs until P1.H/J supply the 60 s route; then try world LODs, foliage, water and shadows while enforcing rock ≤150/5, water ≤200/4 and foliage ≤80/2 instructions/samplers. |
+
+## P0.D1 / P0.F1 full-renderer audit tables
+
+Canonical evidence: `../seaplane-vr-game/gates/level_audit.json`, schema 2, nonce
+`57a2f7d6-58ce-46a5-bc8d-2ef87dca79ef`. UE 5.8.2 ran the exact project under D3D11/SM5,
+loaded exact `/Game/SeaplaneVR/Maps/L_Island`, exited 0, and left all 820 project content files
+byte-identical. `render/total` below counts render-eligible consumers versus all recorded consumers;
+`P/V` is pixel/vertex texture samples. The JSON retains the full object paths, consumer list,
+parents, pre/post usage state, hashes and timestamps.
+
+| used material interface | role | render/total | pixel instr. | vertex instr. | samplers | P/V samples | serialized ISM usage | dirty after |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `WorldGridMaterial.WorldGridMaterial` | — | 0/47 | 1282 | 358 | 8 | 4/3 | no | false |
+| `MAT_Seaplane_part_0.MAT_Seaplane_part_0` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_1.MAT_Seaplane_part_1` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_10.MAT_Seaplane_part_10` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_11.MAT_Seaplane_part_11` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_12.MAT_Seaplane_part_12` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_13.MAT_Seaplane_part_13` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_14.MAT_Seaplane_part_14` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_15.MAT_Seaplane_part_15` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_16.MAT_Seaplane_part_16` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_17.MAT_Seaplane_part_17` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_18.MAT_Seaplane_part_18` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_19.MAT_Seaplane_part_19` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_2.MAT_Seaplane_part_2` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_20.MAT_Seaplane_part_20` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_21.MAT_Seaplane_part_21` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_3.MAT_Seaplane_part_3` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_4.MAT_Seaplane_part_4` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_5.MAT_Seaplane_part_5` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_6.MAT_Seaplane_part_6` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_7.MAT_Seaplane_part_7` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_8.MAT_Seaplane_part_8` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `MAT_Seaplane_part_9.MAT_Seaplane_part_9` | — | 1/1 | 1242 | 358 | 6 | 1/3 | no | false |
+| `M_Island_Canvas.M_Island_Canvas` | — | 2/3 | 1238 | 354 | 5 | 3/0 | no | false |
+| `M_Island_Sky.M_Island_Sky` | — | 0/1 | 331 | 354 | 2 | 3/0 | no | false |
+| `M_Island_Timber.M_Island_Timber` | — | 2/25 | 1234 | 354 | 5 | 3/0 | no | false |
+| `MI_Bark_Island.MI_Bark_Island` | bark | 8/8 | 1235 | 354 | 5 | 3/0 | yes | false |
+| `MI_DeepOcean.MI_DeepOcean` | — | 1/1 | 1284 | 357 | 7 | 5/0 | yes | false |
+| `MI_Foam_Island.MI_Foam_Island` | — | 1/1 | 131 | 358 | 2 | 1/3 | yes | false |
+| `MI_Leaves_Mid.MI_Leaves_Mid` | leaves | 41/41 | 1324 | 354 | 6 | 4/0 | yes | false |
+| `MI_Needle_Card.MI_Needle_Card` | leaves | 8/8 | 1233 | 358 | 6 | 1/3 | yes | false |
+| `MI_Rock_Island.MI_Rock_Island` | rock | 16/34 | 1300 | 357 | 9 | 7/0 | yes | false |
+| `MI_Sand_Island.MI_Sand_Island` | sand | 2/8 | 1284 | 357 | 7 | 5/0 | yes | false |
+| `MI_Sky_Island.MI_Sky_Island` | — | 1/1 | 334 | 358 | 2 | 1/3 | yes | false |
+| `MI_Water_Island.MI_Water_Island` | water | 1/1 | 1063 | 400 | 8 | 3/3 | yes | false |
+
+Every HISM row below is render-eligible and has resolved mesh/materials, serialized instanced-static-
+mesh usage, a clean package and at least one instance. Cull values are centimetres; `0/0` is valid
+unlimited draw distance. Collision is now disabled on all 49 components. One LOD, unlimited culls
+and four shadow casters are measured inputs for P1.F, not L0 failures.
+
+| HISM actor | mesh | instances | cull start/end | LODs | collision | shadow | materials |
+|---|---|---:|---:|---:|---:|---:|---|
+| `VegHISM_beach_Foliage_Sources_ShoreRock_00` | `Foliage_Sources_SM_ShoreRock_00` | 32 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_beach_Foliage_Sources_ShoreRock_01` | `Foliage_Sources_SM_ShoreRock_01` | 21 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_beach_Foliage_Sources_ShoreRock_02` | `Foliage_Sources_SM_ShoreRock_02` | 27 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_beach_Foliage_Sources_ShoreRock_03` | `Foliage_Sources_SM_ShoreRock_03` | 25 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_beach_Foliage_Sources_ShoreRock_04` | `Foliage_Sources_SM_ShoreRock_04` | 28 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_canopy_Pine_A` | `SM_Pine_A` | 404 | 0/0 | 1 | None | on | `MI_Bark_Island`, `MI_Needle_Card` |
+| `VegHISM_canopy_Pine_B` | `SM_Pine_B` | 354 | 0/0 | 1 | None | on | `MI_Bark_Island`, `MI_Needle_Card` |
+| `VegHISM_canopy_Pine_C` | `SM_Pine_C` | 346 | 0/0 | 1 | None | on | `MI_Bark_Island`, `MI_Needle_Card` |
+| `VegHISM_canopy_Pine_D` | `SM_Pine_D` | 349 | 0/0 | 1 | None | on | `MI_Bark_Island`, `MI_Needle_Card` |
+| `VegHISM_canopyrim_Pine_A` | `SM_Pine_A` | 259 | 0/0 | 1 | None | off | `MI_Bark_Island`, `MI_Needle_Card` |
+| `VegHISM_canopyrim_Pine_B` | `SM_Pine_B` | 271 | 0/0 | 1 | None | off | `MI_Bark_Island`, `MI_Needle_Card` |
+| `VegHISM_canopyrim_Pine_C` | `SM_Pine_C` | 257 | 0/0 | 1 | None | off | `MI_Bark_Island`, `MI_Needle_Card` |
+| `VegHISM_canopyrim_Pine_D` | `SM_Pine_D` | 274 | 0/0 | 1 | None | off | `MI_Bark_Island`, `MI_Needle_Card` |
+| `VegHISM_cliff_fern_00` | `Foliage_Sources_SM_Veg_fern_00` | 57 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_cliff_fern_01` | `Foliage_Sources_SM_Veg_fern_01` | 57 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_cliff_moss_00` | `Foliage_Sources_SM_Veg_moss_00` | 59 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_cliff_shrub_00` | `Foliage_Sources_SM_Veg_shrub_00` | 38 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_cliff_shrub_01` | `Foliage_Sources_SM_Veg_shrub_01` | 40 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_cliff_shrub_02` | `Foliage_Sources_SM_Veg_shrub_02` | 43 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_cliff_vine_00` | `Foliage_Sources_SM_Veg_vine_00` | 37 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_cliff_vine_01` | `Foliage_Sources_SM_Veg_vine_01` | 54 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_ledge_broadleaf_rim_00` | `Foliage_Sources_SM_Veg_broadleaf_rim_00` | 93 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_ledge_fern_02` | `Foliage_Sources_SM_Veg_fern_02` | 99 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_ledge_shrub_00` | `Foliage_Sources_SM_Veg_shrub_00` | 75 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_ledge_shrub_01` | `Foliage_Sources_SM_Veg_shrub_01` | 66 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_ledge_shrub_02` | `Foliage_Sources_SM_Veg_shrub_02` | 109 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_ledge_small_tree_00` | `Foliage_Sources_SM_Veg_small_tree_00` | 98 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_ledge_small_tree_01` | `Foliage_Sources_SM_Veg_small_tree_01` | 105 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_ledge_small_tree_02` | `Foliage_Sources_SM_Veg_small_tree_02` | 88 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_seabed_Foliage_Sources_ShoreRock_00` | `Foliage_Sources_SM_ShoreRock_00` | 47 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_seabed_Foliage_Sources_ShoreRock_01` | `Foliage_Sources_SM_ShoreRock_01` | 61 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_seabed_Foliage_Sources_ShoreRock_02` | `Foliage_Sources_SM_ShoreRock_02` | 47 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_seabed_Foliage_Sources_ShoreRock_03` | `Foliage_Sources_SM_ShoreRock_03` | 45 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_seabed_Foliage_Sources_ShoreRock_04` | `Foliage_Sources_SM_ShoreRock_04` | 54 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_shore_driftwood_00` | `Foliage_Sources_SM_Veg_driftwood_00` | 9 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_shore_driftwood_01` | `Foliage_Sources_SM_Veg_driftwood_01` | 11 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_shore_Foliage_Sources_ShoreRock_00` | `Foliage_Sources_SM_ShoreRock_00` | 11 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_shore_Foliage_Sources_ShoreRock_01` | `Foliage_Sources_SM_ShoreRock_01` | 9 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_shore_Foliage_Sources_ShoreRock_02` | `Foliage_Sources_SM_ShoreRock_02` | 15 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_shore_Foliage_Sources_ShoreRock_03` | `Foliage_Sources_SM_ShoreRock_03` | 10 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_shore_Foliage_Sources_ShoreRock_04` | `Foliage_Sources_SM_ShoreRock_04` | 10 | 0/0 | 1 | None | off | `MI_Rock_Island` |
+| `VegHISM_under_fern_00` | `Foliage_Sources_SM_Veg_fern_00` | 496 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_under_fern_01` | `Foliage_Sources_SM_Veg_fern_01` | 525 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_under_fern_02` | `Foliage_Sources_SM_Veg_fern_02` | 510 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_under_groundcover_00` | `Foliage_Sources_SM_Veg_groundcover_00` | 506 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_under_groundcover_01` | `Foliage_Sources_SM_Veg_groundcover_01` | 494 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_under_moss_00` | `Foliage_Sources_SM_Veg_moss_00` | 512 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_under_moss_01` | `Foliage_Sources_SM_Veg_moss_01` | 480 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+| `VegHISM_under_shrub_02` | `Foliage_Sources_SM_Veg_shrub_02` | 469 | 0/0 | 1 | None | off | `MI_Leaves_Mid` |
+
+## Look backlog (inherited from `breadth-first-state.md`; feeds tracks C/D/E/F from Pass 1)
+
+Parked items carried over with their reasons — none is worked in Pass 0:
+cove clip 0.5% ("NOT the foam's brightness"); rule 5 / blue pool ("same water is green from above,
+blue from the side" — next probe: rung alphas to base colour in both framings, now on game captures);
+cove banding 0.34 @ 57.7 px; aerial rule 9 6.70/6.90; ue03 texture family (7.06/9.23, 6.17/8.68,
+4.84/10.81); ue03 banding 0.58; near-overhead water speckle; jetty unreadable at range;
+`T_Sand_Grain_D` sampled by no material; ledge foliage "stickers"; F6 bed-lip relief inert until
+export. All of these will be re-measured on honest one-sun captures before any is worked.
+
+## BLOCKED — user input and historical decisions (agent keeps working independently)
+
+| id | decision | agent's recommendation | user answer |
+|---|---|---|---|
+| U-9 | Environment GPU handoff, 2026-09-09 | Continue CPU source work; resume Unreal/Blender only after the controls task's explicit test-finished handoff | **Resolved 2026-09-09 10:07 Sydney: explicit controls handoff after normal renderer/bootstrap exit under renewed user authorisation.** |
+| U-1 | D-G2 — world source = Blender bundle, Unity generator retired from world duty | accept (reasons in GAME-PLAN §2) | **accepted 2026-09-04** |
+| U-2 | D-G6 — aircraft built by our own Blender script; Tripo model reference-only | accept | **accepted 2026-09-04** |
+| U-3 | Engine ownership | One root owns G and serial Unreal calls; parallel isolated source work is allowed | **resolved for current execution: root engine owner, A/B/R isolated worktrees** |
+| U-8 | Actual PSVR2 test | Connect headset and both Sense controllers for later current-package journey | **Pending async question since14:47; controller-name detection alone is not headset proof** |
+| U-7 | Engine scope and authoring | Unreal only; Blender for assets through Blender MCP and Unreal MCP | **resolved by user 2026-09-05: playable Unreal only; Blender optional for assets; no Unity runtime** |
+| U-4 | NVIDIA driver update past 560.94 (for DX12 / GPU Lightmass; runtime stays D3D11) | when convenient | |
+| U-5 | D-G10 — aircraft-owned Pass 0 scaffold; mandatory persistent explorer/boarding in P1.I | implement user's required shore-to-flight journey | **2026-09-04 scaffold acceptance retained; optional-boarding scope superseded by user 2026-09-05** |
+| U-6 | Historical overlapping L_Island grading owner | Preserve single live engine ownership | **Resolved by verified handoff; current UnrealPID32920 belongs to root, no overlapping grading process** |
+
+**Answered 2026-09-04:** the user chose **option A** in the stills queue's BLOCKED entry —
+adopt this plan. The stills queue is retired as a work order; its items are the look backlog above.
+
+## Headset checklist — Pass 0 (agent fills the build path and steps; user answers)
+
+This is the retained **diagnostic Pass 0 snapshot**, not a source-matched acceptance build. It
+predates final map `ec36c09b…` and game boundary commit `5c88744`; P1.J1 will replace it. The
+current machine also has NVIDIA 560.94, so update the driver before treating timing or DX12/GPU
+Lightmass behaviour as representative.
+
+- Build: `C:\Users\User\Desktop\seaplane-vr-game\unreal\SeaplaneVR\LocalBuilds\Win64-Development`
+- VR launch: `& C:\Users\User\Desktop\seaplane-vr-game\scripts\game\launch.ps1`
+- Flat diagnostic: `& C:\Users\User\Desktop\seaplane-vr-game\scripts\game\launch.ps1 -Flat`
+- Launcher dry-run proof: VR `-log`; flat `-log -nohmd`.
+- Launcher SHA-256: `9ecd55604c0d379e61239db6051008d9f34785add912b5def0ccdc89c3e213cd`;
+  inner renderer SHA-256: `bda518fd2e2bdd2d503e95ff695a86731e0af0c5ec6e66decce435b64d47ed58`.
+
+| # | exact headset check from GAME-PLAN §9 | agent caveat | user yes/no + evidence |
+|---|---|---|---|
+| 1 | Adapter on DisplayPort 1.4 + USB; PlayStation VR2 App sees the headset; SteamVR shows 90 Hz, manual 100% resolution, motion smoothing off. | | |
+| 2 | Launch `launch.ps1`. Does the world appear in stereo, at a believable scale (the wall reads ~100 m, the jetty planks ~1 m)? | | |
+| 3 | Sitting in the cockpit: is the seat height right; can you see the panel and the nose? | | |
+| 4 | Fly a circuit. Any nausea, judder, or exposure pumping? Does the plane feel like a heavy 1920s flying boat (slow to roll, needs rudder, floats before it flies)? | H1 is parked, so record the first point that prevents completion. | |
+| 5 | Land. Did it bounce, sink, or stick? | H1 is parked, so this may not yet be completable. | |
+| 6 | `stat unit` on the monitor mirror: is the GPU number under 9.5 ms in the cove looking at the wall with the plane in view? | This build and driver are diagnostic; record the number so the agent can compute the emulation ratio. | |
+
+## Log
+
+- 2026-09-04 — plan written after five audits (`docs/goals/audits/`). Pass 0 queue initialised.
+  Facts that shaped it: three world pipelines, 53 lines of gameplay C++, no stereo timing ever,
+  fourteen look-dev shortcuts a game cannot use, seaplane asset is a Tripo generation.
+- 2026-09-04 — user chose option A (adopt the plan). `GAME-RUNBOOK.md` written: every Pass 0
+  and Pass 1 item as concrete steps with files, commands, code shapes, verify, cap, fallback;
+  Pass 2–3 as recipes. Next action for the first agent: §1 bootstrap, then P0.A1.
+- 2026-09-04 11:29 — session c6e08e33 claimed ACTIVE for the measurement items. P0.A1 done and
+  verified (23 gates, whole list). P0.A2/A3 authored; their first runs deferred: an `UnrealEditor-Cmd`
+  running `tools/unreal_art/grade.py` appeared mid-session (PIDs 1596, 28260) — another agent is
+  re-grading `L_Island` live, so no perf or capture baseline is taken until the tree is quiet (U-6).
+  P0.B1 ran: `40_runtime_export.sh` works under Git Bash on this host and validates the existing
+  bundle; regeneration stages not exercised. Next open item when the tree is free: `make_perf_actor.py`
+  → `perf_probe.ps1` (A2), then `capture_shots.ps1 -BuildSequences` (A3), then P0.B2.
+- 2026-09-04 11:45–12:05 — editor-free items taken while the other agent holds the tree: P0.E1
+  done (test green); P0.G1 Blender half done (deterministic FBX, 44 parts); P0.H1 authored and
+  compiled (aircraft pawn, substep flight model, 4-probe hydro, scripted pilot, flight game mode,
+  smoke test). Windows when no `UnrealEditor*` is alive do occur (the water test ran in one);
+  `run_flight_test.ps1` refuses otherwise. Still needing the editor: A2, A3, B2, C1, the S.21
+  import (G1), `make_input.py`, `make_water_mpc.py`, I1, J1, K1, D1/F1.
+- 2026-09-04 18:43 — Codex resumed after the previous ACTIVE claim aged past seven hours. No
+  `UnrealEditor*` or flight-test process remained; the newest prior write was 16:48. Preserved
+  all dirty files. Reconciled cycle 2 from `gates/flight_smoke.csv` (20.96 m/s, 1.05 m, 1.3°,
+  no NaN). The subsequent cycle-3 source edit failed compilation and tried to replace the
+  required water-takeoff smoke gate with easier float/air cases. That gate change is rejected:
+  the air case may remain only as the two-theory null test; original G-FLIGHT-0 remains the
+  acceptance. Recorded the user's acceptance of U-1, U-2 and U-5 and resolved U-6 for this run.
+- 2026-09-04 19:12 — P0.A2 preflight repaired before measurement. The original 14.8 s
+  flythrough teleported about 290 m on every repeat and the probe watched the wrong UE CSV
+  directory, accepted partial output, and omitted runbook provenance. The route is now a closed
+  60 s sequence and the actor reopens at 3,600 frames / 60 fps with autoplay and infinite loop;
+  the evidence parser's completed-capture negative control behaved correctly. No timing cycle was
+  consumed: the launch guard refused a contaminated run while the user-owned SteamVR/PSVR2 stack
+  held 69–71% GPU utilisation. A2 remains first runnable measurement when the GPU is quiet; work
+  continues on editor-capture/world items that do not use performance numbers.
+- 2026-09-04 18:49 — P0.H1 PARKED at its three-cycle cap. The cycle-3 null tests compiled and
+  ran through the real custom-physics path. The airborne case reached 53.7 m/s / 308 m but
+  tumbled through ±90° and ended below the water; the float case was supported by test-map
+  collision at z=1.05 m with zero wet probes. Restored the unchanged original G-FLIGHT-0 and
+  rebuilt `SeaplaneVREditor` successfully. Cycle 2's force balance independently proves the
+  20.96 m/s cap: ~4.94 kN quadratic + 1.89 kN linear water drag against 7.07 kN thrust. No gate
+  was weakened. P1.H inherits the measured takeoff-transition, stability, timebase, collision
+  and physics-thread/POD bridge defects.
+- 2026-09-04 19:55 — P0.A3 done. Removed only the temporary `gen:perf` actor and verified the
+  reopened 162-actor level before capture. Cycle 1 rejected Toolsets Python errors without
+  promoting partial output. Cycle 2 captured the runbook's starting cameras at 88°/68°/39°
+  (35/20). History then proved REF_A/C were stale flythrough waypoints: commits `6beddcc` and
+  `3710770` had hand-reframed them after the runbook was written. Cycle 3 used those committed
+  positions plus LS_Compare's measured 84° framing; all three compositions won on inspection,
+  mean paired distribution similarity rose 37.2%→42.8%, and unchanged gates improved to 38/17.
+  The accepted transaction has exact 15-frame holds, clean logs, 1920×1080 decode, MSAA4,
+  manual exposure, fixed map hash and manifest SHA-256 `0524D3AB8DD5…31571`. `DECISIONS.md`
+  records all 55 rows and provenance. Harness commit: `54cf690`. No threshold was changed.
+- 2026-09-04 20:32 — P0.B2 PARKED at the three-cycle importer cap. A read-only commandlet
+  preflight verified the frozen bundle, the FBX Interchange feature flag, all 20 required
+  pipeline properties and a narrow 153-of-162 legacy retirement inventory (the nine preserved
+  actors are the existing light/sky/fog/PPV/player start and hero plane). Cycle 1 reopened the
+  cleanup and caught old collision re-enabling; cycle 2 persisted the `NoCollision` profile and
+  passed cleanup, then exposed Python's reserved-word export (`bAsync` is `async_`, not `async`).
+  The required no-import API check passed. Cycle 3 imported the 456 MB sector FBX and the two
+  smaller FBXs, then deliberately stopped at 49 ambiguous prop assets: the target already held
+  prefixed `Lagoon_Props_*` assets and Interchange added exact unprefixed names. The resolver did
+  not guess, no `gen:*` actors were saved, and the map was restored to A3's exact `4BFB4BE…D9`
+  backup. `build_island_level.py`, `rebuild_world.ps1`, `level_diff.py`, L_Island boot config and
+  the named COLQ/COLV profiles are the retained partial result. Next B cycle, in a later pass,
+  should resolve only `AssetImportTask.get_objects()`/`imported_object_paths` (or transact stale
+  asset relocation first), then exercise the already-written run-twice semantic diff.
+- 2026-09-04 21:13 — P0.C1 done in two measured cycles. Cycle 1 replaced the cinematic rig
+  while retaining the accepted map's measured bearing 272° / elevation 62°; reopened evidence
+  passed and the three game captures scored 37/18. Cycle 2 changed only bearing to 92°, the
+  deliberate 180° flip. The cove's broad left/right ROI changed 92.2/161.7 → 162.7/95.3 while
+  ideal-02 measures 127.6/63.9, so both visible consequence and reconstructed-bearing checks
+  pass. Final map SHA is `23F3E069…3E93F7`; manifest is PASS; all 55 unchanged look gates are
+  recorded at 34/21. The final level has exactly one Stationary Sun, one Stationary captured
+  Sky with real-time capture off, one fresh manual EV100 13.5 `PPV_Game`, one fog, the working
+  sky sphere and no named fills. `MI_Rock_Island`'s inherited parameter names contain no
+  emissive/bounce/fill term. Visual inspection confirms the directional fix and also exposes
+  pale water, bright foliage and flat aerial contrast; those remain later-track work, not
+  threshold edits or reasons to restore per-shot cheats. Harness commit `74bf456`; the map
+  binary remains dirty because it already contained user/A2/A3 work and generated Unreal
+  content is not swept into an item commit before the pass boundary.
+- 2026-09-04 21:38–22:01 — P0.E1 done and evidence-closed at its two-cycle cap. Cycle 1 created
+  `MPC_Water` and the owned neutral WPO branch successfully, but the commandlet correctly exited
+  red because probing the not-yet-created MPC through `load_asset` logged an Error. The single
+  cycle-2 functional change used `does_asset_exist` before load. Independent review then hardened
+  proof only: exact 18-node class/property/ordered-edge topology, explicit graph-role-to-MPC-name
+  assertions, and a fail-closed schema-2 composite that rehashes the current scripts, both fresh
+  child reports and all assets. A controlled proof restored original material SHA `e8efa19b…`,
+  removed the MPC, then current script SHA `5173a89c…` produced `created_binding`; a second fresh
+  D3D11/SM5 commandlet produced `noop`. MPC/material SHA `85fca25b…` / `f02da046…` stayed stable;
+  MI `486e5a8d…` and map `23f3e069…` stayed byte-identical; five exact bindings, zero compile
+  errors and 0 cm Pass-0 displacement passed; all four current logs have zero red signatures.
+  `SeaplaneVR.Water.FlatProvider` remains green; focused `run_gates` reports `WATER.mpc` PASS while
+  existing 21 look failures and parked B2 remain honestly red. Independent re-review cleared the
+  commit. Recovery snapshot: `backups/2026-09-04-e1-prebinding/`; harness commit `14917de`.
+  Generated UAssets wait for the Pass 0 LFS boundary.
+- 2026-09-04 22:03 — P0.G1 cycle 1 intended single change: replace the legacy `FbxImportUI`
+  aircraft importer with an explicit UE 5.8 Interchange pipeline that keeps meshes separate,
+  preserves object pivots (`bake_meshes=false`), imports named UCX collision, records source and
+  pipeline provenance, and fails closed on exact names, axes, dimensions, pivots and collision.
+  Do not delete or commit generated content; prove a fresh import, then a second-process no-op.
+- 2026-09-04 22:16 — P0.G1 cycle 1 imported exactly 28 named meshes plus four materials from a
+  clean destination, then failed closed: `StaticMeshEditorSubsystem` is `None` in the Python
+  commandlet, so the initial collision audit could not run. No second-process proof was accepted.
+- 2026-09-04 22:20 — P0.G1 cycle 2 changed only collision inspection to read `BodySetup.AggGeom`
+  directly. The commandlet exposed the convex array but rejected reflected access to
+  `KConvexElem.elem_box`; the audit again failed closed before any PASS evidence was written.
+- 2026-09-04 22:41 — required two-theory null test completed read-only. In a fresh commandlet,
+  the subsystem is `None`, the deprecated collision API returns −1, `convex_elems` has the exact
+  expected ownership counts, and `KConvexElem.export_text()` exposes the authoritative valid
+  `ElemBox`. The same probe found every imported local bound and UCX bound is exactly **100× too
+  small in Unreal units** (Wing 10.5 uu, Hull 8.2 uu), and Hull alone uses the wood material;
+  import logs also contain 33 missing-smoothing-group warnings. Probe log SHA-256 is
+  `4E263961…F40D0F`.
+- 2026-09-04 22:44 — P0.G1 cycle 3 intended single change: replace the rejected reflected
+  `elem_box` access with the null-tested, read-only serialized `ElemBox` parse. Keep source,
+  material and Interchange scale unchanged so the strict gate measures and records the next
+  real blocker without conflating fixes.
+- 2026-09-04 22:44–23:01 — P0.G1 PARKED at its three-cycle cap. Cycle 3's current-at-the-time
+  importer SHA `536671…5817A` parsed all five convex boxes successfully, then failed on the first
+  dimensional consequence: Hull X min **−4.1 uu**, required **−410 uu**. Composite evidence is
+  FAIL (`69DFF89D…D309`); apply evidence is FAIL (`28656542…E68BE`); the 302,720-byte commandlet
+  log is `7BF8304F…85A87`. There was no accepted reload pass. Read-only post-cap proof hardened the
+  retained gate without changing the aircraft: 28 meshes, five convexes, every other Chaos
+  aggregate array zero, finite ordered boxes matching their vertices, identity element transforms
+  (log `9FEB9DBD…B39E`); synthetic tests reject stale package self-stamping and cover every
+  `LogInterchange*` error/warning category. Final harness hashes are importer
+  `DC3084E8…D60B4` and wrapper `11A19658…C6DB6`; independent review returned COMMIT; exact-path
+  game commit `d26e43c`. Next queue item: P0.I1.
+- 2026-09-04 23:06 — P0.I1 cycle 1 intended single change: complete the accepted D-G10
+  aircraft-pawn's Pass-0 tracked component hierarchy (left/right Grip motion controllers with
+  3 cm non-colliding sphere hands), then compile. Preserve and adopt the pre-existing uncommitted
+  63-line I1 scaffold in `SeaplaneAircraft`, `SeaplaneFlightGameMode` and `SeaplaneVR.Build.cs`
+  (seated Local origin/recenter plus delayed stereo-shot command), and preserve the two untracked
+  `vr_pair_check` scripts; do not create input assets or launch a render in this cycle.
+- 2026-09-04 23:19 — P0.I1 cycle 1 result: **PASS**. Added the single seat-relative
+  `SeatTrackingOrigin`; its zero-offset `VRCamera` has `bLockToHmd=true` and
+  `bUsePawnControlRotation=false`; LeftGrip/RightGrip controllers share that basis and each owns a
+  visible non-colliding stock-sphere mesh scaled to an exact 3 cm radius. Adopted the existing
+  guarded Local-origin/recenter and delayed-shot scaffold. Corrected the UE 5.8 constructor-helper
+  include and declared the directly used XRBase plugin, eliminating the UBT dependency warning.
+  The accelerated compiler wedged after its first expected include failure, so the identical
+  editor target was re-run locally with `-NoUBA`: **Succeeded**, 9/9 actions. Then the focused
+  `SeaplaneVR` automation run passed all 5 tests (`RequiredMaps`, `ModuleLoad`,
+  `RendererBaseline`, `XRPluginPolicy`, `FlatProvider`) with exit 0. No input assets were created
+  and no render was launched.
+- 2026-09-04 23:19 — P0.I1 cycle 2 intended single change: make the seven-action
+  `IMC_Gamepad` contract real and independently auditable in UE 5.8. Replace deprecated direct
+  `Mappings` assignment with `unmap_all()` / `map_key()`, add a fresh-process inventory/type/key
+  audit and a focused normalized-input replay test reaching `UFlightInputRouterComponent`, run the
+  generator twice to prove idempotence, then rebuild/test. Do not alter or run the stereo capture
+  harness in this cycle.
+- 2026-09-04 23:59 — P0.I1 cycle 2 result: **PASS**. UE 5.8.2 generated the exact seven
+  `IA_*` actions plus `IMC_Gamepad` with 20 ordered mappings, the Reset action's exact one-second
+  one-shot Hold trigger, no mapping triggers, exact negate modifiers and clear profile overrides.
+  The strict three-process transaction was APPLY (`updated`) → fresh APPLY (`noop`, zero changed
+  assets) → read-only AUDIT, with all eight package SHA-256 values stable; schema-2 composite
+  `gates/input_contract.json` is PASS (`D9FA44FC…98642`). The compiled editor structural test is
+  green. A ClientContext replay then injected real key events through `UEnhancedPlayerInput`,
+  `IMC_Gamepad`, the aircraft bindings and `UFlightInputRouterComponent`: pitch/roll/yaw/throttle,
+  engine toggle, Reset below/above its threshold and exactly-once Recenter all passed. The
+  fail-closed runner now handles Unreal's `succeededWithWarnings` count correctly, waits for the
+  real editor process, captures stdout/stderr separately and writes `gates/flight_test.json`;
+  final replay evidence is PASS with process exit 0, one exact Success, one expected default-data
+  warning and zero test errors. Its OpenXR loader stderr line is non-fatal—the runtime subsequently
+  initialised and the editor exited normally; the required packaged no-HMD failure path remains
+  P0.J1's cross-gate rather than being claimed here.
+- 2026-09-04 23:59 — P0.I1 cycle 3 intended single change: make G-VR-0 fail closed on a fresh
+  real D3D11/SM5 render at exact 2000×1020, exact 1000×1020 eye halves, both mean luma > 10 and
+  mean absolute luma difference > 2. Capture process status, command line, current script/build
+  hashes, image hash and strict log scan in schema-2 evidence, then teach `run_gates.ps1` to ingest
+  that evidence and reject staleness. Do not package or claim the no-HMD fallback in this cycle.
+- 2026-09-05 00:38 — P0.I1 cycle 3 result: **PASS, with a composition caveat carried to
+  P0.J1**. Synthetic negative controls rejected an exact-size black pair, an exact-size duplicate
+  lit pair and a differentiated wrong-size pair. The fresh launch-owned D3D11/SM5 image is exact
+  2000×1020 with 1000×1020 halves; raw left/right mean luma is **52.489 / 112.821** and mean
+  absolute luma difference is **62.342**. All 24 named composite checks are true: GUID ownership,
+  exact command and dimensions, current nine-row provenance, current project module, 5.001 s
+  monotonic wall settle, processed-screenshot callback, child-analysis/hash binding, unchanged
+  `L_Island` (`23F3E069…E93F7`), exit 0 and zero unclassified red log signatures. The one stderr
+  line is the exact known OpenXR 1.1 rejection, accepted only because the same launch log proves
+  the 1.0 retry succeeded and SteamVR initialised. Canonical PNG SHA-256 is
+  `989D76D8…F73149`. Visual inspection remains deliberately honest: both eye halves are mostly
+  black with clipped sky/cloud discs and tiny white hand markers, so this passes the numeric
+  G-VR-0 gate but does **not** yet prove a recognizable island, aircraft or cockpit view.
+  P0.J1 must establish the moored cove spawn, packaged `bStartInVR` path and usable no-HMD camera,
+  and must repair/verify that start composition rather than inheriting it silently. After the final
+  C++ timing change, the compiled `SeaplaneVR.Input.Pass0Contract` test and a fresh live
+  `SeaplaneVR.Input.Pass0Replay` both passed. Final `run_gates.ps1 -SkipBuild -SkipCapture
+  -SkipPerf` reports `INPUT.contract`, `INPUT.replay` and `VR.pair` PASS while retaining the 23
+  unrelated open/parked failures and six skips. Independent read-only review rehashed every bound
+  artifact and found no close blocker. Exact-path game commit `bd09664`; next queue item P0.J1.
+- 2026-09-05 00:38 — P0.J1 cycle 1 intended single change: establish deterministic boot/spawn
+  semantics before packaging. Measure one cove mooring transform from the current `L_Island`, make
+  normal game boot select `ASeaplaneFlightGameMode`, spawn/possess exactly one aircraft there with
+  engine off and the camera at its seat, and make Reset restore that same engine-off mooring.
+  Add explicit boot and no-HMD fallback log facts, then prove them in a real D3D11/SM5 `-game
+  -nohmd` launch with a fresh screenshot that visibly contains cove/world and aircraft/cockpit
+  structure. Do not create the public launcher or package in this cycle; if the parked 100× S.21
+  asset defect prevents a recognizable view, record that measured blocker instead of treating the
+  numeric I1 stereo image as visual evidence.
+- 2026-09-05 01:22 — P0.J1 cycle 1 result: **unpackaged default-map boot PASS, with a scoped
+  mooring caveat**. `LocalMapOptions` selects `ASeaplaneFlightGameMode` only on normal default-map
+  boot; that mode creates and possesses exactly one gameplay aircraft pawn at the deterministic
+  bundle-derived pose `(-686.619,-2056.375,-3.333) cm / yaw 117.242`, then Reset stops the pilot,
+  zeros motion/input and returns engine-off to the same pose. The editor target builds and a fresh
+  real client `SeaplaneVR.Input.Pass0Replay` passes the new engine-off Reset assertion. A normal
+  no-explicit-map `UnrealEditor.exe -game -d3d11 -sm5 -nohmd` run selected `L_Island` plus the flight
+  mode, reported one possessed gameplay pawn, engine off, seat camera, flat fallback with stereo
+  false, processed its screenshot and exited 0. `boot_check.json` passes **36/36** source/config/
+  log/pixel checks; the general Unreal scanner has zero high-confidence findings. Canonical log is
+  `flat_boot_j1_c1_20260905c.log`, 239,488 bytes, SHA-256 `eb1061cad53f9ded559e54870f693da321eeff720469a621fb512f4abf008035`;
+  the fresh 1280x720 PNG is 1,758,053 bytes, SHA-256 `d60fd6d10bdedde0b7aea8cfc4cd3d00a51577073bee94409702f98898639797`.
+  Manual and independent review narrowly pass the image as unmistakable enclosing cove/water plus
+  a crude seven-cube cockpit/coaming/windscreen blockout; it is not S.21 art evidence. Important
+  scope boundary: the read-only scene audit proves `L_Island` loads at 100 uu/m with 162 actors and
+  66 landmark records, but the current dirty/legacy map has no rebuilt generated pier. Therefore
+  the pose is authoritative-source-derived but is **not** proof of physical alignment to the
+  currently visible legacy pier; that remains cross-blocked by parked P0.B2. The map also retains a
+  visible static `Hero_Seaplane`, so the count claim is gameplay-pawn-scoped. This is not packaged
+  launch evidence. Independent review returned close under exactly those bounds. Exact-path game
+  commit `33236a0`.
+- 2026-09-05 01:22 — P0.J1 cycle 2 intended single change: make the source/config package contract
+  deterministic, add `scripts/game/launch.ps1` as the public entry point (`-log` always, `-Flat`
+  adds `-nohmd`), and produce a fresh Win64 Development archive. Correct the packaging settings'
+  config ownership, keep `L_Island` and the development test maps explicit, and inspect cook/build
+  logs rather than trusting UAT's exit code. Do not claim packaged boot or live mooring until cycle
+  3 exercises the resulting executable.
+- 2026-09-05 01:47 — P0.J1 cycle 2 result: **fresh Development archive mechanics PASS; wider
+  G-BUILD provenance FAIL remains explicit**. Moved `UProjectPackagingSettings` to its correct
+  `DefaultGame.ini` owner, retained `/Game/SeaplaneVR/Input`, and named exactly the eight required
+  game/test maps. The new public `scripts/game/launch.ps1` supplies no map override: normal mode is
+  `-log`, while explicit `-Flat` adds only `-nohmd`; both dry runs and the missing-build failure path
+  behave as specified. `PackageWin64.ps1 -Configuration Development -SkipTests` completed in
+  7m22s with all 19 compile actions successful, 914 cooked packages, 907 IoStore packages and
+  `BUILD SUCCESSFUL` / UAT exit 0. The new canonical archive at
+  `unreal/SeaplaneVR/LocalBuilds/Win64-Development` contains 51 files / 1,329,882,924 bytes. Its
+  root/runtime executable SHA-256 values are `9ecd55604c0d379e61239db6051008d9f34785add912b5def0ccdc89c3e213cd`
+  and `bda518fd2e2bdd2d503e95ff695a86731e0af0c5ec6e66decce435b64d47ed58`.
+  `package_check.json` passes 17/17 mechanical checks, including exact map inventory and a bounded
+  source/response/executable/container-to-log freshness window; the package log has zero
+  high-confidence fatal/assert/build/cook findings. Canonical log is
+  `package_j1_c2_20260905.log`, 108,638 bytes, SHA-256
+  `1953c1b158f524ea516091970f5810089f11151d4fa45fb85df84e54945e5aab`. The previous archive was
+  preserved recoverably as `Win64-Development-pre-P0J1`. The audit deliberately does not grant
+  G-BUILD: its IoStore response binds 355 project packages to 305 tracked and **50 untracked**
+  sources (45 `Generated/Island/Hero`, four `Generated/Island/Geometry`, one
+  `SeaplaneVR/Water/MPC_Water.uasset`); packaged boot and VR have also not yet run. Independent
+  read-only review found no cycle-2 source/config blocker and confirmed that aggregate consumers
+  must parse the nested provenance failure. Exact-path game commit `1822771`.
+- 2026-09-05 01:47 — P0.J1 cycle 3 intended single change: exercise only that freshness-bound
+  archive. Run packaged smoke automation, the public launcher in its normal default-VR and explicit
+  no-HMD flat paths, capture a recognizable flat boot with exact log/process evidence, and prove one
+  deliberate launcher failure path. Audit which root maps depend on the 50 untracked cooked packages
+  rather than inferring dependency from the all-cook manifest. At the three-cycle cap, mark J1 done
+  only if its scoped loop gate is proved; otherwise PARK it with the measured packaged-runtime,
+  B2/pier-alignment and G-BUILD provenance blockers, then immediately take P0.K1.
+- 2026-09-05 02:24 — P0.J1 **PARKED at the three-cycle cap with the scoped packaged loop
+  proved**. The fresh archive's hardened mechanical audit passes 20/20 over 406 current source
+  inputs and nine response/manifest/executable/container outputs (`package_check.json`
+  `F5F71806…22D1D`). `launch.ps1 -Flat` and its default mode both used the exact archive root exe,
+  echoed argument lists matching Unreal's runtime command line, and ran from the exact nested
+  packaged Base Directory with no map override. Flat boot took 22.90 s and explicitly used
+  `-nohmd`; default boot took 22.61 s, initialised SteamVR OpenXR, found no viable HMD, and fell
+  back safely. Both booted `L_Island` with one possessed gameplay pawn, engine off, seat camera,
+  visible cove/water/foliage and the seven-part cockpit proxy, then exited cleanly. Their exact
+  1280×720 PNG hashes are `128FFA24…18F8A4` and `BF14FFF9…A0330D`; this is not live-HMD proof.
+  Gauntlet selected the staged build and passed the exact four available `SeaplaneVR.Smoke`
+  tests 4/4; the GUID alias was removed and only the known synthetic engine error lines plus the
+  parked S.21 missing-mesh warnings were classified (`package_smoke_j1_c3_20260905_final.log`
+  `2BE6BA89…38669`). Fresh Asset Registry traversal passes 8/8 and proves all 50 distinct cooked
+  untracked sources are reachable only through `L_Island`; five are direct hard references and
+  every witness chain is hard (`map_dependency_audit.json` `6527A160…E8585`). The fail-closed
+  composite binds 80 current artifacts, child-report chronology, launcher/runtime paths and
+  arguments, screenshots, smoke chronology and zero runtime Error lines: 51/51 PASS,
+  `package_runtime.json` `28D222A7…FD274`. Aggregate `LOOP.packaged` is PASS while
+  `BUILD.provenance` is correctly FAIL. Full G-BUILD therefore remains red on those 50 untracked
+  dependencies and its eight-test requirement; physical pier alignment is still blocked by B2.
+  Independent adversarial review found the current factual evidence sound and its reported replay
+  holes were closed. Exact-path game commit `898ec50`.
+- 2026-09-05 02:24 — P0.K1 cycle 1 intended single change: invoke the existing packaged
+  `perf_probe.ps1` against `LocalBuilds/Win64-Development` with the 60 s `-AutoFly` route and
+  CPU/GPU/frame trace, preserving its background-GPU and freshness guards. Record medians/p95/p99
+  and the largest measured GPU cost; do not tune it. A second run must reproduce within 10%.
+- 2026-09-05 02:26 — P0.K1 launch guard **deferred the measurement without consuming a
+  cycle**. A direct five-sample preflight read 12/12/11/11/11% GPU; the harness's independent
+  five-sample median was 11%, above its fixed 10% contamination ceiling, so it exited before
+  launching the package. No partial or busy-GPU CSV/trace was promoted. K1 remains the first job
+  when the external GPU load is quiet; work continues immediately with P0.D1.
+- 2026-09-05 02:26 — P0.D1 cycle 1/1 intended single change: add and run the runbook's
+  full-renderer (not NullRHI) read-only `audit_level.py` on `L_Island`. Enumerate materials actually
+  used by level geometry, record `MaterialEditingLibrary.get_statistics` instruction/sampler
+  results plus exact map/material/script provenance in `gates/level_audit.json`, and make the
+  aggregate consume it fail-closed. Do not change materials or scene content.
+- 2026-09-05 03:48 — The first audit invocation was a **pre-audit harness failure, not a content
+  cycle**. Windows PowerShell returned immediately after invoking the GUI-subsystem editor, so the
+  wrapper's fail-closed job teardown killed the assigned editor before it could emit raw evidence.
+  Nonce `7932d037-d678-4cdb-be68-9d8730171fa0` recorded no promoted result; the pre/post snapshot
+  proved 820 assets with zero changed, missing or extra files and no UE child process survived.
+  The one harness correction makes the already job-assigned helper use `Start-Process -Wait
+  -NoNewWindow`; a safe payload test waited and propagated exit 23, and independent review returned
+  GO. This did not consume D1/F1's one allowed read-only audit cycle.
+- 2026-09-05 03:55 — P0.D1 **done** and P0.F1 **PARKED after their one allowed read-only cycle**.
+  Fresh UE 5.8.2 D3D11/SM5 audit nonce `d72403ac-7981-4ac9-8414-2a0106427256` exited 0, loaded exact
+  `L_Island`, and left all 820 Content assets byte-identical. SURFACE passed 7/7: 33 render-eligible
+  / 35 used interfaces, required role counts rock/sand/water/bark/leaves = 1/1/1/1/2, all render
+  materials resolved and non-default, all statistics available with positive pixel instructions,
+  and all packages clean. FOLIAGE passed every non-collision check across 49 HISM components,
+  8,086 instances and 27 meshes; 4 cast shadows, all culls are valid unlimited 0/0 and every mesh
+  has one LOD, but all 49 components use `QueryAndPhysics`, so F1 parks on its explicit no-collision
+  policy. The aggregate LEVEL row remains red only because unused, non-render-eligible legacy
+  `Generated/UnityIsland/Materials/M_Island_Water` fails SM5 compilation: its seabed-height texture
+  sample is Linear Grayscale instead of Linear Color. No art/content was edited.
+  Exact-path game commit `4d6ff1f` contains only the audit wrapper, editor script, checker and
+  aggregate-gate integration; the user-owned dirty `scripts/game/README.md` and all generated
+  content remain outside it.
+- 2026-09-05 03:55 — Current aggregate `run_gates.ps1 -SkipBuild -SkipCapture -SkipPerf` reports
+  86 rows, 28 FAIL and 5 SKIP. The three retained captures still pass their no-broken-material
+  checks; LEVEL/SURFACE aggregate rows remain fail-closed on the legacy shader log and FOLIAGE on
+  HISM collision. This skipped run is **not** a Pass-0 exit run: no generated-content sweep or
+  `pass-0` tag is claimed. P0.K1 resumes immediately at 0/2 accepted measurement cycles; after it
+  resolves, P0.A2 still needs its separate two-run stereo denominator before Pass 0 can exit.
+- 2026-09-05 04:05 — P0.K1's quiet retry began only after read-only GPU-engine counters identified
+  the idle Epic Games Launcher at ~10% by itself; the launcher and its two EOS overlay helpers were
+  closed, leaving the five-sample preflight at 0/0/0/0/0%. The package then rendered all 5,400
+  frames at exact 4000×2040 emulated stereo in 123.170282 s, wrote a fresh 9,296,096-byte CSV with
+  nonce `b3dc6437e1f84944943273d3d5a70465`, and logged `RequestExitWithStatus(0, 0)` plus a complete
+  D3D11 shutdown. The wrapper nevertheless rejected it before summarisation because Windows
+  PowerShell 5.1 left `Process.ExitCode` blank after only the timed `WaitForExit` overload. This is
+  an unaccepted harness run, not measurement cycle 1. The sole harness correction adds the same
+  parameterless stream-draining wait already proved in `capture_shots.ps1`, then snapshots an
+  integer exit code and still rejects null/nonzero status. Retry run 1/2 next; no threshold,
+  content, renderer, route or measurement setting changed.
+- 2026-09-05 04:10 — The immediate retry happened to recover process exit 0 after the second wait
+  and produced a diagnostic PASS summary (5,100 post-warmup samples; frame 19.701 ms median,
+  GPU 19.695 ms median), but it exposed a more important contract hole: the recorded view moved
+  only 0.682 cm, so the nominal AutoFly run was a static mooring view rather than the required
+  box-plane loop. It is not accepted as K1 run 1. A focused Windows PowerShell 5.1 reproduction
+  also proved the exit-code behaviour is intermittent and that touching `Process.Handle` while the
+  child is live deterministically preserves the native status (synthetic exit 7 returned 7).
+  K1 cycle 1's single harness change therefore acquires that handle immediately, retains the
+  parameterless redirected-stream drain and null/nonzero rejection, and applies the existing
+  ≥1,000 cm motion gate to both sequence and AutoFly modes. Re-run once to measure the actual
+  packaged consequence; do not report the static diagnostic as the performance denominator.
+- 2026-09-05 04:35 — The native-handle fix exposed a repeatable Unreal status, not a wrapper
+  ambiguity: both the root bootstrap and the canonical 334,548,480-byte inner renderer return
+  `777003` (`ECrashExitCodes::CrashReporterCrashed`) after a packaged D3D11 CSV capture, including
+  a 600-frame run without `-ExitAfterCsvProfiling` closed through `WM_CLOSE`. The stdout trace
+  reaches `LogExit: Exiting`, but no new WER event or crash directory is written. A 30 s D3D11
+  render with no CSV exits 0, removing `-csvGpuStats` still returns 777003, and the null test with
+  UE's official `-csvNoProcessingThread` switch writes the same finalized 600-frame CSV and exits
+  0. The harness now pins `LocalBuilds/Win64-Development/SeaplaneVR/Binaries/Win64/SeaplaneVR.exe`,
+  owns it through raw `ProcessStartInfo`, drains both redirected streams before reading the exact
+  native status, and applies that packaged-only profiler workaround. This is still harness
+  diagnosis, not K1 run 1; the motion contract remains unchanged and must pass next.
+- 2026-09-05 05:10 — Current-map consequence diagnosis found two independent blockers before an
+  expensive recook. Read-only Unreal MCP proved the active `A_Island_Ocean` component was
+  `BlockAll/QueryAndPhysics`, so the aircraft physics box spawned intersecting the visual water
+  and was depenetrated/pinned even though hydrodynamics must sample `IWaterSurfaceProvider`.
+  `repair_water_collision.ps1` now performs an exact, idempotent two-process migration: it requires
+  the one exact legacy actor/class/mesh, changes only profile/enabled to
+  `NoCollision/NO_COLLISION`, explicitly saves only `L_Island`, preserves transform, tags,
+  material and render flags, then verifies the serialized state from a fresh process without a
+  save. Map SHA-256 changed `23f3e069…` → `1907204d…` once and remained stable; the original is
+  preserved byte-identically under `gates/backups`. The existing water-MPC proof remains a
+  read-only transaction and now gates this collision invariant; apply/reload were both no-ops and
+  bound the new map hash. A first editor smoke then exposed a URL harness error: explicit
+  `L_Island` bypassed `LocalMapOptions` and used inert `SeaplaneVRGameModeBase`, so AutoFly now
+  appends `?game=/Script/SeaplaneVR.SeaplaneFlightGameMode` only in editor mode. With the correct
+  GameMode, the next 600-frame run cleanly possessed the aircraft and loaded seven pilot keys,
+  but stopped around `(-496,-2778,105)` cm after ~7.5 m; the 300 warm samples span only 0.276 cm.
+  This is a second physical obstruction, not accepted K1 performance evidence. Inspect it before
+  packaging.
+- 2026-09-05 05:36 — A bounded `-AutoFly` rigid-body contact trace named that obstruction rather
+  than inferring it from motion. At world time 0.119 s, before the first throttle key, the aircraft
+  received an 18,062,048-unit upward impulse from visual actor `StaticMeshActor_2905`
+  (`SM_Seabed_T3_Hi`, `BlockAll`) and then at least 19 huge impulses from
+  `VegHISM_canopyrim_Pine_A` (`BP_VegHISM_C_3`, `BlockAllDynamic`). Those Pine-A hit locations are
+  scattered around the whole island even though none of the actor's 259 authored instances is
+  within 2 km of the mooring, proving erroneous compound HISM rigid-body participation rather
+  than a nearby tree. This independently closes P0.F1's already-recorded 0/49 collision-disabled
+  finding and GAME-PLAN L0's explicit “no collision on plants” contract. K1 cycle 1's next single
+  change is therefore an exact-map, two-process migration of all 49 visual HISM components to
+  `NoCollision`, preserving all meshes, 8,086 transforms, materials, counts, culls, LODs, tags and
+  render/shadow flags. Re-run the same 600-frame smoke as the consequence; do not also change the
+  named seabed actor unless the post-foliage trace proves it remains the next blocker.
+- 2026-09-05 05:49 — That one foliage collision change is **serialized and independently
+  reload-proven**. `repair_foliage_collision.ps1` requires the exact canonical 49-component /
+  8,086-instance inventory (`39089f7f…`), hashes every local instance transform and inspectable
+  custom-data array, snapshots meshes/materials/actor and component transforms/culls/LOD scale/
+  random seed/tags/render and shadow flags, and changes only profile/enabled to
+  `NoCollision/NO_COLLISION`. APPLY changed exactly 49 components and saved only `L_Island`;
+  fresh VERIFY made no save, reproduced semantic digest `8b2b8702…`, and left map hash
+  `8ed6362d…` stable. The input map `1907204d…` is byte-identically recoverable at
+  `gates/backups/L_Island.before-foliage-collision-1907204da447967f.umap`. An initial preflight
+  stopped before any mutation because the expected digest had been computed with an escaped
+  PowerShell delimiter; both live map and backup still hashed `1907204d…`, then the canonical
+  Python digest was corrected before the passing run. P0.F1 remains parked until its full-renderer
+  audit is refreshed; first measure this change's K1 consequence with the same 600-frame smoke.
+- 2026-09-05 05:54 — The foliage consequence is measured and **still rejected**, but it advanced
+  the diagnosis. The 600-frame editor AutoFly run at current map `8ed6362d…` exits natively 0 and
+  contains no HISM contact at all, proving the 49-component change took effect. Camera position
+  after warm-up is pinned near `(-729,-1979,47)` cm with only 0.325 cm span, so its 19.256 ms
+  frame / 19.265 ms GPU medians are diagnostic only and not accepted K1 results. At world time
+  0.124 s, before pilot throttle, the bounded trace now names simultaneous `BlockAll` contacts
+  from seven render/reference meshes: `SM_Seabed_T3_Hi`, `SM_Island_T3_Hi`, `SM_T3_SurfBand`,
+  `SM_Island_T3_Reference_Nanite`, `SM_T3_PebbleBeach_Crescent`,
+  `Island_Sectors_SM_Island_OuterShelf`, and `Island_Sectors_SM_Island_Beach`, plus a distant
+  BasicShapes sphere. This is the same role-policy
+  defect, not six unrelated physics theories: the engineering contract reserves physical world
+  collision for hidden `COLV_*` aircraft-safety proxies, traversal queries for hidden `COLQ_*`,
+  and requires visual render-sector components to be `NoCollision`. K1 cycle 2 must first bind an
+  exact full static-mesh collision inventory to those documented roles, then make only that
+  render-vs-proxy policy migration and measure one final 600-frame consequence before parking or
+  accepting motion. Evidence: `perf/summary-20260905-055021949.json` and matching stdout log.
+- 2026-09-05 06:13 — The exact role-policy migration is **serialized and independently green**.
+  The immutable pre-repair audit bound all 156 static-mesh components and the exact 109 visual /
+  44 traversal-query / 3 vehicle-safety partition. After creating a byte-identical `8ed6362d…`
+  backup, APPLY changed exactly 106 components: 59 remaining visuals to
+  `NoCollision/NO_COLLISION`, 44 actor-and-mesh-agreeing `COLQ_*` proxies to
+  `IslandTraversalQuery/QUERY_ONLY`, and 3 actor-and-mesh-agreeing `COLV_*` proxies to
+  `IslandAircraftSafety/QUERY_AND_PHYSICS`. It changed no HISM transforms/custom data, meshes,
+  materials, actor/component transforms, visibility, culls, tags, mobility, shadow flags, or
+  simulation state. A fresh commandlet VERIFY made no save, reproduced semantic digest
+  `9c9c3dc9…`, and kept the output map byte-stable at `9145e199…`. The separate read-only
+  post-repair audit then found 109/109 visual, 44/44 traversal, and 3/3 vehicle components on the
+  expected profile/mode, all `WorldStatic`, with zero policy violations, zero unclassified
+  colliders, and no map mutation. Evidence: `gates/collision_role_repair.json`,
+  `gates/collision_roles_post_repair.json`; recovery:
+  `gates/backups/L_Island.before-role-collision-8ed6362de46af497.umap`. This closes only the
+  collision-field migration boundary; K1 still requires the final bounded runtime consequence.
+- 2026-09-05 06:18 — P0.K1 is **PARKED after cycle 2/2 with 0/2 accepted runs**. The final
+  collision-repaired 600-frame editor AutoFly run used the correct flight GameMode, exact
+  4000×2040 emulated stereo, native exit 0, and 300 post-warm-up samples. It no longer contacts
+  visual meshes or foliage and moves from roughly `(-1657,-487,35)` to `(-2163,-1379,87)` cm;
+  largest-axis span is 902.082 cm, first-to-last distance is 1,026.050 cm, and maximum sampled
+  3D separation is 1,032.703 cm. The deliberately conservative harness therefore rejects it below
+  its unchanged ≥1,000 cm single-axis motion gate. More importantly, bounded contact evidence
+  begins at 4.777 s against the intended `IslandAircraftSafety` `COLV_IslandMass` proxy and logs
+  repeated contacts through the 8.000 s cap, so this cannot become the required 60 s
+  takeoff–circuit–approach or a packaged denominator by changing summary math. The short-run
+  19.020 ms frame and 19.024 ms GPU medians are not accepted performance results, and no top
+  offender is claimed without a valid trace. This is consistent with H1's already-parked
+  takeoff/stability defect. Evidence: `perf/summary-20260905-061357275.json` and
+  `perf/logs/probe-20260905-061357275.stdout.log`. The temporary `NotifyHit` logger was then
+  removed byte-for-byte from source and `SeaplaneVREditor Win64 Development` rebuilt successfully.
+- 2026-09-05 06:22 — P0.F1 is **done** on a fresh full-renderer closure audit. UE 5.8.2 loaded
+  collision-repaired map `9145e199…` under real D3D11/SM5 and reported FOLIAGE PASS across all
+  11 checks: 49 HISM components, 8,086 instances, 27 unique meshes, 49/49 collision disabled,
+  49/49 render-eligible/nonempty/resolved, serialized instanced-mesh usage intact, packages clean,
+  at least one LOD and valid culls. SURFACES also remains 7/7 PASS. The composite stays honestly
+  red only because project-wide preload repeats the already-recorded, unused legacy
+  `Generated/UnityIsland/Materials/M_Island_Water` sampler-type compiler warning; the failing
+  material has no render-eligible `L_Island` consumer. All 820 content files match the pre-run
+  snapshot byte-for-byte. Evidence: `gates/level_audit.json`, nonce
+  `20aace1f-68b6-4dfd-9771-a8464193671f`, raw SHA `05AC9A17…AA37`, engine log
+  `04E70976…DE35`. No art/content change was made for this closure.
+- 2026-09-05 06:35 — Deferred P0.A2 is **done** with a reproduced fixed-camera denominator.
+  Before the transient test mutation, actor-free map `9145e199…` was copied byte-identically to
+  `gates/backups/L_Island.before-p0a2-perf-actor-9145e199adf2084a.umap`. Fresh actor evidence then
+  bound one `PerfFlythrough` actor, autoplay, loop −1, exact 3,600 frames at 60 fps, and unchanged
+  sequence/spec hashes on transient map `108e6918…`. Two consecutive 5,400-frame launches both
+  passed at exact 4000×2040 D3D11/SM5 with background GPU 0%, 5,100 post-warm-up samples and
+  340.015 m camera motion. Run 1/run 2 frame medians are 20.914/20.925 ms and GPU medians
+  20.892/20.907 ms; their critical frame/GPU/render/RHI median/p95/p99 values agree within 0.54%
+  (GPU median 0.07%). The sole >10% relative delta is GameThread p95, 1.347/1.188 ms (13.38%) at
+  a very small CPU tail; both GameThread medians and p99s remain within 4.64%. These exact numbers
+  are the red baseline, not a budget pass. Evidence summaries hash `aa08761b…8711c4` and
+  `40cb2f7c…10a91`; the latter is `perf/latest.json`. The actor was removed exactly once and fresh
+  evidence proves none remains, 162 actors, and map `ec36c09b…`. Because binary save bytes need
+  not rewind, `collision_roles_post_p0a2.json` independently re-audits the saved map: 156 static
+  mesh components, semantic inventory `219933f4…`, 109 visual / 44 COLQ / 3 COLV, zero policy
+  violations, zero unclassified colliders, and no mutation.
+- 2026-09-05 06:38 — Pass-exit preflight fixed one orchestration defect in the already-owned
+  A1 runner. After actor-free capture state is restored, sequence-mode `perf_probe.ps1` correctly
+  refuses because its transient actor-bound map hash no longer matches; its deliberate `exit 3`
+  previously could terminate the parent PowerShell process, while the next statement would label
+  any returning invocation PASS without checking output freshness. `run_gates.ps1` now executes
+  the probe in an isolated child shell and requires exit 0, a newly written `perf/latest.json`,
+  and `status=PASS`; otherwise it emits `PERF.run FAIL` and continues through every remaining gate.
+  Parser/diff checks pass. A focused `-SkipBuild -SkipCapture` consequence exercised the refusal,
+  printed all 89 rows, wrote `gates/latest.json`, and recorded `PERF.run FAIL exit 3` with
+  `REFUSED: map changed since perf actor verification`. It reported 34 fail / 3 skip without
+  truncating the suite. The default full pass-exit run is next.
+- 2026-09-05 06:41 — The no-skip Pass-0 exit suite completed and **read all 94 rows**. It rebuilt
+  `SeaplaneVREditor`, freshly ran six discovered `SeaplaneVR.*` automation tests (all PASS), ran
+  the three-shot capture transaction, attempted the now-correctly fail-closed sequence probe, and
+  continued through every evidence gate. Final inventory is 58 PASS / 34 FAIL / 1 SKIP / 1 INFO;
+  `gates/latest.json` hashes `d8847090…88882de`. Exactly 21 reds are unchanged look thresholds.
+  Performance remains red at GPU median 20.907 > 8.07 ms, render median 19.536 > 5.95 ms and
+  frame p99 22.595 > 9.44 ms; GameThread median passes at 0.865 < 5.95 ms. `PERF.run` separately
+  records the expected stale transient-actor refusal rather than lying PASS. Other reds are the
+  parked world/aircraft builds, 50 untracked cooked dependencies, stale map-bound VR/package/
+  water/level evidence, and the level composite's known legacy-material log warning; missing
+  `WORLD.collision` is the only skip. No threshold or content was tuned. This snapshot is the
+  boundary evidence for commits; it is not a green-suite or gameplay claim.
+- 2026-09-05 06:48 — Refreshed the read-only P0.J1 dependency classification before staging any
+  binary. UE 5.8.2 Asset Registry traversal passes all 8 checks against the final actor-free
+  `L_Island` SHA-256 `ec36c09b…`, reproduces exactly 50 targets / 50 affected / 0 unmatched, and
+  confirms every target is reachable only through `L_Island`. Evidence
+  `gates/map_dependency_audit.json` hashes `2b446859…02cf189`; the map remained byte-identical.
+- 2026-09-05 06:50 — Committed the reviewed Pass 0 repository boundary as game commit `5c88744`.
+  The index was an exact 68-path allowlist: 12 owned harness/collision scripts and 56 Unreal LFS
+  objects totaling 86,733,963 bytes. Every staged binary was a valid LFS pointer whose declared
+  size matched disk; all Python compile, PowerShell parse and staged diff checks passed. The content
+  set contains the 50 dependency-audited packages, final map, A2/A3 sequences and owned water
+  material; 363 B2/G1 diagnostic, legacy and off-plan assets remain untracked, along with unrelated
+  `README.md` and grade-log edits. This prospective source-provenance repair does not refresh the
+  old package or change the 94-row red truth snapshot. Independent scope review therefore vetoed
+  a `pass-0` tag or Pass 1 promotion. Pass 0 is parked at U-7 pending explicit recovery/waiver choice.
+- 2026-09-05 06:56 — User-independent current-state refresh closed the stale G-VR-0 evidence
+  without touching content or resetting I1. A fresh real UE 5.8.2 D3D11/SM5 launch produced exact
+  2000×1020 emulated stereo, 1000×1020 per eye, process exit 0, 5.000 s wall settle, zero
+  unclassified red log lines and all 24 composite checks true. Left/right mean luma is
+  127.501/138.897 and mean absolute eye difference is 46.805; canonical PNG SHA-256
+  `74e4a973…01e0da`, composite `gates/vr_pair.json` `0f467f6e…915fa2`. Map `ec36c09b…`
+  stayed byte-identical and the worktree gained no tracked change. Visual inspection now shows a
+  recognizable cove, water, legacy red aircraft and seven-part cockpit proxy in both eyes, closing
+  the earlier mostly-black composition caveat; it remains blockout/emulation evidence, not a
+  live-headset result. Next user-independent refresh is the water-MPC no-op proof.
+- 2026-09-05 07:00 — Refreshed the P0.E1 composite against the final committed map without a
+  content mutation. The first full D3D11/SM5 commandlet reported APPLY `noop`; a second fresh
+  process reported reload `noop`. All 10 composite checks pass: exact topology, five required
+  collection bindings, zero compile errors, stable asset hashes, unchanged MI/map and exactly
+  0 cm Pass-0 visible displacement. Final hashes are map `ec36c09b…`, MPC `85fca25b…`, material
+  `f02da046…`, MI `486e5a8d…`; `gates/water_mpc.json` hashes `eca15d83…0bc245`. No tracked file
+  changed. Next user-independent refresh is the full-renderer level audit; its known legacy
+  material warning remains an expected red until the audit scope/consumer defects are repaired.
+- 2026-09-05 07:03 — Fresh read-only full-renderer audit is current but intentionally red. UE
+  5.8.2 loaded final `L_Island` under D3D11/SM5, exited 0, changed none of 820 content files, and
+  recomputed SURFACES 7/7 PASS (33 render / 35 used interfaces) plus FOLIAGE 11/11 PASS (49 HISM,
+  8,086 instances, 27 meshes, collision disabled 49/49). Of 19 composite integrity checks, only
+  `no_log_errors` is false: project-wide preload reaches unused legacy
+  `Generated/UnityIsland/Materials/M_Island_Water`, which still emits its SM5 sampler-type warning.
+  Evidence `gates/level_audit.json` hashes `cd70d2d9…3acb247`, nonce
+  `481fc3ef-6c12-4633-a494-3fdfaf594c1d`. The run also confirms the independent code review's
+  recovery requirement: scope preload to level-reachable materials, enumerate classes that expose
+  materials through `GetUsedMaterials` despite zero `GetNumMaterials`, and make the positive-pixel-
+  statistic rule domain-aware. No warning was suppressed and no tracked file changed.
+- 2026-09-05 07:05 — Re-ran the complete no-skip exit suite after the VR/water/audit refreshes.
+  `SeaplaneVREditor` rebuilt and all six discovered tests passed; capture orchestration completed;
+  every one of 94 rows was read. Final inventory is **60 PASS / 32 FAIL / 1 SKIP / 1 INFO** and
+  `gates/latest.json` hashes `434bf635…98c7cf`. Exactly 21 reds are the expected unchanged look
+  baseline; the remaining 11 are the fail-closed stale perf invocation, three untuned budget rows,
+  stale package/provenance, parked world/aircraft evidence and level/surface/foliage composite rows.
+  `WORLD.collision` is the only skip. No content, threshold or tunable was changed by this run.
+- 2026-09-05 07:08 — Corrected the prior self-imposed U-7 hold after rereading the controlling
+  pass rules. GAME-PLAN says a track may be raised **or parked**, “Parking is success,” and a pass
+  may exit with parked tracks whose reasons become the next pass's first items; GAME-RUNBOOK's
+  Pass 0 exit says nothing is tuned here, then mandates tag, checklist, raise and continue without
+  waiting. Raw look regressions are required P0.C evidence, while the renderer denominator—not a
+  green proxy budget—is K-L0. Therefore B2/G1/H1/J1/K1 remain honestly parked, U-7 is removed as
+  an invented approval requirement, the exact six-question diagnostic checklist is issued, and
+  the dependency-ordered Pass 1 queue carries every measured reason forward.
+- 2026-09-05 07:16 — Committed the corrected Pass 0 state as docs commit `bbeb3a4` after an
+  independent plan/runbook fidelity review returned GO. Created annotated `pass-0` tags in both
+  repositories: game tag object `8a2d8f7` peels exactly to reviewed content/harness commit
+  `5c8874411b6914386a7a49ecdd98e4073f88dd92`; docs tag object `1933b4f` peels exactly to
+  `bbeb3a46465b76713f8cba13fa1b16067b9f5d1f`. The tag is the required breadth-first snapshot,
+  not a green-game claim. CURRENT PASS is now 1 and P1.A1 begins immediately at audit-recovery
+  cycle 1/3; headset answers may arrive asynchronously.
+- 2026-09-05 07:59 — Closed P1.A1's full-renderer audit recovery in game commit `2acfb6c` after
+  one bounded cycle and an independent re-review GO. The schema-2 D3D11/SM5 composite is 19/19
+  PASS; SURFACES is 7/7 and FOLIAGE 11/11. Evidence `gates/level_audit.json` hashes
+  `d593225e…d2bef`, nonce `4ca2760f-89bd-4705-b048-ef150b1d9cf1`: 162 actors, 35 used material
+  interfaces, only 48 level-reachable project materials preloaded, 49 HISM / 8,086 instances,
+  map `ec36c09b…` and all 820 content files unchanged. The native bridge regression test passes,
+  including mounted `/Game` discovery and the zero-slot billboard case. A focused aggregate run
+  consumed `LEVEL.audit`, `SURFACE.audit` and `FOLIAGE.audit` as PASS; its 89-row snapshot is
+  56 PASS / 29 FAIL / 3 SKIP / 1 INFO (`2f27dbad…5e1f0`). Those remaining states are prior queued
+  work. P1.A1 remains active and moves immediately to null-mode and stale-manifest controls.
+
+
+- 2026-09-05 — Documentation audit requested by the user. Confirmed prior runtime thread
+  initially idle; it later resumed and completed recovery commit 2acfb6c. Preserved that
+  session's ownership/changes and inspected source, saved JSON/hash bindings,
+  three old-map game captures and the current-map emulated stereo pair. No runtime was
+  rebuilt/launched and no gate promoted. The audit found stale capture/level bindings,
+  missing client-flight coverage, optional boarding that contradicted the user journey,
+  overconstrained reference matching, stale orientation/status docs and physics/mooring
+  contract drift. Updated PLAN/RUNBOOK/STATE/spec routing, added the seven style references
+  and explicit visual/journey acceptance, retained cycle caps and all historical raw results.
+  Next runtime action is remaining P1.A1 null/coverage/freshness recovery;
+  the detailed measured baseline is in the dated audit/evidence snapshot.
+
+- 2026-09-05 08:47 — Closed P1.A1's strict capture-freshness sub-item at game commit `059d7ff`
+  and docs commit `c92e37d`; independent re-review returned GO. A fresh three-shot capture published
+  a schema-2 PASS manifest bound to both current checkouts, UE 5.8.2/runtime DLL, bundle build ID,
+  map `ec36c09b…`, 868 exact inputs (836 Content, six Config and all canonical script/spec/sequence/
+  reference inputs) and three exact PNG hashes. Fingerprint `7e95f789…de9ce`, manifest
+  `634e7450…fe722`; all 13 manifest negative controls pass. Shot gates remain truthfully 34/55 PASS.
+  The post-commit level refresh is 19/19 (`8602ef65…54415`, nonce
+  `57a2f7d6-58ce-46a5-bc8d-2ef87dca79ef`) with surfaces 7/7, foliage 11/11, 162 actors,
+  35 interfaces and 49 HISM / 8,086 instances. A focused skip-build/capture/perf aggregate is
+  90 rows = 57 PASS / 28 FAIL / 4 SKIP / 1 INFO (`53808465…70b`); it is not a replacement
+  no-skip suite. P1.A1 advances to exact named client-flight coverage and filter-owned freshness.
+
+
+## Current acceptance checklist — Pass 2 checkpoint, still open
+
+Build: `G/gates/journey-package/build-p2-recovery-1/archive/Windows`; build/cook/archive PASS,51files/1,607,929,485bytes. Exact source/package/control proof is in G/docs/audits/2026-09-06-recovery; the current full audit and seven static views are in G/docs/audits/2026-09-06-pass2-exit. No current packaged startup or headset attempt was made at the Pass2 exit. Last all19 startup PASS remains p2-trim-1 shore2; that later startup campaign ended PARKED3/3. This historical Pass2 blocker was repaired during Pass3. Current departure/return remains unaccepted pending changed-powerplant validation and the remaining journey/device work. No complete-flight sign-off is requested.
+All results below are **UNVERIFIED**. The user is not being asked to test missing features.
+
+| check | required evidence |
+|---|---|
+| Startup / tracking | current default shore launch, actual headset/controller profile, stereo and tracked poses |
+| Approach | move from beach to pier/aircraft with Sense, believable floor/scale, no snag or desktop intervention |
+| Board / calibrate | reachable entry; stand-to-sit confirmation, correct seat height and no double tracking/world jump |
+| Controls / departure | grab stick/throttle, rudder and engine/moor controls; taxi, plane onto step and fly out through the approved corridor |
+| Return / recovery | circuit, landing, mooring, safe exit; reset and focus/tracking interruption recover without stranding |
+| Graphics | seven style rows reviewed in current stills and moving stereo; user approves target quality |
+| Performance | matched Shipping/instrumented route, actual per-eye dimensions, compositor counters and spec §6.5 statistics/45-minute soak |

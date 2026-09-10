@@ -32,14 +32,14 @@ Quality is judged by the visible result in the game. Technical preparation is va
 - Unreal project: `unreal/SeaplaneVR/SeaplaneVR.uproject`; targets UE 5.8. Verify the installed patch and current renderer before changing settings.
 - Production map: `/Game/SeaplaneVR/Maps/L_IslandJourney_V1`.
 - All seven references: `docs/reference/style-2026-09-05/photo-1.jpg` through `photo-7.jpg`. Open and inspect the actual images and their accompanying README.
-- Shared planning repository: `C:/Users/User/Desktop/Seaplanes`. It contains historical Unity work and shared documents. Unity is not a runtime deliverable.
+- Planning documents: `C:/Users/User/Desktop/seaplane-vr-game/docs/goals`. The user retired the sibling Unity repository on 2026-09-10; its verified backup is under `artifacts/retired-repositories`. Historical look tooling and references remain under `legacy/Seaplanes`. Unity is not a runtime deliverable.
 - Controls/testing task: `01a079f4-9895-73d2-a05f-c2502386fe4c`, titled **Test PSVR2 controls in game**.
 
 Read `AGENTS.md` and `CLAUDE.md` first. Retain the authority split:
 
-1. `../Seaplanes/docs/goals/GAME-PLAN.md`: product outcome, tracks, gates, exits and stop condition.
-2. `../Seaplanes/docs/goals/GAME-RUNBOOK.md`: execution order, commands, verification, cycle caps and fallbacks.
-3. `../Seaplanes/docs/goals/GAME-STATE.md`: current queue, ownership, accepted baseline, parked work and blockers.
+1. `docs/goals/GAME-PLAN.md`: product outcome, tracks, gates, exits and stop condition.
+2. `docs/goals/GAME-RUNBOOK.md`: execution order, commands, verification, cycle caps and fallbacks.
+3. `docs/goals/GAME-STATE.md`: current queue, ownership, accepted baseline, parked work and blockers.
 4. `docs/PSVR2_UNREAL_IMPLEMENTATION_PLAN.md`: runtime contracts. Its historical phase order is superseded by the runbook.
 
 The active pipeline is `scripts/game`. Do not execute the retired `scripts/unity_bridge` or historical `tools/unreal_art` world builders. Revalidate the current checkout, assets and evidence; historical notes and this prompt are not live process status.

@@ -24,7 +24,7 @@ All eight fresh compact player views were captured and inspected. Exterior/aeria
 
 Three balanced candidate/previous pairs per view used 240 CSV frames per stage (230 after trimming five at each end). Beach candidate GPU medians were 13.2331, 13.21315 and 13.1512 ms, with paired changes +0.08855, −0.04565 and −0.02970 ms. Close-cliff medians were 15.06455, 15.04615 and 15.1875 ms, with changes +0.05235, +0.06620 and +0.20690 ms. These are mono RTX 3070/D3D11/SM5 editor comparisons at 100% screen percentage, not PSVR2 budget acceptance. Callbacks restored the complete world, camera and measurement settings. Python syntax and diff checks passed; no C++ or Blueprint changes were made.
 
-The evidence ZIP contains 105 verified payloads including native receipts, exact fresh world, camera metadata/images, cost CSVs, selected motion samples and source transport reports. `evidence-index.json` records hashes. The previous compact playable package remains selected until this checkpoint's package/startup verification completes.
+The ZIP retains 105 hashed payloads. Packaging `limestone-bedded-1` is **rejected**: disk full. Despite native exit 0 and a PASS receipt, comparison against all 51 staged files found missing `SeaplaneVR-Windows.ucas` and `onnxruntime.dll`. No startup or launcher change occurred; the previous compact package remains selected. Automatic policy blocked cache deletion; compression failed at zero free bytes. Free disk space, then fix archive-completeness validation before rebuilding. The saved source/material checkpoint is intact.
 
 ![Saved beach](beach.png)
 
