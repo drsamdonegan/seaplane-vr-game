@@ -211,4 +211,3 @@ def prepare():
                 note='All other source objects, original boundary positions and outside triangles preserved. This revision covers the broad wall from the beach toward departure. Material UVs on changed faces are provisional; no native import yet.')
     (OUT/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
-

@@ -27,11 +27,15 @@ def main(view_name,run_id,p,baseline,out):
     perf=U.get_default_object(U.load_class(None,'/Script/UnrealEd.EditorPerformanceSettings'));throttle=perf.get_editor_property('bThrottleCPUWhenNotForeground')
     cvars={name:U.SystemLibrary.get_console_variable_string_value(name) for name in ['r.GPUCsvStatsEnabled','r.ScreenPercentage','r.VSyncEditor','t.MaxFPS']};S.require(all(cvars.values()),'Known reversible measurement CVars')
     view=next(v for v in S.read(ROOT/('gates/cliff-continuous/review7-extended-views.json' if view_name=='close' else 'scripts/game/lagoon_compact_views.json'))['views'] if v['name']==('face-close' if view_name=='close' else view_name))['arguments']['captureTransform']
+    if p.get('cost_view_manifest'):
+        view=next(v for v in S.read(ROOT/p['cost_view_manifest'])['views'] if v['name']==p['cost_view_names'][view_name])['arguments']['captureTransform']
     pos,rot=view['location'],view['rotation'];camera=(U.Vector(pos['x'],pos['y'],pos['z']),U.Rotator(pitch=rot['pitch'],yaw=rot['yaw'],roll=rot['roll']))
     order=['candidate','previous','previous','candidate','candidate','previous']
     r=dict(result='RUNNING',pid=os.getpid(),view=view_name,scope='Added continuous face visible versus hidden; original wall and all gameplay state remain unchanged. All other world state and held camera identical. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_cvars=cvars,stages=[],events=[],samples=[],AAA_accepted=False)
     if p.get('replacement_actor'):
         r['scope']='Replacement source'+str(B.REV)+' versus saved source7 on the same actor; identical material, lighting, camera and all other scene state. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
+    if p.get('replace_original_sectors'):
+        r['scope']='Complete eastern replacement versus original seven render sectors; same held camera, material, lighting, collision bindings and all other scene state. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)
 
     def command(text):
@@ -45,6 +49,12 @@ def main(view_name,run_id,p,baseline,out):
                 previous=baseline['actors'][a.get_path_name()]['components'][c.get_path_name()]['mesh']
                 c.set_static_mesh(U.load_asset(B.PATH if candidate else previous))
             else:B.B.visibility(c,candidate)
+        if p.get('replace_original_sectors'):
+            for c in B.originals():
+                if candidate:B.B.visibility(c,False)
+                else:
+                    old=baseline['actors'][c.get_owner().get_path_name()]['components'][c.get_path_name()]
+                    c.set_visibility(old['visible']);c.set_hidden_in_game(old['hidden_in_game']);c.set_cast_shadow(old['cast_shadow']);c.set_editor_property('render_in_main_pass',old['render_in_main_pass'])
 
     def finish(error=None):
         if not state['active']:return

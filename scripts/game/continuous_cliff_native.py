@@ -10,15 +10,19 @@ B=module('_bedding_shared','cliff_structure_native.py');A,S,N,O,F=B.A,B.S,B.N,B.
 PROFILE=ROOT/'scripts/game/continuous_cliff_native.json'
 REV=json.loads(PROFILE.read_text()).get('revision',1)
 DEST='/Game/SeaplaneVR/Environment/ContinuousCliff_V'+str(REV)
-NAME='SM_ContinuousCliff_02B';PATH=DEST+'/'+NAME;TAG='continuous-cliff:'+str(REV)
+NAME=json.loads(PROFILE.read_text()).get('name','SM_ContinuousCliff_02B');PATH=DEST+'/'+NAME;TAG='continuous-cliff:'+str(REV)
 BASE=ROOT/json.loads(PROFILE.read_text()).get('baseline','gates/mcp/lagoon-compact-fresh-audit-4')
-SOURCE=ROOT/('artifacts/environment/continuous-cliff-v'+str(REV)+'/native-export')
-IDS=[127,128,129,130,227]
+SOURCE=ROOT/json.loads(PROFILE.read_text()).get('source_directory','artifacts/environment/continuous-cliff-v'+str(REV)+'/native-export')
+IDS=json.loads(PROFILE.read_text()).get('original_ids',[127,128,129,130,227])
 def originals():
     actors=N.actors(U)[0]
     return [actors[S.MAP+'.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_'+str(i)].static_mesh_component for i in IDS]
 def bound_originals(p):
     return [U.load_object(None,path) for path in p['original_materials']] if p.get('original_materials') else originals()
+
+def collision_operation(mode,p,r,out):
+    file='eastern_cliff_collision.py' if p.get('existing_collision_roles') else 'jointed_cliff_collision.py'
+    module('_current_cliff_collision',file).operation(__import__('types').SimpleNamespace(S=S,N=N,F=F,ROOT=ROOT,SOURCE=SOURCE,NAME=NAME,owned=owned,module=module),mode,p,r,out)
 
 def owned(p=None):
     p=p if p is not None else S.read(PROFILE)
@@ -31,7 +35,7 @@ def verify(p,baseline):
     if actors:
         a=actors[0];c=a.static_mesh_component
         S.require(max(abs(x-y) for x,y in zip([a.get_actor_location().x,a.get_actor_location().y,a.get_actor_location().z],[0,-5700,0]))<.001 and max(abs(x-y) for x,y in zip([a.get_actor_scale3d().x,a.get_actor_scale3d().y,a.get_actor_scale3d().z],[.7,.7,1]))<.001,'Compact scene transform')
-        S.require(c.static_mesh.get_path_name()==PATH+'.'+NAME and c.get_collision_enabled()==(U.CollisionEnabled.QUERY_AND_PHYSICS if p.get('collision_ready') else U.CollisionEnabled.NO_COLLISION),'Declared comparison collision')
+        S.require(c.static_mesh.get_path_name()==PATH+'.'+NAME and c.get_collision_enabled()==(U.CollisionEnabled.QUERY_AND_PHYSICS if p.get('collision_ready') and not p.get('existing_collision_roles') else U.CollisionEnabled.NO_COLLISION),'Declared comparison collision')
         expected=DEST+'/MI_Continuous' if p.get('material_preview') else p.get('material','/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront')
         S.require(all(c.get_material(i).get_path_name()==expected+'.'+expected.rsplit('/',1)[1] for i in range(c.get_num_materials())),'Declared preview surface')
         if p.get('replacement_actor'):
@@ -43,6 +47,20 @@ def verify(p,baseline):
                 S.require([str(t) for t in a.tags]==[TAG],'Current geometry provenance tag')
                 normal['actors'][a.get_path_name()]['tags']=copy.deepcopy(baseline['actors'][a.get_path_name()]['tags'])
         else:normal['actors'].pop(a.get_path_name())
+    if actors and p.get('replace_original_sectors'):
+        for c in originals():
+            ap=c.get_owner().get_path_name();path=c.get_path_name();row=normal['actors'][ap]['components'][path]
+            S.require(not row['visible'] and row['hidden_in_game'] and not row['cast_shadow'] and not row['render_in_main_pass'],'Replaced original sectors hidden')
+            for k in ['visible','hidden_in_game','cast_shadow','render_in_main_pass','observable_render_eligible']:
+                row[k]=copy.deepcopy(baseline['actors'][ap]['components'][path][k])
+    if actors and p.get('existing_collision_roles') and p.get('collision_ready'):
+        for path in p['original_collision_meshes']:
+            c=U.load_object(None,path);ap=c.get_owner().get_path_name();row=normal['actors'][ap]['components'][path]
+            S.require(row['mesh']==PATH+'.'+NAME,'Declared replacement collision mesh')
+            S.require(not row['visible'] and row['hidden_in_game'] and not row['override_materials'],'Hidden collider retains no material overrides')
+            S.require(row['materials']==[c.static_mesh.get_material(i).get_path_name() for i in range(c.get_num_materials())],'Only mesh-derived collider material defaults')
+            row['mesh']=copy.deepcopy(baseline['actors'][ap]['components'][path]['mesh'])
+            row['materials']=copy.deepcopy(baseline['actors'][ap]['components'][path]['materials'])
     if p.get('original_materials'):
         for c in bound_originals(p):
             row=normal['actors'][c.get_owner().get_path_name()]['components'][c.get_path_name()]
@@ -66,19 +84,19 @@ def main(mode,run_id):
         S.require(set(O.dirty_package_names(U))<=({S.MAP} if p['stage']=='PREVIEW' else set()),'Owned preview dirt only')
         F.world_file(out/'world-before.json.gz',verify(p,baseline))
         if mode in ['COST_BEACH','COST_CLOSE']:
-            S.require(REV in [7,8,10] and p.get('visual_selected'),'Reviewed jointed face required')
+            S.require(REV in [7,8,10,15] and p.get('visual_selected'),'Reviewed jointed face required')
             return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
         if mode.startswith('COLLISION_'):
-            S.require(REV in [7,8,10],'Reviewed jointed face only')
-            module('_jointed_collision','jointed_cliff_collision.py').operation(__import__('types').SimpleNamespace(S=S,N=N,F=F,ROOT=ROOT,SOURCE=SOURCE,NAME=NAME,owned=owned,module=module),mode,p,r,out)
+            S.require(REV in [7,8,10,15],'Reviewed jointed face only')
+            collision_operation(mode,p,r,out)
         elif mode=='SAVE':
             S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')
             S.require(level.save_current_level(),'Save integrated face map');p.update(stage='SAVED',save_pid=os.getpid(),saved_packages=A.packages());pins=p['saved_packages']
         elif mode=='AUDIT':
             S.require(p['stage']=='SAVED' and p['save_pid']!=os.getpid() and not O.dirty_package_names(U),'Fresh saved face required')
             level.editor_set_game_view(True)
-            module('_jointed_collision','jointed_cliff_collision.py').operation(__import__('types').SimpleNamespace(S=S,N=N,F=F,ROOT=ROOT,SOURCE=SOURCE,NAME=NAME,owned=owned,module=module),'COLLISION_CHECK',p,r,out)
+            collision_operation('COLLISION_CHECK',p,r,out)
             U.log('JOINTED_CLIFF_BUILD_VALIDITY_BEGIN '+run_id);U.SystemLibrary.execute_console_command(N.world(U),'DumpUnbuiltLightInteractions');U.log('JOINTED_CLIFF_BUILD_VALIDITY_END '+run_id)
         elif mode=='INSPECT':
             S.require(p['stage']=='DEFINED' and not U.EditorAssetLibrary.does_asset_exist(PATH),'New destination')
@@ -113,6 +131,8 @@ def main(mode,run_id):
                 a=U.get_editor_subsystem(U.EditorActorSubsystem).spawn_actor_from_class(U.StaticMeshActor,U.Vector(0,-5700,0),U.Rotator(),False)
                 a.set_actor_scale3d(U.Vector(.7,.7,1));a.set_actor_label(NAME);a.tags=[U.Name(TAG)]
             c=a.static_mesh_component;c.set_mobility(U.ComponentMobility.STATIC);c.set_static_mesh(U.load_asset(PATH));c.set_editor_property('use_default_collision',False);c.set_collision_profile_name(U.Name('NoCollision'),True);B.visibility(c,True)
+            if p.get('replace_original_sectors'):
+                for original in originals():original.modify();B.visibility(original,False)
             p['stage']='PREVIEW';level.editor_set_game_view(True)
         elif mode=='BASELINE_SURFACE':
             S.require(p['stage']=='PREVIEW','Active reviewed shape')
@@ -186,6 +206,13 @@ def main(mode,run_id):
             if p.get('original_materials'):
                 for c in bound_originals(p):c.set_editor_property('override_materials',[U.load_asset(m) if m else None for m in p['original_materials'][c.get_path_name()]])
                 p.pop('original_materials')
+            if p.get('replace_original_sectors'):
+                for c in originals():
+                    old=baseline['actors'][c.get_owner().get_path_name()]['components'][c.get_path_name()]
+                    c.set_visibility(old['visible']);c.set_hidden_in_game(old['hidden_in_game']);c.set_cast_shadow(old['cast_shadow']);c.set_editor_property('render_in_main_pass',old['render_in_main_pass'])
+            if p.get('existing_collision_roles') and p.get('collision_ready'):
+                for path,mesh in p['original_collision_meshes'].items():U.load_object(None,path).set_static_mesh(U.load_asset(mesh))
+                p.pop('collision_ready',None);p.pop('collision_verified',None)
             p['stage']='RESTORED';verify(p,baseline)
             S.require(U.EditorLoadingAndSavingUtils.load_map(S.MAP),'Reload saved compact scene')
             S.require(not O.dirty_package_names(U),'Clean restored scene')

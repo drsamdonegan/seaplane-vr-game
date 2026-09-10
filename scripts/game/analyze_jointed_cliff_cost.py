@@ -3,12 +3,13 @@ from pathlib import Path
 import csv,hashlib,json,math,statistics
 ROOT=Path(__file__).resolve().parents[2]
 
-def main(revision=7,beach_attempt=1):
+def main(revision=7,beach_attempt=1,close_attempt=1):
     keys=['GPUTime','GPU/Basepass','GPU/ShadowDepths','GPU/Prepass','GPU/PostProcessing','GPU/SlateUI','RHI/DrawCalls','GPUMem/LocalUsedMB']
     result=dict(scope='Mono RTX 3070 / D3D11 / SM5 editor, 100% screen percentage. Three balanced geometry visibility pairs per view; all other scene state unchanged. Not headset timing.',views={})
     if revision in [8,10]:result['scope']='Mono RTX3070 / D3D11 / SM5 editor, 100%. Three balanced source'+str(revision)+'/source7 mesh pairs per view, same actor and material; other scene state unchanged. Not headset timing.'
+    if revision==15:result['scope']='Mono RTX3070 / D3D11 / SM5 editor,100%. Three balanced complete eastern-face replacement/original-seven-sector pairs per view; same held camera, material, lighting and collision bindings. Not headset timing.'
     for view in ['beach','close']:
-        attempt=beach_attempt if view=='beach' else 1
+        attempt=beach_attempt if view=='beach' else close_attempt
         folder=ROOT/'gates/mcp'/('jointed'+str(revision)+'-cost-'+view+'-'+str(attempt));receipt=json.loads((folder/'result.json').read_text())
         assert receipt['result']=='JOINTED_CLIFF_COST_PASS' and not receipt['restore_errors'] and len(receipt['stages'])==6
         rows=[]
@@ -31,9 +32,10 @@ def main(revision=7,beach_attempt=1):
             pairs.append({key:pair['candidate']['stats'][key]['median']-pair['previous']['stats'][key]['median'] for key in keys})
         result['views'][view]=dict(profiles=rows,candidate_minus_previous_median=pairs,candidate_gpu_medians_ms=[row['stats']['GPUTime']['median'] for row in rows if row['material']=='candidate'])
     suffix='' if beach_attempt==1 else '-beach'+str(beach_attempt)
+    if close_attempt!=1:suffix+='-close'+str(close_attempt)
     out=ROOT/('gates/cliff-continuous/jointed'+str(revision)+'-cost'+suffix+'.json');assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:{'candidate_gpu_medians_ms':v['candidate_gpu_medians_ms'],'gpu_deltas_ms':[p['GPUTime'] for p in v['candidate_minus_previous_median']]} for k,v in result['views'].items()},indent=2))
 
 if __name__=='__main__':
     import sys
-    main(int(sys.argv[1]) if len(sys.argv)>1 else 7,int(sys.argv[2]) if len(sys.argv)>2 else 1)
+    main(int(sys.argv[1]) if len(sys.argv)>1 else 7,int(sys.argv[2]) if len(sys.argv)>2 else 1,int(sys.argv[3]) if len(sys.argv)>3 else 1)

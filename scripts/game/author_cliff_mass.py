@@ -79,7 +79,7 @@ def main(revision=1):
     result=dict(result='SOURCE_CANDIDATE',source=str(SOURCE.relative_to(ROOT)),source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),vertices=len(old),triangles=len(mesh.polygons),changed_vertices=int(np.count_nonzero(weights)),max_shift_m=float(np.linalg.norm(changed-old,axis=1).max()),unchanged_boundary=True,native_changed=False)
     (OUT/'manifest.json').write_text(json.dumps(result,indent=2)+'\n');return result
 
-def render(revision=1):
+def render(revision=1, review_suffix="", replaces_wall=False):
     global OUT
     OUT=ROOT/('artifacts/environment/cliff-mass-v'+str(revision))
     s=bpy.context.scene;candidate=bpy.data.objects['SM_CliffMass_01'];wall=bpy.data.objects['SM_NAV_InteriorCliff_01']
@@ -96,7 +96,7 @@ def render(revision=1):
     s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=12;s.render.threads_mode='FIXED';s.render.threads=8
     s.render.resolution_x=1400;s.render.resolution_y=850;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.view_settings.view_transform='AgX'
     for name in ['previous','candidate']:
-        wall.hide_render=False if revision>=4 else name!='previous';candidate.hide_render=name!='candidate'
-        s.render.filepath=str(OUT/(name+'.png'));bpy.ops.render.render(write_still=True)
+        wall.hide_render=name!='previous' if replaces_wall or revision<4 else False;candidate.hide_render=name!='candidate'
+        s.render.filepath=str(OUT/(name+review_suffix+'.png'));bpy.ops.render.render(write_still=True)
     bpy.ops.wm.open_mainfile(filepath=str(OUT/'CliffMass.blend'),use_scripts=False,load_ui=False)
     return dict(result='SOURCE_REVIEW_RENDERED',views=['previous','candidate'],native_evidence=False)
