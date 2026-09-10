@@ -26,7 +26,7 @@ def verify(p,baseline):
 
 def main(mode,run_id):
     if mode.startswith('MOTION_'):return B.module('_limestone_motion','cliff_material_motion.py').main(mode[7:],run_id)
-    S.require(mode in ['INSPECT','BUILD','PREVIEW','RESTORE','SAVE','AUDIT','COST_BEACH','COST_CLOSE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,80}',run_id),'Fixed material operation')
+    S.require(mode in ['INSPECT','BUILD','PREVIEW','RESTORE','PURGE_REJECTED','SAVE','AUDIT','COST_BEACH','COST_CLOSE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,80}',run_id),'Fixed material operation')
     out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Fresh evidence');out.mkdir(parents=True)
     r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False)
     try:
@@ -47,6 +47,9 @@ def main(mode,run_id):
                         obj=U.load_object(None,cp);S.require(obj is not None,'Live cliff component')
                         p['targets'].append(dict(actor=ap,component=cp,mesh=c['mesh'],materials=c['materials'],overrides=c['override_materials']))
             S.require(len(p['targets'])>1,'Continuous cliff coverage');r['targets']=p['targets']
+            if p.get('inspect_parent_graph'):
+                parent=U.load_asset(p['input_material']).get_editor_property('parent')
+                r['parent_graph']=dict(path=parent.get_path_name(),custom=[dict(name=n.get_name(),description=n.get_editor_property('description'),code=n.get_editor_property('code')) for n in U.MaterialEditingLibrary.get_material_expressions(parent) if isinstance(n,U.MaterialExpressionCustom)])
             p['stage']='BUILT' if prior_stage=='BUILT' else 'INSPECTED'
         elif mode=='BUILD':
             S.require(p['stage']=='INSPECTED','Inspect first')
@@ -63,6 +66,18 @@ def main(mode,run_id):
             for c,item in zip(targets(p),p['targets']):
                 c.modify();c.set_editor_property('override_materials',[U.load_asset(v) if v else None for v in item['overrides']])
             p['stage']='RESTORED';S.require(level.save_current_level(),'Restore saved bindings');p['saved_packages']=A.packages()
+        elif mode=='PURGE_REJECTED':
+            S.require(p['stage']=='RESTORED' and not p.get('visual_improved'),'Restored rejected material only')
+            proof=S.read(ROOT/p['rejected_backup']);S.require(S.sha(ROOT/proof['archive'])==proof['sha256'],'Verified native rollback archive')
+            names=[p['destination']+'/'+n for n in ['MI_CliffFront','M_CliffFront']]
+            S.require(set(U.EditorAssetLibrary.list_assets(p['destination'],True,False))==set(n+'.'+n.rsplit('/',1)[1] for n in names),'Exactly two trial assets')
+            for name in names:
+                key=name[len('/Game/'):]+'.uasset';row=next(v for v in proof['files'] if v['path']=='unreal/SeaplaneVR/Content/'+key)
+                S.require(packages[key]==row['sha256'],'Exact archived trial asset')
+                refs=U.EditorAssetLibrary.find_package_referencers_for_asset(name,True)
+                S.require(all(str(v).startswith(p['destination']+'/') for v in refs),'No external trial references: '+str(refs))
+            for name in names:S.require(U.EditorAssetLibrary.delete_asset(name),'Remove rejected unbound material')
+            p.update(stage='PURGED',saved_packages=A.packages())
         elif mode.startswith('COST_'):
             return B.module('_limestone_cost','cliff_material_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         elif mode=='SAVE':
