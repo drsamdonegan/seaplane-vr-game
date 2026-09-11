@@ -16,3 +16,5 @@ Remaining visible work includes the angular left seabed shelf, limited submerged
 
 ![Before shoreline](before-shore.png)
 ![Saved shoreline](after-shore.png)
+
+Playable integration: source4560667d built successfully as D:/SeaplaneVR-Builds/shallow-water3-1/archive/Windows. Strict post-startup source/cook/stage/archive equality passed,51files/2422988742bytes and1579cooked headers. Native startup exits0, one explorer/aircraft and7switches/3handles. Runtime executable remains byte-identical to the previous verified build. Actual diagnostic-camera startup PNG inspected; this is not played traversal or stereo. Both launchers select this archive and DryRun passes. Package receipts and startup evidence are preserved in package-evidence.zip with verified per-file hashes. FullAAA remains unfinished.
