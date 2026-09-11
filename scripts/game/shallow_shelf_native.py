@@ -1,0 +1,43 @@
+"""Inspect the angular submerged shelf against the saved water3 world."""
+from pathlib import Path
+import copy,gzip,importlib.util,json,os,re,traceback
+import unreal as U
+ROOT=Path(__file__).resolve().parents[2]
+def module(name,file):
+    spec=importlib.util.spec_from_file_location(name,ROOT/'scripts/game'/file);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+B=module('_shelf_shared','cliff_material_finish.py');A,S,N,O,F=B.A,B.S,B.N,B.O,B.F
+P=module('_shelf_graph','probe_production_water.py')
+PROFILE=ROOT/'scripts/game/shallow_shelf.json'
+def main(mode,run_id):
+    if mode.startswith('ROCK_'):return B.main(mode[5:],run_id,ROOT/'scripts/game/submerged_limestone.json')
+    if mode.startswith('BENTHOS_'):return B.main(mode[8:],run_id,ROOT/'scripts/game/submerged_benthos_finish.json')
+    S.require(mode in ['INSPECT','HIDE_WATER','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,75}',run_id),'Fixed shelf inspection')
+    p=S.read(PROFILE);out=Path(p['native_evidence_storage_root'])/run_id;S.require(not out.exists(),'Fresh evidence');out.mkdir(parents=True)
+    r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False)
+    try:
+        base=json.loads(gzip.decompress((ROOT/p['baseline']/'world-after.json.gz').read_bytes()));pins=S.read(ROOT/p['baseline']/'result.json')['packages']
+        level=U.get_editor_subsystem(U.LevelEditorSubsystem);S.require(N.world(U).get_outermost().get_path_name()==S.MAP and not level.is_in_play_in_editor(),'Production map without PIE')
+        c=U.load_object(None,p['water']);ap=c.get_owner().get_path_name()
+        def verify():
+            expected=copy.deepcopy(base)
+            if p['stage']=='WATER_HIDDEN':expected['actors'][ap]['components'][p['water']].update(visible=False,observable_render_eligible=False)
+            now=O.observe(U,N);S.compare_world(now,expected,N.C);S.require(A.packages()==pins and not O.dirty_package_names(U),'Saved content unchanged');return now
+        before=verify();F.world_file(out/'world-before.json.gz',before)
+        if mode=='INSPECT':
+            errors=[];graphs={};textures={};tracked=set();materials={};surfaces=[]
+            for a in before['actors'].values():
+                for cp,row in a.get('components',{}).items():
+                    if row.get('observable_render_eligible') and any(w in str(row.get('mesh','')) for w in ['NAV_Beach','LagoonFloor','OuterShelf','DeepSeabed']):
+                        surfaces.append(dict(component=cp,mesh=row['mesh'],materials=row['materials'],transform=row['world_transform']))
+                        for path in row['materials']:
+                            if path not in materials:materials[path]=P.material(U,U.load_asset(path),errors,tracked,graphs,textures)
+            r.update(surfaces=surfaces,materials=materials,graphs=graphs,textures=textures,errors=errors);S.require(not errors,'Complete graph inspection');p['stage']='INSPECTED';p['inspection_pid']=os.getpid();level.editor_set_game_view(True)
+        elif mode=='HIDE_WATER':
+            S.require(p['stage']=='INSPECTED' and p['inspection_pid']==os.getpid(),'Same inspected session');c.set_visibility(False,False);p['stage']='WATER_HIDDEN'
+        elif mode=='RESTORE':
+            S.require(p['stage']=='WATER_HIDDEN','Existing water control');c.set_visibility(True,False);p['stage']='RESTORED'
+        elif mode=='CLOSE':S.require(p['stage']!='WATER_HIDDEN','Restore water first')
+        F.world_file(out/'world-after.json.gz',verify());F.write(PROFILE,p);r.update(result='SHALLOW_SHELF_'+mode+'_PASS',packages=pins,stage=p['stage'])
+        if mode=='CLOSE':U.SystemLibrary.execute_console_command(N.world(U),'QUIT_EDITOR')
+    except Exception as e:r.update(error=str(e),traceback=traceback.format_exc())
+    F.write(out/'result.json',r);S.require(r['result']!='FAIL',r.get('error','Shelf inspection failed'));return json.dumps(dict(result=r['result'],receipt=str(out/'result.json'),pid=r['pid']))

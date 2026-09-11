@@ -11,7 +11,7 @@ def camera(value):
     p,r=value;return [p.x,p.y,p.z,r.pitch,r.yaw,r.roll]
 
 def main(mode,run_id,profile=None):
-    allowed=(run_id in ['shallow2-motion-1','shallow3-motion-1'] if profile else run_id in ['cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1','cliff-material13-motion-1'])
+    allowed=run_id in ['shallow2-motion-1','shallow3-motion-1','submerged-rock1-motion-1','cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1','cliff-material13-motion-1']
     S.require(mode in ['START','STATUS','CANCEL'] and allowed,'One finite material approach review')
     state=getattr(U,KEY,{})
     if mode!='START':
@@ -23,7 +23,7 @@ def main(mode,run_id,profile=None):
     before=B.verify(p,base);packages=A.packages();dirty=O.dirty_package_names(U)
     level=U.get_editor_subsystem(U.LevelEditorSubsystem);editor=U.get_editor_subsystem(U.UnrealEditorSubsystem);original=editor.get_level_viewport_camera_info();game=level.editor_get_game_view()
     out=Path(p.get('native_evidence_storage_root',str(ROOT/'gates/mcp')))/run_id;S.require(not out.exists(),'Fresh motion evidence');out.mkdir(parents=True)
-    r=dict(result='RUNNING',pid=os.getpid(),scope='Continuous native editor-camera approach at standing eye height, sparse serial mono viewport captures; no playable collision, continuous video or stereo acceptance.',path_cm=p.get('motion_path_cm',[[4880.409,-18466.071,295],[5480.409,-18000.071,295]]),rotation_deg_start=p.get('motion_rotation_start',[14,-65,0]),rotation_deg_end=p.get('motion_rotation_end',[35,-65,0]),warmup_seconds=4,movement_seconds=30,hold_seconds=3,original_camera=camera(original),samples=[],AAA_accepted=False)
+    r=dict(result='RUNNING',pid=os.getpid(),scope='Finite native editor-camera route at the recorded poses, sparse serial mono viewport captures; no playable collision, continuous video or stereo acceptance.',path_cm=p.get('motion_path_cm',[[4880.409,-18466.071,295],[5480.409,-18000.071,295]]),rotation_deg_start=p.get('motion_rotation_start',[14,-65,0]),rotation_deg_end=p.get('motion_rotation_end',[35,-65,0]),warmup_seconds=4,movement_seconds=30,hold_seconds=3,original_camera=camera(original),samples=[],AAA_accepted=False)
     state=dict(active=True,run_id=run_id,r=r,started=time.perf_counter(),handle=None,last_sample=-1,in_tick=False);setattr(U,KEY,state)
     def finish(error=None):
         if not state['active']:return

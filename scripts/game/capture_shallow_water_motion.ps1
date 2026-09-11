@@ -1,11 +1,13 @@
 # Serial native water approach captures; sparse mono samples, not headset or continuous video proof.
-param([ValidateSet('shallow2-motion-1','shallow3-motion-1')][string]$RunId='shallow2-motion-1')
+param([ValidateSet('shallow2-motion-1','shallow3-motion-1','submerged-rock1-motion-1')][string]$RunId='shallow2-motion-1')
 $Tool='environment_lighting_finish'
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $mcp=Join-Path $root 'unreal/SeaplaneVR/BuildScripts/Invoke-UnrealMcp.ps1'
 $dest=Join-Path $root ('gates/mcp/'+$RunId)
-$profile=Get-Content -LiteralPath (Join-Path $root 'scripts/game/shallow_water_native.json') -Raw|ConvertFrom-Json
+$profilePath=if($RunId -eq 'submerged-rock1-motion-1'){'scripts/game/submerged_limestone.json'}else{'scripts/game/shallow_water_native.json'}
+$modePrefix=if($RunId -eq 'submerged-rock1-motion-1'){'SHALLOW_SHELF_ROCK_'}else{'SHALLOW_WATER_'}
+$profile=Get-Content -LiteralPath (Join-Path $root $profilePath) -Raw|ConvertFrom-Json
 if($profile.native_evidence_storage_root){$dest=Join-Path $profile.native_evidence_storage_root $RunId}
 if(Test-Path -LiteralPath $dest){throw 'Fresh sequence required'}
 function Call-Native([string]$tool,$value){
@@ -13,7 +15,7 @@ function Call-Native([string]$tool,$value){
     return ($reply|ConvertFrom-Json).returnValue
 }
 $options=(Get-Content -LiteralPath (Join-Path $root 'gates/pier-lod-review/views.json') -Raw|ConvertFrom-Json).views[0].arguments
-& $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool $Tool -ArgumentsJson (@{mode='SHALLOW_WATER_MOTION_START';run_id=$RunId}|ConvertTo-Json -Compress)
+& $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool $Tool -ArgumentsJson (@{mode=$modePrefix+'MOTION_START';run_id=$RunId}|ConvertTo-Json -Compress)
 $watch=[Diagnostics.Stopwatch]::StartNew()
 $frames=@()
 try {
@@ -32,11 +34,11 @@ try {
     }
     $frames|ConvertTo-Json -Depth 15|Set-Content -LiteralPath (Join-Path $dest 'capture-times.json')
     Start-Sleep -Seconds 3
-    & $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool $Tool -ArgumentsJson (@{mode='SHALLOW_WATER_MOTION_STATUS';run_id=$RunId}|ConvertTo-Json -Compress)
+    & $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool $Tool -ArgumentsJson (@{mode=$modePrefix+'MOTION_STATUS';run_id=$RunId}|ConvertTo-Json -Compress)
 }
 finally {
     # RESTORE is a no-op when the finite task has already restored itself.
-    $restoreMode='SHALLOW_WATER_MOTION_CANCEL'
+    $restoreMode=$modePrefix+'MOTION_CANCEL'
     & $mcp -Toolset seaplane_toolset.builders.SeaplaneBuilderTools -Tool $Tool -ArgumentsJson (@{mode=$restoreMode;run_id=$RunId}|ConvertTo-Json -Compress)
 }
 Write-Output "Native captures: $($frames.Count)"

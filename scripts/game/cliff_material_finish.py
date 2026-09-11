@@ -28,14 +28,15 @@ def verify(p,baseline):
     S.compare_world(normal,baseline,N.C);return world
 
 
-def main(mode,run_id):
-    if mode.startswith('MOTION_'):return B.module('_limestone_motion','cliff_material_motion.py').main(mode[7:],run_id)
+def main(mode,run_id,profile_path=None):
+    profile_path=Path(profile_path) if profile_path else PROFILE
+    if mode.startswith('MOTION_'):return B.module('_limestone_motion','cliff_material_motion.py').main(mode[7:],run_id,profile_path)
     S.require(mode in ['INSPECT','BUILD','PREVIEW','RESTORE','PURGE_REJECTED','SAVE','AUDIT','COST_BEACH','COST_CLOSE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,80}',run_id),'Fixed material operation')
-    profile=S.read(PROFILE)
+    profile=S.read(profile_path)
     out=Path(profile.get('native_evidence_storage_root',str(ROOT/'gates/mcp')))/run_id;S.require(not out.exists(),'Fresh evidence');out.mkdir(parents=True)
     r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False)
     try:
-        p=S.read(PROFILE);base=ROOT/p['baseline'];baseline=json.loads(gzip.decompress((base/'world-after.json.gz').read_bytes()));pins=S.read(base/'result.json')['packages']
+        p=S.read(profile_path);base=ROOT/p['baseline'];baseline=json.loads(gzip.decompress((base/'world-after.json.gz').read_bytes()));pins=S.read(base/'result.json')['packages']
         packages=A.packages();expected=p.get('saved_packages',pins)
         S.require(all(packages.get(k)==v for k,v in expected.items()),'Protected saved content unchanged')
         additions=set(packages)-set(pins);prefix=p['destination'][len('/Game/'):]
@@ -95,7 +96,7 @@ def main(mode,run_id):
             S.require(p['stage']=='SAVED' and p['save_pid']!=os.getpid(),'Fresh saved review');level.editor_set_game_view(True)
             U.log('CLIFF_MATERIAL_BUILD_VALIDITY_BEGIN '+run_id);U.SystemLibrary.execute_console_command(N.world(U),'DumpUnbuiltLightInteractions');U.log('CLIFF_MATERIAL_BUILD_VALIDITY_END '+run_id)
         elif mode=='CLOSE':S.require(not O.dirty_package_names(U),'Save or restore before close')
-        after=verify(p,baseline);F.world_file(out/'world-after.json.gz',after);F.write(PROFILE,p)
+        after=verify(p,baseline);F.world_file(out/'world-after.json.gz',after);F.write(profile_path,p)
         r.update(result='CLIFF_MATERIAL_'+mode+'_PASS',packages=A.packages(),actors=len(after['actors']),dirty=O.dirty_package_names(U),stage=p['stage'])
         if mode=='CLOSE':U.SystemLibrary.execute_console_command(N.world(U),'QUIT_EDITOR')
     except Exception as e:r.update(error=str(e),traceback=traceback.format_exc())
