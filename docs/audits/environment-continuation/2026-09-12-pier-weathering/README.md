@@ -1,0 +1,13 @@
+# Coastal pier timber — 2026-09-12
+
+PierWeather_V1 changes the uniform orange-brown timber to a paler grey-brown, with restrained exposure variation and darkening at the waterline. Existing scanned grain, normals, roughness, UVs, plank geometry, fasteners and iron materials are preserved. The change improves coastal material coherence; it does not finish the pier's construction detail or the full environment.
+
+Two existing parent materials and three instances were copied and compiled through Unreal MCP. Only wood slots on 25 components were rebound: 14 current fixed deck/bearer owners (339–352), eight supports (242–249), two moving gangway components and understructure actor84. Full-world comparison preserves geometry, collision, transforms, aircraft and control properties. No C++ or Blueprint edits were required. Source textures remain the existing licensed Poly Haven wood_planks_grey scan.
+
+Five matching baseline/candidate views were inspected, followed by all five fresh-editor views. Two initial exploratory camera positions were beside the deck and were corrected before comparison; those exploratory captures remain labelled and preserved. Four of54 sparse approach frames (000/018/036/053) were inspected, without a visible new colour discontinuity in those samples. This is mono editor evidence, not a played journey, continuous video or stereo validation. Physical PSVR2 testing remains user-reported complete.
+
+Three balanced candidate/previous pairs per camera used240 frames each,230 retained. Beach candidate GPU medians14.737/14.833/14.730ms; paired deltas−0.083/−0.169/+0.067ms. Close medians8.444/8.824/8.422ms; deltas−0.133/−0.202/−1.366ms. Slower baseline samples remain in the evidence. No consistent rendering-cost increase was observed; this is not a headset budget pass or a claimed performance improvement.
+
+Saved and freshly loaded in editor9168:529actors/1642content packages, zero unbuilt light or primitive interactions. Map SHA256 `5a711b20e91874f6311c387c941620e9de2d61e70a9ec9e080ce29c5f8081db8`. Authoring1380 and fresh9168 closed through MCP. The current995 marine instances, selected thin froth, compact lagoon and limestone geometry remain intact.
+
+The matched views still show large block-like cliff relief, plain straight pier construction and some repeated material motifs. The environment remains below the full reference target. Next integrate this saved improvement into the combined package, then return to the most conspicuous player-facing cliff and shoreline defects. Both launchers remain on shallow-froth2-1 until the replacement passes package/startup verification.

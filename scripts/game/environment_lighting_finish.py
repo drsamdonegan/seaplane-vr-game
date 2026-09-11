@@ -142,6 +142,8 @@ def main(mode,run_id):
         return module('_cliff_cleanup','scripts/game/cliff_cleanup_native.py').main(mode[len('CLIFF_CLEANUP_'):],run_id)
     if mode.startswith('CLIFF_NATURAL_'):
         return module('_cliff_natural','scripts/game/cliff_natural_review.py').main(mode[len('CLIFF_NATURAL_'):],run_id)
+    if mode.startswith('PIER_WEATHER_'):
+        return module('_pier_weather','scripts/game/pier_weathering_native.py').main(mode[len('PIER_WEATHER_'):],run_id)
     if mode.startswith('PIER_DISTANCE_'):
         return module('_pier_distance','scripts/game/pier_distance_native.py').main(mode[len('PIER_DISTANCE_'):],run_id)
     if mode.startswith('PIER_LM_'):
