@@ -11,6 +11,10 @@ PROFILE=ROOT/'scripts/game/shallow_shelf.json'
 def main(mode,run_id):
     if mode.startswith('ROCK_'):return B.main(mode[5:],run_id,ROOT/'scripts/game/submerged_limestone.json')
     if mode.startswith('BENTHOS_'):return B.main(mode[8:],run_id,ROOT/'scripts/game/submerged_benthos_finish.json')
+    if mode.startswith('RIPPLE_'):return B.main(mode[7:],run_id,ROOT/'scripts/game/water_ripple_finish.json')
+    if mode.startswith('BED_'):return B.main(mode[4:],run_id,ROOT/'scripts/game/shallow_bed_finish.json')
+    if mode.startswith('HIGHLIGHT_'):return B.main(mode[10:],run_id,ROOT/'scripts/game/water_highlight_finish.json')
+    if mode.startswith('GROUND_'):return B.main(mode[7:],run_id,ROOT/'scripts/game/submerged_ground_spec.json')
     S.require(mode in ['INSPECT','HIDE_WATER','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,75}',run_id),'Fixed shelf inspection')
     p=S.read(PROFILE);out=Path(p['native_evidence_storage_root'])/run_id;S.require(not out.exists(),'Fresh evidence');out.mkdir(parents=True)
     r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False)

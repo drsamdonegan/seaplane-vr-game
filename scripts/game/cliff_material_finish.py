@@ -31,7 +31,7 @@ def verify(p,baseline):
 def main(mode,run_id,profile_path=None):
     profile_path=Path(profile_path) if profile_path else PROFILE
     if mode.startswith('MOTION_'):return B.module('_limestone_motion','cliff_material_motion.py').main(mode[7:],run_id,profile_path)
-    S.require(mode in ['INSPECT','BUILD','PREVIEW','RESTORE','PURGE_REJECTED','SAVE','AUDIT','COST_BEACH','COST_CLOSE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,80}',run_id),'Fixed material operation')
+    S.require(mode in ['INSPECT','BUILD','PREVIEW','REFINE','RESTORE','PURGE_REJECTED','SAVE','AUDIT','COST_BEACH','COST_CLOSE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,80}',run_id),'Fixed material operation')
     profile=S.read(profile_path)
     out=Path(profile.get('native_evidence_storage_root',str(ROOT/'gates/mcp')))/run_id;S.require(not out.exists(),'Fresh evidence');out.mkdir(parents=True)
     r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False)
@@ -54,7 +54,7 @@ def main(mode,run_id,profile_path=None):
                     if c.get('observable_render_eligible') and c.get('materials') and c['materials'][0] in mapping and all(m==c['materials'][0] for m in c['materials']):
                         obj=U.load_object(None,cp);S.require(obj is not None,'Live cliff component')
                         p['targets'].append(dict(actor=ap,component=cp,mesh=c['mesh'],materials=c['materials'],overrides=c['override_materials'],candidate=mapping[c['materials'][0]]))
-            S.require(len(p['targets'])>1,'Continuous cliff coverage');r['targets']=p['targets']
+            S.require(len(p['targets'])>=p.get('minimum_targets',2),'Declared material coverage');r['targets']=p['targets']
             if p.get('inspect_parent_graph'):
                 parent=U.load_asset(p['input_material']).get_editor_property('parent')
                 r['parent_graph']=dict(path=parent.get_path_name(),custom=[dict(name=n.get_name(),description=n.get_editor_property('description'),code=n.get_editor_property('code')) for n in U.MaterialEditingLibrary.get_material_expressions(parent) if isinstance(n,U.MaterialExpressionCustom)])
@@ -71,6 +71,9 @@ def main(mode,run_id,profile_path=None):
                 c.modify()
                 for i in range(c.get_num_materials()):c.set_material(i,material)
             p.update(stage='PREVIEW',reviews=p['reviews']+1);level.editor_set_game_view(True)
+        elif mode=='REFINE':
+            S.require(p['stage']=='PREVIEW' and p.get('refinement'),'Declared material preview refinement')
+            r['refinement']=B.module('_finish_material_refine',p['builder']).refine(p,S,F);p['reviews']+=1
         elif mode=='RESTORE':
             S.require(p['stage']=='PREVIEW','Existing material comparison')
             for c,item in zip(targets(p),p['targets']):

@@ -19,7 +19,8 @@ def main(view_name,run_id,p,baseline,out,verifier=None,binding_callback=None):
     benthos=p.get('cost_subject')=='shallow_benthos'
     submerged=p.get('cost_subject')=='submerged_limestone'
     marine=p.get('cost_subject')=='submerged_benthos_material'
-    pattern=('submerged-benthos[0-9]+-cost-' if marine else 'submerged-rock[0-9]+-cost-' if submerged else 'benthos[0-9]+-cost-' if benthos else 'shallow[0-9]+-cost-' if water else 'cliff-material(?:[35679]|11|13)-cost-')+view_name+'-[0-9]+'
+    bed=p.get('cost_subject')=='submerged_bed'
+    pattern=('bed[0-9]+-cost-' if bed else 'submerged-benthos[0-9]+-cost-' if marine else 'submerged-rock[0-9]+-cost-' if submerged else 'benthos[0-9]+-cost-' if benthos else 'shallow[0-9]+-cost-' if water else 'cliff-material(?:[35679]|11|13)-cost-')+view_name+'-[0-9]+'
     S.require(view_name in ['beach','close'] and re.fullmatch(pattern,run_id),'Bounded held-view material cost')
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cliff timing is active')
     pins=S.read(ROOT/p['baseline']/'result.json')['packages'];S.require(p['stage']=='PREVIEW','Measure the unsaved cliff preview')
@@ -40,6 +41,7 @@ def main(view_name,run_id,p,baseline,out,verifier=None,binding_callback=None):
     if benthos:r['scope']='New submerged instanced decoration visible versus hidden; all other world and shader state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     if submerged:r['scope']='Selected dry limestone versus the same material with underwater wetting and irradiance loss; geometry, water and all other scene state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     if marine:r['scope']='Existing marine-detail materials versus their revised wetting and depth response. Instances, geometry, water and all other scene state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
+    if bed:r['scope']='Existing coastal ground versus submerged mineral material layer. Water, geometry, collision and all other world state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
 
     def command(text):
         U.SystemLibrary.execute_console_command(world,text);r['events'].append(dict(command=text,seconds=time.perf_counter()-state['started']))

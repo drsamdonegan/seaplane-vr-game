@@ -1,12 +1,12 @@
 # Serial native water approach captures; sparse mono samples, not headset or continuous video proof.
-param([ValidateSet('shallow2-motion-1','shallow3-motion-1','submerged-rock1-motion-1')][string]$RunId='shallow2-motion-1')
+param([ValidateSet('bed2-motion-1','shallow2-motion-1','shallow3-motion-1','shallow4-motion-1','submerged-rock1-motion-1')][string]$RunId='shallow2-motion-1')
 $Tool='environment_lighting_finish'
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $mcp=Join-Path $root 'unreal/SeaplaneVR/BuildScripts/Invoke-UnrealMcp.ps1'
 $dest=Join-Path $root ('gates/mcp/'+$RunId)
-$profilePath=if($RunId -eq 'submerged-rock1-motion-1'){'scripts/game/submerged_limestone.json'}else{'scripts/game/shallow_water_native.json'}
-$modePrefix=if($RunId -eq 'submerged-rock1-motion-1'){'SHALLOW_SHELF_ROCK_'}else{'SHALLOW_WATER_'}
+$profilePath=if($RunId -eq 'bed2-motion-1'){'scripts/game/submerged_ground_spec.json'}elseif($RunId -eq 'submerged-rock1-motion-1'){'scripts/game/submerged_limestone.json'}elseif($RunId -eq 'shallow4-motion-1'){'scripts/game/water_ripple_finish.json'}else{'scripts/game/shallow_water_native.json'}
+$modePrefix=if($RunId -eq 'bed2-motion-1'){'SHALLOW_SHELF_GROUND_'}elseif($RunId -eq 'submerged-rock1-motion-1'){'SHALLOW_SHELF_ROCK_'}elseif($RunId -eq 'shallow4-motion-1'){'SHALLOW_SHELF_RIPPLE_'}else{'SHALLOW_WATER_'}
 $profile=Get-Content -LiteralPath (Join-Path $root $profilePath) -Raw|ConvertFrom-Json
 if($profile.native_evidence_storage_root){$dest=Join-Path $profile.native_evidence_storage_root $RunId}
 if(Test-Path -LiteralPath $dest){throw 'Fresh sequence required'}
