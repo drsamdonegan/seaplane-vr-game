@@ -12,6 +12,14 @@ Fresh editor 12456 verified 528 actors, 1624 content packages, clean saved conte
 
 The full environment remains unfinished. Broad cliff terraces and material repetition, dark waterline shadow patches, coarse shoreline foam, sparse plant composition and the overall pier/vegetation finish still need work. Physical PSVR2 testing remains user-reported complete. This checkpoint does not invent new headset measurements or complete the AAA goal.
 
+## Playable integration
+
+Source 4877db39 built successfully in 158.85 seconds, native exit 0, at `D:/SeaplaneVR-Builds/shallow-caustics-1/archive/Windows`. Strict post-startup source/cook/stage/archive verification passes: 51 files, 2,425,077,800 bytes and 1,587 cooked package headers. Package receipt SHA256: 86623f45966b840657039156af25b8cb69369ad6b2fc667e917cbe72d9926e06.
+
+Diagnostic startup 18536 exited 0 and its actual viewport was inspected. The current cockpit initialized seven switches and three handles. Runtime executable SHA256 remains 0f773d4c030adb518eba70bfa73d6dbc92c64b42525fa413b470260d5cbde39a, identical to the reviewed controls baseline. Diagnostic-camera text is specific to this inspection. No new played journey, continuous motion or stereo acceptance is claimed.
+
+Both main and playtest launchers select this verified package. Both DryRun checks pass at pixel density 0.7 and MSAA 4 with no busy processes. Previous packages remain available. The verified art evidence ZIP has 242 records, 151,417,851 bytes, SHA256 7557b8ed5dcea1f12a3eb82dc3bde1c8750d2f99747ae347fc854bb2f653452e. The package evidence ZIP has 1,346,520 bytes, SHA256 f1aa056c8a295910eb03978591cbf095f04722ea7567fc8ad486cae0c85b0fbb. All authoring, game and build processes are closed at this checkpoint.
+
 ![Saved shoreline](after-shore.png)
 
 ![Saved submerged detail](after-close.png)
