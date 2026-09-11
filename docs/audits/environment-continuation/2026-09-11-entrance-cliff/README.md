@@ -17,3 +17,7 @@ Both launchers still use cliff-waterline35-1 at this checkpoint; accumulated38+4
 New source/audit/capture roots are workspace junctions to D:/SeaplaneVR-Authoring. Large readbacks are on D:/SeaplaneVR-Review/native-readbacks. No existing files were moved/deleted for storage. Earlier automatic-review cleanup rejections remain in force.
 
 The ZIP deduplicates payloads by SHA256. index.json maps original evidence paths to members; archive.json records its verified hash/size. External readback paths are explicit; raw failures retained.
+
+## Current combined package
+
+Build cliff-entrance43-1 from59486a2b completed successfully (BuildCookRun191.93s, native exit0). Strict source/cook/staged/archive checks pass before and after packaged startup22544, exit0. The actual packaged debug-camera image was inspected; log reports one possessed explorer, one independent aircraft, seven switches and three handles, with no Error/Fatal lines. Both main/playtest launchers now select D:/SeaplaneVR-Builds/cliff-entrance43-1/archive/Windows and pass DryRun. This supersedes the older launcher paragraph above; it remains initial readiness and mono visual evidence, not a played flight, stereo or full visual acceptance.
