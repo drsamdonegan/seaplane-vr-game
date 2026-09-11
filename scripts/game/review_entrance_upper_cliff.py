@@ -5,12 +5,15 @@ from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[2]
 
 def main(revision=39):
-    assert revision in [39,40,41,42,43]
+    assert revision in [39,40,41,42,43,44,45,46,47,48,49]
     out=ROOT/f'artifacts/environment/continuation/cliff-mass-v{revision}'
     assert Path(bpy.data.filepath).resolve()==(out/'CliffMass.blend').resolve() and not bpy.data.is_dirty
     scene=bpy.context.scene
     for obj in scene.objects:obj.hide_render=True
-    previous=bpy.data.objects['SM_NAV_EntranceCliffs_Previous'];candidate=bpy.data.objects['SM_CliffMass_EntranceUpper']
+    if revision in [47,49]:
+        with bpy.data.libraries.load(str(ROOT/'artifacts/environment/continuation/cliff-mass-v43/CliffMass.blend'),link=False) as (src,dst):dst.objects=['SM_CliffMass_EntranceUpper']
+        obj=dst.objects[0];obj.name='SM_CliffMass_EntranceUpper_V43';scene.collection.objects.link(obj);obj.hide_render=True
+    previous=bpy.data.objects['SM_CliffMass_EntranceUpper_V43' if revision in [45,47,49] else 'SM_NAV_EntranceCliffs_Previous'];candidate=bpy.data.objects['SM_CliffMass_EntranceUpper']
     for version,name in [(35,'SM_CliffMass_Cave_R'),(27,'SM_CliffMass_Cave_L'),(38,'SM_CliffMass_OuterFront_R')]:
         with bpy.data.libraries.load(str(ROOT/f'artifacts/environment/cliff-mass-v{version}/CliffMass.blend'),link=False) as (src,dst):dst.objects=[name]
         obj=dst.objects[0];scene.collection.objects.link(obj);obj.hide_render=False
@@ -25,6 +28,7 @@ def main(revision=39):
     scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=12;scene.render.threads_mode='FIXED';scene.render.threads=8
     scene.render.resolution_x=1400;scene.render.resolution_y=850;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.view_settings.view_transform='AgX'
     views=[('right',(65,-370,2),(90,-309,19),26),('left',(-65,-415,2),(-85,-335,20),27),('entrance',(0,-395,3),(0,-300,25),18)]
+    if revision in [45,47,49]:views.append(('right-crown',(65,-370,2),(90,-309,29),30))
     for label,origin,target,lens in views:
         camera.location=origin;camera.rotation_euler=(Vector(target)-camera.location).to_track_quat('-Z','Y').to_euler();camera.data.lens=lens
         for name in ['previous','candidate']:

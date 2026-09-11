@@ -72,7 +72,9 @@ def verify(p,baseline):
     return observed
 def main(mode,run_id):
     S.require(mode in ['IDENTIFY','INSPECT','IMPORT','READ','PREVIEW','CHECK','COLLISION_INSPECT','COLLISION_BIND','COLLISION_CHECK','SAVE','AUDIT','COST_BEACH','COST_CLOSE','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
-    out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Preserve evidence');out.mkdir(parents=True)
+    evidence=Path(S.read(PROFILE).get('native_evidence_storage_root',ROOT/'gates/mcp'))
+    S.require(evidence.is_absolute(),'Absolute native evidence storage root')
+    out=evidence/run_id;S.require(not out.exists(),'Preserve evidence');out.mkdir(parents=True)
     r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False,collision_accepted=False)
     try:
         p=S.read(PROFILE);baseline=json.loads(gzip.decompress((BASE/'world-after.json.gz').read_bytes()));pins=S.read(ROOT/p.get('protected_receipt','gates/mcp/lagoon-compact-fresh-audit-4/result.json'))['packages']
@@ -86,17 +88,19 @@ def main(mode,run_id):
         if mode=='IDENTIFY':
             S.require(p['stage']=='SAVED','Identify against a clean saved cliff checkpoint')
             module('_adjoining_cliff_inspection','inspect_adjoining_cliff.py').inspect(S,N,r,out)
+            level.editor_set_game_view(True)
+            r['editor_game_view']=True
             F.world_file(out/'world-after.json.gz',verify(p,baseline))
             S.require(A.packages()==packages and not O.dirty_package_names(U),'Read-only cliff inspection')
             r.update(result='ADJOINING_CLIFF_INSPECTION_PASS',packages=packages,dirty=[])
             F.write(out/'result.json',r)
             return json.dumps(dict(result=r['result'],pid=r['pid'],receipt=str(out/'result.json')))
         if mode in ['COST_BEACH','COST_CLOSE']:
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28] and p.get('visual_selected'),'Reviewed jointed face required')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30] and p.get('visual_selected'),'Reviewed jointed face required')
             return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
         if mode.startswith('COLLISION_'):
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28],'Reviewed jointed face only')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30],'Reviewed jointed face only')
             collision_operation(mode,p,r,out)
         elif mode=='SAVE':
             S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')
@@ -138,7 +142,7 @@ def main(mode,run_id):
                 read_out=storage/run_id;S.require(not read_out.exists(),'Preserve external readback evidence');read_out.mkdir(parents=True)
             r['readback']=L.read_lod(mesh,0,read_out,S,F,sub.get_num_uv_channels(mesh,0));r['readback']['uv_channels']=sub.get_num_uv_channels(mesh,0)
             if read_out!=out:r['readback']['directory']=str(read_out)
-            p['readback']=str(out.relative_to(ROOT))
+            p['readback']=str(out.relative_to(ROOT) if out.is_relative_to(ROOT) else out)
         elif mode=='PREVIEW':
             S.require(p['stage']=='IMPORTED' and p.get('transport_verified'),'Verified transport required')
             if p.get('replacement_actor'):
@@ -247,7 +251,8 @@ def main(mode,run_id):
             order=sorted(declared,key=lambda x:(0 if '/SM_' in x else 1 if '/MI_' in x else 2,x))
             for asset in order:S.require(U.EditorAssetLibrary.delete_asset(asset),'Delete archived rejected asset '+asset)
             S.require(A.packages()==dict(pins,**p.get('production_packages',{})) and not O.dirty_package_names(U),'Exact original packages plus reviewed production material')
-            p.update(stage='PURGED',all_cliff_material_preview=False,protected_receipt=str((BASE/'result.json').relative_to(ROOT)),verdict='Continuous section rejected; protected saved scene and packages restored.')
+            receipt=BASE/'result.json'
+            p.update(stage='PURGED',all_cliff_material_preview=False,protected_receipt=str(receipt.relative_to(ROOT) if receipt.is_relative_to(ROOT) else receipt),verdict='Continuous section rejected; protected saved scene and packages restored.')
         elif mode=='CLOSE':S.require(not O.dirty_package_names(U),'Clean editor required')
         F.world_file(out/'world-after.json.gz',verify(p,baseline))
         packages=A.packages();S.require(all(packages.get(k)==v for k,v in pins.items()),'All original packages preserved')

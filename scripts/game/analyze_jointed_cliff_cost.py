@@ -3,7 +3,9 @@ from pathlib import Path
 import csv,hashlib,json,math,statistics
 ROOT=Path(__file__).resolve().parents[2]
 
-def main(revision=7,beach_attempt=1,close_attempt=1):
+def main(revision=7,beach_attempt=1,close_attempt=1,evidence_root=None,output=None):
+    evidence_root=Path(evidence_root) if evidence_root else ROOT/'gates/mcp'
+    assert evidence_root.is_absolute() and evidence_root.is_dir()
     keys=['GPUTime','GPU/Basepass','GPU/ShadowDepths','GPU/Prepass','GPU/PostProcessing','GPU/SlateUI','RHI/DrawCalls','GPUMem/LocalUsedMB']
     result=dict(scope='Mono RTX 3070 / D3D11 / SM5 editor, 100% screen percentage. Three balanced geometry visibility pairs per view; all other scene state unchanged. Not headset timing.',views={})
     if revision in [8,10]:result['scope']='Mono RTX3070 / D3D11 / SM5 editor, 100%. Three balanced source'+str(revision)+'/source7 mesh pairs per view, same actor and material; other scene state unchanged. Not headset timing.'
@@ -15,9 +17,10 @@ def main(revision=7,beach_attempt=1,close_attempt=1):
     if revision==25:result['scope']='Mono RTX3070 D3D11 SM5 editor. Three balanced source35/source23 right-terminal mesh pairs on the same actor, with identical material, lighting, camera and collision roles. Source35 includes the local waterline correction. Not headset timing.'
     if revision==26:result['scope']='Mono RTX3070 D3D11 SM5 editor. Three balanced source38 outer-right replacement versus four original render-sector pairs; identical held camera, material, lighting and collision roles. Not headset timing.'
     if revision==28:result['scope']='Mono RTX3070 D3D11 SM5 editor. Three balanced source43 upper-entrance replacement versus two original render sectors per view; same held camera, material, lighting and collision roles. Not headset timing.'
+    if revision==30:result['scope']='Mono RTX3070 D3D11 SM5 editor. Three balanced source49/source43 upper-crown mesh pairs on the same actor; identical material, held camera, lighting and collision roles. Not headset timing.'
     for view in ['beach','close']:
         attempt=beach_attempt if view=='beach' else close_attempt
-        folder=ROOT/'gates/mcp'/('jointed'+str(revision)+'-cost-'+view+'-'+str(attempt));receipt=json.loads((folder/'result.json').read_text())
+        folder=evidence_root/('jointed'+str(revision)+'-cost-'+view+'-'+str(attempt));receipt=json.loads((folder/'result.json').read_text())
         assert receipt['result']=='JOINTED_CLIFF_COST_PASS' and not receipt['restore_errors'] and len(receipt['stages'])==6
         rows=[]
         for stage in receipt['stages']:
@@ -40,9 +43,9 @@ def main(revision=7,beach_attempt=1,close_attempt=1):
         result['views'][view]=dict(profiles=rows,candidate_minus_previous_median=pairs,candidate_gpu_medians_ms=[row['stats']['GPUTime']['median'] for row in rows if row['material']=='candidate'])
     suffix='' if beach_attempt==1 else '-beach'+str(beach_attempt)
     if close_attempt!=1:suffix+='-close'+str(close_attempt)
-    out=ROOT/('gates/cliff-continuous/jointed'+str(revision)+'-cost'+suffix+'.json');assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n')
+    out=ROOT/output if output else ROOT/('gates/cliff-continuous/jointed'+str(revision)+'-cost'+suffix+'.json');assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:{'candidate_gpu_medians_ms':v['candidate_gpu_medians_ms'],'gpu_deltas_ms':[p['GPUTime'] for p in v['candidate_minus_previous_median']]} for k,v in result['views'].items()},indent=2))
 
 if __name__=='__main__':
-    import sys
-    main(int(sys.argv[1]) if len(sys.argv)>1 else 7,int(sys.argv[2]) if len(sys.argv)>2 else 1,int(sys.argv[3]) if len(sys.argv)>3 else 1)
+    import argparse
+    p=argparse.ArgumentParser();p.add_argument('revision',type=int,nargs='?',default=7);p.add_argument('beach_attempt',type=int,nargs='?',default=1);p.add_argument('close_attempt',type=int,nargs='?',default=1);p.add_argument('--evidence-root');p.add_argument('--output');a=p.parse_args();main(a.revision,a.beach_attempt,a.close_attempt,a.evidence_root,a.output)

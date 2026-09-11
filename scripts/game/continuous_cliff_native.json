@@ -56,61 +56,63 @@
     ]
   },
   "readback_storage_root": "D:/SeaplaneVR-Review/native-readbacks",
+  "native_evidence_storage_root": "D:/SeaplaneVR-Authoring/environment-gates/native",
+  "motion_storage_root": "D:/SeaplaneVR-Authoring/environment-gates",
   "stage": "SAVED",
-  "revision": 28,
-  "source_directory": "artifacts/environment/continuation/cliff-mass-v43/native-export",
-  "baseline": "gates/mcp/upper41-close-1",
-  "protected_receipt": "gates/mcp/upper41-close-1/result.json",
-  "user_authorization": "Continue limestone refinement under amended brief; reversible preview with wider transitions.",
-  "readback": "gates\\mcp\\upper43-fresh-read-1",
+  "revision": 30,
+  "source_directory": "artifacts/environment/continuation/cliff-mass-v49/native-export",
+  "baseline": "gates/environment-art-next/native/crown47-close-1",
+  "protected_receipt": "gates/environment-art-next/native/crown47-close-1/result.json",
+  "replacement_actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_360",
+  "replacement_tag": true,
+  "user_authorization": "Full authorized limestone continuation. Source49 widens the protected crown boundary band after source47 rejection; unaccepted reversible replacement of saved43 on actor360.",
+  "readback": "D:\\SeaplaneVR-Authoring\\environment-gates\\native\\crown49-fresh-read-1",
   "transport_verified": true,
-  "transport_evidence": "gates\\environment-art-next\\upper43-native-verification.json",
+  "transport_evidence": "gates/environment-art-next/crown49-native-verification.json",
   "visual_selected": true,
-  "visual_verdict": "Five actual Unreal views inspected: source43 reduces upper shelf repetition with a more coherent lower join than rejected41. Intermediate improvement only; original remaining ledges/crowns and material realism unfinished.",
-  "visual_evidence": "gates/environment-art-next/upper43-candidate",
-  "cost_view_manifest": "gates/environment-art-next/upper41-views.json",
+  "visual_evidence": "gates/environment-art-next/crown49-verdict.json",
+  "collision_rays": "gates/cliff-continuous/eastern-collision-rays30.json",
+  "cost_view_manifest": "gates/environment-art-next/crown47-views.json",
   "cost_view_names": {
     "beach": "beach",
-    "close": "entrance-left-upper"
+    "close": "right-crown"
   },
   "motion_path_cm": [
     [
-      -4000,
-      23500,
+      4550,
+      20200,
       200
     ],
     [
-      4500,
-      21500,
+      6000,
+      20400,
       200
     ]
   ],
   "motion_rotation_start": [
-    10,
-    -100,
+    22,
+    -67.714412353,
     0
   ],
   "motion_rotation_end": [
-    14,
-    -68,
+    22,
+    -80,
     0
   ],
-  "motion_storage_root": "D:/SeaplaneVR-Authoring/environment-gates",
-  "collision_rays": "gates/cliff-continuous/eastern-collision-rays28.json",
   "original_collision_meshes": {
-    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_156.StaticMeshComponent0": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_EntranceCliffs.COLQ_SM_NAV_EntranceCliffs",
-    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_190.StaticMeshComponent0": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_EntranceCliffs.COLV_SM_NAV_EntranceCliffs"
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_156.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V28/SM_CliffMass_EntranceUpper.SM_CliffMass_EntranceUpper",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_190.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V28/SM_CliffMass_EntranceUpper.SM_CliffMass_EntranceUpper"
   },
   "collision_inspected": true,
   "collision_ready": true,
   "collision_verified": true,
   "cost_verified": true,
-  "cost_evidence": "gates/cliff-continuous/jointed28-cost.json",
-  "cost_verdict": "Finite balanced campaign reviewed; incremental cost inconclusive: beach deltas -0.339,+1.729,-2.051ms, close +4.007,-1.836,+2.874ms. Close medians31.17-32.90ms remain expensive. No speedup, negligible-cost or target PSVR2 performance claim; optimize whole-scene rendering later.",
+  "cost_evidence": "gates/environment-art-next/jointed30-cost.json",
+  "cost_verdict": "Finite paired campaign reviewed; incremental cost inconclusive because paired deltas change sign. Close scene30.99-36.94ms remains expensive; no speedup, negligible-cost or PSVR2 budget acceptance.",
   "motion_reviewed": true,
-  "motion_evidence": "gates/environment-art-next/jointed28-motion-1",
-  "motion_scope": "Inspected five of22 sparse mono editor frames000/006/012/018/021, camera traversing outside entrance. No new visible open seam in inspected samples; original shelves/crowns remain unfinished. Not continuous video, played journey, or stereo acceptance.",
-  "save_pid": 4660,
+  "motion_evidence": "gates/environment-art-next/jointed30-motion-1",
+  "motion_scope": "Five of22 sparse mono editor-camera frames000/006/012/018/021 inspected; crown remains continuous through the sampled angle change. Adjacent original blades persist. Not played, stereo or continuous video evidence.",
+  "save_pid": 4596,
   "saved_packages": {
     "Generated/Island/Cinematics/LS_Island_Walkthrough_AAA.uasset": "d00cea5d27e35516b73ff0a5f10fb1f09794597d642439134218330f0467192c",
     "Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_00.uasset": "03f0919ff17e91926d4aa9058c67aeb14d2d1f66a3587729e225368026abcdab",
@@ -954,6 +956,7 @@
     "SeaplaneVR/Environment/ContinuousCliff_V25/SM_CliffMass_Cave_R.uasset": "7bb2c574af8658c3d2b36b909d67a6fa6f3540a57c8e996aa92a9ec05c455913",
     "SeaplaneVR/Environment/ContinuousCliff_V26/SM_CliffMass_OuterFront_R.uasset": "4c5b33704a5c5996efda50fd6369f310bf45ef4ae756c45fdce660a4f68514b6",
     "SeaplaneVR/Environment/ContinuousCliff_V28/SM_CliffMass_EntranceUpper.uasset": "5254ac8d358f278545254b4f009eacaac710007fb9d15396aa0196909c8e1b35",
+    "SeaplaneVR/Environment/ContinuousCliff_V30/SM_CliffMass_EntranceUpper.uasset": "e6bca8bf12b898c6f9385878e71b3f838e134dd00d69489ba9a1db5ee268b516",
     "SeaplaneVR/Environment/ContinuousCliff_V7/SM_ContinuousCliff_02B.uasset": "b10d773c92b1a87c7c3384c3b2b3dbf05c516b49e5db64783451bdce28a7d1e7",
     "SeaplaneVR/Environment/ContinuousCliff_V8/SM_ContinuousCliff_02B.uasset": "4fe4a7e24a43a7346ddb8c4eb5563c205f10ab852897f2a5391d0db7822d85b2",
     "SeaplaneVR/Environment/ContinuousCliff_V9/SM_ContinuousCliff_02B.uasset": "001834cdd8c3029e66089580ca251b09d3ab8e7ac8e0cdf769b0e508d7f6b34c",
@@ -1499,7 +1502,7 @@
     "SeaplaneVR/Maps/L_FlightTest.umap": "50cdd0a1b05562495e1443b8890f70f3e88be2c7d4a17f48f9588c3ca3206caf",
     "SeaplaneVR/Maps/L_IntegratedTest.umap": "89a642059c14db7f86aa2b75f1e9cae5556f48339376a0bddfda1b39364a817b",
     "SeaplaneVR/Maps/L_Island.umap": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f",
-    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "33eb4d8d65eeb8e574b6f5c5477ad3003b50f6e430598384af1b2e0cb9adfb18",
+    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "c3cd83f3eff599ead8f262fa9814704996f1b062e763bb5ea10be38abe973957",
     "SeaplaneVR/Maps/L_IslandTraversal.umap": "b9c201d422d26d15e66f13290342845c905fbc22a9bdebfa63504419ab21f859",
     "SeaplaneVR/Maps/L_JourneyClientFixture.umap": "12cde18511c6aef95a1130893244d4ebf2ff598fa5ab7572dda1d9ef3217faaf",
     "SeaplaneVR/Maps/L_JourneyGangwayFixture.umap": "1418820a6f2a5d903712550cc76b76e6b7e7284a3221b61643b98f2495facc72",
