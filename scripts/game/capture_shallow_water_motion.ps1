@@ -1,5 +1,5 @@
 # Serial native water approach captures; sparse mono samples, not headset or continuous video proof.
-param([ValidateSet('caustics1-motion-1','dressing1-motion-1','water-contact1-motion-1','sediment1-motion-1','bed2-motion-1','shallow2-motion-1','shallow3-motion-1','shallow4-motion-1','submerged-rock1-motion-1')][string]$RunId='shallow2-motion-1')
+param([ValidateSet('shallow5-motion-1','caustics1-motion-1','dressing1-motion-1','water-contact1-motion-1','sediment1-motion-1','bed2-motion-1','shallow2-motion-1','shallow3-motion-1','shallow4-motion-1','submerged-rock1-motion-1')][string]$RunId='shallow2-motion-1')
 $Tool='environment_lighting_finish'
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
@@ -29,6 +29,11 @@ if($RunId -eq 'caustics1-motion-1'){
     $profile=Get-Content -LiteralPath (Join-Path $root $profilePath) -Raw|ConvertFrom-Json
 }
 if($profile.native_evidence_storage_root){$dest=Join-Path $profile.native_evidence_storage_root $RunId}
+if($RunId -eq 'shallow5-motion-1'){
+    $profile=Get-Content -LiteralPath (Join-Path $root 'scripts/game/shallow_foam.json') -Raw|ConvertFrom-Json
+    $modePrefix='SHALLOW_SHELF_FOAM_'
+    $dest=Join-Path $profile.native_evidence_storage_root $RunId
+}
 if(Test-Path -LiteralPath $dest){throw 'Fresh sequence required'}
 function Call-Native([string]$tool,$value){
     $reply=& $mcp -Toolset EditorToolset.EditorAppToolset -Tool $tool -ArgumentsJson ($value|ConvertTo-Json -Depth 15 -Compress)

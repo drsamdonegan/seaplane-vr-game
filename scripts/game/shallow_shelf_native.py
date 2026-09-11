@@ -9,6 +9,7 @@ B=module('_shelf_shared','cliff_material_finish.py');A,S,N,O,F=B.A,B.S,B.N,B.O,B
 P=module('_shelf_graph','probe_production_water.py')
 PROFILE=ROOT/'scripts/game/shallow_shelf.json'
 def main(mode,run_id,profile_path=None):
+    if mode.startswith('FOAM_'):return B.main(mode[5:],run_id,ROOT/'scripts/game/shallow_foam.json')
     if mode.startswith('CAUSTICS_'):return module('_shallow_caustics','shallow_caustics_native.py').main(mode[9:],run_id)
     if mode.startswith('DRESSING_'):return module('_shallow_dressing','shallow_dressing_native.py').main(mode[9:],run_id)
     if mode.startswith('CONTACT_'):return main(mode[8:],run_id,ROOT/'scripts/game/shallow_contact.json')
