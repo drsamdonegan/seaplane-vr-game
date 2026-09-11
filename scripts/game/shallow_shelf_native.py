@@ -9,6 +9,7 @@ B=module('_shelf_shared','cliff_material_finish.py');A,S,N,O,F=B.A,B.S,B.N,B.O,B
 P=module('_shelf_graph','probe_production_water.py')
 PROFILE=ROOT/'scripts/game/shallow_shelf.json'
 def main(mode,run_id):
+    if mode.startswith('GEOMETRY_'):return module('_submerged_shelf_geometry','submerged_shelf_geometry.py').main(mode[9:],run_id)
     if mode.startswith('ROCK_'):return B.main(mode[5:],run_id,ROOT/'scripts/game/submerged_limestone.json')
     if mode.startswith('BENTHOS_'):return B.main(mode[8:],run_id,ROOT/'scripts/game/submerged_benthos_finish.json')
     if mode.startswith('RIPPLE_'):return B.main(mode[7:],run_id,ROOT/'scripts/game/water_ripple_finish.json')
