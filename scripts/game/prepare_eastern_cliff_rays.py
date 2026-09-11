@@ -5,8 +5,12 @@ import numpy as np
 from verify_pier_lightmap_exports import geometry
 ROOT=Path(__file__).resolve().parents[2]
 
-def main():
-    p=json.loads((ROOT/'scripts/game/continuous_cliff_native.json').read_text());source=ROOT/p['source_directory'];fbx=source/(p['name']+'.fbx')
+def main(part=None,output=None):
+    p=json.loads((ROOT/'scripts/game/continuous_cliff_native.json').read_text())
+    if part:
+        selected=next(row for row in p['parts'] if row['name']==part)
+        p=dict(p,**selected)
+    source=ROOT/p['source_directory'];fbx=source/(p['name']+'.fbx')
     f,g=geometry(fbx);vertices=f['vertices_cm'].astype(float)*[.7,-.7,1]+[0,-5700,0]
     triangles=vertices[f['faces']];a=triangles[:,0];e1=triangles[:,1]-a;e2=triangles[:,2]-a;rays=[]
     length=p.get('collision_length_cm',17000)
@@ -28,8 +32,10 @@ def main():
                 v=q@direction*inv;t=np.einsum('ij,ij->i',e2,q)*inv;valid=(abs(det)>1e-10)&(u>=0)&(v>=0)&(u+v<=1)&(t>=0)&(t<=length)
                 point=start+direction*t[valid].min() if valid.any() else None
                 rays.append(dict(kind='seaward',angle=90.,station_x_cm=float(x),height_m=z,start=start.tolist(),end=end.tolist(),blocking_hit=bool(valid.any()),point_cm=point.tolist() if point is not None else None))
-    out=ROOT/f"gates/cliff-continuous/eastern-collision-rays{p['revision']}.json";assert not out.exists()
+    out=ROOT/(output or f"gates/cliff-continuous/eastern-collision-rays{p['revision']}.json");assert not out.exists()
     result=dict(fbx_sha256=hashlib.sha256(fbx.read_bytes()).hexdigest(),scope='Independent double-sided FBX triangle intersections in current compact placement, including outside-domain misses and low cliff-foot samples.',rays=rays)
     out.write_text(json.dumps(result,indent=2)+'\n');print(dict(rays=len(rays),hits=sum(r['blocking_hit'] for r in rays),output=str(out.relative_to(ROOT))))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--part');parser.add_argument('--output');args=parser.parse_args();main(args.part,args.output)

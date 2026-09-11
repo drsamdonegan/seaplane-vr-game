@@ -30,6 +30,8 @@ def owned(p=None):
         return [U.load_object(None,p['replacement_actor'])] if p['stage'] in ['PREVIEW','SAVED'] else []
     return [a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if TAG in [str(t) for t in a.tags]]
 def verify(p,baseline):
+    if p.get('parts'):
+        return module('_connected_cliff_verify','connected_cliff_native.py').verify(__import__('types').SimpleNamespace(S=S,N=N,O=O),p,baseline)
     observed=O.observe(U,N);normal=copy.deepcopy(observed);actors=owned(p)
     S.require(len(actors)==int(p['stage'] in ['PREVIEW','SAVED']),'Declared preview ownership')
     if actors:
@@ -71,6 +73,8 @@ def verify(p,baseline):
     S.compare_world(normal,baseline,N.C)
     return observed
 def main(mode,run_id):
+    if S.read(PROFILE).get('parts'):
+        return module('_connected_cliff_native','connected_cliff_native.py').main(__import__('types').SimpleNamespace(A=A,S=S,N=N,O=O,F=F,B=B,ROOT=ROOT,PROFILE=PROFILE,DEST=DEST,REV=REV,module=module),mode,run_id)
     S.require(mode in ['IDENTIFY','INSPECT','IMPORT','READ','PREVIEW','CHECK','COLLISION_INSPECT','COLLISION_BIND','COLLISION_CHECK','SAVE','AUDIT','COST_BEACH','COST_CLOSE','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
     evidence=Path(S.read(PROFILE).get('native_evidence_storage_root',ROOT/'gates/mcp'))
     S.require(evidence.is_absolute(),'Absolute native evidence storage root')

@@ -18,6 +18,7 @@ def main(revision=7,beach_attempt=1,close_attempt=1,evidence_root=None,output=No
     if revision==26:result['scope']='Mono RTX3070 D3D11 SM5 editor. Three balanced source38 outer-right replacement versus four original render-sector pairs; identical held camera, material, lighting and collision roles. Not headset timing.'
     if revision==28:result['scope']='Mono RTX3070 D3D11 SM5 editor. Three balanced source43 upper-entrance replacement versus two original render sectors per view; same held camera, material, lighting and collision roles. Not headset timing.'
     if revision==30:result['scope']='Mono RTX3070 D3D11 SM5 editor. Three balanced source49/source43 upper-crown mesh pairs on the same actor; identical material, held camera, lighting and collision roles. Not headset timing.'
+    if revision==31:result['scope']='Mono RTX3070 D3D11 SM5 editor. Three balanced four-part source54 plus plateau material/saved49-38-plateau-35 binding pairs on the same actors; identical held camera, lighting, candidate tree placements and collision roles. Not headset timing.'
     for view in ['beach','close']:
         attempt=beach_attempt if view=='beach' else close_attempt
         folder=evidence_root/('jointed'+str(revision)+'-cost-'+view+'-'+str(attempt));receipt=json.loads((folder/'result.json').read_text())

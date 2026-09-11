@@ -34,6 +34,8 @@ def main(view_name,run_id,p,baseline,out):
     r=dict(result='RUNNING',pid=os.getpid(),view=view_name,scope='Added continuous face visible versus hidden; original wall and all gameplay state remain unchanged. All other world state and held camera identical. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_cvars=cvars,stages=[],events=[],samples=[],AAA_accepted=False)
     if p.get('replacement_actor'):
         r['scope']='Native replacement'+str(B.REV)+' versus the baseline mesh on the same actor; identical material, lighting, camera and collision roles. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
+    elif p.get('parts'):
+        r['scope']='Four connected cliff render meshes and plateau surface material versus their saved baseline bindings on the same actors. Identical lighting, camera, candidate tree placements and collision roles. Mono editor comparison, not PSVR2 acceptance.'
     elif p.get('replace_original_sectors'):
         r['scope']='Complete cliff replacement versus original '+str(len(B.IDS))+' render sectors; same held camera, material, lighting, collision bindings and all other scene state. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)
@@ -43,6 +45,21 @@ def main(view_name,run_id,p,baseline,out):
 
     def binding(name):
         candidate=name=='candidate'
+        if p.get('parts'):
+            C=B.module('_connected_cost_binding','connected_cliff_native.py')
+            for part in p['parts']:
+                c=C.component(B,part['renderer']);previous=baseline['actors'][c.get_owner().get_path_name()]['components'][c.get_path_name()]['mesh']
+                c.set_static_mesh(U.load_asset(C.asset(p,part) if candidate else previous))
+                if part.get('preview_material'):
+                    if candidate:
+                        for i in range(c.get_num_materials()):c.set_material(i,U.load_asset(part['preview_material']))
+                    else:c.set_editor_property('override_materials',[U.load_asset(m) if m else None for m in baseline['actors'][c.get_owner().get_path_name()]['components'][c.get_path_name()]['override_materials']])
+            for binding in p.get('additional_material_bindings',[]):
+                c=C.component(B,binding['renderer'])
+                if candidate:
+                    for i in range(c.get_num_materials()):c.set_material(i,U.load_asset(binding['material']))
+                else:c.set_editor_property('override_materials',[U.load_asset(m) if m else None for m in baseline['actors'][c.get_owner().get_path_name()]['components'][c.get_path_name()]['override_materials']])
+            return
         for a in B.owned():
             c=a.static_mesh_component
             if p.get('replacement_actor'):

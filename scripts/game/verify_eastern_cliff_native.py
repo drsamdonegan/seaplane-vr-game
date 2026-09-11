@@ -9,8 +9,10 @@ from scipy.spatial import cKDTree
 ROOT=Path(__file__).resolve().parents[2]
 
 
-def main(run='cliff-structure-read-2',colour_run='cliff-structure-colors-1',output='gates/cliff-natural/structure7-native-verification.json'):
-    profile=json.loads((ROOT/'scripts/game/continuous_cliff_native.json').read_text());source=ROOT/profile['source_directory'];name=profile['name']
+def main(run='cliff-structure-read-2',colour_run='cliff-structure-colors-1',output='gates/cliff-natural/structure7-native-verification.json',part=None):
+    profile=json.loads((ROOT/'scripts/game/continuous_cliff_native.json').read_text())
+    if part:profile=next(p for p in profile['parts'] if p['name']==part)
+    source=ROOT/profile['source_directory'];name=profile['name']
     folder=ROOT/'gates/mcp'/run;r=json.loads((folder/'result.json').read_text())
     assert r['result']=='CONTINUOUS_CLIFF_READ_PASS'
     rb=r['readback']
@@ -31,10 +33,10 @@ def main(run='cliff-structure-read-2',colour_run='cliff-structure-colors-1',outp
         if stage=='render':
             ne=float(np.abs(wanted[:,:,3:6]-observed[:,:,3:6]).max());assert ne<.02,ne;rows[stage]['normal_error']=ne
     result=dict(status='PASS',source_fbx_sha256=hashlib.sha256((source/(name+'.fbx')).read_bytes()).hexdigest(),readback=rb,checks=rows,
-                scope='Every source/render triangle, winding, position, corner normal, UV. Existing V9 material has no vertex-mask dependency; no tangent-space texture or collision acceptance.')
+                scope='Every source/render triangle, winding, position, corner normal and UV. Geometry transport only; no material appearance, tangent-space texture or collision acceptance.')
     out=ROOT/output;assert not out.exists();out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 
 if __name__=='__main__':
     import argparse
-    p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--colour-run',required=True);p.add_argument('--output',required=True);a=p.parse_args();main(a.run,a.colour_run,a.output)
+    p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--colour-run',required=True);p.add_argument('--output',required=True);p.add_argument('--part');a=p.parse_args();main(a.run,a.colour_run,a.output,a.part)
