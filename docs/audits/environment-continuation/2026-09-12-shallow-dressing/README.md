@@ -12,6 +12,14 @@ Fresh editor23544 verified528 actors,1622 content packages, clean content and ze
 
 The environment is not finished. Sparse marine vegetation, missing convincing moving caustic light, broad cliff-water shadow shapes, residual cliff repetition and overall pier/vegetation finish remain below the full reference direction. The next water pass should address the light visible through the shallows and the broader underwater composition, with actual moving views. Physical PSVR2 testing remains user-reported complete; these receipts do not invent headset measurements.
 
+## Playable integration
+
+Source5955192a packaged successfully in199.98s/native exit0 as `D:/SeaplaneVR-Builds/shallow-dressing-1/archive/Windows`. Strict post-startup source/cook/stage/archive verification passes:51 files,2,423,345,601 bytes and1,585 cooked package headers. The package receipt SHA256 is e9adf78bd5749157edd50f234b99f0402d3a6fc83032f73e97c3662aef350906.
+
+Diagnostic desktop startup22176 exited0 and the actual PNG was inspected. The log records one explorer, one independent aircraft, seven switches and three handles, without Error/Fatal entries. The executable remains byte-identical to the previous reviewed controls build:0f773d4c030adb518eba70bfa73d6dbc92c64b42525fa413b470260d5cbde39a. Debug-camera text in this diagnostic is not the removed normal-play grey tips overlay. This run is startup/visual evidence, not a new played journey or stereo test.
+
+Both main and playtest launchers select this verified archive. Both DryRun checks pass at pixel density0.7/MSAA4 with no busy processes. Previous packages are retained. The verified package-evidence ZIP is1,344,923 bytes, SHA256c7f122e0f1abe1eb3f3459d9501e70539dd97e729eb44e6717c863b01044cb5c. Authoring and game processes are closed; GPU free.
+
 ![Saved shoreline](after-shore.png)
 
 ![Saved lagoon](after-lagoon.png)
