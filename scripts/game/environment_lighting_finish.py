@@ -130,6 +130,10 @@ def main(mode,run_id):
         return module('_current_lighting_readiness','scripts/game/read_lighting_readiness.py').main(run_id,'gates/mcp/lighting-coverage-save-1')
     if mode.startswith('CLIFF_MATERIAL_'):
         return module('_cliff_material_finish','scripts/game/cliff_material_finish.py').main(mode[len('CLIFF_MATERIAL_'):],run_id)
+    if mode.startswith('SHALLOW_WATER_'):
+        return module('_shallow_water_finish','scripts/game/shallow_water_native.py').main(mode[len('SHALLOW_WATER_'):],run_id)
+    if mode.startswith('SHALLOW_BENTHOS_'):
+        return module('_shallow_benthos_finish','scripts/game/shallow_benthos_native.py').main(mode[len('SHALLOW_BENTHOS_'):],run_id)
     if mode.startswith('CLIFF_STRUCTURE_'):
         return module('_cliff_structure','scripts/game/cliff_structure_native.py').main(mode[len('CLIFF_STRUCTURE_'):],run_id)
     if mode.startswith('CLIFF_CLEANUP_'):

@@ -10,15 +10,16 @@ KEY='_seaplane_cliff_material_motion'
 def camera(value):
     p,r=value;return [p.x,p.y,p.z,r.pitch,r.yaw,r.roll]
 
-def main(mode,run_id):
-    S.require(mode in ['START','STATUS','CANCEL'] and run_id in ['cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1','cliff-material13-motion-1'],'One final cliff approach review')
+def main(mode,run_id,profile=None):
+    allowed=(run_id in ['shallow2-motion-1','shallow3-motion-1'] if profile else run_id in ['cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1','cliff-material13-motion-1'])
+    S.require(mode in ['START','STATUS','CANCEL'] and allowed,'One finite material approach review')
     state=getattr(U,KEY,{})
     if mode!='START':
         S.require(state and state['run_id']==run_id,'Known motion session')
         if mode=='CANCEL' and state['active']:state['finish']('Cancelled before finite route completed')
         return json.dumps(dict(active=state['active'],result=state['r']['result']))
     S.require(not state and not getattr(U,'_seaplane_cliff_material_cost',{}).get('active'),'Exclusive finite review')
-    p=S.read(B.PROFILE);base=__import__('json').loads(__import__('gzip').decompress((ROOT/p['baseline']/'world-after.json.gz').read_bytes()));S.require(p['stage'] in ['PREVIEW','SAVED'],'Saved or preview cliff material required')
+    p=S.read(profile or B.PROFILE);base=__import__('json').loads(__import__('gzip').decompress((ROOT/p['baseline']/'world-after.json.gz').read_bytes()));S.require(p['stage'] in ['PREVIEW','SAVED'],'Saved or preview material required')
     before=B.verify(p,base);packages=A.packages();dirty=O.dirty_package_names(U)
     level=U.get_editor_subsystem(U.LevelEditorSubsystem);editor=U.get_editor_subsystem(U.UnrealEditorSubsystem);original=editor.get_level_viewport_camera_info();game=level.editor_get_game_view()
     out=Path(p.get('native_evidence_storage_root',str(ROOT/'gates/mcp')))/run_id;S.require(not out.exists(),'Fresh motion evidence');out.mkdir(parents=True)

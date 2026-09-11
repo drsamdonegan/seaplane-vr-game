@@ -14,13 +14,16 @@ def camera_row(value):
     p,r=value;return dict(location_cm=[p.x,p.y,p.z],rotation_deg=[r.pitch,r.yaw,r.roll])
 
 
-def main(view_name,run_id,p,baseline,out):
-    S.require(view_name in ['beach','close'] and re.fullmatch('cliff-material(?:[35679]|11|13)-cost-'+view_name+'-[0-9]+',run_id),'Bounded held-view cliff cost')
+def main(view_name,run_id,p,baseline,out,verifier=None,binding_callback=None):
+    water=p.get('cost_subject')=='shallow_water'
+    benthos=p.get('cost_subject')=='shallow_benthos'
+    pattern=('benthos[0-9]+-cost-' if benthos else 'shallow[0-9]+-cost-' if water else 'cliff-material(?:[35679]|11|13)-cost-')+view_name+'-[0-9]+'
+    S.require(view_name in ['beach','close'] and re.fullmatch(pattern,run_id),'Bounded held-view material cost')
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cliff timing is active')
     pins=S.read(ROOT/p['baseline']/'result.json')['packages'];S.require(p['stage']=='PREVIEW','Measure the unsaved cliff preview')
     world=N.world(U);level=U.get_editor_subsystem(U.LevelEditorSubsystem)
     S.require(world.get_outermost().get_path_name()==S.MAP and not level.is_in_play_in_editor(),'Production editor without PIE')
-    before=B.verify(p,baseline);dirty_before=O.dirty_package_names(U);packages=A.packages()
+    before=(verifier or B.verify)(p,baseline);dirty_before=O.dirty_package_names(U);packages=A.packages()
     S.require(dirty_before==[S.MAP] and all(packages.get(k)==v for k,v in pins.items()),'Only the cliff preview may be dirty')
     F.world_file(out/'world-before.json.gz',before)
     editor=U.get_editor_subsystem(U.UnrealEditorSubsystem);original=editor.get_level_viewport_camera_info()
@@ -31,11 +34,14 @@ def main(view_name,run_id,p,baseline,out):
     order=['candidate','previous','previous','candidate','candidate','previous']
     r=dict(result='RUNNING',pid=os.getpid(),view=view_name,scope='Previous cliff material versus the candidate limestone material; geometry and collision unchanged. All other world state and held camera identical. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_cvars=cvars,stages=[],events=[],samples=[],AAA_accepted=False)
     state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)
+    if water:r['scope']='Original water versus reviewed shallow-water colour and opacity; existing waves, geometry and physics unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
+    if benthos:r['scope']='New submerged instanced decoration visible versus hidden; all other world and shader state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
 
     def command(text):
         U.SystemLibrary.execute_console_command(world,text);r['events'].append(dict(command=text,seconds=time.perf_counter()-state['started']))
 
     def binding(name):
+        if binding_callback:return binding_callback(name)
         for c,item in zip(B.targets(p),p['targets']):
             material=U.load_asset(B.candidate(p,item))
             c.modify()
