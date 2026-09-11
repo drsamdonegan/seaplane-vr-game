@@ -39,7 +39,8 @@ def verify(p,baseline):
         S.require(max(abs(x-y) for x,y in zip([a.get_actor_location().x,a.get_actor_location().y,a.get_actor_location().z],[0,-5700,0]))<.001 and max(abs(x-y) for x,y in zip([a.get_actor_scale3d().x,a.get_actor_scale3d().y,a.get_actor_scale3d().z],[.7,.7,1]))<.001,'Compact scene transform')
         S.require(c.static_mesh.get_path_name()==PATH+'.'+NAME and c.get_collision_enabled()==(U.CollisionEnabled.QUERY_AND_PHYSICS if p.get('collision_ready') and not p.get('existing_collision_roles') else U.CollisionEnabled.NO_COLLISION),'Declared comparison collision')
         expected=DEST+'/MI_Continuous' if p.get('material_preview') else p.get('material','/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront')
-        S.require(all(c.get_material(i).get_path_name()==expected+'.'+expected.rsplit('/',1)[1] for i in range(c.get_num_materials())),'Declared preview surface')
+        slots=p.get('material_slots',[expected]*c.get_num_materials())
+        S.require(len(slots)==c.get_num_materials() and all(c.get_material(i).get_path_name()==m+'.'+m.rsplit('/',1)[1] for i,m in enumerate(slots)),'Declared preview surface sections')
         if p.get('replacement_actor'):
             row=normal['actors'][a.get_path_name()]['components'][c.get_path_name()]
             old=baseline['actors'][a.get_path_name()]['components'][c.get_path_name()]
@@ -100,11 +101,11 @@ def main(mode,run_id):
             F.write(out/'result.json',r)
             return json.dumps(dict(result=r['result'],pid=r['pid'],receipt=str(out/'result.json')))
         if mode in ['COST_BEACH','COST_CLOSE']:
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30] and p.get('visual_selected'),'Reviewed jointed face required')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34] and p.get('visual_selected'),'Reviewed jointed face required')
             return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
         if mode.startswith('COLLISION_'):
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30],'Reviewed jointed face only')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34],'Reviewed jointed face only')
             collision_operation(mode,p,r,out)
         elif mode=='SAVE':
             S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')
@@ -129,7 +130,9 @@ def main(mode,run_id):
             U.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task]);U.InterchangeManager.get_interchange_manager_scripted().wait_until_all_tasks_done(False)
             S.require([str(x) for x in task.imported_object_paths]==[PATH+'.'+NAME],'One intended import')
             mesh=U.load_asset(PATH);mat=U.load_asset(p.get('material','/Game/SeaplaneVR/Environment/CliffMaterialFinish_V3/MI_CliffFront'))
-            for i in range(len(mesh.get_editor_property('static_materials'))):mesh.set_material(i,mat)
+            slots=p.get('material_slots')
+            if slots:S.require(len(slots)==len(mesh.get_editor_property('static_materials')),'Declared source material sections')
+            for i in range(len(mesh.get_editor_property('static_materials'))):mesh.set_material(i,U.load_asset(slots[i]) if slots else mat)
             settings=sub.get_lod_build_settings(mesh,0)
             for k,v in dict(generate_lightmap_u_vs=False,recompute_normals=False,recompute_tangents=False,use_full_precision_u_vs=True).items():settings.set_editor_property(k,v)
             sub.set_lod_build_settings(mesh,0,settings)
@@ -147,6 +150,15 @@ def main(mode,run_id):
             r['readback']=L.read_lod(mesh,0,read_out,S,F,sub.get_num_uv_channels(mesh,0));r['readback']['uv_channels']=sub.get_num_uv_channels(mesh,0)
             if read_out!=out:r['readback']['directory']=str(read_out)
             p['readback']=str(out.relative_to(ROOT) if out.is_relative_to(ROOT) else out)
+        elif mode=='CHECK' and p.get('material_slots'):
+            mesh=U.load_asset(PATH);counts=S.read(SOURCE.parent/'manifest.json')['material_sections'];r['sections']=[]
+            S.require(mesh.get_num_sections(0)==len(counts)==2,'Two depth-based material sections')
+            for section in range(2):
+                vertices,indices,normals,uvs,tangents=U.ProceduralMeshLibrary.get_section_from_static_mesh(mesh,0,section)
+                slot=sub.get_lod_material_slot(mesh,0,section);S.require(slot==section and len(indices)//3==counts[section],'Exact imported section assignment')
+                minimums=[min(vertices[indices[i+j]].z for j in range(3)) for i in range(0,len(indices),3)]
+                S.require(all(z>=-250.001 for z in minimums) if slot==0 else all(z < -250 for z in minimums),'Sediment shader only on triangles crossing its active depth')
+                r['sections'].append(dict(slot=slot,triangles=len(minimums),minimum_z_cm=min(minimums),maximum_triangle_minimum_z_cm=max(minimums),material=mesh.get_material(slot).get_path_name()))
         elif mode=='PREVIEW':
             S.require(p['stage']=='IMPORTED' and p.get('transport_verified'),'Verified transport required')
             if p.get('replacement_actor'):

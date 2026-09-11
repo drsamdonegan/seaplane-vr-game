@@ -1,0 +1,17 @@
+# Rear limestone cliff — 2026-09-12
+
+Saved source57 / ContinuousCliff_V34 replaces the rear-left InteriorCliff_03 render sectors with a continuous, eroded limestone face. It reduces long smooth terraces while preserving the crown, source boundaries, heights and shoreline below one metre. This is an incremental improvement; the neighbouring beach-facing wall still has broad smooth areas and the whole environment has not met the AAA brief.
+
+Source55 was rejected after six actual Unreal views because its measured relief repeated too strongly. Source56 reduces relief and blends unequal scan chart offsets. Source57 has exactly the same vertices, faces and normals as56; it assigns the existing lighter limestone shader to327536 dry triangles, retaining the sediment shader on10738 triangles that intersect its active depth range. The measured relief comes from the existing CC0 PolyHaven coastal_cliff_02 source; provenance and all rejected evidence are retained.
+
+The saved actor is StaticMeshActor_361 / SM_CliffMass_Rear03. Seven previous render sectors remain hidden, and both IslandTraversalQuery and IslandAircraftSafety use the matching new complex collision. Compact lagoon transform remains XY0.7 with full cliff heights. Water, marine dressing, aircraft and controls are preserved. Native32/33 remain unbound rollback assets.
+
+Validation: all338274 native triangles and source/render attributes verified; source position error0cm, maximum UV error2.981e-8. Independent collision verification includes520 rays/446 hits and four isolated clear route sweeps. Fresh editor19704 reopened the saved map, passed complete world/package comparison and collision checks, and reported zero unbuilt lighting/primitive interactions. All three fresh material views were inspected. Saved state:529 actors,1630 content packages, map SHA256 `8efccd1f58219d96b75851020cff733d5b8740769df0da523830ec1c6c7febe0`.
+
+Six source56 views and four of25 sparse moving-camera captures were inspected. That geometry motion evidence also applies to57 because exact geometry equality was verified; three source57 candidate and three fresh views check its material assignment. This is mono editor evidence, not a newly played journey or stereo test. Physical PSVR2 testing remains user-reported complete.
+
+Rendering cost remains higher than the old coarse mesh. Source56 added1.02–1.12ms at water level and1.43–2.77ms close. Source57 paired deltas were−0.934/+0.767/+0.938ms at water level and+1.238/+1.168/+0.458ms close. The slower baseline and all outliers are retained. No headset performance budget is claimed. The historical cost filename “beach” uses the recorded water-level pose.
+
+`evidence.zip` and `index.json` contain verified per-entry hashes, raw native readbacks, source provenance, receipts, cost CSVs, motion samples and screenshots. The first two exploratory baseline close cameras were behind the wall; corrected cameras and their baseline views are retained separately. `before-wall.png` is the corrected original wall; `after-wall.png` is the selected source56 geometry (identical57 geometry); `after-water.png` is fresh saved source57. Dry image differences56→57 average about0.11/255 with99th percentile1/255.
+
+The playable package will be updated only after build and strict post-startup verification. Further work should address the adjoining beach-facing cliff and natural material scale, then inspect the whole lagoon against the references.
