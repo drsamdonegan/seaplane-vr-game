@@ -10,7 +10,15 @@ Native compilation passed. The initial textured shader reported 1703 pixel instr
 
 Fresh editor 6752 verified 528 actors, 1627 content packages, clean saved content and zero unbuilt light/primitive interactions. All eight fresh views were inspected. Map SHA256: ad17df84f351ac708fac5ecaaf5fa85487f8be472ddeb07af69c8ef82795c85d. Both authoring editors closed cleanly.
 
-The saved caustics package remains the playable rollback until this new combined scene is packaged and verified. Full environment acceptance remains incomplete: cliff terraces and material repetition, dark cliff-water shadow patches, overall pier/vegetation finish and marine composition still need work. Physical PSVR2 testing remains user-reported complete.
+Full environment acceptance remains incomplete: cliff terraces and material repetition, dark cliff-water shadow patches, overall pier/vegetation finish and marine composition still need work. Physical PSVR2 testing remains user-reported complete.
+
+## Playable integration
+
+Source 5cbef080 built successfully in 198.36 seconds, native exit 0, at `D:/SeaplaneVR-Builds/shallow-foam-1/archive/Windows`. Strict post-startup source/cook/stage/archive verification passes: 51 files, 2,425,332,373 bytes and 1,588 cooked package headers. Package receipt SHA256: e7c185d15493f871dcc592e78da34804cd55453871bbf278f69022e3c0198374.
+
+Diagnostic startup 7524 exited 0; its actual viewport was inspected and the current cockpit initialized seven switches and three handles without Error/Fatal log entries. Runtime executable SHA256 remains 0f773d4c030adb518eba70bfa73d6dbc92c64b42525fa413b470260d5cbde39a, identical to the reviewed controls baseline. Debug-camera text belongs to this diagnostic. No new played journey or stereo claim is made.
+
+Both launchers select the verified combined foam and caustics package. Both DryRun checks pass at pixel density 0.7 and MSAA 4 with no busy processes. Previous builds remain available. The verified art evidence ZIP has 251 records, 161,831,453 bytes, SHA256 cab6df7541374d59e64d8e6cb1ed9e2ab7e4e5845e7ae00ee76cfa68042e9ced. Package evidence ZIP: 1,347,978 bytes, SHA256 a29dd3d76126174108385752a4fb344c04e6e154d5e0ebe58aa2a5a149c84a3f. Authoring, game and build processes are closed at this checkpoint.
 
 ![Saved shoreline](after-shore.png)
 
