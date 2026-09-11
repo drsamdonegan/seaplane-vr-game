@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[A-Za-z0-9_-]{1,80}$')][string]$RunId,
     [Parameter(Mandatory=$true)][string]$EngineRoot,
+    [string]$ArchiveDirectory,
     [switch]$NoUba
 )
 Set-StrictMode -Version Latest
@@ -15,6 +16,10 @@ $directory=Join-Path $gameRoot "gates/journey-package/build-$RunId"
 Assert-JourneyEvidence (-not (Test-Path -LiteralPath $directory)) 'Build run already exists; preserve it'
 $null=New-Item -ItemType Directory -Path $directory
 $archive=Join-Path $directory 'archive'
+if ($ArchiveDirectory) {
+    Assert-JourneyEvidence ([IO.Path]::IsPathFullyQualified($ArchiveDirectory)) 'External archive must use an absolute path'
+    $archive=[IO.Path]::GetFullPath($ArchiveDirectory)
+}
 $manifestPath=Join-Path $directory 'build-process.json'
 $manifest=[ordered]@{ schema='journey-package-build-process-v1'; run_id=$RunId; result='FAIL';
     native_exit_code=$null; redirects_drained=$false; timed_out=$false; finalization_errors=@();

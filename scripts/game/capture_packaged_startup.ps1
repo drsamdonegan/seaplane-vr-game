@@ -10,7 +10,10 @@ $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $run=Join-Path $root ('gates/journey-package/'+$RunId)
 if(Test-Path -LiteralPath $run){throw 'Preserve prior runtime evidence'}
 if(@(Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.ProcessName -match '^(UnrealEditor|Blender|SeaplaneVR|UnrealBuildTool)'}).Count){throw 'GPU owner must be free'}
-$exe=Join-Path $root ('gates/journey-package/build-'+$BuildRun+'/archive/Windows/SeaplaneVR/Binaries/Win64/SeaplaneVR.exe')
+$receipt=Join-Path $root ('gates/journey-package/build-'+$BuildRun+'/package.json')
+$package=Get-Content -LiteralPath $receipt -Raw | ConvertFrom-Json
+if($package.result -ne 'PASS' -or [IO.Path]::GetFullPath($package.root) -ne $root){throw 'Successful package receipt for this project required'}
+$exe=Join-Path $package.archive 'SeaplaneVR/Binaries/Win64/SeaplaneVR.exe'
 if(-not(Test-Path -LiteralPath $exe)){throw 'Current package executable missing'}
 $null=New-Item -ItemType Directory -Path $run
 $shot=Join-Path $run 'startup.png'
