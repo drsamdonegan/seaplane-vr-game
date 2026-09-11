@@ -7,12 +7,13 @@ ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'artifacts/environment/cliff-mass-v26/CliffMass.blend'
 
 def main(revision=27):
-    assert revision in [27,29,31,35,38]
+    assert revision in [27,29,31,35,38,41,43]
     source=SOURCE if revision==27 else ROOT/f'artifacts/environment/cliff-mass-v{revision-1}/CliffMass.blend'
-    name='SM_CliffMass_OuterFront_R' if revision==38 else 'SM_CliffMass_Cave_L' if revision==27 else 'SM_CliffMass_Cave_R'
-    original='SM_NAV_OuterCliff_F_R_Previous' if revision==38 else 'SM_NAV_Cave_L' if revision==27 else 'SM_NAV_Cave_R'
+    if revision in [41,43]:source=ROOT/f'artifacts/environment/continuation/cliff-mass-v{revision-1}/CliffMass.blend'
+    name='SM_CliffMass_EntranceUpper' if revision in [41,43] else 'SM_CliffMass_OuterFront_R' if revision==38 else 'SM_CliffMass_Cave_L' if revision==27 else 'SM_CliffMass_Cave_R'
+    original='SM_NAV_EntranceCliffs_Previous' if revision in [41,43] else 'SM_NAV_OuterCliff_F_R_Previous' if revision==38 else 'SM_NAV_Cave_L' if revision==27 else 'SM_NAV_Cave_R'
     assert Path(bpy.data.filepath).resolve()==source.resolve() and not bpy.data.is_dirty
-    out=ROOT/f'artifacts/environment/cliff-mass-v{revision}';assert not out.exists()
+    out=ROOT/(f'artifacts/environment/continuation/cliff-mass-v{revision}' if revision in [41,43] else f'artifacts/environment/cliff-mass-v{revision}');assert not out.exists()
     prior=bpy.data.objects[name];old=bpy.data.objects[original];assert old.data.has_custom_normals and not prior.data.has_custom_normals
     bm=bmesh.new();bm.from_mesh(prior.data);bm.verts.ensure_lookup_table();bm.verts.index_update()
     boundary={v.index for e in bm.edges if e.is_boundary for v in e.verts};distance=np.full(len(bm.verts),np.inf);adj=[[] for v in bm.verts];queue=[]

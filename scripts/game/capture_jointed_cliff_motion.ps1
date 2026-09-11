@@ -1,10 +1,12 @@
 # Serial native cliff approach captures; sparse mono samples, not headset or continuous video proof.
-param([ValidateSet('jointed7-motion-1','jointed8-motion-1','jointed9-motion-1','jointed10-motion-1','jointed15-motion-1','jointed16-motion-1','jointed19-motion-1','jointed20-motion-1','jointed21-motion-1','jointed22-motion-1','jointed25-motion-1','jointed26-motion-1')][string]$RunId='jointed7-motion-1')
+param([ValidateSet('jointed7-motion-1','jointed8-motion-1','jointed9-motion-1','jointed10-motion-1','jointed15-motion-1','jointed16-motion-1','jointed19-motion-1','jointed20-motion-1','jointed21-motion-1','jointed22-motion-1','jointed25-motion-1','jointed26-motion-1','jointed28-motion-1')][string]$RunId='jointed7-motion-1')
 $Tool='environment_lighting_finish'
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $mcp=Join-Path $root 'unreal/SeaplaneVR/BuildScripts/Invoke-UnrealMcp.ps1'
-$dest=Join-Path $root ('gates/mcp/'+$RunId)
+$profile=Get-Content -LiteralPath (Join-Path $root 'scripts/game/continuous_cliff_native.json') -Raw|ConvertFrom-Json
+$storage=if($profile.motion_storage_root){$profile.motion_storage_root}else{Join-Path $root 'gates/mcp'}
+$dest=Join-Path $storage $RunId
 if(Test-Path -LiteralPath $dest){throw 'Fresh sequence required'}
 function Call-Native([string]$tool,$value){
     $reply=& $mcp -Toolset EditorToolset.EditorAppToolset -Tool $tool -ArgumentsJson ($value|ConvertTo-Json -Depth 15 -Compress)

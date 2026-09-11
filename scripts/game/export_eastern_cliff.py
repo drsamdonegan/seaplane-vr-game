@@ -4,7 +4,7 @@ import bpy,numpy as np,json,hashlib
 ROOT=Path(__file__).resolve().parents[2]
 
 def main(revision=8):
-    source=ROOT/('artifacts/environment/cliff-mass-v'+str(revision));out=source/'native-export'
+    source=ROOT/('artifacts/environment/continuation' if revision>=39 else 'artifacts/environment')/('cliff-mass-v'+str(revision));out=source/'native-export'
     assert Path(bpy.data.filepath).resolve()==(source/'CliffMass.blend').resolve() and not bpy.data.is_dirty
     manifest=json.loads((source/'manifest.json').read_text())
     assert not out.exists();name=manifest.get('candidate_object','SM_CliffMass_01');candidate=bpy.data.objects[name];m=candidate.data
