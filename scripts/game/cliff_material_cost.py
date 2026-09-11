@@ -44,6 +44,7 @@ def main(view_name,run_id,p,baseline,out,verifier=None,binding_callback=None):
     if submerged:r['scope']='Selected dry limestone versus the same material with underwater wetting and irradiance loss; geometry, water and all other scene state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     if marine:r['scope']='Existing marine-detail materials versus their revised wetting and depth response. Instances, geometry, water and all other scene state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     if bed:r['scope']='Existing coastal ground versus submerged mineral material layer. Water, geometry, collision and all other world state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
+    if p.get('cost_scope'):r['scope']=p['cost_scope']
     if p.get('cost_cvar'):
         S.require(p['cost_cvar']=={'name':'r.Shadow.MaxCSMResolution','candidate':4096,'previous':2048},'Declared shadow-resolution comparison')
         r['scope']='Three balanced 4096 versus 2048 dynamic cascaded shadow-map pairs. Camera, material bindings, lighting direction, geometry and collision held unchanged. Mono editor, not headset acceptance.'
