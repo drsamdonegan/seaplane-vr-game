@@ -79,11 +79,11 @@ def main(revision=1):
     result=dict(result='SOURCE_CANDIDATE',source=str(SOURCE.relative_to(ROOT)),source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),vertices=len(old),triangles=len(mesh.polygons),changed_vertices=int(np.count_nonzero(weights)),max_shift_m=float(np.linalg.norm(changed-old,axis=1).max()),unchanged_boundary=True,native_changed=False)
     (OUT/'manifest.json').write_text(json.dumps(result,indent=2)+'\n');return result
 
-def render(revision=1, review_suffix="", replaces_wall=False, context_objects=()):
+def render(revision=1, review_suffix="", replaces_wall=False, context_objects=(), baseline_object=None):
     global OUT
     OUT=ROOT/('artifacts/environment/cliff-mass-v'+str(revision))
     manifest=json.loads((OUT/'manifest.json').read_text())
-    s=bpy.context.scene;candidate=bpy.data.objects[manifest.get('candidate_object','SM_CliffMass_01')];wall=bpy.data.objects[manifest.get('original_object','SM_NAV_InteriorCliff_01')]
+    s=bpy.context.scene;candidate=bpy.data.objects[manifest.get('candidate_object','SM_CliffMass_01')];wall=bpy.data.objects[baseline_object or manifest.get('original_object','SM_NAV_InteriorCliff_01')]
     for o in s.objects:o.hide_render=True
     for name in context_objects:bpy.data.objects[name].hide_render=False
     wall.hide_render=False
@@ -102,6 +102,7 @@ def render(revision=1, review_suffix="", replaces_wall=False, context_objects=()
             cam.location=(0,end_y,1.8);cam.rotation_euler=(Vector((100*side,end_y-8.75,1.8))-cam.location).to_track_quat('-Z','Y').to_euler()
         if review_suffix.startswith('-terminal'):
             cam.location=(65*side,-395,2);cam.rotation_euler=(Vector((78*side,-347,5))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.lens=30
+            if revision in [28,29]:cam.location=(65,-370,2);cam.rotation_euler=(Vector((90,-309,6))-cam.location).to_track_quat('-Z','Y').to_euler()
     sun=bpy.data.objects.new('MassReviewSun',bpy.data.lights.new('MassReviewSun','SUN'));s.collection.objects.link(sun);sun.data.energy=3;sun.rotation_euler=Vector((.5,-.2,-.8)).to_track_quat('-Z','Y').to_euler()
     if revision==15 or (candidate.name.endswith('Cave_L') and review_suffix.endswith('-lit')):sun.rotation_euler=Vector((-.5,-.2,-.8)).to_track_quat('-Z','Y').to_euler()
     if review_suffix.startswith('-terminal'):sun.rotation_euler=Vector((.2,.4,-.8)).to_track_quat('-Z','Y').to_euler()
