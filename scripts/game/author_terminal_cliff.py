@@ -8,6 +8,120 @@ SOURCE=ROOT/'artifacts/environment/cliff-mass-v24/CliffMass.blend'
 def smooth(t):
     t=float(np.clip(t,0,1));return t*t*(3-2*t)
 
+def preserve_right_waterline(revision=30):
+    """Retain solid source23 footing below 2m; fade into source28 above 8m."""
+    assert revision==30
+    source=ROOT/'artifacts/environment/cliff-mass-v29/CliffMass.blend'
+    assert Path(bpy.data.filepath).resolve()==source.resolve() and not bpy.data.is_dirty
+    out=ROOT/f'artifacts/environment/cliff-mass-v{revision}';assert not out.exists()
+    prior=bpy.data.objects['SM_CliffMass_Cave_R'];m=prior.data
+    comparison=ROOT/'artifacts/environment/cliff-mass-v28/shape-comparison.npz'
+    data=np.load(comparison);original=data['before'];sculpt=data['after']
+    current=np.array([v.co[:] for v in m.vertices])
+    assert np.array_equal(current.astype(np.float32),sculpt.astype(np.float32))
+    t=np.clip((original[:,2]-2)/6,0,1);weight=t*t*(3-2*t)
+    after=original+(sculpt-original)*weight[:,None]
+    boundary=data['boundary'];low=original[:,2]<=2;upper=original[:,2]>=8;inner=original[:,1]>=-235
+    assert np.array_equal(after[low],original[low]) and np.array_equal(after[upper],sculpt[upper])
+    assert np.array_equal(after[:,2],original[:,2]) and np.array_equal(after[boundary],original[boundary])
+    assert np.array_equal(after[inner],original[inner])
+    prior.name='SM_CliffMass_Cave_R_Previous';o=prior.copy();o.data=m.copy();o.name='SM_CliffMass_Cave_R';bpy.context.scene.collection.objects.link(o);m=o.data
+    m.vertices.foreach_set('co',after.ravel())
+    for name in ['custom_normal','sharp_edge']:
+        attr=m.attributes.get(name)
+        if attr:m.attributes.remove(attr)
+    for f in m.polygons:f.use_smooth=True
+    m.update();bm=bmesh.new();bm.from_mesh(m)
+    assert all(e.is_manifold or e.is_boundary for e in bm.edges)
+    assert all(f.calc_area()>1e-10 for f in bm.faces)
+    bm.free()
+    out.mkdir();np.savez_compressed(out/'shape-comparison.npz',before=current,after=after,original=original,boundary=boundary,weights=weight)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/'CliffMass.blend'))
+    result=dict(result='SOURCE_CANDIDATE',original_object=prior.name,candidate_object=o.name,triangles=len(m.polygons),vertices=len(m.vertices),uv_channels=len(m.uv_layers),boundary_vertices=len(boundary),low_original_vertices=int(low.sum()),upper_sculpt_vertices=int(upper.sum()),inner_preserved_vertices=int(inner.sum()),all_heights_preserved=True,boundary_positions_preserved=True,source=str(source.relative_to(ROOT)),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),comparison_sha256=hashlib.sha256(comparison.read_bytes()).hexdigest(),scope='Preserve original right rock mass through 2m above water; smooth transition to corrected terminal at8m. Geometry and UV topology unchanged; boundary normals and actual Unreal contact review still required.')
+    (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n');return result
+
+def lower_right_projection(revision=32):
+    """Lower the ray-identified thin apron locally, retaining source29's wall."""
+    assert revision in [32,34]
+    source=ROOT/'artifacts/environment/cliff-mass-v29/CliffMass.blend'
+    assert Path(bpy.data.filepath).resolve()==source.resolve() and not bpy.data.is_dirty
+    out=ROOT/f'artifacts/environment/cliff-mass-v{revision}';assert not out.exists()
+    prior=bpy.data.objects['SM_CliffMass_Cave_R'];before=np.array([v.co[:] for v in prior.data.vertices]);after=before.copy()
+    distance=np.sqrt(((before[:,0]-44)/17)**2+((before[:,1]+302)/17)**2)
+    t=np.clip(distance,0,1);radial=1-t*t*(3-2*t)
+    t=np.clip((np.abs(before[:,2]-1)-3)/4,0,1);height=1-t*t*(3-2*t)
+    if revision==34:
+        # A4m displacement requires a wider lower transition to keep the
+        # vertical mapping monotonic; source32's4m fade allowed a negative
+        # vertical derivative and rotated293 face normals beyond90degrees.
+        low=np.clip((before[:,2]+12)/10,0,1);high=np.clip((before[:,2]-4)/4,0,1)
+        height=low*low*(3-2*low)*(1-high*high*(3-2*high))
+    weight=radial*height;after[:,2]-=4*weight
+    bm=bmesh.new();bm.from_mesh(prior.data);bm.verts.ensure_lookup_table();bm.verts.index_update()
+    boundary=np.array(sorted({v.index for e in bm.edges if e.is_boundary for v in e.verts}));bm.free()
+    assert np.array_equal(after[boundary],before[boundary]),'Local correction must not reach any adjoining boundary'
+    assert np.array_equal(after[:,:2],before[:,:2]) and np.array_equal(after[weight==0],before[weight==0])
+    assert np.isfinite(after).all()
+    prior.name='SM_CliffMass_Cave_R_Previous';o=prior.copy();o.data=prior.data.copy();o.name='SM_CliffMass_Cave_R';bpy.context.scene.collection.objects.link(o);m=o.data
+    m.vertices.foreach_set('co',after.ravel())
+    for name in ['custom_normal','sharp_edge']:
+        attr=m.attributes.get(name)
+        if attr:m.attributes.remove(attr)
+    for f in m.polygons:f.use_smooth=True
+    m.update();bm=bmesh.new();bm.from_mesh(m)
+    assert all(e.is_manifold or e.is_boundary for e in bm.edges) and all(f.calc_area()>1e-10 for f in bm.faces)
+    bm.free()
+    faces=np.array([f.vertices[:] for f in m.polygons]);a=before[faces];b=after[faces]
+    before_normal=np.cross(a[:,1]-a[:,0],a[:,2]-a[:,0]);after_normal=np.cross(b[:,1]-b[:,0],b[:,2]-b[:,0])
+    reversed_faces=int(np.count_nonzero(np.einsum('ij,ij->i',before_normal,after_normal)<0))
+    orientation_disagreements=None
+    if revision==34:
+        centre=a.mean(axis=1);dx=centre[:,0]-44;dy=centre[:,1]+302;r=np.sqrt(dx*dx+dy*dy)/17
+        rr=np.clip(r,0,1);rad=1-rr*rr*(3-2*rr)
+        lo=np.clip((centre[:,2]+12)/10,0,1);hi=np.clip((centre[:,2]-4)/4,0,1)
+        l=lo*lo*(3-2*lo);h=1-hi*hi*(3-2*hi);height=l*h
+        gz=1-4*rad*(6*lo*(1-lo)/10*h-l*6*hi*(1-hi)/4)
+        gx=24*height*(1-rr)*dx/(17*17);gy=24*height*(1-rr)*dy/(17*17)
+        assert gz.min()>=.4-1e-12,'Monotonic vertical deformation'
+        # Compare against the analytically transformed normal, not the old
+        # direction: a valid shear can turn an oblique face beyond90degrees.
+        expected=np.column_stack((gz*before_normal[:,0]-gx*before_normal[:,2],gz*before_normal[:,1]-gy*before_normal[:,2],before_normal[:,2]))
+        # One pre-existing needle triangle crosses the curved deformation
+        # between its three samples. Correct only its sampled Z coordinates
+        # by centimetres, then recheck every shared neighbouring triangle.
+        sample_repairs=[]
+        for attempt in range(6):
+            dots=np.einsum('ij,ij->i',expected,after_normal);failed=np.flatnonzero(dots<=0)
+            if not len(failed):break
+            for fi in failed:
+                options=[];target=.5*float(expected[fi]@expected[fi])
+                for corner,vi in enumerate(faces[fi]):
+                    if vi in boundary or weight[vi]==0:continue
+                    trial=b[fi].copy();trial[corner,2]+=.001
+                    slope=(np.cross(trial[1]-trial[0],trial[2]-trial[0])@expected[fi]-dots[fi])/.001
+                    if abs(slope)>1e-12:options.append(((target-dots[fi])/slope,int(vi)))
+                assert options,'Repairable local triangle sample'
+                delta,vi=min(options,key=lambda x:abs(x[0]));assert abs(delta)<.05,'Bounded centimetre sample correction'
+                after[vi,2]+=delta;sample_repairs.append(dict(vertex=vi,delta_z_m=float(delta)))
+            b=after[faces];after_normal=np.cross(b[:,1]-b[:,0],b[:,2]-b[:,0])
+        orientation_disagreements=int(np.count_nonzero(np.einsum('ij,ij->i',expected,after_normal)<=0))
+        if orientation_disagreements:
+            failed=np.flatnonzero(np.einsum('ij,ij->i',expected,after_normal)<=0)
+            diagnostic=dict(faces=failed.tolist(),before=a[failed].tolist(),after=b[failed].tolist(),expected_normals=expected[failed].tolist(),actual_normals=after_normal[failed].tolist())
+            (ROOT/'.runtime_logs/right34-orientation-diagnosis.json').write_text(json.dumps(diagnostic,indent=2)+'\n')
+        assert orientation_disagreements==0,'Triangle orientation disagrees with invertible deformation'
+        m.vertices.foreach_set('co',after.ravel());m.update()
+        assert np.array_equal(after[boundary],before[boundary]) and np.array_equal(after[:,:2],before[:,:2])
+    out.mkdir();np.savez_compressed(out/'shape-comparison.npz',before=before,after=after,boundary=boundary,weights=weight)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/'CliffMass.blend'))
+    result=dict(result='SOURCE_CANDIDATE',original_object=prior.name,candidate_object=o.name,triangles=len(m.polygons),vertices=len(m.vertices),uv_channels=len(m.uv_layers),boundary_vertices=len(boundary),boundary_positions_preserved=True,xy_preserved=True,changed_vertices=int(np.count_nonzero(weight)),maximum_lowering_m=float((before[:,2]-after[:,2]).max()),source=str(source.relative_to(ROOT)),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),diagnosis='gates/cliff-continuous/right29-waterline-picks.json',scope='Lower only the identified thin waterline apron in a17m horizontal radius around(44,-302), with4m maximum lowering and a vertical fade outside-2..4m to zero at-6/8m. Preserve all boundary vertices and all X/Y coordinates. Native waterline and collision review required.')
+    result['reversed_faces']=reversed_faces
+    result['reversed_faces_metric']='Count of face normals rotated beyond90degrees from their prior direction; not by itself an inversion test.'
+    result['orientation_disagreements']=orientation_disagreements
+    if revision==34:result['sample_repairs']=sample_repairs
+    if revision==34:result['scope']='Lower identified thin apron locally, same17m radius and4m maximum, with a10m lower transition from-12m to-2m and4m upper transition4..8m. Analytic vertical derivative>=0.4 and every triangle agrees with the transformed normal. All boundary vertices and X/Y fixed. Native contact/collision review required.'
+    (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n');return result
+
 def main(revision=25):
     assert revision in [25,26,28]
     right=revision==28;source=ROOT/'artifacts/environment/cliff-mass-v23/CliffMass.blend' if right else SOURCE

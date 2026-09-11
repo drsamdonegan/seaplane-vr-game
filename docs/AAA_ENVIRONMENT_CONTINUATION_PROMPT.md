@@ -4,6 +4,8 @@ Paste this prompt into a new chat opened in `C:/Users/User/Desktop/seaplane-vr-g
 
 ## User amendment — 2026-09-10
 
+After finishing the limestone cliffs, prioritize the shallow water: match the references' lovely clear, teal and deep-blue colours with smooth depth gradients, appropriate salt-water froth, waves and foam, and visible seaweed, coral and rocks beneath the surface. Keep the sheltered lagoon character and usable aircraft routes.
+
 The user also requests a smaller overall lagoon, closer to the references' cosy enclosure. Reduce the horizontal extent of the cove coherently, bringing its surrounding limestone walls closer while retaining substantial cliff heights, full-sized aircraft and a usable beach-to-pier-to-plane journey. Carry terrain, shoreline, vegetation contacts and matching collision together; validate departure and return clearance in the revised layout. Dimensions may change under this explicit authorization.
 
 The user reports that physical PSVR2 testing is complete and instructs the agent to ignore that dependency for this work. Record it as user-reported acceptance, without inventing measured frame times or memory figures. Do not request or repeat headset tests as a prerequisite for fixing the cliffs.

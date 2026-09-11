@@ -7,8 +7,8 @@ ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'artifacts/environment/cliff-mass-v26/CliffMass.blend'
 
 def main(revision=27):
-    assert revision in [27,29]
-    source=SOURCE if revision==27 else ROOT/'artifacts/environment/cliff-mass-v28/CliffMass.blend'
+    assert revision in [27,29,31,35]
+    source=SOURCE if revision==27 else ROOT/f'artifacts/environment/cliff-mass-v{revision-1}/CliffMass.blend'
     name='SM_CliffMass_Cave_L' if revision==27 else 'SM_CliffMass_Cave_R'
     original='SM_NAV_Cave_L' if revision==27 else 'SM_NAV_Cave_R'
     assert Path(bpy.data.filepath).resolve()==source.resolve() and not bpy.data.is_dirty

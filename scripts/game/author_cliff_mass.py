@@ -102,7 +102,7 @@ def render(revision=1, review_suffix="", replaces_wall=False, context_objects=()
             cam.location=(0,end_y,1.8);cam.rotation_euler=(Vector((100*side,end_y-8.75,1.8))-cam.location).to_track_quat('-Z','Y').to_euler()
         if review_suffix.startswith('-terminal'):
             cam.location=(65*side,-395,2);cam.rotation_euler=(Vector((78*side,-347,5))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.lens=30
-            if revision in [28,29]:cam.location=(65,-370,2);cam.rotation_euler=(Vector((90,-309,6))-cam.location).to_track_quat('-Z','Y').to_euler()
+            if revision in [28,29,30,31,32,34,35]:cam.location=(65,-370,2);cam.rotation_euler=(Vector((90,-309,6))-cam.location).to_track_quat('-Z','Y').to_euler()
     sun=bpy.data.objects.new('MassReviewSun',bpy.data.lights.new('MassReviewSun','SUN'));s.collection.objects.link(sun);sun.data.energy=3;sun.rotation_euler=Vector((.5,-.2,-.8)).to_track_quat('-Z','Y').to_euler()
     if revision==15 or (candidate.name.endswith('Cave_L') and review_suffix.endswith('-lit')):sun.rotation_euler=Vector((-.5,-.2,-.8)).to_track_quat('-Z','Y').to_euler()
     if review_suffix.startswith('-terminal'):sun.rotation_euler=Vector((.2,.4,-.8)).to_track_quat('-Z','Y').to_euler()
