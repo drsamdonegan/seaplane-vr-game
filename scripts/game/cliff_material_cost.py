@@ -15,12 +15,13 @@ def camera_row(value):
 
 
 def main(view_name,run_id,p,baseline,out,verifier=None,binding_callback=None):
+    caustics=p.get('cost_subject')=='shallow_caustics'
     water=p.get('cost_subject')=='shallow_water'
     benthos=p.get('cost_subject')=='shallow_benthos'
     submerged=p.get('cost_subject')=='submerged_limestone'
     marine=p.get('cost_subject')=='submerged_benthos_material'
     bed=p.get('cost_subject')=='submerged_bed'
-    pattern=('bed[0-9]+-cost-' if bed else 'submerged-benthos[0-9]+-cost-' if marine else 'submerged-rock[0-9]+-cost-' if submerged else 'benthos[0-9]+-cost-' if benthos else 'shallow[0-9]+-cost-' if water else 'cliff-material(?:[35679]|11|13)-cost-')+view_name+'-[0-9]+'
+    pattern=('caustics[0-9]+-cost-' if caustics else 'bed[0-9]+-cost-' if bed else 'submerged-benthos[0-9]+-cost-' if marine else 'submerged-rock[0-9]+-cost-' if submerged else 'benthos[0-9]+-cost-' if benthos else 'shallow[0-9]+-cost-' if water else 'cliff-material(?:[35679]|11|13)-cost-')+view_name+'-[0-9]+'
     S.require(view_name in ['beach','close'] and re.fullmatch(pattern,run_id),'Bounded held-view material cost')
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cliff timing is active')
     pins=S.read(ROOT/p['baseline']/'result.json')['packages'];S.require(p['stage']=='PREVIEW','Measure the unsaved cliff preview')
@@ -38,6 +39,7 @@ def main(view_name,run_id,p,baseline,out,verifier=None,binding_callback=None):
     r=dict(result='RUNNING',pid=os.getpid(),view=view_name,scope='Previous cliff material versus the candidate limestone material; geometry and collision unchanged. All other world state and held camera identical. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_cvars=cvars,stages=[],events=[],samples=[],AAA_accepted=False)
     state=dict(active=True,out=out,receipt=r,handle=None,started=time.perf_counter(),stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,in_tick=False);setattr(U,KEY,state)
     if water:r['scope']='Original water versus reviewed shallow-water colour and opacity; existing waves, geometry and physics unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
+    if caustics:r['scope']='Submerged sunlight caustic function versus original sunlight. Sun intensity/direction, materials, instances, geometry and water unchanged. Three balanced mono editor comparisons; not headset acceptance.'
     if benthos:r['scope']='New submerged instanced decoration visible versus hidden; all other world and shader state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     if submerged:r['scope']='Selected dry limestone versus the same material with underwater wetting and irradiance loss; geometry, water and all other scene state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     if marine:r['scope']='Existing marine-detail materials versus their revised wetting and depth response. Instances, geometry, water and all other scene state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
