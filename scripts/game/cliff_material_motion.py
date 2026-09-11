@@ -11,7 +11,7 @@ def camera(value):
     p,r=value;return [p.x,p.y,p.z,r.pitch,r.yaw,r.roll]
 
 def main(mode,run_id,profile=None,verifier=None):
-    allowed=run_id in ['froth2-motion-1','dressing2-motion-1','shallow5-motion-1','caustics1-motion-1','dressing1-motion-1','water-contact1-motion-1','sediment1-motion-1','bed2-motion-1','shallow2-motion-1','shallow3-motion-1','shallow4-motion-1','submerged-rock1-motion-1','cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1','cliff-material13-motion-1']
+    allowed=run_id in ['froth2-motion-1','dressing2-motion-1','shallow5-motion-1','caustics1-motion-1','dressing1-motion-1','water-contact1-motion-1','sediment1-motion-1','bed2-motion-1','shallow2-motion-1','shallow3-motion-1','shallow4-motion-1','submerged-rock1-motion-1','cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1','cliff-material13-motion-1','cliff-material14-motion-1']
     allowed=allowed or run_id=='pier-weather1-motion-1'
     S.require(mode in ['START','STATUS','CANCEL'] and allowed,'One finite material approach review')
     state=getattr(U,KEY,{})

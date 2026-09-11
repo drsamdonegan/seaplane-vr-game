@@ -11,7 +11,7 @@ def camera(value):
     p,r=value;return [p.x,p.y,p.z,r.pitch,r.yaw,r.roll]
 
 def main(mode,run_id):
-    S.require(mode in ['START','STATUS','CANCEL'] and run_id in ['jointed7-motion-1','jointed8-motion-1','jointed9-motion-1','jointed10-motion-1','jointed15-motion-1','jointed16-motion-1','jointed19-motion-1','jointed20-motion-1','jointed21-motion-1','jointed22-motion-1','jointed25-motion-1','jointed26-motion-1','jointed28-motion-1','jointed30-motion-1','jointed31-motion-1','jointed32-motion-1','jointed33-motion-1','jointed34-motion-1','jointed36-motion-1'],'One final cliff approach review per selected source')
+    S.require(mode in ['START','STATUS','CANCEL'] and run_id in ['jointed7-motion-1','jointed8-motion-1','jointed9-motion-1','jointed10-motion-1','jointed15-motion-1','jointed16-motion-1','jointed19-motion-1','jointed20-motion-1','jointed21-motion-1','jointed22-motion-1','jointed25-motion-1','jointed26-motion-1','jointed28-motion-1','jointed30-motion-1','jointed31-motion-1','jointed32-motion-1','jointed33-motion-1','jointed34-motion-1','jointed36-motion-1','jointed38-motion-1'],'One final cliff approach review per selected source')
     state=getattr(U,KEY,{})
     if mode!='START':
         S.require(state and state['run_id']==run_id,'Known motion session')

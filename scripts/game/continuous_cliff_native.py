@@ -76,6 +76,16 @@ def verify(p,baseline):
     S.compare_world(normal,baseline,N.C)
     return observed
 def main(mode,run_id):
+    if mode=='CONTACT_INSPECT':
+        p=S.read(PROFILE);out=Path(p['native_evidence_storage_root'])/run_id;S.require(not out.exists(),'Fresh contact evidence');out.mkdir(parents=True)
+        baseline=json.loads(gzip.decompress((BASE/'world-after.json.gz').read_bytes()));before=verify(p,baseline);packages=A.packages();dirty=O.dirty_package_names(U)
+        r=dict(result='FAIL',pid=os.getpid())
+        try:
+            module('_pier_cliff_contacts','inspect_pier_cliff_contact.py').main(__import__('types').SimpleNamespace(S=S,ROOT=ROOT),p,r,out)
+            S.compare_world(verify(p,baseline),before,N.C);S.require(A.packages()==packages and O.dirty_package_names(U)==dirty,'Read-only contact inspection')
+            r['result']='PIER_CLIFF_CONTACT_INSPECTION_PASS'
+        except Exception as e:r.update(error=str(e),traceback=traceback.format_exc())
+        F.write(out/'result.json',r);S.require(r['result']!='FAIL',r.get('error','Contact inspection'));return json.dumps(dict(result=r['result'],receipt=str(out/'result.json')))
     if S.read(PROFILE).get('parts'):
         return module('_connected_cliff_native','connected_cliff_native.py').main(__import__('types').SimpleNamespace(A=A,S=S,N=N,O=O,F=F,B=B,ROOT=ROOT,PROFILE=PROFILE,DEST=DEST,REV=REV,module=module),mode,run_id)
     S.require(mode in ['IDENTIFY','INSPECT','IMPORT','READ','PREVIEW','CHECK','COLLISION_INSPECT','COLLISION_BIND','COLLISION_READ','COLLISION_CHECK','SAVE','AUDIT','COST_BEACH','COST_CLOSE','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
@@ -103,11 +113,11 @@ def main(mode,run_id):
             F.write(out/'result.json',r)
             return json.dumps(dict(result=r['result'],pid=r['pid'],receipt=str(out/'result.json')))
         if mode in ['COST_BEACH','COST_CLOSE']:
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34,35,36] and p.get('visual_selected'),'Reviewed jointed face required')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34,35,36,38] and p.get('visual_selected'),'Reviewed jointed face required')
             return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
         if mode.startswith('COLLISION_'):
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34,35,36],'Reviewed jointed face only')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34,35,36,38],'Reviewed jointed face only')
             collision_operation(mode,p,r,out)
         elif mode=='SAVE':
             S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')

@@ -51,5 +51,34 @@ def operation(B,mode,p,r,out):
             ('taxi',[6275.5,-15570,1000],[0,-14000,1000],[700,650,500],'PhysicsActor')]:
             observed=Q.hit_record(U,U.SystemLibrary.box_trace_single_by_profile(world,U.Vector(*start),U.Vector(*end),U.Vector(*size),U.Rotator(),U.Name(profile),False,ignored,U.DrawDebugTrace.NONE,False))
             S.require(not observed['blocking_hit'],'Added face obstructs '+name);r['routes'].append(dict(name=name,hit=observed))
+        if p.get('collision_context_ids'):
+            context=[U.load_object(None,S.MAP+'.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_'+str(i)) for i in p['collision_context_ids']]
+            S.require(all(context),'Known backing collision owners')
+            ignored_context=[a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if a not in [actor]+context]
+            r['backing_context']=[];failures=[];known=None
+            if p.get('backing_contact_evidence'):
+                record=p['backing_contact_evidence'];file=B.ROOT/record['path']
+                S.require(S.sha(file)==record['sha256'],'Pinned native visible-slope contact evidence')
+                known=S.read(file);S.require(known['result']=='PIER_CLIFF_CONTACT_INSPECTION_PASS','Native render-buffer contact inspection')
+            for profile in ['Pawn','PhysicsActor']:
+                for expected in manifest['rays']:
+                    if not expected['blocking_hit']:continue
+                    hit=Q.hit_record(U,U.SystemLibrary.line_trace_single_by_profile(world,U.Vector(*expected['start']),U.Vector(*expected['end']),U.Name(profile),False,ignored_context,U.DrawDebugTrace.NONE,False))
+                    error=math.dist(hit['impact_point_cm'],expected['point_cm']) if hit['blocking_hit'] else None
+                    valid=hit['blocking_hit'] and error<.25
+                    row=dict(profile=profile,angle=expected['angle'],height_m=expected['height_m'],error_cm=error,hit=hit,agrees=valid,acceptance='candidate_surface')
+                    if not valid and known and hit['blocking_hit']:
+                        visible=[v for v in known['render_contacts'] if v['angle']==expected['angle'] and v['height_m']==expected['height_m'] and v['point_cm'] and v['actor_id']!=354]
+                        prior=[v for v in known['collision_contacts'] if v['profile']==profile and v['height_m']==expected['height_m'] and v['actor']==hit['actor']]
+                        if visible and len(prior)==1:
+                            surface=min(visible,key=lambda v:v['t'])
+                            # The untouched slope is visibly ahead of the new face.
+                            # Preserve its measured baseline query/vehicle surface;
+                            # do not call its existing vehicle approximation exact.
+                            valid=math.dist(hit['impact_point_cm'],prior[0]['point_cm'])<.002 and math.dist(expected['start'],surface['point_cm'])<math.dist(expected['start'],expected['point_cm'])
+                            row.update(agrees=valid,acceptance='unchanged_visible_backing',visible_actor=surface['actor_id'],visible_error_cm=math.dist(hit['impact_point_cm'],surface['point_cm']))
+                    r['backing_context'].append(row)
+                    if not valid:failures.append(row)
+            S.require(not failures,'Backing collision precedes the visible replacement at '+str(len(failures))+' sampled rays')
         p['collision_verified']=True
         r['collision_scope']=str(len(r['rays']))+' native ray comparisons, including misses, and four isolated candidate-collider route sweeps. Other world/collision independently preserved; not a played or stereo journey.'

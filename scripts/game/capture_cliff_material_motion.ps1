@@ -1,5 +1,5 @@
 # Serial native cliff approach captures; sparse mono samples, not headset or continuous video proof.
-param([ValidateSet('cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1','cliff-material13-motion-1')][string]$RunId='cliff-material3-motion-1')
+param([ValidateSet('cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1','cliff-material13-motion-1','cliff-material14-motion-1')][string]$RunId='cliff-material3-motion-1')
 $Tool='environment_lighting_finish'
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))

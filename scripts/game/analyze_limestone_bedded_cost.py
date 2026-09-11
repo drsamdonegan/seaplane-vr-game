@@ -33,5 +33,5 @@ def main(revision=7,output='gates/cliff-continuous/material-cost.json',evidence_
 
 if __name__=='__main__':
     import argparse
-    parser=argparse.ArgumentParser();parser.add_argument('--revision',type=int,choices=[7,9,11,13],default=7);parser.add_argument('--output',default='gates/cliff-continuous/material-cost.json');parser.add_argument('--evidence-root',default='gates/mcp');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--revision',type=int,choices=[7,9,11,13,14],default=7);parser.add_argument('--output',default='gates/cliff-continuous/material-cost.json');parser.add_argument('--evidence-root',default='gates/mcp');args=parser.parse_args()
     main(args.revision,args.output,args.evidence_root)
