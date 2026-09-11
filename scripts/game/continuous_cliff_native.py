@@ -92,11 +92,11 @@ def main(mode,run_id):
             F.write(out/'result.json',r)
             return json.dumps(dict(result=r['result'],pid=r['pid'],receipt=str(out/'result.json')))
         if mode in ['COST_BEACH','COST_CLOSE']:
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25] and p.get('visual_selected'),'Reviewed jointed face required')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26] and p.get('visual_selected'),'Reviewed jointed face required')
             return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
         if mode.startswith('COLLISION_'):
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25],'Reviewed jointed face only')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26],'Reviewed jointed face only')
             collision_operation(mode,p,r,out)
         elif mode=='SAVE':
             S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')
@@ -132,7 +132,13 @@ def main(mode,run_id):
         elif mode=='READ':
             S.require(p['stage'] in ['IMPORTED','PREVIEW','SAVED'],'Read imported or verified scene candidate')
             mesh=U.load_asset(PATH);L=module('_bedding_read','cliff_lightmap_lods_native.py')
-            r['readback']=L.read_lod(mesh,0,out,S,F,sub.get_num_uv_channels(mesh,0));r['readback']['uv_channels']=sub.get_num_uv_channels(mesh,0);p['readback']=str(out.relative_to(ROOT))
+            read_out=out
+            if p.get('readback_storage_root'):
+                storage=Path(p['readback_storage_root']);S.require(storage.is_absolute(),'Absolute readback storage root')
+                read_out=storage/run_id;S.require(not read_out.exists(),'Preserve external readback evidence');read_out.mkdir(parents=True)
+            r['readback']=L.read_lod(mesh,0,read_out,S,F,sub.get_num_uv_channels(mesh,0));r['readback']['uv_channels']=sub.get_num_uv_channels(mesh,0)
+            if read_out!=out:r['readback']['directory']=str(read_out)
+            p['readback']=str(out.relative_to(ROOT))
         elif mode=='PREVIEW':
             S.require(p['stage']=='IMPORTED' and p.get('transport_verified'),'Verified transport required')
             if p.get('replacement_actor'):

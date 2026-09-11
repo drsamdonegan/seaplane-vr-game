@@ -1,25 +1,23 @@
 {
-  "name": "SM_CliffMass_Cave_R",
+  "name": "SM_CliffMass_OuterFront_R",
   "original_ids": [
-    218,
-    122,
-    123,
-    124,
-    125,
-    126
+    232,
+    261,
+    262,
+    263
   ],
   "replace_original_sectors": true,
   "existing_collision_roles": true,
   "collision_role_ids": [
-    151,
-    185
+    165,
+    198
   ],
   "material": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V9/MI_CliffFront",
   "collision_angle_range": [
-    -88,
-    -56
+    -89,
+    -65
   ],
-  "collision_length_cm": 30000,
+  "collision_length_cm": 38000,
   "collision_heights_m": [
     -2,
     0.5,
@@ -32,81 +30,80 @@
     30,
     35
   ],
-  "replacement_actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_357",
-  "replacement_tag": true,
   "collision_seaward": {
     "x_stations_cm": [
-      2000,
-      10000,
-      21
+      8200,
+      22300,
+      29
     ],
-    "start_y_cm": 23000,
-    "length_cm": 14000,
+    "start_y_cm": 24500,
+    "length_cm": 18000,
     "heights_m": [
       -2,
       0.5,
       2,
-      4,
-      6,
-      8,
+      5,
       10,
-      12
+      15,
+      20,
+      25,
+      30,
+      35
     ]
   },
-  "cost_view_manifest": "gates/cliff-continuous/right29-views.json",
+  "stage": "SAVED",
+  "revision": 26,
+  "source_directory": "artifacts/environment/cliff-mass-v38/native-export",
+  "baseline": "gates/mcp/right35-fresh-close-1",
+  "protected_receipt": "gates/mcp/right35-fresh-close-1/result.json",
+  "user_authorization": "Continue realistic limestone cliffs and compact lagoon under amended brief; native preview is reversible and not completion.",
+  "readback": "gates\\mcp\\upper38-fresh-read-1",
+  "transport_verified": true,
+  "transport_receipt": "gates/cliff-continuous/upper38-native-verification.json",
+  "visual_selected": true,
+  "cost_view_manifest": "gates/cliff-continuous/upper38-views.json",
   "cost_view_names": {
     "beach": "beach",
-    "close": "terminal-front"
+    "close": "outer-front"
   },
   "motion_path_cm": [
     [
-      0,
-      12500,
-      180
+      9500,
+      20000,
+      250
     ],
     [
-      4550,
-      20200,
-      200
+      19000,
+      20000,
+      250
     ]
   ],
   "motion_rotation_start": [
-    0,
-    5,
+    8,
+    -70,
     0
   ],
   "motion_rotation_end": [
-    4.953995155051033,
-    -67.71441235316725,
+    8,
+    -110,
     0
   ],
-  "stage": "SAVED",
-  "revision": 25,
-  "source_directory": "artifacts/environment/cliff-mass-v35/native-export",
-  "baseline": "gates/mcp/right31-close-1",
-  "protected_receipt": "gates/mcp/right31-close-1/result.json",
-  "user_authorization": "User-authorized limestone correction; source35 preserves source29 terminal shaping and locally lowers the identified thin waterline apron. Preserve saved left27, compact lagoon and all aircraft/control contracts. Actual Unreal review required.",
-  "readback": "gates\\mcp\\right35-fresh-read-1",
-  "transport_verified": true,
-  "transport_receipt": "gates/cliff-continuous/right35-native-verification.json",
-  "collision_rays": "gates/cliff-continuous/eastern-collision-rays25.json",
-  "visual_selected": true,
   "original_collision_meshes": {
-    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_151.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V19/SM_CliffMass_Cave_R.SM_CliffMass_Cave_R",
-    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_185.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V19/SM_CliffMass_Cave_R.SM_CliffMass_Cave_R"
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_165.StaticMeshComponent0": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLQ_SM_NAV_OuterCliff_F_R.COLQ_SM_NAV_OuterCliff_F_R",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_198.StaticMeshComponent0": "/Game/SeaplaneVR/Island/NavRuntime_V1/COLV_SM_NAV_OuterCliff_F_R.COLV_SM_NAV_OuterCliff_F_R"
   },
   "collision_inspected": true,
+  "collision_rays": "gates/cliff-continuous/eastern-collision-rays26.json",
   "collision_ready": true,
   "collision_verified": true,
   "cost_verified": true,
-  "cost_verdict": "Two finite paired mono measurement rounds reviewed; incremental cost remains inconclusive because candidate and baseline vary substantially. No speed-up, negligible-cost or headset-budget claim. Existing whole-scene performance remains unresolved.",
+  "cost_verdict": "Finite balanced measurement campaign completed and reviewed; incremental GPU cost is inconclusive because equivalent stages vary substantially. Close candidate32.13\u201335.54ms; whole-scene performance remains unresolved. Intermediate visual improvement only, not PSVR2 budget acceptance.",
   "cost_receipts": [
-    "gates/cliff-continuous/jointed25-cost.json",
-    "gates/cliff-continuous/jointed25-cost-beach2-close2.json"
+    "gates/cliff-continuous/jointed26-cost.json"
   ],
   "motion_reviewed": true,
-  "motion_scope": "Five of23 sparse native camera samples viewed:000,006,012,018,022. No continuous video, played traversal or stereo claim.",
-  "save_pid": 5672,
+  "motion_scope": "Five of22 sparse mono editor-camera samples inspected:000/005/010/015/021. Continuous face and water contact across changing angles; no played traversal, continuous video or stereo acceptance.",
+  "save_pid": 11196,
   "saved_packages": {
     "Generated/Island/Cinematics/LS_Island_Walkthrough_AAA.uasset": "d00cea5d27e35516b73ff0a5f10fb1f09794597d642439134218330f0467192c",
     "Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_00.uasset": "03f0919ff17e91926d4aa9058c67aeb14d2d1f66a3587729e225368026abcdab",
@@ -948,6 +945,7 @@
     "SeaplaneVR/Environment/ContinuousCliff_V21/SM_CliffMass_Cave_L.uasset": "08c5cff0c46ae9bfc834b32589ed5470cad1f2cd5258413efb5ed299023f8869",
     "SeaplaneVR/Environment/ContinuousCliff_V22/SM_CliffMass_Cave_L.uasset": "381f71831ca6a4c311c158bb4d248960f05f45f18978c74b4f303ba2f6d132a2",
     "SeaplaneVR/Environment/ContinuousCliff_V25/SM_CliffMass_Cave_R.uasset": "7bb2c574af8658c3d2b36b909d67a6fa6f3540a57c8e996aa92a9ec05c455913",
+    "SeaplaneVR/Environment/ContinuousCliff_V26/SM_CliffMass_OuterFront_R.uasset": "4c5b33704a5c5996efda50fd6369f310bf45ef4ae756c45fdce660a4f68514b6",
     "SeaplaneVR/Environment/ContinuousCliff_V7/SM_ContinuousCliff_02B.uasset": "b10d773c92b1a87c7c3384c3b2b3dbf05c516b49e5db64783451bdce28a7d1e7",
     "SeaplaneVR/Environment/ContinuousCliff_V8/SM_ContinuousCliff_02B.uasset": "4fe4a7e24a43a7346ddb8c4eb5563c205f10ab852897f2a5391d0db7822d85b2",
     "SeaplaneVR/Environment/ContinuousCliff_V9/SM_ContinuousCliff_02B.uasset": "001834cdd8c3029e66089580ca251b09d3ab8e7ac8e0cdf769b0e508d7f6b34c",
@@ -1493,7 +1491,7 @@
     "SeaplaneVR/Maps/L_FlightTest.umap": "50cdd0a1b05562495e1443b8890f70f3e88be2c7d4a17f48f9588c3ca3206caf",
     "SeaplaneVR/Maps/L_IntegratedTest.umap": "89a642059c14db7f86aa2b75f1e9cae5556f48339376a0bddfda1b39364a817b",
     "SeaplaneVR/Maps/L_Island.umap": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f",
-    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "109a4a64bdd78e5ca79ee696c4f9489b8704ce31062e297016aab93f90d914c7",
+    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "743ab1ef6bb42cffccf7a0623b34ba863fcdd47ef246bdebcb61166f56fd980f",
     "SeaplaneVR/Maps/L_IslandTraversal.umap": "b9c201d422d26d15e66f13290342845c905fbc22a9bdebfa63504419ab21f859",
     "SeaplaneVR/Maps/L_JourneyClientFixture.umap": "12cde18511c6aef95a1130893244d4ebf2ff598fa5ab7572dda1d9ef3217faaf",
     "SeaplaneVR/Maps/L_JourneyGangwayFixture.umap": "1418820a6f2a5d903712550cc76b76e6b7e7284a3221b61643b98f2495facc72",
@@ -1669,5 +1667,6 @@
     "XRMannequins/Textures/Quinn/T_Quinn_02_ASAOMASK_MSK.uasset": "af5bc394ca42136b2650063e75e7ecfa1d1b7458ba497796d2a7c8887f10285e",
     "XRMannequins/Textures/Quinn/T_Quinn_02_CCRCCPlastic_MSK.uasset": "d2391cc32aa179d27444916e55976f4db6e8d9ce272665e0f130cf8c310d1776",
     "XRMannequins/Textures/Shared/T_UE_Logo_M.uasset": "ee5a5ba197a1760a11bc8c3b37e70b6a8abb9905102a852641e980c4abfc0441"
-  }
+  },
+  "readback_storage_root": "D:/SeaplaneVR-Review/native-readbacks"
 }

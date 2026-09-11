@@ -14,6 +14,7 @@ def main(run='cliff-structure-read-2',colour_run='cliff-structure-colors-1',outp
     folder=ROOT/'gates/mcp'/run;r=json.loads((folder/'result.json').read_text())
     assert r['result']=='CONTINUOUS_CLIFF_READ_PASS'
     rb=r['readback']
+    folder=Path(rb.get('directory',folder))
     f,g=geometry(source/(name+'.fbx'));pos=f['vertices_cm'][f['faces']]*[1,-1,1]
     normals=f['corner_normals'].reshape(-1,3,3)*[1,-1,1]
     uvs=[np.stack((v[:,0],np.float32(1)-v[:,1]),axis=1).reshape(-1,3,2) for v in uv_layers(g)]
