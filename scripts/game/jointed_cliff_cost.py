@@ -34,6 +34,7 @@ def main(view_name,run_id,p,baseline,out):
     r=dict(result='RUNNING',pid=os.getpid(),view=view_name,scope='Added continuous face visible versus hidden; original wall and all gameplay state remain unchanged. All other world state and held camera identical. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.',warmup_seconds=4,capture_frames=240,control_order=order,original_camera=camera_row(original),original_game_view=bool(level.editor_get_game_view()),original_cvars=cvars,stages=[],events=[],samples=[],AAA_accepted=False)
     if p.get('replacement_actor'):
         r['scope']='Native replacement'+str(B.REV)+' versus the baseline mesh on the same actor; identical material, lighting, camera and collision roles. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
+        if p.get('material_slots'):r['scope']+=' Candidate uses depth-based material sections with the zero-weight dry sediment graph omitted; baseline material overrides are restored for each control.'
     elif p.get('parts'):
         r['scope']='Four connected cliff render meshes and plateau surface material versus their saved baseline bindings on the same actors. Identical lighting, camera, candidate tree placements and collision roles. Mono editor comparison, not PSVR2 acceptance.'
     elif p.get('replace_original_sectors'):
@@ -65,6 +66,8 @@ def main(view_name,run_id,p,baseline,out):
             if p.get('replacement_actor'):
                 previous=baseline['actors'][a.get_path_name()]['components'][c.get_path_name()]['mesh']
                 c.set_static_mesh(U.load_asset(B.PATH if candidate else previous))
+                if p.get('material_slots'):
+                    c.set_editor_property('override_materials',[] if candidate else [U.load_asset(m) if m else None for m in baseline['actors'][a.get_path_name()]['components'][c.get_path_name()]['override_materials']])
             else:B.B.visibility(c,candidate)
         if p.get('replace_original_sectors'):
             for c in B.originals():

@@ -9,8 +9,8 @@ ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'artifacts/environment/pier-lightmap-uv-v4'
 
 
-def geometry(file):
-    value=F.parse(file)
+def geometry(file,allow_unmaterialed=False):
+    value=F.parse(file,allow_unmaterialed=allow_unmaterialed)
     tree,_=sys.modules['_canopy_binary_fbx.parse_fbx'].parse(str(file))
     g=next(x for x in F.child(tree,'Objects').elems if x.id==b'Geometry')
     return value,g

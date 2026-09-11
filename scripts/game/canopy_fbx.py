@@ -6,7 +6,7 @@ import numpy as np
 def child(e,n):return next(v for v in e.elems if v.id==n.encode())
 def name(e):return e.props[1].split(b'\0')[0].decode()
 def properties(e):return {p.props[0].decode():list(p.props[4:]) for p in child(e,'Properties70').elems if p.id==b'P'}
-def parse(path):
+def parse(path,allow_unmaterialed=False):
     env=json.loads(Path(__file__).with_name('env.json').read_text(encoding='utf-8-sig'))
     folders=list(Path(env['blender']).parent.glob('*/scripts/addons_core/io_scene_fbx'))
     assert len(folders)==1,'Configured Blender standalone parser is ambiguous/missing'
@@ -23,7 +23,12 @@ def parse(path):
     v=np.array(child(g,'Vertices').props[0]).reshape(-1,3);raw=np.array(child(g,'PolygonVertexIndex').props[0]);assert len(raw)%3==0
     stream=raw.reshape(-1,3);assert (stream[:,:2]>=0).all() and (stream[:,2]<0).all();faces=np.where(stream<0,-stream-1,stream)
     byid={o.props[0]:name(o) for o in objects if o.id==b'Material'};materials=[byid[src] for _,src,dst in connections if src in byid and dst==model.props[0]]
-    layer=child(g,'LayerElementMaterial');assert child(layer,'MappingInformationType').props[0] in (b'ByPolygon',b'AllSame');mi=np.array(child(layer,'Materials').props[0])
+    layer=next((e for e in g.elems if e.id==b'LayerElementMaterial'),None)
+    if layer is None:
+        assert allow_unmaterialed and not materials,'Render geometry requires its material layer'
+        mi=np.zeros(len(faces),dtype=np.int32)
+    else:
+        assert child(layer,'MappingInformationType').props[0] in (b'ByPolygon',b'AllSame');mi=np.array(child(layer,'Materials').props[0])
     if len(mi)==1:mi=np.repeat(mi,len(faces))
     layer=child(g,'LayerElementNormal');normal=np.array(child(layer,'Normals').props[0]).reshape(-1,3)
     reference=child(layer,'ReferenceInformationType').props[0]

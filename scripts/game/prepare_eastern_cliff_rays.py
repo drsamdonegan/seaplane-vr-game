@@ -5,13 +5,13 @@ import numpy as np
 from verify_pier_lightmap_exports import geometry
 ROOT=Path(__file__).resolve().parents[2]
 
-def main(part=None,output=None):
-    p=json.loads((ROOT/'scripts/game/continuous_cliff_native.json').read_text())
+def main(part=None,output=None,profile_override=None):
+    p=profile_override if profile_override is not None else json.loads((ROOT/'scripts/game/continuous_cliff_native.json').read_text())
     if part:
         selected=next(row for row in p['parts'] if row['name']==part)
         p=dict(p,**selected)
     source=ROOT/p['source_directory'];fbx=source/(p['name']+'.fbx')
-    f,g=geometry(fbx);vertices=f['vertices_cm'].astype(float)*[.7,-.7,1]+[0,-5700,0]
+    f,g=geometry(fbx,allow_unmaterialed=p.get('collision_geometry_only',False));vertices=f['vertices_cm'].astype(float)*[.7,-.7,1]+[0,-5700,0]
     triangles=vertices[f['faces']];a=triangles[:,0];e1=triangles[:,1]-a;e2=triangles[:,2]-a;rays=[]
     length=p.get('collision_length_cm',17000)
     assert 0<length<=50000

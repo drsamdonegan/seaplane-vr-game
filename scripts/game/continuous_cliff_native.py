@@ -21,7 +21,7 @@ def bound_originals(p):
     return [U.load_object(None,path) for path in p['original_materials']] if p.get('original_materials') else originals()
 
 def collision_operation(mode,p,r,out):
-    file='eastern_cliff_collision.py' if p.get('existing_collision_roles') else 'jointed_cliff_collision.py'
+    file='beach_cliff_collision.py' if p.get('shared_aircraft_volume') else ('eastern_cliff_collision.py' if p.get('existing_collision_roles') else 'jointed_cliff_collision.py')
     module('_current_cliff_collision',file).operation(__import__('types').SimpleNamespace(S=S,N=N,F=F,ROOT=ROOT,SOURCE=SOURCE,NAME=NAME,owned=owned,module=module),mode,p,r,out)
 
 def owned(p=None):
@@ -46,6 +46,8 @@ def verify(p,baseline):
             old=baseline['actors'][a.get_path_name()]['components'][c.get_path_name()]
             for key in ['mesh','collision_enabled','collision_profile','collision_responses']:
                 row[key]=copy.deepcopy(old[key])
+            if p.get('material_slots'):
+                for key in ['materials','override_materials']:row[key]=copy.deepcopy(old[key])
             if p.get('replacement_tag'):
                 S.require([str(t) for t in a.tags]==[TAG],'Current geometry provenance tag')
                 normal['actors'][a.get_path_name()]['tags']=copy.deepcopy(baseline['actors'][a.get_path_name()]['tags'])
@@ -59,7 +61,7 @@ def verify(p,baseline):
     if actors and p.get('existing_collision_roles') and p.get('collision_ready'):
         for path in p['original_collision_meshes']:
             c=U.load_object(None,path);ap=c.get_owner().get_path_name();row=normal['actors'][ap]['components'][path]
-            S.require(row['mesh']==PATH+'.'+NAME,'Declared replacement collision mesh')
+            S.require(row['mesh']==p.get('collision_mesh_paths',{}).get(path,PATH+'.'+NAME),'Declared replacement collision mesh')
             S.require(not row['visible'] and row['hidden_in_game'] and not row['override_materials'],'Hidden collider retains no material overrides')
             S.require(row['materials']==[c.static_mesh.get_material(i).get_path_name() for i in range(c.get_num_materials())],'Only mesh-derived collider material defaults')
             row['mesh']=copy.deepcopy(baseline['actors'][ap]['components'][path]['mesh'])
@@ -76,7 +78,7 @@ def verify(p,baseline):
 def main(mode,run_id):
     if S.read(PROFILE).get('parts'):
         return module('_connected_cliff_native','connected_cliff_native.py').main(__import__('types').SimpleNamespace(A=A,S=S,N=N,O=O,F=F,B=B,ROOT=ROOT,PROFILE=PROFILE,DEST=DEST,REV=REV,module=module),mode,run_id)
-    S.require(mode in ['IDENTIFY','INSPECT','IMPORT','READ','PREVIEW','CHECK','COLLISION_INSPECT','COLLISION_BIND','COLLISION_CHECK','SAVE','AUDIT','COST_BEACH','COST_CLOSE','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
+    S.require(mode in ['IDENTIFY','INSPECT','IMPORT','READ','PREVIEW','CHECK','COLLISION_INSPECT','COLLISION_BIND','COLLISION_READ','COLLISION_CHECK','SAVE','AUDIT','COST_BEACH','COST_CLOSE','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
     evidence=Path(S.read(PROFILE).get('native_evidence_storage_root',ROOT/'gates/mcp'))
     S.require(evidence.is_absolute(),'Absolute native evidence storage root')
     out=evidence/run_id;S.require(not out.exists(),'Preserve evidence');out.mkdir(parents=True)
@@ -101,11 +103,11 @@ def main(mode,run_id):
             F.write(out/'result.json',r)
             return json.dumps(dict(result=r['result'],pid=r['pid'],receipt=str(out/'result.json')))
         if mode in ['COST_BEACH','COST_CLOSE']:
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34] and p.get('visual_selected'),'Reviewed jointed face required')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34,35,36] and p.get('visual_selected'),'Reviewed jointed face required')
             return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
         if mode.startswith('COLLISION_'):
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34],'Reviewed jointed face only')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34,35,36],'Reviewed jointed face only')
             collision_operation(mode,p,r,out)
         elif mode=='SAVE':
             S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')
@@ -167,7 +169,9 @@ def main(mode,run_id):
             else:
                 a=U.get_editor_subsystem(U.EditorActorSubsystem).spawn_actor_from_class(U.StaticMeshActor,U.Vector(0,-5700,0),U.Rotator(),False)
                 a.set_actor_scale3d(U.Vector(.7,.7,1));a.set_actor_label(NAME);a.tags=[U.Name(TAG)]
-            c=a.static_mesh_component;c.set_mobility(U.ComponentMobility.STATIC);c.set_static_mesh(U.load_asset(PATH));c.set_editor_property('use_default_collision',False);c.set_collision_profile_name(U.Name('NoCollision'),True);B.visibility(c,True)
+            c=a.static_mesh_component
+            if p.get('replacement_actor') and p.get('material_slots'):c.set_editor_property('override_materials',[])
+            c.set_mobility(U.ComponentMobility.STATIC);c.set_static_mesh(U.load_asset(PATH));c.set_editor_property('use_default_collision',False);c.set_collision_profile_name(U.Name('NoCollision'),True);B.visibility(c,True)
             if p.get('replace_original_sectors'):
                 for original in originals():original.modify();B.visibility(original,False)
             p['stage']='PREVIEW';level.editor_set_game_view(True)
