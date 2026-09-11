@@ -37,6 +37,7 @@ def main(mode,run_id,profile_path=None):
     r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False)
     try:
         p=S.read(profile_path);base=ROOT/p['baseline'];baseline=json.loads(gzip.decompress((base/'world-after.json.gz').read_bytes()));pins=S.read(base/'result.json')['packages']
+        if mode in ['SAVE','RESTORE','CLOSE']:S.require(not p.get('active_control'),'Restore diagnostic renderer settings first')
         packages=A.packages();expected=p.get('saved_packages',pins)
         S.require(all(packages.get(k)==v for k,v in expected.items()),'Protected saved content unchanged')
         additions=set(packages)-set(pins);prefix=p['destination'][len('/Game/'):]

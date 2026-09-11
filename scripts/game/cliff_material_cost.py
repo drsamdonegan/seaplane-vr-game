@@ -42,12 +42,20 @@ def main(view_name,run_id,p,baseline,out,verifier=None,binding_callback=None):
     if submerged:r['scope']='Selected dry limestone versus the same material with underwater wetting and irradiance loss; geometry, water and all other scene state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     if marine:r['scope']='Existing marine-detail materials versus their revised wetting and depth response. Instances, geometry, water and all other scene state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
     if bed:r['scope']='Existing coastal ground versus submerged mineral material layer. Water, geometry, collision and all other world state unchanged. Mono RTX3070 D3D11 SM5 editor, not PSVR2 acceptance.'
+    if p.get('cost_cvar'):
+        S.require(p['cost_cvar']=={'name':'r.Shadow.MaxCSMResolution','candidate':4096,'previous':2048},'Declared shadow-resolution comparison')
+        r['scope']='Three balanced 4096 versus 2048 dynamic cascaded shadow-map pairs. Camera, material bindings, lighting direction, geometry and collision held unchanged. Mono editor, not headset acceptance.'
+    if p.get('cost_motion'):
+        S.require(p['cost_motion']=={'translation_cm':[200,0,0],'yaw_delta':10},'Finite matching moving-camera comparison')
+        r['motion']=p['cost_motion'];r['scope']+=' Each 240-frame sample follows the same 2m translation and10-degree turn; the starting camera is restored during warmup.'
 
     def command(text):
         U.SystemLibrary.execute_console_command(world,text);r['events'].append(dict(command=text,seconds=time.perf_counter()-state['started']))
 
     def binding(name):
         if binding_callback:return binding_callback(name)
+        if p.get('cost_cvar'):
+            cfg=p['cost_cvar'];command(cfg['name']+' '+str(cfg[name]));S.require(U.SystemLibrary.get_console_variable_int_value(cfg['name'])==cfg[name],'Apply exact shadow resolution');return
         for c,item in zip(B.targets(p),p['targets']):
             material=U.load_asset(B.candidate(p,item))
             c.modify()
@@ -102,9 +110,13 @@ def main(view_name,run_id,p,baseline,out,verifier=None,binding_callback=None):
                     r['stages'].append(dict(stage=state['stage'],material=name,file=filename,seconds=now))
                 if not state['csv'] and now-state['last_tick']>.5:state['stage_started']=now
                 state['last_tick']=now
-                if not state['csv'] and now-state['stage_started']>=4:command('CsvProfile FRAMES=240');state['csv']=True
-                editor.set_level_viewport_camera_info(*camera);level.editor_invalidate_viewports();N.C.equal(camera_row(editor.get_level_viewport_camera_info()),camera_row(camera),'Held camera')
-                r['samples'].append(dict(seconds=now,delta_seconds=delta,stage=state['stage'],engine_frame=U.SystemLibrary.get_frame_count()))
+                if not state['csv'] and now-state['stage_started']>=4:command('CsvProfile FRAMES=240');state['csv']=True;state['capture_start_frame']=U.SystemLibrary.get_frame_count()
+                active_camera=camera
+                if p.get('cost_motion') and state['csv']:
+                    t=max(0,min(1,(U.SystemLibrary.get_frame_count()-state['capture_start_frame'])/239));motion=p['cost_motion'];offset=motion['translation_cm'];start,rotation=camera
+                    active_camera=(U.Vector(start.x+offset[0]*t,start.y+offset[1]*t,start.z+offset[2]*t),U.Rotator(pitch=rotation.pitch,yaw=rotation.yaw+motion['yaw_delta']*t,roll=rotation.roll))
+                editor.set_level_viewport_camera_info(*active_camera);level.editor_invalidate_viewports();N.C.equal(camera_row(editor.get_level_viewport_camera_info()),camera_row(active_camera),'Declared comparison camera')
+                r['samples'].append(dict(seconds=now,delta_seconds=delta,stage=state['stage'],engine_frame=U.SystemLibrary.get_frame_count(),camera=camera_row(active_camera)))
             except Exception:finish(traceback.format_exc())
             finally:state['in_tick']=False
         state['handle']=U.register_slate_post_tick_callback(tick);F.write(out/'result.json',r)
