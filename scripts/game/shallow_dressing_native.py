@@ -35,7 +35,7 @@ def verify(p,base):
 
 def main(mode,run_id):
     if mode.startswith('MOTION_'):return B.B.module('_dressing_motion','cliff_material_motion.py').main(mode[7:],run_id,PROFILE,verify)
-    S.require(mode in ['INSPECT','PREVIEW','RESTORE','RECOVER_FIRST_GROUP','SAVE','AUDIT','CLOSE','COST_BEACH','COST_CLOSE'] and re.fullmatch('[a-z0-9-]{1,75}',run_id),'Declared seabed dressing operation')
+    S.require(mode in ['INSPECT','SURVEY','PREVIEW','RESTORE','RECOVER_FIRST_GROUP','SAVE','AUDIT','CLOSE','COST_BEACH','COST_CLOSE'] and re.fullmatch('[a-z0-9-]{1,75}',run_id),'Declared seabed dressing operation')
     p=S.read(PROFILE);out=Path(p['native_evidence_storage_root'])/run_id;S.require(not out.exists(),'Fresh evidence');out.mkdir(parents=True)
     r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False)
     try:
@@ -64,12 +64,27 @@ def main(mode,run_id):
                     S.require(obj.get_collision_enabled()==U.CollisionEnabled.NO_COLLISION and not obj.cast_shadow,'Existing render-only marine groups')
                     S.require(c['world_transform']==[0.,0.,0.,0.,0.,0.,1.,1.,1.,1.],'World-aligned instance owner')
                     p['groups'][mesh.get_name()]=dict(actor=ap,component=cp,mesh=mesh.get_path_name(),materials=c['materials'],bounds=A.I.common.mesh_bounds(mesh),original=c['instance_local_transforms'],additional=[])
-            S.require(len(p['groups'])==7 and sum(len(g['original']) for g in p['groups'].values())==86,'Inspected current marine detail')
+            S.require(len(p['groups'])==7 and sum(len(g['original']) for g in p['groups'].values())==p.get('expected_original_instances',86),'Inspected current marine detail')
             p.update(stage='INSPECTED',inspection_pid=os.getpid());r['groups']=p['groups']
+        elif mode=='SURVEY':
+            S.require(p['stage']=='INSPECTED' and p.get('placement_proof'),'Inspect and plan before native surface survey')
+            proof=S.read(ROOT/p['placement_proof']['path']);S.require(S.sha(ROOT/p['placement_proof']['path'])==p['placement_proof']['sha256'],'Pinned planned points')
+            Q=B.B.module('_marine_ground_hit','probe_journey_spawn.py');world=N.world(U);r['surface_hits']=[]
+            for i,row in enumerate(proof['placements']):
+                x,y,z=row['transform'][:3]
+                hit=Q.hit_record(U,U.SystemLibrary.line_trace_single_by_profile(world,U.Vector(x,y,10000),U.Vector(x,y,-2000),U.Name('Pawn'),True,[],U.DrawDebugTrace.NONE,False))
+                height=hit['impact_point_cm'][2] if hit['blocking_hit'] else None
+                valid=height is not None and abs(height-row['ground_centre_cm'])<15 and height<-60
+                r['surface_hits'].append(dict(index=i,valid=valid,hit=hit))
+            level.editor_set_game_view(True)
         elif mode=='PREVIEW':
             S.require(p['stage']=='INSPECTED' and p['inspection_pid']==os.getpid() and p.get('placement_proof'),'Inspected and grounded additions')
             S.require(S.sha(ROOT/p['placement_proof']['path'])==p['placement_proof']['sha256'],'Pinned native-ground placement proof')
             proof=S.read(ROOT/p['placement_proof']['path'])
+            if p.get('native_surface_proof'):
+                evidence=p['native_surface_proof'];S.require(S.sha(ROOT/evidence['path'])==evidence['sha256'],'Pinned native ground visibility')
+                survey=S.read(ROOT/evidence['path']);S.require(survey['result']=='SHALLOW_DRESSING_SURVEY_PASS','Successful current scene ground survey')
+                S.require([row['source_index'] for row in proof['placements']]==[h['index'] for h in survey['surface_hits'] if h['valid']],'Only clear submerged ground retained')
             for name,g in p['groups'].items():S.require(g['additional']==[row['transform'] for row in proof['placements'] if row['mesh']==name],'Exact surveyed additions')
             S.require(0<sum(len(g['additional']) for g in p['groups'].values())<=900,'Bounded marine additions')
             for g in p['groups'].values():
