@@ -1,10 +1,12 @@
 # Serial native cliff approach captures; sparse mono samples, not headset or continuous video proof.
-param([ValidateSet('cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1')][string]$RunId='cliff-material3-motion-1')
+param([ValidateSet('cliff-material3-motion-1','cliff-material7-motion-1','cliff-material9-motion-1','cliff-material13-motion-1')][string]$RunId='cliff-material3-motion-1')
 $Tool='environment_lighting_finish'
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $mcp=Join-Path $root 'unreal/SeaplaneVR/BuildScripts/Invoke-UnrealMcp.ps1'
 $dest=Join-Path $root ('gates/mcp/'+$RunId)
+$profile=Get-Content -LiteralPath (Join-Path $root 'scripts/game/cliff_material_finish.json') -Raw|ConvertFrom-Json
+if($profile.native_evidence_storage_root){$dest=Join-Path $profile.native_evidence_storage_root $RunId}
 if(Test-Path -LiteralPath $dest){throw 'Fresh sequence required'}
 function Call-Native([string]$tool,$value){
     $reply=& $mcp -Toolset EditorToolset.EditorAppToolset -Tool $tool -ArgumentsJson ($value|ConvertTo-Json -Depth 15 -Compress)

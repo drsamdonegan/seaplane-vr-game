@@ -3,11 +3,11 @@ from pathlib import Path
 import csv,hashlib,json,math,statistics
 ROOT=Path(__file__).resolve().parents[2]
 
-def main(revision=7,output='gates/cliff-continuous/material-cost.json'):
+def main(revision=7,output='gates/cliff-continuous/material-cost.json',evidence_root='gates/mcp'):
     keys=['GPUTime','GPU/Basepass','GPU/ShadowDepths','GPU/Prepass','GPU/PostProcessing','GPU/SlateUI','RHI/DrawCalls','GPUMem/LocalUsedMB']
     result=dict(scope='Mono RTX 3070 / D3D11 / SM5 editor, 100% screen percentage. Three balanced material pairs per view. Geometry and all other scene state unchanged; not headset timing.',views={})
     for view in ['beach','close']:
-        folder=ROOT/'gates/mcp'/('cliff-material'+str(revision)+'-cost-'+view+'-1');receipt=json.loads((folder/'result.json').read_text())
+        folder=ROOT/evidence_root/('cliff-material'+str(revision)+'-cost-'+view+'-1');receipt=json.loads((folder/'result.json').read_text())
         assert receipt['result']=='CLIFF_MATERIAL_COST_PASS' and not receipt['restore_errors'] and len(receipt['stages'])==6
         rows=[]
         for stage in receipt['stages']:
@@ -33,5 +33,5 @@ def main(revision=7,output='gates/cliff-continuous/material-cost.json'):
 
 if __name__=='__main__':
     import argparse
-    parser=argparse.ArgumentParser();parser.add_argument('--revision',type=int,choices=[7,9],default=7);parser.add_argument('--output',default='gates/cliff-continuous/material-cost.json');args=parser.parse_args()
-    main(args.revision,args.output)
+    parser=argparse.ArgumentParser();parser.add_argument('--revision',type=int,choices=[7,9,11,13],default=7);parser.add_argument('--output',default='gates/cliff-continuous/material-cost.json');parser.add_argument('--evidence-root',default='gates/mcp');args=parser.parse_args()
+    main(args.revision,args.output,args.evidence_root)

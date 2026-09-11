@@ -15,7 +15,7 @@ def camera_row(value):
 
 
 def main(view_name,run_id,p,baseline,out):
-    S.require(view_name in ['beach','close'] and re.fullmatch('cliff-material[35679]-cost-'+view_name+'-[0-9]+',run_id),'Bounded held-view cliff cost')
+    S.require(view_name in ['beach','close'] and re.fullmatch('cliff-material(?:[35679]|11|13)-cost-'+view_name+'-[0-9]+',run_id),'Bounded held-view cliff cost')
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cliff timing is active')
     pins=S.read(ROOT/p['baseline']/'result.json')['packages'];S.require(p['stage']=='PREVIEW','Measure the unsaved cliff preview')
     world=N.world(U);level=U.get_editor_subsystem(U.LevelEditorSubsystem)
@@ -36,8 +36,8 @@ def main(view_name,run_id,p,baseline,out):
         U.SystemLibrary.execute_console_command(world,text);r['events'].append(dict(command=text,seconds=time.perf_counter()-state['started']))
 
     def binding(name):
-        material=U.load_asset(p['destination']+'/MI_CliffFront')
         for c,item in zip(B.targets(p),p['targets']):
+            material=U.load_asset(B.candidate(p,item))
             c.modify()
             if name=='candidate':
                 for i in range(c.get_num_materials()):c.set_material(i,material)

@@ -12,13 +12,17 @@ OLD='/Game/SeaplaneVR/Environment/Materials/MI_Rock_Island.MI_Rock_Island'
 def targets(p):
     return [U.load_object(None,row['component']) for row in p.get('targets',[])]
 
+def candidate(p,row):
+    return p['destination']+'/'+row.get('candidate','MI_CliffFront')
+
 
 def verify(p,baseline):
     world=O.observe(U,N);normal=copy.deepcopy(world)
     if p['stage'] in ['PREVIEW','SAVED']:
         for item in p['targets']:
             row=normal['actors'][item['actor']]['components'][item['component']]
-            S.require(row['materials']==[p['destination']+'/MI_CliffFront.MI_CliffFront']*len(item['materials']),'Only declared cliff materials')
+            path=candidate(p,item)
+            S.require(row['materials']==[path+'.'+path.rsplit('/',1)[1]]*len(item['materials']),'Only declared cliff materials')
             prior=baseline['actors'][item['actor']]['components'][item['component']]
             for key in ['materials','override_materials']:row[key]=prior[key]
     S.compare_world(normal,baseline,N.C);return world
@@ -27,7 +31,8 @@ def verify(p,baseline):
 def main(mode,run_id):
     if mode.startswith('MOTION_'):return B.module('_limestone_motion','cliff_material_motion.py').main(mode[7:],run_id)
     S.require(mode in ['INSPECT','BUILD','PREVIEW','RESTORE','PURGE_REJECTED','SAVE','AUDIT','COST_BEACH','COST_CLOSE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,80}',run_id),'Fixed material operation')
-    out=ROOT/'gates/mcp'/run_id;S.require(not out.exists(),'Fresh evidence');out.mkdir(parents=True)
+    profile=S.read(PROFILE)
+    out=Path(profile.get('native_evidence_storage_root',str(ROOT/'gates/mcp')))/run_id;S.require(not out.exists(),'Fresh evidence');out.mkdir(parents=True)
     r=dict(result='FAIL',mode=mode,pid=os.getpid(),AAA_accepted=False)
     try:
         p=S.read(PROFILE);base=ROOT/p['baseline'];baseline=json.loads(gzip.decompress((base/'world-after.json.gz').read_bytes()));pins=S.read(base/'result.json')['packages']
@@ -40,24 +45,28 @@ def main(mode,run_id):
         before=verify(p,baseline);F.world_file(out/'world-before.json.gz',before)
         if mode=='INSPECT':
             S.require(p['stage'] in ['DEFINED','BUILT'],'Fresh material continuation');prior_stage=p['stage']
+            level.editor_set_game_view(True)
             p['targets']=[]
             for ap,a in before['actors'].items():
                 for cp,c in a.get('components',{}).items():
-                    if any(word in str(c.get('mesh','')).lower() for word in ['cliff','cave']) and c.get('visible') and not c.get('hidden_in_game') and c.get('materials') and all(m==p.get('input_material',OLD) for m in c['materials']):
+                    mapping=p.get('input_material_mapping',{p.get('input_material',OLD):'MI_CliffFront'})
+                    if c.get('observable_render_eligible') and c.get('materials') and c['materials'][0] in mapping and all(m==c['materials'][0] for m in c['materials']):
                         obj=U.load_object(None,cp);S.require(obj is not None,'Live cliff component')
-                        p['targets'].append(dict(actor=ap,component=cp,mesh=c['mesh'],materials=c['materials'],overrides=c['override_materials']))
+                        p['targets'].append(dict(actor=ap,component=cp,mesh=c['mesh'],materials=c['materials'],overrides=c['override_materials'],candidate=mapping[c['materials'][0]]))
             S.require(len(p['targets'])>1,'Continuous cliff coverage');r['targets']=p['targets']
             if p.get('inspect_parent_graph'):
                 parent=U.load_asset(p['input_material']).get_editor_property('parent')
                 r['parent_graph']=dict(path=parent.get_path_name(),custom=[dict(name=n.get_name(),description=n.get_editor_property('description'),code=n.get_editor_property('code')) for n in U.MaterialEditingLibrary.get_material_expressions(parent) if isinstance(n,U.MaterialExpressionCustom)])
+            if p.get('builder_inspection'):
+                r['inputs']=B.module('_finish_material_inspect',p['builder']).inspect(p,S,F)
             p['stage']='BUILT' if prior_stage=='BUILT' else 'INSPECTED'
         elif mode=='BUILD':
             S.require(p['stage']=='INSPECTED','Inspect first')
             r['material']=B.module('_finish_material_build',p.get('builder','build_limestone_material.py')).main(p,S,F);p['stage']='BUILT'
         elif mode=='PREVIEW':
             S.require(p['stage']=='BUILT','Compiled material required')
-            material=U.load_asset(p['destination']+'/MI_CliffFront')
-            for c in targets(p):
+            for c,item in zip(targets(p),p['targets']):
+                material=U.load_asset(candidate(p,item));S.require(material,'Built candidate material')
                 c.modify()
                 for i in range(c.get_num_materials()):c.set_material(i,material)
             p.update(stage='PREVIEW',reviews=p['reviews']+1);level.editor_set_game_view(True)
