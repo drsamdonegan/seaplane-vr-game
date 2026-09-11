@@ -1,0 +1,15 @@
+# Submerged cliff–floor transition, 2026-09-11
+
+The hard blue outline at the left submerged limestone shelf is substantially reduced in actual Unreal views. The previous investigation established overlapping cliff/floor geometry, and this iteration showed that their different deep-water shading exaggerated the junction. A shared sediment colour response resolves the prominent outline without changing the saved cliff geometry or baked lighting.
+
+SubmergedSediment_V1 copies the selected limestone parent and the current CoastSand base-colour subgraph. All87 required sand expressions and their native edge channels are copied; effective instance parameters become defaults in the copied nodes. The layer fades from zero at250cm to full at1000cm below sea level, with roughness at least.72 and specular.018 at full coverage. Existing cliff normals remain. The sand inputs retain the existing licensed textures and established provenance. No new texture source was acquired.
+
+The initial105-component preview was inspected in seven native views. A subsequent scope refinement restores the original material on25 components whose complete native bounds lie above the start of the fade, verified to have no WPO. This avoids evaluating a zero-weight sediment layer there. The saved candidate changes80 material bindings across the existing528actors, adds two material assets, and preserves all geometry, collision, marine instance poses, aircraft, controls and physical water. Both material compilation and focused Python compilation passed.
+
+Four of57 sparse mono approach frames (000/019/038/056) were inspected. The smoother transition persists with no abrupt band in those samples. This is finite editor-camera evidence, not continuous video, played traversal or stereo. The helper restored the camera, world state and package bytes.
+
+Initial paired mono timing: beach differences+.432,-1.532,+.323ms; close+.077,-1.192,+.082ms. After pruning dry components: beach+.211,-2.106,+.290ms; close+.157,+.160,-.189ms. Slower baseline samples are retained. These measurements do not establish a precise speed-up or PSVR2 budget acceptance. The combined shader reports2135 pixel instructions and12 samplers; these are compiler statistics, not measured frame cost.
+
+Full AAA acceptance remains incomplete. Existing dark shoreline contact patches, sparse larger submerged structure and broader cliff/pier/vegetation fidelity still need work. Physical PSVR2 testing is user-reported complete and is not a dependency for this continuation.
+
+Fresh editor20264 reproduced all seven inspected views. Exact world and saved package checks passed:528actors/1620packages, map SHA256878f746158c43014711126b36c157d1d9bf50d417c906a5bbcc1848623c2f1a6. Native unbuilt light and primitive interactions were both zero. Authoring3816 and fresh20264 closed cleanly. The cost helper uses its historical bed prefix and generic ground description; the actual measured binding sets are the declared cliff targets in the native world snapshots.

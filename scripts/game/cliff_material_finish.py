@@ -50,6 +50,7 @@ def main(mode,run_id,profile_path=None):
             p['targets']=[]
             for ap,a in before['actors'].items():
                 for cp,c in a.get('components',{}).items():
+                    if p.get('component_filter') and cp not in p['component_filter']:continue
                     mapping=p.get('input_material_mapping',{p.get('input_material',OLD):'MI_CliffFront'})
                     if c.get('observable_render_eligible') and c.get('materials') and c['materials'][0] in mapping and all(m==c['materials'][0] for m in c['materials']):
                         obj=U.load_object(None,cp);S.require(obj is not None,'Live cliff component')
