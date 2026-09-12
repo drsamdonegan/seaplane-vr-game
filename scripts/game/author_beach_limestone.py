@@ -17,7 +17,10 @@ def smooth(x):
 
 def main(revision=58):
     out = ROOT / f'artifacts/environment/continuation/cliff-mass-v{revision}'
-    assert revision in [58,59] and not out.exists()
+    assert revision in [58,59,74] and not out.exists()
+    cfg = (json.loads((ROOT/'scripts/game/beach_limestone74.json').read_text())
+           if revision == 74 else dict(max_edge_m=.5, flatten=.55, broad_gain=1.4,
+                                      relief_gain=.72 if revision == 58 else .6))
     assert Path(bpy.data.filepath).resolve() == SOURCE.resolve() and not bpy.data.is_dirty
     assert hashlib.sha256(SOURCE.read_bytes()).hexdigest() == '888a2deb9e40e06b2b07bd387450236055054cb9930344be24a4f82fb6c956d3'
     wall = bpy.data.objects['SM_NAV_InteriorCliff_02_A']
@@ -65,7 +68,7 @@ def main(revision=58):
     bpy.context.scene.collection.objects.link(candidate); mesh = candidate.data
     bm = bmesh.new(); bm.from_mesh(mesh)
     for _ in range(3):
-        edges = [e for e in bm.edges if e.calc_length() > .5 and all(.5 < v.co.z < 47 for v in e.verts)]
+        edges = [e for e in bm.edges if e.calc_length() > cfg['max_edge_m'] and all(.5 < v.co.z < 47 for v in e.verts)]
         bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
     bmesh.ops.poke(bm, faces=[f for f in bm.faces if len(f.verts)>3], center_mode='MEAN_WEIGHTED')
     bm.verts.ensure_lookup_table(); bm.verts.index_update()
@@ -92,8 +95,8 @@ def main(revision=58):
         if not hit or abs(math.hypot(point.x,point.y-100)-radius) > .12: continue
         fitted = (1-t)*np.polyval(a[2],z)+t*np.polyval(b[2],z)
         u = math.radians(angle-43)*radius*.7
-        broad = 1.4*noise.noise(Vector((u/11,z/17,8.41)))
-        delta = .55*(fitted-radius) + broad + (.72 if revision == 58 else .6)*relief(u,z)
+        broad = cfg['broad_gain']*noise.noise(Vector((u/11,z/17,8.41)))
+        delta = cfg['flatten']*(fitted-radius) + broad + cfg['relief_gain']*relief(u,z)
         delta = 7*math.tanh(delta/7)
         target = radius+weight*delta
         after[i,:2] = (x*target/radius,100+(y-100)*target/radius); weights[i]=weight
@@ -126,6 +129,7 @@ def main(revision=58):
                 boundary_vertices=len(boundary),all_heights_preserved=True,boundary_positions_preserved=True,
                 changed_vertices=int(np.count_nonzero(weights)),max_displacement_m=float(np.linalg.norm(after-before,axis=1).max()),
                 material_sections=[sum(f.material_index == i for f in mesh.polygons) for i in range(len(mesh.materials))],
+                settings=cfg,
                 scope='Beach-facing wall reduction of giant smooth relief with near-scale measured erosion; native visual/collision review pending.')
     (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'CliffMass.blend'))
