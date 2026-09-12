@@ -8,7 +8,7 @@ def components(B,p):
 
 def operation(B,mode,p,r,out):
     S,N,F=B.S,B.N,B.F;sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
-    actor=B.owned()[0];mesh=actor.static_mesh_component.static_mesh;roles=components(B,p)
+    actor=B.owned()[0];mesh=U.load_asset(p['collision_asset']) if p.get('collision_asset') else actor.static_mesh_component.static_mesh;roles=components(B,p)
     I=B.module('_eastern_collision_import','import_navigation_runtime.py');body=mesh.get_editor_property('body_setup')
     S.require(p.get('replace_original_sectors') and p.get('existing_collision_roles'),'Complete eastern replacement only')
     for c,profile in zip(roles,['IslandTraversalQuery','IslandAircraftSafety']):

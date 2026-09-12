@@ -7,6 +7,8 @@ def asset(p,part):return p['destination']+'/'+part['name']
 def actor_path(B,i):return B.S.MAP+'.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_'+str(i)
 def component(B,i):return U.load_object(None,actor_path(B,i)).static_mesh_component
 
+def import_parts(p):return p['parts']+p.get('collision_parts',[])
+
 def tree_displacement(root):
     return root['native_displacement_cm'] if 'native_displacement_cm' in root else [0,0,root['height_change_m']*100]
 
@@ -18,7 +20,8 @@ def verify(B,p,baseline):
             for i in ids:
                 c=component(B,i); ap=c.get_owner().get_path_name(); cp=c.get_path_name()
                 row=normal['actors'][ap]['components'][cp]; old=baseline['actors'][ap]['components'][cp]
-                S.require(row['mesh']==asset(p,part)+'.'+part['name'],'Declared connected terrain binding')
+                expected_mesh=part.get('collision_asset',asset(p,part)) if i!=part['renderer'] else asset(p,part)
+                S.require(row['mesh']==expected_mesh+'.'+expected_mesh.rsplit('/',1)[1],'Declared connected terrain binding')
                 material=part.get('preview_material',part['material']) if i==part['renderer'] else part['material']
                 expected=material+'.'+material.rsplit('/',1)[1]
                 S.require(all(m==expected for m in row['materials']),'Preserved terrain surface material')
@@ -70,6 +73,7 @@ def main(B,mode,run_id):
         F.world_file(out/'world-before.json.gz',verify(B,p,baseline))
         if mode=='INSPECT':
             S.require(p['stage']=='DEFINED','New connected preview');r['parts']=[]
+            for extra in p.get('collision_parts',[]):S.require(not U.EditorAssetLibrary.does_asset_exist(asset(p,extra)),'New full collision destination')
             for part in p['parts']:
                 S.require(not U.EditorAssetLibrary.does_asset_exist(asset(p,part)),'New destination asset')
                 rows=[]
@@ -81,7 +85,7 @@ def main(B,mode,run_id):
         elif mode=='IMPORT':
             S.require(p['stage']=='INSPECTED','Inspect all bindings first');r['parts']=[]
             I=B.module('_connected_import','import_navigation_runtime.py');I.common.enable_interchange_fbx()
-            for part in p['parts']:
+            for part in import_parts(p):
                 folder=B.ROOT/part['source_directory'];manifest=S.read(folder/'manifest.json');file=folder/(part['name']+'.fbx')
                 S.require(S.sha(file)==manifest['fbx_sha256'],'Frozen source FBX');options,_=I.pipeline(file)
                 task=U.AssetImportTask();task.filename=str(file);task.destination_path=p['destination'];task.destination_name=part['name'];task.automated=True;task.save=False;task.replace_existing=False;task.options=options
@@ -98,12 +102,12 @@ def main(B,mode,run_id):
             p['stage']='IMPORTED'
         elif mode=='READ':
             S.require(p['stage'] in ['IMPORTED','PREVIEW','SAVED'],'Imported parts required')
-            index=p.get('read_part_index',0);S.require(0<=index<len(p['parts']),'Declared read part');part=p['parts'][index];mesh=U.load_asset(asset(p,part))
+            index=p.get('read_part_index',0);parts=import_parts(p);S.require(0<=index<len(parts),'Declared read part');part=parts[index];mesh=U.load_asset(asset(p,part))
             read_out=Path(p['readback_storage_root'])/run_id;S.require(not read_out.exists(),'Fresh external readback');read_out.mkdir(parents=True)
             L=B.module('_connected_read','cliff_lightmap_lods_native.py');r['readback']=L.read_lod(mesh,0,read_out,S,F,sub.get_num_uv_channels(mesh,0));r['readback'].update(uv_channels=sub.get_num_uv_channels(mesh,0),directory=str(read_out));r['part']=part['name']
             part['readback']=str(out);p['read_part_index']=index+1
         elif mode=='PREVIEW':
-            S.require(p['stage']=='IMPORTED' and all(x.get('transport_verified') for x in p['parts']),'Verify every imported part')
+            S.require(p['stage']=='IMPORTED' and all(x.get('transport_verified') for x in import_parts(p)),'Verify every imported part')
             for part in p['parts']:
                 c=component(B,part['renderer']);c.modify();S.require(c.set_static_mesh(U.load_asset(asset(p,part))),'Bind connected render mesh')
             tree_binding(B,p,baseline);p['stage']='PREVIEW';level.editor_set_game_view(True)
@@ -119,9 +123,13 @@ def main(B,mode,run_id):
             operation='COLLISION_CHECK' if mode=='AUDIT' else mode;r['parts']=[]
             for part in p['parts']:
                 local=dict(part,stage=p['stage'],visual_selected=True,replace_original_sectors=True,existing_collision_roles=True)
+                collision_part=part
+                if part.get('collision_asset'):
+                    collision_part=next(x for x in p.get('collision_parts',[]) if asset(p,x)==part['collision_asset'])
+                    S.require(collision_part.get('transport_verified'),'Verified full collision surface')
                 for key in ['collision_ready','collision_inspected','collision_verified','original_collision_meshes']:
                     if key in part:local[key]=part[key]
-                bridge=__import__('types').SimpleNamespace(S=S,N=B.N,F=F,ROOT=B.ROOT,SOURCE=B.ROOT/part['source_directory'],NAME=part['name'],owned=lambda part=part:[component(B,part['renderer']).get_owner()],module=B.module)
+                bridge=__import__('types').SimpleNamespace(S=S,N=B.N,F=F,ROOT=B.ROOT,SOURCE=B.ROOT/collision_part['source_directory'],NAME=collision_part['name'],owned=lambda part=part:[component(B,part['renderer']).get_owner()],module=B.module)
                 evidence={};B.module('_connected_collision','eastern_cliff_collision.py').operation(bridge,operation,local,evidence,out)
                 for key in ['collision_ready','collision_inspected','collision_verified','original_collision_meshes']:
                     if key in local:part[key]=local[key]
@@ -132,7 +140,7 @@ def main(B,mode,run_id):
                 Q=B.module('_connected_tree_ground','probe_journey_spawn.py');world=B.N.world(U)
                 keepers={component(B,part['collision_role_ids'][0]).get_owner() for part in p['parts']}
                 ignored=[a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if a not in keepers]
-                contacts=S.read(B.ROOT/Path(p['source_directory']).parent/'support-inspection.json')['tree_contacts']
+                contacts=S.read(B.ROOT/p['tree_contact_report'] if p.get('tree_contact_report') else B.ROOT/Path(p['source_directory']).parent/'support-inspection.json')['tree_contacts']
                 lookup={(x['component'],x['index']):x for x in contacts};r['tree_ground']=[]
                 for root in p['tree_adjustments']:
                     expected=lookup[(root['component'],root['index'])]['surfaces']['candidate'][0]*100

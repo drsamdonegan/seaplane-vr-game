@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def main(run='cliff-structure-read-2',colour_run='cliff-structure-colors-1',output='gates/cliff-natural/structure7-native-verification.json',part=None):
     profile=json.loads((ROOT/'scripts/game/continuous_cliff_native.json').read_text())
-    if part:profile=next(p for p in profile['parts'] if p['name']==part)
+    if part:profile=next(p for p in profile['parts']+profile.get('collision_parts',[]) if p['name']==part)
     source=ROOT/profile['source_directory'];name=profile['name']
     folder=ROOT/'gates/mcp'/run;r=json.loads((folder/'result.json').read_text())
     assert r['result']=='CONTINUOUS_CLIFF_READ_PASS'

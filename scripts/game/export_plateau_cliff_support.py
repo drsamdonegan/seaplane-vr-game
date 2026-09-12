@@ -9,7 +9,7 @@ def main(revision=54):
     out=source/'native-export'; assert not out.exists(); out.mkdir()
     manifest=json.loads((source/'manifest.json').read_text()); results=[]
     source_hash=hashlib.sha256((source/'CliffMass.blend').read_bytes()).hexdigest()
-    for row in manifest['meshes']:
+    for row in manifest['meshes']+manifest.get('collision_meshes',[]):
         name=row['candidate']; candidate=bpy.data.objects[name]; mesh=candidate.data
         normals=np.array([n.vector[:] for n in mesh.corner_normals],np.float32)
         assert np.isfinite(normals).all() and np.linalg.norm(normals,axis=1).min()>.99
@@ -29,4 +29,4 @@ def main(revision=54):
         bpy.data.objects.remove(dup,do_unlink=True)
     (out/'manifest.json').write_text(json.dumps(dict(parts=results),indent=2)+'\n')
     bpy.ops.wm.open_mainfile(filepath=str(source/'CliffMass.blend'),use_scripts=False,load_ui=False)
-    return dict(result='FOUR_SOURCE_PARTS_EXPORTED',parts=results)
+    return dict(result='CONNECTED_SOURCE_PARTS_EXPORTED' if manifest.get('collision_meshes') else 'FOUR_SOURCE_PARTS_EXPORTED',parts=results)
