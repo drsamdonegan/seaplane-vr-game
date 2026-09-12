@@ -16,3 +16,9 @@ The full 02B wall now replaces the old backing sectors and the partial source61 
 Mono RTX3070, UE5.8.2, D3D11/SM5 editor,100% screen percentage. Three balanced previous/candidate pairs per view. Beach-facing GPU deltas:-0.54535,-0.53915,-0.54115ms; close:-0.77305,-0.73165,-0.74495ms. Candidate medians16.4761–16.52175ms /13.778–13.82555ms respectively. These are desktop editor measurements, not headset performance. Physical PSVR2 testing remains user-reported complete under the amended brief.
 
 Map:529 actors /1,673 packages, SHA256 dc3755c274d701ddd13ca5a708636c0491e998e3ed6344c386f19ecb7ad131b4. Controls, aircraft and water systems are preserved. Current launchers remain cliff-cost1-1 until the combined replacement package is verified.
+
+## Playable integration
+
+Source4f88385c built successfully in189.00s/native0 at D:/SeaplaneVR-Builds/cliff-full68-1/archive/Windows. Strict post-startup check PASS:51files/2,506,642,716bytes/1,594cooked headers,9maps/27journey-input/3teleport-preview packages. Diagnostic startup22952 exited0; actual PNG inspected. The controls executable retains SHA256 0f773d4c030adb518eba70bfa73d6dbc92c64b42525fa413b470260d5cbde39a. Both launchers select cliff-full68-1 and DryRun passes. This is not a newly played or stereo journey.
+
+Subsequent source ray inspection narrows the next defect: from beach spawn, yaw65/pitches5,12,18,26 hit the full02B end at source angles-5.57,-6.80,-7.16,-7.06 degrees. Source68's deformation begins at-1.5 degrees; those outcrops remain outside it. Address this end of the same full wall first, preserving the neighbouring seam, before attributing that visible defect to the distant support239. The positive-angle portion and its two corrected trees should remain fixed.
