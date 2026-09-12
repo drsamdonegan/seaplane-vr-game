@@ -21,7 +21,7 @@ def main(view_name,run_id,p,baseline,out,verifier=None,binding_callback=None):
     submerged=p.get('cost_subject')=='submerged_limestone'
     marine=p.get('cost_subject')=='submerged_benthos_material'
     bed=p.get('cost_subject')=='submerged_bed'
-    pattern=('pier-weather[0-9]+-cost-' if p.get('cost_subject')=='pier_weather' else 'caustics[0-9]+-cost-' if caustics else 'bed[0-9]+-cost-' if bed else 'submerged-benthos[0-9]+-cost-' if marine else 'submerged-rock[0-9]+-cost-' if submerged else 'benthos[0-9]+-cost-' if benthos else 'shallow[0-9]+-cost-' if water else 'cliff-material(?:[35679]|11|13|14)-cost-')+view_name+'-[0-9]+'
+    pattern=('pier-weather[0-9]+-cost-' if p.get('cost_subject')=='pier_weather' else 'caustics[0-9]+-cost-' if caustics else 'bed[0-9]+-cost-' if bed else 'submerged-benthos[0-9]+-cost-' if marine else 'submerged-rock[0-9]+-cost-' if submerged else 'benthos[0-9]+-cost-' if benthos else 'shallow[0-9]+-cost-' if water else 'cliff-material(?:[35679]|11|13|14|15)-cost-')+view_name+'-[0-9]+'
     S.require(view_name in ['beach','close'] and re.fullmatch(pattern,run_id),'Bounded held-view material cost')
     S.require(not getattr(U,KEY,{}).get('active'),'Previous cliff timing is active')
     pins=S.read(ROOT/p['baseline']/'result.json')['packages'];S.require(p['stage']=='PREVIEW','Measure the unsaved cliff preview')

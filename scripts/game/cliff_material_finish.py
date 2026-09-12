@@ -96,7 +96,14 @@ def main(mode,run_id,profile_path=None):
         elif mode.startswith('COST_'):
             return B.module('_limestone_cost','cliff_material_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         elif mode=='SAVE':
-            S.require(p['stage']=='PREVIEW' and p.get('visual_improved') and p.get('cost_verified'),'Visible improvement and cost evidence required');S.require(level.save_current_level(),'Save reviewed material');p.update(stage='SAVED',saved_packages=A.packages(),save_pid=os.getpid())
+            accepted=p.get('visual_improved',False)
+            if p.get('performance_only'):
+                cost=S.read(ROOT/p['cost_evidence'])
+                S.require(p.get('visual_preserved') and set(cost['views'])=={'beach','close'},'Optimization requires preserved visuals and both timing views')
+                pairs=[v['candidate_minus_previous_median'] for v in cost['views'].values()]
+                S.require(all(len(v)==3 and all(row['GPUTime']<0 for row in v) for v in pairs),'All six paired measurements must improve for performance-only acceptance')
+                accepted=True
+            S.require(p['stage']=='PREVIEW' and accepted and p.get('cost_verified'),'Reviewed appearance and cost evidence required');S.require(level.save_current_level(),'Save reviewed material');p.update(stage='SAVED',saved_packages=A.packages(),save_pid=os.getpid())
         elif mode=='AUDIT':
             S.require(p['stage']=='SAVED' and p['save_pid']!=os.getpid(),'Fresh saved review');level.editor_set_game_view(True)
             U.log('CLIFF_MATERIAL_BUILD_VALIDITY_BEGIN '+run_id);U.SystemLibrary.execute_console_command(N.world(U),'DumpUnbuiltLightInteractions');U.log('CLIFF_MATERIAL_BUILD_VALIDITY_END '+run_id)

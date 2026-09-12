@@ -9,6 +9,7 @@ B=module('_shelf_shared','cliff_material_finish.py');A,S,N,O,F=B.A,B.S,B.N,B.O,B
 P=module('_shelf_graph','probe_production_water.py')
 PROFILE=ROOT/'scripts/game/shallow_shelf.json'
 def main(mode,run_id,profile_path=None):
+    if mode.startswith('CLIFFCOST_'):return B.main(mode[10:],run_id,ROOT/'scripts/game/cliff_material_cost_finish.json')
     if mode.startswith('SCATTER_'):return B.main(mode[8:],run_id,ROOT/'scripts/game/water_scatter_finish.json')
     if mode.startswith('SHADOW_'):return module('_contact_shadow','water_contact_shadow.py').main(mode[7:],run_id)
     if mode.startswith('PATCHES_'):return B.main(mode[8:],run_id,ROOT/'scripts/game/water_surface_finish.json')
