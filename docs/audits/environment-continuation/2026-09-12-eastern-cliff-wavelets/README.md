@@ -1,6 +1,6 @@
 # Eastern cliff and lagoon continuation — 2026-09-12
 
-Source72/native44 is saved in the production map. The eastern01 face has smaller, less repetitive outcrops; broad smooth lips and upper vegetation remain unfinished. The complete environment goal is still open. Current playable launchers remain `D:/SeaplaneVR-Builds/cliff-end70-1/archive/Windows`; source72 has not yet been packaged.
+Source72/native44 and the refined LagoonDepthWater_V1 material are saved and packaged. Both launchers now select `D:/SeaplaneVR-Builds/lagoon-depth1-1/archive/Windows`. The eastern01 face has smaller, less repetitive outcrops; water has continuous near-pier depth colours and conceals the distant seabed rectangle. Broad cliff lips, upper vegetation and cliff-water shadow patches remain unfinished. The complete environment goal is still open.
 
 The first candidate, source71, exposed a basal spear where a large radial change returned too quickly to the fixed waterline. It was rejected before native import. Source72 spreads that transition across nine metres of height, scales boundary blending to displacement and reduces unnecessary subdivision. All heights, shared boundary vertices and the surface at/below 0.3m remain fixed. Source14 is the preserved predecessor; source70/full02B and its grounded trees are unchanged.
 
@@ -40,3 +40,11 @@ Final three-pair mono costs against the saved wavelet baseline: beach −0.107/�
 Save8972/fresh18900 PASS:529 actors/1683 packages, map `a4022a307a23e89a1183a4e6df4fea00d6170d42f9b605d0a2078f365ca4649a`, clean/zero unbuilt lighting interactions. All non-water scene state, source72/native44, the995 marine instances, collision and controls are unchanged. Future changes to the four bed meshes or their placement require regenerating and reviewing the bathymetry texture; it is a static geometric field, not a dynamic water simulation.
 
 `depth-evidence.zip`:290 reopened/hash-verified entries,267217208 bytes, SHA256 `b4858bc7d12220e5f186dfbd4dd695cd95705b016004e51805a1e88939a2e020`. Includes native receipts, captures, source atlas/height data, controller snapshots and original CSVs for both wavelet and depth comparisons. See `depth-index.json`. Current authoring/game/build processes are closed; next package the combined saved scene. Both launchers remain cliff-end70-1 until validation passes.
+
+## Playable integration
+
+Source292010e1 built successfully in244.59s, native exit0. Strict post-startup source/cook/stage/archive verification PASS:51 archived files,2522040035 bytes,1595 cooked package headers,9 required maps,27 journey input and3 teleport preview packages. Startup5464 exited0; its actual diagnostic PNG was inspected. This debug-camera capture is visual evidence only, not a newly played journey or ordinary gameplay-UI acceptance.
+
+Runtime executable SHA256 remains `0f773d4c030adb518eba70bfa73d6dbc92c64b42525fa413b470260d5cbde39a`; the current controls and removal work are preserved. Startup reports7 switches and3 handles. Both launcher machine files select lagoon-depth1-1 and both DryRun checks pass, retaining density0.7 and MSAA4. Prior cliff-end70-1 remains available as rollback. All authoring/game/build owners are closed; GPU is free.
+
+`package-evidence.zip`:18 reopened/hash-verified entries,1361355 bytes, SHA256 `771668cd6016efe4c0dca4239f6307534538271a2d506c36f61ea501c7c4b975`. See `package-index.json`. Next continue the remaining limestone lips/joins and water-contact shadows; fullAAA remains unfinished. Physical PSVR2 testing remains user-reported complete, with no new measured headset claim.
