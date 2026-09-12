@@ -21,6 +21,7 @@ def main(revision=7,beach_attempt=1,close_attempt=1,evidence_root=None,output=No
     if revision==31:result['scope']='Mono RTX3070 D3D11 SM5 editor. Three balanced four-part source54 plus plateau material/saved49-38-plateau-35 binding pairs on the same actors; identical held camera, lighting, candidate tree placements and collision roles. Not headset timing.'
     if revision==38:result['scope']='Mono RTX3070 D3D11 SM5 editor,100%. Three balanced source61/original02B mesh pairs on actor354 per view; same material, held camera, lighting and collision roles. Not headset timing.'
     if revision==40:result['scope']='Mono RTX3070 D3D11 SM5 editor,100%. Three balanced four-part source67 versus saved source54/plateau/outer-left/source27 mesh pairs; same materials, held camera, lighting, candidate tree placements and collision roles. Beach-labelled view is the left outer face; close view is the left front. Not headset timing.'
+    if revision==41:result['scope']='Mono RTX3070 D3D11 SM5 editor,100%. Three balanced full source68 wall versus source61 overlay plus five original backing-sector pairs. Candidate uses matching dry/submerged material sections; same held camera, lighting, candidate tree placements and repaired hidden collision. Beach-labelled view faces the cliff from beach spawn. Not headset timing.'
     for view in ['beach','close']:
         attempt=beach_attempt if view=='beach' else close_attempt
         folder=evidence_root/('jointed'+str(revision)+'-cost-'+view+'-'+str(attempt));receipt=json.loads((folder/'result.json').read_text())

@@ -73,22 +73,37 @@ def verify(p,baseline):
             S.require(all(m==expected for m in row['materials']),'Declared continuous wall material')
             old=baseline['actors'][c.get_owner().get_path_name()]['components'][c.get_path_name()]
             for k in ['materials','override_materials']:row[k]=copy.deepcopy(old[k])
+    if actors and p.get('backing_repair_bound'):
+        for path,mesh in p['backing_repair_meshes'].items():
+            c=U.load_object(None,path);ap=c.get_owner().get_path_name();row=normal['actors'][ap]['components'][path];old=baseline['actors'][ap]['components'][path]
+            S.require(row['mesh']==mesh and not row['visible'] and row['hidden_in_game'] and not row['override_materials'],'Declared hidden contact repair')
+            S.require(row['materials']==[c.static_mesh.get_material(i).get_path_name() for i in range(c.get_num_materials())],'Only mesh-derived contact materials')
+            for key in ['mesh','materials']:row[key]=copy.deepcopy(old[key])
+    if actors and p.get('trees_bound'):
+        for tree in p['tree_adjustments']:
+            cp=tree['component'];ap=cp.rsplit('.',1)[0];row=normal['actors'][ap]['components'][cp];old=baseline['actors'][ap]['components'][cp]
+            S.require(observed['actors'][ap]['components'][cp]['instance_transforms_sha256']==N.C.digest(observed['actors'][ap]['components'][cp]['instance_local_transforms']),'Current tree transform digest')
+            expected=old['instance_local_transforms'][tree['index']].copy()
+            for axis,delta in enumerate(tree['native_displacement_cm']):expected[axis]+=delta
+            S.require(max(abs(a-b) for a,b in zip(row['instance_local_transforms'][tree['index']],expected))<.02,'Declared grounded tree transform')
+            row['instance_local_transforms'][tree['index']]=copy.deepcopy(old['instance_local_transforms'][tree['index']]);row['instance_transforms_sha256']=old['instance_transforms_sha256']
     S.compare_world(normal,baseline,N.C)
     return observed
 def main(mode,run_id):
-    if mode=='CONTACT_INSPECT':
+    if mode in ['CONTACT_INSPECT','TREE_SUPPORT']:
         p=S.read(PROFILE);out=Path(p['native_evidence_storage_root'])/run_id;S.require(not out.exists(),'Fresh contact evidence');out.mkdir(parents=True)
         baseline=json.loads(gzip.decompress((BASE/'world-after.json.gz').read_bytes()));before=verify(p,baseline);packages=A.packages();dirty=O.dirty_package_names(U)
         r=dict(result='FAIL',pid=os.getpid())
         try:
-            module('_pier_cliff_contacts','inspect_pier_cliff_contact.py').main(__import__('types').SimpleNamespace(S=S,ROOT=ROOT),p,r,out)
+            file='inspect_full_pier_tree_support.py' if mode=='TREE_SUPPORT' else 'inspect_pier_cliff_contact.py'
+            module('_pier_cliff_contacts',file).main(__import__('types').SimpleNamespace(S=S,ROOT=ROOT),p,r,out)
             S.compare_world(verify(p,baseline),before,N.C);S.require(A.packages()==packages and O.dirty_package_names(U)==dirty,'Read-only contact inspection')
             r['result']='PIER_CLIFF_CONTACT_INSPECTION_PASS'
         except Exception as e:r.update(error=str(e),traceback=traceback.format_exc())
         F.write(out/'result.json',r);S.require(r['result']!='FAIL',r.get('error','Contact inspection'));return json.dumps(dict(result=r['result'],receipt=str(out/'result.json')))
     if S.read(PROFILE).get('parts'):
         return module('_connected_cliff_native','connected_cliff_native.py').main(__import__('types').SimpleNamespace(A=A,S=S,N=N,O=O,F=F,B=B,ROOT=ROOT,PROFILE=PROFILE,DEST=DEST,REV=REV,module=module),mode,run_id)
-    S.require(mode in ['IDENTIFY','INSPECT','IMPORT','READ','PREVIEW','CHECK','COLLISION_INSPECT','COLLISION_BIND','COLLISION_READ','COLLISION_CHECK','SAVE','AUDIT','COST_BEACH','COST_CLOSE','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
+    S.require(mode in ['IDENTIFY','INSPECT','IMPORT','READ','PREVIEW','CHECK','TREE_BIND','COLLISION_INSPECT','COLLISION_BIND','COLLISION_READ','COLLISION_CHECK','SAVE','AUDIT','COST_BEACH','COST_CLOSE','MATERIAL_BUILD','MATERIAL_PREVIEW','BASELINE_SURFACE','BEDDED_BUILD','BEDDED_PREVIEW','BEDDED_REFINE_BUILD','BEDDED_REFINE_PREVIEW','BEDDED_ALL_PREVIEW','BEDDED_PLANAR_BUILD','BEDDED_PLANAR_PREVIEW','HIDE_SHAPE','SHOW_SHAPE','PUBLISH_MATERIAL','PURGE_REJECTED','RESTORE','CLOSE'] and re.fullmatch('[a-z0-9-]{1,70}',run_id),'Bounded operation')
     evidence=Path(S.read(PROFILE).get('native_evidence_storage_root',ROOT/'gates/mcp'))
     S.require(evidence.is_absolute(),'Absolute native evidence storage root')
     out=evidence/run_id;S.require(not out.exists(),'Preserve evidence');out.mkdir(parents=True)
@@ -113,19 +128,25 @@ def main(mode,run_id):
             F.write(out/'result.json',r)
             return json.dumps(dict(result=r['result'],pid=r['pid'],receipt=str(out/'result.json')))
         if mode in ['COST_BEACH','COST_CLOSE']:
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34,35,36,38] and p.get('visual_selected'),'Reviewed jointed face required')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34,35,36,38,41] and p.get('visual_selected'),'Reviewed jointed face required')
             return module('_jointed_cost','jointed_cliff_cost.py').main(mode[5:].lower(),run_id,p,baseline,out)
         sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem);manifest=S.read(SOURCE/'manifest.json')
         if mode.startswith('COLLISION_'):
-            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34,35,36,38],'Reviewed jointed face only')
+            S.require(REV in [7,8,10,15,16,19,20,21,22,25,26,28,30,32,33,34,35,36,38,41],'Reviewed jointed face only')
             collision_operation(mode,p,r,out)
+        elif mode=='TREE_BIND':
+            S.require(p['stage']=='PREVIEW' and p.get('tree_adjustments') and not p.get('trees_bound'),'Inspected tree contacts only')
+            module('_full_cliff_tree_binding','connected_cliff_native.py').tree_binding(__import__('types').SimpleNamespace(S=S),p,baseline)
+            p['trees_bound']=True
         elif mode=='SAVE':
             S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and p.get('collision_verified') and p.get('cost_verified') and p.get('motion_reviewed'),'Review, collision, cost and motion required')
+            if p.get('trees_bound'):module('_full_pier_tree_save','inspect_full_pier_tree_support.py').main(__import__('types').SimpleNamespace(S=S,ROOT=ROOT),p,r,out)
             S.require(level.save_current_level(),'Save integrated face map');p.update(stage='SAVED',save_pid=os.getpid(),saved_packages=A.packages());pins=p['saved_packages']
         elif mode=='AUDIT':
             S.require(p['stage']=='SAVED' and p['save_pid']!=os.getpid() and not O.dirty_package_names(U),'Fresh saved face required')
             level.editor_set_game_view(True)
             collision_operation('COLLISION_CHECK',p,r,out)
+            if p.get('trees_bound'):module('_full_pier_tree_audit','inspect_full_pier_tree_support.py').main(__import__('types').SimpleNamespace(S=S,ROOT=ROOT),p,r,out)
             U.log('JOINTED_CLIFF_BUILD_VALIDITY_BEGIN '+run_id);U.SystemLibrary.execute_console_command(N.world(U),'DumpUnbuiltLightInteractions');U.log('JOINTED_CLIFF_BUILD_VALIDITY_END '+run_id)
         elif mode=='INSPECT':
             S.require(p['stage']=='DEFINED' and not U.EditorAssetLibrary.does_asset_exist(PATH),'New destination')
@@ -264,7 +285,7 @@ def main(mode,run_id):
             if p.get('existing_collision_roles') and p.get('collision_ready'):
                 for path,mesh in p['original_collision_meshes'].items():U.load_object(None,path).set_static_mesh(U.load_asset(mesh))
                 p.pop('collision_ready',None);p.pop('collision_verified',None)
-            p['stage']='RESTORED';verify(p,baseline)
+            p['stage']='RESTORED';p.pop('backing_repair_bound',None);verify(p,baseline)
             S.require(U.EditorLoadingAndSavingUtils.load_map(S.MAP),'Reload saved compact scene')
             S.require(not O.dirty_package_names(U),'Clean restored scene')
         elif mode=='PURGE_REJECTED':

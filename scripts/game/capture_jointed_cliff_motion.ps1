@@ -1,5 +1,5 @@
 # Serial native cliff approach captures; sparse mono samples, not headset or continuous video proof.
-param([ValidateSet('jointed7-motion-1','jointed8-motion-1','jointed9-motion-1','jointed10-motion-1','jointed15-motion-1','jointed16-motion-1','jointed19-motion-1','jointed20-motion-1','jointed21-motion-1','jointed22-motion-1','jointed25-motion-1','jointed26-motion-1','jointed28-motion-1','jointed30-motion-1','jointed31-motion-1','jointed32-motion-1','jointed33-motion-1','jointed34-motion-1','jointed36-motion-1','jointed38-motion-1','jointed40-motion-1')][string]$RunId='jointed7-motion-1')
+param([ValidateSet('jointed7-motion-1','jointed8-motion-1','jointed9-motion-1','jointed10-motion-1','jointed15-motion-1','jointed16-motion-1','jointed19-motion-1','jointed20-motion-1','jointed21-motion-1','jointed22-motion-1','jointed25-motion-1','jointed26-motion-1','jointed28-motion-1','jointed30-motion-1','jointed31-motion-1','jointed32-motion-1','jointed33-motion-1','jointed34-motion-1','jointed36-motion-1','jointed38-motion-1','jointed40-motion-1','jointed41-motion-1')][string]$RunId='jointed7-motion-1')
 $Tool='environment_lighting_finish'
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))

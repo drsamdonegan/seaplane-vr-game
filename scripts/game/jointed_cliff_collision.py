@@ -9,10 +9,14 @@ def operation(B,mode,p,r,out):
     actor=B.owned()[0];c=actor.static_mesh_component;mesh=c.static_mesh
     I=B.module('_jointed_import','import_navigation_runtime.py')
     body=mesh.get_editor_property('body_setup')
+    if mode=='COLLISION_READ' and p.get('backing_repair_source'):
+        B.module('_full_pier_backing','full_pier_backing_native.py').operation(B,mode,p,r,out)
+        return
     if mode=='COLLISION_INSPECT':
         S.require(p['stage']=='PREVIEW' and p.get('visual_selected') and not p.get('collision_ready'),'Reviewed render-only face')
         r['collision_before']=dict(facts=I.common.collision_facts(mesh),profile=str(c.get_collision_profile_name()),double_sided=body.get_editor_property('double_sided_geometry'))
         p['collision_inspected']=True
+        if p.get('backing_repair_source'):B.module('_full_pier_backing','full_pier_backing_native.py').operation(B,mode,p,r,out)
     elif mode=='COLLISION_BIND':
         S.require(p.get('collision_inspected') and not p.get('collision_ready'),'Inspect collision first')
         body.set_editor_property('collision_trace_flag',U.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
@@ -23,8 +27,10 @@ def operation(B,mode,p,r,out):
         c.modify();c.set_static_mesh(None);c.set_static_mesh(mesh)
         c.set_editor_property('use_default_collision',False);c.set_collision_profile_name(U.Name('BlockAll'),True)
         p['collision_ready']=True
+        if p.get('backing_repair_source'):B.module('_full_pier_backing','full_pier_backing_native.py').operation(B,mode,p,r,out)
     elif mode=='COLLISION_CHECK':
         S.require(p.get('collision_ready'),'Bound collision required')
+        if p.get('backing_repair_source'):B.module('_full_pier_backing','full_pier_backing_native.py').operation(B,mode,p,r,out)
         facts=I.common.collision_facts(mesh)
         S.require('USE_COMPLEX_AS_SIMPLE' in facts['complexity'].upper() and facts['simple_count']==0,'Exact complex static surface')
         S.require(all(sub.is_section_collision_enabled(mesh,0,s) for s in range(mesh.get_num_sections(0))),'All collision sections enabled')
@@ -67,6 +73,13 @@ def operation(B,mode,p,r,out):
                     error=math.dist(hit['impact_point_cm'],expected['point_cm']) if hit['blocking_hit'] else None
                     valid=hit['blocking_hit'] and error<.25
                     row=dict(profile=profile,angle=expected['angle'],height_m=expected['height_m'],error_cm=error,hit=hit,agrees=valid,acceptance='candidate_surface')
+                    if not valid and profile=='PhysicsActor' and p.get('unchanged_backing_contacts') and hit['blocking_hit']:
+                        record=p['unchanged_backing_contacts'];file=B.ROOT/record['path'];S.require(S.sha(file)==record['sha256'],'Pinned unchanged source/contact evidence')
+                        contacts=S.read(file)['contacts'];preserved=[v for v in contacts if v['angle']==expected['angle'] and v['height_m']==expected['height_m']]
+                        if len(preserved)==1 and hit['actor'].endswith('StaticMeshActor_193'):
+                            v=preserved[0]
+                            valid=v['visible_change_m']<.002 and v['backing_change_m']<.002 and math.dist(hit['impact_point_cm'],v['point_cm'])<.25
+                            row.update(agrees=valid,acceptance='unchanged_boundary_or_submerged_approximation',original_approximation_m=v['existing_approximation_m'])
                     if not valid and known and hit['blocking_hit']:
                         visible=[v for v in known['render_contacts'] if v['angle']==expected['angle'] and v['height_m']==expected['height_m'] and v['point_cm'] and v['actor_id']!=354]
                         prior=[v for v in known['collision_contacts'] if v['profile']==profile and v['height_m']==expected['height_m'] and v['actor']==hit['actor']]
