@@ -15,3 +15,11 @@ Selected evidence is in evidence.zip. Full original native receipts remain under
 Final clean close: cosyjourney1-close-1. Automatic approval review rejected the subsequent PowerShell editor restart with only “blocked by policy.” No replacement launch was attempted. The combined fresh-editor audit and updated package remain pending. Both public launchers still select ridge1-1. No new packaged, played-journey or overall AAA completion is claimed.
 
 Resume with a permitted Unreal launch, COSYJOURNEY_AUDIT using a fresh run ID, and final scene inspection. Then close the editor, build a fresh package, inspect native startup, run the strict package checks, verify the controls executable remains unchanged, and update both launchers. Do not rerun completed cliff work.
+
+## Packaged continuation
+
+The supported finite build script succeeded from commit 9b3bc21b in221.97 seconds, native exit0. Current archive: D:/SeaplaneVR-Builds/cosy-shore1-1/archive/Windows. Strict post-startup verification passed51files/2522060549bytes/1595cooked packages. All1693 native content packages still match the saved combined scene. Required ShoreWash/CosyBeach materials and the reduced offshore mesh are present in the cook response.
+
+Fresh packaged process2868 exited0; its diagnostic-camera image was inspected. The runtime logged one possessed explorer and one independent aircraft, with no spawn refusal. This proves the corrected production start loads in the cooked game, not traversal or boarding. The debug camera overlay belongs to this diagnostic capture; the controls executable is unchanged at SHA256 0f773d4c030adb518eba70bfa73d6dbc92c64b42525fa413b470260d5cbde39a. Both main/playtest launcher selections and DryRun checks pass at existing density0.7/MSAA4. GPU is free after the finite capture.
+
+packaged-evidence.zip preserves these receipts and the actual screenshot. The earlier editor-restart rejection remains recorded; no alternate editor launch was attempted. A fresh cooked load now reproduces the reviewed scene, but the combined editor COSYJOURNEY_AUDIT and full affected gameplay journey remain unverified. FullAAA is not accepted.
