@@ -3,8 +3,8 @@ from pathlib import Path
 import bpy, numpy as np, json, hashlib
 ROOT=Path(__file__).resolve().parents[2]
 
-def main():
-    source=ROOT/'artifacts/environment/continuation/cliff-mass-v54'
+def main(revision=54):
+    source=ROOT/f'artifacts/environment/continuation/cliff-mass-v{revision}'
     assert Path(bpy.data.filepath).resolve()==(source/'CliffMass.blend').resolve() and not bpy.data.is_dirty
     out=source/'native-export'; assert not out.exists(); out.mkdir()
     manifest=json.loads((source/'manifest.json').read_text()); results=[]

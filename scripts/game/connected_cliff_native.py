@@ -7,6 +7,9 @@ def asset(p,part):return p['destination']+'/'+part['name']
 def actor_path(B,i):return B.S.MAP+'.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_'+str(i)
 def component(B,i):return U.load_object(None,actor_path(B,i)).static_mesh_component
 
+def tree_displacement(root):
+    return root['native_displacement_cm'] if 'native_displacement_cm' in root else [0,0,root['height_change_m']*100]
+
 def verify(B,p,baseline):
     S=B.S; observed=B.O.observe(U,B.N); normal=copy.deepcopy(observed)
     if p['stage'] in ['PREVIEW','SAVED']:
@@ -31,7 +34,8 @@ def verify(B,p,baseline):
         for root in p['tree_adjustments']:
             cp=root['component'];ap=cp.rsplit('.',1)[0];row=normal['actors'][ap]['components'][cp];old=baseline['actors'][ap]['components'][cp]
             S.require(observed['actors'][ap]['components'][cp]['instance_transforms_sha256']==B.N.C.digest(observed['actors'][ap]['components'][cp]['instance_local_transforms']),'Current instance digest')
-            actual=row['instance_local_transforms'][root['index']];want=old['instance_local_transforms'][root['index']].copy();want[2]+=root['height_change_m']*100
+            actual=row['instance_local_transforms'][root['index']];want=old['instance_local_transforms'][root['index']].copy()
+            for axis,delta in enumerate(tree_displacement(root)):want[axis]+=delta
             S.require(max(abs(a-b) for a,b in zip(actual,want))<.02,'Exact grounded tree position')
             row['instance_local_transforms'][root['index']]=copy.deepcopy(old['instance_local_transforms'][root['index']])
             row['instance_transforms_sha256']=old['instance_transforms_sha256']
@@ -46,7 +50,8 @@ def tree_binding(B,p,baseline,candidate=True):
         old=baseline['actors'][cp.rsplit('.',1)[0]]['components'][cp]
         for root in roots:
             point=old['instance_local_transforms'][root['index']][:3].copy()
-            if candidate:point[2]+=root['height_change_m']*100
+            if candidate:
+                for axis,delta in enumerate(tree_displacement(root)):point[axis]+=delta
             transforms[root['index']].translation=U.Vector(*point)
         B.S.require(c.batch_update_instances_transforms(0,transforms,False,True,True),'Ground tree roots')
 
@@ -108,6 +113,7 @@ def main(B,mode,run_id):
         elif mode=='RESTORE':
             S.require(p['stage']=='PREVIEW','Owned unsaved preview');S.require(U.EditorLoadingAndSavingUtils.load_map(S.MAP),'Reload saved baseline');p['stage']='RESTORED';p.pop('collision_ready',None)
         elif mode.startswith('COLLISION_') or mode=='AUDIT':
+            S.require(not p.get('distinct_collision_sources_pending'),'Preserve full underwater collision coverage until the dedicated collision sources are authored and verified')
             S.require(p.get('visual_selected'),'Visual selection required')
             if mode=='AUDIT':S.require(p['stage']=='SAVED' and p['save_pid']!=os.getpid(),'Fresh saved editor');level.editor_set_game_view(True)
             operation='COLLISION_CHECK' if mode=='AUDIT' else mode;r['parts']=[]
