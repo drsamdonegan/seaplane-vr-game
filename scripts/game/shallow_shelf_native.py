@@ -9,6 +9,7 @@ B=module('_shelf_shared','cliff_material_finish.py');A,S,N,O,F=B.A,B.S,B.N,B.O,B
 P=module('_shelf_graph','probe_production_water.py')
 PROFILE=ROOT/'scripts/game/shallow_shelf.json'
 def main(mode,run_id,profile_path=None):
+    if mode.startswith('DEPTHWATER_'):return B.main(mode[11:],run_id,ROOT/'scripts/game/lagoon_depth_water.json')
     if mode=='DEPTH_BOUNDARY_INSPECT':return module('_lagoon_depth_boundary','inspect_lagoon_depth_boundary.py').main(B,run_id)
     if mode=='WAVELETS_RECOVER_BUILD':return module('_wavelets_recovery','build_water_wavelets_finish.py').recover(B,run_id,ROOT/'scripts/game/water_wavelets_finish.json')
     if mode=='CLIFF_OWNERSHIP':return module('_cliff_ownership','inspect_cliff_render_ownership.py').main(B,run_id)
