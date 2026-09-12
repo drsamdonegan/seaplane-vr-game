@@ -1,5 +1,5 @@
 # Serial native water approach captures; sparse mono samples, not headset or continuous video proof.
-param([ValidateSet('cliff-material15-motion-1','scatter1-motion-1','surface1-motion-1','optics1-motion-1','froth2-motion-1','dressing2-motion-1','shallow5-motion-1','caustics1-motion-1','dressing1-motion-1','water-contact1-motion-1','sediment1-motion-1','bed2-motion-1','shallow2-motion-1','shallow3-motion-1','shallow4-motion-1','submerged-rock1-motion-1')][string]$RunId='shallow2-motion-1')
+param([ValidateSet('wavelets1-motion-1','cliff-material15-motion-1','scatter1-motion-1','surface1-motion-1','optics1-motion-1','froth2-motion-1','dressing2-motion-1','shallow5-motion-1','caustics1-motion-1','dressing1-motion-1','water-contact1-motion-1','sediment1-motion-1','bed2-motion-1','shallow2-motion-1','shallow3-motion-1','shallow4-motion-1','submerged-rock1-motion-1')][string]$RunId='shallow2-motion-1')
 $Tool='environment_lighting_finish'
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
@@ -51,6 +51,11 @@ if($RunId -eq 'froth2-motion-1'){
 if($RunId -eq 'optics1-motion-1'){
     $profilePath='scripts/game/shallow_optics_finish.json'
     $modePrefix='SHALLOW_SHELF_OPTICS_'
+    $profile=Get-Content -LiteralPath (Join-Path $root $profilePath) -Raw|ConvertFrom-Json
+}
+if($RunId -eq 'wavelets1-motion-1'){
+    $profilePath='scripts/game/water_wavelets_finish.json'
+    $modePrefix='SHALLOW_SHELF_WAVELETS_'
     $profile=Get-Content -LiteralPath (Join-Path $root $profilePath) -Raw|ConvertFrom-Json
 }
 if($profile.native_evidence_storage_root){$dest=Join-Path $profile.native_evidence_storage_root $RunId}
