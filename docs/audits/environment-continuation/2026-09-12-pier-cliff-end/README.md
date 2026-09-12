@@ -15,3 +15,9 @@ Four current native views and 3 of 25 sparse native approach frames (000/012/024
 Mono RTX3070/UE5.8.2/D3D11/SM5 editor, 100% screen percentage: three balanced source 70/source 68 pairs per view. Beach-facing GPU deltas+0.16335,+0.08805,+0.12390ms; close+0.43170,+0.44385,+0.50990ms. Candidate medians 17.5099–17.5616ms and 15.9458–16.0368ms. These are desktop measurements, not headset performance. Physical PSVR2 testing remains user-reported complete under the amended brief.
 
 Saved map: 529 actors, 1,677 packages, SHA256 08fdda351b1d5c2202bae27c56129e468838153eb7f9e5331349a00919cf7171. Aircraft, controls, water and tree placements are preserved. The launchers remain on cliff-full68-1 until the replacement package passes verification.
+
+## Playable integration
+
+Source fa817810 built in 209.25 seconds with native exit0 at D:/SeaplaneVR-Builds/cliff-end70-1/archive/Windows. Strict post-startup verification passes:51 files,2,511,639,232 bytes,1,594 cooked headers,9 required maps,27 journey input packages and3 teleport preview packages. Diagnostic startup19380 exited0; actual startup image inspected. Controls executable SHA256 remains 0f773d4c030adb518eba70bfa73d6dbc92c64b42525fa413b470260d5cbde39a. Both launchers select this build and their DryRun checks pass. This is not a newly played or stereo journey.
+
+Next lower-wall identification: three close-view source rays at pixels1200/250,1450/350,1650/450 intersect current actor355/source14 ahead of the other three candidate surfaces tested. Target the adjoining InteriorCliff01 for the next oversized-outcrop revision; confirm native/source ownership before mutation. Do not assume the distant plateau239 owns these lower-wall features.
