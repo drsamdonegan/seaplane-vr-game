@@ -9,12 +9,13 @@ from mathutils import Vector
 from mathutils.kdtree import KDTree
 ROOT=Path(__file__).resolve().parents[2]
 
-def main():
-    folder=ROOT/'artifacts/environment/continuation/cliff-mass-v68'
+def main(revision=68):
+    assert revision in [68,69,70]
+    folder=ROOT/('artifacts/environment/continuation/cliff-mass-v'+str(revision))
     assert Path(bpy.data.filepath).resolve()==(folder/'CliffMass.blend').resolve() and not bpy.data.is_dirty
-    out=folder/'backing6';assert not out.exists()
-    face=bpy.data.objects['SM_FullPierLimestone_68']
-    original_face=bpy.data.objects['SM_NAV_InteriorCliff_02_B']
+    out=folder/('backing6' if revision==68 else 'backing2');assert not out.exists()
+    face=bpy.data.objects['SM_FullPierLimestone_'+str(revision)]
+    original_face=bpy.data.objects['SM_NAV_InteriorCliff_02_B' if revision==68 else 'SM_FullPierLimestone_68']
     boundary_mesh=bmesh.new();boundary_mesh.from_mesh(face.data)
     points=[v.co.copy() for v in boundary_mesh.verts if any(e.is_boundary for e in v.link_edges)]
     boundary=KDTree(len(points))
@@ -25,15 +26,15 @@ def main():
         return math.hypot(p.x,p.y-100) if hit else None
     def affected(v):
         x,y,z=v;angle=math.degrees(math.atan2(y-100,x));radius=math.hypot(x,y-100)
-        if not .3<z or not -12<angle<49:return False
+        if not .3<z or not -12<angle<(49 if revision==68 else 1):return False
         old_surface=ray(original_face,angle,z);target=ray(face,angle,z)
-        return old_surface is not None and target is not None and abs(radius-old_surface)<.8 and radius<target+1
-    prior=ROOT/'artifacts/environment/continuation/cliff-mass-v59/collision/CliffCollision.blend'
-    assert hashlib.sha256(prior.read_bytes()).hexdigest()=='7645bd3f10b30f4fa3b3488afb4309e637518944b383c1b49b8645170adf863d'
-    with bpy.data.libraries.load(str(prior),link=False) as (src,dst):dst.objects=['COLV_BeachCliff_02']
+        return old_surface is not None and target is not None and abs(radius-old_surface)<(.8 if revision==68 else 2) and radius<target+1
+    prior=ROOT/('artifacts/environment/continuation/cliff-mass-v59/collision/CliffCollision.blend' if revision==68 else 'artifacts/environment/continuation/cliff-mass-v68/backing6/CliffBacking.blend')
+    assert hashlib.sha256(prior.read_bytes()).hexdigest()==('7645bd3f10b30f4fa3b3488afb4309e637518944b383c1b49b8645170adf863d' if revision==68 else 'd0b920c0a6ba9317e06de2b9bde26df7252757557470055015259757504f55f3')
+    with bpy.data.libraries.load(str(prior),link=False) as (src,dst):dst.objects=['COLV_BeachCliff_02' if revision==68 else 'COLV_FullPierBacking_68']
     old=dst.objects[0];bpy.context.scene.collection.objects.link(old)
-    assert len(old.data.polygons)==619388 and old.matrix_world==__import__('mathutils').Matrix.Identity(4)
-    new=old.copy();new.data=old.data.copy();new.name='COLV_FullPierBacking_68';bpy.context.scene.collection.objects.link(new)
+    assert len(old.data.polygons)==(619388 if revision==68 else 671486) and old.matrix_world==__import__('mathutils').Matrix.Identity(4)
+    new=old.copy();new.data=old.data.copy();new.name='COLV_FullPierBacking_'+str(revision);bpy.context.scene.collection.objects.link(new)
     bm=bmesh.new();bm.from_mesh(new.data)
     bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=1e-7,plane_co=Vector((0,0,.3)),plane_no=Vector((0,0,1)),clear_inner=False,clear_outer=False)
     for _ in range(3):
@@ -49,7 +50,7 @@ def main():
         if target is not None and radius<target+.8:
             blend=min(1,max(0,(z-.3)/.7));blend=blend*blend*(3-2*blend)
             distance=boundary.find(Vector((x,y,z)))[2]
-            edge=min(1,max(0,(distance-1.5)/1.5));blend*=edge*edge*(3-2*edge)
+            edge=min(1,max(0,(distance-(1.5 if revision==68 else 0))/1.5));blend*=edge*edge*(3-2*edge)
             radius_new=radius+blend*(target+.8-radius);after[i,:2]=[x*radius_new/radius,100+(y-100)*radius_new/radius];changed.append(i)
     assert changed and np.array_equal(before[:,2],after[:,2])
     assert np.linalg.norm(after-before,axis=1).max()<3,'Bounded backing contact correction'
@@ -70,16 +71,19 @@ def main():
                     else:violations.append(samples[-1])
             else:outside.append(abs(a-b));outside_samples.append([float(angle),z,a,b])
     out.mkdir();np.savez_compressed(out/'deformation.npz',before=before,after=after,samples=samples,outside_samples=outside_samples)
-    report=dict(result='SOURCE_REVIEW',triangles=len(new.data.polygons),changed_vertices=len(changed),backing_rays=len(samples),protrusions=len(violations),outside_rays=len(outside),max_outside_change_m=max(outside),max_displacement_m=float(np.linalg.norm(after-before,axis=1).max()),previous_volume_sha256=hashlib.sha256(prior.read_bytes()).hexdigest(),scope='Exact visible68 supplies collision; shared aircraft backing is recessed only where68 covers it. Outside coverage must remain unchanged.')
+    report=dict(result='SOURCE_REVIEW',triangles=len(new.data.polygons),changed_vertices=len(changed),backing_rays=len(samples),protrusions=len(violations),outside_rays=len(outside),max_outside_change_m=max(outside),max_displacement_m=float(np.linalg.norm(after-before,axis=1).max()),previous_volume_sha256=hashlib.sha256(prior.read_bytes()).hexdigest(),scope=f'Exact visible{revision} supplies collision; shared aircraft backing is recessed only where it covers it. Outside coverage must remain unchanged.')
     (out/'source-check.json').write_text(json.dumps(report,indent=2)+'\n')
     assert not violations and max(outside)<.002,report
     # Preserve documented approximations only where BOTH the visible source and
     # old shared collider are unchanged. Never exempt a newly displaced contact.
     report['unchanged_boundary_approximation_rays']=inherited
-    exceptions=[];rays=json.loads((ROOT/'gates/environment-art-next/cliff68-collision-rays.json').read_text())['rays']
+    exceptions=[];rays=json.loads((ROOT/('gates/environment-art-next/cliff'+str(revision)+'-collision-rays.json')).read_text())['rays']
     for row in rays:
         if not row['blocking_hit']:continue
         a=row['angle'];z=row['height_m'];f=ray(face,a,z);o=ray(original_face,a,z);v=ray(old,a,z);n=ray(new,a,z)
+        if revision>=70 and None not in [f,o,v,n]:
+            if z<=.3:assert abs(f-o)<.002,'Fixed submerged triangle coverage'
+            assert n>=f-.002 or (abs(f-o)<.002 and abs(v-n)<.002),'Dense native-ray manifest found new backing protrusion'
         if None not in [f,o,v,n] and abs(f-o)<.002 and abs(v-n)<.002:
             direction=[math.cos(math.radians(a)),math.sin(math.radians(a))]
             point=[v*direction[0]*70,-12700-v*direction[1]*70,z*100]

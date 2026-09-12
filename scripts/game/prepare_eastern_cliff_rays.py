@@ -15,7 +15,7 @@ def main(part=None,output=None,profile_override=None):
     triangles=vertices[f['faces']];a=triangles[:,0];e1=triangles[:,1]-a;e2=triangles[:,2]-a;rays=[]
     length=p.get('collision_length_cm',17000)
     assert 0<length<=50000
-    for angle in np.linspace(*p.get('collision_angle_range',[-75,0]),26):
+    for angle in p.get('collision_angles',np.linspace(*p.get('collision_angle_range',[-75,0]),26)):
         direction=np.array([math.cos(math.radians(angle)),-math.sin(math.radians(angle)),0]);h=np.cross(direction,e2);det=np.einsum('ij,ij->i',e1,h)
         inv=np.divide(1,det,out=np.zeros_like(det),where=np.abs(det)>1e-10)
         for z in p.get('collision_heights_m',[-2,.5,1,2,3,6,12,20,30,42]):

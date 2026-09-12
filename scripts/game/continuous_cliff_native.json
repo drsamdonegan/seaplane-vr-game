@@ -1,13 +1,5 @@
 {
-  "revision": 41,
-  "stage": "SAVED",
-  "name": "SM_FullPierLimestone_68",
-  "destination": "/Game/SeaplaneVR/Environment/ContinuousCliff_V41",
-  "source_directory": "artifacts/environment/continuation/cliff-mass-v68/native-export",
-  "baseline": "gates/environment-art-next/native/cliff68-close-1",
-  "protected_receipt": "gates/environment-art-next/native/cliff68-close-1/result.json",
-  "native_evidence_storage_root": "D:/SeaplaneVR-Authoring/environment-gates/native",
-  "readback_storage_root": "D:/SeaplaneVR-Review/native-readbacks",
+  "name": "SM_FullPierLimestone_70",
   "replacement_actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_354",
   "replace_original_sectors": true,
   "original_ids": [
@@ -22,17 +14,94 @@
     "/Game/SeaplaneVR/Environment/CliffMaterialCost_V1/MI_CliffFront",
     "/Game/SeaplaneVR/Environment/CliffMaterialCost_V1/MI_SedimentCliff"
   ],
-  "cost_view_manifest": "gates/environment-art-next/cliff60-views.json",
+  "native_evidence_storage_root": "D:/SeaplaneVR-Authoring/environment-gates/native",
+  "readback_storage_root": "D:/SeaplaneVR-Review/native-readbacks",
+  "collision_context_ids": [
+    160,
+    193
+  ],
+  "motion_storage_root": "D:/SeaplaneVR-Authoring/environment-gates/native",
+  "cost_view_manifest": "gates/environment-art-next/cliff69-end-views.json",
   "cost_view_names": {
-    "beach": "cliff-front",
-    "close": "cliff-close"
+    "beach": "end-front",
+    "close": "end-close"
   },
-  "collision_rays": "gates/environment-art-next/cliff68-collision-rays.json",
+  "motion_path_cm": [
+    [
+      5575.5,
+      -19000,
+      295
+    ],
+    [
+      7900,
+      -13700,
+      295
+    ]
+  ],
+  "motion_rotation_start": [
+    18,
+    65,
+    0
+  ],
+  "motion_rotation_end": [
+    24,
+    65,
+    0
+  ],
+  "collision_angles": [
+    -10.0,
+    -9.5,
+    -9.0,
+    -8.5,
+    -8.0,
+    -7.5,
+    -7.0,
+    -6.5,
+    -6.0,
+    -5.5,
+    -5.0,
+    -4.5,
+    -4.0,
+    -3.5,
+    -3.0,
+    -2.5,
+    -2.0,
+    -1.5,
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    5.818181818181818,
+    8.636363636363637,
+    11.454545454545455,
+    14.272727272727273,
+    17.090909090909093,
+    19.90909090909091,
+    22.727272727272727,
+    25.545454545454547,
+    28.363636363636367,
+    31.181818181818183,
+    34.0,
+    36.81818181818182,
+    39.63636363636364,
+    42.45454545454545,
+    45.27272727272727,
+    48.09090909090909,
+    50.909090909090914,
+    53.727272727272734,
+    56.54545454545455,
+    59.36363636363637,
+    62.18181818181819,
+    65.0
+  ],
   "collision_angle_range": [
-    -8,
+    -10,
     65
   ],
-  "collision_length_cm": 40000,
   "collision_heights_m": [
     -42,
     -20,
@@ -47,98 +116,49 @@
     45,
     50
   ],
-  "readback": "D:\\SeaplaneVR-Authoring\\environment-gates\\native\\cliff68-read-1",
-  "collision_context_ids": [
-    160,
-    193
-  ],
-  "motion_storage_root": "D:/SeaplaneVR-Authoring/environment-gates/native",
-  "motion_path_cm": [
-    [
-      5575.5,
-      -19000,
-      295
-    ],
-    [
-      5800,
-      -17400,
-      295
-    ]
-  ],
-  "motion_rotation_start": [
-    18,
-    35,
-    0
-  ],
-  "motion_rotation_end": [
-    30,
-    0,
-    0
-  ],
+  "collision_length_cm": 40000,
+  "revision": 43,
+  "stage": "SAVED",
+  "destination": "/Game/SeaplaneVR/Environment/ContinuousCliff_V43",
+  "source_directory": "artifacts/environment/continuation/cliff-mass-v70/native-export",
+  "baseline": "gates/environment-art-next/native/cliff69-close-1",
+  "protected_receipt": "gates/environment-art-next/native/cliff69-close-1/result.json",
+  "collision_rays": "gates/environment-art-next/cliff70-collision-rays.json",
+  "backing_repair_source": "artifacts/environment/continuation/cliff-mass-v70/backing2",
+  "backing_repair_name": "COLV_FullPierBacking_70",
+  "unchanged_backing_contacts": {
+    "path": "artifacts/environment/continuation/cliff-mass-v70/backing2/unchanged-contacts.json",
+    "sha256": "dae803c8dfc30544e86bf49492837dd0658b1281d41cbd09a655b14390f34f79"
+  },
+  "readback": "D:\\SeaplaneVR-Authoring\\environment-gates\\native\\cliff70-read-1",
   "transport_verified": true,
-  "transport_verification": "gates/environment-art-next/cliff68-native-verification.json",
+  "transport_verification": "gates/environment-art-next/cliff70-native-verification.json",
   "visual_selected": true,
   "visual_review": {
-    "views": "gates/environment-art-next/cliff68-candidate",
-    "verdict": "Selected for further collision and context review: removes partial overlay edge and continuous smooth old cap. Beach and pier face reads as one eroded surface. Adjacent right support, upper plateau/tree edge and broad overall finish still require work; not final AAA acceptance."
+    "views": "gates/environment-art-next/cliff70-candidate",
+    "verdict": "All four native views inspected against saved68 and rejected69. Retains the selected removal of triangular shelves and smooth end strip; corrected fixed-height triangle boundary shows no visible regression. Adjoining large outcrops, smooth broad planes and upper tree/plateau edge remain unfinished. Not AAA acceptance."
   },
   "collision_inspected": true,
-  "collision_ready": true,
-  "backing_repair_source": "artifacts/environment/continuation/cliff-mass-v68/backing6",
-  "unchanged_backing_contacts": {
-    "path": "artifacts/environment/continuation/cliff-mass-v68/backing6/unchanged-contacts.json",
-    "sha256": "65520a08ca513514c5a13acada4e9a6154ec162e45ac3f3f6e6459a3e45a76f3"
-  },
   "backing_original_meshes": {
-    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_160.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/LagoonReshape_V1/COLQ_SM_NAV_InteriorCliff_02_B.COLQ_SM_NAV_InteriorCliff_02_B",
-    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_193.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V36/COLV_BeachCliff_02.COLV_BeachCliff_02"
-  },
-  "backing_repair_meshes": {
     "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_160.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V41/SM_FullPierLimestone_68.SM_FullPierLimestone_68",
     "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_193.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V41/COLV_FullPierBacking_68.COLV_FullPierBacking_68"
   },
+  "collision_ready": true,
+  "backing_repair_meshes": {
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_160.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V43/SM_FullPierLimestone_70.SM_FullPierLimestone_70",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_193.StaticMeshComponent0": "/Game/SeaplaneVR/Environment/ContinuousCliff_V43/COLV_FullPierBacking_70.COLV_FullPierBacking_70"
+  },
   "backing_repair_bound": true,
-  "backing_readback": "D:\\SeaplaneVR-Authoring\\environment-gates\\native\\cliff68-backing-read-1",
+  "backing_readback": "D:\\SeaplaneVR-Authoring\\environment-gates\\native\\cliff70-backing-read-1",
   "backing_transport_verified": true,
-  "backing_transport_verification": "gates/environment-art-next/cliff68-backing-native-verification.json",
+  "backing_transport_verification": "gates/environment-art-next/cliff70-backing-native-verification.json",
   "collision_verified": true,
-  "tree_adjustments": [
-    {
-      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_75.HISM",
-      "index": 5,
-      "native_displacement_cm": [
-        0.2081440788006148,
-        7.568012448246009,
-        -20.929017149546326
-      ],
-      "expected_surface_cm": [
-        7945.326843261719,
-        -19653.465067545574,
-        3486.7188771565757
-      ]
-    },
-    {
-      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_75.HISM",
-      "index": 8,
-      "native_displacement_cm": [
-        -42.106189825,
-        7.173969128503813,
-        -30.19620590982686
-      ],
-      "expected_surface_cm": [
-        7486.3725026448565,
-        -19727.557729085285,
-        3468.0962880452475
-      ]
-    }
-  ],
-  "trees_bound": true,
   "cost_verified": true,
-  "cost_evidence": "gates/environment-art-next/cliff68-cost.json",
+  "cost_evidence": "gates/environment-art-next/cliff70-cost.json",
   "motion_reviewed": true,
-  "motion_evidence": "gates/environment-art-next/native/jointed41-motion-1",
-  "motion_review_scope": "Three of24 sparse captured native approach frames inspected:000/012/023. Not continuous footage or stereo acceptance.",
-  "save_pid": 8740,
+  "motion_evidence": "gates/environment-art-next/native/jointed43-motion-1",
+  "motion_review_scope": "Three of25 sparse native approach frames inspected:000/012/024. No conspicuous new join or silhouette break in those views; not continuous footage or stereo acceptance.",
+  "save_pid": 23488,
   "saved_packages": {
     "Generated/Island/Cinematics/LS_Island_Walkthrough_AAA.uasset": "d00cea5d27e35516b73ff0a5f10fb1f09794597d642439134218330f0467192c",
     "Generated/Island/Foliage/Foliage_Sources_SM_ShoreRock_00.uasset": "03f0919ff17e91926d4aa9058c67aeb14d2d1f66a3587729e225368026abcdab",
@@ -1032,6 +1052,10 @@
     "SeaplaneVR/Environment/ContinuousCliff_V40/SM_LM_OuterCliff_F_L_Above_Left67.uasset": "8500fee98d1334e52045eee1900594cd16331427e8f6340c29f3cf7fec166906",
     "SeaplaneVR/Environment/ContinuousCliff_V41/COLV_FullPierBacking_68.uasset": "688e069a0d480a40bd00108d5c995a1603a1af70e6b7aa717ed1392e16508c47",
     "SeaplaneVR/Environment/ContinuousCliff_V41/SM_FullPierLimestone_68.uasset": "166c357655990ceda6f8179fee8cb3775bf0abcbb1556c7263aac126ba8ecbc6",
+    "SeaplaneVR/Environment/ContinuousCliff_V42/COLV_FullPierBacking_69.uasset": "e8cfcc360d81ed4d24c8856fb911f7c845a2d3d2ad50830e9c383c88ea26d064",
+    "SeaplaneVR/Environment/ContinuousCliff_V42/SM_FullPierLimestone_69.uasset": "1b5b48b1222cf10cae6193bc4da18a8594fd318b16ad6c3893c73422b07425e0",
+    "SeaplaneVR/Environment/ContinuousCliff_V43/COLV_FullPierBacking_70.uasset": "f7b59c208aa84afa8705610cabcb9bf1917df6a8e37264c0cf9e21cba60aacce",
+    "SeaplaneVR/Environment/ContinuousCliff_V43/SM_FullPierLimestone_70.uasset": "657eb46f56b24b40a6fb73f75549b3b2dde6666415f3021704ba75f6cf851d7c",
     "SeaplaneVR/Environment/ContinuousCliff_V7/SM_ContinuousCliff_02B.uasset": "b10d773c92b1a87c7c3384c3b2b3dbf05c516b49e5db64783451bdce28a7d1e7",
     "SeaplaneVR/Environment/ContinuousCliff_V8/SM_ContinuousCliff_02B.uasset": "4fe4a7e24a43a7346ddb8c4eb5563c205f10ab852897f2a5391d0db7822d85b2",
     "SeaplaneVR/Environment/ContinuousCliff_V9/SM_ContinuousCliff_02B.uasset": "001834cdd8c3029e66089580ca251b09d3ab8e7ac8e0cdf769b0e508d7f6b34c",
@@ -1637,7 +1661,7 @@
     "SeaplaneVR/Maps/L_FlightTest.umap": "50cdd0a1b05562495e1443b8890f70f3e88be2c7d4a17f48f9588c3ca3206caf",
     "SeaplaneVR/Maps/L_IntegratedTest.umap": "89a642059c14db7f86aa2b75f1e9cae5556f48339376a0bddfda1b39364a817b",
     "SeaplaneVR/Maps/L_Island.umap": "7ad26db25263392381d7155b7e6d8d90f6ba68ef08ad397d18ad37dfb8ad343f",
-    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "dc3755c274d701ddd13ca5a708636c0491e998e3ed6344c386f19ecb7ad131b4",
+    "SeaplaneVR/Maps/L_IslandJourney_V1.umap": "08fdda351b1d5c2202bae27c56129e468838153eb7f9e5331349a00919cf7171",
     "SeaplaneVR/Maps/L_IslandTraversal.umap": "b9c201d422d26d15e66f13290342845c905fbc22a9bdebfa63504419ab21f859",
     "SeaplaneVR/Maps/L_JourneyClientFixture.umap": "12cde18511c6aef95a1130893244d4ebf2ff598fa5ab7572dda1d9ef3217faaf",
     "SeaplaneVR/Maps/L_JourneyGangwayFixture.umap": "1418820a6f2a5d903712550cc76b76e6b7e7284a3221b61643b98f2495facc72",

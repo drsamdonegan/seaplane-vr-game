@@ -5,7 +5,7 @@ from array import array
 def operation(B,mode,p,r,out):
     S=B.S;sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
     roles=[U.load_object(None,S.MAP+'.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_'+str(i)).static_mesh_component for i in [160,193]]
-    source=B.ROOT/p['backing_repair_source'];manifest=S.read(source/'manifest.json');name='COLV_FullPierBacking_68';path=p['destination']+'/'+name
+    source=B.ROOT/p['backing_repair_source'];manifest=S.read(source/'manifest.json');name=p.get('backing_repair_name','COLV_FullPierBacking_68');path=p['destination']+'/'+name
     if mode=='COLLISION_INSPECT':
         S.require([str(c.get_collision_profile_name()) for c in roles]==['IslandTraversalQuery','IslandAircraftSafety'],'Known backing roles')
         p['backing_original_meshes']={c.get_path_name():c.static_mesh.get_path_name() for c in roles}
