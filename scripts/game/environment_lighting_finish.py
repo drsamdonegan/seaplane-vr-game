@@ -68,6 +68,16 @@ def main(mode,run_id):
         return module('_cliff_bedding_native','scripts/game/cliff_bedding_native.py').main(mode[len('CLIFF_BEDDING_'):],run_id)
     if mode.startswith('LAGOON_COMPACT_'):
         return module('_lagoon_compact','scripts/game/lagoon_compact.py').main(mode[len('LAGOON_COMPACT_'):],run_id)
+    if mode.startswith('LAGOON_COSY_'):
+        return module('_lagoon_cosy','scripts/game/lagoon_compact.py').main(mode[len('LAGOON_COSY_'):],run_id,ROOT/'scripts/game/lagoon_cosy.json')
+    if mode.startswith('SHOREWASH_'):
+        return module('_shorewash','scripts/game/cliff_material_finish.py').main(mode[len('SHOREWASH_'):],run_id,ROOT/'scripts/game/shore_wash.json')
+    if mode.startswith('COSYJOURNEY_'):
+        return module('_cosyjourney','scripts/game/cosy_journey_finish.py').main(module('_cosyjourney_controller','scripts/game/cliff_material_finish.py'),mode[len('COSYJOURNEY_'):],run_id)
+    if mode.startswith('COSYBEACH_'):
+        if mode=='COSYBEACH_RECOVER_BUILD':
+            return module('_cosybeach_recovery','scripts/game/build_cosy_beach.py').recover(module('_cosybeach_controller','scripts/game/cliff_material_finish.py'),ROOT/'scripts/game/cosy_beach.json',run_id)
+        return module('_cosybeach','scripts/game/cliff_material_finish.py').main(mode[len('COSYBEACH_'):],run_id,ROOT/'scripts/game/cosy_beach.json')
     if mode.startswith('BAKE_FALLBACK_COST_'):
         return module('_bake_fallback_cost','scripts/game/lighting_fallback_cost.py').main(mode[len('BAKE_FALLBACK_COST_'):].lower(),run_id)
     if mode.startswith('BAKE_FALLBACK_'):

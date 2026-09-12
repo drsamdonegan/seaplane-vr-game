@@ -4,6 +4,8 @@ Paste this prompt into a new chat opened in `C:/Users/User/Desktop/seaplane-vr-g
 
 ## User amendment — 2026-09-10
 
+2026-09-12: The user is happy with the current cliffs and directs work onto the water, beach and a smaller lagoon closer to the references. Preserve the accepted cliff treatment; stop further cliff-shape trials. Prioritize the coherent lagoon reduction, beach-to-shallows transition, water colours and motion, and underwater detail. Retain full-scale aircraft and the usable journey/flight routes. Source75/76 scanned-wall trials were rejected and source76 was restored before this direction; they are not part of the saved scene.
+
 After finishing the limestone cliffs, prioritize the shallow water: match the references' lovely clear, teal and deep-blue colours with smooth depth gradients, appropriate salt-water froth, waves and foam, and visible seaweed, coral and rocks beneath the surface. Keep the sheltered lagoon character and usable aircraft routes.
 
 The user also requests a smaller overall lagoon, closer to the references' cosy enclosure. Reduce the horizontal extent of the cove coherently, bringing its surrounding limestone walls closer while retaining substantial cliff heights, full-sized aircraft and a usable beach-to-pier-to-plane journey. Carry terrain, shoreline, vegetation contacts and matching collision together; validate departure and return clearance in the revised layout. Dimensions may change under this explicit authorization.
