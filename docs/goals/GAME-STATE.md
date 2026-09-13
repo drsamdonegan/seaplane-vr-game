@@ -15,13 +15,57 @@ and superseded by this art goal. Do not resume the former flight-pilot/berth-tes
 before starting art. Unrun historical tests remain unrun; acceptance does not fabricate
 passes or establish final visual quality. Use relevant checks for regressions/delivery.
 
-**Current stage:** AAA-04 first lagoon pass saved/freshly reopened: shelf V5, Surface V2,
-Lagoon_V1. AAA-05 wooded rim is next. Substantial art refinement remains. Eight actual Unreal
+**Latest user direction / NI-D08:** smaller island, cosy enclosed lagoon, and a naturally
+formed rock arch as the navigable sea entrance. Six exact later images archived at
+docs/reference/new-island-compact-arch-2026-09-13/. This supersedes the wide open horseshoe
+and takes priority over canopy placement. Land offshore, taxi beneath the arch to the jetty.
+Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
+x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
+
+**Current stage:** AAA-02 reopened for NI-D08 compact island and arch. Compact V7 source and
+native map are saved and fresh-reopen verified; Surface V2 and Lagoon_V1 retained.
+Compact canopy V2 source is now saved; native placement remains. Eight actual Unreal
 baseline views inspected; final-approach is explicitly a static camera proxy, not a played
 cockpit capture. All seven originals reinspected. [Baseline and defect ledger](../audits/new-island/2026-09-13-aaa-baseline/README.md).
 No final AAA appearance approval claimed.
 
-**Exact next action:** AAA-05: develop the dense varied wooded rim, retaining exposed rock
+**Exact next action:** implement/verify island-only native HISM placement for canopy V2.
+Blender17040 holds the clean saved source after four Workbench previews; whole/entrance inspected.
+author_new_island_canopy_v2.py passed with822plants (233large/589small),21prototypes;
+sourceSHA16cd96b5eb53f85515b22d630afa93453301509340272486fd847eb8b9629039.
+request/result aaa05-canopy-v2-author in D evidence root. Recipe new_island_canopy_v2.json,
+terrain V7, source canopy-v002,21measured prototypes. XYsampling centredY161.16, radius150m,
+6.5–12m trees and2.2–4.5m small trees, dense varied placement with protected taxi/turn/jetty
+volumes. Saved/fresh pose readback passed. Composition has wooded rim and ledge growth but
+prototype leaf clusters look coarse; native composition/material review and later tree quality
+work remain. No native canopy actors yet. V1 remains parked.
+Pipeline candidate=new_island_massing_v7.json, previous=V5; lagoon config also V7. Source
+MASSING_SOURCE_PASS: massing-v007/DriftwoodCove_Massing.blend SHA
+17c7613e9e135454d7c24a13c0d43324f20b3f6ac072958e6c57fef88a05d867,18manifold meshes,
+1162608triangles. Actual dry footprint260.3685x253.9766m, maximumheight79.3m. XY0.32 about
+hingeY237; height0.42 aboveZ2.4; underwater depth retained. Arch has substantial joined
+shoulders, fractured loft and an asymmetric cut-through passage about28mwide/22mhigh.
+COMPACT_SOURCE_AUDIT_PASS:15clear passage rays,9actual roof/side contacts,19depth controls,
+464exact shoulder seam controls and all17terrain arrays match declared transform. Hinge
+groundZ0.910503m unchanged. Seven Blender Workbench views rendered; whole/entrance/offshore
+inspected. Source composition only; foliage/beach/surface refinement remains. V6 was saved
+as an earlier smooth-arch shape probe, never imported; V7 breaks up that rounded shape.
+new_island_native/art_native/lagoon_native now validate exact18terrain+1jetty inventory,
+declared arch addition, inherited material roles,105cliff/arch contacts and an extra16x8m
+clearance sweeps. New compact cameras retain old layout views in JSON. Native import/replace
+and LAGOON_SAVE passed16524:105contacts max0.002679cm,19depths,7clear landing/taxi/arch/return/
+60mturning-volume sweeps. Exact18terrain+1jetty; all529home records/1697non-map packages intact.
+34SurfaceV2+35LagoonV1 overrides retained. Jetty16contacts pass, hinge10.9496cmaboveground,
+nearest barrel649.09cmaboveseabed. MapSHA2e59fcec7e885e1525812aa5e46e6a2eceee8096870aa7d7b526fe66390283a9.
+Native whole/overhead/entrance/inner/jetty reviewed. Enclosed compact layout reads; bare rim,
+uniform beach strip, dark centre/abrupt water colour boundaries and rock repetition remain.
+These static checks are not played/moving approval. [Compact checkpoint](../audits/new-island/2026-09-13-compact-arch/README.md).
+Fresh combined audit PASS20296 retained exact map hash,69material overrides and all geometry,
+route/turn/jetty/home checks. Archive107files SHAac1a753a3435177611f0b1c8ee239ea192727cacb3f828ccf3736b75683533a7.
+Preserve17terrain actor identities, jetty dimensions/anchor and all home records. After
+native compact layout review, reproject canopy and continue integrated reference quality.
+
+**Parked AAA-05 preparation:** develop the dense varied wooded rim, retaining exposed rock
 openings and broken canopy heights/edges. Refs4/7 reinspected; photos2/5/6 also guide rim and
 ledge growth. Native read-only aaa05-canopy-inspect-1 PASS3416 inspected70existingHISM
 prototypes/92groups/28057instances, including21CanopyNormals_V1 broadleaf/small-tree variants
@@ -31,7 +75,7 @@ primitives have off-centre pivots and are not the default. Do not run home folia
 Use Blender MCP for a deterministic, versioned terrain-supported placement/source plan,
 then island-only native instances. Keep all-LOD bounds out of flight/taxi/jetty envelopes.
 Before adding canopy actors, extend the exact destination inventory check to validate the
-declared canopy plan plus the unchanged17terrain+1jetty; do not broadly relax actor checks.
+declared canopy plan plus the verified18terrain+1jetty; do not broadly relax actor checks.
 Review native whole-island, overhead and waterline views, then motion/LOD/cost evidence.
 Lagoon V1 removes the milk-grey floor; V5 broadens turquoise by the jetty and removes the
 old circular floor boundary across the mouth. Thin shore-end edges, shallow stones and
@@ -45,22 +89,30 @@ Full close detail, moving/performance/package and user visual refinement remain.
 | Stage | Work | Status |
 |---|---|---|
 | AAA-01 | Fresh visual baseline, reference comparisons, art brief and protected envelopes | BASELINE ESTABLISHED |
-| AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | V4 SAVED; ART REFINEMENT OPEN |
-| AAA-03 | Geological structure, fractured surfaces, weathering and contact | V4 RELIEF + SURFACE V2 SAVED; REFINEMENT OPEN |
-| AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | V5 + LAGOON_V1 SAVED; REFINEMENT OPEN |
-| AAA-05 | Dense varied wooded rim and vegetation transitions | NEXT; EXISTING ASSETS INSPECTED |
+| AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | COMPACT V7 + ARCH SAVED; REFINEMENT OPEN |
+| AAA-03 | Geological structure, fractured surfaces, weathering and contact | V7 + SURFACE V2 SAVED; REFINEMENT OPEN |
+| AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | COMPACT V7 + LAGOON_V1 SAVED; REFINEMENT OPEN |
+| AAA-05 | Dense varied wooded rim and vegetation transitions | V2 SOURCE822PLANTS SAVED; NATIVE NEXT |
 | AAA-06 | Beach, weathered barrel jetty and restrained camp detail | TODO |
 | AAA-07 | Lighting, atmosphere and integrated moving visual review | TODO |
 | AAA-08 | Optimization, regressions, fresh save/package and user refinement | TODO |
 
-**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Fresh editor3416 passed
-combined lagoon audit and read-only canopy inspection, then clean closed in
-aaa04-shelf-checkpoint-close-1; host exit verified. No Unreal/Blender owner remains. Editor19616,
+**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Editor16524 saved V7 and
+clean closed; host exit verified. Fresh editor20296 passed ART_LAGOON_AUDIT and clean closed;
+host exit verified. Blender17040 now owns the clean saved compact canopy V2 source session.
+No MCP call in progress. Native map is saved/clean; no Unreal owner or PIE/input operation remains.
+Blender2868 clean V7 source inspected, owned PID/start checked, stopped and host exit verified.
+Parked source2182plants across
+21variants saved/readback PASS, SHA5c97cdd130ad56a7e19ba5ef976ab1c0af8d2105b072c2fec5acd3e9bc190797.
+This old-size source is parked; never placed in Unreal. Workbench preview stopped on absent
+scene.world before rendering; no PNG/visual approval. Fresh inspect reports clean source.
+Editor3416 completed lagoon audit/canopy inspection, then clean closed with host exit verified.
+Those older editors have exited. Editor19616,
 editor21852 and Blender18560 closed with host exit verified. Prior editor19988/12072 and
 Blender18800 closed. Inspect live process before next launch.
 No PIE/input operation active. All receipts below D:/SeaplaneVR-Authoring/new-island.
 
-**Current V5 source:** massing-v005/DriftwoodCove_Massing.blend SHA256
+**Previous V5 source:** massing-v005/DriftwoodCove_Massing.blend SHA256
 `3d6ea2e59ea071ecfbbece08fdec498161ea005a080564716b6bae1d6ec294b6`,1122066triangles,
 17manifold meshes. Config new_island_massing_v5.json; native Massing_V5, actor tag
 island_02:massing_v5. Geometry V5 delegates dry CC0 cliff_side geology to V4. Joined5-ring
@@ -69,7 +121,7 @@ lagoon bed and6.8mbeach shelf; first submerged shore row changed, other3shore ro
 V4 sourceSHA36b50f625dea5bdc51bd977fb3d82df5291506e356a0b4b0aa00c7f211d8efc9 retained.
 V3 source was rejected for jagged relief/corrugated crown; never imported.
 
-**Current saved art intermediate:** map SHA256
+**Previous V5 saved art intermediate / rollback:** map SHA256
 `1590caecfcbcaacc2cdf0631816d36e08926643af08a0ee0c068436f477dc7b7`,17 Massing_V5 terrain
 bindings plus unchanged jetty (18actors),32Surface_V2 overrides plus33Lagoon_V1 sand/seabed
 overrides. Native vertex error0;96cliff contacts max0.004448633cm,23depth samples and
@@ -91,7 +143,7 @@ copy and actor bindings in aaa03-geology4-replace-1. V2 source SHA8a599c4ea098ee
 V1 saved mapSHA666859bc62748a113254d50d35e5e9fda942a2a4bb0eba30588b3e505799868c, fresh16948PASS.
 V1 source e2bb65cb27b3428bc4448a1c85e1287ee562b5bf8cd46c3434ec59de0141d473/64064triangles.
 Before-map copies in art-native/aaa02-replace-1 (accepted foundation) and aaa02-v2-replace-1 (V1).
-Pipeline selects V5 candidate/V4 previous; V5 is already saved/freshly verified. Do not repeat REPLACE.
+Pipeline now selects V7 candidate/V5 previous; V7 is saved/freshly verified. Do not repeat REPLACE.
 
 **Saved foundation:** `/Game/SeaplaneVR/Maps/L_IslandJourney_V1`, map SHA256
 `692a277c310ba06ed732df2c846cc74e3c15842b694c772402b5abb0b83f7308`.

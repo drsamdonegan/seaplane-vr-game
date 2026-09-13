@@ -4,6 +4,10 @@ Requested 2026-09-13. `island_02` is the stable implementation ID; Driftwood Cov
 Status: **construction accepted by the user on2026-09-13; AAA art is the new priority**.
 [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md) supersedes this construction-first work order.
 Historical unrun gates below remain unrun; they are not prerequisites for starting art.
+Latest NI-D08 requires a smaller island, cosy enclosed lagoon and a natural rock arch as
+the sea entrance. The later six references and compact revision in GAME-STATE supersede
+the original wide horseshoe dimensions and open entrance described below. Land offshore,
+then taxi beneath the arch. Preserve full aircraft/jetty size and the approximately one-minute flight.
 This is the construction brief delegated by [GAME-PLAN](GAME-PLAN.md).
 Execution belongs to [NEW-ISLAND-RUNBOOK](NEW-ISLAND-RUNBOOK.md), live progress to the
 `NEW-ISLAND` block at the top of [GAME-STATE](GAME-STATE.md). Resume with

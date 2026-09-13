@@ -106,7 +106,7 @@ def surface(N,mode,out):
             if mode=='PREVIEW':component.set_material(i,target)
             if component.get_material(i)!=target:raise RuntimeError('Incomplete surface binding')
             records.append(dict(actor=a.get_path_name(),slot=i,role=matches[0],before=before.get_path_name(),after=target.get_path_name()))
-    if len(records)!=32:raise RuntimeError('Expected two roles on sixteen cliff sectors')
+    if len(records)!=2*(p['terrain']['sectors']+len(p.get('extra_meshes',[]))):raise RuntimeError('Expected two surface roles per declared cliff/arch mesh')
     N.write(out/'surface-bindings.json',records)
     preserved,_=N.preserve_home(p,True)
     if mode in ('SAVE','AUDIT'):
@@ -144,19 +144,44 @@ def massing(N, mode, out):
             meshes[row['name']] = mesh
         actors = [a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors()
                   if old.get('actor_tag','island_02:blockout_v1') in [str(t) for t in a.tags]]
-        if len(actors)!=len(meshes):raise RuntimeError('Exact old terrain set required')
+        _,old_report=N.source(old)
+        old_names={r['name'] for r in old_report['meshes']}
+        if {a.static_mesh_component.static_mesh.get_name() for a in actors}!=old_names or len(actors)!=len(old_names):raise RuntimeError('Exact old terrain set required')
+        added_names=set(meshes)-old_names
+        if old_names-set(meshes) or added_names!=set(p.get('extra_meshes',[]))-set(old.get('extra_meshes',[])):raise RuntimeError('Only declared extra source meshes may be added')
+        role_materials={}
+        for a in actors:
+            c=a.static_mesh_component
+            for i,slot in enumerate(c.static_mesh.get_editor_property('static_materials')):
+                matches=[role for role in p['materials'] if str(slot.get_editor_property('material_slot_name')).lower().endswith(role)]
+                if len(matches)!=1:raise RuntimeError('Inspected terrain material role required')
+                role=matches[0];material=c.get_material(i)
+                if role in role_materials and role_materials[role]!=material:raise RuntimeError('Inconsistent existing terrain role material')
+                role_materials[role]=material
         previous = [dict(actor=a.get_path_name(),mesh=a.static_mesh_component.static_mesh.get_path_name(),
-                         tags=[str(t) for t in a.tags],transform=N.pose(a.get_actor_transform())) for a in actors]
+                         tags=[str(t) for t in a.tags],transform=N.pose(a.get_actor_transform()),materials=[m.get_path_name() if m else None for m in a.static_mesh_component.get_materials()]) for a in actors]
         N.write(out/'previous-bindings.json',previous)
         map_file = ROOT/'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'
         shutil.copy2(map_file,out/'L_IslandJourney_V1-before.umap')
         # Keep actor identities, transforms and collision profiles. Change only the owned
         # terrain bindings/tag; the jetty and every home actor remain exactly as inspected.
-        with U.ScopedEditorTransaction('Island02 limestone massing revision 1'):
+        with U.ScopedEditorTransaction('Island02 versioned limestone massing'):
             for a in actors:
                 component = a.static_mesh_component
                 component.set_static_mesh(meshes[component.static_mesh.get_name()])
                 a.set_editor_property('tags',[U.Name('island_02'),U.Name(p['actor_tag'])])
+            added=[]
+            for name in sorted(added_names):
+                a=U.get_editor_subsystem(U.EditorActorSubsystem).spawn_actor_from_class(U.StaticMeshActor,N.local_world(p,[0,0,0]),U.Rotator(pitch=0,yaw=p['world_transform']['yaw_deg'],roll=0))
+                a.set_actor_label('Island02_'+name);a.set_folder_path('Islands/Island02')
+                a.set_editor_property('tags',[U.Name('island_02'),U.Name(p['actor_tag'])])
+                c=a.static_mesh_component;c.set_static_mesh(meshes[name]);c.set_collision_profile_name('BlockAll');c.set_editor_property('mobility',U.ComponentMobility.STATIC)
+                for i,slot in enumerate(c.static_mesh.get_editor_property('static_materials')):
+                    matches=[r for r in role_materials if str(slot.get_editor_property('material_slot_name')).lower().endswith(r)]
+                    if len(matches)!=1:raise RuntimeError('Declared added mesh material role required')
+                    c.set_material(i,role_materials[matches[0]])
+                added.append(dict(actor=a.get_path_name(),mesh=name))
+            N.write(out/'added-bindings.json',added)
         N.write(out/'geometry.json',N.verify_destination(p))
         check = N.check_collision(world,p,out)
         jetty = J.verify_optional(world,out)
@@ -168,7 +193,8 @@ def massing(N, mode, out):
         check = N.check_collision(world,p,out)
         jetty = N.module('new_island_jetty_native').verify_optional(world,out)
         preserved, observed = N.preserve_home(p,True)
-        if preserved['destination_actors']!=18:raise RuntimeError('Undeclared destination actors')
+        _,report=N.source(p)
+        if preserved['destination_actors']!=len(report['meshes'])+1:raise RuntimeError('Undeclared destination actors')
         if mode=='SAVE' and not U.get_editor_subsystem(U.LevelEditorSubsystem).save_current_level():
             raise RuntimeError('Map save failed')
         if mode in ('SAVE','AUDIT'):

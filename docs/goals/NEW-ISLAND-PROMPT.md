@@ -13,6 +13,12 @@ References are NOT TO SCALE: match the limestone forms, wooded rim, clear turquo
 lagoon, intimate beach, weathered jetty and daylight atmosphere, using dimensions
 that support the existing aircraft and navigable lagoon.
 
+Latest NI-D08: make the island smaller, the lagoon cosy and enclosed, and its sea entrance
+a naturally formed navigable rock arch. The six later references in
+docs/reference/new-island-compact-arch-2026-09-13/ govern these relationships. Land offshore
+and taxi beneath a real rock roof. Finish this compact landform before placing canopy
+authored for the former large island; retain aircraft/jetty size, depth and turning room.
+
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve
 the accepted home island, normal controls, continuous world, approximately one-minute

@@ -7,8 +7,8 @@ This brief owns the new goal. The single NEW-ISLAND block at the top of
 ## Objective
 
 Transform the existing second island, lagoon, beach and floating barrel-and-wood jetty
-into a cohesive AAA-quality playable Unreal environment that mirrors all seven supplied
-reference images as closely as possible in landform, geological character, vegetation,
+into a cohesive AAA-quality playable Unreal environment that mirrors the seven original
+references and six later compact-island/arch references as closely as possible in landform, geological character, vegetation,
 water clarity and colour, lighting, atmosphere and close detail. Judge the result from
 actual aerial, approach, cockpit, waterline and beach views, including movement.
 
@@ -16,6 +16,15 @@ actual aerial, approach, cockpit, waterline and beach views, including movement.
 choose dimensions that support the existing seaplane, landing lane, navigable entrance,
 turning room and close taxi. Preserve the approximately one-minute flight, continuous
 world, accepted home island, normal aircraft controls and floating jetty behaviour.
+
+**Latest direction, NI-D08 (2026-09-13):** make the new island smaller, with a cosy,
+enclosed lagoon and a naturally formed limestone arch as its sea entrance. The
+[six new references](../reference/new-island-compact-arch-2026-09-13/README.md) take
+precedence for scale/composition, enclosure and entrance topology. Replace the broad
+open horseshoe mouth with a real navigable arch and rock roof. Land offshore and taxi
+under the arch; preserve aircraft/jetty dimensions and comfortable turning/berth room.
+Earlier structural acceptance does not freeze the oversized footprint. Finish this
+landform/entrance revision before placing canopy authored for the old size.
 
 Deliver reproducible Blender source, verified Unreal assets, a current playable package
 and visual/performance evidence. Iterate on the user's review until this brief is met.
@@ -57,6 +66,7 @@ They are visual references, not licensed textures to distribute in the game.
 | Island silhouette | Irregular compact limestone mass, wooded high point, rugged headlands and a deeply recessed lagoon. Replace the smooth uniform ring. | 4,5,7 |
 | Inner cliffs | Tall pale limestone with believable horizontal bedding, large fractured masses, secondary joints, weathered ledges, broken tops, crevices and pockets of growth. | 2,3,6 |
 | Outer coast | Varied sheer faces, buttresses and wave-worn feet; occasional cave/recess accents if they support the silhouette and fit the budget. | 4,5,7 |
+| Compact enclosure and arch | Smaller island, cosy lagoon and a naturally formed rock arch as its usable sea entrance. Required topology, not an optional cave accent. | Later photos 1–6, especially 5 |
 | Water | Visible stone and sand through clear turquoise shallows, richer teal then deep blue with depth; calm lagoon ripples, reflections and restrained shore foam. | 1,2,3,6 |
 | Wooded rim | Dense varied Mediterranean-like canopy masses, uneven heights/edges, exposed rock openings, shrubs and ledge growth. Read as a wooded island from air and water. | 2,4,5,6,7 |
 | Beach | Intimate pale crescent, natural grading, sand/pebbles/talus, wet contact and a believable underwater shelf. No floating rocks or terrain seams. | 1,3,6 |
@@ -106,6 +116,9 @@ Complete only when:
    packaged arrival. Do not restart the former construction loop as a prerequisite for art.
 3. Geometry/collision agree, jetty/shore-link motion stays coherent, and water appearance
    agrees with physical height and does not hide unsafe shallow obstacles.
+   The full aircraft envelope fits along the complete arch passage with adequate depth
+   and clearance. Demonstrate passage and turning in the final smaller lagoon. A wide
+   unroofed gap or decorative cave that is not the entrance does not satisfy NI-D08.
 4. Measure CPU/GPU/frame pacing, memory and streaming on the project renderer/settings,
    including simultaneous island visibility, cliff approach, vegetation, water and jetty.
    Preserve the master native 90 Hz target and applicable memory budgets. Use suitable LODs,

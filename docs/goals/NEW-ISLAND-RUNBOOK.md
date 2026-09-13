@@ -4,6 +4,9 @@
 Follow [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md) for the active art stages. This file
 retains construction operations and regression context; do not restart its initial survey,
 blockout or flight-test sequence before the art pass.
+NI-D08 now requires the compact enclosed lagoon and natural rock arch in GAME-STATE.
+Old open-mouth geometry, camera and taxi coordinates below are historical; use the current
+versioned art config and measured passage for this revision.
 
 Delegated by [GAME-RUNBOOK](GAME-RUNBOOK.md) for `island_02`. Requirements and acceptance are in
 [NEW-ISLAND-PLAN](NEW-ISLAND-PLAN.md); the next action and evidence belong to the `NEW-ISLAND`

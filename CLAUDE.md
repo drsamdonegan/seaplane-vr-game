@@ -8,6 +8,10 @@ AAA game quality matching all seven references as closely as possible; reference
 TO SCALE. The top NEW-ISLAND block in GAME-STATE owns its live queue;
 `NEW-ISLAND-PROMPT.md` resumes it after compaction. Start the art progression, not the old
 construction/test loop. Preserve flight/taxi usability and the accepted home island.
+Latest NI-D08: make the second island smaller with a cosy enclosed lagoon and a natural
+rock arch as the sea entrance. Six later references live in
+docs/reference/new-island-compact-arch-2026-09-13/. This takes priority over planting the
+old-size canopy. Land offshore and taxi through the arch; retain aircraft and jetty size.
 `NEW-ISLAND-PLAN.md` and `NEW-ISLAND-RUNBOOK.md` retain construction context. The archive is
 `docs/reference/new-island-2026-09-13/`, in this request's exact photo order.
 

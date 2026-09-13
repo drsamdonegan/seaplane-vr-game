@@ -87,7 +87,7 @@ def surfaces(N,mode,out):
             if mode=='PREVIEW':c.set_material(i,targets[role])
             if c.get_material(i)!=targets[role]:raise RuntimeError('Lagoon binding missing')
             records.append(dict(actor=a.get_path_name(),slot=i,role=role,before=before.get_path_name(),after=targets[role].get_path_name()))
-    if len(records)!=33:raise RuntimeError('Sixteen sand and seventeen seabed bindings required')
+    if len(records)!=2*(p['terrain']['sectors']+len(p.get('extra_meshes',[])))+1:raise RuntimeError('Exact declared shore/seabed bindings required')
     N.write(out/'shore-bindings.json',records)
     preserved,_=N.preserve_home(p,True)
     if mode in ('SAVE','AUDIT'):

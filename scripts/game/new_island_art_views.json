@@ -1,15 +1,225 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "feature_id": "island_02",
-  "note": "Fixed actual Unreal editor cameras for art comparisons. Landing-final is a camera proxy, not a played cockpit capture. No actor, lighting or exposure changes.",
+  "note": "Compact NI-D08 cameras. Earlier wide-island comparison cameras retained in previous_layout_views. Landing-final remains a static camera proxy.",
   "views": {
-    "whole_island": {"position": [600, -720, 650], "target": [0, 35, 30]},
-    "lagoon_overhead": {"position": [80, -40, 510], "target": [0, 65, 0]},
-    "offshore_approach": {"position": [30, -780, 50], "target": [0, 30, 30]},
-    "landing_final_proxy": {"position": [0, -1150, 24], "target": [0, -100, 18]},
-    "entrance_taxi": {"position": [0, -310, 2.6], "target": [0, 150, 24]},
-    "inner_wall": {"position": [25, 30, 2], "target": [0, 235, 28]},
-    "jetty_float_height": {"position": [-11, 191, 1.4], "target": [0, 211, 1.1]},
-    "beach_to_water": {"position": [7, 239, 2.8], "target": [0, 135, 8]}
+    "whole_island": {
+      "position": [
+        110,
+        40,
+        150
+      ],
+      "target": [
+        0,
+        160,
+        22
+      ]
+    },
+    "lagoon_overhead": {
+      "position": [
+        25,
+        125,
+        210
+      ],
+      "target": [
+        0,
+        169,
+        0
+      ]
+    },
+    "offshore_approach": {
+      "position": [
+        25,
+        -155,
+        32
+      ],
+      "target": [
+        0,
+        95,
+        24
+      ]
+    },
+    "entrance_taxi": {
+      "position": [
+        0,
+        8,
+        2.6
+      ],
+      "target": [
+        0,
+        170,
+        15
+      ]
+    },
+    "arch_passage": {
+      "position": [
+        0,
+        71,
+        2.6
+      ],
+      "target": [
+        0,
+        185,
+        12
+      ]
+    },
+    "inner_wall": {
+      "position": [
+        15,
+        143,
+        2
+      ],
+      "target": [
+        0,
+        239,
+        23
+      ]
+    },
+    "jetty_float_height": {
+      "position": [
+        -11,
+        191,
+        1.4
+      ],
+      "target": [
+        0,
+        211,
+        1.1
+      ]
+    },
+    "landing_final_proxy": {
+      "position": [
+        0,
+        -1150,
+        24
+      ],
+      "target": [
+        0,
+        -100,
+        18
+      ]
+    },
+    "beach_to_water": {
+      "position": [
+        7,
+        239,
+        2.8
+      ],
+      "target": [
+        0,
+        135,
+        8
+      ]
+    }
+  },
+  "previous_layout_views": {
+    "whole_island": {
+      "position": [
+        600,
+        -720,
+        650
+      ],
+      "target": [
+        0,
+        35,
+        30
+      ]
+    },
+    "lagoon_overhead": {
+      "position": [
+        80,
+        -40,
+        510
+      ],
+      "target": [
+        0,
+        65,
+        0
+      ]
+    },
+    "offshore_approach": {
+      "position": [
+        30,
+        -780,
+        50
+      ],
+      "target": [
+        0,
+        30,
+        30
+      ]
+    },
+    "landing_final_proxy": {
+      "position": [
+        0,
+        -1150,
+        24
+      ],
+      "target": [
+        0,
+        -100,
+        18
+      ]
+    },
+    "entrance_taxi": {
+      "position": [
+        0,
+        -310,
+        2.6
+      ],
+      "target": [
+        0,
+        150,
+        24
+      ]
+    },
+    "inner_wall": {
+      "position": [
+        25,
+        30,
+        2
+      ],
+      "target": [
+        0,
+        235,
+        28
+      ]
+    },
+    "jetty_float_height": {
+      "position": [
+        -11,
+        191,
+        1.4
+      ],
+      "target": [
+        0,
+        211,
+        1.1
+      ]
+    },
+    "beach_to_water": {
+      "position": [
+        7,
+        239,
+        2.8
+      ],
+      "target": [
+        0,
+        135,
+        8
+      ]
+    }
+  },
+  "first_compact_whole_view": {
+    "position": [
+      110,
+      40,
+      150
+    ],
+    "target": [
+      0,
+      160,
+      22
+    ]
   }
 }

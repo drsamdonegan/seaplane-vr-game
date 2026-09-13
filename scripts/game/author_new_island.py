@@ -35,6 +35,9 @@ def main(config_name='new_island.json'):
     keys=list(materials);objects=[];records=[]
     definitions=[(f'SM_Island02_Sector_{i:02d}',G.sector(p,i)) for i in range(p['terrain']['sectors'])]
     definitions.append(('SM_Island02_LagoonFloor',G.floor(p)))
+    extras=G.extra(p) if hasattr(G,'extra') else []
+    if [name for name,_ in extras]!=p.get('extra_meshes',[]):raise RuntimeError('Extra source inventory differs from declared meshes')
+    definitions.extend(extras)
     for name,(vertices,faces,roles) in definitions:
         mesh=bpy.data.meshes.new(name)
         mesh.from_pydata([(x,-y,z) for x,y,z in vertices],[],[tuple(reversed(f)) for f in faces]);mesh.update()
@@ -69,16 +72,18 @@ def main(config_name='new_island.json'):
         controls={}
         if 'geology' in p and 'Sector' in name:
             centres=np.array([f.center[:] for f in mesh.polygons]);normals=np.array([f.normal[:] for f in mesh.polygons])
-            radii=np.linalg.norm(centres[:,:2],axis=1)
-            facing=np.sum(normals[:,:2]*centres[:,:2],axis=1)/radii
+            origin=np.array(p.get('collision_origin_local_m',[0,0,0]))*np.array([1,-1,1])
+            relative=centres-origin
+            radii=np.linalg.norm(relative[:,:2],axis=1)
+            facing=np.sum(normals[:,:2]*relative[:,:2],axis=1)/radii
             sector_index=int(name[-2:]);t=p['terrain']
             angle=math.radians(-90+t['entrance_half_angle_deg']+(360-2*t['entrance_half_angle_deg'])*(sector_index+.5)/t['sectors'])
-            heading=np.arctan2(-centres[:,1],centres[:,0]);gap=np.abs(np.arctan2(np.sin(heading-angle),np.cos(heading-angle)))
+            heading=np.arctan2(-relative[:,1],relative[:,0]);gap=np.abs(np.arctan2(np.sin(heading-angle),np.cos(heading-angle)))
             chosen=[]
             for side in (-1,1):
                 eligible=np.flatnonzero((side*facing>.65)&(gap<.04)&(centres[:,2]>4)&(np.abs(normals[:,2])<.7))
                 if len(eligible)<3:raise RuntimeError('Missing measured cliff contact faces: '+name)
-                for z in (8,30,55):
+                for z in p.get('collision_heights_m',(8,30,55)):
                     score=np.abs(centres[eligible,2]-z)+gap[eligible]*30
                     chosen.append(int(eligible[np.argmin(score)]))
             controls=dict(collision_points_cm=centres[chosen]*np.array([100,-100,100]),collision_normals=normals[chosen]*np.array([1,-1,1]))

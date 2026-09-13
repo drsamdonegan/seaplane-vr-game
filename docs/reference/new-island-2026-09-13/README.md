@@ -21,7 +21,9 @@ that archive's Photo 7, and this request's Photo 7 matches its Photo 6. The file
 **the current request's order**. Do not silently rename the older archive or its evidence.
 
 The written instruction to use floating barrels and wood slabs overrides the fixed timber
-posts depicted in some images. Use the enclosed appearance with an open navigable water
-entrance; do not interpret reference geometry as measured aircraft clearance.
+posts depicted in some images. Later NI-D08 supersedes the former open-mouth interpretation:
+use a smaller enclosed lagoon reached through a natural rock arch. See
+[the later references](../new-island-compact-arch-2026-09-13/README.md).
+Do not interpret reference geometry as measured aircraft clearance.
 
 See [the island plan](../../goals/NEW-ISLAND-PLAN.md) for the complete design and acceptance.

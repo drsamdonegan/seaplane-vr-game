@@ -79,8 +79,10 @@ def source(p):
     old=json.loads(authored.read_text())
     for key in ('feature_id','seed','source_directory','native_directory','coordinates','terrain','materials'):
         if p[key]!=old[key]:raise RuntimeError('Geometry/source setting changed; author a new source revision: '+key)
-    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology','lagoon'):
+    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology','lagoon','compact','arch','extra_meshes','collision_origin_local_m','collision_heights_m'):
         if p.get(key)!=old.get(key):raise RuntimeError('Art source setting changed: '+key)
+    names=[f'SM_Island02_Sector_{i:02d}' for i in range(p['terrain']['sectors'])]+['SM_Island02_LagoonFloor']+p.get('extra_meshes',[])
+    if [r['name'] for r in report['meshes']]!=names:raise RuntimeError('Exact declared source mesh inventory required')
     for row in report['meshes']:
         if sha(directory/(row['name']+'.fbx'))!=row['fbx_sha256']:raise RuntimeError('FBX source changed')
     return directory,report
@@ -196,14 +198,19 @@ def local_world(p,v):
 
 def route_queries(world,p):
     result=[]
-    def sweep(name,start,end,width,height):
-        hit=U.SystemLibrary.box_trace_single_by_profile(world,local_world(p,start),local_world(p,end),U.Vector(width*50,400,height*50),U.Rotator(pitch=0,yaw=p['world_transform']['yaw_deg'],roll=0),U.Name('PhysicsActor'),True,[],U.DrawDebugTrace.NONE,False)
+    def sweep(name,start,end,width,height,length=None):
+        half_length=length*50 if length is not None else (500 if 'compact' in p else 400)
+        hit=U.SystemLibrary.box_trace_single_by_profile(world,local_world(p,start),local_world(p,end),U.Vector(width*50,half_length,height*50),U.Rotator(pitch=0,yaw=p['world_transform']['yaw_deg'],roll=0),U.Name('PhysicsActor'),True,[],U.DrawDebugTrace.NONE,False)
         record=module('probe_journey_spawn').hit_record(U,hit)
         result.append(dict(name=name,start_local_m=start,end_local_m=end,hit=record))
     route=p['route_local_m']
     sweep('landing_100m_envelope',[*route['landing_lane_start'][:2],3],[*route['landing_lane_end'][:2],3],route['landing_lane_width'],6)
     points=route['taxi_waypoints']
     for i in range(len(points)-1):sweep('taxi_envelope_'+str(i),[*points[i][:2],2],[*points[i+1][:2],2],16,4)
+    if 'arch' in p:
+        sweep('arch_16m_wide_8m_high_envelope',[0,-90,4],[0,135,4],16,8)
+        sweep('arch_return_envelope',[0,135,4],[0,-90,4],16,8)
+        sweep('lagoon_60m_turning_space',[0,161,4],[0,161.01,4],60,8,60)
     return result
 
 
@@ -217,6 +224,13 @@ def check_collision(world,p,out):
             if len(row.get('collision_controls',[]))!=6:raise RuntimeError('Six exported geometry contacts required per sector')
             for c in row['collision_controls']:
                 samples.append((name,[v/100 for v in c['point_cm']],c['normal'],.2))
+        if 'arch' in p:
+            measured=json.loads((directory/'compact-audit.json').read_text())
+            if measured['result']!='COMPACT_SOURCE_AUDIT_PASS' or measured['source_sha256']!=source(p)[1]['source_sha256'] or len(measured['arch_contacts'])!=9:
+                raise RuntimeError('Verified source arch controls required')
+            for c in measured['arch_contacts']:
+                if c['mesh']!=p['arch']['name']:raise RuntimeError('Actual arch source contact required')
+                samples.append((c['mesh']+':'+c['label'],c['point'],c['normal'],.2))
     else:
         G=module(p.get('geometry_module','new_island_geometry'))
         for i in range(t['sectors']):
@@ -227,10 +241,10 @@ def check_collision(world,p,out):
         hit=U.SystemLibrary.line_trace_single_by_profile(world,local_world(p,before),local_world(p,after),U.Name('PhysicsActor'),True,[],U.DrawDebugTrace.NONE,False)
         record=H.hit_record(U,hit);distance=math.dist(record['impact_point_cm'],xyz(local_world(p,target))) if record['blocking_hit'] else None
         controls.append(dict(sector=name,hit=record,source_contact_error_cm=distance))
-    for y in range(-400,151,25):
-        hit=U.SystemLibrary.line_trace_single_by_profile(world,local_world(p,[0,y,1]),local_world(p,[0,y,-60]),U.Name('PhysicsActor'),True,[],U.DrawDebugTrace.NONE,False)
+    for x,y in p.get('depth_control_points_local_m',[[0,y] for y in range(-400,151,25)]):
+        hit=U.SystemLibrary.line_trace_single_by_profile(world,local_world(p,[x,y,1]),local_world(p,[x,y,-60]),U.Name('PhysicsActor'),True,[],U.DrawDebugTrace.NONE,False)
         record=H.hit_record(U,hit)
-        depths.append(dict(local_xy_m=[0,y],depth_m=-record['impact_point_cm'][2]/100 if record['blocking_hit'] else None,clear_to_m=60 if not record['blocking_hit'] else None))
+        depths.append(dict(local_xy_m=[x,y],depth_m=-record['impact_point_cm'][2]/100 if record['blocking_hit'] else None,clear_to_m=60 if not record['blocking_hit'] else None))
     routes=route_queries(world,p)
     result=dict(positive_controls=controls,depth_samples=depths,route_sweeps=routes)
     write(out/'collision.json',result)
@@ -280,6 +294,7 @@ def verify_destination(p):
         if p.get('actor_tag','island_02:blockout_v1') not in [str(t) for t in actor.tags]:continue
         c=actor.static_mesh_component;mesh=c.static_mesh;name=mesh.get_name()
         if name not in expected or name in seen:raise RuntimeError('Unexpected/duplicate destination mesh')
+        if mesh.get_path_name()!=p['native_directory']+'/'+name+'.'+name:raise RuntimeError('Wrong destination source revision')
         seen.add(name)
         if math.dist(xyz(actor.get_actor_location()),p['world_transform']['location_cm'])>.001:raise RuntimeError('Destination location differs')
         rotation=actor.get_actor_rotation()
