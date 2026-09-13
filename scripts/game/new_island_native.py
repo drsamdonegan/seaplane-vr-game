@@ -79,7 +79,7 @@ def source(p):
     old=json.loads(authored.read_text())
     for key in ('feature_id','seed','source_directory','native_directory','coordinates','terrain','materials'):
         if p[key]!=old[key]:raise RuntimeError('Geometry/source setting changed; author a new source revision: '+key)
-    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology','lagoon','compact','arch','shore_revision','extra_meshes','collision_origin_local_m','collision_heights_m'):
+    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology','lagoon','compact','arch','shore_revision','cliff_revision','extra_meshes','collision_origin_local_m','collision_heights_m'):
         if p.get(key)!=old.get(key):raise RuntimeError('Art source setting changed: '+key)
     names=[f'SM_Island02_Sector_{i:02d}' for i in range(p['terrain']['sectors'])]+['SM_Island02_LagoonFloor']+p.get('extra_meshes',[])
     if [r['name'] for r in report['meshes']]!=names:raise RuntimeError('Exact declared source mesh inventory required')
@@ -219,14 +219,35 @@ def check_collision(world,p,out):
     start=math.radians(-90+t['entrance_half_angle_deg']);span=math.radians(360-2*t['entrance_half_angle_deg'])
     if 'geology' in p:
         directory,_=source(p);expected=json.loads((directory/'native-expectations.json').read_text())
+        trace_expected=None
+        if 'cliff_revision' in p:
+            trace_file=directory/'native-trace-expectations.json'
+            if sha(trace_file)!=p['native_trace_expectations_sha256']:raise RuntimeError('Source trace expectations changed')
+            trace_expected=json.loads(trace_file.read_text())
+            if trace_expected['result']!='SOURCE_FIRST_CONTACTS_PASS' or trace_expected['source_sha256']!=source(p)[1]['source_sha256']:
+                raise RuntimeError('Verified first source contacts required')
         for name,row in expected.items():
             if 'Sector' not in name:continue
             if len(row.get('collision_controls',[]))!=6:raise RuntimeError('Six exported geometry contacts required per sector')
-            for c in row['collision_controls']:
-                samples.append((name,[v/100 for v in c['point_cm']],c['normal'],.2))
+            if trace_expected:
+                traced=trace_expected['meshes'][name]
+                if traced['source_array_sha256']!=row['source_array_sha256'] or len(traced['controls'])!=6:
+                    raise RuntimeError('Source trace array/count differs')
+            for i,c in enumerate(row['collision_controls']):
+                if trace_expected:
+                    q=traced['controls'][i]
+                    before=[c['point_cm'][j]+20*c['normal'][j] for j in range(3)]
+                    after=[c['point_cm'][j]-20*c['normal'][j] for j in range(3)]
+                    if math.dist(before,q['start_cm'])>1e-7 or math.dist(after,q['end_cm'])>1e-7:
+                        raise RuntimeError('Original source contact segment moved')
+                    if not 0<=q['time']<=1 or math.dist(q['point_cm'],[before[j]+q['time']*(after[j]-before[j]) for j in range(3)])>1e-6:
+                        raise RuntimeError('Expected contact must lie on original segment')
+                    samples.append((name,[v/100 for v in q['point_cm']],c['normal'],.2,[v/100 for v in before],[v/100 for v in after]))
+                else:samples.append((name,[v/100 for v in c['point_cm']],c['normal'],.2))
         if 'arch' in p:
             measured=json.loads((directory/'compact-audit.json').read_text())
-            audit_result='SHORE_SOURCE_AUDIT_PASS' if 'shore_revision' in p else 'COMPACT_SOURCE_AUDIT_PASS'
+            audit_result=('CLIFF_SOURCE_AUDIT_PASS' if 'cliff_revision' in p else
+                          'SHORE_SOURCE_AUDIT_PASS' if 'shore_revision' in p else 'COMPACT_SOURCE_AUDIT_PASS')
             if measured['result']!=audit_result or measured['source_sha256']!=source(p)[1]['source_sha256'] or len(measured['arch_contacts'])!=9:
                 raise RuntimeError('Verified source arch controls required')
             for c in measured['arch_contacts']:
@@ -237,8 +258,10 @@ def check_collision(world,p,out):
         for i in range(t['sectors']):
             angle=start+span*(i+.5)/t['sectors'];a,b=G.profile(p,angle)[3:5]
             samples.append((i,[(a[j]+b[j])/2 for j in range(3)],[-math.cos(angle),-math.sin(angle),0],20))
-    for name,target,direction,length in samples:
+    for sample in samples:
+        name,target,direction,length=sample[:4]
         before=[target[j]+length*direction[j] for j in range(3)];after=[target[j]-length*direction[j] for j in range(3)]
+        if len(sample)==6:before,after=sample[4:]
         hit=U.SystemLibrary.line_trace_single_by_profile(world,local_world(p,before),local_world(p,after),U.Name('PhysicsActor'),True,[],U.DrawDebugTrace.NONE,False)
         record=H.hit_record(U,hit);distance=math.dist(record['impact_point_cm'],xyz(local_world(p,target))) if record['blocking_hit'] else None
         controls.append(dict(sector=name,hit=record,source_contact_error_cm=distance))

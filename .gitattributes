@@ -1005,5 +1005,18 @@ scripts/game/new_island_massing_geometry_v8.py -text whitespace=cr-at-eol
 scripts/game/new_island_massing_v8.json -text whitespace=cr-at-eol
 scripts/game/reproject_new_island_canopy.py -text whitespace=cr-at-eol
 scripts/game/new_island_canopy_v3.json -text whitespace=cr-at-eol
+# Measured inner-cliff sources: preserve authored hashes across Windows checkouts.
+scripts/game/new_island_massing_geometry_v9.py -text whitespace=cr-at-eol
+scripts/game/new_island_massing_geometry_v10.py -text whitespace=cr-at-eol
+scripts/game/new_island_massing_geometry_v11.py -text whitespace=cr-at-eol
+scripts/game/reproject_new_island_canopy_v4.py -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_v4.json -text whitespace=cr-at-eol
+scripts/game/reproject_new_island_canopy_v5.py -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_v5.json -text whitespace=cr-at-eol
+scripts/game/reproject_new_island_canopy_v6.py -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_v6.json -text whitespace=cr-at-eol
+scripts/game/prepare_new_island_cliff_scan.py -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v009/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v011/native-expectations.json filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

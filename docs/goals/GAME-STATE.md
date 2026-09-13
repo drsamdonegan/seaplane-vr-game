@@ -22,44 +22,76 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current stage:** Compact V8 shore + arch and reprojected canopy source v003 are saved
-and fresh-editor verified in Unreal. Audit passed26308. Surface V2/Lagoon_V1 and the
-21 native Canopy_V2 actors/materials/822 poses are retained; v003 is the updated source
-projection, not an additional plant population. Saved map SHA256
-54e14748f46025ea89e868d0a76d0d88181caa04efa34280a4a1ec3430d2d99d.
-[Compact-shore checkpoint](../audits/new-island/2026-09-14-compact-shore/README.md).
-V8 source SHA9e5a18d28c3efc4643ecf85b37db2821614b9d753f3554f916114520dddd09db:
-all 18 manifold meshes, exact dry vertices above 2.4 m, broader asymmetric beach and
-shallower basin. Source route minimum 7.5854 m; 15 clear arch rays, 9 roof/side contacts,
-hinge and 822 root projections pass. Canopy source SHA
-b5d166bf65f9a8b360dc25f11373bc2aa403875680347a8d492b782cf1f2ba1e.
-Native import, replacement and combined CANOPY_SAVE passed23800: 105 contacts, 19 depths,
-7 route/return/turning sweeps, 16 jetty contacts, 69 terrain material overrides and all
-822 plant poses/ground/bounds/spatial-query checks. All529home records/1697packages intact.
-Native overhead now shows broader teal water and seabed variation. Waterline still has
-strong pale sky reflection; soft cliff relief, coarse leaves and plain jetty surfaces remain.
-Blender19296 and editors23800/26308 clean closed with host exits verified. No active
-Blender/Unreal owner, pending MCP or PIE/input operation remains. Inspect live processes
-before launching. Initial23800 MCP connection preceded startup; same editor later ready.
-Host Python lacked numpy; the read-only expectations extractor succeeded through Blender MCP.
-Fresh audit retained the exact saved map hash, all 822 plants and every material/contact/
-route/home check. Archive93 files plus manifest, 15,649,284 bytes; SHA256
-1f52005b8de0f6be36466bc8a3ef6736611c3cb013bb272ebb30a68151ab4550. All hashes/CRCs verified.
-Surface V2 and Lagoon_V1 retained. Continue integrated lagoon/beach quality. Eight actual Unreal
-baseline views inspected; final-approach is explicitly a static camera proxy, not a played
-cockpit capture. All seven originals reinspected. [Baseline and defect ledger](../audits/new-island/2026-09-13-aaa-baseline/README.md).
-No final AAA appearance approval claimed.
+**Current stage:** V11 inner-cliff relief + compact V8 shore/arch + canopy-v006 source
+are saved in Unreal. Combined ART_CANOPY_SAVE passed editor16892. Map SHA256
+6c139c93ab8c1c66664a93f919510d5e68d27eb8db8ffa5f423ee930cf00f574.
+[Inner-cliff checkpoint](../audits/new-island/2026-09-14-inner-cliff/README.md).
+Fresh-editor ART_CANOPY_AUDIT passed14624 with the exact saved map hash. All822plants,
+69materials,105contacts,19depths,7sweeps,16jettycontacts and529home/1697package checks persist.
+Editor14624 clean closed with host exit verified; no active owner or pending MCP remains.
+Blender24384 and editor16892 were clean inspected/closed and host exits verified.
 
-**Exact next action:** AAA-03 hero inner-cliff refinement: reinspect later photo6 and the
-actual V8 inner-wall/jetty views in aaa04-shore-v8-inner-1 and aaa04-shore-v8-jetty-1.
-The close cliffs still read as soft, regular relief rather than fractured limestone with
-undercut bedding and ledges. Inspect the current Blender geometry/material mapping and
-existing licensed scan assets; make a bounded reference-led structural/detail candidate
-on the saved compact V8 layout and judge it at water level as well as from above. Retain
-the real arch, 6m route, jetty support and coherent shore. Reproject vegetation wherever
-terrain support changes; do not disable the exact canopy checks. Waterline optical quality,
-hero foliage, beach/camp/jetty finish, moving/performance and a verified current package
-remain. Do not restart old flight-pilot prerequisites.
+V11 retains the smaller260.37x253.98m island, enclosed lagoon and real roofed arch,
+about28m nominal width/22m height, with the unchanged aircraft and floating jetty sizes.
+18 manifold source meshes/1162608triangles. Source SHA256
+f281475b1c448a501743a58739ecfd95944bf393e6ec4123978a4644696d4dce. Source audit passes:
+174640changed inner vertices, maximum3.00001m; protected shore/bed/arch/exterior/ridge
+positions exactV8;15clear arch rays,9archcontacts,19depths,822root supports and hinge.
+Measured CC0 coastal_cliff_04 field:196608/196608 actual LOD1 front-face hits in
+cliff-scan-v001/coastal-erosion.npz, SHA256
+7cec8eadc54088010b04145d1512f804aa16b982b27dc97c3e8b278e23b4f283.
+
+Canopy-v006 is the complete reprojected Blender source, not an extra plant population.
+SHA256 db1123fc9b14d9cea474099663c11c56f3ec92cc744d090bce2827eb37255624; all822poses
+unchanged, root reprojection error at most0.0000495911m. Native21Canopy_V2HISM actors,
+materials, poses, all-LOD bounds and spatial-query inventory retained. Current recipe
+new_island_canopy_v6.json; new_island_canopy_placement.py CONFIG points there.
+Pipeline candidate=new_island_massing_v11.json, previous=V8; lagoon config alsoV11.
+Native terrain folder/tag Massing_V11 / island_02:massing_v11. Surface_V2 and Lagoon_V1
+materials retained. Exact40owned actors=18terrain+1jetty+21canopy.
+
+Native import passes18meshes with zero coordinate error. First replacement contact check
+failed on one occluded triangle centroid: an actual source ledge is12.38425cm nearer along
+the same40cmtrace. Source triangle intersection reproduced the native contact; no geometry
+correction was needed. prepare_new_island_cliff_contacts.py records actual first hits for
+all96 original cliff segments. Native verification checks source hashes, exact original
+endpoints and the existing2cm tolerance. No probe moved or threshold loosened. The failed
+receipt is retained; MASSING_CHECK check-2 and CANOPY_SAVE then passed105contacts with
+maximum0.00046644cmerror,19depths(min7.5854m),7clear landing/taxi/arch/return/turning sweeps,
+16jettycontacts,822root controls(max0.005566cm) and all529home/1697package preservation.
+69terrain material overrides retained. Native trace expectation SHA256
+9ad77d61aaf5aff1bf3dadba151d4f504ee377e3444a6b2fcf5c15e7ec5df57b. This derivative-check
+hash is runtime metadata; the saved Blender authoring config and geometry remain unchanged.
+Native vertex expectations SHA2562b829200d986c1968fa19c9c755b6758321f56c6932e463a7a234b042960cbb5.
+
+Four actual native views inspected: inner wall, overhead lagoon, entrance taxi and
+float-height jetty (art-native/aaa03-cliff-v11-inner-1,overhead-1,arch-1,jetty-1).
+Ledges and large fractures read more clearly than V8. V11 is a useful art intermediate.
+Broad bands, some smooth upper-wall transitions, soft/regular arch relief, coarse canopy
+leaves, strong pale sky reflection, uniform shore joins and plain jetty surfaces remain.
+V9 analytic beds were rejected for repeated masonry; V10 measured erosion had oversized
+continuous bands. Both are parked source comparisons, never imported. V11 starts directly
+fromV8, uses the verified V9 source loader only, and changes the scan mapping/row bias.
+No final AAA appearance approval, played arrival, motion/VR/performance or package is claimed.
+
+Evidence ZIP151files plus hash manifest,29275728bytes; SHA256
+df744ee63fe7771d56e7becc00c4b05637293665f64028eea713df1347777ad1. All hashes/CRCs verified.
+
+**Exact next action:** continue AAA-04 waterline optics: compare current inner/jetty/entrance views against laterphoto6 and the
+original turquoise-water references. The water is teal overhead but pale/opaque-looking
+at taxi height. Inspect the existing water material/reflections/depth response before a
+bounded versioned fix; preserve Z0, physical water, route depth and the accepted home water.
+Judge both overhead and moving waterline views, plus home regression evidence for any
+shared change. Finer foliage, beach/camp/weathered jetty, integrated lighting, moving/
+performance and verified current playable package remain. Do not restart pilot-tuning
+prerequisites or an unchanged procedural cliff-banding loop.
+
+**Immediate rollback:** V8 map SHA25654e14748f46025ea89e868d0a76d0d88181caa04efa34280a4a1ec3430d2d99d,
+copy/bindings in art-native/aaa03-cliff-v11-replace-1. V8 source SHA256
+9e5a18d28c3efc4643ecf85b37db2821614b9d753f3554f916114520dddd09db, canopy-v003SHA
+b5d166bf65f9a8b360dc25f11373bc2aa403875680347a8d492b782cf1f2ba1e.
+[Compact-shore audit](../audits/new-island/2026-09-14-compact-shore/README.md), commitb5f2c90f,
+archiveSHA1f52005b8de0f6be36466bc8a3ef6736611c3cb013bb272ebb30a68151ab4550.
 
 **Historical canopy V2 checkpoint (current source projection is v003 above):** Native preflight-2, placement and
 CANOPY_SAVE passed9788:822poses/ground controls max0.005567cm,21HISM groups,4copied materials,
@@ -142,32 +174,20 @@ Full close detail, moving/performance/package and user visual refinement remain.
 |---|---|---|
 | AAA-01 | Fresh visual baseline, reference comparisons, art brief and protected envelopes | BASELINE ESTABLISHED |
 | AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | COMPACT V8 + ARCH SAVED; REFINEMENT OPEN |
-| AAA-03 | Geological structure, fractured surfaces, weathering and contact | V8 + SURFACE V2 SAVED; HERO WALL REFINEMENT NEXT |
+| AAA-03 | Geological structure, fractured surfaces, weathering and contact | V11 FRACTURED INNER WALL + SURFACE V2 SAVED; REFINEMENT OPEN |
 | AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | V8 BASIN + LAGOON_V1 FRESH VERIFIED; WATERLINE QUALITY OPEN |
-| AAA-05 | Dense varied wooded rim and vegetation transitions | V003 SOURCE REPROJECTION + 822 NATIVE PLANTS FRESH VERIFIED; DETAIL OPEN |
+| AAA-05 | Dense varied wooded rim and vegetation transitions | V006 SOURCE REPROJECTION + 822 NATIVE PLANTS FRESH VERIFIED; DETAIL OPEN |
 | AAA-06 | Beach, weathered barrel jetty and restrained camp detail | V8 BROADER BEACH SAVED; CLOSE DETAIL AND CAMP OPEN |
 | AAA-07 | Lighting, atmosphere and integrated moving visual review | TODO |
 | AAA-08 | Optimization, regressions, fresh save/package and user refinement | TODO |
 
-**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Latest Blender19296 and
-editors23800/26308 have exited after clean saved inspections/audits. No active owner.
-Historical exits: Editor16524 saved V7 and
-clean closed; host exit verified. Fresh editor20296 passed ART_LAGOON_AUDIT and clean closed;
-host exit verified. Blender17040 clean saved canopy V2 inspected, owned PID/start matched,
-stopped and host exit verified. Editor9788 saved canopy V2 and clean closed; host exit was
-slower than10s, later verified (log normal LogExit). Fresh editor9428 passed canopy audit,
-clean closed and host exit verified. No Blender/Unreal owner, pending MCP or PIE/input
-operation remains. Inspect live processes before the next launch.
-Blender2868 clean V7 source inspected, owned PID/start checked, stopped and host exit verified.
-Parked source2182plants across
-21variants saved/readback PASS, SHA5c97cdd130ad56a7e19ba5ef976ab1c0af8d2105b072c2fec5acd3e9bc190797.
-This old-size source is parked; never placed in Unreal. Workbench preview stopped on absent
-scene.world before rendering; no PNG/visual approval. Fresh inspect reports clean source.
-Editor3416 completed lagoon audit/canopy inspection, then clean closed with host exit verified.
-Those older editors have exited. Editor19616,
-editor21852 and Blender18560 closed with host exit verified. Prior editor19988/12072 and
-Blender18800 closed. Inspect live process before next launch.
-No PIE/input operation active. All receipts below D:/SeaplaneVR-Authoring/new-island.
+**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. No active Blender/Unreal
+owner, pending MCP or PIE/input operation. Blender24384 and editors16892/14624 clean
+source/map states inspected and host exits verified.
+Historical owners19296,23800,26308,17040,9788,9428,2868,16524,20296,3416,19616,21852,
+18560,19988,12072,18800 were closed and their exits verified at prior checkpoints.
+All receipts are under D:/SeaplaneVR-Authoring/new-island; inspect live processes before
+any launch. Never overlap Unreal MCP operations or Blender/Unreal GPU owners.
 
 **Previous V5 source:** massing-v005/DriftwoodCove_Massing.blend SHA256
 `3d6ea2e59ea071ecfbbece08fdec498161ea005a080564716b6bae1d6ec294b6`,1122066triangles,
