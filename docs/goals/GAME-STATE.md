@@ -22,47 +22,70 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-03 + AAA-04:** Surface_V3 and Water_V4 are RETAINED.
-V11 compact terrain and canopy-v007 remain exact. Current map SHA256
-04883e4381169d681dcdff9a72c750e550b848045f4ad9fc2f5948ba3785b427.
-Surface coverage changes ground-litter normal threshold from.62-.86 to.86-.97, visibly
-reducing dark crown streaks. Water correction removes the island-only optical ray cap
-and adds one bounded deep-ray extinction node using the existing18-32m interval. Actual
-matched close/whole views remove pale arch/offshore fans while retaining turquoise water.
-Shelf edges, hard shadow boundaries and aliasing remain; this is not final AAA quality.
-No terrain, seaplane, jetty or plant-placement change in this checkpoint.
+**Current saved checkpoint / AAA-03: V14 inner-wall geology RETAINED.**
+The main lagoon wall has thinner measured limestone bedding, unequal projecting masses
+and finite eroded joints. Matched source/native views show a local improvement over V11.
+The compact260x254m enclosed bowl, roofed arch, shore, jetty, aircraft dimensions and
+all822plant poses remain intact. The full NI-AAA goal remains active and incomplete.
+Map SHA256 d2b1094c1317a63c29b12c58e79e49b40a30c1487fa2fa7dc48c7d08784dc926.
+V14 source cf4c9f7cd324c2b895c89599507543826b949bf4bb3f31b77682173b89d70041.
+Canopy-v008 source cfcbf46003a869fb6d32e3aac2ab7fbfe4ee6712ea75e641353ad6b4b7f2567f.
+Canonical art pipeline: previousV11/candidateV14; canopy CONFIG=new_island_canopy_v8.json;
+lagoon terrain=V14. Surface_V3/Lagoon_V1/Water_V4 unchanged. The V11-authored water atlas
+remains valid because underwater coordinates are exact. Public launcher still selects the
+older package; no new packaged/played, performance or final VR approval is claimed.
 
-**Verification:** aaa04-water-path-save-1 and fresh-audit-1 PASS. Fresh PID23624 verifies
-same saved map,34rock/ground bindings,105terrain contacts,19depth controls,7route sweeps,
-16jetty contacts and822plant roots. All529home actor records/1697original packages intact.
-Water V4 compiles without errors,2862pixel instructions/13samplers; no new GPU timing.
-Home/taxi/whole/inner/cliff images inspected. Home branch is outside the local optical mask;
-an initial texture-streaming baseline was followed by a restored baseline. No identical
-pixel claim. Engine CustomDepthWorldUnits diagnostic material has D3D11 compiler failures
-in logs; no changed Surface_V3/Water_V4 material compile failure. Keep that limitation.
+**Source scope and trials:** only sectors06..09 inner faces change,64209vertices, maximum
+6.565743m. All elevations, crown, shore, arch, exterior and underwater coordinates exact.
+18manifold solids/1162608triangles;822roots reprojected with unchanged poses. V12 straight
+cuts and V13 stretched vertical forms were rejected in actual source comparisons. V14
+uses geometry module_v13 with a separate thin-bed recipe; keep all three versioned sources.
+Initial REPLACE swapped meshes then rejected missing arch audit schema. A read-only adapter
+verified unchanged arch arrays/topology and nine actual first-hit contacts, emitted the
+existing required schema, and CHECK passed. No repeated swap or relaxed tolerance.
 
-**Motion:** aaa04-water-path-motion-1 SHORE_DIAGNOSTIC_PASS,41.290527s,26native images,
-3568camera samples,restore_errors empty; separate STATUS/CANCEL inactive. Inspected entry,
-under-arch and inner-lagoon frames000/012/025. Captures cover local Y8.46m to130.55m;
-a long final capture missed the rendered185m endpoint. Sparse monoscopic camera evidence,
-not smooth video, played taxi/flight, stereo shimmer or performance acceptance.
+**Verification:** aaa03-geology-v14-save-1 and fresh-audit-1 PASS. Fresh PID24464 confirms
+same saved map,18source-matching meshes,34rock/ground and35shore/seabed bindings,
+105terrain contacts max0.00046644cm,19depth controls,7clear route sweeps,16jetty contacts,
+822root controls max0.00556636cm plus native bounds/spatial queries. All529home actor
+records/1697original packages preserved. Existing engine CustomDepthWorldUnits D3D11
+compile failures remain; no V14 or retained surface/water material compile failure.
+No C++/Blueprint change. This does not establish a completely clean engine log.
 
-**Ownership:** Editors6672 and23624 closed cleanly; host confirms no Unreal/game/Blender
-owner and no8000/9876listener. No callback, tool cell, session or unsaved work remains.
-WaterDiagnostic_V1 is an unassigned diagnostic asset. All trials restored actual state.
-Do not rerun fixed historical transition/path trials against the current binding; their
-exact inspections/prepared candidates are frozen evidence.
+**Motion:** aaa03-geology-v14-motion-1 PASS,41.407553s,40native frames,3158camera samples,
+restore_errors empty; separate STATUS/CANCEL inactive. Frames000/020/039 inspected.
+Rendered localX-23.8991..18.1999m,Y184m,Z4m; requested+24m endpoint not captured.
+Sparse mono camera evidence, not smooth video, played taxi/flight, stereo or cost.
+Matched before/after and fresh aerial plus entrance views inspected. Fine detail improved;
+stepped edges, adjacent repeated strata, coarse canopy, water seams/shadows and plain
+beach/jetty remain. Do not declare AAA or copy the recipe blindly to the arch.
 
-**Next action:** begin a bounded Blender-authored cliff/arch geology refinement from V11.
-Reinspect compact reference photos5/6 and actual compact-island/lagoon-water captures.
-Replace the repeated terrace appearance with irregular fractured masses and believable
-bedding, first in a reviewable hero section. Preserve the compact260x254m enclosed bowl,
-real roofed navigable arch, seaplane/jetty sizes and source/native route clearance. Keep
-Surface_V3/Water_V4 as the retained material baseline. Compare source and native close/
-aerial views before wider rollout; save versioned source and revalidate affected contacts.
-Most canopy remains coarse. Keep the twelve natural Crown V2 pilot trees; before expanding
-families, correct the cost harness to rebuild/verify cached HISM bounds in BOTH conditions
-and restoration, then benchmark final meshes. Previous mesh-only timings are provisional.
+**Ownership:** Editors21324/24464 closed cleanly; host confirms no Unreal/game/Blender
+owner or8000/9876listener. Blender21824 stopped after clean canopy-v008 save because
+wm.quit_blender was rejected and suggested bpy.app.quit unavailable; failures retained.
+No pending callback, tool cell/session or unsaved work remains.
+
+**Next action:** extend reviewed thin bedding and unequal masses to adjacent inner-wall
+sections using V14 as baseline. Reinspect compact refs5/6 and this checkpoint's native
+close/aerial frames. Preserve protected shore/crown and complete passage envelopes;
+author a bounded source revision, compare actual Blender/Unreal views, reproject retained
+plants and prepare the complete arch/contact schema before native save. Then refine the
+remaining repeated arch/exterior surfaces. Keep Surface_V3/Water_V4 and the compact roofed
+entrance. The current hero section is an incremental improvement, not final cliff quality.
+Most canopy remains coarse; retain twelve natural Crown V2 pilots. Before expanding them,
+fix the cost harness to rebuild/verify cached HISM bounds in BOTH conditions and restoration,
+then benchmark final meshes. Earlier mesh-only timings are provisional. Beach/jetty/camp,
+lighting, motion/performance and played/package work remain in the full NI-AAA goal.
+
+[Hero-geology audit](../audits/new-island/2026-09-14-hero-geology/README.md):216payloads plus
+manifest,141071478bytes; raw.zip SHA256
+fbc6a2adf06cdc2012507cbb7ea24369b2a6906c93d7fa0ce9158a6b263d5fb5.
+All hashes/CRC verified;195checkpoint files pinned. Receipts under
+D:/SeaplaneVR-Authoring/new-island/aaa03-geology-v12,v13,v14 and art-native/aaa03-geology-v14-*.
+Scoped source/native/audit commit pending; preserve unrelated dirty work.
+
+Prior material/canopy checkpoints below are historical; current V14/canopy-v008 sources
+and map above supersede their selected-source and map hashes.
 
 [Material-transition audit](../audits/new-island/2026-09-14-material-transitions/README.md):
 255payloads plus manifest,140056350bytes; raw.zip SHA256
@@ -70,7 +93,7 @@ and restoration, then benchmark final meshes. Previous mesh-only timings are pro
 All payload hashes/CRC verified; exact current source/native assets pinned separately.
 This checkpoint's assets, helpers, recipes and audit are committed together; preserve unrelated dirty work.
 
-**Retained canopy baseline:** Twelve Crown V2 trees saved through canopy-v007; other810
+**Historical retained canopy baseline:** Twelve Crown V2 trees saved through canopy-v007; other810
 plants unchanged. Source SHA256aeb0dcf95347fcd0f7af1a3e2784289b46be5ee956646d02707b846896ef14f5.
 Canonical new_island_canopy_placement.CONFIG isnew_island_canopy_v7.json. Crown mesh bounds
 include all4LODs, SHA25690e329f4bc029f53059ddb20a8332e679312559793216f0b753904122306858d.

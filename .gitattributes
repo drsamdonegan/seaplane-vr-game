@@ -1066,5 +1066,25 @@ scripts/game/new_island_surfaces.json -text whitespace=cr-at-eol
 scripts/game/archive_new_island_material_transitions.py -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-material-transitions/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-14-material-transitions/** -text whitespace=cr-at-eol
+# Hero-wall source revisions and native comparison retain exact audited bytes.
+scripts/game/new_island_massing_geometry_v12.py -text whitespace=cr-at-eol
+scripts/game/new_island_massing_geometry_v13.py -text whitespace=cr-at-eol
+scripts/game/new_island_massing_v1[234].json -text whitespace=cr-at-eol
+scripts/game/review_new_island_geology_v1[234].py -text whitespace=cr-at-eol
+scripts/game/reproject_new_island_canopy_v8.py -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_v8.json -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v01[234]/authoring-* -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v014/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-14-hero-geology/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-14-hero-geology/** -text whitespace=cr-at-eol
+scripts/game/prepare_new_island_hero_contacts.py -text whitespace=cr-at-eol
+scripts/game/new_island_geology_review.py -text whitespace=cr-at-eol
+scripts/game/new_island_geology_review.json -text whitespace=cr-at-eol
+scripts/game/capture_new_island_geology_motion.ps1 -text whitespace=cr-at-eol
+scripts/game/archive_new_island_hero_geology.py -text whitespace=cr-at-eol
+scripts/game/new_island_art_pipeline.json -text whitespace=cr-at-eol
+scripts/game/new_island_lagoon.json -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v01[234]/*.json -text whitespace=cr-at-eol
+artifacts/islands/island_02/canopy-v008/reprojection.json -text whitespace=cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

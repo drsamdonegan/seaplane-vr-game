@@ -1,0 +1,937 @@
+{
+  "schema_version": 1,
+  "feature_id": "island_02",
+  "name": "Driftwood Cove",
+  "revision": 14,
+  "stage": "AAA03_THIN_BED_HERO_SOURCE",
+  "seed": 213,
+  "source_directory": "artifacts/islands/island_02/massing-v014",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Massing_V14",
+  "evidence_root": "D:/SeaplaneVR-Authoring/new-island",
+  "baseline": "D:/SeaplaneVR-Authoring/new-island/native/island02-survey-1",
+  "production_map": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+  "coordinates": "Geometry parameters use Unreal local XYZ metres. Blender source is (X,-Y,Z) metres; exported centimetres; native placement converts source back to Unreal local. Actor transform then places island.",
+  "world_transform": {
+    "location_cm": [
+      234000,
+      312000,
+      0
+    ],
+    "yaw_deg": -36.86989764584402
+  },
+  "move_from_world_transform": {
+    "location_cm": [
+      150000,
+      200000,
+      0
+    ],
+    "yaw_deg": -36.86989764584402
+  },
+  "placement_status": "PROVISIONAL trial2: 3900 m from world origin. Baseline measured 50 m/s cruise, about 475 m takeoff and 400 m rollout. Direct destination timing pending.",
+  "timing": {
+    "target_airborne_s": 60,
+    "min_airborne_s": 45,
+    "max_airborne_s": 75,
+    "successful_runs_required": 3
+  },
+  "terrain": {
+    "inner_radii_m": [
+      180,
+      230
+    ],
+    "outer_radii_m": [
+      350,
+      390
+    ],
+    "entrance_half_angle_deg": 22,
+    "sectors": 16,
+    "steps_per_sector": 144,
+    "inner_variation": [
+      0.025,
+      0.035
+    ],
+    "outer_variation": [
+      0.05,
+      0.03
+    ],
+    "cliff_height_m": 50,
+    "height_variation_m": [
+      12,
+      7
+    ],
+    "peak_angle_deg": 135,
+    "peak_width_deg": 28,
+    "peak_add_height_m": 27,
+    "beach_angle_deg": 90,
+    "beach_width_deg": 25,
+    "beach_width_m": 24,
+    "other_shore_width_m": 3,
+    "bottom_z_m": -50,
+    "cross_section": [
+      {
+        "material": "seabed"
+      },
+      {
+        "material": "sand"
+      },
+      {
+        "material": "sand"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "ground"
+      },
+      {
+        "material": "ground"
+      },
+      {
+        "material": "ground"
+      },
+      {
+        "material": "ground"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "rock"
+      },
+      {
+        "material": "seabed"
+      },
+      {
+        "material": "seabed"
+      },
+      {
+        "material": "seabed"
+      }
+    ],
+    "floor_segments": 96,
+    "floor_radius_scale": 0.9,
+    "floor_centre_z_m": -18,
+    "floor_edge_z_m": -14,
+    "uv_tile_m": 8
+  },
+  "materials": {
+    "rock": {
+      "base_colour": [
+        0.48,
+        0.44,
+        0.36
+      ],
+      "roughness": 0.92
+    },
+    "sand": {
+      "base_colour": [
+        0.66,
+        0.58,
+        0.43
+      ],
+      "roughness": 0.94
+    },
+    "ground": {
+      "base_colour": [
+        0.21,
+        0.25,
+        0.11
+      ],
+      "roughness": 0.95
+    },
+    "seabed": {
+      "base_colour": [
+        0.38,
+        0.43,
+        0.29
+      ],
+      "roughness": 0.96
+    }
+  },
+  "route_local_m": {
+    "landing_lane_start": [
+      0,
+      -1400,
+      0
+    ],
+    "landing_lane_end": [
+      0,
+      -400,
+      0
+    ],
+    "landing_lane_width": 100,
+    "taxi_waypoints": [
+      [
+        0,
+        -400,
+        0
+      ],
+      [
+        0,
+        -90,
+        0
+      ],
+      [
+        0,
+        125,
+        0
+      ],
+      [
+        0,
+        180,
+        0
+      ]
+    ],
+    "depth_required": 6,
+    "go_around": "Return along the clear external lane; do not climb blindly into inner cliffs"
+  },
+  "jetty": {
+    "stage": "NOT_AUTHORED",
+    "length_m": 26,
+    "width_m": 2.4,
+    "deck_freeboard_m": 0.45,
+    "motion": "anchored water-following assembly; implementation pending"
+  },
+  "review_cameras_local_m": {
+    "whole_island": {
+      "position": [
+        225,
+        -150,
+        300
+      ],
+      "target": [
+        0,
+        160,
+        25
+      ]
+    },
+    "lagoon_overhead": {
+      "position": [
+        25,
+        125,
+        210
+      ],
+      "target": [
+        0,
+        169,
+        0
+      ]
+    },
+    "offshore_approach": {
+      "position": [
+        25,
+        -155,
+        32
+      ],
+      "target": [
+        0,
+        95,
+        24
+      ]
+    },
+    "entrance_taxi": {
+      "position": [
+        0,
+        8,
+        2.6
+      ],
+      "target": [
+        0,
+        170,
+        15
+      ]
+    },
+    "arch_passage": {
+      "position": [
+        0,
+        71,
+        2.6
+      ],
+      "target": [
+        0,
+        185,
+        12
+      ]
+    },
+    "inner_wall": {
+      "position": [
+        15,
+        143,
+        2
+      ],
+      "target": [
+        0,
+        239,
+        23
+      ]
+    },
+    "jetty_float_height": {
+      "position": [
+        -11,
+        191,
+        1.4
+      ],
+      "target": [
+        0,
+        211,
+        1.1
+      ]
+    }
+  },
+  "geometry_module": "new_island_massing_geometry_v13",
+  "source_result": "MASSING_SOURCE_PASS",
+  "blend_name": "DriftwoodCove_Massing.blend",
+  "actor_tag": "island_02:massing_v14",
+  "massing": {
+    "height_knots_deg_m": [
+      [
+        -68,
+        60
+      ],
+      [
+        -48,
+        81
+      ],
+      [
+        -22,
+        74
+      ],
+      [
+        2,
+        88
+      ],
+      [
+        24,
+        103
+      ],
+      [
+        48,
+        91
+      ],
+      [
+        65,
+        80
+      ],
+      [
+        90,
+        96
+      ],
+      [
+        115,
+        125
+      ],
+      [
+        132,
+        157
+      ],
+      [
+        148,
+        140
+      ],
+      [
+        167,
+        101
+      ],
+      [
+        187,
+        114
+      ],
+      [
+        208,
+        96
+      ],
+      [
+        232,
+        78
+      ],
+      [
+        248,
+        61
+      ]
+    ],
+    "outer_radius_knots_deg_m": [
+      [
+        -68,
+        356
+      ],
+      [
+        -48,
+        376
+      ],
+      [
+        -22,
+        342
+      ],
+      [
+        2,
+        385
+      ],
+      [
+        24,
+        354
+      ],
+      [
+        48,
+        397
+      ],
+      [
+        65,
+        384
+      ],
+      [
+        90,
+        412
+      ],
+      [
+        115,
+        407
+      ],
+      [
+        132,
+        441
+      ],
+      [
+        148,
+        399
+      ],
+      [
+        167,
+        381
+      ],
+      [
+        187,
+        409
+      ],
+      [
+        208,
+        377
+      ],
+      [
+        232,
+        397
+      ],
+      [
+        248,
+        376
+      ]
+    ],
+    "ridge_break_m": 4.5,
+    "end_height_m": 60,
+    "end_transition_deg": 16,
+    "inner_buttress_m": 5.0,
+    "inner_secondary_m": 1.1,
+    "outer_buttress_m": 9.0,
+    "outer_cliff_inset_m": 16,
+    "minimum_ridge_width_m": 35,
+    "plateau_relief_m": 9,
+    "inner_bands": [
+      [
+        1,
+        0.08
+      ],
+      [
+        3,
+        0.18
+      ],
+      [
+        4.5,
+        0.21
+      ],
+      [
+        6,
+        0.34
+      ],
+      [
+        8,
+        0.42
+      ],
+      [
+        9.5,
+        0.5
+      ],
+      [
+        11,
+        0.57
+      ],
+      [
+        13,
+        0.7
+      ],
+      [
+        15,
+        0.76
+      ],
+      [
+        17,
+        0.87
+      ],
+      [
+        19,
+        0.97
+      ],
+      [
+        24,
+        1.0
+      ]
+    ],
+    "ridge_bands": [
+      [
+        0.2,
+        1.1
+      ],
+      [
+        0.46,
+        1.13
+      ],
+      [
+        0.73,
+        1.0
+      ],
+      [
+        1.0,
+        0.86
+      ]
+    ],
+    "outer_bands": [
+      [
+        -13,
+        0.74,
+        null
+      ],
+      [
+        -10,
+        0.56,
+        null
+      ],
+      [
+        -6,
+        0.53,
+        null
+      ],
+      [
+        -3,
+        0.32,
+        null
+      ],
+      [
+        0,
+        0,
+        6
+      ],
+      [
+        4,
+        0,
+        -4
+      ],
+      [
+        24,
+        0,
+        -25
+      ]
+    ],
+    "end_bulge_deg": 12,
+    "fracture_cells_per_radian": 12,
+    "fracture_joint_half_width": 0.22,
+    "fracture_relief_m": 1.5,
+    "bed_break_m": 4
+  },
+  "steep_ground_to_rock_normal_z": 0.7,
+  "geology": {
+    "inner_rows": 128,
+    "sharp_angle_deg": 44,
+    "displacement_file": "artifacts/environment/limestone-material-source/cliff_side/cliff_side_disp_4k.exr",
+    "scan_height_m": 18.0,
+    "provenance": "Existing CC0 Poly Haven cliff_side source, source archive displacement-provenance.json",
+    "maximum_relief_m": 2.4,
+    "outer_rows": 96,
+    "scan_width_m": 24.0,
+    "shore_policy": "Retain original first four shoreline vertices and original lagoon floor",
+    "displacement_sha256": "5862340f3ac119c715e857ad858aaf2cdc10b7a8c4573c62ccb127c0e84a10d4",
+    "scan_relief_m": 5.5,
+    "displacement_filter_m": 0.35,
+    "endcap_grid_m": 2.5
+  },
+  "lagoon": {
+    "intent": "Broader clear shallows by the jetty; original three upper shore rows and all cliffs retained. Join the bed directly to shoreline row zero and blend the entrance seabed into deeper ocean. Preserve the 6m route-depth requirement.",
+    "entrance_floor_steps": 320,
+    "shelf_half_width_deg": 42.0,
+    "floor_rings": [
+      0.25,
+      0.5,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "entrance_extension_m": 120.0,
+    "floor_curve": 2.0,
+    "outer_floor_z_m": -46.0,
+    "beach_shelf_depth_m": 6.8
+  },
+  "compact": {
+    "source_blend": "artifacts/islands/island_02/massing-v005/DriftwoodCove_Massing.blend",
+    "source_sha256": "3d6ea2e59ea071ecfbbece08fdec498161ea005a080564716b6bae1d6ec294b6",
+    "xy_scale": 0.32,
+    "height_scale": 0.42,
+    "pivot_y_m": 237,
+    "retained_shore_z_m": 2.4
+  },
+  "arch": {
+    "name": "SM_Island02_EntranceArch",
+    "angular_steps": 96,
+    "crown_lift_m": 11,
+    "aperture_half_width_m": 14,
+    "aperture_side_height_m": 5,
+    "aperture_roof_add_m": 17,
+    "aperture_bottom_m": -65,
+    "longitudinal_steps": 32,
+    "aperture_curve_steps": 48,
+    "aperture_end_margin_m": 8,
+    "aperture_roughness_m": 0.7
+  },
+  "extra_meshes": [
+    "SM_Island02_EntranceArch"
+  ],
+  "collision_origin_local_m": [
+    0,
+    161.16,
+    0
+  ],
+  "collision_heights_m": [
+    8,
+    18,
+    30
+  ],
+  "depth_control_points_local_m": [
+    [
+      0,
+      -400
+    ],
+    [
+      0,
+      -350
+    ],
+    [
+      0,
+      -300
+    ],
+    [
+      0,
+      -250
+    ],
+    [
+      0,
+      -200
+    ],
+    [
+      0,
+      -150
+    ],
+    [
+      0,
+      -100
+    ],
+    [
+      0,
+      -50
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      30
+    ],
+    [
+      0,
+      45
+    ],
+    [
+      0,
+      60
+    ],
+    [
+      0,
+      75
+    ],
+    [
+      0,
+      90
+    ],
+    [
+      0,
+      105
+    ],
+    [
+      0,
+      125
+    ],
+    [
+      0,
+      145
+    ],
+    [
+      0,
+      165
+    ],
+    [
+      0,
+      185
+    ]
+  ],
+  "shore_revision": {
+    "source_sha256": "17c7613e9e135454d7c24a13c0d43324f20b3f6ac072958e6c57fef88a05d867",
+    "beach_advance_m": 9,
+    "intent": "Broader asymmetric beach beside unchanged jetty hinge, shallower enclosed basin, exact dry cliffs and planted rim retained.",
+    "centre_y_m": 161.16,
+    "retained_depth_m": 6.4,
+    "deep_compression": 0.12,
+    "source_blend": "artifacts/islands/island_02/massing-v007/DriftwoodCove_Massing.blend",
+    "beach_half_width_deg": 50
+  },
+  "cliff_revision": {
+    "scan_height_m": 8.5,
+    "end_fade_deg": [
+      174,
+      190
+    ],
+    "scan_field": "artifacts/islands/island_02/cliff-scan-v001/coastal-erosion.npz",
+    "centre_y_m": 161.16,
+    "scan_field_sha256": "7cec8eadc54088010b04145d1512f804aa16b982b27dc97c3e8b278e23b4f283",
+    "source_sha256": "f281475b1c448a501743a58739ecfd95944bf393e6ec4123978a4644696d4dce",
+    "start_fade_deg": [
+      -5,
+      8
+    ],
+    "relief_strength": 0.65,
+    "intent": "Thin measured limestone bedding over unequal large buttresses and finite eroded joints. Preserve exact protected V11 shore, arch, crown, exterior and underwater geometry. V12 and V13 remain rejected source trials.",
+    "maximum_projection_m": 3.0,
+    "source_blend": "artifacts/islands/island_02/massing-v011/DriftwoodCove_Massing.blend",
+    "maximum_recess_m": 2.6,
+    "row_mean_removal": 0.55,
+    "horizontal_repetitions": 2.9,
+    "vertical_phase_broad": 0.18,
+    "vertical_phase_fine": 0.075,
+    "hero_profile": {
+      "start_fade_deg": [
+        53,
+        66
+      ],
+      "end_fade_deg": [
+        115,
+        128
+      ],
+      "foot_fade_m": [
+        3.5,
+        7.5
+      ],
+      "crown_fade_fraction": [
+        0.76,
+        0.94
+      ],
+      "centre_angle_deg": 90,
+      "arc_radius_m": 88,
+      "broad_lean": 0.035,
+      "broad_bend_m": 0.65,
+      "broad_bend_height_m": 18,
+      "buttress_profile_m": [
+        [
+          -66,
+          0
+        ],
+        [
+          -55,
+          0.3
+        ],
+        [
+          -47,
+          1.4
+        ],
+        [
+          -39,
+          1.8
+        ],
+        [
+          -35,
+          -0.4
+        ],
+        [
+          -31,
+          -0.5
+        ],
+        [
+          -26,
+          0.9
+        ],
+        [
+          -16,
+          1.5
+        ],
+        [
+          -11,
+          -0.6
+        ],
+        [
+          -7,
+          -0.4
+        ],
+        [
+          -2,
+          1.8
+        ],
+        [
+          6,
+          2.2
+        ],
+        [
+          10,
+          0.1
+        ],
+        [
+          16,
+          -0.6
+        ],
+        [
+          22,
+          0.8
+        ],
+        [
+          33,
+          1.9
+        ],
+        [
+          37,
+          0.2
+        ],
+        [
+          42,
+          -0.6
+        ],
+        [
+          51,
+          1.1
+        ],
+        [
+          60,
+          0.4
+        ],
+        [
+          67,
+          0
+        ]
+      ],
+      "fracture_pivot_z_m": 22,
+      "fracture_wander_m": 0.55,
+      "fracture_wander_height_m": 3.7,
+      "scan_height_m": 3.8,
+      "scan_phase_amplitude": 0.1,
+      "scan_phase_width_m": 13,
+      "scan_overlap_interval": 0.77,
+      "scan_u_start_m": -59,
+      "scan_width_m": 29.0,
+      "scan_crop_shift": 0.293,
+      "scan_crop_border": 0.06,
+      "scan_strength": 0.24,
+      "maximum_recess_m": 2.8,
+      "maximum_projection_m": 3.4,
+      "finite_fractures": [
+        [
+          -38,
+          1.15,
+          0.65,
+          -0.14,
+          0.3,
+          8,
+          24
+        ],
+        [
+          -17,
+          0.9,
+          0.6,
+          0.12,
+          2.1,
+          19,
+          41
+        ],
+        [
+          -6,
+          1.2,
+          0.9,
+          -0.1,
+          4.7,
+          6,
+          19
+        ],
+        [
+          11,
+          0.95,
+          0.8,
+          0.11,
+          1.4,
+          11,
+          30
+        ],
+        [
+          28,
+          1.1,
+          0.7,
+          -0.12,
+          3.3,
+          29,
+          51
+        ],
+        [
+          43,
+          0.8,
+          0.5,
+          0.17,
+          5.2,
+          15,
+          31
+        ]
+      ]
+    }
+  }
+}
