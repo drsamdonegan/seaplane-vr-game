@@ -1,5 +1,10 @@
 # New island: execution steps
 
+**Priority changed2026-09-13:** the user accepts the island and jetty as intact.
+Follow [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md) for the active art stages. This file
+retains construction operations and regression context; do not restart its initial survey,
+blockout or flight-test sequence before the art pass.
+
 Delegated by [GAME-RUNBOOK](GAME-RUNBOOK.md) for `island_02`. Requirements and acceptance are in
 [NEW-ISLAND-PLAN](NEW-ISLAND-PLAN.md); the next action and evidence belong to the `NEW-ISLAND`
 block in [GAME-STATE](GAME-STATE.md). Read that live queue for completed steps.

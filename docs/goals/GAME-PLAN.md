@@ -1,16 +1,15 @@
 # The cove, flown — master plan for the PSVR2 seaplane game
 
 <!-- NEW-ISLAND-PLAN-ENTRY -->
-**New second-island scope — 2026-09-13:** The user requests a separate destination about one
-minute of flight from the current island, using seven supplied references, with water landing
-and close taxi to a floating barrel-and-wood jetty. [NEW-ISLAND-PLAN](NEW-ISLAND-PLAN.md)
-owns this feature's detailed brief/gates under this master plan;
-[NEW-ISLAND-RUNBOOK](NEW-ISLAND-RUNBOOK.md) owns its steps under GAME-RUNBOOK. The top
-`NEW-ISLAND` block in GAME-STATE owns its live queue. The planning package is delivered;
-construction and played acceptance are pending. This expands historical one-island scope and
-takes precedence over old home-cliff next actions when working on the new island. Preserve
-the accepted home island, current controls and baseline package. The wider game's unfinished
-gates remain open. Resume with [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
+**New island AAA goal — 2026-09-13:** The user accepts the new island and floating barrel
+jetty as intact. [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md) now owns the goal and ordered
+art progression: make the existing second island and lagoon a AAA game-quality environment
+mirroring all seven supplied references as closely as possible. References are NOT TO SCALE.
+The top NEW-ISLAND block in GAME-STATE is the live queue; resume with
+[NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md). Preserve home, controls, flight/taxi usability and
+the working jetty. Former construction checks remain honest evidence/regression context,
+not a prerequisite loop before art. Final visual, performance and delivery outcomes remain
+open under the new goal. Historical home-cliff priorities below do not replace this scope.
 <!-- /NEW-ISLAND-PLAN-ENTRY -->
 
 **Repository consolidation — 2026-09-10:** This file is now authoritative in `seaplane-vr-game/docs/goals`. The user authorized retirement of the sibling Unity repository. Its original Git history, files and unsaved planning state are preserved in the verified retirement ZIP. Old cross-repository paths and `G/` references below are historical; `G/` means this main repository. Continue with Blender MCP / Unreal MCP and `scripts/game`.

@@ -1,146 +1,104 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
-# NEW-ISLAND — current feature queue
+# NEW-ISLAND — AAA environment queue
 
-Updated 2026-09-13. **First direct flight59.67 s; new lagoon reached; jetty construction next.**
-Request: new second island, approximately one minute of flight from home, reference limestone
-lagoon and floating barrel/wood jetty. See [plan](NEW-ISLAND-PLAN.md),
-[runbook](NEW-ISLAND-RUNBOOK.md), [resume prompt](NEW-ISLAND-PROMPT.md),
-[references](../reference/new-island-2026-09-13/README.md) and
-[planning audit](../audits/new-island/2026-09-13-plan/README.md).
+Updated2026-09-13. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
+Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
+Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
+Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
+References are **NOT TO SCALE**. Match their appearance and visual relationships while
+preserving the measured gameplay envelopes and approximately one-minute flight.
 
-This block is the live queue for `island_02`; historical home-island checkpoints below remain
-evidence. New-island work follows this queue rather than resuming old home-cliff corrections.
+**User decision / NI-D07:** “I am satisfied the island and jetty are in tact.” The user
+requests a NEW goal: make the new island and lagoon a AAA game-quality environment that
+mirrors the reference images as much as possible. The construction phase is accepted
+and superseded by this art goal. Do not resume the former flight-pilot/berth-test queue
+before starting art. Unrun historical tests remain unrun; acceptance does not fabricate
+passes or establish final visual quality. Use relevant checks for regressions/delivery.
 
-**ACTIVE / ownership:** root / task 01a099e6-8286-7080-9e11-e1a188f77df7. Previous owner
-verified idle/interrupted, leftover PIE stopped. Editor19644 surveyed 522 actors/1698 packages
-and closed cleanly. Blender3376 authored/saved/reopened the separate v001 blockout and closed.
-Editor6508 imported/placed/saved it and closed cleanly. Fresh editor11052 completed the actual
-flight/arrival review, restored background throttle, stopped owned PIE, passed post-flight
-preservation audit and closed cleanly. Dedicated Blender8868 now owns the GPU for jetty source;
-fresh empty default scene inspected through MCP (unsaved, clean). Read its process receipt
-before resuming. No C++ changes yet.
+**Current stage:** AAA-01 READY. This turn creates the goal and durable handoff only;
+environment-art implementation has not started. No final AAA appearance approval claimed.
 
-**Exact next action:** author the separate barrel/wood jetty through Blender MCP using
-`scripts/game/new_island_jetty.json` (design only, not authored). Then add a bounded anchored
-water-following runtime assembly, matching collision and moving shore link; build/focused
-tests/restart if C++ changes. Preserve the proved blockout and home. Repeat direct flights
-after jetty integration; the finite taxi STOP transition fix still needs its own replay.
-Destination placement2 is saved at [234000,312000,0] cm (3.9 km from origin), same yaw.
-Do not overlap input operations. NewIslandTools FLIGHT_*
-dispatches `new_island_flight_review.py`; PLAY_* native journey, INPUT_* finite Enhanced Input.
-No pose/physics, focus or ownership bypass. First measure departure/rollout, then NI-03/04.
+**Exact next action:** read the new goal and seven references, inspect saved source/native
+state, start a fresh owned editor and verify the saved jetty map. Capture the eight review
+views in AAA-01, rank visual gaps, then author a versioned limestone massing revision in
+Blender for AAA-02. Preserve the accepted foundation as rollback. Begin with the inner
+bowl/outer silhouette and cliff-to-beach relationship, not minor material colour tuning.
 
-| ID | Work | Status | Attempts / evidence |
-|---|---|---|---|
-| NI-00 | Durable brief, runbook, prompt and ordered reference archive | COMPLETE | Seven copied attachments hash-match; planning audit linked above |
-| NI-01 | Survey current home, aircraft, flight and ocean; establish ownership | PARTIAL | Geometry/ocean/speed/takeoff/landing/rollout measured; turning/go-around/return remain |
-| NI-02 | Separate config/source/blockout and destination placement | COMPLETE | Source1, 17 imports, save and fresh audit PASS; 6 source/native views inspected |
-| NI-03 | Continuous water, collision, landing lane and taxi entrance | ACTIVE | Static checks PASS; OUTBOUND1 normal-input landing PASS, actual taxi-in running |
-| NI-04 | Barrel-and-wood floating jetty and safe close taxi | TODO | Source design in new_island_jetty.json; not authored/imported |
-| NI-05 | Three timed flights plus return regression | ACTIVE | OUTBOUND1 59.66764 s; still need jetty, two repeats, go-around/return |
-| NI-06 | Reference art and moving view review | TODO | 0 |
-| NI-07 | Performance, saves/reopen, current package and played verification | TODO | 0 |
-| NI-08 | User review and ordered refinements | TODO | New-island feedback/approval not yet requested |
+| Stage | Work | Status |
+|---|---|---|
+| AAA-01 | Fresh visual baseline, reference comparisons, art brief and protected envelopes | READY |
+| AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | TODO |
+| AAA-03 | Geological structure, fractured surfaces, weathering and contact | TODO |
+| AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | TODO |
+| AAA-05 | Dense varied wooded rim and vegetation transitions | TODO |
+| AAA-06 | Beach, weathered barrel jetty and restrained camp detail | TODO |
+| AAA-07 | Lighting, atmosphere and integrated moving visual review | TODO |
+| AAA-08 | Optimization, regressions, fresh save/package and user refinement | TODO |
 
-**Implementation checkpoint:** `29d79b6a` contains the source/native blockout, scene addition,
-validation tools and [audit](../audits/new-island/2026-09-13-blockout/README.md).
-Uncommitted follow-on: bounded ordinary-input flight pilot, placement2 and this live state.
-Actual home walk-pier/approach/board/seat PASS. Ramp stow PASS on attempt3 after an ordinary
-Slate viewport click/release armed the existing raw-key guard. First2 injections were ignored
-by that guard; it was not bypassed. Mooring release PASS. Taxi1 overshot a close waypoint and
-hit the test's x=-20 m boundary; engine shut down and aircraft settled upright at approximately
-[-33.84,-119.74,1.265] m, heading66.93 degrees. This is a review-pilot route failure, not an
-accepted taxi completion or flight-model failure. Departure1 uses a gradual look-ahead turn
-from this actual stopped position. Raw receipts under environment-gates/native/island02-*.
-Departure1 actually took off, cruised near50 m/s and landed on open water. Measured airborne
-37.178 s and about400 m rollout; the finite test failed its overly strict engine-mode stop
-criterion while RPM was0.009 and speed0.359 m/s. Later settled readback: engine0/RPM0/speed0,
-upright, no nonfinite; no destination arrival claimed. Pilot refinement retains pitch trim
-across phases, slows before descent and uses the runtime's5RPM hazard threshold for STOP.
-Initial approach had approximately-2.9 m/s descent just before first water contact; retain
-as a steep approach trial, not the desired arrival. PIE1 stopped, background throttle restored.
-Placement2 moved only17 owned actors, exact geometry/home preservation and route checks PASS;
-actual moved aerial inspected, SAVE map SHA256
-`82093c1d44e022725fbfe39b0ee39d05e9bf743e6d790cbb19246f5980fcea9c`.
-This placement needs fresh reopen. Exact original authoring config
-is now archived beside source; geometry/material/seed validation remains strict while position
-and trial metadata can change independently. Trial2 PIE starts from normal home spawn.
-OUTBOUND1 now PASS: ordinary home walk/board/seat/ramp/unmoor, gradual taxi alignment, takeoff,
-turn toward destination, deceleration, water landing and upright stop. 59.66764 s airborne,
-approximately2788 m airborne ground track, takeoff425 m, touchdown35.96 m/s, rollout293 m;
-no nonfinite, final speed<0.5 and propeller<5RPM. Last dry descent sample -2.63 m/s: approach
-can still soften; do not imply a perfect gentle landing or manual/headset evidence. Actual
-flight/landed cockpit PNGs inspected. Raw result, exact executing pilot snapshot and metrics
-are in flight/island02-outbound-1. TAXI_IN1 follows the same aircraft, no respawn/teleport.
-TAXI_IN1 reached localY115 m through the entrance, near centreline, upright at3.29 m/s. Its
-STOP transition reused the preceding phase's age and falsely hit its90 s deadline immediately,
-ending the pilot before engine shutdown. Retained failure. Ordinary INPUT_ENGINE then stopped
-the engine; later arrival readback near localY221 m: speed0.02046 m/s, RPM0.0000297, upright,
-all14 water probes wet, no nonfinite. The actual in-lagoon cockpit view was inspected. This
-proves physical passage, not a clean completed taxi test or jetty clearance. Fixed STOP to
-calculate its new phase age and added an ordinary engine-stop input on finite review failure;
-replay remains pending. Post-flight AUDIT preserves all home state and saved placement2 hash.
+**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. All finite input reviews
+completed. Restored editor background throttle, stopped owned PIE, passed post-play
+preservation AUDIT, then requested clean close of editor19096. Verify actual processes
+on resume; no Blender owner is active. Never overlap Unreal MCP calls or live input pilots.
+Handoff receipts: new-island/native/island02-aaa-handoff-audit and
+island02-aaa-handoff-close; environment-gates/native/island02-aaa-handoff-tick-end,
+all beneath D:/SeaplaneVR-Authoring. No flight pose was saved from PIE.
 
-**Accepted baseline:** repository HEAD at planning start `87206c5b` (package-selection
-checkpoint); last recorded playable source `2892d09f`, archive
-`D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows`. Production map configured as
-`/Game/SeaplaneVR/Maps/L_IslandJourney_V1`; recorded saved map SHA256
-`be8e8b16519da5442f0d08674408e2308ef4de6a196e8f5b326496cfdce2daf8`,
-1698 native packages, baseline `lagoonripple1-fresh-close-1`. These are existing records,
-not a fresh package/scene acceptance performed by the planning task. Preserve accepted
-cliffs, cosy lagoon, beach, corrected berth, ripples and input/flight behaviour.
+**Saved foundation:** `/Game/SeaplaneVR/Maps/L_IslandJourney_V1`, map SHA256
+`692a277c310ba06ed732df2c846cc74e3c15842b694c772402b5abb0b83f7308`.
+18 destination actors; all529 protected home actor records and1697 non-map home packages
+unchanged in handoff audit. Jetty map needs its first fresh reopen; preceding terrain-only
+placement2 did pass fresh audit in editor19096.
 
-**Destination source:** `artifacts/islands/island_02/v001/DriftwoodCove_Blockout.blend`,
-manifest/17 FBX/17 mesh arrays and three source previews. Deterministic closed solids,
-fresh Blender source vertices exact. Config `scripts/game/new_island.json` sets provisional
-world [234000,312000,0] cm, yaw -36.86989764584402 degrees, 3.9 km from world origin, open
-entrance toward home. Native assets `/Game/SeaplaneVR/Islands/Island02/Blockout_V1`, 17 tagged
-actors, 9280 triangles. Placement1 saved/fresh map SHA256
-`eeeba63de8827ef37e4c129e340b79d0a1af1bb89b390bbb8014549e44e9d34a`; current placement2 hash above.
-Fresh audit11052 preserves 529 home actor records and all 1697 non-map home packages exactly.
-Current new-island package = NONE; public launchers retain accepted home archive. Broad simple massing is a route
-blockout only; reference cliff detail, vegetation, water colour and jetty remain unbuilt.
-Survey/source evidence: `D:/SeaplaneVR-Authoring/new-island/` (native/island02-survey-1,
-author-v1.json, preview-v1.json, native/island02-save-1 and island02-fresh-audit-1).
-Native geometry max coordinate error 0 cm; native contact max error 0.00112 cm; sampled lane
-depth minimum 14.1279 m (8 open-sea samples have no hit down to 60 m). Four full box sweeps clear.
-Pilot1 imported correctly but verification failed on unavailable embedded numpy; pilot2 used
-host-derived expectations and passed; all17 imported and checked. No failed receipt deleted.
-Rollback copy D:/SeaplaneVR-Authoring/new-island/rollback/L_IslandJourney_V1-before-island02.umap
-matches the original map hash above. Measured aircraft 8.24 x 10.5 x 3.68 m including all static
-parts; float source bottoms -1.7 m under body datum. GEN_Sea spans +/-10 km and sits at Z=0.
-Runtime source currently accepts flat water; wave activation is explicitly deferred, so
-adding new physical wave regions is not required merely for initial destination placement.
-Timing = target 60 s airborne, acceptable 45–75 s on three ordinary direct flights.
-Measured speed/time/rollout/jetty clearance = NOT MEASURED.
-Gate status: NI-REF PASS; NI-PRESERVE source/native PASS (package pending); NI-WORLD static
-checks PASS (played route pending); NI-FLIGHT/TIME/JETTY/RETURN/VISUAL/PERF/DELIVERY open.
+- Terrain source: `artifacts/islands/island_02/v001/DriftwoodCove_Blockout.blend`, SHA256
+  `7ed64d5d0fa41a2098171c94d955d3f05226b0c16c93045a304dcc93b54415f3`.
+  17meshes/9280triangles; native namespace `/Game/SeaplaneVR/Islands/Island02/Blockout_V1`.
+  World[234000,312000,0]cm, yaw-36.86989764584402; config `scripts/game/new_island.json`.
+- Jetty source: `artifacts/islands/island_02/jetty-v001/DriftwoodCove_BarrelJetty.blend`, SHA256
+  `6ba19a852c64348391db020c2e2a40b776783d51ca4457941c12461d9267d45b`.
+  24lashed drums,26m x2.4m deck,45cm freeboard,11m shore link. Two meshes/54444triangles,
+  native `/Game/SeaplaneVR/Islands/Island02/Jetty_V1`,14assets. One SeaplaneFloatingJetty_0
+  actor, tag island_02:jetty_v1, anchor[246780,329040,0]cm. Separate wood instance; home
+  materials unchanged. Config `scripts/game/new_island_jetty.json` preserves source design.
+- Runtime anchored shared-water sampling with small bob/roll and moving collision;
+  fixed shore hinge with linked ramp. Build PASS; FloatingJettyPose focused test PASS,
+  zero errors/warnings. Native source vertex error0cm,16static contact controls PASS,
+  hinge10.9498cm above ground with beam support, nearest drum70.8033cm above seabed.
+- Motion2 PASS:65samples/13.19079s, height range4.98387cm, native contacts and endpoints
+  coherent. Exact executed operation/provenance retained in jetty-native/island02-jetty-motion-2.
+  Three source and three native jetty views inspected. Pale regular planks/faceted drums
+  need the new art pass; no AAA art acceptance inferred.
 
-**Open dependencies:** existing full current departure/return not proved by the latest home
-checkpoint; single-provider/lagoon-centre assumptions require inspection; no destination
-flight dimensions or performance budget measured. Physical PSVR2 testing remains user-reported
-complete and is not an independent-work blocker; no new island headset measurements claimed.
+**Construction review outcomes retained, not the active queue:** OUTBOUND1 PASS59.66764s,
+OUTBOUND2 PASS59.61992s airborne, using normal-input desktop review pilot. OUTBOUND2
+takeoff424m, touchdown35.89m/s, rollout290m; last dry descent-2.62m/s. TAXI_IN2 PASS with
+the STOP age bug fixed, upright/engine off/<0.5m/s inside the lagoon. TAXI_BERTH_LEFT1
+STOP_PASS, last sampled local[-6.486,199.683]m and final speed<0.5; this is a controlled
+stop, not a demonstrated ten-second0.5–2m float/fender berth. The user changed priority
+before that test. Third flight, return, both-side berth, final package and new headset
+measurements are not claimed. Raw results/executing scripts in new-island/flight/island02-*
+under D:/SeaplaneVR-Authoring. Read-only geometry tools inspected38aircraft convex hulls;
+new berth probe is preparation only, not a passed near-berth gate.
 
-**Dirty work:** three pre-existing modified scripts (`continuous_cliff_native.json`,
-`lagoon_flight_review.py`, `verify_eastern_cliff_native.py` under scripts/game), two Unreal
-file-order logs and numerous untracked art outputs were present. Do not stage, overwrite or
-revert those unrelated files. Current task owns new_island scripts/config/source/native folder,
-NewIslandTools/init registration, Start-UnrealMcp -Flat option, map addition and linked docs.
+**Delivery/rollback:** public launchers retain
+`D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows`; new-island package=NONE.
+Original map rollback in D:/SeaplaneVR-Authoring/new-island/rollback. Shared sea plane
+Z=0, extent+/-10km; runtime currently flat-water service. Do not duplicate global providers
+or replace home lighting/water for the new lagoon without regression evidence.
 
-**Decision log:**
+**Git/work preservation:** commits29d79b6a(blockout),6a082f37(first flight/placement2).
+Jetty source/native/runtime/test and subsequent review tools remain scoped working changes
+at this handoff; inspect and preserve them before further edits. Do not stage/revert the
+pre-existing continuous_cliff_native.json, lagoon_flight_review.py, verify_eastern_cliff_native.py,
+Unreal FileOpenOrder logs, or unrelated untracked art. Current task owns new_island* files,
+jetty source/native folder, new Environment C++ actor/pose/test, map addition and these docs.
 
-- NI-D01 (2026-09-13): this is a separate destination; preserve home instead of replacing it.
-- NI-D02: one minute means liftoff to sustained touchdown; record taxi/boarding separately.
-- NI-D03: retain the enclosed visual feel with an open water entrance and external landing lane.
-- NI-D04: written floating-barrel/wood construction overrides reference timber piles; close
-  taxi is required, destination mooring/disembarkation is optional follow-on.
-- NI-D05: prove route and timing before detailed art; spacing/dimensions are tunable proposals.
-- NI-D06: archive exact new photo order; Photos 6/7 differ in order from the older archive.
-
-**On every update:** record current owner/process/world, stage/result/attempt count, accepted
-source/config/map/package hashes, evidence, rejected approaches, changed decisions and the
-next executable action here. Retain failure history in linked audits. Revalidate volatile
-state after compaction; do not reset the queue or call the implementation complete at plan stage.
+Historical construction details/failed attempts:
+[handoff snapshot](../audits/new-island/2026-09-13-aaa-goal/construction-handoff.md),
+[blockout audit](../audits/new-island/2026-09-13-blockout/README.md),
+[first-flight audit](../audits/new-island/2026-09-13-first-flight/README.md).
+Update this one block after meaningful work and before compaction; retain stage, next action,
+process ownership, revisions, evidence, visual defects and user decisions. Do not restart
+construction or substitute old home-cliff queues for NI-AAA.
 <!-- /NEW-ISLAND-STATE -->
 
 ---

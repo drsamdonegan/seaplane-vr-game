@@ -1,15 +1,15 @@
 # GAME-RUNBOOK — step by step, for the agent that implements the plan
 
 <!-- NEW-ISLAND-RUNBOOK-ENTRY -->
-**New island execution — 2026-09-13:** For the user-requested second island, follow
-[NEW-ISLAND-RUNBOOK](NEW-ISLAND-RUNBOOK.md): survey → separate blockout → continuous water
-and landing/taxi route → barrel jetty → measured one-minute flight → reference art →
-performance/fresh-save/package → user review and iteration. Requirements are in
-[NEW-ISLAND-PLAN](NEW-ISLAND-PLAN.md); the top `NEW-ISLAND` block in GAME-STATE is the live
-queue. This delegated order supersedes historical next-item instructions for this feature.
-Existing engine ownership, reproducibility and verification rules still apply, with newer
-user authorizations taking precedence over historical restrictions. The reusable continuation
-prompt is [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md). No new island has been built yet.
+**New island AAA execution — 2026-09-13:** Construction is accepted by the user. Follow
+AAA-01..AAA-08 in [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md): visual baseline → limestone
+forms → cliff detail → lagoon/shore water → wooded rim → beach/jetty detail → integrated
+lighting/moving review → optimization, current package and user refinement. References are
+not to scale. The top NEW-ISLAND block in GAME-STATE owns the exact next action and evidence.
+Do not restart the old construction or repeated flight-pilot loop before art. Preserve
+gameplay with focused regressions after relevant changes. Existing engine ownership,
+reproducibility and verification rules apply. [NEW-ISLAND-RUNBOOK](NEW-ISLAND-RUNBOOK.md)
+retains technical construction context; [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md) resumes art.
 <!-- /NEW-ISLAND-RUNBOOK-ENTRY -->
 
 **Repository consolidation — 2026-09-10:** This file is now authoritative in `seaplane-vr-game/docs/goals`. The user authorized retirement of the sibling Unity repository. Its original Git history, files and unsaved planning state are preserved in the verified retirement ZIP. Old cross-repository paths and `G/` references below are historical; `G/` means this main repository. Continue with Blender MCP / Unreal MCP and `scripts/game`.

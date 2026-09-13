@@ -2,11 +2,13 @@
 
 ## Current orientation — 2026-09-05 (takes precedence over historical bridge notes below)
 
-New island request (2026-09-13): `docs/goals/NEW-ISLAND-PLAN.md` and
-`NEW-ISLAND-RUNBOOK.md` define a separate destination about one minute of flight away,
-with a floating barrel-and-wood jetty. The top NEW-ISLAND block in GAME-STATE owns its live
-queue; `NEW-ISLAND-PROMPT.md` resumes it after compaction. Construction is active; read that
-live queue for the latest saved source and playable status. Preserve the accepted home island. The new reference archive is
+New island priority (2026-09-13): the user accepts the second island and barrel jetty as
+intact. `docs/goals/NEW-ISLAND-AAA-GOAL.md` now owns the active environment-art goal:
+AAA game quality matching all seven references as closely as possible; references are NOT
+TO SCALE. The top NEW-ISLAND block in GAME-STATE owns its live queue;
+`NEW-ISLAND-PROMPT.md` resumes it after compaction. Start the art progression, not the old
+construction/test loop. Preserve flight/taxi usability and the accepted home island.
+`NEW-ISLAND-PLAN.md` and `NEW-ISLAND-RUNBOOK.md` retain construction context. The archive is
 `docs/reference/new-island-2026-09-13/`, in this request's exact photo order.
 
 Production world source: the accepted Blender bundle in this repo (D-G2). Unreal is the only
