@@ -58,6 +58,10 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('SHORE_CLUSTERS_'):
+        return module('_shore_clusters','scripts/game/shore_rock_clusters.py').main(module('_shore_clusters_controller','scripts/game/cliff_material_finish.py'),mode[len('SHORE_CLUSTERS_'):],run_id)
+    if mode=='SHORE_CONTACT_INSPECT':
+        return module('_shore_contact_review','scripts/game/shore_contact_review.py').main(module('_shore_contact_controller','scripts/game/cliff_material_finish.py'),run_id)
     if mode.startswith('COSYPLAY_'):
         return module('_cosy_play','scripts/game/cosy_journey_play.py').main(mode[len('COSYPLAY_'):],run_id)
     if mode.startswith('CLIFF_BOUNCE_'):
