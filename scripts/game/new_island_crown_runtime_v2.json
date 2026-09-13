@@ -1,0 +1,38 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-crown-v2-runtime-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "fb46dfe7ce642df8d98c113ae63e15c786f457d48e62f80bd9832c235894619d",
+    "M_Island02_ClusterBranches.uasset": "6bc8ae94c0d6092c321e19e2290ed910b2df062b5093784dccbe89d5e9f53ecc",
+    "M_Island02_IndividualLeaves.uasset": "d37322a212637a72e5dddb0e32b8270141103da8511260183eceee9ad950c4e0",
+    "SM_Island02_Crown_A.uasset": "8a1b65026274b3bbadd99a5c762bf0252771aec2b198d89239b9bb7456413821"
+  },
+  "distances_m": [
+    10,
+    65
+  ],
+  "camera_heights_m": [
+    9,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 120,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "MOTION_BASELINE": "aaa05-crown-v2-motion-baseline-2",
+    "MOTION_CANDIDATE": "aaa05-crown-v2-motion-candidate-1",
+    "COST_CLOSE": "aaa05-crown-v2-cost-close-1",
+    "COST_AERIAL": "aaa05-crown-v2-cost-aerial-1"
+  }
+}

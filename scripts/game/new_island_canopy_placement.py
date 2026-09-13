@@ -8,7 +8,7 @@ import shutil
 import traceback
 
 ROOT=Path(__file__).resolve().parents[2]
-CONFIG='new_island_canopy_v6.json'
+CONFIG='new_island_canopy_v7.json'
 
 def recipe():return json.loads((ROOT/'scripts/game'/CONFIG).read_text())
 
@@ -20,6 +20,8 @@ def source(N,p):
     terrain=json.loads((ROOT/'scripts/game'/p['terrain_config']).read_text());_,ground=N.source(terrain)
     if ground['source_sha256']!=p['terrain_sha256'] or r['terrain_sha256']!=p['terrain_sha256']:raise RuntimeError('Canopy terrain revision differs')
     if N.sha(ROOT/p['tree_source'])!=p['tree_source_sha256']:raise RuntimeError('Tree source changed')
+    for path,digest in p.get('additional_tree_sources',{}).items():
+        if N.sha(ROOT/path)!=digest:raise RuntimeError('Qualified additional tree source changed')
     names={x['name'] for x in p['prototypes']};counts={n:0 for n in names}
     if [x['id'] for x in r['placements']]!=list(range(r['count'])):raise RuntimeError('Placement identity differs')
     for row in r['placements']:
@@ -52,6 +54,12 @@ def materials(N,p,create=False):
         if mi is None:raise RuntimeError('Create inspected island canopy materials first')
         if U.EditorAssetLibrary.get_metadata_tag(mi,'SeaplaneVR.SourceMaterial')!=origin or mi.get_editor_property('parent')!=original.get_editor_property('parent'):raise RuntimeError('Canopy material provenance differs')
         targets[origin]=mi
+    for origin,digest in p.get('direct_materials',{}).items():
+        material=U.load_asset(origin)
+        file=ROOT/'unreal/SeaplaneVR/Content'/(origin.split('.')[0][6:]+'.uasset')
+        if N.sha(file)!=digest or not isinstance(material,U.Material):raise RuntimeError('Qualified direct foliage material changed')
+        if not material.get_editor_property('dithered_lod_transition') or not material.get_editor_property('used_with_instanced_static_meshes'):raise RuntimeError('Direct foliage material LOD/instancing usage differs')
+        targets[origin]=material
     return targets
 
 def transform(N,terrain,row):
@@ -82,7 +90,7 @@ def verify(N,p,out):
     for a in owned:
         tags=[str(t) for t in a.tags]
         if tags!=['island_02',p['actor_tag']] or a.get_class().get_path_name()!=p['actor_class']:raise RuntimeError('Canopy actor scope differs')
-        c=F.live_hism(a);name=c.static_mesh.get_name()
+        c=F.live_hism(a);name=a.get_actor_label().removeprefix('Island02_Canopy_')
         if name not in names or name in byname or a.get_actor_label()!='Island02_Canopy_'+name:raise RuntimeError('Exact canopy actor inventory required')
         byname[name]=a
     if set(byname)!=set(names):raise RuntimeError('Incomplete canopy groups')
@@ -122,10 +130,16 @@ def verify(N,p,out):
         if c.get_editor_property('mobility')!=U.ComponentMobility.MOVABLE or c.get_editor_property('forced_lod_model')!=0 or c.get_editor_property('bounds_scale')!=1:raise RuntimeError('Canopy LOD/mobility/bounds differs')
         for i,origin in enumerate(proto['materials']):
             if c.get_material(i)!=targets[origin]:raise RuntimeError('Canopy material binding differs')
+        count=proto.get('override_material_count',len(proto['materials']))
         if c.get_num_materials()!=len(proto['materials']):raise RuntimeError('Canopy material count differs')
+        if len(c.get_editor_property('override_materials'))!=count:raise RuntimeError('Canopy override array count differs')
+        if len(c.static_mesh.get_editor_property('static_materials'))!=len(proto['materials']):raise RuntimeError('Canopy native mesh slots differ')
+        if any(c.get_material(i) is not None for i in range(len(proto['materials']),count)):raise RuntimeError('Unused canopy override must be empty')
         low=[min(q[i] for q in bound_points) for i in range(3)];high=[max(q[i] for q in bound_points) for i in range(3)]
         centre,extent,_=U.SystemLibrary.get_component_bounds(c);actual_low=N.xyz(centre-extent);actual_high=N.xyz(centre+extent)
-        if any(actual_low[i]>low[i]+.1 or actual_high[i]<high[i]-.1 for i in range(3)):raise RuntimeError('Component bounds clip authored all-LOD plants')
+        if any(actual_low[i]>low[i]+.1 or actual_high[i]<high[i]-.1 for i in range(3)):
+            N.write(out/'canopy-bounds-failure.json',dict(prototype=name,expected=[low,high],actual=[actual_low,actual_high]))
+            raise RuntimeError('Component bounds clip authored all-LOD plants')
         found=list(c.get_instances_overlapping_sphere(centre,math.sqrt(sum(v*v for v in N.xyz(extent)))+1,True))
         if set(found)!=set(range(len(expected))):raise RuntimeError('Native spatial query misses or duplicates plants')
         records.append(dict(actor=a.get_path_name(),prototype=name,instances=len(expected),spatial_query_instances=len(found),component_bounds_cm=[actual_low,actual_high],poses=poses))
@@ -157,6 +171,8 @@ def place(N,p,out):
                 a.set_editor_property('tags',[U.Name('island_02'),U.Name(p['actor_tag'])]);added.append(a.get_path_name())
                 poses=[transform(N,terrain,row) for row in r['placements'] if row['prototype']==proto['name']]
                 F.populate_hism(a,spec,p['runtime'],poses,steps)
+                for i in range(len(proto['materials']),proto.get('override_material_count',len(proto['materials']))):
+                    F.live_hism(a).set_material(i,None)
         result=verify(N,p,out);preserved,_=N.preserve_home(terrain,True)
         return dict(result='CANOPY_PLACED_UNSAVED',verification=result,preservation=preserved,added=added,scope='Inspect actual native views and saved readback before SAVE')
     finally:N.write(out/'placement-steps.json',dict(added=added,steps=steps))

@@ -1,0 +1,243 @@
+"""Finite full-scene crown motion and mesh/material A/B cost; restores all state."""
+from pathlib import Path
+import gzip
+import json
+import math
+import os
+import time
+import traceback
+
+KEY = '_island02_tree_runtime_review'
+
+
+def main(N, T, mode, run_id, cfg):
+    U = N.U
+    if mode in ('STATUS', 'CANCEL'):
+        state = getattr(U, KEY, {})
+        if not state or state['out'].name != run_id:
+            raise RuntimeError('Exact current runtime review required')
+        if mode == 'CANCEL' and state['active']:
+            state['finish']('Explicit cancellation')
+        return json.dumps(dict(active=state['active'], result=state['result']['result'],
+                              receipt=str(state['out']/'result.json')))
+    p = T.read(N.ROOT/cfg['runtime_review_config'])
+    if mode not in p['runs'] or p['runs'][mode] != run_id:
+        raise ValueError('Declared finite runtime review required')
+    if getattr(U, KEY, {}).get('active') or getattr(U, T.KEY, {}).get('active'):
+        raise RuntimeError('A tree review is already running')
+    inspected = T.read(T.OUTPUT/p['inspection_run']/'result.json')
+    if inspected['pid'] != os.getpid() or inspected['result'] != 'TREE_INSPECT_PASS':
+        raise RuntimeError('Same-editor tree inspection required')
+    if T.read(T.OUTPUT/cfg['verification_run']/'host-verification.json')['result'] != 'TREE_SOURCE_NATIVE_PASS':
+        raise RuntimeError('Full source/native geometry qualification required')
+    for name, digest in p['prototype_packages'].items():
+        if N.sha(T.package_file(cfg['native_directory']+'/'+name.removesuffix('.uasset'))) != digest:
+            raise RuntimeError('Qualified prototype bytes changed: '+name)
+    world = N.clean_world()
+    terrain = T.read(N.ROOT/'scripts/game/new_island_massing_v11.json')
+    preservation, before = N.preserve_home(terrain, True)
+    packages = N.packages()
+    if N.sha(T.package_file(N.MAP).with_suffix('.umap')) != cfg['expected_map_sha256']:
+        raise RuntimeError('Saved production map changed')
+    neighbours = []
+    for actor in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors():
+        if 'island_02:canopy_v2' in [str(t) for t in actor.tags]:
+            for component in actor.get_components_by_class(U.HierarchicalInstancedStaticMeshComponent):
+                if not component.get_editor_property('visible') or component.get_editor_property('hidden_in_game'):
+                    raise RuntimeError('Full original population must remain visible')
+                neighbours.append(component)
+    if len(neighbours) != 21 or sum(c.get_instance_count() for c in neighbours) != 822:
+        raise RuntimeError('Full 822-plant population required')
+    targets = []
+    for actor, component, variant in T.groups(N, cfg):
+        replacement = U.load_asset(cfg['native_directory']+'/'+variant['name'])
+        if not isinstance(replacement, U.StaticMesh):
+            raise RuntimeError('Saved prototype mesh required')
+        targets.append(dict(component=component, mesh=component.static_mesh,
+            overrides=list(component.get_editor_property('override_materials')), replacement=replacement,
+            poses=[N.pose(component.get_instance_transform(i, True)) for i in range(component.get_instance_count())]))
+    editor = U.get_editor_subsystem(U.UnrealEditorSubsystem)
+    level = U.get_editor_subsystem(U.LevelEditorSubsystem)
+    original = editor.get_level_viewport_camera_info()
+    game = level.editor_get_game_view()
+    perf = U.get_default_object(U.load_class(None, '/Script/UnrealEd.EditorPerformanceSettings'))
+    throttle = perf.get_editor_property('bThrottleCPUWhenNotForeground')
+    names = ['r.GPUCsvStatsEnabled', 'r.ScreenPercentage', 'r.VSyncEditor', 't.MaxFPS']
+    cvars = {name:U.SystemLibrary.get_console_variable_string_value(name) for name in names}
+    if not all(cvars.values()) or U.SystemLibrary.get_console_variable_int_value('foliage.ForceLOD') != -1:
+        raise RuntimeError('Known renderer state and automatic foliage LOD required')
+    first = targets[0]['poses'][0]['location_cm']
+    ox, oy, oz = terrain['world_transform']['location_cm']
+    angle = math.radians(terrain['world_transform']['yaw_deg'])
+    x = ((first[0]-ox)*math.cos(angle)+(first[1]-oy)*math.sin(angle))/100
+    y = (-(first[0]-ox)*math.sin(angle)+(first[1]-oy)*math.cos(angle))/100
+    z = (first[2]-oz)/100
+    dx, dy = -x, 161-y
+    length = math.hypot(dx,dy)
+    dx, dy = dx/length,dy/length
+    target = [x,y,z+p['target_height_m']]
+    positions = [[x+dx*d,y+dy*d,z+h] for d,h in zip(p['distances_m'],p['camera_heights_m'])]
+    views = T.read(N.ROOT/'scripts/game/new_island_art_views.json')['views']
+    motion = mode.startswith('MOTION_')
+    order = p['cost_order'] if not motion else [mode.removeprefix('MOTION_').lower()]
+    out = T.OUTPUT/run_id
+    out.mkdir(exist_ok=False)
+    (out/'world-before.json.gz').write_bytes(gzip.compress(json.dumps(before).encode()))
+    N.write(out/'review-config.json',p)
+    r = dict(result='RUNNING',mode=mode,pid=os.getpid(),helper_sha256=N.sha(Path(__file__)),
+        scope='Full-scene monoscopic D3D11 SM5 editor diagnostic. No played/stereo/90Hz acceptance.',
+        changed_instances=sum(len(t['poses']) for t in targets),unchanged_instances=810,
+        visible_plants=822,hidden_neighbour_groups=0,comparison='Original saved trees versus Crown V2 mesh and materials',
+        original_cvars=cvars,original_game_view=game,original_throttle=throttle,
+        preservation=preservation,capture_frames=p['capture_frames'],control_order=order,
+        positions_local_m=positions,target_local_m=target,events=[],stages=[],samples=[])
+    state = dict(active=True,out=out,result=r,handle=None,in_tick=False,started=time.perf_counter(),
+                 stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None)
+    setattr(U,KEY,state)
+
+    def command(value):
+        U.SystemLibrary.execute_console_command(world,value)
+        r['events'].append(dict(command=value,seconds=time.perf_counter()-state['started']))
+
+    def binding(condition):
+        for t in targets:
+            c = t['component']
+            mesh = t['replacement'] if condition == 'candidate' else t['mesh']
+            count = len(mesh.get_editor_property('static_materials'))
+            if len(t['overrides']) != 4 or count > 4:
+                raise RuntimeError('Inspected original material slots required')
+            overrides = ([mesh.get_material(i) for i in range(count)]+[None]*(4-count)) if condition == 'candidate' else t['overrides']
+            c.set_static_mesh(mesh)
+            for i, material in enumerate(overrides):
+                c.set_material(i,material)
+            if c.static_mesh != mesh or list(c.get_editor_property('override_materials')) != overrides:
+                raise RuntimeError('Tree binding readback differs')
+
+    def set_camera(position, aim):
+        pos = N.local_world(terrain,position)
+        direction = N.local_world(terrain,aim)-pos
+        rot = U.Rotator(pitch=math.degrees(math.atan2(direction.z,math.hypot(direction.x,direction.y))),
+                        yaw=math.degrees(math.atan2(direction.y,direction.x)),roll=0)
+        editor.set_level_viewport_camera_info(pos,rot)
+        level.editor_invalidate_viewports()
+        actual = editor.get_level_viewport_camera_info()
+        if math.dist(N.xyz(actual[0]),N.xyz(pos)) > .001:
+            raise RuntimeError('Camera readback differs')
+        return dict(location_cm=N.xyz(actual[0]),rotation_deg=[actual[1].pitch,actual[1].yaw,actual[1].roll])
+
+    def finish(error=None):
+        if not state['active']:
+            return
+        state['active'] = False
+        if state['handle'] is not None:
+            U.unregister_slate_post_tick_callback(state['handle'])
+        failures = []
+        try:
+            if state['csv']:
+                command('CsvProfile STOP')
+            binding('baseline')
+        except Exception:
+            failures.append(traceback.format_exc())
+        for name,value in cvars.items():
+            try:
+                command(name+' '+value)
+                if U.SystemLibrary.get_console_variable_string_value(name) != value:
+                    raise RuntimeError('CVar restoration differs: '+name)
+            except Exception:
+                failures.append(traceback.format_exc())
+        try:
+            perf.set_editor_property('bThrottleCPUWhenNotForeground',throttle)
+            editor.set_level_viewport_camera_info(*original)
+            level.editor_set_game_view(game)
+            for t in targets:
+                c = t['component']
+                if c.static_mesh != t['mesh'] or list(c.get_editor_property('override_materials')) != t['overrides']:
+                    raise RuntimeError('Restored tree binding differs')
+                if [N.pose(c.get_instance_transform(i,True)) for i in range(c.get_instance_count())] != t['poses']:
+                    raise RuntimeError('Tree placement changed')
+            N.clean_world()
+            restored, after = N.preserve_home(terrain,True)
+            N.module('make_navigation_scene').C.equal(after,before,'Full tree review restoration')
+            if restored != preservation or N.packages() != packages:
+                raise RuntimeError('Scene or saved packages changed')
+            (out/'world-after.json.gz').write_bytes(gzip.compress(json.dumps(after).encode()))
+        except Exception:
+            failures.append(traceback.format_exc())
+        r.update(result='TREE_RUNTIME_RESTORED' if not error and not failures else 'FAIL',error=error,
+                 restore_errors=failures,elapsed_seconds=time.perf_counter()-state['started'])
+        N.write(out/'result.json',r)
+
+    state['finish'] = finish
+    try:
+        perf.set_editor_property('bThrottleCPUWhenNotForeground',False)
+        level.editor_set_game_view(True)
+        for name,value in {'r.GPUCsvStatsEnabled':'1','r.ScreenPercentage':'100','r.VSyncEditor':'0','t.MaxFPS':'0'}.items():
+            command(name+' '+value)
+            if U.SystemLibrary.get_console_variable_string_value(name) != value:
+                raise RuntimeError('CVar assignment differs')
+        if motion:
+            binding(order[0])
+
+        def tick(delta):
+            if state['in_tick'] or not state['active']:
+                return
+            state['in_tick'] = True
+            try:
+                now = time.perf_counter()-state['started']
+                if now > p['watchdog_seconds']:
+                    finish('Runtime review watchdog')
+                    return
+                if motion:
+                    if now >= p['motion_seconds']:
+                        finish()
+                        return
+                    fraction = max(0.,min(1.,(now-p['warmup_seconds'])/p['travel_seconds']))
+                    position = [a+(b-a)*fraction for a,b in zip(*positions)]
+                    pose = set_camera(position,target)
+                else:
+                    complete = False
+                    if state['csv']:
+                        file = N.ROOT/'unreal/SeaplaneVR/Saved/Profiling/CSV'/state['filename']
+                        if file.exists() and file.stat().st_size:
+                            try:
+                                with file.open('rb') as stream:
+                                    stream.seek(max(0,file.stat().st_size-65536))
+                                    lines = stream.read().splitlines()
+                                complete = bool(lines and lines[-1].startswith(b'[HasHeaderRowAtEnd],1,'))
+                            except PermissionError:
+                                pass
+                    if state['stage'] < 0 or complete:
+                        state['csv'] = False
+                        state['stage'] += 1
+                        if state['stage'] == len(order):
+                            finish()
+                            return
+                        binding(order[state['stage']])
+                        state['stage_started'] = now
+                        filename = run_id+'-'+str(state['stage'])+'.csv'
+                        if (N.ROOT/'unreal/SeaplaneVR/Saved/Profiling/CSV'/filename).exists():
+                            raise RuntimeError('Fresh CSV filename required')
+                        state['filename'] = filename
+                        command('CsvProfile STARTFILE='+filename)
+                        r['stages'].append(dict(stage=state['stage'],condition=order[state['stage']],file=filename,seconds=now))
+                    if not state['csv'] and now-state['last_tick'] > .5:
+                        state['stage_started'] = now
+                    state['last_tick'] = now
+                    if not state['csv'] and now-state['stage_started'] >= p['warmup_seconds']:
+                        command('CsvProfile FRAMES='+str(p['capture_frames']))
+                        state['csv'] = True
+                    position, aim = (positions[0],target) if mode == 'COST_CLOSE' else (views['whole_island']['position'],views['whole_island']['target'])
+                    pose = set_camera(position,aim)
+                r['samples'].append(dict(seconds=now,delta_seconds=delta,stage=state['stage'],
+                    engine_frame=U.SystemLibrary.get_frame_count(),camera=pose))
+            except Exception:
+                finish(traceback.format_exc())
+            finally:
+                state['in_tick'] = False
+
+        state['handle'] = U.register_slate_post_tick_callback(tick)
+        N.write(out/'result.json',r)
+        return json.dumps(dict(result='RUNNING',receipt=str(out/'result.json'),pid=os.getpid()))
+    except Exception:
+        finish(traceback.format_exc())
+        raise

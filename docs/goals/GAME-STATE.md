@@ -22,19 +22,61 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Active work / AAA-05:** Natural Crown V2 is a promising, SAVED but UNASSIGNED
-prototype after actual source and Unreal comparisons. No Blender, Unreal/game, active
-callback or unsaved source/native work remains. Blender25556 and Unreal22412 host exits
-verified; all19 V3/V4/V5 prototype packages and production map remain unchanged.
-V5/V6 checkpoint34e2c90b; this V7/Crown V2 checkpoint follows the update below.
+**Active work / AAA-05:** Twelve natural Crown V2 trees are now RETAINED and SAVED
+through canopy-v007. Other810 plants and all822 source poses/18terrain objects unchanged.
+Source SHA256aeb0dcf95347fcd0f7af1a3e2784289b46be5ee956646d02707b846896ef14f5.
+Canonical new_island_canopy_placement.CONFIG is new_island_canopy_v7.json.
+Map SHA256cd8ea864559615d516d36199e35e3f5327ee691d5d41eada15d11c505369b3f6.
+Crown V2 mesh bounds corrected to include all4LODs; source geometry/materials unchanged.
+Mesh SHA25690e329f4bc029f53059ddb20a8332e679312559793216f0b753904122306858d.
+Native bounds amendment and pre-amendment source metadata are retained in bounds-1.
 
-**Next action:** qualify Crown V2 in the FULL scene with a moving close-to-distance camera
-and measured cost against the original12 trees, using the existing finite/restorative
-motion and cost patterns. Keep the other810 plants visible. Do not repeat the completed
-isolated stills or return to rounded atlas lobes. If useful and affordable, integrate a
-versioned retained12-tree pilot through the canopy placement recipe/verifier, then expand
-the main canopy variants. Do not simply save temporary comparison bindings. Prioritize
-larger cliff/shore/jetty defects over further isolated leaf-colour polishing.
+No Blender, Unreal/game, active callback or unsaved work remains. Owned processes
+4924/6624/24488/2520 exited and both authoring listeners are absent, host verified.
+Fresh aaa05-canopy-v7-fresh-1 CANOPY_AUDIT_PASS repeats all source/native/environment
+checks; geometry-1 TREE_SOURCE_NATIVE_PASS verifies unchanged fourLOD geometry/UV/normals
+after the native bounds correction. Fresh retained close image inspected.
+
+**Next action / AAA-03:** diagnose the conspicuous vertical soil/rock streaks at cliff
+crowns and offshore seam strips in the actual whole/arch views. Inspect V11 source and
+native material-slot/projection state before editing; use a versioned island-only revision.
+Correct the largest visible cliff/shore defects before more isolated foliage polishing.
+Keep the retained natural-crown direction. Before expanding to the main canopy families,
+correct the performance harness to rebuild/verify HISM spatial bounds for BOTH conditions
+and restoration, then benchmark the final retained mesh. The historical mesh-only A/B
+harness did not check cached HISM bounds; its timing deltas are provisional diagnostics.
+Do not repeat its unchanged comparisons or silently present those as final qualification.
+
+[Retained-crown audit](../audits/new-island/2026-09-14-retained-crown/README.md):411payloads
+plus manifest,366708793bytes, raw.zip SHA256
+d09680e9f12f8d7ae64b1052fb76672282bffe3beb87a739b8fe0f93f8659715.
+All payload hashes/CRC verified. Source, native bounds correction, map, helpers and audit
+are ready for the scoped commit following815951b9; preserve unrelated dirty work.
+
+Full-scene motion baseline-2 restored64frames/46.54250s, candidate-1 restored65/46.81562s.
+All822 visible, zero hidden groups; roughly2fps editor camera captures, not gameplay/stereo
+or shimmer acceptance. Failed baseline-1 camera optional-struct call restored clean.
+Cost-close-1 and aerial-1 restored with separate STATUS inactive,6x240frames each.
+Pair GPU deltas close+.14910/+.37375/+.18275ms, aerial+.25975/+.22110/+.13750ms;
+candidate GPU medians7.328-8.262ms. Desktop D3D11 SM5 only, before the bounds-only correction.
+Do not extrapolate this12-tree pilot to all822 trees or headset90Hz.
+
+Pilot INSPECT-1 passed original822 roots. APPLY-1 failed material-count assumption then
+restoration bounds exposed stale HISM spatial data; preserved failure. A same-transform
+batch update refreshes native HISM bounds. APPLY-2 restored after strict float comparison;
+CHECK restored-2 passed all822 with zero location change, quaternion2.22e-16 and scale
+1.33e-15 round-trip differences. INSPECT-2 correctly rejected that known unsaved map.
+APPLY-3 accepts only verified same-editor recovery and <1e-10 numerical round-trip error.
+CHECK-1 then detected source far-LOD leaves a few centimetres beyond imported LOD0 bounds.
+BOUNDS-1 saved measured native extensions and amended only source binding metadata (the
+Blender bytes remain exact). CHECK-2 passes all822 bounds/spatial queries/roots.
+SAVE-1 passes105terrain contacts,19depth controls,7route sweeps,16jetty contacts,69terrain
+material bindings, water/reflection/depth,529home actor records and1697original packages.
+Actual whole/entrance views inspected; compact260x254m bowl and real roofed arch intact.
+Major reference gaps remain: repeated cliffs, vertical streaks, offshore seams, coarse
+remaining canopy, plain jetty/beach and lighting. No AAA, played/package or final VR claim.
+
+Historical prototype checkpoint below is superseded by the retained pilot above.
 
 Crown V2 source crown-prototype-v002/DriftwoodCove_DenseCrown.blend SHA256
 a93791d8b7a27574cb23a03e37a370948981e4ad23c1decf8d72640b1a210c71.

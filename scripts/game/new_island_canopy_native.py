@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main(N, mode, run_id):
+    if mode.startswith('PILOT_'):
+        return N.module('new_island_canopy_pilot_native').main(N,mode[6:],run_id)
     if mode in ('PREFLIGHT','PLACE','CHECK','SAVE','AUDIT'):
         return N.module('new_island_canopy_placement').main(N,mode,run_id)
     if mode != 'INSPECT' or not re.fullmatch(r'[a-z0-9-]{1,70}', run_id):

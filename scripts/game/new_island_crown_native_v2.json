@@ -24,9 +24,10 @@
     "IndividualLeaves": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_IndividualLeaves",
     "ClusterBranches": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_ClusterBranches"
   },
-  "expected_map_sha256": "4957c8170d7b343b19776d979a8b7620c1db57e827b141afb25933a8ccf7e965",
-  "rollout": false,
-  "verdict": "UNASSIGNED_AWAITING_COMPARISON",
-  "notes": "Crown V2 natural branch pattern,1.6x leaf coverage and verified V5 materials. Copy graphs unchanged. Four source LODs; evaluate density/colour versus V1 at8m and65m. No retained bindings or performance claim.",
-  "review_baseline_directory": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V1"
+  "expected_map_sha256": "cd8ea864559615d516d36199e35e3f5327ee691d5d41eada15d11c505369b3f6",
+  "rollout": true,
+  "verdict": "RETAINED_TWELVE_TREE_PILOT",
+  "notes": "Twelve crowns retained through canopy-v007. Native mesh bounds now include all four LODs; geometry and materials unchanged. Runtime review config is historical baseline evidence; do not rerun its old-map trials on the retained scene. Remaining 810 plants unchanged; larger rollout and stereo performance remain unqualified.",
+  "review_baseline_directory": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V1",
+  "runtime_review_config": "scripts/game/new_island_crown_runtime_v2.json"
 }

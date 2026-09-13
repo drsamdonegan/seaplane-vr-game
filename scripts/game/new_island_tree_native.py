@@ -203,6 +203,9 @@ def import_assets(N, cfg, export, out):
 def main(N, mode, run_id, config_path=None):
     if not re.fullmatch('[a-z0-9-]{1,70}', run_id):
         raise ValueError('Safe tree operation ID required')
+    if mode.startswith('RUNTIME_'):
+        return N.module('new_island_tree_runtime_review').main(N, N.module('new_island_tree_native'),
+            mode[8:], run_id, read(config_path or CONFIG))
     if mode in ('COMPARE_STATUS', 'COMPARE_CANCEL'):
         state = getattr(N.U, KEY, {})
         if not state or state['out'].name != run_id:
