@@ -74,8 +74,11 @@ def source(p):
     report=json.loads((directory/'manifest.json').read_text())
     if report['result']!='BLOCKOUT_SOURCE_PASS' or sha(Path(report['source']))!=report['source_sha256']:
         raise RuntimeError('Saved Blender source verification failed')
-    if sha(ROOT/'scripts/game/new_island.json')!=report['config_sha256']:
-        raise RuntimeError('Config changed since source authoring; review source/placement revision')
+    authored=directory/'authoring-config.json'
+    if not authored.exists() or sha(authored)!=report['config_sha256']:raise RuntimeError('Exact source authoring config required')
+    old=json.loads(authored.read_text())
+    for key in ('feature_id','seed','source_directory','native_directory','coordinates','terrain','materials'):
+        if p[key]!=old[key]:raise RuntimeError('Geometry/source setting changed; author a new source revision: '+key)
     for row in report['meshes']:
         if sha(directory/(row['name']+'.fbx'))!=row['fbx_sha256']:raise RuntimeError('FBX source changed')
     return directory,report
@@ -328,12 +331,16 @@ def survey(world, out):
 
 
 def main(mode, run_id):
+    if mode.startswith('FLIGHT_'):
+        return module('new_island_flight_review').main(mode[7:],run_id)
     # Gameplay dispatch uses reviewed ordinary movement/input producers in the
     # existing PIE world. It never passes through editor scene mutation helpers.
     if mode.startswith('PLAY_') or mode.startswith('INPUT_'):
         if not re.fullmatch(r'[a-z0-9-]{1,70}',run_id):raise ValueError('Fresh run ID required')
+        if getattr(U,'_island02_pilot_active',False) and mode not in ('PLAY_INSPECT','PLAY_INPUT_INFO','INPUT_READ','INPUT_CLEARANCE'):
+            raise RuntimeError('Do not overlap ordinary input operations with the active island flight review')
         return module('cosy_journey_play' if mode.startswith('PLAY_') else 'lagoon_flight_review').main(mode.split('_',1)[1],run_id)
-    if mode not in ("SURVEY", "IMPORT_PILOT", "IMPORT", "PLACE", "CHECK", "VIEW_AERIAL", "VIEW_ENTRANCE", "VIEW_LAGOON", "SAVE", "AUDIT", "CLOSE") or not re.fullmatch(r"[a-z0-9-]{1,70}", run_id):
+    if mode not in ("SURVEY", "IMPORT_PILOT", "IMPORT", "PLACE", "MOVE", "CHECK", "VIEW_AERIAL", "VIEW_ENTRANCE", "VIEW_LAGOON", "SAVE", "AUDIT", "CLOSE") or not re.fullmatch(r"[a-z0-9-]{1,70}", run_id):
         raise ValueError("Declared bounded new-island operation required")
     out = OUT / run_id
     out.mkdir(parents=True, exist_ok=False)
@@ -347,6 +354,18 @@ def main(mode, run_id):
         elif mode in ('IMPORT_PILOT','IMPORT'):
             record.update(import_meshes(config(),out,mode=='IMPORT_PILOT'))
         elif mode == 'PLACE':record.update(place(config(),out))
+        elif mode == 'MOVE':
+            p=config();prior=dict(p,world_transform=p['move_from_world_transform'])
+            preserve_home(prior,True);verify_destination(prior)
+            moved=[]
+            for actor in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors():
+                if 'island_02' not in [str(t) for t in actor.tags]:continue
+                actor.set_actor_location(U.Vector(*p['world_transform']['location_cm']),False,False)
+                actor.set_actor_rotation(U.Rotator(pitch=0,yaw=p['world_transform']['yaw_deg'],roll=0),False)
+                moved.append(actor.get_path_name())
+            write(out/'geometry.json',verify_destination(p));check_collision(world,p,out)
+            preserved,_=preserve_home(p,True)
+            record.update(result='MOVED_UNSAVED',moved=moved,preservation=preserved,world_transform=p['world_transform'])
         elif mode == 'CHECK':record.update(check_collision(world,config(),out))
         elif mode.startswith('VIEW_'):record.update(capture_view(config(),out,mode[5:].lower()))
         elif mode in ('SAVE','AUDIT'):

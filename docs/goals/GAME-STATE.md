@@ -1,7 +1,7 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — current feature queue
 
-Updated 2026-09-13. **NI-02 blockout saved and fresh-audited; actual departure review active.**
+Updated 2026-09-13. **First direct flight59.67 s; new lagoon reached; jetty construction next.**
 Request: new second island, approximately one minute of flight from home, reference limestone
 lagoon and floating barrel/wood jetty. See [plan](NEW-ISLAND-PLAN.md),
 [runbook](NEW-ISLAND-RUNBOOK.md), [resume prompt](NEW-ISLAND-PROMPT.md),
@@ -14,26 +14,72 @@ evidence. New-island work follows this queue rather than resuming old home-cliff
 **ACTIVE / ownership:** root / task 01a099e6-8286-7080-9e11-e1a188f77df7. Previous owner
 verified idle/interrupted, leftover PIE stopped. Editor19644 surveyed 522 actors/1698 packages
 and closed cleanly. Blender3376 authored/saved/reopened the separate v001 blockout and closed.
-Editor6508 imported/placed/saved it and closed cleanly. Fresh editor11052 owns the GPU, launched
-with -NoHmd -Flat; fresh audit passed, ordinary PIE journey review begins. Read process/PIE
-state before resuming. All three source and all three actual native views were inspected.
+Editor6508 imported/placed/saved it and closed cleanly. Fresh editor11052 completed the actual
+flight/arrival review, restored background throttle, stopped owned PIE, passed post-flight
+preservation audit and closed cleanly. Dedicated Blender8868 now owns the GPU for jetty source;
+fresh empty default scene inspected through MCP (unsaved, clean). Read its process receipt
+before resuming. No C++ changes yet.
 
-**Exact next action:** inspect owned PIE, resume, walk home pier/approach, board, stow ramp,
-release mooring and prove normal departure. NewIslandTools PLAY_* dispatches reviewed native
-journey actions; INPUT_* dispatches existing finite Enhanced Input actions. No pose/physics,
-focus or ownership bypass. Record actual flight/rollout/timing; then NI-03/04 onward.
+**Exact next action:** author the separate barrel/wood jetty through Blender MCP using
+`scripts/game/new_island_jetty.json` (design only, not authored). Then add a bounded anchored
+water-following runtime assembly, matching collision and moving shore link; build/focused
+tests/restart if C++ changes. Preserve the proved blockout and home. Repeat direct flights
+after jetty integration; the finite taxi STOP transition fix still needs its own replay.
+Destination placement2 is saved at [234000,312000,0] cm (3.9 km from origin), same yaw.
+Do not overlap input operations. NewIslandTools FLIGHT_*
+dispatches `new_island_flight_review.py`; PLAY_* native journey, INPUT_* finite Enhanced Input.
+No pose/physics, focus or ownership bypass. First measure departure/rollout, then NI-03/04.
 
 | ID | Work | Status | Attempts / evidence |
 |---|---|---|---|
 | NI-00 | Durable brief, runbook, prompt and ordered reference archive | COMPLETE | Seven copied attachments hash-match; planning audit linked above |
-| NI-01 | Survey current home, aircraft, flight and ocean; establish ownership | PARTIAL | Native geometry/world inventory PASS; flight/rollout still pending |
+| NI-01 | Survey current home, aircraft, flight and ocean; establish ownership | PARTIAL | Geometry/ocean/speed/takeoff/landing/rollout measured; turning/go-around/return remain |
 | NI-02 | Separate config/source/blockout and destination placement | COMPLETE | Source1, 17 imports, save and fresh audit PASS; 6 source/native views inspected |
-| NI-03 | Continuous water, collision, landing lane and taxi entrance | ACTIVE | 16 cliff contacts, 23 depth samples, 4 sweeps PASS; actual flight pending |
-| NI-04 | Barrel-and-wood floating jetty and safe close taxi | TODO | 0 |
-| NI-05 | Three timed flights plus return regression | TODO | 0; no measured flight time |
+| NI-03 | Continuous water, collision, landing lane and taxi entrance | ACTIVE | Static checks PASS; OUTBOUND1 normal-input landing PASS, actual taxi-in running |
+| NI-04 | Barrel-and-wood floating jetty and safe close taxi | TODO | Source design in new_island_jetty.json; not authored/imported |
+| NI-05 | Three timed flights plus return regression | ACTIVE | OUTBOUND1 59.66764 s; still need jetty, two repeats, go-around/return |
 | NI-06 | Reference art and moving view review | TODO | 0 |
 | NI-07 | Performance, saves/reopen, current package and played verification | TODO | 0 |
 | NI-08 | User review and ordered refinements | TODO | New-island feedback/approval not yet requested |
+
+**Implementation checkpoint:** `29d79b6a` contains the source/native blockout, scene addition,
+validation tools and [audit](../audits/new-island/2026-09-13-blockout/README.md).
+Uncommitted follow-on: bounded ordinary-input flight pilot, placement2 and this live state.
+Actual home walk-pier/approach/board/seat PASS. Ramp stow PASS on attempt3 after an ordinary
+Slate viewport click/release armed the existing raw-key guard. First2 injections were ignored
+by that guard; it was not bypassed. Mooring release PASS. Taxi1 overshot a close waypoint and
+hit the test's x=-20 m boundary; engine shut down and aircraft settled upright at approximately
+[-33.84,-119.74,1.265] m, heading66.93 degrees. This is a review-pilot route failure, not an
+accepted taxi completion or flight-model failure. Departure1 uses a gradual look-ahead turn
+from this actual stopped position. Raw receipts under environment-gates/native/island02-*.
+Departure1 actually took off, cruised near50 m/s and landed on open water. Measured airborne
+37.178 s and about400 m rollout; the finite test failed its overly strict engine-mode stop
+criterion while RPM was0.009 and speed0.359 m/s. Later settled readback: engine0/RPM0/speed0,
+upright, no nonfinite; no destination arrival claimed. Pilot refinement retains pitch trim
+across phases, slows before descent and uses the runtime's5RPM hazard threshold for STOP.
+Initial approach had approximately-2.9 m/s descent just before first water contact; retain
+as a steep approach trial, not the desired arrival. PIE1 stopped, background throttle restored.
+Placement2 moved only17 owned actors, exact geometry/home preservation and route checks PASS;
+actual moved aerial inspected, SAVE map SHA256
+`82093c1d44e022725fbfe39b0ee39d05e9bf743e6d790cbb19246f5980fcea9c`.
+This placement needs fresh reopen. Exact original authoring config
+is now archived beside source; geometry/material/seed validation remains strict while position
+and trial metadata can change independently. Trial2 PIE starts from normal home spawn.
+OUTBOUND1 now PASS: ordinary home walk/board/seat/ramp/unmoor, gradual taxi alignment, takeoff,
+turn toward destination, deceleration, water landing and upright stop. 59.66764 s airborne,
+approximately2788 m airborne ground track, takeoff425 m, touchdown35.96 m/s, rollout293 m;
+no nonfinite, final speed<0.5 and propeller<5RPM. Last dry descent sample -2.63 m/s: approach
+can still soften; do not imply a perfect gentle landing or manual/headset evidence. Actual
+flight/landed cockpit PNGs inspected. Raw result, exact executing pilot snapshot and metrics
+are in flight/island02-outbound-1. TAXI_IN1 follows the same aircraft, no respawn/teleport.
+TAXI_IN1 reached localY115 m through the entrance, near centreline, upright at3.29 m/s. Its
+STOP transition reused the preceding phase's age and falsely hit its90 s deadline immediately,
+ending the pilot before engine shutdown. Retained failure. Ordinary INPUT_ENGINE then stopped
+the engine; later arrival readback near localY221 m: speed0.02046 m/s, RPM0.0000297, upright,
+all14 water probes wet, no nonfinite. The actual in-lagoon cockpit view was inspected. This
+proves physical passage, not a clean completed taxi test or jetty clearance. Fixed STOP to
+calculate its new phase age and added an ordinary engine-stop input on finite review failure;
+replay remains pending. Post-flight AUDIT preserves all home state and saved placement2 hash.
 
 **Accepted baseline:** repository HEAD at planning start `87206c5b` (package-selection
 checkpoint); last recorded playable source `2892d09f`, archive
@@ -47,10 +93,10 @@ cliffs, cosy lagoon, beach, corrected berth, ripples and input/flight behaviour.
 **Destination source:** `artifacts/islands/island_02/v001/DriftwoodCove_Blockout.blend`,
 manifest/17 FBX/17 mesh arrays and three source previews. Deterministic closed solids,
 fresh Blender source vertices exact. Config `scripts/game/new_island.json` sets provisional
-world [150000,200000,0] cm, yaw -36.86989764584402 degrees, 2.5 km from world origin, open
+world [234000,312000,0] cm, yaw -36.86989764584402 degrees, 3.9 km from world origin, open
 entrance toward home. Native assets `/Game/SeaplaneVR/Islands/Island02/Blockout_V1`, 17 tagged
-actors, 9280 triangles. Saved/fresh map SHA256
-`eeeba63de8827ef37e4c129e340b79d0a1af1bb89b390bbb8014549e44e9d34a`.
+actors, 9280 triangles. Placement1 saved/fresh map SHA256
+`eeeba63de8827ef37e4c129e340b79d0a1af1bb89b390bbb8014549e44e9d34a`; current placement2 hash above.
 Fresh audit11052 preserves 529 home actor records and all 1697 non-map home packages exactly.
 Current new-island package = NONE; public launchers retain accepted home archive. Broad simple massing is a route
 blockout only; reference cliff detail, vegetation, water colour and jetty remain unbuilt.

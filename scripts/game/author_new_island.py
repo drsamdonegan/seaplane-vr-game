@@ -22,6 +22,7 @@ def main():
     G=importlib.util.module_from_spec(spec);spec.loader.exec_module(G)
     bpy.ops.wm.read_homefile(use_empty=True,use_factory_startup=True)
     out.mkdir(parents=True)
+    (out/'authoring-config.json').write_bytes((ROOT/'scripts/game/new_island.json').read_bytes())
     scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1
     materials={}
     for name,settings in p['materials'].items():
