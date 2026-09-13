@@ -2,7 +2,7 @@
 
 Delegated by [GAME-RUNBOOK](GAME-RUNBOOK.md) for `island_02`. Requirements and acceptance are in
 [NEW-ISLAND-PLAN](NEW-ISLAND-PLAN.md); the next action and evidence belong to the `NEW-ISLAND`
-block in [GAME-STATE](GAME-STATE.md). All construction below is pending.
+block in [GAME-STATE](GAME-STATE.md). Read that live queue for completed steps.
 
 ## 0. Resume and establish ownership
 
@@ -49,7 +49,7 @@ baseline. Exact destination heading/transform is selected from this evidence, no
 Create `scripts/game/new_island.json` as the eventual single config for `island_02`: schema
 version, deterministic seed, source/local coordinate convention, world transform, dimensions,
 entrance/landing/taxi corridors, water/bathymetry regions, jetty parameters and review cameras.
-This file does not exist yet; read live state before creating it to avoid replacing later work.
+Read the existing file and live state before editing it; preserve the source revision manifest.
 Keep proposal values visibly provisional until measured. No builder literals for tunables.
 
 Author separate Blender source with outer mass, tall inner wall, beach, seabed and open entrance.

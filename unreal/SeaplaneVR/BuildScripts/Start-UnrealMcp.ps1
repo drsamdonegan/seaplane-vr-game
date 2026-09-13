@@ -4,6 +4,7 @@ param(
     [ValidateSet(8000)][int]$Port = 8000,
     [string]$EvidenceDirectory,
     [switch]$NoHmd,
+    [switch]$Flat,
     [switch]$ImpostorBaker
 )
 
@@ -49,6 +50,7 @@ $arguments = @(
 )
 if ($record) { $arguments += '-abslog="' + (Join-Path $evidenceRoot 'editor.log') + '"' }
 if ($NoHmd) { $arguments += '-nohmd' }
+if ($Flat) { $arguments += '-flat' }
 if ($ImpostorBaker) { $arguments += '-EnablePlugins=ImpostorBaker' }
 
 Write-Host "Starting Unreal Editor: $editor"

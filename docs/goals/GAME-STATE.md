@@ -1,7 +1,7 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — current feature queue
 
-Updated 2026-09-13. **Planning delivered; construction NOT STARTED.**
+Updated 2026-09-13. **NI-02 blockout saved and fresh-audited; actual departure review active.**
 Request: new second island, approximately one minute of flight from home, reference limestone
 lagoon and floating barrel/wood jetty. See [plan](NEW-ISLAND-PLAN.md),
 [runbook](NEW-ISLAND-RUNBOOK.md), [resume prompt](NEW-ISLAND-PROMPT.md),
@@ -11,23 +11,24 @@ lagoon and floating barrel/wood jetty. See [plan](NEW-ISLAND-PLAN.md),
 This block is the live queue for `island_02`; historical home-island checkpoints below remain
 evidence. New-island work follows this queue rather than resuming old home-cliff corrections.
 
-**ACTIVE / ownership:** no engine ownership claimed by the planning task. Read-only MCP
-returned `IsPIERunning=true` and an empty current-level path. Production-world identity and
-ownership therefore remain unverified; do not interrupt play or mutate an unknown world.
-The older “all processes closed” checkpoint is historical, not a live ownership check.
+**ACTIVE / ownership:** root / task 01a099e6-8286-7080-9e11-e1a188f77df7. Previous owner
+verified idle/interrupted, leftover PIE stopped. Editor19644 surveyed 522 actors/1698 packages
+and closed cleanly. Blender3376 authored/saved/reopened the separate v001 blockout and closed.
+Editor6508 imported/placed/saved it and closed cleanly. Fresh editor11052 owns the GPU, launched
+with -NoHmd -Flat; fresh audit passed, ordinary PIE journey review begins. Read process/PIE
+state before resuming. All three source and all three actual native views were inspected.
 
-**Exact next action:** NI-01: inspect current project/editor/play-session ownership, then
-survey the home departure, actual aircraft dimensions/flight/rollout and continuous ocean
-coverage. Capture the baseline and choose a provisional destination heading/world transform.
-If the editor is occupied, continue read-only source/water inspection and independent source
-planning; record the owner/dependency instead of stopping someone else's play test.
+**Exact next action:** inspect owned PIE, resume, walk home pier/approach, board, stow ramp,
+release mooring and prove normal departure. NewIslandTools PLAY_* dispatches reviewed native
+journey actions; INPUT_* dispatches existing finite Enhanced Input actions. No pose/physics,
+focus or ownership bypass. Record actual flight/rollout/timing; then NI-03/04 onward.
 
 | ID | Work | Status | Attempts / evidence |
 |---|---|---|---|
 | NI-00 | Durable brief, runbook, prompt and ordered reference archive | COMPLETE | Seven copied attachments hash-match; planning audit linked above |
-| NI-01 | Survey current home, aircraft, flight and ocean; establish ownership | TODO | Source review only; no current flight/geometry survey |
-| NI-02 | Separate config/source/blockout and destination placement | TODO | 0; no island source, actors or native assets created |
-| NI-03 | Continuous water, collision, landing lane and taxi entrance | TODO | 0 |
+| NI-01 | Survey current home, aircraft, flight and ocean; establish ownership | PARTIAL | Native geometry/world inventory PASS; flight/rollout still pending |
+| NI-02 | Separate config/source/blockout and destination placement | COMPLETE | Source1, 17 imports, save and fresh audit PASS; 6 source/native views inspected |
+| NI-03 | Continuous water, collision, landing lane and taxi entrance | ACTIVE | 16 cliff contacts, 23 depth samples, 4 sweeps PASS; actual flight pending |
 | NI-04 | Barrel-and-wood floating jetty and safe close taxi | TODO | 0 |
 | NI-05 | Three timed flights plus return regression | TODO | 0; no measured flight time |
 | NI-06 | Reference art and moving view review | TODO | 0 |
@@ -43,11 +44,31 @@ checkpoint); last recorded playable source `2892d09f`, archive
 not a fresh package/scene acceptance performed by the planning task. Preserve accepted
 cliffs, cosy lagoon, beach, corrected berth, ripples and input/flight behaviour.
 
-**Destination accepted state:** source/config/map/assets/package = NONE.
-World transform/heading = UNSET. Spacing = provisional 2.5 km, unmeasured.
+**Destination source:** `artifacts/islands/island_02/v001/DriftwoodCove_Blockout.blend`,
+manifest/17 FBX/17 mesh arrays and three source previews. Deterministic closed solids,
+fresh Blender source vertices exact. Config `scripts/game/new_island.json` sets provisional
+world [150000,200000,0] cm, yaw -36.86989764584402 degrees, 2.5 km from world origin, open
+entrance toward home. Native assets `/Game/SeaplaneVR/Islands/Island02/Blockout_V1`, 17 tagged
+actors, 9280 triangles. Saved/fresh map SHA256
+`eeeba63de8827ef37e4c129e340b79d0a1af1bb89b390bbb8014549e44e9d34a`.
+Fresh audit11052 preserves 529 home actor records and all 1697 non-map home packages exactly.
+Current new-island package = NONE; public launchers retain accepted home archive. Broad simple massing is a route
+blockout only; reference cliff detail, vegetation, water colour and jetty remain unbuilt.
+Survey/source evidence: `D:/SeaplaneVR-Authoring/new-island/` (native/island02-survey-1,
+author-v1.json, preview-v1.json, native/island02-save-1 and island02-fresh-audit-1).
+Native geometry max coordinate error 0 cm; native contact max error 0.00112 cm; sampled lane
+depth minimum 14.1279 m (8 open-sea samples have no hit down to 60 m). Four full box sweeps clear.
+Pilot1 imported correctly but verification failed on unavailable embedded numpy; pilot2 used
+host-derived expectations and passed; all17 imported and checked. No failed receipt deleted.
+Rollback copy D:/SeaplaneVR-Authoring/new-island/rollback/L_IslandJourney_V1-before-island02.umap
+matches the original map hash above. Measured aircraft 8.24 x 10.5 x 3.68 m including all static
+parts; float source bottoms -1.7 m under body datum. GEN_Sea spans +/-10 km and sits at Z=0.
+Runtime source currently accepts flat water; wave activation is explicitly deferred, so
+adding new physical wave regions is not required merely for initial destination placement.
 Timing = target 60 s airborne, acceptable 45–75 s on three ordinary direct flights.
 Measured speed/time/rollout/jetty clearance = NOT MEASURED.
-Gate status: NI-REF PASS; all other NI-* acceptance gates NOT RUN.
+Gate status: NI-REF PASS; NI-PRESERVE source/native PASS (package pending); NI-WORLD static
+checks PASS (played route pending); NI-FLIGHT/TIME/JETTY/RETURN/VISUAL/PERF/DELIVERY open.
 
 **Open dependencies:** existing full current departure/return not proved by the latest home
 checkpoint; single-provider/lagoon-centre assumptions require inspection; no destination
@@ -56,9 +77,9 @@ complete and is not an independent-work blocker; no new island headset measureme
 
 **Dirty work:** three pre-existing modified scripts (`continuous_cliff_native.json`,
 `lagoon_flight_review.py`, `verify_eastern_cliff_native.py` under scripts/game), two Unreal
-file-order logs and numerous untracked art outputs were present. The planning task edits only
-planning/reference/audit files; do not stage, overwrite or revert unrelated work. Inspect live
-status before implementation; the audit records observed tracked dirty paths/hashes.
+file-order logs and numerous untracked art outputs were present. Do not stage, overwrite or
+revert those unrelated files. Current task owns new_island scripts/config/source/native folder,
+NewIslandTools/init registration, Start-UnrealMcp -Flat option, map addition and linked docs.
 
 **Decision log:**
 
