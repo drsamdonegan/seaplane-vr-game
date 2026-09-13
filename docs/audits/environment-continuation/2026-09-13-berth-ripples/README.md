@@ -10,4 +10,6 @@ Paired mono GPU deltas: beach −0.012/+0.124/−0.073 ms; water level +0.215/�
 
 `evidence.zip` preserves native receipts, before/rejected/selected/fresh captures, motion frames, source scripts, failed attempts and raw CSV measurements. `evidence.json` hashes every entry. Reproduce via serial `environment_lighting_finish` MCP modes `LAGOONBERTH_*` and `LAGOONRIPPLE_*` with their pinned profiles; restore the corresponding baseline before replaying authored mutations. Current combined persistence audit is `LAGOONRIPPLE_AUDIT`. The berth-only baseline predates the water save.
 
-Next: package the combined scene, verify both launchers, then actual departure/return and remaining environmental contacts. The overall AAA environment goal remains active.
+The combined scene was packaged from source2892d09f in223.38 seconds, native exit0. Strict current source/cook/stage/archive checks pass:51 files,2,522,144,592 bytes,1,595 cooked packages. Packaged startup22272 exits0 with one player/aircraft and valid initial BOARD; its diagnostic image was inspected. Both main and playtest launchers select `D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows`; DryRun passes at unchanged0.7 density/MSAA4. The controls executable hash is unchanged. `package.json` and `package-evidence.zip` preserve the checks.
+
+Next: actual departure/return and remaining environmental contacts. The overall AAA environment goal remains active. No new complete packaged flight or headset-performance acceptance is claimed. All owned editors/game/build processes are closed; GPU is free.
