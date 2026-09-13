@@ -72,13 +72,15 @@ def config():
 def source(p):
     directory=ROOT/p['source_directory']
     report=json.loads((directory/'manifest.json').read_text())
-    if report['result']!='BLOCKOUT_SOURCE_PASS' or sha(Path(report['source']))!=report['source_sha256']:
+    if report['result']!=p.get('source_result','BLOCKOUT_SOURCE_PASS') or sha(Path(report['source']))!=report['source_sha256']:
         raise RuntimeError('Saved Blender source verification failed')
     authored=directory/'authoring-config.json'
     if not authored.exists() or sha(authored)!=report['config_sha256']:raise RuntimeError('Exact source authoring config required')
     old=json.loads(authored.read_text())
     for key in ('feature_id','seed','source_directory','native_directory','coordinates','terrain','materials'):
         if p[key]!=old[key]:raise RuntimeError('Geometry/source setting changed; author a new source revision: '+key)
+    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z'):
+        if p.get(key)!=old.get(key):raise RuntimeError('Art source setting changed: '+key)
     for row in report['meshes']:
         if sha(directory/(row['name']+'.fbx'))!=row['fbx_sha256']:raise RuntimeError('FBX source changed')
     return directory,report
@@ -147,7 +149,7 @@ def verify_mesh(mesh,row,directory):
 
 
 def import_meshes(p,out,pilot):
-    directory,report=source(p);preserve_home(p)
+    directory,report=source(p);preserve_home(p,True)
     materials=create_materials(p);I=module('import_s21');records=[]
     sub=U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
     targets=report['meshes'][:1] if pilot else report['meshes']
@@ -177,7 +179,7 @@ def import_meshes(p,out,pilot):
             if not U.EditorAssetLibrary.save_loaded_asset(mesh,False):raise RuntimeError('Mesh save failed')
         if U.EditorAssetLibrary.get_metadata_tag(mesh,'SeaplaneVR.SourceFbxSha256')!=row['fbx_sha256']:raise RuntimeError('Existing asset provenance mismatch')
         records.append(verify_mesh(mesh,row,directory))
-    preserved,_=preserve_home(p)
+    preserved,_=preserve_home(p,True)
     write(out/'geometry.json',records)
     return dict(result='IMPORT_PILOT_PASS' if pilot else 'IMPORT_PASS',mesh_count=len(records),geometry=records,preservation=preserved)
 
@@ -201,7 +203,7 @@ def route_queries(world,p):
 
 
 def check_collision(world,p,out):
-    G=module('new_island_geometry');H=module('probe_journey_spawn');t=p['terrain'];controls=[];depths=[]
+    G=module(p.get('geometry_module','new_island_geometry'));H=module('probe_journey_spawn');t=p['terrain'];controls=[];depths=[]
     start=math.radians(-90+t['entrance_half_angle_deg']);span=math.radians(360-2*t['entrance_half_angle_deg'])
     for i in range(t['sectors']):
         angle=start+span*(i+.5)/t['sectors'];a,b=G.profile(p,angle)[3:5]
@@ -260,7 +262,7 @@ def place(p,out):
 def verify_destination(p):
     directory,report=source(p);expected={r['name']:r for r in report['meshes']};seen=set();records=[]
     for actor in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors():
-        if 'island_02' not in [str(t) for t in actor.tags]:continue
+        if p.get('actor_tag','island_02:blockout_v1') not in [str(t) for t in actor.tags]:continue
         c=actor.static_mesh_component;mesh=c.static_mesh;name=mesh.get_name()
         if name not in expected or name in seen:raise RuntimeError('Unexpected/duplicate destination mesh')
         seen.add(name)
@@ -331,6 +333,10 @@ def survey(world, out):
 
 
 def main(mode, run_id):
+    if mode.startswith('ART_'):
+        return module('new_island_art_native').main(mode[4:],run_id)
+    if mode.startswith('JETTY_'):
+        return module('new_island_jetty_native').main(mode[6:],run_id)
     if mode.startswith('FLIGHT_'):
         return module('new_island_flight_review').main(mode[7:],run_id)
     # Gameplay dispatch uses reviewed ordinary movement/input producers in the
@@ -355,6 +361,7 @@ def main(mode, run_id):
             record.update(import_meshes(config(),out,mode=='IMPORT_PILOT'))
         elif mode == 'PLACE':record.update(place(config(),out))
         elif mode == 'MOVE':
+            if module('new_island_jetty_native').owned_actors():raise RuntimeError('Moving terrain with a placed jetty needs a new coordinated placement revision')
             p=config();prior=dict(p,world_transform=p['move_from_world_transform'])
             preserve_home(prior,True);verify_destination(prior)
             moved=[]
@@ -370,13 +377,14 @@ def main(mode, run_id):
         elif mode.startswith('VIEW_'):record.update(capture_view(config(),out,mode[5:].lower()))
         elif mode in ('SAVE','AUDIT'):
             p=config();preserved,observed=preserve_home(p,True)
-            if preserved['destination_actors']!=len(source(p)[1]['meshes']):raise RuntimeError('Complete source blockout actor set required')
+            J=module('new_island_jetty_native');jetty=J.verify_optional(world,out)
+            if preserved['destination_actors']!=len(source(p)[1]['meshes'])+jetty['actor_count']:raise RuntimeError('Complete declared destination actor set required')
             write(out/'geometry.json',verify_destination(p))
             check_collision(world,p,out)
             if mode=='SAVE' and not U.get_editor_subsystem(U.LevelEditorSubsystem).save_current_level():raise RuntimeError('Map save failed')
             clean_world();write(out/'packages.json',packages())
             (out/'world-after.json.gz').write_bytes(gzip.compress(json.dumps(observed).encode()))
-            record.update(result=mode+'_PASS',preservation=preserved,map_sha256=sha(ROOT/'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'),scope='Saved blockout only; played flight and source/native fresh audit remain distinct')
+            record.update(result=mode+'_PASS',preservation=preserved,jetty=jetty,map_sha256=sha(ROOT/'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'),scope='Saved destination geometry; played flight and source/native fresh audit remain distinct')
         write(out / "result.json", record)
         if mode == "CLOSE":
             U.SystemLibrary.execute_console_command(world, "QUIT_EDITOR")

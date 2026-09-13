@@ -980,5 +980,8 @@ scripts/game/new_island.json -text
 artifacts/islands/**/*.json -text
 artifacts/islands/**/*.json whitespace=cr-at-eol
 scripts/game/new_island.json whitespace=cr-at-eol
+scripts/game/new_island_jetty.json -text whitespace=cr-at-eol
+scripts/game/new_island_massing*.json -text whitespace=cr-at-eol
+scripts/game/new_island_art_views.json -text whitespace=cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

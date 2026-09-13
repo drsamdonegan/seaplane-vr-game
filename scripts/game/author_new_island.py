@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import re
 
 import bpy
 import bmesh
@@ -13,16 +14,18 @@ from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[2]
 
 
-def main():
-    p=json.loads((ROOT/'scripts/game/new_island.json').read_text())
+def main(config_name='new_island.json'):
+    if not re.fullmatch(r'new_island(?:_massing(?:_v[0-9]+)?)?\.json',config_name):raise ValueError('Declared source config required')
+    config_path=ROOT/'scripts/game'/config_name
+    p=json.loads(config_path.read_text())
     out=ROOT/p['source_directory']
     if out.exists() or bpy.data.filepath or bpy.data.is_dirty:
         raise RuntimeError('Fresh inspected dedicated Blender scene and absent revision directory required')
-    spec=importlib.util.spec_from_file_location('_island02_geometry',ROOT/'scripts/game/new_island_geometry.py')
+    spec=importlib.util.spec_from_file_location('_island02_geometry',ROOT/'scripts/game'/(p.get('geometry_module','new_island_geometry')+'.py'))
     G=importlib.util.module_from_spec(spec);spec.loader.exec_module(G)
     bpy.ops.wm.read_homefile(use_empty=True,use_factory_startup=True)
     out.mkdir(parents=True)
-    (out/'authoring-config.json').write_bytes((ROOT/'scripts/game/new_island.json').read_bytes())
+    (out/'authoring-config.json').write_bytes(config_path.read_bytes())
     scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1
     materials={}
     for name,settings in p['materials'].items():
@@ -42,6 +45,10 @@ def main():
         if any(not e.is_manifold for e in bm.edges):raise RuntimeError('Non-manifold solid: '+name)
         if bm.calc_volume(signed=True)<=0:raise RuntimeError('Non-positive volume: '+name)
         bm.to_mesh(mesh);bm.free();mesh.update()
+        if 'steep_ground_to_rock_normal_z' in p:
+            for face in mesh.polygons:
+                if face.material_index==keys.index('ground') and abs(face.normal.z)<p['steep_ground_to_rock_normal_z']:
+                    face.material_index=keys.index('rock')
         for face in mesh.polygons:face.use_smooth=False
         uv=mesh.uv_layers.new(name='UVMap')
         for face in mesh.polygons:
@@ -54,7 +61,7 @@ def main():
         triangles=np.array([f.vertices[:] for f in mesh.polygons],np.int32)
         np.savez_compressed(out/(name+'.npz'),blender_vertices_m=coords,unreal_vertices_cm=coords*np.array([100,-100,100],np.float32),triangles=triangles)
         records.append(dict(name=name,vertices=len(mesh.vertices),triangles=len(mesh.polygons),manifold=True,bounds_unreal_cm=[(coords*np.array([100,-100,100])).min(axis=0).tolist(),(coords*np.array([100,-100,100])).max(axis=0).tolist()]))
-    blend=out/'DriftwoodCove_Blockout.blend';bpy.ops.wm.save_as_mainfile(filepath=str(blend))
+    blend=out/p.get('blend_name','DriftwoodCove_Blockout.blend');bpy.ops.wm.save_as_mainfile(filepath=str(blend))
     for obj in objects:
         bpy.ops.object.select_all(action='DESELECT');obj.select_set(True);bpy.context.view_layer.objects.active=obj
         mesh=obj.data;coords=np.array([v.co[:] for v in mesh.vertices],np.float32)
@@ -68,14 +75,16 @@ def main():
         current=np.array([v.co[:] for v in bpy.data.objects[row['name']].data.vertices],np.float32)
         if not np.array_equal(current,data['blender_vertices_m']):raise RuntimeError('Fresh source mismatch')
         row['fbx_sha256']=hashlib.sha256((out/(row['name']+'.fbx')).read_bytes()).hexdigest()
-    report=dict(result='BLOCKOUT_SOURCE_PASS',feature=p['feature_id'],revision=p['revision'],source=str(blend),source_sha256=hashlib.sha256(blend.read_bytes()).hexdigest(),config_sha256=hashlib.sha256((ROOT/'scripts/game/new_island.json').read_bytes()).hexdigest(),meshes=records,scope='Coarse layout source only; no native flight, jetty or visual acceptance')
+    report=dict(result=p.get('source_result','BLOCKOUT_SOURCE_PASS'),feature=p['feature_id'],revision=p['revision'],source=str(blend),source_sha256=hashlib.sha256(blend.read_bytes()).hexdigest(),config_sha256=hashlib.sha256(config_path.read_bytes()).hexdigest(),author_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),geometry_sha256=hashlib.sha256(Path(G.__file__).read_bytes()).hexdigest(),meshes=records,scope='Verified terrain source only; native art and collision review required')
     (out/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     return report
 
 
-def preview():
-    p=json.loads((ROOT/'scripts/game/new_island.json').read_text());out=ROOT/p['source_directory']
-    if Path(bpy.data.filepath).resolve()!=(out/'DriftwoodCove_Blockout.blend').resolve() or bpy.data.is_dirty:raise RuntimeError('Saved reviewed blockout required')
+def preview(config_name='new_island.json'):
+    if not re.fullmatch(r'new_island(?:_massing(?:_v[0-9]+)?)?\.json',config_name):raise ValueError('Declared source config required')
+    p=json.loads((ROOT/'scripts/game'/config_name).read_text());out=ROOT/p['source_directory']
+    blend=out/p.get('blend_name','DriftwoodCove_Blockout.blend')
+    if Path(bpy.data.filepath).resolve()!=blend.resolve() or bpy.data.is_dirty:raise RuntimeError('Saved reviewed terrain required')
     scene=bpy.context.scene;scene.render.engine='BLENDER_WORKBENCH'
     scene.render.resolution_x=1280;scene.render.resolution_y=900;scene.render.resolution_percentage=100
     shade=scene.display.shading;shade.light='STUDIO';shade.color_type='MATERIAL';shade.show_shadows=True;shade.show_cavity=True;shade.cavity_type='BOTH';shade.background_type='WORLD'
@@ -88,5 +97,5 @@ def preview():
     for name,view in p['review_cameras_local_m'].items():
         camera.location=Vector((view['position'][0],-view['position'][1],view['position'][2]));target=Vector((view['target'][0],-view['target'][1],view['target'][2]));camera.rotation_euler=(target-camera.location).to_track_quat('-Z','Y').to_euler()
         scene.render.filepath=str(out/(name+'-source.png'));bpy.ops.render.render(write_still=True);images.append(scene.render.filepath)
-    bpy.ops.wm.open_mainfile(filepath=str(out/'DriftwoodCove_Blockout.blend'),use_scripts=False,load_ui=False)
+    bpy.ops.wm.open_mainfile(filepath=str(blend),use_scripts=False,load_ui=False)
     return dict(result='SOURCE_PREVIEWS',images=images,scope='Blender blockout composition only; native review required')

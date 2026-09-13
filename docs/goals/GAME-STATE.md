@@ -15,19 +15,23 @@ and superseded by this art goal. Do not resume the former flight-pilot/berth-tes
 before starting art. Unrun historical tests remain unrun; acceptance does not fabricate
 passes or establish final visual quality. Use relevant checks for regressions/delivery.
 
-**Current stage:** AAA-01 READY. This turn creates the goal and durable handoff only;
-environment-art implementation has not started. No final AAA appearance approval claimed.
+**Current stage:** AAA-01 baseline/brief established; AAA-02 IN PROGRESS. Eight actual Unreal
+baseline views inspected; final-approach is explicitly a static camera proxy, not a played
+cockpit capture. All seven originals reinspected. [Baseline and defect ledger](../audits/new-island/2026-09-13-aaa-baseline/README.md).
+No final AAA appearance approval claimed.
 
-**Exact next action:** read the new goal and seven references, inspect saved source/native
-state, start a fresh owned editor and verify the saved jetty map. Capture the eight review
-views in AAA-01, rank visual gaps, then author a versioned limestone massing revision in
-Blender for AAA-02. Preserve the accepted foundation as rollback. Begin with the inner
-bowl/outer silhouette and cliff-to-beach relationship, not minor material colour tuning.
+**Exact next action:** finish native massing-v002 import, replace the verified V1 bindings,
+check geometry/jetty/routes, then inspect matched native views before explicit SAVE.
+V001 is a saved intermediate, not an AAA-02 art pass: native views confirm better height but
+large ramp-like entrance faces, ribbon-like cliff bands and faceting. V002 targets rounded
+steep headlands and interrupted cliff faces. `new_island_art_pipeline.json` now selects
+V2 candidate/V1 previous after V1 fresh audit PASS. Preserve jetty/home,
+source/native contacts and route envelopes. Neither revision is finished geology/forest/water.
 
 | Stage | Work | Status |
 |---|---|---|
-| AAA-01 | Fresh visual baseline, reference comparisons, art brief and protected envelopes | READY |
-| AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | TODO |
+| AAA-01 | Fresh visual baseline, reference comparisons, art brief and protected envelopes | BASELINE ESTABLISHED |
+| AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | IN PROGRESS |
 | AAA-03 | Geological structure, fractured surfaces, weathering and contact | TODO |
 | AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | TODO |
 | AAA-05 | Dense varied wooded rim and vegetation transitions | TODO |
@@ -35,19 +39,34 @@ bowl/outer silhouette and cliff-to-beach relationship, not minor material colour
 | AAA-07 | Lighting, atmosphere and integrated moving visual review | TODO |
 | AAA-08 | Optimization, regressions, fresh save/package and user refinement | TODO |
 
-**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. All finite input reviews
-completed. Restored editor background throttle, stopped owned PIE, passed post-play
-preservation AUDIT, then requested clean close of editor19096. Verify actual processes
-on resume; no Blender owner is active. Never overlap Unreal MCP calls or live input pilots.
-Handoff receipts: new-island/native/island02-aaa-handoff-audit and
-island02-aaa-handoff-close; environment-gates/native/island02-aaa-handoff-tick-end,
-all beneath D:/SeaplaneVR-Authoring. No flight pose was saved from PIE.
+**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Editor16948 owns GPU,
+production map/no PIE. Fresh V1 AUDIT_PASS (aaa02-massing1-fresh-1). V2 native import
+aaa02-v2-import-all-1 started; inspect receipt before repeating. Blender22492 saved/reopened
+V2 clean and closed, exit verified. All receipts below D:/SeaplaneVR-Authoring/new-island.
+
+**V2 source candidate:** massing-v002/DriftwoodCove_Massing.blend SHA256
+`8a599c4ea098eea7d3989ef2d4b3afe0a2b3ab55c3210aef08524237fc474779`,126272triangles,
+17manifold meshes, four source views inspected. Rounded headlands improve entrance;
+columns/ribbons still need geological refinement. Source/native namespace Massing_V2.
+Read [massing reviews](../audits/new-island/2026-09-13-aaa-baseline/massing-reviews.md).
+
+**Current saved art intermediate:** map SHA256
+`666859bc62748a113254d50d35e5e9fda942a2a4bb0eba30588b3e505799868c`, 17 terrain bindings
+Massing_V1 plus unchanged jetty (18actors). Source massing-v001/DriftwoodCove_Massing.blend
+SHA `e2bb65cb27b3428bc4448a1c85e1287ee562b5bf8cd46c3434ec59de0141d473`, 64064triangles,
+32066vertices, manifold solids. Exact native coordinate error0; 16cliff contact controls
+max0.001317cm, 23depth samples and4route sweeps PASS. Jetty hinge/drum controls retained.
+529home actor records/1697home package bytes unchanged. Four source/four matched native views
+inspected. art-native/aaa02-import-pilot-1, aaa02-import-all-1, aaa02-replace-1,
+aaa02-massing1-save-1; native/aaa02-massing1-close-1. V001 fresh reopen PASS16948,
+art-native/aaa02-massing1-fresh-1, identical map SHA and protection checks.
+Original accepted map copied to aaa02-replace-1/L_IslandJourney_V1-before.umap before mutation.
 
 **Saved foundation:** `/Game/SeaplaneVR/Maps/L_IslandJourney_V1`, map SHA256
 `692a277c310ba06ed732df2c846cc74e3c15842b694c772402b5abb0b83f7308`.
 18 destination actors; all529 protected home actor records and1697 non-map home packages
-unchanged in handoff audit. Jetty map needs its first fresh reopen; preceding terrain-only
-placement2 did pass fresh audit in editor19096.
+unchanged in fresh editor20048 audit. Jetty map first fresh reopen PASS; exact source/native
+vertices, static contact, hinge ground support and seabed clearance retained.
 
 - Terrain source: `artifacts/islands/island_02/v001/DriftwoodCove_Blockout.blend`, SHA256
   `7ed64d5d0fa41a2098171c94d955d3f05226b0c16c93045a304dcc93b54415f3`.
