@@ -12,4 +12,6 @@ Final clean close cosyjourney1-final-play-close-1 verified the saved world and a
 
 The previous cosy-shore1-1 package contains the obsolete runtime berth pin. A replacement package is required before this fix is delivered. The executable hash must change for the layout fix; requiring the old executable hash would preserve the defect. Preserve the unchanged controls sources and demonstrate the replacement's source/cook/archive identity instead.
 
+The packaged-startup capture now requires a native initial BOARD gangway state and one possessed explorer/independent aircraft, and rejects the stale pinned-binding fault. The retained cosy-shore1-startup-1 log fails that gate as expected. This checks actual native startup behavior; a screenshot and zero exit code alone no longer count as a successful capture contract.
+
 This is desktop native PIE traversal and boarding evidence, not a full packaged flight journey or new headset measurement. Physical PSVR2 acceptance remains user-reported. User-accepted cliffs are preserved. Full AAA environment completion is not claimed.

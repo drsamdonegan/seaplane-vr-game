@@ -36,4 +36,17 @@ while(-not $process.WaitForExit(1000)){
 $process.Refresh()
 @{pid=$process.Id;exit_code=$process.ExitCode;screenshot_exists=(Test-Path -LiteralPath $shot);ended_utc=[DateTime]::UtcNow.ToString('o')}|ConvertTo-Json|Set-Content -Encoding utf8 (Join-Path $run 'process.json')
 if($process.ExitCode -ne 0 -or -not(Test-Path -LiteralPath $shot)){throw 'Native runtime exit or screenshot failed'}
+$nativeLog=Get-Content -LiteralPath (Join-Path $run 'game.log') -Raw
+$initialGangway=[regex]::Match($nativeLog,'GANGWAY_STATE state=(\d+) progress_deg=([-\d.]+) reason=([^\r\n]*)')
+$contract=[ordered]@{
+    result='FAIL'
+    one_possessed_explorer_and_aircraft=$nativeLog.Contains('one_possessed_explorer=true one_independent_aircraft=true')
+    initial_gangway_board=($initialGangway.Success -and $initialGangway.Groups[1].Value -eq '0')
+    stale_berth_binding_fault=$nativeLog.Contains('Pinned hinge and bidirectional aircraft binding required')
+    initial_gangway_log=$initialGangway.Value
+    scope='Native packaged startup only; no traversal or flight acceptance'
+}
+if($contract.one_possessed_explorer_and_aircraft -and $contract.initial_gangway_board -and -not $contract.stale_berth_binding_fault){$contract.result='PASS'}
+$contract | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $run 'startup-contract.json')
+if($contract.result -ne 'PASS'){throw 'Packaged startup has no valid initial boarding access; inspect startup-contract.json'}
 Get-FileHash -LiteralPath $shot -Algorithm SHA256 | Select-Object Path,Hash
