@@ -1,5 +1,17 @@
 # GAME-RUNBOOK — step by step, for the agent that implements the plan
 
+<!-- NEW-ISLAND-RUNBOOK-ENTRY -->
+**New island execution — 2026-09-13:** For the user-requested second island, follow
+[NEW-ISLAND-RUNBOOK](NEW-ISLAND-RUNBOOK.md): survey → separate blockout → continuous water
+and landing/taxi route → barrel jetty → measured one-minute flight → reference art →
+performance/fresh-save/package → user review and iteration. Requirements are in
+[NEW-ISLAND-PLAN](NEW-ISLAND-PLAN.md); the top `NEW-ISLAND` block in GAME-STATE is the live
+queue. This delegated order supersedes historical next-item instructions for this feature.
+Existing engine ownership, reproducibility and verification rules still apply, with newer
+user authorizations taking precedence over historical restrictions. The reusable continuation
+prompt is [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md). No new island has been built yet.
+<!-- /NEW-ISLAND-RUNBOOK-ENTRY -->
+
 **Repository consolidation — 2026-09-10:** This file is now authoritative in `seaplane-vr-game/docs/goals`. The user authorized retirement of the sibling Unity repository. Its original Git history, files and unsaved planning state are preserved in the verified retirement ZIP. Old cross-repository paths and `G/` references below are historical; `G/` means this main repository. Continue with Blender MCP / Unreal MCP and `scripts/game`.
 
 

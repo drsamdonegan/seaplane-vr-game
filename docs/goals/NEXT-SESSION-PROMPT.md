@@ -1,5 +1,11 @@
 # The continuation prompt
 
+**New island continuation — 2026-09-13:** For the requested second island, use
+[NEW-ISLAND-PROMPT.md](NEW-ISLAND-PROMPT.md) and the `NEW-ISLAND` queue at the top of
+[GAME-STATE.md](GAME-STATE.md). That prompt preserves the one-minute flight, reference
+direction, floating barrel jetty and accepted home island. The older whole-game prompt below
+is historical context, not the next action for the new-island feature.
+
 Revised 2026-09-05. This is the exact prompt from GAME-RUNBOOK.md §0.
 The runbook owns commands/order; GAME-STATE owns live progress. Old stills queues are backlogs.
 

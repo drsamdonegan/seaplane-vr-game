@@ -1,3 +1,83 @@
+<!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
+# NEW-ISLAND — current feature queue
+
+Updated 2026-09-13. **Planning delivered; construction NOT STARTED.**
+Request: new second island, approximately one minute of flight from home, reference limestone
+lagoon and floating barrel/wood jetty. See [plan](NEW-ISLAND-PLAN.md),
+[runbook](NEW-ISLAND-RUNBOOK.md), [resume prompt](NEW-ISLAND-PROMPT.md),
+[references](../reference/new-island-2026-09-13/README.md) and
+[planning audit](../audits/new-island/2026-09-13-plan/README.md).
+
+This block is the live queue for `island_02`; historical home-island checkpoints below remain
+evidence. New-island work follows this queue rather than resuming old home-cliff corrections.
+
+**ACTIVE / ownership:** no engine ownership claimed by the planning task. Read-only MCP
+returned `IsPIERunning=true` and an empty current-level path. Production-world identity and
+ownership therefore remain unverified; do not interrupt play or mutate an unknown world.
+The older “all processes closed” checkpoint is historical, not a live ownership check.
+
+**Exact next action:** NI-01: inspect current project/editor/play-session ownership, then
+survey the home departure, actual aircraft dimensions/flight/rollout and continuous ocean
+coverage. Capture the baseline and choose a provisional destination heading/world transform.
+If the editor is occupied, continue read-only source/water inspection and independent source
+planning; record the owner/dependency instead of stopping someone else's play test.
+
+| ID | Work | Status | Attempts / evidence |
+|---|---|---|---|
+| NI-00 | Durable brief, runbook, prompt and ordered reference archive | COMPLETE | Seven copied attachments hash-match; planning audit linked above |
+| NI-01 | Survey current home, aircraft, flight and ocean; establish ownership | TODO | Source review only; no current flight/geometry survey |
+| NI-02 | Separate config/source/blockout and destination placement | TODO | 0; no island source, actors or native assets created |
+| NI-03 | Continuous water, collision, landing lane and taxi entrance | TODO | 0 |
+| NI-04 | Barrel-and-wood floating jetty and safe close taxi | TODO | 0 |
+| NI-05 | Three timed flights plus return regression | TODO | 0; no measured flight time |
+| NI-06 | Reference art and moving view review | TODO | 0 |
+| NI-07 | Performance, saves/reopen, current package and played verification | TODO | 0 |
+| NI-08 | User review and ordered refinements | TODO | New-island feedback/approval not yet requested |
+
+**Accepted baseline:** repository HEAD at planning start `87206c5b` (package-selection
+checkpoint); last recorded playable source `2892d09f`, archive
+`D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows`. Production map configured as
+`/Game/SeaplaneVR/Maps/L_IslandJourney_V1`; recorded saved map SHA256
+`be8e8b16519da5442f0d08674408e2308ef4de6a196e8f5b326496cfdce2daf8`,
+1698 native packages, baseline `lagoonripple1-fresh-close-1`. These are existing records,
+not a fresh package/scene acceptance performed by the planning task. Preserve accepted
+cliffs, cosy lagoon, beach, corrected berth, ripples and input/flight behaviour.
+
+**Destination accepted state:** source/config/map/assets/package = NONE.
+World transform/heading = UNSET. Spacing = provisional 2.5 km, unmeasured.
+Timing = target 60 s airborne, acceptable 45–75 s on three ordinary direct flights.
+Measured speed/time/rollout/jetty clearance = NOT MEASURED.
+Gate status: NI-REF PASS; all other NI-* acceptance gates NOT RUN.
+
+**Open dependencies:** existing full current departure/return not proved by the latest home
+checkpoint; single-provider/lagoon-centre assumptions require inspection; no destination
+flight dimensions or performance budget measured. Physical PSVR2 testing remains user-reported
+complete and is not an independent-work blocker; no new island headset measurements claimed.
+
+**Dirty work:** three pre-existing modified scripts (`continuous_cliff_native.json`,
+`lagoon_flight_review.py`, `verify_eastern_cliff_native.py` under scripts/game), two Unreal
+file-order logs and numerous untracked art outputs were present. The planning task edits only
+planning/reference/audit files; do not stage, overwrite or revert unrelated work. Inspect live
+status before implementation; the audit records observed tracked dirty paths/hashes.
+
+**Decision log:**
+
+- NI-D01 (2026-09-13): this is a separate destination; preserve home instead of replacing it.
+- NI-D02: one minute means liftoff to sustained touchdown; record taxi/boarding separately.
+- NI-D03: retain the enclosed visual feel with an open water entrance and external landing lane.
+- NI-D04: written floating-barrel/wood construction overrides reference timber piles; close
+  taxi is required, destination mooring/disembarkation is optional follow-on.
+- NI-D05: prove route and timing before detailed art; spacing/dimensions are tunable proposals.
+- NI-D06: archive exact new photo order; Photos 6/7 differ in order from the older archive.
+
+**On every update:** record current owner/process/world, stage/result/attempt count, accepted
+source/config/map/package hashes, evidence, rejected approaches, changed decisions and the
+next executable action here. Retain failure history in linked audits. Revalidate volatile
+state after compaction; do not reset the queue or call the implementation complete at plan stage.
+<!-- /NEW-ISLAND-STATE -->
+
+---
+
 **Current playable berth and ripples - 2026-09-13:** Source2892d09f built lagoon-ripples1-1 in223.38s/native0; strict current source/cook/stage/archive PASS51files/2522144592bytes/1595cooked packages. Both main/playtest launchers select D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows, DryRunPASS density0.7/MSAA4. All1698native packages match fresh21384; packaged22272exit0, one player/aircraft and valid initialBOARD; actual diagnostic image inspected, controls executable unchanged. Actual editor beach-pier-board-seat-ramp90-ramp0-exit-pier-beach passed with the25cm berth correction, no collision/control bypass. Shorter crossing ripple revision saved/fresh checked; all4fresh views inspected, zero unbuilt interactions. All authoring/game/build processes closed/GPU free. Current exact native baseline lagoonripple1-fresh-close-1. Next actual departure/return and remaining shallow contacts, preserving accepted cliffs and cosy lagoon. FullAAA active; physicalPSVR2 user-reported complete. Audit docs/audits/environment-continuation/2026-09-13-berth-ripples.
 
 **Current saved berth and ripple revision - 2026-09-13:** Single aircraft berth moved25cm outward; actual beach-pier-board-seat-ramp90-ramp0-exit-pier-beach sequence passes with native collisions and controls intact. Previous actual fuselage intersection retained as failed evidence. LagoonRippleBalance_V1 uses shorter crossing wavelets and0.55 legacy normal gain; first0.2 smooth trial rejected. All4selected/all4fresh views and4of46 sparse motion samples inspected. Paired mono costs show no consistent added cost, no headset timing claim. Saved21256/fresh21384 exact1698packages, mapbe8e8b16519da5442f0d08674408e2308ef4de6a196e8f5b326496cfdce2daf8, clean/zero unbuilt interactions. Editors closed/GPU free after fresh close. Both launchers remain beach-shallows1-1 pending package. Next package this combined correction and verify launchers, then continue actual departure/return and environmental contact review. FullAAA remains active; cliffs accepted; physicalPSVR2 user-reported complete. Current native baseline lagoonripple1-fresh-close-1, water profile lagoon_ripple_balance.json; berth profile baseline predates water, use combined water audit for current world.
