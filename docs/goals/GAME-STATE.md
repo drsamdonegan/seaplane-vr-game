@@ -22,6 +22,56 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
+**Active work / AAA-05:** Fine-leaf prototype trial archived, UNASSIGNED / NOT QUALIFIED.
+[Tree prototype audit](../audits/new-island/2026-09-14-tree-prototype/README.md).
+No Blender/Unreal owner, active callback or pending MCP. Blender25840 and Unreal15628
+closed; clean source/map state and host exits verified. Saved production map remains
+Water_V3 / V11 / Canopy_V2 below. No population, island/lagoon/arch/jetty dimensions changed.
+
+V3 source tree-prototypes-v003/DriftwoodCove_TreePrototypes.blend,
+SHA74b7b1fb0b24db6018c337c7dc6b3ee7cfd9330aad61f373f7dd19c216d3ee6f.
+3variants x4LODs,44552/20876/8097/3380triangles. Root origins retained and everyLOD fits
+its original all-LOD bounds. CC0 coastal-tree-v2 source and10textures unchanged. V1/V2
+alternatives retained. Native TreePrototypes_V3 holds3meshes/3island-only material copies,
+saved with ditheredLOD and explicit HISM usage; none assigned in the saved map.
+Position/triangle/material/UV correspondence passes12LODs. Expanded normal audit FAILS:
+348-408zero source corner normals,116-136zero native corners perLOD, large angle residuals
+still require diagnosis. Updated verify_new_island_tree_prototypes.py writes
+TREE_SOURCE_NATIVE_NORMALS_FAIL and exits1. Do not roll out or call this complete native
+qualification. Earlier host pass covered positions/UVs, not this later normal check.
+
+Native compare2 (aaa05-tree-v3-compare-2) completed8frames/94.043seconds and restored
+all219temporary tree poses/bindings plus complete observed scene, camera, throttle and
+clean state under the existing scene contract. Actual close/aerial/lagoon comparisons
+show better trunk/leaf structure but pale sparse crowns and gaps in the dense wooded rim.
+Candidate is visually unqualified as well; no population cost trial or package justified.
+The other603trees stayed original during the comparison; current822all original again.
+529home records/1697protected package hashes remain intact. Python compile passes;
+no C++/Blueprint source changed. No fresh-editor prototype approval or AAA acceptance.
+
+Compare1 is invalid after its first A/B: reflected override-material-array edits
+reinstanced Blueprint components, leaving stale handles and candidate trees in later
+baseline labels. Recovery saved only3new materials (automatic HISM usage) and reloaded
+the unchanged saved map. Restore-verify-1 passed; the sole raw snapshot difference was
+the native address in DirectionalLight's identical white Color struct. Existing contract
+normalization/tolerance retained. Corrected comparison uses direct SetMaterial calls,
+retains4original override slots, and checks live bindings after each switch. All failed
+receipts retained. No remaining unsaved preview state or production map write.
+
+Evidence: docs/audits/new-island/2026-09-14-tree-prototype/raw.zip,100payloads+manifest,
+59043201bytes,SHA2d63706cc995a9db4fc34b7e84dca8891e93188513ef6b466d16fcfce75ea16a.
+Every payload hash/ZIP CRC verified. Archive pins3sourceBlends/6prototype native packages.
+ControlD:/SeaplaneVR-Authoring/new-island/aaa05-tree-prototype-v001; source renders-v003;
+Unreal runs art-native/aaa05-tree-v3-*; editor gates/new-island/aaa05-tree-v3-editor-1.
+
+**Next:** use the already licensed fuller island_tree_02 crown for a new island-only
+source comparison. Source artifacts/environment/coastal-crown-v1/CoastalCrown.blend,
+SHA8bf55648b16716196eeed66fb7b0212b9443eb93523a464064ddeffc61da0e97; existing front/overhead
+previews reinspected and visibly fuller/darker than IslandTree01. Inspect live source via
+Blender MCP, preserve concave leaf outlines/custom normals, fit existing root/envelope
+controls, and verify normals BEFORE export/import. Native comparison must retain dense
+green coverage from lagoon and air before cost/rollout. Do not rerun old home broadleaf
+builders or the rejected historical impostor trial; their shared assets stay unchanged.
 **Current saved checkpoint:** AAA-04 Water_V3 revision3 SAVED AND FRESH-REOPEN VERIFIED.
 [Water optics audit](../audits/new-island/2026-09-14-water-optics/README.md).
 MapSHA4957c8170d7b343b19776d979a8b7620c1db57e827b141afb25933a8ccf7e965.

@@ -1,0 +1,279 @@
+"""Small island-only tree prototype import and restorative native comparison."""
+from pathlib import Path
+import gzip
+import json
+import os
+import re
+import traceback
+
+ROOT = Path(__file__).resolve().parents[2]
+CONFIG = ROOT / 'scripts/game/new_island_tree_native.json'
+OUTPUT = Path('D:/SeaplaneVR-Authoring/new-island/art-native')
+KEY = '_island02_tree_prototype_comparison'
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def package_file(asset):
+    return ROOT / 'unreal/SeaplaneVR/Content' / (asset.removeprefix('/Game/').split('.')[0] + '.uasset')
+
+
+def groups(N, cfg):
+    U = N.U
+    recipe = read(ROOT / cfg['source_recipe'])
+    targets = {v['replaces']: v for v in recipe['variants']}
+    result = []
+    for actor in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors():
+        if 'island_02:canopy_v2' not in [str(t) for t in actor.tags]:
+            continue
+        for component in actor.get_components_by_class(U.HierarchicalInstancedStaticMeshComponent):
+            mesh = component.static_mesh
+            if mesh and mesh.get_name() in targets:
+                result.append((actor, component, targets[mesh.get_name()]))
+    if len(result) != 3 or sum(c.get_instance_count() for _, c, _ in result) != 219:
+        raise RuntimeError('Expected the inspected 12 + 9 + 198 existing tree instances')
+    return result
+
+
+def inspect(N, cfg, out):
+    U = N.U
+    material_rows = {}
+    for role, path in cfg['material_sources'].items():
+        asset = U.load_asset(path)
+        if not isinstance(asset, U.Material):
+            raise RuntimeError('Existing coastal source material required: ' + path)
+        material_rows[role] = dict(path=asset.get_path_name(), sha256=N.sha(package_file(path)),
+            two_sided=asset.get_editor_property('two_sided'), blend_mode=str(asset.get_editor_property('blend_mode')),
+            shading_model=str(asset.get_editor_property('shading_model')),
+            alpha_clip=float(asset.get_editor_property('opacity_mask_clip_value')),
+            dithered_lod_transition=asset.get_editor_property('dithered_lod_transition'))
+    rows = []
+    for actor, component, variant in groups(N, cfg):
+        row = N.mesh_record(component)
+        row.update(actor=actor.get_path_name(), label=actor.get_actor_label(), replacement=variant['name'],
+                   instances=[N.pose(component.get_instance_transform(i, True)) for i in range(component.get_instance_count())],
+                   overrides=[m.get_path_name() if m else None for m in component.get_editor_property('override_materials')])
+        rows.append(row)
+    N.write(out / 'materials.json', material_rows)
+    N.write(out / 'groups.json', rows)
+    return dict(materials=material_rows, destination_assets=list(U.EditorAssetLibrary.list_assets(cfg['native_directory'], True, False)),
+                groups=len(rows), instances=sum(len(r['instances']) for r in rows))
+
+
+def verify_native(N, cfg, export, out):
+    U = N.U
+    sub = U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
+    result = []
+    for row in export['rows']:
+        mesh = U.load_asset(cfg['native_directory'] + '/' + row['name'])
+        if not isinstance(mesh, U.StaticMesh) or mesh.get_num_lods() != 4:
+            raise RuntimeError('Four source-authored tree LODs required')
+        lod = row['lod']
+        if mesh.get_num_triangles(lod) != row['triangles']:
+            raise RuntimeError('Native tree triangle count differs')
+        screens = list(sub.get_lod_screen_sizes(mesh))
+        if any(abs(a-b) > 1e-6 for a, b in zip(screens, cfg['lod_screen_sizes'])):
+            raise RuntimeError('Native LOD distances differ')
+        slots = [str(s.get_editor_property('imported_material_slot_name')) for s in mesh.get_editor_property('static_materials')]
+        if slots != row['materials']:
+            raise RuntimeError('Native material roles differ: ' + str(slots))
+        for index, role in enumerate(slots):
+            material = mesh.get_material(index)
+            expected = cfg['native_directory'] + '/M_Island02_' + role
+            if material.get_path_name().split('.')[0] != expected:
+                raise RuntimeError('Native tree default material differs')
+            if not material.get_editor_property('dithered_lod_transition') or not material.get_editor_property('used_with_instanced_static_meshes'):
+                raise RuntimeError('Native tree instancing/LOD material usage differs')
+        sections = []
+        for index in range(mesh.get_num_sections(lod)):
+            data = U.ProceduralMeshLibrary.get_section_from_static_mesh(mesh, lod, index)
+            slot = sub.get_lod_material_slot(mesh, lod, index)
+            sections.append(dict(material_slot=slots[slot], vertices=[N.xyz(v) for v in data[0]],
+                                 triangles=list(data[1]), normals=[N.xyz(v) for v in data[2]],
+                                 uvs=[[v.x, v.y] for v in data[3]]))
+            if sub.is_section_collision_enabled(mesh, lod, index):
+                raise RuntimeError('Prototype trees must not introduce collision')
+        native = dict(mesh=mesh.get_path_name(), lod=lod, triangles=row['triangles'], sections=sections)
+        (out / f'{row["name"]}-lod{lod}.json.gz').write_bytes(gzip.compress(json.dumps(native).encode()))
+        result.append(dict(name=row['name'], lod=lod, triangles=row['triangles']))
+    return result
+
+
+def import_assets(N, cfg, export, out):
+    U = N.U
+    expected = read(OUTPUT / cfg['inspection_run'] / 'materials.json')
+    if U.EditorAssetLibrary.list_assets(cfg['native_directory'], True, False):
+        raise RuntimeError('Inspect the existing versioned destination before retrying')
+    materials = {}
+    for role, path in cfg['material_sources'].items():
+        if N.sha(package_file(path)) != expected[role]['sha256']:
+            raise RuntimeError('Source material changed after inspection')
+        destination = cfg['native_directory'] + '/M_Island02_' + role
+        mat = U.EditorAssetLibrary.duplicate_asset(path, destination)
+        if not mat:
+            raise RuntimeError('Island-only material copy failed')
+        mat.set_editor_property('dithered_lod_transition', True)
+        mat.set_editor_property('used_with_instanced_static_meshes', True)
+        errors = U.MaterialEditingLibrary.recompile_material(mat)
+        if errors is None or list(errors):
+            raise RuntimeError('Tree material compilation failed: ' + str(errors))
+        if not U.EditorAssetLibrary.save_loaded_asset(mat, False):
+            raise RuntimeError('Tree material save failed')
+        materials[role] = mat
+    I = N.module('import_navigation_runtime')
+    I.common.DEST = cfg['native_directory']
+    I.common.enable_interchange_fbx()
+    sub = U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
+    for first in (r for r in export['rows'] if r['lod'] == 0):
+        source = ROOT / first['fbx']
+        options, settings = I.pipeline(source)
+        N.write(out / (first['name'] + '-pipeline.json'), settings)
+        task = U.AssetImportTask()
+        task.filename = str(source)
+        task.destination_path = cfg['native_directory']
+        task.automated = True
+        task.save = False
+        task.replace_existing = False
+        task.options = options
+        U.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+        U.InterchangeManager.get_interchange_manager_scripted().wait_until_all_tasks_done(False)
+        if len(task.imported_object_paths) != 1:
+            raise RuntimeError('One tree asset expected')
+        mesh = U.load_asset(task.imported_object_paths[0])
+        if not isinstance(mesh, U.StaticMesh) or mesh.get_name() != first['name']:
+            raise RuntimeError('Unexpected tree import identity')
+        for row in (r for r in export['rows'] if r['name'] == first['name'] and r['lod'] > 0):
+            if sub.import_lod(mesh, row['lod'], str(ROOT / row['fbx'])) != row['lod']:
+                raise RuntimeError('Custom tree LOD import failed')
+        slots = [str(s.get_editor_property('imported_material_slot_name')) for s in mesh.get_editor_property('static_materials')]
+        if slots != first['materials']:
+            raise RuntimeError('Imported tree material identities differ')
+        for index, role in enumerate(slots):
+            mesh.set_material(index, materials[role])
+        for lod in range(4):
+            settings = sub.get_lod_build_settings(mesh, lod)
+            settings.set_editor_property('use_full_precision_u_vs', True)
+            settings.set_editor_property('generate_lightmap_u_vs', False)
+            settings.set_editor_property('recompute_normals', False)
+            settings.set_editor_property('recompute_tangents', False)
+            sub.set_lod_build_settings(mesh, lod, settings)
+            for section in range(mesh.get_num_sections(lod)):
+                sub.enable_section_collision(mesh, False, lod, section)
+        sub.remove_collisions(mesh)
+        if not sub.set_lod_screen_sizes(mesh, cfg['lod_screen_sizes']):
+            raise RuntimeError('Tree LOD screen-size setting failed')
+        if not U.EditorAssetLibrary.save_loaded_asset(mesh, False):
+            raise RuntimeError('Tree save failed')
+    return verify_native(N, cfg, export, out)
+
+
+def main(N, mode, run_id):
+    if not re.fullmatch('[a-z0-9-]{1,70}', run_id):
+        raise ValueError('Safe tree operation ID required')
+    if mode in ('COMPARE_STATUS', 'COMPARE_CANCEL'):
+        state = getattr(N.U, KEY, {})
+        if not state or state['out'].name != run_id:
+            raise RuntimeError('Exact current comparison required')
+        if mode == 'COMPARE_CANCEL' and state['active']:
+            state['finish']('Explicit cancellation')
+        return json.dumps(dict(active=state['active'], result=state['result']['result'], receipt=str(state['out'] / 'result.json')))
+    if mode not in ('INSPECT', 'IMPORT', 'VERIFY', 'COMPARE', 'RECOVERY_INSPECT', 'RECOVER'):
+        raise ValueError('Declared island tree prototype operation required')
+    out = OUTPUT / run_id
+    out.mkdir(parents=True, exist_ok=False)
+    result = dict(result='FAIL', mode='TREE_' + mode, pid=os.getpid(), helper_sha256=N.sha(Path(__file__)))
+    try:
+        N.clean_world(mode not in ('RECOVERY_INSPECT', 'RECOVER'))
+        cfg = read(CONFIG)
+        if mode == 'RECOVER':
+            U = N.U
+            failed = read(OUTPUT / 'aaa05-tree-v3-compare-1' / 'result.json')
+            if failed['result'] != 'FAIL' or failed['pid'] != os.getpid():
+                raise RuntimeError('Only the inspected failed comparison can be recovered')
+            allowed = {N.MAP} | {cfg['native_directory'] + '/M_Island02_' + role for role in cfg['material_sources']}
+            dirty = [p.get_path_name() for p in list(U.EditorLoadingAndSavingUtils.get_dirty_content_packages())+list(U.EditorLoadingAndSavingUtils.get_dirty_map_packages())]
+            if not set(dirty) <= allowed:
+                raise RuntimeError('Unrelated dirty work must not be discarded')
+            map_file = ROOT / 'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'
+            if N.sha(map_file) != cfg['expected_map_sha256']:
+                raise RuntimeError('Saved rollback map changed')
+            result['materials'] = []
+            for role in cfg['material_sources']:
+                mat = U.load_asset(cfg['native_directory'] + '/M_Island02_' + role)
+                mat.set_editor_property('used_with_instanced_static_meshes', True)
+                errors = U.MaterialEditingLibrary.recompile_material(mat)
+                if errors is None or list(errors) or not U.EditorAssetLibrary.save_loaded_asset(mat, False):
+                    raise RuntimeError('Prototype instancing shader save failed')
+                result['materials'].append(dict(path=mat.get_path_name(), instanced=True, sha256=N.sha(package_file(mat.get_path_name()))))
+            # Engine FileHelpers.h documents LoadMap as not prompting/saving the
+            # current map. Discard only this task's inspected unsaved preview.
+            if not U.EditorLoadingAndSavingUtils.load_map(str(map_file)):
+                raise RuntimeError('Saved production map reload failed')
+            N.clean_world()
+            terrain = read(ROOT / 'scripts/game/new_island_massing_v11.json')
+            result['preservation'], after = N.preserve_home(terrain, True)
+            before = json.loads(gzip.decompress((OUTPUT / 'aaa05-tree-v3-compare-1' / 'world-before.json.gz').read_bytes()))
+            N.module('make_navigation_scene').C.equal(after, before, 'Reloaded tree-preview scene')
+            if N.sha(map_file) != cfg['expected_map_sha256']:
+                raise RuntimeError('Saved map bytes changed')
+            result.update(result='TREE_PREVIEW_RECOVERED', map_sha256=N.sha(map_file))
+            N.write(out / 'result.json', result)
+            return json.dumps(result)
+        if mode == 'RECOVERY_INSPECT':
+            rows = []
+            for expected in read(OUTPUT / cfg['inspection_run'] / 'groups.json'):
+                component = N.U.load_object(None, expected['path'])
+                rows.append(dict(expected=expected, actual=N.mesh_record(component),
+                                 overrides=[m.get_path_name() if m else None for m in component.get_editor_property('override_materials')],
+                                 instances=component.get_instance_count()))
+            result.update(result='TREE_RECOVERY_INSPECTED', groups=rows,
+                          dirty=[p.get_path_name() for p in list(N.U.EditorLoadingAndSavingUtils.get_dirty_content_packages())+list(N.U.EditorLoadingAndSavingUtils.get_dirty_map_packages())])
+            if not result['dirty']:
+                terrain = read(ROOT / 'scripts/game/new_island_massing_v11.json')
+                result['preservation'], after = N.preserve_home(terrain, True)
+                before = json.loads(gzip.decompress((OUTPUT / 'aaa05-tree-v3-compare-1' / 'world-before.json.gz').read_bytes()))
+                (out / 'world-after.json.gz').write_bytes(gzip.compress(json.dumps(after).encode()))
+                N.module('make_navigation_scene').C.equal(after, before, 'Recovered tree-preview scene')
+                map_file = ROOT / 'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'
+                if N.sha(map_file) != cfg['expected_map_sha256']:
+                    raise RuntimeError('Saved map bytes changed')
+                result.update(result='TREE_PREVIEW_RECOVERY_VERIFIED', map_sha256=N.sha(map_file))
+            N.write(out / 'result.json', result)
+            return json.dumps(dict(result=result['result'], dirty=result['dirty'],
+                groups=[dict(expected_mesh=r['expected']['mesh'], actual_mesh=r['actual']['mesh'],
+                             expected_overrides=r['expected']['overrides'], actual_overrides=r['overrides']) for r in rows]))
+        if mode == 'COMPARE':
+            verification = read(OUTPUT / 'aaa05-tree-v3-import-1' / 'host-verification.json')
+            if verification['result'] != 'TREE_SOURCE_NATIVE_PASS':
+                raise RuntimeError('Native corner verification required before scene comparison')
+            return json.dumps(N.module('new_island_tree_review').start(N, N.module('new_island_tree_native'), cfg, run_id, out))
+        terrain = read(ROOT / 'scripts/game/new_island_massing_v11.json')
+        map_file = ROOT / 'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'
+        if N.sha(map_file) != cfg['expected_map_sha256']:
+            raise RuntimeError('Saved map differs from the accepted water checkpoint')
+        before, _ = N.preserve_home(terrain, True)
+        if mode == 'INSPECT':
+            result.update(inspect(N, cfg, out))
+        else:
+            source = read(ROOT / cfg['source_recipe'])
+            directory = ROOT / source['source_directory'] / 'export-1'
+            export = read(directory / 'manifest.json')
+            if read(directory / 'fbx-verification.json')['result'] != 'TREE_FBX_PASS':
+                raise RuntimeError('Host FBX verification required before import')
+            for row in export['rows']:
+                if N.sha(ROOT / row['fbx']) != row['fbx_sha256']:
+                    raise RuntimeError('Tree FBX changed')
+            result['meshes'] = import_assets(N, cfg, export, out) if mode == 'IMPORT' else verify_native(N, cfg, export, out)
+        N.clean_world()
+        result['preservation'], _ = N.preserve_home(terrain, True)
+        if result['preservation'] != before or N.sha(map_file) != cfg['expected_map_sha256']:
+            raise RuntimeError('Scene changed during prototype asset work')
+        result.update(result='TREE_' + mode + '_PASS', scope='Isolated versioned prototype assets. No population replacement or AAA acceptance.')
+        N.write(out / 'result.json', result)
+        return json.dumps(result)
+    except Exception:
+        result['error'] = traceback.format_exc()
+        N.write(out / 'result.json', result)
+        raise

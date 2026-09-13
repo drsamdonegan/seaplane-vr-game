@@ -1,0 +1,17 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_tree_prototypes_v3.json",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/TreePrototypes_V3",
+  "inspection_run": "aaa05-tree-v3-inspect-2",
+  "lod_screen_sizes": [1.0, 0.30, 0.10, 0.025],
+  "material_sources": {
+    "island_tree_01": "/Game/SeaplaneVR/Environment/CoastalTree_V1/M_Coastal_Trunk",
+    "island_tree_01_leaves": "/Game/SeaplaneVR/Environment/CoastalTree_V1/M_Coastal_Leaves",
+    "island_tree_01_branches": "/Game/SeaplaneVR/Environment/CoastalTree_V1/M_Coastal_Branches"
+  },
+  "expected_map_sha256": "4957c8170d7b343b19776d979a8b7620c1db57e827b141afb25933a8ccf7e965",
+  "rollout": false,
+  "verdict": "UNASSIGNED_NOT_QUALIFIED_CROWN_AND_NORMALS",
+  "review_receipt": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa05-tree-v3-compare-2/result.json",
+  "review_notes": "Close trunk/leaf structure improves, but the sparse pale crown loses the dense wooded rim from aerial and lagoon views. The later expanded native-normal audit also fails: 348-408 zero source normal corners and 116-136 zero native corners per LOD, with large angular residuals that require diagnosis. Geometry and UV correspondence pass. Do not roll out this version or spend on full-population cost testing. Compare the already licensed denser island_tree_02 coastal-crown source next; verify normals before importing that candidate. Compare-1 is invalid after its first pair because reflected material-array edits reinstance Blueprint components; compare-2 uses direct material setters and restored the exact scene under the existing state contract."
+}

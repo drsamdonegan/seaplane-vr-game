@@ -1,0 +1,580 @@
+{
+  "result": "ISLAND02_TREE_PROTOTYPES_SAVED",
+  "source_sha256": "dac28efa58f6a4518a4221a5c078cee2712d9831b96fe23b702fb4c854d4590c",
+  "recipe_sha256": "d3520a5f434b48d1e6dcb7c2e949bedb6af64150667ec48531ca1ce52eaa9f98",
+  "author_sha256": "c0edc0d326c176096995fa7b56b6d70e80a921df9a4fa63bce1a054436704497",
+  "blend_sha256": "74b7b1fb0b24db6018c337c7dc6b3ee7cfd9330aad61f373f7dd19c216d3ee6f",
+  "source_leaf_cards": 44168,
+  "textures": [
+    {
+      "name": "island_tree_01_branches_diff.png",
+      "path": "artifacts\\environment\\polyhaven-source\\island_tree_01\\textures\\island_tree_01_branches_diff_2k.png",
+      "sha256": "fcfaaa1262cb8f31327ca084e6f8d69cda0b6af0d1f065a68c5a47b906ec02ff"
+    },
+    {
+      "name": "island_tree_01_branches_nor_gl.png",
+      "path": "artifacts\\environment\\polyhaven-source\\island_tree_01\\textures\\island_tree_01_branches_nor_gl_2k.png",
+      "sha256": "2ee3ff83fdf8f01cd9d26d5c4665b866bf69f2557e02582577f23d6d007f9c78"
+    },
+    {
+      "name": "island_tree_01_branches_rough.png",
+      "path": "artifacts\\environment\\polyhaven-source\\island_tree_01\\textures\\island_tree_01_branches_rough_2k.png",
+      "sha256": "e6d3c688b07dea15344672516433d7ba681727f5149c8be446dc1a5bbed9afdc"
+    },
+    {
+      "name": "island_tree_01_diff.png",
+      "path": "artifacts\\environment\\polyhaven-source\\island_tree_01\\textures\\island_tree_01_diff_2k.jpg",
+      "sha256": "08df798e0cadae17359d480bfda1dba59f757a7b1d03e288d3360c289dd28f78"
+    },
+    {
+      "name": "island_tree_01_leaves_alpha.png",
+      "path": "artifacts\\environment\\polyhaven-source\\island_tree_01\\textures\\island_tree_01_leaves_alpha_2k.png",
+      "sha256": "30c36ae0d9023400035f0af9d336ed5f73a84bf8a88c8e2bec8faa07d725992b"
+    },
+    {
+      "name": "island_tree_01_leaves_diff.png",
+      "path": "artifacts\\environment\\polyhaven-source\\island_tree_01\\textures\\island_tree_01_leaves_diff_2k.png",
+      "sha256": "fca98db31845a92e6374fccd032d40d6134e2c80fdca8038b063897c8e8f0035"
+    },
+    {
+      "name": "island_tree_01_leaves_nor_gl.png",
+      "path": "artifacts\\environment\\polyhaven-source\\island_tree_01\\textures\\island_tree_01_leaves_nor_gl_2k.png",
+      "sha256": "2d152d8530e707056fce44303de71cf63503f5d95b80d0820dc7625c99d8d2d9"
+    },
+    {
+      "name": "island_tree_01_leaves_rough.png",
+      "path": "artifacts\\environment\\polyhaven-source\\island_tree_01\\textures\\island_tree_01_leaves_rough_2k.png",
+      "sha256": "eccee8f209c8dd869b478a209ec0b44a3de6bae11c9594700f7e201771a9eac2"
+    },
+    {
+      "name": "island_tree_01_nor_gl.png",
+      "path": "artifacts\\environment\\polyhaven-source\\island_tree_01\\textures\\island_tree_01_nor_gl_2k.exr",
+      "sha256": "8b6559dee2df66980c9a9f1e1fd1e6ae60054f200bab0648709529df6edbbe78"
+    },
+    {
+      "name": "island_tree_01_rough.png",
+      "path": "artifacts\\environment\\polyhaven-source\\island_tree_01\\textures\\island_tree_01_rough_2k.exr",
+      "sha256": "db5c91ee39874c8ee4760e5c9378ac08fb881b4ea8619c80603455beac182546"
+    }
+  ],
+  "lods": [
+    {
+      "name": "SM_Island02_Tree_Broadleaf_A",
+      "replaces": "SM_Veg_broadleaf_a_00",
+      "lod": 0,
+      "triangles": 44552,
+      "triangles_per_material": {
+        "0": 3900,
+        "1": 29436,
+        "2": 11216
+      },
+      "vertices": 78901,
+      "leaf_cards": 14718,
+      "uv_loops": 103554,
+      "bounds_unreal_cm": [
+        [
+          -321.3111400604248,
+          -310.1106882095337,
+          -1.1815425008535385
+        ],
+        [
+          330.80270290374756,
+          262.8150939941406,
+          595.741081237793
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -326.2042045593262,
+          -314.83319091796875,
+          -1.3599580526351929
+        ],
+        [
+          394.14276123046875,
+          344.413818359375,
+          606.7289428710938
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Broadleaf_A_LOD1",
+      "replaces": "SM_Veg_broadleaf_a_00",
+      "lod": 1,
+      "triangles": 20876,
+      "triangles_per_material": {
+        "0": 1837,
+        "1": 14714,
+        "2": 4325
+      },
+      "vertices": 38837,
+      "leaf_cards": 7357,
+      "uv_loops": 47550,
+      "bounds_unreal_cm": [
+        [
+          -319.101881980896,
+          -309.74175930023193,
+          -1.3395586982369423
+        ],
+        [
+          332.1147918701172,
+          255.12897968292236,
+          597.6280212402344
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -326.2042045593262,
+          -314.83319091796875,
+          -1.3599580526351929
+        ],
+        [
+          394.14276123046875,
+          344.413818359375,
+          606.7289428710938
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Broadleaf_A_LOD2",
+      "replaces": "SM_Veg_broadleaf_a_00",
+      "lod": 2,
+      "triangles": 8097,
+      "triangles_per_material": {
+        "0": 521,
+        "1": 4878,
+        "2": 2698
+      },
+      "vertices": 14677,
+      "leaf_cards": 2439,
+      "uv_loops": 19079,
+      "bounds_unreal_cm": [
+        [
+          -316.0659074783325,
+          -286.3758325576782,
+          -1.3395586982369423
+        ],
+        [
+          337.35759258270264,
+          242.6755666732788,
+          555.9274673461914
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -326.2042045593262,
+          -314.83319091796875,
+          -1.3599580526351929
+        ],
+        [
+          394.14276123046875,
+          344.413818359375,
+          606.7289428710938
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Broadleaf_A_LOD3",
+      "replaces": "SM_Veg_broadleaf_a_00",
+      "lod": 3,
+      "triangles": 3380,
+      "triangles_per_material": {
+        "0": 521,
+        "1": 1604,
+        "2": 1255
+      },
+      "vertices": 5589,
+      "leaf_cards": 802,
+      "uv_loops": 8446,
+      "bounds_unreal_cm": [
+        [
+          -310.87019443511963,
+          -282.02061653137207,
+          -1.3395586982369423
+        ],
+        [
+          345.9362983703613,
+          235.447359085083,
+          554.6872138977051
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -326.2042045593262,
+          -314.83319091796875,
+          -1.3599580526351929
+        ],
+        [
+          394.14276123046875,
+          344.413818359375,
+          606.7289428710938
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Rim_A",
+      "replaces": "SM_Veg_broadleaf_rim_00",
+      "lod": 0,
+      "triangles": 44552,
+      "triangles_per_material": {
+        "0": 3900,
+        "1": 29436,
+        "2": 11216
+      },
+      "vertices": 78901,
+      "leaf_cards": 14718,
+      "uv_loops": 103554,
+      "bounds_unreal_cm": [
+        [
+          -193.96350383758545,
+          -274.77898597717285,
+          -2.262893132865429
+        ],
+        [
+          197.15746641159058,
+          193.03548336029053,
+          462.6343250274658
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -196.91726684570312,
+          -278.96344661712646,
+          -2.604595012962818
+        ],
+        [
+          257.86016845703125,
+          278.3893127441406,
+          471.1671447753906
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Rim_A_LOD1",
+      "replaces": "SM_Veg_broadleaf_rim_00",
+      "lod": 1,
+      "triangles": 20876,
+      "triangles_per_material": {
+        "0": 1837,
+        "1": 14714,
+        "2": 4325
+      },
+      "vertices": 38837,
+      "leaf_cards": 7357,
+      "uv_loops": 47550,
+      "bounds_unreal_cm": [
+        [
+          -192.8699016571045,
+          -274.7368335723877,
+          -2.565526030957699
+        ],
+        [
+          197.5760817527771,
+          194.55523490905762,
+          464.099645614624
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -196.91726684570312,
+          -278.96344661712646,
+          -2.604595012962818
+        ],
+        [
+          257.86016845703125,
+          278.3893127441406,
+          471.1671447753906
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Rim_A_LOD2",
+      "replaces": "SM_Veg_broadleaf_rim_00",
+      "lod": 2,
+      "triangles": 8097,
+      "triangles_per_material": {
+        "0": 521,
+        "1": 4878,
+        "2": 2698
+      },
+      "vertices": 14677,
+      "leaf_cards": 2439,
+      "uv_loops": 19079,
+      "bounds_unreal_cm": [
+        [
+          -187.83944845199585,
+          -265.86694717407227,
+          -2.565526030957699
+        ],
+        [
+          199.79583024978638,
+          190.180504322052,
+          431.716251373291
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -196.91726684570312,
+          -278.96344661712646,
+          -2.604595012962818
+        ],
+        [
+          257.86016845703125,
+          278.3893127441406,
+          471.1671447753906
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Rim_A_LOD3",
+      "replaces": "SM_Veg_broadleaf_rim_00",
+      "lod": 3,
+      "triangles": 3380,
+      "triangles_per_material": {
+        "0": 521,
+        "1": 1604,
+        "2": 1255
+      },
+      "vertices": 5589,
+      "leaf_cards": 802,
+      "uv_loops": 8446,
+      "bounds_unreal_cm": [
+        [
+          -185.5298638343811,
+          -260.99369525909424,
+          -2.565526030957699
+        ],
+        [
+          203.42857837677002,
+          182.5345754623413,
+          430.75313568115234
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -196.91726684570312,
+          -278.96344661712646,
+          -2.604595012962818
+        ],
+        [
+          257.86016845703125,
+          278.3893127441406,
+          471.1671447753906
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Small_A",
+      "replaces": "SM_Veg_small_tree_00",
+      "lod": 0,
+      "triangles": 44552,
+      "triangles_per_material": {
+        "0": 3900,
+        "1": 29436,
+        "2": 11216
+      },
+      "vertices": 78901,
+      "leaf_cards": 14718,
+      "uv_loops": 103554,
+      "bounds_unreal_cm": [
+        [
+          -176.08836889266968,
+          -179.33387756347656,
+          -4.631274566054344
+        ],
+        [
+          120.56715488433838,
+          181.12801313400269,
+          381.3753366470337
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -179.00350093841553,
+          -186.87327575683594,
+          -5.3306074142456055
+        ],
+        [
+          252.84581184387207,
+          237.34500408172607,
+          388.409423828125
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Small_A_LOD1",
+      "replaces": "SM_Veg_small_tree_00",
+      "lod": 1,
+      "triangles": 20876,
+      "triangles_per_material": {
+        "0": 1837,
+        "1": 14714,
+        "2": 4325
+      },
+      "vertices": 38837,
+      "leaf_cards": 7357,
+      "uv_loops": 47550,
+      "bounds_unreal_cm": [
+        [
+          -176.31844282150269,
+          -178.8111686706543,
+          -5.250648409128189
+        ],
+        [
+          120.8532452583313,
+          180.1415205001831,
+          382.58328437805176
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -179.00350093841553,
+          -186.87327575683594,
+          -5.3306074142456055
+        ],
+        [
+          252.84581184387207,
+          237.34500408172607,
+          388.409423828125
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Small_A_LOD2",
+      "replaces": "SM_Veg_small_tree_00",
+      "lod": 2,
+      "triangles": 8097,
+      "triangles_per_material": {
+        "0": 521,
+        "1": 4878,
+        "2": 2698
+      },
+      "vertices": 14677,
+      "leaf_cards": 2439,
+      "uv_loops": 19079,
+      "bounds_unreal_cm": [
+        [
+          -167.91843175888062,
+          -180.80600500106812,
+          -5.250648409128189
+        ],
+        [
+          121.48367166519165,
+          167.5668478012085,
+          355.88786602020264
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -179.00350093841553,
+          -186.87327575683594,
+          -5.3306074142456055
+        ],
+        [
+          252.84581184387207,
+          237.34500408172607,
+          388.409423828125
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Small_A_LOD3",
+      "replaces": "SM_Veg_small_tree_00",
+      "lod": 3,
+      "triangles": 3380,
+      "triangles_per_material": {
+        "0": 521,
+        "1": 1604,
+        "2": 1255
+      },
+      "vertices": 5589,
+      "leaf_cards": 802,
+      "uv_loops": 8446,
+      "bounds_unreal_cm": [
+        [
+          -165.65393209457397,
+          -184.07018184661865,
+          -5.250648409128189
+        ],
+        [
+          115.67957401275635,
+          169.61758136749268,
+          355.0939083099365
+        ]
+      ],
+      "allowed_bounds_cm": [
+        [
+          -179.00350093841553,
+          -186.87327575683594,
+          -5.3306074142456055
+        ],
+        [
+          252.84581184387207,
+          237.34500408172607,
+          388.409423828125
+        ]
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "runtime_rollout": false,
+  "AAA_accepted": false
+}

@@ -1,0 +1,103 @@
+{
+  "feature_id": "island_02",
+  "stage": "AAA-05_SOURCE_PROTOTYPE",
+  "revision": 3,
+  "source_blend": "artifacts/environment/coastal-tree-v2/CoastalTree.blend",
+  "source_sha256": "dac28efa58f6a4518a4221a5c078cee2712d9831b96fe23b702fb4c854d4590c",
+  "provenance": "artifacts/environment/polyhaven-source/island_tree_01/provenance.json",
+  "placement_recipe": "scripts/game/new_island_canopy_v6.json",
+  "source_directory": "artifacts/islands/island_02/tree-prototypes-v003",
+  "blend_name": "DriftwoodCove_TreePrototypes.blend",
+  "branch_reduction": [
+    0.22,
+    0.16,
+    0.13,
+    0.1
+  ],
+  "leaf_stride": [
+    3,
+    6,
+    18,
+    54
+  ],
+  "leaf_size": [
+    1.4,
+    1.9,
+    3.0,
+    4.8
+  ],
+  "bounds_margin": 0.985,
+  "variants": [
+    {
+      "name": "SM_Island02_Tree_Broadleaf_A",
+      "replaces": "SM_Veg_broadleaf_a_00",
+      "rotation_deg": 0,
+      "twist_deg": 4,
+      "lean_m": [
+        0.06,
+        -0.04
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Rim_A",
+      "replaces": "SM_Veg_broadleaf_rim_00",
+      "rotation_deg": 47,
+      "twist_deg": -7,
+      "lean_m": [
+        0.16,
+        0.05
+      ]
+    },
+    {
+      "name": "SM_Island02_Tree_Small_A",
+      "replaces": "SM_Veg_small_tree_00",
+      "rotation_deg": 123,
+      "twist_deg": 9,
+      "lean_m": [
+        -0.09,
+        0.11
+      ]
+    }
+  ],
+  "preview": {
+    "directory": "D:/SeaplaneVR-Authoring/new-island/aaa05-tree-prototype-v003/renders",
+    "resolution": [
+      1536,
+      864
+    ],
+    "samples": 64,
+    "camera_direction": [
+      0,
+      -1,
+      0.18
+    ],
+    "world_colour": [
+      0.25,
+      0.32,
+      0.42,
+      1
+    ],
+    "world_strength": 0.7,
+    "sun_energy": 2.5,
+    "sun_rotation_deg": [
+      25,
+      -30,
+      -35
+    ],
+    "sun_angle_deg": 3,
+    "ground_colour": [
+      0.31,
+      0.29,
+      0.24,
+      1
+    ]
+  },
+  "runtime_rollout": false,
+  "notes": "Versioned comparison only. Reuse CC0 source UVs and textures; preserve the root origin and fit every LOD inside existing all-LOD bounds. Do not modify shared home assets or replace the 822-plant population until native visual and cost evidence supports the change.",
+  "branch_min_length_m": [
+    0.025,
+    0.06,
+    0.13,
+    0.26
+  ]
+}
