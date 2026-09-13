@@ -82,7 +82,8 @@ manifest,141071478bytes; raw.zip SHA256
 fbc6a2adf06cdc2012507cbb7ea24369b2a6906c93d7fa0ce9158a6b263d5fb5.
 All hashes/CRC verified;195checkpoint files pinned. Receipts under
 D:/SeaplaneVR-Authoring/new-island/aaa03-geology-v12,v13,v14 and art-native/aaa03-geology-v14-*.
-Scoped source/native/audit commit pending; preserve unrelated dirty work.
+Scoped source/native/audit committed in1dff90c6; all195pinned file bytes match the index.
+Preserve unrelated dirty work. This checkpoint is progress; the full NI-AAA goal stays active.
 
 Prior material/canopy checkpoints below are historical; current V14/canopy-v008 sources
 and map above supersede their selected-source and map hashes.
