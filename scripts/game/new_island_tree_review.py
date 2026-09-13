@@ -71,7 +71,11 @@ def start(N, T, cfg, run_id, out):
         for t in targets:
             component = U.load_object(None, t['component'].get_path_name())
             component.set_static_mesh(t['replacement'] if candidate else t['mesh'])
-            materials = [t['replacement'].get_material(i) for i in range(3)] + [None] if candidate else t['overrides']
+            slots = len(t['replacement'].get_editor_property('static_materials'))
+            if slots > len(t['overrides']):
+                raise RuntimeError('Candidate has more roles than the inspected override array')
+            materials = ([t['replacement'].get_material(i) for i in range(slots)] +
+                         [None] * (len(t['overrides'])-slots)) if candidate else t['overrides']
             if len(t['overrides']) != 4:
                 raise RuntimeError('This comparison requires the inspected four-slot originals')
             # SetMaterial does not invoke component PostEditChange reconstruction.

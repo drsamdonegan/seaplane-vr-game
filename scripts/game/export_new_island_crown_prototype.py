@@ -25,18 +25,27 @@ def arrays(mesh):
                 corner_uvs=np.asarray([tuple(uv.uv) for uv in mesh.uv_layers.active.data], dtype=np.float32)[loops])
 
 
-def main():
-    cfg = json.loads(CONFIG.read_text())
+def main(config_path=None, export_folder='export-2'):
+    cfg = json.loads(Path(config_path or CONFIG).read_text())
     out = ROOT / cfg['source_directory']
     manifest = json.loads((out / 'manifest.json').read_text())
     source = out / cfg['blend_name']
     assert Path(bpy.data.filepath).resolve() == source.resolve() and not bpy.data.is_dirty
     assert sha(source) == manifest['blend_sha256']
-    export = out / 'export-2'
+    export = out / export_folder
     assert not export.exists()
     export.mkdir()
     rows = []
     try:
+        if 'export_material_roles' in cfg:
+            original_materials = list(bpy.data.objects[manifest['lods'][0]['name']].data.materials)
+            assert len(original_materials) == len(cfg['export_material_roles'])
+            for mat, role in zip(original_materials, cfg['export_material_roles']):
+                occupied = bpy.data.materials.get(role)
+                if occupied and occupied != mat:
+                    occupied.name = 'PRESERVED_EXPORT_' + role
+                mat.name = role
+                assert mat.name == role
         for row in manifest['lods']:
             original = bpy.data.objects[row['name']]
             before = arrays(original.data)

@@ -22,10 +22,55 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Active work / AAA-05:** Fuller crown trial archived, technically verified but visually
+**Active work / AAA-05:** Dense leaf-cluster V3 pilot archived, PROMISING BUT UNASSIGNED.
+[Leaf-cluster audit](../audits/new-island/2026-09-14-leaf-clusters/README.md).
+Blender26412 and Unreal6128 clean closed; host exits verified. No GPU owner, editor,
+active capture or unsaved work remains. Production stays Water_V3 / V11 / Canopy_V2.
+
+Source leaf-clusters-v003/DriftwoodCove_LeafClusters.blend SHA256
+fac0392608019399b65978e86c6aadda4c709b8d9a9354f25282de622124749c.
+Configs new_island_leaf_clusters_v3.json, new_island_leaf_clusters_export_v3.json,
+new_island_leaf_clusters_native.json; author_new_island_cluster_tree.py. Uses51 original
+crown lobes, licensed donor leaves and four baked bouquets. V1 had unsupported clumps
+and flat far-LOD planes. V2 adds supporting branches and denser far cards; its preview
+failed because inherited object names received .001 suffixes. V3 preserves V2 geometry
+and validates exact names after save/reopen. All earlier sources/failures retained.
+
+Four LODs19128/9013/5585/4477 triangles fit original root/bounds. Export-1 and native
+/Game/SeaplaneVR/Islands/Island02/LeafClusters_V3 pass full position/UV/normal checks:
+zero position error, zero invalid normals, maximum native normal error0.374863degrees.
+One mesh, four copied materials, two new baked textures saved; HISM/dither usage explicit,
+no collision. Materials7-8samplers,1243-1314pixel instructions (not measured GPU cost).
+
+Native compare-1 restored eight frames/133.50214s, twelve trial instances and810unchanged.
+Its close view is obscured by neighbours. Isolated-1 hid20other groups in BOTH conditions,
+restored four frames/48.65935s, all822poses/bindings/visibility, camera/throttle/scene.
+Both STATUS inactive. Actual isolated views show clear detail/coverage improvement;
+leaf pattern is too large and crown lobes too rounded/topiary-like. No final selection.
+Verify-1 recompiled four prototypes and dirtied their packages, failing clean state.
+Read-only verifier no longer recompiles. MATERIAL_SAVE save-1 explicitly saved exactly
+those four inspected materials and passed clean-state/preservation checks. Failed receipt
+retained. No production map write or source recipe change was required for that save.
+
+529home records/1697original package hashes/41owned island actors preserved. No rollout,
+cost, native motion, fresh-editor qualification, played/package or final AAA claim.
+Audit raw.zip89payloads+manifest,36887599bytes,
+SHA2566f0b8add88cf007f2086f9ca0eb3d352e6362325172ae70fc3c9b755d57f6838;
+every payload hash and CRC verified. ControlD:/SeaplaneVR-Authoring/new-island/
+aaa05-leaf-clusters-v001; renders-v003; art-native/aaa05-clusters-v3-*;
+editor gates/new-island/aaa05-clusters-v3-editor-1.
+
+**Next action:** start Blender MCP and create a new atlas revision with leaf length0.06m
+instead of0.12m,1536instead of384leaves per bouquet to retain coverage. Keep V3 tree mesh,
+tint, lighting and cameras fixed for this scale experiment. Inspect the new maps, then
+compare V3 versus new atlas in native close/distance views. No unchanged whole-tree
+transplant. Afterwards break up rounded clumps if still conspicuous; expand qualified
+variants and measure moving/full-scene cost before retaining any population changes.
+
+**Previous fuller crown trial:** archived, technically verified but visually
 UNSELECTED / UNASSIGNED. [Dense crown audit](../audits/new-island/2026-09-14-dense-crown/README.md).
-Blender 23540 and Unreal 24344 clean closed; host exits verified. No editor/GPU owner,
-active capture, unsaved preview or outstanding MCP remains. Saved production is still
+Blender23540 and Unreal24344 clean closed; host exits verified at that checkpoint.
+Saved production is still
 Water_V3 / V11 / Canopy_V2: all 822 original plants and the compact island/lagoon/arch/jetty.
 
 Crown source: crown-prototype-v001/DriftwoodCove_DenseCrown.blend, SHA256
@@ -90,13 +135,9 @@ Every payload hash/ZIP CRC verified. Archive pins3sourceBlends/6prototype native
 ControlD:/SeaplaneVR-Authoring/new-island/aaa05-tree-prototype-v001; source renders-v003;
 Unreal runs art-native/aaa05-tree-v3-*; editor gates/new-island/aaa05-tree-v3-editor-1.
 
-**Next:** a dense leaf-cluster source study, not another unchanged whole-tree transplant.
-Start one Blender MCP owner and inspect the current broadleaf_a_00 crown components in
-the pinned Canopy_Normals.blend (new_island_canopy_v6.json), plus licensed donor leaves in
-the verified crown source above. Use current crown lobes as volume guides for detailed
-three-dimensional foliage clusters, retaining the original root/route bounds. Prototype
-one tree with cheaper near/far detail and dark green connected coverage. Inspect source
-silhouettes/LODs before native import; then full-scene and moving comparisons before any
+**Continuation after source previews:** qualify connected leaf coverage and near/far
+detail within the original root/route bounds. Inspect source silhouettes/LODs before
+native import; then full-scene and moving comparisons before any
 rollout. The 29328-triangle far crown is unqualified. Do not repeat previous imports,
 camera tests or full-population timing unchanged. Do not rerun historical home builders
 or the rejected eight-triangle whole-tree impostor; shared assets stay unchanged.

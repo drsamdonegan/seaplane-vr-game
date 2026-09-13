@@ -49,6 +49,10 @@ def inspect(N, cfg, out):
             shading_model=str(asset.get_editor_property('shading_model')),
             alpha_clip=float(asset.get_editor_property('opacity_mask_clip_value')),
             dithered_lod_transition=asset.get_editor_property('dithered_lod_transition'))
+        if cfg.get('leaf_cluster_materials'):
+            material_rows[role]['texture_nodes'] = [dict(node=n.get_name(), texture=n.get_editor_property('texture').get_path_name(),
+                sampler=str(n.get_editor_property('sampler_type'))) for n in U.MaterialEditingLibrary.get_material_expressions(asset)
+                if isinstance(n, U.MaterialExpressionTextureSample) and n.get_editor_property('texture')]
     rows = []
     for actor, component, variant in groups(N, cfg):
         row = N.mesh_record(component)
@@ -106,6 +110,8 @@ def import_assets(N, cfg, export, out):
     expected = read(OUTPUT / cfg['inspection_run'] / 'materials.json')
     if U.EditorAssetLibrary.list_assets(cfg['native_directory'], True, False):
         raise RuntimeError('Inspect the existing versioned destination before retrying')
+    cluster = N.module('new_island_leaf_clusters_native') if cfg.get('leaf_cluster_materials') else None
+    textures = cluster.prepare_textures(N, cfg, out) if cluster else None
     materials = {}
     for role, path in cfg['material_sources'].items():
         if N.sha(package_file(path)) != expected[role]['sha256']:
@@ -114,6 +120,8 @@ def import_assets(N, cfg, export, out):
         mat = U.EditorAssetLibrary.duplicate_asset(path, destination)
         if not mat:
             raise RuntimeError('Island-only material copy failed')
+        if cluster:
+            cluster.configure_material(N, cfg, role, mat, textures, out)
         mat.set_editor_property('dithered_lod_transition', True)
         mat.set_editor_property('used_with_instanced_static_meshes', True)
         errors = U.MaterialEditingLibrary.recompile_material(mat)
@@ -179,14 +187,28 @@ def main(N, mode, run_id, config_path=None):
         if mode == 'COMPARE_CANCEL' and state['active']:
             state['finish']('Explicit cancellation')
         return json.dumps(dict(active=state['active'], result=state['result']['result'], receipt=str(state['out'] / 'result.json')))
-    if mode not in ('INSPECT', 'IMPORT', 'VERIFY', 'COMPARE', 'RECOVERY_INSPECT', 'RECOVER'):
+    if mode not in ('INSPECT', 'IMPORT', 'VERIFY', 'COMPARE', 'RECOVERY_INSPECT', 'RECOVER', 'MATERIAL_SAVE'):
         raise ValueError('Declared island tree prototype operation required')
     out = OUTPUT / run_id
     out.mkdir(parents=True, exist_ok=False)
     result = dict(result='FAIL', mode='TREE_' + mode, pid=os.getpid(), helper_sha256=N.sha(Path(__file__)))
     try:
-        N.clean_world(mode not in ('RECOVERY_INSPECT', 'RECOVER'))
+        N.clean_world(mode not in ('RECOVERY_INSPECT', 'RECOVER', 'MATERIAL_SAVE'))
         cfg = read(config_path or CONFIG)
+        N.write(out / 'authoring-native-config.json', cfg)
+        if mode == 'MATERIAL_SAVE':
+            if not cfg.get('leaf_cluster_materials'):
+                raise RuntimeError('Only this inspected leaf-cluster verification side effect may be saved')
+            allowed = {cfg['native_directory'] + '/M_Island02_' + role for role in cfg['material_sources']}
+            dirty = [p.get_path_name() for p in list(N.U.EditorLoadingAndSavingUtils.get_dirty_content_packages())+
+                     list(N.U.EditorLoadingAndSavingUtils.get_dirty_map_packages())]
+            N.write(out / 'dirty-before.json', dirty)
+            if set(dirty) != allowed:
+                raise RuntimeError('Exactly the four inspected prototype materials must be dirty')
+            for path in sorted(allowed):
+                if not N.U.EditorAssetLibrary.save_loaded_asset(N.U.load_asset(path), False):
+                    raise RuntimeError('Prototype material save failed: ' + path)
+            N.clean_world()
         if mode == 'RECOVER':
             U = N.U
             failed = read(OUTPUT / 'aaa05-tree-v3-compare-1' / 'result.json')
@@ -266,6 +288,8 @@ def main(N, mode, run_id, config_path=None):
                 if N.sha(ROOT / row['fbx']) != row['fbx_sha256']:
                     raise RuntimeError('Tree FBX changed')
             result['meshes'] = import_assets(N, cfg, export, out) if mode == 'IMPORT' else verify_native(N, cfg, export, out)
+            if cfg.get('leaf_cluster_materials'):
+                result['materials'] = N.module('new_island_leaf_clusters_native').verify(N, cfg, out)
         N.clean_world()
         result['preservation'], _ = N.preserve_home(terrain, True)
         if result['preservation'] != before or N.sha(map_file) != cfg['expected_map_sha256']:
