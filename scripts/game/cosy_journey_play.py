@@ -9,7 +9,7 @@ import unreal as U
 ROOT=Path(__file__).resolve().parents[2]
 
 def main(mode,run_id):
-    if mode not in ['INSPECT','RESUME','WALK_PIER','WALK_APPROACH','WALK_SHORE','LOOK_SHORE','BOARD','EXIT']:
+    if mode not in ['INSPECT','RESUME','WALK_PIER','WALK_APPROACH','WALK_SHORE','WALK_EDGE','WALK_EDGE_ALONG','LOOK_EDGE','LOOK_SHORE','BOARD','EXIT']:
         raise RuntimeError('Supported PIE review action required')
     level=U.get_editor_subsystem(U.LevelEditorSubsystem)
     if not level.is_in_play_in_editor():raise RuntimeError('Existing PIE required')
@@ -34,12 +34,22 @@ def main(mode,run_id):
     if mode=='BOARD':r['action_accepted']=pawn.request_board()
     if mode=='EXIT':r['action_accepted']=pawn.request_exit()
     if mode=='LOOK_SHORE':pawn.get_controller().set_control_rotation(U.Rotator(pitch=-5,yaw=-90,roll=0))
-    if mode in ['WALK_PIER','WALK_APPROACH','WALK_SHORE']:
+    if mode=='LOOK_EDGE':
+        if not pawn.is_flat_development_mode():raise RuntimeError('Desktop inspection camera only')
+        camera=pawn.get_component_by_class(U.CameraComponent)
+        r['camera_before']=vec(camera.get_world_location())
+        # The desktop HMD camera deliberately ignores controller pitch.
+        # Rotate only the transient camera; capsule and walking physics are unchanged.
+        camera.set_world_rotation(U.Rotator(pitch=-45,yaw=90,roll=0),False,False)
+        r['camera_inspection_rotation']=[-45,90,0]
+    if mode in ['WALK_PIER','WALK_APPROACH','WALK_SHORE','WALK_EDGE','WALK_EDGE_ALONG']:
         if getattr(U,'_cosy_walk_active',False):raise RuntimeError('Existing movement operation')
         if pawn.get_journey_state() not in [U.ExplorerState.ON_FOOT,U.ExplorerState.APPROACHING]:raise RuntimeError('Resume ordinary walking first')
         # Reach the crossarm centreline before turning; a diagonal cuts the L's water-side corner.
         if not r['before']['dock_valid']:raise RuntimeError('Valid native dock access required')
         target=([3581.6251525878906,-19000] if mode=='WALK_SHORE' else [3581.6251525878906,r['before']['approach_floor'][1]] if mode=='WALK_PIER' else r['before']['approach_floor'][:2])
+        if mode=='WALK_EDGE':target=[2500,-17700]
+        if mode=='WALK_EDGE_ALONG':target=[1500,-17700]
         r.update(result='RUNNING',target_xy=target,samples=[])
         state=dict(started=time.perf_counter(),last_sample=-1,handle=None,active=True)
         U._cosy_walk_active=True
