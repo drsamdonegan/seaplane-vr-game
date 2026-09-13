@@ -22,11 +22,37 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Active work / AAA-05:** Fine-leaf prototype trial archived, UNASSIGNED / NOT QUALIFIED.
-[Tree prototype audit](../audits/new-island/2026-09-14-tree-prototype/README.md).
-No Blender/Unreal owner, active callback or pending MCP. Blender25840 and Unreal15628
-closed; clean source/map state and host exits verified. Saved production map remains
-Water_V3 / V11 / Canopy_V2 below. No population, island/lagoon/arch/jetty dimensions changed.
+**Active work / AAA-05:** Fuller crown trial archived, technically verified but visually
+UNSELECTED / UNASSIGNED. [Dense crown audit](../audits/new-island/2026-09-14-dense-crown/README.md).
+Blender 23540 and Unreal 24344 clean closed; host exits verified. No editor/GPU owner,
+active capture, unsaved preview or outstanding MCP remains. Saved production is still
+Water_V3 / V11 / Canopy_V2: all 822 original plants and the compact island/lagoon/arch/jetty.
+
+Crown source: crown-prototype-v001/DriftwoodCove_DenseCrown.blend, SHA256
+e6517abd2827001f391e41fb12fb9829815ecac345c36152036611962aa5c15b. Four LODs retain
+258676/130013/67088/29328 triangles, concave leaf outlines/UVs, transformed custom normals,
+fixed roots and original broadleaf_a_00 bounds. No zero-area triangles or zero normals.
+Export-2 and native CrownPrototype_V1 (one mesh, three copied materials) pass full
+position/UV/normal correspondence: 0 cm position error, maximum normal error 0.38363°.
+Source and shared assets unchanged. The source API/export failures and UV sorting-key
+diagnosis are retained in the audit; no verification tolerance was relaxed.
+
+Native full-scene A/B changed only 12 broadleaf instances (810 others unchanged), eight
+frames / 114.23341 s, exact scene restoration. Both close views were obscured by neighbours;
+a two-frame 27.51753 s isolated diagnostic temporarily hid/restored the other 20 canopy
+groups in BOTH conditions. Its finer leaves and bark improve detail, but its open crown,
+yellow-green colour and pale branches do not achieve the dense reference woodland.
+All three comparisons restored 822 poses/bindings, visibility, scene, camera and throttle;
+status calls confirm inactive. No rollout, cost, fresh-editor, played/package or AAA claim.
+Preserved 529 home records, 1697 original package hashes and 41 owned island actors.
+
+Evidence: docs/audits/new-island/2026-09-14-dense-crown/raw.zip, 76 payloads + manifest,
+55048925 bytes, SHA256 65e1131a9f6432aae44777d19e3b00b5482644e3e68484d12b99d0dfa476544a.
+All payload hashes and CRCs verified. Control D:/SeaplaneVR-Authoring/new-island/
+aaa05-crown-source-v001; art-native/aaa05-crown-v1-*; gates/new-island/aaa05-crown-v1-editor-1.
+
+**Prior fine-leaf trial:** [audit](../audits/new-island/2026-09-14-tree-prototype/README.md),
+commit e4784605, remains UNASSIGNED / NOT QUALIFIED for appearance and zero normals.
 
 V3 source tree-prototypes-v003/DriftwoodCove_TreePrototypes.blend,
 SHA74b7b1fb0b24db6018c337c7dc6b3ee7cfd9330aad61f373f7dd19c216d3ee6f.
@@ -64,14 +90,16 @@ Every payload hash/ZIP CRC verified. Archive pins3sourceBlends/6prototype native
 ControlD:/SeaplaneVR-Authoring/new-island/aaa05-tree-prototype-v001; source renders-v003;
 Unreal runs art-native/aaa05-tree-v3-*; editor gates/new-island/aaa05-tree-v3-editor-1.
 
-**Next:** use the already licensed fuller island_tree_02 crown for a new island-only
-source comparison. Source artifacts/environment/coastal-crown-v1/CoastalCrown.blend,
-SHA8bf55648b16716196eeed66fb7b0212b9443eb93523a464064ddeffc61da0e97; existing front/overhead
-previews reinspected and visibly fuller/darker than IslandTree01. Inspect live source via
-Blender MCP, preserve concave leaf outlines/custom normals, fit existing root/envelope
-controls, and verify normals BEFORE export/import. Native comparison must retain dense
-green coverage from lagoon and air before cost/rollout. Do not rerun old home broadleaf
-builders or the rejected historical impostor trial; their shared assets stay unchanged.
+**Next:** a dense leaf-cluster source study, not another unchanged whole-tree transplant.
+Start one Blender MCP owner and inspect the current broadleaf_a_00 crown components in
+the pinned Canopy_Normals.blend (new_island_canopy_v6.json), plus licensed donor leaves in
+the verified crown source above. Use current crown lobes as volume guides for detailed
+three-dimensional foliage clusters, retaining the original root/route bounds. Prototype
+one tree with cheaper near/far detail and dark green connected coverage. Inspect source
+silhouettes/LODs before native import; then full-scene and moving comparisons before any
+rollout. The 29328-triangle far crown is unqualified. Do not repeat previous imports,
+camera tests or full-population timing unchanged. Do not rerun historical home builders
+or the rejected eight-triangle whole-tree impostor; shared assets stay unchanged.
 **Current saved checkpoint:** AAA-04 Water_V3 revision3 SAVED AND FRESH-REOPEN VERIFIED.
 [Water optics audit](../audits/new-island/2026-09-14-water-optics/README.md).
 MapSHA4957c8170d7b343b19776d979a8b7620c1db57e827b141afb25933a8ccf7e965.

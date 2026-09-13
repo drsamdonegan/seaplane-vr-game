@@ -32,8 +32,8 @@ def groups(N, cfg):
             mesh = component.static_mesh
             if mesh and mesh.get_name() in targets:
                 result.append((actor, component, targets[mesh.get_name()]))
-    if len(result) != 3 or sum(c.get_instance_count() for _, c, _ in result) != 219:
-        raise RuntimeError('Expected the inspected 12 + 9 + 198 existing tree instances')
+    if len(result) != cfg.get('expected_groups', 3) or sum(c.get_instance_count() for _, c, _ in result) != cfg.get('expected_instances', 219):
+        raise RuntimeError('Existing tree groups/counts differ from the inspected recipe')
     return result
 
 
@@ -169,7 +169,7 @@ def import_assets(N, cfg, export, out):
     return verify_native(N, cfg, export, out)
 
 
-def main(N, mode, run_id):
+def main(N, mode, run_id, config_path=None):
     if not re.fullmatch('[a-z0-9-]{1,70}', run_id):
         raise ValueError('Safe tree operation ID required')
     if mode in ('COMPARE_STATUS', 'COMPARE_CANCEL'):
@@ -186,7 +186,7 @@ def main(N, mode, run_id):
     result = dict(result='FAIL', mode='TREE_' + mode, pid=os.getpid(), helper_sha256=N.sha(Path(__file__)))
     try:
         N.clean_world(mode not in ('RECOVERY_INSPECT', 'RECOVER'))
-        cfg = read(CONFIG)
+        cfg = read(config_path or CONFIG)
         if mode == 'RECOVER':
             U = N.U
             failed = read(OUTPUT / 'aaa05-tree-v3-compare-1' / 'result.json')
@@ -245,7 +245,7 @@ def main(N, mode, run_id):
                 groups=[dict(expected_mesh=r['expected']['mesh'], actual_mesh=r['actual']['mesh'],
                              expected_overrides=r['expected']['overrides'], actual_overrides=r['overrides']) for r in rows]))
         if mode == 'COMPARE':
-            verification = read(OUTPUT / 'aaa05-tree-v3-import-1' / 'host-verification.json')
+            verification = read(OUTPUT / cfg.get('verification_run', 'aaa05-tree-v3-import-1') / 'host-verification.json')
             if verification['result'] != 'TREE_SOURCE_NATIVE_PASS':
                 raise RuntimeError('Native corner verification required before scene comparison')
             return json.dumps(N.module('new_island_tree_review').start(N, N.module('new_island_tree_native'), cfg, run_id, out))
@@ -258,7 +258,7 @@ def main(N, mode, run_id):
             result.update(inspect(N, cfg, out))
         else:
             source = read(ROOT / cfg['source_recipe'])
-            directory = ROOT / source['source_directory'] / 'export-1'
+            directory = ROOT / source['source_directory'] / cfg.get('export_folder', 'export-1')
             export = read(directory / 'manifest.json')
             if read(directory / 'fbx-verification.json')['result'] != 'TREE_FBX_PASS':
                 raise RuntimeError('Host FBX verification required before import')

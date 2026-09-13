@@ -14,9 +14,9 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def main(native_directory=None):
-    cfg = json.loads((ROOT / 'scripts/game/new_island_tree_prototypes_v3.json').read_text(encoding='utf-8-sig'))
-    directory = ROOT / cfg['source_directory'] / 'export-1'
+def main(native_directory=None, config_path=None, export_folder='export-1'):
+    cfg = json.loads((Path(config_path) if config_path else ROOT / 'scripts/game/new_island_tree_prototypes_v3.json').read_text(encoding='utf-8-sig'))
+    directory = ROOT / cfg['source_directory'] / export_folder
     manifest = json.loads((directory / 'manifest.json').read_text())
     rows = []
     for row in manifest['rows']:
@@ -54,10 +54,11 @@ def main(native_directory=None):
                 observed = np.concatenate([np.asarray(section['vertices'])[indices], np.asarray(section['uvs'])[indices],
                                            np.asarray(section['normals'])[indices]], axis=1)
                 assert expected.shape == observed.shape
-                # Sort full corner identities, retaining duplicate corners. Quantize only
-                # the sorting key; error is computed on the original readback values.
+                # Retain duplicate corners. Quantize positions only: rounding UVs
+                # creates false ties between distinct close seam coordinates.
+                # All errors still use the original unrounded readback values.
                 def ordered(value):
-                    key = np.round(value[:, :5], 3)
+                    key = np.concatenate([np.round(value[:, :3], 3), value[:, 3:5]], axis=1)
                     return value[np.lexsort(key.T[::-1])]
                 delta = np.abs(ordered(expected) - ordered(observed))
                 assert delta[:, :3].max() < 0.002 and delta[:, 3:5].max() < 0.0001, (row['name'], row['lod'], role, delta.max(0))
@@ -92,4 +93,7 @@ def main(native_directory=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--native-directory')
-    main(parser.parse_args().native_directory)
+    parser.add_argument('--config')
+    parser.add_argument('--export-folder', default='export-1')
+    args = parser.parse_args()
+    main(args.native_directory, args.config, args.export_folder)

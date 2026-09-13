@@ -27,6 +27,15 @@ def start(N, T, cfg, run_id, out):
                             overrides=list(component.get_editor_property('override_materials')),
                             replacement=replacement,
                             poses=[N.pose(component.get_instance_transform(i, True)) for i in range(component.get_instance_count())]))
+    isolated_neighbours = []
+    if cfg.get('review_isolate_groups', False):
+        target_paths = {t['component'].get_path_name() for t in targets}
+        for actor in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors():
+            if 'island_02:canopy_v2' not in [str(t) for t in actor.tags]:
+                continue
+            for component in actor.get_components_by_class(U.HierarchicalInstancedStaticMeshComponent):
+                if component.get_path_name() not in target_paths:
+                    isolated_neighbours.append((component, component.get_editor_property('visible')))
     editor = U.get_editor_subsystem(U.UnrealEditorSubsystem)
     level = U.get_editor_subsystem(U.LevelEditorSubsystem)
     original = editor.get_level_viewport_camera_info()
@@ -43,15 +52,17 @@ def start(N, T, cfg, run_id, out):
     dx, dy = -x, 161-y
     length = math.hypot(dx, dy)
     dx, dy = dx/length, dy/length
-    views['tree_close'] = dict(position=[x+dx*18, y+dy*18, z+5], target=[x, y, z+4])
+    close_distance = cfg.get('review_close_distance_m', 18)
+    views['tree_close'] = dict(position=[x+dx*close_distance, y+dy*close_distance, z+5], target=[x, y, z+4])
     views['tree_distance'] = dict(position=[x+dx*65, y+dy*65, z+12], target=[x, y, z+4])
     terrain['review_cameras_local_m'] = views
-    order = [(view, candidate) for view in ('whole_island', 'inner_wall', 'tree_close', 'tree_distance')
+    order = [(view, candidate) for view in cfg.get('review_views', ('whole_island', 'inner_wall', 'tree_close', 'tree_distance'))
              for candidate in (False, True)]
     result = dict(result='RUNNING', pid=os.getpid(), mode='TREE_COMPARE', frames=[],
                   original_map_sha256=cfg['expected_map_sha256'], preservation=preservation,
                   changed_instances=sum(len(t['poses']) for t in targets), views=views,
-                  scope='Temporary 219-instance native camera A/B, not played movement or final art acceptance.')
+                  temporarily_hidden_neighbour_groups=len(isolated_neighbours),
+                  scope='Temporary native tree-group camera A/B, not played movement or final art acceptance.')
     state = dict(active=True, started=time.perf_counter(), handle=None, in_tick=False,
                  stage=-1, phase='advance', frame=None, result=result, out=out)
     setattr(U, KEY, state)
@@ -82,6 +93,8 @@ def start(N, T, cfg, run_id, out):
         failures = []
         try:
             swap(False)
+            for component, visible in isolated_neighbours:
+                component.set_visibility(visible, False)
             perf.set_editor_property('bThrottleCPUWhenNotForeground', throttle)
             editor.set_level_viewport_camera_info(*original)
             level.editor_set_game_view(game)
@@ -103,6 +116,8 @@ def start(N, T, cfg, run_id, out):
 
     state['finish'] = finish
     try:
+        for component, _ in isolated_neighbours:
+            component.set_visibility(False, False)
         perf.set_editor_property('bThrottleCPUWhenNotForeground', False)
         level.editor_set_game_view(True)
 

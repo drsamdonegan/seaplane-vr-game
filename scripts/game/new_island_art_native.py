@@ -220,6 +220,8 @@ def main(mode, run_id):
         return N.module('new_island_canopy_native').main(N,mode[7:],run_id)
     if mode.startswith('TREE_'):
         return N.module('new_island_tree_native').main(N,mode[5:],run_id)
+    if mode.startswith('CROWN_'):
+        return N.module('new_island_tree_native').main(N,mode[6:],run_id,N.ROOT/'scripts/game/new_island_crown_native.json')
     views_path = ROOT / 'scripts/game/new_island_art_views.json'
     views = json.loads(views_path.read_text())['views']
     name = mode.removeprefix('VIEW_').lower()
