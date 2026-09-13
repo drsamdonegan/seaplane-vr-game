@@ -15,69 +15,83 @@ and superseded by this art goal. Do not resume the former flight-pilot/berth-tes
 before starting art. Unrun historical tests remain unrun; acceptance does not fabricate
 passes or establish final visual quality. Use relevant checks for regressions/delivery.
 
-**Current stage:** AAA-01 baseline/brief established; AAA-02/03 massing V4 and Surface V2
-saved and freshly reopened. Substantial art refinement remains. Eight actual Unreal
+**Current stage:** AAA-04 first lagoon pass saved/freshly reopened: shelf V5, Surface V2,
+Lagoon_V1. AAA-05 wooded rim is next. Substantial art refinement remains. Eight actual Unreal
 baseline views inspected; final-approach is explicitly a static camera proxy, not a played
 cockpit capture. All seven originals reinspected. [Baseline and defect ledger](../audits/new-island/2026-09-13-aaa-baseline/README.md).
 No final AAA appearance approval claimed.
 
-**Exact next action:** begin AAA-04 from saved V4+Surface_V2. Inspect the actual shared
-water material, seabed and sand slots through serial Unreal MCP; diagnose the chalky opaque
-lagoon appearance. Establish turquoise shallows, darker depth and natural sand/stone/wet
-transitions for island_02 while retaining Z0 water, route depth and jetty support. Avoid
-coplanar overlapping water patches. Follow with AAA-05 varied wooded rim and ledge growth.
-V4 has irregular physical relief and rounded entrance cheeks; Surface V2 breaks the narrow
-repeating stripes. Both remain art intermediates: some rock looks soft, the broad horseshoe
-and bare brown ridge still need integrated judgment, shore is a pale strip and jetty plain.
-Do not restart a long isolated cliff/tint campaign or the old pilot loop before addressing
-these larger missing reference traits. Full close detail, moving/performance/package and
-user visual refinement remain. [Geology checkpoint](../audits/new-island/2026-09-13-geology/README.md).
+**Exact next action:** AAA-05: develop the dense varied wooded rim, retaining exposed rock
+openings and broken canopy heights/edges. Refs4/7 reinspected; photos2/5/6 also guide rim and
+ledge growth. Native read-only aaa05-canopy-inspect-1 PASS3416 inspected70existingHISM
+prototypes/92groups/28057instances, including21CanopyNormals_V1 broadleaf/small-tree variants
+with4LODs and one PineMaterial_B. Exact meshes/bounds/LODs/material overrides in that receipt;
+inspect their actual visual suitability and source provenance before reuse. Older pine
+primitives have off-centre pivots and are not the default. Do not run home foliage builders.
+Use Blender MCP for a deterministic, versioned terrain-supported placement/source plan,
+then island-only native instances. Keep all-LOD bounds out of flight/taxi/jetty envelopes.
+Before adding canopy actors, extend the exact destination inventory check to validate the
+declared canopy plan plus the unchanged17terrain+1jetty; do not broadly relax actor checks.
+Review native whole-island, overhead and waterline views, then motion/LOD/cost evidence.
+Lagoon V1 removes the milk-grey floor; V5 broadens turquoise by the jetty and removes the
+old circular floor boundary across the mouth. Thin shore-end edges, shallow stones and
+natural breakup, an even pale beach strip and plain jetty remain. Shared water and home
+are unchanged. V4 dry geology/Surface V2 remain: some rock looks soft, the broad horseshoe
+and bare speckled brown ridge need integrated judgment with canopy. Do not restart an
+isolated cliff/tint campaign or old pilot loop before addressing the missing wooded rim.
+Full close detail, moving/performance/package and user visual refinement remain.
+[Lagoon checkpoint](../audits/new-island/2026-09-13-lagoon/README.md).
 
 | Stage | Work | Status |
 |---|---|---|
 | AAA-01 | Fresh visual baseline, reference comparisons, art brief and protected envelopes | BASELINE ESTABLISHED |
 | AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | V4 SAVED; ART REFINEMENT OPEN |
 | AAA-03 | Geological structure, fractured surfaces, weathering and contact | V4 RELIEF + SURFACE V2 SAVED; REFINEMENT OPEN |
-| AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | NEXT |
-| AAA-05 | Dense varied wooded rim and vegetation transitions | TODO |
+| AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | V5 + LAGOON_V1 SAVED; REFINEMENT OPEN |
+| AAA-05 | Dense varied wooded rim and vegetation transitions | NEXT; EXISTING ASSETS INSPECTED |
 | AAA-06 | Beach, weathered barrel jetty and restrained camp detail | TODO |
 | AAA-07 | Lighting, atmosphere and integrated moving visual review | TODO |
 | AAA-08 | Optimization, regressions, fresh save/package and user refinement | TODO |
 
-**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Fresh editor19988 passed
-combined audit and two actual views, then clean closed (aaa03-geology4-fresh-close-1).
-Blender18800 and authoring editor12072 also saved/read back/closed; all host exits verified.
-No Unreal/Blender owner remains. Inspect processes before next launch.
+**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Fresh editor3416 passed
+combined lagoon audit and read-only canopy inspection, then clean closed in
+aaa04-shelf-checkpoint-close-1; host exit verified. No Unreal/Blender owner remains. Editor19616,
+editor21852 and Blender18560 closed with host exit verified. Prior editor19988/12072 and
+Blender18800 closed. Inspect live process before next launch.
 No PIE/input operation active. All receipts below D:/SeaplaneVR-Authoring/new-island.
 
-**Current V4 source:** massing-v004/DriftwoodCove_Massing.blend SHA256
-`36b50f625dea5bdc51bd977fb3d82df5291506e356a0b4b0aa00c7f211d8efc9`,1090770triangles,
-17manifold meshes. Verified existing CC0 cliff_side displacement; original four shore rows
-and lagoon floor retained. Source config new_island_massing_v4.json; native Massing_V4,
-actor tag island_02:massing_v4. V3 source was rejected for jagged relief/corrugated crown;
-never imported. Author now exports actual triangle-centre/normal collision controls.
+**Current V5 source:** massing-v005/DriftwoodCove_Massing.blend SHA256
+`3d6ea2e59ea071ecfbbece08fdec498161ea005a080564716b6bae1d6ec294b6`,1122066triangles,
+17manifold meshes. Config new_island_massing_v5.json; native Massing_V5, actor tag
+island_02:massing_v5. Geometry V5 delegates dry CC0 cliff_side geology to V4. Joined5-ring
+lagoon bed and6.8mbeach shelf; first submerged shore row changed, other3shore rows retained.
+2320source seam controls and zero changed dry vertices>=3.5m; source/native route depth PASS.
+V4 sourceSHA36b50f625dea5bdc51bd977fb3d82df5291506e356a0b4b0aa00c7f211d8efc9 retained.
+V3 source was rejected for jagged relief/corrugated crown; never imported.
 
 **Current saved art intermediate:** map SHA256
-`ce6836d692d6874fa5b30462e1ff8c84f0b419748a9b025f77e18bd949e38a83`,17 Massing_V4 terrain
-bindings plus unchanged jetty (18actors),32surface overrides/two instances/two cloned parents
-in Surface_V2. Native vertex error0;96cliff contacts max0.004448633cm,23depth samples and
+`1590caecfcbcaacc2cdf0631816d36e08926643af08a0ee0c068436f477dc7b7`,17 Massing_V5 terrain
+bindings plus unchanged jetty (18actors),32Surface_V2 overrides plus33Lagoon_V1 sand/seabed
+overrides. Native vertex error0;96cliff contacts max0.004448633cm,23depth samples and
 4route sweeps PASS. Jetty hinge10.9498cm above ground, closest barrel70.8033cm above seabed;
 16jetty contacts PASS. All529home actor records/1697non-map package bytes unchanged.
-Editor12072 receipts aaa03-geology4-import-1/replace-1/save-1 and aaa03-surface2-preview-1/save-1.
-Fresh combined audit PASS19988 at art-native/aaa03-geology4-fresh-audit-1: same map SHA,
-32bindings and every protection/contact check retained. Native whole/inner/offshore/jetty
-views inspected. Surface stats1813/1995instructions,9/12samplers are not frame timings.
+Editor19616 receipts aaa04-shelf-import-1/replace-1/save-1. Fresh combined audit PASS3416 at
+art-native/aaa04-shelf-fresh-audit-1: same mapSHA,65overrides and every protection/contact
+check retained. Native V5 overhead/jetty/taxi views inspected. Surface stats1813/1995
+instructions,9/12samplers are not frame timings.
 Known engine CustomDepthWorldUnits/SM5 debug-shader X8000 errors remain; no island material
 compile failure reported. Dense rock still needs LOD/performance/moving review.
 
-**Art rollback:** V4 before Surface_V2 mapSHA8308211d8941e20abb4278f9a37d763f5ee82b06eaebe290d02b58dce21e4c82.
+**Art rollback:** V4+Surface_V2+Lagoon_V1 mapSHAcddb64aa501260ec2cefe95a73766533d663d89274e57898b62197e4df95b56d,
+copy/bindings in aaa04-shelf-replace-1. V4+Surface_V2 mapSHAce6836d692d6874fa5b30462e1ff8c84f0b419748a9b025f77e18bd949e38a83.
+V4 before Surface_V2 mapSHA8308211d8941e20abb4278f9a37d763f5ee82b06eaebe290d02b58dce21e4c82.
 V2+Surface_V1 mapSHAa1a8f5f304aa504ffce4f048e6f45561168fc9c63b39067c316d6f71cefeb170,
 copy and actor bindings in aaa03-geology4-replace-1. V2 source SHA8a599c4ea098eea7d3989ef2d4b3afe0a2b3ab55c3210aef08524237fc474779,
 126272triangles; fresh combined audit23004PASS. V2 before surface mapSHA f8c551f80f0ffd33a4463bae638929629dad27a5f1924f6a3b613d29feff0583;
 V1 saved mapSHA666859bc62748a113254d50d35e5e9fda942a2a4bb0eba30588b3e505799868c, fresh16948PASS.
 V1 source e2bb65cb27b3428bc4448a1c85e1287ee562b5bf8cd46c3434ec59de0141d473/64064triangles.
 Before-map copies in art-native/aaa02-replace-1 (accepted foundation) and aaa02-v2-replace-1 (V1).
-Pipeline selects V4 candidate/V2 previous; V4 is already placed. Do not repeat REPLACE.
+Pipeline selects V5 candidate/V4 previous; V5 is already saved/freshly verified. Do not repeat REPLACE.
 
 **Saved foundation:** `/Game/SeaplaneVR/Maps/L_IslandJourney_V1`, map SHA256
 `692a277c310ba06ed732df2c846cc74e3c15842b694c772402b5abb0b83f7308`.
@@ -123,7 +137,8 @@ or replace home lighting/water for the new lagoon without regression evidence.
 
 **Git/work preservation:** commits29d79b6a(blockout),6a082f37(first flight/placement2),
 b245c652(jetty foundation/runtime/test, AAA baseline, V1/V2 source/assets and saved V1 map).
-Current checkpoint adds saved V2/surfaces/fresh evidence. Existing flight review changes
+adc6017b savedV4/SurfaceV2/geology evidence. Current checkpoint addsV5/LagoonV1/fresh evidence.
+Existing flight review changes
 remain preserved separately. Do not stage/revert the
 pre-existing continuous_cliff_native.json, lagoon_flight_review.py, verify_eastern_cliff_native.py,
 Unreal FileOpenOrder logs, or unrelated untracked art. Current task owns new_island* files,

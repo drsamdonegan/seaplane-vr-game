@@ -79,7 +79,7 @@ def source(p):
     old=json.loads(authored.read_text())
     for key in ('feature_id','seed','source_directory','native_directory','coordinates','terrain','materials'):
         if p[key]!=old[key]:raise RuntimeError('Geometry/source setting changed; author a new source revision: '+key)
-    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology'):
+    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology','lagoon'):
         if p.get(key)!=old.get(key):raise RuntimeError('Art source setting changed: '+key)
     for row in report['meshes']:
         if sha(directory/(row['name']+'.fbx'))!=row['fbx_sha256']:raise RuntimeError('FBX source changed')

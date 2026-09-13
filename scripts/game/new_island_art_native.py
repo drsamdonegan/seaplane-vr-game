@@ -184,6 +184,10 @@ def main(mode, run_id):
     spec = importlib.util.spec_from_file_location('_island02_art_base', ROOT / 'scripts/game/new_island_native.py')
     N = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(N)
+    if mode.startswith('LAGOON_'):
+        return N.module('new_island_lagoon_native').main(N,mode[7:],run_id)
+    if mode.startswith('CANOPY_'):
+        return N.module('new_island_canopy_native').main(N,mode[7:],run_id)
     views_path = ROOT / 'scripts/game/new_island_art_views.json'
     views = json.loads(views_path.read_text())['views']
     name = mode.removeprefix('VIEW_').lower()
