@@ -126,6 +126,34 @@ def card(data, lobe, normal, angle, tile, bend, normal_lift=None):
         A.append_face(data, xyz[ids], normals[ids], uv[ids], 1)
 
 
+def radical_inverse(index, base):
+    value, place = 0.0, 1.0/base
+    while index:
+        index, digit = divmod(index, base)
+        value += digit*place
+        place /= base
+    return value
+
+
+def foliage_spray(lobe, lobe_index, spray_index, settings):
+    """Stable nested sprays: lower LODs retain a prefix, never redistribute it."""
+    index = spray_index+1
+    z = 1-2*radical_inverse(index, 2)
+    azimuth = math.tau*radical_inverse(index, 3)+lobe_index*2.399963229728653
+    offset_direction = np.array([math.sqrt(1-z*z)*math.cos(azimuth),
+                                 math.sqrt(1-z*z)*math.sin(azimuth), z])
+    low, high = settings['radius_scale_range']
+    scale = low+(high-low)*radical_inverse(index+lobe_index*7, 5)
+    offset = (1-scale)*settings['offset_fraction']
+    spray = dict(center=lobe['center']+offset_direction*lobe['radius']*offset,
+                 radius=lobe['radius']*scale)
+    normal_z = 1-2*radical_inverse(index, 7)
+    normal_angle = math.tau*radical_inverse(index, 5)+lobe_index
+    normal = [math.sqrt(1-normal_z*normal_z)*math.cos(normal_angle),
+              math.sqrt(1-normal_z*normal_z)*math.sin(normal_angle), normal_z]
+    return spray, normal
+
+
 def append_branch(data, start, end, sides, segments, base_radius, tip_radius):
     delta = end-start
     length = np.linalg.norm(delta)
@@ -247,9 +275,13 @@ def main(config_path=None):
         for j, lobe in enumerate(canopy):
             count = crown['core_cards_per_lobe'][lod]
             for k in range(count):
-                z = 1-2*(k+.5)/count
-                direction = [math.sqrt(1-z*z)*math.cos(k*golden+j), math.sqrt(1-z*z)*math.sin(k*golden+j), z]
-                card(data, lobe, direction, j*golden+k*1.11, (j+k)%4, crown['card_bend_m'][lod],crown.get('card_normal_lift'))
+                if 'sprays' in crown:
+                    card_lobe, direction = foliage_spray(lobe, j, k, crown['sprays'])
+                else:
+                    card_lobe = lobe
+                    z = 1-2*(k+.5)/count
+                    direction = [math.sqrt(1-z*z)*math.cos(k*golden+j), math.sqrt(1-z*z)*math.sin(k*golden+j), z]
+                card(data, card_lobe, direction, j*golden+k*1.11, (j+k)%4, crown['card_bend_m'][lod],crown.get('card_normal_lift'))
             for k in range(crown['fine_leaves_per_lobe'][lod]):
                 count = crown['fine_leaves_per_lobe'][lod]
                 z = 1-2*(k+.5)/count

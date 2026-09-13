@@ -222,6 +222,8 @@ def main(mode, run_id):
         return N.module('new_island_tree_native').main(N,mode[5:],run_id)
     if mode.startswith('CROWN_'):
         return N.module('new_island_tree_native').main(N,mode[6:],run_id,N.ROOT/'scripts/game/new_island_crown_native.json')
+    if mode.startswith('CROWN2_'):
+        return N.module('new_island_tree_native').main(N,mode[7:],run_id,N.ROOT/'scripts/game/new_island_crown_native_v2.json')
     if mode.startswith('CLUSTERS_'):
         return N.module('new_island_tree_native').main(N,mode[9:],run_id,N.ROOT/'scripts/game/new_island_leaf_clusters_native.json')
     if mode.startswith('CLUSTERS4_'):

@@ -22,29 +22,62 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Active work / AAA-05:** V5/V6 studies archived. No Blender/Unreal/game, callback or
-unsaved source work remains. V5 smaller near leaves passed source/native checks but made
-only a small visual improvement. V6 shared card normals made the planar shading patches
-more conspicuous in actual source renders and is REJECTED before export/native import.
-Use V5 as the next parent, not V6. Saved production remains Water_V3/V11/Canopy_V2,
-with the compact260x254m island, enclosed lagoon, navigable rock arch and barrel jetty.
+**Active work / AAA-05:** Natural Crown V2 is a promising, SAVED but UNASSIGNED
+prototype after actual source and Unreal comparisons. No Blender, Unreal/game, active
+callback or unsaved source/native work remains. Blender25556 and Unreal22412 host exits
+verified; all19 V3/V4/V5 prototype packages and production map remain unchanged.
+V5/V6 checkpoint34e2c90b; this V7/Crown V2 checkpoint follows the update below.
 
-**Next action:** author V7 smaller staggered foliage sprays inside the existing crown
-lobes using V5 plus the V4 atlas. Replace the large intersecting whole-lobe cards;
-preserve trunk/branch/individual-leaf signatures and existing root/route bounds. Use
-stable nested spray positions across LODs. Inspect actual source views, then native if
-useful. Do not repeat leaf-size or normal-only trials unchanged. Full-scene movement,
-varied population and measured cost remain required before retained canopy rollout.
+**Next action:** qualify Crown V2 in the FULL scene with a moving close-to-distance camera
+and measured cost against the original12 trees, using the existing finite/restorative
+motion and cost patterns. Keep the other810 plants visible. Do not repeat the completed
+isolated stills or return to rounded atlas lobes. If useful and affordable, integrate a
+versioned retained12-tree pilot through the canopy placement recipe/verifier, then expand
+the main canopy variants. Do not simply save temporary comparison bindings. Prioritize
+larger cliff/shore/jetty defects over further isolated leaf-colour polishing.
 
-[Crown-shading audit](../audits/new-island/2026-09-14-crown-shading/README.md) retains58
-payloads+manifest,15283366bytes, raw.zip SHA256
+Crown V2 source crown-prototype-v002/DriftwoodCove_DenseCrown.blend SHA256
+a93791d8b7a27574cb23a03e37a370948981e4ad23c1decf8d72640b1a210c71.
+Parent Crown V1 e6517abd...; leaf outlines1.6x, all wood/branch geometry/UV/normals exact;
+leaf normals/UV retained. Source checks and four FBXs/native LODs PASS full triangle,
+position/UV/normal correspondence: zero position error, zero invalid normals, max normal
+angle0.383626deg. Original LODs258676/130013/67088/29328triangles; cost unmeasured.
+Native CrownPrototype_V2 has one mesh and three copied V5 materials; saved and compiled.
+Configs new_island_crown_prototype_v2.json, _preview_v2.json, _export_v2.json,
+_native_v2.json. New author helper author_new_island_crown_density.py; ART_CROWN2 dispatch.
+
+Native isolated-1 under22412 restored four V1/V2 frames in78.86946s, close8m/distance65m.
+Actual views show fuller natural foliage and reduced pale branch highlights. Twelve
+trial instances,20 other groups hidden in both conditions; all822 original poses/bindings/
+visibility and full scene/camera/throttle restored. Separate STATUS inactive. No retained
+population change, native movement/cost, fresh-editor qualification, played/package or
+AAA acceptance. Source/native controls: D:/SeaplaneVR-Authoring/new-island/
+aaa05-crown-source-v002 and art-native/aaa05-crown-v2-*.
+
+Fresh actual saved whole-island and entrance-taxi images were inspected after restoration.
+Compact footprint about260x254m, enclosed lagoon and real roofed arch remain intact.
+Production remains Water_V3/V11/Canopy_V2; map SHA256
+4957c8170d7b343b19776d979a8b7620c1db57e827b141afb25933a8ccf7e965.
+Repeated cliff bedding, crown/rock vertical streaks, offshore seams, coarse canopy, plain
+jetty and lighting remain major reference gaps. No claim that the environment is AAA yet.
+
+[Natural-crown audit](../audits/new-island/2026-09-14-natural-crown/README.md) contains71
+payloads+manifest,42563482bytes, raw.zip SHA256
+299d3625f1c5d790fde4a65235a1c04514a9b0f6c88e67a71a591b0999677c88.
+All payload hashes/CRC verified. Archive pins sources/four new packages and fresh images.
+
+V7 staggered sprays are source-only and UNSELECTED: smaller patches but artificial rounded
+clumps remain. SHA256601e5d8623d2ed858bce418739b3f7209afecf72e4913862093dbf3ac81ada4a,
+32/24/20/16 cards per lobe,28920/16357/11297/8965triangles. Exact nested card prefixes
+across LODs; V5 wood/branches/fine leaves unchanged. No V7 export/native import.
+Control D:/SeaplaneVR-Authoring/new-island/aaa05-leaf-clusters-v007. Actual V7 evidence
+motivated returning to natural branching and fuller leaf coverage in Crown V2.
+
+[Crown-shading audit](../audits/new-island/2026-09-14-crown-shading/README.md) retains
+V5/V6 trials58payloads+manifest,15283366bytes, raw.zip SHA256
 1c5af2ce40d0dd1da5962a4027908525f2cfa49dd5217c509f7e347e0e86996e.
-All payload hashes and CRC verified. V6 source SHA256
-7b66b06a5b54c00a8c0234b9044c2d42661f1f2a9a719687d4e53765e5bae27d;
-all geometry/UV and other role normals exact V5, four LODs19128/9013/5585/4477triangles.
-Source views broadleaf/lods inspected; no V6 FBX/native asset exists. Blender24248 and
-Unreal20824 host exits verified. All14V3/V4 packages and map4957c817... unchanged.
-Earlier V4 checkpoint3dde86d6, V3 checkpoint72334277. V5/V6 checkpoint follows this update.
+V6 rejected before native import. No earlier prototype is assigned; earlier V4 checkpoint
+3dde86d6 and V3 checkpoint72334277. Failure evidence is retained in linked audits.
 
 **V5 near-leaf experiment completed:** halved individual near leaves0.14to0.07m with
 lobe_boundary_margin_m0.07 to keep core radii fixed. Source leaf-clusters-v005/
