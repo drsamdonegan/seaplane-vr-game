@@ -104,7 +104,7 @@ try:
         capsule_overlap=False, floor_component="native-floor-fixture", movement_mode=0, journey_state=6,
         fade_amount=1, prompt_text="Native prompt fixture", physics_faults=0, sea_level_cm=0,
         water_provider="native-flat-fixture", water_provider_class="/Script/SeaplaneVR.FlatWaterProvider",
-        shore_start_location_cm=[7965.000152587891, -19000., 211.09999465942383],
+        shore_start_location_cm=[3581.6251525878906, -19000., 214.28243942558765],
         shore_start_rotation_xyzw=[0., 0., math.sqrt(.5), math.sqrt(.5)],
         shore_start_forward=[0., 1., 0.], shore_start_right=[-1., 0., 0.], shore_start_up=[0., 0., 1.],
         floor_impact_normal=[0., 0., 1.], walkable_floor_z=.7,

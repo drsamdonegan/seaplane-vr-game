@@ -380,7 +380,7 @@ def validate_shore_physics_observation(observed):
         require(type(actual) is list and len(actual) == len(expected)
                 and all(abs(number(a) - b) <= tolerance for a, b in zip(actual, expected)),
                 "Observed shore vector differs: " + key)
-    vector("shore_start_location_cm", [7965.000152587891, -19000., 211.09999465942383], .02)
+    vector("shore_start_location_cm", [3581.6251525878906, -19000., 214.28243942558765], .02)
     vector("shore_start_forward", [0., 1., 0.], 1e-6)
     vector("shore_start_right", [-1., 0., 0.], 1e-6)
     vector("shore_start_up", [0., 0., 1.], 1e-6)

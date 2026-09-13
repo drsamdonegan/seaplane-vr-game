@@ -260,7 +260,7 @@ bool USeaplaneJourneyBootObserver::Observe()
     if (!bScene) { ResetPhysicsObservations(); return false; }
     // Pinned production source-plan.json shore_spawn, after the explicit-yaw repair.
     // The independent axes also reject the previously observed pitch/yaw constructor mixup.
-    const FVector Shore(7965.000152587891 + SeaplaneIslandLayout::BerthTranslationXcm, -19000.0, 211.09999465942383);
+    const FVector Shore(7965.000152587891 + SeaplaneIslandLayout::BerthTranslationXcm, -19000.0, SeaplaneIslandLayout::ShoreSpawnZcm);
     const FTransform StartPose = Start->GetActorTransform();
     const FQuat ShoreRotation(FVector::UpVector, HALF_PI);
     Check(TEXT("authored_production_shore_start"), StartPose.GetLocation().Equals(Shore, .02)
