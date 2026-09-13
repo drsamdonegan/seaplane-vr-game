@@ -27,6 +27,7 @@ def main(config_name='new_island.json'):
     out.mkdir(parents=True)
     (out/'authoring-config.json').write_bytes(config_path.read_bytes())
     scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1
+    if hasattr(G,'initialize'):G.initialize(p)
     materials={}
     for name,settings in p['materials'].items():
         mat=bpy.data.materials.new('Island02_'+name);mat.diffuse_color=(*settings['base_colour'],1)
@@ -41,6 +42,7 @@ def main(config_name='new_island.json'):
         for face,role in zip(mesh.polygons,roles):face.material_index=keys.index(role)
         bm=bmesh.new();bm.from_mesh(mesh)
         bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=0.000001)
+        bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>3])
         bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
         if any(not e.is_manifold for e in bm.edges):raise RuntimeError('Non-manifold solid: '+name)
         if bm.calc_volume(signed=True)<=0:raise RuntimeError('Non-positive volume: '+name)
@@ -49,7 +51,12 @@ def main(config_name='new_island.json'):
             for face in mesh.polygons:
                 if face.material_index==keys.index('ground') and abs(face.normal.z)<p['steep_ground_to_rock_normal_z']:
                     face.material_index=keys.index('rock')
-        for face in mesh.polygons:face.use_smooth=False
+        for face in mesh.polygons:face.use_smooth='geology' in p
+        if 'geology' in p:
+            bm=bmesh.new();bm.from_mesh(mesh)
+            for edge in bm.edges:
+                edge.smooth=edge.is_manifold and edge.calc_face_angle()<math.radians(p['geology']['sharp_angle_deg'])
+            bm.to_mesh(mesh);bm.free();mesh.update()
         uv=mesh.uv_layers.new(name='UVMap')
         for face in mesh.polygons:
             axis=max(range(3),key=lambda j:abs(face.normal[j]));axes=[j for j in range(3) if j!=axis]
@@ -59,7 +66,23 @@ def main(config_name='new_island.json'):
         obj=bpy.data.objects.new(name,mesh);scene.collection.objects.link(obj);objects.append(obj)
         coords=np.array([v.co[:] for v in mesh.vertices],np.float32)
         triangles=np.array([f.vertices[:] for f in mesh.polygons],np.int32)
-        np.savez_compressed(out/(name+'.npz'),blender_vertices_m=coords,unreal_vertices_cm=coords*np.array([100,-100,100],np.float32),triangles=triangles)
+        controls={}
+        if 'geology' in p and 'Sector' in name:
+            centres=np.array([f.center[:] for f in mesh.polygons]);normals=np.array([f.normal[:] for f in mesh.polygons])
+            radii=np.linalg.norm(centres[:,:2],axis=1)
+            facing=np.sum(normals[:,:2]*centres[:,:2],axis=1)/radii
+            sector_index=int(name[-2:]);t=p['terrain']
+            angle=math.radians(-90+t['entrance_half_angle_deg']+(360-2*t['entrance_half_angle_deg'])*(sector_index+.5)/t['sectors'])
+            heading=np.arctan2(-centres[:,1],centres[:,0]);gap=np.abs(np.arctan2(np.sin(heading-angle),np.cos(heading-angle)))
+            chosen=[]
+            for side in (-1,1):
+                eligible=np.flatnonzero((side*facing>.65)&(gap<.04)&(centres[:,2]>4)&(np.abs(normals[:,2])<.7))
+                if len(eligible)<3:raise RuntimeError('Missing measured cliff contact faces: '+name)
+                for z in (8,30,55):
+                    score=np.abs(centres[eligible,2]-z)+gap[eligible]*30
+                    chosen.append(int(eligible[np.argmin(score)]))
+            controls=dict(collision_points_cm=centres[chosen]*np.array([100,-100,100]),collision_normals=normals[chosen]*np.array([1,-1,1]))
+        np.savez_compressed(out/(name+'.npz'),blender_vertices_m=coords,unreal_vertices_cm=coords*np.array([100,-100,100],np.float32),triangles=triangles,**controls)
         records.append(dict(name=name,vertices=len(mesh.vertices),triangles=len(mesh.polygons),manifold=True,bounds_unreal_cm=[(coords*np.array([100,-100,100])).min(axis=0).tolist(),(coords*np.array([100,-100,100])).max(axis=0).tolist()]))
     blend=out/p.get('blend_name','DriftwoodCove_Blockout.blend');bpy.ops.wm.save_as_mainfile(filepath=str(blend))
     for obj in objects:

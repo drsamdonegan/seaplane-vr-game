@@ -17,6 +17,8 @@ result={}
 for mesh in report['meshes']:
     path=directory/(mesh['name']+'.npz');data=np.load(path)
     result[mesh['name']]=dict(vertices_cm=data['unreal_vertices_cm'].tolist(),triangles=len(data['triangles']),source_array_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    if 'collision_points_cm' in data:
+        result[mesh['name']]['collision_controls']=[dict(point_cm=point.tolist(),normal=normal.tolist()) for point,normal in zip(data['collision_points_cm'],data['collision_normals'])]
 target=directory/'native-expectations.json';payload=json.dumps(result,separators=(',',':'))+'\n'
 if target.exists():assert target.read_text()==payload,'Retain differing verification output'
 else:target.write_text(payload,encoding='utf-8')

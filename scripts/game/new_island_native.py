@@ -79,7 +79,7 @@ def source(p):
     old=json.loads(authored.read_text())
     for key in ('feature_id','seed','source_directory','native_directory','coordinates','terrain','materials'):
         if p[key]!=old[key]:raise RuntimeError('Geometry/source setting changed; author a new source revision: '+key)
-    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z'):
+    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology'):
         if p.get(key)!=old.get(key):raise RuntimeError('Art source setting changed: '+key)
     for row in report['meshes']:
         if sha(directory/(row['name']+'.fbx'))!=row['fbx_sha256']:raise RuntimeError('FBX source changed')
@@ -131,6 +131,11 @@ def verify_mesh(mesh,row,directory):
         data=U.ProceduralMeshLibrary.get_section_from_static_mesh(mesh,0,section)
         vertices.extend(xyz(v) for v in data[0]);triangles+=len(data[1])//3
     if triangles!=row['triangles']:raise RuntimeError('Triangle count differs: '+row['name'])
+    # Dense authored rock normally imports exactly. Set equality is the same
+    # bidirectional position condition at zero error and avoids millions of
+    # unnecessary neighbourhood lookups on the editor game thread.
+    if {tuple(v) for v in vertices}=={tuple(v) for v in expected}:
+        return dict(name=row['name'],triangles=triangles,maximum_coordinate_error_cm=0.,mesh_bounds_cm=[xyz(mesh.get_bounding_box().min),xyz(mesh.get_bounding_box().max)])
     # Spatial bins avoid requiring numpy in Unreal's embedded Python. Bidirectional
     # comparison catches missing vertices as well as coordinate-system/scale errors.
     tolerance=.02;max_distance=0.
@@ -203,15 +208,25 @@ def route_queries(world,p):
 
 
 def check_collision(world,p,out):
-    G=module(p.get('geometry_module','new_island_geometry'));H=module('probe_journey_spawn');t=p['terrain'];controls=[];depths=[]
+    H=module('probe_journey_spawn');t=p['terrain'];controls=[];depths=[];samples=[]
     start=math.radians(-90+t['entrance_half_angle_deg']);span=math.radians(360-2*t['entrance_half_angle_deg'])
-    for i in range(t['sectors']):
-        angle=start+span*(i+.5)/t['sectors'];a,b=G.profile(p,angle)[3:5]
-        target=[(a[j]+b[j])/2 for j in range(3)];direction=[math.cos(angle),math.sin(angle),0]
-        before=[target[j]-20*direction[j] for j in range(3)];after=[target[j]+20*direction[j] for j in range(3)]
+    if 'geology' in p:
+        directory,_=source(p);expected=json.loads((directory/'native-expectations.json').read_text())
+        for name,row in expected.items():
+            if 'Sector' not in name:continue
+            if len(row.get('collision_controls',[]))!=6:raise RuntimeError('Six exported geometry contacts required per sector')
+            for c in row['collision_controls']:
+                samples.append((name,[v/100 for v in c['point_cm']],c['normal'],.2))
+    else:
+        G=module(p.get('geometry_module','new_island_geometry'))
+        for i in range(t['sectors']):
+            angle=start+span*(i+.5)/t['sectors'];a,b=G.profile(p,angle)[3:5]
+            samples.append((i,[(a[j]+b[j])/2 for j in range(3)],[-math.cos(angle),-math.sin(angle),0],20))
+    for name,target,direction,length in samples:
+        before=[target[j]+length*direction[j] for j in range(3)];after=[target[j]-length*direction[j] for j in range(3)]
         hit=U.SystemLibrary.line_trace_single_by_profile(world,local_world(p,before),local_world(p,after),U.Name('PhysicsActor'),True,[],U.DrawDebugTrace.NONE,False)
         record=H.hit_record(U,hit);distance=math.dist(record['impact_point_cm'],xyz(local_world(p,target))) if record['blocking_hit'] else None
-        controls.append(dict(sector=i,hit=record,source_contact_error_cm=distance))
+        controls.append(dict(sector=name,hit=record,source_contact_error_cm=distance))
     for y in range(-400,151,25):
         hit=U.SystemLibrary.line_trace_single_by_profile(world,local_world(p,[0,y,1]),local_world(p,[0,y,-60]),U.Name('PhysicsActor'),True,[],U.DrawDebugTrace.NONE,False)
         record=H.hit_record(U,hit)

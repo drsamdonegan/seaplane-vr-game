@@ -33,10 +33,41 @@ def surface_inspect(N,out):
     return dict(result='SURFACE_INSPECT_PASS',materials=[{k:v for k,v in row.items() if k!='nodes'} for row in rows],scope='Read-only existing home material inspection; no assets or bindings changed')
 
 
+def surface_parent(N,settings,row,source,expected,mode,out):
+    U=N.U;E=U.MaterialEditingLibrary
+    if 'parent_name' not in row:return source.get_editor_property('parent')
+    path=settings['native_directory']+'/'+row['parent_name']
+    parent=U.load_asset(path) if U.EditorAssetLibrary.does_asset_exist(path) else None
+    edits=settings['parent_code_edits']
+    if parent is None and mode=='PREVIEW':
+        parent=U.EditorAssetLibrary.duplicate_asset(expected['parent'],path)
+        if not parent:raise RuntimeError('Island material parent copy failed')
+        nodes=[n for n in E.get_material_expressions(parent) if isinstance(n,U.MaterialExpressionCustom)]
+        for description,code in edits.items():
+            matches=[n for n in nodes if n.get_editor_property('description')==description]
+            original=[n for n in expected['nodes'] if n.get('description')==description]
+            if len(matches)!=1 or len(original)!=1 or str(matches[0].get_editor_property('code'))!=original[0]['code']:
+                raise RuntimeError('Inspected material expression changed: '+description)
+            matches[0].set_editor_property('code',code)
+        U.EditorAssetLibrary.set_metadata_tag(parent,'SeaplaneVR.SourceParent',expected['parent'])
+        E.recompile_material(parent)
+        if not U.EditorAssetLibrary.save_loaded_asset(parent,False):raise RuntimeError('Island material parent save failed')
+    if not parent or U.EditorAssetLibrary.get_metadata_tag(parent,'SeaplaneVR.SourceParent')!=expected['parent']:
+        raise RuntimeError('Island material parent provenance differs')
+    codes={str(n.get_editor_property('description')):str(n.get_editor_property('code')) for n in E.get_material_expressions(parent) if isinstance(n,U.MaterialExpressionCustom)}
+    if any(codes.get(description)!=code for description,code in edits.items()):raise RuntimeError('Island material mapping differs')
+    stats=E.get_statistics(parent)
+    N.write(out/(row['parent_name']+'.json'),dict(parent=parent.get_path_name(),origin=expected['parent'],edits=edits,
+            pixel_instructions=int(stats.get_editor_property('num_pixel_shader_instructions')),samplers=int(stats.get_editor_property('num_samplers'))))
+    return parent
+
+
 def surface(N,mode,out):
     U=N.U;E=U.MaterialEditingLibrary
     N.clean_world(mode=='PREVIEW' or mode=='AUDIT')
-    p=json.loads((ROOT/'scripts/game/new_island_massing_v2.json').read_text())
+    pipeline=json.loads((ROOT/'scripts/game/new_island_art_pipeline.json').read_text())
+    if not re.fullmatch(r'new_island_massing(?:_v[0-9]+)?\.json',pipeline['candidate_config']):raise ValueError('Declared art source config required')
+    p=json.loads((ROOT/'scripts/game'/pipeline['candidate_config']).read_text())
     settings=json.loads((ROOT/'scripts/game/new_island_surfaces.json').read_text())
     inspected=json.loads(Path(settings['inspection_receipt']).read_text())
     N.verify_destination(p);N.preserve_home(p,True)
@@ -47,6 +78,7 @@ def surface(N,mode,out):
         expected=next((r for r in inspected if r['instance']==source.get_path_name()),None)
         if not expected or source.get_editor_property('parent').get_path_name()!=expected['parent']:
             raise RuntimeError('Material parent changed since inspection')
+        parent=surface_parent(N,settings,row,source,expected,mode,out)
         path=settings['native_directory']+'/'+row['name']
         mi=U.load_asset(path) if U.EditorAssetLibrary.does_asset_exist(path) else None
         if mi is None and mode=='PREVIEW':
@@ -54,10 +86,12 @@ def surface(N,mode,out):
             if not mi:raise RuntimeError('Destination material instance copy failed')
             U.EditorAssetLibrary.set_metadata_tag(mi,'SeaplaneVR.IslandId','island_02')
             U.EditorAssetLibrary.set_metadata_tag(mi,'SeaplaneVR.SourceMaterial',source.get_path_name())
+            E.set_material_instance_parent(mi,parent)
             E.update_material_instance(mi)
             if not U.EditorAssetLibrary.save_loaded_asset(mi,False):raise RuntimeError('Destination material save failed')
         if not mi or U.EditorAssetLibrary.get_metadata_tag(mi,'SeaplaneVR.SourceMaterial')!=source.get_path_name():
             raise RuntimeError('Destination material provenance differs')
+        if mi.get_editor_property('parent')!=parent:raise RuntimeError('Destination material parent differs')
         targets[role]=mi
     actors=[a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if p['actor_tag'] in [str(t) for t in a.tags]]
     records=[]

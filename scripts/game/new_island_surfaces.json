@@ -1,11 +1,27 @@
 {
   "feature_id": "island_02",
-  "revision": 1,
-  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V1",
+  "revision": 2,
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V2",
   "inspection_receipt": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa03-material-survey-1/existing-limestone.json",
   "materials": {
-    "rock": {"source": "/Game/SeaplaneVR/Environment/CliffMaterialCost_V1/MI_CliffFront", "name": "MI_Island02_Limestone"},
-    "ground": {"source": "/Game/SeaplaneVR/Environment/CliffMaterialCost_V1/MI_PlateauLimestone", "name": "MI_Island02_RockyRidge"}
+    "rock": {
+      "source": "/Game/SeaplaneVR/Environment/CliffMaterialCost_V1/MI_CliffFront",
+      "name": "MI_Island02_Limestone",
+      "parent_name": "M_Island02_Limestone"
+    },
+    "ground": {
+      "source": "/Game/SeaplaneVR/Environment/CliffMaterialCost_V1/MI_PlateauLimestone",
+      "name": "MI_Island02_RockyRidge",
+      "parent_name": "M_Island02_RockyRidge"
+    }
   },
-  "intent": "First coherent limestone surface pass on verified V2 massing. Reuse inspected world-space rock/bedding/roof/wet response through island-specific copies; preserve home parents/textures. Does not finish geological geometry or pass performance/AAA acceptance."
+  "intent": "Island-only cloned limestone parents. Map the bedding at 12 metres with irregular lateral bed heights, removing the visible 2.2-metre repeating stripe pattern from the larger cliffs. Source V4 carries physical relief; original home materials and textures remain unchanged.",
+  "parent_code_edits": {
+    "Stable patch phase X1": "float cell=floor(Q.x/.63)+1;float shift=frac(sin(cell*127.1+19.7)*43758.5453);return float2(Q.x+shift*7.31,Q.y+shift*2.13);",
+    "Shared bed height X": "float u=P.y*sign(N.x)/1200;float v=-P.z/1200;return float2(u,v+.11*sin(u*.83)+.035*sin(u*4.7+v*.3));",
+    "Stable patch phase Y0": "float cell=floor(Q.x/.63)+0;float shift=frac(sin(cell*127.1+19.7)*43758.5453);return float2(Q.x+shift*7.31,Q.y+shift*2.13);",
+    "Shared bed height Y": "float u=-P.x*sign(N.y)/1200;float v=-P.z/1200;return float2(u,v+.11*sin(u*.83)+.035*sin(u*4.7+v*.3));",
+    "Stable patch phase Y1": "float cell=floor(Q.x/.63)+1;float shift=frac(sin(cell*127.1+19.7)*43758.5453);return float2(Q.x+shift*7.31,Q.y+shift*2.13);",
+    "Stable patch phase X0": "float cell=floor(Q.x/.63)+0;float shift=frac(sin(cell*127.1+19.7)*43758.5453);return float2(Q.x+shift*7.31,Q.y+shift*2.13);"
+  }
 }
