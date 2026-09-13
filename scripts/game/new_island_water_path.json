@@ -1,0 +1,24 @@
+{
+  "feature_id": "island_02",
+  "revision": 2,
+  "stage": "SAVED_FRESH_AUDIT_PASS",
+  "input_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V3/M_Island02_Water.M_Island02_Water",
+  "input_material": "/Game/SeaplaneVR/Islands/Island02/Water_V3/MI_Island02_Water.MI_Island02_Water",
+  "deep_ray_vertical_fade_cm": [
+    1800,
+    3200
+  ],
+  "intent": "Preserve the measured local water column but use the actual underwater viewing distance. Reuse the existing 18-32m deep-water extinction interval on the actual scene ray within the island atlas, preventing pale deep-background leaks at cliff shelves and the arch. Original home water remains outside this bounded extension.",
+  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V4/M_Island02_Water.M_Island02_Water",
+  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/Water_V4/MI_Island02_Water.MI_Island02_Water",
+  "graph_signature": "4b5dad24fbb50e6dbcd0c881454364ab2fc13ce9c994dc8eafecf36de7089415",
+  "source_graph_signature": "d9bbbca00e3f1cbef89ebda4771faa504a52b2f557c622ddbdff86ebc271b353",
+  "path_code": "float depth=max(B.r*B.r*5000,0);\nfloat cosine=max(abs(normalize(Eye-P).z),0.12);\nfloat2 stable=float2(min(Old.x,depth),Old.y);\nfloat edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));\nreturn lerp(Old,stable,smoothstep(0,0.02,edge));",
+  "extinction_code": "float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));return lerp(A,1,smoothstep(1800,3200,Raw.x)*smoothstep(0,0.02,edge));",
+  "packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V4/M_Island02_Water.uasset": "a260b3e5d2c2af8c8d53cda56e56b0a28bf2f0d9bde928a8a2d3065e5a617575",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V4/MI_Island02_Water.uasset": "d46695925e9f78daa3b78b39cd220240db33852f9e3494b8302d5e7482da2ac7"
+  },
+  "rollback_water_config": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-water-path-retain-1\\water-v3-config.json",
+  "fresh_audit_receipt": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa04-water-path-fresh-audit-1/result.json"
+}

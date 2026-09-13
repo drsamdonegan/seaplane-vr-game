@@ -1056,5 +1056,15 @@ scripts/game/new_island_leaf_clusters*.json -text whitespace=cr-at-eol
 artifacts/islands/island_02/leaf-clusters-*/authoring-config.json -text whitespace=cr-at-eol
 artifacts/islands/island_02/leaf-clusters-*/authoring-script.py -text whitespace=cr-at-eol
 artifacts/islands/island_02/leaf-clusters-*/tree-authoring-script.py -text whitespace=cr-at-eol
+# Keep native material recipes and audited helper bytes stable across checkout.
+scripts/game/new_island_art_native.py -text whitespace=cr-at-eol
+scripts/game/new_island_surface_transition.py -text whitespace=cr-at-eol
+scripts/game/new_island_water_path_native.py -text whitespace=cr-at-eol
+scripts/game/new_island_water_path.json -text whitespace=cr-at-eol
+scripts/game/new_island_surfaces_v2.json -text whitespace=cr-at-eol
+scripts/game/new_island_surfaces.json -text whitespace=cr-at-eol
+scripts/game/archive_new_island_material_transitions.py -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-14-material-transitions/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-14-material-transitions/** -text whitespace=cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

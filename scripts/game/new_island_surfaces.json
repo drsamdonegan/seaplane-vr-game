@@ -1,7 +1,7 @@
 {
   "feature_id": "island_02",
-  "revision": 2,
-  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V2",
+  "revision": 3,
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V3",
   "inspection_receipt": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa03-material-survey-1/existing-limestone.json",
   "materials": {
     "rock": {
@@ -12,10 +12,13 @@
     "ground": {
       "source": "/Game/SeaplaneVR/Environment/CliffMaterialCost_V1/MI_PlateauLimestone",
       "name": "MI_Island02_RockyRidge",
-      "parent_name": "M_Island02_RockyRidge"
+      "parent_name": "M_Island02_RockyRidge",
+      "parent_code_edits": {
+        "Ground coverage, tint and tile breakup": "\nstruct FNoise {\n float h(float2 p) { return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453); }\n float n(float2 p) {float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n}; FNoise field;\nfloat m=field.n(P.xy/1900)*.6+field.n(P.xy/530)*.4;\nreturn float4(smoothstep(.18,.38,m)*smoothstep(.86,.97,N.z),.80+.30*m,smoothstep(.2,.8,field.n(P.xy/400)),0);\n"
+      }
     }
   },
-  "intent": "Island-only cloned limestone parents. Map the bedding at 12 metres with irregular lateral bed heights, removing the visible 2.2-metre repeating stripe pattern from the larger cliffs. Source V4 carries physical relief; original home materials and textures remain unchanged.",
+  "intent": "Keep pale limestone continuous over the sloping ridge shoulders. Restrict forest litter to flatter surfaces with native normal Z transition .86-.97; geometry, home materials and all other shader code unchanged. Compare actual cliff-crown and aerial views before retention.",
   "parent_code_edits": {
     "Stable patch phase X1": "float cell=floor(Q.x/.63)+1;float shift=frac(sin(cell*127.1+19.7)*43758.5453);return float2(Q.x+shift*7.31,Q.y+shift*2.13);",
     "Shared bed height X": "float u=P.y*sign(N.x)/1200;float v=-P.z/1200;return float2(u,v+.11*sin(u*.83)+.035*sin(u*4.7+v*.3));",

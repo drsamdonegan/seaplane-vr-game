@@ -38,7 +38,7 @@ def surface_parent(N,settings,row,source,expected,mode,out):
     if 'parent_name' not in row:return source.get_editor_property('parent')
     path=settings['native_directory']+'/'+row['parent_name']
     parent=U.load_asset(path) if U.EditorAssetLibrary.does_asset_exist(path) else None
-    edits=settings['parent_code_edits']
+    edits={**settings['parent_code_edits'],**row.get('parent_code_edits',{})}
     if parent is None and mode=='PREVIEW':
         parent=U.EditorAssetLibrary.duplicate_asset(expected['parent'],path)
         if not parent:raise RuntimeError('Island material parent copy failed')
@@ -212,6 +212,8 @@ def main(mode, run_id):
     spec = importlib.util.spec_from_file_location('_island02_art_base', ROOT / 'scripts/game/new_island_native.py')
     N = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(N)
+    if mode.startswith('TRANSITION_'):
+        return N.module('new_island_surface_transition').main(N,mode[11:],run_id)
     if mode.startswith('WATER_'):
         return N.module('new_island_water_native').main(N,mode[6:],run_id)
     if mode.startswith('LAGOON_'):

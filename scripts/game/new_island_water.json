@@ -1,11 +1,11 @@
 {
   "feature_id": "island_02",
-  "stage": "SAVED_REOPEN_VERIFIED",
+  "stage": "PATH_SAVED_FRESH_AUDIT_PASS",
   "input_material": "/Game/SeaplaneVR/Environment/LagoonRippleBalance_V1/MI_ShallowWater.MI_ShallowWater",
   "input_parent": "/Game/SeaplaneVR/Environment/LagoonRippleBalance_V1/M_ShallowWater.M_ShallowWater",
   "destination": "/Game/SeaplaneVR/Islands/Island02/Water_V1",
-  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V3/M_Island02_Water",
-  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/Water_V3/MI_Island02_Water",
+  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V4/M_Island02_Water.M_Island02_Water",
+  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/Water_V4/MI_Island02_Water.MI_Island02_Water",
   "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146.StaticMeshComponent0",
   "capture": {
     "actor_tag": "island_02:reflection_v1",
@@ -68,7 +68,9 @@
     "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V2/MI_Island02_Water.uasset": "d07f4613b96f521bd8335449ee80b0eab9d778bdd4688ac19526c69ef9402568",
     "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V2/T_Island02_Bathymetry.uasset": "d509980dd1de93319bd4648edc7c04c966ac5d415a0824a14a8f0971d8a19db4",
     "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V3/M_Island02_Water.uasset": "4da00ceaf05c857ba585b70b3ba5585632faf2854a354af1dccb957833db73d2",
-    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V3/MI_Island02_Water.uasset": "2df82cd53dad65431ef45811604a2629ab45b8ebc0c5ff3432d28f25a8417ae7"
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V3/MI_Island02_Water.uasset": "2df82cd53dad65431ef45811604a2629ab45b8ebc0c5ff3432d28f25a8417ae7",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V4/M_Island02_Water.uasset": "a260b3e5d2c2af8c8d53cda56e56b0a28bf2f0d9bde928a8a2d3065e5a617575",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V4/MI_Island02_Water.uasset": "d46695925e9f78daa3b78b39cd220240db33852f9e3494b8302d5e7482da2ac7"
   },
   "built_data": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1_BuiltData.L_IslandJourney_V1_BuiltData",
   "capture_build_id": "unavailable: SphereReflectionCaptureComponent: Property 'MapBuildDataId' for attribute 'MapBuildDataId' on 'SphereReflectionCaptureComponent' is protected and cannot be read",
@@ -77,5 +79,7 @@
   "audit": "docs/audits/new-island/2026-09-14-water-reflections/README.md",
   "local_depth_config": "scripts/game/new_island_water_depth.json",
   "local_optics_config": "scripts/game/new_island_water_optics.json",
-  "reopen_receipt": "aaa04-water-v3-reopen-audit-2"
+  "reopen_receipt": "aaa04-water-v3-reopen-audit-2",
+  "local_path_config": "scripts/game/new_island_water_path.json",
+  "fresh_audit_receipt": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa04-water-path-fresh-audit-1/result.json"
 }

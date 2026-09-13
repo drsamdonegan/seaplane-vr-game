@@ -22,30 +22,60 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Active work / AAA-05:** Twelve natural Crown V2 trees are now RETAINED and SAVED
-through canopy-v007. Other810 plants and all822 source poses/18terrain objects unchanged.
-Source SHA256aeb0dcf95347fcd0f7af1a3e2784289b46be5ee956646d02707b846896ef14f5.
-Canonical new_island_canopy_placement.CONFIG is new_island_canopy_v7.json.
-Map SHA256cd8ea864559615d516d36199e35e3f5327ee691d5d41eada15d11c505369b3f6.
-Crown V2 mesh bounds corrected to include all4LODs; source geometry/materials unchanged.
-Mesh SHA25690e329f4bc029f53059ddb20a8332e679312559793216f0b753904122306858d.
-Native bounds amendment and pre-amendment source metadata are retained in bounds-1.
+**Current saved checkpoint / AAA-03 + AAA-04:** Surface_V3 and Water_V4 are RETAINED.
+V11 compact terrain and canopy-v007 remain exact. Current map SHA256
+04883e4381169d681dcdff9a72c750e550b848045f4ad9fc2f5948ba3785b427.
+Surface coverage changes ground-litter normal threshold from.62-.86 to.86-.97, visibly
+reducing dark crown streaks. Water correction removes the island-only optical ray cap
+and adds one bounded deep-ray extinction node using the existing18-32m interval. Actual
+matched close/whole views remove pale arch/offshore fans while retaining turquoise water.
+Shelf edges, hard shadow boundaries and aliasing remain; this is not final AAA quality.
+No terrain, seaplane, jetty or plant-placement change in this checkpoint.
 
-No Blender, Unreal/game, active callback or unsaved work remains. Owned processes
-4924/6624/24488/2520 exited and both authoring listeners are absent, host verified.
-Fresh aaa05-canopy-v7-fresh-1 CANOPY_AUDIT_PASS repeats all source/native/environment
-checks; geometry-1 TREE_SOURCE_NATIVE_PASS verifies unchanged fourLOD geometry/UV/normals
-after the native bounds correction. Fresh retained close image inspected.
+**Verification:** aaa04-water-path-save-1 and fresh-audit-1 PASS. Fresh PID23624 verifies
+same saved map,34rock/ground bindings,105terrain contacts,19depth controls,7route sweeps,
+16jetty contacts and822plant roots. All529home actor records/1697original packages intact.
+Water V4 compiles without errors,2862pixel instructions/13samplers; no new GPU timing.
+Home/taxi/whole/inner/cliff images inspected. Home branch is outside the local optical mask;
+an initial texture-streaming baseline was followed by a restored baseline. No identical
+pixel claim. Engine CustomDepthWorldUnits diagnostic material has D3D11 compiler failures
+in logs; no changed Surface_V3/Water_V4 material compile failure. Keep that limitation.
 
-**Next action / AAA-03:** diagnose the conspicuous vertical soil/rock streaks at cliff
-crowns and offshore seam strips in the actual whole/arch views. Inspect V11 source and
-native material-slot/projection state before editing; use a versioned island-only revision.
-Correct the largest visible cliff/shore defects before more isolated foliage polishing.
-Keep the retained natural-crown direction. Before expanding to the main canopy families,
-correct the performance harness to rebuild/verify HISM spatial bounds for BOTH conditions
-and restoration, then benchmark the final retained mesh. The historical mesh-only A/B
-harness did not check cached HISM bounds; its timing deltas are provisional diagnostics.
-Do not repeat its unchanged comparisons or silently present those as final qualification.
+**Motion:** aaa04-water-path-motion-1 SHORE_DIAGNOSTIC_PASS,41.290527s,26native images,
+3568camera samples,restore_errors empty; separate STATUS/CANCEL inactive. Inspected entry,
+under-arch and inner-lagoon frames000/012/025. Captures cover local Y8.46m to130.55m;
+a long final capture missed the rendered185m endpoint. Sparse monoscopic camera evidence,
+not smooth video, played taxi/flight, stereo shimmer or performance acceptance.
+
+**Ownership:** Editors6672 and23624 closed cleanly; host confirms no Unreal/game/Blender
+owner and no8000/9876listener. No callback, tool cell, session or unsaved work remains.
+WaterDiagnostic_V1 is an unassigned diagnostic asset. All trials restored actual state.
+Do not rerun fixed historical transition/path trials against the current binding; their
+exact inspections/prepared candidates are frozen evidence.
+
+**Next action:** begin a bounded Blender-authored cliff/arch geology refinement from V11.
+Reinspect compact reference photos5/6 and actual compact-island/lagoon-water captures.
+Replace the repeated terrace appearance with irregular fractured masses and believable
+bedding, first in a reviewable hero section. Preserve the compact260x254m enclosed bowl,
+real roofed navigable arch, seaplane/jetty sizes and source/native route clearance. Keep
+Surface_V3/Water_V4 as the retained material baseline. Compare source and native close/
+aerial views before wider rollout; save versioned source and revalidate affected contacts.
+Most canopy remains coarse. Keep the twelve natural Crown V2 pilot trees; before expanding
+families, correct the cost harness to rebuild/verify cached HISM bounds in BOTH conditions
+and restoration, then benchmark final meshes. Previous mesh-only timings are provisional.
+
+[Material-transition audit](../audits/new-island/2026-09-14-material-transitions/README.md):
+255payloads plus manifest,140056350bytes; raw.zip SHA256
+023527979b98f486bb3a6f152ff2120197073524eba5c415d6ec3590560b157a.
+All payload hashes/CRC verified; exact current source/native assets pinned separately.
+This checkpoint's assets, helpers, recipes and audit are committed together; preserve unrelated dirty work.
+
+**Retained canopy baseline:** Twelve Crown V2 trees saved through canopy-v007; other810
+plants unchanged. Source SHA256aeb0dcf95347fcd0f7af1a3e2784289b46be5ee956646d02707b846896ef14f5.
+Canonical new_island_canopy_placement.CONFIG isnew_island_canopy_v7.json. Crown mesh bounds
+include all4LODs, SHA25690e329f4bc029f53059ddb20a8332e679312559793216f0b753904122306858d.
+V11 source SHA256f281475b1c448a501743a58739ecfd95944bf393e6ec4123978a4644696d4dce.
+The retained-crown records below predate Surface_V3/Water_V4 and are historical evidence.
 
 [Retained-crown audit](../audits/new-island/2026-09-14-retained-crown/README.md):411payloads
 plus manifest,366708793bytes, raw.zip SHA256

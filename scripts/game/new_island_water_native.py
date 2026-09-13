@@ -34,7 +34,10 @@ def verify_optional(N,terrain,out=None):
     if graph_proof(N,source)[0]!=p['graph_signature']:
         raise RuntimeError('Protected water graph differs')
     depth_extension=None
-    if p.get('local_optics_config'):
+    if p.get('local_path_config'):
+        if p['local_path_config']!='scripts/game/new_island_water_path.json' or p.get('local_optics_config')!='scripts/game/new_island_water_optics.json':raise RuntimeError('Undeclared optical path extension')
+        depth_extension=N.module('new_island_water_path_native').verify(N,parent)
+    elif p.get('local_optics_config'):
         if p['local_optics_config']!='scripts/game/new_island_water_optics.json' or p.get('local_depth_config')!='scripts/game/new_island_water_depth.json':raise RuntimeError('Undeclared local optics extension')
         depth_extension=N.module('new_island_water_optics_native').verify(N,parent)
     elif p.get('local_depth_config'):
@@ -265,6 +268,8 @@ def inspect(N,out):
     N.write(out/'water-inspection.json',report);N.clean_world();return report
 
 def main(N,mode,run_id):
+    if mode.startswith('PATH_'):
+        return N.module('new_island_water_path_native').main(N,mode[5:],run_id)
     if mode.startswith('OPTICS_'):
         return N.module('new_island_water_optics_native').main(N,mode[7:],run_id)
     if mode.startswith('DEPTH_'):
