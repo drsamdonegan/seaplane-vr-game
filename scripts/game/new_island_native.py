@@ -79,7 +79,7 @@ def source(p):
     old=json.loads(authored.read_text())
     for key in ('feature_id','seed','source_directory','native_directory','coordinates','terrain','materials'):
         if p[key]!=old[key]:raise RuntimeError('Geometry/source setting changed; author a new source revision: '+key)
-    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology','lagoon','compact','arch','extra_meshes','collision_origin_local_m','collision_heights_m'):
+    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology','lagoon','compact','arch','shore_revision','extra_meshes','collision_origin_local_m','collision_heights_m'):
         if p.get(key)!=old.get(key):raise RuntimeError('Art source setting changed: '+key)
     names=[f'SM_Island02_Sector_{i:02d}' for i in range(p['terrain']['sectors'])]+['SM_Island02_LagoonFloor']+p.get('extra_meshes',[])
     if [r['name'] for r in report['meshes']]!=names:raise RuntimeError('Exact declared source mesh inventory required')
@@ -226,7 +226,8 @@ def check_collision(world,p,out):
                 samples.append((name,[v/100 for v in c['point_cm']],c['normal'],.2))
         if 'arch' in p:
             measured=json.loads((directory/'compact-audit.json').read_text())
-            if measured['result']!='COMPACT_SOURCE_AUDIT_PASS' or measured['source_sha256']!=source(p)[1]['source_sha256'] or len(measured['arch_contacts'])!=9:
+            audit_result='SHORE_SOURCE_AUDIT_PASS' if 'shore_revision' in p else 'COMPACT_SOURCE_AUDIT_PASS'
+            if measured['result']!=audit_result or measured['source_sha256']!=source(p)[1]['source_sha256'] or len(measured['arch_contacts'])!=9:
                 raise RuntimeError('Verified source arch controls required')
             for c in measured['arch_contacts']:
                 if c['mesh']!=p['arch']['name']:raise RuntimeError('Actual arch source contact required')

@@ -22,26 +22,46 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current stage:** Compact V7 + arch and AAA-05 canopy V2 are saved/fresh verified in Unreal.
+**Current stage:** Compact V8 shore + arch and reprojected canopy source v003 are saved
+and fresh-editor verified in Unreal. Audit passed26308. Surface V2/Lagoon_V1 and the
+21 native Canopy_V2 actors/materials/822 poses are retained; v003 is the updated source
+projection, not an additional plant population. Saved map SHA256
+54e14748f46025ea89e868d0a76d0d88181caa04efa34280a4a1ec3430d2d99d.
+[Compact-shore checkpoint](../audits/new-island/2026-09-14-compact-shore/README.md).
+V8 source SHA9e5a18d28c3efc4643ecf85b37db2821614b9d753f3554f916114520dddd09db:
+all 18 manifold meshes, exact dry vertices above 2.4 m, broader asymmetric beach and
+shallower basin. Source route minimum 7.5854 m; 15 clear arch rays, 9 roof/side contacts,
+hinge and 822 root projections pass. Canopy source SHA
+b5d166bf65f9a8b360dc25f11373bc2aa403875680347a8d492b782cf1f2ba1e.
+Native import, replacement and combined CANOPY_SAVE passed23800: 105 contacts, 19 depths,
+7 route/return/turning sweeps, 16 jetty contacts, 69 terrain material overrides and all
+822 plant poses/ground/bounds/spatial-query checks. All529home records/1697packages intact.
+Native overhead now shows broader teal water and seabed variation. Waterline still has
+strong pale sky reflection; soft cliff relief, coarse leaves and plain jetty surfaces remain.
+Blender19296 and editors23800/26308 clean closed with host exits verified. No active
+Blender/Unreal owner, pending MCP or PIE/input operation remains. Inspect live processes
+before launching. Initial23800 MCP connection preceded startup; same editor later ready.
+Host Python lacked numpy; the read-only expectations extractor succeeded through Blender MCP.
+Fresh audit retained the exact saved map hash, all 822 plants and every material/contact/
+route/home check. Archive93 files plus manifest, 15,649,284 bytes; SHA256
+1f52005b8de0f6be36466bc8a3ef6736611c3cb013bb272ebb30a68151ab4550. All hashes/CRCs verified.
 Surface V2 and Lagoon_V1 retained. Continue integrated lagoon/beach quality. Eight actual Unreal
 baseline views inspected; final-approach is explicitly a static camera proxy, not a played
 cockpit capture. All seven originals reinspected. [Baseline and defect ledger](../audits/new-island/2026-09-13-aaa-baseline/README.md).
 No final AAA appearance approval claimed.
 
-**Exact next action:** AAA-04/06 reference refinement on the compact lagoon: assess the
-actual water/shore material graphs and V7 bathymetry, then develop a broader irregular pale
-beach at the jetty and more readable turquoise shallows while keeping the6m channel,
-arch/return/turning envelopes and full-size jetty support. Current floor depth is retained
-from the much larger V5 layout;19centreline controls range16.28m to>60mclear, and the
-waterline shows a thin bright band/deep dark centre. Diagnose from existing graph receipts
-and fresh views before choosing geometry or material changes; keep shared home water intact.
-Canopy is present now, so assess remaining rock, leaf and water defects together. Retain
-the compact shape/real arch and correct any new dry terrain/tree support relationships in
-the same versioned change. Reprojection is required by the canopy helper if terrain source
-changes; do not disable that check. Hero foliage, beach/camp/jetty detail, moving/performance
-and a verified current package remain. Do not restart old flight-pilot prerequisites.
+**Exact next action:** AAA-03 hero inner-cliff refinement: reinspect later photo6 and the
+actual V8 inner-wall/jetty views in aaa04-shore-v8-inner-1 and aaa04-shore-v8-jetty-1.
+The close cliffs still read as soft, regular relief rather than fractured limestone with
+undercut bedding and ledges. Inspect the current Blender geometry/material mapping and
+existing licensed scan assets; make a bounded reference-led structural/detail candidate
+on the saved compact V8 layout and judge it at water level as well as from above. Retain
+the real arch, 6m route, jetty support and coherent shore. Reproject vegetation wherever
+terrain support changes; do not disable the exact canopy checks. Waterline optical quality,
+hero foliage, beach/camp/jetty finish, moving/performance and a verified current package
+remain. Do not restart old flight-pilot prerequisites.
 
-**Canopy V2 checkpoint:** Native preflight-2, placement and
+**Historical canopy V2 checkpoint (current source projection is v003 above):** Native preflight-2, placement and
 CANOPY_SAVE passed9788:822poses/ground controls max0.005567cm,21HISM groups,4copied materials,
 all-LOD component bounds and spatial-query inventory. Saved mapSHA
 3617af8ff316a6863384bfc2af4c40734c2c5679088a648c5a236eb7c5388361. All69surface/shore
@@ -121,15 +141,17 @@ Full close detail, moving/performance/package and user visual refinement remain.
 | Stage | Work | Status |
 |---|---|---|
 | AAA-01 | Fresh visual baseline, reference comparisons, art brief and protected envelopes | BASELINE ESTABLISHED |
-| AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | COMPACT V7 + ARCH SAVED; REFINEMENT OPEN |
-| AAA-03 | Geological structure, fractured surfaces, weathering and contact | V7 + SURFACE V2 SAVED; REFINEMENT OPEN |
-| AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | COMPACT V7 + LAGOON_V1 SAVED; REFINEMENT OPEN |
-| AAA-05 | Dense varied wooded rim and vegetation transitions | V2 SOURCE+NATIVE822PLANTS FRESH VERIFIED; DETAIL REFINEMENT OPEN |
-| AAA-06 | Beach, weathered barrel jetty and restrained camp detail | TODO |
+| AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | COMPACT V8 + ARCH SAVED; REFINEMENT OPEN |
+| AAA-03 | Geological structure, fractured surfaces, weathering and contact | V8 + SURFACE V2 SAVED; HERO WALL REFINEMENT NEXT |
+| AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | V8 BASIN + LAGOON_V1 FRESH VERIFIED; WATERLINE QUALITY OPEN |
+| AAA-05 | Dense varied wooded rim and vegetation transitions | V003 SOURCE REPROJECTION + 822 NATIVE PLANTS FRESH VERIFIED; DETAIL OPEN |
+| AAA-06 | Beach, weathered barrel jetty and restrained camp detail | V8 BROADER BEACH SAVED; CLOSE DETAIL AND CAMP OPEN |
 | AAA-07 | Lighting, atmosphere and integrated moving visual review | TODO |
 | AAA-08 | Optimization, regressions, fresh save/package and user refinement | TODO |
 
-**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Editor16524 saved V7 and
+**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Latest Blender19296 and
+editors23800/26308 have exited after clean saved inspections/audits. No active owner.
+Historical exits: Editor16524 saved V7 and
 clean closed; host exit verified. Fresh editor20296 passed ART_LAGOON_AUDIT and clean closed;
 host exit verified. Blender17040 clean saved canopy V2 inspected, owned PID/start matched,
 stopped and host exit verified. Editor9788 saved canopy V2 and clean closed; host exit was
@@ -178,7 +200,8 @@ copy and actor bindings in aaa03-geology4-replace-1. V2 source SHA8a599c4ea098ee
 V1 saved mapSHA666859bc62748a113254d50d35e5e9fda942a2a4bb0eba30588b3e505799868c, fresh16948PASS.
 V1 source e2bb65cb27b3428bc4448a1c85e1287ee562b5bf8cd46c3434ec59de0141d473/64064triangles.
 Before-map copies in art-native/aaa02-replace-1 (accepted foundation) and aaa02-v2-replace-1 (V1).
-Pipeline now selects V7 candidate/V5 previous; V7 is saved/freshly verified. Do not repeat REPLACE.
+That historical pipeline selected V7/V5. Current pipeline is V8 candidate/V7 previous,
+saved and fresh verified. Do not repeat REPLACE on the accepted current map.
 
 **Saved foundation:** `/Game/SeaplaneVR/Maps/L_IslandJourney_V1`, map SHA256
 `692a277c310ba06ed732df2c846cc74e3c15842b694c772402b5abb0b83f7308`.
