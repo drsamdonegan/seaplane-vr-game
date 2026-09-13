@@ -31,7 +31,16 @@ def verify_optional(N,terrain,out=None):
     source=U.load_asset(p['input_parent']);material=sea.get_material(0);parent=material.get_editor_property('parent')
     if parent.get_path_name()!=full(p['candidate_parent']) or not parent.get_editor_property('use_hq_forward_reflections'):
         raise RuntimeError('Prepared reflection material differs')
-    if graph_proof(N,source)[0]!=p['graph_signature'] or graph_proof(N,parent)[0]!=p['graph_signature']:
+    if graph_proof(N,source)[0]!=p['graph_signature']:
+        raise RuntimeError('Protected water graph differs')
+    depth_extension=None
+    if p.get('local_optics_config'):
+        if p['local_optics_config']!='scripts/game/new_island_water_optics.json' or p.get('local_depth_config')!='scripts/game/new_island_water_depth.json':raise RuntimeError('Undeclared local optics extension')
+        depth_extension=N.module('new_island_water_optics_native').verify(N,parent)
+    elif p.get('local_depth_config'):
+        if p['local_depth_config']!='scripts/game/new_island_water_depth.json':raise RuntimeError('Undeclared depth extension')
+        depth_extension=N.module('new_island_water_depth_native').verify(N,parent)
+    elif graph_proof(N,parent)[0]!=p['graph_signature']:
         raise RuntimeError('Protected water graph differs')
     for key in ('translucency_lighting_mode','blend_mode','shading_model','two_sided','use_material_attributes','use_planar_forward_reflections','screen_space_reflections'):
         if parent.get_editor_property(key)!=source.get_editor_property(key):raise RuntimeError('Protected water setting differs: '+key)
@@ -57,8 +66,8 @@ def verify_optional(N,terrain,out=None):
         built=U.load_asset(p['built_data'])
         if not built or built.get_class().get_name()!='MapBuildDataRegistry' or N.sha(path)!=p['built_data_sha256']:
             raise RuntimeError('Saved reflection registry differs')
-    result=dict(result='WATER_REFLECTION_VERIFY_PASS',actor_count=1,actor=a.get_path_name(),position_cm=N.xyz(expected),radius_cm=p['capture']['influence_radius_cm'],material=target,
-                scope='Declared static capture, exact original water graph/parameters/packages; pixel, persistence and performance review remain required')
+    result=dict(result='WATER_REFLECTION_VERIFY_PASS',actor_count=1,actor=a.get_path_name(),position_cm=N.xyz(expected),radius_cm=p['capture']['influence_radius_cm'],material=target,depth_extension=depth_extension,
+                scope='Declared capture, pinned water assets/parameters and optional validated depth extension; pixel, persistence and performance evidence is separate')
     if out is not None:N.write(out/'water-reflection.json',result)
     return result
 
@@ -204,9 +213,16 @@ def cost(N,out):
     terrain=json.loads((ROOT/'scripts/game/new_island_massing_v11.json').read_text())
     verify_optional(N,terrain,out)
     C=N.module('beach_detail_cost');before=C.O.observe(U,C.N)
+    previous=p['input_material']
+    comparison='HQ reflection shader versus original shader with the same saved capture/scene; this does not isolate the whole scene-capture system'
+    mode='WATER_REFLECTION_SHADER_COST'
+    if p.get('local_depth_config'):
+        previous=N.module('new_island_water_depth_native').recipe()['input_material']
+        comparison='Local depth/optics candidate versus saved Water_V1 reflection shader with the same capture, geometry, lighting and renderer'
+        mode='WATER_LOCAL_OPTICS_COST'
     original=copy.deepcopy(before);actor=p['component'].rsplit('.',1)[0]
     for key in ('materials','override_materials'):
-        original['actors'][actor]['components'][p['component']][key]=[p['input_material']]
+        original['actors'][actor]['components'][p['component']][key]=[full(previous)]
     C.F.world_file(out/'previous-binding.json.gz',original)
     C.F.world_file(out/'world-before.json.gz',before)
     view=json.loads((ROOT/'scripts/game/new_island_art_views.json').read_text())['views']['inner_wall']
@@ -216,8 +232,8 @@ def cost(N,out):
         'location':dict(zip(('x','y','z'),pos)),
         'rotation':dict(zip(('pitch','yaw','roll'),rot))}}}]}
     N.write(out/'views.json',views)
-    r=dict(pid=os.getpid(),mode='WATER_REFLECTION_SHADER_COST',helper_sha256=N.sha(Path(__file__)),
-           comparison='HQ reflection shader versus original shader with the same saved capture/scene; this does not isolate the whole scene-capture system',
+    r=dict(pid=os.getpid(),mode=mode,helper_sha256=N.sha(Path(__file__)),
+           comparison=comparison,previous_material=full(previous),candidate_material=full(p['candidate_material']),
            map_sha256=N.sha(ROOT/'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'))
     spec=dict(baseline_world=str(out/'previous-binding.json.gz'),cost_view='inner_wall')
     return json.loads(C.start(out.name,out,r,spec,world,U.get_editor_subsystem(U.LevelEditorSubsystem),
@@ -249,6 +265,12 @@ def inspect(N,out):
     N.write(out/'water-inspection.json',report);N.clean_world();return report
 
 def main(N,mode,run_id):
+    if mode.startswith('OPTICS_'):
+        return N.module('new_island_water_optics_native').main(N,mode[7:],run_id)
+    if mode.startswith('DEPTH_'):
+        return N.module('new_island_water_depth_native').main(N,mode[6:],run_id)
+    if mode.startswith('REVIEW_'):
+        return N.module('new_island_water_review').main(N,mode[7:],run_id)
     if mode in ('COST_STATUS','COST_CANCEL'):
         C=N.module('beach_detail_cost');state=getattr(N.U,C.KEY,{})
         if not state or state['out'].name!=run_id:raise ValueError('Exact water cost task required')

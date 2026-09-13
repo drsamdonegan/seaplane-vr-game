@@ -106,7 +106,12 @@ def verify(N,p,out):
             target=[row['location_m'][0],row['location_m'][1],row['ground_z_m']]
             hit=H.hit_record(U,U.SystemLibrary.line_trace_single_by_profile(world,N.local_world(terrain,[target[0],target[1],target[2]+2]),N.local_world(terrain,[target[0],target[1],target[2]-2]),U.Name('PhysicsActor'),True,[],U.DrawDebugTrace.NONE,False))
             error=math.dist(hit['impact_point_cm'],N.xyz(N.local_world(terrain,target))) if hit['blocking_hit'] else float('inf')
-            if error>2:raise RuntimeError('Native tree root ground differs')
+            if error>2:
+                N.write(out/'canopy-ground-failure.json',dict(prototype=name,instance=i,source_placement=row,
+                        expected_cm=N.xyz(N.local_world(terrain,target)),hit=hit,error_cm=error,
+                        trace_start_cm=N.xyz(N.local_world(terrain,[target[0],target[1],target[2]+2])),
+                        trace_end_cm=N.xyz(N.local_world(terrain,[target[0],target[1],target[2]-2]))))
+                raise RuntimeError('Native tree root ground differs; see canopy-ground-failure.json')
             max_ground_error=max(max_ground_error,error)
         settings=p['runtime'];body=c.get_editor_property('body_instance')
         wanted={'instancing_random_seed':settings['instancing_seed'],'instance_start_cull_distance':settings['start_cull_distance_cm'],

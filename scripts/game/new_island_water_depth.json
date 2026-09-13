@@ -1,0 +1,49 @@
+{
+  "feature_id": "island_02",
+  "stage": "INHERITED_BY_SAVED_WATER_V3",
+  "terrain_config": "scripts/game/new_island_massing_v11.json",
+  "source_directory": "artifacts/islands/island_02/water-depth-v001",
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000,
+      -8000
+    ],
+    [
+      25000,
+      42000
+    ]
+  ],
+  "maximum_depth_cm": 5000,
+  "uncovered_depth_cm": 4500,
+  "filter_sigma_pixels": 0.75,
+  "border_blend_uv": 0.02,
+  "minimum_ray_cosine": 0.12,
+  "input_material": "/Game/SeaplaneVR/Islands/Island02/Water_V1/MI_Island02_Water.MI_Island02_Water",
+  "input_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V1/M_Island02_Water.M_Island02_Water",
+  "destination": "/Game/SeaplaneVR/Islands/Island02/Water_V2",
+  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V2/M_Island02_Water",
+  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/Water_V2/MI_Island02_Water",
+  "intent": "Extend stable optical depth to the compact island using verified terrain, retaining the original home branch, shared physical water, waves and foam. No colour-code change in this first depth trial.",
+  "source_water_packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V1/M_Island02_Water.uasset": "41025329592bd6bc6d18333ed0f91388211353603877ba0e802ff61b2fd0adb7",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V1/MI_Island02_Water.uasset": "cf6e867177d2ff33ad26fa475bfad635746f9f7a5fa608c73f868962721e4277"
+  },
+  "graph_signature": "db2dcf7a2717e8a6d791c1f0c7817ef0ee6a2df38aa12d53da8858ab285e0cd4",
+  "uv_code": "float2 d=P.xy-float2(234000,312000);float2 local=float2(d.x*0.80000000000000004+d.y*-0.59999999999999998,-d.x*-0.59999999999999998+d.y*0.80000000000000004);return (local-float2(-25000,-8000))/float2(50000,50000);",
+  "depth_code": "float depth=max(B.r*B.r*5000,0);\nfloat cosine=max(abs(normalize(Eye-P).z),0.12);\nfloat2 stable=float2(min(Old.x,depth),min(Old.y,depth/cosine));\nfloat edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));\nreturn lerp(Old,stable,smoothstep(0,0.02,edge));",
+  "source_signature": "7fbcaa0d4865cec68aad30edf2f8a29c2fd7d79b14f6bef175c914cca7b1c4e3",
+  "changed_consumers": [
+    "MaterialExpressionCustom_13",
+    "MaterialExpressionCustom_4",
+    "MaterialExpressionCustom_5"
+  ],
+  "texture": "/Game/SeaplaneVR/Islands/Island02/Water_V2/T_Island02_Bathymetry.T_Island02_Bathymetry",
+  "image_sha256": "91d246b716dfda1c53679a225d96c875dc3932b0d3a23eb839a51ee329991eb7",
+  "packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V2/M_Island02_Water.uasset": "d7aa3d51aeeb47c5b0167711730df1e984690655a544853b9f559e575ddf95ef",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V2/MI_Island02_Water.uasset": "d07f4613b96f521bd8335449ee80b0eab9d778bdd4688ac19526c69ef9402568",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V2/T_Island02_Bathymetry.uasset": "d509980dd1de93319bd4648edc7c04c966ac5d415a0824a14a8f0971d8a19db4"
+  },
+  "rollback_water_config": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-water-v2-depth-preview-1\\water-v1-config.json"
+}

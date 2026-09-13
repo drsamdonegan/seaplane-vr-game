@@ -22,7 +22,70 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current stage:** AAA-04 Water_V1 local reflections SAVED AND FRESH-REOPEN VERIFIED.
+**Current saved checkpoint:** AAA-04 Water_V3 revision3 SAVED AND FRESH-REOPEN VERIFIED.
+[Water optics audit](../audits/new-island/2026-09-14-water-optics/README.md).
+MapSHA4957c8170d7b343b19776d979a8b7620c1db57e827b141afb25933a8ccf7e965.
+CANOPY_SAVE passed1872; fresh CANOPY_AUDIT audit2 passed19592 with the exact map and
+registry hashes. Both editors clean closed and host exits verified. No Blender/Unreal
+owner, active motion/cost callback or outstanding MCP. Evidence archive495payloads plus
+manifest,446400148bytes,SHAf8ad53d60cd391e913114b72ba0a6a3f31206ffcb6422f149bcc5266ddacd71a;
+every member hash and ZIP CRC verified. Versioned checkpoint and rollback are archived.
+
+V2 adds a1024 linearR8 optical-depth atlas from all18exact V11/native expectation arrays.
+Eight in-bounds native controls differ by at most0.07202m after filtering/encoding.
+AtlasSHA91d246b716dfda1c53679a225d96c875dc3932b0d3a23eb839a51ee329991eb7.
+Three atlas nodes and three optical input links; original home branch retained.
+Depth-only image improvement was subtle. V3 adds two bounded colour/transmission nodes
+and three downstream links. Original waves,foam,normals,refraction,ambient scattering,
+physicalZ0,geometry and static capture remain unchanged. No C++/Blueprint changes.
+FinalV3graphd9bbbca00e3f1cbef89ebda4771faa504a52b2f557c622ddbdff86ebc271b353,
+13samplers/2864pixelinstructions, zero water compile errors. Recipes new_island_water.json,
+new_island_water_depth.json,new_island_water_optics.json; both active recipes marked
+SAVED_REOPEN_VERIFIED. Atlas source water-depth-v001; native Water_V2+Water_V3.
+
+Visual decisions: full-strength teal was too saturated at water level; revision2 uses
+0.55colour strength,40mtransmission absorption and45mcolour absorption. Motion1 exposed
+an offshore seabed polygon edge. Revision3 confines the optical change within a smooth
+ellipse about local[0,161.16]m, radii95/105m, normalized-radius fade0.7–1.15. The exposed
+polygon patch is absent in the matched motion2 starting view. Inner,arch,overhead,jetty
+and repeated home-water views were inspected. Clearer teal water is a useful improvement;
+coarse leaf shadows, flat-looking light/reflections, broad cliff bands, some regular
+arch relief, thin offshore mesh seams, uniform shore joins and plain jetty remain.
+The cosy260.37x253.98m island, enclosed lagoon, true rock arch and actual aircraft/jetty
+size are retained. No complete AAA appearance approval or current package is claimed.
+
+Same41ownedactors,529home records/1697protected package bytes,69surface overrides,
+822plants/roots,105cliffcontacts,19depths,7route/arch/turn sweeps and16jetty contacts.
+Root maxerror0.005566cm; cliffmax0.00046644cm. Static capture registry hash remains
+cfecb31c88152fe68bf6eb2ef3d040624c33bbd7704b54b5a3ff298ea5f3ce2b.
+Fresh audit1 failed a root trace without detailed hit output. Added diagnostic output
+(canopy-ground-failure.json) without changing queries or2cmtolerance. Audit2 passed with
+no intervening geometry/collision/pose/package changes. First failure's cause is not
+established; retain the failed receipt and use the diagnostic if it recurs. Do not
+claim an invented repair or automatically ignore future startup trace failures.
+
+Motion2 produced60native sparse camera frames,41.257s finite run, clean restoration;
+000/015/030/059 reviewed. This is camera inspection, not piloted aircraft/stereo footage.
+Revision2motion1 also60frames/restored; its visual defect justified region refinement.
+Baseline2 has46frames; old readback failure compared fullobjectpath to packagepath;
+helper now uses full paths. Separate WATER_STATUS confirmed restoration. Baseline1
+required CaptureViewport's explicit camera despite optional schema; fixed. All failed
+receipts retained. Temporary no-shadow diagnostic identified cliff/foliage shadow patches.
+No-reflection CVar had little effect but does not prove no forward-capture contribution.
+Both diagnostics restored Cvars/camera; neither changes the final scene.
+
+Selected revision cost2: six240frame runs,230analysed each, candidate versus Water_V1
+with identical capture/scene. PairedGPU medians+0.01075/-0.02355/+0.03835ms; candidate
+whole-view8.07000/7.97075/8.05325ms. MonoRTX3070D3D11SM5 only, notVR/native90 or complete
+capture-system cost. Cost1 is earlier revision2. Both cost tasks restored cleanly.
+Existing engine CustomDepthWorldUnits debug-shader error remains separate from water.
+
+Rollback: V1map/config in art-native/aaa04-water-v2-depth-preview-1; V3full-strength
+parent/config in aaa04-water-v3-optics-refine-1; revision2 in optics-region-1. Final
+revision3 packages/configs and exact evidence are under the linked audit. Keep the
+original water packages and static capture; do not repeat completed PREPARE/PREVIEW.
+
+**Previous water checkpoint:** AAA-04 Water_V1 local reflections SAVED AND FRESH-REOPEN VERIFIED.
 [Water checkpoint](../audits/new-island/2026-09-14-water-reflections/README.md).
 MapSHAabf82f2e0b30e576b1c8d069224f84a214dcc1cb29d9553d4073c565cf0657e3.
 CANOPY_SAVE passed15376; fresh CANOPY_AUDIT passed22064 with exact map/registry hashes,
@@ -112,14 +175,15 @@ No final AAA appearance approval, played arrival, motion/VR/performance or packa
 Evidence ZIP151files plus hash manifest,29275728bytes; SHA256
 df744ee63fe7771d56e7becc00c4b05637293665f64028eea713df1347777ad1. All hashes/CRCs verified.
 
-**Exact next action:** continue AAA-04 from Water_V1. Inspect a moving water-level approach
-through the arch to diagnose the remaining abrupt colour/reflection transition and dark
-patches. Compare to laterphoto6 and original turquoise references. If fallback depth is
-responsible, create a versioned island-specific depth response that retains the home atlas
-branch, waves, physical Z0 and route depths. Preserve and compare both islands. Do not
-repeat reflection PREPARE/PREVIEW or the completed source/contact audit without a change.
-Finer foliage, beach/camp/weathered jetty, integrated lighting, moving/performance and
-verified current playable package remain. No old pilot-tuning or repeated cliff-banding loop.
+**Exact next action:** continue AAA-05/AAA-07 from saved Water_V3 revision3. Inspect the
+existing Canopy_V2 prototypes/source against the compact references, especially the
+coarse leaf silhouettes and hard patches cast onto lagoon water. Refine a small versioned
+prototype comparison through Blender/native views before replacing the822plant population.
+Keep root placements, protected aircraft/arch/jetty envelopes and the home island intact.
+Then integrate shadow/reflection response and shore/jetty detail. Do not keep adjusting
+water colour to compensate for coarse foliage shadows, repeat unchanged geometry audits,
+or restart old pilot tuning. Beach/camp, detailed barrel/plank finish, final integrated
+lighting, moving/played/VR evidence and verified current playable package remain.
 
 **Immediate rollback:** V8 map SHA25654e14748f46025ea89e868d0a76d0d88181caa04efa34280a4a1ec3430d2d99d,
 copy/bindings in art-native/aaa03-cliff-v11-replace-1. V8 source SHA256

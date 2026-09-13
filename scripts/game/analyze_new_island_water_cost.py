@@ -8,7 +8,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--run',required=True);args=parser.parse_args()
     out=Path('D:/SeaplaneVR-Authoring/new-island/art-native')/args.run
     receipt=json.loads((out/'result.json').read_text())
-    assert receipt['mode']=='WATER_REFLECTION_SHADER_COST'
+    assert receipt['mode'] in ('WATER_REFLECTION_SHADER_COST','WATER_LOCAL_OPTICS_COST')
     assert receipt['result']=='BEACH_DETAIL_COST_PASS' and not receipt['restore_errors'] and len(receipt['stages'])==6
     keys=['GPUTime','GPU/Basepass','GPU/ShadowDepths','GPU/Prepass','GPU/PostProcessing','GPU/SlateUI','RHI/DrawCalls','GPUMem/LocalUsedMB']
     profiles=[]
