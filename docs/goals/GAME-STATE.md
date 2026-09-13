@@ -22,13 +22,48 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current stage:** V11 inner-cliff relief + compact V8 shore/arch + canopy-v006 source
+**Current stage:** AAA-04 Water_V1 local reflections SAVED AND FRESH-REOPEN VERIFIED.
+[Water checkpoint](../audits/new-island/2026-09-14-water-reflections/README.md).
+MapSHAabf82f2e0b30e576b1c8d069224f84a214dcc1cb29d9553d4073c565cf0657e3.
+CANOPY_SAVE passed15376; fresh CANOPY_AUDIT passed22064 with exact map/registry hashes,
+69materials,822plants,105contacts,19depths,7sweeps and16jettycontacts. Both editors clean
+closed and host exits verified. No Blender/Unreal owner, active cost task or pending MCP.
+
+Water_V1 duplicates the inspected original shader graph/parameters, enables HQ forward
+reflection blending and adds one static150m-radius capture at island-local[0,161.16,6]m.
+Config new_island_water.json stage SAVED_REOPEN_VERIFIED; helper new_island_water_native.py.
+Reflection registry explicitly built/saved:1574191bytes,
+SHAcfecb31c88152fe68bf6eb2ef3d040624c33bbd7704b54b5a3ff298ea5f3ce2b.
+529home records remain protected with only the declared shared GEN_Sea slot0 substitution;
+its graph/settings/parameters and capture are validated before comparing the original slot
+identity. Every other home property and1697original package hashes remain exact. Original
+water/WPO/physical Z0 remain intact. Exactly41owned actors=18terrain+1jetty+21canopy+1capture.
+
+Actual inner/jetty/overhead/entrance/passage and repeated home-pier views inspected.
+Reduced pale sky wash persists after reopening; home water remains consistent. The arch
+view still shows a conspicuous colour/reflection transition and stepped dark patches;
+bright turquoise shallows, shore joins and integrated lighting need further refinement.
+The existing stable depth atlas covers home only; new island still uses fallback ray depth.
+Do not claim the current images are moving taxi or final AAA acceptance.
+
+Six native shader A/B runs (240frames each,230analysed) restore all scene/settings/bytes.
+Paired GPU differences+0.00695/+0.07190/-0.00695ms; candidate whole-view medians
+8.08445/8.09325/8.06345ms, RTX3070D3D11SM5mono. Same capture present in both conditions;
+this isolates shader substitution, not total capture-system cost or stereo/native90.
+Water material compiled with zero errors (12samplers/2811pixelinstructions). Existing
+engine CustomDepthWorldUnits debug-shader error remains in logs. Python private registry
+GUID unavailable; asset/hash and reopened pixels verify persistence, not private-data access.
+Evidence106payloads+manifest,29566600bytes ZIP,
+SHA89114ea70cd24d102998921e6a8a547db0e62884102ca05e8115d53cb1b52ea2; allhashes/CRCs pass.
+Pre-water rollback map6c139c93... retained in aaa04-water-v1-preview-1 and the ZIP.
+
+**Previous terrain checkpoint:** V11 inner-cliff relief + compact V8 shore/arch + canopy-v006 source
 are saved in Unreal. Combined ART_CANOPY_SAVE passed editor16892. Map SHA256
 6c139c93ab8c1c66664a93f919510d5e68d27eb8db8ffa5f423ee930cf00f574.
 [Inner-cliff checkpoint](../audits/new-island/2026-09-14-inner-cliff/README.md).
 Fresh-editor ART_CANOPY_AUDIT passed14624 with the exact saved map hash. All822plants,
 69materials,105contacts,19depths,7sweeps,16jettycontacts and529home/1697package checks persist.
-Editor14624 clean closed with host exit verified; no active owner or pending MCP remains.
+Editor14624 clean closed with host exit verified before the current water editor above.
 Blender24384 and editor16892 were clean inspected/closed and host exits verified.
 
 V11 retains the smaller260.37x253.98m island, enclosed lagoon and real roofed arch,
@@ -48,7 +83,7 @@ materials, poses, all-LOD bounds and spatial-query inventory retained. Current r
 new_island_canopy_v6.json; new_island_canopy_placement.py CONFIG points there.
 Pipeline candidate=new_island_massing_v11.json, previous=V8; lagoon config alsoV11.
 Native terrain folder/tag Massing_V11 / island_02:massing_v11. Surface_V2 and Lagoon_V1
-materials retained. Exact40owned actors=18terrain+1jetty+21canopy.
+materials retained. Terrain checkpoint had40owned actors; Water_V1 adds the41st capture.
 
 Native import passes18meshes with zero coordinate error. First replacement contact check
 failed on one occluded triangle centroid: an actual source ledge is12.38425cm nearer along
@@ -77,14 +112,14 @@ No final AAA appearance approval, played arrival, motion/VR/performance or packa
 Evidence ZIP151files plus hash manifest,29275728bytes; SHA256
 df744ee63fe7771d56e7becc00c4b05637293665f64028eea713df1347777ad1. All hashes/CRCs verified.
 
-**Exact next action:** continue AAA-04 waterline optics: compare current inner/jetty/entrance views against laterphoto6 and the
-original turquoise-water references. The water is teal overhead but pale/opaque-looking
-at taxi height. Inspect the existing water material/reflections/depth response before a
-bounded versioned fix; preserve Z0, physical water, route depth and the accepted home water.
-Judge both overhead and moving waterline views, plus home regression evidence for any
-shared change. Finer foliage, beach/camp/weathered jetty, integrated lighting, moving/
-performance and verified current playable package remain. Do not restart pilot-tuning
-prerequisites or an unchanged procedural cliff-banding loop.
+**Exact next action:** continue AAA-04 from Water_V1. Inspect a moving water-level approach
+through the arch to diagnose the remaining abrupt colour/reflection transition and dark
+patches. Compare to laterphoto6 and original turquoise references. If fallback depth is
+responsible, create a versioned island-specific depth response that retains the home atlas
+branch, waves, physical Z0 and route depths. Preserve and compare both islands. Do not
+repeat reflection PREPARE/PREVIEW or the completed source/contact audit without a change.
+Finer foliage, beach/camp/weathered jetty, integrated lighting, moving/performance and
+verified current playable package remain. No old pilot-tuning or repeated cliff-banding loop.
 
 **Immediate rollback:** V8 map SHA25654e14748f46025ea89e868d0a76d0d88181caa04efa34280a4a1ec3430d2d99d,
 copy/bindings in art-native/aaa03-cliff-v11-replace-1. V8 source SHA256
@@ -175,7 +210,7 @@ Full close detail, moving/performance/package and user visual refinement remain.
 | AAA-01 | Fresh visual baseline, reference comparisons, art brief and protected envelopes | BASELINE ESTABLISHED |
 | AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | COMPACT V8 + ARCH SAVED; REFINEMENT OPEN |
 | AAA-03 | Geological structure, fractured surfaces, weathering and contact | V11 FRACTURED INNER WALL + SURFACE V2 SAVED; REFINEMENT OPEN |
-| AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | V8 BASIN + LAGOON_V1 FRESH VERIFIED; WATERLINE QUALITY OPEN |
+| AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | WATER_V1 LOCAL REFLECTIONS FRESH VERIFIED; ARCH TRANSITION/SHALLOWS OPEN |
 | AAA-05 | Dense varied wooded rim and vegetation transitions | V006 SOURCE REPROJECTION + 822 NATIVE PLANTS FRESH VERIFIED; DETAIL OPEN |
 | AAA-06 | Beach, weathered barrel jetty and restrained camp detail | V8 BROADER BEACH SAVED; CLOSE DETAIL AND CAMP OPEN |
 | AAA-07 | Lighting, atmosphere and integrated moving visual review | TODO |

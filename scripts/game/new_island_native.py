@@ -98,8 +98,11 @@ def preserve_home(p,allow_map_change=False):
     N,O=module('make_navigation_scene'),module('assign_production_cockpit')
     before=json.loads(gzip.decompress((baseline/'world.json.gz').read_bytes()))
     after=O.observe(U,N)
+    # A declared local reflection setup can substitute only the shared sea's one
+    # material slot. Its original graph/packages and every other property stay checked.
+    compared=module('new_island_water_native').normalize_shared_binding(module('new_island_native'),p,before,after)
     for path,row in before['actors'].items():
-        N.C.equal(after['actors'].get(path),row,'Protected home actor '+path)
+        N.C.equal(compared['actors'].get(path),row,'Protected home actor '+path)
     N.C.equal(after['world_defaults'],before['world_defaults'],'Home world defaults')
     extras=set(after['actors'])-set(before['actors'])
     for path in extras:

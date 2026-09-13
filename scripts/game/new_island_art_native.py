@@ -195,13 +195,14 @@ def massing(N, mode, out):
         preserved, observed = N.preserve_home(p,True)
         _,report=N.source(p)
         canopy=N.module('new_island_canopy_placement').verify_optional(N,p,out)
-        if preserved['destination_actors']!=len(report['meshes'])+1+canopy['actor_count']:raise RuntimeError('Undeclared destination actors')
+        water=N.module('new_island_water_native').verify_optional(N,p,out)
+        if preserved['destination_actors']!=len(report['meshes'])+1+canopy['actor_count']+water['actor_count']:raise RuntimeError('Undeclared destination actors')
         if mode=='SAVE' and not U.get_editor_subsystem(U.LevelEditorSubsystem).save_current_level():
             raise RuntimeError('Map save failed')
         if mode in ('SAVE','AUDIT'):
             N.clean_world()
             N.write(out/'packages.json',N.packages())
-        return dict(result='MASSING_'+mode+'_PASS',preservation=preserved,collision=check,jetty=jetty,canopy=canopy,
+        return dict(result='MASSING_'+mode+'_PASS',preservation=preserved,collision=check,jetty=jetty,canopy=canopy,water=water,
                     map_sha256=N.sha(ROOT/'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'),
                     scope='Source/native terrain and static contact checks; art, played and performance gates are separate')
     raise ValueError('Declared massing operation required')
@@ -211,6 +212,8 @@ def main(mode, run_id):
     spec = importlib.util.spec_from_file_location('_island02_art_base', ROOT / 'scripts/game/new_island_native.py')
     N = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(N)
+    if mode.startswith('WATER_'):
+        return N.module('new_island_water_native').main(N,mode[6:],run_id)
     if mode.startswith('LAGOON_'):
         return N.module('new_island_lagoon_native').main(N,mode[7:],run_id)
     if mode.startswith('CANOPY_'):
