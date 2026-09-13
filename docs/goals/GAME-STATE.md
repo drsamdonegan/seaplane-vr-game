@@ -15,52 +15,63 @@ and superseded by this art goal. Do not resume the former flight-pilot/berth-tes
 before starting art. Unrun historical tests remain unrun; acceptance does not fabricate
 passes or establish final visual quality. Use relevant checks for regressions/delivery.
 
-**Current stage:** AAA-01 baseline/brief established; AAA-02 IN PROGRESS. Eight actual Unreal
+**Current stage:** AAA-01 baseline/brief established; AAA-02 massing revision2 saved;
+AAA-03 first surface prototype saved, substantial geological refinement remains. Eight actual Unreal
 baseline views inspected; final-approach is explicitly a static camera proxy, not a played
 cockpit capture. All seven originals reinspected. [Baseline and defect ledger](../audits/new-island/2026-09-13-aaa-baseline/README.md).
 No final AAA appearance approval claimed.
 
-**Exact next action:** finish native massing-v002 import, replace the verified V1 bindings,
-check geometry/jetty/routes, then inspect matched native views before explicit SAVE.
-V001 is a saved intermediate, not an AAA-02 art pass: native views confirm better height but
-large ramp-like entrance faces, ribbon-like cliff bands and faceting. V002 targets rounded
-steep headlands and interrupted cliff faces. `new_island_art_pipeline.json` now selects
-V2 candidate/V1 previous after V1 fresh audit PASS. Preserve jetty/home,
-source/native contacts and route envelopes. Neither revision is finished geology/forest/water.
+**Exact next action:** continue island-only Blender source geology from saved V2+Surface_V1.
+Fresh combined native audit and two views PASS23004; no need to repeat that baseline first.
+Replace ribbon-like ledges/columns with irregular sedimentary relief, broken masses
+and weathered contact. Current material prototype exposes the geometric defects; do not
+mistake shader reuse for AAA completion or keep tuning tint. Existing CC0 cliff_side source
+and `author_cliff_bedding.py` are useful technical references, never run that old home builder
+unchanged. Preserve jetty/home, route envelopes and source/native collision. Full canopy,
+clear-water/seabed/shore, close detail, moving/performance/package reviews remain to do.
 
 | Stage | Work | Status |
 |---|---|---|
 | AAA-01 | Fresh visual baseline, reference comparisons, art brief and protected envelopes | BASELINE ESTABLISHED |
-| AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | IN PROGRESS |
-| AAA-03 | Geological structure, fractured surfaces, weathering and contact | TODO |
+| AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | V2 SAVED; ART REFINEMENT OPEN |
+| AAA-03 | Geological structure, fractured surfaces, weathering and contact | SURFACE PROTOTYPE; GEOMETRY NEXT |
 | AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | TODO |
 | AAA-05 | Dense varied wooded rim and vegetation transitions | TODO |
 | AAA-06 | Beach, weathered barrel jetty and restrained camp detail | TODO |
 | AAA-07 | Lighting, atmosphere and integrated moving visual review | TODO |
 | AAA-08 | Optimization, regressions, fresh save/package and user refinement | TODO |
 
-**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Editor16948 owns GPU,
-production map/no PIE. Fresh V1 AUDIT_PASS (aaa02-massing1-fresh-1). V2 native import
-aaa02-v2-import-all-1 started; inspect receipt before repeating. Blender22492 saved/reopened
-V2 clean and closed, exit verified. All receipts below D:/SeaplaneVR-Authoring/new-island.
+**Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Fresh editor23004 passed
+combined audit and two actual views, then clean closed (aaa03-fresh-close-1); host exit verified.
+No Unreal/Blender owner remains. Inspect processes before next launch.
+No PIE/input operation active. All receipts below D:/SeaplaneVR-Authoring/new-island.
 
-**V2 source candidate:** massing-v002/DriftwoodCove_Massing.blend SHA256
+**Current V2 source:** massing-v002/DriftwoodCove_Massing.blend SHA256
 `8a599c4ea098eea7d3989ef2d4b3afe0a2b3ab55c3210aef08524237fc474779`,126272triangles,
-17manifold meshes, four source views inspected. Rounded headlands improve entrance;
+17manifold meshes, four source/four matched native views inspected. Rounded headlands improve entrance;
 columns/ribbons still need geological refinement. Source/native namespace Massing_V2.
 Read [massing reviews](../audits/new-island/2026-09-13-aaa-baseline/massing-reviews.md).
 
 **Current saved art intermediate:** map SHA256
-`666859bc62748a113254d50d35e5e9fda942a2a4bb0eba30588b3e505799868c`, 17 terrain bindings
-Massing_V1 plus unchanged jetty (18actors). Source massing-v001/DriftwoodCove_Massing.blend
-SHA `e2bb65cb27b3428bc4448a1c85e1287ee562b5bf8cd46c3434ec59de0141d473`, 64064triangles,
-32066vertices, manifold solids. Exact native coordinate error0; 16cliff contact controls
-max0.001317cm, 23depth samples and4route sweeps PASS. Jetty hinge/drum controls retained.
-529home actor records/1697home package bytes unchanged. Four source/four matched native views
-inspected. art-native/aaa02-import-pilot-1, aaa02-import-all-1, aaa02-replace-1,
-aaa02-massing1-save-1; native/aaa02-massing1-close-1. V001 fresh reopen PASS16948,
-art-native/aaa02-massing1-fresh-1, identical map SHA and protection checks.
-Original accepted map copied to aaa02-replace-1/L_IslandJourney_V1-before.umap before mutation.
+`a1a8f5f304aa504ffce4f048e6f45561168fc9c63b39067c316d6f71cefeb170`, 17 Massing_V2 terrain
+bindings plus unchanged jetty (18actors),32surface overrides/two island-specific instances
+in Surface_V1. Home material parents/textures untouched. Native source coordinate error0;
+16cliff contact controls max0.000804cm,23depth samples and4route sweeps PASS. Jetty hinge
+10.9498cm above ground, nearest barrel70.8035cm above seabed;16contact checks PASS.
+529home actor records/1697home package bytes unchanged. Native receipts aaa02-v2-import-all-1,
+aaa02-v2-replace-1,aaa02-v2-save-1,aaa03-surface-preview-1,aaa03-surface-save-1.
+Three actual surface views inspected: more limestone detail but still regular bands/columns
+and bare brown/speckled ridge. Surface shader stats1800/1982instructions,9/12samplers are not
+frame timings. Log has engine CustomDepthWorldUnits/SM5 debug-shader X8000 compile failures;
+no island material compile failure reported. Fresh combined reopen PASS23004 at
+art-native/aaa03-surface-fresh-1: identical map SHA,32bindings and all protection/contact
+checks retained. Two fresh actual views inspected (aaa03-fresh-whole-island-1/inner-wall-1).
+
+**Art rollback:** V2 before surface mapSHA f8c551f80f0ffd33a4463bae638929629dad27a5f1924f6a3b613d29feff0583;
+V1 saved mapSHA666859bc62748a113254d50d35e5e9fda942a2a4bb0eba30588b3e505799868c, fresh16948PASS.
+V1 source e2bb65cb27b3428bc4448a1c85e1287ee562b5bf8cd46c3434ec59de0141d473/64064triangles.
+Before-map copies in art-native/aaa02-replace-1 (accepted foundation) and aaa02-v2-replace-1 (V1).
+Pipeline selects V2 candidate/V1 previous; do not re-run REPLACE on already-placed V2.
 
 **Saved foundation:** `/Game/SeaplaneVR/Maps/L_IslandJourney_V1`, map SHA256
 `692a277c310ba06ed732df2c846cc74e3c15842b694c772402b5abb0b83f7308`.
@@ -104,9 +115,10 @@ Original map rollback in D:/SeaplaneVR-Authoring/new-island/rollback. Shared sea
 Z=0, extent+/-10km; runtime currently flat-water service. Do not duplicate global providers
 or replace home lighting/water for the new lagoon without regression evidence.
 
-**Git/work preservation:** commits29d79b6a(blockout),6a082f37(first flight/placement2).
-Jetty source/native/runtime/test and subsequent review tools remain scoped working changes
-at this handoff; inspect and preserve them before further edits. Do not stage/revert the
+**Git/work preservation:** commits29d79b6a(blockout),6a082f37(first flight/placement2),
+b245c652(jetty foundation/runtime/test, AAA baseline, V1/V2 source/assets and saved V1 map).
+Current checkpoint adds saved V2/surfaces/fresh evidence. Existing flight review changes
+remain preserved separately. Do not stage/revert the
 pre-existing continuous_cliff_native.json, lagoon_flight_review.py, verify_eastern_cliff_native.py,
 Unreal FileOpenOrder logs, or unrelated untracked art. Current task owns new_island* files,
 jetty source/native folder, new Environment C++ actor/pose/test, map addition and these docs.

@@ -33,6 +33,58 @@ def surface_inspect(N,out):
     return dict(result='SURFACE_INSPECT_PASS',materials=[{k:v for k,v in row.items() if k!='nodes'} for row in rows],scope='Read-only existing home material inspection; no assets or bindings changed')
 
 
+def surface(N,mode,out):
+    U=N.U;E=U.MaterialEditingLibrary
+    N.clean_world(mode=='PREVIEW' or mode=='AUDIT')
+    p=json.loads((ROOT/'scripts/game/new_island_massing_v2.json').read_text())
+    settings=json.loads((ROOT/'scripts/game/new_island_surfaces.json').read_text())
+    inspected=json.loads(Path(settings['inspection_receipt']).read_text())
+    N.verify_destination(p);N.preserve_home(p,True)
+    targets={}
+    for role,row in settings['materials'].items():
+        source=U.load_asset(row['source'])
+        if not isinstance(source,U.MaterialInstanceConstant):raise RuntimeError('Inspected source instance required')
+        expected=next((r for r in inspected if r['instance']==source.get_path_name()),None)
+        if not expected or source.get_editor_property('parent').get_path_name()!=expected['parent']:
+            raise RuntimeError('Material parent changed since inspection')
+        path=settings['native_directory']+'/'+row['name']
+        mi=U.load_asset(path) if U.EditorAssetLibrary.does_asset_exist(path) else None
+        if mi is None and mode=='PREVIEW':
+            mi=U.EditorAssetLibrary.duplicate_asset(source.get_path_name(),path)
+            if not mi:raise RuntimeError('Destination material instance copy failed')
+            U.EditorAssetLibrary.set_metadata_tag(mi,'SeaplaneVR.IslandId','island_02')
+            U.EditorAssetLibrary.set_metadata_tag(mi,'SeaplaneVR.SourceMaterial',source.get_path_name())
+            E.update_material_instance(mi)
+            if not U.EditorAssetLibrary.save_loaded_asset(mi,False):raise RuntimeError('Destination material save failed')
+        if not mi or U.EditorAssetLibrary.get_metadata_tag(mi,'SeaplaneVR.SourceMaterial')!=source.get_path_name():
+            raise RuntimeError('Destination material provenance differs')
+        targets[role]=mi
+    actors=[a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if p['actor_tag'] in [str(t) for t in a.tags]]
+    records=[]
+    for a in actors:
+        component=a.static_mesh_component
+        for i,slot in enumerate(component.static_mesh.get_editor_property('static_materials')):
+            slot_name=str(slot.get_editor_property('material_slot_name')).lower()
+            matches=[role for role in targets if slot_name.endswith(role)]
+            if not matches:continue
+            if len(matches)!=1:raise RuntimeError('Ambiguous source surface role')
+            target=targets[matches[0]];before=component.get_material(i)
+            if mode=='PREVIEW':component.set_material(i,target)
+            if component.get_material(i)!=target:raise RuntimeError('Incomplete surface binding')
+            records.append(dict(actor=a.get_path_name(),slot=i,role=matches[0],before=before.get_path_name(),after=target.get_path_name()))
+    if len(records)!=32:raise RuntimeError('Expected two roles on sixteen cliff sectors')
+    N.write(out/'surface-bindings.json',records)
+    preserved,_=N.preserve_home(p,True)
+    if mode in ('SAVE','AUDIT'):
+        checks=massing(N,'CHECK',out)
+        if mode=='SAVE' and not U.get_editor_subsystem(U.LevelEditorSubsystem).save_current_level():raise RuntimeError('Surface map save failed')
+        N.clean_world();N.write(out/'packages.json',N.packages())
+        return dict(result='SURFACE_'+mode+'_PASS',preservation=preserved,checks=checks,bindings=len(records),
+                    map_sha256=N.sha(ROOT/'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'))
+    return dict(result='SURFACE_PREVIEW_UNSAVED',preservation=preserved,bindings=len(records),
+                scope='Destination-only limestone instances. Inspect fresh pixels; no visual/performance acceptance implied.')
+
+
 def massing(N, mode, out):
     U = N.U
     world = N.clean_world(mode not in ('CHECK','SAVE'))
@@ -102,7 +154,7 @@ def main(mode, run_id):
     views = json.loads(views_path.read_text())['views']
     name = mode.removeprefix('VIEW_').lower()
     massing_mode = mode.removeprefix('MASSING_') if mode.startswith('MASSING_') else None
-    if ((not mode.startswith('VIEW_') or name not in views) and massing_mode not in ('IMPORT_PILOT','IMPORT','REPLACE','CHECK','SAVE','AUDIT') and mode!='SURFACE_INSPECT') or not re.fullmatch(r'[a-z0-9-]{1,70}', run_id):
+    if ((not mode.startswith('VIEW_') or name not in views) and massing_mode not in ('IMPORT_PILOT','IMPORT','REPLACE','CHECK','SAVE','AUDIT') and mode not in ('SURFACE_INSPECT','SURFACE_PREVIEW','SURFACE_SAVE','SURFACE_AUDIT')) or not re.fullmatch(r'[a-z0-9-]{1,70}', run_id):
         raise ValueError('Declared bounded art view required')
     out = Path('D:/SeaplaneVR-Authoring/new-island/art-native') / run_id
     out.mkdir(parents=True, exist_ok=False)
@@ -110,6 +162,10 @@ def main(mode, run_id):
     try:
         if mode=='SURFACE_INSPECT':
             record.update(surface_inspect(N,out))
+            N.write(out / 'result.json',record)
+            return json.dumps(record)
+        if mode in ('SURFACE_PREVIEW','SURFACE_SAVE','SURFACE_AUDIT'):
+            record.update(surface(N,mode[8:],out))
             N.write(out / 'result.json',record)
             return json.dumps(record)
         if massing_mode:

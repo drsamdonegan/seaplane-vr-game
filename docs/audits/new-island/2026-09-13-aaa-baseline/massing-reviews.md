@@ -44,5 +44,48 @@ Saved/reopened clean, exact array readback; four source previews inspected. Head
 is substantially better, inner faces now have breaks but still vertical columns/ribbons.
 Geological relief needs further art; do not claim photo-real surfaces.
 
-Next: fresh V1 native audit, import candidate into Massing_V2, preserve route/jetty, judge
-matched native views and save only if it is a useful improvement. GAME-STATE owns progress.
+V1 fresh audit PASS16948, identical saved hash. V2 full native import PASS17meshes, coordinate
+error0cm. Replaced17existing terrain bindings;16cliff controls max0.000804cm,23depth samples,
+4route sweeps, jetty support/contact checks PASS. Four matched actual native views inspected.
+Rounded entrance is a useful improvement; column-like walls and long ledges remain unfinished.
+V2 saved at art-native/aaa02-v2-save-1, map SHA256
+`f8c551f80f0ffd33a4463bae638929629dad27a5f1924f6a3b613d29feff0583`.
+The V1 before-map is retained in art-native/aaa02-v2-replace-1.
+
+## First limestone surface prototype
+
+Read-only native material inspection `aaa03-material-survey-1` preceded copies. Reused the
+existing world-space CliffMaterialCost_V1 cliff and plateau instances through two island-only
+copies in `/Game/SeaplaneVR/Islands/Island02/Surface_V1`, then32component material overrides
+on16sectors. Existing parents/textures/home bindings untouched. No aircraft/water/light changes.
+Recorded graph costs1800/1982pixel instructions and9/12samplers are shader statistics, not
+runtime or headset performance measurements. This material is a prototype, not an optimized
+AAA delivery.
+
+Three actual matched native views inspected (aaa03-whole-island-1, inner-wall-1,
+jetty-float-height-1): limestone surface reads, but repetitive horizontal lines, column-like
+geometry and brown/speckled bare ridge remain. Clear lagoon water, canopy and shore detail
+are still missing. Next substantive art pass must repair geology/relief, not just tint it.
+
+Explicit `aaa03-surface-save-1` PASS32bindings, complete terrain/jetty/protection checks;
+map SHA256 `a1a8f5f304aa504ffce4f048e6f45561168fc9c63b39067c316d6f71cefeb170`.
+Editor16948 clean closed. Fresh combined reopen23004 PASS (`aaa03-surface-fresh-1`), identical
+map hash and32bindings, geometry/contact/protection checks retained. Two fresh actual views
+inspected: whole island and inner wall. Clean close23004 requested after verification.
+
+Capture log reported an Unreal engine diagnostic material compile failure:
+`/Engine/BufferVisualization/CustomDepthWorldUnits`, PCD3D_SM5 FDebugViewModePS, D3D11 X8000
+uninitialized temporary-register bytecode. It is the only material path in the failed-compile
+messages; no island material compile failure reported. Lit captures were inspected normally.
+This is not a zero-warning log or an engine/compiler fix. Preserve the log with evidence.
+
+## Next geology investigation
+
+The project already contains CC0 Poly Haven `cliff_side` data with local provenance and
+displacement SHA256 `5862340f3ac119c715e857ad858aaf2cdc10b7a8c4573c62ccb127c0e84a10d4`.
+`scripts/game/author_cliff_bedding.py` demonstrates bounded source-face replacement and
+sampling that field; it belongs to the old home work and must not be run unchanged on home.
+Use a new island-only revision if adapting it. Replace regular ribbons/columns with irregular
+sedimentary relief, ledges and weathered breaks at three scales. Preserve real source/native
+collision and exact shore/jetty supports. Verify geometry in actual views before declaring a
+stage pass. The wooded rim remains a critical later stage, not optional dressing.

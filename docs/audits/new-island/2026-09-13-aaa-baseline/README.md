@@ -56,3 +56,13 @@ Do not change aircraft, shared water, global lighting, home actors or home packa
 
 AAA-01 baseline/brief is established. AAA-02 must be judged in fresh native pixels, with
 neutral material and lit comparisons, before a stage pass. No motion/performance claim yet.
+
+## Saved continuation
+
+[Massing reviews](massing-reviews.md) records two source/native revisions, the limestone
+surface prototype, fresh combined audit and unresolved art defects. [Evidence archive](evidence.zip)
+contains140hashed receipts/images/logs including source MCP responses, native collision/
+preservation/save/reopen evidence and actual PNG comparisons. ZIP integrity and every listed
+file SHA256 verified. Archive size33668084bytes; SHA256
+`44fd26fe9a3a3c7dd1c5b01635d2c56f37bb4489e0c01c055721112dcb08c65f`.
+All owned Unreal/Blender processes are closed. NI-AAA remains active; this is an art checkpoint.
