@@ -64,15 +64,26 @@ def main(view='broadleaf', config_path=None):
         else:
             index = {'broadleaf': 0, 'rim': 1, 'small': 2}[view]
             variant = cfg['variants'][index]
-            old_path = ROOT / placement['tree_source']
-            assert hashlib.sha256(old_path.read_bytes()).hexdigest() == placement['tree_source_sha256']
+            candidate = bpy.data.objects[variant['name']]
+            old_path = ROOT / cfg.get('comparison_source_blend', placement['tree_source'])
+            old_hash = cfg.get('comparison_source_sha256', placement['tree_source_sha256'])
+            old_name = variant['name'] if cfg.get('comparison_source_blend') else variant['replaces']
+            assert hashlib.sha256(old_path.read_bytes()).hexdigest() == old_hash
             with bpy.data.libraries.load(str(old_path), link=False) as (available, selected):
-                assert variant['replaces'] in available.objects
-                selected.objects = [variant['replaces']]
+                assert old_name in available.objects
+                selected.objects = [old_name]
             old = selected.objects[0]
             scene.collection.objects.link(old)
-            objects = [old, bpy.data.objects[variant['name']]]
-            labels = ['CURRENT | canopy geometry', 'PROTOTYPE | textured fine leaves']
+            if cfg.get('comparison_atlas_directory'):
+                mat = old.data.materials[1].copy()
+                old.data.materials[1] = mat
+                for node in mat.node_tree.nodes:
+                    if node.type == 'TEX_IMAGE' and node.image:
+                        basename = Path(bpy.path.abspath(node.image.filepath)).name
+                        if basename in ('LeafCluster_ALBEDO.png', 'LeafCluster_NORMAL.png'):
+                            node.image = bpy.data.images.load(str(ROOT/cfg['comparison_atlas_directory']/basename), check_existing=True)
+            objects = [old, candidate]
+            labels = cfg.get('comparison_labels', ['CURRENT | canopy geometry', 'PROTOTYPE | textured fine leaves'])
             offsets = [-4.5, 4.5]
             ortho = 18
         for obj, x in zip(objects, offsets):

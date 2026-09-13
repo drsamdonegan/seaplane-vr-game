@@ -82,6 +82,20 @@ def append_wood(data, mesh):
             [tuple(mesh.uv_layers.active.data[i].uv) for i in face.loop_indices], 0)
 
 
+def role_signature(mesh, role, include_normals=True):
+    """Hash actual triangle-corner position/normal/UV data for an unchanged role."""
+    import hashlib
+    mesh.calc_loop_triangles()
+    values = []
+    for tri in mesh.loop_triangles:
+        if tri.material_index == role:
+            for vertex, loop in zip(tri.vertices, tri.loops):
+                values.append([*mesh.vertices[vertex].co,
+                               *(mesh.corner_normals[loop].vector if include_normals else []),
+                               *mesh.uv_layers.active.data[loop].uv])
+    return hashlib.sha256(np.asarray(values, dtype=np.float32).tobytes()).hexdigest()
+
+
 def frame(normal, angle=0):
     n = Vector(normal).normalized()
     u = n.cross(Vector((0, 0, 1)) if abs(n.z) < .9 else Vector((0, 1, 0))).normalized()
@@ -89,7 +103,7 @@ def frame(normal, angle=0):
     return np.array(u), np.array(n.cross(u).normalized()), np.array(n)
 
 
-def card(data, lobe, normal, angle, tile, bend):
+def card(data, lobe, normal, angle, tile, bend, normal_lift=None):
     u, v, n = frame(normal, angle)
     center, radius = lobe['center'], lobe['radius']
     count = 8
@@ -97,7 +111,13 @@ def card(data, lobe, normal, angle, tile, bend):
     ring = np.array([[math.cos(i*math.tau/count), math.sin(i*math.tau/count)] for i in range(count)])
     directions = ring[:, 0, None]*u + ring[:, 1, None]*v
     xyz = np.vstack([center+n*bend, center+directions*radius])
-    normals = np.vstack([n, n+directions*bend]) / radius
+    if normal_lift is None:
+        normals = np.vstack([n, n+directions*bend]) / radius
+    else:
+        # All crossing cards share one outward/upward normal field. This changes
+        # shading only; card positions, UVs and atlas detail remain unchanged.
+        normals = (xyz-center)/radius + np.array([0,0,normal_lift])
+        normals /= radius
     normals /= np.linalg.norm(normals, axis=1)[:, None]
     uv_center = np.array([tile%2*.5+.25, tile//2*.5+.25])
     uv = np.vstack([uv_center, uv_center+ring*.235])
@@ -138,6 +158,18 @@ def main(config_path=None):
     start = ROOT/cfg['start_blend'] if 'start_blend' in cfg else out/'LeafClusterAtlasSource.blend'
     assert Path(bpy.data.filepath).resolve() == start.resolve() and not bpy.data.is_dirty
     assert A.sha(start) == cfg.get('start_sha256', atlas_manifest['atlas_source_sha256'])
+    unchanged = {}
+    unchanged_geometry = {}
+    if cfg.get('compare_unchanged_roles'):
+        for obj in bpy.data.objects:
+            if obj.type == 'MESH' and obj.get('island_feature') == 'island_02':
+                unchanged[obj.name] = {role:role_signature(obj.data,role) for role in cfg['compare_unchanged_roles']}
+        assert len(unchanged) == 4
+    if cfg.get('compare_unchanged_geometry_roles'):
+        for obj in bpy.data.objects:
+            if obj.type == 'MESH' and obj.get('island_feature') == 'island_02':
+                unchanged_geometry[obj.name] = {role:role_signature(obj.data,role,False) for role in cfg['compare_unchanged_geometry_roles']}
+        assert len(unchanged_geometry) == 4
     assert A.sha(atlas_out/'LeafClusterAtlasSource.blend') == atlas_manifest['atlas_source_sha256']
     assert cfg.get('atlas_recipe_sha256', A.sha(config_path)) == atlas_manifest['recipe_sha256']
     if out != atlas_out:
@@ -195,7 +227,7 @@ def main(config_path=None):
     for lobe in canopy:
         # Outermost lobes stay within the established route envelope, including
         # the added individual leaves. Interior lobes can merge more naturally.
-        available = np.minimum(high-lobe['center'], lobe['center']-low)-crown['fine_leaf_length_m']*.5
+        available = np.minimum(high-lobe['center'], lobe['center']-low)-crown.get('lobe_boundary_margin_m',crown['fine_leaf_length_m']*.5)
         lobe['radius'] = np.minimum(lobe['radius']*crown.get('lobe_growth',1), np.maximum(available,.01))
     made, rows = [], []
     golden = math.pi*(3-math.sqrt(5))
@@ -217,7 +249,7 @@ def main(config_path=None):
             for k in range(count):
                 z = 1-2*(k+.5)/count
                 direction = [math.sqrt(1-z*z)*math.cos(k*golden+j), math.sqrt(1-z*z)*math.sin(k*golden+j), z]
-                card(data, lobe, direction, j*golden+k*1.11, (j+k)%4, crown['card_bend_m'][lod])
+                card(data, lobe, direction, j*golden+k*1.11, (j+k)%4, crown['card_bend_m'][lod],crown.get('card_normal_lift'))
             for k in range(crown['fine_leaves_per_lobe'][lod]):
                 count = crown['fine_leaves_per_lobe'][lod]
                 z = 1-2*(k+.5)/count
@@ -238,6 +270,12 @@ def main(config_path=None):
         obj['source_prototype'] = variant['replaces']
         obj['lod'] = lod
         mesh = obj.data
+        unchanged_proof = {role:role_signature(mesh,role) for role in cfg.get('compare_unchanged_roles', [])}
+        if unchanged:
+            assert unchanged_proof == unchanged[name], (name, 'Protected core/wood geometry changed')
+        geometry_proof = {role:role_signature(mesh,role,False) for role in cfg.get('compare_unchanged_geometry_roles', [])}
+        if unchanged_geometry:
+            assert geometry_proof == unchanged_geometry[name], (name, 'Protected card geometry/UV changed')
         triangles = np.asarray([tuple(t.vertices) for t in mesh.loop_triangles])
         xyz = np.asarray([tuple(v.co) for v in mesh.vertices])
         double_area = np.linalg.norm(np.cross(xyz[triangles[:,1]]-xyz[triangles[:,0]], xyz[triangles[:,2]]-xyz[triangles[:,0]]),axis=1)
@@ -249,7 +287,8 @@ def main(config_path=None):
             lobes=len(canopy), cards=len(canopy)*crown['core_cards_per_lobe'][lod],
             fine_leaves=len(canopy)*crown['fine_leaves_per_lobe'][lod],
             bounds_unreal_cm=[native.min(0).tolist(), native.max(0).tolist()], allowed_bounds_cm=allowed.tolist(),
-            zero_normals=0, zero_area_triangles=0, materials=[m.name for m in materials]))
+            zero_normals=0, zero_area_triangles=0, materials=[m.name for m in materials],
+            unchanged_roles=unchanged_proof, unchanged_geometry_roles=geometry_proof))
         made.append(obj)
     for obj in list(bpy.data.objects):
         if obj not in made:

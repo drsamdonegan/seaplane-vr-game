@@ -22,7 +22,49 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Active work / AAA-05:** V4 leaf-scale experiment archived, useful finer atlas but
+**Active work / AAA-05:** V5/V6 studies archived. No Blender/Unreal/game, callback or
+unsaved source work remains. V5 smaller near leaves passed source/native checks but made
+only a small visual improvement. V6 shared card normals made the planar shading patches
+more conspicuous in actual source renders and is REJECTED before export/native import.
+Use V5 as the next parent, not V6. Saved production remains Water_V3/V11/Canopy_V2,
+with the compact260x254m island, enclosed lagoon, navigable rock arch and barrel jetty.
+
+**Next action:** author V7 smaller staggered foliage sprays inside the existing crown
+lobes using V5 plus the V4 atlas. Replace the large intersecting whole-lobe cards;
+preserve trunk/branch/individual-leaf signatures and existing root/route bounds. Use
+stable nested spray positions across LODs. Inspect actual source views, then native if
+useful. Do not repeat leaf-size or normal-only trials unchanged. Full-scene movement,
+varied population and measured cost remain required before retained canopy rollout.
+
+[Crown-shading audit](../audits/new-island/2026-09-14-crown-shading/README.md) retains58
+payloads+manifest,15283366bytes, raw.zip SHA256
+1c5af2ce40d0dd1da5962a4027908525f2cfa49dd5217c509f7e347e0e86996e.
+All payload hashes and CRC verified. V6 source SHA256
+7b66b06a5b54c00a8c0234b9044c2d42661f1f2a9a719687d4e53765e5bae27d;
+all geometry/UV and other role normals exact V5, four LODs19128/9013/5585/4477triangles.
+Source views broadleaf/lods inspected; no V6 FBX/native asset exists. Blender24248 and
+Unreal20824 host exits verified. All14V3/V4 packages and map4957c817... unchanged.
+Earlier V4 checkpoint3dde86d6, V3 checkpoint72334277. V5/V6 checkpoint follows this update.
+
+**V5 near-leaf experiment completed:** halved individual near leaves0.14to0.07m with
+lobe_boundary_margin_m0.07 to keep core radii fixed. Source leaf-clusters-v005/
+DriftwoodCove_LeafClusters.blend SHA256
+bc84be54a136b891a0507568952fa95856d6f85d63965c4d993fc7a13d493a2e.
+Source and four native LODs pass full position/UV/normal checks. Core/wood/branch hashes
+exact V3. Export-1; native LeafClusters_V5 one mesh/four copied V4 materials, V4 textures
+reused. Configs new_island_leaf_clusters_v5.json, _preview_v5.json, _export_v5.json,
+_native_v5.json. Source renders viewed. Native INSPECT/IMPORT and host normal checks pass
+under20824; two-frame isolated V4/V5 close comparison restored29.43467s, STATUS inactive,
+all822 original plants/scene restored. Actual comparison shows only small detail change;
+large flat shading patches and rounded clumps remain, motivating V6 shared normals.
+No rollout/cost/fresh-editor/motion/played/package or AAA claim. Saved production remains
+Water_V3/V11/Canopy_V2.529home records/1697original package hashes/41island actors preserved.
+ControlD:/SeaplaneVR-Authoring/new-island/aaa05-leaf-clusters-v005; native runs
+art-native/aaa05-clusters-v5-*; editor gates/new-island/aaa05-clusters-v5-editor-1.
+First editor launch hit owner guard immediately after Blender14516 stopped; a fresh
+CIM/listener check found no live owner/ports and a new launch succeeded. No overlap occurred.
+
+**Previous V4 leaf-scale experiment:** archived, useful finer atlas but
 UNASSIGNED. [Leaf-scale audit](../audits/new-island/2026-09-14-leaf-scale/README.md).
 Blender4508 and Unreal16408 clean closed; host exits verified. Unreal exceeded the first
 10-second exit wait then exited normally. No editor/GPU owner, callback or unsaved work.
@@ -51,12 +93,7 @@ every hash/CRC verified. ControlD:/SeaplaneVR-Authoring/new-island/aaa05-leaf-cl
 art-native/aaa05-clusters-v4-*; editor gates/new-island/aaa05-clusters-v4-editor-1.
 V3 checkpoint committed72334277. No rollout,cost,fresh-editor,played/package or AAA claim.
 
-**Next action:** author V5 with near individual leaf length0.07m instead of0.14m, retaining
-V4 atlas and V3 core cards, lobe radii, branch/trunk geometry, tint and root/bounds. Add an
-explicit0.07m lobe boundary margin (V3 value) so halving leaf size does not silently enlarge
-the core cards. Use V3 saved tree as clean start and V4 atlas manifest hash. Compare source
-and then native V4/V5 close views; break up the rounded clumps in a separate subsequent
-shape revision. Expand qualified variants and inspect motion/cost before any rollout.
+V4 near-leaf refinement completed as V5 above; follow the current next action.
 
 **Previous dense leaf-cluster V3 pilot:** archived, PROMISING BUT UNASSIGNED.
 [Leaf-cluster audit](../audits/new-island/2026-09-14-leaf-clusters/README.md).

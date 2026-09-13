@@ -14,6 +14,15 @@ def prepare_textures(N, cfg, out):
         if N.sha(source) != digest:
             raise RuntimeError('Baked leaf map changed: ' + filename)
         name = 'T_Island02_LeafCluster_' + role
+        if settings.get('reuse_texture_directory'):
+            path = settings['reuse_texture_directory'] + '/' + name
+            tex = U.load_asset(path)
+            file = N.module('new_island_tree_native').package_file(path)
+            if not isinstance(tex, U.Texture2D) or N.sha(file) != settings['reuse_texture_hashes'][role]:
+                raise RuntimeError('Pinned source texture differs: ' + path)
+            textures[role] = tex
+            rows.append(dict(role=role, path=tex.get_path_name(), source_sha256=digest, reused=True))
+            continue
         task = U.AssetImportTask()
         task.filename = str(source)
         task.destination_path = cfg['native_directory']
@@ -51,6 +60,8 @@ def prepare_textures(N, cfg, out):
 def configure_material(N, cfg, role, mat, textures, out):
     U, E = N.U, N.U.MaterialEditingLibrary
     p = cfg['leaf_cluster_materials']
+    if p.get('preserve_material_graphs'):
+        return
     if role == 'ClusterBark':
         return
     original = {}
@@ -126,7 +137,7 @@ def verify(N, cfg, out):
                          samplers=int(stats.get_editor_property('num_samplers')),
                          pixel_instructions=int(stats.get_editor_property('num_pixel_shader_instructions'))))
     for role in ('Base', 'Normal'):
-        tex = U.load_asset(cfg['native_directory'] + '/T_Island02_LeafCluster_' + role)
+        tex = U.load_asset(p.get('reuse_texture_directory',cfg['native_directory']) + '/T_Island02_LeafCluster_' + role)
         expected = dict(srgb=role=='Base', flip_green_channel=role=='Normal', virtual_texture_streaming=False,
                         compression_settings=U.TextureCompressionSettings.TC_NORMALMAP if role=='Normal' else U.TextureCompressionSettings.TC_DEFAULT)
         if any(tex.get_editor_property(k) != v for k,v in expected.items()):
