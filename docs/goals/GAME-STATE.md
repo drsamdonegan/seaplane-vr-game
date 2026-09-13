@@ -1,7 +1,7 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — AAA environment queue
 
-Updated2026-09-13. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
+Updated2026-09-14. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -22,15 +22,41 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current stage:** AAA-02 reopened for NI-D08 compact island and arch. Compact V7 source and
-native map are saved and fresh-reopen verified; Surface V2 and Lagoon_V1 retained.
-Compact canopy V2 source is now saved; native placement remains. Eight actual Unreal
+**Current stage:** Compact V7 + arch and AAA-05 canopy V2 are saved/fresh verified in Unreal.
+Surface V2 and Lagoon_V1 retained. Continue integrated lagoon/beach quality. Eight actual Unreal
 baseline views inspected; final-approach is explicitly a static camera proxy, not a played
 cockpit capture. All seven originals reinspected. [Baseline and defect ledger](../audits/new-island/2026-09-13-aaa-baseline/README.md).
 No final AAA appearance approval claimed.
 
-**Exact next action:** implement/verify island-only native HISM placement for canopy V2.
-Blender17040 holds the clean saved source after four Workbench previews; whole/entrance inspected.
+**Exact next action:** AAA-04/06 reference refinement on the compact lagoon: assess the
+actual water/shore material graphs and V7 bathymetry, then develop a broader irregular pale
+beach at the jetty and more readable turquoise shallows while keeping the6m channel,
+arch/return/turning envelopes and full-size jetty support. Current floor depth is retained
+from the much larger V5 layout;19centreline controls range16.28m to>60mclear, and the
+waterline shows a thin bright band/deep dark centre. Diagnose from existing graph receipts
+and fresh views before choosing geometry or material changes; keep shared home water intact.
+Canopy is present now, so assess remaining rock, leaf and water defects together. Retain
+the compact shape/real arch and correct any new dry terrain/tree support relationships in
+the same versioned change. Reprojection is required by the canopy helper if terrain source
+changes; do not disable that check. Hero foliage, beach/camp/jetty detail, moving/performance
+and a verified current package remain. Do not restart old flight-pilot prerequisites.
+
+**Canopy V2 checkpoint:** Native preflight-2, placement and
+CANOPY_SAVE passed9788:822poses/ground controls max0.005567cm,21HISM groups,4copied materials,
+all-LOD component bounds and spatial-query inventory. Saved mapSHA
+3617af8ff316a6863384bfc2af4c40734c2c5679088a648c5a236eb7c5388361. All69surface/shore
+overrides,105cliff/arch contacts,19depths,7route/turn sweeps,16jetty contacts and529home/
+1697package checks retained. Exact40owned actors=18terrain+1jetty+21canopy.
+Whole/overhead/entrance native views inspected; wooded silhouette improves enclosure but
+coarse leaf clusters, exposed soil gaps, thin uniform beach and dark lagoon centre remain.
+The existing C++ home
+foliage audit is restricted to frozen home actor tags/counts and must NOT be used by changing
+tags or relaxing those checks. Preflight-1 found NumBuiltInstances is not exposed to Python;
+no mutation happened. Native public bounds/spatial queries passed preflight-2 (274/274 on an
+existing component). Island verification checks each pose/ground/material and all-LOD
+aggregate bounds/spatial inventory using the safe populate_hism function. Internal tree
+build counters are not claimed; actual moving/LOD/performance checks remain.
+Blender17040 clean saved source after four Workbench previews; whole/entrance inspected.
 author_new_island_canopy_v2.py passed with822plants (233large/589small),21prototypes;
 sourceSHA16cd96b5eb53f85515b22d630afa93453301509340272486fd847eb8b9629039.
 request/result aaa05-canopy-v2-author in D evidence root. Recipe new_island_canopy_v2.json,
@@ -38,7 +64,7 @@ terrain V7, source canopy-v002,21measured prototypes. XYsampling centredY161.16,
 6.5–12m trees and2.2–4.5m small trees, dense varied placement with protected taxi/turn/jetty
 volumes. Saved/fresh pose readback passed. Composition has wooded rim and ledge growth but
 prototype leaf clusters look coarse; native composition/material review and later tree quality
-work remain. No native canopy actors yet. V1 remains parked.
+work remain. V1 remains parked; only V2 is placed.
 Pipeline candidate=new_island_massing_v7.json, previous=V5; lagoon config also V7. Source
 MASSING_SOURCE_PASS: massing-v007/DriftwoodCove_Massing.blend SHA
 17c7613e9e135454d7c24a13c0d43324f20b3f6ac072958e6c57fef88a05d867,18manifold meshes,
@@ -62,10 +88,16 @@ uniform beach strip, dark centre/abrupt water colour boundaries and rock repetit
 These static checks are not played/moving approval. [Compact checkpoint](../audits/new-island/2026-09-13-compact-arch/README.md).
 Fresh combined audit PASS20296 retained exact map hash,69material overrides and all geometry,
 route/turn/jetty/home checks. Archive107files SHAac1a753a3435177611f0b1c8ee239ea192727cacb3f828ccf3736b75683533a7.
-Preserve17terrain actor identities, jetty dimensions/anchor and all home records. After
-native compact layout review, reproject canopy and continue integrated reference quality.
+Compact source/native/reference checkpoint committed144c5109. Fresh CANOPY_AUDIT PASS9428
+retained mapSHA3617af8ff316a6863384bfc2af4c40734c2c5679088a648c5a236eb7c5388361 and
+all canopy/terrain/material/contact/route/home checks. [Wooded-rim checkpoint](../audits/new-island/2026-09-14-wooded-rim/README.md).
+Canopy evidence archive: 74 files plus hash manifest, 15,664,844 bytes; SHA256
+3494db7ec91210053a2ff0ba228ad519b4fbcfa0c7449037778d8c4171bc5fe8. All member hashes/CRCs verified.
+Preserve the 17 retained terrain actor identities, added arch, jetty dimensions/anchor and
+all home records. Canopy V2 is already reprojected and placed; continue integrated quality
+from the exact next action above.
 
-**Parked AAA-05 preparation:** develop the dense varied wooded rim, retaining exposed rock
+**Historical AAA-05 preparation (superseded by the saved V2 checkpoint above):** develop the dense varied wooded rim, retaining exposed rock
 openings and broken canopy heights/edges. Refs4/7 reinspected; photos2/5/6 also guide rim and
 ledge growth. Native read-only aaa05-canopy-inspect-1 PASS3416 inspected70existingHISM
 prototypes/92groups/28057instances, including21CanopyNormals_V1 broadleaf/small-tree variants
@@ -92,15 +124,18 @@ Full close detail, moving/performance/package and user visual refinement remain.
 | AAA-02 | Limestone landforms, recessed lagoon, headlands and high point | COMPACT V7 + ARCH SAVED; REFINEMENT OPEN |
 | AAA-03 | Geological structure, fractured surfaces, weathering and contact | V7 + SURFACE V2 SAVED; REFINEMENT OPEN |
 | AAA-04 | Clear turquoise lagoon, seabed, shoreline and water integration | COMPACT V7 + LAGOON_V1 SAVED; REFINEMENT OPEN |
-| AAA-05 | Dense varied wooded rim and vegetation transitions | V2 SOURCE822PLANTS SAVED; NATIVE NEXT |
+| AAA-05 | Dense varied wooded rim and vegetation transitions | V2 SOURCE+NATIVE822PLANTS FRESH VERIFIED; DETAIL REFINEMENT OPEN |
 | AAA-06 | Beach, weathered barrel jetty and restrained camp detail | TODO |
 | AAA-07 | Lighting, atmosphere and integrated moving visual review | TODO |
 | AAA-08 | Optimization, regressions, fresh save/package and user refinement | TODO |
 
 **Ownership:** root / thread01a099e6-8286-7080-9e11-e1a188f77df7. Editor16524 saved V7 and
 clean closed; host exit verified. Fresh editor20296 passed ART_LAGOON_AUDIT and clean closed;
-host exit verified. Blender17040 now owns the clean saved compact canopy V2 source session.
-No MCP call in progress. Native map is saved/clean; no Unreal owner or PIE/input operation remains.
+host exit verified. Blender17040 clean saved canopy V2 inspected, owned PID/start matched,
+stopped and host exit verified. Editor9788 saved canopy V2 and clean closed; host exit was
+slower than10s, later verified (log normal LogExit). Fresh editor9428 passed canopy audit,
+clean closed and host exit verified. No Blender/Unreal owner, pending MCP or PIE/input
+operation remains. Inspect live processes before the next launch.
 Blender2868 clean V7 source inspected, owned PID/start checked, stopped and host exit verified.
 Parked source2182plants across
 21variants saved/readback PASS, SHA5c97cdd130ad56a7e19ba5ef976ab1c0af8d2105b072c2fec5acd3e9bc190797.

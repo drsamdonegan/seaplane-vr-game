@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main(N, mode, run_id):
+    if mode in ('PREFLIGHT','PLACE','CHECK','SAVE','AUDIT'):
+        return N.module('new_island_canopy_placement').main(N,mode,run_id)
     if mode != 'INSPECT' or not re.fullmatch(r'[a-z0-9-]{1,70}', run_id):
         raise ValueError('Declared read-only canopy inspection required')
     out = Path('D:/SeaplaneVR-Authoring/new-island/art-native')/run_id
