@@ -50,8 +50,8 @@ Do not repeat its unchanged comparisons or silently present those as final quali
 [Retained-crown audit](../audits/new-island/2026-09-14-retained-crown/README.md):411payloads
 plus manifest,366708793bytes, raw.zip SHA256
 d09680e9f12f8d7ae64b1052fb76672282bffe3beb87a739b8fe0f93f8659715.
-All payload hashes/CRC verified. Source, native bounds correction, map, helpers and audit
-are ready for the scoped commit following815951b9; preserve unrelated dirty work.
+All payload hashes/CRC verified. Source, native bounds correction, map, helpers and audit are committed in dba1a2d9
+(following815951b9). Preserve unrelated dirty work.
 
 Full-scene motion baseline-2 restored64frames/46.54250s, candidate-1 restored65/46.81562s.
 All822 visible, zero hidden groups; roughly2fps editor camera captures, not gameplay/stereo
