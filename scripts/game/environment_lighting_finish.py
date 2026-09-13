@@ -58,6 +58,10 @@ def verify_world(before,after,N,sun_path):
             if key in c:c[key][3:7]=old['components'][cp][key][3:7]
     N.C.equal(before,normal,'Only the global sun orientation may change')
 def main(mode,run_id):
+    if mode.startswith('LAGOONRIPPLE_'):
+        return module('_lagoon_ripple','scripts/game/cliff_material_finish.py').main(mode[len('LAGOONRIPPLE_'):],run_id,ROOT/'scripts/game/lagoon_ripple_balance.json')
+    if mode.startswith('LAGOONBERTH_'):
+        return module('_lagoon_berth','scripts/game/lagoon_berth_clearance.py').main(module('_lagoon_berth_controller','scripts/game/cliff_material_finish.py'),mode[len('LAGOONBERTH_'):],run_id)
     if mode.startswith('BEACH_PROFILE_'):
         return module('_beach_profile_native','scripts/game/beach_profile_native.py').main(module('_beach_profile_controller','scripts/game/cliff_material_finish.py'),mode[len('BEACH_PROFILE_'):],run_id)
     if mode.startswith('SHORE_CLUSTERS_'):
@@ -66,6 +70,8 @@ def main(mode,run_id):
         return module('_shore_contact_review','scripts/game/shore_contact_review.py').main(module('_shore_contact_controller','scripts/game/cliff_material_finish.py'),run_id)
     if mode.startswith('COSYPLAY_'):
         return module('_cosy_play','scripts/game/cosy_journey_play.py').main(mode[len('COSYPLAY_'):],run_id)
+    if mode.startswith('LAGOONFLIGHT_'):
+        return module('_lagoon_flight_review','scripts/game/lagoon_flight_review.py').main(mode[len('LAGOONFLIGHT_'):],run_id)
     if mode.startswith('CLIFF_BOUNCE_'):
         return module('_cliff_bounce_light','scripts/game/cliff_bounce_light.py').main(mode[len('CLIFF_BOUNCE_'):],run_id)
     if mode.startswith('JOINTED_CLIFF_MOTION_'):

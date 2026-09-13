@@ -1,0 +1,13 @@
+# Berth clearance and sheltered water — 2026-09-13
+
+The real production boarding review exposed a ramp/fuselage intersection: the step blocks at 2.137443 degrees against the current aircraft traversal collision. Native convex readback matches all 38 authored hulls. At five degrees the actual step, without sweep padding, penetrates forward fuselage hulls 23/24. The aircraft berth is now 25 cm farther from the pier; its geometry, anchors, controls, mooring logic and collision policy are unchanged. All other actor/component state is preserved.
+
+The unsaved layout passed native beach-to-pier walking, approach, ordinary boarding/calibration, full 90-degree ramp raise, full lower, normal exit, and return to the beach. A close pier/float contact and actual seated cockpit view were inspected. The failed original sweep and early input-release/calibration attempts remain in evidence. No collision exemption, forced ramp transform or flight-control bypass was used. This proves boarding and ramp operation, not taxi, flight or return mooring.
+
+Water now uses shorter irregular crossing wavelets (88, 67, 51, 39, 27 and 21 cm) with 0.55 legacy normal contribution. A first 0.2-only trial looked too smooth and was rejected. Current clear/teal/blue optical response, underwater dressing, shoreline foam, gentle shore waves and physical water displacement are preserved. All four selected and four fresh views were inspected, plus four of 46 sparse moving water-level samples. These are mono editor images, not continuous video or stereo evidence.
+
+Paired mono GPU deltas: beach −0.012/+0.124/−0.073 ms; water level +0.215/−0.078/+0.026 ms. No consistent additional cost or headset-budget claim. Both materials compiled and saved; fresh editor 21384 verifies all 1,698 saved packages and the exact scene, with no dirty packages or unbuilt light interactions. Cliffs remain user-accepted; PSVR2 testing is user-reported complete.
+
+`evidence.zip` preserves native receipts, before/rejected/selected/fresh captures, motion frames, source scripts, failed attempts and raw CSV measurements. `evidence.json` hashes every entry. Reproduce via serial `environment_lighting_finish` MCP modes `LAGOONBERTH_*` and `LAGOONRIPPLE_*` with their pinned profiles; restore the corresponding baseline before replaying authored mutations. Current combined persistence audit is `LAGOONRIPPLE_AUDIT`. The berth-only baseline predates the water save.
+
+Next: package the combined scene, verify both launchers, then actual departure/return and remaining environmental contacts. The overall AAA environment goal remains active.

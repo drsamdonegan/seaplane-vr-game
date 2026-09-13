@@ -1,5 +1,5 @@
 # Serial native water approach captures; sparse mono samples, not headset or continuous video proof.
-param([ValidateSet('shorewash1-motion-2','shorewash1-motion-1','ridge1-motion-1','depthwater1-motion-1','wavelets1-motion-1','cliff-material15-motion-1','scatter1-motion-1','surface1-motion-1','optics1-motion-1','froth2-motion-1','dressing2-motion-1','shallow5-motion-1','caustics1-motion-1','dressing1-motion-1','water-contact1-motion-1','sediment1-motion-1','bed2-motion-1','shallow2-motion-1','shallow3-motion-1','shallow4-motion-1','submerged-rock1-motion-1')][string]$RunId='shallow2-motion-1')
+param([ValidateSet('lagoonripple1-motion-1','shorewash1-motion-2','shorewash1-motion-1','ridge1-motion-1','depthwater1-motion-1','wavelets1-motion-1','cliff-material15-motion-1','scatter1-motion-1','surface1-motion-1','optics1-motion-1','froth2-motion-1','dressing2-motion-1','shallow5-motion-1','caustics1-motion-1','dressing1-motion-1','water-contact1-motion-1','sediment1-motion-1','bed2-motion-1','shallow2-motion-1','shallow3-motion-1','shallow4-motion-1','submerged-rock1-motion-1')][string]$RunId='shallow2-motion-1')
 $Tool='environment_lighting_finish'
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
@@ -77,6 +77,12 @@ if($profile.native_evidence_storage_root){$dest=Join-Path $profile.native_eviden
 if($RunId -eq 'shallow5-motion-1'){
     $profile=Get-Content -LiteralPath (Join-Path $root 'scripts/game/shallow_foam.json') -Raw|ConvertFrom-Json
     $modePrefix='SHALLOW_SHELF_FOAM_'
+    $dest=Join-Path $profile.native_evidence_storage_root $RunId
+}
+if($RunId -eq 'lagoonripple1-motion-1'){
+    $profilePath='scripts/game/lagoon_ripple_balance.json'
+    $modePrefix='LAGOONRIPPLE_'
+    $profile=Get-Content -LiteralPath (Join-Path $root $profilePath) -Raw|ConvertFrom-Json
     $dest=Join-Path $profile.native_evidence_storage_root $RunId
 }
 if(Test-Path -LiteralPath $dest){throw 'Fresh sequence required'}

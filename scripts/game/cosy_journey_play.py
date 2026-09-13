@@ -9,7 +9,7 @@ import unreal as U
 ROOT=Path(__file__).resolve().parents[2]
 
 def main(mode,run_id):
-    if mode not in ['INSPECT','RESUME','WALK_PIER','WALK_APPROACH','WALK_SHORE','WALK_EDGE','WALK_EDGE_ALONG','LOOK_EDGE','LOOK_SHORE','BOARD','EXIT']:
+    if mode not in ['INSPECT','INPUT_INFO','RESUME','WALK_PIER','WALK_APPROACH','WALK_SHORE','WALK_EDGE','WALK_EDGE_ALONG','LOOK_EDGE','LOOK_SHORE','BOARD','EXIT']:
         raise RuntimeError('Supported PIE review action required')
     level=U.get_editor_subsystem(U.LevelEditorSubsystem)
     if not level.is_in_play_in_editor():raise RuntimeError('Existing PIE required')
@@ -30,6 +30,15 @@ def main(mode,run_id):
             dock_reason=access.get_editor_property('reason'),approach_floor=vec(access.get_editor_property('approach_floor_world').translation),
             gangway_state=str(plane.get_editor_property('gangway').get_gangway_state()),gangway_message=plane.get_editor_property('gangway').get_gangway_message())
     r=dict(mode=mode,pid=os.getpid(),before=observe(),scope='PIE native character review; no headset or packaged full-journey claim')
+    if mode=='INPUT_INFO':
+        r['subsystem_api_names']=[n for n in dir(U) if 'subsystem' in n.lower() or 'local_player' in n.lower()]
+        r['api']={name:{n:str(getattr(getattr(U,name),n).__doc__) for n in dir(getattr(U,name)) if any(k in n.lower() for k in ['inject','input_action_value','sub_system_from','local_player'])} for name in ['SubsystemLibrary','EnhancedInputLocalPlayerSubsystem','EnhancedInputLibrary','InputActionValue'] if hasattr(U,name)}
+        (out/'api.json').write_text(json.dumps(r,indent=2),encoding='utf-8')
+        r['actions']={str(k):dict(path=v.get_path_name(),value_type=str(v.get_editor_property('value_type'))) for k,v in pawn.get_editor_property('input_config').get_editor_property('actions').items()}
+        r['flight_methods']=[n for n in dir(plane.get_editor_property('flight_model')) if any(k in n for k in ['telemetry','engine','velocity'])]
+        r['object_iteration']={n:str(getattr(U,n).__doc__) for n in dir(U) if n in ['ObjectIterator','get_objects_of_class','get_objects_with_outer']}
+        r['input_subsystems']=[dict(path=o.get_path_name(),outer=o.get_outer().get_path_name()) for o in U.ObjectIterator(U.EnhancedInputLocalPlayerSubsystem)]
+        r['telemetry']=plane.get_editor_property('flight_model').get_telemetry().export_text()
     if mode=='RESUME':r['action_accepted']=pawn.confirm_sitting_or_resume()
     if mode=='BOARD':r['action_accepted']=pawn.request_board()
     if mode=='EXIT':r['action_accepted']=pawn.request_exit()
