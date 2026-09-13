@@ -23,9 +23,12 @@ def start(N, T, cfg, run_id, out):
         replacement = U.load_asset(cfg['native_directory'] + '/' + variant['name'])
         if not isinstance(replacement, U.StaticMesh):
             raise RuntimeError('Verified native prototype required')
+        baseline = U.load_asset(cfg['review_baseline_directory'] + '/' + variant['name']) if cfg.get('review_baseline_directory') else None
+        if cfg.get('review_baseline_directory') and not isinstance(baseline, U.StaticMesh):
+            raise RuntimeError('Declared comparison baseline required')
         targets.append(dict(component=component, mesh=component.static_mesh,
                             overrides=list(component.get_editor_property('override_materials')),
-                            replacement=replacement,
+                            replacement=replacement, baseline=baseline,
                             poses=[N.pose(component.get_instance_transform(i, True)) for i in range(component.get_instance_count())]))
     isolated_neighbours = []
     if cfg.get('review_isolate_groups', False):
@@ -62,20 +65,23 @@ def start(N, T, cfg, run_id, out):
                   original_map_sha256=cfg['expected_map_sha256'], preservation=preservation,
                   changed_instances=sum(len(t['poses']) for t in targets), views=views,
                   temporarily_hidden_neighbour_groups=len(isolated_neighbours),
+                  baseline_directory=cfg.get('review_baseline_directory', 'Original saved scene'),
                   scope='Temporary native tree-group camera A/B, not played movement or final art acceptance.')
     state = dict(active=True, started=time.perf_counter(), handle=None, in_tick=False,
                  stage=-1, phase='advance', frame=None, result=result, out=out)
     setattr(U, KEY, state)
 
-    def swap(candidate):
+    def swap(candidate, restore=False):
         for t in targets:
             component = U.load_object(None, t['component'].get_path_name())
-            component.set_static_mesh(t['replacement'] if candidate else t['mesh'])
-            slots = len(t['replacement'].get_editor_property('static_materials'))
+            selected = t['mesh'] if restore else (t['replacement'] if candidate else (t['baseline'] or t['mesh']))
+            use_asset_materials = selected != t['mesh']
+            component.set_static_mesh(selected)
+            slots = len(selected.get_editor_property('static_materials'))
             if slots > len(t['overrides']):
                 raise RuntimeError('Candidate has more roles than the inspected override array')
-            materials = ([t['replacement'].get_material(i) for i in range(slots)] +
-                         [None] * (len(t['overrides'])-slots)) if candidate else t['overrides']
+            materials = ([selected.get_material(i) for i in range(slots)] +
+                         [None] * (len(t['overrides'])-slots)) if use_asset_materials else t['overrides']
             if len(t['overrides']) != 4:
                 raise RuntimeError('This comparison requires the inspected four-slot originals')
             # SetMaterial does not invoke component PostEditChange reconstruction.
@@ -83,7 +89,7 @@ def start(N, T, cfg, run_id, out):
             # components and invalidates retained wrappers (failed comparison1).
             for index, material in enumerate(materials):
                 component.set_material(index, material)
-            if component.static_mesh != (t['replacement'] if candidate else t['mesh']):
+            if component.static_mesh != selected:
                 raise RuntimeError('Live tree mesh switch failed')
             if list(component.get_editor_property('override_materials')) != materials:
                 raise RuntimeError('Live tree material switch failed')
@@ -96,7 +102,7 @@ def start(N, T, cfg, run_id, out):
             U.unregister_slate_post_tick_callback(state['handle'])
         failures = []
         try:
-            swap(False)
+            swap(False, restore=True)
             for component, visible in isolated_neighbours:
                 component.set_visibility(visible, False)
             perf.set_editor_property('bThrottleCPUWhenNotForeground', throttle)

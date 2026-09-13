@@ -224,6 +224,8 @@ def main(mode, run_id):
         return N.module('new_island_tree_native').main(N,mode[6:],run_id,N.ROOT/'scripts/game/new_island_crown_native.json')
     if mode.startswith('CLUSTERS_'):
         return N.module('new_island_tree_native').main(N,mode[9:],run_id,N.ROOT/'scripts/game/new_island_leaf_clusters_native.json')
+    if mode.startswith('CLUSTERS4_'):
+        return N.module('new_island_tree_native').main(N,mode[10:],run_id,N.ROOT/'scripts/game/new_island_leaf_clusters_native_v4.json')
     views_path = ROOT / 'scripts/game/new_island_art_views.json'
     views = json.loads(views_path.read_text())['views']
     name = mode.removeprefix('VIEW_').lower()

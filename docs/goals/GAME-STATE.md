@@ -22,10 +22,46 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Active work / AAA-05:** Dense leaf-cluster V3 pilot archived, PROMISING BUT UNASSIGNED.
+**Active work / AAA-05:** V4 leaf-scale experiment archived, useful finer atlas but
+UNASSIGNED. [Leaf-scale audit](../audits/new-island/2026-09-14-leaf-scale/README.md).
+Blender4508 and Unreal16408 clean closed; host exits verified. Unreal exceeded the first
+10-second exit wait then exited normally. No editor/GPU owner, callback or unsaved work.
+
+V4 atlas source leaf-clusters-v004/LeafClusterAtlasSource.blend SHA256
+1da8ad9e0cba15089dccb8ed4bf577d01faacd9044fd398f1c9f7fb2df2b2196.
+Albedo b60e026f36ca5a7687935a6534fcffa4c90d29c81d9c1e7b8a0ec9d721b8a15e;
+normal81c702b5b4bfc2dff5bd8f885b939592a2df898221fd7042e1a03638d12ceb94.
+6144donor leaves,0.06m nominal length,2048pixel maps; both maps inspected. Every tile edge
+alpha0; projected opaque coverage about5percent lower due to shorter outer leaves.
+Configs new_island_leaf_clusters_atlas_v4.json and new_island_leaf_clusters_native_v4.json.
+Native LeafClusters_V4 is a copy of exact V3 geometry, four materials and two new textures.
+No new FBX needed. All4native LOD position/UV/normal checks pass; maximum normal0.374863deg.
+
+V3-versus-V4 isolated comparison-1 restored4frames/90.33481s; STATUS inactive. Same mesh,
+tint, lighting, cameras,12trial instances;20other groups hidden in BOTH conditions. All822
+original plants/bindings/visibility, camera/throttle and scene restored. Finer atlas is a
+useful detail improvement, but near mesh leaves remain large and crown clumps rounded.
+Far still looks similar; no motion/shimmer/LOD-transition claim. No final tree selection.
+529home records/1697original package hashes/41owned island actors preserved; all7V3
+package hashes and saved production map unchanged. Water_V3/V11/Canopy_V2 remain saved.
+
+Audit raw.zip37payloads+manifest,12110636bytes,
+SHA25614cd537311362f140941c4cff04a8f2d27fd6cd7674eb79dc582285c9c7bd62a;
+every hash/CRC verified. ControlD:/SeaplaneVR-Authoring/new-island/aaa05-leaf-clusters-v004;
+art-native/aaa05-clusters-v4-*; editor gates/new-island/aaa05-clusters-v4-editor-1.
+V3 checkpoint committed72334277. No rollout,cost,fresh-editor,played/package or AAA claim.
+
+**Next action:** author V5 with near individual leaf length0.07m instead of0.14m, retaining
+V4 atlas and V3 core cards, lobe radii, branch/trunk geometry, tint and root/bounds. Add an
+explicit0.07m lobe boundary margin (V3 value) so halving leaf size does not silently enlarge
+the core cards. Use V3 saved tree as clean start and V4 atlas manifest hash. Compare source
+and then native V4/V5 close views; break up the rounded clumps in a separate subsequent
+shape revision. Expand qualified variants and inspect motion/cost before any rollout.
+
+**Previous dense leaf-cluster V3 pilot:** archived, PROMISING BUT UNASSIGNED.
 [Leaf-cluster audit](../audits/new-island/2026-09-14-leaf-clusters/README.md).
-Blender26412 and Unreal6128 clean closed; host exits verified. No GPU owner, editor,
-active capture or unsaved work remains. Production stays Water_V3 / V11 / Canopy_V2.
+Blender26412 and Unreal6128 clean closed; host exits verified at that checkpoint.
+Production stays Water_V3 / V11 / Canopy_V2; see live owner above.
 
 Source leaf-clusters-v003/DriftwoodCove_LeafClusters.blend SHA256
 fac0392608019399b65978e86c6aadda4c709b8d9a9354f25282de622124749c.
@@ -60,12 +96,8 @@ every payload hash and CRC verified. ControlD:/SeaplaneVR-Authoring/new-island/
 aaa05-leaf-clusters-v001; renders-v003; art-native/aaa05-clusters-v3-*;
 editor gates/new-island/aaa05-clusters-v3-editor-1.
 
-**Next action:** start Blender MCP and create a new atlas revision with leaf length0.06m
-instead of0.12m,1536instead of384leaves per bouquet to retain coverage. Keep V3 tree mesh,
-tint, lighting and cameras fixed for this scale experiment. Inspect the new maps, then
-compare V3 versus new atlas in native close/distance views. No unchanged whole-tree
-transplant. Afterwards break up rounded clumps if still conspicuous; expand qualified
-variants and measure moving/full-scene cost before retaining any population changes.
+The suggested V3 atlas leaf-scale experiment is now completed as V4 above. Continue the
+current near-leaf refinement rather than repeating V3 source/native imports or captures.
 
 **Previous fuller crown trial:** archived, technically verified but visually
 UNSELECTED / UNASSIGNED. [Dense crown audit](../audits/new-island/2026-09-14-dense-crown/README.md).

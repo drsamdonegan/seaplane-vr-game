@@ -16,8 +16,8 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def settings():
-    return json.loads(CONFIG.read_text())
+def settings(config_path=None):
+    return json.loads(Path(config_path or CONFIG).read_text())
 
 
 def leaf_templates(mesh):
@@ -112,8 +112,9 @@ def bake_material(mode, colour, alpha):
     return mat
 
 
-def bake_atlas():
-    cfg = settings()
+def bake_atlas(config_path=None):
+    config_path = Path(config_path or CONFIG)
+    cfg = settings(config_path)
     source = ROOT / cfg['source_blend']
     out = ROOT / cfg['source_directory']
     assert Path(bpy.data.filepath).resolve() == source.resolve() and not bpy.data.is_dirty
@@ -123,7 +124,7 @@ def bake_atlas():
     colour = bpy.data.images['island_tree_02_leaves_diff.png']
     alpha = bpy.data.images['island_tree_02_leaves_alpha.png']
     out.mkdir(parents=True)
-    (out/'authoring-config.json').write_bytes(CONFIG.read_bytes())
+    (out/'authoring-config.json').write_bytes(config_path.read_bytes())
     (out/'authoring-script.py').write_bytes(Path(__file__).read_bytes())
     for image in bpy.data.images:
         if image.source == 'FILE':
@@ -186,7 +187,7 @@ def bake_atlas():
     blend = out/'LeafClusterAtlasSource.blend'
     bpy.ops.wm.save_as_mainfile(filepath=str(blend), relative_remap=False)
     result = dict(result='LEAF_CLUSTER_ATLAS_SAVED', source_sha256=sha(source),
-                  atlas_source_sha256=sha(blend), recipe_sha256=sha(CONFIG), author_sha256=sha(__file__),
+                  atlas_source_sha256=sha(blend), recipe_sha256=sha(config_path), author_sha256=sha(__file__),
                   templates=len(templates), leaves=4*atlas['leaves_per_tile'],
                   source_triangles=len(bouquet.data.loop_triangles), maps=rows,
                   runtime_rollout=False, AAA_accepted=False)

@@ -54,6 +54,16 @@ def inspect(N, cfg, out):
                 sampler=str(n.get_editor_property('sampler_type'))) for n in U.MaterialEditingLibrary.get_material_expressions(asset)
                 if isinstance(n, U.MaterialExpressionTextureSample) and n.get_editor_property('texture')]
     rows = []
+    if cfg.get('reuse_mesh_directory'):
+        reuse = {}
+        recipe = read(ROOT / cfg['source_recipe'])
+        for variant in recipe['variants']:
+            path = cfg['reuse_mesh_directory'] + '/' + variant['name']
+            mesh = U.load_asset(path)
+            if not isinstance(mesh, U.StaticMesh):
+                raise RuntimeError('Existing source mesh required for texture-only trial')
+            reuse[path] = N.sha(package_file(path))
+        N.write(out / 'reuse-meshes.json', reuse)
     for actor, component, variant in groups(N, cfg):
         row = N.mesh_record(component)
         row.update(actor=actor.get_path_name(), label=actor.get_actor_label(), replacement=variant['name'],
@@ -135,6 +145,19 @@ def import_assets(N, cfg, export, out):
     I.common.enable_interchange_fbx()
     sub = U.get_editor_subsystem(U.StaticMeshEditorSubsystem)
     for first in (r for r in export['rows'] if r['lod'] == 0):
+        if cfg.get('reuse_mesh_directory'):
+            path = cfg['reuse_mesh_directory'] + '/' + first['name']
+            expected_meshes = read(OUTPUT / cfg['inspection_run'] / 'reuse-meshes.json')
+            if N.sha(package_file(path)) != expected_meshes[path]:
+                raise RuntimeError('Inspected source mesh changed')
+            mesh = U.EditorAssetLibrary.duplicate_asset(path, cfg['native_directory'] + '/' + first['name'])
+            if not isinstance(mesh, U.StaticMesh):
+                raise RuntimeError('Texture-only mesh copy failed')
+            for index, role in enumerate(first['materials']):
+                mesh.set_material(index, materials[role])
+            if not U.EditorAssetLibrary.save_loaded_asset(mesh, False):
+                raise RuntimeError('Texture-only mesh copy save failed')
+            continue
         source = ROOT / first['fbx']
         options, settings = I.pipeline(source)
         N.write(out / (first['name'] + '-pipeline.json'), settings)
