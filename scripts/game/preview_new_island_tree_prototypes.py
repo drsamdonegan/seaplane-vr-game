@@ -57,16 +57,18 @@ def main(view='broadleaf', config_path=None):
             names=[v['name'] for v in cfg['variants']]
             objects=[bpy.data.objects[name] for name in names]
             labels=[v['replaces'].removeprefix('SM_Veg_') for v in cfg['variants']]
-            offsets=[(i-(len(names)-1)/2)*7.5 for i in range(len(names))]
-            ortho=len(names)*7.5+3
+            spacing=setting.get('family_spacing_m',7.5)
+            offsets=[(i-(len(names)-1)/2)*spacing for i in range(len(names))]
+            ortho=setting.get('family_ortho_m',len(names)*7.5+3)
         elif view == 'lods':
             variant = cfg['variants'][0]
             names = [variant['name'] + (f'_LOD{i}' if i else '') for i in range(4)]
             labels = [f'LOD {i} | {next(r["triangles"] for r in manifest["lods"] if r["name"] == name):,} triangles'
                       for i, name in enumerate(names)]
             objects = [bpy.data.objects[name] for name in names]
-            offsets = [-11.25, -3.75, 3.75, 11.25]
-            ortho = 33
+            spacing=setting.get('lod_spacing_m',7.5)
+            offsets = [(i-1.5)*spacing for i in range(4)]
+            ortho = setting.get('lod_ortho_m',33)
         else:
             index = {'broadleaf': 0, 'rim': 1, 'small': 2}[view]
             variant = cfg['variants'][index]
@@ -90,14 +92,14 @@ def main(view='broadleaf', config_path=None):
                             node.image = bpy.data.images.load(str(ROOT/cfg['comparison_atlas_directory']/basename), check_existing=True)
             objects = [old, candidate]
             labels = cfg.get('comparison_labels', ['CURRENT | canopy geometry', 'PROTOTYPE | textured fine leaves'])
-            offsets = [-4.5, 4.5]
-            ortho = 18
+            offsets = [-setting.get('comparison_spacing_m',9)/2, setting.get('comparison_spacing_m',9)/2]
+            ortho = setting.get('comparison_ortho_m',18)
         for obj, x in zip(objects, offsets):
             obj.location = (x, 0, 0)
             obj.hide_render = False
         camera = bpy.data.objects.new('REVIEW_ONLY_CAMERA', bpy.data.cameras.new('REVIEW_ONLY_CAMERA'))
         scene.collection.objects.link(camera)
-        target = Vector((0, 0, 2.9))
+        target = Vector((0, 0, setting.get('target_z_m',2.9)))
         camera.location = target + Vector(setting['camera_direction']).normalized() * 30
         camera.rotation_euler = (target - camera.location).to_track_quat('-Z', 'Y').to_euler()
         camera.data.type = 'ORTHO'
@@ -106,11 +108,11 @@ def main(view='broadleaf', config_path=None):
         for x, label in zip(offsets, labels):
             text = bpy.data.curves.new('REVIEW_ONLY_LABEL', 'FONT')
             text.body = label
-            text.size = 0.28 if view == 'lods' else 0.30
+            text.size = setting.get('label_size_m',0.28 if view == 'lods' else 0.30)
             text.align_x = 'CENTER'
             obj = bpy.data.objects.new('REVIEW_ONLY_LABEL', text)
             scene.collection.objects.link(obj)
-            obj.location = (x, -0.5, 7.4)
+            obj.location = (x, -0.5, setting.get('label_z_m',7.4))
             obj.rotation_euler = camera.rotation_euler
         scene.render.filepath = str(output)
         bpy.ops.render.render(write_still=True)

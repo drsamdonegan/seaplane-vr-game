@@ -1,0 +1,93 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-small-plants-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "9a7a50918b58d062a515a2be609d28a4c06b4add1a3dc0e912b68e16b0d522f0",
+    "M_Island02_ClusterBranches.uasset": "b2164af04f1fbcd0f171fc201afd2b14bf072e80fd39375834a5a15e037fe9d8",
+    "M_Island02_LeafClusters.uasset": "cda198eb6ad7aec2aa8a4ddd1ae38b8ebd41373490d3d3be3c6676391f58e848",
+    "SM_Island02_SmallPlant_00.uasset": "f72b00afc3cff2a059466ccc885639240bfbea053d9f36e5393782cbe9cbbd11",
+    "SM_Island02_SmallPlant_01.uasset": "bc0d21752b3752a7074d225b80114075d7d6983637f8209db3d9ceb6b1e62363",
+    "SM_Island02_SmallPlant_02.uasset": "ee1891884b11947a49c06ffb7b7a73ff01b23de20421875c535026143b3bb209",
+    "T_Island02_ClusterBark_Base.uasset": "06a5488d3768a661c9f43087f4435f140beb6e399e84c33c10f209ba00483287",
+    "T_Island02_ClusterBark_Normal.uasset": "c2bb15e41376eca5c9f140e123fd9d23c61182fdbc670ac14d598f5242b296f7",
+    "T_Island02_ClusterBark_Roughness.uasset": "139e18f090756935360bcc9e9b14bc8e8452563e577f1fede76ce8450a7fab46",
+    "T_Island02_ClusterBranches_Base.uasset": "f18d764089f2423f3e8735e18b9f19d2106beb7453ed04974a1f660c7fdbbe01",
+    "T_Island02_ClusterBranches_Normal.uasset": "6f95170e6a8ef5a554ca0149d37bc9621a9c0b9f770d806506f38edf677cf37c",
+    "T_Island02_ClusterBranches_Roughness.uasset": "4e77024cd5c7d4772514c840ceb839d3eba61c6a505ef2b6681f95c8033ea525",
+    "T_Island02_LeafCluster_Base.uasset": "475fe66105da24724f04cd6871166fd828b6cd4b435bce8482f1bcbac4d6c25f",
+    "T_Island02_LeafCluster_Normal.uasset": "969200c5c40c45266b9b56ff10f1e56b06ee4c2037660e7794033f21b6fdcfda"
+  },
+  "distances_m": [
+    12,
+    80
+  ],
+  "camera_heights_m": [
+    4.5,
+    10
+  ],
+  "target_height_m": 2,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "VIEWS": "aaa05-small-plants-views-1",
+    "COST_AERIAL": "aaa05-small-plants-cost-aerial-1",
+    "MOTION_CANDIDATE": "aaa05-small-plants-motion-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v17.json",
+  "comparison": "Preserve2437 source sprig transforms in near foliage, bake16 actual bough groups for distance, and simplify the source wood. Fit3 variants to original589plant envelopes; preserve233retained crowns and all822poses. Source/native matched views, motion and measured affected cost required before retention.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "condition": "baseline",
+      "view": "whole_island"
+    },
+    {
+      "condition": "candidate",
+      "view": "whole_island"
+    },
+    {
+      "condition": "baseline",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "candidate",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "baseline",
+      "view": "tree_close"
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_close"
+    },
+    {
+      "condition": "baseline",
+      "view": "tree_distance"
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance"
+    }
+  ],
+  "motion_orbit_degrees": [
+    -25,
+    35
+  ]
+}

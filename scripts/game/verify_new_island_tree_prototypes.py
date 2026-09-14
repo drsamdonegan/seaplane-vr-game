@@ -14,7 +14,7 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def main(native_directory=None, config_path=None, export_folder='export-1'):
+def main(native_directory=None, config_path=None, export_folder='export-1', oriented_triangles=False):
     cfg = json.loads((Path(config_path) if config_path else ROOT / 'scripts/game/new_island_tree_prototypes_v3.json').read_text(encoding='utf-8-sig'))
     directory = ROOT / cfg['source_directory'] / export_folder
     manifest = json.loads((directory / 'manifest.json').read_text())
@@ -43,6 +43,8 @@ def main(native_directory=None, config_path=None, export_folder='export-1'):
             zero_source_normals = 0
             zero_native_normals = 0
             max_normal_error = 0
+            triangle_proofs = []
+            assert sorted(s['material_slot'] for s in native['sections']) == sorted(row['materials'])
             for section in native['sections']:
                 role = row['materials'].index(section['material_slot'])
                 mask = source['material_indices'] == role
@@ -54,6 +56,17 @@ def main(native_directory=None, config_path=None, export_folder='export-1'):
                 observed = np.concatenate([np.asarray(section['vertices'])[indices], np.asarray(section['uvs'])[indices],
                                            np.asarray(section['normals'])[indices]], axis=1)
                 assert expected.shape == observed.shape
+                if oriented_triangles:
+                    from tree_triangle_correspondence import match_triangles
+                    proof = match_triangles(expected, observed)
+                    assert proof['result'] == 'ORIENTED_TRIANGLE_BIJECTION_PASS', (row['name'], row['lod'], role, proof)
+                    triangle_proofs.append(dict(material_slot=section['material_slot'], **proof))
+                    max_error = max(max_error, proof['maximum_position_error_cm'])
+                    max_normal_error = max(max_normal_error, proof['maximum_normal_angle_deg'])
+                    zero_source_normals += proof['zero_source_normal_corners']
+                    zero_native_normals += proof['zero_native_normal_corners']
+                    count += proof['triangles']
+                    continue
                 # Retain duplicate corners. Quantize positions only: rounding UVs
                 # creates false ties between distinct close seam coordinates.
                 # All errors still use the original unrounded readback values.
@@ -78,6 +91,9 @@ def main(native_directory=None, config_path=None, export_folder='export-1'):
             record.update(zero_source_normal_corners=zero_source_normals, zero_native_normal_corners=zero_native_normals,
                           maximum_native_normal_angle_deg=max_normal_error,
                           normals_pass=zero_source_normals == zero_native_normals == 0 and max_normal_error < 1.0)
+            if oriented_triangles:
+                assert len({p['winding'] for p in triangle_proofs}) == 1
+                record['oriented_triangle_proofs'] = triangle_proofs
         rows.append(record)
     result = dict(result='TREE_SOURCE_NATIVE_PASS' if native_directory else 'TREE_FBX_PASS', rows=rows)
     if native_directory and not all(row['normals_pass'] for row in rows):
@@ -95,5 +111,7 @@ if __name__ == '__main__':
     parser.add_argument('--native-directory')
     parser.add_argument('--config')
     parser.add_argument('--export-folder', default='export-1')
+    parser.add_argument('--oriented-triangles', action='store_true',
+                        help='Prove a triangle bijection including winding, UVs and normals; resolves coincident corner ties.')
     args = parser.parse_args()
-    main(args.native_directory, args.config, args.export_folder)
+    main(args.native_directory, args.config, args.export_folder, args.oriented_triangles)

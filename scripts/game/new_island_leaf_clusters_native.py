@@ -53,6 +53,8 @@ def prepare_textures(N, cfg, out):
                          size=[tex.blueprint_get_size_x(), tex.blueprint_get_size_y()],
                          srgb=tex.get_editor_property('srgb'),
                          flip_green_channel=tex.get_editor_property('flip_green_channel')))
+    if settings.get('wood_textures'):
+        N.module('new_island_small_materials').prepare(N,cfg,out,textures)
     N.write(out / 'cluster-textures.json', rows)
     return textures
 
@@ -60,6 +62,8 @@ def prepare_textures(N, cfg, out):
 def configure_material(N, cfg, role, mat, textures, out):
     U, E = N.U, N.U.MaterialEditingLibrary
     p = cfg['leaf_cluster_materials']
+    if role in p.get('wood_textures',{}):
+        return N.module('new_island_small_materials').configure(N,cfg,role,mat,textures,out)
     if p.get('preserve_material_graphs'):
         return
     if role == 'ClusterBark':
@@ -157,5 +161,7 @@ def verify(N, cfg, out):
         if [tex.blueprint_get_size_x(), tex.blueprint_get_size_y()] != expected_size:
             raise RuntimeError('Baked atlas size differs')
         rows.append(dict(role=role, path=tex.get_path_name(), sha256=N.sha(package(tex.get_path_name()))))
+    if p.get('wood_textures'):
+        rows.extend(N.module('new_island_small_materials').verify(N,cfg,out))
     N.write(out / 'cluster-material-verification.json', rows)
     return rows

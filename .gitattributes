@@ -1,4 +1,21 @@
 # Authoritative binary sources and generated delivery artifacts use Git LFS.
+# Natural small plants, complete canopy source and exact retention evidence.
+artifacts/islands/island_02/small-plants-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/canopy-v018/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/small-plants-v001/**/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/small-plants-v001/*.png filter=lfs diff=lfs merge=lfs -text
+scripts/game/*small*plants* -text whitespace=cr-at-eol
+scripts/game/*small*sprigs* -text whitespace=cr-at-eol
+scripts/game/*small*atlas* -text whitespace=cr-at-eol
+scripts/game/*small*normals* -text whitespace=cr-at-eol
+scripts/game/new_island_small_materials.py -text whitespace=cr-at-eol
+scripts/game/prepare_new_island_small_retention.py -text whitespace=cr-at-eol
+scripts/game/tree_triangle_correspondence.py -text whitespace=cr-at-eol
+scripts/game/test_tree_triangle_correspondence.py -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_v18.json -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-small-plants/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-small-plants/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-15-small-plants/raw.zip filter=lfs diff=lfs merge=lfs -text
 # Ground boundary source, retention recipes and exact review evidence.
 artifacts/islands/island_02/ground-feather-v001/** -text whitespace=cr-at-eol
 scripts/game/*ground_feather* -text whitespace=cr-at-eol

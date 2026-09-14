@@ -1,0 +1,123 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_small_plants_v1.json",
+  "export_folder": "export-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1",
+  "inspection_run": "aaa05-small-plants-inspect-1",
+  "verification_run": "aaa05-small-plants-import-1",
+  "expected_groups": 3,
+  "expected_instances": 589,
+  "review_close_distance_m": 8,
+  "review_views": [
+    "tree_close",
+    "tree_distance"
+  ],
+  "review_isolate_groups": true,
+  "lod_screen_sizes": [
+    1,
+    0.2,
+    0.065,
+    0.02
+  ],
+  "material_sources": {
+    "ClusterBark": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_ClusterBark",
+    "ClusterBranches": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_ClusterBranches",
+    "LeafClusters": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_LeafClusters"
+  },
+  "expected_map_sha256": "f874f63d533c536298679150d13e0ec0f7fdcd1d50be0f517df78951c5521db6",
+  "rollout": false,
+  "verdict": "UNASSIGNED_SMALL_PLANTS",
+  "notes": "Preserve2437 source sprig transforms in near foliage, bake16 actual bough groups for distance, and simplify the source wood. Fit3 variants to original589plant envelopes; preserve233retained crowns and all822poses. Source/native matched views, motion and measured affected cost required before retention.",
+  "runtime_review_config": "scripts/game/new_island_small_plants_runtime_v1.json",
+  "selection_by_actor_label": true,
+  "include_all_lod_bounds": true,
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "expected_current_meshes": {
+    "SM_Veg_small_tree_00": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_small_tree_00.SM_Veg_small_tree_00",
+    "SM_Veg_small_tree_01": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_small_tree_01.SM_Veg_small_tree_01",
+    "SM_Veg_small_tree_02": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_small_tree_02.SM_Veg_small_tree_02"
+  },
+  "leaf_cluster_materials": {
+    "atlas_directory": "artifacts/islands/island_02/small-plants-v001",
+    "atlas_size": [
+      4096,
+      4096
+    ],
+    "leaf_tint": [
+      0.8,
+      0.9,
+      0.7,
+      1.0
+    ],
+    "cluster_tint": [
+      0.8,
+      0.9,
+      0.7,
+      1.0
+    ],
+    "branch_tint": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.85,
+    "specular": 0.15,
+    "alpha_clip": 0.333,
+    "leaf_subsurface": 0.3,
+    "wood_textures": {
+      "ClusterBark": {
+        "Base": {
+          "file": "artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_diff_2k.jpg",
+          "sha256": "4ab3210b6ec6bb1181145500bca71d1c1f81ead6baaa8600f5979c2cec50c6a4",
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "Normal": {
+          "file": "artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_nor_gl_2k.exr",
+          "sha256": "2cba0db5ecc512414822d21f508a7d9df05716e28cec3e185c694ff6e36fd6ce",
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "Roughness": {
+          "file": "artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_rough_2k.exr",
+          "sha256": "486cda88e05f1fa0d63a49122b016287d61683921cf60fa465dd0bd53114b092",
+          "size": [
+            2048,
+            2048
+          ]
+        }
+      },
+      "ClusterBranches": {
+        "Base": {
+          "file": "artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_branch_diff_2k.png",
+          "sha256": "553d0cdbc12b63be3bd85756713f95bec5cdf8cc57dae74d3f19d8df13ac126c",
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "Normal": {
+          "file": "artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_branch_nor_gl_2k.png",
+          "sha256": "a8aa5f945a5977d82111f1f397a525acb8103d108d86bf09087be4d7d1f976d6",
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "Roughness": {
+          "file": "artifacts/environment/forest-source/tree_small_02/textures/tree_small_02_branch_rough_2k.png",
+          "sha256": "2acfc7ebd7269e65917d0535c463bcf4adf44627b3c34f528e2b1623cb2a5b9c",
+          "size": [
+            2048,
+            2048
+          ]
+        }
+      }
+    }
+  }
+}

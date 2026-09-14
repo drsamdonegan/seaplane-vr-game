@@ -281,6 +281,10 @@ def main(mode, run_id):
         return N.module('new_island_canopy_native').main(N,mode[7:],run_id)
     if mode.startswith('TREE_'):
         return N.module('new_island_tree_native').main(N,mode[5:],run_id)
+    if mode.startswith('SMALL_PLANTS_RETAIN_'):
+        return N.module('new_island_bough_family_retention_native').main(N,mode.removeprefix('SMALL_PLANTS_RETAIN_'),run_id,N.ROOT/'scripts/game/new_island_small_plants_retention_v1.json')
+    if mode.startswith('SMALL_PLANTS_'):
+        return N.module('new_island_tree_native').main(N,mode.removeprefix('SMALL_PLANTS_'),run_id,N.ROOT/'scripts/game/new_island_small_plants_native_v1.json')
     if mode.startswith('CROWN_RETAINED_'):
         return N.module('new_island_tree_native').main(N,mode[15:],run_id,N.ROOT/'scripts/game/new_island_crown_review_v3.json')
     if mode.startswith('CROWN_CARDS_'):

@@ -39,14 +39,14 @@ def main(config_path=None):
         donor=donors[name];donor.data.calc_loop_triangles();rows=[r for r in crown['lods'] if r['replaces']==prototype]
         assert len(rows)==4 and len(donor.data.loop_triangles)==rows[0]['triangles']
         assert list(donor.location)==[0,0,0] and list(donor.scale)==[1,1,1]
-        for index,key in ((1,'leaf_tint'),(3,'cluster_tint')):
+        for index,key in cfg.get('source_tint_checks', ((1,'leaf_tint'),(3,'cluster_tint'))):
             gains=[n for n in donor.data.materials[index].node_tree.nodes if n.type=='MIX_RGB' and n.blend_type=='MULTIPLY']
             assert len(gains)==1 and max(abs(a-b) for a,b in zip(gains[0].inputs[2].default_value,sr[key]))<1e-6
         proto=next(v for v in p['prototypes'] if v['name']==prototype)
         lo=[min(r['bounds_unreal_cm'][0][i] for r in rows) for i in range(3)];hi=[max(r['bounds_unreal_cm'][1][i] for r in rows) for i in range(3)]
         assert all(proto['bounds_cm'][0][i]-.001<=lo[i]<=hi[i]<=proto['bounds_cm'][1][i]+.001 for i in range(3))
         path=native['native_directory']+'/'+name+'.'+name;bindings[prototype]=path;bounds[prototype]=(lo,hi)
-        proto.update(mesh=path,mesh_sha256=runtime['prototype_packages'][name+'.uasset'],bounds_cm=[lo,hi],triangles=[r['triangles'] for r in rows],screen_sizes=native['lod_screen_sizes'],materials=materials,override_material_count=4)
+        proto.update(mesh=path,mesh_sha256=runtime['prototype_packages'][name+'.uasset'],bounds_cm=[lo,hi],triangles=[r['triangles'] for r in rows],screen_sizes=native['lod_screen_sizes'],materials=materials,override_material_count=cfg.get('override_material_count',4))
     report=copy.deepcopy(old)
     for row in report['placements']:
         key='Island02_Tree_%04d'%row['id']

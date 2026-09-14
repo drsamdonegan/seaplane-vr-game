@@ -8,7 +8,7 @@ import shutil
 import traceback
 
 ROOT=Path(__file__).resolve().parents[2]
-CONFIG='new_island_canopy_v17.json'
+CONFIG='new_island_canopy_v18.json'
 
 def recipe():return json.loads((ROOT/'scripts/game'/CONFIG).read_text())
 

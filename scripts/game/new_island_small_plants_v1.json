@@ -1,0 +1,26 @@
+{
+  "feature_id": "island_02",
+  "stage": "AAA-05_SMALL_PLANTS",
+  "source_blend": "artifacts/environment/forest-source/tree_small_02/tree_small_02_2k.blend",
+  "source_sha256": "3c28e4ebded582d6539afeac7e5ccce6cb950830a94f1fe38135a45264145de5",
+  "source_object": "tree_small_02_LOD1",
+  "source_directory": "artifacts/islands/island_02/small-plants-v001",
+  "source_storage_directory": "D:/SeaplaneVR-SourceStorage/island_02/small-plants-v001",
+  "inspection_directory": "D:/SeaplaneVR-Authoring/new-island/aaa05-small-plants-source-1",
+  "placement_recipe": "scripts/game/new_island_canopy_v17.json",
+  "expected_map_sha256": "f874f63d533c536298679150d13e0ec0f7fdcd1d50be0f517df78951c5521db6",
+  "blend_name": "DriftwoodCove_SmallPlants.blend",
+  "bounds_margin": 0.985,
+  "variants": [
+    {"name": "SM_Island02_SmallPlant_00", "replaces": "SM_Veg_small_tree_00", "yaw_deg": 20, "crown_shape": {"spread_xy": [0.08,0.14], "lean_xy_m": [0.1,-0.15], "twist_deg": 10}},
+    {"name": "SM_Island02_SmallPlant_01", "replaces": "SM_Veg_small_tree_01", "yaw_deg": 140, "crown_shape": {"spread_xy": [0.16,-0.03], "lean_xy_m": [-0.15,0.1], "twist_deg": -12}},
+    {"name": "SM_Island02_SmallPlant_02", "replaces": "SM_Veg_small_tree_02", "yaw_deg": 260, "crown_shape": {"spread_xy": [-0.03,0.15], "lean_xy_m": [0.12,0.12], "twist_deg": 7}}
+  ],
+  "atlas": {"size": 4096, "grid": 8, "samples": 64, "tile_padding": 0.04, "rgb_padding_pixels": 16, "bough_count": 16, "lloyd_iterations": 16, "projection_axes": [0,1,2]},
+  "wood_reduction": {"trunk": [0.55,0.28,0.12,0.05], "branches": [0.10,0.045,0.018,0.006]},
+  "foliage_lods": ["sprigs","sprigs","boughs","boughs"],
+  "export_material_roles": ["ClusterBark","ClusterBranches","LeafClusters"],
+  "leaf_tint": [0.8,0.9,0.7,1.0],
+  "runtime_rollout": false,
+  "notes": "Preserve2437 source sprig transforms in near foliage, bake16 actual bough groups for distance, and simplify the source wood. Fit3 variants to original589plant envelopes; preserve233retained crowns and all822poses. Source/native matched views, motion and measured affected cost required before retention."
+}

@@ -1,7 +1,7 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — AAA environment queue
 
-Updated2026-09-14. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
+Updated2026-09-15. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -22,13 +22,16 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-05: ground boundary fade RETAINED in SurfaceV7; fresh audit PASS.**
-This continuation reduces long brown rectangular soil stripes at actual V25 ground/rock
-boundaries, retaining interior soil. Four matched close/aerial views,56sparse motion frames
-and six balanced affected-cost stages support this limited correction. Previous commit
-e826f494/SurfaceV6 is rollback. NI-AAA remains active:233natural crowns,589coarse plants.
-Blender source saved/reopened clean in2512; native save in10076, fresh full audit in26036.
-All scene owners and MCP listeners closed. Checkpoint archive/commit verification below.
+**Current saved checkpoint / AAA-05: all589remaining bulky small trees REPLACED.**
+User approved the natural variants and explicitly requested replacement of every remaining
+low-poly bulky tree. Canopy-v018/SmallPlants_V1 now makes all822destinationplants natural,
+preserving233previous crowns and all822poses. Eight matched views,56sparse motionframes and
+sixbalancedcost stages support this change; measured aerialGPU increase+.29..+.409ms.
+Blender20504 saved/reopened complete840objectsource; Unreal4112 applied/saved/fullchecksPASS.
+Fresh13112 via aaa05-small-plants-reopen-1 repeated fullauditPASS and archviewreviewed.
+All scene owners/listeners closed; saved replacement persists. No active callbacks.
+Ground boundary fade remains retained in SurfaceV7. Mapf874f63d.../canopyv17 is rollback.
+NI-AAA stays active. Checkpoint archive/commit verification and exact ownership below.
 Compact dry footprint remains about260.37x258.01m; enclosed lagoon, natural navigable arch,
 aircraft/jetty scale and all822plant transforms unchanged. No new construction restart.
 
@@ -49,14 +52,14 @@ Initial cold home capture had incomplete texture loading; two warmed WaterV5/Wat
 views then reviewed. Temporary WaterV4 binding restoredWaterV5, no dirty packages/errors,
 separate EDGE_STATUS inactive. Treat all no-foam/opacity1/MSAA1 trials as diagnostics only.
 
-**Saved pins:** mapf874f63d533c536298679150d13e0ec0f7fdcd1d50be0f517df78951c5521db6;
+**Saved pins:** map77b3bdf87843677445d481ddfaec8e445bdd762433f454182ee4e8437c1b9386;
 V25 sourceb756410f467748b1b5a05b5d808e20894da01af48c8399b4199b7dd1357d6839;
-canopy-v017 source85ebe137956f356b7d5f138b0171aa998262949588218cfeb162758bfb1353d0;
+canopy-v018 sourcee06793dc2d783242582ccec896a9ac065e64e4fceed8f047aa4bcd3df6d61b75;
 depthPNG a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f.
 Native expectations8981dfc9db89bc486db39a5b5d9550de7fa93d8ae3f532d7432dcb316801182e;
 trace expectationsc5b75f50666bf9f93c8a872f2565bce91c2f571ac98b6afeaa8c5132ce873c08.
 WaterV5 graph03357dd0028b5abd3a899f0e15abfa0cb9f04c7470a9f3958d068f144e26915b.
-PipelinepreviousV24/candidateV25; canopyCONFIGv17; lagoonterrainV25. SurfaceV7 uses
+PipelinepreviousV24/candidateV25; canopyCONFIGv18; lagoonterrainV25. SurfaceV7 uses
 unchanged SurfaceV6 rock parent and qualified GroundFeatherV1 ground parent. Ground source
 7c646106e7629633708a5fc0edc18746008785f633142abfcea5933dde45fe3f;
 groundPNG50e9f2222e4a41824b6f4e9184301d352ccb1fe9f21b86439030cac8f7889ae8.
@@ -367,23 +370,112 @@ receipts; retained manifest already has that verified flag from actualMCP repair
 and source-recipe copy updated; sourceblend/PNG/native/map unchanged. Earlier uncommitted
 archive preserved in checkpoint/raw-before-generator-receipt-field.zip before final archive.
 
-**Next art scope:** continue AAA-05 small plants from canopy-v017/SurfaceV7/
-mapf874f63d.... No active scene owner. Ground stripe diagnosis/fade is retained; do not
-repeat the no-litter/no-slope trials. New ground work should address remaining pale slopes
-and exposed joins, informed by actual retained views, without losing the saved correction.
-Start dedicated efficient small-plant variants for small_tree_00..02 counts198/205/186;
-preserve233retained crowns and
-all822poses/envelopes. tree_small_02 source inventory/provenance exists in raw rimsource1:
-2,062,487near/495,533LOD1tris requires efficient dedicated authoring before589rollout.
-New recipes must pin mapf874f63d.../canopyv17/SurfaceV7. Ground trial recipes pin pre-retention
+**Live small-plant continuation:** previous turn PROGRESS, committed/verified
+b3fcfdddd2389ab16254f9257ff85c4914f15ea0. Saved mapf874f63d... and SurfaceV7 unchanged.
+Unreal19008 was the inspection/review owner via gates/new-island/aaa05-small-plants-editor-1.
+Blender4472 clean-saved/exported and closed after fresh source readback; handoff/closed-owner
+receipts exist. SmallPlants_V1 assets are saved UNASSIGNED; map/canopyv17 unchanged.
+Raw aaa05-small-plants-source-1 owns fresh read-only source inspection. tree_small_02
+source3c28e4eb... remains untouched. Host analyze_new_island_small_sprigs.py recovered
+all2437sprig transforms (a465/b841/c469/d662), exact source UVs, maxcoordinateerror
+3.93618e-7m. 60tile4096atlas authored viaMCP:12sprig views+48views of16actual bough groups.
+All near/distant foliage uses one sRGB8 colour source; transparent RGB padding preserves
+alpha/nonzero-alpha RGB in memory. Atlas source a615e927ad37368d642bbbeb9d71c9dad3a8bc13c7a399b18ea57b495ae7eed9
+saved/reopened clean. New small-plants-v001 is a verifiedDjunction. Baked images actually
+viewed; their data appearance is not native qualification.
+First build stopped on104zero averaged corner normals in simplified branch geometry;
+wood-diagnostic.json records positive-area faces with opposing normal cancellation. Reloaded
+only own temporary mesh from unchanged source; valid geometric face normals now replace
+only invalid corners. Repair counts104/94/92/88 byLOD; no zero-area faces removed.
+Build2 saved12meshes/3variants/4LODs, source
+0a169d7e709a46fc6284cc23f1038221ab45dec4a37c2dd7cf72d8326ea5dd46;
+triangles31907/22874/3513/1587 each;2437near sprigs/16far bough groups with simplified wood.
+All original bounds pass, analytic shape Jacobians validated, root preserved before fitting,
+all normals/triangles nondegenerate; original source still exact. Source saved/reopenedclean.
+Three supporting Blender previews reviewed: finer natural branching and foliage than coarse
+lobes, consistent broad silhouette acrossLODs; far foliage differs in coverage. Old source
+comparison has placeholder white materials, so this is geometry evidence only, not native
+colour comparison. preview-result reports wrapper list-type error AFTER all3renders finished;
+separate preview-readback PASS confirms all images/source12objects/clean. No rerender needed.
+Generic preview helper now accepts explicit small-plant spacing/framing defaults, preserving
+old settings for other callers. Export12FBX/12NPZ and host FBX proof PASS. Native INSPECT-1
+and IMPORT-1 PASS3groups/589poses/14saved assets (3meshes,3materials,8textures), all12LODs
+read back. Source tree wood textures have separate destination materials with pinned
+2048source images, correct sRGB/normal-green settings. No map binding changed.
+Initial host normal proof failed on branch corners in LOD0/1; preserve that result as
+host-verification-sorted-corners.json. Per-role diagnosis and full oriented triangle proof
+show ambiguous individual-corner ordering, not an import defect: all36sections match
+positions exactly, UVerror<=2.981e-8, normalerror<.382deg, preserved winding/no ambiguous
+triangle matches. New opt-in generic triangle verifier preserves tolerances/multiplicity;
+five counterexample tests PASS (reordered opposing faces, actual flipped normals, missing
+duplicates, mixed winding, UV corruption). Full source/FBX/native proof rerun is active
+host session58736. No review callback yet. Next pin14packages, run matched native VIEWS
+aaa05-small-plants-views-1, STATUS then RELOAD on same run, review all8images. Only after
+visual evidence, finite movement and balanced affected cost consider retention. Current
+files uncommitted; no native rollout yet. Keep NI-AAA active.
+Latest user steering: "Yes these are much better, please replace all of the original low
+poly bulky trees". Approved rollout scope is all589remaining coarse small_tree_00..02 on
+the new island, preserving233already improved crowns and all822poses. Carry through saved
+source/native retention after the current visual/motion/cost checks; no further permission
+needed. Full generic12LOD source/native proof PASS;14native package hashes pinned.
+Matched VIEWS aaa05-small-plants-views-1 complete8images, all reviewed; candidate finer
+branching/foliage removes low-poly lobes. MOTION-1 complete56sparse native frames;000/018/
+036/055 reviewed, broadly consistent foliage colour/branching across12..80m angular path.
+Thinner silhouettes expose more ground. Both runs STATUSinactive and RELOADverifiedclean.
+COST_AERIAL-1 sixbalanced240frame captures, boundsqualified, restored/reloadclean. GPU
+candidate8.87855/8.80025/8.8159ms; paireddelta+.40915/+.29/+.3136ms;drawcalls-26.5..-27,
+memoryallocationdelta0. Limiteddesktopmono, notheadset90Hz or fullAAA acceptance.
+qualification.json pins36files/12actuallyreviewed images and latestuserapproval. All589
+replacement qualified.19008 clean-close requested via aaa05-small-plants-review-close-1;
+handoff to Blender for complete canopy-v018 source, then freshUnreal retentionINSPECT/APPLY,
+canonicalv18 CHECK/SAVE and fresh audit. Current mapf874f63d...stillrollback; no rolloutyet.
+Source author helper now accepts opt-in3material/tint-check settings; old4role defaults
+unchanged. New small retention recipe/route preserves233crowns/all822poses/18terrain.
+Blender20504 authored complete840object canopy-v018; source
+e06793dc2d783242582ccec896a9ac065e64e4fceed8f047aa4bcd3df6d61b75 saved/reopenedclean,
+allimagesresolve; all589changed meshes/all822poses/233otherplants/18terrain verified.
+Clean20504 close requested after readback; startup guard stopped whileowner still exiting.
+20504 subsequently exited/listenersabsent; Unreal4112 started via retention-editor-1.
+Fresh RETAIN_INSPECT-1 PASS; APPLY-1 replaced all589 in3groups,233others andall822poses
+unchanged. Canonical canopy nowv18. CHECK-1 PASS21groups/822roots+bounds; SAVE-1 fullPASS
+105contacts/19depths/7clearances/16jettycontacts;529homeactors/1697packages/41destination
+actors preserved. Saved map77b3bdf87843677445d481ddfaec8e445bdd762433f454182ee4e8437c1b9386.
+All822destinationplants now natural:233priorcrowns+589smallplants, zero remaining coarse
+CanopyNormals mesh bindings on the new island. Retained aerial/close reviewed;4112closed.
+Fresh13112 AUDIT-1 fullPASS same source/map andalllayerchecks; archview reviewed, roofed
+passage intact.13112clean-close andfinal-ownership confirmowners/ports8000/9876absent.
+Sourcee06793dc...owns completev18. No active callback/execsceneowner. Earlier native/runtime
+recipes pin rollbackmapf874f63d... andv17. Scoped durable checkpoint archived315payloads,
+246416215bytes, SHA5a4426ba02c9d43edd0e0cc19f176bfc76c83f1902ec58d9fe33d55db8ff1be2;
+55trackedassetpins. All53LFSobjects/808408606bytes verified usingD storage,zero newCpayload.
+Initial mixed-storage reserve guard stopped before writes despiteC_required0; finalhelper
+uses stricterD-onlypayload rule (C_required mustequal0); no existingcache moved/deleted.
+Scoped91file checkpoint verified against workingfiles,315archivepayloads/helper snapshots,
+55assetpins andall53LFScacheobjects. Commit identity/final proof lives in raw checkpoint
+head-verification.json. Unrelateddirtyscripts/FileOpenOrderlogs remain untouched.
+
+**Next art scope:** continue NI-AAA from canopy-v018/
+SurfaceV7/map77b3bdf8.... The all589small-plant replacement is saved; do not repeat its
+source/import/colour trials. Preserve all822natural plants. Next rank and address the
+largest landform defects in actual reference comparisons: regular bowl and repeating cliffs,
+bare pale shoulders and exposed ground/shore joins. Follow with water edges, jetty/camp
+detail and integrated lighting. Ground stripe fade is retained; do not repeat no-litter/
+no-slope diagnostics or lose the saved correction. New geometry requires coherent plant
+root reprojection/envelopes and navigable arch/lagoon checks, with versioned source.
+New recipes must pin map77b3bdf8.../canopyv18/SurfaceV7. Small-plant trials pin rollback
+mapf874f63d.../canopyv17 and are historical after retention. Ground trial recipes pin pre-retention
 mape0ae7e08... and are now historical. Rim trial recipes pin pre-retention
 map8441ff6f.../canopyv16 and are now historical; broad V1/V2 pin earliermap2109acf....
 Native aerial/water-level views, finite movement and measured affected cost must support
-each retention. Then address regular bowl/cliffs, pale ground/shore joins, water edges,
-jetty/camp and lighting. Do not declare reference quality on canopy alone.
+each retention. Do not declare reference quality on canopy alone.
 Current package remains old; NI-AAA stays active. Use D for new checkpoint storage; do
 not delete/move old caches or archives. Preserve unrelated dirty files. No construction
 restart, old colour-trial repeat, C++ or Blueprint change in this continuation.
+
+[Small-plant replacement audit](../audits/new-island/2026-09-15-small-plants/README.md) owns
+all589replacement source/native/motion/cost/retention evidence and userapproval. Fullnewisland
+population822nowusesnaturalplants. Rawsource aaa05-small-plants-source-1, scoped checkpoint
+aaa05-small-plants-checkpoint-1. This is PROGRESS towardNI-AAA, not finalenvironmentacceptance.
 
 [Ground boundary audit](../audits/new-island/2026-09-14-ground-feather/README.md) owns this
 continuation's source, diagnostic comparisons,56motion frames, affected cost, retention
