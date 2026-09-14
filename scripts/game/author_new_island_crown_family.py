@@ -11,13 +11,19 @@ def points(mesh):
     result=np.empty(len(mesh.vertices)*3,np.float32);mesh.vertices.foreach_get('co',result)
     return result.reshape(-1,3).astype(np.float64)
 
-def main():
-    cfg=json.loads(CONFIG.read_text(encoding='utf-8-sig'));source=ROOT/cfg['source_blend'];out=ROOT/cfg['source_directory']
+def main(config_path=None):
+    config_path=Path(config_path or CONFIG)
+    cfg=json.loads(config_path.read_text(encoding='utf-8-sig'));source=ROOT/cfg['source_blend'];out=ROOT/cfg['source_directory']
     assert Path(bpy.data.filepath).resolve()==source.resolve() and not bpy.data.is_dirty
     assert sha(source)==cfg['source_sha256'] and out.resolve()==Path(cfg['source_storage_directory']).resolve()
     assert out.is_dir() and not any(out.iterdir())
     placement=json.loads((ROOT/cfg['placement_recipe']).read_text())
     originals=[bpy.data.objects[cfg['source_object']+(f'_LOD{i}' if i else '')] for i in range(4)]
+    for index,tint in cfg.get('preview_material_tints',{}).items():
+        material=originals[0].data.materials[int(index)]
+        gains=[n for n in material.node_tree.nodes if n.type=='MIX_RGB' and n.blend_type=='MULTIPLY']
+        assert len(gains)==1 and not gains[0].inputs[2].is_linked
+        gains[0].inputs[2].default_value=tint
     source_points=[points(o.data) for o in originals];aggregate=np.concatenate(source_points)
     original_normals=[np.asarray([tuple(n.vector) for n in o.data.corner_normals]) for o in originals]
     for image in bpy.data.images:
@@ -76,13 +82,19 @@ def main():
     for obj in list(bpy.data.objects):
         if obj not in made:bpy.data.objects.remove(obj,do_unlink=True)
     for image in bpy.data.images:
-        if image.source=='FILE':image.filepath=bpy.path.relpath(image.filepath,start=str(out))
+        if image.source=='FILE':
+            image_path=Path(image.filepath)
+            for directory in cfg.get('repo_texture_roots',[]):
+                candidate=ROOT/directory/image_path.name
+                if candidate.is_file() and candidate.resolve()==image_path.resolve():
+                    image_path=candidate;break
+            image.filepath=bpy.path.relpath(str(image_path),start=str(out))
     destination=out/cfg['blend_name'];bpy.ops.wm.save_as_mainfile(filepath=str(destination),compress=True,relative_remap=False)
     result=dict(result='ISLAND02_NATURAL_CROWN_FAMILY_SAVED',blend_sha256=sha(destination),source_sha256=sha(source),
-        recipe_sha256=sha(CONFIG),author_sha256=sha(__file__),lods=rows,fits=fits,
+        recipe_sha256=sha(config_path),author_sha256=sha(__file__),lods=rows,fits=fits,
         placement_recipe_sha256=sha(ROOT/cfg['placement_recipe']),runtime_rollout=False,AAA_accepted=False)
-    (out/'authoring-config.json').write_bytes(CONFIG.read_bytes());(out/'authoring-script.py').write_bytes(Path(__file__).read_bytes())
+    (out/'authoring-config.json').write_bytes(config_path.read_bytes());(out/'authoring-script.py').write_bytes(Path(__file__).read_bytes())
     (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     bpy.ops.wm.open_mainfile(filepath=str(destination),use_scripts=False)
-    assert not bpy.data.is_dirty and len(bpy.data.objects)==20 and sha(source)==cfg['source_sha256']
+    assert not bpy.data.is_dirty and len(bpy.data.objects)==4*len(cfg['variants']) and sha(source)==cfg['source_sha256']
     return result

@@ -1,15 +1,18 @@
 param([Parameter(Mandatory=$true)][ValidateSet('candidate')][string]$Condition,
-      [ValidateSet(3,6,7)][int]$RecipeVersion=3)
+      [ValidateSet(3,6,7)][int]$RecipeVersion=3,
+      [switch]$Family)
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $mcp=Join-Path $root 'unreal/SeaplaneVR/BuildScripts/Invoke-UnrealMcp.ps1'
-$recipe=Get-Content (Join-Path $PSScriptRoot "new_island_bough_crown_runtime_v$RecipeVersion.json") -Raw | ConvertFrom-Json
+$recipeFile=if($Family){'new_island_bough_family_runtime_v1.json'}else{"new_island_bough_crown_runtime_v$RecipeVersion.json"}
+$prefix=if($Family){'ART_CROWN_BOUGH_FAMILY_RUNTIME_'}else{"ART_CROWN_BOUGH${RecipeVersion}_RUNTIME_"}
+$recipe=Get-Content (Join-Path $PSScriptRoot $recipeFile) -Raw | ConvertFrom-Json
 $mode='MOTION_'+$Condition.ToUpperInvariant()
 $runId=$recipe.runs.$mode
 $dest=Join-Path 'D:/SeaplaneVR-Authoring/new-island/art-native' $runId
 if(Test-Path -LiteralPath $dest){throw 'Retain previous motion evidence'}
 function Tree-Review([string]$operation){
-    $argsJson=@{mode="ART_CROWN_BOUGH${RecipeVersion}_RUNTIME_"+$operation;run_id=$runId}|ConvertTo-Json -Compress
+    $argsJson=@{mode=$prefix+$operation;run_id=$runId}|ConvertTo-Json -Compress
     $reply=& $mcp -Toolset seaplane_toolset.new_island.NewIslandTools -Tool operate -ArgumentsJson $argsJson
     return (($reply|ConvertFrom-Json).returnValue|ConvertFrom-Json)
 }

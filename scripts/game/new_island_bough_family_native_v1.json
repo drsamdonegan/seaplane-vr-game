@@ -1,0 +1,77 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_bough_family_v1.json",
+  "export_folder": "export-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1",
+  "inspection_run": "aaa05-bough-family-inspect-1",
+  "verification_run": "aaa05-bough-family-import-1",
+  "expected_groups": 4,
+  "expected_instances": 50,
+  "review_close_distance_m": 8,
+  "review_views": [
+    "tree_close",
+    "tree_distance"
+  ],
+  "review_isolate_groups": true,
+  "lod_screen_sizes": [
+    1.0,
+    0.3,
+    0.1,
+    0.025
+  ],
+  "material_sources": {
+    "ClusterBark": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_ClusterBark",
+    "IndividualLeaves": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_IndividualLeaves",
+    "ClusterBranches": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_ClusterBranches",
+    "LeafClusters": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_LeafClusters"
+  },
+  "expected_map_sha256": "fdf8a39dad75b9dbcd0b3adf913de160f5e07a5dc3111446a8e1f41d4f34c13f",
+  "rollout": false,
+  "verdict": "UNASSIGNED_FOUR_VARIANT_BOUGH_FAMILY",
+  "notes": "Extend qualified BoughCrown_V6 geometry method and exact native material graphs to four source-fitted A02..A05 crowns (50 trees). Keep all772 other plants unchanged, including29 retained natural crowns; all822poses/visibility retained. Native appearance/motion/cost not inferred from prior17-tree pilot.",
+  "runtime_review_config": "scripts/game/new_island_bough_family_runtime_v1.json",
+  "selection_by_actor_label": true,
+  "include_all_lod_bounds": true,
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "expected_current_meshes": {
+    "SM_Veg_broadleaf_a_02": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_02.SM_Veg_broadleaf_a_02",
+    "SM_Veg_broadleaf_a_03": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_03.SM_Veg_broadleaf_a_03",
+    "SM_Veg_broadleaf_a_04": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_04.SM_Veg_broadleaf_a_04",
+    "SM_Veg_broadleaf_a_05": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_05.SM_Veg_broadleaf_a_05"
+  },
+  "leaf_cluster_materials": {
+    "atlas_directory": "artifacts/islands/island_02/bough-atlas-v003",
+    "atlas_size": [
+      4096,
+      4096
+    ],
+    "leaf_tint": [
+      0.3,
+      0.34,
+      0.25,
+      1
+    ],
+    "branch_tint": [
+      0.48,
+      0.42,
+      0.32,
+      1
+    ],
+    "roughness": 0.85,
+    "specular": 0.15,
+    "alpha_clip": 0.333,
+    "leaf_subsurface": 0.3,
+    "cluster_tint": [
+      0.15,
+      0.1632,
+      0.1925,
+      1
+    ],
+    "reuse_texture_directory": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V5",
+    "reuse_texture_hashes": {
+      "Base": "579defebd7d32bc374e2df4e3372d314ba9f7e0af082e7d172a904d49faef713",
+      "Normal": "7b8c31f4a04b7c583a63ef4922b32a4a32d4da0d2716b79906ecbcbf96823573"
+    },
+    "preserve_material_graphs": true
+  }
+}
