@@ -16,12 +16,13 @@ def filtered_depth(depth,sigma):
     padded=np.pad(horizontal,((radius,radius),(0,0)),mode='edge')
     return sum(w*padded[i:i+depth.shape[0],:] for i,w in enumerate(weights))
 
-def main():
-    p=json.loads(CONFIG.read_text());terrain=json.loads((ROOT/p['terrain_config']).read_text())
+def main(config=CONFIG):
+    config=Path(config)
+    p=json.loads(config.read_text());terrain=json.loads((ROOT/p['terrain_config']).read_text())
     source=ROOT/terrain['source_directory'];manifest=json.loads((source/'manifest.json').read_text())
     assert sha(Path(manifest['source']))==manifest['source_sha256']
     expectation=source/'native-expectations.json';proof=json.loads(expectation.read_text())
-    assert sha(expectation)=='2b829200d986c1968fa19c9c755b6758321f56c6932e463a7a234b042960cbb5'
+    assert sha(expectation)==p.get('native_expectations_sha256','2b829200d986c1968fa19c9c755b6758321f56c6932e463a7a234b042960cbb5')
     dest=ROOT/p['source_directory'];dest.mkdir(exist_ok=False)
     size=p['size'];bounds=np.asarray(p['bounds_local_cm'],float)
     z=np.full((size,size),-float(p['uncovered_depth_cm']));coverage=np.zeros((size,size),bool)
@@ -50,11 +51,15 @@ def main():
     encoded=np.rint(np.sqrt(filtered/p['maximum_depth_cm'])*255).astype(np.uint8)
     image=dest/'T_Island02_Bathymetry.png';Image.fromarray(encoded).save(image)
     np.savez_compressed(dest/'depth.npz',depth_cm=depth,filtered_depth_cm=filtered,coverage=coverage)
-    m=dict(result='ISLAND02_DEPTH_SOURCE_PASS',recipe_sha256=sha(CONFIG),author_sha256=sha(Path(__file__)),
+    (dest/'authoring-config.json').write_bytes(config.read_bytes())
+    m=dict(result='ISLAND02_DEPTH_SOURCE_PASS',recipe_sha256=sha(config),author_sha256=sha(Path(__file__)),
            terrain_source_sha256=manifest['source_sha256'],native_expectations_sha256=sha(expectation),inputs=rows,
            image_sha256=sha(image),arrays_sha256=sha(dest/'depth.npz'),size=size,bounds_local_cm=bounds.tolist(),
            world_transform=terrain['world_transform'],encoding='linear R8 sqrt(depth_cm/5000)',coverage_fraction=float(coverage.mean()),
            scope='Highest source triangle strictly at/below physical Z0. Arch roof excluded; original deep-ocean floor supplies uncovered45m. Optical data only; no geometry or physics mutation.')
     (dest/'manifest.json').write_text(json.dumps(m,indent=2)+'\n');print(json.dumps({k:v for k,v in m.items() if k!='inputs'}))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--config',type=Path,default=CONFIG)
+    main(parser.parse_args().config)

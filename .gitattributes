@@ -1154,5 +1154,22 @@ scripts/game/new_island_surfaces_v[3456].json -text whitespace=cr-at-eol
 scripts/game/archive_new_island_soffit_surface.py -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-soffit-surface/*.png filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-soffit-surface/raw.zip filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
+# V25 offshore depth source, optical data and exact audit bytes.
+scripts/game/new_island_native.py -text whitespace=cr-at-eol
+scripts/game/new_island_massing_geometry_v25.py -text whitespace=cr-at-eol
+scripts/game/new_island_massing_v25.json -text whitespace=cr-at-eol
+scripts/game/review_new_island_coast_v25.py -text whitespace=cr-at-eol
+scripts/game/prepare_new_island_coast_contacts.py -text whitespace=cr-at-eol
+scripts/game/new_island_water_coast* -text whitespace=cr-at-eol
+scripts/game/new_island_water_edge_native.py -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_v13.json -text whitespace=cr-at-eol
+scripts/game/reproject_new_island_canopy_v13.py -text whitespace=cr-at-eol
+scripts/game/archive_new_island_coast.py -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v025/*.json -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v025/native-expectations.json filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
+artifacts/islands/island_02/canopy-v013/*.json -text whitespace=cr-at-eol
+artifacts/islands/island_02/water-depth-v002/*.json -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-14-offshore-depth/*.png filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-14-offshore-depth/raw.zip filter=lfs diff=lfs merge=lfs -text whitespace=cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text
