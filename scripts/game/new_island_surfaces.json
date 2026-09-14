@@ -1,30 +1,69 @@
 {
   "feature_id": "island_02",
-  "revision": 3,
-  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V3",
-  "inspection_receipt": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa03-material-survey-1/existing-limestone.json",
+  "revision": 6,
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V6",
+  "inspection_receipt": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-soffit-inspect-1\\existing-limestone.json",
   "materials": {
     "rock": {
-      "source": "/Game/SeaplaneVR/Environment/CliffMaterialCost_V1/MI_CliffFront",
+      "source": "/Game/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_Limestone",
       "name": "MI_Island02_Limestone",
-      "parent_name": "M_Island02_Limestone"
+      "parent_name": "M_Island02_Limestone",
+      "source_packages": {
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_Limestone.uasset": "868eb3dad0e3e2004a8423d3305b102c97fd9729f25d903520f69b50ac65f968",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/M_Island02_Limestone.uasset": "18000ed74a365eab9441d310b1e2df11e79b640567706a4622f2eba10ff9f093"
+      }
     },
     "ground": {
-      "source": "/Game/SeaplaneVR/Environment/CliffMaterialCost_V1/MI_PlateauLimestone",
+      "source": "/Game/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_RockyRidge",
       "name": "MI_Island02_RockyRidge",
       "parent_name": "M_Island02_RockyRidge",
-      "parent_code_edits": {
-        "Ground coverage, tint and tile breakup": "\nstruct FNoise {\n float h(float2 p) { return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453); }\n float n(float2 p) {float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n}; FNoise field;\nfloat m=field.n(P.xy/1900)*.6+field.n(P.xy/530)*.4;\nreturn float4(smoothstep(.18,.38,m)*smoothstep(.86,.97,N.z),.80+.30*m,smoothstep(.2,.8,field.n(P.xy/400)),0);\n"
+      "source_packages": {
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_RockyRidge.uasset": "cdd6130c10939a0cbc31fcea112c892679ee0877bda02697a5cc497334dce7a7",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/M_Island02_RockyRidge.uasset": "06e2408c51d6fc0ea2c6d919bf6e582937d045cc9d6ac3ee8f2dc2a36cff5817"
       }
     }
   },
-  "intent": "Keep pale limestone continuous over the sloping ridge shoulders. Restrict forest litter to flatter surfaces with native normal Z transition .86-.97; geometry, home materials and all other shader code unchanged. Compare actual cliff-crown and aerial views before retention.",
-  "parent_code_edits": {
-    "Stable patch phase X1": "float cell=floor(Q.x/.63)+1;float shift=frac(sin(cell*127.1+19.7)*43758.5453);return float2(Q.x+shift*7.31,Q.y+shift*2.13);",
-    "Shared bed height X": "float u=P.y*sign(N.x)/1200;float v=-P.z/1200;return float2(u,v+.11*sin(u*.83)+.035*sin(u*4.7+v*.3));",
-    "Stable patch phase Y0": "float cell=floor(Q.x/.63)+0;float shift=frac(sin(cell*127.1+19.7)*43758.5453);return float2(Q.x+shift*7.31,Q.y+shift*2.13);",
-    "Shared bed height Y": "float u=-P.x*sign(N.y)/1200;float v=-P.z/1200;return float2(u,v+.11*sin(u*.83)+.035*sin(u*4.7+v*.3));",
-    "Stable patch phase Y1": "float cell=floor(Q.x/.63)+1;float shift=frac(sin(cell*127.1+19.7)*43758.5453);return float2(Q.x+shift*7.31,Q.y+shift*2.13);",
-    "Stable patch phase X0": "float cell=floor(Q.x/.63)+0;float shift=frac(sin(cell*127.1+19.7)*43758.5453);return float2(Q.x+shift*7.31,Q.y+shift*2.13);"
+  "intent": "Project bedded limestone colour and paired normal detail across downward-facing arch surfaces. Retain all existing graph nodes, upward ledges, forest floor, geometry and home materials.",
+  "parent_code_edits": {},
+  "soffit_projection": {
+    "proof_directory": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa03-soffit-v6-preview-1",
+    "tile_cm": 800,
+    "origin_cm": [
+      234000,
+      312000
+    ],
+    "rotation_basis": [
+      0.8,
+      -0.6,
+      0.6,
+      0.8
+    ],
+    "patch_width_uv": 0.63,
+    "crop_offsets": [
+      7.31,
+      2.13
+    ],
+    "downward_fade": [
+      0.25,
+      0.8
+    ],
+    "albedo_exponent": 0.78,
+    "albedo_scale": 0.9,
+    "tint": [
+      1.06,
+      1.02,
+      0.93
+    ],
+    "normal_strength": 0.45,
+    "textures": {
+      "base": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base",
+      "normal": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal"
+    },
+    "source_packages": {
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.uasset": "9b863b7a7afc7a9a54b375af6739e9aab1959678e3bb473f8aec027d0a601e09",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.uasset": "4c76f89b4b8fd5a62a699a539192fed3f607eb5a3bc2e800b47667a2129066f7"
+    },
+    "skip_unaffected_samples": true,
+    "preserve_unaffected_normal": true
   }
 }

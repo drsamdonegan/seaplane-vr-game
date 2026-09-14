@@ -39,23 +39,62 @@ def surface_parent(N,settings,row,source,expected,mode,out):
     path=settings['native_directory']+'/'+row['parent_name']
     parent=U.load_asset(path) if U.EditorAssetLibrary.does_asset_exist(path) else None
     edits={**settings['parent_code_edits'],**row.get('parent_code_edits',{})}
+    bindings=settings.get('parent_input_bindings',{})
+    for relative,digest in row.get('source_packages',{}).items():
+        if N.sha(ROOT/relative)!=digest:raise RuntimeError('Inspected source surface package changed')
     if parent is None and mode=='PREVIEW':
         parent=U.EditorAssetLibrary.duplicate_asset(expected['parent'],path)
         if not parent:raise RuntimeError('Island material parent copy failed')
         nodes=[n for n in E.get_material_expressions(parent) if isinstance(n,U.MaterialExpressionCustom)]
+        all_nodes={n.get_name():n for n in E.get_material_expressions(parent)}
+        for description,pins in bindings.items():
+            target=next(n for n in nodes if n.get_editor_property('description')==description)
+            original=next(n for n in expected['nodes'] if n.get('description')==description)
+            old_inputs=list(target.get_editor_property('inputs'))
+            if [str(x.get_editor_property('input_name')) for x in old_inputs]!=original['pins']:
+                raise RuntimeError('Inspected custom input layout changed')
+            for pin,source_node in pins.items():
+                if pin in original['pins'] or source_node not in all_nodes:raise RuntimeError('Expected new input and inspected source node')
+                entry=U.CustomInput();entry.set_editor_property('input_name',U.Name(pin));old_inputs.append(entry)
+            target.set_editor_property('inputs',old_inputs)
+            for pin,source_node in pins.items():
+                if not E.connect_material_expressions(all_nodes[source_node],'',target,pin):raise RuntimeError('Surface input connection failed')
         for description,code in edits.items():
             matches=[n for n in nodes if n.get_editor_property('description')==description]
             original=[n for n in expected['nodes'] if n.get('description')==description]
             if len(matches)!=1 or len(original)!=1 or str(matches[0].get_editor_property('code'))!=original[0]['code']:
                 raise RuntimeError('Inspected material expression changed: '+description)
             matches[0].set_editor_property('code',code)
+        if settings.get('soffit_projection'):
+            N.module('new_island_soffit_surface').extend(N,parent,settings,row,out)
         U.EditorAssetLibrary.set_metadata_tag(parent,'SeaplaneVR.SourceParent',expected['parent'])
-        E.recompile_material(parent)
+        errors=E.recompile_material(parent)
+        if errors is None or list(errors):raise RuntimeError('Island surface compile failed: '+str(errors))
         if not U.EditorAssetLibrary.save_loaded_asset(parent,False):raise RuntimeError('Island material parent save failed')
     if not parent or U.EditorAssetLibrary.get_metadata_tag(parent,'SeaplaneVR.SourceParent')!=expected['parent']:
         raise RuntimeError('Island material parent provenance differs')
     codes={str(n.get_editor_property('description')):str(n.get_editor_property('code')) for n in E.get_material_expressions(parent) if isinstance(n,U.MaterialExpressionCustom)}
     if any(codes.get(description)!=code for description,code in edits.items()):raise RuntimeError('Island material mapping differs')
+    if settings.get('soffit_projection'):
+        N.module('new_island_soffit_surface').verify_extension(N,parent,source.get_editor_property('parent'),settings,row,out)
+    if bindings:
+        # Compare every represented node, output and setting against the actual source
+        # graph, permitting only the declared custom code and added input connections.
+        W=N.module('new_island_water_native');origin=source.get_editor_property('parent')
+        _,original_graph=W.graph_proof(N,origin);signature,actual_graph=W.graph_proof(N,parent)
+        wanted=json.loads(json.dumps(original_graph).replace(origin.get_path_name(),parent.get_path_name()))
+        for node in wanted['nodes']:
+            description=node.get('properties',{}).get('description')
+            if description in edits:node['properties']['code']=edits[description]
+            if description in bindings:
+                for pin,source_node in bindings[description].items():
+                    path=parent.get_path_name()+':'+source_node
+                    node['input_pin_names'].append(pin);node['input_nodes_in_native_order'].append(path)
+                    node['input_source_outputs'].append(dict(node=path,output='',status='NATIVE_HELPER_RETURN'))
+        if actual_graph!=wanted:
+            N.write(out/'expected-surface-graph.json',wanted);N.write(out/'actual-surface-graph.json',actual_graph)
+            raise RuntimeError('Surface graph changed beyond declared downward colour treatment')
+        N.write(out/(row['parent_name']+'-graph.json'),actual_graph)
     stats=E.get_statistics(parent)
     N.write(out/(row['parent_name']+'.json'),dict(parent=parent.get_path_name(),origin=expected['parent'],edits=edits,
             pixel_instructions=int(stats.get_editor_property('num_pixel_shader_instructions')),samplers=int(stats.get_editor_property('num_samplers'))))
@@ -217,6 +256,8 @@ def main(mode, run_id):
     spec = importlib.util.spec_from_file_location('_island02_art_base', ROOT / 'scripts/game/new_island_native.py')
     N = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(N)
+    if mode.startswith('SOFFIT_'):
+        return N.module('new_island_soffit_surface').main(N,mode[7:],run_id)
     if mode.startswith('GEOLOGY_'):
         return N.module('new_island_geology_review').main(N,mode[8:],run_id)
     if mode.startswith('TRANSITION_'):

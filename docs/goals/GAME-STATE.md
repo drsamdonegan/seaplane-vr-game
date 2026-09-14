@@ -22,80 +22,86 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-03: V24 arch surface detail RETAINED.**
-The compact island remains about260.37x258.01m, with the cosy enclosed lagoon and natural
-arch entrance. Regular broad arch bands have been attenuated and replaced with filtered
-measured limestone erosion, including the underside. Actual native front/underside/aerial
-comparisons and three moving-route frames reviewed. Full NI-AAA remains incomplete.
-Map SHA25681664f16dce715cbf4e2841678beaad31a3ae332da46d47e726e9c4368919d8d.
+**Current saved checkpoint / AAA-03: V24 terrain + Surface V6 RETAINED.**
+The compact island remains about260.37x258.01m with its cosy enclosed lagoon and naturally
+formed rock entrance. The arch underside now uses bedded limestone and matching normal
+detail instead of brown soil-like mottling. Actual matched underside, front and aerial
+views, fresh passage view and three moving-route frames reviewed. Full NI-AAA is open.
+Map SHA25610ba88f85d6ff5ba7ecb0ed9a5b26444250a6f237c2560659a45874833b3e3db.
 V24 sourcea75530eef6e82eec212253e3fa683d867c2db4ce57a3509230221df1b9fcac0a.
 Canopy-v012 source9b0038ebee6e724c3c073e642c89db810850354c89a5e6e4e715288f8e752305.
 Art pipeline previousV21/candidateV24; canopy CONFIG=new_island_canopy_v12.json;
-lagoon terrain=V24. Surface_V3/Lagoon_V1/Water_V4 unchanged. The V11 depth atlas remains
-valid: protected underwater/contact triangles are exact. Public launcher still older
-package; no current packaged/played, cost, stereo or final VR approval claimed.
+lagoon terrain=V24. Canonical new_island_surfaces.json is V6; Lagoon_V1/Water_V4 unchanged.
+The V11 depth atlas remains valid because protected underwater/contact geometry is exact.
+Public launcher still older package; no current packaged/played, cost, stereo or final
+VR approval claimed.
 
-**Geometry and protected scope:**18closed manifold solids,1351828triangles total;
-arch229762triangles,114883vertices, an increase of189220triangles.15265original arch
-vertices moved; maximum2.736231592m.17other meshes exact. All468actual shared cliff
-endpoint vertices and every triangle touching the protected base at/below4m are exactV21.
-Whole non-rock faces and plant-root neighbourhoods are pinned. Conforming triangle splits
-refine only rock interiors; measured erosion is filtered to.2m before displacement onto
-smoothed normals. Full16x8m triangle/box passage,153rays,9arch contacts,19depths and jetty
-hinge pass. Native expectations17e468fb6a1a7bd3522f3b6c4522b9c4fb457cdd41d5227ac88a25b1aeefe0bc;
+**Material diagnosis and scope:** the rock role already owns the underside; its inherited
+abs(N.z) roof transition applied the mottled roof material downward. V4 changed colour
+only and was visually rejected; restored the pinned saved SurfaceV3 map. V5 introduced
+the bedded projection; retained V6 skips added samples when the downward mask is zero and
+returns the exact previous normal there.34destination rock/ground bindings use versioned
+Surface_V6 parents/instances. Actual represented inherited graph nodes/settings/unrelated
+outputs and original SurfaceV3/source texture package hashes verified. Only appended
+nodes/base-colour/normal links differ. Existing CliffMaterialFinish_V4 limestone textures;
+no new texture source, geometry, canopy placement, jetty, physical water or home edits.
+Both material parents compile/save successfully.1911/2093pixel instructions,9/12samplers
+are static statistics, not GPU timings. Do not claim runtime savings from branch code.
+
+**Verification:** aaa03-soffit-v6-preview-1,save-1 and fresh-audit-1 PASS. Fresh Unreal24976
+verified the saved map SHA above and all34material bindings/graph proofs,18source-matching
+meshes,105terrain contacts max.0004664436cm,19depths,7clear route sweeps,16jetty contacts,
+822root controls max.0055663613cm plus native bounds/spatial queries. All529homeactor
+records/1697protected packages preserved;41island actors. No C++ or Blueprint changes.
+Existing CustomDepthWorldUnits D3D11 compiler errors and collision/CPU-access warnings
+remain. Fresh discovery recovered after a startup connection error. No wholly clean
+engine log, cooked CPU-access or performance approval is claimed.
+
+**Motion:** aaa03-soffit-v6-motion-1 PASS,41.5236886s,59native PNGs,2640camera samples.
+Frames000/029/058 reviewed offshore, beneath the arch and into the lagoon. restore_errors
+and dirty_after empty; separate STATUS/CANCEL both inactive. Sparse mono D3D11SM5 camera
+evidence, not smooth video, played taxi/flight, stereo or shimmer/performance acceptance.
+
+**Ownership/storage:** no Unreal/Blender/game owner. Unreal24304 and fresh24976 exited
+after clean CLOSE; host proof in D:/SeaplaneVR-Authoring/new-island/aaa03-soffit/owners-closed.json.
+No running motion callbacks or outstanding MCP operations. Source massing-v003..024 and
+canopy-v008..012 retain verified junctions to D:/SeaplaneVR-SourceStorage/island_02.
+Preserve both project links and D targets. C free about1.2GB after audit archive.
+Current proof inputs remain under D:/SeaplaneVR-Authoring/new-island/art-native/aaa03-soffit-*.
+The audit ZIP preserves these exact directories for restoration on a clean machine.
+
+**Next art action / AAA-04:** investigate and correct the visible offshore water/shelf seam
+and abrupt shoreline transition in compact-island.png and entrance-retained.png from
+the linked soffit audit. Reinspect the latest compact references and actual Water_V4
+graph/mesh/optical-region settings, retaining new_island_water_path.json and the previous
+water-optics/path history. Distinguish the thin exposed shelf outline from cliff/foliage
+shadow patches already diagnosed by the earlier no-shadow comparison. Use a bounded,
+reversible native diagnostic before selecting a versioned correction, with matched aerial/
+offshore/moving views and home-water preservation. Do not repeat broad water colour tuning
+to compensate for crude foliage shadows, restart arch construction, or recook unchanged art.
+Then address coarse canopy; retain twelve natural CrownV2 pilots. Before canopy expansion,
+fix cost harness bounds/spatial-tree rebuilding in BOTH conditions and restoration; old
+mesh-only timings are provisional. Exterior geology, beach/jetty/camp, integrated light,
+performance and current package/played review also remain open.
+
+[Soffit-surface audit](../audits/new-island/2026-09-14-soffit-surface/README.md) preserves
+225payloads plus manifest,159360971bytes; raw.zip SHA256
+2e50113522e69f6b59ba87a59945dc4bed4b686bb35d2c814b6310816f0a0d44.
+Every ZIP hash/CRC verified;67source/native/helper pins. Source/native/audit are included
+in this checkpoint commit; preserve unrelated dirty work. This is PROGRESS, not completion.
+
+**Prior V24/SurfaceV3 rollback:** commit1d7b4f0a, map
+81664f16dce715cbf4e2841678beaad31a3ae332da46d47e726e9c4368919d8d.
+[Arch-detail audit](../audits/new-island/2026-09-14-arch-detail/README.md) preserves V22/V23
+rejections and retained V24 source:18closed solids,1351828triangles,arch229762triangles;
+17other meshes,468shared endpoint vertices and triangles touching base<=4m exactV21.
+Full16x8m triangle/box passage,153rays,9arch contacts,19depths and jetty hinge pass.
+All822plants retain exact transforms; source root relief.599807739m<=.6m.
+Native expectations17e468fb6a1a7bd3522f3b6c4522b9c4fb457cdd41d5227ac88a25b1aeefe0bc;
 trace expectations3a21e1a1399624fc6f40c3ea8bd0b9026c6500e518a0dbad90173d482a38c3d7.
-
-Canopy-v012 verifies all822retained plants with ZERO transform changes. All original
-slope,height,spacing,protected-prism and root-footprint requirements retained; maximum
-root relief.599807739m against.6m. Native HISM transforms/bounds/spatial controls pass;
-no native instance mutation or HISM rebuilding needed for this unchanged placement.
-
-**Verification:** aaa03-arch-v24-import-1,replace-1,check-1,save-1 and fresh-audit-1 PASS.
-Fresh Unreal12864 verified the saved map SHA above;18source-matching meshes with zero
-coordinate error,105terrain contacts max.0004664436cm,19depths,7clear route sweeps,
-16jetty contacts,822root controls max.0055663613cm plus native bounds/spatial queries.
-All529homeactor records/1697protected packages preserved;41island actors. No C++ or
-Blueprint changes. Existing CustomDepthWorldUnits D3D11 compiler errors and collision/
-CPU-access warnings remain. Reconnection session errors recovered during fresh startup.
-Do not claim a wholly clean engine log or cooked CPU-access/performance approval.
-
-**Motion:** aaa03-arch-v24-motion-1 PASS,41.3320791s,58native PNGs,2631camera samples.
-Frames000/029/057 reviewed from offshore through the arch to the lagoon. restore_errors
-and dirty_after empty; separate STATUS/CANCEL both inactive. Sparse mono D3D11SM5
-camera evidence, not smooth video, played taxi/flight, stereo, shimmer acceptance or cost.
-
-**Trial history:** V22 first hit invalidated BMesh wrappers when adding a custom layer;
-next two attempts exposed13nonmanifold edges from partial-edge subdivision/triangulation.
-Explicit conforming triangle subdivision resolved that, but saved V22 changed367protected
-base triangles and produced jagged unfiltered relief. V23 pins full base triangles and
-passed source checks, but unfiltered relief still aliased. V24 filters scan bandwidth and
-smooths relief normals. V22/V23 are REJECTED, never imported or assigned; their as-authored
-configs inherited V21's native destination. DO NOT IMPORT THEM. V24 has its own verified
-Massing_V24 native destination and source recipe. Earlier V16..20 also remain rejected.
-
-**Ownership/storage:** no Unreal/Blender/game owner. Blender8896, Unreal8780 and fresh
-Unreal12864 all exited after verified clean saves. No running motion/source sessions.
-Source massing-v003..024 and canopy-v008..012 use verified junctions to
-D:/SeaplaneVR-SourceStorage/island_02; preserve project links and D targets. Latest storage
-receipts in aaa03-arch-v22/source-storage.json and aaa03-arch-v24/source-storage.json.
-
-**Next art action:** correct the arch underside's brown soil-like material appearance.
-Inspect actual Surface_V3 assignments, material graph/projection and cliff reference6;
-compare archived matched underside before/retained views. Create a versioned island-only
-surface revision with pale layered limestone on the soffit and credible shaded recesses,
-keeping accepted V24 geometry, actual shared joins, underwater bed, route and home intact.
-Use actual native close/oblique/moving views. Do not restart geometry/import merely for
-naming or repeat old flight tuning. Surface material is the next bounded visual gap.
-Most canopy remains coarse; keep twelve natural Crown V2 pilots. Before expansion, fix
-cost harness bounds/spatial-tree rebuild in BOTH conditions/restoration; old mesh-only
-timings remain provisional. Exterior geology, beach/jetty/camp, water boundaries/shadows,
-lighting, performance and current package/played review remain open.
-
-[Arch-detail audit](../audits/new-island/2026-09-14-arch-detail/README.md) preserves
-284payloads plus manifest,189580833bytes; raw.zip SHA256
-4dd7305b20eeae0698af9eeffe74d320ab35f482176f7323afab8fac3dc73ca7. Every ZIP hash/CRC
-verified;188source/native/helper pins. Source/native/audit are included in this checkpoint
-commit; preserve unrelated dirty work. This is PROGRESS, not full-goal completion.
+V22/V23 source trials remain rejected and were never imported; DO NOT IMPORT THEM.
+Previous archive284payloads,189580833bytes,SHA
+4dd7305b20eeae0698af9eeffe74d320ab35f482176f7323afab8fac3dc73ca7.
 
 Prior retained V21 checkpoint64ea4c63 remains rollback: source56c144fc1403f2eff7d224dc89f173ed495d2d601dcf89e135fdd8152b680010,
 canopy-v011bac61a227d244f34cf32f7dc77a3e2d435bd57c2e883eeeb5005b994ba747449,
