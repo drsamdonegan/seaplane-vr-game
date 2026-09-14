@@ -513,54 +513,57 @@ aaa03-cliff-scan-source-1 own58archivedpayloads/72675146bytes,14studyassetpins/1
 ArchiveSHA ae043f70c1d434fcc77ca2f9ed315c1ae8161d814098aca2d356419c0f7f7415.
 Scoped commit/final verification lives in aaa03-cliff-scan-checkpoint-1/head-verification.json.
 
-**Joined-rock study — native comparison complete, not retained:** previous scan commit
-49b70e11c917049622eb6fec376ddff2f74d397a verified. This continuation is PROGRESS: a closed,
-intersection-free exterior/stitch method works, but its art transition remains patch-like.
-Canonical V25/canopyv18/SurfaceV7/WaterV5/map77b3bdf8... remain unchanged. All822naturalplants
-remain saved; do not redo trees. [Joined-rock audit](../audits/new-island/2026-09-15-rock-patch/README.md)
-owns114rawpayloads/69study-nativeassetpins and3matched Unrealviewpairs. Archive15548113bytes,
-SHAb9235d30188a99a63ed2ab9daea97388546b4d7bc8f446b6e05c835c96b4325e.
-Checkpoint: D:/SeaplaneVR-Authoring/new-island/aaa03-rock-patch-checkpoint-1.
+**Latest AAA-03 continuation — V8 wider transition rejected in source:** checkpoint
+184719f6bc0e0946c204eb5df06211df0388e7fd verified before work. Canonical V25/canopy-v018/
+SurfaceV7/WaterV5/map77b3bdf8... remain exact. All822natural plants are saved; do not redo
+that replacement. [Transition audit](../audits/new-island/2026-09-15-rock-transition/README.md)
+owns25rawpayloads/14sourceassetpins, two source views and a public-source suitability review.
+Archive1900564bytes, SHA45e4e28d28f3164b9c6b0e0a6f665170b92a2bcbf705d3dd4d1d75adab4740e0.
+Checkpoint: D:/SeaplaneVR-Authoring/new-island/aaa03-rock-transition-checkpoint-1.
 
-V1closed join had smooth framing. V2retained old grid/2.2mgeodesic perimeter blend;
-V3restored5905surviving sharp edges. V3has2114proper new-face crossings (donor baseline4).
-Topology alone was insufficient. V4bounded .08mvoxel remesh is closed, but Boolean
-self-intersection processing damages outside/union. V5Manifold/V6Exact unions retain5/2
-four-face edges; numeric cleanup fails. Do not export/promoteV1..V6. V4's repaired local
-volume is an intermediate only. V7clips that rebuilt exterior to93.075..106.675degrees,
-Z12.5..35.5m, removes6tinycomponents and directly stitches its2091vertexperimeter
-into originalSector08. V7sourcec954cd1be2db2fa4d9d71b97dc493952387dde1f39cbf2c5f718c973c51cdf33,
-193310vertices/386620tris, closedconsistentwindingpositivevolume. All47216originaltris
-outside its opening remain exact; zerozero-area/newfinitecrossings. Review excludes
-shared-vertex neighbours/coplanar containment, not a complete intersection theorem.
-Other839objects match geometry/UV/sharpflags/materials/poses;822five-point roots PASS.
-Customcornernormals not separately hashed. Full840objectsource saved/reopened exact.
-FBX3f7c363b6e73eed4bf0fd2ecef23c8671753a69a8a3e53e9046264e93bd74ba3;
-expectationsb608e24440197eeaa2fa9acaba16a8da0b95682f6d59c8d388e82cbbe24f1ea3.
+V8 uses V7's closed reconstructed exterior, samples canonical/V7 walls in a shared
+cylindrical chart, restores the broad wall curve and extends measured bedding through
+an irregular annulus. It creates smooth horizontal framing around a still-visible inset.
+NOT RETAINED; no export/native mutation/motion/cost/package claim. The next method must
+change; do not repeat radial blur/weight tuning around this small scan. V8source
+c89d6e00df9bfae0cc6cab70fb1c6663ec090395c5d92b7ff2e13e0c858654e5,193310vertices/386620tris.
+172548vertices move -2.096..+2.229m radially. Closed/consistent/positive volume;
+zerozeroarea/new finite nonadjacent crossings. 39908outside originaltris exact. Review
+excludes shared-vertex neighbours/coplanar containment, not a complete theorem.
+Other839objects geometry/UV/sharpflags/materials/poses exact;822five-point roots PASS.
+Full840objectsource saved/reopened exact. Customcornernormals not separately hashed.
 
-Unreal9080 inspected18retained meshes/home first. Initialimport stopped at name mismatch:
-Interchange uses SM_Island02_Sector_08_StitchedVolume. Resumed that exact existingFBX,
-saved settings; verified386620tris/zero coordinate error. Five new assets remain UNBOUND
-under Island02/RockPatch_V7. APPLY changed one mesh reference only; everyother represented
-actor/targetproperty exact. PASS12newcontacts max.0006958434cm,7routesweeps,822nativeplants,
-16jettycontacts,529homeactors/1697packages. Three viewpairs reviewed: finer ledges, but
-conspicuous patch perimeter/scale transition. NOT RETAINED. No motion/performance/package
-qualification for this rejected art; extra318764tris are not performance approval.
-RESTORE reloaded exact wholeworld/packages/map and cleared ownedstate; CLOSE clean.
-Blender19524 first reopened canonical840objectsourceclean and exited. Both editors and
-8000/9876listeners verified absent; no activeexec/callback. Rawsourceaaa03-rock-patch-source-1;
-native art-native/aaa03-rock-patch-*. Scoped commit verification belongs to checkpoint above.
+Earlier [V1..V7 joined-rock audit](../audits/new-island/2026-09-15-rock-patch/README.md)
+retains failed Boolean/crossing studies and the working V7direct exterior stitch.
+V7native comparison verified geometry/contacts/routes/roots/jetty/home, but the visible
+patch was rejected and the exact saved world restored. Five RockPatch_V7 nativeassets
+remain UNBOUND. Do not promote/tileV1..V8 or repeat near-coincident Boolean unions.
 
-**Exact next action:** fresh rock-patch-v008 from canonical canopy-v018, using V7's working
-exterior-stitch method. Make a fracture-shaped footprint and align major ledges with
-neighbouring wall beds through a wider authored transition. Compare close-detail camera
-[-12,206,4] to[-15,244,24], innerwall and aerial against references. Do not tile/promote
-this panel, repeat near-coincident Boolean unions, or hide the transition with colour.
-Require closure/crossings/roots and native comparisons before retention; motion/cost
-follow a visually qualified candidate. Preserve compactlagoon/arch,822naturalplants,home,
-water,jetty. MassingV28 remains unused. NI-AAA/current package/finaluserreview stay open.
-D-only newpayloads; no old cache/archive removal. Gitindex re-encoded to supportedv4
-with identical entries/flags andDbackup; checkpoint has proof. Preserve unrelated dirt.
+Three public Sketchfab creator previews reviewed. Sea cliff rock face by axonite,
+https://sketchfab.com/3d-models/sea-cliff-rock-face-e4bf57abe35f4df3b6f4c0f32507091f,
+has promising horizontal structure. API says CC BY4.0; geometry/scale not inspected.
+Download requires authentication (HTTP401); CUA browser initialization failed, no account
+operation. Metadata/thumbnails/attributions/access results archived. This optional asset
+is not a goal dependency. Do not bypass access or assume thumbnails qualify source.
+
+**Exact next action:** fresh hero-wall-v001 from canonical canopy-v018. Author one complete
+rear hero face, approximately45..65m wide from existing cliff foot to wooded rim, adjusted
+to inspected source. Shape connected unequal limestone beds and terminating fractures,
+including upper shoulder and lower transition, before fine relief. Use explicit broad
+geological shapes, not another rescaled noise/radial-blur patch. Existing V7stitch is a
+technical option only. Keep arch/shore/outer boundary and all822natural asset families;
+record/verify any needed local root reprojection instead of full-height old-cliff masks.
+Inspect neutral close-detail [-12,206,4]to[-15,244,24], innerwall and aerial before native.
+Only a visually qualified candidate proceeds through native geometry/routes/plants/jetty/
+home, motion and cost. No new third-party model until licensed source is accessible.
+MassingV28 remains unused. AAA/currentpackage/finaluserreview remain OPEN.
+
+Ownership: Blender20812 reopened canonical840objects clean/exact, then was terminated
+when queued timer quit did not exit its background MCP server. Actual processes and
+8000/9876listeners verified absent. Unreal not opened this turn. No active callback/exec.
+Rawsource D:/SeaplaneVR-Authoring/new-island/aaa03-rock-transition-source-1.
+D-only newpayloads; no cache/archive removal. Preserve unrelated dirt. Supportedv4Gitindex
+and D-backed object storage retain the preceding checkpoint's exact-entry verification.
 
 **Next art scope (live continuation above takes precedence):** continue NI-AAA from canopy-v018/
 SurfaceV7/map77b3bdf8.... The all589small-plant replacement is saved; do not repeat its
