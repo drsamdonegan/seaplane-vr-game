@@ -1,0 +1,63 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_bough_crown_v1.json",
+  "export_folder": "export-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V4",
+  "inspection_run": "aaa05-bough4-inspect-1",
+  "verification_run": "aaa05-bough4-import-1",
+  "expected_groups": 1,
+  "expected_instances": 17,
+  "review_close_distance_m": 8,
+  "review_views": [
+    "tree_close",
+    "tree_distance"
+  ],
+  "review_isolate_groups": true,
+  "lod_screen_sizes": [
+    1.0,
+    0.3,
+    0.1,
+    0.025
+  ],
+  "material_sources": {
+    "ClusterBark": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V2/M_Island02_ClusterBark",
+    "IndividualLeaves": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V2/M_Island02_IndividualLeaves",
+    "ClusterBranches": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V2/M_Island02_ClusterBranches",
+    "LeafClusters": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V2/M_Island02_LeafClusters"
+  },
+  "expected_map_sha256": "06228492149f979a86462e02fd55dab974677d1a8be6a1b9c0aea9484193e886",
+  "rollout": false,
+  "verdict": "UNASSIGNED_ATLAS_PADDING_TRIAL",
+  "notes": "Only atlas transparent RGB padding changed from Bough V2; normal map, alpha, all nonzero-alpha RGB pixels, geometry, tint, LOD screens and placements unchanged. Normal-sign V3 experiment rejected.",
+  "runtime_review_config": "scripts/game/new_island_bough_crown_runtime_v5.json",
+  "selection_by_actor_label": true,
+  "include_all_lod_bounds": true,
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "expected_current_meshes": {
+    "SM_Veg_broadleaf_a_01": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_01.SM_Veg_broadleaf_a_01"
+  },
+  "leaf_cluster_materials": {
+    "atlas_directory": "artifacts/islands/island_02/bough-atlas-v002",
+    "atlas_size": [
+      4096,
+      4096
+    ],
+    "leaf_tint": [
+      0.3,
+      0.34,
+      0.25,
+      1
+    ],
+    "branch_tint": [
+      0.48,
+      0.42,
+      0.32,
+      1
+    ],
+    "roughness": 0.85,
+    "specular": 0.15,
+    "alpha_clip": 0.333,
+    "leaf_subsurface": 0.3
+  },
+  "reuse_mesh_directory": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V2"
+}

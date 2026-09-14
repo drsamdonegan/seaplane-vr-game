@@ -280,6 +280,18 @@ def main(mode, run_id):
         return N.module('new_island_tree_native').main(N,mode[12:],run_id,N.ROOT/'scripts/game/new_island_bough_crown_native_v1.json')
     if mode.startswith('CROWN_BOUGH2_'):
         return N.module('new_island_tree_native').main(N,mode[13:],run_id,N.ROOT/'scripts/game/new_island_bough_crown_native_v2.json')
+    if mode.startswith('CROWN_BOUGH3_'):
+        return N.module('new_island_tree_native').main(N,mode[13:],run_id,N.ROOT/'scripts/game/new_island_bough_crown_native_v3.json')
+    if mode.startswith('CROWN_BOUGH4_'):
+        return N.module('new_island_tree_native').main(N,mode[13:],run_id,N.ROOT/'scripts/game/new_island_bough_crown_native_v4.json')
+    if mode.startswith('CROWN_BOUGH5_'):
+        return N.module('new_island_tree_native').main(N,mode[13:],run_id,N.ROOT/'scripts/game/new_island_bough_crown_native_v5.json')
+    if mode.startswith('CROWN_BOUGH6_'):
+        return N.module('new_island_tree_native').main(N,mode[13:],run_id,N.ROOT/'scripts/game/new_island_bough_crown_native_v6.json')
+    if mode.startswith('CROWN_BOUGH7_'):
+        return N.module('new_island_tree_native').main(N,mode[13:],run_id,N.ROOT/'scripts/game/new_island_bough_crown_native_v7.json')
+    if mode.startswith('BOUGH_RETAIN_'):
+        return N.module('new_island_bough_retention_native').main(N,mode[13:],run_id)
     if mode.startswith('CROWN_'):
         return N.module('new_island_tree_native').main(N,mode[6:],run_id,N.ROOT/'scripts/game/new_island_crown_native.json')
     if mode.startswith('CROWN2_'):

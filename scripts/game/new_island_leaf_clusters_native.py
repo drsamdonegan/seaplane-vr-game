@@ -96,13 +96,22 @@ def configure_material(N, cfg, role, mat, textures, out):
 
     b = node('TextureSample', texture=base, sampler_type=U.MaterialSamplerType.SAMPLERTYPE_COLOR)
     n = node('TextureSample', texture=normal, sampler_type=U.MaterialSamplerType.SAMPLERTYPE_NORMAL)
-    tint = p['leaf_tint'] if leaf else p['branch_tint']
+    tint = (p.get('cluster_tint', p['leaf_tint']) if role == 'LeafClusters'
+            else p['leaf_tint'] if leaf else p['branch_tint'])
     t = node('Constant3Vector', constant=U.LinearColor(*tint))
     colour = node('Multiply')
     connect(b, 'RGB', colour, 'A')
     connect(t, '', colour, 'B')
     output(colour, '', 'BASE_COLOR')
-    output(n, 'RGB', 'NORMAL')
+    if role == 'LeafClusters' and p.get('preserve_baked_normal_hemisphere', False):
+        # Bough atlas normals already describe leaf orientations. A projection
+        # card backface must not invert the entire captured leaf normal field.
+        corrected = node('Multiply')
+        connect(n, 'RGB', corrected, 'A')
+        connect(node('TwoSidedSign'), '', corrected, 'B')
+        output(corrected, '', 'NORMAL')
+    else:
+        output(n, 'RGB', 'NORMAL')
     output(node('Constant', r=p['roughness']), '', 'ROUGHNESS')
     output(node('Constant', r=p['specular']), '', 'SPECULAR')
     if leaf:

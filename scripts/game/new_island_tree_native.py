@@ -55,6 +55,14 @@ def inspect(N, cfg, out):
             alpha_clip=float(asset.get_editor_property('opacity_mask_clip_value')),
             dithered_lod_transition=asset.get_editor_property('dithered_lod_transition'))
         if cfg.get('leaf_cluster_materials'):
+            texture_facts={}
+            for node in U.MaterialEditingLibrary.get_material_expressions(asset):
+                if isinstance(node,U.MaterialExpressionTextureSample) and node.get_editor_property('texture'):
+                    texture=node.get_editor_property('texture')
+                    texture_facts[texture.get_path_name()]={key:str(texture.get_editor_property(key)) for key in (
+                        'srgb','compression_settings','mip_gen_settings','lod_bias','filter','adjust_brightness',
+                        'adjust_brightness_curve','adjust_saturation','adjust_rgb_curve','adjust_vibrance','adjust_hue')}
+            material_rows[role]['texture_settings']=texture_facts
             material_rows[role]['texture_nodes'] = [dict(node=n.get_name(), texture=n.get_editor_property('texture').get_path_name(),
                 sampler=str(n.get_editor_property('sampler_type'))) for n in U.MaterialEditingLibrary.get_material_expressions(asset)
                 if isinstance(n, U.MaterialExpressionTextureSample) and n.get_editor_property('texture')]

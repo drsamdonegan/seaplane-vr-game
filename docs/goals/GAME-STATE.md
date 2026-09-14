@@ -22,13 +22,14 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-04: V25 terrain + SurfaceV6 + WaterV5 RETAINED; fresh audit PASS.**
-Current turn classified prior turn PROGRESS (commit3e5183b4): evaluated the broader crown
-family and established density/colour/cost gaps that change the next source design. NI-AAA remains active.
+**Current saved checkpoint / AAA-05: canopy-v014 with17 bough crowns RETAINED; fresh audit PASS.**
+Current turn classified prior turn PROGRESS (commitc3c886cb): built and verified a fuller
+bough crown with efficient distant LODs, measured aerial cost, and improved its native palette.
+NI-AAA remains active. Motion and near-cost qualified a limited17-tree pilot, now saved.
 Compact dry footprint remains about260.37x258.01m; enclosed lagoon, natural navigable arch,
 aircraft/jetty scale and all822plant transforms unchanged. No new construction restart.
 
-**Change:** restore offshore seabed depth mistakenly compressed by V8's global below6.4m
+**Retained foundation / previous AAA-04 change:** restore offshore seabed depth mistakenly compressed by V8's global below6.4m
 compression(.12). V25 deepens44574vertices only, retaining allXY, allZ>=-6.4m, inner85m
 vertices and entireLagoonFloor. Bottom returns from-11.632m to-50m; exact18mesh topology,
 1351828triangles,8588shared controls, closed volumes, full16x8m passage and19depths pass.
@@ -45,14 +46,14 @@ Initial cold home capture had incomplete texture loading; two warmed WaterV5/Wat
 views then reviewed. Temporary WaterV4 binding restoredWaterV5, no dirty packages/errors,
 separate EDGE_STATUS inactive. Treat all no-foam/opacity1/MSAA1 trials as diagnostics only.
 
-**Saved pins:** map06228492149f979a86462e02fd55dab974677d1a8be6a1b9c0aea9484193e886;
+**Saved pins:** mapfdf8a39dad75b9dbcd0b3adf913de160f5e07a5dc3111446a8e1f41d4f34c13f;
 V25 sourceb756410f467748b1b5a05b5d808e20894da01af48c8399b4199b7dd1357d6839;
-canopy-v013 source54bbd1f9645efb5981e1d65a5b97f40466a77a21675040f76fbc4a58f3f3f3e8;
+canopy-v014 sourceec522c4ccf35e3ce43c0669a0526f85452c45e852faa7be0e869bd53b43f1f36;
 depthPNG a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f.
 Native expectations8981dfc9db89bc486db39a5b5d9550de7fa93d8ae3f532d7432dcb316801182e;
 trace expectationsc5b75f50666bf9f93c8a872f2565bce91c2f571ac98b6afeaa8c5132ce873c08.
 WaterV5 graph03357dd0028b5abd3a899f0e15abfa0cb9f04c7470a9f3958d068f144e26915b.
-PipelinepreviousV24/candidateV25; canopyCONFIGv13; lagoonterrainV25. SurfaceV6 unchanged.
+PipelinepreviousV24/candidateV25; canopyCONFIGv14; lagoonterrainV25. SurfaceV6 unchanged.
 
 **Verification:** aaa04-coast-v25-import-1 PASS, firstpreview-1 changed native bindings but
 stopped at missing compact-audit.json. Added independent source-array revalidation of all9
@@ -73,7 +74,97 @@ pass after reopen. Motion-1 PASS:60nativePNGs,41.3661855s,2653camera samples;000
 reviewed offshore, lagoon and jetty. Restore_errors/dirty_after empty; STATUS/CANCEL inactive.
 Sparse mono camera footage, not played aircraft, smooth video, stereo or performance proof.
 
-**Current AAA-05 checkpoint: source-derived bough crown, darker V2 palette UNASSIGNED.**
+**Current AAA-05 retained pilot: bough colour balance V6 saved and reopened.**
+All owned scene processes closed. Unreal15904 fresh audit/capture/clean-close PASS;
+Unreal23996 saved mapfdf8a39... then closed clean; exit/listener absence verified.
+Unreal20820 closed clean, Blender25116 source saved/reopened/clean then closed; ports verified.
+Blender23932/3568 and Unreal6624/24408 closed, ports verified absent before each handoff.
+Fresh aaa05-bough2-inspect-2 PASS. COST_CLOSE-1 six balanced240-frame stages passed bounds/
+restoration/reload, all822visible and17targets. Paired GPU deltas +.25750/-.08565/+.52785ms;
+basepass +.094.. .098ms, shadows +.200.. .212ms,9drawcalls. First memory delta is transient
+allocation, not a stable per-tree estimate. Limited desktop sample, not all-canopy/VR approval.
+Motion-1 captured64nativeframes with60degree angular travel at35..65m and raised24..25m.
+Reload verified map062284... unchanged,2174packages exact and no dirty packages. Frames
+000/016/032/048/057/060/062/063 reviewed: finer silhouettes, but apparent darkening at the
+last distance transition requires diagnosis. Do not mark motion qualified yet.
+Runtime helper now supports bounded forced-LOD diagnostic views with exact CVar restoration;
+aaa05-bough2-lod-diagnostic-1 completed five candidate images; restored/reloaded clean.
+Darkening is visible from geometricLOD0 to cardLOD1. Native BoughCrown_V3 tests only a
+TwoSidedSign normal correction (native/runtime-v4 recipes), five assets saved/host verified,
+three matched views: NOT a fix; remains unassigned. V2 shadow-diagnostic-1 and unlit-diagnostic-1
+each two fixedLOD0/1 views restored/reloaded clean. Darkening persists with no target shadows
+and with ShowFlag.Lighting0: colour/atlas path, not primarily self-shadowing or normals.
+Both global diagnostic CVars and target cast-shadow flags restore exactly. Investigate RGB
+bleed/mipmap handling: atlas has black transparent margins and dark partial-alpha pixels.
+Blender3568 authored bough-atlas-v002, source593fffa3bb430ff940fa8850f130b4ac1f8decad1269b91cab47d153dc244aba.
+Per-tile16px RGB padding changed3,895,069transparent PNG pixels; alpha and every nonzero-alpha
+RGB pixel exact, normalPNG exact. Source save/reopen and allfour geometry/UV/normal signatures
+match original bough-crown-v001. Initial inspection response failed only at class-level Image.save
+documentation access; source opened clean, then instance documentation/readback succeeded.
+BoughCrown_V4/native5 INSPECT/IMPORT/host proof passed; four unlit/litLOD0/1 views show
+padding alone is NOT the fix. Restored/reloaded clean. Fresh colour-inspect-1 confirms
+identity brightness/saturation/curve settings; original16bitPNG and baked8bitPNG differ.
+COLOUR HYPOTHESIS (not a complete root-cause proof): Engine/Source/Runtime/ImageCore/Public/ImageCore.h95 states16/32bit formats
+are always linear, regardless GammaSpace. Original RGBA16 PNG lacks gamma metadata;
+the atlas is RGBA8 with sRGB/gamma. Blender sampled original as sRGB. This prompted a
+linear-input rebake, but that overshoots native near colour; do not claim gamma alone resolved it.
+Blender23932 rebuilt atlas colour from actual16bit source interpreted linear (Non-Color),
+emission bake to sRGB8; preserved original alpha and normal map exactly,16px transparent
+padding. bough-atlas-v003 source96452e02894aaf2fb5bc0b30f12a1c69df84f911c63d7e86fd7752f4c7f1315d;
+atlas source7a0cc55220177b6b773a984a7ca19a37feed7a2c17e2b0cac7fabdcaa1ee1f8c;
+albedo9db1298fbcfb7d8bdaef3332810da77a9d824ab15b33fcf00112b55ef2f66dfc.
+Allfour source geometry/UV/normal signatures exact original; saved/reopened/clean proof.
+native6 INSPECT/IMPORT BoughCrown_V5 and host fourLOD proof PASS; four unlit/litLOD0/1
+frames reviewed. Dark transition becomes a conspicuous bright/yellow transition: NOT qualified.
+Exact memory/saved-map reload PASS, dirty[]. Native7/BoughCrown_V6 now tests an explicit
+artist LOD colour balance using cluster tint[.15,.1632,.1925,1], near tint[.30,.34,.25,1].
+Derived from two matched unlit crown ROIs; empirical appearance compensation, not an
+encoding theorem. Corrected/padded V5 atlas reused, no geometry/alpha/normal/pose changes.
+aaa05-bough6-inspect-1/import-1 and host fourLOD proof PASS. Four matched unlit/litLOD0/1
+views reviewed: closer palette, small residual shading/coverage differences. Motion-1
+66nativeframes,000/022/044/060/065 reviewed: no repeated abrupt dark transition; finite
+mono review only. Both exact memory/saved-map RELOAD PASS, dirty[]. COST_CLOSE-1 balanced
+6x240frames, all822visible, bounds/102face probes per stage and reload PASS. GPU deltas
++.15305/+.50475/+.04200ms; basepass+.096.. .099ms, shadow+.215ms, prepass+.051.. .055ms,
+9drawcalls. Candidate7.98105/8.10275/8.1557ms. Limited desktop pilot, not whole-canopy/VR.
+qualification.json in raw aaa05-bough-qualification-1 now BOUGH_PILOT_QUALIFIED for17only.
+Blender25116 retained17A01 meshes in full canopy-v014 source, SHA
+ec522c4ccf35e3ce43c0669a0526f85452c45e852faa7be0e869bd53b43f1f36; save/reopen/clean PASS.
+822poses/805otherplants/18terrainobjects unchanged; old12natural crowns preserved.
+author_new_island_bough_canopy.py/new_island_bough_retention_v1.json executed. Draft native
+new_island_bough_retention_native.py INSPECT/APPLY PASS in23996; exact17target poses,
+whole represented world outside that component unchanged. Canonical canopy switchedv14.
+Separate aaa05-bough-retain-check-1 and save-1 PASS:105contacts/19depths/7sweeps/16jettycontacts,
+822roots/bounds/poses;529homeactors/1697protectedpackages/41destinationactors intact.
+Saved mapfdf8a39...;12previousnatural+17bough=29natural crowns,793coarseplants remain.
+aaa05-bough-retain-aerial-1 reviewed: compact enclosed lagoon retained; broad coarse crowns,
+hard shadows, cliff/shore transitions and bright edge artifacts still visible. No AAA claim.
+Fresh ART_CANOPY_AUDIT aaa05-bough-retain-fresh-audit-1 PASS in15904, same map/source pins;
+fresh entrance_taxi image reviewed: real navigable roofed arch remains, water and coarse
+surrounding foliage still need work. Finalclose aaa05-bough-final-close-1 clean and owner/
+8000/9876 absence verified. No callbacks or scenes remain active.
+
+**Exact next action:** continue AAA-05 by extending the qualified bough representation to
+varied neighbouring crowns within existing822poses/envelopes. Begin from canopy-v014 and
+the bough source/atlas, inspect the A02..A05 original envelopes and reuse the established
+source-derived bough method. Keep the retained17 A01 and12 earlier natural crowns.
+Use a fresh versioned recipe with current mapfdf8a39...; historic native/runtime-v7 pins
+old map062284... and original coarse A01, so do NOT replay it blindly. v7 selects native
+BoughCrown_V6 and V5 atlas textures; follow explicit paths. Compare whole wooded rim and
+water-level silhouettes, then measure affected cost. No construction restart or unchanged
+V2/V3/V4 colour-trial repetition. Current package remains old; NI-AAA stays active.
+
+[Bough qualification/retention audit](../audits/new-island/2026-09-14-bough-qualification/README.md)
+holds comparisons, attempt history and the verified raw archive. This turn is PROGRESS:
+17source/native crowns retained with balanced distant appearance; final AAA acceptance,
+broader canopy performance, current package and played/headset/user review remain open.
+Archive623payloads+manifest,485503167bytes, SHA
+eccb55034e874a18717d90b234f461b2bf0ba3a254f78b297b79d0b61f6abb0e.
+New source/native/audit folders and42LFS files use verified storage; no existing cache or
+archive cleanup. Detailed staging proof goes in raw aaa05-bough-checkpoint-1. Preserve
+unrelated dirty scripts and FileOpenOrder logs. No C++/Blueprint changes this turn.
+
+**Previous AAA-05 checkpoint: source-derived bough crown, darker V2 palette UNASSIGNED.**
 Blender19860 and Unreal14520 saved/restored/closed clean; ports9876/8000 absent.
 Startup evidence gates/new-island/aaa05-bough-editor-1. Saved map062284... unchanged;
 all822poses retained,12natural crowns/810coarse plants. NI-AAA remains active.
@@ -85,7 +176,7 @@ fourLODs258676/10122/8347/8347triangles. Side/overhead comparisons show retained
 silhouette and similar distant canopy; four source/FBX correspondence checks PASS.
 Initial preview tool response failed because result was a list; both images completed
 and were independently inspected, then later clean source proof passed. Do not rerender.
-New BoughCrown_V1 native destination is an empty verified D-drive junction. Recipes
+Both BoughCrown native destinations are saved verified D-drive junctions. Recipes
 new_island_bough_crown_native_v1/runtime_v1 target17 A01 trees, all822 remain visible.
 Unreal14520 CROWN_BOUGH_INSPECT/IMPORT and four host source/native checks PASS; positions
 exact,maxnormal angle.383345deg. BoughCrown_V1 seven assets saved. VIEWS-1 six1280x900images
@@ -102,7 +193,7 @@ V2 leaf shader1316instructions versus V1's1314; V1 aerial sample is not V2 perfo
 Native-v2/runtime-v2 recipes own palette; Blender source keeps initial preview palette.
 No prototype retained in map; coarse surrounding crowns and shadows still dominate.
 
-Next: reopen Unreal, fresh same-editor V2 INSPECT with new run ID, update runtime inspection
+Previous next action (now superseded by live qualification above): reopen Unreal, fresh same-editor V2 INSPECT with new run ID, update runtime inspection
 pin. Prepare finite angular motion/LOD review plus focused close cost versus ORIGINAL
 COARSE17A01 trees. Current V2 runtime_baseline is V1 for palette comparison; explicitly
 declare the coarse baseline in the next cost recipe and preserve the successful old recipe

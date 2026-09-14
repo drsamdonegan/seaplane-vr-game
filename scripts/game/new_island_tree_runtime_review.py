@@ -65,6 +65,7 @@ def main(N, T, mode, run_id, cfg):
         if not isinstance(replacement, U.StaticMesh):
             raise RuntimeError('Saved prototype mesh required')
         targets.append(dict(component=component, mesh=component.static_mesh,prototype=variant['replaces'],
+            cast_shadow=component.get_editor_property('cast_shadow'),
             overrides=list(component.get_editor_property('override_materials')), replacement=replacement,
             native_poses=[component.get_instance_transform(i, True) for i in range(component.get_instance_count())],
             baseline=U.load_asset(baseline['mesh']) if baseline else component.static_mesh,
@@ -77,7 +78,8 @@ def main(N, T, mode, run_id, cfg):
     game = level.editor_get_game_view()
     perf = U.get_default_object(U.load_class(None, '/Script/UnrealEd.EditorPerformanceSettings'))
     throttle = perf.get_editor_property('bThrottleCPUWhenNotForeground')
-    names = ['r.GPUCsvStatsEnabled', 'r.ScreenPercentage', 'r.VSyncEditor', 't.MaxFPS']
+    names = ['r.GPUCsvStatsEnabled', 'r.ScreenPercentage', 'r.VSyncEditor', 't.MaxFPS', 'foliage.ForceLOD']
+    if mode=='VIEWS' and any('lighting' in row for row in p['view_order']):names.append('ShowFlag.Lighting')
     cvars = {name:U.SystemLibrary.get_console_variable_string_value(name) for name in names}
     if not all(cvars.values()) or U.SystemLibrary.get_console_variable_int_value('foliage.ForceLOD') != -1:
         raise RuntimeError('Known renderer state and automatic foliage LOD required')
@@ -92,12 +94,20 @@ def main(N, T, mode, run_id, cfg):
     dx, dy = dx/length,dy/length
     target = [x,y,z+p['target_height_m']]
     positions = [[x+dx*d,y+dy*d,z+h] for d,h in zip(p['distances_m'],p['camera_heights_m'])]
+    orbit = p.get('motion_orbit_degrees', [0,0])
+    if len(orbit)!=2 or any(not math.isfinite(v) or abs(v)>180 for v in orbit):
+        raise ValueError('Two finite bounded orbit angles required')
     views = T.read(N.ROOT/'scripts/game/new_island_art_views.json')['views']
     views['tree_close']=dict(position=positions[0],target=target)
     views['tree_distance']=dict(position=positions[1],target=target)
     terrain['review_cameras_local_m']=views
     motion = mode.startswith('MOTION_')
     view_review=mode=='VIEWS'
+    if view_review:
+        for row in p['view_order']:
+            if row.get('force_lod',-1) not in (-1,0,1,2,3):raise ValueError('Bounded diagnostic LOD required')
+            if row.get('lighting',-1) not in (-1,0,1):raise ValueError('Bounded lighting diagnostic required')
+            if 'target_shadows' in row and not isinstance(row['target_shadows'],bool):raise ValueError('Boolean target shadow control required')
     order = [row['condition'] for row in p['view_order']] if view_review else p['cost_order'] if not motion else [mode.removeprefix('MOTION_').lower()]
     out = T.OUTPUT/run_id
     out.mkdir(exist_ok=False)
@@ -114,7 +124,8 @@ def main(N, T, mode, run_id, cfg):
         initial_bounds=initial_bounds,hism_control_policy='refreshed-native-bounds-and-face-box-queries-v1',
         original_cvars=cvars,original_game_view=game,original_throttle=throttle,
         preservation=preservation,capture_frames=p['capture_frames'],control_order=order,
-        positions_local_m=positions,target_local_m=target,events=[],stages=[],samples=[],frames=[])
+        positions_local_m=positions,target_local_m=target,motion_orbit_degrees=orbit,
+        events=[],stages=[],samples=[],frames=[])
     state = dict(active=True,out=out,result=r,handle=None,in_tick=False,started=time.perf_counter(),
                  stage=-1,stage_started=0.,last_tick=0.,csv=False,filename=None,restoring=False,bounds_ready=False,picture=None)
     setattr(U,KEY,state)
@@ -140,6 +151,7 @@ def main(N, T, mode, run_id, cfg):
             if U.load_object(None,c.get_path_name())!=c or c.get_instance_count()!=len(t['native_poses']):
                 raise RuntimeError('Material binding reconstructed the HISM')
             H.refresh(c,t['native_poses'])
+            c.set_cast_shadow(t['cast_shadow'])
             if c.static_mesh != mesh or list(c.get_editor_property('override_materials')) != overrides:
                 raise RuntimeError('Tree binding readback differs')
 
@@ -254,6 +266,11 @@ def main(N, T, mode, run_id, cfg):
                         return
                     fraction = max(0.,min(1.,(now-p['warmup_seconds'])/p['travel_seconds']))
                     position = [a+(b-a)*fraction for a,b in zip(*positions)]
+                    if orbit != [0,0]:
+                        theta=math.radians(orbit[0]+(orbit[1]-orbit[0])*fraction)
+                        rx,ry=position[0]-target[0],position[1]-target[1]
+                        position[:2]=[target[0]+rx*math.cos(theta)-ry*math.sin(theta),
+                                      target[1]+rx*math.sin(theta)+ry*math.cos(theta)]
                     pose = set_camera(position,target)
                 elif view_review:
                     complete=False
@@ -266,6 +283,11 @@ def main(N, T, mode, run_id, cfg):
                         if state['stage']==len(order):
                             finish();return
                         binding(order[state['stage']])
+                        command('foliage.ForceLOD '+str(p['view_order'][state['stage']].get('force_lod',-1)))
+                        if p['view_order'][state['stage']].get('target_shadows') is False:
+                            for t in targets:t['component'].set_cast_shadow(False)
+                        if 'ShowFlag.Lighting' in cvars:
+                            command('ShowFlag.Lighting '+str(p['view_order'][state['stage']].get('lighting',-1)))
                         state.update(bounds_ready=False,stage_started=now,picture=None)
                         r['stages'].append(dict(stage=state['stage'],condition=order[state['stage']],view=p['view_order'][state['stage']]['view'],seconds=now))
                     view=p['view_order'][state['stage']]['view']
