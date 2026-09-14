@@ -23,8 +23,8 @@ Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
 **Current saved checkpoint / AAA-04: V25 terrain + SurfaceV6 + WaterV5 RETAINED; fresh audit PASS.**
-Current turn classified prior turn PROGRESS (commit2ccbeb49): qualified HISM controls and
-rejected an unproven card optimization. Full NI-AAA remains active.
+Current turn classified prior turn PROGRESS (commit3e5183b4): evaluated the broader crown
+family and established density/colour/cost gaps that change the next source design. NI-AAA remains active.
 Compact dry footprint remains about260.37x258.01m; enclosed lagoon, natural navigable arch,
 aircraft/jetty scale and all822plant transforms unchanged. No new construction restart.
 
@@ -73,7 +73,54 @@ pass after reopen. Motion-1 PASS:60nativePNGs,41.3661855s,2653camera samples;000
 reviewed offshore, lagoon and jetty. Restore_errors/dirty_after empty; STATUS/CANCEL inactive.
 Sparse mono camera footage, not played aircraft, smooth video, stereo or performance proof.
 
-**Current AAA-05 checkpoint: fitted 67-tree family remains UNASSIGNED.**
+**Current AAA-05 checkpoint: source-derived bough crown, darker V2 palette UNASSIGNED.**
+Blender19860 and Unreal14520 saved/restored/closed clean; ports9876/8000 absent.
+Startup evidence gates/new-island/aaa05-bough-editor-1. Saved map062284... unchanged;
+all822poses retained,12natural crowns/810coarse plants. NI-AAA remains active.
+author_new_island_bough_crown.py/new_island_bough_crown_v1.json built ONE fuller A01 crown:
+full near geometry fitted to the original envelope;64 actual-source spatial boughs with
+three unique principal projections for middle/distant foliage.192cards,4096px atlas.
+Source bough-crown-v001 SHA5e36ab93d6470062e5aa9bccac7d5ebb68202efcd0a56672f27b921665f85c0b;
+fourLODs258676/10122/8347/8347triangles. Side/overhead comparisons show retained irregular
+silhouette and similar distant canopy; four source/FBX correspondence checks PASS.
+Initial preview tool response failed because result was a list; both images completed
+and were independently inspected, then later clean source proof passed. Do not rerender.
+New BoughCrown_V1 native destination is an empty verified D-drive junction. Recipes
+new_island_bough_crown_native_v1/runtime_v1 target17 A01 trees, all822 remain visible.
+Unreal14520 CROWN_BOUGH_INSPECT/IMPORT and four host source/native checks PASS; positions
+exact,maxnormal angle.383345deg. BoughCrown_V1 seven assets saved. VIEWS-1 six1280x900images
+in185.75s reviewed: finer/full irregular foliage but lime-green crowns,17trees only.
+Memory restoration and exact saved-map RELOAD PASS, no dirty packages. All822visible.
+COST_AERIAL-1 six balanced240frame stages with17bounds/102face-box probes each PASS,
+reload PASS. Paired GPU deltas -.01945/-.28535/-.26710ms; basepass +.031ms/prepass+.020ms.
+No overall regression in this17-tree mono desktop sample; not all-canopy/VR approval.
+BoughCrown_V2 palette-only copy imported/saved/host verified; source geometry and V1 atlas
+textures reused. Leaf tint [.30,.34,.25] versus V1 [.5,.68,.38]; four materials/one mesh.
+V2 VIEWS-1 six1280x900images/95.65s compared identical crowns: darker olive palette preferred.
+STATUS inactive, exact memory/saved-map RELOAD PASS; clean final editor close verified.
+V2 leaf shader1316instructions versus V1's1314; V1 aerial sample is not V2 performance proof.
+Native-v2/runtime-v2 recipes own palette; Blender source keeps initial preview palette.
+No prototype retained in map; coarse surrounding crowns and shadows still dominate.
+
+Next: reopen Unreal, fresh same-editor V2 INSPECT with new run ID, update runtime inspection
+pin. Prepare finite angular motion/LOD review plus focused close cost versus ORIGINAL
+COARSE17A01 trees. Current V2 runtime_baseline is V1 for palette comparison; explicitly
+declare the coarse baseline in the next cost recipe and preserve the successful old recipe
+snapshot. Do not repeat unchanged aerial timings or old rounded-lobe experiments. If
+motion/cost qualify, retain pilot and extend to varied crowns; broader822/VR tests remain.
+No C++/Blueprint changes; source/native compile/save and helper syntax checks passed.
+
+[Bough-crown audit](../audits/new-island/2026-09-14-bough-crown/README.md) preserves141payloads
+plusmanifest,72798342bytes; raw.zip SHAee85c9d9fc07db535649a47b5e5fd45b87ce89f0359a03d1a2878b3a430334c5.
+New source, both native folders and audit use verified D-drive junctions.12source plus
+26native/audit LFS objects verified on D; existing storage untouched. All59 checkpoint
+files,32asset pins,141archive payloads/helper snapshots and38LFS cache objects match
+working and staged bytes (normal text line endings for GAME-STATE/.gitattributes).
+Raw checkpoint-verification.json records exact hashes. No existing cache/archive cleanup.
+Raw requests/results: D:/SeaplaneVR-Authoring/new-island/aaa05-bough-source-v001.
+Prior owner-closed statement below refers to the preceding committed turn.
+
+**Previous AAA-05 checkpoint: fitted 67-tree family remains UNASSIGNED.**
 All owned processes closed: Blender17316, Unreal25948; no listeners/callbacks. Saved map
 still062284... and canopy-v013;12natural crowns/810coarse/all822poses unchanged.
 Source crown-family-v001 SHA4479f765eba32658048182da4964c4542db068a1822a1e46dfc57aae711ff616

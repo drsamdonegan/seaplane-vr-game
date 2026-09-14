@@ -142,7 +142,10 @@ def verify(N, cfg, out):
                         compression_settings=U.TextureCompressionSettings.TC_NORMALMAP if role=='Normal' else U.TextureCompressionSettings.TC_DEFAULT)
         if any(tex.get_editor_property(k) != v for k,v in expected.items()):
             raise RuntimeError('Cluster texture colour/normal convention differs')
-        if [tex.blueprint_get_size_x(), tex.blueprint_get_size_y()] != [2048,2048]:
+        expected_size = p.get('atlas_size', [2048,2048])
+        if len(expected_size) != 2 or any(not isinstance(v, int) or v <= 0 for v in expected_size):
+            raise RuntimeError('Invalid declared atlas dimensions')
+        if [tex.blueprint_get_size_x(), tex.blueprint_get_size_y()] != expected_size:
             raise RuntimeError('Baked atlas size differs')
         rows.append(dict(role=role, path=tex.get_path_name(), sha256=N.sha(package(tex.get_path_name()))))
     N.write(out / 'cluster-material-verification.json', rows)
