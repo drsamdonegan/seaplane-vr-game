@@ -265,6 +265,8 @@ def main(mode, run_id):
     spec = importlib.util.spec_from_file_location('_island02_art_base', ROOT / 'scripts/game/new_island_native.py')
     N = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(N)
+    if mode.startswith('ROCK_PATCH_'):
+        return N.module('new_island_rock_patch_native').main(N,mode.removeprefix('ROCK_PATCH_'),run_id)
     if mode.startswith('CLIFF_FORM_'):
         return N.module('new_island_cliff_form_native').main(N,mode.removeprefix('CLIFF_FORM_'),run_id)
     if mode.startswith('SOFFIT_'):

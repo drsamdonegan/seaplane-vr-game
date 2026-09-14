@@ -513,14 +513,54 @@ aaa03-cliff-scan-source-1 own58archivedpayloads/72675146bytes,14studyassetpins/1
 ArchiveSHA ae043f70c1d434fcc77ca2f9ed315c1ae8161d814098aca2d356419c0f7f7415.
 Scoped commit/final verification lives in aaa03-cliff-scan-checkpoint-1/head-verification.json.
 
-**Exact next action:** test one modestly scaled RockFace02 section using original ledges
-and aspect ratio. Inspect its source/UVs and intended parent patch before authoring. Join
-its irregular boundary directly into closed terrain, including upper/lower transitions;
-avoid large overlapping sheet assemblies or whole-lagoon stretching. Judge source form
-before native integration; any retained change needs coherent collision, affected root
-reprojection/envelopes, route/contact checks and actual native/moving comparisons. Preserve
-all822natural plant assets, arch/water/jetty and home scene. V28 remains unused. No
-construction restart or tree redo. NI-AAA/current package/final review remain outstanding.
+**Joined-rock study — native comparison complete, not retained:** previous scan commit
+49b70e11c917049622eb6fec376ddff2f74d397a verified. This continuation is PROGRESS: a closed,
+intersection-free exterior/stitch method works, but its art transition remains patch-like.
+Canonical V25/canopyv18/SurfaceV7/WaterV5/map77b3bdf8... remain unchanged. All822naturalplants
+remain saved; do not redo trees. [Joined-rock audit](../audits/new-island/2026-09-15-rock-patch/README.md)
+owns114rawpayloads/69study-nativeassetpins and3matched Unrealviewpairs. Archive15548113bytes,
+SHAb9235d30188a99a63ed2ab9daea97388546b4d7bc8f446b6e05c835c96b4325e.
+Checkpoint: D:/SeaplaneVR-Authoring/new-island/aaa03-rock-patch-checkpoint-1.
+
+V1closed join had smooth framing. V2retained old grid/2.2mgeodesic perimeter blend;
+V3restored5905surviving sharp edges. V3has2114proper new-face crossings (donor baseline4).
+Topology alone was insufficient. V4bounded .08mvoxel remesh is closed, but Boolean
+self-intersection processing damages outside/union. V5Manifold/V6Exact unions retain5/2
+four-face edges; numeric cleanup fails. Do not export/promoteV1..V6. V4's repaired local
+volume is an intermediate only. V7clips that rebuilt exterior to93.075..106.675degrees,
+Z12.5..35.5m, removes6tinycomponents and directly stitches its2091vertexperimeter
+into originalSector08. V7sourcec954cd1be2db2fa4d9d71b97dc493952387dde1f39cbf2c5f718c973c51cdf33,
+193310vertices/386620tris, closedconsistentwindingpositivevolume. All47216originaltris
+outside its opening remain exact; zerozero-area/newfinitecrossings. Review excludes
+shared-vertex neighbours/coplanar containment, not a complete intersection theorem.
+Other839objects match geometry/UV/sharpflags/materials/poses;822five-point roots PASS.
+Customcornernormals not separately hashed. Full840objectsource saved/reopened exact.
+FBX3f7c363b6e73eed4bf0fd2ecef23c8671753a69a8a3e53e9046264e93bd74ba3;
+expectationsb608e24440197eeaa2fa9acaba16a8da0b95682f6d59c8d388e82cbbe24f1ea3.
+
+Unreal9080 inspected18retained meshes/home first. Initialimport stopped at name mismatch:
+Interchange uses SM_Island02_Sector_08_StitchedVolume. Resumed that exact existingFBX,
+saved settings; verified386620tris/zero coordinate error. Five new assets remain UNBOUND
+under Island02/RockPatch_V7. APPLY changed one mesh reference only; everyother represented
+actor/targetproperty exact. PASS12newcontacts max.0006958434cm,7routesweeps,822nativeplants,
+16jettycontacts,529homeactors/1697packages. Three viewpairs reviewed: finer ledges, but
+conspicuous patch perimeter/scale transition. NOT RETAINED. No motion/performance/package
+qualification for this rejected art; extra318764tris are not performance approval.
+RESTORE reloaded exact wholeworld/packages/map and cleared ownedstate; CLOSE clean.
+Blender19524 first reopened canonical840objectsourceclean and exited. Both editors and
+8000/9876listeners verified absent; no activeexec/callback. Rawsourceaaa03-rock-patch-source-1;
+native art-native/aaa03-rock-patch-*. Scoped commit verification belongs to checkpoint above.
+
+**Exact next action:** fresh rock-patch-v008 from canonical canopy-v018, using V7's working
+exterior-stitch method. Make a fracture-shaped footprint and align major ledges with
+neighbouring wall beds through a wider authored transition. Compare close-detail camera
+[-12,206,4] to[-15,244,24], innerwall and aerial against references. Do not tile/promote
+this panel, repeat near-coincident Boolean unions, or hide the transition with colour.
+Require closure/crossings/roots and native comparisons before retention; motion/cost
+follow a visually qualified candidate. Preserve compactlagoon/arch,822naturalplants,home,
+water,jetty. MassingV28 remains unused. NI-AAA/current package/finaluserreview stay open.
+D-only newpayloads; no old cache/archive removal. Gitindex re-encoded to supportedv4
+with identical entries/flags andDbackup; checkpoint has proof. Preserve unrelated dirt.
 
 **Next art scope (live continuation above takes precedence):** continue NI-AAA from canopy-v018/
 SurfaceV7/map77b3bdf8.... The all589small-plant replacement is saved; do not repeat its
