@@ -131,6 +131,11 @@ def massing(N, mode, out):
     if mode in ('IMPORT_PILOT','IMPORT'):
         return N.import_meshes(p,out,mode=='IMPORT_PILOT')
     if mode == 'REPLACE':
+        # Refuse incomplete collision provenance before changing any live bindings.
+        if p.get('cliff_revision'):
+            trace_file=ROOT/p['source_directory']/'native-trace-expectations.json'
+            if not trace_file.is_file() or p.get('native_trace_expectations_sha256')!=N.sha(trace_file):
+                raise RuntimeError('Pin verified source trace expectations before terrain replacement')
         N.verify_destination(old)
         N.preserve_home(old,True)
         J = N.module('new_island_jetty_native')

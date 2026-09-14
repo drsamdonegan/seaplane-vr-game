@@ -1101,5 +1101,33 @@ scripts/game/archive_new_island_adjoining_geology.py -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-14-adjoining-geology/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-14-adjoining-geology/** -text whitespace=cr-at-eol
 scripts/game/Move-NewIslandSourceStorage.ps1 -text whitespace=cr-at-eol
+# Natural arch trials and retained V20 source preserve exact audited bytes.
+scripts/game/new_island_massing_geometry_v1[6789].py -text whitespace=cr-at-eol
+scripts/game/new_island_massing_geometry_v20.py -text whitespace=cr-at-eol
+scripts/game/new_island_massing_v1[6789].json -text whitespace=cr-at-eol
+scripts/game/new_island_massing_v20.json -text whitespace=cr-at-eol
+scripts/game/review_new_island_arch_v*.py -text whitespace=cr-at-eol
+scripts/game/reproject_new_island_canopy_v10.py -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_v10.json -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_reprojection_native.py -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v01[6789]/authoring-* -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v01[6789]/*.json -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v020/authoring-* -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v020/*.json -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v020/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/canopy-v010/reprojection.json -text whitespace=cr-at-eol
+scripts/game/archive_new_island_natural_arch.py -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-14-natural-arch/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-14-natural-arch/** -text whitespace=cr-at-eol
+scripts/game/new_island_massing_geometry_v21.py -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_reprojection_v21_native.py -text whitespace=cr-at-eol
+scripts/game/new_island_massing_v21.json -text whitespace=cr-at-eol
+scripts/game/study_new_island_arch_v21.py -text whitespace=cr-at-eol
+scripts/game/reproject_new_island_canopy_v11.py -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_v11.json -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v021/authoring-* -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v021/*.json -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v021/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/canopy-v011/reprojection.json -text whitespace=cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text
