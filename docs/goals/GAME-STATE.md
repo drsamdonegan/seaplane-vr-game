@@ -482,14 +482,45 @@ SHA8ca7c5f7b8ed24341cec6d05cdcafe9c700ac58b435e52337dd00dc53ee6378c;116source/na
 assetpins.112LFSobjects/480538555bytes verified withzero newCpayload. Scoped helper/config/
 source/candidate/audit checkpoint: raw aaa03-cliff-form-checkpoint-1 owns commit verification.
 
-**Exact next action:** preserve all822natural plant assets and stop rescaling the same
-flattened erosion field. Inspect the existing coastal_cliff_04_8k.blend plus provenance
-under artifacts/environment/coastal-cliff-04-source using BlenderMCP. Prototype a coherent
-hero-wall section from actual geological surface, including upper transition and unequal
-faces. If required, explicitly reproject local plant placements with full source/native
-root/envelope checks instead of preserving full-height columns of old cliff. Keep protected
-arch/water/jetty intact and compare actual native pixels before retention. Canonical source
-remainsV25; V28 is the next unused massing revision. No construction restart or tree redo.
+**Live scan continuation — source studies rejected, canonical island preserved:** cliff-form
+checkpoint a0955b75d3651e0723a87d4221b2e4a53ee0e90f verified. Blender25588 source work complete;
+canonical840object canopy-v018 reopened clean/exact, then process closed. Scene owners and
+8000/9876 listeners verified absent. No active exec/callback. No Unreal operations this turn.
+CC0 CoastalCliff04 donor bedc41d93fc9d7e621a3ffe8bea24ffd5db96a5fadfc96e85e4d24f5985fd28d
+surveyed through BlenderMCP: actual width86.772m, height11m, front toward-Y; original
+UVs/materials preserved. Sourcefront/back/top reviewed. Raw aaa03-cliff-scan-source-1.
+scan-wall-v001 source a0a3359d05bf5154bb39c0dadbe882af360c43b6de010fd0b0de90cea51db76f
+stretches LOD1 around rear237degrees. Inner-wall source view has large upper gap: detached
+scan boulders distort front datum and push upper wall beyond outer-ridge crop.
+scan-wall-v002 source822f262695264692723cc6f5b848776871314c6d1366a9a41d822fe0408e0790
+uses largest connected component only and depthscale2.2:346541vertices/690774triangles,
+all main-component faces retained, exact saved/reopened vertex/UV readback. Source inner
+wall reviewed: more continuous actual rock masses, but exposed rim join and vertical stretch.
+Original UV colour/tangent normal reviewed in temporary Cycles daylight; V2 REJECTED:
+tall rounded slabs lose required horizontal bedding. Source image8231ab20caa12b48f1c35891c670bac217f31d54c02481369144cd039ba27736.
+Do not promote either scan fit or spend native/motion/cost work on these rejected forms.
+All822plants retained as reference;
+they are NOT reprojected. Both studies cut old inner faces in12sectors and are OPEN visual
+prototypes, explicitly retention_ready=false. Do not promote to runtime/collision assets.
+All new source/raw storage uses fresh D junctions; canonical V25/canopyv18/map unchanged.
+Read-only local donor survey: Coastal02 long/low proportions, Namaqualand02 angular but
+sparse bedding, RockFace02 actual4.870x4.734m face has closer horizontal ledges. FirstNama
+previewblank becauseLOD1 layerexcluded; correctedvisiblepreview reviewed. Original16donor
+file/texture hashes pass. Preserve home scanned-wall campaign's failure history: enlarged,
+overlapping/partly buried sheets left visible modular seams; do not repeat that assembly.
+[Scan study audit](../audits/new-island/2026-09-15-cliff-scan/README.md) and raw
+aaa03-cliff-scan-source-1 own58archivedpayloads/72675146bytes,14studyassetpins/16donorpins.
+ArchiveSHA ae043f70c1d434fcc77ca2f9ed315c1ae8161d814098aca2d356419c0f7f7415.
+Scoped commit/final verification lives in aaa03-cliff-scan-checkpoint-1/head-verification.json.
+
+**Exact next action:** test one modestly scaled RockFace02 section using original ledges
+and aspect ratio. Inspect its source/UVs and intended parent patch before authoring. Join
+its irregular boundary directly into closed terrain, including upper/lower transitions;
+avoid large overlapping sheet assemblies or whole-lagoon stretching. Judge source form
+before native integration; any retained change needs coherent collision, affected root
+reprojection/envelopes, route/contact checks and actual native/moving comparisons. Preserve
+all822natural plant assets, arch/water/jetty and home scene. V28 remains unused. No
+construction restart or tree redo. NI-AAA/current package/final review remain outstanding.
 
 **Next art scope (live continuation above takes precedence):** continue NI-AAA from canopy-v018/
 SurfaceV7/map77b3bdf8.... The all589small-plant replacement is saved; do not repeat its
