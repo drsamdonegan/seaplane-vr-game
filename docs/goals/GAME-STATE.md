@@ -22,12 +22,13 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-05: canopy-v017 with63 rim crowns RETAINED; fresh audit PASS.**
-This continuation adds63 R00..R05 branched rim crowns after six matched views, finite
-motion, balanced aerial cost and full fresh audit. Previous commit11ea1377/canopy-v016
-is rollback. NI-AAA remains active:233natural crowns,589coarse small plants remain.
-Source reopen PASS in9508; native full save PASS in19948 and fresh audit PASS in11384;
-all scene owners and MCP listeners closed. Checkpoint archive/commit verification below.
+**Current saved checkpoint / AAA-05: ground boundary fade RETAINED in SurfaceV7; fresh audit PASS.**
+This continuation reduces long brown rectangular soil stripes at actual V25 ground/rock
+boundaries, retaining interior soil. Four matched close/aerial views,56sparse motion frames
+and six balanced affected-cost stages support this limited correction. Previous commit
+e826f494/SurfaceV6 is rollback. NI-AAA remains active:233natural crowns,589coarse plants.
+Blender source saved/reopened clean in2512; native save in10076, fresh full audit in26036.
+All scene owners and MCP listeners closed. Checkpoint archive/commit verification below.
 Compact dry footprint remains about260.37x258.01m; enclosed lagoon, natural navigable arch,
 aircraft/jetty scale and all822plant transforms unchanged. No new construction restart.
 
@@ -48,14 +49,17 @@ Initial cold home capture had incomplete texture loading; two warmed WaterV5/Wat
 views then reviewed. Temporary WaterV4 binding restoredWaterV5, no dirty packages/errors,
 separate EDGE_STATUS inactive. Treat all no-foam/opacity1/MSAA1 trials as diagnostics only.
 
-**Saved pins:** mape0ae7e0827999860ffbc2d94464d7f0741b4d06e0cc861e81283b134df464503;
+**Saved pins:** mapf874f63d533c536298679150d13e0ec0f7fdcd1d50be0f517df78951c5521db6;
 V25 sourceb756410f467748b1b5a05b5d808e20894da01af48c8399b4199b7dd1357d6839;
 canopy-v017 source85ebe137956f356b7d5f138b0171aa998262949588218cfeb162758bfb1353d0;
 depthPNG a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f.
 Native expectations8981dfc9db89bc486db39a5b5d9550de7fa93d8ae3f532d7432dcb316801182e;
 trace expectationsc5b75f50666bf9f93c8a872f2565bce91c2f571ac98b6afeaa8c5132ce873c08.
 WaterV5 graph03357dd0028b5abd3a899f0e15abfa0cb9f04c7470a9f3958d068f144e26915b.
-PipelinepreviousV24/candidateV25; canopyCONFIGv17; lagoonterrainV25. SurfaceV6 unchanged.
+PipelinepreviousV24/candidateV25; canopyCONFIGv17; lagoonterrainV25. SurfaceV7 uses
+unchanged SurfaceV6 rock parent and qualified GroundFeatherV1 ground parent. Ground source
+7c646106e7629633708a5fc0edc18746008785f633142abfcea5933dde45fe3f;
+groundPNG50e9f2222e4a41824b6f4e9184301d352ccb1fe9f21b86439030cac8f7889ae8.
 
 **Verification:** aaa04-coast-v25-import-1 PASS, firstpreview-1 changed native bindings but
 stopped at missing compact-audit.json. Added independent source-array revalidation of all9
@@ -294,20 +298,85 @@ mistakenly retained old broad config filename; existing-folder guard stopped bef
 Corrected both generated request and generator; exact new rim config now verified.
 CROWN_BOUGH_RIM / BOUGH_RIM_RETAIN routes and motion -Rim added to existing helpers.
 
-**Next art scope:** continue AAA-05 ground transitions and small plants from canopy-v017/
-mape0ae7e08.... No active scene owner. First inspect the conspicuous brown rectangular
-forest-floor streaks on sloping/steep pale crown shoulders, visible in rim motion056 and
-baseline too. Stable defect NI-AAA-GROUND-STREAKS. Inspect actual currentSurfaceV6 ground
-graph/bindings and V25 render geometry/normals before changing anything. Archived soffit
-proof has Ground coverage node78 fed by WorldPosition_2/VertexNormalWS_2, slope gate
-smoothstep(.86,.97,N.z); smooth normals vs true face slope is a hypothesis, not root cause.
-new_island_surface_transition.inspect is an existing pattern but hardcodes massingV11;
-do not blindly invoke it againstV25. Use a bounded current-version read-only inspection,
-then a local versioned material/normal fix and matched native review if evidence supports it.
-Small_tree_00..02 counts198/205/186 (589plants) follow; preserve233retained crowns and
+**Retained ground transition continuation:** previous rim turn PROGRESS, committed and verified
+e826f4946d4f860afc9ee98f9601e41d37a3de7f. Original map e0ae7e08... is rollback. Unreal3848
+was sole inspection owner via gates/new-island/aaa05-ground-streak-editor-1. New bounded helper
+new_island_ground_streak_native.py/config_v1 routes ART_GROUND_STREAK_* through existing
+tool, no new toolset/UFUNCTION. INSPECT-1 stopped at incorrect recipe path comparison
+before any asset mutation; corrected bare filename check. INSPECT-2 PASS17groundsections/
+17724tris/currentSurfaceV6 graph2434e354.../all protected world. Host analysis shows no
+groundfaces belowZ.62; minfaceZ>.7 reflects source steep_ground_to_rock_normal_z=.7.
+Near-vertical litter leak via smoothed normals is unsupported by this survey.
+Fresh baseline aaa05-ground-streak-baseline-1 cliff_crown_transition reviewed.
+GroundDiagnostic_V1 four saved unassigned assets on new verifiedDjunction, prepare-1 PASS
+only mask-expression edits/compileerrors[]. NO_LITTER diagnostic removes visible brown
+streaks; NO_SLOPE exposes stronger sharp white/brown stripes. Both actual captures reviewed,
+STATUS inactive/GROUND_DIAGNOSTIC_RESTORED, all packages/world/map restored exactly.
+These are diagnostics only; do not retain either. Inspection-3 additionally captures rock
+triangles touching ground vertices, all17groundsections/boundaries; host analysis saved.
+Hard material-slot boundaries and normal differences accompany the streaks; direct
+normal comparisons include legitimate hard cliff edges, so not all differences are defects.
+Next prototype: physically based soft litter fade near actual ground/rock boundaries,
+preserving interior soil and existing limestone/water/geometry. Derive a world-XY distance
+field from the inspected ground triangles and compare a versioned local shader candidate.
+Do not substitute an all-rock/no-soil or no-slope diagnostic as the final visual fix.
+Raw art-native/aaa05-ground-streak-* owns evidence.3848 clean-close exited, ports absent.
+Blender2512 authored ground-feather-v001 throughMCP from17,724native ground triangles:
+1024px/26.89354cm samples, exact Euclidean distance to rasterized ground footprint,
+16m encoded range, fade2..7m. Brute-force EDT prooferror0, PNG readback7.44e-8.
+First savedblend451a0b75... lost its zero-user packed image on reopen; clean inspection
+caught it. Preserved that unqualified file/manifest in raw, added explicit fake-user
+retention and source reopen assertion. Repaired saved source7c646106e7629633708a5fc0edc18746008785f633142abfcea5933dde45fe3f;
+PNG50e9f2222e4a41824b6f4e9184301d352ccb1fe9f21b86439030cac8f7889ae8 unchanged;
+packed image/fake-user/reopen/clean PASS.2512 closed afterproof, listenerabsence verified.
+Unreal10076 was sole preparation/retention owner via gates/new-island/aaa05-ground-feather-editor-1.
+Fresh INSPECT-4 PASS; GroundFeather_V1 three assets preparedUNASSIGNED onnewDjunction.
+Exact original graph preserved except two added nodes and one distance-maskinput/code;
+graph599ff29f88fc9afc8b8e2c735f953a0fa9a2bb16e5db5f66636536bbeb8d0e72;
+compileerrors[],13samplers/2106pixelinstructions. Native close and whole-island before/
+candidate views reviewed: long brown stripes recede; interiorsoil remains; broadbarepale
+shoulders, repetitivecliffs/coarsesmallplants/wateredges stillneedwork. Both comparisons
+restoredexactworld/packages/map, STATUSinactive. COST-1 sixbalancedtime-based4swarmup/
+6scapturestages PASS/restoredclean; candidate GPU8.9108/8.43965/8.47555ms, paireddeltas
++.4756/-.35125/+.03875ms, basepass-.0113..-.0195ms, drawcalls/memoryallocationdelta0.
+No reliable overallGPU improvementclaim; limitedmono, notheadset/fullgoalperformance.
+MOTION-1 PASS56sparsePNGs along28mlateralpath;000/018/036/055 reviewed: no conspicuous
+soil swimming/newseam inthoseframes, original stripesreduced; sparsemono notsmoothvideo.
+shore_cost_motion now optionally accepts explicitmaterialslots and motioncandidate,
+retainingdefaultslot0/unchangedmotion foroldcallers. Groundwrapper uses17groundslot2
+bindings; allworld/packages/CVars restoredexact anddirty[]. No active callback/session.
+qualification-1 pins99source/evidence files and eight actually reviewed images; qualifies
+ONLY this ground boundary fade. RETAIN_INSPECT-1 verifies sourcepackages/graphs/parameters
+and all current terrain bindings. SurfaceV7 is a new verifiedDjunction, with twoMI packages
+inheriting unchangedSurfaceV6 rock graph7cf165e3... and qualifiedGroundFeatherV1 graph599ff29f....
+surface_parent now checks declared sourcepackages/graph before its existing-parent return;
+retained effectiveparameters also equal the inspected candidate. Canonical surfacesV7.
+PREVIEW-1 changes34role slots (17rock visually unchanged,17ground). SAVE-1 PASS in10076:
+105contacts/19depths/7sweeps/16jettycontacts/822roots+bounds+poses,529homeactors/1697protected
+packages/41destinationactors. Saved mapf874f63d533c536298679150d13e0ec0f7fdcd1d50be0f517df78951c5521db6.
+Retained close/aerial pixels reviewed: soil stripes recede, compact enclosed lagoon intact;
+pale shoulders, repeated cliffs and water edges still prominent.10076 clean-closed; owner/
+listeners absent before fresh26036. Fresh CANOPY_AUDIT-1 PASS same map/source pins and all
+layer checks. Fresh entrance_taxi reviewed: real roofed passage persists, but arch geology,
+shore/water colour joins and lighting need further work.26036 clean-close and final-ownership
+verify all scene owners/ports8000/9876 absent. No active callbacks or exec sessions.
+Neither NO_LITTER nor NO_SLOPE is retained. Source blend1 backup is unqualified and archived
+only in raw evidence; final packed image source7c646106... owns the retained mask.
+Final generator review added packed_image_reopen_verified to future successful generator
+receipts; retained manifest already has that verified flag from actualMCP repair. Script
+and source-recipe copy updated; sourceblend/PNG/native/map unchanged. Earlier uncommitted
+archive preserved in checkpoint/raw-before-generator-receipt-field.zip before final archive.
+
+**Next art scope:** continue AAA-05 small plants from canopy-v017/SurfaceV7/
+mapf874f63d.... No active scene owner. Ground stripe diagnosis/fade is retained; do not
+repeat the no-litter/no-slope trials. New ground work should address remaining pale slopes
+and exposed joins, informed by actual retained views, without losing the saved correction.
+Start dedicated efficient small-plant variants for small_tree_00..02 counts198/205/186;
+preserve233retained crowns and
 all822poses/envelopes. tree_small_02 source inventory/provenance exists in raw rimsource1:
 2,062,487near/495,533LOD1tris requires efficient dedicated authoring before589rollout.
-New recipes must pin mape0ae7e08.../canopyv17. Rim trial recipes pin pre-retention
+New recipes must pin mapf874f63d.../canopyv17/SurfaceV7. Ground trial recipes pin pre-retention
+mape0ae7e08... and are now historical. Rim trial recipes pin pre-retention
 map8441ff6f.../canopyv16 and are now historical; broad V1/V2 pin earliermap2109acf....
 Native aerial/water-level views, finite movement and measured affected cost must support
 each retention. Then address regular bowl/cliffs, pale ground/shore joins, water edges,
@@ -315,6 +384,18 @@ jetty/camp and lighting. Do not declare reference quality on canopy alone.
 Current package remains old; NI-AAA stays active. Use D for new checkpoint storage; do
 not delete/move old caches or archives. Preserve unrelated dirty files. No construction
 restart, old colour-trial repeat, C++ or Blueprint change in this continuation.
+
+[Ground boundary audit](../audits/new-island/2026-09-14-ground-feather/README.md) owns this
+continuation's source, diagnostic comparisons,56motion frames, affected cost, retention
+and fresh audit. Raw source aaa05-ground-feather-source-1; qualified evidence in
+aaa05-ground-feather-qualification-1; scoped commit verification in aaa05-ground-feather-checkpoint-1.
+This is PROGRESS. Current package/played arrival/VR performance/user visual acceptance
+remain outstanding; the public launcher still points to the old lagoon-ripples1-1 package.
+Final raw archive321payloads/176694391bytes,
+SHA5ed9cd0054827aa64a4cd8fee2fc52deadc08c043147be629fddcfcf8b3117f2;
+16trackedassetpins. Scoped43file checkpoint verified against working files, raw payloads,
+helper snapshots and assetpins;21LFSobjects kept onD with no newCbytes. Commit identity and
+final hash proof live in checkpoint/head-verification.json. Goal stays active.
 
 [Sixty-three rim-tree audit](../audits/new-island/2026-09-14-bough-rim/README.md) owns this
 continuation's source, comparisons, motion, cost, retention and fresh audit. Raw source

@@ -35,13 +35,16 @@ def surface_inspect(N,out):
 
 def surface_parent(N,settings,row,source,expected,mode,out):
     U=N.U;E=U.MaterialEditingLibrary
+    for relative,digest in row.get('source_packages',{}).items():
+        if N.sha(ROOT/relative)!=digest:raise RuntimeError('Inspected source surface package changed')
+    if row.get('source_parent_signature'):
+        signature,_=N.module('new_island_water_native').graph_proof(N,source.get_editor_property('parent'))
+        if signature!=row['source_parent_signature']:raise RuntimeError('Qualified surface parent graph changed')
     if 'parent_name' not in row:return source.get_editor_property('parent')
     path=settings['native_directory']+'/'+row['parent_name']
     parent=U.load_asset(path) if U.EditorAssetLibrary.does_asset_exist(path) else None
     edits={**settings['parent_code_edits'],**row.get('parent_code_edits',{})}
     bindings=settings.get('parent_input_bindings',{})
-    for relative,digest in row.get('source_packages',{}).items():
-        if N.sha(ROOT/relative)!=digest:raise RuntimeError('Inspected source surface package changed')
     if parent is None and mode=='PREVIEW':
         parent=U.EditorAssetLibrary.duplicate_asset(expected['parent'],path)
         if not parent:raise RuntimeError('Island material parent copy failed')
@@ -131,6 +134,12 @@ def surface(N,mode,out):
         if not mi or U.EditorAssetLibrary.get_metadata_tag(mi,'SeaplaneVR.SourceMaterial')!=source.get_path_name():
             raise RuntimeError('Destination material provenance differs')
         if mi.get_editor_property('parent')!=parent:raise RuntimeError('Destination material parent differs')
+        if row.get('source_parent_signature') and 'parameters' in expected:
+            R=N.module('probe_production_water');parameters={}
+            for kind in ('scalar','vector','texture'):
+                getter=getattr(E,'get_material_instance_'+kind+'_parameter_value')
+                parameters[kind]={str(n):R.encode(getter(mi,n)) for n in getattr(E,'get_'+kind+'_parameter_names')(mi)}
+            if parameters!=expected['parameters']:raise RuntimeError('Retained surface parameters differ from qualified instance')
         targets[role]=mi
     actors=[a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if p['actor_tag'] in [str(t) for t in a.tags]]
     records=[]
@@ -260,6 +269,8 @@ def main(mode, run_id):
         return N.module('new_island_soffit_surface').main(N,mode[7:],run_id)
     if mode.startswith('GEOLOGY_'):
         return N.module('new_island_geology_review').main(N,mode[8:],run_id)
+    if mode.startswith('GROUND_STREAK_'):
+        return N.module('new_island_ground_streak_native').main(N,mode.removeprefix('GROUND_STREAK_'),run_id)
     if mode.startswith('TRANSITION_'):
         return N.module('new_island_surface_transition').main(N,mode[11:],run_id)
     if mode.startswith('WATER_'):

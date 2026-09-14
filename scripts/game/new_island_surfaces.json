@@ -1,69 +1,29 @@
 {
   "feature_id": "island_02",
-  "revision": 6,
-  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V6",
-  "inspection_receipt": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-soffit-inspect-1\\existing-limestone.json",
+  "revision": 7,
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V7",
+  "inspection_receipt": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa05-ground-feather-retain-inspect-1\\existing-limestone.json",
   "materials": {
     "rock": {
-      "source": "/Game/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_Limestone",
+      "source": "/Game/SeaplaneVR/Islands/Island02/Surface_V6/MI_Island02_Limestone.MI_Island02_Limestone",
       "name": "MI_Island02_Limestone",
-      "parent_name": "M_Island02_Limestone",
       "source_packages": {
-        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_Limestone.uasset": "868eb3dad0e3e2004a8423d3305b102c97fd9729f25d903520f69b50ac65f968",
-        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/M_Island02_Limestone.uasset": "18000ed74a365eab9441d310b1e2df11e79b640567706a4622f2eba10ff9f093"
-      }
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V6/MI_Island02_Limestone.uasset": "a46b4a683f2304df985ef71a5b231b1fcac5219809412b57a7d1c14fc9a9ae0d",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V6/M_Island02_Limestone.uasset": "cb5e809fab92138ebeedf5902f05e2c7eecf6cb0fe978eea0bf51b81baa39381"
+      },
+      "source_parent_signature": "7cf165e339ff2a2a24f1e2fb4578b5b13e33c43b31979bcfdefff5d8d0432dc8"
     },
     "ground": {
-      "source": "/Game/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_RockyRidge",
+      "source": "/Game/SeaplaneVR/Islands/Island02/GroundFeather_V1/MI_RockyRidge.MI_RockyRidge",
       "name": "MI_Island02_RockyRidge",
-      "parent_name": "M_Island02_RockyRidge",
       "source_packages": {
-        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/MI_Island02_RockyRidge.uasset": "cdd6130c10939a0cbc31fcea112c892679ee0877bda02697a5cc497334dce7a7",
-        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V3/M_Island02_RockyRidge.uasset": "06e2408c51d6fc0ea2c6d919bf6e582937d045cc9d6ac3ee8f2dc2a36cff5817"
-      }
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundFeather_V1/MI_RockyRidge.uasset": "556a6f1a3493ad94f0c85f2aefcfef80c34d68ddd4a018aaaf34f95c241daf84",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundFeather_V1/M_RockyRidge.uasset": "e34daaa3068dd981d693f54978e6ff81e129c7971d8d96bb178db65c36695af2",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundFeather_V1/T_GroundBoundaryDistance.uasset": "2064023b6ed649ce4de82f8021303a28c739310a85d46cac146d4dccd4acd7aa"
+      },
+      "source_parent_signature": "599ff29f88fc9afc8b8e2c735f953a0fa9a2bb16e5db5f66636536bbeb8d0e72"
     }
   },
-  "intent": "Project bedded limestone colour and paired normal detail across downward-facing arch surfaces. Retain all existing graph nodes, upward ledges, forest floor, geometry and home materials.",
   "parent_code_edits": {},
-  "soffit_projection": {
-    "proof_directory": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa03-soffit-v6-preview-1",
-    "tile_cm": 800,
-    "origin_cm": [
-      234000,
-      312000
-    ],
-    "rotation_basis": [
-      0.8,
-      -0.6,
-      0.6,
-      0.8
-    ],
-    "patch_width_uv": 0.63,
-    "crop_offsets": [
-      7.31,
-      2.13
-    ],
-    "downward_fade": [
-      0.25,
-      0.8
-    ],
-    "albedo_exponent": 0.78,
-    "albedo_scale": 0.9,
-    "tint": [
-      1.06,
-      1.02,
-      0.93
-    ],
-    "normal_strength": 0.45,
-    "textures": {
-      "base": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base",
-      "normal": "/Game/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal"
-    },
-    "source_packages": {
-      "unreal/SeaplaneVR/Content/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Base.uasset": "9b863b7a7afc7a9a54b375af6739e9aab1959678e3bb473f8aec027d0a601e09",
-      "unreal/SeaplaneVR/Content/SeaplaneVR/Environment/CliffMaterialFinish_V4/T_Limestone_Normal.uasset": "4c76f89b4b8fd5a62a699a539192fed3f607eb5a3bc2e800b47667a2129066f7"
-    },
-    "skip_unaffected_samples": true,
-    "preserve_unaffected_normal": true
-  }
+  "intent": "Retain the qualified 2..7m soil fade at actual V25 ground boundaries; reuse unchanged V6 rock and qualified GroundFeatherV1 ground parents."
 }
