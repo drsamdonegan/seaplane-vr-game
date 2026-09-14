@@ -76,3 +76,12 @@ hashes and CRCs pass. Size 176,187,277 bytes; SHA256
 `ea735be222ba670699f1a59ca6415dc0ec5a9c1dd2faff75e27e00fccd03c171`.
 `checkpoint-files.json` pins 109 source/config/native files. The ZIP is immutable;
 `archive_new_island_adjoining_geology.py` refuses to overwrite it.
+
+The source/native checkpoint is committed in `8107e3fb`; all 109 pinned file bytes
+match the Git index. Later local storage maintenance relocates massing-v012..015 and
+canopy-v008..009 to `D:/SeaplaneVR-SourceStorage/island_02` using directory junctions at
+their original project paths. Every copied file was verified before its duplicate on C
+was removed. All 248 current/prior source checkpoint hashes still match and scoped Git
+status is clean. `source-storage.json` records the paths, per-file hashes and recovered
+PowerShell target-validation issue. The immutable raw archive predates this maintenance.
+The guarded `Move-NewIslandSourceStorage.ps1` preserves already-completed receipts.

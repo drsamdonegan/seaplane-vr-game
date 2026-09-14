@@ -62,8 +62,12 @@ or cost. Thin bedding improved but faceted edges/coarse plants/plain shore still
 and26096 closed cleanly; launch evidence gates/new-island/aaa03-geology-v15-editor-1 and
 fresh-editor-1. Blender24508 previously exited after its clean canopy-v009 save. Source
 and native receipts under D:/SeaplaneVR-Authoring/new-island/aaa03-geology-v15 and
-art-native/aaa03-geology-v15-*. Before relaunch, verify sole ownership. C has little free
-space; keep bulky temporary work on D, preserve tracked sources/rollback and user files.
+art-native/aaa03-geology-v15-*. Before relaunch, verify sole ownership. Versioned source
+folders massing-v012..015 and canopy-v008..009 now use verified directory junctions to
+D:/SeaplaneVR-SourceStorage/island_02; existing project paths and all bytes unchanged.
+248pinned file hashes match and scoped Git status is clean. C free about862MB after
+removing only verified duplicate copies. Keep bulky temporary work on D. Storage receipt
+and guarded helper retained in this audit; preserve links and their D targets.
 
 **Next action:** arch/outer-shoulder geometry. Reinspect compact refs5/6 and this audit's
 arch-entrance.png. Current arch is too rounded with regular sloping ledges; the reference
@@ -83,9 +87,9 @@ water seams/shadows, motion/performance and current played/package work remain o
 
 [Adjoining-geology audit](../audits/new-island/2026-09-14-adjoining-geology/README.md):
 220payloads plus manifest,176187277bytes; raw.zip SHA256
- ea735be222ba670699f1a59ca6415dc0ec5a9c1dd2faff75e27e00fccd03c171.
-All payload hashes/CRC verified;109checkpoint files pinned. Source/native/audit ready
-for scoped commit; preserve unrelated dirty work. This checkpoint is PROGRESS; full
+ea735be222ba670699f1a59ca6415dc0ec5a9c1dd2faff75e27e00fccd03c171.
+All payload hashes/CRC verified;109checkpoint files match the Git index. Source/native/
+audit committed8107e3fb; preserve unrelated dirty work. This checkpoint is PROGRESS; full
 NI-AAA goal remains active.
 
 Historical V14 checkpoint committed1dff90c6 plus handoff4aa873c5. Source
