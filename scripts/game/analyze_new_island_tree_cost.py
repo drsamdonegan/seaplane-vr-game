@@ -20,25 +20,32 @@ def main(run_id,validate_only=False):
     assert not receipt['error']
     assert (receipt['result']=='TREE_RUNTIME_RESTORED_PENDING_RELOAD' and not receipt['restore_errors']) or reload['known_initial_dirty_failure']
     assert receipt['hism_control_policy']=='refreshed-native-bounds-and-face-box-queries-v1'
-    assert receipt['changed_instances']==12
-    def bounds(rows):
-        assert len(rows)==1 and rows[0]['instances']==12
-        row=rows[0]
-        assert row['maximum_pose_error']<=1e-10 and row['maximum_bounds_error_cm']<=.1
-        queries=row['spatial_queries']
-        assert len(queries)==72
-        assert {(q['instance'],q['axis'],q['side']) for q in queries}=={(i,a,s) for i in range(12) for a in range(3) for s in (0,1)}
-        assert all(q['actual']==q['expected'] and q['instance'] in q['actual'] for q in queries)
     native=json.loads((out/'native-config.json').read_text(encoding='utf-8-sig'))
-    candidates={native['native_directory']+'/'+v['replacement']+'.'+v['replacement'] for v in
-        json.loads((out.parent/json.loads((out/'review-config.json').read_text())['inspection_run']/'groups.json').read_text())}
-    assert len(candidates)==1
+    inspected=json.loads((out.parent/json.loads((out/'review-config.json').read_text())['inspection_run']/'groups.json').read_text())
+    expected={row['path']:row for row in inspected}
+    changed=sum(len(row['instances']) for row in inspected)
+    assert len(expected)==native['expected_groups'] and changed==native['expected_instances']
+    assert receipt['changed_instances']==changed and receipt['unchanged_instances']==822-changed
+    def bounds(rows):
+        assert len(rows)==len(expected) and {row['component'] for row in rows}==set(expected)
+        for row in rows:
+            count=len(expected[row['component']]['instances'])
+            assert row['instances']==count
+            assert row['maximum_pose_error']<=1e-10 and row['maximum_bounds_error_cm']<=.1
+            queries=row['spatial_queries']
+            assert len(queries)==count*6
+            assert {(q['instance'],q['axis'],q['side']) for q in queries}=={(i,a,s) for i in range(count) for a in range(3) for s in (0,1)}
+            assert all(q['actual']==q['expected'] and q['instance'] in q['actual'] for q in queries)
     for rows in [receipt['initial_bounds'],receipt['restored_bounds'],reload['memory']['bounds'],reload['saved']['bounds']]:
         bounds(rows)
-        assert rows[0]['mesh']==native['expected_current_mesh']
+        assert all(row['mesh']==expected[row['component']]['mesh'] for row in rows)
     for stage in receipt['stages']:
         bounds(stage['bounds'])
-        assert stage['bounds'][0]['mesh']==(next(iter(candidates)) if stage['condition']=='candidate' else native['runtime_baseline']['mesh'])
+        for row in stage['bounds']:
+            source=expected[row['component']]
+            candidate=native['native_directory']+'/'+source['replacement']+'.'+source['replacement']
+            baseline=native.get('runtime_baseline',{}).get('mesh',source['mesh'])
+            assert row['mesh']==(candidate if stage['condition']=='candidate' else baseline)
     assert len(receipt['stages']) == 6 and receipt['capture_frames'] == 240
     assert receipt['visible_plants'] == 822 and receipt['hidden_neighbour_groups'] == 0
     required = ['GPUTime','GPU/Basepass','GPU/ShadowDepths','GPU/Prepass',
@@ -75,7 +82,7 @@ def main(run_id,validate_only=False):
                       for k in required})
     result = dict(scope=receipt['scope'],comparison=receipt['comparison'],view=receipt['mode'],
                   bounds_qualified=True,reload_receipt_sha256=hashlib.sha256((out/'reload.json').read_bytes()).hexdigest(),
-                  changed_instances=12,unchanged_instances=810,profiles=profiles,
+                  changed_instances=changed,unchanged_instances=822-changed,profiles=profiles,
                   candidate_minus_baseline=pairs,
                   candidate_gpu_medians_ms=[v['stats']['GPUTime']['median'] for v in profiles if v['condition']=='candidate'])
     destination = out/'performance.json'

@@ -13,6 +13,8 @@ KEY = '_island02_tree_runtime_review'
 
 def main(N, T, mode, run_id, cfg):
     U = N.U
+    if mode.startswith('FAILED_'):
+        return N.module('new_island_tree_failed_review').main(N,T,mode[7:],run_id,cfg)
     if mode == 'RELOAD':
         return N.module('new_island_tree_runtime_reload').main(N,T,run_id,cfg)
     if mode in ('STATUS', 'CANCEL'):
@@ -62,7 +64,7 @@ def main(N, T, mode, run_id, cfg):
         replacement = U.load_asset(cfg['native_directory']+'/'+variant['name'])
         if not isinstance(replacement, U.StaticMesh):
             raise RuntimeError('Saved prototype mesh required')
-        targets.append(dict(component=component, mesh=component.static_mesh,
+        targets.append(dict(component=component, mesh=component.static_mesh,prototype=variant['replaces'],
             overrides=list(component.get_editor_property('override_materials')), replacement=replacement,
             native_poses=[component.get_instance_transform(i, True) for i in range(component.get_instance_count())],
             baseline=U.load_asset(baseline['mesh']) if baseline else component.static_mesh,
@@ -107,7 +109,7 @@ def main(N, T, mode, run_id, cfg):
     (out/'executed-hism-review.py').write_bytes(Path(H.__file__).read_bytes())
     r = dict(result='RUNNING',mode=mode,pid=os.getpid(),helper_sha256=N.sha(Path(__file__)),
         scope='Full-scene monoscopic D3D11 SM5 editor diagnostic. No played/stereo/90Hz acceptance.',
-        changed_instances=sum(len(t['poses']) for t in targets),unchanged_instances=810,
+        changed_instances=sum(len(t['poses']) for t in targets),unchanged_instances=822-sum(len(t['poses']) for t in targets),
         visible_plants=822,hidden_neighbour_groups=0,comparison=p['comparison'],
         initial_bounds=initial_bounds,hism_control_policy='refreshed-native-bounds-and-face-box-queries-v1',
         original_cvars=cvars,original_game_view=game,original_throttle=throttle,
@@ -126,12 +128,17 @@ def main(N, T, mode, run_id, cfg):
             c = t['component']
             mesh = t['replacement'] if condition == 'candidate' else t['baseline'] if condition=='baseline' else t['mesh']
             count = len(mesh.get_editor_property('static_materials'))
-            if len(t['overrides']) != 4 or count > 4:
-                raise RuntimeError('Inspected original material slots required')
-            overrides = ([mesh.get_material(i) for i in range(count)]+[None]*(4-count)) if condition == 'candidate' else t['baseline_overrides'] if condition=='baseline' else t['overrides']
+            if not t['overrides'] or count < 1:
+                raise RuntimeError('Inspected original and candidate material slots required')
+            overrides = ([mesh.get_material(i) for i in range(count)]+[None]*max(0,len(t['overrides'])-count)) if condition == 'candidate' else t['baseline_overrides'] if condition=='baseline' else t['overrides']
+            # A notifying array assignment reruns the Blueprint construction script
+            # and invalidates this HISM. Empty the array without notifications, then
+            # use public setters to refresh render state and restore exact slot count.
+            c.set_editor_property('override_materials',[],notify_mode=U.PropertyAccessChangeNotifyMode.NEVER)
             c.set_static_mesh(mesh)
-            for i, material in enumerate(overrides):
-                c.set_material(i,material)
+            for i,material in enumerate(overrides):c.set_material(i,material)
+            if U.load_object(None,c.get_path_name())!=c or c.get_instance_count()!=len(t['native_poses']):
+                raise RuntimeError('Material binding reconstructed the HISM')
             H.refresh(c,t['native_poses'])
             if c.static_mesh != mesh or list(c.get_editor_property('override_materials')) != overrides:
                 raise RuntimeError('Tree binding readback differs')

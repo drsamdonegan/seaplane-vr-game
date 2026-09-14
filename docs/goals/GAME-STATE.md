@@ -23,7 +23,8 @@ Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
 **Current saved checkpoint / AAA-04: V25 terrain + SurfaceV6 + WaterV5 RETAINED; fresh audit PASS.**
-Current turn classified prior turn PROGRESS (commitfbd95a6d). Full NI-AAA remains active.
+Current turn classified prior turn PROGRESS (commit2ccbeb49): qualified HISM controls and
+rejected an unproven card optimization. Full NI-AAA remains active.
 Compact dry footprint remains about260.37x258.01m; enclosed lagoon, natural navigable arch,
 aircraft/jetty scale and all822plant transforms unchanged. No new construction restart.
 
@@ -72,7 +73,49 @@ pass after reopen. Motion-1 PASS:60nativePNGs,41.3661855s,2653camera samples;000
 reviewed offshore, lagoon and jetty. Restore_errors/dirty_after empty; STATUS/CANCEL inactive.
 Sparse mono camera footage, not played aircraft, smooth video, stereo or performance proof.
 
-**Current AAA-05 continuation:** all owners closed (Unreal19496/20348, Blender14472),
+**Current AAA-05 checkpoint: fitted 67-tree family remains UNASSIGNED.**
+All owned processes closed: Blender17316, Unreal25948; no listeners/callbacks. Saved map
+still062284... and canopy-v013;12natural crowns/810coarse/all822poses unchanged.
+Source crown-family-v001 SHA4479f765eba32658048182da4964c4542db068a1822a1e46dfc57aae711ff616
+has five yaw/scale fits inside original a01..a05 envelopes (.985margin),67trees total.
+Each has fourLODs258676/130013/67088/29328triangles. All20FBX/native correspondence PASS,
+positions exact, maxnormal angle.389918deg; source saved/reopened clean. New native
+/CrownFamily_V1 meshes/materials saved, never retained in map. Home529/packages1697/
+destination41 preserved. Family/LOD source images and native images inspected.
+
+VIEWS-1 originalFAIL retained: notifying override array reran Blueprint construction,
+invalidating HISM pointer. Inspected only five target actors changed and all saved packages
+exact; FAILED_RELOAD verified full original scene/clean map. Runtime binding now clears
+array with PropertyAccessChangeNotifyMode.NEVER then SetMaterial, verifies live identity,
+exact array length, same poses, transformed bounds and six face-box probes perinstance.
+VIEWS-2 six1280x900images/99.09s, restoration/reload PASS; aerial/waterline usable, close
+camera inside coarse neighbour. VIEWS-3 farther35m still obscured; VIEWS-4 raised+25m
+provides useful near oblique view. Both restored/reloaded clean. Do not reuse occluded
+views as close-art evidence. No neighbouring plants hidden or moved.
+
+Finding: fine natural foliage improves local silhouette but exposes more bare ground and
+appears too bright versus references. Coarse canopy still dominates. Do not retain this
+family as a finished art improvement. DistantLOD leaves remain enlarged.
+COST_AERIAL-1 and COST_CLOSE-1 each six balanced240frames,230kept;67bounds/402face probes
+perstage/restoration/reload verified. GPU deltas aerial+2.48165/+2.63040/+2.60260ms,
+near+.34930/+.40200/+.04425ms. Aerial basepass~+1.36ms/prepass~+.89ms; near shadows~+1.69ms.
+Aerial candidate total10.58205..10.65010ms;24extra drawcalls (near41). MonoRTX3070D3D11SM5
+only, no current played/package/stereo/PSVR2/performance acceptance. No motion trial needed
+for this rejected family. Original crown-cardV3 remains unassigned too.
+
+Recipes new_island_crown_family_v1/native_v1/runtime_v1.json; raw aaa05-crown-family-v001,
+art-native/aaa05-crown-family-*, startup gates/new-island/aaa05-crown-family-editor-1.
+[Crown-family audit](../audits/new-island/2026-09-14-crown-family/README.md) preserves175payloads
+plusmanifest,164795314bytes;raw.zipSHAc1ea43b4d2c469fad41d5bff26981fbc87587b625d397a9fe4e55b98833af2db.
+All82checkpoint source/native/helper/archive/image pins match working, staged and local LFS
+bytes (59LFSobjects). Public source crown-family-v001, native CrownFamily_V1 and new audit
+use verified D-drive junctions;41source and17new review/native cache objects were verified.
+No old archive/cache moved/deleted. Attempted
+old-archive cleanup was rejected before execution; authoring continued safely on D.
+C drive remains low (~660MB after staging). Preserve junction targets. This is source/art
+and measured-cost PROGRESS, not a retained whole-island visual improvement or NI-AAA completion.
+
+**Previous AAA-05 checkpoint:** all prior owners closed (Unreal19496/20348, Blender14472),
 no callbacks/listeners. Retained crown inspect-2 PASS; close-1/aerial-1
 each completed six240-frame stages with refreshed HISM bounds and72face-box controls per
 stage. Both reloaded exact saved map, zero dirty packages; full scene and poses verified.
@@ -124,16 +167,18 @@ All124pinned files match working and staged Git/LFS bytes. Source/native/helpers
 form one scoped checkpoint. Preserve unrelated dirty files.
 This is PROGRESS, not NI-AAA completion.
 
-**Next art action / AAA-05:** coarse canopy and hard shadows remain the largest mismatch.
-The corrected controls are ready. Plan a bounded natural-crown trial across the79-tree
-broadleaf_a family (12retained+67coarse), using varied source fits to each original prototype
-envelope and all822unchanged placements. Start from retained naturalV2 as the art baseline;
-cardV3 stays unassigned because its totalGPU did not improve. Reinspect reference4/5 and
-the family inventory, author the versioned source/variants through Blender MCP, then compare
-the full cohort against saved coarse trees in actual aerial/waterline views and measured
-cost BEFORE retention. Use the new bounds-refresh/reload controls; adapt declarations to
-the new cohort instead of hardcoded12counts. Do not repeat unchanged12-tree timings, blindly
-replace all822, restart compact-island/arch construction or retest unchanged terrain source.
+**Next art action / AAA-05:** prototype ONE fuller crown with cheaper middle/distantLODs
+before rebuilding the five-variant family. Inspect reference4/5 wooded coverage, retained
+natural CrownV2 source and family native comparisons. Current family is too sparse/bright
+and costs~2.6ms extra aerial for67trees. Start a versioned source study of crown-volume
+coverage and source-baked bough/cluster cards (or an equally justified efficient solution),
+keeping root/original bounds, plausible leaf size, silhouette continuity and custom normals.
+Do not merely enlarge existing distant leaves, add unchecked layers/alpha overdraw, or assume
+lower triangles means faster GPU. Establish source appearance first, then native appearance
+and measured totalGPU at matched useful near/aerial views. Keep the67-tree family/all822poses
+as controls; broader rollout/retention requires genuine visual and cost improvement. Avoid
+repeating unchanged12/67tree timings, blind all822 replacement, or restarting compact island/
+arch construction. Corrected variable-slot/bounds/reload controls are ready for the next trial.
 
 Keep remaining view-dependent water/MSAA bright lines and near-shore transitions recorded
 for later water/lighting integration; do not reflatten the offshore bed or retain diagnostic

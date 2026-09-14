@@ -274,6 +274,8 @@ def main(mode, run_id):
         return N.module('new_island_tree_native').main(N,mode[15:],run_id,N.ROOT/'scripts/game/new_island_crown_review_v3.json')
     if mode.startswith('CROWN_CARDS_'):
         return N.module('new_island_tree_native').main(N,mode[12:],run_id,N.ROOT/'scripts/game/new_island_crown_cards_native_v3.json')
+    if mode.startswith('CROWN_FAMILY_'):
+        return N.module('new_island_tree_native').main(N,mode[13:],run_id,N.ROOT/'scripts/game/new_island_crown_family_native_v1.json')
     if mode.startswith('CROWN_'):
         return N.module('new_island_tree_native').main(N,mode[6:],run_id,N.ROOT/'scripts/game/new_island_crown_native.json')
     if mode.startswith('CROWN2_'):

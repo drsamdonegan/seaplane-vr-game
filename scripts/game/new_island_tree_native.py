@@ -34,6 +34,8 @@ def groups(N, cfg):
             if mesh and key in targets:
                 if cfg.get('expected_current_mesh') and mesh.get_path_name()!=cfg['expected_current_mesh']:
                     raise RuntimeError('Retained target mesh differs from inspected recipe')
+                if cfg.get('expected_current_meshes') and mesh.get_path_name()!=cfg['expected_current_meshes'].get(key):
+                    raise RuntimeError('Family target mesh differs from inspected recipe: '+key)
                 result.append((actor, component, targets[key]))
     if len(result) != cfg.get('expected_groups', 3) or sum(c.get_instance_count() for _, c, _ in result) != cfg.get('expected_instances', 219):
         raise RuntimeError('Existing tree groups/counts differ from the inspected recipe')

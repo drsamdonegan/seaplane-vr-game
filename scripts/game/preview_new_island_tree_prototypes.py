@@ -53,7 +53,13 @@ def main(view='broadleaf', config_path=None):
         material.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value = 0.85
         ground.data.materials.append(material)
         placement = json.loads((ROOT / cfg['placement_recipe']).read_text())
-        if view == 'lods':
+        if view == 'family':
+            names=[v['name'] for v in cfg['variants']]
+            objects=[bpy.data.objects[name] for name in names]
+            labels=[v['replaces'].removeprefix('SM_Veg_') for v in cfg['variants']]
+            offsets=[(i-(len(names)-1)/2)*7.5 for i in range(len(names))]
+            ortho=len(names)*7.5+3
+        elif view == 'lods':
             variant = cfg['variants'][0]
             names = [variant['name'] + (f'_LOD{i}' if i else '') for i in range(4)]
             labels = [f'LOD {i} | {next(r["triangles"] for r in manifest["lods"] if r["name"] == name):,} triangles'

@@ -52,7 +52,8 @@ def main(config_path=None, export_folder='export-2'):
             assert np.linalg.norm(before['corner_normals'], axis=2).min() > 0.99
             base = next(v['name'] for v in cfg['variants'] if v['replaces'] == row['replaces'])
             path = export / f'LOD{row["lod"]}' / (base + '.fbx')
-            path.parent.mkdir()
+            path.parent.mkdir(exist_ok=True)
+            assert not path.exists() and not path.with_suffix('.npz').exists()
             scene = bpy.context.scene
             temp = bpy.data.scenes.new('TEMP_CROWN_EXPORT')
             bpy.context.window.scene = temp

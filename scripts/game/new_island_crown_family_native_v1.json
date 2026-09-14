@@ -1,0 +1,42 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_crown_family_v1.json",
+  "export_folder": "export-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/CrownFamily_V1",
+  "inspection_run": "aaa05-crown-family-inspect-1",
+  "verification_run": "aaa05-crown-family-import-1",
+  "expected_groups": 5,
+  "expected_instances": 67,
+  "review_close_distance_m": 8,
+  "review_views": [
+    "tree_close",
+    "tree_distance"
+  ],
+  "review_isolate_groups": true,
+  "lod_screen_sizes": [
+    1.0,
+    0.3,
+    0.1,
+    0.025
+  ],
+  "material_sources": {
+    "ClusterBark": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_ClusterBark",
+    "IndividualLeaves": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_IndividualLeaves",
+    "ClusterBranches": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_ClusterBranches"
+  },
+  "expected_map_sha256": "06228492149f979a86462e02fd55dab974677d1a8be6a1b9c0aea9484193e886",
+  "rollout": false,
+  "verdict": "UNASSIGNED_NEEDS_FULLER_CROWNS_AND_LOWER_DISTANCE_COST",
+  "notes": "Five source-fitted natural variants tested against 67 coarse trees with all 822 placements unchanged. Bounds, source/native correspondence and restored full-scene controls pass. Actual aerial/waterline/raised-near views show fine foliage but sparse coverage and bright crowns. Aerial GPU cost increases 2.48\u20132.63 ms in mono desktop D3D11 SM5. Improve crown fullness, colour and distant LOD efficiency before retention. Production map unchanged.",
+  "runtime_review_config": "scripts/game/new_island_crown_family_runtime_v1.json",
+  "selection_by_actor_label": true,
+  "include_all_lod_bounds": true,
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "expected_current_meshes": {
+    "SM_Veg_broadleaf_a_01": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_01.SM_Veg_broadleaf_a_01",
+    "SM_Veg_broadleaf_a_02": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_02.SM_Veg_broadleaf_a_02",
+    "SM_Veg_broadleaf_a_03": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_03.SM_Veg_broadleaf_a_03",
+    "SM_Veg_broadleaf_a_04": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_04.SM_Veg_broadleaf_a_04",
+    "SM_Veg_broadleaf_a_05": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_05.SM_Veg_broadleaf_a_05"
+  }
+}

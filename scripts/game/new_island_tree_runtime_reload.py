@@ -36,7 +36,7 @@ def main(N,T,run_id,cfg):
     for name,digest in runtime['prototype_packages'].items():
         if N.sha(T.package_file(native['native_directory']+'/'+name.removesuffix('.uasset')))!=digest:
             raise RuntimeError('Retained crown package changed')
-    for path,digest in native['runtime_baseline']['packages'].items():
+    for path,digest in native.get('runtime_baseline',{}).get('packages',{}).items():
         if N.sha(N.ROOT/path)!=digest:raise RuntimeError('Original baseline package changed')
 
     def observe():
