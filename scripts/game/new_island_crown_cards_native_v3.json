@@ -1,0 +1,52 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_crown_cards_v3.json",
+  "export_folder": "export-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V3",
+  "inspection_run": "aaa05-crown-cards-inspect-1",
+  "verification_run": "aaa05-crown-cards-import-1",
+  "expected_groups": 1,
+  "expected_instances": 12,
+  "review_close_distance_m": 8,
+  "review_views": [
+    "tree_close",
+    "tree_distance"
+  ],
+  "review_isolate_groups": true,
+  "lod_screen_sizes": [
+    1.0,
+    0.3,
+    0.1,
+    0.025
+  ],
+  "material_sources": {
+    "ClusterBark": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_ClusterBark",
+    "IndividualLeaves": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_IndividualLeaves",
+    "ClusterBranches": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_ClusterBranches"
+  },
+  "expected_map_sha256": "06228492149f979a86462e02fd55dab974677d1a8be6a1b9c0aea9484193e886",
+  "rollout": false,
+  "verdict": "UNASSIGNED_CARD_PROTOTYPE",
+  "notes": "Versioned fitted leaf cards versus retained natural Crown V2, on the same twelve unchanged placements. No rollout until native visual and cost review.",
+  "review_baseline_directory": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V1",
+  "runtime_review_config": "scripts/game/new_island_crown_cards_runtime_v3.json",
+  "selection_by_actor_label": true,
+  "expected_current_mesh": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/SM_Island02_Crown_A.SM_Island02_Crown_A",
+  "runtime_baseline": {
+    "mesh": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/SM_Island02_Crown_A.SM_Island02_Crown_A",
+    "overrides": [
+      "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_ClusterBark.M_Island02_ClusterBark",
+      "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_IndividualLeaves.M_Island02_IndividualLeaves",
+      "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_ClusterBranches.M_Island02_ClusterBranches",
+      null
+    ],
+    "packages": {
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_ClusterBark.uasset": "fb46dfe7ce642df8d98c113ae63e15c786f457d48e62f80bd9832c235894619d",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_ClusterBranches.uasset": "6bc8ae94c0d6092c321e19e2290ed910b2df062b5093784dccbe89d5e9f53ecc",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_IndividualLeaves.uasset": "d37322a212637a72e5dddb0e32b8270141103da8511260183eceee9ad950c4e0",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CrownPrototype_V2/SM_Island02_Crown_A.uasset": "90e329f4bc029f53059ddb20a8332e679312559793216f0b753904122306858d"
+    }
+  },
+  "include_all_lod_bounds": true,
+  "terrain_config": "scripts/game/new_island_massing_v25.json"
+}

@@ -1,4 +1,8 @@
 # Authoritative binary sources and generated delivery artifacts use Git LFS.
+# Crown-card source study and corrected finite HISM comparison evidence.
+scripts/game/new_island_hism_review.py -text whitespace=cr-at-eol
+artifacts/islands/island_02/crown-prototype-v003/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-14-crown-cards/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/environment/pier-lightmap-uv-v*/*.npz filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-09-pier-lightmap/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/2026-09-09-pier-lightmap/*.png filter=lfs diff=lfs merge=lfs -text

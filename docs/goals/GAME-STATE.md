@@ -23,7 +23,7 @@ Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
 **Current saved checkpoint / AAA-04: V25 terrain + SurfaceV6 + WaterV5 RETAINED; fresh audit PASS.**
-Current turn classified prior turn PROGRESS (commit1867a1f1). Full NI-AAA remains active.
+Current turn classified prior turn PROGRESS (commitfbd95a6d). Full NI-AAA remains active.
 Compact dry footprint remains about260.37x258.01m; enclosed lagoon, natural navigable arch,
 aircraft/jetty scale and all822plant transforms unchanged. No new construction restart.
 
@@ -72,7 +72,45 @@ pass after reopen. Motion-1 PASS:60nativePNGs,41.3661855s,2653camera samples;000
 reviewed offshore, lagoon and jetty. Restore_errors/dirty_after empty; STATUS/CANCEL inactive.
 Sparse mono camera footage, not played aircraft, smooth video, stereo or performance proof.
 
-**Ownership/storage:** no Unreal/Blender/game owner or running callbacks/MCP operation.
+**Current AAA-05 continuation:** all owners closed (Unreal19496/20348, Blender14472),
+no callbacks/listeners. Retained crown inspect-2 PASS; close-1/aerial-1
+each completed six240-frame stages with refreshed HISM bounds and72face-box controls per
+stage. Both reloaded exact saved map, zero dirty packages; full scene and poses verified.
+Close-1's original FAIL is preserved: known map-dirty after same-pose refresh, followed by
+verified reload. Tiny pose round-trip hash differences are normalized only after independent
+<1e-10 numeric checks. Aerial-1 restored without errors before explicit clean reload.
+Views-1 six1280x900 matched PNGs reviewed,96.79s; reload verified, no active callbacks.
+Natural pilot clearly improves close silhouette;12trees make only a small aerial difference.
+Close GPU deltas+.32465/-.55245/-.61070ms; aerial+.02550/+.08670/-.14375ms. Aerial base+prepass
+cost+.41125/+.41125/+.42705ms, shadows lower. These noisy desktop12-tree controls do not
+justify all822 rollout or VR approval. All822placements and saved packages remain retained.
+New source candidate CrownV3: fitted UV leaf cards, no leaf thinning; wood/branches exactV2.
+Source crown-prototype-v003 SHA77ad5a54f5160ea2c1444bbb3e56bf29f00a71fa697fd64d0f01949add06d9c3,
+fourLODs83502/42430/23294/11834triangles. Fitted positions/custom normals; native bounds
+include allLODs. Median card UV area1.507x means lower geometry is NOT proof of faster GPU.
+Source matched/LOD renders reviewed: similar natural silhouette, progressively larger leaves
+inherited at distantLODs. Source saved/reopened clean; Blender14472 exited after close proof.
+FBX and native import/host correspondence PASS, maxnormal angle<1deg, no zero normals.
+Unassigned /CrownPrototype_V3 assets saved; production map still exactV25/CrownV2.
+Card views-1 completed six1280x900 matched PNGs in108.65s, visually similar to retainedV2;
+close/aerial each completed six240-frame bounds-qualified CSV captures, explicit reloads
+verified zero dirty packages. Card totalGPU deltas close-.13830/+.14075/+.70510ms,
+aerial+.05855/+.15420/+.09785ms. Aerial base+prepass improves~.19ms but totalGPU is higher;
+NO net speed win or broader budget established. Keep V3 UNASSIGNED. Current recipes
+new_island_crown_cards_v3.json, _native_v3.json, _runtime_v3.json. Raw aaa05-crown-cards-v003.
+Card native meshSHA811a98d34ff9dd46af526a0c38cbbd563aaec70225a802a2087754d0ea96c353;
+all native bindings restored to V2 and production map exact. No C++/Blueprint changes.
+[Crown-card audit](../audits/new-island/2026-09-14-crown-cards/README.md) preserves177payloads
+plusmanifest,71736861bytes;raw.zipSHA338d26433d87abba8371f065db926178006965c0029fc0d1702a032643cb7b67.
+All33checkpoint source/native/archive/image files match working and staged Git/LFS bytes.
+Source/native correspondence, actual views, original failures, corrected controls and owner
+closures preserved. This is source/instrumentation PROGRESS, not a retained whole-island
+visual improvement or NI-AAA completion.
+Recipes crown_review_v3/runtime_v3 and new_island_hism_review.py own corrected control setup.
+Evidence art-native/aaa05-crown-retained-*; startup aaa05-canopy-cost-v2-editor-1.
+Retain original822placements and compact arch; do not expand heavy crowns without cost.
+
+**Prior checkpoint ownership/storage:** no remaining prior Unreal/Blender/game owner.
 Blender16540 closed with clean-source proof. Unreal8008/24236 each clean CLOSE + host exit;
 owners-closed.json under D:/SeaplaneVR-Authoring/new-island/aaa04-coast-v25. Source massing-v025
 and canopy-v013 use verified D-drive junctions alongside prior sources; preserve public
@@ -86,14 +124,16 @@ All124pinned files match working and staged Git/LFS bytes. Source/native/helpers
 form one scoped checkpoint. Preserve unrelated dirty files.
 This is PROGRESS, not NI-AAA completion.
 
-**Next art action / AAA-05:** coarse canopy and its hard shadows are now the largest
-remaining mismatch in the retained aerial and entrance views. Retain12naturalCrownV2 pilot
-trees and all822placements while planning the next bounded foliage refinement. Before
-expanding the pilot, correct the cost harness to rebuild/verify bounds and spatial trees in
-BOTH material/mesh conditions and restoration; previous mesh-only timings are provisional.
-Inspect current crown assets and reference4/5 before selecting the change. Source/native
-views and measured cost must justify any rollout. Do not restart compact island/arch
-construction or redo successful source/import checks without a change.
+**Next art action / AAA-05:** coarse canopy and hard shadows remain the largest mismatch.
+The corrected controls are ready. Plan a bounded natural-crown trial across the79-tree
+broadleaf_a family (12retained+67coarse), using varied source fits to each original prototype
+envelope and all822unchanged placements. Start from retained naturalV2 as the art baseline;
+cardV3 stays unassigned because its totalGPU did not improve. Reinspect reference4/5 and
+the family inventory, author the versioned source/variants through Blender MCP, then compare
+the full cohort against saved coarse trees in actual aerial/waterline views and measured
+cost BEFORE retention. Use the new bounds-refresh/reload controls; adapt declarations to
+the new cohort instead of hardcoded12counts. Do not repeat unchanged12-tree timings, blindly
+replace all822, restart compact-island/arch construction or retest unchanged terrain source.
 
 Keep remaining view-dependent water/MSAA bright lines and near-shore transitions recorded
 for later water/lighting integration; do not reflatten the offshore bed or retain diagnostic

@@ -1,0 +1,51 @@
+{
+  "feature_id": "island_02",
+  "source_recipe": "scripts/game/new_island_crown_export_v2.json",
+  "export_folder": "export-1",
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2",
+  "inspection_run": "aaa05-crown-retained-inspect-1",
+  "verification_run": "aaa05-crown-v2-import-1",
+  "expected_groups": 1,
+  "expected_instances": 12,
+  "review_close_distance_m": 8,
+  "review_views": [
+    "tree_close",
+    "tree_distance"
+  ],
+  "review_isolate_groups": true,
+  "lod_screen_sizes": [
+    1.0,
+    0.3,
+    0.1,
+    0.025
+  ],
+  "material_sources": {
+    "ClusterBark": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_ClusterBark",
+    "IndividualLeaves": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_IndividualLeaves",
+    "ClusterBranches": "/Game/SeaplaneVR/Islands/Island02/LeafClusters_V5/M_Island02_ClusterBranches"
+  },
+  "expected_map_sha256": "06228492149f979a86462e02fd55dab974677d1a8be6a1b9c0aea9484193e886",
+  "rollout": true,
+  "verdict": "RETAINED_TWELVE_TREE_PILOT",
+  "notes": "Bounded diagnostic on the saved V25 island: retained twelve CrownV2 trees versus their original coarse native mesh. Refresh and verify spatial bounds in both conditions and restoration. No rollout or saved scene mutation.",
+  "review_baseline_directory": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V1",
+  "runtime_review_config": "scripts/game/new_island_crown_runtime_v3.json",
+  "selection_by_actor_label": true,
+  "expected_current_mesh": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/SM_Island02_Crown_A.SM_Island02_Crown_A",
+  "runtime_baseline": {
+    "mesh": "/Game/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_00.SM_Veg_broadleaf_a_00",
+    "overrides": [
+      "/Game/SeaplaneVR/Islands/Island02/Canopy_V2/MI_Island02_Canopy_Olive",
+      "/Game/SeaplaneVR/Islands/Island02/Canopy_V2/MI_Island02_Bark_Island",
+      "/Game/SeaplaneVR/Islands/Island02/Canopy_V2/MI_Island02_Leaves_Mid",
+      "/Game/SeaplaneVR/Islands/Island02/Canopy_V2/MI_Island02_Canopy_Deep"
+    ],
+    "packages": {
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Island/CanopyNormals_V1/SM_Veg_broadleaf_a_00.uasset": "e6dba9798e65a70a27a8036e7daa808eab3af1130f7279f68174ea47cfafaea1",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Canopy_V2/MI_Island02_Canopy_Olive.uasset": "1004c63f535644d76bf13a734179ae02a7ae86bd74afd0165b644f96fe37c1a4",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Canopy_V2/MI_Island02_Bark_Island.uasset": "088232cab9479b82c680c77bd278a03f05fc9b4f51071bb212f5e9a7a1506539",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Canopy_V2/MI_Island02_Leaves_Mid.uasset": "043e9b73f4d6fac8745fddafb03d589eed2ad1c06c467734d85a301a0197291d",
+      "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Canopy_V2/MI_Island02_Canopy_Deep.uasset": "8ff3326d6cdfad6ac283b4248b9865796cefbe127403e1e42ccd59d95dd5a7cb"
+    }
+  }
+}

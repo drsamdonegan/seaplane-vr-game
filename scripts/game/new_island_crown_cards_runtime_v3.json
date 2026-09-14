@@ -1,0 +1,71 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-crown-cards-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "6acf9a1692c6f7b7038273ede8cef1cb3030305578940105db1e0b4b5ebf4c22",
+    "M_Island02_ClusterBranches.uasset": "e2bb8927c08ba52a53a75e7e7ffe5e81877f2362a8ef7e6c2498d11fc3cef492",
+    "M_Island02_IndividualLeaves.uasset": "0832acd97f8b0766b287e1c0e6b17f569d8f33d1c2d58a5610910b3e11aa4876",
+    "SM_Island02_Crown_A.uasset": "811a98d34ff9dd46af526a0c38cbbd563aaec70225a802a2087754d0ea96c353"
+  },
+  "distances_m": [
+    10,
+    65
+  ],
+  "camera_heights_m": [
+    9,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 120,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "COST_CLOSE": "aaa05-crown-cards-cost-close-1",
+    "COST_AERIAL": "aaa05-crown-cards-cost-aerial-1",
+    "VIEWS": "aaa05-crown-cards-views-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v13.json",
+  "comparison": "Unassigned Crown V3 fitted leaf cards versus retained Crown V2 natural detailed outlines on exactly the same twelve unchanged placements",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "view": "tree_close",
+      "condition": "baseline"
+    },
+    {
+      "view": "tree_close",
+      "condition": "candidate"
+    },
+    {
+      "view": "tree_distance",
+      "condition": "baseline"
+    },
+    {
+      "view": "tree_distance",
+      "condition": "candidate"
+    },
+    {
+      "view": "whole_island",
+      "condition": "baseline"
+    },
+    {
+      "view": "whole_island",
+      "condition": "candidate"
+    }
+  ]
+}

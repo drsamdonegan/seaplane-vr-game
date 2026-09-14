@@ -30,8 +30,11 @@ def groups(N, cfg):
             continue
         for component in actor.get_components_by_class(U.HierarchicalInstancedStaticMeshComponent):
             mesh = component.static_mesh
-            if mesh and mesh.get_name() in targets:
-                result.append((actor, component, targets[mesh.get_name()]))
+            key=actor.get_actor_label().removeprefix('Island02_Canopy_') if cfg.get('selection_by_actor_label') else (mesh.get_name() if mesh else None)
+            if mesh and key in targets:
+                if cfg.get('expected_current_mesh') and mesh.get_path_name()!=cfg['expected_current_mesh']:
+                    raise RuntimeError('Retained target mesh differs from inspected recipe')
+                result.append((actor, component, targets[key]))
     if len(result) != cfg.get('expected_groups', 3) or sum(c.get_instance_count() for _, c, _ in result) != cfg.get('expected_instances', 219):
         raise RuntimeError('Existing tree groups/counts differ from the inspected recipe')
     return result
@@ -65,6 +68,9 @@ def inspect(N, cfg, out):
             reuse[path] = N.sha(package_file(path))
         N.write(out / 'reuse-meshes.json', reuse)
     for actor, component, variant in groups(N, cfg):
+        if cfg.get('selection_by_actor_label'):
+            N.write(out/'hism-api.json',dict(box=U.Box.__doc__,batch=component.batch_update_instances_transforms.__doc__,
+                overlap_box=component.get_instances_overlapping_box.__doc__,mesh_bounds=component.static_mesh.get_bounding_box.__doc__))
         row = N.mesh_record(component)
         row.update(actor=actor.get_path_name(), label=actor.get_actor_label(), replacement=variant['name'],
                    instances=[N.pose(component.get_instance_transform(i, True)) for i in range(component.get_instance_count())],
@@ -195,6 +201,17 @@ def import_assets(N, cfg, export, out):
         sub.remove_collisions(mesh)
         if not sub.set_lod_screen_sizes(mesh, cfg['lod_screen_sizes']):
             raise RuntimeError('Tree LOD screen-size setting failed')
+        if cfg.get('include_all_lod_bounds'):
+            box=mesh.get_bounding_box();lo=N.xyz(box.min);hi=N.xyz(box.max)
+            all_rows=[r for r in export['rows'] if r['name']==first['name']]
+            wanted_lo=[min(r['bounds_unreal_cm'][0][i] for r in all_rows) for i in range(3)]
+            wanted_hi=[max(r['bounds_unreal_cm'][1][i] for r in all_rows) for i in range(3)]
+            negative=[max(0,lo[i]-wanted_lo[i])+.05 for i in range(3)]
+            positive=[max(0,wanted_hi[i]-hi[i])+.05 for i in range(3)]
+            mesh.set_editor_property('negative_bounds_extension',U.Vector(*negative))
+            mesh.set_editor_property('positive_bounds_extension',U.Vector(*positive))
+            N.write(out/(first['name']+'-bounds.json'),dict(source_all_lod_bounds_cm=[wanted_lo,wanted_hi],
+                imported_lod0_bounds_cm=[lo,hi],negative_extension_cm=negative,positive_extension_cm=positive))
         if not U.EditorAssetLibrary.save_loaded_asset(mesh, False):
             raise RuntimeError('Tree save failed')
     return verify_native(N, cfg, export, out)
@@ -297,7 +314,7 @@ def main(N, mode, run_id, config_path=None):
             if verification['result'] != 'TREE_SOURCE_NATIVE_PASS':
                 raise RuntimeError('Native corner verification required before scene comparison')
             return json.dumps(N.module('new_island_tree_review').start(N, N.module('new_island_tree_native'), cfg, run_id, out))
-        terrain = read(ROOT / 'scripts/game/new_island_massing_v11.json')
+        terrain = read(ROOT / cfg.get('terrain_config','scripts/game/new_island_massing_v11.json'))
         map_file = ROOT / 'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'
         if N.sha(map_file) != cfg['expected_map_sha256']:
             raise RuntimeError('Saved map differs from the accepted water checkpoint')
