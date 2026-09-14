@@ -1,4 +1,4 @@
-"""Finite lateral camera review of the saved V14 hero wall with full restoration."""
+"""Finite lateral camera review of the pinned saved inner wall with full restoration."""
 from pathlib import Path
 import json,math,os,re
 ROOT=Path(__file__).resolve().parents[2]
