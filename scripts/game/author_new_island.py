@@ -19,12 +19,15 @@ def main(config_name='new_island.json'):
     config_path=ROOT/'scripts/game'/config_name
     p=json.loads(config_path.read_text())
     out=ROOT/p['source_directory']
-    if out.exists() or bpy.data.filepath or bpy.data.is_dirty:
+    storage=p.get('fresh_source_storage_directory')
+    fresh_link=(storage is not None and out.is_dir() and out.resolve()==Path(storage).resolve()
+                and out.resolve().drive.upper()=='D:' and not any(out.iterdir()))
+    if (storage is not None and not fresh_link) or (out.exists() and not fresh_link) or bpy.data.filepath or bpy.data.is_dirty:
         raise RuntimeError('Fresh inspected dedicated Blender scene and absent revision directory required')
     spec=importlib.util.spec_from_file_location('_island02_geometry',ROOT/'scripts/game'/(p.get('geometry_module','new_island_geometry')+'.py'))
     G=importlib.util.module_from_spec(spec);spec.loader.exec_module(G)
     bpy.ops.wm.read_homefile(use_empty=True,use_factory_startup=True)
-    out.mkdir(parents=True)
+    if not fresh_link:out.mkdir(parents=True)
     (out/'authoring-config.json').write_bytes(config_path.read_bytes())
     scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1
     if hasattr(G,'initialize'):G.initialize(p)

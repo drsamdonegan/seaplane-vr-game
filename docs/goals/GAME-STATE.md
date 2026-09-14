@@ -454,7 +454,44 @@ Scoped91file checkpoint verified against workingfiles,315archivepayloads/helper 
 55assetpins andall53LFScacheobjects. Commit identity/final proof lives in raw checkpoint
 head-verification.json. Unrelateddirtyscripts/FileOpenOrderlogs remain untouched.
 
-**Next art scope:** continue NI-AAA from canopy-v018/
+**Live cliff-form continuation — complete study, no retained art change:** preceding tree
+checkpoint9f0c731c... remains the accepted all-natural population. TerrainV25/canopyv18/
+SurfaceV7/map77b3bdf87843677445d481ddfaec8e445bdd762433f454182ee4e8437c1b9386 remain authoritative.
+[Cliff-form audit](../audits/new-island/2026-09-15-cliff-form/README.md) records rejected
+V26/V27 source/native comparisons and recovery. Raw aaa03-cliff-form-source-1. V26
+source d28ee4df5b9c054be76a5a881c4fa10768e36ed9dcf724f6215d9643adbdc610 rejected: stretched
+vertical fluting and upper face over plant456; preserve both failed source audits.
+V27source792ea61029be12051c8a3b4da5390af7f766a1daa6fec080ccfed3d264986525 protects fullplant
+columns and uses finer measured erosion. SourcePASS18closedmeshes/167142changedvertices/
+max5.409847mXY; allZ/nonrock/shore exact, entirearch/floor/sectors00+15exact;
+8588sharedcoordinates/maxgap0;822five-pointroots pass unchanged criteria. Native24360
+IMPORT_PASS26isolatedpackages/18meshes exactcoords. APPLY_PASS105contacts/19depths/
+7clearances/16jettycontacts/822plants;529homeactors/1697protectedpackages intact.
+Matched before/candidate wall+aerial reviewed. V27 REJECTED VISUALLY: patchy smooth zones
+between original repeated strips; no convincing coherent large-form improvement. No
+motion/cost/retention/package work for this rejected version. Do not promote V26/V27.
+FirstRESTORE crashed24360: dirty list held UPackage wrappers across LoadMap; fatalworldGC
+leak in FPyReferenceCollector. Map bytes stayed exact. Helper now stores package names
+only and collects Python garbage; failures require separateRESTORE to release applyframes.
+Fresh16260 RECOVERY_AUDIT_PASS matched complete prepreviewworld/packages and allgeometry/
+plant/collisionchecks. SecondAPPLY_PASS and correctedRESTORE_PASS (rollback-fixed-1)
+verified exactworld/packages/map, then CLEAN_EDITOR_CLOSE_REQUESTED. Owners/8000/9876
+confirmed absent. No activeexec/callback. Allnewsource/native/audit storage onD viafresh
+junctions; no existingstorage moved/deleted. Archive87payloads/56917058bytes,
+SHA8ca7c5f7b8ed24341cec6d05cdcafe9c700ac58b435e52337dd00dc53ee6378c;116source/native
+assetpins.112LFSobjects/480538555bytes verified withzero newCpayload. Scoped helper/config/
+source/candidate/audit checkpoint: raw aaa03-cliff-form-checkpoint-1 owns commit verification.
+
+**Exact next action:** preserve all822natural plant assets and stop rescaling the same
+flattened erosion field. Inspect the existing coastal_cliff_04_8k.blend plus provenance
+under artifacts/environment/coastal-cliff-04-source using BlenderMCP. Prototype a coherent
+hero-wall section from actual geological surface, including upper transition and unequal
+faces. If required, explicitly reproject local plant placements with full source/native
+root/envelope checks instead of preserving full-height columns of old cliff. Keep protected
+arch/water/jetty intact and compare actual native pixels before retention. Canonical source
+remainsV25; V28 is the next unused massing revision. No construction restart or tree redo.
+
+**Next art scope (live continuation above takes precedence):** continue NI-AAA from canopy-v018/
 SurfaceV7/map77b3bdf8.... The all589small-plant replacement is saved; do not repeat its
 source/import/colour trials. Preserve all822natural plants. Next rank and address the
 largest landform defects in actual reference comparisons: regular bowl and repeating cliffs,

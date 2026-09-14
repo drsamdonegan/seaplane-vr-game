@@ -79,7 +79,7 @@ def source(p):
     old=json.loads(authored.read_text())
     for key in ('feature_id','seed','source_directory','native_directory','coordinates','terrain','materials'):
         if p[key]!=old[key]:raise RuntimeError('Geometry/source setting changed; author a new source revision: '+key)
-    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology','lagoon','compact','arch','shore_revision','cliff_revision','coast_revision','extra_meshes','collision_origin_local_m','collision_heights_m'):
+    for key in ('geometry_module','massing','actor_tag','blend_name','source_result','steep_ground_to_rock_normal_z','geology','lagoon','compact','arch','shore_revision','cliff_revision','cliff_form_revision','coast_revision','extra_meshes','collision_origin_local_m','collision_heights_m'):
         if p.get(key)!=old.get(key):raise RuntimeError('Art source setting changed: '+key)
     names=[f'SM_Island02_Sector_{i:02d}' for i in range(p['terrain']['sectors'])]+['SM_Island02_LagoonFloor']+p.get('extra_meshes',[])
     if [r['name'] for r in report['meshes']]!=names:raise RuntimeError('Exact declared source mesh inventory required')
