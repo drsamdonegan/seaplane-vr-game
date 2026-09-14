@@ -22,11 +22,12 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-05: canopy-v016 with91 broad B crowns RETAINED; fresh audit PASS.**
-Prior turn PROGRESS (commitea454f3f) retained50 A02..A05 crowns. This continuation qualifies
-and saves91 B00..B05 crowns after fuller V2 comparison, finite motion and balanced aerial
-cost. NI-AAA remains active:170natural crowns,652coarse plants remain. Source reopen PASS;
-native full save PASS in23808 and fresh audit PASS in22324; all scene owners closed.
+**Current saved checkpoint / AAA-05: canopy-v017 with63 rim crowns RETAINED; fresh audit PASS.**
+This continuation adds63 R00..R05 branched rim crowns after six matched views, finite
+motion, balanced aerial cost and full fresh audit. Previous commit11ea1377/canopy-v016
+is rollback. NI-AAA remains active:233natural crowns,589coarse small plants remain.
+Source reopen PASS in9508; native full save PASS in19948 and fresh audit PASS in11384;
+all scene owners and MCP listeners closed. Checkpoint archive/commit verification below.
 Compact dry footprint remains about260.37x258.01m; enclosed lagoon, natural navigable arch,
 aircraft/jetty scale and all822plant transforms unchanged. No new construction restart.
 
@@ -47,14 +48,14 @@ Initial cold home capture had incomplete texture loading; two warmed WaterV5/Wat
 views then reviewed. Temporary WaterV4 binding restoredWaterV5, no dirty packages/errors,
 separate EDGE_STATUS inactive. Treat all no-foam/opacity1/MSAA1 trials as diagnostics only.
 
-**Saved pins:** map8441ff6fa98b923240e61378bf8b205597e9ff6259cdef5f3f83523f196cf15f;
+**Saved pins:** mape0ae7e0827999860ffbc2d94464d7f0741b4d06e0cc861e81283b134df464503;
 V25 sourceb756410f467748b1b5a05b5d808e20894da01af48c8399b4199b7dd1357d6839;
-canopy-v016 source0134bde8acf24e482bb18de194817a13e22c581e7028177f1f272896516c18e2;
+canopy-v017 source85ebe137956f356b7d5f138b0171aa998262949588218cfeb162758bfb1353d0;
 depthPNG a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f.
 Native expectations8981dfc9db89bc486db39a5b5d9550de7fa93d8ae3f532d7432dcb316801182e;
 trace expectationsc5b75f50666bf9f93c8a872f2565bce91c2f571ac98b6afeaa8c5132ce873c08.
 WaterV5 graph03357dd0028b5abd3a899f0e15abfa0cb9f04c7470a9f3958d068f144e26915b.
-PipelinepreviousV24/candidateV25; canopyCONFIGv16; lagoonterrainV25. SurfaceV6 unchanged.
+PipelinepreviousV24/candidateV25; canopyCONFIGv17; lagoonterrainV25. SurfaceV6 unchanged.
 
 **Verification:** aaa04-coast-v25-import-1 PASS, firstpreview-1 changed native bindings but
 stopped at missing compact-audit.json. Added independent source-array revalidation of all9
@@ -248,24 +249,86 @@ Scoped checkpoint verification PASS167files/136assetpins/130LFSobjects, all130ne
 objects onD. Raw aaa05-bough-broad-checkpoint-1 owns staging and committed-head proof.
 Next art scope below. Goal active. No existing storage cleanup or unrelated work staged.
 
-**Next art scope:** continue AAA-05 from canopy-v016/map8441ff6f.... All scene owners closed.
-Inspect remaining broadleaf_rim_00..05 envelopes/counts9/9/17/10/12/6 (63trees) and the
-actual source structure; replace the coarse crowns with varied natural branching while
-preserving170retained crowns and all822poses/envelopes. Reuse qualified spatial boughs
-where suitable, with silhouette/coverage variation rather than repeating one shape.
-Small_tree_00..02 counts198/205/186 (589plants) follow. Existing source assets under
-forest-source/island_tree_02 and tree_small_02 have provenance; inspect before choosing
-another source. Native aerial/water-level views, finite movement and measured affected
-cost must support retention. New recipes must pin current map8441ff6f.../canopyv16;
-broad V1/V2 trial recipes pin prior coarse map2109acf... and are historical after retention.
-Then address the regular bowl/cliff forms, pale ground/shore joins, water-edge artifacts,
-jetty/camp and lighting. Do not declare the references matched on canopy alone.
+**Live rim continuation:** Blender20264 saved/reopened/clean and closed. Original bough-atlas-v003 source
+inspected clean, fourLODs258676/10122/8347/8347. Six remaining rim envelopes/counts63
+inspected from savedcanopyv16. New source/native/runtime new_island_bough_rim_*_v1
+recipes pin map8441ff6f.../canopyv16, preserve170retained crowns and all822poses.
+Source bough-rim-v001 and native BoughRim_V1 are verified new D junctions. Generic
+author_new_island_crown_family now optionally applies the qualified upper-crown fill
+after original-envelope fitting; same smooth fields and Jacobian normals across allLODs.
+R00..R05 have new spread/lean/twist shapes; root/lower-trunk protection remains.
+Raw D:/SeaplaneVR-Authoring/new-island/aaa05-bough-rim-source-1. Build/source save/reopen
+PASS24LODs, SHA f95fc35a0957526dbed72e67e1dcaae595810dfb137774eabcef5c3fc08c29e9;
+source shape/fill normal Jacobians finite-difference errors<7.7e-11, determinant>=1.
+Upper fills1.04376..1.15381, offsets<=.4001m. Export24LODs/host FBX PASS; original topology,
+UV/material roles, normals and envelope checks PASS. All10 images resolve after reopen.
+Initial host verifier used native recipe by mistake and stopped before checks; rerun with
+source recipe passed. Read-only small_tree_02 source inventory also captured:12objects,
+full near2,062,487tris/LOD1 495,533tris, three roles and four separate leaf templates;
+all texture files exist. Needs dedicated efficient small-plant authoring, not direct589
+rollout. Original sourceSHA3c28e4eb... unchanged; clean20264 closed. Unreal23796 sole owner
+via gates/new-island/aaa05-bough-rim-editor-1. Native INSPECT PASS6groups63/emptydestination;
+IMPORT PASS24LODs/10savedpackages and all24 host source/native checks PASS. Runtime pins
+10packages. aaa05-bough-rim-views-1 six matched all822-visible comparisons reviewed:
+finer uneven rim branches replace large faceted silhouettes; bare ground, brown streaks,
+repetitive cliffs and small coarse neighbours remain. STATUS inactive/RELOAD PASS, dirty[].
+aaa05-bough-rim-motion-1 finished57frames;000/019/038/055/056 reviewed, branch/palette
+persist; limited sparse mono evidence. STATUS inactive/RELOAD PASS, dirty[]. Aerial cost
+six balanced240-frame stages PASS, all822visible,63targets; GPU deltas+.28815/+.41955/
++.44740ms, candidate medians8.9404/8.64565/8.67730ms. Bounds/restoration/exact RELOAD PASS.
+Limited63-tree retention qualified in raw qualification.json; not90Hz/headset acceptance.
+Unreal23796 clean-close exited; first Blender launch guard stopped while that process was
+still exiting, then absence verified before successful new9508. Blender9508 saved/reopened
+canopy-v017 SHA85ebe137956f356b7d5f138b0171aa998262949588218cfeb162758bfb1353d0:
+63mesh changes,822exactposes,759otherplants and18terrain preserved;840objects clean.
+9508 closed after proof; listeners absent. Unreal19948 via retention-editor-1 completed
+same-editor INSPECT/APPLY, canonicalv17, separate CHECK/SAVE and retained aerial review.
+63bindings changed in six existing HISM groups; all822poses preserved, error<1.8e-15.
+Full SAVE PASS105contacts/19depths/7sweeps/16jettycontacts/822root+bounds+poses;529homeactors,
+1697protectedpackages and41destinationactors preserved. Saved mape0ae7e08... above.
+19948 clean-close exited, ports absent. Fresh11384 via retention-reopen-1 AUDIT PASS exact
+source/map pins and all full checks; entrance_taxi.png reviewed, real roofed passage intact.
+11384 clean-close exited; final-ownership.json confirms all scene owners/listeners absent.
+First prepare request
+mistakenly retained old broad config filename; existing-folder guard stopped before writes.
+Corrected both generated request and generator; exact new rim config now verified.
+CROWN_BOUGH_RIM / BOUGH_RIM_RETAIN routes and motion -Rim added to existing helpers.
+
+**Next art scope:** continue AAA-05 ground transitions and small plants from canopy-v017/
+mape0ae7e08.... No active scene owner. First inspect the conspicuous brown rectangular
+forest-floor streaks on sloping/steep pale crown shoulders, visible in rim motion056 and
+baseline too. Stable defect NI-AAA-GROUND-STREAKS. Inspect actual currentSurfaceV6 ground
+graph/bindings and V25 render geometry/normals before changing anything. Archived soffit
+proof has Ground coverage node78 fed by WorldPosition_2/VertexNormalWS_2, slope gate
+smoothstep(.86,.97,N.z); smooth normals vs true face slope is a hypothesis, not root cause.
+new_island_surface_transition.inspect is an existing pattern but hardcodes massingV11;
+do not blindly invoke it againstV25. Use a bounded current-version read-only inspection,
+then a local versioned material/normal fix and matched native review if evidence supports it.
+Small_tree_00..02 counts198/205/186 (589plants) follow; preserve233retained crowns and
+all822poses/envelopes. tree_small_02 source inventory/provenance exists in raw rimsource1:
+2,062,487near/495,533LOD1tris requires efficient dedicated authoring before589rollout.
+New recipes must pin mape0ae7e08.../canopyv17. Rim trial recipes pin pre-retention
+map8441ff6f.../canopyv16 and are now historical; broad V1/V2 pin earliermap2109acf....
+Native aerial/water-level views, finite movement and measured affected cost must support
+each retention. Then address regular bowl/cliffs, pale ground/shore joins, water edges,
+jetty/camp and lighting. Do not declare reference quality on canopy alone.
 Current package remains old; NI-AAA stays active. Use D for new checkpoint storage; do
 not delete/move old caches or archives. Preserve unrelated dirty files. No construction
 restart, old colour-trial repeat, C++ or Blueprint change in this continuation.
 
+[Sixty-three rim-tree audit](../audits/new-island/2026-09-14-bough-rim/README.md) owns this
+continuation's source, comparisons, motion, cost, retention and fresh audit. Raw source
+aaa05-bough-rim-source-1 and scoped checkpoint aaa05-bough-rim-checkpoint-1 preserve pins.
+This is PROGRESS; current package/played arrival/VR performance/user visual acceptance
+remain outstanding. Existing goal stays active. Verified raw archive305payloads,
+290408973bytes, SHAab785bb0721639b4f026077b67065bb418d091b565529f3640d2a63e7e067678;
+72assetpins. Scoped95file staged checkpoint verified against working files, archive
+payloads/helper snapshots and72assetpins. All71LFSobjects/1025057809bytes verified onD,
+zero new C bytes. Commit identity/check is recorded in raw checkpoint head-verification.json.
+All scene owners closed; resume the ground/small-plant art scope above. Goal active.
+
 [Ninety-one broad-tree audit](../audits/new-island/2026-09-14-bough-broad/README.md) owns the
-current continuation's V1/V2 comparisons, motion, cost, retention and fresh audit. Source/
+previous continuation's V1/V2 comparisons, motion, cost, retention and fresh audit. Source/
 helper/native pins and scoped commit verification live in raw aaa05-bough-broad-checkpoint-1.
 This continuation is PROGRESS, not final AAA acceptance; keep the existing goal active.
 

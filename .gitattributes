@@ -8,6 +8,11 @@ scripts/game/capture_new_island_bough_motion.ps1 -text whitespace=cr-at-eol
 scripts/game/new_island_canopy_v14.json -text whitespace=cr-at-eol
 scripts/game/new_island_canopy_v15.json -text whitespace=cr-at-eol
 scripts/game/new_island_canopy_v16.json -text whitespace=cr-at-eol
+scripts/game/new_island_canopy_v17.json -text whitespace=cr-at-eol
+artifacts/islands/island_02/bough-rim-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/canopy-v017/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-14-bough-rim/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-14-bough-rim/** -text whitespace=cr-at-eol
 scripts/game/new_island_crown_shape.py -text whitespace=cr-at-eol
 scripts/game/new_island_crown_fill.py -text whitespace=cr-at-eol
 scripts/game/author_new_island_crown_fill.py -text whitespace=cr-at-eol

@@ -1,0 +1,191 @@
+{
+  "feature_id": "island_02",
+  "stage": "AAA-05_BOUGH_RIM",
+  "source_blend": "artifacts/islands/island_02/bough-atlas-v003/DriftwoodCove_ColourMatchedBough.blend",
+  "source_sha256": "96452e02894aaf2fb5bc0b30f12a1c69df84f911c63d7e86fd7752f4c7f1315d",
+  "source_object": "SM_Island02_Crown_A01",
+  "source_directory": "artifacts/islands/island_02/bough-rim-v001",
+  "blend_name": "DriftwoodCove_RimBoughs.blend",
+  "placement_recipe": "scripts/game/new_island_canopy_v16.json",
+  "provenance": "artifacts/environment/forest-source/island_tree_02/provenance.json",
+  "bounds_margin": 0.985,
+  "fit_yaw_step_deg": 5,
+  "variants": [
+    {
+      "name": "SM_Island02_Crown_R00",
+      "replaces": "SM_Veg_broadleaf_rim_00",
+      "yaw_deg": 35,
+      "crown_shape": {
+        "spread_xy": [
+          0.08,
+          0.18
+        ],
+        "lean_xy_m": [
+          0.25,
+          -0.4
+        ],
+        "twist_deg": 14
+      }
+    },
+    {
+      "name": "SM_Island02_Crown_R01",
+      "replaces": "SM_Veg_broadleaf_rim_01",
+      "yaw_deg": 95,
+      "crown_shape": {
+        "spread_xy": [
+          0.21,
+          -0.04
+        ],
+        "lean_xy_m": [
+          -0.45,
+          0.1
+        ],
+        "twist_deg": -17
+      }
+    },
+    {
+      "name": "SM_Island02_Crown_R02",
+      "replaces": "SM_Veg_broadleaf_rim_02",
+      "yaw_deg": 155,
+      "crown_shape": {
+        "spread_xy": [
+          -0.05,
+          0.2
+        ],
+        "lean_xy_m": [
+          0.35,
+          0.3
+        ],
+        "twist_deg": 10
+      }
+    },
+    {
+      "name": "SM_Island02_Crown_R03",
+      "replaces": "SM_Veg_broadleaf_rim_03",
+      "yaw_deg": 215,
+      "crown_shape": {
+        "spread_xy": [
+          0.16,
+          0.04
+        ],
+        "lean_xy_m": [
+          -0.2,
+          -0.5
+        ],
+        "twist_deg": -13
+      }
+    },
+    {
+      "name": "SM_Island02_Crown_R04",
+      "replaces": "SM_Veg_broadleaf_rim_04",
+      "yaw_deg": 275,
+      "crown_shape": {
+        "spread_xy": [
+          0.05,
+          0.24
+        ],
+        "lean_xy_m": [
+          0.1,
+          0.45
+        ],
+        "twist_deg": 17
+      }
+    },
+    {
+      "name": "SM_Island02_Crown_R05",
+      "replaces": "SM_Veg_broadleaf_rim_05",
+      "yaw_deg": 335,
+      "crown_shape": {
+        "spread_xy": [
+          0.18,
+          -0.03
+        ],
+        "lean_xy_m": [
+          -0.4,
+          -0.2
+        ],
+        "twist_deg": -8
+      }
+    }
+  ],
+  "preview": {
+    "directory": "D:\\SeaplaneVR-Authoring\\new-island\\aaa05-bough-rim-source-1\\renders",
+    "resolution": [
+      1536,
+      864
+    ],
+    "samples": 64,
+    "camera_direction": [
+      0,
+      -1,
+      0.18
+    ],
+    "world_colour": [
+      0.25,
+      0.32,
+      0.42,
+      1
+    ],
+    "world_strength": 0.7,
+    "sun_energy": 2.5,
+    "sun_rotation_deg": [
+      25,
+      -30,
+      -35
+    ],
+    "sun_angle_deg": 3,
+    "ground_colour": [
+      0.31,
+      0.29,
+      0.24,
+      1
+    ]
+  },
+  "runtime_rollout": false,
+  "notes": "Six rim crowns with varied spread, twist and lean, followed by upper-crown filling within original envelopes. Same smooth fields across all four LODs; all roots preserved before fitting and lower quarter fixed during fill. Targets63 coarse rim trees;170 retained crowns and all822poses preserved. Actual native appearance, motion and affected cost required before retention.",
+  "leaf_tint": [
+    0.3,
+    0.34,
+    0.25,
+    1
+  ],
+  "branch_tint": [
+    0.48,
+    0.42,
+    0.32,
+    1
+  ],
+  "source_storage_directory": "D:/SeaplaneVR-SourceStorage/island_02/bough-rim-v001",
+  "export_material_roles": [
+    "ClusterBark",
+    "IndividualLeaves",
+    "ClusterBranches",
+    "LeafClusters"
+  ],
+  "preview_material_tints": {
+    "1": [
+      0.3,
+      0.34,
+      0.25,
+      1
+    ],
+    "3": [
+      0.15,
+      0.1632,
+      0.1925,
+      1
+    ]
+  },
+  "cluster_tint": [
+    0.15,
+    0.1632,
+    0.1925,
+    1
+  ],
+  "repo_texture_roots": [
+    "artifacts/environment/forest-source/island_tree_02/textures",
+    "artifacts/islands/island_02/bough-atlas-v003",
+    "artifacts/islands/island_02/bough-crown-v001"
+  ],
+  "fill_crown_envelope": true
+}

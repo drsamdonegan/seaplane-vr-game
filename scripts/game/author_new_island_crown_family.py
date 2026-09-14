@@ -29,11 +29,15 @@ def main(config_path=None):
     for image in bpy.data.images:
         if image.source=='FILE':image.filepath=str(Path(bpy.path.abspath(image.filepath)).resolve());assert Path(image.filepath).is_file()
     rows=[];made=[];fits=[]
-    shape_module=None
+    shape_module=None;fill_module=None
     if any(v.get('crown_shape') for v in cfg['variants']):
         import importlib.util
         spec=importlib.util.spec_from_file_location('crown_shape',ROOT/'scripts/game/new_island_crown_shape.py')
         shape_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(shape_module)
+    if cfg.get('fill_crown_envelope',False):
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('crown_fill',ROOT/'scripts/game/new_island_crown_fill.py')
+        fill_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(fill_module)
     for variant in cfg['variants']:
         old=next(p for p in placement['prototypes'] if p['name']==variant['replaces'])
         bounds=np.asarray(old['bounds_cm']);target=bounds*[.01,-.01,.01];lo=target.min(0);hi=target.max(0)
@@ -57,6 +61,13 @@ def main(config_path=None):
         normal_transform=np.linalg.inv(transform).T;below_normal_transform=np.linalg.inv(below_transform).T
         fit=dict(name=variant['name'],yaw_deg=variant['yaw_deg'],xy_scale=xy_scale,z_scale=z_scale,below_scale=below_scale)
         if shape:fit.update(crown_shape=shape,shape_proof=shape_proof)
+        fill_setting=None
+        if fill_module:
+            fitted=shaped_aggregate@transform.T;below=fitted[:,2]<0
+            fitted[below]=shaped_aggregate[below]@below_transform.T
+            fill_height=float(fitted[:,2].max())
+            fill_setting=fill_module.fit(fitted,lo,hi,fill_height)
+            fit.update(crown_fill=fill_setting,fill_proof=fill_module.validate(fitted,fill_setting,fill_height))
         fits.append(fit)
         for lod,original in enumerate(originals):
             oldmesh=original.data;oldmesh.calc_loop_triangles();xyz=shaped_points[lod]
@@ -65,6 +76,10 @@ def main(config_path=None):
             normals=shaped_normals[lod];desired=normals@normal_transform.T
             below_loops=below[np.asarray([loop.vertex_index for loop in oldmesh.loops])]
             desired[below_loops]=normals[below_loops]@below_normal_transform.T
+            if fill_setting:
+                transformed,jac=fill_module.deform(transformed,fill_setting,fill_height)
+                corners=np.asarray([loop.vertex_index for loop in oldmesh.loops])
+                desired=np.linalg.solve(jac[corners].transpose(0,2,1),desired[...,None])[...,0]
             desired/=np.linalg.norm(desired,axis=1)[:,None]
             oldtri=np.asarray([tuple(t.vertices) for t in oldmesh.loop_triangles])
             loops=np.asarray([tuple(t.loops) for t in oldmesh.loop_triangles])
@@ -115,6 +130,10 @@ def main(config_path=None):
     if shape_module:
         result['crown_shape_helper_sha256']=sha(shape_module.__file__)
         (out/'crown-shape-helper.py').write_bytes(Path(shape_module.__file__).read_bytes())
+        (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
+    if fill_module:
+        result['crown_fill_helper_sha256']=sha(fill_module.__file__)
+        (out/'crown-fill-helper.py').write_bytes(Path(fill_module.__file__).read_bytes())
         (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     bpy.ops.wm.open_mainfile(filepath=str(destination),use_scripts=False)
     assert not bpy.data.is_dirty and len(bpy.data.objects)==4*len(cfg['variants']) and sha(source)==cfg['source_sha256']
