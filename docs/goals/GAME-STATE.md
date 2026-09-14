@@ -22,11 +22,11 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-05: canopy-v015 with50 additional bough crowns RETAINED; fresh audit PASS.**
-Current turn classified prior turn PROGRESS (commite790725): qualified and retained17
-bough crowns, fixed their distant colour balance, measured cost and verified fresh reopen.
-NI-AAA remains active. This continuation qualifies and retains50 more crowns:79natural,
-743coarse plants remain. Current family scope has finite motion and balanced aerial cost.
+**Current saved checkpoint / AAA-05: canopy-v016 with91 broad B crowns RETAINED; fresh audit PASS.**
+Prior turn PROGRESS (commitea454f3f) retained50 A02..A05 crowns. This continuation qualifies
+and saves91 B00..B05 crowns after fuller V2 comparison, finite motion and balanced aerial
+cost. NI-AAA remains active:170natural crowns,652coarse plants remain. Source reopen PASS;
+native full save PASS in23808 and fresh audit PASS in22324; all scene owners closed.
 Compact dry footprint remains about260.37x258.01m; enclosed lagoon, natural navigable arch,
 aircraft/jetty scale and all822plant transforms unchanged. No new construction restart.
 
@@ -47,14 +47,14 @@ Initial cold home capture had incomplete texture loading; two warmed WaterV5/Wat
 views then reviewed. Temporary WaterV4 binding restoredWaterV5, no dirty packages/errors,
 separate EDGE_STATUS inactive. Treat all no-foam/opacity1/MSAA1 trials as diagnostics only.
 
-**Saved pins:** map2109acfbb8d58fecde429f2bef058028c8d3aadf219c512902a192c9f7ed1836;
+**Saved pins:** map8441ff6fa98b923240e61378bf8b205597e9ff6259cdef5f3f83523f196cf15f;
 V25 sourceb756410f467748b1b5a05b5d808e20894da01af48c8399b4199b7dd1357d6839;
-canopy-v015 source6aa9f977a0c02eb369f58fbe4d79cc0a480e9f4b80120f2ee76d17404311fbf3;
+canopy-v016 source0134bde8acf24e482bb18de194817a13e22c581e7028177f1f272896516c18e2;
 depthPNG a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f.
 Native expectations8981dfc9db89bc486db39a5b5d9550de7fa93d8ae3f532d7432dcb316801182e;
 trace expectationsc5b75f50666bf9f93c8a872f2565bce91c2f571ac98b6afeaa8c5132ce873c08.
 WaterV5 graph03357dd0028b5abd3a899f0e15abfa0cb9f04c7470a9f3958d068f144e26915b.
-PipelinepreviousV24/candidateV25; canopyCONFIGv15; lagoonterrainV25. SurfaceV6 unchanged.
+PipelinepreviousV24/candidateV25; canopyCONFIGv16; lagoonterrainV25. SurfaceV6 unchanged.
 
 **Verification:** aaa04-coast-v25-import-1 PASS, firstpreview-1 changed native bindings but
 stopped at missing compact-audit.json. Added independent source-array revalidation of all9
@@ -192,21 +192,85 @@ graphs and V5 atlas textures. Those trial recipes pin ORIGINAL coarse baseline/m
 they are historical after retention and must not be replayed blindly against map2109acf....
 Raw: D:/SeaplaneVR-Authoring/new-island/aaa05-bough-family-source-1.
 
-**Exact next art action:** continue AAA-05 from canopy-v015/map2109acf...; no scene owner.
-Inspect broadleaf_b_00..05 envelopes/counts17/16/14/14/20/10 (91trees) and the actual
-source crown structure before authoring a more varied second family. Reuse qualified
-spatial-bough technique/atlas where suitable, but avoid merely repeating one silhouette
-everywhere. Preserve79retained crowns and all822poses/envelopes. Broadleaf_rim_00..05
-count63 and small_tree_00..02 count589 are later coarse groups. Existing source assets
-under forest-source/island_tree_02 and tree_small_02 have recorded provenance; inspect
-them before introducing another source. Source/native geometry, aerial/water-level views,
-finite movement and measured affected cost must support each retention. New recipes must
-pin current map and current bindings. No construction restart or old colour-trial repeat.
-Current package remains old; NI-AAA stays active. Next checkpoint storage is D; do not
-delete/move old caches or archives. Preserve unrelated dirty files.
+**Retained broad-family continuation:** Blender556 built/exported24LODs, saved/reopened/clean
+and closed. Unreal9988 imported/reviewed/restored/reloaded/closed; Blender6688 authored
+V2, exported/saved/reopened/clean and closed. Unreal23656 imported/reviewed/restored and
+closed via aaa05-bough-broad-source-close-1. Initial startup inspection for both earlier owners was too early (transport
+unavailable); live process/listener revalidation and same-owner retry succeeded, no restart.
+New bough-broad-v001 sourceSHAa219dee240a3093a0fbede2ebd2d248c69de86e1c00b6d152a4b4b50c959b720.
+Six B00..05 upper-branch spread/twist/lean shapes use the same smooth deformation across
+allLODs; original root/below-ground coordinates preserved before original-envelope fitting.
+Analytic Jacobians finite-difference errors<8.1e-11, determinant>=1; source displacements
+.992..1.433m before fitting.24 topology/UV/material-role/normal/bounds checks PASS;
+24FBX/source correspondence PASS. All image paths resolve after source reopen.
+new_island_crown_shape.py and optional author_new_island_crown_family shape path implement
+the shape family; native/runtime new_island_bough_broad_*_v1 target91 original coarse B
+trees, current map2109acf.../canopyv15. New BoughBroad_V1 destination is a D junction.
+Source/raw receipts D:/SeaplaneVR-Authoring/new-island/aaa05-bough-broad-source-1.
+V1 INSPECT/IMPORT and all24 host source/native correspondence PASS; six native VIEWS
+reviewed. Finer silhouette, but visibly thinner aerial canopy/exposed ground: NOT retained.
+Runtime restore and exact RELOAD PASS; no V1 motion/cost/qualification, since its appearance
+needs revision first. BoughBroad_V1 remains unassigned. Map2109acf... unchanged.
+new_island_crown_fill.py/author_new_island_crown_fill.py create V2 upper-crown expansion
+and offset within original B envelopes, lower quarter/trunk/root exactly unchanged.
+Fits gains1.3622/1.1131/1.1064/1.0500/1.2252/1.0806; offset<=.7056m. Derivative finite
+difference error<6e-11, Jacobian determinant>=1;24 topology/UV/material-role/normal/bounds
+checks PASS. Saved/reopened bough-broad-v002 SHA
+08b3aadbcd9a7306198ae859f467d4266f170e4299ffb8c0f5af3820702fa695.
+V2 export24LODs and host FBX proof PASS; clean receipt/sourceSHA/images verified before
+handoff. Native/runtime v2 recipes, BoughBroad_V2 new D junction and CROWN_BOUGH_BROAD2_
+route ready. V2 aaa05-bough-broad2-inspect-1 PASS6groups91trees/emptydestination in23656;
+aaa05-bough-broad2-import-1 PASS24LODs/10savedpackages; host24LOD source/native proof PASS,
+runtimev2 pins10package hashes. V2 six matched VIEWS reviewed: finer lagoon-rim silhouettes
+and fuller coverage than V1; exposed pale ground and coarse neighbours remain. Separate
+RELOAD PASS. motion-1 captured60nativePNGs;000/020/040/057/059 reviewed, no conspicuous
+distant darkening recurrence in those finite samples. Exact restore/RELOAD PASS, dirty[].
+cost-aerial-1 six balanced240frame stages/all822visible,91bounds/546facequeries per stage
+and exact RELOAD PASS. GPU deltas+.48795/+.28960/+.29390ms; candidate8.1935/8.17235/
+8.23175ms, basepass+.1802.. .1813ms, prepass+.0891.. .08965ms, shadows-.4721..-.53765ms,
+18drawcalls. Memory allocation varies, not a stable per-tree saving. Limited aerial desktop
+cost/motion, not VR or full-canopy approval. qualification.json qualifies ONLY these91.
+Unreal23656 clean-close aaa05-bough-broad-source-close-1. Blender26572 inspected840object
+canopy-v015; retained91 bindings in canopy-v016, all822poses/731otherplants/18terrain
+unchanged. Saved/reopened sourceSHA0134bde8acf24e482bb18de194817a13e22c581e7028177f1f272896516c18e2,
+all image files resolve; clean/closed before Unreal23808 started via broad-retention-editor-1.
+Native retain-inspect-1/apply-1 PASS6groups91, pose roundtrip max2.67e-15, all other
+represented world preserved. CanonicalCONFIGv16 then separate CANOPY_CHECK/SAVE PASS:
+105contacts/19depths/7route sweeps/16jettycontacts/822roots+bounds+poses,
+529homeactors/1697protectedpackages/41destinationactors. Map8441ff6fa98b923240e61378bf8b205597e9ff6259cdef5f3f83523f196cf15f.
+Retained aerial reviewed,23808 closed clean. Fresh22324 via broad-retention-reopen-1:
+CANOPY_AUDIT retain-fresh-audit-1 PASS with same map/source pins and full checks above.
+Fresh entrance_taxi reviewed: actual roofed arch remains; rock/shores/coarse foliage still
+need work. final-close-1 clean; final-ownership.json confirms all owned scenes/8000/9876
+absent. Verified archive389payloads,362431458bytes, SHA
+393efeeb91dbdf5a80fe3e6b3b27f939bb11f3ea0612de71c6857d617091be33.
+Scoped checkpoint verification PASS167files/136assetpins/130LFSobjects, all130new cache
+objects onD. Raw aaa05-bough-broad-checkpoint-1 owns staging and committed-head proof.
+Next art scope below. Goal active. No existing storage cleanup or unrelated work staged.
 
-[Fifty-tree family audit](../audits/new-island/2026-09-14-bough-family/README.md) owns this
-continuation's comparisons and309payload archive,248786583bytes, SHA
+**Next art scope:** continue AAA-05 from canopy-v016/map8441ff6f.... All scene owners closed.
+Inspect remaining broadleaf_rim_00..05 envelopes/counts9/9/17/10/12/6 (63trees) and the
+actual source structure; replace the coarse crowns with varied natural branching while
+preserving170retained crowns and all822poses/envelopes. Reuse qualified spatial boughs
+where suitable, with silhouette/coverage variation rather than repeating one shape.
+Small_tree_00..02 counts198/205/186 (589plants) follow. Existing source assets under
+forest-source/island_tree_02 and tree_small_02 have provenance; inspect before choosing
+another source. Native aerial/water-level views, finite movement and measured affected
+cost must support retention. New recipes must pin current map8441ff6f.../canopyv16;
+broad V1/V2 trial recipes pin prior coarse map2109acf... and are historical after retention.
+Then address the regular bowl/cliff forms, pale ground/shore joins, water-edge artifacts,
+jetty/camp and lighting. Do not declare the references matched on canopy alone.
+Current package remains old; NI-AAA stays active. Use D for new checkpoint storage; do
+not delete/move old caches or archives. Preserve unrelated dirty files. No construction
+restart, old colour-trial repeat, C++ or Blueprint change in this continuation.
+
+[Ninety-one broad-tree audit](../audits/new-island/2026-09-14-bough-broad/README.md) owns the
+current continuation's V1/V2 comparisons, motion, cost, retention and fresh audit. Source/
+helper/native pins and scoped commit verification live in raw aaa05-bough-broad-checkpoint-1.
+This continuation is PROGRESS, not final AAA acceptance; keep the existing goal active.
+
+[Fifty-tree family audit](../audits/new-island/2026-09-14-bough-family/README.md) owns the
+previous continuation's comparisons and309payload archive,248786583bytes, SHA
 6fa3d4ea6b88ea651296b560ee079ace6919642fbbeb423337a106cdc78dda8c.
 Source/helper/native pins and scoped commit verification live in raw
 aaa05-bough-family-checkpoint-1. This continuation is PROGRESS, not final AAA acceptance.

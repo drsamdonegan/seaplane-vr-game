@@ -1,0 +1,81 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-bough-broad-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "a991403b8cdb55c719d6c79f3cc13582524be86356c995c253ad9615ef5197ae",
+    "M_Island02_ClusterBranches.uasset": "1102b750ce4c83e98a3e30d65a7ef0874bf5eb3b724a12b949101dcb67ef471b",
+    "M_Island02_IndividualLeaves.uasset": "42653d4cc71709c6be2882626a5e4bff00696ac4ba61fa58c579fd016b6ca9b6",
+    "M_Island02_LeafClusters.uasset": "1a5b772f744af4d11f6b5a51a07acbc114300396ff0611c73d22032865d98437",
+    "SM_Island02_Crown_B00.uasset": "31a7ae6135412489fc70b0dd127c82d8d60885767e132ee5fce69e3a34d51f36",
+    "SM_Island02_Crown_B01.uasset": "c7b6afe650fc0c76b182657ee06bd4c9738839a7601322e7a2ebd706937a9f31",
+    "SM_Island02_Crown_B02.uasset": "afff995f92223dea633194f6b89e4963b4ea36b137670c858d2414f7916ec7bf",
+    "SM_Island02_Crown_B03.uasset": "9f3789b35705545742e238b1b1ede4c149800f7b03a88aff7666287ec38bd427",
+    "SM_Island02_Crown_B04.uasset": "cb78128b7c5f696d9f868aca68e7f28970166d1ddfe46cfae9a2ea55dcaa2186",
+    "SM_Island02_Crown_B05.uasset": "9eaba43c3f16059ad4110adc22f745ecb9a7e098aa56b102a6ca63a81d556c91"
+  },
+  "distances_m": [
+    35,
+    65
+  ],
+  "camera_heights_m": [
+    25,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "VIEWS": "aaa05-bough-broad-views-1",
+    "COST_AERIAL": "aaa05-bough-broad-cost-aerial-1",
+    "MOTION_CANDIDATE": "aaa05-bough-broad-motion-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v15.json",
+  "comparison": "Six broader source-derived crowns with smooth upper-branch spread, twist and lean; root and below-ground coordinates preserved before original-envelope fitting. Same field across all four LODs; analytic inverse-transpose normals checked by finite differences.91 original coarse B trees;79 retained crowns and all822poses remain unchanged until native qualification.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "condition": "baseline",
+      "view": "whole_island"
+    },
+    {
+      "condition": "candidate",
+      "view": "whole_island"
+    },
+    {
+      "condition": "baseline",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "candidate",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "baseline",
+      "view": "tree_distance"
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance"
+    }
+  ],
+  "motion_orbit_degrees": [
+    -25,
+    35
+  ]
+}

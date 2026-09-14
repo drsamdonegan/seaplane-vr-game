@@ -1,11 +1,14 @@
 param([Parameter(Mandatory=$true)][ValidateSet('candidate')][string]$Condition,
       [ValidateSet(3,6,7)][int]$RecipeVersion=3,
-      [switch]$Family)
+      [switch]$Family,
+      [switch]$Broad,
+      [ValidateSet(1,2)][int]$BroadVersion=1)
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $mcp=Join-Path $root 'unreal/SeaplaneVR/BuildScripts/Invoke-UnrealMcp.ps1'
-$recipeFile=if($Family){'new_island_bough_family_runtime_v1.json'}else{"new_island_bough_crown_runtime_v$RecipeVersion.json"}
-$prefix=if($Family){'ART_CROWN_BOUGH_FAMILY_RUNTIME_'}else{"ART_CROWN_BOUGH${RecipeVersion}_RUNTIME_"}
+if($Family -and $Broad){throw 'Select one declared tree family'}
+$recipeFile=if($Broad){"new_island_bough_broad_runtime_v$BroadVersion.json"}elseif($Family){'new_island_bough_family_runtime_v1.json'}else{"new_island_bough_crown_runtime_v$RecipeVersion.json"}
+$prefix=if($Broad){if($BroadVersion -eq 1){'ART_CROWN_BOUGH_BROAD_RUNTIME_'}else{'ART_CROWN_BOUGH_BROAD2_RUNTIME_'}}elseif($Family){'ART_CROWN_BOUGH_FAMILY_RUNTIME_'}else{"ART_CROWN_BOUGH${RecipeVersion}_RUNTIME_"}
 $recipe=Get-Content (Join-Path $PSScriptRoot $recipeFile) -Raw | ConvertFrom-Json
 $mode='MOTION_'+$Condition.ToUpperInvariant()
 $runId=$recipe.runs.$mode

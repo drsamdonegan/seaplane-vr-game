@@ -6,10 +6,10 @@ OUTPUT=Path('D:/SeaplaneVR-Authoring/new-island/art-native')
 
 def read(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
 
-def main(N,mode,run_id):
+def main(N,mode,run_id,config_path=None):
     if mode not in ('INSPECT','APPLY') or not re.fullmatch(r'[a-z0-9-]{1,70}',run_id):
         raise ValueError('Declared bough family retention operation required')
-    cfg=read(N.ROOT/'scripts/game/new_island_bough_family_retention_v1.json')
+    cfg=read(config_path or N.ROOT/'scripts/game/new_island_bough_family_retention_v1.json')
     if run_id!=cfg['apply_inspection' if mode=='INSPECT' else 'apply_run']:
         raise ValueError('Exact family retention run required')
     out=OUTPUT/run_id;out.mkdir(exist_ok=False)
@@ -21,7 +21,7 @@ def main(N,mode,run_id):
         N.clean_world();terrain,manifest=C.source(N,new)
         qualification=read(cfg['qualification'])
         if qualification['result']!='BOUGH_PILOT_QUALIFIED' or qualification['changed_instances']!=cfg['instances']:
-            raise RuntimeError('Qualified fifty-tree family required')
+            raise RuntimeError('Qualified declared family required')
         for path,digest in qualification['evidence'].items():
             if N.sha(Path(path))!=digest:raise RuntimeError('Qualification evidence changed')
         file=N.ROOT/'unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap'
@@ -81,7 +81,7 @@ def main(N,mode,run_id):
                 for row in before.values():
                     a['actors'][row['actor']]['components'].pop(row['component'])
                     b['actors'][row['actor']]['components'].pop(row['component'])
-                N.module('make_navigation_scene').C.equal(b,a,'Scene outside four retained bough components')
+                N.module('make_navigation_scene').C.equal(b,a,'Scene outside declared retained bough components')
             except Exception:
                 failures=[]
                 for c,poses,mesh,mats in reversed(changed):
@@ -93,7 +93,7 @@ def main(N,mode,run_id):
             (out/'world-after.json.gz').write_bytes(gzip.compress(json.dumps(after).encode()))
             r.update(result='BOUGH_FAMILY_RETAIN_APPLIED_UNSAVED',changed_groups=len(targets),changed_instances=cfg['instances'],unchanged_other_plants=822-cfg['instances'],
                 pose_roundtrip_max_error=errors,source_sha256=manifest['source_sha256'],preservation=preserved,
-                next_action='Switch canonical canopy config to v15; separate full CANOPY_CHECK then CANOPY_SAVE. No layout change.')
+                next_action='Switch canonical canopy config to '+cfg['new_config']+'; separate full CANOPY_CHECK then CANOPY_SAVE. No layout change.')
         N.write(out/'result.json',r);return json.dumps(r)
     except Exception:
         r['error']=traceback.format_exc();N.write(out/'result.json',r);raise

@@ -1,0 +1,81 @@
+{
+  "feature_id": "island_02",
+  "inspection_run": "aaa05-bough-broad2-inspect-1",
+  "prototype_packages": {
+    "M_Island02_ClusterBark.uasset": "5b8ba825f864661b385dbe9b78de857efc7b509b621cd7e65d99ffefc3edbcc6",
+    "M_Island02_ClusterBranches.uasset": "4abf8c29204ce0e358f4454cc5a833ed1de228c552d258a631d50c6060c48bdc",
+    "M_Island02_IndividualLeaves.uasset": "a38f3d451914d03403df373a77b5788f69bd801f1dbb417d489827e15e89e7f6",
+    "M_Island02_LeafClusters.uasset": "ce68025c2529c5cd7794aa1c405ed9557c2b1e1cdee0c6a7ff14c85be8a35e66",
+    "SM_Island02_Crown_B00.uasset": "d0a8a668c7770a9add6d7b53bccc1d6231c34d52c27d0594005867445bcb4e8d",
+    "SM_Island02_Crown_B01.uasset": "4cf2f2e9af032cb9412792c6e4c46908b8b7384b048343b9f6dca3d6cba98282",
+    "SM_Island02_Crown_B02.uasset": "89dbc40a6efe4a011da86ac63596e06f35c3d9a20d6cf996da97abd1a8fdb50c",
+    "SM_Island02_Crown_B03.uasset": "be1312be558dce0068dea66eb16d32dbc1a2fdedeaacbf8ab1ef52b8caaf3499",
+    "SM_Island02_Crown_B04.uasset": "5bebca059535db22414db0779793843ce841818f4c5ca8da855813cc86caeb19",
+    "SM_Island02_Crown_B05.uasset": "6ed9741e29f545be56cecf44d7362fb305f8488559add7d79067ae63a3fc99d8"
+  },
+  "distances_m": [
+    35,
+    65
+  ],
+  "camera_heights_m": [
+    25,
+    24
+  ],
+  "target_height_m": 4,
+  "warmup_seconds": 4,
+  "travel_seconds": 28,
+  "motion_seconds": 36,
+  "capture_frames": 240,
+  "watchdog_seconds": 180,
+  "cost_order": [
+    "candidate",
+    "baseline",
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "runs": {
+    "VIEWS": "aaa05-bough-broad2-views-1",
+    "COST_AERIAL": "aaa05-bough-broad2-cost-aerial-1",
+    "MOTION_CANDIDATE": "aaa05-bough-broad2-motion-1"
+  },
+  "terrain_config": "scripts/game/new_island_massing_v25.json",
+  "canopy_config": "scripts/game/new_island_canopy_v15.json",
+  "comparison": "V1 fine silhouettes exposed too much bare ground; remain unassigned. V2 fills original B envelopes with a smooth upper-crown expansion/offset, preserving the lower quarter and root exactly. All24LODs use the same field per variant. No new plants or changes to822poses; native appearance/motion/cost pending.",
+  "bounds_refresh_required": true,
+  "bounds_settle_seconds": 1.0,
+  "bounds_settle_timeout_seconds": 12.0,
+  "restore_timeout_seconds": 20.0,
+  "view_warmup_seconds": 6.0,
+  "view_order": [
+    {
+      "condition": "baseline",
+      "view": "whole_island"
+    },
+    {
+      "condition": "candidate",
+      "view": "whole_island"
+    },
+    {
+      "condition": "baseline",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "candidate",
+      "view": "inner_wall"
+    },
+    {
+      "condition": "baseline",
+      "view": "tree_distance"
+    },
+    {
+      "condition": "candidate",
+      "view": "tree_distance"
+    }
+  ],
+  "motion_orbit_degrees": [
+    -25,
+    35
+  ]
+}

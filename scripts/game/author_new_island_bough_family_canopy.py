@@ -11,8 +11,8 @@ def sha(p):
     with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def write(p,v):Path(p).write_text(json.dumps(v,indent=2)+'\n')
 
-def main():
-    cfg=read(CONFIG);p=read(ROOT/cfg['previous_config']);old=read(ROOT/p['source_directory']/'manifest.json')
+def main(config_path=None):
+    cfg=read(config_path or CONFIG);p=read(ROOT/cfg['previous_config']);old=read(ROOT/p['source_directory']/'manifest.json')
     original=Path(old['source'])
     assert not bpy.data.is_dirty and Path(bpy.data.filepath).resolve()==original.resolve()
     assert sha(original)==old['source_sha256']==cfg['previous_source_sha256']
@@ -62,10 +62,12 @@ def main():
     for image in bpy.data.images:
         if image.source=='FILE' and image.filepath:
             image.filepath=str(Path(bpy.path.abspath(image.filepath)).resolve());assert Path(image.filepath).is_file()
-    p.update(revision=15,source_directory=cfg['source_directory'],intent='Retain fifty reviewed A02..A05 bough crowns; all822 poses, other772 plants including29 natural crowns, and V25 terrain preserved.')
-    p['bough_family']=dict(prototypes=cfg['prototypes'],instances=cfg['instances'],source_sha256=crown['blend_sha256'],qualification_sha256=sha(cfg['qualification']),native_config=cfg['native_config'])
+    p.update(revision=cfg.get('revision',15),source_directory=cfg['source_directory'],intent=cfg.get('intent','Retain fifty reviewed A02..A05 bough crowns; all822 poses, other772 plants including29 natural crowns, and V25 terrain preserved.'))
+    metadata_key=cfg.get('metadata_key','bough_family')
+    p[metadata_key]=dict(prototypes=cfg['prototypes'],instances=cfg['instances'],source_sha256=crown['blend_sha256'],qualification_sha256=sha(cfg['qualification']),native_config=cfg['native_config'])
     write(out/'authoring-config.json',p);write(ROOT/cfg['new_config'],p);(out/'authoring-script.py').write_bytes(Path(__file__).read_bytes())
-    report.update(source=str(out/p['blend_name']),config_sha256=sha(out/'authoring-config.json'),author_sha256=sha(__file__),previous_source_sha256=old['source_sha256'],scope=p['intent'],bough_family=p['bough_family'])
+    report.update(source=str(out/p['blend_name']),config_sha256=sha(out/'authoring-config.json'),author_sha256=sha(__file__),previous_source_sha256=old['source_sha256'],scope=p['intent'])
+    report[metadata_key]=p[metadata_key]
     bpy.ops.wm.save_as_mainfile(filepath=report['source'],compress=True);bpy.ops.wm.open_mainfile(filepath=report['source'],use_scripts=False,load_ui=False)
     assert not bpy.data.is_dirty and set(before)==set(bpy.data.objects.keys())
     for key,prior in before.items():

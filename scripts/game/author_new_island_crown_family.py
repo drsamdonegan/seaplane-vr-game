@@ -29,23 +29,40 @@ def main(config_path=None):
     for image in bpy.data.images:
         if image.source=='FILE':image.filepath=str(Path(bpy.path.abspath(image.filepath)).resolve());assert Path(image.filepath).is_file()
     rows=[];made=[];fits=[]
+    shape_module=None
+    if any(v.get('crown_shape') for v in cfg['variants']):
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('crown_shape',ROOT/'scripts/game/new_island_crown_shape.py')
+        shape_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(shape_module)
     for variant in cfg['variants']:
         old=next(p for p in placement['prototypes'] if p['name']==variant['replaces'])
         bounds=np.asarray(old['bounds_cm']);target=bounds*[.01,-.01,.01];lo=target.min(0);hi=target.max(0)
         angle=math.radians(variant['yaw_deg']);rotation=np.array([[math.cos(angle),-math.sin(angle),0],[math.sin(angle),math.cos(angle),0],[0,0,1]])
-        rotated=aggregate@rotation.T;rlo=rotated.min(0);rhi=rotated.max(0)
+        shape=variant.get('crown_shape');shape_proof=None;shaped_points=source_points;shaped_normals=original_normals
+        if shape:
+            height=float(aggregate[:,2].max());shape_proof=shape_module.validate(aggregate,shape,height)
+            shaped_points=[];shaped_normals=[]
+            for source_xyz,source_normal,original in zip(source_points,original_normals,originals):
+                shaped,jac=shape_module.deform(source_xyz,shape,height);shaped_points.append(shaped)
+                corners=np.asarray([loop.vertex_index for loop in original.data.loops])
+                normals=np.linalg.solve(jac[corners].transpose(0,2,1),source_normal[...,None])[...,0]
+                normals/=np.linalg.norm(normals,axis=1)[:,None];shaped_normals.append(normals)
+        shaped_aggregate=np.concatenate(shaped_points)
+        rotated=shaped_aggregate@rotation.T;rlo=rotated.min(0);rhi=rotated.max(0)
         xy_scale=min(*(lo[:2]/rlo[:2]),*(hi[:2]/rhi[:2]))*cfg['bounds_margin']
         z_scale=hi[2]/aggregate[:,2].max()*cfg['bounds_margin']
         below_scale=lo[2]/aggregate[:,2].min()*cfg['bounds_margin']
         transform=np.diag([xy_scale,xy_scale,z_scale])@rotation
         below_transform=np.diag([xy_scale,xy_scale,below_scale])@rotation
         normal_transform=np.linalg.inv(transform).T;below_normal_transform=np.linalg.inv(below_transform).T
-        fits.append(dict(name=variant['name'],yaw_deg=variant['yaw_deg'],xy_scale=xy_scale,z_scale=z_scale,below_scale=below_scale))
+        fit=dict(name=variant['name'],yaw_deg=variant['yaw_deg'],xy_scale=xy_scale,z_scale=z_scale,below_scale=below_scale)
+        if shape:fit.update(crown_shape=shape,shape_proof=shape_proof)
+        fits.append(fit)
         for lod,original in enumerate(originals):
-            oldmesh=original.data;oldmesh.calc_loop_triangles();xyz=source_points[lod]
+            oldmesh=original.data;oldmesh.calc_loop_triangles();xyz=shaped_points[lod]
             name=variant['name']+(f'_LOD{lod}' if lod else '')
             transformed=xyz@transform.T;below=xyz[:,2]<0;transformed[below]=xyz[below]@below_transform.T
-            normals=original_normals[lod];desired=normals@normal_transform.T
+            normals=shaped_normals[lod];desired=normals@normal_transform.T
             below_loops=below[np.asarray([loop.vertex_index for loop in oldmesh.loops])]
             desired[below_loops]=normals[below_loops]@below_normal_transform.T
             desired/=np.linalg.norm(desired,axis=1)[:,None]
@@ -95,6 +112,10 @@ def main(config_path=None):
         placement_recipe_sha256=sha(ROOT/cfg['placement_recipe']),runtime_rollout=False,AAA_accepted=False)
     (out/'authoring-config.json').write_bytes(config_path.read_bytes());(out/'authoring-script.py').write_bytes(Path(__file__).read_bytes())
     (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
+    if shape_module:
+        result['crown_shape_helper_sha256']=sha(shape_module.__file__)
+        (out/'crown-shape-helper.py').write_bytes(Path(shape_module.__file__).read_bytes())
+        (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     bpy.ops.wm.open_mainfile(filepath=str(destination),use_scripts=False)
     assert not bpy.data.is_dirty and len(bpy.data.objects)==4*len(cfg['variants']) and sha(source)==cfg['source_sha256']
     return result
