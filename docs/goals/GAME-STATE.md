@@ -578,8 +578,44 @@ Inspect actual source views before saving another full candidate or reprojecting
 AcceptedV28/canopy19/map46da8664... and all822 approved natural plants remain unchanged.
 Current package/final played arrival/user AAA review still outstanding.
 
+**RIM V5–V8 source/native study finished; V8 art HELD.**
+This turn is PROGRESS. [Study audit](../audits/new-island/2026-09-15-rim-plates/README.md)
+owns four actual native pairs, source/context studies, native checks and the next remedy.
+V5 undersampled fractures held; V6 larger plates held as quarry-like platforms.
+V7 smaller fragments/bent contacts improved the local101plant source context and saved
+full840object source SHA26003f5e34bcdb2de23769400ea3f047354561355a1bf8e7b51c084b0eefe293.
+V8 source SHA86184af547ce92fb60686a528c7e3a066572eb5bd39c9b5d1d1b5885bcb4cd7c
+translates38plants, max1.66643m. All822 support/spacing/prisms pass; models unchanged.
+Two321612tri sectors (+245100); other16 exact. Outside normal errors0.0001085401/
+0.0001271367 <0.0002;9269shared positions exact. No proper nonadjacent crossings found.
+Fresh independent scope/root check and complete clean source save/reopen passed.
+
+Unreal19444 inspected acceptedV28/c19, imported two exact native meshes plus four
+importer materials into isolatedRim_V8, then previewed only two meshrefs/38plant moves.
+Native checks PASS:822roots/40contacts/7routes/16jettycontacts/529home/1697packages/
+41destination. Four matched pairs inspected: aerial, inner wall, oblique rim, closer rim.
+Small local fracture improvement; broad smooth shoulders and collar still dominate.
+V8 HELD at native visual review; no motion/cost study or retention. Six trial packages
+remain saved and unbound. RIM_ diagnostic dispatcher selects heldV8 only on explicit use.
+HERO_/INTEGRATE_ selectors and all active terrain/canopy selectors remain preserved.
+
+RESTORE verified exact saved world and822 original plant poses. Map still46da8664a...
+Blender944 andUnreal19444 closed clean; fresh owner/listener8000/9876 arrays empty.
+No callback or dirty preview. QUIT_EDITOR interrupted the client HTTP reply; native
+close receipt, normal exit log and fresh absence prove clean shutdown. No C++/BP change.
+Controls: aaa03-rim-plates-source-1 and aaa03-rim-native-1/STUDY-STATE.json onD.
+Unreal toolsets listed/described and calls serial via scripts/mcp/unreal_client.py.
+
+Next follow the study audit's next-art-plan.md: reshape medium-scale shoulder forms
+and their cliff-top connection before more fine detail or density. Inspect the actual
+cross-section, prototype unequal connected outcrops/short ledges/soil pockets across
+the relevant transition at moderate density. Define any expanded interior edit scope
+explicitly; keep genuinely unchanged borders/normals and the full822 plant contract.
+Do not repeat V8 imports/qualification unchanged or another three-row grain field.
+AcceptedV28/c19/SurfaceV7/WaterV5 remain. FullNI-AAA active, current package still old.
+
 **Next art scope:** use retainedV28/canopy-v019/SurfaceV7/WaterV5 as baseline.
-Follow retention audit/next-art-plan.md. Inspect reference aerials and compact arch views;
+Follow rim-plates audit/next-art-plan.md. Inspect reference aerials and compact arch views;
 address bare rim/ground transitions before another wall-grain study. Preserve all822
 natural plants, complete source/native contract and clear arch/lagoon. If terrain moves,
 reproject affected roots and verify full support/spacing/envelopes. Native matched views,
