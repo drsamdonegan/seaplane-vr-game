@@ -556,6 +556,8 @@ This goal turn is PROGRESS: source boundary preservation, complete saved trials,
 matched visual diagnosis and bilinear surface correction. NI-AAA remains ACTIVE.
 [Source study audit](../audits/new-island/2026-09-15-rim-collar/README.md) owns the
 recipes, actual before/after views, diagnostic variants and verified archive.
+Source checkpoint b59c559bf1c05fd73fbf2610d0f0010d058450ac verified48scopedfiles; LFS payloads present.
+Final receipts: aaa03-rim-collar-checkpoint-1/head-verification.json.
 Control D:/SeaplaneVR-Authoring/new-island/aaa03-rim-collar-source-1/STUDY-STATE.json.
 Blender4672 closed after clean exactcanopy19 readback; fresh processes/9876/8000 empty.
 Prior13824 exited during full-scene preview; cause unknown. Terrain-only renders succeeded.
