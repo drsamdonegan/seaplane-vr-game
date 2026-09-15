@@ -527,7 +527,7 @@ Keep approved trees. Next NI-AAA03-RIM: bare rim/cliff-ground transitions; then 
 coarse joins and FOOT uniform shore. Water/jetty/camp/light/package/review remain.
 Goal ACTIVE; retained environment improvement, not final AAA acceptance.
 
-**Git recovery completed; checkpoint in progress.**
+**Git recovery and scoped checkpoint completed.**
 C: space became available. The exact original 2,054,856-byte Git index was restored
 and SHA256-verified (c86e119e0797c35a03e38bc46ff743a532e06de7ad8233c477a42ee7d054bd1a).
 Ordinary Git status and HEAD readback pass. The rejected metadata-relocation action
@@ -538,7 +538,9 @@ Fresh scoped staging covers hero-wall V1..V14 studies, complete V28/canopy19,
 owned native assets, five qualification/retention audits, active helpers and this state.
 The old 74-file staging proof is superseded; preserve unrelated dirty work.
 Control: D:/SeaplaneVR-Authoring/new-island/aaa03-index-restored-checkpoint-1/.
-Commit readback goes in head-verification.json; do not claim a commit without that proof.
+Commit 5caee751c4c4e6dbc0b01e2ee89b87a4d4b25649 verified: 373 scoped files, 213 LFS
+payloads, five archives, exact retained source/native pins and working-file equality.
+Readback is in head-verification.json. Ordinary Git is usable again.
 The canopy selector now uses ../../artifacts/islands/island_02/canopy-v019/authoring-config.json,
 verified to resolve exactly the same recipe; it no longer requires the c19 alias.
 No source geometry, plants, map or native assets changed during this recovery.
@@ -548,6 +550,26 @@ D:/SeaplaneVR-Authoring/new-island/aaa03-physical-bedding-integration-1/INTEGRAT
 RETAINED/FRESH_AUDIT_PASS. Map46da8664..., no owner or callback. Raw/state/source/native
 pins and verified archive remain in the retention audit. Its C-full/Git notices are
 historical; use the recovery/checkpoint audit and current state above.
+
+**RIM source inspection complete; first remesh NOT QUALIFIED.**
+Blender23316 closed after clean canopy-v019 readback (840objects/822plants).
+No owner/listener, callback or unsaved preview. Source SHA2199fd6b..., map46da8664...
+unchanged; no native import or current package change. Git is repaired and the retained
+island is committed above. [Rim diagnostic audit](../audits/new-island/2026-09-15-rim-inspection/README.md).
+Control D:/SeaplaneVR-Authoring/new-island/aaa03-rim-source-1/STUDY-STATE.json.
+References/current native views inspected; rim consists largely of three wide ground
+strips132..135. Unqualified rim-v001 recipe targets only sector07/08 interior18..126.
+Subdivision preserves outside vertices and closed geometry, but normal re-encoding
+exceeds the unchanged0.0002 bound. Sector07 feedback reached0.000182688; sector08
+remained0.000275582. Local fan splitting then failed at0.000313729. No trial blend,
+source views, full root/UV check or native qualification exists. Helper failures and
+exact versions are archived; do not describe them as a visual comparison or retention.
+Next: prove a different boundary-normal method on a bounded copy (e.g. preserve the
+original smoothing fan with a coplanar collar) before another full remesh. Do not repeat
+unchanged feedback/splitting or relax checks to pass. Then source/native visual review,
+affected roots and movement/cost qualification. Keep all approved natural plants.
+This continuation made progress through verified Git recovery/checkpoint and a bounded
+rim diagnosis; NI-AAA remains ACTIVE, not blocked or complete.
 
 **Next art scope:** use retainedV28/canopy-v019/SurfaceV7/WaterV5 as baseline.
 Follow retention audit/next-art-plan.md. Inspect reference aerials and compact arch views;

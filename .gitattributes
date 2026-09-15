@@ -1290,5 +1290,8 @@ docs/audits/new-island/2026-09-15-retained-checkpoint/** -text whitespace=cr-at-
 # Preserve executed historical helper bytes, including their original line endings.
 artifacts/islands/island_02/hero-wall-v011/native-pilot.py whitespace=-blank-at-eol,cr-at-eol
 artifacts/islands/island_02/hero-wall-v014/native-pilot.py whitespace=-blank-at-eof,cr-at-eol
+# Unqualified rim source recipe and exact diagnostic checkpoint.
+artifacts/islands/island_02/rim-v001/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-rim-inspection/** -text whitespace=cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text
