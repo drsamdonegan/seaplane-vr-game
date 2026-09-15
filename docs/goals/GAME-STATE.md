@@ -22,47 +22,58 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-03: V29/canopy-v020 retained; all822 natural plants preserved.**
-Every original bulky plant is replaced. V29 retains the qualified angular07 crest with
-23-cut geometry (33264fewer triangles than the earlier47-cut candidate) and27supported
-plant translations. Complete18-mesh terrain and840-object canopy sources saved/reopened.
-Unreal23284 saved mapcf7b83bf870c62dc85a1b2108fcc00e9be6a23a2430315dc9462d4f47f0ddf4c;
-fresh15448 full lagoon/surface/terrain/water/canopy/jetty/home audit PASS. Actual fresh
-aerial and arch-passage views reviewed. All owners/ports closed, no preview or callback.
-[Retained audit and next art plan](../audits/new-island/2026-09-15-angular-density-retained/README.md).
-NI-AAA ACTIVE. Continue the remaining bare rim transitions and coarse outer joins,
-then shore/water, jetty/camp and lighting. This local improvement is not finalAAA approval.
-Compact dry footprint260.37x258.01m; height79.31m; arch16x8m; aircraft/jetty scale preserved.
-Current package and final played arrival/user visual review remain outstanding.
+**Current saved checkpoint / AAA-03: V30/canopy-v021/SurfaceV8 retained.**
+All822 original bulky plants are replaced with the approved natural models. This turn
+is PROGRESS within NI-AAA; final environment quality/package/played/user review remain open.
+Two outer shoulders08/09 now use unequal inclined outcrops and varied buttresses.
+GroundFeatherV2 corrects soil fade to their actual ground footprints;30plant translations
+preserve support. Other16terrain meshes and all natural plant models remain exact.
+Complete18-mesh terrain and840-object canopy sources saved/reopened; native scene saved
+by Unreal4748 and fresh audit by Unreal7536 PASS. All scene owners/listeners closed.
+[Retained audit and next work](../audits/new-island/2026-09-15-outcrop-retained/README.md).
 
-**Current continuation / outcrop boundary corrected and preview restored:** PROGRESS on
-NI-AAA; the user-requested replacement of all822 original bulky plants is already complete.
-Fresh Unreal17616 inspection and restoration verify822plants/18meshes/529homeactors/
-1697protected packages. Retained V29/canopy20 mapcf7b83bf... remains authoritative.
-No scene owners, listeners or callbacks remain. Source/native controllers:
-D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-boundary-source-1 and
-D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-boundary-native-1 (also under gates/mcp).
+**Current pins:** mapdfe4a6b702d3f9427a402080290893cb8b2fd3233819c24729cdaf370082de6e;
+terrain78ce37dfc7b5e2158f75ba3c04d8653a110fe342ec8f9a897ceeebb40972dbb8;
+canopyb2d43575d3e058c6a36f4003a7db7dcce4ce3b780ddd43e1842a4cfd8d2f7b37.
+Sources artifacts/islands/island_02/massing-v030 and canopy-v021. Native Massing_V30;
+SurfaceV8/LagoonV1/WaterV5. Pipeline previousmassing-v029/candidatemassing-v030; canopy
+CONFIGc21/authoring-config; lagoon terrainV30. Runtime expectations
+857b912319aae8c3aecab2ec80a91b13a99f3dd6a172b9a61853cbaf8df04c7a; traces
+5d6579d76e131498fcbf4bebe3444332007c68b706d30b5a43f304b7dc4f4666.
+Dry footprint260.37x258.01m; height79.31m; arch16x8m; actual plane/jetty dimensions retained.
+Terrain1981118tris;18closed solids;840source objects822plants/21prototypes. Full1024px
+depth/filtereddepth/coverage/PNG exactV29→V25; WaterV5 source provenance staysV25.
+Map storage D:/SeaplaneVR-Authoring/new-island/runtime-maps-v28 remains unchanged.
+Keep previous V29/c20 and mapcf7b83bf870c62dc85a1b2108fcc00e9be6a23a2430315dc9462d4f47f0ddf4c rollback.
 
-GroundFeatherV2 corrects the old V25 boundary atlas for the actual V24 sector08/09 ground
-footprints. Same coordinates, encoding and2..7m fade; all geometry/822poses unchanged.
-Blender17684 saved/reopened texture sourcea8f5c5484b8e8c7d50632473421fb9def7c5a4dd5f31b5708f0a99b699bd9d02;
-PNGc2e8988b198a44356904c9c7c6d933bb7be38cddc1846829d4cf3365446e8c4e. Baseline mask exact;
-9083coverage/33694encoded pixels change,942446pixels beyond affected16m reach exact.
-Native3assets saved; copied graph differs only by one texture reference, compileerrors[].
-V24 preview checks822roots(max.00556636cm),142contacts,7routes and16jettycontacts;
-then only17ground bindings added. Six matched native before/after images actually viewed.
-The corrected close view removes hard brown cap polygons; broad pale facets/angular cap
-outlines remain. Wider aerial/outer views and canopy remain visually consistent.
-RESTORE aaa03-boundary2-restore-1 proves exact saved world/map and822plants; fresh retained
-aerial viewed; aaa03-boundary2-close-1 proves clean close and empty8000/9876.
+**Qualification:** rim-v025 combines exactV24 geometry/30poses and17GroundFeatherV2bindings.
+Two native camera passes54/55PNGs;0/20/40/final frames reviewed. Corrected rock caps and
+supported canopy read consistently; broad pale facets, straight ledge outlines, gaps,
+regular lower beds and abrupt shore contacts remain. Sparse mono sequence only.
+Fresh cost-close-3/aerial-1 six240-frame stages/view PASS and exact restoration. GPU close
+medians10.739..10.938ms, delta+.010..+.079ms; aerial9.661..10.373ms, delta-.171..+.283ms.
+No VR/current-package or memory acceptance. Earlier cost-close-1/2 failed on redundant
+native transform hashes; RECOVERY_RECOVER restored exact scene. Verified-controls recipe
+keeps existing1e-6 numeric tolerance and candidate exact world/digest restoration.
+Failed recipes/receipts preserved; do not repeat these failures or claim threshold changes.
 
-Next: inspect the remaining broad cap geometry, then obtain moving/cost evidence for the
-combined V24/GroundFeatherV2 candidate before canonical retention. Existing V24 motion/cost
-helpers are UNRUN and need the17material bindings added to their ownership/restoration.
-Do not regenerate the corrected atlas or restart the completed bulky-tree replacement.
-Candidate still UNRETAINED; no current package or finalAAA approval. Full AAA-03..08 work
-continues after this bounded improvement. [Correction audit and exact resume](../audits/new-island/2026-09-15-outcrop-boundary/README.md)
-records source/native pins, initial failed source attempts and124-member raw archive.
+**Integration:** controller aaa03-outcrop-integration-1; sourcecontroller
+aaa03-outcrop-integration-source-1; freshcontroller aaa03-outcrop-integration-fresh-1 onD.
+822roots,9269shared source controls,15passage/9arch/19depth source checks pass; native
+18exact meshes, full terrain/canopy/jetty/water/home checks pass. Canonical world equals
+the qualified combined preview except asset paths/tags; baseline differs only by declared
+18bindings/tags,30poses and34canonical surface instance bindings. Save/reopen verified.
+Scoped checkpoint verification: D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-checkpoint-1/.
+
+**Next action:** actual fresh aerial/arch/inner views were reviewed. Prioritize inner-wall
+repeating beds/vertical joins(NI-AAA-INNER01), blurred near arch faces(NI-AAA-ARCH01),
+uniform beach contact(NI-AAA-SHORE01) and pale caps/canopy gaps(NI-AAA-CANOPY01).
+Use fresh inner/arch views as baseline; work on normal aircraft-view geology before another
+outer-cap qualification. Preserve completed822natural plants and current compact
+arch/lagoon. Continue AAA-03/04 shore contact and water, then jetty/camp and lighting.
+Do not rerun completed bulky-tree replacement, V24 atlas correction or unchanged cost loop.
+Public launcher still selects D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows;
+current package, played arrival and final user visual review remain outstanding.
 
 **Previous study / 2026-09-15 outer shoulder study (next correction superseded above):** previous retained turn was PROGRESS,
 not full NI-AAA completion. Fresh V29 aerial/arch and compact references inspected.
@@ -125,7 +136,7 @@ Initial cold home capture had incomplete texture loading; two warmed WaterV5/Wat
 views then reviewed. Temporary WaterV4 binding restoredWaterV5, no dirty packages/errors,
 separate EDGE_STATUS inactive. Treat all no-foam/opacity1/MSAA1 trials as diagnostics only.
 
-**Saved pins (V29/canopy-v020):**
+**Historical saved pins (V29/canopy-v020; superseded above):**
 Mapcf7b83bf870c62dc85a1b2108fcc00e9be6a23a2430315dc9462d4f47f0ddf4c;
 terrain883d7db87e27571f05c0b4b3c22f6af692327e8126b4fdcb89ee0730352b4de6;
 canopyf8ca53f8efc190112d9f5c9b7a689b68a0386df8722a36c65834397d09dc4fec.

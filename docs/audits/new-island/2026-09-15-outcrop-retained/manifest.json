@@ -1,0 +1,2908 @@
+{
+  "result": "V30_CANOPY21_OUTCROP_RETAINED_AND_FRESH_VERIFIED",
+  "canonical_native_retained": true,
+  "AAA_complete": false,
+  "map": {
+    "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap",
+    "sha256": "dfe4a6b702d3f9427a402080290893cb8b2fd3233819c24729cdaf370082de6e",
+    "bytes": 7168039
+  },
+  "selectors": [
+    {
+      "path": "scripts/game/new_island_art_pipeline.json",
+      "sha256": "b3f3806d8604122faa9b48427abac062ff72a4cb89f34480161c5b80791ac44c",
+      "bytes": 69
+    },
+    {
+      "path": "scripts/game/new_island_canopy_placement.py",
+      "sha256": "1c8a037dbf6172fc912cea903f7d19fcfa771ba1f39f3f62be54f974627692cc",
+      "bytes": 16265
+    },
+    {
+      "path": "scripts/game/new_island_lagoon.json",
+      "sha256": "dcdbec9df0e24076d2348b0f4460c98b7cd1a01c1b2cccf2b0f358abdcae9c33",
+      "bytes": 716
+    },
+    {
+      "path": "scripts/game/new_island_surfaces.json",
+      "sha256": "43c11b654345a9a25fc1f6d55026ee97e8db71e25c63b7fb85903beb1134bf5f",
+      "bytes": 1749
+    },
+    {
+      "path": "scripts/game/new_island_surfaces_v8.json",
+      "sha256": "426691e23320fded2843b3b97b15f00126430b022b14abecccbdbb15226d1fbd",
+      "bytes": 1960
+    }
+  ],
+  "source_files": [
+    {
+      "path": "artifacts/islands/island_02/rim-v025/analyze-cost.py",
+      "sha256": "c7b4644907591ac689d2580745028015e37878cd0668d7701b7452e88a2f5792",
+      "bytes": 3098
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/capture-motion.ps1",
+      "sha256": "236f052fc7d312d8142622e64d8a12872c9908157af67c94f7910c4c0f3c9942",
+      "bytes": 2484
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/cost-analysis.json",
+      "sha256": "a906072a4266d21e5fe654150304f182e8b53def3714b8148e8ea2d6375b4d06",
+      "bytes": 54575
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/cost-native-transforms.py",
+      "sha256": "a8056278ab0d1867a9b636c5e9dde96137de3b79ffbd8d14204a747c33f73468",
+      "bytes": 12253
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/cost-verified-controls.py",
+      "sha256": "6dcc84a83726ae5e57d281ef2ec27f890df213022e78a5afdfa2fd0b6b0173fc",
+      "bytes": 13690
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/cost.py",
+      "sha256": "5ddcbbc8d1e2ad3c4d649ed265cc899949a90faba571c44bc38b8b9478ce95c0",
+      "bytes": 11803
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/derivation.json",
+      "sha256": "eae9cd5c4858d7e252bf08af2380fae36125cd10e9029109f27001e7e2c742cb",
+      "bytes": 654
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/motion-review.json",
+      "sha256": "d5248d90f49716b7d13f1c8b0d91c3461881213e235ee07114b04ca728d5b7fd",
+      "bytes": 1771
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/motion.py",
+      "sha256": "9ef0a8cf76308fb463daaf2d8ef8b165d483270d9d1b0875716846ad71c1a0c6",
+      "bytes": 4019
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/native-pilot.py",
+      "sha256": "94974f5f07b93b069357752ab9f9a679e244ff7fbf8bdba8d061c0b4131c0ac5",
+      "bytes": 5316
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/preview-motion-runner.py",
+      "sha256": "9cc6ac5ffaa8851ba951e1851550c0bbc3100e41be8ee8cbada22d29ced2208a",
+      "bytes": 8763
+    },
+    {
+      "path": "artifacts/islands/island_02/rim-v025/recover-cost.py",
+      "sha256": "6a188349f7a29404d8367a34efa7279e88f87eeef4a5f3b432ffe86d3714c7ba",
+      "bytes": 3113
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/audit-source.py",
+      "sha256": "c843ddc40503b2c4e1b918a69a41e5a206f4f2995cb5c674d2b0f3d15a39536a",
+      "bytes": 3836
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/author-qualified-source.py",
+      "sha256": "612842aed4916c9b5d6f454cb293b2a61a008a797941fb85509790e139807f46",
+      "bytes": 8964
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/authoring-config.json",
+      "sha256": "00a46ad77b3f7198225ff8355e21cf00a32a149380b941859f276a59ed948d8a",
+      "bytes": 22096
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/bathymetry-equivalence/authoring-config.json",
+      "sha256": "5a56ec7ec74f249864f33249e3891ba00f66a880414d10e24d830b0a75fee613",
+      "bytes": 2477
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/bathymetry-equivalence/depth.npz",
+      "sha256": "4d7e4d8e4a896443dab48eac2223acc94d132f5fbca713edb4de8c01ba7894b4",
+      "bytes": 3348279
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/bathymetry-equivalence/manifest.json",
+      "sha256": "9d96ee765e1eace46524dc1d2d65b5795200cc802a13db0fe70777c2e8174282",
+      "bytes": 4330
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/bathymetry-equivalence/T_Island02_Bathymetry.png",
+      "sha256": "a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f",
+      "bytes": 54914
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/bathymetry-equivalence.json",
+      "sha256": "42059eac94e4ce249fe735416a3e38cffb47a3f9b1c2110562b72fd809f61b4a",
+      "bytes": 1121
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/compact-audit.json",
+      "sha256": "1eff307d60205926077667afbf76b94e8d01ecee43fc0dc9c3c801e704619bb5",
+      "bytes": 8463
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/DriftwoodCove_Massing.blend",
+      "sha256": "78ce37dfc7b5e2158f75ba3c04d8653a110fe342ec8f9a897ceeebb40972dbb8",
+      "bytes": 61507133
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/expectations-preparation.json",
+      "sha256": "f1d4413141fe33cd95a4f2caa9151675ec095e5e67374402f08cf4f2979676ce",
+      "bytes": 721
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/manifest.json",
+      "sha256": "dd3f5f9f10e2e56e249dfdf87111223fb199b337dc640f8654786284177de794",
+      "bytes": 11713
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/native-expectations.json",
+      "sha256": "857b912319aae8c3aecab2ec80a91b13a99f3dd6a172b9a61853cbaf8df04c7a",
+      "bytes": 51206479
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/native-pilot.py",
+      "sha256": "e13913a07889546770b7652fcfaed2ef8fd93ac06ae8786a6001a8ef6ce692bc",
+      "bytes": 18363
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/native-trace-expectations.json",
+      "sha256": "5d6579d76e131498fcbf4bebe3444332007c68b706d30b5a43f304b7dc4f4666",
+      "bytes": 55863
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/prepare-native-expectations.py",
+      "sha256": "520e30e819a6dfaaccb7c0602989c7819ee2e8dde528799abddd1ffa898a4629",
+      "bytes": 2278
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/runtime-config.json",
+      "sha256": "ef0f5a55cca88db598671c4df362fa13b1d3036aa92afde8a514f3dd0a743cf1",
+      "bytes": 22304
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_EntranceArch.fbx",
+      "sha256": "42963118053fb8420a81b2b4943075d2426627cb43973aa277b583a869c12a8d",
+      "bytes": 14908108
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_EntranceArch.npz",
+      "sha256": "7ca775c1810d8dbd77eb8662b8d05f839158142f0ae0724d5206358976ad2cfb",
+      "bytes": 3405310
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_LagoonFloor.fbx",
+      "sha256": "d7a6f36e3935ba62f25598d4ed8ee267f9e944673740ad15adfca3b70305e6e9",
+      "bytes": 1859548
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_LagoonFloor.npz",
+      "sha256": "68d03a4c9f1d773a011cc3c6a6afd337809ab6f7dababa5767b54085f87a1823",
+      "bytes": 350274
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_00.fbx",
+      "sha256": "6f2edce6fb2bf07cb4d1dcad49cea500ee867ddfc860b213aba9f0ebde2ac572",
+      "bytes": 5037740
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_00.npz",
+      "sha256": "b1df9018fd8b08bad16fc2a7a14bdf0f43b60988b7b2346573d5a5b30ddb188a",
+      "bytes": 990740
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_01.fbx",
+      "sha256": "85338ba60770aa3b79f1f0958bf02861aadc2e732fa8ae6f72876a9faa8bd639",
+      "bytes": 4892284
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_01.npz",
+      "sha256": "6bcf303b419baa10e6e588496d9915c169fc1abcbca5fdebd9c01e3af20d9d78",
+      "bytes": 963193
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_02.fbx",
+      "sha256": "eac7b337c802a928dcfea0d237191594dd882598f54be8b0a33a108ede5dd303",
+      "bytes": 4714748
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_02.npz",
+      "sha256": "772fa90481706a6cb9d818c6b993ce885d61cd001e8ffc57180d4c1ee9859eee",
+      "bytes": 958918
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_03.fbx",
+      "sha256": "3f51e2a28930f0289d4dbe5b6018c0b2294d715e18e90afa76a3001905721fd7",
+      "bytes": 4908860
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_03.npz",
+      "sha256": "32ef47ccb10e3df004e814bed9c1bee363df393c523eab2a197a9cf71915bf5d",
+      "bytes": 933143
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_04.fbx",
+      "sha256": "a4c67e90d38e2dbf3d969f9dcf3f0de75217db26602334fad2ee14474b236932",
+      "bytes": 5292748
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_04.npz",
+      "sha256": "5c8b925d9d4d74f287cd048c59c8a21e63f14e29857a810d67dab0f8d201ee40",
+      "bytes": 952070
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_05.fbx",
+      "sha256": "1c2b7fcdd6ce0974b7d1d2f66e964ebbb1116dd60dd02c86ada8bad1643f8e03",
+      "bytes": 5283372
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_05.npz",
+      "sha256": "009c4e033d54844212e07cbd83b75073df267d6f835a798e047dbeeac0f6e51f",
+      "bytes": 957135
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_06.fbx",
+      "sha256": "40ab494fa3032467d8e75e2cc2aef74515b64ff8de74a4b3c5fb394a9bc33823",
+      "bytes": 14022012
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_06.npz",
+      "sha256": "3640c110d1df06952809cf826c2050163d3ba876c235eb87d5727fdf6c509120",
+      "bytes": 2734230
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_07.fbx",
+      "sha256": "601304c08ca11af9c337ca9d66b67594d2ec84bb702349daaab00cbfd2e0a6d8",
+      "bytes": 16949484
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_07.npz",
+      "sha256": "c15359258bb72de969705278f29d23b1e0c8ad55ca689dcd0303dd13b78588ae",
+      "bytes": 3224438
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_08.fbx",
+      "sha256": "1d8fa53d36139ecf3c683195db78f2939e2915d0829b79293395004aa99b9004",
+      "bytes": 17457692
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_08.npz",
+      "sha256": "348b991b8367b3f74adb120e28ba83c2322df6643105734253a1a9bb9a7b0220",
+      "bytes": 3311103
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_09.fbx",
+      "sha256": "70a5258eeaa5bfe21265dcec3b58c795cc68d57a2b71803d9927a06ff0a0272f",
+      "bytes": 16903676
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_09.npz",
+      "sha256": "721b6a2d7dcd83e17008c445322299d752427f1f1fc70860ab42dc63e9de7b9d",
+      "bytes": 3301393
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_10.fbx",
+      "sha256": "b00df09b39ce85c315b1f8ee902ee9b288292030a797e9af34ede95aea9762d3",
+      "bytes": 5479084
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_10.npz",
+      "sha256": "38c31d5dc821f39587a25e3816a5fec80d34b75315e93a942ec35c479bb98b5b",
+      "bytes": 964012
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_11.fbx",
+      "sha256": "70575d7acc9b89f0aa92db5957958ba460d7d5a17ba280d9201934d247f036c0",
+      "bytes": 5428956
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_11.npz",
+      "sha256": "86190e633addb9d1481851e9adf795265ff130de122febf733cdf3ebf373654a",
+      "bytes": 961884
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_12.fbx",
+      "sha256": "151947ab1b03a9564157bbf39d76fb1fdd47c403ac5cd5bfe7cefd0d0f24a0ae",
+      "bytes": 4989964
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_12.npz",
+      "sha256": "73fd77fcacaa7298a527f489558f50c90dbc44a855f92ef32157162cb24bc457",
+      "bytes": 939520
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_13.fbx",
+      "sha256": "8a52d2c86951103b258ec522b13c5a0385f66d304032a520e4145e76a9d5a36c",
+      "bytes": 4790860
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_13.npz",
+      "sha256": "1552a794c13c6bd0afbe4e04ba6f5e5b1f73c89037a71a937426b6d4900a37d1",
+      "bytes": 961823
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_14.fbx",
+      "sha256": "4af43a1d854a214b57a07b2204347cc31ac6bc7909274399b7e0097507578e48",
+      "bytes": 4939516
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_14.npz",
+      "sha256": "5bab461dd92ff55cfd8a16f600b64bb3661f6d45f2457178e924428ebebb230f",
+      "bytes": 964679
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_15.fbx",
+      "sha256": "bda919cddc7757f13c49aaf35c65f4c4ca0001f9a74e75f75f8af2e068aab9e6",
+      "bytes": 5095548
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/SM_Island02_Sector_15.npz",
+      "sha256": "a31645d5a634a87df8687d05ca6b0de1f236bca294958c46af72e8c8ec28e96b",
+      "bytes": 995862
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/source-readback.json",
+      "sha256": "d5b28cf3f75258c325fd85d22336c012daf5c9c77eed5d4ad96df0eeed124b75",
+      "bytes": 31671
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/surface-config.json",
+      "sha256": "426691e23320fded2843b3b97b15f00126430b022b14abecccbdbb15226d1fbd",
+      "bytes": 1960
+    },
+    {
+      "path": "artifacts/islands/island_02/massing-v030/surfaces.py",
+      "sha256": "666430a5a999d9564ce97fde95b7fec1eded465bfadda895b0581eddfa17f1c4",
+      "bytes": 6077
+    },
+    {
+      "path": "artifacts/islands/island_02/canopy-v021/author-qualified-canopy.py",
+      "sha256": "3557ccc9d46fae73878472d22dedb9924405f4bc248ec67b37e217040a209675",
+      "bytes": 6093
+    },
+    {
+      "path": "artifacts/islands/island_02/canopy-v021/authoring-config.json",
+      "sha256": "9567ec232ca4abc7fd4e42b36ba01b0c654cdaabfa9e4ccd90ca1ecc5b5659a1",
+      "bytes": 36579
+    },
+    {
+      "path": "artifacts/islands/island_02/canopy-v021/DriftwoodCove_Canopy.blend",
+      "sha256": "b2d43575d3e058c6a36f4003a7db7dcce4ce3b780ddd43e1842a4cfd8d2f7b37",
+      "bytes": 312519706
+    },
+    {
+      "path": "artifacts/islands/island_02/canopy-v021/manifest.json",
+      "sha256": "30fa13316fe0229273d71bf10d4d64158b166af12fe27754acad49fed0ee6b23",
+      "bytes": 640001
+    },
+    {
+      "path": "artifacts/islands/island_02/canopy-v021/source-readback.json",
+      "sha256": "5ff13219b936f28852ce07918ff427758476b472a691a4632bc5043e30134585",
+      "bytes": 1989490
+    }
+  ],
+  "native_assets": [
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/Island02_ground.uasset",
+      "sha256": "1303cfa8fde6be557622b65b8bf8fc215ffe9988f40b74cf3352ebcb596eb031",
+      "bytes": 64135
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/Island02_rock.uasset",
+      "sha256": "1ef49002cbca4473835cd578982172e43d1176ca39079fc868319b976794e7de",
+      "bytes": 64101
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/Island02_sand.uasset",
+      "sha256": "43a1a5ae924624369e19291301eed428b93288205f33cfae3e5d591e007cbe59",
+      "bytes": 64101
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/Island02_seabed.uasset",
+      "sha256": "835163dbafecb79b156d530ebd12035fa7ed6537f99ec13c21cbdfe6f64ee311",
+      "bytes": 64135
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/M_Island02_ground.uasset",
+      "sha256": "9c2bfaf05e92945a2bfe665716fa38e0f57603405b2801be452211d69449ad23",
+      "bytes": 9345
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/M_Island02_rock.uasset",
+      "sha256": "aebbe6c54892d89de5a87d83e631bbd38e4c26db3f2166bc3e45179567555ef0",
+      "bytes": 9489
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/M_Island02_sand.uasset",
+      "sha256": "ed5ce77a07b6bda0ce941478c3000ca1fb1a618e37049ac13b7fc6ca1c95e147",
+      "bytes": 9547
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/M_Island02_seabed.uasset",
+      "sha256": "d01f04113a6d894017939d4a47a6d83ed4b475e08c33d5b06c3122e762b6acd6",
+      "bytes": 9513
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_EntranceArch.uasset",
+      "sha256": "88bf5ef794eb47d080058960d98e99504cae2069eabac0a251a3ac7b5bcd2290",
+      "bytes": 10516243
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_LagoonFloor.uasset",
+      "sha256": "edadded2454dc67a012c1a6ba2e5f25cd990277d261501575a528f280252bb90",
+      "bytes": 1199047
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_00.uasset",
+      "sha256": "00f5cedcaaab9d50dc7e589f94badca54ca906633d24fad040c804f11fa27044",
+      "bytes": 2946424
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_01.uasset",
+      "sha256": "a5d5da72679e4fb29b8725686edcf45f077c5cc56eb3ddceaac6745c670ab2f1",
+      "bytes": 2829098
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_02.uasset",
+      "sha256": "f3b4872b6ca98fa5e12825518677d9278a4ccaf8b270ba4aded9a82104ef8aff",
+      "bytes": 2720472
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_03.uasset",
+      "sha256": "c2646fb625b558de9d0dc0818194154e6b49aa0ce2f913ae3ced8f2b26785e4c",
+      "bytes": 2832235
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_04.uasset",
+      "sha256": "c42a6f824cecda9e5b94e7796976461ae78de2722e288406f3b69b602748d306",
+      "bytes": 3053464
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_05.uasset",
+      "sha256": "60418e042d526f67e07c5a86292295c39b106b3ecef7dacc893342cf8010bb3a",
+      "bytes": 3039083
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_06.uasset",
+      "sha256": "c54e482883b609e19932c81e6a7eff59a5653d8ca259f57c1c87845de8e4f3bd",
+      "bytes": 8784883
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_07.uasset",
+      "sha256": "7897dd430728b2af411fbb534980680ea1aea90aea3cff2fd8cecec859374422",
+      "bytes": 10619264
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_08.uasset",
+      "sha256": "d30d89fce8faf8f32de069e23a48424a934e789412e5fb1fee5a6e06a33503ff",
+      "bytes": 10943421
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_09.uasset",
+      "sha256": "42f87bfa00618ceb80f6d8fc7c2cbf4c06a44c729e1c189c2dacaaabb4d1747f",
+      "bytes": 10672697
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_10.uasset",
+      "sha256": "e3f298c0a9e7f0758ff730554246a91df3a85913b2826a76e4abd2c1e581b71d",
+      "bytes": 3138713
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_11.uasset",
+      "sha256": "0228b497178edf4bbe05547d1893cd87c8d002882f459d02df2196d133bb16ed",
+      "bytes": 3133195
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_12.uasset",
+      "sha256": "625468f4835eb140d0a00b6f04932fa521358ac47a6fde755687696d2093ac9e",
+      "bytes": 2855160
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_13.uasset",
+      "sha256": "ed2cb3ce6f2d26bddb91ad04e2f006804d1f8f45ee2f4575bd78945566ff2168",
+      "bytes": 2752775
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_14.uasset",
+      "sha256": "153620f1a2cfdbad1fd82f570ef6e63db8a65f30b903d85441544e1bc5a0fee6",
+      "bytes": 2840934
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Massing_V30/SM_Island02_Sector_15.uasset",
+      "sha256": "96538f49f731d00afb5bf9f6ac8ccd7c0863816d5c9beaee5a96ab9af44c35d8",
+      "bytes": 2964262
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V8/MI_Island02_Limestone.uasset",
+      "sha256": "565fa43f3381fd12fe63196bb8dabc6bcca7f485be05fc1898725541dd6e068f",
+      "bytes": 7492
+    },
+    {
+      "path": "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Surface_V8/MI_Island02_RockyRidge.uasset",
+      "sha256": "b502baf416f33893ed5b429bffb96e1ddc2bdd72789f75c5643b6523263f050f",
+      "bytes": 6538
+    }
+  ],
+  "replacement_plants": 822,
+  "archive_sha256": "9c3125dbfec80af16633f9f97940290098558c2fd119c401ec48785335130121",
+  "archive_members": 467,
+  "archive_inventory": [
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-apply-1-client.log",
+      "sha256": "a02a2e3cc6f4602caa775aca19196a9b8d66e83be1f86e1676065d0538b465ae",
+      "bytes": 995
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-apply-1-request.json",
+      "sha256": "3fc0bd76630e22bde97177f8d8ce96fe51477e2ce6315a8fca15677c5f204031",
+      "bytes": 268
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-apply-1-result.json",
+      "sha256": "0dffd1a7f171218b690ac1d1fcc7777403aaa9154443eac80b2b0234ffeab92c",
+      "bytes": 962
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-bind-1-client.log",
+      "sha256": "8c0d3e644110c68bdd11c12ccf49518ef7dc17e3389b2f444e5b6cb91b5bf76f",
+      "bytes": 585
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-bind-1-request.json",
+      "sha256": "90a2bfd79a23599ee7af4bfe904124564e89260e9c8706965099ec5622325843",
+      "bytes": 266
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-bind-1-result.json",
+      "sha256": "d84e35cdbc30dbc2950788598a37791d56145f02c29555fb5ccd508ecab1301e",
+      "bytes": 552
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-aerial-1-client.log",
+      "sha256": "0831997fc06389032f8db68357c32e1b771b1dbcbe0decdb6642bf47ca4c7a83",
+      "bytes": 358
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-aerial-1-request.json",
+      "sha256": "af6433d178031031863903fa69eb2f797bc9fab1014e0d65f63899514fe9612b",
+      "bytes": 280
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-aerial-1-result.json",
+      "sha256": "09c963072e0339e27b98ec281945e2af03d326499aa71abb96766a4450740c30",
+      "bytes": 325
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-close-1-client.log",
+      "sha256": "29ac015486ae01fd27ec202fe192203fab82daf36d298df5575112eebb2db615",
+      "bytes": 357
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-close-1-request.json",
+      "sha256": "cfaf21d7250f39675d69bb2481c6e0b9664c68f23ffc70a721c0e5258937850e",
+      "bytes": 278
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-close-1-result.json",
+      "sha256": "ece24e62fd7aa3d955b81b123d28242155c51843d6cdea69cde04cfc580979b0",
+      "bytes": 324
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-close-2-client.log",
+      "sha256": "2715fab94836c12841abb33ee198bf0833aaea1eb5fd1040d0c5f6060415c3a8",
+      "bytes": 357
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-close-2-request.json",
+      "sha256": "52c97076536d5af9e0126e237f29a989b1ec2371d2c8975b1bfad8c9cb29b7b0",
+      "bytes": 278
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-close-2-result.json",
+      "sha256": "7fa64e8dec4bcd655ab5c47f37945dc172d420592e1102d3321f93d93ea75a8b",
+      "bytes": 324
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-close-3-client.log",
+      "sha256": "6cf44073abe6297c63d9ddbd6b8d74fe5d62503b55de288d68de19fa80a6a907",
+      "bytes": 357
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-close-3-request.json",
+      "sha256": "8c6a95b6e83604b82e491090dd016c353741691421728f48c0933484cb6f5401",
+      "bytes": 278
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-close-3-result.json",
+      "sha256": "7fc3690bad3cb966e04d2d3a5da1bb143609041a23513407aed6255a89b86b15",
+      "bytes": 324
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-recover-1-client.log",
+      "sha256": "77b617d1fe28657d796ad626da2ebb43f75ba3832f9e445780ef2bffa5eed089",
+      "bytes": 2513
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-recover-1-request.json",
+      "sha256": "32915902b5fe6ecd599612eb1939cbabe828a87bdc2b1db6865867ab35ab9b66",
+      "bytes": 286
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-recover-1-result.json",
+      "sha256": "76ac228c4c97eb4d036c401f97893649e90a4398d0fa7660c61cc646a94d42e4",
+      "bytes": 2480
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-recovery-inspect-1-client.log",
+      "sha256": "10c6015eabb5f9bef91ca007fb934d4dbde2b676bfb5835e68e76b4fb04090b1",
+      "bytes": 2476
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-recovery-inspect-1-request.json",
+      "sha256": "6bedbb96ee4fe2293ae6270d2ae3e1362993feed2e7433c98a64e1697b3aafff",
+      "bytes": 295
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-cost-recovery-inspect-1-result.json",
+      "sha256": "2aa6307e33354c4b4c040013012e7c7c37713c3ea1030f8f2663784830fde683",
+      "bytes": 2443
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-geometry-check-1-client.log",
+      "sha256": "4990d77b6c3a2b1ad2d46af33b8b595407cf0142f390e99f20874d466e060fcf",
+      "bytes": 2811
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-geometry-check-1-request.json",
+      "sha256": "79ed2f84b968ba1b7a56ed844329d590e12405e8e96da329ce3eb6ce6503c315",
+      "bytes": 277
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-geometry-check-1-result.json",
+      "sha256": "ade039568f22d4864ed45b6247a4208531771dab9514242bc67c8b10f8ab10cc",
+      "bytes": 2778
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-inspect-1-client.log",
+      "sha256": "cbcb4a6809b01a86034a3c450a0181851df04e06269736f56508129e791546db",
+      "bytes": 12096
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-inspect-1-request.json",
+      "sha256": "442bbaf49437a4e23b67a13cc42b474bdd6011fb8cae1c7650bab3ef41b7548f",
+      "bytes": 272
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-inspect-1-result.json",
+      "sha256": "c31c25770b448646325d2c6c0742db80eb0a5df040dbf4975b2b75e3de2b0a67",
+      "bytes": 12063
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-restore-1-client.log",
+      "sha256": "10fcbff8097884f04086ec9511a51f29dfbae1f4bf62bca9171e48d8f2ae6d49",
+      "bytes": 909
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-restore-1-request.json",
+      "sha256": "1cbc863cdd6a8f07f6d66bdeb4cb86af948944877cf790dde49cfcca1503f22b",
+      "bytes": 272
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/aaa03-rim-v25-restore-1-result.json",
+      "sha256": "8334c87443dd26da7787d53f55a3c88f4ad7c779f2a128dcf7b1ce2f024ce74c",
+      "bytes": 876
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/close-client.log",
+      "sha256": "9c9b61464771bd9116336cdcab75b419795a59cd2e70262cd40fe49f3187dbaf",
+      "bytes": 356
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/closed-readback.json",
+      "sha256": "503b126fff02bb43572d4a81685af57f4d4ed48081ffe12c43c2105c339aca43",
+      "bytes": 129
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/cost-close-1-status-client.log",
+      "sha256": "bbeca33e0a160126c3301c6f0b6155fe166ed767c5edbe01f18bd0e2a9be1321",
+      "bytes": 357
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/cost-close-1-status-request.json",
+      "sha256": "6d7968549c99d8e9b21a79e9537918d87f21b6b2cc5e6c62def460f4d5f81b63",
+      "bytes": 279
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/cost-close-1-status-result.json",
+      "sha256": "90323a74b4542fbda284dbbf3a168c54acc4b8629427e1e1c7393ea4801afa25",
+      "bytes": 324
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/describe-client.log",
+      "sha256": "c61e74090621b7a985129cfd1337365aa716efe4a295bdc24415b4484acc0221",
+      "bytes": 751
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/describe-editor-client.log",
+      "sha256": "3576dea4d3c1b0ac0e026b75fa5cc1c429fce0e39653dae32a4cb1ea1d6fdad3",
+      "bytes": 22924
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/describe-editor-request.json",
+      "sha256": "c96443f0f57e994c8565883c3d2d5de40a50bb4188868597d8c4e47498941a71",
+      "bytes": 114
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/describe-editor-result.json",
+      "sha256": "d479809de797e90767cbfd8d2702fd3ecc6003fcc5735b05868e5f99188a56d1",
+      "bytes": 22891
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/describe-request.json",
+      "sha256": "1dbd50d67fd3b3516f68b3b3f765c0a0ebb60e4ed690e22f85171aa0b115d788",
+      "bytes": 126
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/describe-result.json",
+      "sha256": "587003ead45ae6464d1532f49370e69ba15629255854217a9bbc903770b02d47",
+      "bytes": 718
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/editor-process.json",
+      "sha256": "d4c8997435e3b9a1336f17f5e396daa0bb11a64c66b38d81916b095fe43ee053",
+      "bytes": 867
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/editor.log",
+      "sha256": "5b20e2458821df37c9890423b7e98512114144ea7929ed7e4071edeb99e5ff99",
+      "bytes": 531174
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/invoke.py",
+      "sha256": "d2559d59410019cb4d8c563e06c6c348886bb4efad16c6531a4ac1b74aec04fb",
+      "bytes": 1551
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/native-pilot-before-cost-fix.py",
+      "sha256": "c2aceab12e8a40715020c97da72267748d7dbcde827094315167e0696445b3ed",
+      "bytes": 5153
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/tools-client.log",
+      "sha256": "cddfb8120695a431ff6611d62e19563e8bebce96feea92fd21c6d4b4dfd30f5c",
+      "bytes": 13447
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/tools-request.json",
+      "sha256": "6856a0dd131950a3913e7599327bd9473eb2b5a4cd6bb6c60b6ea2e195cb6ae8",
+      "bytes": 53
+    },
+    {
+      "path": "aaa03-outcrop-qualification-1/tools-result.json",
+      "sha256": "3b3ad96e57612a13b0d7bfdc15e01cf914183862f0e98ec01c690c79cbd58461",
+      "bytes": 13414
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/audit-terrain-client.log",
+      "sha256": "734fab4402931f5ecc3b74b514409438cee9494d18ffd33a99f50b2870d79d02",
+      "bytes": 1632
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/audit-terrain-input.json",
+      "sha256": "0caeb5ed0dcc0d1db18b73cca9ccb0773c01bedb9eb118a95740109034814254",
+      "bytes": 250
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/audit-terrain-request.json",
+      "sha256": "0caeb5ed0dcc0d1db18b73cca9ccb0773c01bedb9eb118a95740109034814254",
+      "bytes": 250
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/audit-terrain-result.json",
+      "sha256": "61c1590b58d653d29e291f956a5fdf1ab2c85e1179ab7c773e0b0738efd410b4",
+      "bytes": 856
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/author-canopy-client.log",
+      "sha256": "633a808a2ef75a15d26d495fb31b5a4140dc2ed734f3abd0d9b25dfc71a8f872",
+      "bytes": 1522
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/author-canopy-input.json",
+      "sha256": "626af1766934428eeed64783f9c49c4411646dfa256c3da77601f92d6e76c43d",
+      "bytes": 260
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/author-canopy-request.json",
+      "sha256": "626af1766934428eeed64783f9c49c4411646dfa256c3da77601f92d6e76c43d",
+      "bytes": 260
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/author-canopy-result.json",
+      "sha256": "ef43d1361929c9df7e9851e9cdf06370cebcab020609472836fbb94ff1a3d346",
+      "bytes": 746
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/author-terrain-client.log",
+      "sha256": "0b56e2d25df6a288d3baac474c3877d7111adec89258a4745e2e0a02edbb005e",
+      "bytes": 2290
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/author-terrain-input.json",
+      "sha256": "1656af2a675cfe2c3952fedd2e835331715eae1fb5a4c12181773ab021509b68",
+      "bytes": 261
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/author-terrain-request.json",
+      "sha256": "1656af2a675cfe2c3952fedd2e835331715eae1fb5a4c12181773ab021509b68",
+      "bytes": 261
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/author-terrain-result.json",
+      "sha256": "f954f2d4be073ba48b976c1a5527cd3009b8f59f420853eff38b48c8e0890344",
+      "bytes": 1514
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/closed.json",
+      "sha256": "d9ed41f62dc78af3981e1f89ff20a8e4508a235284112f148e44d4e48f2f05e3",
+      "bytes": 66
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/handoff-client.log",
+      "sha256": "a88c76b078be08c68da9a4830169c01ab33a19ecea3d18699969c67717fa35f2",
+      "bytes": 1595
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/handoff-input.json",
+      "sha256": "ff0dd4ec07233fe6d20074925b3f4d1d99e778ccb4ee25e0e5cd51861e41eb9b",
+      "bytes": 618
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/handoff-request.json",
+      "sha256": "773fbbf8785b9863e649ce93eb67535e83f351020a335a3226a1e17d8fd20fc9",
+      "bytes": 620
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/handoff-result.json",
+      "sha256": "bff75293e295086618f5dddd697c3c81d41174e75467f56db68779b01b2e0b97",
+      "bytes": 819
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/inspect-client.log",
+      "sha256": "c224f2e3e4a133043b5127bad2d637cfc9533797d5f840ebb2e6cd8d3db0acbb",
+      "bytes": 1270
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/inspect-input.json",
+      "sha256": "0997a8adac511b6bccc10a3ebc895479fcb430ddb58090d28fcf516afffba842",
+      "bytes": 226
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/inspect-request.json",
+      "sha256": "0997a8adac511b6bccc10a3ebc895479fcb430ddb58090d28fcf516afffba842",
+      "bytes": 226
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/inspect-result.json",
+      "sha256": "3026e440d04d1ad0a1aa802dc78e0d38a559e4caf5dffeceab7bba14b723906a",
+      "bytes": 494
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/invoke.py",
+      "sha256": "b4129307ec8404e75d022bbf03fcaeb208bd396346d0e5dae89c65e06ef8b343",
+      "bytes": 1249
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/open-qualified-client.log",
+      "sha256": "b37b99d5aa6f898d0d900321902b5d5512823afd0f97dab8e37b9271d4bb903b",
+      "bytes": 1416
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/open-qualified-input.json",
+      "sha256": "98114e990fe0581a4f88456cf7e2fc79d95cf63d046f8a0c2cf31ffa86a65657",
+      "bytes": 552
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/open-qualified-request.json",
+      "sha256": "98114e990fe0581a4f88456cf7e2fc79d95cf63d046f8a0c2cf31ffa86a65657",
+      "bytes": 552
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/open-qualified-result.json",
+      "sha256": "cf24437a5863d7455a2f2934cfbdaf595887ed63b38484364eb986050e97ca4c",
+      "bytes": 640
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/prepare-canopy21.py",
+      "sha256": "091dbe0bf6cc975ae31af0222efe4f26293fb37be98ac95ec113b5043955f38e",
+      "bytes": 1884
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/prepare-handoff.py",
+      "sha256": "8d14e40cc7a9328b82ebef244a09853c9cbc0ecc6cf3b287b35b0047894faf04",
+      "bytes": 723
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/tools-client.log",
+      "sha256": "8af1aacda069aa14e373da54aa3f719fb8f061eca78c468bcc7615ce6d594743",
+      "bytes": 27954
+    },
+    {
+      "path": "aaa03-outcrop-integration-source-1/tools-result.json",
+      "sha256": "fc940be5b9bf55386020fe906d7733c09d2518b15af93ad6677ab19e0c0634c3",
+      "bytes": 27340
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-apply-1-client.log",
+      "sha256": "7c81101df856eafcd3bdc9a03120582fc5f6f07cee065fb102f78a2ef2f5220c",
+      "bytes": 454
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-apply-1-request.json",
+      "sha256": "2305c33e0bfc869c0830250303ea8d56b8f1a0910526291fef949cb9fa49366f",
+      "bytes": 264
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-apply-1-result.json",
+      "sha256": "0611fe69600413f22812a796f44f122f1636fdbf414e4bdc633838ed53a9ca54",
+      "bytes": 421
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-check-1-client.log",
+      "sha256": "e3df58a86cdbe2151528ada82cd4569598972948235994e37382517e3011bbc6",
+      "bytes": 9043
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-check-1-request.json",
+      "sha256": "afcc5e414db4186f5e887369de095dca1cea00a02c9872456d6903ffd86aa3a6",
+      "bytes": 264
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-check-1-result.json",
+      "sha256": "4d4fdb579c0aa30e36b769bd563afb6912bc642a404b0ec7532787bb4ef98777",
+      "bytes": 9010
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-import-1-client.log",
+      "sha256": "ff1817fde22a9da5e113285ebf3d89ea5e41f686e92845dcaac1af504222553d",
+      "bytes": 6859
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-import-1-request.json",
+      "sha256": "82d3a01028426d2526af1fade0cbd4ec6d6a702c99f8cf7c7448ba92ca445361",
+      "bytes": 266
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-import-1-result.json",
+      "sha256": "75d10856e6355316e752fcc00d698629ad3f369658727c2253941f52bcd65e0a",
+      "bytes": 6826
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-inspect-1-client.log",
+      "sha256": "b2c6c113ba3b766a1e560e75c5a8b884dcb5c4b0816f8bec47b42cdbb977d167",
+      "bytes": 5502
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-inspect-1-request.json",
+      "sha256": "ecd2aeac47ae149c2417c88018306cbe2cc653297a2383cfafe95ae68449e574",
+      "bytes": 268
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-inspect-1-result.json",
+      "sha256": "2daa1a17abe17ecba4c990ab2940b1aa8fdd2343bf46f23ce07c2b91cf37a42f",
+      "bytes": 5469
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-save-1-client.log",
+      "sha256": "3a545d0e31132eba2111585c3ca4db3a408e6845e4abc63f6fb8ca833efb13f8",
+      "bytes": 1552
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-save-1-request.json",
+      "sha256": "78c86028d81b1199222a1ce7b1f0e7c47bdac7625b0f63d5f317cec8820603df",
+      "bytes": 262
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-save-1-result.json",
+      "sha256": "4e6c3d71ce161d1b7263a678551697e7a048138ab03e6749a18bd96d3692fb22",
+      "bytes": 1519
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-surface-inspect-1-client.log",
+      "sha256": "71c1bdebe1643b427679d6588243f7d9cb2856a41da0cbe021ed1747e921cdb2",
+      "bytes": 466
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-surface-inspect-1-request.json",
+      "sha256": "70483bc43d8cb5247eae97b6de17cd2f0e58817473303d3145ca24f334ec70cc",
+      "bytes": 284
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-surface-inspect-1-result.json",
+      "sha256": "ce9ac15ae8b946bd84a5fbfbbb0ee65f17651da043e7d6679704dd9a16b2aad1",
+      "bytes": 433
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-surface-prepare-1-client.log",
+      "sha256": "635ec933f73222ff52ec2b12595492ff3b600ffc793d71ca28678e108deb70f3",
+      "bytes": 619
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-surface-prepare-1-request.json",
+      "sha256": "3f245d9984d4b8f85f64d851c62940a763c60122563a512b4f1cccdaaac82660",
+      "bytes": 284
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/aaa03-v30-surface-prepare-1-result.json",
+      "sha256": "fd12867613b8ad83cccedb3859a9782978c5a3ed19288cdea73e2935b1462b69",
+      "bytes": 586
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/bathymetry-equivalence-config.json",
+      "sha256": "5a56ec7ec74f249864f33249e3891ba00f66a880414d10e24d830b0a75fee613",
+      "bytes": 2477
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/close-client.log",
+      "sha256": "9e572d14fb158dbc0413b635d15c8f4c902724015f5b9ec10331d855cdc96787",
+      "bytes": 351
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/closed-readback.json",
+      "sha256": "fd23e2a5bcafe3f871ddcd5782fbd1af50e323364057f190da980cae64bc2296",
+      "bytes": 125
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/compare-bathymetry.py",
+      "sha256": "f6d31f10d48f4a8d55855dea5e26c9cd5e98919dea7d6b7ce7a2beecc13e4c21",
+      "bytes": 1328
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/describe-client.log",
+      "sha256": "c61e74090621b7a985129cfd1337365aa716efe4a295bdc24415b4484acc0221",
+      "bytes": 751
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/describe-request.json",
+      "sha256": "1dbd50d67fd3b3516f68b3b3f765c0a0ebb60e4ed690e22f85171aa0b115d788",
+      "bytes": 126
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/describe-result.json",
+      "sha256": "587003ead45ae6464d1532f49370e69ba15629255854217a9bbc903770b02d47",
+      "bytes": 718
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/editor-process.json",
+      "sha256": "468476d509f24918e2a9da94b1200539b436000c4b0406dd62e1a357f62fa699",
+      "bytes": 864
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/editor.log",
+      "sha256": "694498242ac5f93c727e36187220eb307b70996fb039d1d21e7a526b07f4ed30",
+      "bytes": 545124
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/finish-docs.py",
+      "sha256": "699a25f6923801f1f786255f12e68b4a6f7b4f7069280be63e2ec48dc0b17b5d",
+      "bytes": 9491
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/invoke.py",
+      "sha256": "12174a63e2eb8dc9ee616e6c06399c0d235aa2281b3357e3c7b220537640fb29",
+      "bytes": 1557
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/prepare-checkpoint.py",
+      "sha256": "bb56922fe2b4d95fade426611cfb0f2953e35cad5ab5bfe5c5ecd14e8b470072",
+      "bytes": 799
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/prepare-depth.py",
+      "sha256": "36c8b288c786a46b4740bb03fec3867920b2bc24b5ccc0bc1c58106351f96537",
+      "bytes": 1079
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/prepare-native.py",
+      "sha256": "f8cc78471615af991cd08aa35f73a121cdb94d9d4336ad563532d82f368429e3",
+      "bytes": 5584
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/prepare-source.py",
+      "sha256": "3ebde1f5956e94e9e98fd4edceb281a923f4321a466dd7955ecbdc73506c79d9",
+      "bytes": 2150
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/RETENTION.json",
+      "sha256": "934a0b4b0b3274d604cf1cdbf6932fc0bf2d80c665c01e6a3afa5e6561bdc412",
+      "bytes": 371
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/tools-client.log",
+      "sha256": "1d9ea43c7baffc7a4648c352adf639e5cb2262956e4bfb86731fc274a5b01a85",
+      "bytes": 7949
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/tools-ready-client.log",
+      "sha256": "84114d3f7a6a558f1b8c0098d7a8579a6709fdf06ea2d1b60cdbfc83c0e03ab7",
+      "bytes": 13447
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/tools-ready-request.json",
+      "sha256": "6856a0dd131950a3913e7599327bd9473eb2b5a4cd6bb6c60b6ea2e195cb6ae8",
+      "bytes": 53
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/tools-ready-result.json",
+      "sha256": "cca646d81a9007ae911875cbb4768d1d8f99a945310376d98a116a1829f59e5d",
+      "bytes": 13414
+    },
+    {
+      "path": "aaa03-outcrop-integration-1/tools-request.json",
+      "sha256": "6856a0dd131950a3913e7599327bd9473eb2b5a4cd6bb6c60b6ea2e195cb6ae8",
+      "bytes": 53
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-aerial-1-client.log",
+      "sha256": "f3866978c0308ee66f7e4a67bb84f1df6def5f3c589fdd0e1c742fbed0a4ea52",
+      "bytes": 922
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-aerial-1-request.json",
+      "sha256": "a53b44efeaec58c1168ac9906f151e30f01c09c6c283a660a169805e0288e251",
+      "bytes": 277
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-aerial-1-result.json",
+      "sha256": "dfde18e25775c02b8300b181093c8d5b676442edaac3eef94538f9ba0c476b46",
+      "bytes": 889
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-arch-1-client.log",
+      "sha256": "75caa437d0c64b9c80b5af216d80f757cff1261ea39532950e9aac4018c1cb0e",
+      "bytes": 915
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-arch-1-request.json",
+      "sha256": "4641ed6bf351c347c6e9f66e1b9949173fc0ca199d0caba7776affd1792b562f",
+      "bytes": 273
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-arch-1-result.json",
+      "sha256": "ca0072d328959a9fd9bbec1bef04508cc93c2eea69be7e9e27f3af9dd3eeb8a2",
+      "bytes": 882
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-audit-1-client.log",
+      "sha256": "e42c60f839c160738831b8261829b79a2897831aea7740d86a2e4c8dd4186666",
+      "bytes": 5608
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-audit-1-request.json",
+      "sha256": "576d37cf58c4884ac3bb5e45c3c95be9915c3ea374add4c6ae2fc0fd560f2ee6",
+      "bytes": 270
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-audit-1-result.json",
+      "sha256": "b91c3f88728e96830e957262edbdd1aedf3e5c3ea87657539d9a18216686bbf7",
+      "bytes": 5575
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-inner-1-client.log",
+      "sha256": "16f4addf6acaa414d838c4f38a1696403f5b209d55df3c7db60053cf88be4f52",
+      "bytes": 914
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-inner-1-request.json",
+      "sha256": "65f9ed26c1a2f1f79a436bda2e0dd5a2632659e4b6d662aa129a168e22637fa5",
+      "bytes": 275
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/aaa03-v30-fresh-inner-1-result.json",
+      "sha256": "c1dc8853209257310de158ee12d5a9cb1d61a4f71d6ed816ad77c4d033baf408",
+      "bytes": 881
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/close-client.log",
+      "sha256": "d0376c64992abfd0af30e178704b972bc6ee58d2e91f8a0ba1ecb6fe69f48a00",
+      "bytes": 357
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/closed-readback.json",
+      "sha256": "4605f24c14b496e3c0c69bf36679658390be0fe62b654b91e9e78cb17414c9f8",
+      "bytes": 131
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/describe-client.log",
+      "sha256": "c61e74090621b7a985129cfd1337365aa716efe4a295bdc24415b4484acc0221",
+      "bytes": 751
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/describe-request.json",
+      "sha256": "1dbd50d67fd3b3516f68b3b3f765c0a0ebb60e4ed690e22f85171aa0b115d788",
+      "bytes": 126
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/describe-result.json",
+      "sha256": "587003ead45ae6464d1532f49370e69ba15629255854217a9bbc903770b02d47",
+      "bytes": 718
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/editor-process.json",
+      "sha256": "3981e5c282905a901fccca5f5c6fb8eccc8745f6ceed1ae0c21ba72a833ae797",
+      "bytes": 870
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/editor.log",
+      "sha256": "aa314fb011a3e5c45a2b1c84f8b6d7f4097e23a46b0bded022ca8a59aaee142c",
+      "bytes": 387354
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/invoke.py",
+      "sha256": "12174a63e2eb8dc9ee616e6c06399c0d235aa2281b3357e3c7b220537640fb29",
+      "bytes": 1557
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/tools-client.log",
+      "sha256": "1d9ea43c7baffc7a4648c352adf639e5cb2262956e4bfb86731fc274a5b01a85",
+      "bytes": 7949
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/tools-ready-client.log",
+      "sha256": "c64e3245b847b89ae5aab3a0b15e397e469f3dde1d4bc562a837070778308937",
+      "bytes": 13447
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/tools-ready-request.json",
+      "sha256": "6856a0dd131950a3913e7599327bd9473eb2b5a4cd6bb6c60b6ea2e195cb6ae8",
+      "bytes": 53
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/tools-ready-result.json",
+      "sha256": "477069e8257f25df5ecfac4012188cd68bb349987a80ee4343fd4e80ab33d7ab",
+      "bytes": 13414
+    },
+    {
+      "path": "aaa03-outcrop-integration-fresh-1/tools-request.json",
+      "sha256": "6856a0dd131950a3913e7599327bd9473eb2b5a4cd6bb6c60b6ea2e195cb6ae8",
+      "bytes": 53
+    },
+    {
+      "path": "native/aaa03-rim-v25-apply-1/packages-before.json",
+      "sha256": "1e286d68fb2c121e57f44a07384734fcdc3cd234a7d05845be733c6587a76005",
+      "bytes": 334037
+    },
+    {
+      "path": "native/aaa03-rim-v25-apply-1/result.json",
+      "sha256": "6a7adaf05cec8bd335f1e52ef1d24d4e0c7ba905e1edfe9959bf24d04edea94f",
+      "bytes": 1046
+    },
+    {
+      "path": "native/aaa03-rim-v25-apply-1/world-before.json.gz",
+      "sha256": "bbcd08d63522a180e0844935049fb8e3474ca2c1d762300a3466cadb22d44db2",
+      "bytes": 2029147
+    },
+    {
+      "path": "native/aaa03-rim-v25-apply-1/world-preview.json.gz",
+      "sha256": "bd365f6641c95c2fa00d2aa3b316e35b90bea8cc95a1f050f971bad795a2ac45",
+      "bytes": 2029192
+    },
+    {
+      "path": "native/aaa03-rim-v25-bind-1/result.json",
+      "sha256": "1a9ee36f26706a9188e9b970764fdea2b36a22056f3f6a9c04c56b3e7f696629",
+      "bytes": 381
+    },
+    {
+      "path": "native/aaa03-rim-v25-bind-1/world-qualified-preview.json.gz",
+      "sha256": "9a7877b5b17ed937f2e309a3d171ebca2e208d7cceb23522ac9944bc48e309d7",
+      "bytes": 2029205
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-aerial-1/aaa03-rim-v25-cost-aerial-1-0.csv",
+      "sha256": "fe054d31fea4304ccb05c860f3309a3deaf6f39eed8fc31ff811cad194fec954",
+      "bytes": 367164
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-aerial-1/aaa03-rim-v25-cost-aerial-1-1.csv",
+      "sha256": "031888cab07bd08b8a33dec20526aaadad1daf99c914a1ba6d874a847ad67f4b",
+      "bytes": 366871
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-aerial-1/aaa03-rim-v25-cost-aerial-1-2.csv",
+      "sha256": "9990abb83f982ef2a1e97286074b048d1be23ad8eef3626af5e2aaa242665dc6",
+      "bytes": 367059
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-aerial-1/aaa03-rim-v25-cost-aerial-1-3.csv",
+      "sha256": "6aaa9408832ec1e6d82b399b1c023ce59aef29c5561be733cd56ac18ea0308d1",
+      "bytes": 367118
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-aerial-1/aaa03-rim-v25-cost-aerial-1-4.csv",
+      "sha256": "c580a493126d419588f434d65bbb477eaa238f96c3f3124fbb04f1f193cb6bcd",
+      "bytes": 367118
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-aerial-1/aaa03-rim-v25-cost-aerial-1-5.csv",
+      "sha256": "02437f5b995531b734f7eb61701bfccf84654f57debff94d6f622aa85d65c80d",
+      "bytes": 367110
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-aerial-1/result.json",
+      "sha256": "f0cffa828c2081d69d90d0ac703011bff7a8c1ab6a1162f55cfafa9acf73fe24",
+      "bytes": 566385
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-aerial-1/world-after.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-aerial-1/world-before.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-1/aaa03-rim-v25-cost-close-1-0.csv",
+      "sha256": "c5851873c612b5ae4915bb2defc09b2dc2511cf597988d9cb7ce7f5d4d78bef3",
+      "bytes": 367946
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-1/result.json",
+      "sha256": "68c1132e1f6ee197e0a077094cd91f41f1671b74f4ac8b936a56261086804d0a",
+      "bytes": 89486
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-1/world-after.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-1/world-before.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-2/result.json",
+      "sha256": "0f2e4f91406004aa285fd5c05932a777dc50e0d93aaeb91c06dc7a6fbd20d545",
+      "bytes": 5368
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-2/world-before.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-3/aaa03-rim-v25-cost-close-3-0.csv",
+      "sha256": "81e08907f5311daaac3dd44c637b827eb07b8f8c3891375ab369526ee7daa67e",
+      "bytes": 367963
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-3/aaa03-rim-v25-cost-close-3-1.csv",
+      "sha256": "d550fae06e751bd1cc2299929f67c3a9f4fe02b80236a022b498494ddeb1184b",
+      "bytes": 366286
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-3/aaa03-rim-v25-cost-close-3-2.csv",
+      "sha256": "78472cf3d37f79956b852e19e87e3497a2fa68be697fb15c734145c5bec74b91",
+      "bytes": 366171
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-3/aaa03-rim-v25-cost-close-3-3.csv",
+      "sha256": "64f66a355249300cf54aa2fdf6f0ac01ed046af0f938662d1b19ad12e972341e",
+      "bytes": 366887
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-3/aaa03-rim-v25-cost-close-3-4.csv",
+      "sha256": "2bb747fb9cf189e952d2ff643eaa8fd3dbd523694120bacfca84c96d0fdde91e",
+      "bytes": 365829
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-3/aaa03-rim-v25-cost-close-3-5.csv",
+      "sha256": "b2c74bba231e462d5f41c4178edb8185d1a3d6f80499d3c2890af0dd10a3cf45",
+      "bytes": 366660
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-3/result.json",
+      "sha256": "7282328effdec0787b8a6d1cf7673f8558b1bbc67a775a39ae3c7dbcd59d2f47",
+      "bytes": 538283
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-3/world-after.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-close-3/world-before.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-recover-1/result.json",
+      "sha256": "6f829b4fa5326e4731754daa5b516c46e90110d4c50dc315b77169235a0e5916",
+      "bytes": 2440
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-recover-1/world-after.json.gz",
+      "sha256": "30c13f957eff1baab1a24c90539df4bc28481a1d9a48ee7c8d81da607f039ce3",
+      "bytes": 2029205
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-recover-1/world-before.json.gz",
+      "sha256": "cf8ff52a12aade1c3dace3f922cd2886cb445c22913be8e2905dc95dc3c51653",
+      "bytes": 2029211
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-recovery-inspect-1/result.json",
+      "sha256": "4735425641267fcc3b42b465bb6f317c1b30da8ef2f6ff290660e14cc4c29d60",
+      "bytes": 2406
+    },
+    {
+      "path": "native/aaa03-rim-v25-cost-recovery-inspect-1/world-before.json.gz",
+      "sha256": "954874b73ce6c40dd2f5cbf4d2ccf402dbf8f963607b09e185ae7e888d73a843",
+      "bytes": 2029211
+    },
+    {
+      "path": "native/aaa03-rim-v25-geometry-check-1/canopy-verification.json",
+      "sha256": "31c745c8f5c99cf0feaf5f9123081bcae0a80dd0da5626b20c0c74f126080682",
+      "bytes": 373410
+    },
+    {
+      "path": "native/aaa03-rim-v25-geometry-check-1/cliff-contacts.json",
+      "sha256": "4b5330dfb2b279bb6142c74eb77199e34eb12d311034e8a2328273d3eb755f29",
+      "bytes": 352320
+    },
+    {
+      "path": "native/aaa03-rim-v25-geometry-check-1/jetty-verification.json",
+      "sha256": "0fc54003b301b2e67336bed26ba2dfa80d090fdde405f2ea568eed657e6702fd",
+      "bytes": 49466
+    },
+    {
+      "path": "native/aaa03-rim-v25-geometry-check-1/result.json",
+      "sha256": "45f5a947ca14d6818f7275ebfe74083138670edb3173338bb428b7bcb0f95439",
+      "bytes": 3469
+    },
+    {
+      "path": "native/aaa03-rim-v25-geometry-check-1/route-sweeps.json",
+      "sha256": "79d409a3d02e88bd393529c175a6383a7703571384af14ac1a96093deecb86fb",
+      "bytes": 1706
+    },
+    {
+      "path": "native/aaa03-rim-v25-inspect-1/candidate-graph.json",
+      "sha256": "53d3d7a117274d4ca20211ee8c2b309c8d22dafbf71fcf1c0923f8450e5f4322",
+      "bytes": 210736
+    },
+    {
+      "path": "native/aaa03-rim-v25-inspect-1/canopy-verification.json",
+      "sha256": "71d91b975e6245ef0ba0bd5e02eee741755112d492f1025df82452e30698683d",
+      "bytes": 373408
+    },
+    {
+      "path": "native/aaa03-rim-v25-inspect-1/ground-bindings.json",
+      "sha256": "2ac10ded93ca50b27147f441d3e31ba5f957722427ba6883edd5d3d29b49787c",
+      "bytes": 6108
+    },
+    {
+      "path": "native/aaa03-rim-v25-inspect-1/result.json",
+      "sha256": "e1ebb98ceec9326fde6fb32faca3c60a7ba4965a9ed846e2d2c0ea928b7be08e",
+      "bytes": 14231
+    },
+    {
+      "path": "native/aaa03-rim-v25-inspect-1/world-before.json",
+      "sha256": "264b564c5b366214602faea20beaef6c449bc33f5b1dcec2ff9a1e1156de68d4",
+      "bytes": 11960107
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/capture-times.json",
+      "sha256": "1997e37d76c773bfe8b7b696befa95b453c1ee84c2b3e2ee1cd4f428ef6f6000",
+      "bytes": 12965
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-000.json",
+      "sha256": "9cf8ba432833062c92e362c45f4fe6e5d766e3ddd042df5f0e0e1af9340188fa",
+      "bytes": 422
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-000.png",
+      "sha256": "594d7a7cb0fc404b58f153a1971d42f0add4bbb075233f6bc58ca6beb1aa5fd4",
+      "bytes": 3002752
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-001.json",
+      "sha256": "0e27c6a8e76afb1d4ccac04a905634b2fc545962e4f51187fcc08cad8ae283c2",
+      "bytes": 400
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-001.png",
+      "sha256": "be14dd1837c48ae53d7ba25e91f0a3f9bbd76c572397a89d0db22d9eeec84528",
+      "bytes": 3015179
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-002.json",
+      "sha256": "7033d2db3a5e23725fb5de0a4884eb5d1b960698c7dcb0f0fd8a47864a11ae76",
+      "bytes": 416
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-002.png",
+      "sha256": "fab80a78694676bca1ff60fc774955e87b1732c7ea4148fa5ff677bfb883e790",
+      "bytes": 3027360
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-003.json",
+      "sha256": "d6d1e080b34f3d83a9fa856b7327dd4c3947bf454724479174a0e6ae03ac8882",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-003.png",
+      "sha256": "054bb4c38db6ee193f8a764a77a213f2402fb9c6c58da28d2aeb85a3ab85bd46",
+      "bytes": 3035417
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-004.json",
+      "sha256": "debd4878f58ce4acfa67a81d36915b14ebea1c081f70a182017d8b2e1e55fa0a",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-004.png",
+      "sha256": "7641ef403f0d342db82a3f90619b953f9e51e927c6efaf6d5b70de3b98d49fb1",
+      "bytes": 3041724
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-005.json",
+      "sha256": "08e87beaa782c1c55a26a55a2cb520cbeb228f1cf579cb6c7f68a406debcfe4e",
+      "bytes": 400
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-005.png",
+      "sha256": "9bb83002b9e43d5522ebd97e6ed78317af29b54ebed432a3c5f7f0b979e20b7a",
+      "bytes": 3046884
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-006.json",
+      "sha256": "9d6974d26d061cf9670bbb07daf45931f1e634303ffa7b75bc2a15dd14578edf",
+      "bytes": 400
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-006.png",
+      "sha256": "635a24b1b892c58f2a0d30b6914afa679ff690d83019de5d2000d42dbbf6a317",
+      "bytes": 3053148
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-007.json",
+      "sha256": "e8d358209d676c8a529f83f1541ee2850a37b62c7e46bad043c03c386507304c",
+      "bytes": 399
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-007.png",
+      "sha256": "a4d2db462176f4bc8f8da06ea40dd47c98f5cc5fecd3e0234d15ef15a78b1121",
+      "bytes": 3054657
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-008.json",
+      "sha256": "9230ee853390a33e59cadd8cc996404ec6be352e9c6870eb5038856edf9b0754",
+      "bytes": 396
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-008.png",
+      "sha256": "1abc7aa4ecdcaca13421cdc420af15d110bc0ef22e75a447b76a2e0e3351e42e",
+      "bytes": 3052402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-009.json",
+      "sha256": "e03b61864037a98a1b2f434509dc52bfadbf2d4a2107458308411f6873298b59",
+      "bytes": 422
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-009.png",
+      "sha256": "15241ef9177b286e7aae8db9830a6447e29214b08972ed019d1eaeec451e6431",
+      "bytes": 3046585
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-010.json",
+      "sha256": "94f7cc90d7fd7978fe6f5cb493196d98b0e19bced5c320bf5389a8b552f31ac2",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-010.png",
+      "sha256": "4b639c4143fdcc7414d1ae56cb593737df1a6c977c775ae31038ade2b283bb57",
+      "bytes": 3037709
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-011.json",
+      "sha256": "49f883964238a9be2b0139b33c79313dc8bb381c00260a38bd7eb5eb44d6504c",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-011.png",
+      "sha256": "2f780fce081f45e54d12af5093792342dc2f1f3479cf1b2b74e53635838f41ea",
+      "bytes": 3029478
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-012.json",
+      "sha256": "e7785024823f188267186ce0d24c5a95eb3fa7accc1700e4a7d4ec8d8f0ab953",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-012.png",
+      "sha256": "1c42577e793e95c7859ec9779e4b2673b545de65a5a07f2a5f0729b505fd7bc8",
+      "bytes": 3018463
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-013.json",
+      "sha256": "79341da37e3da7fbba6d2ac3d7086c601c060ebe055171eea90df408c4c50de6",
+      "bytes": 420
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-013.png",
+      "sha256": "1eef3084b1a68b68019d4e43800dde6084e4744f0ab8653e1f6f3964cd66428b",
+      "bytes": 3008638
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-014.json",
+      "sha256": "06120be08976fcc4251f85a5fd851c4ce499de3ce6bfbf9657b03970d22000b9",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-014.png",
+      "sha256": "7be6305bea0be6e4bd5557ae3b0b3e40e81487303c66cad995368734ccba6abc",
+      "bytes": 3000137
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-015.json",
+      "sha256": "6274bf1c005a18662e778b4d49760f66780789893fe769b5efed55453df91472",
+      "bytes": 420
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-015.png",
+      "sha256": "04df7833ad2d8a97c499a968a34b9e21178845667926bbdb559a1d2d3911624f",
+      "bytes": 2988797
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-016.json",
+      "sha256": "f47cbe80ddb29b94b95339ea2c0ef5bd5debd607c0c16ee417a6f669275767f4",
+      "bytes": 399
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-016.png",
+      "sha256": "1dd729cb5d162d7442a98105fe414350fd78a8d819cda675e0485621113f371a",
+      "bytes": 2975902
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-017.json",
+      "sha256": "4f474d35e4dc3b9402f51406aa0df059351cbe176d66c757889d2a0be26ebeba",
+      "bytes": 400
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-017.png",
+      "sha256": "c0b99937426f87a97146f1eba3dfd2f3e7b7d8b953c75d00b2a3985fb87c1b13",
+      "bytes": 2970513
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-018.json",
+      "sha256": "d8d9339243f9d535da174ba21e8f511a54014971ee4785f2f7d48bccc1961d74",
+      "bytes": 419
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-018.png",
+      "sha256": "2568b45f873be151b9e25e1c994ca22cf3156e101bd4acb20cb39aca2e65dd33",
+      "bytes": 2964861
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-019.json",
+      "sha256": "009974657f7793868e55fe8eff77bd43e393f142af59ea0d7c97f0bafa885c6c",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-019.png",
+      "sha256": "e139bb04bdab425c3c5b2cae3fd22cb7e53a9d5232467ed670f19b3784ffd0cf",
+      "bytes": 2959145
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-020.json",
+      "sha256": "fc9ed0d41f5cd439be0f88918e59f52876a4d001603037cc2e65d1f8a0c2e6ae",
+      "bytes": 410
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-020.png",
+      "sha256": "de84ed321b5b647191c551c32972996f32a73aa09d7d7e39e938188047d576b6",
+      "bytes": 2951492
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-021.json",
+      "sha256": "0883452ac44fc713c4192201540cc7ee6766ae38bc817fe3f3a84f15a66bc654",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-021.png",
+      "sha256": "c663c292644e705472e7c9730e17e9292bb698b9a75815bb5d25961c94fad51a",
+      "bytes": 2946969
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-022.json",
+      "sha256": "9c1e9a41c74574bba8aa21f0081a81eddac4e2f6b649380897b69c38e23e34e4",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-022.png",
+      "sha256": "e57cf3768b7553ab12468bce76a754005e14f6defa0185e587074ff9b84dd04e",
+      "bytes": 2939925
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-023.json",
+      "sha256": "867ba178c2a1555249b163e5c92d54716755891bc8208f6c708059293ea9c655",
+      "bytes": 399
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-023.png",
+      "sha256": "70aa84c48d1592d96e27d273be0bd9c8eab0f631ecb591928afeda1fb24629cc",
+      "bytes": 2936860
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-024.json",
+      "sha256": "82bdccddd3af919d000c9f973f036c8102904c073f84b5fb8c99a00a43809265",
+      "bytes": 400
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-024.png",
+      "sha256": "e04f6aa6a2c8b79657d750d3c8ee6340d2b94a6221a78d6bbae0cec919af773f",
+      "bytes": 2938961
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-025.json",
+      "sha256": "6edca1cafb7d36ca023078b857794252f28e9d11c7b08b13b3e31de482d9c8b8",
+      "bytes": 398
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-025.png",
+      "sha256": "3c95799cf898b1b3642f9e9a3acd12e88da872cf6fc54ba5e7f84a8139ceec41",
+      "bytes": 2933333
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-026.json",
+      "sha256": "55a6ed5bb5c12fe7757def5d2b3f6163844b6b0522a946f57747f360ff1f59c1",
+      "bytes": 420
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-026.png",
+      "sha256": "53e20d5e88a5ef7db7d728ccbbbc17a84340f85b815ea495cbf2aedd1daab492",
+      "bytes": 2935183
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-027.json",
+      "sha256": "1bc303ff5f743102232050ac997447ecd7d3e9d8ad7395acac6e9e4c2c65f708",
+      "bytes": 422
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-027.png",
+      "sha256": "00163fc6be0a6c8cd769288f6a8d6cbe26490822a9ebc594416e83c5f52e3a28",
+      "bytes": 2941622
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-028.json",
+      "sha256": "c58c0784ab56aef431f1c95bc15430596ee27f38fee093fcc154313a88cc6e19",
+      "bytes": 400
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-028.png",
+      "sha256": "36485a3982ad470b7d5b65b5e03bdc84659f7d2321e5caf767501de08ec08278",
+      "bytes": 2941603
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-029.json",
+      "sha256": "023c7253a20cac00a72c90e7edb70f510814ab72eb126e3ba8e6e7e6bac61a96",
+      "bytes": 399
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-029.png",
+      "sha256": "4662db7aac954370f8163d95349b8aafa5d7d9b766a554aa8757d6a523d4f4a5",
+      "bytes": 2945855
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-030.json",
+      "sha256": "6871e804aababb83f1ebabcb0d01157138729aa368afc60682d284582ffa6c8c",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-030.png",
+      "sha256": "890c4d7e06c2d48c46d2b2efa7fcbbd92e5973e659f40a104616737ebd537ac1",
+      "bytes": 2950034
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-031.json",
+      "sha256": "a174e04a5c7fff904ab5148d523f5603849d4e5a05e6263bf65e00a396c2a13d",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-031.png",
+      "sha256": "d87f196a3f25019d499c0995aa9dba08d2a533a759b3d1ae22f66510f85fafd0",
+      "bytes": 2956719
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-032.json",
+      "sha256": "9147227e978e1c1f7697fb15034a1319363637da2cec8ee97545ce1e7e926334",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-032.png",
+      "sha256": "9f61cd15fc8d0cb8afa88fcc90d9a8887d0182300395af06b87856a100b46fec",
+      "bytes": 2963341
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-033.json",
+      "sha256": "448ff7685e16b70e993eb361e2a3dd0c4a1c3527a9905cf4fcc9ba7b3b5c1c23",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-033.png",
+      "sha256": "74521efe473fc606377e04dbca81624f571d60a2f3434a44b11b5054763cc50f",
+      "bytes": 2964164
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-034.json",
+      "sha256": "5d7881e31f45fca8ef1d92e3fa547e570eb49b7c83c2e096b220966cc143fabf",
+      "bytes": 399
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-034.png",
+      "sha256": "b0a5c70429ea8feada0cce3d74a7ee7e789b03cc6152c758d7d7ea9afb29b431",
+      "bytes": 2970616
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-035.json",
+      "sha256": "9cde65a55e2a6203a47baa34bd0b70f24144f3938cba59a1f764aa46b117c32c",
+      "bytes": 418
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-035.png",
+      "sha256": "03501a9d6ae343b2a269eebd6c36382fb1a2f6ad9c1fa57eb1956a5f898f65c2",
+      "bytes": 2976814
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-036.json",
+      "sha256": "39eb0ac81dfc56eb23569205a6988d95c3c322a29e688e02d4926e4bba497891",
+      "bytes": 423
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-036.png",
+      "sha256": "9adcc18ae8570ab4357f30bfd26dd696b7833a6377b2d22102a75ed56adebcfc",
+      "bytes": 2984504
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-037.json",
+      "sha256": "1e954137580edd1abab70646a6da5d523674fa483864afbb2d4063244ba8e4b7",
+      "bytes": 417
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-037.png",
+      "sha256": "22718671fba1aeeb53acd34104fc533d11121ea07f4a2c3554e4a192c5c1feaa",
+      "bytes": 2989017
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-038.json",
+      "sha256": "d488f0d52fe4fa0222439eb2c1a8180b9f2ef4fd890c1d4ccf2013dce29796c0",
+      "bytes": 399
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-038.png",
+      "sha256": "d64d0c7f1e96a6e07fe1b2a99eb22befb01ec9eff0435c102f22b5d9971e1472",
+      "bytes": 2997819
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-039.json",
+      "sha256": "9225b861d97d901cb4f27c069624bdfeebd0f93f2c7a3b4a35d3cb8ddac6a701",
+      "bytes": 422
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-039.png",
+      "sha256": "a8d9576a41054c0762946dae288fa309bc14908e279368665de960580bcb18d0",
+      "bytes": 3004609
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-040.json",
+      "sha256": "857f2a17da4f69d587789132ef443103518e62726b4e85431d64946f98f0ed57",
+      "bytes": 399
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-040.png",
+      "sha256": "ee0fc4da8b5632bf9e641ccdd892f5f19e370f7aff6d684f3821bd9c1c3eb38f",
+      "bytes": 3011699
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-041.json",
+      "sha256": "8125634013ba8724760a80a6b5d753ff8564164bec7cd648bd138ce431b04e03",
+      "bytes": 422
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-041.png",
+      "sha256": "5ab92f27b6717b2d10d43c1daba8fa7cf1a90e3c1e2a749f285d72cce0c27387",
+      "bytes": 3028214
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-042.json",
+      "sha256": "df6adf4837e77dc9b6b7d86533713e7733a1a52d89c1f2a8cc8208a8a30ffe43",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-042.png",
+      "sha256": "94e2ca429c14f087f789eba65d3559a4ba704f1f31e5869511b7473c4bac3c9d",
+      "bytes": 3039281
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-043.json",
+      "sha256": "9931ac0d318badb562088518833b66ac5af61c5906d0300fd8375b6f5e983a22",
+      "bytes": 395
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-043.png",
+      "sha256": "d870bc2f1a30bccb728bbd3d27f138e066d10450727a87e7bf916d783284f1c2",
+      "bytes": 3059792
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-044.json",
+      "sha256": "b89ddbcacdeae22b73db47043f742ea1a63d71ac16ce32c88c9dd50d9a60ad57",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-044.png",
+      "sha256": "755a09d3688ff8b21938254055a9d93cd5e510efc840578dc970e8a87fa386a7",
+      "bytes": 3086471
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-045.json",
+      "sha256": "36a1988c14a332a2163bed56cc49906d7b235b742d4b9ce4d6b833d0804e6b55",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-045.png",
+      "sha256": "6de9aa7ff8ccd1573b5d1efe6d33363161b938c04d548caa5fa2e8a72d391e46",
+      "bytes": 3115589
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-046.json",
+      "sha256": "48bcbdcbc2ffa67a3458b4c02312dba1a36b6497b7b686be9c39ca002fb0715a",
+      "bytes": 400
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-046.png",
+      "sha256": "f24faf037ccef6841368949264762b4afb3f77345c3485e0929d7d0e329ff73a",
+      "bytes": 3146973
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-047.json",
+      "sha256": "6d943b2ae17d2a9536b1cce8ab85efe9751eaff06d75c78e383a3e778dc471f5",
+      "bytes": 423
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-047.png",
+      "sha256": "42fb9ff8be787c881c8b85d6b7a8aa014d683f98107f292ddb0a86daae2acca5",
+      "bytes": 3182995
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-048.json",
+      "sha256": "ed4c39a0ab89a27aac105f7d82c4e56390165c762f8634752ab5558efc6c4466",
+      "bytes": 422
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-048.png",
+      "sha256": "8607fcda609a5f8fb989b553ef77302334302307f0db3e5b7ba1662d71679ec3",
+      "bytes": 3222961
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-049.json",
+      "sha256": "5b1d0b531ff1e03b3bf51e6a70ffedca692268ad4e487749c1ce5e6787cfd86c",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-049.png",
+      "sha256": "f543cff4c46e790357b82f66c73586ea1dc6c0264730f1a42d45ccc00c8173c2",
+      "bytes": 3271237
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-050.json",
+      "sha256": "f0998ea95fec06ccd6f62c86567a6649b36140157ca63df070f82f359205672c",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-050.png",
+      "sha256": "c121bcfe5e990272b6c488db075a1cffb539aaaf071689c7ed6ccfc3e0323c04",
+      "bytes": 3310122
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-051.json",
+      "sha256": "97460e4d68bd98fc131ca07221d6f99bb1dbf7eeba91ec952cd583e23a740e59",
+      "bytes": 418
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-051.png",
+      "sha256": "9c9391db2568fc477364760e1dd47aeeadbebc3a2271e08f2d18aed9e90fd547",
+      "bytes": 3357290
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-052.json",
+      "sha256": "2c1b8422288be9a23bfd242d7b21f2b78c87f786814f5d600dc300d9febe878d",
+      "bytes": 413
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-052.png",
+      "sha256": "0c44af4fce9c0274098eb43aebb009aeb2b02f3371f89b79f25b347b12a0594f",
+      "bytes": 3400819
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-053.json",
+      "sha256": "fffb47335b97ed1d0b7a75bd5ac39c61c335a5868d7588e4d0e3d7d665d91ba0",
+      "bytes": 386
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-053.png",
+      "sha256": "07b58faaf23f3eabadbb1e214fd44711d844b58eb7bbb48b8c8f56e2e3cd8423",
+      "bytes": 3406071
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-054.json",
+      "sha256": "fffb47335b97ed1d0b7a75bd5ac39c61c335a5868d7588e4d0e3d7d665d91ba0",
+      "bytes": 386
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/native-054.png",
+      "sha256": "799ae9be35929502596a6b3b2c1987d727cb022e26cd9052b26035480d8e72a3",
+      "bytes": 3402608
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/result.json",
+      "sha256": "79abf2b4840a7476afb74cba4ec8e29ffe3a8106aed729bf3505ade4522f3f69",
+      "bytes": 1591871
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/world-after.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-caps-1/world-before.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/capture-times.json",
+      "sha256": "a871e03647aa02d2555e697539f93e2396126e5e388ffef1231cfa40c63d75c0",
+      "bytes": 12757
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-000.json",
+      "sha256": "2e8080f4d0a63a83b1fe0f6ca76b6ae3ad05850296afc3d071c0c89dc3d3c610",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-000.png",
+      "sha256": "b8535e1530516e264c51c561de1e333816c6c74e9e6a4270236d1a62bc6fb4a3",
+      "bytes": 2588953
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-001.json",
+      "sha256": "8d66382f265d32a25d2f8fec43ee6878653570bb9896c7afb698018a6f6dd12c",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-001.png",
+      "sha256": "076ec7ed60deca87aa4bf4506944ac4889380c7067b50e694428f2bad4458e5d",
+      "bytes": 2594743
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-002.json",
+      "sha256": "96e7bdd6c30d866752719ccee5d832a1ee2e276588661a1a933a027f213bd2b2",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-002.png",
+      "sha256": "de8b0fc5d4c400d9cdc0f9921af4287d5c01df4627449e8c02340b525e27a607",
+      "bytes": 2601975
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-003.json",
+      "sha256": "5b4890a8754abcbdd0e2781dc81029b430131e083513399a897756c3f2c6949c",
+      "bytes": 426
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-003.png",
+      "sha256": "bb04f3abbdbb97ed79353588df013c51e53bc16c6fc9264c784d9f7bfc472c3e",
+      "bytes": 2610517
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-004.json",
+      "sha256": "8a96361d3917c6806470016f2449750088553edb8ed8bb904b17858079aeadf8",
+      "bytes": 403
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-004.png",
+      "sha256": "7066acef6d65fb994d083c7e11a9384bed2501c20f55b14845bcbd00b00845e2",
+      "bytes": 2617007
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-005.json",
+      "sha256": "f929c08390cf4a26e05711cbcbe710aee54c05a139adbd63f0ff4a693c80c8a0",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-005.png",
+      "sha256": "ec84783bed4267165e2d0a7236d380cce3fced989c10b640f97a5de2b02e2c79",
+      "bytes": 2624814
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-006.json",
+      "sha256": "4eaae046a8c81c3000fa838425388511fa28d38a4dab5d126fa0e866bc139627",
+      "bytes": 400
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-006.png",
+      "sha256": "02c268a3273a6a861b9dcdcdd4174575c7d92df841e41afdaf8041a4ec4be4f4",
+      "bytes": 2633311
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-007.json",
+      "sha256": "0fc6beecefd3df83ce2ce7117ee39bd49a4f4d24222eb5676deb9c9f0e935426",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-007.png",
+      "sha256": "ee8411c235bae6c7948b3b03023353193a3f1e531f43b27152b7f8a9deea1ba1",
+      "bytes": 2641291
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-008.json",
+      "sha256": "177445a70bb631bf1d0f2a470722fb5c146a230a7c4d38142ef1c2771f16171d",
+      "bytes": 423
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-008.png",
+      "sha256": "54f69dceecd568ba8d48d4d8231de525f204af75544d9354da1bb3249d028357",
+      "bytes": 2649194
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-009.json",
+      "sha256": "299648670ca376a3377da5ed3c60f6f29d1e7e8829d57daebb8ac85c27a3e06b",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-009.png",
+      "sha256": "08d7fae1f74d6dda0c7cc3023a334c8ff41a7b6e0f39e108042f0b1f0af6f8c1",
+      "bytes": 2658345
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-010.json",
+      "sha256": "859fdcaaab15e2c51769f576157ff00601bb11a29870ab1c4427828faa615d99",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-010.png",
+      "sha256": "8838af42458babf4cbfc042e6738933aaa9650a566044980f56b432e62560327",
+      "bytes": 2667342
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-011.json",
+      "sha256": "7ed1863f38d0ee63cfb0407de72e84aef912b27a0f2c538f23d95a314886612b",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-011.png",
+      "sha256": "30f2a9c4e2c707b3f33fa956ed36697e58c5a5ab90c4e90a00e46942e51a9a2e",
+      "bytes": 2678641
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-012.json",
+      "sha256": "e4531a5261333df2b8a249dc089e1e1a0e12934472708422c5f646966f698162",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-012.png",
+      "sha256": "1e0a2d86ffd6ec72a1dcff06c74f79a1f02672ecc1ce3e69efdbd49d13c6f278",
+      "bytes": 2685425
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-013.json",
+      "sha256": "46f733cb4eb7f4a3f012fad7e60857967f63ac227de96b0e0ded53ae19ae9a2e",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-013.png",
+      "sha256": "a9fe3479b4650d2040dd2d0121be9d6e001894672066e271196f5da10363b121",
+      "bytes": 2696499
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-014.json",
+      "sha256": "3ad0ca2e854fd881bddb029e8f06d9bdce97060702df997d1976f52047e5b88d",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-014.png",
+      "sha256": "da905f17ec29f3115c12efc569786e7d589e7111fe9e9b8b9814d9e23b604ecf",
+      "bytes": 2704346
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-015.json",
+      "sha256": "18372d5bc02a0e99ddb89a97aa01e96d1f09e53dda818cc69e14505726618723",
+      "bytes": 423
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-015.png",
+      "sha256": "87c3a596d2514c204e50d468c5461a9da95261417a0e5d8f4a6f9eaeecdfc265",
+      "bytes": 2711859
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-016.json",
+      "sha256": "88a76b34b1318503eefe4e9f270efa4912e00751baf4c8aa5b3bcd584accf832",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-016.png",
+      "sha256": "8615de20db31de02b971a4c2cd50802a9d4b044ff40e4bd4a06d691db92b5625",
+      "bytes": 2717188
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-017.json",
+      "sha256": "da4345f0eb0b9541993e5821f2cb7eca941d59f324b1505aadfe14022104a437",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-017.png",
+      "sha256": "26096d87a1e7ed91a4803c499bc3c08decb278f953ecad1b224bb8936170cd07",
+      "bytes": 2731589
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-018.json",
+      "sha256": "288770374623bd996f814d5dc0874a23dd8f620dad27037f525adf48e2fc5180",
+      "bytes": 403
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-018.png",
+      "sha256": "72f14cbcd1785fd6e8a7975af277d1f8fe1c1324283fb44c711ac6f37f698602",
+      "bytes": 2737123
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-019.json",
+      "sha256": "c75dc7da6aefc0565c0035d0ccbc994f5169f84b63cf01a32f93e10a6f6b6515",
+      "bytes": 400
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-019.png",
+      "sha256": "c2420e0e02566773b699a6b74cc8ba110929914cd4d9c3c5a3dfd2281eef0b9c",
+      "bytes": 2747529
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-020.json",
+      "sha256": "b165f51e8a65499ae769b1972319f5bbfcc153c264fa2e879aabefb1f0e6ed6a",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-020.png",
+      "sha256": "4fbb29981a3e3e2e7060a244d28673217cf4c9846095636d902765d7e0a7fdba",
+      "bytes": 2756058
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-021.json",
+      "sha256": "f8dcf6a00c30bb786099f02350b98864801e56257be6495dea93b2a3af759ade",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-021.png",
+      "sha256": "fadd33ded794211ce28788dde68e5b22676738896080249ea5c0365eb6f7cfa0",
+      "bytes": 2764316
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-022.json",
+      "sha256": "943f5b42518e55f5d44859b2cccd9080c0dc560030232a3ccf79619e044e223d",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-022.png",
+      "sha256": "f90a4b2d0e3cfb45776f66015cda90f0f500eb6423a4630cf984a17487812c48",
+      "bytes": 2771315
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-023.json",
+      "sha256": "fce8865e945d2663f117879bb8732c03630b631a07ad341ffe3217c6fe24781b",
+      "bytes": 422
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-023.png",
+      "sha256": "4a96a9dc524215ad174ed66ca4e6e014ff2faffc43ef10c0dc69aa81072fe322",
+      "bytes": 2782412
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-024.json",
+      "sha256": "b78bd75c9fb7e056b921b60201440f50a06251d10e1e032ffe55116f06760db5",
+      "bytes": 424
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-024.png",
+      "sha256": "63f1af6b40d96ed42944e8b7ba50e30df43f86bdda22349009c3349d2149ad7a",
+      "bytes": 2793365
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-025.json",
+      "sha256": "ba15f7090f8f2a3c8dabfa6ef96a2ad8cad3a00e52b95b5e162ab122ef1a5536",
+      "bytes": 401
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-025.png",
+      "sha256": "11045fc33b5490615977fd40fc090f4a9c408dfbb3edefb5a922e65c1e65a60e",
+      "bytes": 2802389
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-026.json",
+      "sha256": "c3b0da7491584d5652bc28df5854c605d1d580487ffffbd8a40b891bfdac0563",
+      "bytes": 423
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-026.png",
+      "sha256": "73de4b2d9ead6c611d3db4488bad36a4dd948b2c813cdb7bb19099e32f6c1f7d",
+      "bytes": 2810531
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-027.json",
+      "sha256": "e0888f5fb632824b1849654fea85905dd37d123b151c7edbecd90ed6c8388099",
+      "bytes": 421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-027.png",
+      "sha256": "c75ae21173a6cde0266c5e5ef877696aeaede7ee610c753508c2ea182e5b3abc",
+      "bytes": 2827410
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-028.json",
+      "sha256": "770339341e51a8532d8ce7a20edd126aecd3ae8db1589185b1165f8a57181afb",
+      "bytes": 404
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-028.png",
+      "sha256": "b4061fc143afe4d27354435be3fb9db9408d473d035b5b9b73bf5e5e545827b3",
+      "bytes": 2836895
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-029.json",
+      "sha256": "6433284792324bab094c1ca04111ff0c4d353dc6e0e29fcb2c800ee1efb1c0e9",
+      "bytes": 423
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-029.png",
+      "sha256": "d54373166cef33202c215d8e503e775439f68807353d1e7e87d4a5ab6511501d",
+      "bytes": 2846532
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-030.json",
+      "sha256": "bcf0cb02f7372a2926f73717a3c806b9b5b85ff23e03ac796754d616547b8d95",
+      "bytes": 404
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-030.png",
+      "sha256": "115cb5b3533be80e6d60673a585e05550f00c0885302de0af1dd53cf057591c9",
+      "bytes": 2856542
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-031.json",
+      "sha256": "17305aed87501354dc5b7f06514b074b666f9ca3a8fb50ee92608f186964531d",
+      "bytes": 425
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-031.png",
+      "sha256": "69b9ba0c0e8efd5652e58a4ce2ce547b2cb9744f12efd8a9e9155a54ba6c6e8c",
+      "bytes": 2869661
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-032.json",
+      "sha256": "87f4042586beb9bd60e22488ef5cc357e4b5ec8eeb732bb499e1c006a7d96398",
+      "bytes": 403
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-032.png",
+      "sha256": "2bb6121f93d4bdbd83b49f6c569271405c2b415dc942c6dd640be1f740357a6c",
+      "bytes": 2881668
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-033.json",
+      "sha256": "4cf92ab66ab6059ee929ea5495a5187e2b4376d2a70fd679d14fc1b530104ed8",
+      "bytes": 424
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-033.png",
+      "sha256": "681e2096530d9ab4549e6e481c6cd2fe7b15012a3474d4bcf7eee6510ea332f8",
+      "bytes": 2889519
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-034.json",
+      "sha256": "b673fc9d066d851c66e03272e80c1c7e6ba8fcad6fc1c3b65aabc0e91e5becd4",
+      "bytes": 403
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-034.png",
+      "sha256": "da8a32ba1a10e1f8ad7f1369d5bc7bc656b7635fe77fa48c885f2265003ccf36",
+      "bytes": 2903810
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-035.json",
+      "sha256": "cd814b03bb09f9992fc5d3395dbaca5a6f876cb235bbb48f4fd55938059eccfc",
+      "bytes": 404
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-035.png",
+      "sha256": "a8940281b624b8454fc8252ab958a2f9abe9a04182fce3a397fbd05022eb964b",
+      "bytes": 2914832
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-036.json",
+      "sha256": "f915419d49085c756dc0d075fd0900788786b4a3d7f69617d0dce0c0854c135d",
+      "bytes": 403
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-036.png",
+      "sha256": "460dd035336fc3004fe60fe9451f7960f4b06d2da23d46378456e4e17e42876e",
+      "bytes": 2928495
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-037.json",
+      "sha256": "2b32b79b71999e8b7a73fe827f457f864edd619bcc40d7b8edeef7a1daf2afe8",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-037.png",
+      "sha256": "fe8795fb116975a7d130f6447d9fbbeec5b272f7516f94b07994a22571e0a780",
+      "bytes": 2939203
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-038.json",
+      "sha256": "2b95143d05e5164a21a6f3a154c3eaca0992f073698024ee400ea788c2257c14",
+      "bytes": 423
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-038.png",
+      "sha256": "3fb6affe12a1553dfe8da2ed7b7cb4eaa3b125085de8abcbda26ed926047c73c",
+      "bytes": 2950782
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-039.json",
+      "sha256": "e4bf5eb18ca35c978d91b81e6815ceaa3ecd4de8237dd68b6912855090daed9b",
+      "bytes": 425
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-039.png",
+      "sha256": "168d2b8da706ccd22d7d32436f80a12bb962655ac5948f30dd5569839103700e",
+      "bytes": 2964216
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-040.json",
+      "sha256": "9b9721b017508188c547300368605ea1862734a12ecb01c6c27ed1c4f0792911",
+      "bytes": 422
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-040.png",
+      "sha256": "3e90a187a496765995d28f231b1e5f7669c8214af06f1b6f255207943cda3ee7",
+      "bytes": 2978843
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-041.json",
+      "sha256": "daa8a47c16bc090f0a87a9b5bbf76d0fc4bb75f114ace4bb2cef27db0d3a45c0",
+      "bytes": 424
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-041.png",
+      "sha256": "8c60b6a927ec7f2b7e306b96ca669ff6fc1fa92428dd0580c566e664bb8e254a",
+      "bytes": 2989491
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-042.json",
+      "sha256": "473ed7cdf5546580ee0f835bbf7d8c5c7a5a6c64d7633114ab3f24472cfd81ec",
+      "bytes": 402
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-042.png",
+      "sha256": "2d39b7675a19a88d59859842f052f963bfd47ecf16aac0161fdea84b20130341",
+      "bytes": 2999185
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-043.json",
+      "sha256": "a785682c3c8a13a30170fea37eb5df6c410d242c26e5e19b5ead074470c05b11",
+      "bytes": 423
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-043.png",
+      "sha256": "6b5e35c07976784306b32366d8dd2f2c1ce28221449374a0dd980fc2cc17fa83",
+      "bytes": 3007772
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-044.json",
+      "sha256": "0d47472f39fa38f020ad94fa71f57fe379d959179c3748c30f72013651062601",
+      "bytes": 423
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-044.png",
+      "sha256": "ba4baf3178073770eb3f415bbf15bdbe7ebcc02a332104467c2b02d960b950dd",
+      "bytes": 3014095
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-045.json",
+      "sha256": "5f4a374899f7bf9fa1214ab055526314979b6d2e47068b6ab480fe1eb22a8bdc",
+      "bytes": 423
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-045.png",
+      "sha256": "ee598485d0174e33c0c3b4472bf41bbb1fa4114ec9f706034cc6c1425814ce73",
+      "bytes": 3023611
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-046.json",
+      "sha256": "31eb517f7736478f14a7f9b66f396438a4f42a8e2e72483b23fb8939a1dc340e",
+      "bytes": 404
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-046.png",
+      "sha256": "5fe8d9c90e71e3ec4a836655471f8753ece64f74e5e8b394d3f9424601251d56",
+      "bytes": 3022094
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-047.json",
+      "sha256": "de6bf580564ba9a3d09f30f575e1d69f3fd6259017e03e31b367ea9df2e89265",
+      "bytes": 404
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-047.png",
+      "sha256": "b3aa0cb891279202ec4b1c3ec0cb4e7bb572ffea696a2ab35e9a122359038b7f",
+      "bytes": 3018661
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-048.json",
+      "sha256": "b5de5acc7242e7109fab61e1ade4169f0739ce3929c2833e189a9d92f4add16c",
+      "bytes": 422
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-048.png",
+      "sha256": "32359532d1895f17a4752bc804a7af135875a1c6d3f460f0defcd6d09126ed56",
+      "bytes": 3018421
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-049.json",
+      "sha256": "e3b2eb31143e4d9677406f71fb074d1e6fb60c2908132509e7a90787a70ab1ff",
+      "bytes": 424
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-049.png",
+      "sha256": "5c2e1f780a58a9b196b9bfd4a3f0d2ae5c110722a8409457b5c89e1679a7cfcc",
+      "bytes": 3013990
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-050.json",
+      "sha256": "4469375e419287ecefb90172a3cac925cfd97592516f36b0d1cf292a65d51492",
+      "bytes": 424
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-050.png",
+      "sha256": "0c8d3d359d7b9f698b2a6e110b20115bf8df134163a3448d75c3a1c9e52cc81e",
+      "bytes": 3009996
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-051.json",
+      "sha256": "92865f73cf587eab9a5b548a20371708793970c90720667be46fa315f1e5f8e6",
+      "bytes": 425
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-051.png",
+      "sha256": "87a37688b13c6a3098e3f8fee0a7d88141b091c549e517615084b8fa3eb44dc8",
+      "bytes": 3004979
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-052.json",
+      "sha256": "c51bb82261133ace9d16bad21ed1a37c6d4e721bc9ff815feac6364d9db2221d",
+      "bytes": 386
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-052.png",
+      "sha256": "4c2b18906734215b3acfb5957149c86211208244f76cdc523c7b324d66ed471b",
+      "bytes": 3003701
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-053.json",
+      "sha256": "c51bb82261133ace9d16bad21ed1a37c6d4e721bc9ff815feac6364d9db2221d",
+      "bytes": 386
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/native-053.png",
+      "sha256": "81005f17fecac57141d10d216966bc611a169290963c7f30bd0ea7797d49c26e",
+      "bytes": 3002060
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/result.json",
+      "sha256": "ba410c04f0808353a4a5893c3815c09ae52711d849fa9aa979cda0be1f3df5a5",
+      "bytes": 1302921
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/world-after.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-motion-outer-1/world-before.json.gz",
+      "sha256": "34dfe9f0f79dca80d211a991dfa1a89bb9c60605b598cf60aa096c2572dd7ca5",
+      "bytes": 2029152
+    },
+    {
+      "path": "native/aaa03-rim-v25-restore-1/canopy-verification.json",
+      "sha256": "71d91b975e6245ef0ba0bd5e02eee741755112d492f1025df82452e30698683d",
+      "bytes": 373408
+    },
+    {
+      "path": "native/aaa03-rim-v25-restore-1/result.json",
+      "sha256": "e078aad140547ad2ff59fedbdc7812d12b387b785442c98c6dc0ccd924ff1f31",
+      "bytes": 694
+    },
+    {
+      "path": "native/aaa03-v30-apply-1/canopy-verification.json",
+      "sha256": "71d91b975e6245ef0ba0bd5e02eee741755112d492f1025df82452e30698683d",
+      "bytes": 373408
+    },
+    {
+      "path": "native/aaa03-v30-apply-1/L_IslandJourney_V1-before.umap",
+      "sha256": "cf7b83bf870c62dc85a1b2108fcc00e9be6a23a2430315dc9462d4f47f0ddf4c",
+      "bytes": 7168039
+    },
+    {
+      "path": "native/aaa03-v30-apply-1/packages-before.json",
+      "sha256": "76401dcb628e5160a68e395e2ba407a05344b73923b4af902b9dd7d7f22b74b6",
+      "bytes": 337997
+    },
+    {
+      "path": "native/aaa03-v30-apply-1/result.json",
+      "sha256": "ea64c5ee64c15ae5942cc2632362c51d1b9021fa44de56596b89cdb103c55855",
+      "bytes": 262
+    },
+    {
+      "path": "native/aaa03-v30-apply-1/world-before.json.gz",
+      "sha256": "057488e31474632e1d92c6bd57e6d23d2e9d1ed69c6112ddd457d7c3e39eaac2",
+      "bytes": 2029148
+    },
+    {
+      "path": "native/aaa03-v30-apply-1/world-preview.json.gz",
+      "sha256": "b9571e39e34100704f97cde38a99fcb7a0cbe6718c5fb58be44d0e20d497b3b1",
+      "bytes": 2029184
+    },
+    {
+      "path": "native/aaa03-v30-check-1/canopy-verification.json",
+      "sha256": "27ba1e9082fd2e880b38f3ba1d8a55b01ef991c147a9cfb8bb93b3d290ff2e6b",
+      "bytes": 373410
+    },
+    {
+      "path": "native/aaa03-v30-check-1/collision.json",
+      "sha256": "4199e20c366f7eec85d14122666289f0cbfac911df3ce57b16d8903442b58dac",
+      "bytes": 277958
+    },
+    {
+      "path": "native/aaa03-v30-check-1/geometry.json",
+      "sha256": "d73d7f8afdd46710b2962c7515278ed2f87d37f2e7bf19ee3f2c20e0ee0e1082",
+      "bytes": 5961
+    },
+    {
+      "path": "native/aaa03-v30-check-1/jetty-verification.json",
+      "sha256": "0fc54003b301b2e67336bed26ba2dfa80d090fdde405f2ea568eed657e6702fd",
+      "bytes": 49466
+    },
+    {
+      "path": "native/aaa03-v30-check-1/result.json",
+      "sha256": "0f95d5ceac87451acd624eb8ad3a28abc346cd68cb415e002274c0e0b52587af",
+      "bytes": 11968
+    },
+    {
+      "path": "native/aaa03-v30-check-1/water-reflection.json",
+      "sha256": "199b94024630c7f3e4124e76104e23fbca4070a701adb486e72233e66d1d38ba",
+      "bytes": 1666
+    },
+    {
+      "path": "native/aaa03-v30-fresh-aerial-1/result.json",
+      "sha256": "e99d8d4df4191823f945fa113bbcbeb01ac07cf6a4d01ef12fcc249474bd8665",
+      "bytes": 772
+    },
+    {
+      "path": "native/aaa03-v30-fresh-aerial-1/whole_island.png",
+      "sha256": "8b643e8d7cbfb325a167251285edeb34502d2e781eb1c29e7eabcff4ba82e6e5",
+      "bytes": 1700630
+    },
+    {
+      "path": "native/aaa03-v30-fresh-arch-1/arch_passage.png",
+      "sha256": "6e9e428fa37759c18e3f128cb79648242417848959160a43faaf09df951fbe24",
+      "bytes": 1560164
+    },
+    {
+      "path": "native/aaa03-v30-fresh-arch-1/result.json",
+      "sha256": "b800d505ccbc5664e7f5070600f90448577d80ebcf1a9cb7833a9af1ac835cb2",
+      "bytes": 765
+    },
+    {
+      "path": "native/aaa03-v30-fresh-audit-1/canopy-verification.json",
+      "sha256": "27ba1e9082fd2e880b38f3ba1d8a55b01ef991c147a9cfb8bb93b3d290ff2e6b",
+      "bytes": 373410
+    },
+    {
+      "path": "native/aaa03-v30-fresh-audit-1/collision.json",
+      "sha256": "25eb7a02f6cd6932f11555c69fb768cbff355a7993e85041078d9a7d6a250daa",
+      "bytes": 259268
+    },
+    {
+      "path": "native/aaa03-v30-fresh-audit-1/geometry.json",
+      "sha256": "d73d7f8afdd46710b2962c7515278ed2f87d37f2e7bf19ee3f2c20e0ee0e1082",
+      "bytes": 5961
+    },
+    {
+      "path": "native/aaa03-v30-fresh-audit-1/jetty-verification.json",
+      "sha256": "7ce4141b8d5663a0ce808d1309bdc948ed78c1218f3741a3e42ccebe580ef15e",
+      "bytes": 46262
+    },
+    {
+      "path": "native/aaa03-v30-fresh-audit-1/packages.json",
+      "sha256": "803575be079e240427d0a4374a776cd2938f0aadd390836309a5dc189bf47924",
+      "bytes": 337997
+    },
+    {
+      "path": "native/aaa03-v30-fresh-audit-1/result.json",
+      "sha256": "d208aa5b333758f794eb0bf54c306ba948cde10d8c88bfe85246203edad11026",
+      "bytes": 7299
+    },
+    {
+      "path": "native/aaa03-v30-fresh-audit-1/shore-bindings.json",
+      "sha256": "9f516582c1d6af0dd55c3a512a6ea646464953f54acccba4405bd290d8b7ebaa",
+      "bytes": 12810
+    },
+    {
+      "path": "native/aaa03-v30-fresh-audit-1/surface-bindings.json",
+      "sha256": "e8d3b061226187c6ef802d2153ba98da4a20141195e6e8e6c3709294d366c1f0",
+      "bytes": 12789
+    },
+    {
+      "path": "native/aaa03-v30-fresh-audit-1/water-reflection.json",
+      "sha256": "199b94024630c7f3e4124e76104e23fbca4070a701adb486e72233e66d1d38ba",
+      "bytes": 1666
+    },
+    {
+      "path": "native/aaa03-v30-fresh-inner-1/inner_wall.png",
+      "sha256": "2383aa2a853448e3fe476310634200bebf13de19267ca21ac993e4809469d132",
+      "bytes": 1709931
+    },
+    {
+      "path": "native/aaa03-v30-fresh-inner-1/result.json",
+      "sha256": "127ec57738e2ecd77cdc4d310de451af448f707275c6f9c8ee5a2aea0eeef6fc",
+      "bytes": 764
+    },
+    {
+      "path": "native/aaa03-v30-import-1/geometry.json",
+      "sha256": "d73d7f8afdd46710b2962c7515278ed2f87d37f2e7bf19ee3f2c20e0ee0e1082",
+      "bytes": 5961
+    },
+    {
+      "path": "native/aaa03-v30-import-1/result.json",
+      "sha256": "d337fec11e70858ed2ca081cded584f03db6e4a3b1c7346886d6ff046d816e06",
+      "bytes": 8900
+    },
+    {
+      "path": "native/aaa03-v30-inspect-1/canopy-verification.json",
+      "sha256": "71d91b975e6245ef0ba0bd5e02eee741755112d492f1025df82452e30698683d",
+      "bytes": 373408
+    },
+    {
+      "path": "native/aaa03-v30-inspect-1/result.json",
+      "sha256": "c6991553f64879b72f54e4647606aad818d6e57dcb29e6527307a7842a5b7432",
+      "bytes": 7505
+    },
+    {
+      "path": "native/aaa03-v30-inspect-1/world-before.json.gz",
+      "sha256": "3134976610af742150f35f6ca9f175c104360898196d8b3ff62159ca1698a85d",
+      "bytes": 2029148
+    },
+    {
+      "path": "native/aaa03-v30-save-1/new_island_art_pipeline.json.before",
+      "sha256": "781ce8b09c6f5426ba32a93a3636ba34bcdaa5a4f1791ee6e2900aa82c1d31e7",
+      "bytes": 69
+    },
+    {
+      "path": "native/aaa03-v30-save-1/new_island_canopy_placement.py.before",
+      "sha256": "659c6e8e1dd11c0acd6d72e1ac83961e160fb233787c1b011119da7ffb64472c",
+      "bytes": 16265
+    },
+    {
+      "path": "native/aaa03-v30-save-1/new_island_lagoon.json.before",
+      "sha256": "bd1933854bb00045efa884ad953061ad350cfbab8a1c8675e6d27ca2360bc584",
+      "bytes": 716
+    },
+    {
+      "path": "native/aaa03-v30-save-1/new_island_surfaces.json.before",
+      "sha256": "b30dc828d5d551b092512f4205339d434e06dea38003cbd9061c739ba673dc23",
+      "bytes": 1958
+    },
+    {
+      "path": "native/aaa03-v30-save-1/packages.json",
+      "sha256": "803575be079e240427d0a4374a776cd2938f0aadd390836309a5dc189bf47924",
+      "bytes": 337997
+    },
+    {
+      "path": "native/aaa03-v30-save-1/result.json",
+      "sha256": "93b2dca334faca9cab478973e4f9532e1dbf005d720c36bfb46681469320deea",
+      "bytes": 1145
+    },
+    {
+      "path": "native/aaa03-v30-save-1/selectors-before-save.json",
+      "sha256": "f252ea050607e48881cba38d67ff46849dcdfd0bc36c225e07e51a8f365342f3",
+      "bytes": 768
+    },
+    {
+      "path": "native/aaa03-v30-save-1/world-retained.json.gz",
+      "sha256": "e10dfba94ff0bb94e368bf8e1ea65f414b6d3b2f76917a9d9ffb26dc128f20ed",
+      "bytes": 2029184
+    },
+    {
+      "path": "native/aaa03-v30-surface-inspect-1/existing-limestone.json",
+      "sha256": "afc5dfcf662abf5ed090ec6e128a40de9cab0897067cdec2c5e3d74ccce5bd4d",
+      "bytes": 861
+    },
+    {
+      "path": "native/aaa03-v30-surface-inspect-1/result.json",
+      "sha256": "07614c162db5aacab933441c520d4adc55d291649e3691e0f4f060f4332378ea",
+      "bytes": 274
+    },
+    {
+      "path": "native/aaa03-v30-surface-prepare-1/result.json",
+      "sha256": "b3a22020167d1f9432bcaba7a0d99a99db18d9148eb5ef5f25978c058aa76cca",
+      "bytes": 430
+    },
+    {
+      "path": "close/aaa03-v30-close-1/result.json",
+      "sha256": "650e79d87dd36d76b75692946091976aa71c3fe548fa718a21e42ff783f90be9",
+      "bytes": 228
+    },
+    {
+      "path": "close/aaa03-v30-fresh-close-1/result.json",
+      "sha256": "e9be3b60f1babba0f1c35d298fdfbe1581675526255d2efd6fcdb80b7c4f29f4",
+      "bytes": 228
+    },
+    {
+      "path": "close/aaa03-rim-v25-close-1/result.json",
+      "sha256": "2b4dff0bcbcb76745b722f386d4a8edb888854b31e2bdef3e9ea5bdd6437cacc",
+      "bytes": 229
+    }
+  ],
+  "images": [
+    {
+      "path": "docs/audits/new-island/2026-09-15-outcrop-retained/native-aerial.png",
+      "sha256": "8b643e8d7cbfb325a167251285edeb34502d2e781eb1c29e7eabcff4ba82e6e5",
+      "bytes": 1700630
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-outcrop-retained/native-arch.png",
+      "sha256": "6e9e428fa37759c18e3f128cb79648242417848959160a43faaf09df951fbe24",
+      "bytes": 1560164
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-outcrop-retained/native-inner.png",
+      "sha256": "2383aa2a853448e3fe476310634200bebf13de19267ca21ac993e4809469d132",
+      "bytes": 1709931
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-15-outcrop-retained/qualified-cap-motion.png",
+      "sha256": "de84ed321b5b647191c551c32972996f32a73aa09d7d7e39e938188047d576b6",
+      "bytes": 2951492
+    }
+  ]
+}
