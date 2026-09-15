@@ -39,3 +39,5 @@ The editor logged an engine debug-visualization shader error for `CustomDepthWor
 `manifest.json` pins the exact sources, imported trial assets, accepted baseline, comparison images and verified raw archive. The archive contains source/native requests, results, executed helper versions and ownership receipts. Storage uses bounded project junctions on D. Unrelated working changes are preserved.
 
 Follow [next-art-plan.md](next-art-plan.md). Current package, final played arrival, final performance evidence and user AAA review remain outstanding.
+
+Scoped commit `4b8b31587fe5cb66055b05f30ce45ac25d78070c` contains 71 files, including 28 verified LFS payloads. Committed objects match the checked staging; the three accepted source/map pins remain exact. See [checkpoint-verification.json](checkpoint-verification.json). The only normalized text files in that comparison are GAME-STATE and .gitattributes (CRLF to LF); all pinned source/native/helper bytes are exact.

@@ -604,6 +604,9 @@ Blender944 andUnreal19444 closed clean; fresh owner/listener8000/9876 arrays emp
 No callback or dirty preview. QUIT_EDITOR interrupted the client HTTP reply; native
 close receipt, normal exit log and fresh absence prove clean shutdown. No C++/BP change.
 Controls: aaa03-rim-plates-source-1 and aaa03-rim-native-1/STUDY-STATE.json onD.
+Scoped commit4b8b31587fe5cb66055b05f30ce45ac25d78070c verified71files/28LFS payloads.
+Raw105members/32703456bytes SHA6efe7fd9a35208a0badd706e03345977787e1722ace05020ac586c6d37e42c7d.
+Checkpoint aaa03-rim-plates-checkpoint-1/head-verification.json and audit receipt.
 Unreal toolsets listed/described and calls serial via scripts/mcp/unreal_client.py.
 
 Next follow the study audit's next-art-plan.md: reshape medium-scale shoulder forms
