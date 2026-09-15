@@ -1,0 +1,34 @@
+{
+  "materials": {
+    "Limestone": {
+      "graph": {
+        "before": "7cf165e339ff2a2a24f1e2fb4578b5b13e33c43b31979bcfdefff5d8d0432dc8",
+        "after": "b37e01a7a87c3663940c9ef3e0d9c08f03e594510df3b30dc6095c8396f77a2b",
+        "original_nodes": 146,
+        "added_nodes": 19
+      },
+      "compile_errors": [],
+      "pixel_instructions": 2119,
+      "samplers": 11
+    },
+    "Sediment": {
+      "graph": {
+        "before": "7c8737f53d192710ed585665d08e37aa6c3642bd9894faa2ce5752dc74120dd5",
+        "after": "50b590ed5191a8633ddfbc94298daee855adef7c7becb40f847daf4fbc693129",
+        "original_nodes": 132,
+        "added_nodes": 20
+      },
+      "compile_errors": [],
+      "pixel_instructions": 2029,
+      "samplers": 16
+    }
+  },
+  "packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Limestone.uasset": "ec7d4391775f18405f07c5c782cb107a414c301d7170be12465f1a3cea0c2913",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Sediment.uasset": "2ac2e083590cbc6d749fe0276893eaa61529ef36305ec2de1a902e3ee6ae6af0",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreTransition_V1/M_Limestone.uasset": "78c8752ed422829aecee53d6381e6110d4511b86a8cf2d25b0ddb21ef68f093c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreTransition_V1/M_Sediment.uasset": "2ac1195d40bc8b45ed5292f91a409820cefc1a916aa718930a77fc804f7952d0"
+  },
+  "retained": false,
+  "mask": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat2 w=P.xy-float2(234000,312000);\nfloat2 local=float2(.8*w.x-.6*w.y,.6*w.x+.8*w.y);\nfloat2 delta=local-float2(0,16116);\nfloat angle=atan2(delta.y,delta.x)*57.2957795131;\nfloat area=smoothstep(-7.5,-3,angle)*(1-smoothstep(25.5,29.5,angle))*(1-smoothstep(7000,8000,length(delta)));\nfloat noise=field.n(local/245)*.7+field.n(local/71)*.3;\nfloat d=-P.z;\nfloat upper=smoothstep(25+noise*30,105+noise*25,d);\nfloat lower=1-smoothstep(260+noise*50,480+noise*80,d);\nreturn area*upper*lower;\n"
+}

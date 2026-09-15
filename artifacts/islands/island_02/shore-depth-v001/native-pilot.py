@@ -42,6 +42,9 @@ def main(N,mode,run_id):
         assert before_sig==q['old_graph_signature'] and signature==proof['graph_signature']
         old=U.load_asset(q['old_texture']);tex=U.load_asset(q['new_texture'])
         for prop in TEX_PROPERTIES:assert tex.get_editor_property(prop)==old.get_editor_property(prop),prop
+        # A freshly reopened texture can still expose its async placeholder size.
+        # Finish its existing compilation before checking the exact source extent.
+        U.SystemLibrary.execute_console_command(N.clean_world(False),'Editor.AsyncTextureCompilationFinishAll')
         assert [tex.blueprint_get_size_x(),tex.blueprint_get_size_y()]==[1024,1024]
         mat=U.load_asset(q['new_parent']);original=U.load_asset(q['old_parent'])
         for prop in R.PROPERTIES+('use_hq_forward_reflections','use_planar_forward_reflections','screen_space_reflections'):

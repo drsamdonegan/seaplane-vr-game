@@ -22,7 +22,39 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / matching depth qualified; submerged transition located. PROGRESS.**
+**Current continuation / local submerged transition qualified. PROGRESS.**
+ShoreTransition_V1 removes the long pale straight-edged strip in the east-flank preview.
+Four saved unbound packages add one shared mineral-bed treatment to six sector03/04
+material slots. Original dry graph nodes/settings/parameters remain exact. Limestone
+uses world normals; sediment retains tangent normals with an explicit conversion for
+the added layer. No geometry, source positions, plants, lighting or collision change.
+The qualified ShoreCap_V2 meshes and matching ShoreDepth_V1 stay constant in comparisons.
+
+All11 actual images reviewed: matched flank/beach/aerial, hidden-water flank, four sparse
+camera frames from3.0..25.3s. The hard underwater join is removed locally, including with
+water hidden. Broad smooth faces, repeated beds and uniform banks remain unresolved.
+This four-frame traversal is not continuous footage or played/stereo acceptance.
+Two six-stage240-frame cost comparisons pass exact restoration: candidate GPU9.665..9.725ms
+close and9.805..9.828ms aerial. Paired delta+.084..+.169ms close,-.035..+.065ms aerial.
+MonoD3D11SM5 evidence only; both material sets resident, no added-memory/VR claim.
+
+Original inspection caught differing normal spaces. First sediment compile exceeded16
+samplers; inspected partial assets then changed only added samples to reuse existing
+gravel texture samplers. Both compile clean (11/16samplers). Failed receipts preserved.
+First depth replay failed its1024px extent check during initial load; the private helper
+now finishes async texture compilation before the unchanged exact check. Saved depth
+assets/image/graph are unchanged. Helper SHA4f6a3a3e431de0349ad0ce6d6c097ce3ef3d85219fefc4df09834725c96a08ef.
+
+Native1388/controller aaa04-shore-transition-native-1: full retained inspection,48shore
+contacts,822roots,7routes,16jetty contacts and home/package protection pass. Six local
+bindings restored, depthOLD restored, then capRESTORE proves exact full world/mapa3c1...
+and822roots. NormalQUIT_EDITOR receipt followed by expectedHTTPReadError; lognormalexit
+and fresh owners/8000/9876listeners[] confirm closed. No source editor or callback remains.
+CanonicalV31/c22 and public package stay unchanged. The combined repaired geometry,
+matching depth and new transition are now a qualified candidate for coherent integration.
+[Visuals, scope, failures and measured cost](../audits/new-island/2026-09-16-shore-transition-study/README.md).
+
+**Previous continuation / matching depth qualified; submerged transition located. PROGRESS.**
 Previous checkpoint d889a3d3. Private shore-depth-v001 comparison completed under Unreal21720,
 controller aaa04-shore-depth-native-1. Three saved ShoreDepth_V1 assets replace exactly one
 optical texture in the copied WaterV5 graph. Compile clean; graph/settings/parameters exact.
@@ -141,20 +173,20 @@ the qualified combined preview except asset paths/tags; baseline differs only by
 18bindings/tags,30poses and34canonical surface instance bindings. Save/reopen verified.
 Scoped checkpoint verification: D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-checkpoint-1/.
 
-**Next action:** improve the lowered rock-to-sediment transition, using the qualified
-shore-cap-v002 geometry together with its matching ShoreDepth_V1 copy. No editor is live.
-Read shore-depth-v001/visual-review.json,substrate-analysis.json and the linked audit.
-The native 27.98m flat rock/sand boundary at-1.65m and different submerged colour responses
-are concrete targets. Prototype a coherent local transition while preserving dry cliff
-detail,822plants and routes. Inspect actual graphs; existing limestone already attenuates
-underwater light. If changing the sediment geometry/face roles, use Blender MCP and update
-the depth raster to match; judge actual water-present/hidden and beach views. Keep the
-qualified join repair and avoid repeating the depth-only trial or earlier sand/seabed fix.
-For native replay: inspect retained V31/c22, inspect/verify existing ShoreDepth_V1 (do not
-PREPARE again), apply existing ShoreCap_V2, then the private depth NEW operation. Restore
-depth OLD before shore-cap RESTORE. No canonical selector changes are needed for a study.
-Canonical retention still requires full terrain/canopy/water integration and improved art.
-Source positions are exact to shore-rock-v001, notV31; connectivity/incident-normal guard stay.
+**Next action:** coherently integrate the qualified ShoreCap_V2 + ShoreDepth_V1 +
+ShoreTransition_V1 combination as a complete versioned terrain/canopy/water checkpoint.
+No editor is live. Read shore-transition-v001/integration-notes.md,prepared.json,
+visual-review.json,cost-analysis.json and the linked audit. Fresh replay verifies saved
+assets before canonical selector changes; do not BUILD/PREPARE/import existing studies.
+Complete840-object source is shore-cap-v002/DriftwoodCove_ShoreCap.blend SHA10c1e2a8...
+with18terrain and822approvedplants. Preserve16unaffected meshes and all plant poses/models;
+keep exact source/native triangle connectivity and declared659-face normal fans per sector.
+Source positions are exact to shore-rock-v001, notV31. Use Blender MCP for complete versioned
+source/export and serial Unreal MCP for native integration. Save/reopen, update all canonical
+terrain/canopy/water/binding/trace/retention recipes coherently, then inspect the retained view.
+Do not merely save the temporary map against staleV31/V5 recipes. Replay order: inspect
+cap/depth/transition, capAPPLY/CHECK, depthNEW, transitionAPPLY. Restore transition first,
+depthOLD second, capRESTORE last. Do not repeat the now-resolved pale-strip/depth-only studies.
 
 Then replace the uniform0.35-to-2.4m bank with connected natural limestone feet at the
 flanks and an intimate, gently graded sandy rear crescent. The low32-triangle closure
