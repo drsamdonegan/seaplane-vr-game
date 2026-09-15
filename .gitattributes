@@ -1387,5 +1387,14 @@ artifacts/islands/island_02/lagoon-wall-v00[12]/*.png filter=lfs diff=lfs merge=
 docs/audits/new-island/2026-09-15-inner-wall-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-inner-wall-study/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_inner_wall.py -text whitespace=cr-at-eol
+# Corrected inner-wall continuity and restored Unreal comparison.
+artifacts/islands/island_02/lagoon-wall-v003/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/lagoon-wall-v003/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/lagoon-wall-v003/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/lagoon-wall-v003/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/lagoon-wall-v003/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-15-inner-wall-native/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-inner-wall-native/raw.zip filter=lfs diff=lfs merge=lfs -text
+scripts/game/archive_new_island_inner_native.py -text whitespace=cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

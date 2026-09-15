@@ -75,36 +75,34 @@ Do not rerun completed bulky-tree replacement, V24 atlas correction or unchanged
 Public launcher still selects D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows;
 current package, played arrival and final user visual review remain outstanding.
 
-**Current continuation / NI-AAA-INNER01:** source investigation progressed; no new native
-retention. Canonical V30/c21/SurfaceV8 remains exact (map/source/selector/native-asset
-hashes reverified). All822 approved natural plants remain saved. Source studies
-lagoon-wall-v001/v002 are UNRETAINED; [study audit](../audits/new-island/2026-09-15-inner-wall-study/README.md).
-Controller D:/SeaplaneVR-Authoring/new-island/aaa03-inner-strata-source-1.
-Workbench before-render terminated Blender11212; no geometry edits had run. Restart23196
-rendered the actual matched before/after views using Cycles CPU. Initial V1 author stopped
-at a collapsed sector07 closure triangle before saving; inspected partial in-memory edits
-then reopened exactc21. Revised author retriangulates planar closures to the new outline,
-preserving noncap faces/UV/materials, allZ and840poses. V1 saved/reopenedSHA
-3a35900c5ab7c7c514b3b885632a85e0f0054ac2b2bd12e97d88d4898bf9eebf,
-rejected visually: smooth long grooves and straight artificial fractures.
-V2 retains64% old relief, weaker variable shelves and tapered irregular fractures; source
-db97c12106020fc7ea3c3eb1c19e4c1b9885b755a5257d97db3d9480a5811e86 saved/reopened.
-Ten sectors03..12 changed411529vertices, max1.363664m;8other terrain meshes exact,
-allZ/840poses and9269shared old positions exact; closed surfaces and triangle count exact.
-Only planar closure topology/UV rebuilt. V2 pixels are better thanV1 but broad regular
-bands/vertical joins remain. Source-only CPU neutral views; no native comparison or cost.
-Actual two-sided radial probes reveal newly introduced coarse/dense join mismatches at
-05/06(max.149155m) and09/10(max.253449m), despite exactshared guide vertices. Retained
-same probes max.007157/.007996m. V2 is NOT READY FOR NATIVE;49root centre errors>1cm,
-max.334702m; full five-point support/spacing/proper-crossing checks remain unrun.
-Next: correct dense boundary samples to the adjoining coarse section's piecewise-linear
-outline at05/06 and09/10, verify actual surface continuity as well as shared vertices,
-then judge whether wall form is a sufficient improvement before plant adjustments/export.
-Do not weaken the closed/area/continuity checks, repeatV1's smooth shelf design, or importV2.
-All18V2geometry signatures reverified; Blender23196 reopened exact retainedc21/840objects/
-822plants clean, then closed. Fresh process/9876/8000 absence confirmed; no callbacks or
-editor owners remain. NI-AAA stays active; shore/canopy/jetty/light/package/user review
-still required. Resume the above correction, not completed tree replacement.
+**Current continuation / NI-AAA-INNER01:** previous turn PROGRESS (HEAD2d7612c091007a72bdfeb4262202322fce979edf);
+current source/native investigation also PROGRESS but V3 is NOT RETAINED. Canonical
+V30/c21/SurfaceV8 remains exact. [Native wall study](../audits/new-island/2026-09-15-inner-wall-native/README.md).
+V3 fixes coarse/dense joins05/06 and09/10 by projecting226 inserted samples per dense
+edge onto the adjacent coarse outline; closures rebuilt, shared guides/allZ exact.
+Geometry source56a8161fc05467412becd2b409a34625165fc71b516d214fe65a5ffed7ab78c5;
+supported source6b546edbbc46de03abc556fb2efef3993150ecf0745e9f81fcf31e4f340421a9.
+Both saved/reopened. Actual join gaps now.004532/.004982m (V2.149155/.253449m;
+retained.007157/.007996m), nine rear joins<.01m;9269shared original positions exact.
+840objects, ten changed terrains03..12,830unchanged represented geometries;65plant
+translations max4.692422m/maxhorizontal2.561250m, all822full support/spacing/prisms pass.
+All models/orientation/scale exact. Closed/area/finite-crossing checks pass;10FBXs and
+160contacts exported. Sourcecontroller aaa03-inner-continuity-source-1 onD.
+Blender16444 closed; Unreal8456 INSPECT/IMPORT/APPLY/CHECK pass.14newLagoonWall_V3
+packages now unbound. Native ten meshes0coordinate error,822roots max.008397cm,
+160contacts max.001829cm,7routes,16jettycontacts,529home/1697packages preserved.
+Three matched native before/after pairs actually reviewed. V3 reduces some noise, but
+repeated bands, vertical shading joins and artificial lower ledges remain prominent;
+the visual gain is too small to retain ten meshes/65moves. No motion/cost run for rejectedV3.
+RESTORE confirms exact saved mapdfe4a6b... and822retained plants. Unreal8456 clean-closed;
+fresh owner/8000/9876absence verified, no callbacks. Nativecontroller aaa03-inner-continuity-native-1.
+Next art action: work from retained V30/c21 on NI-AAA-SHORE01 lower cliff-to-beach
+transition. Actual source row3 is uniformly2.4m, followed by a few smooth foot rows;
+this and the regular sand edge produce conspicuous artificial lower joins. Introduce
+coherent irregular weathered toes and sand/talus grading. Protect actual jetty shore
+hinge/contact and underwater/route geometry; preserve822plants and compactarch.
+Do not retain/recostV3 or repeatV1 smoothing. Full NI-AAA goal, package, played arrival,
+performance and final user review remain open. Detailed failures/source/native pins in audit.
 
 **Previous study / 2026-09-15 outer shoulder study (next correction superseded above):** previous retained turn was PROGRESS,
 not full NI-AAA completion. Fresh V29 aerial/arch and compact references inspected.
