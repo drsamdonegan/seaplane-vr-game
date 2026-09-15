@@ -1,7 +1,7 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — AAA environment queue
 
-Updated2026-09-15. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
+Updated2026-09-16. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -22,43 +22,45 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-04: V30/canopy-v021/SurfaceV8 + continuous ShoreDetailV1 substrate retained.**
+**Current saved checkpoint / AAA-04: V31/canopy-v022/SurfaceV8 + continuous ShoreDetailV1 substrate retained.**
 All822 original bulky plants are replaced with the approved natural models. This turn
 is PROGRESS within NI-AAA; final environment quality/package/played/user review remain open.
-Two outer shoulders08/09 now use unequal inclined outcrops and varied buttresses.
-GroundFeatherV2 corrects soil fade to their actual ground footprints;30plant translations
-preserve support. Other16terrain meshes and all natural plant models remain exact.
-Complete18-mesh terrain and840-object canopy sources saved/reopened. Latest shore detail
-saved/reopened by Unreal15552:17sand material bindings only, all geometry/poses exact.
-Unreal15552 final lagoon/retention audits passed and clean-close completed. Fresh owner
-Unreal1800 saved/reopened the subsequent 18-seabed-slot continuity correction.
-All existing packages except the map, all geometry and all 822 plant poses remain exact.
-Final lagoon/retention audits passed; Unreal1800 clean-close receipt and fresh inventory
-confirm no Unreal/Blender owner or 8000/9876 listener. All owned review callbacks ended.
-Controller aaa04-water-boundary-native-1 on D.
-[Current retained audit and next work](../audits/new-island/2026-09-15-substrate-continuity/README.md).
+The32 local closing-triangle repair removes the thin black lagoon-bank slivers. Complete
+18-mesh terrain and840-object canopy sources saved/reopened. All visible vertex positions,
+plant models/poses, materials, water and jetty remain exact. Canonical18 mesh paths/tags
+replace the qualified preview paths. New22 native packages saved; only the map changed
+among pre-existing packages. Source/native triangle connectivity now explicitly checked.
+The prior V30 unequal outer shoulders, supported canopy and continuous substrate remain.
+Unreal7776 saved/reopened mapa3c1ad55...; final retention/lagoon audits passed and a fresh
+retained aerial was reviewed. Blender4792 and Unreal7776 closed normally; fresh process
+and8000/9876listener inventory confirms no owners or pending callbacks. Nativecontroller
+aaa04-shore-integration-native-1 onD.
+[Current integration evidence](../audits/new-island/2026-09-15-shore-integrated/README.md).
 
-**Current pins:** map853fad484281f4d7f5a79906acf42b629b2e8577f369407ee1752748c4e3e4bc;
-terrain78ce37dfc7b5e2158f75ba3c04d8653a110fe342ec8f9a897ceeebb40972dbb8;
-canopyb2d43575d3e058c6a36f4003a7db7dcce4ce3b780ddd43e1842a4cfd8d2f7b37.
-Sources artifacts/islands/island_02/massing-v030 and canopy-v021. Native Massing_V30;
-SurfaceV8/ShoreDetailV1/LagoonV1/WaterV5. Pipeline previousmassing-v029/candidatemassing-v030; canopy
-CONFIGc21/authoring-config; lagoon terrainV30. Runtime expectations
-857b912319aae8c3aecab2ec80a91b13a99f3dd6a172b9a61853cbaf8df04c7a; traces
-5d6579d76e131498fcbf4bebe3444332007c68b706d30b5a43f304b7dc4f4666.
+**Current pins:** mapa3c1ad55fd0914cd5820b3b9a141172c49115e525321dcb6b3030d9a06c7283e;
+terrain269aa6f35621cfac27445d14ff4181bfa9393f853c1afaf20432eb57e6460348;
+canopyf6f221bcfd4129b13932e0033562b17cf575c080bfe13351157c3915c3330468.
+Sources artifacts/islands/island_02/massing-v031 and canopy-v022. Native Massing_V31;
+SurfaceV8/ShoreDetailV1/LagoonV1/WaterV5. Pipeline previousmassing-v030/candidatemassing-v031; canopy
+CONFIGc22/authoring-config; lagoon terrainV31. Runtime expectations
+ff21cfd04a58c6866399e216d8dbf0069e40502802702c047c8b6487cbe7d7dd; traces
+39fd689b97e385f9ef3c10859b2c3fd833afd3aaa8bf6c34fb82219527a541c9.
 Dry footprint260.37x258.01m; height79.31m; arch16x8m; actual plane/jetty dimensions retained.
 Terrain1981118tris;18closed solids;840source objects822plants/21prototypes. Full1024px
-depth/filtereddepth/coverage/PNG exactV29→V25; WaterV5 source provenance staysV25.
+depth/filtereddepth/coverage/PNG exactV31→V25; WaterV5 source provenance staysV25.
 Map storage D:/SeaplaneVR-Authoring/new-island/runtime-maps-v28 remains unchanged.
 Latest sand rollback mapdfe4a6b702d3f9427a402080290893cb8b2fd3233819c24729cdaf370082de6e
 is preserved in art-native/aaa04-shore-save-1/L_IslandJourney_V1-before.umap onD.
 Shore source recipe/asset pins: artifacts/islands/island_02/shore-detail-v001/.
-Latest map/world retention: artifacts/islands/island_02/water-boundary-v001/.
-Its save receipt preserves mapdc54c480... as L_IslandJourney_V1-before.umap rollback.
+Latest map/world/package retention: artifacts/islands/island_02/massing-v031/retention.json,
+retained-world.json.gz and retained-packages.json. art-native/aaa04-v31-apply-1 holds
+map853fad484... rollback. Keep V30/c21 as the preceding canonical source rollback.
+Previous substrate retention: artifacts/islands/island_02/water-boundary-v001/;
+its asset verifier still owns the unchanged ShoreDetailV1 material binding.
 Lagoon pipeline now applies the same verified shore material to all 35 sand/seabed slots.
 Keep previous V29/c20 and mapcf7b83bf870c62dc85a1b2108fcc00e9be6a23a2430315dc9462d4f47f0ddf4c rollback.
 
-**Qualification:** rim-v025 combines exactV24 geometry/30poses and17GroundFeatherV2bindings.
+**Previous V30 qualification:** rim-v025 combines exactV24 geometry/30poses and17GroundFeatherV2bindings.
 Two native camera passes54/55PNGs;0/20/40/final frames reviewed. Corrected rock caps and
 supported canopy read consistently; broad pale facets, straight ledge outlines, gaps,
 regular lower beds and abrupt shore contacts remain. Sparse mono sequence only.
@@ -69,7 +71,7 @@ native transform hashes; RECOVERY_RECOVER restored exact scene. Verified-control
 keeps existing1e-6 numeric tolerance and candidate exact world/digest restoration.
 Failed recipes/receipts preserved; do not repeat these failures or claim threshold changes.
 
-**Integration:** controller aaa03-outcrop-integration-1; sourcecontroller
+**Previous V30 integration:** controller aaa03-outcrop-integration-1; sourcecontroller
 aaa03-outcrop-integration-source-1; freshcontroller aaa03-outcrop-integration-fresh-1 onD.
 822roots,9269shared source controls,15passage/9arch/19depth source checks pass; native
 18exact meshes, full terrain/canopy/jetty/water/home checks pass. Canonical world equals
@@ -77,16 +79,14 @@ the qualified combined preview except asset paths/tags; baseline differs only by
 18bindings/tags,30poses and34canonical surface instance bindings. Save/reopen verified.
 Scoped checkpoint verification: D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-checkpoint-1/.
 
-**Next action:** integrate the qualified shore-contact-v001 local closure repair into a
-complete versioned terrain/canopy checkpoint. Native comparisons now prove that the32
-closing-triangle changes remove the thin black bank slivers. All vertex coordinates,
-visible topology/UVs/materials and822plant poses remain exact; do not repeat the diagnosis
-or discard this useful fix as an unhelpful material study. Preserve its triangle-coordinate
-connectivity checks when creating the canonical source/native pair; do not save a map
-with ten ad hoc asset substitutions and stale V30 source authority. After integration,
-use the profile measurements for a connected low-shore geometry revision with limestone
-at the flanks and the broad sandy crescent at the rear. The constant-height0.35-to-2.4m
-bank and higher cap intrusions remain open. [Qualified repair and evidence](../audits/new-island/2026-09-15-shore-contact/README.md).
+**Next action:** replace the uniform0.35-to-2.4m shore bank
+with connected, naturally graded limestone feet at the flanks and the intimate sandy
+crescent at the rear. Use the retained V31/c22 source and measured beach profiles. The
+thin black closure slivers are fixed and canonically integrated; do not repeat that
+diagnosis/import. Keep the new topology guard. Larger bank geometry may change to match
+the references, with actual shared-edge, water, jetty and plant-support checks; exact
+vertex preservation was the scope of the closure repair, not a restriction on future art.
+Higher cap intrusions remain open. [Qualified repair and evidence](../audits/new-island/2026-09-15-shore-contact/README.md).
 The completed beach-profile-v001 native
 comparison is not retained: it reduces the tall sand collar but leaves the uniform bank,
 pale fringe and dark slivers. Do not repeat this role-only trial or integrate its twelve
@@ -147,7 +147,39 @@ first quit receipt was only a request. No sandbox changes. Initial Unreal discov
 preceded readiness; the same owner became ready and LIST/DESCRIBE succeeded before any
 mutations. Source, native, visual and closure receipts are in the linked study archive.
 
-**Current continuation / shore closure geometry:** previous goal turn PROGRESS, HEAD
+**Current continuation / shore closure integration:** previous turn PROGRESS, HEAD
+2d6bc2716cac5d2e8db75687a86bf3f72d7d0d7a. Complete V31 terrain source saved/reopened:
+269aa6f35621cfac27445d14ff4181bfa9393f853c1afaf20432eb57e6460348; c22 complete840object
+source saved/reopened:f6f221bcfd4129b13932e0033562b17cf575c080bfe13351157c3915c3330468.
+Sourcecontroller aaa04-shore-integration-source-1 onD.18closed meshes1981118triangles;
+exact qualified closure geometry;10canonical FBXs re-exported,8copied exactV30.
+All822 natural plants and poses exact; allroot/spacing/protected-prism checks pass.
+9269 shared source controls,15 passage rays,9 arch contacts and19 depths pass.
+Full1024px depth/filtereddepth/coverage and encodedPNG are exactV30 (stillV25water).
+All18 canonical records now pin actual triangle connectivity; native verify_mesh checks
+this optional proof before the coordinate-set fast path, preventing old folded closures
+from passing solely because all vertices and triangle counts are unchanged.
+Blender4792 stopped normally; fresh absence verified. Unreal7776 inspected/imported all18
+meshes with exact coordinates and connectivity;22new packages explicitly saved. The
+baseline regression check correctly rejects all10 old folded meshes despite identical
+vertex/count data. Its client timed out after5min; native result subsequently completed
+PASS in the same live editor, which was not restarted. WCT read-only inspection reported
+no cycle; no deadlock claimed. Long concurrent DDC maintenance is logged, not proven as
+the cause. Added bounded --read-timeout-seconds to official MCP client (default300s,
+this controller900s); help/actual subsequent calls pass. Timeout never means native stop.
+APPLY/CHECK normalize only18mesh paths/tags and match the full qualified scene exactly.
+Native105cliff contacts(max .000466cm),19depths,7routes,16jetty contacts(max .0000805cm),
+822roots(max .005566cm),water/home/1697packages pass. Fresh flank/beach/aerial views
+actually reviewed: low black slivers gone, wider composition exact; uniform bank, pale
+fringe and upper cliff flaws remain. SAVE updated pipeline/lagoon/canopy selectors,
+saved/reopened mapa3c1ad55... and verified exact full world/packages. AUDIT then passed
+35substrates/34cliff-ground bindings and all terrain/canopy/jetty/water/home checks.
+Fresh retained aerial reviewed; Unreal7776 clean-close receipt, LogExit and fresh
+owner/listener absence verified. No forced termination or callbacks. Map853fad484...
+and V30/c21 remain rollback; latest retention is under massing-v031. No new motion,
+cost, package, played arrival or final user AAA approval claimed for this integration.
+
+**Previous continuation / shore closure geometry:** previous goal turn PROGRESS, HEAD
 b2fb5c3988c7b84d28fcae517134c65cdf551421. Source controller/gates
 aaa04-shore-contact-source-1 on D. Reopened exact c21. Read-only
 shore-contact-v001/join-inspection.json proves all low bank guide joins are exact, but

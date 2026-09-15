@@ -2,6 +2,8 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
+    if mode.startswith('INTEGRATE31_'):
+        sub='massing-v031';mode=mode.removeprefix('INTEGRATE31_')
     if mode.startswith('SHORE_CONTACT_'):
         sub='shore-contact-v001';mode=mode.removeprefix('SHORE_CONTACT_')
     if mode.startswith('ROCKY_SHORE_'):

@@ -17,8 +17,12 @@ async def main() -> int:
     mode.add_argument('--list', action='store_true')
     mode.add_argument('--request', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--read-timeout-seconds', type=float, default=300,
+                        help='Read timeout for long serial editor work; expiry does not stop native work.')
     args = parser.parse_args()
-    async with streamablehttp_client('http://127.0.0.1:8000/mcp') as (reader, writer, _):
+    if not 1 <= args.read_timeout_seconds <= 3600:
+        parser.error('--read-timeout-seconds must be between 1 and 3600')
+    async with streamablehttp_client('http://127.0.0.1:8000/mcp', sse_read_timeout=args.read_timeout_seconds) as (reader, writer, _):
         async with ClientSession(reader, writer) as session:
             await session.initialize()
             if args.list:

@@ -131,11 +131,19 @@ def create_materials(p):
 def verify_mesh(mesh,row,directory):
     expectations=json.loads((directory/'native-expectations.json').read_text())
     expected=expectations[row['name']]['vertices_cm']
-    vertices=[];triangles=0
+    vertices=[];triangles=0;topology=[]
     for section in range(mesh.get_num_sections(0)):
         data=U.ProceduralMeshLibrary.get_section_from_static_mesh(mesh,0,section)
         vertices.extend(xyz(v) for v in data[0]);triangles+=len(data[1])//3
+        if row.get('triangle_positions_sha256'):
+            points=[tuple(xyz(v)) for v in data[0]]
+            topology.extend(tuple(sorted(points[int(i)] for i in data[1][j:j+3])) for j in range(0,len(data[1]),3))
     if triangles!=row['triangles']:raise RuntimeError('Triangle count differs: '+row['name'])
+    if row.get('triangle_positions_sha256'):
+        import struct
+        digest=hashlib.sha256()
+        for triangle in sorted(topology):digest.update(struct.pack('<9f',*(x for point in triangle for x in point)))
+        if digest.hexdigest()!=row['triangle_positions_sha256']:raise RuntimeError('Triangle connectivity differs: '+row['name'])
     # Dense authored rock normally imports exactly. Set equality is the same
     # bidirectional position condition at zero error and avoids millions of
     # unnecessary neighbourhood lookups on the editor game thread.
