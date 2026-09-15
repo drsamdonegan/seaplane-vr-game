@@ -2,6 +2,8 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
+    if mode.startswith('BUTTRESS_'):
+        sub='lagoon-buttress-v001';mode=mode.removeprefix('BUTTRESS_')
     if mode.startswith('LAGOON_COMP2_'):
         sub='lagoon-composition-v002';mode=mode.removeprefix('LAGOON_COMP2_')
     if mode.startswith('INTEGRATE33_'):

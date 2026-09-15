@@ -22,7 +22,33 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / broader lagoon composition rejected; saved island restored.**
+**Current continuation / named buttress study reviewed; canonical scene restored.**
+PROGRESS: source/native comparison changes the next art action; no new art retained.
+lagoon-buttress-v001 source395debb92f43f1b8c37b380c65ee7529aa05f6e3b550918e0b324064427f1a6a
+contains six named asymmetric shoulders,three broad recesses and seven ending ledges;
+no rectangle fragment grid or closed polygon fractures. Fine strata deliberately deferred.
+Blender3912 saved/reopened the complete840-object source. Twelve closed changed meshes,
+9269shared positions,finite crossing checks,828otherobjects/840poses and822roots pass.
+AllZ and submerged exterior positions/connectivity exact. Twelve FBXs and288contacts
+exported; Blender closed normally before fresh Unreal9308 launched. Native INSPECT,
+IMPORT/APPLY/CHECK pass: twelve exact mesh substitutions,288contacts(max0.00170280cm),
+822roots,7routes,16jettycontacts,529homeactors/1697packages. Sixteen private packages saved.
+Eight actual matched images reviewed: production wide/flank/aerial and plain wide.
+Named forms reduce repetitive noise, but the ledges read as long projecting lips and
+the faces are overly smooth. The aerial bowl, pale rim/beach and canopy composition
+remain essentially unchanged. These are large-form defects, not just deferred fine detail.
+Do not retain this study or repeat its triangular ledge ridges with smaller amplitudes.
+First candidate LIT incorrectly used package dirtiness to distinguish baseline from
+geometry preview, and loaded the saved canonical map. Recovery verified the complete
+canonical world/packages before clearing only stale helper records. Corrected helper
+tracks the owned geometry preview explicitly; fresh APPLY/NEUTRAL/LIT passes without
+map reload. Baseline plain restoration also passed. Final RESTORE verifies exact complete
+V33/c24 world and map8d20a618... . All822approved replacement plants remain intact.
+Unreal9308 closed normally; native close receipt precedes expectedHTTPReadError. Fresh
+owners and8000/9876listeners empty; no pending calls/callbacks. No new playable package,
+motion/performance or headset claim. [Source, failed helper call and eight comparisons](../audits/new-island/2026-09-16-lagoon-buttresses/README.md).
+
+**Previous continuation / broader lagoon composition rejected; saved island restored.**
 Canonical V33/c24 and all822 approved replacement plants remain unchanged. Source study
 lagoon-composition-v00134d9231f changes the twelve main inner-wall sectors02..13. First
 alignment assertion stopped before mutation; only05/06 and09/10 need coarse/refined edge
@@ -150,19 +176,20 @@ Evidence: [complete retained revision](../audits/new-island/2026-09-16-shore-ret
 Scoped checkpoint includes complete source/native/recipe/helper/evidence files; its exact
 commit verification lives in controller aaa04-shore-retention-native-1/checkpoint-head-verified.json.
 
-**Next concrete art action:** establish an intentionally shaped lagoon-wall composition
-from canonical c24/V33 before adding fine strata: a few irregular connected buttresses,
-recesses and discontinuous ledges with varied vertical extents and branching/ending joints.
-Use reference6 and the latest WHOLE-lagoon comparison as the primary composition check.
-Do not re-run the rejected rectangular fragment grid or closed Voronoi fracture network
-with smaller parameters. The older V11 scan-mapping history also records oversized bands;
-simply remapping that erosion field is not a new solution. Review a neutral and lit broad
-composition early, then refine medium/fine detail after the large forms read naturally.
-Carry forward the proven mixed-resolution shared-edge handling, cap/exterior normal
-separation and rooted-ledge protection. Preserve qualified low shoreline/water, approved
-plant models, arch and actual route clearances. Check affected roots/contacts/optical inputs.
-Compare actual close AND whole-lagoon views. Then address pale rim/beach surfaces and wooded
-mass distribution. Do not redo the completed822 tree replacements or passing retention checks.
+**Next concrete art action:** change the overall lagoon/rim/shore composition from
+canonical c24/V33. The latest aerial comparison proves the twelve-face relief-only edit
+cannot break the regular bowl. Use the later aerial reference and original6: unequal
+headlands, an asymmetric sheltered beach pocket, varied cliff setbacks and a coherent
+wooded rim. Author a connected broad landform change with a documented protected arch,
+jetty and taxi corridor; move affected approved plant instances with their supporting
+surface where necessary. Preserve approved plant models, not an artificial global pose
+freeze. Retain current shoreline/water where untouched and rederive affected optical
+inputs if submerged geometry changes. Review actual plain/lit aerial and whole-lagoon
+views before distributing fine strata. For later cliff detail, replace triangular ridge
+ledges with short broken ledge volumes and irregular exposed faces/returns. Do not repeat
+rectangle fragment cells, closed polygon fractures, or merely remap the older scan field.
+Carry forward mixed-resolution shared edges, cap/exterior normal separation and affected
+root/contact checks. Do not redo the completed822 tree replacements or unchanged tests.
 Full AAA remains open: broader geology, varied wooded masses, close beach/jetty/camp finish,
 moving/played arrival, performance/current package and user review. Public launchers still
 select lagoon-ripples1-1. No new package or headset claim this turn.
