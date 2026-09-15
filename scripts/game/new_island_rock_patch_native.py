@@ -1,7 +1,9 @@
-"""Dispatch the versioned one-cliff source pilot."""
-import importlib.util
+import importlib.util as i
+
 def main(N,mode,run_id):
-    path=N.ROOT/'artifacts/islands/island_02/rock-patch-v007/native-pilot.py'
-    spec=importlib.util.spec_from_file_location('_rock_patch_pilot_v7',path)
-    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-    return module.main(N,mode,run_id)
+    sub='rock-patch-v007'
+    for prefix,revision in [('HERO_','hero-wall-v014'),('INTEGRATE_','massing-v028')]:
+        if mode.startswith(prefix):sub=revision;mode=mode[len(prefix):];break
+    path=N.ROOT/'artifacts/islands/island_02'/sub/'native-pilot.py'
+    spec=i.spec_from_file_location('_rock_patch',path);m=i.module_from_spec(spec);spec.loader.exec_module(m)
+    return m.main(N,mode,run_id)

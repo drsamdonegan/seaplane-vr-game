@@ -22,18 +22,16 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-05: all589remaining bulky small trees REPLACED.**
-User approved the natural variants and explicitly requested replacement of every remaining
-low-poly bulky tree. Canopy-v018/SmallPlants_V1 now makes all822destinationplants natural,
-preserving233previous crowns and all822poses. Eight matched views,56sparse motionframes and
-sixbalancedcost stages support this change; measured aerialGPU increase+.29..+.409ms.
-Blender20504 saved/reopened complete840objectsource; Unreal4112 applied/saved/fullchecksPASS.
-Fresh13112 via aaa05-small-plants-reopen-1 repeated fullauditPASS and archviewreviewed.
-All scene owners/listeners closed; saved replacement persists. No active callbacks.
-Ground boundary fade remains retained in SurfaceV7. Mapf874f63d.../canopyv17 is rollback.
-NI-AAA stays active. Checkpoint archive/commit verification and exact ownership below.
-Compact dry footprint remains about260.37x258.01m; enclosed lagoon, natural navigable arch,
-aircraft/jetty scale and all822plant transforms unchanged. No new construction restart.
+**Current saved checkpoint / AAA-03: V28 retained; all822 natural plants preserved.**
+User-approved replacement of every bulky tree is complete. V28/canopy-v019 integrates
+qualified V14 limestone on four rear sections and its27supportedplant translations.
+Complete18-mesh/840-object Blender sources saved/reopened. Unreal24352 saved;
+fresh8784 full lagoon/surface/terrain/water/canopy/jetty/home audit PASS.
+Actual retained wall and arch views reviewed. All owners/listeners closed; no callbacks.
+[Retained audit and next art plan](../audits/new-island/2026-09-15-physical-bedding-retained/README.md).
+NI-AAA ACTIVE. Next: bare rim/cliff-ground transitions, then coarse outer joins.
+Compact dry footprint260.37x258.01m; arch16x8m; aircraft/jetty scale preserved.
+Source/native checks and prior qualified motion/cost are not final played/VR approval.
 
 **Retained foundation / previous AAA-04 change:** restore offshore seabed depth mistakenly compressed by V8's global below6.4m
 compression(.12). V25 deepens44574vertices only, retaining allXY, allZ>=-6.4m, inner85m
@@ -52,17 +50,20 @@ Initial cold home capture had incomplete texture loading; two warmed WaterV5/Wat
 views then reviewed. Temporary WaterV4 binding restoredWaterV5, no dirty packages/errors,
 separate EDGE_STATUS inactive. Treat all no-foam/opacity1/MSAA1 trials as diagnostics only.
 
-**Saved pins:** map77b3bdf87843677445d481ddfaec8e445bdd762433f454182ee4e8437c1b9386;
-V25 sourceb756410f467748b1b5a05b5d808e20894da01af48c8399b4199b7dd1357d6839;
-canopy-v018 sourcee06793dc2d783242582ccec896a9ac065e64e4fceed8f047aa4bcd3df6d61b75;
-depthPNG a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f.
-Native expectations8981dfc9db89bc486db39a5b5d9550de7fa93d8ae3f532d7432dcb316801182e;
-trace expectationsc5b75f50666bf9f93c8a872f2565bce91c2f571ac98b6afeaa8c5132ce873c08.
-WaterV5 graph03357dd0028b5abd3a899f0e15abfa0cb9f04c7470a9f3958d068f144e26915b.
-PipelinepreviousV24/candidateV25; canopyCONFIGv18; lagoonterrainV25. SurfaceV7 uses
-unchanged SurfaceV6 rock parent and qualified GroundFeatherV1 ground parent. Ground source
-7c646106e7629633708a5fc0edc18746008785f633142abfcea5933dde45fe3f;
-groundPNG50e9f2222e4a41824b6f4e9184301d352ccb1fe9f21b86439030cac8f7889ae8.
+**Saved pins (V28/canopy-v019):**
+Map46da8664a364b18ded624c821ab449f70a6bf6061ae6c53d601c2bbc0d77de30;
+terrainc704865b0ff7929de357c534e95eeffe8cd3d9f53d8c9fc3a9f6c0a8deafd51b;
+canopy2199fd6b603fe178d826dc1ec92ba9fa709888e74d224b8654b42756e81c53ab.
+Runtime artifacts/islands/island_02/massing-v028/runtime-config.json;
+pipeline previousV25/candidate massing-v028; canopyCONFIG c19/authoring-config.json;
+lagoon terrain resolves sameV28. Full18 native folderMassing_V28; SurfaceV7/WaterV5.
+Expectations8e1e96aac0d6a4bd97b758ddbb808781b54dcfe2cedeeea6aab334288783059a;
+traces9172d2df8be44d5316902ef0813846b9e34d540f35eaf3a226aada336d9f62dc.
+DepthPNG a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f:
+full1024px V28 depth/filtereddepth/coverage/PNG exactV25. Water provenance staysV25.
+Map logicalpath unchanged, nowD:/SeaplaneVR-Authoring/new-island/runtime-maps-v28.
+Keep exact oldMaps rollback .runtime_logs/island02-maps-before-v28. Git untouched.
+Earlier V25 verification below is historical; current full audit aaa03-v28-fresh-audit-1.
 
 **Verification:** aaa04-coast-v25-import-1 PASS, firstpreview-1 changed native bindings but
 stopped at missing compact-audit.json. Added independent source-array revalidation of all9
@@ -513,75 +514,51 @@ aaa03-cliff-scan-source-1 own58archivedpayloads/72675146bytes,14studyassetpins/1
 ArchiveSHA ae043f70c1d434fcc77ca2f9ed315c1ae8161d814098aca2d356419c0f7f7415.
 Scoped commit/final verification lives in aaa03-cliff-scan-checkpoint-1/head-verification.json.
 
-**Latest AAA-03 continuation — V8 wider transition rejected in source:** checkpoint
-184719f6bc0e0946c204eb5df06211df0388e7fd verified before work. Canonical V25/canopy-v018/
-SurfaceV7/WaterV5/map77b3bdf8... remain exact. All822natural plants are saved; do not redo
-that replacement. [Transition audit](../audits/new-island/2026-09-15-rock-transition/README.md)
-owns25rawpayloads/14sourceassetpins, two source views and a public-source suitability review.
-Archive1900564bytes, SHA45e4e28d28f3164b9c6b0e0a6f665170b92a2bcbf705d3dd4d1d75adab4740e0.
-Checkpoint: D:/SeaplaneVR-Authoring/new-island/aaa03-rock-transition-checkpoint-1.
+**Live AAA-03: V28/canopy-v019 RETAINED, fresh-verified.**
+V12 panels rejected; V13 physical-height beds/V14 supportedplants qualified and now
+integrated as completeV28. 18meshes/822plants/105cliffcontacts/19depths/7routes/
+16jettycontacts/529homeactors/1697packages/41destinationactors PASS. 35lagoon and
+34surface bindings pass after reopen. Normalized world exact qualifiedV14; reuse its
+three comparison pairs,56sparse motionframes and two six-stage cost studies.
+Inner GPUdelta+.367..+.475ms; aerial+.464..+.525ms. Monoeditor, not VR acceptance.
+Blender23416/Unreal24352/8784 closed; ports absent; no callback/unsaved preview.
+[Retention audit](../audits/new-island/2026-09-15-physical-bedding-retained/README.md).
+Keep approved trees. Next NI-AAA03-RIM: bare rim/cliff-ground transitions; then OUTER
+coarse joins and FOOT uniform shore. Water/jetty/camp/light/package/review remain.
+Goal ACTIVE; retained environment improvement, not final AAA acceptance.
 
-V8 uses V7's closed reconstructed exterior, samples canonical/V7 walls in a shared
-cylindrical chart, restores the broad wall curve and extends measured bedding through
-an irregular annulus. It creates smooth horizontal framing around a still-visible inset.
-NOT RETAINED; no export/native mutation/motion/cost/package claim. The next method must
-change; do not repeat radial blur/weight tuning around this small scan. V8source
-c89d6e00df9bfae0cc6cab70fb1c6663ec090395c5d92b7ff2e13e0c858654e5,193310vertices/386620tris.
-172548vertices move -2.096..+2.229m radially. Closed/consistent/positive volume;
-zerozeroarea/new finite nonadjacent crossings. 39908outside originaltris exact. Review
-excludes shared-vertex neighbours/coplanar containment, not a complete theorem.
-Other839objects geometry/UV/sharpflags/materials/poses exact;822five-point roots PASS.
-Full840objectsource saved/reopened exact. Customcornernormals not separately hashed.
+**Git recovery completed; checkpoint in progress.**
+C: space became available. The exact original 2,054,856-byte Git index was restored
+and SHA256-verified (c86e119e0797c35a03e38bc46ff743a532e06de7ad8233c477a42ee7d054bd1a).
+Ordinary Git status and HEAD readback pass. The rejected metadata-relocation action
+was not retried; .git remains on C and existing object/LFS stores remain untouched.
+Original index backups and map rollback remain intact. See the
+[recovery/checkpoint audit](../audits/new-island/2026-09-15-retained-checkpoint/README.md).
+Fresh scoped staging covers hero-wall V1..V14 studies, complete V28/canopy19,
+owned native assets, five qualification/retention audits, active helpers and this state.
+The old 74-file staging proof is superseded; preserve unrelated dirty work.
+Control: D:/SeaplaneVR-Authoring/new-island/aaa03-index-restored-checkpoint-1/.
+Commit readback goes in head-verification.json; do not claim a commit without that proof.
+The canopy selector now uses ../../artifacts/islands/island_02/canopy-v019/authoring-config.json,
+verified to resolve exactly the same recipe; it no longer requires the c19 alias.
+No source geometry, plants, map or native assets changed during this recovery.
 
-Earlier [V1..V7 joined-rock audit](../audits/new-island/2026-09-15-rock-patch/README.md)
-retains failed Boolean/crossing studies and the working V7direct exterior stitch.
-V7native comparison verified geometry/contacts/routes/roots/jetty/home, but the visible
-patch was rejected and the exact saved world restored. Five RockPatch_V7 nativeassets
-remain UNBOUND. Do not promote/tileV1..V8 or repeat near-coincident Boolean unions.
+Integration control:
+D:/SeaplaneVR-Authoring/new-island/aaa03-physical-bedding-integration-1/INTEGRATION-STATE.json.
+RETAINED/FRESH_AUDIT_PASS. Map46da8664..., no owner or callback. Raw/state/source/native
+pins and verified archive remain in the retention audit. Its C-full/Git notices are
+historical; use the recovery/checkpoint audit and current state above.
 
-Three public Sketchfab creator previews reviewed. Sea cliff rock face by axonite,
-https://sketchfab.com/3d-models/sea-cliff-rock-face-e4bf57abe35f4df3b6f4c0f32507091f,
-has promising horizontal structure. API says CC BY4.0; geometry/scale not inspected.
-Download requires authentication (HTTP401); CUA browser initialization failed, no account
-operation. Metadata/thumbnails/attributions/access results archived. This optional asset
-is not a goal dependency. Do not bypass access or assume thumbnails qualify source.
-
-**Exact next action:** fresh hero-wall-v001 from canonical canopy-v018. Author one complete
-rear hero face, approximately45..65m wide from existing cliff foot to wooded rim, adjusted
-to inspected source. Shape connected unequal limestone beds and terminating fractures,
-including upper shoulder and lower transition, before fine relief. Use explicit broad
-geological shapes, not another rescaled noise/radial-blur patch. Existing V7stitch is a
-technical option only. Keep arch/shore/outer boundary and all822natural asset families;
-record/verify any needed local root reprojection instead of full-height old-cliff masks.
-Inspect neutral close-detail [-12,206,4]to[-15,244,24], innerwall and aerial before native.
-Only a visually qualified candidate proceeds through native geometry/routes/plants/jetty/
-home, motion and cost. No new third-party model until licensed source is accessible.
-MassingV28 remains unused. AAA/currentpackage/finaluserreview remain OPEN.
-
-Ownership: Blender20812 reopened canonical840objects clean/exact, then was terminated
-when queued timer quit did not exit its background MCP server. Actual processes and
-8000/9876listeners verified absent. Unreal not opened this turn. No active callback/exec.
-Rawsource D:/SeaplaneVR-Authoring/new-island/aaa03-rock-transition-source-1.
-D-only newpayloads; no cache/archive removal. Preserve unrelated dirt. Supportedv4Gitindex
-and D-backed object storage retain the preceding checkpoint's exact-entry verification.
-
-**Next art scope (live continuation above takes precedence):** continue NI-AAA from canopy-v018/
-SurfaceV7/map77b3bdf8.... The all589small-plant replacement is saved; do not repeat its
-source/import/colour trials. Preserve all822natural plants. Next rank and address the
-largest landform defects in actual reference comparisons: regular bowl and repeating cliffs,
-bare pale shoulders and exposed ground/shore joins. Follow with water edges, jetty/camp
-detail and integrated lighting. Ground stripe fade is retained; do not repeat no-litter/
-no-slope diagnostics or lose the saved correction. New geometry requires coherent plant
-root reprojection/envelopes and navigable arch/lagoon checks, with versioned source.
-New recipes must pin map77b3bdf8.../canopyv18/SurfaceV7. Small-plant trials pin rollback
-mapf874f63d.../canopyv17 and are historical after retention. Ground trial recipes pin pre-retention
-mape0ae7e08... and are now historical. Rim trial recipes pin pre-retention
-map8441ff6f.../canopyv16 and are now historical; broad V1/V2 pin earliermap2109acf....
-Native aerial/water-level views, finite movement and measured affected cost must support
-each retention. Do not declare reference quality on canopy alone.
-Current package remains old; NI-AAA stays active. Use D for new checkpoint storage; do
-not delete/move old caches or archives. Preserve unrelated dirty files. No construction
-restart, old colour-trial repeat, C++ or Blueprint change in this continuation.
+**Next art scope:** use retainedV28/canopy-v019/SurfaceV7/WaterV5 as baseline.
+Follow retention audit/next-art-plan.md. Inspect reference aerials and compact arch views;
+address bare rim/ground transitions before another wall-grain study. Preserve all822
+natural plants, complete source/native contract and clear arch/lagoon. If terrain moves,
+reproject affected roots and verify full support/spacing/envelopes. Native matched views,
+finite movement and measured affected cost must support a new retention. Do not repeat
+completed V14 qualification, V28 integration, original bulky-tree replacement, no-litter/
+no-slope diagnostics or old colour trials. Earlier trial recipes/maps are historical.
+Current package remains old; NI-AAA stays active. Use D for new storage, preserve old
+rollback/caches/archives and unrelated dirty files. No C++/Blueprint change this turn.
 
 [Small-plant replacement audit](../audits/new-island/2026-09-15-small-plants/README.md) owns
 all589replacement source/native/motion/cost/retention evidence and userapproval. Fullnewisland

@@ -8,7 +8,7 @@ import shutil
 import traceback
 
 ROOT=Path(__file__).resolve().parents[2]
-CONFIG='new_island_canopy_v18.json'
+CONFIG='../../artifacts/islands/island_02/canopy-v019/authoring-config.json'
 
 def recipe():return json.loads((ROOT/'scripts/game'/CONFIG).read_text())
 
@@ -85,7 +85,11 @@ def preflight(N,p,out):
     return dict(result='CANOPY_PREFLIGHT_PASS',plants=r['count'],groups=len(r['counts']),hism_readback=facts)
 
 def verify(N,p,out):
-    U=N.U;terrain,r=source(N,p);owned=actors(N);targets=materials(N,p);F=N.module('place_foliage_rollout')
+    return verify_rows(N,p,out,*source(N,p))
+
+def verify_rows(N,p,out,terrain,r):
+    # The caller validates source rows; all native checks below are shared.
+    U=N.U;owned=actors(N);targets=materials(N,p);F=N.module('place_foliage_rollout')
     names={x['name']:x for x in p['prototypes']};byname={}
     for a in owned:
         tags=[str(t) for t in a.tags]

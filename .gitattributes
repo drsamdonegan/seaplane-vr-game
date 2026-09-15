@@ -1271,5 +1271,24 @@ scripts/game/*rock_patch* -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-rock-transition/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-rock-transition/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-rock-transition/raw.zip filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/hero-wall-v*/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/hero-wall-v*/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/hero-wall-v*/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/hero-wall-v*/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+scripts/game/author_new_island_hero_wall.py -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-hero-wall/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-hero-wall/*.png filter=lfs diff=lfs merge=lfs -text
+# Complete retained V28 terrain, canopy19 and qualification checkpoints.
+artifacts/islands/island_02/massing-v028/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v028/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/canopy-v019/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-bed-hierarchy/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-shoulder-continuity/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-physical-bedding/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-physical-bedding-retained/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-retained-checkpoint/** -text whitespace=cr-at-eol
+# Preserve executed historical helper bytes, including their original line endings.
+artifacts/islands/island_02/hero-wall-v011/native-pilot.py whitespace=-blank-at-eol,cr-at-eol
+artifacts/islands/island_02/hero-wall-v014/native-pilot.py whitespace=-blank-at-eof,cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

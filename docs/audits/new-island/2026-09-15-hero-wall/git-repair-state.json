@@ -1,0 +1,32 @@
+{
+  "result": "GIT_REPAIR_AWAITING_USER_APPROVAL",
+  "head": "5eb0cad66ec98965585b3980181ac5200fad1e8d",
+  "C_index_bytes": 0,
+  "original_index_bytes": 2054856,
+  "original_index_sha256": "c86e119e0797c35a03e38bc46ff743a532e06de7ad8233c477a42ee7d054bd1a",
+  "original_index_backups": [
+    "D:\\SeaplaneVR-Authoring\\new-island\\aaa03-hero-wall-checkpoint-1\\index-before-stage",
+    "D:\\SeaplaneVR-Authoring\\new-island\\aaa03-hero-wall-checkpoint-1\\index-before-storage-rebuild",
+    "D:\\SeaplaneVR-Authoring\\git-storage\\seaplane-vr-game-metadata\\index"
+  ],
+  "verified_staged_index": "D:\\SeaplaneVR-Authoring\\new-island\\aaa03-hero-wall-checkpoint-1\\index-staged",
+  "metadata_copy": "D:\\SeaplaneVR-Authoring\\git-storage\\seaplane-vr-game-metadata",
+  "map_sha256": "77b3bdf87843677445d481ddfaec8e445bdd762433f454182ee4e8437c1b9386",
+  "cause": "C full. Index compressed rebuild and fallback restore both failed; exact backups safe.",
+  "additional_attempts": "Compression failed112, symbolic-link privilege1314, directory rename denied, nonempty-directory reparse145. Failed Move-Item partially moved small metadata and three LFS files; these were moved back and SHA-verified, see partial-move-rollback.json. C index remains empty.",
+  "review_block": "Automatic approval review rejected removing only verified copied C Git metadata children and reconnecting .git to the D copy: blocked by policy. No more specific reason was supplied. The rejected command did not execute.",
+  "permission_question_pending": "Approve Git metadata repair on D, or free C space first. Do not repeat rejected replacement without explicit approval.",
+  "read_only_git_backup": [
+    "git",
+    "--git-dir=D:\\SeaplaneVR-Authoring\\git-storage\\seaplane-vr-game-metadata",
+    "--work-tree=C:\\Users\\User\\Desktop\\seaplane-vr-game",
+    "status",
+    "--short",
+    "--untracked-files=no"
+  ],
+  "next_if_space_freed": "Restore index-before-stage to C .git/index and verify exact bytes before normal Git operations. Refresh checkpoint for latest audit/GAME-STATE notices, then commit scoped files.",
+  "next_if_repair_approved": "Use verified D metadata and original index; preserve all object/LFS stores. Complete bounded metadata redirection and verify default Git plus other worktree metadata before staging/commit.",
+  "commit_complete": false,
+  "editors_closed": true,
+  "goal_active": true
+}

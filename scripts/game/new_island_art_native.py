@@ -10,6 +10,14 @@ import traceback
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def terrain_config(name,base=False):
+    pattern=r'new_island(?:_massing(?:_v[0-9]+)?)?\.json' if base else r'new_island_massing(?:_v[0-9]+)?\.json'
+    if re.fullmatch(pattern,name):path=ROOT/'scripts/game'/name
+    elif re.fullmatch(r'massing-v[0-9]{3}',name):path=ROOT/'artifacts/islands/island_02'/name/'runtime-config.json'
+    else:raise ValueError('Declared versioned terrain config required')
+    return json.loads(path.read_text())
+
+
 def surface_inspect(N,out):
     N.clean_world()
     U=N.U;E=U.MaterialEditingLibrary;rows=[]
@@ -108,8 +116,7 @@ def surface(N,mode,out):
     U=N.U;E=U.MaterialEditingLibrary
     N.clean_world(mode=='PREVIEW' or mode=='AUDIT')
     pipeline=json.loads((ROOT/'scripts/game/new_island_art_pipeline.json').read_text())
-    if not re.fullmatch(r'new_island_massing(?:_v[0-9]+)?\.json',pipeline['candidate_config']):raise ValueError('Declared art source config required')
-    p=json.loads((ROOT/'scripts/game'/pipeline['candidate_config']).read_text())
+    p=terrain_config(pipeline['candidate_config'])
     settings=json.loads((ROOT/'scripts/game/new_island_surfaces.json').read_text())
     inspected=json.loads(Path(settings['inspection_receipt']).read_text())
     N.verify_destination(p);N.preserve_home(p,True)
@@ -172,10 +179,8 @@ def massing(N, mode, out):
     world = N.clean_world(mode not in ('CHECK','SAVE'))
     pipeline_file = ROOT/'scripts/game/new_island_art_pipeline.json'
     pipeline = json.loads(pipeline_file.read_text()) if pipeline_file.exists() else dict(candidate_config='new_island_massing.json',previous_config='new_island.json')
-    if any(not re.fullmatch(r'new_island(?:_massing(?:_v[0-9]+)?)?\.json', pipeline[k]) for k in ('candidate_config','previous_config')):
-        raise ValueError('Declared versioned terrain configs required')
-    p = json.loads((ROOT/'scripts/game'/pipeline['candidate_config']).read_text())
-    old = json.loads((ROOT/'scripts/game'/pipeline['previous_config']).read_text())
+    p=terrain_config(pipeline['candidate_config'],True)
+    old=terrain_config(pipeline['previous_config'],True)
     if mode in ('IMPORT_PILOT','IMPORT'):
         return N.import_meshes(p,out,mode=='IMPORT_PILOT')
     if mode == 'REPLACE':
