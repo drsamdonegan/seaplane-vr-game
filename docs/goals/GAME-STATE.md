@@ -75,8 +75,8 @@ Do not rerun completed bulky-tree replacement, V24 atlas correction or unchanged
 Public launcher still selects D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows;
 current package, played arrival and final user visual review remain outstanding.
 
-**Current continuation / NI-AAA-INNER01:** previous turn PROGRESS (HEAD2d7612c091007a72bdfeb4262202322fce979edf);
-current source/native investigation also PROGRESS but V3 is NOT RETAINED. Canonical
+**Previous continuation / NI-AAA-INNER01:** previous turn PROGRESS (HEAD2d7612c091007a72bdfeb4262202322fce979edf);
+source/native investigation also PROGRESS but V3 is NOT RETAINED. Canonical
 V30/c21/SurfaceV8 remains exact. [Native wall study](../audits/new-island/2026-09-15-inner-wall-native/README.md).
 V3 fixes coarse/dense joins05/06 and09/10 by projecting226 inserted samples per dense
 edge onto the adjacent coarse outline; closures rebuilt, shared guides/allZ exact.
@@ -96,12 +96,29 @@ repeated bands, vertical shading joins and artificial lower ledges remain promin
 the visual gain is too small to retain ten meshes/65moves. No motion/cost run for rejectedV3.
 RESTORE confirms exact saved mapdfe4a6b... and822retained plants. Unreal8456 clean-closed;
 fresh owner/8000/9876absence verified, no callbacks. Nativecontroller aaa03-inner-continuity-native-1.
-Next art action: work from retained V30/c21 on NI-AAA-SHORE01 lower cliff-to-beach
-transition. Actual source row3 is uniformly2.4m, followed by a few smooth foot rows;
-this and the regular sand edge produce conspicuous artificial lower joins. Introduce
-coherent irregular weathered toes and sand/talus grading. Protect actual jetty shore
-hinge/contact and underwater/route geometry; preserve822plants and compactarch.
-Do not retain/recostV3 or repeatV1 smoothing. Full NI-AAA goal, package, played arrival,
+**Current continuation / NI-AAA-SHORE01:** PROGRESS; cliff-foot-v001 technically checked,
+not retained. [Lower-cliff study](../audits/new-island/2026-09-15-cliff-foot-study/README.md).
+Blender9128 and Unreal15308 clean-closed; no owners/8000/9876 or callbacks remain.
+Controllers aaa03-cliff-foot-source-1 and aaa03-cliff-foot-native-1 onD. Source saved/reopened
+8da620865e50ff37c3a4a1a8b1b8c7088c01ebeba873a0a844aaf8b7dac6b54d.
+Only0.35..10m rear cliff feet reshaped; entire jetty-facing strip/840poses preserved.
+Matched CPU and two matched native foot/inner pairs actually viewed: lower beach slope
+and varied outline improve, but smooth collars/rectangular ledges and sharper sunlit facets
+remain. Whole-ring radial/height adjustment alone does not fix the defect. All822roots/830unchanged
+represented geometries,9269shared controls,18closed solids,area/finitecrossing checks pass.
+Nine rear joins measured from0.4m throughwallheight, maximum.008988m. Export PASS:
+ten FBXs and160low-wall contacts, source reopened/exact before clean owner close.
+Native INSPECT/IMPORT/APPLY/CHECK passed:14CliffFoot_V1packages saved, tenexactmeshes,
+822roots max.005567cm,160contacts max.001611cm,7routes/16jettycontacts,529homeactors/
+1697protectedpackages preserved. RESTORE exact full world/map/822plants; fresh restored
+aerial reviewed. All14newpackages now unbound. No motion/cost run for unretainedstudy.
+Next art action: from retained V30/c21 inspect actual lower faces around Sector08/local
+X -28..-9m,Z0.35..6m away from jetty attachment. Identify the smooth collar/rectangular
+recess faces and reshape a bounded fractured rock-to-beach transition, then compare actual
+source/native close views before extending it. Use V1 as a beach-grading reference only.
+Preserve actual jetty hinge/contact, underwater/route geometry,822plants and compactarch.
+Do not repeat whole-ring height/radius studies, retain/recostwallV3 or repeatV1 smoothing.
+Scoped checkpoint aaa03-cliff-foot-checkpoint-1. Full NI-AAA goal, package, played arrival,
 performance and final user review remain open. Detailed failures/source/native pins in audit.
 
 **Previous study / 2026-09-15 outer shoulder study (next correction superseded above):** previous retained turn was PROGRESS,
