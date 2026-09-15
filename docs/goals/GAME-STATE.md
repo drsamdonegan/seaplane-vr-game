@@ -22,9 +22,19 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
+**Latest continuation / connected rock-waterline study: source-only; NOT retained.**
+The approved822plant replacement remains complete. V31/c22 is still the saved game.
+Source shore-rock-v001 extends the existing rock through waterZ0 on sectors03/04;
+9,269shared controls,838unaffected objects,840poses and822roots pass. Its finite-crossing
+check fails:199pairs,188inherited and11new. No export, Unreal import or map mutation.
+Neutral before/after images reviewed; broad smooth lower faces remain. Exact failing
+cap triangles and repair probes are preserved. Blender12164 reopened exact c22 and
+closed normally; fresh process/listener inventory confirms no owners. Unreal not launched.
+[Study evidence and next repair](../audits/new-island/2026-09-16-shore-rock-study/README.md).
+
 **Current saved checkpoint / AAA-04: V31/canopy-v022/SurfaceV8 + continuous ShoreDetailV1 substrate retained.**
-All822 original bulky plants are replaced with the approved natural models. This turn
-is PROGRESS within NI-AAA; final environment quality/package/played/user review remain open.
+All822 original bulky plants are replaced with the approved natural models. This retained
+checkpoint is prior PROGRESS within NI-AAA; final quality/package/played/user review remain open.
 The32 local closing-triangle repair removes the thin black lagoon-bank slivers. Complete
 18-mesh terrain and840-object canopy sources saved/reopened. All visible vertex positions,
 plant models/poses, materials, water and jetty remain exact. Canonical18 mesh paths/tags
@@ -79,14 +89,25 @@ the qualified combined preview except asset paths/tags; baseline differs only by
 18bindings/tags,30poses and34canonical surface instance bindings. Save/reopen verified.
 Scoped checkpoint verification: D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-checkpoint-1/.
 
-**Next action:** replace the uniform0.35-to-2.4m shore bank
-with connected, naturally graded limestone feet at the flanks and the intimate sandy
-crescent at the rear. Use the retained V31/c22 source and measured beach profiles. The
-thin black closure slivers are fixed and canonically integrated; do not repeat that
-diagnosis/import. Keep the new topology guard. Larger bank geometry may change to match
-the references, with actual shared-edge, water, jetty and plant-support checks; exact
-vertex preservation was the scope of the closure repair, not a restriction on future art.
-Higher cap intrusions remain open. [Qualified repair and evidence](../audits/new-island/2026-09-15-shore-contact/README.md).
+**Next action:** repair a bounded connected region of the internal cap at the
+sector03/04 shared11-degree join before qualifying the new rock-to-water profile.
+Use shore-rock-v001/stuck-cap.npz and stuck-cap-analysis.json: the local positive-flip
+probe stalls at67647/67714; the monotone negative-area probe stalls at67646/67647/67714.
+Their eligible neighbors form nonconvex patches, so merely increasing the height limit
+is not supported. Follow the actual concave cap boundary, preserve exterior face fans
+and the unchanged normal guard. Do not repeat the rejected full-cap/custom-normal
+reconstruction, unchanged flip probes or import the failed source. Recheck finite
+crossings, shared controls and roots before any native comparison. Study source SHA
+c17e9c5347e35871e1d29cced3ae7d02c6de7bb5d3f5d9147865f6dac1a340dd is diagnostic;
+canonical sources remain V31/c22. The first author attempt moved39floor controls and was
+restored; starting deformation above -6.4m fixed that exact shared-control failure.
+
+Then replace the uniform0.35-to-2.4m bank with connected natural limestone feet at the
+flanks and an intimate, gently graded sandy rear crescent. The low32-triangle closure
+repair remains retained; do not repeat its completed integration. Keep the connectivity
+guard. Geometry may change for art with actual shared-edge/water/jetty/root checks;
+exact positions were a local repair constraint, not a freeze on future art.
+[Retained closure repair](../audits/new-island/2026-09-15-shore-contact/README.md).
 The completed beach-profile-v001 native
 comparison is not retained: it reduces the tall sand collar but leaves the uniform bank,
 pale fringe and dark slivers. Do not repeat this role-only trial or integrate its twelve
@@ -147,7 +168,7 @@ first quit receipt was only a request. No sandbox changes. Initial Unreal discov
 preceded readiness; the same owner became ready and LIST/DESCRIBE succeeded before any
 mutations. Source, native, visual and closure receipts are in the linked study archive.
 
-**Current continuation / shore closure integration:** previous turn PROGRESS, HEAD
+**Previous continuation / shore closure integration:** previous turn PROGRESS, HEAD
 2d6bc2716cac5d2e8db75687a86bf3f72d7d0d7a. Complete V31 terrain source saved/reopened:
 269aa6f35621cfac27445d14ff4181bfa9393f853c1afaf20432eb57e6460348; c22 complete840object
 source saved/reopened:f6f221bcfd4129b13932e0033562b17cf575c080bfe13351157c3915c3330468.

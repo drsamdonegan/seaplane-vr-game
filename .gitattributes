@@ -1470,5 +1470,14 @@ artifacts/islands/island_02/canopy-v022/source-readback.json filter=lfs diff=lfs
 docs/audits/new-island/2026-09-15-shore-integrated/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-shore-integrated/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-shore-integrated/*.zip filter=lfs diff=lfs merge=lfs -text
+# Source-only connected waterline study and failed bounded cap-repair diagnostics.
+artifacts/islands/island_02/shore-rock-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/shore-rock-v001/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/shore-rock-v001/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/shore-rock-v001/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/shore-rock-v001/source-readback.json filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-shore-rock-study/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-16-shore-rock-study/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-shore-rock-study/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text
