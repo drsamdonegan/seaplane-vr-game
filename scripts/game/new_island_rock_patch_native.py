@@ -2,6 +2,8 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
+    if mode.startswith('SHORE_CONTACT_'):
+        sub='shore-contact-v001';mode=mode.removeprefix('SHORE_CONTACT_')
     if mode.startswith('ROCKY_SHORE_'):
         sub='beach-profile-v001';mode=mode.removeprefix('ROCKY_SHORE_')
     for prefix,revision in [('FOOT_','cliff-foot-v001'),('INNER_','lagoon-wall-v003'),('INTEGRATE30_','massing-v030'),('RIM_QUALIFY_','rim-v025'),('RIM_BOUNDARY_','ground-feather-v002'),('RIM_OUTER_','rim-v024'),('INTEGRATE29_','massing-v029'),('RIM_LITE_','rim-v020'),('RIM_CAP_','rim-v018'),('RIM_FORM_','rim-v013'),('RIM_','rim-v008'),('HERO_','hero-wall-v014'),('INTEGRATE_','massing-v028')]:

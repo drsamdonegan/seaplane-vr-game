@@ -77,10 +77,17 @@ the qualified combined preview except asset paths/tags; baseline differs only by
 18bindings/tags,30poses and34canonical surface instance bindings. Save/reopen verified.
 Scoped checkpoint verification: D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-checkpoint-1/.
 
-**Next action:** inspect source adjacency, closure faces and normals at the dark slivers
-in the recorded shore_flank view, and the constant-height 0.35-to-2.4m dry bank. Use the
-profile measurements for a connected low-shore geometry revision with limestone at the
-flanks and the broad sandy crescent at the rear. The completed beach-profile-v001 native
+**Next action:** integrate the qualified shore-contact-v001 local closure repair into a
+complete versioned terrain/canopy checkpoint. Native comparisons now prove that the32
+closing-triangle changes remove the thin black bank slivers. All vertex coordinates,
+visible topology/UVs/materials and822plant poses remain exact; do not repeat the diagnosis
+or discard this useful fix as an unhelpful material study. Preserve its triangle-coordinate
+connectivity checks when creating the canonical source/native pair; do not save a map
+with ten ad hoc asset substitutions and stale V30 source authority. After integration,
+use the profile measurements for a connected low-shore geometry revision with limestone
+at the flanks and the broad sandy crescent at the rear. The constant-height0.35-to-2.4m
+bank and higher cap intrusions remain open. [Qualified repair and evidence](../audits/new-island/2026-09-15-shore-contact/README.md).
+The completed beach-profile-v001 native
 comparison is not retained: it reduces the tall sand collar but leaves the uniform bank,
 pale fringe and dark slivers. Do not repeat this role-only trial or integrate its twelve
 meshes as a standalone solution. [Study and exact evidence](../audits/new-island/2026-09-15-rocky-shore/README.md).
@@ -139,6 +146,48 @@ The public MCP server-stop API returned normally and the background CLI exited; 
 first quit receipt was only a request. No sandbox changes. Initial Unreal discovery
 preceded readiness; the same owner became ready and LIST/DESCRIBE succeeded before any
 mutations. Source, native, visual and closure receipts are in the linked study archive.
+
+**Current continuation / shore closure geometry:** previous goal turn PROGRESS, HEAD
+b2fb5c3988c7b84d28fcae517134c65cdf551421. Source controller/gates
+aaa04-shore-contact-source-1 on D. Reopened exact c21. Read-only
+shore-contact-v001/join-inspection.json proves all low bank guide joins are exact, but
+internal closure triangles protrude past the concave visible outline. At visible joins
+02/03 and03/04 the maximum dry-bank intrusion is .2671/.2035m; some higher sections reach
+1.2087m. This is distinct from the already fixed beach/seabed shader boundary.
+The first inspection assumed every plane cut had a hit and failed read-only; the
+corrected report explicitly records missing cuts rather than manufacturing a value.
+Full-cap author/author-2 failed the unchanged-face normal guard (sector03 max component
+error .38522, then .00004661 with packed custom normals); no candidate was saved. Both
+were restored by reopening exact c21. Unchanged-mesh round-trip control was exact, while
+forced-direction INT16_2D controls were not; do not broaden the normal tolerance or
+adopt that full-cap approach. The original 1e-5 component guard is unchanged.
+Intruding-faces.json identifies the precise folded triangle from inner deep closure
+vertex to the 2.4m bank, passing across the .35m shore break. Local diagonal-flip author
+now saved/reopened source bd6a2e2b42e1a5849470501a2aaa4e271a13130bac4711a7659646d802b77cc3.
+Only32 low closing triangles changed across10 meshes (00..04 and11..15). All vertices,
+exterior topology/UV/materials,840poses and822plants exact. Upper caps/front entrance
+ends untouched. Unchanged face normal max component error .000008927 passes original
+1e-5 guard; no custom normals or tolerance change. All affected meshes remain closed.
+Candidate inspection passes all30 internal low-bank closure cuts, eliminating the
+protrusions at/below2.4m. Higher-cap protrusions remain for later cliff geometry work.
+Ten FBXs exported, with a triangle-coordinate connectivity digest that differs from
+the original and matches native import exactly. Native INSPECT/IMPORT/APPLY/CHECK passed
+in Unreal14152, controller/gates aaa04-shore-contact-native-1 on D:10 exact meshes and4
+source materials explicitly saved in ShoreContact_V1. Preview changed only10mesh paths.
+All822 roots (max .005566cm),7 clear route sweeps,16 jetty contacts(max .0000805cm),529
+home actors and1697 protected packages passed. Actual close flank and beach before/after
+pairs show the thin black slivers removed; candidate/restored aerial pair shows no
+material wider change. The uniform bank/pale fringe and upper-cliff defects remain.
+This local repair is qualified for canonical integration, which has NOT happened yet.
+RESTORE verified the exact full retained world and map853fad484...; fresh restored
+aerial actually viewed. All14 new packages are saved but unbound. No motion, cost,
+package or user AAA approval claimed. Blender1464 stopped normally via public server
+API. Unreal14152 clean-close receipt, normal LogExit and fresh process/listener inventory
+verify both owners closed. HTTP ReadError was the session ending with the editor; no
+forced termination or pending callback. The list-return wrapper on intruding-faces failed after
+writing its read-only JSON; data inspected directly and return shape corrected. One
+host inline quoting failure issued no MCP call; preserved work unaffected.
+Retained map/V30/c21 unchanged; full AAA remains open.
 
 **Previous continuation / NI-AAA-INNER01:** previous turn PROGRESS (HEAD2d7612c091007a72bdfeb4262202322fce979edf);
 source/native investigation also PROGRESS but V3 is NOT RETAINED. Canonical

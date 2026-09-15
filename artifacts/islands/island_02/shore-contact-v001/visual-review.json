@@ -1,0 +1,30 @@
+{
+  "result": "SHORE_CLOSURE_REPAIR_QUALIFIED_FOR_INTEGRATION",
+  "retained": false,
+  "qualified_for_integration": true,
+  "reviewed_views": ["shore_flank", "beach_to_water", "whole_island"],
+  "findings": [
+    "The thin black slivers at the low shoreline joins disappear in the matched native flank comparison.",
+    "The matched beach view also loses the visible narrow bank slivers while retaining the same trees, arch, beach, jetty and water composition.",
+    "The candidate and restored aerial views show no material wider visual change. This is a local geometry defect repair, not a finished shoreline design.",
+    "The long constant-height bank and pale fringe, repeated cliff beds, blurred broad faces and pale rim gaps remain. Higher closure protrusions are outside this repair."
+  ],
+  "decision": "Carry this useful local repair into the next complete canonical terrain/canopy source and native integration. The preview has been restored because the current production authority still pins V30/c21; do not save an ad hoc map with stale source expectations or repeat the diagnosis.",
+  "scope": "Two native before/after pairs and one candidate/restored aerial pair actually viewed. Source and native connectivity match; all 822 plant roots, seven route sweeps, sixteen jetty contacts and protected home actors/packages pass. No moving footage, cost, new package or user AAA approval claimed.",
+  "source_sha256": "bd6a2e2b42e1a5849470501a2aaa4e271a13130bac4711a7659646d802b77cc3",
+  "native_controller": "aaa04-shore-contact-native-1",
+  "source_controller": "aaa04-shore-contact-source-1",
+  "retained_pins": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Maps/L_IslandJourney_V1.umap": "853fad484281f4d7f5a79906acf42b629b2e8577f369407ee1752748c4e3e4bc",
+    "artifacts/islands/island_02/massing-v030/DriftwoodCove_Massing.blend": "78ce37dfc7b5e2158f75ba3c04d8653a110fe342ec8f9a897ceeebb40972dbb8",
+    "artifacts/islands/island_02/canopy-v021/DriftwoodCove_Canopy.blend": "b2d43575d3e058c6a36f4003a7db7dcce4ce3b780ddd43e1842a4cfd8d2f7b37"
+  },
+  "images": {
+    "before-flank.png": "aaa04-shore-contact-before-flank-1/shore_flank.png",
+    "candidate-flank.png": "aaa04-shore-contact-candidate-flank-1/shore_flank.png",
+    "before-beach.png": "aaa04-shore-contact-before-beach-1/beach_to_water.png",
+    "candidate-beach.png": "aaa04-shore-contact-candidate-beach-1/beach_to_water.png",
+    "candidate-aerial.png": "aaa04-shore-contact-candidate-aerial-1/whole_island.png",
+    "retained-aerial.png": "aaa04-shore-contact-restored-aerial-1/whole_island.png"
+  }
+}
