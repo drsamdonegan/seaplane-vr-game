@@ -1,0 +1,79 @@
+{
+  "result": "LOCAL_VISUAL_MOTION_PASS_COST_MEASURED_OPTIMIZE_BEFORE_EXPANSION",
+  "source_sha256": "7e0a58096350a297b6cf3bc5e9843097571ef0c63dce6c7225e32b49df549749",
+  "visual_review_sha256": "071fd9390eb2c7d0d1bcf8abc43f9c9df9f8a55783a7ad138045c34157abb4d8",
+  "motion_review_sha256": "0abcb528d45618e0260b2c6e7601ba853152bdb5db2bfa5c394314ff75842a70",
+  "cost_analysis_sha256": "c2e88c3c62dc0f24f02120d79b2acadb05791df574376c96169a50ef23222ca8",
+  "source_triangle_increase": 65142,
+  "native_pairs": {
+    "close": {
+      "GPUTime": [
+        0.17205000000000226,
+        0.15465000000000018,
+        0.09684999999999988
+      ],
+      "FrameTime": [
+        0.1303499999999982,
+        0.15215000000000067,
+        0.04480000000000217
+      ],
+      "GPU/Basepass": [
+        0.09020000000000028,
+        0.10239999999999982,
+        0.09420000000000028
+      ],
+      "GPU/Prepass": [
+        0.0040999999999999925,
+        0.023599999999999843,
+        -0.0036000000000000476
+      ],
+      "GPU/ShadowDepths": [
+        0.031099999999999905,
+        0.024599999999999955,
+        0.020499999999999963
+      ],
+      "RHI/PrimitivesDrawn": [
+        260568.0,
+        260568.0,
+        260568.0
+      ]
+    },
+    "aerial": {
+      "GPUTime": [
+        0.10144999999999982,
+        0.07364999999999888,
+        0.5421999999999976
+      ],
+      "FrameTime": [
+        0.05494999999999983,
+        0.026150000000001228,
+        0.42989999999999995
+      ],
+      "GPU/Basepass": [
+        0.020399999999999974,
+        0.024599999999999955,
+        0.026599999999999735
+      ],
+      "GPU/Prepass": [
+        0.006199999999999983,
+        0.006199999999999983,
+        0.009299999999999975
+      ],
+      "GPU/ShadowDepths": [
+        0.01529999999999998,
+        0.01639999999999997,
+        0.01739999999999997
+      ],
+      "RHI/PrimitivesDrawn": [
+        195438.0,
+        195426.0,
+        195426.0
+      ]
+    }
+  },
+  "decision": "Keep the angular-cap design as an isolated candidate. Compare a lower-density source before production retention or wider replication. The fixed47-cut subdivision adds65142triangles for one small patch and all close pairs show a positive GPU delta. This is an optimization choice, not a failed automatic timing threshold.",
+  "next": "Starting from the same accepted V28/canopy19 baseline, test23 subdivision cuts with the identical V17 form controls. Compare close and oblique source/native silhouette and bedding against V18. Qualify any new geometry and affected plant poses; measure changed cost at the same close and aerial cameras. Do not repeat current V18 checks unchanged. Retain a complete source/native revision only after choosing the appropriate visual/cost balance.",
+  "scope": "Mono D3D11 SM5 editor at100% screen percentage. Both mesh sets loaded throughout. These samples do not prove90Hz VR performance or resident asset-memory cost. Final AAA and user approval remain open.",
+  "retained": false,
+  "goal_active": true
+}

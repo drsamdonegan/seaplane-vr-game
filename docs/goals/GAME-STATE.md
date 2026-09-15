@@ -665,15 +665,78 @@ SHA1abe2faedb5fb6e16f9e5a9727d10f82b91bac5f4e3ee34966bfa3c2e9a8fcd3.
 Checkpoint aaa03-rim-forms-checkpoint-1/head-verification.json; audit copy owns the proof.
 Controls aaa03-rim-forms-source-1 / aaa03-rim-forms-native-1. Resume angular crest prototype.
 
+**Angular crest V14–V18: local visual/motion improvement, cost measured; restored/closed.**
+Previous turn PROGRESS: wider-form/material evidence changed the source method.
+Fresh owner absence verified before Blender16496 launch2026-09-15T13:25:10.4299291+10,
+isolated profile/loopback9876; source work finished and16496 closed. Controls
+aaa03-angular-crest-source-1 / aaa03-angular-crest-native-1. Unreal14984 started
+2026-09-15T13:50:43.479811+10 and closed normally14:16:26. No editor/Blender owner remains.
+MCP discovery and initial inspection passed, then exact acceptedcanopy19 opened840objects.
+V14 rays trace190visible terrain hits,47selected ground hits; the close camera's exposed
+ground chiefly spans rows132–134. Source previews now match native90degree horizontal
+FOV(18mm/36mm sensor), correcting prior narrow40mm prototype framing.
+V14 temporary Sector07 uses six connected piecewise-planar caps and recessed soil,
+two baseline/candidate close images viewed. Closed264204tris, outside normalerror0.00001990795,
+outsideUV/materials/positions preserved. Shape has useful facets but six separated caps
+look like cut blocks; source HELD at form stage, no full blend/root fitting/native export.
+Baseline840objects reopened clean after each preview. V15 reduced six caps to three lower,
+asymmetric inclined outcrops. V16 added chipped perimeter/scanned micro-relief, but two
+straight fissures and unbedded extruded sides looked too schematic. V17 adds finite uneven
+side beds and irregular small plate contacts. Actual90degree close bare/context and oblique
+context images viewed against fresh baseline101plant context: local outcrops worth native
+comparison; broader shoulder remains unfinished. Temporary tree alignment is not qualified.
+V17 independent geometry proof PASS:only07differs/17others exact,132104verts264204tris,
+0propercrossings/0zeroareas,9269sharedpositions exact. No full V14–V17 blend copies.
+V18 complete source SHA7e0a58096350a297b6cf3bc5e9843097571ef0c63dce6c7225e32b49df549749
+built directly from acceptedc19 and pinned V17 recipe/checked arrays. Independent geometry
+and full scope/root readback pass:840objects,839unchangedgeometry signatures,822supported
+plants,27translations(max2.575955m),spacingmargin0.0359811m,protectedprisms clear.
+Source saved/reopened exact. One FBX and83collision rays exported; actual saved101plant
+context viewed at matching90degree camera. Clean source handoff readback passed840/822/
+SHA/dirtyfalse; documented PID/command/start-verified host lifecycle stopped Blender.
+Immediate post-stop CIM briefly retained terminating PID; closed-readback-2.json confirms
+absence, and the Unreal launch independently checked no prior editor/Blender owner.
+Fresh Unreal discovery/INSPECT passed. Rim_V18 import saved one264204tri mesh and four
+importer materials. Preview changes only07meshref and27declared plant translations.
+Deferred CHECK passed822roots,83surfacecontacts(max0.00224949cm),7routes,16jettycontacts,
+529homeactors/1697protectedpackages/41destination. Four matched native pairs inspected:
+local inclined outcrops and broken ledges improve the exposed07opening; most of the
+island remains unchanged and needs further work. No finalAAA/userapproval.
+Close oblique motion aaa03-rim-v18-motion-1 PASS:51sparse native frames/1922engine poses,
+32.99m captured camera path. Frames0,10,15,25,35,40,45,50 actually viewed; local ledges/crowns
+coherent in those samples. Exact camera/settings/world/package restoration passes.
+Not continuous-frame flicker, played flight, stereo or90Hz acceptance.
+Close/aerial cost completed six balanced240frame stages each;230samples/stage analyzed.
+Close GPU deltas +0.17205/+0.15465/+0.09685ms, basepass +0.0902/+0.1024/+0.0942ms.
+Aerial GPU +0.10145/+0.07365/+0.54220ms; basepass +0.0204/+0.0246/+0.0266ms.
+The larger third aerial total has measurement variation; no headset-budget claim.
+Decision: preserve the angular design but compare23versus47subdivision cuts before
+production retention/expansion. Current one-patch topology adds65142tris; this is a
+deliberate optimization choice, not an invented failed automatic threshold.
+RESTORE proved exact accepted world/all822poses/map46da8664...; five Rim_V18 assets remain
+saved unbound. All callbacks finished. Clean CLOSE wrote its receipt then QUIT_EDITOR
+interrupted HTTP response; normal exit log and fresh closed-readback.json prove absence.
+The saved source/native selectors remain V28/c19/SurfaceV7/WaterV5. No pending operation.
+Motion/cost helpers are in rim-v018; initial executed native helper preserved in
+aaa03-angular-crest-native-1/helper-snapshots/native-initial.py. Host preparation hit a
+CRLF marker assertion before editing the native helper; finish-qualification-preparation.py
+completed the explicit dispatcher and visual-review receipt. No asset mutation failed.
+This continuation is PROGRESS: new angular design, corrected source/native FOV,
+full source/native/movement evidence and measured cost determine the next action.
+[Angular crest audit](../audits/new-island/2026-09-15-angular-crest/README.md) owns all
+attempts, eleven native images, motion/cost limitations and next-art-plan.md.
+Raw312members/220919510bytes SHA04d1e47bba1b92df57a48e8d698c7f99fad20bef2ca40c1ab0d9c7e73a2532df.
+Scoped checkpoint verification is in aaa03-angular-crest-checkpoint-1 onD.
+
 **Next art scope:** use retainedV28/canopy-v019/SurfaceV7/WaterV5 as baseline.
-Follow rim-forms audit/next-art-plan.md. Prototype angular connected rock across the
-visible crest/inner shoulder with unequal planar caps, short ledges, joints and soil
-pockets; replace smooth ramp/scarp shape instead of adding fine noise or blanket materials.
+Follow angular-crest audit/next-art-plan.md. Compare a23-cut temporary source to the
+47-cut V18 angular design using identical V17 form controls and matched90degree cameras.
+Preserve the useful caps/short beds while reducing unnecessary soil/interior tessellation.
 Inspect reference aerials and compact arch views; preserve all822
 natural plants, complete source/native contract and clear arch/lagoon. If terrain moves,
 reproject affected roots and verify full support/spacing/envelopes. Native matched views,
 finite movement and measured affected cost must support a new retention. Do not repeat
-held V13 import/qualification unchanged, completed V14 qualification, V28 integration,
+the completed V18 source/native/motion/cost unchanged, held V13 qualification, V28 integration,
 original bulky-tree replacement, no-litter/
 no-slope diagnostics or old colour trials. Earlier trial recipes/maps are historical.
 Current package remains old; NI-AAA stays active. Use D for new storage, preserve old

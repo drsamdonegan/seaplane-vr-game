@@ -1321,5 +1321,15 @@ docs/audits/new-island/2026-09-15-rim-forms/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-rim-forms/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-rim-forms/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_rim_forms.py -text whitespace=cr-at-eol
+# Angular crest source, native comparison and finite movement/cost evidence.
+artifacts/islands/island_02/rim-v01[45678]/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/rim-v01[45678]/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/rim-v01[45678]/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/rim-v01[45678]/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/rim-v01[45678]/source-readback.json filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-15-angular-crest/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-angular-crest/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-15-angular-crest/raw.zip filter=lfs diff=lfs merge=lfs -text
+scripts/game/archive_new_island_angular_crest.py -text whitespace=cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

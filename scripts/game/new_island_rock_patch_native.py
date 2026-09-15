@@ -2,7 +2,7 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    for prefix,revision in [('RIM_FORM_','rim-v013'),('RIM_','rim-v008'),('HERO_','hero-wall-v014'),('INTEGRATE_','massing-v028')]:
+    for prefix,revision in [('RIM_CAP_','rim-v018'),('RIM_FORM_','rim-v013'),('RIM_','rim-v008'),('HERO_','hero-wall-v014'),('INTEGRATE_','massing-v028')]:
         if mode.startswith(prefix):sub=revision;mode=mode[len(prefix):];break
     path=N.ROOT/'artifacts/islands/island_02'/sub/'native-pilot.py'
     spec=i.spec_from_file_location('_rock_patch',path);m=i.module_from_spec(spec);spec.loader.exec_module(m)
