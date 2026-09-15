@@ -74,6 +74,16 @@ def surfaces(N,mode,out):
         actual={str(k):float(E.get_material_instance_scalar_parameter_value(mi,k)) for k in E.get_scalar_parameter_names(mi)}
         if any(abs(actual.get(k,float('inf'))-v)>1e-5 for k,v in expected.items()) or set(actual)!=set(expected):raise RuntimeError('Lagoon material scalar differs')
         targets[role]=mi
+    if settings.get('shore_detail'):
+        import runpy
+        # Keep the retained island-only beach finish when auditing or rebinding lagoon
+        # materials. The original lagoon instance remains the rollback source.
+        relative=Path(settings['shore_detail'])
+        if relative.is_absolute() or '..' in relative.parts or relative.parts[:3]!=('artifacts','islands','island_02'):
+            raise RuntimeError('Shore detail must belong to island_02')
+        # Versioned source directories can be workspace junctions to the authoring disk.
+        detail=ROOT/relative
+        targets['sand']=runpy.run_path(str(detail/'retention.py'))['verify_assets'](N)
     records=[]
     for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors():
         if p['actor_tag'] not in [str(t) for t in a.tags]:continue

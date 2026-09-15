@@ -1,0 +1,12 @@
+{
+  "decision": "RETAIN_AS_BEACH_DETAIL_PROGRESS",
+  "config_sha256": "f424c9276f14babed3512afc6764c946311291cc9fc507da2053c5c2907f7dee",
+  "actual_views_reviewed": ["aaa04-shore-before-close-1/shore_close.png", "aaa04-shore-beach-mask-close-1/shore_close.png", "aaa04-shore-beach-mask-inner-1/inner_wall.png", "aaa04-shore-final-motion-1/frame-000.png", "aaa04-shore-final-motion-1/frame-001.png", "aaa04-shore-final-motion-1/frame-002.png", "aaa04-shore-final-motion-1/frame-003.png"],
+  "improvement": "The sheltered rear beach has fine pale sand at native ground scale. Rougher detail returns toward rocky banks and outside the beach footprint. Colour is closer to the supplied pale beach references than the coarse gray gravel baseline.",
+  "iterations": ["Initial imported sand too dark and brown; rejected colour.", "Pale sand over all shore slots exposes the continuous smooth collar; narrowed with slope blend.", "Strict slope mask creates conspicuous pale stripes over ground ridges; replaced with broad slope transition within a rear-beach footprint."],
+  "remaining_defects": ["Uniform straight beach-to-cliff collar and modular lower geology need geometry work.", "Regular cliff beds, vertical joins and blurred arch faces remain.", "The water edge remains hard, and large dark angular water shading regions are visible in the moving-camera samples.", "Jetty remains pale and regular; weathering and small camp detail remain unfinished."],
+  "motion_limit": "All four final sparse native frames inspected. Screenshot capture stalls create approximately eight-second gaps; this is not smooth continuous footage or gameplay validation.",
+  "cost": "Four 240-frame native D3D11 SM5 editor stages completed. Candidate GPU medians 9.90415 and 10.11945 ms; prior 9.94150 and 9.85500 ms. Median difference +0.11355 ms. GPU p95 remains about 13.5 ms; no VR or full performance acceptance.",
+  "full_AAA_complete": false,
+  "user_visual_approval_of_this_change": false
+}

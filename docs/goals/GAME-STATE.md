@@ -22,21 +22,23 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-03: V30/canopy-v021/SurfaceV8 retained.**
+**Current saved checkpoint / AAA-04: V30/canopy-v021/SurfaceV8 + ShoreDetailV1 retained.**
 All822 original bulky plants are replaced with the approved natural models. This turn
 is PROGRESS within NI-AAA; final environment quality/package/played/user review remain open.
 Two outer shoulders08/09 now use unequal inclined outcrops and varied buttresses.
 GroundFeatherV2 corrects soil fade to their actual ground footprints;30plant translations
 preserve support. Other16terrain meshes and all natural plant models remain exact.
-Complete18-mesh terrain and840-object canopy sources saved/reopened; native scene saved
-by Unreal4748 and fresh audit by Unreal7536 PASS. All scene owners/listeners closed.
+Complete18-mesh terrain and840-object canopy sources saved/reopened. Latest shore detail
+saved/reopened by Unreal15552:17sand material bindings only, all geometry/poses exact.
+Unreal15552 final lagoon/retention audits passed and clean-close completed; fresh inventory
+confirms no Unreal/Blender owner,8000/9876 listener or active review callback.
 [Retained audit and next work](../audits/new-island/2026-09-15-outcrop-retained/README.md).
 
-**Current pins:** mapdfe4a6b702d3f9427a402080290893cb8b2fd3233819c24729cdaf370082de6e;
+**Current pins:** mapdc54c48010805a6311b8033dcec48a897c2da311d9e4a3c4c03a025f3cd7442d;
 terrain78ce37dfc7b5e2158f75ba3c04d8653a110fe342ec8f9a897ceeebb40972dbb8;
 canopyb2d43575d3e058c6a36f4003a7db7dcce4ce3b780ddd43e1842a4cfd8d2f7b37.
 Sources artifacts/islands/island_02/massing-v030 and canopy-v021. Native Massing_V30;
-SurfaceV8/LagoonV1/WaterV5. Pipeline previousmassing-v029/candidatemassing-v030; canopy
+SurfaceV8/ShoreDetailV1/LagoonV1/WaterV5. Pipeline previousmassing-v029/candidatemassing-v030; canopy
 CONFIGc21/authoring-config; lagoon terrainV30. Runtime expectations
 857b912319aae8c3aecab2ec80a91b13a99f3dd6a172b9a61853cbaf8df04c7a; traces
 5d6579d76e131498fcbf4bebe3444332007c68b706d30b5a43f304b7dc4f4666.
@@ -44,6 +46,9 @@ Dry footprint260.37x258.01m; height79.31m; arch16x8m; actual plane/jetty dimensi
 Terrain1981118tris;18closed solids;840source objects822plants/21prototypes. Full1024px
 depth/filtereddepth/coverage/PNG exactV29→V25; WaterV5 source provenance staysV25.
 Map storage D:/SeaplaneVR-Authoring/new-island/runtime-maps-v28 remains unchanged.
+Latest sand rollback mapdfe4a6b702d3f9427a402080290893cb8b2fd3233819c24729cdaf370082de6e
+is preserved in art-native/aaa04-shore-save-1/L_IslandJourney_V1-before.umap onD.
+Shore source recipe/retention/asset pins: artifacts/islands/island_02/shore-detail-v001/.
 Keep previous V29/c20 and mapcf7b83bf870c62dc85a1b2108fcc00e9be6a23a2430315dc9462d4f47f0ddf4c rollback.
 
 **Qualification:** rim-v025 combines exactV24 geometry/30poses and17GroundFeatherV2bindings.
@@ -65,12 +70,15 @@ the qualified combined preview except asset paths/tags; baseline differs only by
 18bindings/tags,30poses and34canonical surface instance bindings. Save/reopen verified.
 Scoped checkpoint verification: D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-checkpoint-1/.
 
-**Next action:** actual fresh aerial/arch/inner views were reviewed. Prioritize inner-wall
-repeating beds/vertical joins(NI-AAA-INNER01), blurred near arch faces(NI-AAA-ARCH01),
-uniform beach contact(NI-AAA-SHORE01) and pale caps/canopy gaps(NI-AAA-CANOPY01).
-Use fresh inner/arch views as baseline; work on normal aircraft-view geology before another
-outer-cap qualification. Preserve completed822natural plants and current compact
-arch/lagoon. Continue AAA-03/04 shore contact and water, then jetty/camp and lighting.
+**Next action:** continue AAA-04 from retained ShoreDetailV1. Inspect the angular dark
+water region visible near the beach in aaa04-shore-final-motion-1/frame-002/003.png;
+hold the same native camera and determine whether it comes from cliff shadow, water
+optics/depth or a geometry boundary before changing anything. Improve the hard shore
+contact using physical waterZ0 and actual geometry. Keep the retained fine beach finish.
+Remaining geology priorities are inner repeating beds/vertical joins(NI-AAA-INNER01),
+blurred arch faces(NI-AAA-ARCH01), uniform cliff feet(NI-AAA-SHORE01) and pale caps/gaps
+(NI-AAA-CANOPY01). Coherent whole faces are needed; avoid the rejected smoothing/scan-strip
+loops. Preserve all822natural plants and compactarch; then continue jetty/camp and lighting.
 Do not rerun completed bulky-tree replacement, V24 atlas correction or unchanged cost loop.
 Public launcher still selects D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows;
 current package, played arrival and final user visual review remain outstanding.
@@ -145,6 +153,51 @@ Retained V30/c21/SurfaceV8/map pins unchanged; actual retained aerial reviewed a
 The user's bulky-tree replacement is complete in the saved Unreal scene. Standalone
 launcher still uses lagoon-ripples1-1; package/played arrival/performance/user review and
 the full NI-AAA goal remain open. Detailed failures and all raw receipts are in the audit.
+
+Current continuation after checkpoint1aca086: previous turn PROGRESS (bounded studies
+reviewed/rejected, retained scene preserved). Controller aaa03-cliff-donor-patch-1 onD.
+Blender16008 saved/reopened, final841signatures exact and clean-closed;9876 absent.
+OriginalCC0donor bedc41d... and native-scale PBR close view inspected: intact mesh retains
+undercuts that the scalar field loses. Finite9.1m crop cliff-patch-v001 authored/saved
+404817304e743a231d94f2f06b62f94789605dacd4970575eddd0a55b3be7f28;162146tris,
+closed147.45m3. Initial nonplanar hole-fill triangulation failed; explicit buried backing
+fans fix topology. All1933capfaces/1935capverts behind retained wall (nearest.5995m).
+Separate841object context0eab6f4d1f644efadf069defb5eaf2622f918dd1e6af09cbd1b26acc62f26ec6
+preserves all840originalobjects/822plants. Actual matchedlocal and wideclay views show
+two attached slabs with different geological character: rejected; noexport/nativeimport.
+Do not append more scan strips. Further cliff work needs coherent whole-face geology.
+Current independent art action AAA04: Unreal15552 completed; tools listed/described and
+actual sand/seabed graph inspected. Controller/gates aaa04-shore-detail-native-1 onD.
+ShoreDetail_V1 contains five explicitly saved new assets (three2k-limit textures, parent,
+instance). Source damp-beach-sand-source is the public CC0 Poly Haven Damp Beach Sand,
+2m tile; original downloads verified against publisher bytes/MD5 and archived SHA256.
+Only17existing island sand bindings were changed. Full observed world differs only in
+each slot's materials/override_materials
+fields (34serialised fields). Initial APPLY counted17fields incorrectly; read-only
+inspection plus exact declared-path comparison recovered the preview without further
+scene mutations. All geometry/poses/trees/water/seabed bindings exact.
+Native matched views reviewed. First colour was too dark/brown; Tune2 uses75%desaturation,
+brightness2.8 and pale warm tint. Desaturation's unnamed input was inspected and the
+existing two unconnected nodes reused. Strict slope mask produced bright ground strips;
+final broad slope transition(.55..85normalZ) is limited to the rear beach around[0,232]m,
+ellipse radii75x55m with broad fade. Fine sand improves close appearance; rough banks remain.
+Retained configf424c9276f14babed3512afc6764c946311291cc9fc507da2053c5c2907f7dee.
+SAVE/reopen PASS: mapdc54c48010805a6311b8033dcec48a897c2da311d9e4a3c4c03a025f3cd7442d.
+Exact source/native asset pins and world in shore-detail-v001/retention.json. Updated
+new_island_lagoon.json selects this finish; final LAGOON_AUDIT passes35shore/seabed,
+34cliff/ground bindings, all822roots,105cliff contacts,19depth samples,7routes and16jetty
+contacts plus source meshes/water/canopy. First pipeline check rejected a valid D junction;
+checking the configured island_02 relative path fixes this, with failed receipt preserved.
+Final cost four240-frame stages PASS/exactrestoration: candidateGPU9.90415/10.11945ms,
+previous9.94150/9.85500ms, median delta+.11355ms. GPU p95~13.5ms; no VR acceptance.
+Two camera sweeps each captured only4PNGs due screenshot stalls. All4finalframes and
+fresh saved aerial reviewed; sparse positions do not establish smooth moving footage.
+Five newassets retained; geometry/collision/poses/water/seabed and529home/1697packages exact.
+Retained audit: [shore detail](../audits/new-island/2026-09-15-shore-detail/README.md).
+Full cliff defects, current package/played arrival/user review and NI-AAA remain open.
+Disk recovery: oldpreV28map backup, MCPvenv and oldbuild-cliff-join27-1 moved toD with full
+hash checks and original-path junctions. Last move freed~2.3GB; no discarded files.
+No C++ or Blueprint changes. Do not redo completed822tree replacements.
 
 **Previous study / 2026-09-15 outer shoulder study (next correction superseded above):** previous retained turn was PROGRESS,
 not full NI-AAA completion. Fresh V29 aerial/arch and compact references inspected.

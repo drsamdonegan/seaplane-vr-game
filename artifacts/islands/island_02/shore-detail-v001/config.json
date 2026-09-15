@@ -1,0 +1,25 @@
+{
+  "feature_id": "island_02",
+  "source_material": "/Game/SeaplaneVR/Islands/Island02/Lagoon_V1/MI_Island02_ShoreSand.MI_Island02_ShoreSand",
+  "destination": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1",
+  "expected_map_sha256": "dfe4a6b702d3f9427a402080290893cb8b2fd3233819c24729cdaf370082de6e",
+  "texture_source": "artifacts/islands/island_02/damp-beach-sand-source",
+  "intended_tile_cm": 200,
+  "max_texture_size": 2048,
+  "scalars": {
+    "SandWorldScale": 0.005,
+    "SandBrightness": 2.8,
+    "CoastNormalStrength": 0.50,
+    "CoastWetTop": 80.0,
+    "CoastWetFade": 70.0,
+    "CoastWetBrightness": 0.55,
+    "CoastWetRoughness": 0.48
+  },
+  "sand_tint": [1.04, 1.02, 0.96],
+  "sand_desaturation": 0.75,
+  "fine_sand_slope_normal_z": [0.55, 0.85],
+  "fine_sand_beach_area": {"centre_local_m": [0, 232], "radii_m": [75, 55], "fade_start": 0.65},
+  "wet_edge_variation_cm": 16.0,
+  "close_view": {"position": [12, 234, 2.7], "target": [6, 222, 0.1]},
+  "scope": "Fine pale sand and a gradual irregular wet edge on the new island's existing sand slots. Preserve geometry, collision, seabed bindings, water, home materials and all trees."
+}

@@ -1,0 +1,149 @@
+{
+  "run": "aaa04-shore-final-cost-1",
+  "config_sha256": "f424c9276f14babed3512afc6764c946311291cc9fc507da2053c5c2907f7dee",
+  "scope": "Sparse moving mono editor views or flat D3D11 SM5 material comparison. Not flight, package or VR acceptance.",
+  "stages": [
+    {
+      "material": "previous",
+      "file": "aaa04-shore-final-cost-1-0.csv",
+      "frames": 240,
+      "csv_sha256": "ba771568035f6ee072812650cf314e850cf52dacc08aab30f317ba486dd8e0a3",
+      "statistics": {
+        "GPUTime": {
+          "samples": 240,
+          "median": 9.941500000000001,
+          "p95": 13.7042
+        },
+        "FrameTime": {
+          "samples": 240,
+          "median": 9.80425,
+          "p95": 12.7619
+        },
+        "GameThreadTime": {
+          "samples": 240,
+          "median": 5.0587,
+          "p95": 5.4329
+        },
+        "RenderThreadTime": {
+          "samples": 240,
+          "median": 0.0003,
+          "p95": 0.0006
+        },
+        "MemoryFreeMB": {
+          "samples": 240,
+          "median": 12761.7656,
+          "p95": 12762.0664
+        }
+      }
+    },
+    {
+      "material": "candidate",
+      "file": "aaa04-shore-final-cost-1-1.csv",
+      "frames": 240,
+      "csv_sha256": "013cbdf3556c0c7c8dd1ec01465ed5168d7c793d5025a58332803a423be97916",
+      "statistics": {
+        "GPUTime": {
+          "samples": 240,
+          "median": 9.90415,
+          "p95": 13.5373
+        },
+        "FrameTime": {
+          "samples": 240,
+          "median": 9.88625,
+          "p95": 12.5815
+        },
+        "GameThreadTime": {
+          "samples": 240,
+          "median": 5.0051000000000005,
+          "p95": 5.4017
+        },
+        "RenderThreadTime": {
+          "samples": 240,
+          "median": 0.0003,
+          "p95": 0.0005
+        },
+        "MemoryFreeMB": {
+          "samples": 240,
+          "median": 12835.9492,
+          "p95": 12837.4023
+        }
+      }
+    },
+    {
+      "material": "candidate",
+      "file": "aaa04-shore-final-cost-1-2.csv",
+      "frames": 240,
+      "csv_sha256": "3ba546fd629bcb9aba4f9ea41103f0a50e5d49b70c4a03da5621ddff21caa58f",
+      "statistics": {
+        "GPUTime": {
+          "samples": 240,
+          "median": 10.11945,
+          "p95": 13.5188
+        },
+        "FrameTime": {
+          "samples": 240,
+          "median": 9.8536,
+          "p95": 12.6418
+        },
+        "GameThreadTime": {
+          "samples": 240,
+          "median": 4.99235,
+          "p95": 5.3392
+        },
+        "RenderThreadTime": {
+          "samples": 240,
+          "median": 0.0002,
+          "p95": 0.0005
+        },
+        "MemoryFreeMB": {
+          "samples": 240,
+          "median": 12837.6914,
+          "p95": 12839.5078
+        }
+      }
+    },
+    {
+      "material": "previous",
+      "file": "aaa04-shore-final-cost-1-3.csv",
+      "frames": 240,
+      "csv_sha256": "df3890a429f7b72af823f5d3286cf9b6ac5de2fe932da2d1eda7917eea5163f5",
+      "statistics": {
+        "GPUTime": {
+          "samples": 240,
+          "median": 9.855,
+          "p95": 13.5199
+        },
+        "FrameTime": {
+          "samples": 240,
+          "median": 9.81205,
+          "p95": 12.7508
+        },
+        "GameThreadTime": {
+          "samples": 240,
+          "median": 5.01795,
+          "p95": 5.3896
+        },
+        "RenderThreadTime": {
+          "samples": 240,
+          "median": 0.0003,
+          "p95": 0.0005
+        },
+        "MemoryFreeMB": {
+          "samples": 240,
+          "median": 12842.1641,
+          "p95": 12843.8242
+        }
+      }
+    }
+  ],
+  "previous_GPU_ms": [
+    9.941500000000001,
+    9.855
+  ],
+  "candidate_GPU_ms": [
+    9.90415,
+    10.11945
+  ],
+  "median_GPU_delta_ms": 0.11355000000000004,
+  "VR_acceptance": false
+}
