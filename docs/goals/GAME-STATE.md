@@ -22,7 +22,7 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-04: V30/canopy-v021/SurfaceV8 + ShoreDetailV1 retained.**
+**Current saved checkpoint / AAA-04: V30/canopy-v021/SurfaceV8 + continuous ShoreDetailV1 substrate retained.**
 All822 original bulky plants are replaced with the approved natural models. This turn
 is PROGRESS within NI-AAA; final environment quality/package/played/user review remain open.
 Two outer shoulders08/09 now use unequal inclined outcrops and varied buttresses.
@@ -30,11 +30,15 @@ GroundFeatherV2 corrects soil fade to their actual ground footprints;30plant tra
 preserve support. Other16terrain meshes and all natural plant models remain exact.
 Complete18-mesh terrain and840-object canopy sources saved/reopened. Latest shore detail
 saved/reopened by Unreal15552:17sand material bindings only, all geometry/poses exact.
-Unreal15552 final lagoon/retention audits passed and clean-close completed; fresh inventory
-confirms no Unreal/Blender owner,8000/9876 listener or active review callback.
-[Retained audit and next work](../audits/new-island/2026-09-15-outcrop-retained/README.md).
+Unreal15552 final lagoon/retention audits passed and clean-close completed. Fresh owner
+Unreal1800 saved/reopened the subsequent 18-seabed-slot continuity correction.
+All existing packages except the map, all geometry and all 822 plant poses remain exact.
+Final lagoon/retention audits passed; Unreal1800 clean-close receipt and fresh inventory
+confirm no Unreal/Blender owner or 8000/9876 listener. All owned review callbacks ended.
+Controller aaa04-water-boundary-native-1 on D.
+[Current retained audit and next work](../audits/new-island/2026-09-15-substrate-continuity/README.md).
 
-**Current pins:** mapdc54c48010805a6311b8033dcec48a897c2da311d9e4a3c4c03a025f3cd7442d;
+**Current pins:** map853fad484281f4d7f5a79906acf42b629b2e8577f369407ee1752748c4e3e4bc;
 terrain78ce37dfc7b5e2158f75ba3c04d8653a110fe342ec8f9a897ceeebb40972dbb8;
 canopyb2d43575d3e058c6a36f4003a7db7dcce4ce3b780ddd43e1842a4cfd8d2f7b37.
 Sources artifacts/islands/island_02/massing-v030 and canopy-v021. Native Massing_V30;
@@ -48,7 +52,10 @@ depth/filtereddepth/coverage/PNG exactV29→V25; WaterV5 source provenance stays
 Map storage D:/SeaplaneVR-Authoring/new-island/runtime-maps-v28 remains unchanged.
 Latest sand rollback mapdfe4a6b702d3f9427a402080290893cb8b2fd3233819c24729cdaf370082de6e
 is preserved in art-native/aaa04-shore-save-1/L_IslandJourney_V1-before.umap onD.
-Shore source recipe/retention/asset pins: artifacts/islands/island_02/shore-detail-v001/.
+Shore source recipe/asset pins: artifacts/islands/island_02/shore-detail-v001/.
+Latest map/world retention: artifacts/islands/island_02/water-boundary-v001/.
+Its save receipt preserves mapdc54c480... as L_IslandJourney_V1-before.umap rollback.
+Lagoon pipeline now applies the same verified shore material to all 35 sand/seabed slots.
 Keep previous V29/c20 and mapcf7b83bf870c62dc85a1b2108fcc00e9be6a23a2430315dc9462d4f47f0ddf4c rollback.
 
 **Qualification:** rim-v025 combines exactV24 geometry/30poses and17GroundFeatherV2bindings.
@@ -70,11 +77,12 @@ the qualified combined preview except asset paths/tags; baseline differs only by
 18bindings/tags,30poses and34canonical surface instance bindings. Save/reopen verified.
 Scoped checkpoint verification: D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-checkpoint-1/.
 
-**Next action:** continue AAA-04 from retained ShoreDetailV1. Inspect the angular dark
-water region visible near the beach in aaa04-shore-final-motion-1/frame-002/003.png;
-hold the same native camera and determine whether it comes from cliff shadow, water
-optics/depth or a geometry boundary before changing anything. Improve the hard shore
-contact using physical waterZ0 and actual geometry. Keep the retained fine beach finish.
+**Next action:** continue reference-led geology/shore integration from V30/c21. The angular dark region
+near the beach was a substrate material boundary: water-hidden and previous-sand
+comparisons isolated it; sharing the retained sand shader across 18 adjoining seabed
+slots removes it. Do not repeat water/refraction/shadow tuning for this resolved seam.
+Improve the hard physical shore contact using waterZ0 and actual geometry while keeping
+the retained fine beach finish and continuous substrate shading.
 Remaining geology priorities are inner repeating beds/vertical joins(NI-AAA-INNER01),
 blurred arch faces(NI-AAA-ARCH01), uniform cliff feet(NI-AAA-SHORE01) and pale caps/gaps
 (NI-AAA-CANOPY01). Coherent whole faces are needed; avoid the rejected smoothing/scan-strip
@@ -82,6 +90,22 @@ loops. Preserve all822natural plants and compactarch; then continue jetty/camp a
 Do not rerun completed bulky-tree replacement, V24 atlas correction or unchanged cost loop.
 Public launcher still selects D:/SeaplaneVR-Builds/lagoon-ripples1-1/archive/Windows;
 current package, played arrival and final user visual review remain outstanding.
+
+**Latest continuation / substrate continuity:** PROGRESS. Saved/reopened map853fad484...
+differs only by 18 seabed bindings (36 material/override fields); all 822 plants and
+18 terrain meshes remain exact. Source/recipes/retention in water-boundary-v001.
+Matched close/aerial/overhead pairs were actually reviewed. Thirteen native moving-camera
+captures; frames 0/6/12 reviewed, roughly 2.3s between samples, not full-rate motion proof.
+Eight 240-frame stages pass: close GPU medians previous11.535/11.571ms,
+candidate11.797/11.795ms (delta+.243ms); overhead delta-.055ms. No VR budget acceptance.
+LAGOON_AUDIT passes 35 substrates, 34 cliff/ground bindings, 105 cliff contacts, 19 depths,
+7 clear routes, 16 jetty contacts and all 822 ground controls(max.005566cm). Exact full
+world/packages audit passes. Original water/depth assets and 529 home/1697 packages exact.
+Cost1 Windows writer-lock failure and motion1 missing CaptureViewport camera default
+both restored exactly; corrected cost2/motion2 passed. QUIT_EDITOR wrote its clean-close
+receipt before ending the HTTP session; host absence verified, no forced termination.
+Retain the fine beach and continuous substrate; physical bank grading, geology, pale
+caps/gaps, jetty/camp, current package and full NI-AAA remain open. No C++/Blueprint edits.
 
 **Previous continuation / NI-AAA-INNER01:** previous turn PROGRESS (HEAD2d7612c091007a72bdfeb4262202322fce979edf);
 source/native investigation also PROGRESS but V3 is NOT RETAINED. Canonical

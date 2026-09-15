@@ -76,14 +76,18 @@ def surfaces(N,mode,out):
         targets[role]=mi
     if settings.get('shore_detail'):
         import runpy
-        # Keep the retained island-only beach finish when auditing or rebinding lagoon
-        # materials. The original lagoon instance remains the rollback source.
+        # Keep the retained island finish when auditing or rebinding lagoon materials.
+        # Explicit roles let adjoining substrates share continuous shading at their seam.
         relative=Path(settings['shore_detail'])
         if relative.is_absolute() or '..' in relative.parts or relative.parts[:3]!=('artifacts','islands','island_02'):
             raise RuntimeError('Shore detail must belong to island_02')
         # Versioned source directories can be workspace junctions to the authoring disk.
         detail=ROOT/relative
-        targets['sand']=runpy.run_path(str(detail/'retention.py'))['verify_assets'](N)
+        roles=settings.get('shore_detail_roles',['sand'])
+        if not isinstance(roles,list) or not roles or len(set(roles))!=len(roles) or any(role not in targets for role in roles):
+            raise RuntimeError('Declared unique shore detail roles required')
+        material=runpy.run_path(str(detail/'retention.py'))['verify_assets'](N)
+        for role in roles:targets[role]=material
     records=[]
     for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors():
         if p['actor_tag'] not in [str(t) for t in a.tags]:continue

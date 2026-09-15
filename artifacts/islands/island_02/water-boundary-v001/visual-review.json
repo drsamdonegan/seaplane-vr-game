@@ -1,0 +1,25 @@
+{
+  "decision": "RETAIN_SUBSTRATE_CONTINUITY_PROGRESS",
+  "finding": "The angular dark near-beach boundary remains with the sea hidden and with individual shadow/refraction/reflection CVar controls. Temporarily restoring the former sand material removes it. Applying the retained fine shore material to the 18 adjoining island-only seabed slots removes the visible material border while preserving the fine dry beach. Matched whole-island and overhead comparisons retain the island composition and turquoise lagoon.",
+  "comparisons_reviewed": [
+    "aaa04-water-boundary-baseline-1", "aaa04-water-boundary-no-shadows-1",
+    "aaa04-water-boundary-no-refraction-1", "aaa04-water-boundary-no-reflection-1",
+    "aaa04-water-boundary-no-water-1", "aaa04-water-boundary-previous-sand-1",
+    "aaa04-water-boundary-continuous-substrate-1",
+    "aaa04-water-boundary-aerial-before-1", "aaa04-water-boundary-aerial-after-1",
+    "aaa04-water-boundary-overhead-before-1", "aaa04-water-boundary-overhead-after-1"
+  ],
+  "cost": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa04-water-boundary-cost-2",
+  "cost_assessment": "Eight 240-frame stages restored exactly. Close GPU median delta +0.243 ms; overhead -0.055 ms. Modest measured editor cost for removing an obvious seam. Close GPU medians about 11.8 ms exceed a 90 Hz frame interval; this does not establish VR performance acceptance.",
+  "motion": "D:/SeaplaneVR-Authoring/new-island/art-native/aaa04-water-boundary-motion-2",
+  "motion_frames_reviewed": ["native-000.png", "native-006.png", "native-012.png"],
+  "motion_assessment": "Thirteen actual native captures during a finite moving beach camera. Reviewed beginning/middle/end views have continuous substrate shading; original trees and jetty remain intact. Roughly 2.3 seconds between samples: sparse movement evidence, not smooth full-frame-rate footage.",
+  "remaining": [
+    "Near-vertical sand banks still show stretched texture and abrupt physical shore grading.",
+    "Repeated inner cliff beds, vertical joins, blurred arch faces and pale caps/canopy gaps remain.",
+    "Jetty finish remains too pale and regular; camp detail is unfinished.",
+    "Shared water's natural cliff shadows remain; a darker shadow is not automatically a shader defect.",
+    "Current package, played arrival, final performance and user visual review remain open."
+  ],
+  "full_AAA_complete": false
+}

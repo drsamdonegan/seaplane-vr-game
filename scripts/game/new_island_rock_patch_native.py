@@ -6,6 +6,8 @@ def main(N,mode,run_id):
         if mode.startswith(prefix):sub=revision;mode=mode[len(prefix):];break
     if mode.startswith('SHORE_DETAIL_'):
         sub='shore-detail-v001';mode=mode.removeprefix('SHORE_DETAIL_')
+    if mode.startswith('WATER_BOUNDARY_'):
+        sub='water-boundary-v001';mode=mode.removeprefix('WATER_BOUNDARY_')
     path=N.ROOT/'artifacts/islands/island_02'/sub/'native-pilot.py'
     spec=i.spec_from_file_location('_rock_patch',path);m=i.module_from_spec(spec);spec.loader.exec_module(m)
     return m.main(N,mode,run_id)

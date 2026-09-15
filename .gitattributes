@@ -1427,5 +1427,12 @@ artifacts/islands/island_02/damp-beach-sand-source/*.png filter=lfs diff=lfs mer
 docs/audits/new-island/2026-09-15-shore-detail/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-15-shore-detail/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-shore-detail/*.zip filter=lfs diff=lfs merge=lfs -text
+# Diagnosed island-only beach/seabed material continuity and native comparisons.
+artifacts/islands/island_02/water-boundary-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/water-boundary-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/water-boundary-v001/retained-packages.json filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-15-substrate-continuity/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-substrate-continuity/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-15-substrate-continuity/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text
