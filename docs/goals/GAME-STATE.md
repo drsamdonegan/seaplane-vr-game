@@ -22,7 +22,28 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Latest continuation / qualified shoreline retained as V32/c23. PROGRESS.**
+**Latest continuation / inner cliff study rejected; saved scene restored.**
+Blender19004/controller aaa02-inner-face-source-1 created inner-face-v001 from c23.
+Complete840-object source5d8a4631 saved/reopened;838objects/all840poses exact.
+Changed15552+12126 vertices, max2.9911m. AllZ/UV/roles/connectivity,9269shared controls,
+all submerged triangles,822roots and finite crossing checks pass. Initial author call
+stopped before mutation at duplicate-column sorting; clean readback preceded scalar-key
+fix. Failed source/receipt preserved. Source editor closed normally.
+Unreal15200/controller aaa02-inner-face-native-1 imported/saved six private InnerFace_V1
+packages and previewed two mesh references. CHECK passes48distributed cliff contacts
+(max0.000585cm),822roots,7routes,16jetty contacts and529homeactors/1697homepackages.
+Six actual matched flank/close/aerial images reviewed. **Do not retain this geometry:**
+regular dark grooves, broad pillow-like columns and a common lower projection produce
+an obvious rectangular patch. The physical checks do not make it reference-quality art.
+RESTORE PASS: full V32/c23 world and map db8db749... exact; six study packages unbound.
+Unreal15200 closed normally; native CLOSE receipt precedes expected HTTPReadError.
+Fresh owners/listeners inventory is empty; no editor operation or callback remains.
+No water/material graph/plant changes or new package. Baseline captures log an engine
+CustomDepthWorldUnits/FDebugViewModePS D3D11 diagnostic shader error; production lit
+views complete and raw logs are preserved. No continuous motion/performance/VR claim.
+Evidence: [rejected face study](../audits/new-island/2026-09-16-inner-face-study/README.md).
+
+**Previous continuation / qualified shoreline retained as V32/c23. PROGRESS.**
 Previous turn c0b32ac8 is PROGRESS: local pale strip resolved in qualified preview.
 Blender23240 saved/reopened complete V32 terrain ed77ddc0 and c23 canopy7ba68c31.
 All18 closed terrain meshes/1,981,118tri, qualified two repaired sectors, other16 V31-exact;
@@ -57,13 +78,16 @@ Evidence: [complete retained revision](../audits/new-island/2026-09-16-shore-ret
 Scoped checkpoint includes complete source/native/recipe/helper/evidence files; its exact
 commit verification lives in controller aaa04-shore-retention-native-1/checkpoint-head-verified.json.
 
-**Next concrete art action:** inspect the retained V32 flank/beach/aerial against compact
-references5/6, then inspect the broad smooth inner limestone face adjoining the repaired
-shore (sectors02/03) in Blender. Author one bounded large/medium fracture-and-ledge study
-that replaces that smooth panel with believable rock masses. Carry the retained low
-shore/cap/material transition, arch/taxi/jetty envelopes, approved plant models and coherent
-source/depth forward; reverify any contacts/roots actually affected. Avoid another depth-only
-or shader-only pass on the resolved strip. Do not repeat the822 tree replacements.
+**Next concrete art action:** start a new version from canonical c23, not rejected
+inner-face-v001. Inspect its matched close/flank and reference6. Rework the smooth02/03
+wall as thinner interrupted beds, staggered fractures and irregular planar rock masses
+that continue into neighbouring rock. Avoid the repeated radial corrugations and common
+projecting bottom edge diagnosed above; merely tuning their intensity is insufficient.
+Shared sector controls may need coherent changes and checked cap reconstruction—do not
+freeze a visible artificial joint just to simplify verification. Carry the retained low
+shore/cap/material transition, arch/taxi/jetty envelopes and approved plant models forward;
+reverify affected contacts/roots and derived optical source before retention. Compare
+actual matched native views before integration. Do not repeat the822 tree replacements.
 Full AAA remains open: repeated beds/pale banks/rim surfaces, wider art integration,
 continuous moving/played arrival, performance/current package and user review still remain.
 Public launchers still select lagoon-ripples1-1. No new package or headset claim this turn.
