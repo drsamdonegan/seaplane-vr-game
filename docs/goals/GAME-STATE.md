@@ -35,7 +35,36 @@ then shore/water, jetty/camp and lighting. This local improvement is not finalAA
 Compact dry footprint260.37x258.01m; height79.31m; arch16x8m; aircraft/jetty scale preserved.
 Current package and final played arrival/user visual review remain outstanding.
 
-**Current work / 2026-09-15 outer shoulder study:** previous retained turn was PROGRESS,
+**Current continuation / outcrop boundary corrected and preview restored:** PROGRESS on
+NI-AAA; the user-requested replacement of all822 original bulky plants is already complete.
+Fresh Unreal17616 inspection and restoration verify822plants/18meshes/529homeactors/
+1697protected packages. Retained V29/canopy20 mapcf7b83bf... remains authoritative.
+No scene owners, listeners or callbacks remain. Source/native controllers:
+D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-boundary-source-1 and
+D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-boundary-native-1 (also under gates/mcp).
+
+GroundFeatherV2 corrects the old V25 boundary atlas for the actual V24 sector08/09 ground
+footprints. Same coordinates, encoding and2..7m fade; all geometry/822poses unchanged.
+Blender17684 saved/reopened texture sourcea8f5c5484b8e8c7d50632473421fb9def7c5a4dd5f31b5708f0a99b699bd9d02;
+PNGc2e8988b198a44356904c9c7c6d933bb7be38cddc1846829d4cf3365446e8c4e. Baseline mask exact;
+9083coverage/33694encoded pixels change,942446pixels beyond affected16m reach exact.
+Native3assets saved; copied graph differs only by one texture reference, compileerrors[].
+V24 preview checks822roots(max.00556636cm),142contacts,7routes and16jettycontacts;
+then only17ground bindings added. Six matched native before/after images actually viewed.
+The corrected close view removes hard brown cap polygons; broad pale facets/angular cap
+outlines remain. Wider aerial/outer views and canopy remain visually consistent.
+RESTORE aaa03-boundary2-restore-1 proves exact saved world/map and822plants; fresh retained
+aerial viewed; aaa03-boundary2-close-1 proves clean close and empty8000/9876.
+
+Next: inspect the remaining broad cap geometry, then obtain moving/cost evidence for the
+combined V24/GroundFeatherV2 candidate before canonical retention. Existing V24 motion/cost
+helpers are UNRUN and need the17material bindings added to their ownership/restoration.
+Do not regenerate the corrected atlas or restart the completed bulky-tree replacement.
+Candidate still UNRETAINED; no current package or finalAAA approval. Full AAA-03..08 work
+continues after this bounded improvement. [Correction audit and exact resume](../audits/new-island/2026-09-15-outcrop-boundary/README.md)
+records source/native pins, initial failed source attempts and124-member raw archive.
+
+**Previous study / 2026-09-15 outer shoulder study (next correction superseded above):** previous retained turn was PROGRESS,
 not full NI-AAA completion. Fresh V29 aerial/arch and compact references inspected.
 All822 bulky-plant replacements are complete. Next bounded study is adjoining terrain
 sectors08/09: fractured ground ledges and unequal outer buttresses below the canopy.

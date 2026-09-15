@@ -1358,5 +1358,13 @@ docs/audits/new-island/2026-09-15-outer-shoulder-study/** -text whitespace=cr-at
 docs/audits/new-island/2026-09-15-outer-shoulder-study/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-15-outer-shoulder-study/raw.zip filter=lfs diff=lfs merge=lfs -text
 scripts/game/archive_new_island_outer_shoulder.py -text whitespace=cr-at-eol
+# Actual outcrop ground-boundary source and restored native comparison.
+artifacts/islands/island_02/ground-feather-v002/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/ground-feather-v002/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/ground-feather-v002/*.npz filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-15-outcrop-boundary/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-15-outcrop-boundary/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-15-outcrop-boundary/raw.zip filter=lfs diff=lfs merge=lfs -text
+scripts/game/archive_new_island_outcrop_boundary.py -text whitespace=cr-at-eol
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text
