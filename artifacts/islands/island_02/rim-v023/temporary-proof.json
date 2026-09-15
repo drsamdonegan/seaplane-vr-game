@@ -1,0 +1,134 @@
+{
+  "result": "RIM_SOURCE_GEOMETRY_REVIEW",
+  "baseline_source_sha256": "f8ca53f8efc190112d9f5c9b7a689b68a0386df8722a36c65834397d09dc4fec",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_08",
+      "vertices": 117680,
+      "triangles": 235356,
+      "changed_vertices": 26487,
+      "original_triangles_outside_changed_region": 181981,
+      "zero_area_triangles": 0,
+      "bvh_pairs": 2,
+      "nonadjacent_pairs_tested": 0,
+      "proper_intersections": []
+    },
+    {
+      "name": "SM_Island02_Sector_09",
+      "vertices": 117680,
+      "triangles": 235356,
+      "changed_vertices": 26500,
+      "original_triangles_outside_changed_region": 181956,
+      "zero_area_triangles": 0,
+      "bvh_pairs": 0,
+      "nonadjacent_pairs_tested": 0,
+      "proper_intersections": []
+    }
+  ],
+  "all18_mesh_inventory_and_other16_geometry_exact": true,
+  "shared_position_comparisons": 9269,
+  "shared_positions_exact": true,
+  "scope": "Finite crossings within each changed closed sector; shared-vertex neighbours and coplanar containment excluded. Only08/09 differ from V29; original common positions remain exact. No complete intersection theorem.",
+  "authoring_records": [
+    {
+      "name": "SM_Island02_Sector_08",
+      "selected_original_triangles": 17952,
+      "expanded_rows": [
+        132,
+        200
+      ],
+      "radial_adjustment_max_m": 3.746791434693337,
+      "cuts": 23,
+      "triangles": 235356,
+      "original_triangles": 199062,
+      "split_edges": 789,
+      "bilinear_reprojection_max_m": 0.023208692966199068,
+      "changed_vertices": 26084,
+      "minimum_delta_m": -0.33051632270300846,
+      "maximum_delta_m": 3.855637948179293,
+      "closed": true,
+      "minimum_area_m2": 0.00038054503966122866,
+      "outside_vertices_uv_materials_smoothing_exact": true,
+      "outside_normal_error": 1.8611550331115723e-05,
+      "normal_limit": 0.0002,
+      "normals_pass": true,
+      "uses_custom_normals": false,
+      "coplanar_collar": true,
+      "new_exposed_rock_triangles": 3141,
+      "outcrop_centres": [
+        {
+          "centre": [
+            -8.01659870147705,
+            -272.5995788574219
+          ],
+          "top": 44.442752075195315
+        },
+        {
+          "centre": [
+            -19.68854522705078,
+            -272.68096923828125
+          ],
+          "top": 46.087850952148436
+        },
+        {
+          "centre": [
+            -29.19854736328125,
+            -264.53436279296875
+          ],
+          "top": 55.11068954467773
+        }
+      ],
+      "material_edit_scope": "Steep newly exposed faces strictly within shoulder interior; retained four material slots"
+    },
+    {
+      "name": "SM_Island02_Sector_09",
+      "selected_original_triangles": 17952,
+      "expanded_rows": [
+        132,
+        200
+      ],
+      "radial_adjustment_max_m": 3.92169610334124,
+      "cuts": 23,
+      "triangles": 235356,
+      "original_triangles": 199062,
+      "split_edges": 789,
+      "bilinear_reprojection_max_m": 0.027234669333277582,
+      "changed_vertices": 26097,
+      "minimum_delta_m": -0.34318536329415394,
+      "maximum_delta_m": 5.097886950467838,
+      "closed": true,
+      "minimum_area_m2": 0.00011678411829052493,
+      "outside_vertices_uv_materials_smoothing_exact": true,
+      "outside_normal_error": 2.8192996978759766e-05,
+      "normal_limit": 0.0002,
+      "normals_pass": true,
+      "uses_custom_normals": false,
+      "coplanar_collar": true,
+      "new_exposed_rock_triangles": 3760,
+      "outcrop_centres": [
+        {
+          "centre": [
+            -44.5047721862793,
+            -261.1112060546875
+          ],
+          "top": 59.578189086914065
+        },
+        {
+          "centre": [
+            -56.322021484375,
+            -257.50201416015625
+          ],
+          "top": 58.690382385253905
+        },
+        {
+          "centre": [
+            -60.70542907714844,
+            -246.1949920654297
+          ],
+          "top": 71.97666625976562
+        }
+      ],
+      "material_edit_scope": "Steep newly exposed faces strictly within shoulder interior; retained four material slots"
+    }
+  ]
+}

@@ -35,6 +35,50 @@ then shore/water, jetty/camp and lighting. This local improvement is not finalAA
 Compact dry footprint260.37x258.01m; height79.31m; arch16x8m; aircraft/jetty scale preserved.
 Current package and final played arrival/user visual review remain outstanding.
 
+**Current work / 2026-09-15 outer shoulder study:** previous retained turn was PROGRESS,
+not full NI-AAA completion. Fresh V29 aerial/arch and compact references inspected.
+All822 bulky-plant replacements are complete. Next bounded study is adjoining terrain
+sectors08/09: fractured ground ledges and unequal outer buttresses below the canopy.
+Preserve sector07, shared edges, lower coast/bathymetry and the full arch/taxi envelope.
+Temporary source revisionsrim-v021..023; controller
+D:/SeaplaneVR-Authoring/new-island/aaa03-outer-shoulder-source-1/. Blender15880 saved/reopened
+and closed; fresh owner/port absence confirmed after its short termination interval.
+Unreal9124 comparison finished and clean-closed; controller/gates aaa03-outer-shoulder-native-1.
+No scene owners, listeners or callbacks remain. Current retained scene is stillV29/canopy20.
+Starting from exact clean canopy-v020; source/native retention not yet
+changed. V21 continuous scarps and V22 fragmented scarps rejected visually for long smooth
+curtain-like faces. V23 uses six unequal inclined outcrops with finite side beds, fractured
+ground and varied outer buttresses; matched outer/close source views inspected. Both
+changed meshes235356triangles each (+72588combined); closed, outside UV/material/normals
+preserved,9269shared positions exact, other16meshes exact, no proper crossings/zero areas.
+6901steep interior shoulder triangles assigned the existing rock slot; four slots retained.
+V24 source82fe070079750cfea65101dd283d05028263f41db493ac8ed915eb64858d92a7 saved/reopened:
+840objects,822supported plants;30declared translations(max2.000092m), spacing/prisms pass.
+Independent source/root/geometry readback passes:838unchanged object signatures,16unchanged
+terrain meshes,9269shared controls. Two FBXs and142source contact rays exported; actual
+saved-pose context viewed. Native import/comparison/contact checks completed below;
+cost/motion deliberately deferred because the candidate needs a visible material correction.
+All studies remain unretained; V29/canopy20 saved pins above still authoritative.
+Unreal9124 INSPECT passes822plants/18terrain/529home/1697protected packages; three native
+before views(close/outer/aerial) captured and actually viewed. IMPORT saved6Rim_V24assets,
+two meshes exactly235356triangles and0coordinate error with original bounds. APPLY changes
+only2mesh references+30plant poses during the now-restored preview. CHECK
+aaa03-rim-v24-check-1 PASS:822roots,142contacts(max.00195831cm),7routes,16jettycontacts,
+529home/1697packages preserved. All three matched native after views actually inspected.
+Visual finding: stronger outer buttresses, but hard brown caps make the new outcrops read
+as artificial platforms. V24 NOT retained; defer cost/motion until this cap material
+transition is corrected. RESTORE aaa03-rim-v24-restore-1 verifies exact mapcf7b83bf...,
+full world and822canopy. aaa03-rim-v24-close-1 confirms clean close and empty8000/9876.
+Next: derive a new bounded material-role correction from the saved V24 study. Newly
+exposed outcrop tops should read as weathered limestone with restrained natural soil
+pockets, avoiding the hard brown polygons seen in native close view. Inspect source
+face roles before edits, preserve geometry/822poses, compare corrected native close/outer
+views, and only then run motion/cost and consider canonical retention. Do not repeat
+V21/V22 continuous-scarp trials or claim this study completes NI-AAA.
+[Restored study audit and exact next correction](../audits/new-island/2026-09-15-outer-shoulder-study/README.md)
+pins the candidate sources/assets and205-member raw archive. V24 remains unretained;
+the actual tree-replacement request is fulfilled in the retained V29/canopy20 scene.
+
 **Retained foundation / previous AAA-04 change:** restore offshore seabed depth mistakenly compressed by V8's global below6.4m
 compression(.12). V25 deepens44574vertices only, retaining allXY, allZ>=-6.4m, inner85m
 vertices and entireLagoonFloor. Bottom returns from-11.632m to-50m; exact18mesh topology,
