@@ -1,0 +1,43 @@
+{
+  "result": "SOURCE_AND_NATIVE_JOIN_REPAIR_QUALIFIED_ART_REMAINS_INCOMPLETE",
+  "decision": "PRESERVE_CANDIDATE_FOR_DEPTH_COMPARISON_RESTORE_CANONICAL_MAP",
+  "source_sha256": "10c1e2a8e480c4591fdd9b5a962789e357fcf440017ee847dde168c425d7760f",
+  "reviewed": [
+    "aaa04-cap-before-flank-1/shore_flank.png",
+    "aaa04-cap-after-flank-1/shore_flank.png",
+    "aaa04-cap-before-beach-1/beach_to_water.png",
+    "aaa04-cap-after-beach-1/beach_to_water.png",
+    "aaa04-cap-before-aerial-1/whole_island.png",
+    "aaa04-cap-after-aerial-1/whole_island.png"
+  ],
+  "image_root": "D:/SeaplaneVR-Authoring/new-island/art-native",
+  "observations": [
+    "At the east flank, connected limestone now descends to water instead of stopping on the constant-height pale bank. Existing block and fracture shapes continue down the altered face.",
+    "A pale submerged strip with a straight lower edge is visible below the changed shore in the flank and beach views. The old water-depth atlas is still active; the cause of this strip has not been isolated.",
+    "Broad smooth wall areas, coarse repeated bedding and remaining uniform bank outside the two-sector trial are unresolved. The candidate is not a standalone AAA shoreline solution.",
+    "The full aerial composition, all822 natural plants, jetty and compact arch remain intact. No visible major join spike or black cap sliver appears in the three matched still views.",
+    "These are actual native stills, not moving-camera, packaged gameplay, performance or user visual acceptance evidence."
+  ],
+  "technical": {
+    "source_cap_triangles_changed": 426,
+    "explicit_generated_normal_fans_faces_per_sector": 659,
+    "normal_error_outside_declared_fans": 0,
+    "precision_guard_outside_declared_fans": 0.00001,
+    "affected_proper_intersections": 0,
+    "native_meshes": 2,
+    "maximum_native_coordinate_error_cm": 0,
+    "native_triangle_connectivity_checked": true,
+    "shore_contact_rays": 48,
+    "maximum_shore_contact_error_cm": 0.0005352622237869437,
+    "canopy_roots": 822,
+    "maximum_ground_error_cm": 0.0055663613232198135,
+    "clear_route_sweeps": 7,
+    "jetty_contacts": 16,
+    "unchanged_home_actors": 529,
+    "unchanged_home_packages": 1697
+  },
+  "retained_map_sha256": "a3c1ad55fd0914cd5820b3b9a141172c49115e525321dcb6b3030d9a06c7283e",
+  "candidate_map_saved": false,
+  "full_AAA_complete": false,
+  "next": "Use the repaired v2 source and complete derived depth inputs for a controlled native depth-texture comparison. Hold the two terrain sections and all other water settings fixed. Diagnose any remaining pale underwater strip from actual visible substrate/geometry. Canonical source and water integration requires a coherent reviewed result. Do not repeat the completed cap repair or tree replacement."
+}

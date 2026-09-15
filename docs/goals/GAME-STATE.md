@@ -22,7 +22,36 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Latest continuation / connected rock-waterline study: source-only; NOT retained.**
+**Current continuation / cliff join qualified; optical comparison is next. PROGRESS.**
+Saved game remains V31/c22; all822 natural plants retained. New shore-cap-v002 complete
+source saved/reopened SHA10c1e2a8e480c4591fdd9b5a962789e357fcf440017ee847dde168c425d7760f.
+Both213-triangle regions of the sector03/04 internal join now follow the true outline.
+All840positions/poses, exterior geometry/UV/materials and822plants exact to shore-rock-v001.
+Generated normals corrected in declared659-face incident fans per sector; error0 outside
+those fans, original1e-5 guard unchanged. No custom normals. Source crossing review,
+9269shared controls and822roots pass. The prior46-face/140-face failures remain preserved.
+
+Unreal12440 serial IMPORT/APPLY/CHECK passed: two exact meshes/connectivity,48shore contacts
+max.000535263cm,822roots max.005566361cm,7clear routes,16jetty contacts and529homeactors/
+1697packages. Three matched before/after native views actually reviewed. Rock reaches
+water more naturally in the trial; a straight-edged pale underwater strip, smooth broad
+faces and repeated beds remain. Candidate NOT retained as a standalone shoreline finish.
+RESTORE proves exact full world and mapa3c1ad55...; the six fresh ShoreCap_V2 packages remain
+unbound. No native water edits. Blender8464 and Unreal12440 closed normally, no owners or
+8000/9876listeners. QUIT_EDITOR wrote its receipt before HTTP ReadError; normal exit verified.
+Controllers aaa04-shore-cap-source-1 and aaa04-shore-cap-native-1; no pending operations.
+
+Complete18-mesh derived optical study in shore-cap-v002/depth-inputs-v2 and depth-optics:
+16verified V31 arrays +2candidate arrays, checked against exact native coordinates and
+triangle fingerprints. Existing rasterizer unchanged.1178depth samples differ(max16.459m),
+1796filtered samples differ, coverage exact;1273encoded pixels change. New atlas SHA
+0b907e3bc8829f411287cdf5f2eb73f21a355db6179616911bcc290fa114132f. Not imported. This proves
+the currentV25/V5 atlas is stale for the trial, not that it causes the visible strip.
+First read-only preparation hit different NPZ coordinate fields and stopped before
+rasterization; corrected exporter-identical conversion passed. Failed script/partial data
+preserved. [Qualified join and actual comparisons](../audits/new-island/2026-09-16-shore-cap-study/README.md).
+
+**Previous continuation / connected rock-waterline study: source-only; NOT retained.**
 The approved822plant replacement remains complete. V31/c22 is still the saved game.
 Source shore-rock-v001 extends the existing rock through waterZ0 on sectors03/04;
 9,269shared controls,838unaffected objects,840poses and822roots pass. Its finite-crossing
@@ -89,18 +118,19 @@ the qualified combined preview except asset paths/tags; baseline differs only by
 18bindings/tags,30poses and34canonical surface instance bindings. Save/reopen verified.
 Scoped checkpoint verification: D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-checkpoint-1/.
 
-**Next action:** repair a bounded connected region of the internal cap at the
-sector03/04 shared11-degree join before qualifying the new rock-to-water profile.
-Use shore-rock-v001/stuck-cap.npz and stuck-cap-analysis.json: the local positive-flip
-probe stalls at67647/67714; the monotone negative-area probe stalls at67646/67647/67714.
-Their eligible neighbors form nonconvex patches, so merely increasing the height limit
-is not supported. Follow the actual concave cap boundary, preserve exterior face fans
-and the unchanged normal guard. Do not repeat the rejected full-cap/custom-normal
-reconstruction, unchanged flip probes or import the failed source. Recheck finite
-crossings, shared controls and roots before any native comparison. Study source SHA
-c17e9c5347e35871e1d29cced3ae7d02c6de7bb5d3f5d9147865f6dac1a340dd is diagnostic;
-canonical sources remain V31/c22. The first author attempt moved39floor controls and was
-restored; starting deformation above -6.4m fixed that exact shared-control failure.
+**Next action:** native optical comparison for the qualified shore-cap-v002 source.
+No editor is live. Read its visual-review.json/depth-comparison.json and the linked audit.
+Inspect saved V31/c22 and existing unbound ShoreCap_V2 meshes before applying the same
+two substitutions (do not re-import existing paths). Prepare a fresh versioned copy of
+the current WaterV5 material/texture for the new depth-optics atlas, changing only the
+island depth texture and holding all other graph/settings/home branches exact. Capture
+matched flank/beach/aerial views with old/new atlas on the same candidate geometry.
+If the pale underwater strip persists, inspect physical shelf/visible substrate first.
+Do not infer its cause from a still or resume the already resolved substrate-boundary loop.
+Keep the source join repair; canonical retention still needs full terrain/canopy/water
+integration and improved actual visuals. The source positions are exact to shore-rock-v001,
+not V31 (the parent lowered the bank). Connectivity and explicit incident-normal guard stay.
+The earlier local-flip/46-face repairs and original tree replacement are complete work.
 
 Then replace the uniform0.35-to-2.4m bank with connected natural limestone feet at the
 flanks and an intimate, gently graded sandy rear crescent. The low32-triangle closure
