@@ -1490,5 +1490,10 @@ artifacts/islands/island_02/shore-cap-v00[12]/source-readback.json filter=lfs di
 docs/audits/new-island/2026-09-16-shore-cap-study/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shore-cap-study/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-shore-cap-study/*.zip filter=lfs diff=lfs merge=lfs -text
+# Qualified matching optical atlas and diagnosed submerged rock/sand interface.
+artifacts/islands/island_02/shore-depth-v001/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-16-shore-depth-study/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-16-shore-depth-study/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-shore-depth-study/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

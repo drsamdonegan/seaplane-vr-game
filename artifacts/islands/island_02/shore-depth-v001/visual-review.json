@@ -1,0 +1,44 @@
+{
+  "result": "MATCHING_DEPTH_QUALIFIED_PALE_SUBSTRATE_STRIP_PERSISTS",
+  "decision": "KEEP_QUALIFIED_DEPTH_FOR_NEXT_SHORE_TRANSITION_STUDY_RESTORE_SAVED_MAP",
+  "source_sha256": "10c1e2a8e480c4591fdd9b5a962789e357fcf440017ee847dde168c425d7760f",
+  "image_sha256": "0b907e3bc8829f411287cdf5f2eb73f21a355db6179616911bcc290fa114132f",
+  "reviewed": {
+    "old-flank.png": "aaa04-depth-old-flank-1/shore_flank.png",
+    "new-flank.png": "aaa04-depth-new-flank-1/shore_flank.png",
+    "old-beach.png": "aaa04-depth-old-beach-1/beach_to_water.png",
+    "new-beach.png": "aaa04-depth-new-beach-1/beach_to_water.png",
+    "old-aerial.png": "aaa04-depth-old-aerial-1/whole_island.png",
+    "new-aerial.png": "aaa04-depth-new-aerial-1/whole_island.png",
+    "old-home-cold.png": "aaa04-depth-old-home-1/home_water.png",
+    "new-home.png": "aaa04-depth-new-home-1/home_water.png",
+    "old-home-warm.png": "aaa04-depth-old-home-2/home_water.png",
+    "no-water-flank.png": "aaa04-depth-no-water-flank-1/shore_flank.png"
+  },
+  "observations": [
+    "The corrected 1024px optical map leaves the pale, straight-edged strip visible in close flank and beach views. Its stale predecessor is not the complete explanation.",
+    "The same pale strip is present when the shared water surface is hidden. The native read-only inspection locates a long flat rock/sand interface at -1.65m and different submerged shading responses. This supports targeted substrate/shape work; an exclusive root cause or completed visual fix is not claimed.",
+    "The first home baseline had unfinished texture streaming: aircraft markings, float detail, nearby branch bark and a small foreground rock changed as textures loaded. It is retained as cold evidence. The repeated old-home-warm view and new-home view show consistent resolved assets and no evident change to home water beyond animated ripples.",
+    "Whole-island composition, jetty, arch and all822 natural plants remain intact. Broad smooth faces, repeated cliff beds and the remaining uniform shore bank remain unresolved.",
+    "These stills and static collision checks are not moving-play, performance, packaged or user acceptance evidence."
+  ],
+  "native": {
+    "graph_change": "One existing optical texture sample only",
+    "new_packages": 3,
+    "compile_errors": [],
+    "all_instance_parameters_exact": true,
+    "all_other_world_fields_exact": true,
+    "all_pre_existing_packages_exact": true,
+    "terrain_meshes_verified": 2,
+    "shore_contacts": 48,
+    "plant_roots": 822,
+    "route_sweeps": 7,
+    "jetty_contacts": 16,
+    "low_substrate_triangles_read": 13084,
+    "flat_material_boundary_m": 27.979787481618245
+  },
+  "map_saved": false,
+  "map_restored_sha256": "a3c1ad55fd0914cd5820b3b9a141172c49115e525321dcb6b3030d9a06c7283e",
+  "full_AAA_complete": false,
+  "next": "Improve the local submerged rock-to-sediment transition and consistent underwater colour response, preserving dry cliff detail. Use the qualified geometry together with its matching depth copy. Do not repeat this depth-only comparison or the former completed sand/seabed binding fix."
+}

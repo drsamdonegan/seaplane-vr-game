@@ -22,7 +22,30 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / cliff join qualified; optical comparison is next. PROGRESS.**
+**Current continuation / matching depth qualified; submerged transition located. PROGRESS.**
+Previous checkpoint d889a3d3. Private shore-depth-v001 comparison completed under Unreal21720,
+controller aaa04-shore-depth-native-1. Three saved ShoreDepth_V1 assets replace exactly one
+optical texture in the copied WaterV5 graph. Compile clean; graph/settings/parameters exact.
+Source/atlas remain shore-cap-v00210c1... /0b907e3b... . Same two terrain mesh substitutions;
+48shore contacts,822roots,7routes and16jetty contacts pass. All other world fields/packages
+exact.10actual images reviewed: old/new flank,beach,aerial,home; repeat warm home; hidden water.
+
+The pale straight-edged strip persists with corrected depth AND with water hidden. Native
+read-only extraction of13084low triangles/material graphs locates207level rock/sand edges
+totalling27.98m atZ=-1.65m. Existing limestone already has submerged irradiance/wetting;
+sand uses separate absorption/mineral shading. This is a new lowered rock/sand interface,
+distinct from the earlier resolved sand/seabed bindings. Do not repeat depth-only tuning.
+The first home baseline had unfinished aircraft/branch/foreground texture streaming;
+repeat old-home-2 matches resolved new-home assets, with no evident water regression.
+Full moving/VR/performance/package/user acceptance is not established by these stills.
+
+Water visibility restored, original WaterV5 binding restored, then full terrain/world/map
+RESTORE passed exacta3c1ad55... and822roots. No candidate map saved; ShoreDepth_V1 and
+ShoreCap_V2 remain unbound. Unreal21720 closed normally with native receipt before expected
+HTTP ReadError; fresh inventory has no owners/8000/9876listeners or pending operations.
+[Depth comparison and substrate evidence](../audits/new-island/2026-09-16-shore-depth-study/README.md).
+
+**Previous continuation / cliff join and derived optical source qualified.**
 Saved game remains V31/c22; all822 natural plants retained. New shore-cap-v002 complete
 source saved/reopened SHA10c1e2a8e480c4591fdd9b5a962789e357fcf440017ee847dde168c425d7760f.
 Both213-triangle regions of the sector03/04 internal join now follow the true outline.
@@ -118,19 +141,20 @@ the qualified combined preview except asset paths/tags; baseline differs only by
 18bindings/tags,30poses and34canonical surface instance bindings. Save/reopen verified.
 Scoped checkpoint verification: D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-checkpoint-1/.
 
-**Next action:** native optical comparison for the qualified shore-cap-v002 source.
-No editor is live. Read its visual-review.json/depth-comparison.json and the linked audit.
-Inspect saved V31/c22 and existing unbound ShoreCap_V2 meshes before applying the same
-two substitutions (do not re-import existing paths). Prepare a fresh versioned copy of
-the current WaterV5 material/texture for the new depth-optics atlas, changing only the
-island depth texture and holding all other graph/settings/home branches exact. Capture
-matched flank/beach/aerial views with old/new atlas on the same candidate geometry.
-If the pale underwater strip persists, inspect physical shelf/visible substrate first.
-Do not infer its cause from a still or resume the already resolved substrate-boundary loop.
-Keep the source join repair; canonical retention still needs full terrain/canopy/water
-integration and improved actual visuals. The source positions are exact to shore-rock-v001,
-not V31 (the parent lowered the bank). Connectivity and explicit incident-normal guard stay.
-The earlier local-flip/46-face repairs and original tree replacement are complete work.
+**Next action:** improve the lowered rock-to-sediment transition, using the qualified
+shore-cap-v002 geometry together with its matching ShoreDepth_V1 copy. No editor is live.
+Read shore-depth-v001/visual-review.json,substrate-analysis.json and the linked audit.
+The native 27.98m flat rock/sand boundary at-1.65m and different submerged colour responses
+are concrete targets. Prototype a coherent local transition while preserving dry cliff
+detail,822plants and routes. Inspect actual graphs; existing limestone already attenuates
+underwater light. If changing the sediment geometry/face roles, use Blender MCP and update
+the depth raster to match; judge actual water-present/hidden and beach views. Keep the
+qualified join repair and avoid repeating the depth-only trial or earlier sand/seabed fix.
+For native replay: inspect retained V31/c22, inspect/verify existing ShoreDepth_V1 (do not
+PREPARE again), apply existing ShoreCap_V2, then the private depth NEW operation. Restore
+depth OLD before shore-cap RESTORE. No canonical selector changes are needed for a study.
+Canonical retention still requires full terrain/canopy/water integration and improved art.
+Source positions are exact to shore-rock-v001, notV31; connectivity/incident-normal guard stay.
 
 Then replace the uniform0.35-to-2.4m bank with connected natural limestone feet at the
 flanks and an intimate, gently graded sandy rear crescent. The low32-triangle closure
