@@ -1,0 +1,149 @@
+{
+  "feature": "NI-AAA03-RIM",
+  "revision": 2,
+  "baseline": "artifacts/islands/island_02/canopy-v019/DriftwoodCove_Canopy.blend",
+  "baseline_sha256": "2199fd6b603fe178d826dc1ec92ba9fa709888e74d224b8654b42756e81c53ab",
+  "targets": [
+    "SM_Island02_Sector_07",
+    "SM_Island02_Sector_08"
+  ],
+  "grid_columns": 145,
+  "grid_rows": 232,
+  "first_row": 132,
+  "last_row": 135,
+  "first_column": 18,
+  "last_column": 126,
+  "column_feather": 12,
+  "row_feather": 0.3,
+  "edge_minimum_m": 0.8,
+  "subdivision_cuts": 23,
+  "bedding_levels_m": [
+    20,
+    22.3,
+    24.2,
+    26.9,
+    28.5,
+    30.7,
+    32.1,
+    34.8,
+    36.5,
+    38.9,
+    40.3,
+    42.8,
+    44.9,
+    46.4,
+    49.2,
+    51.3,
+    53.1,
+    55.6,
+    58.4,
+    60.1,
+    62.7,
+    65.1,
+    67.2,
+    70,
+    73,
+    77,
+    82,
+    90
+  ],
+  "bedding_tilt": [
+    0.035,
+    0.02
+  ],
+  "bedding_origin_blender_m": [
+    0,
+    -265
+  ],
+  "profile_fraction": [
+    0,
+    0.08,
+    0.72,
+    0.91,
+    1
+  ],
+  "profile_height": [
+    0,
+    0.005,
+    0.13,
+    0.61,
+    1
+  ],
+  "bedding_gain": 0.75,
+  "fractures": [
+    {
+      "x_m": -24,
+      "lean": 0.14,
+      "width_m": 0.38,
+      "depth_m": 0.48
+    },
+    {
+      "x_m": -9,
+      "lean": -0.21,
+      "width_m": 0.29,
+      "depth_m": 0.34
+    },
+    {
+      "x_m": 8,
+      "lean": 0.19,
+      "width_m": 0.46,
+      "depth_m": 0.62
+    },
+    {
+      "x_m": 25,
+      "lean": -0.12,
+      "width_m": 0.31,
+      "depth_m": 0.41
+    }
+  ],
+  "views": {
+    "aerial": {
+      "position": [
+        110,
+        40,
+        150
+      ],
+      "target": [
+        0,
+        160,
+        22
+      ]
+    },
+    "rim": {
+      "position": [
+        51,
+        210,
+        83
+      ],
+      "target": [
+        0,
+        266,
+        44
+      ]
+    },
+    "inner": {
+      "position": [
+        15,
+        143,
+        2
+      ],
+      "target": [
+        0,
+        239,
+        23
+      ]
+    }
+  },
+  "render": {
+    "width": 1280,
+    "height": 900,
+    "lens_mm": 40,
+    "single_colour": [
+      0.45,
+      0.44,
+      0.4
+    ]
+  },
+  "scope": "Connected interior shoulder trial on two northern sections. Outside controls/UV/material roles unchanged; auto-normal maximum component error remains below 0.0002. Preserve all822 models/poses; root support and native qualification precede retention.",
+  "method": "Coplanar collar preserves original outside smooth fans; auto normals only."
+}

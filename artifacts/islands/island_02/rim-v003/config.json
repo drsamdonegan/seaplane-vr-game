@@ -1,0 +1,232 @@
+{
+  "feature": "NI-AAA03-RIM",
+  "revision": 3,
+  "baseline": "artifacts/islands/island_02/canopy-v019/DriftwoodCove_Canopy.blend",
+  "baseline_sha256": "2199fd6b603fe178d826dc1ec92ba9fa709888e74d224b8654b42756e81c53ab",
+  "targets": [
+    "SM_Island02_Sector_07",
+    "SM_Island02_Sector_08"
+  ],
+  "grid_columns": 145,
+  "grid_rows": 232,
+  "first_row": 132,
+  "last_row": 135,
+  "first_column": 18,
+  "last_column": 126,
+  "column_feather": 12,
+  "row_feather": 0.3,
+  "edge_minimum_m": 0.8,
+  "subdivision_cuts": 23,
+  "views": {
+    "aerial": {
+      "position": [
+        110,
+        40,
+        150
+      ],
+      "target": [
+        0,
+        160,
+        22
+      ]
+    },
+    "rim": {
+      "position": [
+        51,
+        210,
+        83
+      ],
+      "target": [
+        0,
+        266,
+        44
+      ]
+    },
+    "inner": {
+      "position": [
+        15,
+        143,
+        2
+      ],
+      "target": [
+        0,
+        239,
+        23
+      ]
+    }
+  },
+  "render": {
+    "width": 1280,
+    "height": 900,
+    "lens_mm": 40,
+    "single_colour": [
+      0.45,
+      0.44,
+      0.4
+    ]
+  },
+  "scope": "Connected interior shoulder trial on two northern sections. Outside controls/UV/material roles unchanged; auto-normal maximum component error remains below 0.0002. Preserve all822 models/poses; root support and native qualification precede retention.",
+  "method": "Coplanar collar preserves original outside smooth fans; auto normals only.",
+  "surface_style": "Unequal connected planar rock shoulders with finite irregular fractures; no height-quantized terrace bands.",
+  "macro_x_m": [
+    -65,
+    -43,
+    -28,
+    -12,
+    4,
+    19,
+    33,
+    47,
+    65
+  ],
+  "macro_y_m": [
+    -316,
+    -295,
+    -281,
+    -267,
+    -253,
+    -233
+  ],
+  "macro_offsets_m": [
+    [
+      -0.4,
+      -1.8,
+      -0.5,
+      -2.4,
+      -0.6,
+      -1.5,
+      -0.3,
+      -2.0,
+      -0.7
+    ],
+    [
+      -1.3,
+      -0.3,
+      -2.1,
+      -0.7,
+      -1.8,
+      -0.4,
+      -2.2,
+      -0.5,
+      -1.5
+    ],
+    [
+      -0.6,
+      -2.4,
+      -0.8,
+      -1.1,
+      -0.2,
+      -2.0,
+      -0.6,
+      -1.7,
+      -0.3
+    ],
+    [
+      -1.8,
+      -0.5,
+      -1.4,
+      -2.5,
+      -0.7,
+      -1.0,
+      -2.6,
+      -0.4,
+      -1.8
+    ],
+    [
+      -0.3,
+      -1.4,
+      -0.2,
+      -1.7,
+      -2.1,
+      -0.3,
+      -1.3,
+      -2.2,
+      -0.6
+    ],
+    [
+      -1.1,
+      -0.6,
+      -1.9,
+      -0.4,
+      -1.3,
+      -2.1,
+      -0.5,
+      -1.2,
+      -0.2
+    ]
+  ],
+  "grain_source": "artifacts/islands/island_02/hero-wall-v013/relief-crop.npz",
+  "grain_scale": 1.5,
+  "grain_gain": 0.55,
+  "grain_source_sha256": "07e895404c3fcb030ffdb3e93d2f07d9334cfcf248ea0ea2e4970355ce0ecf0a",
+  "finite_fractures": [
+    {
+      "y_m": [
+        -295,
+        -284,
+        -272,
+        -260
+      ],
+      "x_m": [
+        -31,
+        -29,
+        -30.4,
+        -28.2
+      ],
+      "width_m": 0.52,
+      "depth_m": 0.92,
+      "feather_m": 2.1
+    },
+    {
+      "y_m": [
+        -283,
+        -271,
+        -261,
+        -248
+      ],
+      "x_m": [
+        -15,
+        -12.4,
+        -13,
+        -10.7
+      ],
+      "width_m": 0.39,
+      "depth_m": 0.61,
+      "feather_m": 2.4
+    },
+    {
+      "y_m": [
+        -297,
+        -285,
+        -276,
+        -264
+      ],
+      "x_m": [
+        12,
+        10.2,
+        12.8,
+        12.1
+      ],
+      "width_m": 0.67,
+      "depth_m": 1.05,
+      "feather_m": 2.5
+    },
+    {
+      "y_m": [
+        -279,
+        -271,
+        -258,
+        -247
+      ],
+      "x_m": [
+        29.6,
+        28,
+        30.9,
+        31.2
+      ],
+      "width_m": 0.43,
+      "depth_m": 0.77,
+      "feather_m": 1.7
+    }
+  ]
+}

@@ -551,25 +551,30 @@ RETAINED/FRESH_AUDIT_PASS. Map46da8664..., no owner or callback. Raw/state/sourc
 pins and verified archive remain in the retention audit. Its C-full/Git notices are
 historical; use the recovery/checkpoint audit and current state above.
 
-**RIM source inspection complete; first remesh NOT QUALIFIED.**
-Blender23316 closed after clean canopy-v019 readback (840objects/822plants).
-No owner/listener, callback or unsaved preview. Source SHA2199fd6b..., map46da8664...
-unchanged; no native import or current package change. Git is repaired and the retained
-island is committed above. [Rim diagnostic audit](../audits/new-island/2026-09-15-rim-inspection/README.md).
-Control D:/SeaplaneVR-Authoring/new-island/aaa03-rim-source-1/STUDY-STATE.json.
-References/current native views inspected; rim consists largely of three wide ground
-strips132..135. Unqualified rim-v001 recipe targets only sector07/08 interior18..126.
-Subdivision preserves outside vertices and closed geometry, but normal re-encoding
-exceeds the unchanged0.0002 bound. Sector07 feedback reached0.000182688; sector08
-remained0.000275582. Local fan splitting then failed at0.000313729. No trial blend,
-source views, full root/UV check or native qualification exists. Helper failures and
-exact versions are archived; do not describe them as a visual comparison or retention.
-Next: prove a different boundary-normal method on a bounded copy (e.g. preserve the
-original smoothing fan with a coplanar collar) before another full remesh. Do not repeat
-unchanged feedback/splitting or relax checks to pass. Then source/native visual review,
-affected roots and movement/cost qualification. Keep all approved natural plants.
-This continuation made progress through verified Git recovery/checkpoint and a bounded
-rim diagnosis; NI-AAA remains ACTIVE, not blocked or complete.
+**RIM source method proved; V2/V3/V4 art held.**
+This goal turn is PROGRESS: source boundary preservation, complete saved trials,
+matched visual diagnosis and bilinear surface correction. NI-AAA remains ACTIVE.
+[Source study audit](../audits/new-island/2026-09-15-rim-collar/README.md) owns the
+recipes, actual before/after views, diagnostic variants and verified archive.
+Control D:/SeaplaneVR-Authoring/new-island/aaa03-rim-collar-source-1/STUDY-STATE.json.
+Blender4672 closed after clean exactcanopy19 readback; fresh processes/9876/8000 empty.
+Prior13824 exited during full-scene preview; cause unknown. Terrain-only renders succeeded.
+Do not repeat V1 custom-normal encoding compensation. Coplanar collar keeps original
+smooth fans/auto normals;07/08 outsideerrors0.0000328422/0.0000309944 < unchanged0.0002.
+V2 contour terraces held. V3 planes/grain held: zero-relief remesh reproduced strips;
+macro-only/no-shadow views confirmed the defect; near-point merge/beautification did
+not remove it. Bilinear sampling of original warped quads corrects most interior strips
+with at most0.026025/0.026875m reprojection, preserving the coplanar boundary.
+V4 full840objects saved/reopened exact;822plants/16other terrain unchanged; both edited
+sectors228732tris (+59340total). SHA07b21829fb7ddd5501d3dc692b970208aa2a12eec316a96600dfba9b8b5a33d1.
+Actual V4 pair still shows broad smooth shoulders and scooped inset patches. Art HELD;
+no root movement, native import, motion/cost qualification or retention of these trials.
+Next: temporary medium-scale connected rock-plate/joint prototype using the proved
+collar/bilinear method; introduce unequal positive/negative relief and break smooth
+shoulder/cliff-top transition. Avoid contour bands, sunken panels and grain-only passes.
+Inspect actual source views before saving another full candidate or reprojecting roots.
+AcceptedV28/canopy19/map46da8664... and all822 approved natural plants remain unchanged.
+Current package/final played arrival/user AAA review still outstanding.
 
 **Next art scope:** use retainedV28/canopy-v019/SurfaceV7/WaterV5 as baseline.
 Follow retention audit/next-art-plan.md. Inspect reference aerials and compact arch views;
