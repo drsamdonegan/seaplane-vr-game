@@ -1588,5 +1588,23 @@ artifacts/islands/island_02/lagoon-shape-v00[12]/source-readback.json filter=lfs
 docs/audits/new-island/2026-09-16-lagoon-shape/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-lagoon-shape/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-lagoon-shape/*.zip filter=lfs diff=lfs merge=lfs -text
+# Retained asymmetric lagoon, fuller approved canopy and matching bathymetry.
+artifacts/islands/island_02/massing-v034/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/canopy-v025/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/lagoon-shape-depth-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v034/**/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v034/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v034/**/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v034/**/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v034/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v034/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/canopy-v025/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/canopy-v025/source-readback.json filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-lagoon-shape-depth/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-16-lagoon-shape-depth/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-lagoon-shape-depth/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-lagoon-shape-retained/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-16-lagoon-shape-retained/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-lagoon-shape-retained/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

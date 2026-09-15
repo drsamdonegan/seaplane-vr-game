@@ -2,6 +2,10 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
+    if mode.startswith('INTEGRATE34_'):
+        sub='massing-v034';mode=mode.removeprefix('INTEGRATE34_')
+    if mode.startswith('SHAPE_DEPTH_'):
+        sub='lagoon-shape-depth-v001';mode=mode.removeprefix('SHAPE_DEPTH_')
     if mode.startswith('SHAPE2_'):
         sub='lagoon-shape-v002';mode=mode.removeprefix('SHAPE2_')
     if mode.startswith('BUTTRESS_'):

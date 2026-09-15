@@ -1,0 +1,93 @@
+{
+  "decision": "QUALIFIED_MATCHING_DEPTH_FOR_CANONICAL_INTEGRATION",
+  "images": [
+    {
+      "run": "aaa04-shape-depth-old-flank-1",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-old-flank-1\\shore_flank.png",
+      "audit": "old-flank-1.png",
+      "sha256": "d67ca56fb834c4b6e325924163726cc9a0ae50928065422c25a2674626612623",
+      "viewed": true,
+      "finding": "Initial texture streaming is coarse; use old flank2 for the matched comparison."
+    },
+    {
+      "run": "aaa04-shape-depth-old-wide-1",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-old-wide-1\\whole_lagoon.png",
+      "audit": "old-wide-1.png",
+      "sha256": "ea3869476ea2219b02cf6d38e8734109471e87e528bb450e55b74f5294db8ce2",
+      "viewed": true,
+      "finding": "Qualified shape with baseline atlas: broad pale shore and regular far wall remain."
+    },
+    {
+      "run": "aaa04-shape-depth-old-aerial-1",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-old-aerial-1\\whole_island.png",
+      "audit": "old-aerial-1.png",
+      "sha256": "ef3ec143e3370ca766d9caa86ceb9f9b4a8d4e4fbd3f07d7446a77b336107c64",
+      "viewed": true,
+      "finding": "Qualified asymmetric outline and fuller approved crowns with baseline water."
+    },
+    {
+      "run": "aaa04-shape-depth-old-home-1",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-old-home-1\\home_water.png",
+      "audit": "old-home-1.png",
+      "sha256": "8edd4888aaee109a4d6a7194ed53332888c93b2c207138754960e2be6322646c",
+      "viewed": true,
+      "finding": "Initial home textures unresolved; use warmed old home2."
+    },
+    {
+      "run": "aaa04-shape-depth-old-flank-2",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-old-flank-2\\shore_flank.png",
+      "audit": "old-flank-2.png",
+      "sha256": "52964730a142c78acb0cf1239054a42456fda83d130b56742fbcfd2365351dcc",
+      "viewed": true,
+      "finding": "Resolved textures establish the fair matched flank baseline."
+    },
+    {
+      "run": "aaa04-shape-depth-new-flank-1",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-new-flank-1\\shore_flank.png",
+      "audit": "new-flank-1.png",
+      "sha256": "56f58572a000ae1747a8209c6702e2c0f772d056d83503c372fb338d49e75813",
+      "viewed": true,
+      "finding": "Subtle depth/colour change; no new visible seam. Pale cliff-foot band remains."
+    },
+    {
+      "run": "aaa04-shape-depth-new-wide-1",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-new-wide-1\\whole_lagoon.png",
+      "audit": "new-wide-1.png",
+      "sha256": "322633f97d2db0775fc0c1d9188a93d021a371f317ea6fda632c7f63c6d8ddc8",
+      "viewed": true,
+      "finding": "Similar balanced turquoise/teal. No new visible optical boundary; broad pale shore remains."
+    },
+    {
+      "run": "aaa04-shape-depth-new-aerial-1",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-new-aerial-1\\whole_island.png",
+      "audit": "new-aerial-1.png",
+      "sha256": "d640219e1b49e267dc29948bba0f54756e20332094c55198d0eefe5722c53cb0",
+      "viewed": true,
+      "finding": "Approved shape/canopy maintained. Matching physical depth, not a dramatic art change."
+    },
+    {
+      "run": "aaa04-shape-depth-new-home-1",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-new-home-1\\home_water.png",
+      "audit": "new-home-1.png",
+      "sha256": "6b62b3d8e7aaa72b061263289b767673bd95d459ba08f2dabbefbd5ff82dbe43",
+      "viewed": true,
+      "finding": "Resolved home view has consistent depth colour and reflection read."
+    },
+    {
+      "run": "aaa04-shape-depth-old-home-2",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-old-home-2\\home_water.png",
+      "audit": "old-home-2.png",
+      "sha256": "93ddc44d86021e11cc7608931a1cc3d17b2b2f3e4c75fa8c4daa5c43adcfac27",
+      "viewed": true,
+      "finding": "Warmed baseline matches the new home view in water read, plane and resolved foliage. No observed regression."
+    }
+  ],
+  "qualified_world": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shape-depth-check-1\\world.json.gz",
+  "qualified_world_sha256": "febaff378ad2ce95b3aa6e9a8fd829c4707e0b6e95d9efc144476a8b5417327e",
+  "source_sha256": "971b0f2b849881e7445f0485278fb85164a300ea7d0b2946957dbe460bcdbe7e",
+  "prepared_sha256": "84c8e2d870aacebc99b04ca0623f3b58676173acb4717c2f88548c9b6dc51e81",
+  "full_AAA_complete": false,
+  "retained": false,
+  "finding": "Matching atlas is visually consistent with qualified shape and preserves the home-water read. Improvement is physical/optical coherence; the pale cliff-foot band, broad beach and repetitive far-wall detail remain open art work. Exact single-texture graph substitution, full-world normalization, roots, routes, jetty and home proofs accompany these actual views.",
+  "next_action": "Retain the qualified terrain as V34, exact complete canopy as c25 and matching depth together, then save/reopen native scene."
+}

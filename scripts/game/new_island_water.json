@@ -1,11 +1,11 @@
 {
   "feature_id": "island_02",
-  "stage": "SHORE_V32_RETAINED",
+  "stage": "QUALIFIED_LAGOON_SHAPE_DEPTH_RETAINED",
   "input_material": "/Game/SeaplaneVR/Environment/LagoonRippleBalance_V1/MI_ShallowWater.MI_ShallowWater",
   "input_parent": "/Game/SeaplaneVR/Environment/LagoonRippleBalance_V1/M_ShallowWater.M_ShallowWater",
   "destination": "/Game/SeaplaneVR/Islands/Island02/Water_V1",
-  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/ShoreDepth_V1/M_Island02_Water.M_Island02_Water",
-  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/ShoreDepth_V1/MI_Island02_Water.MI_Island02_Water",
+  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/M_Island02_Water.M_Island02_Water",
+  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/MI_Island02_Water.MI_Island02_Water",
   "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146.StaticMeshComponent0",
   "capture": {
     "actor_tag": "island_02:reflection_v1",
@@ -76,7 +76,10 @@
     "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/Water_V5/T_Island02_Bathymetry.uasset": "51da7bd8342112f40f96c668dbddbbbe21f073916aa5415b4798b310302d7044",
     "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreDepth_V1/M_Island02_Water.uasset": "178a318ed24d9e5fd5b423b56d74fc141684b2dd6590fd7a5b6dfa277c12e1a4",
     "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreDepth_V1/MI_Island02_Water.uasset": "a9d18433e45eedb1ee277205a5e68d715da9d88989a2cc677637d758660b4e14",
-    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreDepth_V1/T_Island02_Bathymetry.uasset": "703441c4988fed4d2be4d9b33662a4100d8e4cee0bb41e6a4041d8094795099d"
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreDepth_V1/T_Island02_Bathymetry.uasset": "703441c4988fed4d2be4d9b33662a4100d8e4cee0bb41e6a4041d8094795099d",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/M_Island02_Water.uasset": "42f2182a9aaa27773533b2c7471f8a33cbe5d209898c31f2cc39258ae1a59987",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/MI_Island02_Water.uasset": "9d4f966a12980fe2b9b2fcd2cc1aab5ca5343f5e0e2336a90f58ff28a07d8165",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/T_Island02_Bathymetry.uasset": "99fe970fcedab09190be5f99587ea12bcbd69a1590ec88d8028885f6d9acdbde"
   },
   "built_data": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1_BuiltData.L_IslandJourney_V1_BuiltData",
   "capture_build_id": "unavailable: SphereReflectionCaptureComponent: Property 'MapBuildDataId' for attribute 'MapBuildDataId' on 'SphereReflectionCaptureComponent' is protected and cannot be read",

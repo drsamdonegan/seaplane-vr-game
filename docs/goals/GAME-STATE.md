@@ -22,7 +22,44 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / connected lagoon shape qualified; canonical scene restored.**
+**Current continuation / qualified island shape, fuller canopy and matching depth retained.**
+PROGRESS: previous18384024 qualified the composition; this continuation integrates it
+as canonical terrainV34/canopyc25 after ten matching-depth and seven retention views.
+Do not restart the already completed bulky-tree replacement. All822approved plant
+instances/21prototype meshes/materials retained,703qualifiedpose changes,119exact;
+589small-tree crowns widen1.28x/height1.12x. No new tree species/material edits.
+Terrain source: massing-v034/DriftwoodCove_Massing.blend SHA
+0b9b34374a3cd55b82ebd79cf32c73e2cb50e82177f3f73c2e2db6645972b9ec
+Complete840-object source: canopy-v025/DriftwoodCove_Canopy.blend SHA
+2c8366d30b597341eb7d6ef7d6122e5f4fdcb655f16ac74ea6387599be1dfbc6
+Saved/reopened map SHA7dc203c121e117ada80702ef9053c004df45fc897179c4f4425c7001255e7115.
+Canonical selectors now V34/c25; shared water LagoonShapeDepth_V1, matching
+PNG86786dc3.../arrays4050fa39..., graph544aceff.... Old V33/c24/map8d20a618... preserved.
+Sources saved/reopened exactly:18closed solids/1,981,118triangles,9269sharedpositions,
+all822roots,15passagerays,9archcontacts,19depths/shorehinge. Canonical optical18mesh inputs
+equal qualifiedV2. Native22newterrain packages saved; all14changed shading fingerprints
+bit-exact to qualified meshes. Only18mesh paths/tags,703poses and depth binding change;
+normalized whole world equals prior qualified combined preview. CHECK/SAVE/reopen/AUDIT
+PASS:822roots/bounds,96contacts,7routes,16jettycontacts,6shorebindings,water chain,
+529homeactors/1697homepackages. Full saved world/packages exact; reopened composition preserved.
+86crown pairs below old scatter heuristic explicitly documented in c25/DECISIONS.md;
+not reported as spacing PASS, original root/prism thresholds unchanged.
+Blender11712 then Unreal3916 closed normally. Controllers aaa02-shape-retention-source-1,
+aaa02-shape-retention-native-1; depth controller aaa04-shape-depth-native-1. Native close
+receipts precede expected HTTP disconnects; fresh owners/listeners empty. No pending
+preview/call. No Blueprint/C++ edits. Public launcher stays lagoon-ripples1-1.
+[Retained baseline and seven views](../audits/new-island/2026-09-16-lagoon-shape-retained/README.md).
+[Ten matching-depth views](../audits/new-island/2026-09-16-lagoon-shape-depth/README.md).
+**Next art action:** inspect savedV34/c25 against compactrefs1,4,6 and original4,6,7;
+diagnose the dominant pale rim/shore read with actual source material assignments and
+prior ground-feather/shore-transition history. Make a bounded regional improvement with
+matched aerial/waterline views, preserving all approved trees and clear arch/taxi/jetty.
+Pale ground/bright shore band,regular far wall,thin fragments,canopy transitions and
+existing vertical outer-coast streaks remain open. Later integrated reflection/lighting,
+jetty/camp,moving/performance,current package and user visual review remain. No final
+AAA,artifact-free,moving,performance,package or headset claim. Full goal stays active.
+
+**Previous continuation / connected lagoon shape qualified; canonical scene restored.**
 PROGRESS: following47038701's large-form diagnosis, source/native comparisons qualify
 a narrower asymmetric east coast, stronger inward headland, sheltered west beach pocket
 and fuller approved small-tree crowns. Do not restart the rejected relief-only studies.
