@@ -77,7 +77,14 @@ the qualified combined preview except asset paths/tags; baseline differs only by
 18bindings/tags,30poses and34canonical surface instance bindings. Save/reopen verified.
 Scoped checkpoint verification: D:/SeaplaneVR-Authoring/new-island/aaa03-outcrop-checkpoint-1/.
 
-**Next action:** continue reference-led geology/shore integration from V30/c21. The angular dark region
+**Next action:** inspect source adjacency, closure faces and normals at the dark slivers
+in the recorded shore_flank view, and the constant-height 0.35-to-2.4m dry bank. Use the
+profile measurements for a connected low-shore geometry revision with limestone at the
+flanks and the broad sandy crescent at the rear. The completed beach-profile-v001 native
+comparison is not retained: it reduces the tall sand collar but leaves the uniform bank,
+pale fringe and dark slivers. Do not repeat this role-only trial or integrate its twelve
+meshes as a standalone solution. [Study and exact evidence](../audits/new-island/2026-09-15-rocky-shore/README.md).
+The angular dark region
 near the beach was a substrate material boundary: water-hidden and previous-sand
 comparisons isolated it; sharing the retained sand shader across 18 adjoining seabed
 slots removes it. Do not repeat water/refraction/shadow tuning for this resolved seam.
@@ -106,6 +113,32 @@ both restored exactly; corrected cost2/motion2 passed. QUIT_EDITOR wrote its cle
 receipt before ending the HTTP session; host absence verified, no forced termination.
 Retain the fine beach and continuous substrate; physical bank grading, geology, pale
 caps/gaps, jetty/camp, current package and full NI-AAA remain open. No C++/Blueprint edits.
+
+**Latest continuation / rocky flank shore study:** PROGRESS; candidate not retained.
+Previous checkpoint HEAD11c8378f. Controllers/gates aaa04-beach-profile-source-1 and
+aaa04-rocky-shore-native-1 on D. Reopened exact c21 and measured all 16 beach profiles.
+Narrow flank strips rise 2.05m across about .96m (65deg); the rear beach is much wider.
+Reference6 concentrates sand in the rear crescent and exposes rock at the flank waterline.
+Source beach-profile-v001 saved/reopened SHA90a6604af5bf653ec8070d160589060a38737a701e348e89c8db580a57543133:
+3,020 dry steep-bank faces across 12 meshes reassigned sand to existing limestone role.
+All 840 geometries/UVs/normals/poses, 822 plants and submerged roles remain exact.
+Twelve FBXs and native expectations exported. Native INSPECT/IMPORT/APPLY/CHECK passed:
+12 exact meshes plus 4 source materials saved under RockyShore_V1; all section triangle
+counts match. Preview changed only 12 mesh references; 822 roots (max .005566cm), 7 routes,
+16 jetty contacts (max .0000805cm), 529 home actors and 1697 protected packages passed.
+Three matched native before/after pairs actually reviewed. The role change reduces the
+sand collar but leaves straight banks, a pale fringe and dark slivers; wide improvement
+is small. Preserve the rock/sand direction for geometry work; no standalone integration,
+motion/cost run or package/user AAA acceptance. All 16 new packages are now unbound.
+RESTORE verified the exact full world and map853fad484.../V30/c21; fresh restored aerial
+actually viewed. Blender4640 and Unreal18312 are closed; fresh inventory confirms no
+authoring owners. Unreal's clean-close receipt precedes normal LogExit; HTTP ReadError
+was the session ending with the editor. No forced termination or ongoing callback.
+Blender's first quit operator was explicitly rejected (recommended bpy.app.quit absent).
+The public MCP server-stop API returned normally and the background CLI exited; the
+first quit receipt was only a request. No sandbox changes. Initial Unreal discovery
+preceded readiness; the same owner became ready and LIST/DESCRIBE succeeded before any
+mutations. Source, native, visual and closure receipts are in the linked study archive.
 
 **Previous continuation / NI-AAA-INNER01:** previous turn PROGRESS (HEAD2d7612c091007a72bdfeb4262202322fce979edf);
 source/native investigation also PROGRESS but V3 is NOT RETAINED. Canonical
