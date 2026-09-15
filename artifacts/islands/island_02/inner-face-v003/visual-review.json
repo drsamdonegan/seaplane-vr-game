@@ -1,0 +1,52 @@
+{
+  "references": [
+    "docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg"
+  ],
+  "full_AAA_complete": false,
+  "new_package": false,
+  "all822_plant_replacements_retained": true,
+  "decision": "QUALIFIED_LOCAL_IMPROVEMENT_READY_FOR_CANONICAL_INTEGRATION",
+  "source_sha256": "6c524f73588c8572dd79afec1d132ad53d68c00e5e26cc2273a4d037556a7365",
+  "reviewed": [
+    "aaa02-face2-before-flank-1/shore_flank.png",
+    "aaa02-face2-before-close-1/inner_wall.png",
+    "aaa02-face2-before-aerial-1/whole_island.png",
+    "aaa02-face2-after-flank-1/shore_flank.png",
+    "aaa02-face2-after-close-1/inner_wall.png",
+    "aaa02-face2-after-aerial-1/whole_island.png",
+    "aaa02-face3-after-flank-1/shore_flank.png",
+    "aaa02-face3-after-close-1/inner_wall.png",
+    "aaa02-face3-after-aerial-1/whole_island.png"
+  ],
+  "findings": [
+    "Actual close and flank V3 views remove the pronounced straight shading line seen in V2. Only the inspected cap-boundary edge flags changed between those versions.",
+    "Compared with canonical V32, the edited inner wall has thinner interrupted bedding, staggered fractures and more varied recesses. Its lower edge blends without the rejected V1 raised rectangular badge.",
+    "This is a local improvement, not a finished reference-quality cliff: broad masses remain soft, neighbouring cliffs retain jagged repeated slabs, and pale smooth beach/rim slopes remain conspicuous.",
+    "The whole-island view preserves the compact lagoon and approved vegetation but still has a regular bowl/ring silhouette and insufficiently varied wooded masses. These remain open art work.",
+    "Native boundary angles fall from V2 maximum122.588149deg to V3 maximum20.400336deg; canonical maximum12.548802deg. Small remaining angular variation is measured, not claimed to be zero.",
+    "First flank baseline has coarser streaming. Fresh sessions differ in the observed world only by the inspected memory address in a white Color repr; actual channels and every other field match. Texture warmup and tree wind are not counted as geometry improvement."
+  ],
+  "normal_comparison": {
+    "old": 12.548801549517393,
+    "new": 20.400335881731177
+  },
+  "checks": {
+    "source_saved_reopened": true,
+    "geometry_exact_to_V2": true,
+    "sharp_edges_restored_per_mesh": 119,
+    "source_roots": 822,
+    "native_roots": 822,
+    "face_contacts": 48,
+    "maximum_face_contact_error_cm": 0.0008960010617388344,
+    "clear_route_sweeps": 7,
+    "jetty_contacts": 16,
+    "home_actors": 529,
+    "home_packages": 1697,
+    "full18_optical_arrays_and_PNG_exact": true
+  },
+  "retained": false,
+  "canonical_map": "V32/c23 restored exactly; two private V3 mesh assets remain saved and unbound.",
+  "next_action": "Integrate qualified inner-face-v003 source6c524f73 as complete canonical V33 terrain and c24 canopy using the established source/native retention workflow. Preserve exact V3 geometry, sharp-edge/corner-normal signatures and all822 plants. Other16 terrain meshes remain V32-exact; retain ShoreDepth_V1 and the six ShoreTransition_V1 overrides. Compare canonical imports against this qualified preview, save/reopen and checkpoint. Then address broader cliff massing and pale rim/beach transitions; do not repeat this study or tree replacement.",
+  "limitations": "No new playable package, continuous moving/played traversal, cost comparison or stereo acceptance. Existing public launcher remains lagoon-ripples1-1.",
+  "engine_log_note": "D3D11 FDebugViewModePS diagnostic compilation error for CustomDepthWorldUnits occurs in the baseline session. No production material graph changed; ordinary lit images complete. Raw logs preserved."
+}

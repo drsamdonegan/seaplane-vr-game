@@ -22,7 +22,32 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Latest continuation / inner cliff study rejected; saved scene restored.**
+**Current continuation / corrected inner cliff fragments qualified. PROGRESS.**
+Complete inner-face-v002 source63a3c704 changes sectors02/03 to thinner interrupted
+beds, staggered joints and mixed projection/recession; shared232-triangle caps rebuilt.
+AllZ, submerged exterior,9269coincident controls,838otherobjects/840poses and822plants
+remain exact. Initial lower-fade failure inspected and fixed at3m with unchanged guard.
+Native V2 comparison found a thin join:14controls show max122.588149deg normal mismatch
+versus original12.548802deg. The cap rebuild had cleared119boundary sharp edges per mesh.
+V3 source6c524f73588c8572dd79afec1d132ad53d68c00e5e26cc2273a4d037556a7365 restores exactly
+those flags. Geometry/UV/roles/allplants exact toV2; normals unchanged outside711incident
+corners per mesh. Saved/reopened source, finite crossing and822root checks pass.
+Fresh Unreal10556/controller aaa02-inner-face-native-3 IMPORT/APPLY/CHECK/JOIN pass:
+48wall contacts(max0.0008961cm),822roots,7routes,16jetty contacts,529homeactors/1697packages.
+The corrected maximum boundary angle is20.400336deg, not zero. All9actual matched images
+reviewed: V3 removes the pronounced line and improves interrupted bedding without V1's
+raised rectangular badge. Broad soft masses, neighbouring jagged repetition, pale slopes
+and regular aerial bowl remain open art defects. This is a qualified LOCAL improvement.
+Full18-mesh/1,981,118triangle optical raster regenerated: raw/filtered depth, coverage and
+PNG exact to V32/ShoreDepth_V1 (image0b907e3b...). Two optical schema-assumption failures
+preserved; explicit source conversion/fingerprint checks pass with unchanged rasterizer.
+Both previews restored exact V32/c23 world and map db8db749... . Twelve saved private
+InnerFace_V2/V3 packages remain unbound. Blender17684/19236 and Unreal15036/10556 closed
+normally; fresh owners/listeners empty, no pending callbacks or editor operations.
+Canonical source, active selectors,822 replacement plants and public package unchanged.
+Evidence: [comparisons and qualification](../audits/new-island/2026-09-16-inner-fragments-study/README.md).
+
+**Previous continuation / inner cliff study rejected; saved scene restored.**
 Blender19004/controller aaa02-inner-face-source-1 created inner-face-v001 from c23.
 Complete840-object source5d8a4631 saved/reopened;838objects/all840poses exact.
 Changed15552+12126 vertices, max2.9911m. AllZ/UV/roles/connectivity,9269shared controls,
@@ -78,18 +103,16 @@ Evidence: [complete retained revision](../audits/new-island/2026-09-16-shore-ret
 Scoped checkpoint includes complete source/native/recipe/helper/evidence files; its exact
 commit verification lives in controller aaa04-shore-retention-native-1/checkpoint-head-verified.json.
 
-**Next concrete art action:** start a new version from canonical c23, not rejected
-inner-face-v001. Inspect its matched close/flank and reference6. Rework the smooth02/03
-wall as thinner interrupted beds, staggered fractures and irregular planar rock masses
-that continue into neighbouring rock. Avoid the repeated radial corrugations and common
-projecting bottom edge diagnosed above; merely tuning their intensity is insufficient.
-Shared sector controls may need coherent changes and checked cap reconstruction—do not
-freeze a visible artificial joint just to simplify verification. Carry the retained low
-shore/cap/material transition, arch/taxi/jetty envelopes and approved plant models forward;
-reverify affected contacts/roots and derived optical source before retention. Compare
-actual matched native views before integration. Do not repeat the822 tree replacements.
-Full AAA remains open: repeated beds/pale banks/rim surfaces, wider art integration,
-continuous moving/played arrival, performance/current package and user review still remain.
+**Next concrete art action:** integrate the qualified inner-face-v003 source6c524f73
+as complete canonical V33 terrain/c24 canopy using the established retention workflow.
+Preserve exact qualified geometry/sharp-edge/corner-normal signatures and all822plants;
+other16terrain meshes remain V32-exact. Retain ShoreDepth_V1 and six ShoreTransition_V1
+material overrides. The full candidate optical comparison is already exact; do not repeat
+unchanged study checks. Verify the canonical extraction/import matches this qualified
+preview, save/reopen and checkpoint. Then address wider cliff massing and pale rim/beach
+transitions. Do not repeat the822 tree replacements or restart the rejected V1 approach.
+Full AAA remains open: broader geological composition, varied wooded masses, close beach/
+jetty/camp finish, moving/played arrival, performance/current package and user review.
 Public launchers still select lagoon-ripples1-1. No new package or headset claim this turn.
 
 **Previous continuation / local submerged transition qualified. PROGRESS.**
