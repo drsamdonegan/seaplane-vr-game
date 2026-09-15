@@ -617,13 +617,60 @@ explicitly; keep genuinely unchanged borders/normals and the full822 plant contr
 Do not repeat V8 imports/qualification unchanged or another three-row grain field.
 AcceptedV28/c19/SurfaceV7/WaterV5 remain. FullNI-AAA active, current package still old.
 
+**RIM wider forms: V9–V13 study complete; V13 art HELD, exact baseline restored.**
+Previous turn PROGRESS: V8 native visual hold changed next action. Current turn adds
+visible medium-scale shoulder scarps and fixes an observed upper-lip fold.
+Blender21416 started2026-09-15T12:21:42+10 with the isolated MCP profile and is now closed.
+Initial3096 exited without the profile; corrected launch followed confirmed absence.
+Unreal21304 started2026-09-15T12:57:08.9179059+10 and closed normally13:13:44; Blender closed.
+Control aaa03-rim-forms-source-1/STUDY-STATE.json and aaa03-rim-forms-native-1.
+Fresh MCP list_toolsets/describeNewIslandTools and INSPECT passed baseline18meshes,
+822plantcontrols,529homeactors/1697packages/41destination. Four baseline captures complete.
+No pending native operation, dirty preview or live callback. Fresh owner/listener arrays empty.
+V9 expanded rows126..141/columns14..130, connected scarps at15cuts, +41580totaltris;
+long smooth terraces held. V10 interrupts/weatherers ledges at47cuts, two264204tri
+sectors (+130284), outsideerrors0.00001990795/0.00003337860 <0.0002. Matched source
+rim/context101plants/wide terrain views inspected. V10 complete840object source saved/
+reopened exact SHA6fb2cd4bf3a3b7b1d8ac1441885a8a30d5c37c734a6ddac8b2356933c8c6a746.
+V11 source f23fbf6b02ca7a1a155f1bf4f8503abd9b19c0e31d926bdf93541faee94177b4
+fits48plants; full822 support/spacing/prisms pass. Geometry found3propercrossings in
+Sector07 cols114/115 rows131/132; V11 HELD, must not import. Ground overhang had folded
+across upper cliff. V12 reduces inward lip projection0.9→0.2m; temporary full geometry
+proof has0propercrossings,9269sharedpositions exact and unchanged outside bounds/normals.
+Corrected source view inspected; subsequent native visual hold is recorded below.
+V13 complete supported source SHA3862d96410c9a52b26d0c3eba01d28146d8bd32ff67039837b3b47ac5d6ed4ac
+uses acceptedc19 plus the pinned V12 recipe and verified geometry. Independent scope/root
+and geometry checks pass:840objects,822supportedplants,48translations(max3.74724m),
+other838object geometry signatures unchanged; no proper crossings,9269sharedpositions exact.
+Two FBXs and136contactrays exported and hash-pinned. Actual saved101plant context viewed.
+Source reopened clean before documented PID/command/start-verified host lifecycle shutdown.
+Connector quit operator was blocked and its suggested bpy.app.quit API absent; no policy
+patch or unsaved work. Fresh closed-readback-2.json owns absence evidence. No pending MCP.
+Native isolated Rim_V13 import exact:two264204tri meshes plus4importer materials saved.
+Only2meshrefs/48plants changed in preview. CHECK822roots/136contacts(max0.00478112cm)/
+7routes/16jettycontacts/529home/1697packages/41destination PASS. All4matched view pairs
+actually inspected. Larger ledges visible, but close crest/shoulder still rounded pale
+mounds; aerial improvement insufficient. Inspected temporary cliff-material substitution
+on only groundslot2 of07/08 did not remove shape softness. Its close image inspected;
+SLOT_RESTORE and full RESTORE proved exact original material/world and822plant poses.
+V13 HELD, no motion/cost or retention. Six trial assets remain saved unbound; RIM_FORM_
+dispatcher routes only this explicit diagnostic. AcceptedV28/c19/map46da8664... intact.
+QUIT_EDITOR interrupted HTTP response; native close receipt, normal exit log and fresh
+closed-readback.json prove shutdown. Current turn PROGRESS: medium-form and material
+diagnosis changes next source method. [Wider rim audit](../audits/new-island/2026-09-15-rim-forms/README.md)
+and next-art-plan.md own source attempts, nine native views, checks and exact remedy.
+Archive/checkpoint pending; controls aaa03-rim-forms-source-1 / aaa03-rim-forms-native-1.
+
 **Next art scope:** use retainedV28/canopy-v019/SurfaceV7/WaterV5 as baseline.
-Follow rim-plates audit/next-art-plan.md. Inspect reference aerials and compact arch views;
-address bare rim/ground transitions before another wall-grain study. Preserve all822
+Follow rim-forms audit/next-art-plan.md. Prototype angular connected rock across the
+visible crest/inner shoulder with unequal planar caps, short ledges, joints and soil
+pockets; replace smooth ramp/scarp shape instead of adding fine noise or blanket materials.
+Inspect reference aerials and compact arch views; preserve all822
 natural plants, complete source/native contract and clear arch/lagoon. If terrain moves,
 reproject affected roots and verify full support/spacing/envelopes. Native matched views,
 finite movement and measured affected cost must support a new retention. Do not repeat
-completed V14 qualification, V28 integration, original bulky-tree replacement, no-litter/
+held V13 import/qualification unchanged, completed V14 qualification, V28 integration,
+original bulky-tree replacement, no-litter/
 no-slope diagnostics or old colour trials. Earlier trial recipes/maps are historical.
 Current package remains old; NI-AAA stays active. Use D for new storage, preserve old
 rollback/caches/archives and unrelated dirty files. No C++/Blueprint change this turn.
