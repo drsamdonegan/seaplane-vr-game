@@ -118,8 +118,33 @@ recess faces and reshape a bounded fractured rock-to-beach transition, then comp
 source/native close views before extending it. Use V1 as a beach-grading reference only.
 Preserve actual jetty hinge/contact, underwater/route geometry,822plants and compactarch.
 Do not repeat whole-ring height/radius studies, retain/recostwallV3 or repeatV1 smoothing.
-Scoped checkpoint aaa03-cliff-foot-checkpoint-1. Full NI-AAA goal, package, played arrival,
-performance and final user review remain open. Detailed failures/source/native pins in audit.
+Scoped checkpoint aaa03-cliff-foot-checkpoint-1/HEAD01cbb117665c674b9fc1eac671fa01136fe1f176.
+New continuation: PROGRESS in diagnosis; cliff-foot-v002/v003 are source-only and NOT
+retained. [Bounded study and next method](../audits/new-island/2026-09-15-cliff-local-study/README.md).
+Controller aaa03-cliff-local-source-1 onD. Blender9140 saved/reopened and clean-closed;
+fresh inventory confirms no owners/8000/9876. No callbacks, export or new native assets.
+Actual Sector08 lower patch has202large smoothsand faces and1076mostly smoothrock faces
+immediately above. Bounded columns35..140,0.35..7m refined by8839vertices/+17678triangles.
+Triangulation-before-deformation and protected outside vertex fans fix initial closure
+and normal failures without relaxing any tolerance. Both final sources253034triangles,
+closed/positivearea, outside-normalerror0,839otherobjects/840poses exact, saved/reopened.
+V00209a63d2f81f358e7f515fe93f015ec3a0fec2bb07f53a86eef3510495bafdd38:
+actual close/wide CPUviews show swollen synthetic beds and repeated grooves; rejected.
+V00390acc482b703d1333ee82c7834cf6e26ee995cd72ec1e198db48379acc816485:
+unique native-scale existingCC0scan crop removes grooves but leaves smooth featureless
+swells and abrupt upper transition. Both afterCPUviews actually inspected; rejected.
+Final read-only saved-signature check first failed tuple/list metadata comparison;
+JSON representation normalization then verifies all840saved signatures exactly.
+Independent geometry/root scripts prepared but not run; no native/motion/cost claims.
+Next art action: inspect a small intact donor-mesh crop with its actual UV/normal material
+at aircraft distance; use finite fractured faces if it visibly improves the reference
+match. Do not repeat radial-field smoothing, stretched donor strips or synthetic beds.
+Keep development bounded and require an actual source/native gain before extending it.
+Preserve jetty hinge, route/depth geometry, compactarch and all822naturalplants.
+Retained V30/c21/SurfaceV8/map pins unchanged; actual retained aerial reviewed again.
+The user's bulky-tree replacement is complete in the saved Unreal scene. Standalone
+launcher still uses lagoon-ripples1-1; package/played arrival/performance/user review and
+the full NI-AAA goal remain open. Detailed failures and all raw receipts are in the audit.
 
 **Previous study / 2026-09-15 outer shoulder study (next correction superseded above):** previous retained turn was PROGRESS,
 not full NI-AAA completion. Fresh V29 aerial/arch and compact references inspected.
