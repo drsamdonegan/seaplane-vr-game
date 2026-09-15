@@ -1,0 +1,51 @@
+{
+  "result": "LIGHTER_RIM_VISUAL_MOTION_COST_QUALIFIED",
+  "source_sha256": "dc1645370d2606a99b94e0edcbdc89a1784b41b6deab6d0fa72a4f0af12e498b",
+  "scope": "Only sector07 angular shoulder and27 supported plant translations. Qualification for canonical integration; full NI-AAA remains open.",
+  "visual_review_sha256": "0d5075c5a9d49eb566f0b89f95323b3434c73176515a47c39981f43ae7b27820",
+  "cost_analysis_sha256": "cffea60edcfe46a7f3ae228280151d61158641a6f8a7550ed315aa42fe903828",
+  "previous_triangles": 264204,
+  "candidate_triangles": 230940,
+  "triangles_removed": 33264,
+  "triangles_added_vs_retained_v28": 31878,
+  "decision": "Retain the23-cut form: matched source/native close and oblique views preserve the useful caps and short beds. Complete source/native/822 roots/route/jetty checks and finite movement pass. Balanced close and aerial cost is measured; basepass deltas are smaller than in the prior47-cut study. Different sessions and total GPU variation prevent attributing a precise speedup to tessellation alone.",
+  "cost": {
+    "close": {
+      "candidate_gpu_medians_ms": [
+        10.785699999999999,
+        10.97905,
+        10.6952
+      ],
+      "gpu_deltas_ms": [
+        0.14869999999999806,
+        0.16845,
+        0.006199999999999761
+      ],
+      "basepass_deltas_ms": [
+        0.06345,
+        0.06349999999999989,
+        0.05940000000000012
+      ]
+    },
+    "aerial": {
+      "candidate_gpu_medians_ms": [
+        9.97945,
+        9.6573,
+        9.6522
+      ],
+      "gpu_deltas_ms": [
+        -0.016049999999999898,
+        -0.06455000000000055,
+        0.11570000000000036
+      ],
+      "basepass_deltas_ms": [
+        0.015300000000000313,
+        0.011299999999999866,
+        0.01639999999999997
+      ]
+    }
+  },
+  "limitations": "Limited mono editor sample; both meshes loaded throughout. Not incremental VRAM, played arrival, stereo or90Hz acceptance.",
+  "native_retained": false,
+  "AAA_accepted": false
+}

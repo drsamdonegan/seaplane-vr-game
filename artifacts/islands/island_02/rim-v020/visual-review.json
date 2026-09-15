@@ -1,0 +1,64 @@
+{
+  "result": "V20_NATIVE_VISUAL_AND_FINITE_MOTION_PASS",
+  "source_sha256": "dc1645370d2606a99b94e0edcbdc89a1784b41b6deab6d0fa72a4f0af12e498b",
+  "native_pairs": [
+    {
+      "view": "aerial",
+      "before_sha256": "b08784912e30aeab3863c7a02f2e488dbd115693e8715dcd27fd9e134e5d1ae6",
+      "after_sha256": "c937f99467cb80e01be5f0c1b05b3673cb9fe7fe9f603ee0b3772593f14c5c2c",
+      "viewed": true
+    },
+    {
+      "view": "inner",
+      "before_sha256": "101cfb211f5cf2911b4f980b1181edb6e54d3f3cf3715da464250966587d4c5d",
+      "after_sha256": "baa99c6d91dd97aaf807292fb4ed0f804fe6a61703c51a2c0eb59d8ed676697b",
+      "viewed": true
+    },
+    {
+      "view": "detail",
+      "before_sha256": "90a0b4392788e2ef9caa17ca27efb17f94b940e6fdba97bc6d4bd88c9b7e18aa",
+      "after_sha256": "81856b54ad5809a0eaf3b50db315102fd44c88159ae5f8367763f4270f0b13e7",
+      "viewed": true
+    },
+    {
+      "view": "close",
+      "before_sha256": "21f394c5b3e96a1b1153f815bfb1e52cd870a91faab2260d27f6c7288b746858",
+      "after_sha256": "c20532d312f7afe9ea66d994bdc09f0b3a339ebb74931bb3e66f56471ba9ac5d",
+      "viewed": true
+    }
+  ],
+  "previous_density_comparison": {
+    "revision": "rim-v018",
+    "actually_viewed": [
+      "close",
+      "detail"
+    ],
+    "finding": "The23-cut candidate retains the three inclined outcrops, short beds and local shoulder silhouette visible in the47-cut close/oblique captures. Minor fine-shading differences do not erase the forms."
+  },
+  "visual_finding": "Compared with V28 the bounded07 shoulder gains unequal connected outcrops and ledges while all natural crowns remain. Whole-island and waterline composition is retained. The upper bare slopes, coarse outer joins, repeating wall bands and shoreline/jetty treatment remain unfinished.",
+  "motion": {
+    "run": "aaa03-rim-v20-motion-1",
+    "frames": 51,
+    "engine_poses": 1970,
+    "captured_camera_distance_m": 32.99226465099763,
+    "viewed_frames": [
+      0,
+      10,
+      20,
+      25,
+      35,
+      45,
+      50
+    ],
+    "finding": "Outcrop edges and the fitted crowns remain coherent across the reviewed close oblique samples. No conspicuous new patch detachment or crown transition was observed in those samples.",
+    "limitations": "Sparse mono editor captures, not continuous-frame flicker proof, played flight, stereo or90Hz acceptance.",
+    "restore_errors": []
+  },
+  "maximum_plant_translation_m": 2.5758156053331267,
+  "pending": [
+    "cost decision",
+    "canonical retention",
+    "fresh reopen audit"
+  ],
+  "AAA_accepted": false
+}

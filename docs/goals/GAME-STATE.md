@@ -22,16 +22,18 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current saved checkpoint / AAA-03: V28 retained; all822 natural plants preserved.**
-User-approved replacement of every bulky tree is complete. V28/canopy-v019 integrates
-qualified V14 limestone on four rear sections and its27supportedplant translations.
-Complete18-mesh/840-object Blender sources saved/reopened. Unreal24352 saved;
-fresh8784 full lagoon/surface/terrain/water/canopy/jetty/home audit PASS.
-Actual retained wall and arch views reviewed. All owners/listeners closed; no callbacks.
-[Retained audit and next art plan](../audits/new-island/2026-09-15-physical-bedding-retained/README.md).
-NI-AAA ACTIVE. Next: bare rim/cliff-ground transitions, then coarse outer joins.
-Compact dry footprint260.37x258.01m; arch16x8m; aircraft/jetty scale preserved.
-Source/native checks and prior qualified motion/cost are not final played/VR approval.
+**Current saved checkpoint / AAA-03: V29/canopy-v020 retained; all822 natural plants preserved.**
+Every original bulky plant is replaced. V29 retains the qualified angular07 crest with
+23-cut geometry (33264fewer triangles than the earlier47-cut candidate) and27supported
+plant translations. Complete18-mesh terrain and840-object canopy sources saved/reopened.
+Unreal23284 saved mapcf7b83bf870c62dc85a1b2108fcc00e9be6a23a2430315dc9462d4f47f0ddf4c;
+fresh15448 full lagoon/surface/terrain/water/canopy/jetty/home audit PASS. Actual fresh
+aerial and arch-passage views reviewed. All owners/ports closed, no preview or callback.
+[Retained audit and next art plan](../audits/new-island/2026-09-15-angular-density-retained/README.md).
+NI-AAA ACTIVE. Continue the remaining bare rim transitions and coarse outer joins,
+then shore/water, jetty/camp and lighting. This local improvement is not finalAAA approval.
+Compact dry footprint260.37x258.01m; height79.31m; arch16x8m; aircraft/jetty scale preserved.
+Current package and final played arrival/user visual review remain outstanding.
 
 **Retained foundation / previous AAA-04 change:** restore offshore seabed depth mistakenly compressed by V8's global below6.4m
 compression(.12). V25 deepens44574vertices only, retaining allXY, allZ>=-6.4m, inner85m
@@ -50,20 +52,20 @@ Initial cold home capture had incomplete texture loading; two warmed WaterV5/Wat
 views then reviewed. Temporary WaterV4 binding restoredWaterV5, no dirty packages/errors,
 separate EDGE_STATUS inactive. Treat all no-foam/opacity1/MSAA1 trials as diagnostics only.
 
-**Saved pins (V28/canopy-v019):**
-Map46da8664a364b18ded624c821ab449f70a6bf6061ae6c53d601c2bbc0d77de30;
-terrainc704865b0ff7929de357c534e95eeffe8cd3d9f53d8c9fc3a9f6c0a8deafd51b;
-canopy2199fd6b603fe178d826dc1ec92ba9fa709888e74d224b8654b42756e81c53ab.
-Runtime artifacts/islands/island_02/massing-v028/runtime-config.json;
-pipeline previousV25/candidate massing-v028; canopyCONFIG c19/authoring-config.json;
-lagoon terrain resolves sameV28. Full18 native folderMassing_V28; SurfaceV7/WaterV5.
-Expectations8e1e96aac0d6a4bd97b758ddbb808781b54dcfe2cedeeea6aab334288783059a;
-traces9172d2df8be44d5316902ef0813846b9e34d540f35eaf3a226aada336d9f62dc.
+**Saved pins (V29/canopy-v020):**
+Mapcf7b83bf870c62dc85a1b2108fcc00e9be6a23a2430315dc9462d4f47f0ddf4c;
+terrain883d7db87e27571f05c0b4b3c22f6af692327e8126b4fdcb89ee0730352b4de6;
+canopyf8ca53f8efc190112d9f5c9b7a689b68a0386df8722a36c65834397d09dc4fec.
+Runtime artifacts/islands/island_02/massing-v029/runtime-config.json;
+pipeline previousmassing-v028/candidatemassing-v029; canopyCONFIG c20/authoring-config.json
+through full artifacts relative path; lagoon terrain resolves sameV29. NativeMassing_V29;
+SurfaceV7/LagoonV1/WaterV5. Expectationsd600a20c21ea2052373ed2f7a7bcd37efbb8966ef1fcd247dbba8b746c69917e;
+traces1af9b0d17820632ab5e8a563cf14f3f8c33db272eacdfb5393e2ff875886111a.
 DepthPNG a74a4bfe0c77efdde661b9ebb11a25c03324b998bc8d722220ca45e025a7886f:
-full1024px V28 depth/filtereddepth/coverage/PNG exactV25. Water provenance staysV25.
-Map logicalpath unchanged, nowD:/SeaplaneVR-Authoring/new-island/runtime-maps-v28.
-Keep exact oldMaps rollback .runtime_logs/island02-maps-before-v28. Git untouched.
-Earlier V25 verification below is historical; current full audit aaa03-v28-fresh-audit-1.
+full1024px V29 depth/filtereddepth/coverage/PNG exactV28, which was exactV25. Water provenance
+staysV25. Logical map path and D:/SeaplaneVR-Authoring/new-island/runtime-maps-v28 storage
+unchanged. Keep V28/c19 and .runtime_logs/island02-maps-before-v28 rollback.
+EarlierV25/V28 receipts below are historical; current full audit aaa03-v29-fresh-audit-1.
 
 **Verification:** aaa04-coast-v25-import-1 PASS, firstpreview-1 changed native bindings but
 stopped at missing compact-audit.json. Added independent source-array revalidation of all9
@@ -728,18 +730,52 @@ attempts, eleven native images, motion/cost limitations and next-art-plan.md.
 Raw312members/220919510bytes SHA04d1e47bba1b92df57a48e8d698c7f99fad20bef2ca40c1ab0d9c7e73a2532df.
 Scoped checkpoint verification is in aaa03-angular-crest-checkpoint-1 onD.
 
-**Next art scope:** use retainedV28/canopy-v019/SurfaceV7/WaterV5 as baseline.
-Follow angular-crest audit/next-art-plan.md. Compare a23-cut temporary source to the
-47-cut V18 angular design using identical V17 form controls and matched90degree cameras.
-Preserve the useful caps/short beds while reducing unnecessary soil/interior tessellation.
-Inspect reference aerials and compact arch views; preserve all822
-natural plants, complete source/native contract and clear arch/lagoon. If terrain moves,
-reproject affected roots and verify full support/spacing/envelopes. Native matched views,
-finite movement and measured affected cost must support a new retention. Do not repeat
-the completed V18 source/native/motion/cost unchanged, held V13 qualification, V28 integration,
-original bulky-tree replacement, no-litter/
-no-slope diagnostics or old colour trials. Earlier trial recipes/maps are historical.
-Current package remains old; NI-AAA stays active. Use D for new storage, preserve old
+**Lighter angular rim retained — all owners closed; this continuation is PROGRESS.**
+Previous goal turn PROGRESS. Current23-cut V19 source preserves the47-cut V18 forms in
+matched source/native views;07 is230940triangles,33264fewer thanV18,31878more thanV28.
+V20 source dc1645370d2606a99b94e0edcbdc89a1784b41b6deab6d0fa72a4f0af12e498b;
+840objects822naturalplants,27translations(max2.575815605m),fullsupport/spacing/prisms.
+Geometry/scope checks pass:0crossings,0zeroareas,9269sharedpositions,other17exact.
+CompleteV29 terrain883d7db87e27571f05c0b4b3c22f6af692327e8126b4fdcb89ee0730352b4de6,
+18closedmeshes1908530tris; completec20 f8ca53f8efc190112d9f5c9b7a689b68a0386df8722a36c65834397d09dc4fec,
+840objects822plants. Both saved/reopened with15passage/9arch/19depth checks. Full1024px
+V28/V29depth/filtereddepth/coverage/PNG exact; WaterV5 unchanged.
+Blender14152 closed after saved/clean handoff; closed-readback-2 confirms absence.
+Unreal23284 started2026-09-15T14:45:25.2558375+10. Fresh list/describe/INSPECT passed.
+Rim_V20import/apply/CHECK passed83contacts(max.002175166cm),822roots,7routes,16jetty,
+529homeactors/1697protectedpackages/41destination. Four matched native pairs and V18
+close/detail compared: useful cap/bed forms retained with less geometry; other bare slopes,
+outer joins, wall repetition and shore/jetty finish remain. Actual51motionframes/1970poses,
+32.9923m path,frames0/10/20/25/35/45/50viewed; exactrestoration passed. Sparsemono only.
+Balanced6x240frame cost per view: closeGPU+.14870/+.16845/+.00620ms,
+basepass+.06345/+.06350/+.05940ms. AerialGPU-.01605/-.06455/+.11570ms,
+basepass+.01530/+.01130/+.01640ms. Prior47-cut basepass deltas larger, but cross-session
+totalGPU variation prevents a precise tessellation speedup claim. NoVR/90Hz acceptance.
+qualification-decision.json qualifies this one patch; trial RESTORE exactV28/c19 passed.
+Canonical V29 INSPECT/IMPORT/APPLY passed:26saved nativeassets,18terrainreferences/tags
+and27plantposes; deferred CHECK proved exact equivalence to the reviewed RimV20 world.
+Explicit SAVE passed, mapcf7b83bf870c62dc85a1b2108fcc00e9be6a23a2430315dc9462d4f47f0ddf4c.
+Selectors now previousmassing-v028/candidatemassing-v029, canopy-v020, lagoonV29.
+Unreal23284 closed clean; ports absent. Fresh15448 reopened and passed fullAUDIT with
+all822roots,105terraincontacts,19depths,7routes,16jettycontacts and home preservation.
+Fresh aerial and arch images actually reviewed; same local forms/compact enclosure.
+Fresh15448 then closed clean; final owner/listener arrays empty. No pending MCP/callback.
+Source/native controls aaa03-angular-density-source-1 / aaa03-angular-density-native-1;
+integration aaa03-angular-integration-1 onD. Audit archive and scoped commit verification
+live in aaa03-angular-density-checkpoint-1/head-verification.json. Do not redo qualification.
+No C++/Blueprint changes. Existing baseline D3D11 debug-view shader compiler errors and
+CPU-access/navigation warnings occur in editor logs; no normal material compile change.
+
+**Next art scope:** retainedV29/canopy-v020/SurfaceV7/WaterV5 is the baseline.
+Follow angular-density-retained/next-art-plan.md. The lighter07 crest is complete.
+Address the large unfinished bare shoulders and coarse outer/arch-side joins visible in
+the fresh aerial/arch views. Keep geological scale variation and avoid stamping identical
+caps around the ring. Preserve all822naturalplants; reproject only affected plants when
+terrain changes, keeping support/spacing/prisms and collision coherent. Measure affected
+new geometry and inspect matched/moving native views before another complete retention.
+Do not repeat V18/V20 qualification, V29 integration, original bulky-tree replacement,
+old colour diagnostics or construction. Earlier trial recipes pin historical maps.
+Current package remains old; full NI-AAA stays active. UseD for new storage, preserve
 rollback/caches/archives and unrelated dirty files. No C++/Blueprint change this turn.
 
 [Small-plant replacement audit](../audits/new-island/2026-09-15-small-plants/README.md) owns
