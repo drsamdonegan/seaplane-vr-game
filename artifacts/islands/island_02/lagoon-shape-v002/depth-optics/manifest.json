@@ -1,0 +1,123 @@
+{
+  "result": "ISLAND02_DEPTH_SOURCE_PASS",
+  "recipe_sha256": "11c40f7edd37b765b6004278f4b6344b276ea4fee8b0d19a85142b75975d43ad",
+  "author_sha256": "d09092b87aa9814c802d5893c3249c6a1e351e6bedb827722c8fb676c534e0d1",
+  "terrain_source_sha256": "971b0f2b849881e7445f0485278fb85164a300ea7d0b2946957dbe460bcdbe7e",
+  "native_expectations_sha256": "f0f535902014d9ce6058a99109bc70ce2216e94e0d16af375562aee57deaa196",
+  "inputs": [
+    {
+      "name": "SM_Island02_EntranceArch",
+      "sha256": "7ca775c1810d8dbd77eb8662b8d05f839158142f0ae0724d5206358976ad2cfb",
+      "submerged_triangles": 5228
+    },
+    {
+      "name": "SM_Island02_LagoonFloor",
+      "sha256": "19797863adf965e4d53ccd9c6b17b46d06c2d4f06a0e6ece57b71df932444c1d",
+      "submerged_triangles": 31488
+    },
+    {
+      "name": "SM_Island02_Sector_00",
+      "sha256": "cbbfd80bdef72805ce7502a29957eb61706719a7219aceed2492783ac893b17a",
+      "submerged_triangles": 10023
+    },
+    {
+      "name": "SM_Island02_Sector_01",
+      "sha256": "dca506013ea4373176a376d328df68ff7de7dc3c93fbfdb7c4f56e0cd03cf6ca",
+      "submerged_triangles": 9119
+    },
+    {
+      "name": "SM_Island02_Sector_02",
+      "sha256": "76034e3c536555e2c0d78bf556e6b1fe18dc8ca12df881c32426570e8c8be466",
+      "submerged_triangles": 9254
+    },
+    {
+      "name": "SM_Island02_Sector_03",
+      "sha256": "b5d272e200490eaa5b179b1749dba7bd285b2457463d63b85e1cf249afe2fa5e",
+      "submerged_triangles": 9495
+    },
+    {
+      "name": "SM_Island02_Sector_04",
+      "sha256": "8a3bafb20a27a982ec5229ead8197b2c5d8bdb57624c367e9924dd5c061264c5",
+      "submerged_triangles": 8612
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "sha256": "974722c1bf96da087d86a53a03557d45c2ac594ecd8ae833ea7ae9dab4f23df0",
+      "submerged_triangles": 8129
+    },
+    {
+      "name": "SM_Island02_Sector_06",
+      "sha256": "a54ba6f88e2bfbc114475f8458e5c23fd852541a37f8cb82da869b7295e30ad0",
+      "submerged_triangles": 8785
+    },
+    {
+      "name": "SM_Island02_Sector_07",
+      "sha256": "7fe817cd80654aef4636cd3066047272af05d3215dc9ce8d53884aae1e8ef2f3",
+      "submerged_triangles": 8456
+    },
+    {
+      "name": "SM_Island02_Sector_08",
+      "sha256": "4bbd33291de0752ec858c74bc6c6b75339f33dea680d3b1666c3b8e1cb1300f9",
+      "submerged_triangles": 7527
+    },
+    {
+      "name": "SM_Island02_Sector_09",
+      "sha256": "68b289ada8305da56321fafd85ab7139319a888900544609298011e967e8173e",
+      "submerged_triangles": 6607
+    },
+    {
+      "name": "SM_Island02_Sector_10",
+      "sha256": "97407d84156e53be92c9a4191d8f85a7b40b67b19e0d0466598ef87dc9ba709b",
+      "submerged_triangles": 6159
+    },
+    {
+      "name": "SM_Island02_Sector_11",
+      "sha256": "305b236b378d14810abba1a9dcc27893e84e2cd1b39553ea20b52738ba19c87a",
+      "submerged_triangles": 7192
+    },
+    {
+      "name": "SM_Island02_Sector_12",
+      "sha256": "20281638c7d8109992a7963dd0e82b1fa661fabe996826d00788c68519270e1d",
+      "submerged_triangles": 7490
+    },
+    {
+      "name": "SM_Island02_Sector_13",
+      "sha256": "21445aaa9be1f7b5603b2e5a6118ecb503a9d7033a31fe856ae39076ca351462",
+      "submerged_triangles": 7686
+    },
+    {
+      "name": "SM_Island02_Sector_14",
+      "sha256": "a65ae10f60b8ce556d5218838cec9ec3e3cf63d2cbd860c73959a21c7d0d4741",
+      "submerged_triangles": 8545
+    },
+    {
+      "name": "SM_Island02_Sector_15",
+      "sha256": "d602687c67ca83b68a87c15c7f0a22f6626832f29e5fab72f15dda4148919518",
+      "submerged_triangles": 9944
+    }
+  ],
+  "image_sha256": "86786dc34d18abb57d0562a1c0d13db69dbe620f723263b77e86032316d8a670",
+  "arrays_sha256": "4050fa3931d4887446156c70740af2fea17563668b562e42b5c2eca388507d9f",
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000.0,
+      -8000.0
+    ],
+    [
+      25000.0,
+      42000.0
+    ]
+  ],
+  "world_transform": {
+    "location_cm": [
+      234000,
+      312000,
+      0
+    ],
+    "yaw_deg": -36.86989764584402
+  },
+  "encoding": "linear R8 sqrt(depth_cm/5000)",
+  "coverage_fraction": 0.20798587799072266,
+  "scope": "Highest source triangle strictly at/below physical Z0. Arch roof excluded; original deep-ocean floor supplies uncovered45m. Optical data only; no geometry or physics mutation."
+}

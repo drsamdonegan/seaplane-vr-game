@@ -22,7 +22,49 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / named buttress study reviewed; canonical scene restored.**
+**Current continuation / connected lagoon shape qualified; canonical scene restored.**
+PROGRESS: following47038701's large-form diagnosis, source/native comparisons qualify
+a narrower asymmetric east coast, stronger inward headland, sheltered west beach pocket
+and fuller approved small-tree crowns. Do not restart the rejected relief-only studies.
+Complete source lagoon-shape-v002/DriftwoodCove_LagoonShape.blend SHA
+971b0f2b849881e7445f0485278fb85164a300ea7d0b2946957dbe460bcdbe7e saved/reopened exactly:
+840objects,18terrain meshes,822plants;14terrain meshes and703plant transforms change.
+All21approved plant prototypes/materials,119poses,arch and low central taxi/jetty strip
+remain exact. Small-tree crowns widen1.28x/height1.12x. All822roots/18closed meshes/
+9269shared controls and14changed-mesh finite crossing checks pass. Two mixed-resolution
+boundaries aligned; cap normals remain separate from exterior shading.
+Failed V1 source3639bf08... and proposals/diagnostics preserved: first field compressed
+too far; wrong unchanged-support assumption corrected; four roots need6m search with
+unchanged support criteria. V1 cap crossings and13new roof crossings led to constrained
+cap triangulation and removal of the northern displacement field inV2. No tolerances relaxed.
+Fourteen FBXs and378first-hit contacts exported. Blender12612 closed cleanly before
+Unreal17480 opened. Native INSPECT passes. IMPORT1 stopped at an incorrect assumption
+that unused source material slots survive import; read-only recovery proves both native
+floors have one seabed slot/31488exact triangles and the complete world is unchanged.
+IMPORT2 validates/reuses that sole inspected mesh and imports13fresh ones;18private
+packages saved. APPLY/CHECK PASS:14mesh substitutions/703declaredposes only,822roots
+(max0.00493722cm),378terraincontacts(max0.00165710cm),7routes,16jettycontacts,
+529homeactors/1697homepackages. No controls, Blueprint or C++ changes.
+Ten actual matched native images reviewed: lit aerial/wide/flank, plain aerial/wide.
+**Qualified for matching-depth review and canonical integration, not yet retained.**
+The stronger headland, irregular outline and fuller tree crowns improve composition.
+Pale ground, broad beach band, regular far wall and repetitive/thin cliff fragments
+remain deferred art work. Do not reject this improvement solely because these remain.
+Submerged Z exact but XY changes. Complete18mesh/1,981,118triangle optical inputs rebuilt:
+PNG86786dc34d18abb57d0562a1c0d13db69dbe620f723263b77e86032316d8a670;
+arrays4050fa3931d4887446156c70740af2fea17563668b562e42b5c2eca388507d9f.
+No matching native texture bound yet; shape comparisons use baseline ShoreDepth_V1.
+Candidate LIT restores exact production materials without map reload; RESTORE proves
+the full canonical V33/c24 world/map8d20a618... exact. Final baseline plain review also
+restores/reopens cleanly. All822saved bulky-tree replacements remain intact.
+Unreal17480 closes normally; native close receipt precedes expectedHTTPReadError.
+Fresh owners and8000/9876listeners empty; no pending calls/previews. Canonical selectors
+and public lagoon-ripples1-1 package unchanged. No moving/performance/package/headset claim.
+[Source failures, repaired candidate and ten comparisons](../audits/new-island/2026-09-16-lagoon-shape/README.md).
+Controllers aaa02-shape-source-1 and aaa02-shape-native-1; private runtime meshes
+/Game/SeaplaneVR/Islands/Island02/LagoonShape_V2 remain saved unbound. Full AAA stays active.
+
+**Previous continuation / named buttress study reviewed; canonical scene restored.**
 PROGRESS: source/native comparison changes the next art action; no new art retained.
 lagoon-buttress-v001 source395debb92f43f1b8c37b380c65ee7529aa05f6e3b550918e0b324064427f1a6a
 contains six named asymmetric shoulders,three broad recesses and seven ending ledges;
@@ -176,23 +218,26 @@ Evidence: [complete retained revision](../audits/new-island/2026-09-16-shore-ret
 Scoped checkpoint includes complete source/native/recipe/helper/evidence files; its exact
 commit verification lives in controller aaa04-shore-retention-native-1/checkpoint-head-verified.json.
 
-**Next concrete art action:** change the overall lagoon/rim/shore composition from
-canonical c24/V33. The latest aerial comparison proves the twelve-face relief-only edit
-cannot break the regular bowl. Use the later aerial reference and original6: unequal
-headlands, an asymmetric sheltered beach pocket, varied cliff setbacks and a coherent
-wooded rim. Author a connected broad landform change with a documented protected arch,
-jetty and taxi corridor; move affected approved plant instances with their supporting
-surface where necessary. Preserve approved plant models, not an artificial global pose
-freeze. Retain current shoreline/water where untouched and rederive affected optical
-inputs if submerged geometry changes. Review actual plain/lit aerial and whole-lagoon
-views before distributing fine strata. For later cliff detail, replace triangular ridge
-ledges with short broken ledge volumes and irregular exposed faces/returns. Do not repeat
-rectangle fragment cells, closed polygon fractures, or merely remap the older scan field.
-Carry forward mixed-resolution shared edges, cap/exterior normal separation and affected
-root/contact checks. Do not redo the completed822 tree replacements or unchanged tests.
-Full AAA remains open: broader geology, varied wooded masses, close beach/jetty/camp finish,
-moving/played arrival, performance/current package and user review. Public launchers still
-select lagoon-ripples1-1. No new package or headset claim this turn.
+**Next concrete art action:** integrate the qualified lagoon-shape-v002 composition
+with its matching optical depth. Canonical saved start is still V33/c24; the candidate
+source/14private meshes/703plant transforms are already qualified in ten native views.
+Reuse the checked SHAPE2 preview after a fresh inventory/discovery; do not rerun IMPORT
+against existing assets (its recovery branch was specific to the one interrupted floor).
+Inspect the existing ShoreDepth_V1 parent/instance/texture and version a private copy
+before SHAPE2_APPLY, so its package snapshot includes the prepared optical assets.
+Substitute only the regenerated86786dc3... depth image in that copy. Preserve scalar/vector
+parameters, water height/motion and shared home-water behavior. Existing shore-depth-v001
+native-pilot-depth-comparison.py provides the exact graph/texture workflow; adapt ownership
+and candidate canopy verification to SHAPE2 rather than copying old source assumptions.
+Review matching-depth wide/flank/aerial plus home scope, then retain the qualified combined
+geometry/canopy/water in new canonical source/runtime revisions with save/reopen verification.
+No further broad shape restart merely to address deferred fine detail. Carry forward shared
+edges, closed caps/exterior normal separation, supported roots and physical route checks.
+After integration, replace thin repeated cliff fragments with short broken ledges and
+irregular faces/returns; improve pale ground, wooded masses and the beach relationship.
+Do not repeat rectangular fragment grids or closed polygon fracture patterns. Preserve the
+completed822 tree replacements. Full AAA still needs close beach/jetty/camp work,
+moving/played arrival, measured performance, current package and user visual review.
 
 **Previous continuation / local submerged transition qualified. PROGRESS.**
 ShoreTransition_V1 removes the long pale straight-edged strip in the east-flank preview.

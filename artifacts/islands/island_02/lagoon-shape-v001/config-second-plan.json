@@ -1,0 +1,27 @@
+{
+  "parent": "artifacts/islands/island_02/canopy-v024/DriftwoodCove_Canopy.blend",
+  "parent_sha256": "dabdc1180c4144ec8874b89126b108939223cada7fb3feb1ee9f969f4a8d4a81",
+  "candidate": "DriftwoodCove_LagoonShape.blend",
+  "intent": "Compose an asymmetric compact island and sheltered lagoon using connected terrain deformation and supported approved plants. Preserve the entrance arch, central taxi/jetty corridor and tree mesh assets. Broad aerial/water-level comparison precedes fine cliff detail.",
+  "entrance_y_fade_m": [112,145],
+  "central_x_fade_m": [34,70],
+  "central_protection_y_release_m": [244,278],
+  "fields": [
+    {"name":"east_lagoon_headland","centre":[61,177],"radii":[61,73],"delta":[-13,-6]},
+    {"name":"narrow_east_outer_coast","centre":[114,184],"radii":[70,105],"delta":[-22,2]},
+    {"name":"sheltered_west_beach_pocket","centre":[-53,224],"radii":[58,60],"delta":[-8,14]},
+    {"name":"northwest_headland","centre":[-88,252],"radii":[58,64],"delta":[-10,12]},
+    {"name":"unequal_north_shoulder","centre":[20,282],"radii":[70,55],"delta":[8,8]}
+  ],
+  "height_fields": [
+    {"name":"lower_east_rim","centre":[96,180],"radii":[90,115],"fraction":-0.22},
+    {"name":"western_high_point","centre":[-70,260],"radii":[70,60],"fraction":0.05}
+  ],
+  "height_pivot_m":18,
+  "height_fade_m":[18,30],
+  "small_tree_width_multiplier":1.28,
+  "small_tree_height_multiplier":1.12,
+  "maximum_root_search_m":2.0,
+  "minimum_sampled_horizontal_jacobian":0.20,
+  "maximum_displacement_m":30.0
+}
