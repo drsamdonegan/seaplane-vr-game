@@ -34,7 +34,10 @@ def verify_optional(N,terrain,out=None):
     if graph_proof(N,source)[0]!=p['graph_signature']:
         raise RuntimeError('Protected water graph differs')
     depth_extension=None
-    if p.get('local_coast_config'):
+    if p.get('local_shore_config'):
+        if p['local_shore_config']!='scripts/game/new_island_water_shore.json':raise RuntimeError('Undeclared shoreline depth extension')
+        depth_extension=N.module('new_island_water_shore_native').verify(N,parent)
+    elif p.get('local_coast_config'):
         if p['local_coast_config']!='scripts/game/new_island_water_coast.json':raise RuntimeError('Undeclared offshore depth extension')
         depth_extension=N.module('new_island_water_coast_native').verify(N,parent)
     elif p.get('local_path_config'):

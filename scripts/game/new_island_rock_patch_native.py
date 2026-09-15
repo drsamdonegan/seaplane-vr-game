@@ -2,6 +2,8 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
+    if mode.startswith('INTEGRATE32_'):
+        sub='massing-v032';mode=mode.removeprefix('INTEGRATE32_')
     if mode.startswith('SHORE_TRANSITION_'):
         sub='shore-transition-v001';mode=mode.removeprefix('SHORE_TRANSITION_')
     if mode.startswith('SHORE_DEPTH_'):

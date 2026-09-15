@@ -1,0 +1,37 @@
+{
+  "feature_id": "island_02",
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000,
+      -8000
+    ],
+    [
+      25000,
+      42000
+    ]
+  ],
+  "maximum_depth_cm": 5000,
+  "uncovered_depth_cm": 4500,
+  "filter_sigma_pixels": 0.75,
+  "border_blend_uv": 0.02,
+  "minimum_ray_cosine": 0.12,
+  "stage": "QUALIFIED_SHORE_DEPTH_RETENTION_SOURCE",
+  "terrain_config": "artifacts/islands/island_02/massing-v032/runtime-config.json",
+  "source_directory": "artifacts/islands/island_02/massing-v032/depth-optics",
+  "native_expectations_sha256": "466b3f813d1a48000b50eeb2f6aebb1d81693149497604ea0171edf7968a3823",
+  "input_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V5/M_Island02_Water.M_Island02_Water",
+  "input_material": "/Game/SeaplaneVR/Islands/Island02/Water_V5/MI_Island02_Water.MI_Island02_Water",
+  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/ShoreDepth_V1/M_Island02_Water.M_Island02_Water",
+  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/ShoreDepth_V1/MI_Island02_Water.MI_Island02_Water",
+  "old_texture": "/Game/SeaplaneVR/Islands/Island02/Water_V5/T_Island02_Bathymetry.T_Island02_Bathymetry",
+  "texture": "/Game/SeaplaneVR/Islands/Island02/ShoreDepth_V1/T_Island02_Bathymetry.T_Island02_Bathymetry",
+  "source_graph_signature": "03357dd0028b5abd3a899f0e15abfa0cb9f04c7470a9f3958d068f144e26915b",
+  "graph_signature": "4562463bf00e0833010e6c5fcf1c32a9fd5f5b8346e498c2dab13014058af1c4",
+  "packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreDepth_V1/M_Island02_Water.uasset": "178a318ed24d9e5fd5b423b56d74fc141684b2dd6590fd7a5b6dfa277c12e1a4",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreDepth_V1/MI_Island02_Water.uasset": "a9d18433e45eedb1ee277205a5e68d715da9d88989a2cc677637d758660b4e14",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreDepth_V1/T_Island02_Bathymetry.uasset": "703441c4988fed4d2be4d9b33662a4100d8e4cee0bb41e6a4041d8094795099d"
+  },
+  "image_sha256": "0b907e3bc8829f411287cdf5f2eb73f21a355db6179616911bcc290fa114132f"
+}

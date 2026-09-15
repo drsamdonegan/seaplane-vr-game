@@ -88,6 +88,7 @@ def surfaces(N,mode,out):
             raise RuntimeError('Declared unique shore detail roles required')
         material=runpy.run_path(str(detail/'retention.py'))['verify_assets'](N)
         for role in roles:targets[role]=material
+    local_targets=N.module('new_island_shore_transition_native').targets(N,p,settings)
     records=[]
     for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors():
         if p['actor_tag'] not in [str(t) for t in a.tags]:continue
@@ -97,10 +98,10 @@ def surfaces(N,mode,out):
             matches=[r for r in targets if name.endswith(r)]
             if not matches:continue
             if len(matches)!=1:raise RuntimeError('Ambiguous lagoon role')
-            role=matches[0];before=c.get_material(i)
-            if mode=='PREVIEW':c.set_material(i,targets[role])
-            if c.get_material(i)!=targets[role]:raise RuntimeError('Lagoon binding missing')
-            records.append(dict(actor=a.get_path_name(),slot=i,role=role,before=before.get_path_name(),after=targets[role].get_path_name()))
+            role=matches[0];before=c.get_material(i);target=local_targets.get((c.static_mesh.get_name(),role),targets[role])
+            if mode=='PREVIEW':c.set_material(i,target)
+            if c.get_material(i)!=target:raise RuntimeError('Lagoon binding missing')
+            records.append(dict(actor=a.get_path_name(),slot=i,role=role,before=before.get_path_name(),after=target.get_path_name()))
     if len(records)!=2*(p['terrain']['sectors']+len(p.get('extra_meshes',[])))+1:raise RuntimeError('Exact declared shore/seabed bindings required')
     N.write(out/'shore-bindings.json',records)
     preserved,_=N.preserve_home(p,True)

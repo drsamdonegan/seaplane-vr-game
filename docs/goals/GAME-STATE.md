@@ -22,7 +22,53 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / local submerged transition qualified. PROGRESS.**
+**Latest continuation / qualified shoreline retained as V32/c23. PROGRESS.**
+Previous turn c0b32ac8 is PROGRESS: local pale strip resolved in qualified preview.
+Blender23240 saved/reopened complete V32 terrain ed77ddc0 and c23 canopy7ba68c31.
+All18 closed terrain meshes/1,981,118tri, qualified two repaired sectors, other16 V31-exact;
+9269shared controls,15passage rays,9arch contacts,19depths and all822 unchanged plants/roots
+pass. Full V32 optical raster regenerated: all arrays and PNG exact to ShoreDepth_V1.
+Blender closed cleanly. Controller aaa04-shore-retention-source-1 owns exact receipts.
+System C drive recovered from550MB to2.87GB by moving only historical build-cliff-entrance23-1
+to D:/SeaplaneVR-Authoring/storage with all58files/SHA verified and original-path junction.
+No file discarded. New source/native folders and controller remain onD through junctions.
+Fresh Unreal8648/controller aaa04-shore-retention-native-1 now owns integration.
+Prepared helpers add strict complete water-chain and six explicit local-material checks.
+Fresh assets inspected; all18 V32 native meshes plus4embedded materials imported/saved.
+First APPLY stopped before mutation at an added shading guard: sector04 has one packed
+tangent-X step (.4015747905 to .3937007785) at eight corners of one underwater vertex.
+Read-only inspection proves every position, normal, UV, winding and other tangent exact.
+This exact finite delta is pinned, with no global/source normal tolerance change.
+APPLY2 PASS: active selectors now V32/c23/ShoreDepth_V1/six ShoreTransition_V1 slots.
+Complete observed world matches qualified preview except18canonical paths/tags, and
+matches prior map after normalizing only18paths/tags/six material slots/one water slot.
+CHECK PASS all18geometry, collision/routes,822roots, jetty, full water chain and home.
+Four actual images inspected (flank,beach,aerial,home): qualified appearance retained;
+remaining broad panels/repeated beds/pale banks still need art work. SAVE/reopen PASS,
+map db8db7491f01c1b7de67e9d9ea932b27ef776a9b0714d76a3cc3053ebfe2ca1a.
+All world observations/package hashes exact after reopen; only saved map package changed.
+Generic AUDIT aaa04-retention-audit-1 PASS35shore/seabed +34cliff/ground bindings,
+105cliff contacts(max0.000467cm),19depths,7routes,822roots(max0.005567cm),16jetty contacts
+and full water/home protection. Reopened flank image viewed: transition retained.
+Unreal8648 closed normally; native CLOSE receipt precedes expected HTTPReadError.
+Fresh inventory: no owners, no8000/9876listeners. Closed disk readback verifies all2549
+packages, map/source hashes. No callbacks or pending editor operations remain.
+Evidence: [complete retained revision](../audits/new-island/2026-09-16-shore-retained/README.md).
+Scoped checkpoint includes complete source/native/recipe/helper/evidence files; its exact
+commit verification lives in controller aaa04-shore-retention-native-1/checkpoint-head-verified.json.
+
+**Next concrete art action:** inspect the retained V32 flank/beach/aerial against compact
+references5/6, then inspect the broad smooth inner limestone face adjoining the repaired
+shore (sectors02/03) in Blender. Author one bounded large/medium fracture-and-ledge study
+that replaces that smooth panel with believable rock masses. Carry the retained low
+shore/cap/material transition, arch/taxi/jetty envelopes, approved plant models and coherent
+source/depth forward; reverify any contacts/roots actually affected. Avoid another depth-only
+or shader-only pass on the resolved strip. Do not repeat the822 tree replacements.
+Full AAA remains open: repeated beds/pale banks/rim surfaces, wider art integration,
+continuous moving/played arrival, performance/current package and user review still remain.
+Public launchers still select lagoon-ripples1-1. No new package or headset claim this turn.
+
+**Previous continuation / local submerged transition qualified. PROGRESS.**
 ShoreTransition_V1 removes the long pale straight-edged strip in the east-flank preview.
 Four saved unbound packages add one shared mineral-bed treatment to six sector03/04
 material slots. Original dry graph nodes/settings/parameters remain exact. Limestone

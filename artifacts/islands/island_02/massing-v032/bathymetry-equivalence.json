@@ -1,0 +1,25 @@
+{
+  "result": "QUALIFIED_SHORE_DEPTH_EXACT_ON_V32",
+  "source_sha256": "ed77ddc0fdd87c364fabea01c04d518e6a8592977f077d982e6d1b8833b9c548",
+  "arrays": [
+    {
+      "array": "depth_cm",
+      "exact": true,
+      "differing_values": 0
+    },
+    {
+      "array": "filtered_depth_cm",
+      "exact": true,
+      "differing_values": 0
+    },
+    {
+      "array": "coverage",
+      "exact": true,
+      "differing_values": 0
+    }
+  ],
+  "image_sha256": "0b907e3bc8829f411287cdf5f2eb73f21a355db6179616911bcc290fa114132f",
+  "qualified_manifest_sha256": "c289cbd438f8404fbefee1790d6324a61313ef00325f3dcc8e1e46c0a34111ed",
+  "candidate_manifest_sha256": "d5c9227ae353ad9f20012f883cbbe57e45b54f0be89029d5532c666b07244685",
+  "reason": "Full18 source raster regenerated with unchanged sampling and encoding, identical raw depth, filtered depth, coverage and PNG to the reviewed ShoreDepth_V1 input."
+}

@@ -148,6 +148,7 @@ def surface(N,mode,out):
                 parameters[kind]={str(n):R.encode(getter(mi,n)) for n in getattr(E,'get_'+kind+'_parameter_names')(mi)}
             if parameters!=expected['parameters']:raise RuntimeError('Retained surface parameters differ from qualified instance')
         targets[role]=mi
+    local_targets=N.module('new_island_shore_transition_native').targets(N,p,settings)
     actors=[a for a in U.get_editor_subsystem(U.EditorActorSubsystem).get_all_level_actors() if p['actor_tag'] in [str(t) for t in a.tags]]
     records=[]
     for a in actors:
@@ -157,7 +158,7 @@ def surface(N,mode,out):
             matches=[role for role in targets if slot_name.endswith(role)]
             if not matches:continue
             if len(matches)!=1:raise RuntimeError('Ambiguous source surface role')
-            target=targets[matches[0]];before=component.get_material(i)
+            target=local_targets.get((component.static_mesh.get_name(),matches[0]),targets[matches[0]]);before=component.get_material(i)
             if mode=='PREVIEW':component.set_material(i,target)
             if component.get_material(i)!=target:raise RuntimeError('Incomplete surface binding')
             records.append(dict(actor=a.get_path_name(),slot=i,role=matches[0],before=before.get_path_name(),after=target.get_path_name()))

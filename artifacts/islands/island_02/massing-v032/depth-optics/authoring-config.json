@@ -1,0 +1,23 @@
+{
+  "feature_id": "island_02",
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000,
+      -8000
+    ],
+    [
+      25000,
+      42000
+    ]
+  ],
+  "maximum_depth_cm": 5000,
+  "uncovered_depth_cm": 4500,
+  "filter_sigma_pixels": 0.75,
+  "border_blend_uv": 0.02,
+  "minimum_ray_cosine": 0.12,
+  "stage": "QUALIFIED_SHORE_DEPTH_RETENTION_SOURCE",
+  "terrain_config": "artifacts/islands/island_02/massing-v032/runtime-config.json",
+  "source_directory": "artifacts/islands/island_02/massing-v032/depth-optics",
+  "native_expectations_sha256": "466b3f813d1a48000b50eeb2f6aebb1d81693149497604ea0171edf7968a3823"
+}
