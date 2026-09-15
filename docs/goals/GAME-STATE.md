@@ -659,7 +659,11 @@ QUIT_EDITOR interrupted HTTP response; native close receipt, normal exit log and
 closed-readback.json prove shutdown. Current turn PROGRESS: medium-form and material
 diagnosis changes next source method. [Wider rim audit](../audits/new-island/2026-09-15-rim-forms/README.md)
 and next-art-plan.md own source attempts, nine native views, checks and exact remedy.
-Archive/checkpoint pending; controls aaa03-rim-forms-source-1 / aaa03-rim-forms-native-1.
+Scoped commitf2d9277206251d9befd319380da2aed83be490ba verified95files/36LFS payloads
+(1086917745bytes). Raw186members/35326447bytes,
+SHA1abe2faedb5fb6e16f9e5a9727d10f82b91bac5f4e3ee34966bfa3c2e9a8fcd3.
+Checkpoint aaa03-rim-forms-checkpoint-1/head-verification.json; audit copy owns the proof.
+Controls aaa03-rim-forms-source-1 / aaa03-rim-forms-native-1. Resume angular crest prototype.
 
 **Next art scope:** use retainedV28/canopy-v019/SurfaceV7/WaterV5 as baseline.
 Follow rim-forms audit/next-art-plan.md. Prototype angular connected rock across the

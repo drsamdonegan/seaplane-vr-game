@@ -86,3 +86,17 @@ closed-readback-2.json proves absence before the Unreal handoff. No C++/Blueprin
 The [next art plan](next-art-plan.md) changes the source method before another full
 qualification cycle. Do not repeat V13 import/root/collision checks unchanged, perform
 cost runs on this held candidate, or re-run the completed bulky-tree replacement.
+
+## Verified checkpoint
+
+Commit `f2d9277206251d9befd319380da2aed83be490ba` contains95scoped files, with36LFS payloads
+totalling1086917745bytes. Staged and committed text/payload bytes were independently
+compared with working files; source/native manifest pins and the three retained baseline
+files match. Focused Python syntax and staged whitespace checks pass. Unrelated dirty
+scripts and FileOpenOrder logs remain outside the commit.
+
+[manifest.json](manifest.json) pins72source files,6unbound native assets and9native images.
+The verified raw archive has186members/35326447uncompressed bytes, SHA256
+`1abe2faedb5fb6e16f9e5a9727d10f82b91bac5f4e3ee34966bfa3c2e9a8fcd3`.
+[head-verification.json](head-verification.json) records the scoped commit and retained
+baseline proof. NI-AAA remains active, with current package and final user review pending.
