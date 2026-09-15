@@ -8,7 +8,7 @@ import shutil
 import traceback
 
 ROOT=Path(__file__).resolve().parents[2]
-CONFIG='../../artifacts/islands/island_02/canopy-v023/authoring-config.json'
+CONFIG='../../artifacts/islands/island_02/canopy-v024/authoring-config.json'
 
 def recipe():return json.loads((ROOT/'scripts/game'/CONFIG).read_text())
 

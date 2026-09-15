@@ -1,0 +1,52 @@
+{
+  "decision": "RETAIN_QUALIFIED_INNER_FRAGMENTS",
+  "source_sha256": "a180d643a1035dace9a59c24f3e4224af1d3c1e3374432fb9662de99d9fcb2c1",
+  "qualified_scene_exact": true,
+  "reviewed": [
+    {
+      "path": "aaa02-retention-close-1/inner_wall.png",
+      "sha256": "6be70ee2bef84f90e24ef68c8fc9503e3b5d8e59c7cb03a452ffb40eac7ca40e"
+    },
+    {
+      "path": "aaa02-retention-flank-1/shore_flank.png",
+      "sha256": "14662606c8376d88cf9fe585cf6af9877c5d927aeee54971349dd78b020e997c"
+    },
+    {
+      "path": "aaa02-retention-aerial-1/whole_island.png",
+      "sha256": "913992d2493e5322616600ef55dfb125d07904904736037ab62d44c48eb90878"
+    }
+  ],
+  "findings": [
+    "The integrated close and flank retain the interrupted layering and repaired shading join from qualified V3.",
+    "The first close capture has coarser texture streaming. The later flank resolves detail; texture warmup is not a geometric improvement.",
+    "Aerial composition, canopy and water match the qualified scene. Broad soft cliff masses, neighbouring repeated jagged slabs, pale rim/beach slopes and regular bowl shape remain open art work."
+  ],
+  "checks": {
+    "collision": {
+      "result": "COLLISION_CHECK_PASS",
+      "cliff_contacts": 105,
+      "maximum_contact_error_cm": 0.0004664435773774843,
+      "depth_samples": 19,
+      "clear_route_sweeps": 7,
+      "scope": "Native static geometry/contact evidence; not played taxi/flight"
+    },
+    "canopy": {
+      "result": "CANOPY_VERIFY_PASS",
+      "actor_count": 21,
+      "plants": 822,
+      "native_ground_controls": 822,
+      "maximum_ground_error_cm": 0.0055663613232198135,
+      "source_sha256": "dabdc1180c4144ec8874b89126b108939223cada7fb3feb1ee9f969f4a8d4a81",
+      "scope": "Native instances, spatial query, bounds, ground and saved settings; internal tree build counters, pixels/motion/performance are separate"
+    },
+    "jetty_contacts": 16,
+    "water": "WATER_REFLECTION_VERIFY_PASS",
+    "local_material_bindings": 6,
+    "preservation": {
+      "home_actors": 529,
+      "unchanged_home_packages": 1697,
+      "destination_actors": 41
+    }
+  },
+  "scope": "Retain this qualified local improvement and all822 approved plants. Not full AAA, current package, continuous motion, performance or stereo acceptance."
+}

@@ -1542,5 +1542,19 @@ artifacts/islands/island_02/inner-face-v003/**/*.npz filter=lfs diff=lfs merge=l
 artifacts/islands/island_02/inner-face-v003/**/*.png filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/inner-face-v003/**/native-expectations.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/inner-face-v003/source-readback.json filter=lfs diff=lfs merge=lfs -text
+# Complete retained inner-fragment source and unchanged approved canopy.
+artifacts/islands/island_02/massing-v033/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/massing-v033/**/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v033/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v033/**/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v033/**/*.png filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v033/**/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/massing-v033/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/canopy-v024/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/canopy-v024/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/canopy-v024/source-readback.json filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-inner-fragments-retained/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-16-inner-fragments-retained/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-inner-fragments-retained/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

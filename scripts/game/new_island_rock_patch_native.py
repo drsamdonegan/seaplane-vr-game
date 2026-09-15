@@ -2,6 +2,8 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
+    if mode.startswith('INTEGRATE33_'):
+        sub='massing-v033';mode=mode.removeprefix('INTEGRATE33_')
     if mode.startswith('INNER_FACE3_'):
         sub='inner-face-v003';mode=mode.removeprefix('INNER_FACE3_')
     if mode.startswith('INNER_FACE2_'):

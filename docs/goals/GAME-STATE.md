@@ -22,7 +22,33 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / corrected inner cliff fragments qualified. PROGRESS.**
+**Current continuation / V33/c24 retained. PROGRESS.**
+Previous goal turn d0769361 qualified the corrected inner wall and changed the next action
+to retention. Blender3776/controller aaa02-inner-retention-source-1 saved/reopened complete
+V33 terrain a180d643a1035dace9a59c24f3e4224af1d3c1e3374432fb9662de99d9fcb2c1 and c24 canopy
+dabdc1180c4144ec8874b89126b108939223cada7fb3feb1ee9f969f4a8d4a81. All18 closed meshes/
+1,981,118triangles,9269shared controls,15passage rays,9arch contacts,19depths and822roots pass.
+Exact qualified geometry/shading and all840poses retained; other16 FBXs/arrays V32-exact.
+All18 canonical optical coordinates/triangles match regenerated V3 input exactly; qualified
+PNG/arrays carried byte-for-byte. Source owner closed normally; no Blender remains.
+Unreal15716/controller aaa02-inner-retention-native-1 is sole owner. INSPECT/IMPORT18 pass;
+22new native packages saved. APPLY proves modified02/03 oriented positions, normals, UVs,
+tangents and handedness bit-exact to V3. Full world matches qualified preview except18
+canonical mesh paths/tags and inspected white Color memory address. No material/plant moves.
+CHECK PASS:105cliff contacts(max0.0004665cm),19depths,7routes,822roots(max0.0055664cm),16jetty
+contacts,6local material bindings,full water chain,529homeactors/1697packages. Three actual
+close/flank/aerial views reviewed: qualified appearance retained; first close textures coarse
+while later flank resolves. Remaining soft masses/jagged repetition/pale slopes unchanged.
+SAVE/reopen PASS, map8d20a618bda986aaa59fc121f7bc777ee2ab7151d3bc89c159e43918ada608f8.
+Active selectors V33/c24, existing ShoreDepth_V1 and six ShoreTransition_V1 bindings retained.
+AUDIT aaa02-retention-audit-1 PASS35shore/seabed and34cliff/ground bindings plus physical/
+water/home checks. Fourth actual image (reopened close) reviewed: details and repaired join
+retained. Unreal15716 closed normally; native close receipt precedes expected HTTPReadError.
+Fresh inventory has no owners or8000/9876listeners; no pending operation or callback remains.
+Evidence: [retained source and images](../audits/new-island/2026-09-16-inner-fragments-retained/README.md).
+No new playable package, continuous motion/performance or headset claim.
+
+**Previous continuation / corrected inner cliff fragments qualified. PROGRESS.**
 Complete inner-face-v002 source63a3c704 changes sectors02/03 to thinner interrupted
 beds, staggered joints and mixed projection/recession; shared232-triangle caps rebuilt.
 AllZ, submerged exterior,9269coincident controls,838otherobjects/840poses and822plants
@@ -103,17 +129,21 @@ Evidence: [complete retained revision](../audits/new-island/2026-09-16-shore-ret
 Scoped checkpoint includes complete source/native/recipe/helper/evidence files; its exact
 commit verification lives in controller aaa04-shore-retention-native-1/checkpoint-head-verified.json.
 
-**Next concrete art action:** integrate the qualified inner-face-v003 source6c524f73
-as complete canonical V33 terrain/c24 canopy using the established retention workflow.
-Preserve exact qualified geometry/sharp-edge/corner-normal signatures and all822plants;
-other16terrain meshes remain V32-exact. Retain ShoreDepth_V1 and six ShoreTransition_V1
-material overrides. The full candidate optical comparison is already exact; do not repeat
-unchanged study checks. Verify the canonical extraction/import matches this qualified
-preview, save/reopen and checkpoint. Then address wider cliff massing and pale rim/beach
-transitions. Do not repeat the822 tree replacements or restart the rejected V1 approach.
-Full AAA remains open: broader geological composition, varied wooded masses, close beach/
-jetty/camp finish, moving/played arrival, performance/current package and user review.
-Public launchers still select lagoon-ripples1-1. No new package or headset claim this turn.
+**Next concrete art action:** continue a broader lagoon-cliff composition pass from
+canonical c24/V33, using the retained close/flank/aerial and reference6. Resolve the large
+visual discontinuity between the softened interrupted02/03 wall and neighbouring jagged,
+repeated slab faces. Rework the main visible inner wall as connected irregular limestone
+masses, secondary fractures and unequal interrupted beds; do not merely spread a repeated
+corrugation or hide it with lighting. Inspect the affected source sectors and their shared
+closures before authoring; preserve cap/exterior normal separation and coherent boundaries.
+Carry the qualified low shoreline, water, approved plant models and actual gameplay
+clearances forward, checking any affected roots/contacts/optical inputs. Compare actual
+close AND whole-lagoon views so a small acceptable patch does not substitute for composition.
+Then address the pale rim/beach surfaces and wooded mass distribution. Do not repeat the
+completed822 tree replacements, V2/V3 study or canonical retention checks without new edits.
+Full AAA remains open: broader geology, varied wooded masses, close beach/jetty/camp finish,
+moving/played arrival, performance/current package and user review. Public launchers still
+select lagoon-ripples1-1. No new package or headset claim this turn.
 
 **Previous continuation / local submerged transition qualified. PROGRESS.**
 ShoreTransition_V1 removes the long pale straight-edged strip in the east-flank preview.

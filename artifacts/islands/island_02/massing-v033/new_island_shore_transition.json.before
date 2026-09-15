@@ -1,0 +1,66 @@
+{
+  "terrain_source_sha256": "ed77ddc0fdd87c364fabea01c04d518e6a8592977f077d982e6d1b8833b9c548",
+  "packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Limestone.uasset": "ec7d4391775f18405f07c5c782cb107a414c301d7170be12465f1a3cea0c2913",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Sediment.uasset": "2ac2e083590cbc6d749fe0276893eaa61529ef36305ec2de1a902e3ee6ae6af0",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreTransition_V1/M_Limestone.uasset": "78c8752ed422829aecee53d6381e6110d4511b86a8cf2d25b0ddb21ef68f093c",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/ShoreTransition_V1/M_Sediment.uasset": "2ac1195d40bc8b45ed5292f91a409820cefc1a916aa718930a77fc804f7952d0"
+  },
+  "materials": {
+    "Limestone": {
+      "source": "/Game/SeaplaneVR/Islands/Island02/Surface_V8/MI_Island02_Limestone.MI_Island02_Limestone",
+      "material": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Limestone.MI_Limestone",
+      "parent": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/M_Limestone.M_Limestone",
+      "graph": {
+        "before": "7cf165e339ff2a2a24f1e2fb4578b5b13e33c43b31979bcfdefff5d8d0432dc8",
+        "after": "b37e01a7a87c3663940c9ef3e0d9c08f03e594510df3b30dc6095c8396f77a2b",
+        "original_nodes": 146,
+        "added_nodes": 19
+      }
+    },
+    "Sediment": {
+      "source": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand",
+      "material": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Sediment.MI_Sediment",
+      "parent": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/M_Sediment.M_Sediment",
+      "graph": {
+        "before": "7c8737f53d192710ed585665d08e37aa6c3642bd9894faa2ce5752dc74120dd5",
+        "after": "50b590ed5191a8633ddfbc94298daee855adef7c7becb40f847daf4fbc693129",
+        "original_nodes": 132,
+        "added_nodes": 20
+      }
+    }
+  },
+  "bindings": [
+    {
+      "mesh": "SM_Island02_Sector_03",
+      "role": "rock",
+      "kind": "Limestone"
+    },
+    {
+      "mesh": "SM_Island02_Sector_03",
+      "role": "sand",
+      "kind": "Sediment"
+    },
+    {
+      "mesh": "SM_Island02_Sector_03",
+      "role": "seabed",
+      "kind": "Sediment"
+    },
+    {
+      "mesh": "SM_Island02_Sector_04",
+      "role": "rock",
+      "kind": "Limestone"
+    },
+    {
+      "mesh": "SM_Island02_Sector_04",
+      "role": "sand",
+      "kind": "Sediment"
+    },
+    {
+      "mesh": "SM_Island02_Sector_04",
+      "role": "seabed",
+      "kind": "Sediment"
+    }
+  ],
+  "qualification": "artifacts/islands/island_02/shore-transition-v001/visual-review.json"
+}
