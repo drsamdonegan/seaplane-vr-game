@@ -1,0 +1,45 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v019\\author.py\", line 42, in run\n    canonical=json.loads((OLD/'source-before.json').read_text());assert all(canonical[n]==after[n] for n in canonical if n not in ds)\n                                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "changed": true,
+      "vertices": 133887,
+      "triangles": 267262,
+      "closed": true,
+      "volume_m3": 96856.74033737138,
+      "minimum_triangle_area_m2": 2.277735015740986e-10,
+      "maximum_displacement_m": 2.016691756612772,
+      "normal_correction": {
+        "explicit_flat_faces": 184404,
+        "maximum_geometric_normal_error_degrees": 0.036110149118442895,
+        "unedited_corner_normals_exact": true,
+        "sharp_flags_exact": true
+      },
+      "common_cap_triangles": 7766,
+      "original_vertices_exact_to_cage18": true,
+      "all_z_exact_to_cage18": true,
+      "local_repair_vertices": 58
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "changed": true,
+      "vertices": 128560,
+      "triangles": 256608,
+      "closed": true,
+      "volume_m3": 112883.742489972,
+      "minimum_triangle_area_m2": 2.9999541770795337e-10,
+      "maximum_displacement_m": 3.4734419402469174,
+      "normal_correction": {
+        "explicit_flat_faces": 173253,
+        "maximum_geometric_normal_error_degrees": 0.040403637887766984,
+        "unedited_corner_normals_exact": true,
+        "sharp_flags_exact": true
+      },
+      "common_cap_triangles": 7766,
+      "original_vertices_exact_to_cage18": true,
+      "all_z_exact_to_cage18": true,
+      "local_repair_vertices": 195
+    }
+  ]
+}

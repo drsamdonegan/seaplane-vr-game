@@ -22,7 +22,54 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 Cage17 full source saved; transition folds reject native import.**
+**Current continuation / AAA-03 transition crossings repaired in saved Cage19.**
+The original bulky-tree replacement is complete:589 remaining originals replaced,
+233 improved plants retained. All822plants remain exact. Do not restart tree replacement.
+Previous82f39f1d was verified PROGRESS. This checkpoint preserves Cage18+Cage19 and
+eight actual matched source images. No Unreal session, export or production rollout.
+[Repairs, failures, comparisons and next action](../audits/new-island/2026-09-17-transition-repair/README.md).
+
+Cage18 sourceSHA01619a67a4fa82f6e21e1a3b72ef301bc3c52a81a2a7ee802d96de10417678e6.
+Fresh rebuild uses unchanged Cage16 controls,5m boundary fade/lower end9m and independent
+X/Y powers[4,1]. Author1 normal failure repaired by a fresh measured same-parent diagonal
+flip; author2 saved/reopened. No Cage17 caches/vertex-ID recipe copied. Its700 predecessor
+crossings fell to6(04:1,05:5), independently double-confirmed. Source18 is rejected.
+
+Cage19 sourceSHA6e5a2c3b4bf38ad460c537aa4056df3b10ff3c18aa9f73479b45a15bc9f14b33.
+Three local fade regions correct253 inserted vertices,max5.92cm; alloriginalvertices/Z/
+fullweightcontrols/UVvalues/cappositions remain exact. A coordinate-bound internal cap
+diagonal changes onbothsides. Direct double tests include the old intersecting wall with
+shared-vertex exclusion disabled. Author1 failed Python tuples vsJSONlists; independent
+read-only normalization proves838otherobjects exact. Author19b saves/reopens840objects.
+Both failure histories remain preserved; rootauthor-failure.json is historical, notfinal.
+
+SavedCage19 join,822roots,plane/shading,finitegeometry and exterior checks PASS.
+267262/256608tris;7766oppositecapfaces/516matchingedges. All822plants/all840poses exact.
+Finite propercrossings now0/0; sharedpositions13105 exact. Minarea2.28e-10/3.00e-10m2,
+explicitnormalmax0.04041deg. Tinyface/control-normal outliers remain reported; finite
+intersection screen excludes coplanar containment/adjacency, not a global theorem.
+All eightC18/C19 matched detail/wide before/after clays viewed. Layered cells improve
+the jagged canonical surface but still resemble thick stylized slabs and a bounded patch.
+The repair is a geometry foundation; noAAA/native/collision/motion/performance acceptance.
+
+SoleBlender10568/controller `gates/mcp/aaa03-cliff-cage-source-8` restoredclean canonicalc26
+and closed normally. Fresh owners/listeners empty; no pending author/render/tool orpreview.
+Canonicalmap,V35/c26,sevenunrelatedtrackededits andbotholdselectors byte-exact.
+Runtimeinputsunchanged; priorstrictcurrent-packagePASS stands without redundant rebuild.
+Foregroundreadiness remains unanswered; automaticcontinuation is notreadiness. Bothpublic
+launchers remain lagoon-ripples1-1 pending verifiedforegroundboot andactualimage review.
+
+NEXT: retain Cage19 as the repaired source foundation and address visible slab regularity
+and rectangular perimeter with a cheap connected control study before another full fit.
+Develop less uniform thickness, larger coherent fractured masses and broken, shorter bed
+edges; integrate side/lower transitions into the form. Inspect matched close/wide clays,
+then full saved source/native lit/plain and motion/cost only for a visible improvement.
+Do not repeat unchanged tree replacement, cage clipping, technical import or fade screens.
+Coordinate-specific repairs must be rederived if layout/refinement changes. Preserve
+originalZ/shore/externalcontrols/822plants/routes,200-collapse/1e-10m2/0.1deg guards.
+FullNI-AAA, playedarrival/currentstartup, finalperformance anduservisualreview remain open.
+
+**Previous checkpoint / Cage17 full source saved; transition folds reject native import.**
 Previous1710fe76 is PROGRESS:63 scoped paths,17 LFS paths/objects,eight actual source images.
 This checkpoint fits byte-exact Cage16 controls to canonical V35/c26. Full saved source:
 `artifacts/islands/island_02/cliff-cage-v017/DriftwoodCove_CliffCage.blend`,
