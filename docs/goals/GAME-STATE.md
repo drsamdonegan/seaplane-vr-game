@@ -22,7 +22,61 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 bounded Cage25 ledge pilot.**
+**Current continuation / AAA-03 Cage26 shorter outcrops; Cage27 shading failure.**
+Previous fe97af69 is verified PROGRESS. Eleven actual images reviewed: two source26
+clays, six fresh native views, three previous25 native comparisons. All 822 approved
+plants remain exact; replacement of the original bulky trees is COMPLETE. Do not
+restart it. [Audit and comparisons](../audits/new-island/2026-09-17-short-outcrops-native/README.md).
+
+Qualified source cliff-cage-v026/DriftwoodCove_CliffCage.blend
+SHA39f9894e0bce9c7092899cc31441bdfa5ed5644b036bcc9af09479b6bb525ce5.
+Immediate parent is exact Cage24, not stacked25. Nineteen staggered fragments
+(16 outcrops,3 recesses), varied widths/dips/ends and quintic asymmetric profiles.
+337698/312348 triangles; topology/UV/Y/Z and entire shared cap exact to24; extra
+X relief <=0.469819m. Root822/pose840/otherobject838, join7853/605, exterior/UV and
+flat geometric normals PASS. Max geometric-normal error0.070404deg.13158 shared
+positions exact; no detected proper crossings (finite screen, adjacency/coplanar
+containment excluded; not a global theorem). Minimum areas1.13e-9/3.65e-10m2.
+Nonmutating FBX conversion retained. Native523840faces/1571520corners match saved
+source normals, max0.383916deg.48 contacts maxerror0.001702cm,7 clear routes,
+822 plants/roots,jetty and529 homeactors/1697 homepackages PASS.
+
+Actual Unreal26 images reduce25's long dark rails, but triangular outcrop undersides,
+broad smooth faces/thin etched joints and obvious study perimeter remain. Visually
+REJECT unchanged for production. Fresh before views are canonical V35/canopy26;
+previous25 comparisons are separate. Source26 starts24. Do not mislabel baselines.
+
+Cage27 was a fixed-geometry weighted-normal experiment; NO source saved, export,
+render or native import. Four failed attempts retained under cliff-cage-v027.
+Attempts1/2 reencoded original smooth corners by0.676204deg; attempt3 packed-normal
+restoration failed because setter changed sharp flags (its copied treatment JSON is
+the earlier report, not a new measurement). Attempt4 explicitly allowed1deg original
+smooth drift while preserving0.1deg flat geometry and0.1deg curved requested-normal
+guards. It FAILED curved encoding0.40499537deg; flat0.03817264deg. The new contract
+change is documented, not an exact untreated-normal pass. Do not relax again to force
+a pass or use prepared27 helpers as evidence of a qualified variant.
+
+Trial26 unsaved; exact world restored; all six new native assets archived/removed;
+all2778 original Content packages exact. Blender10380/source13 closed clean from
+canonical canopy-v026; Unreal7992/native6 closed normally. Close client ReadError
+paired with engine Exiting and empty final owners/listeners; no pending operation.
+Canonical map/V35/canopy26,seven unrelated edits and both old launch selectors exact.
+C: nearly filled during work: seven historical canopy-v001..007 snapshots moved to
+known D source storage with verified byte-exact copies and same workspace junction
+paths (receipt in raw). No content change. C regained about305MB.
+Prior strict package PASS stands; startup readiness unanswered; no blind boot retry.
+
+NEXT: isolate shading visually on ONE existing Cage26 outcrop before more shape work.
+Make an explicitly unsaved flat-versus-crease-preserving automatic-normal diagnostic
+render, unchanged geometry and clean rollback; inspect worst custom-encoded corners
+to identify fan/encoding cause. This diagnostic is not a qualified saved candidate.
+Only author a new saved variant if actual underside appearance improves; preserve
+flat geometric guard and independently verify saved/native normal transport. Avoid
+another broad cell redesign or repeated ledge-width loop. Whole environment coherence,
+moving/performance review, played arrival,current startup and user review remain open.
+Full NI-AAA ACTIVE.
+
+**Previous checkpoint / AAA-03 bounded Cage25 ledge pilot.**
 Previous426a9277 is verified PROGRESS. This checkpoint saves a checked ledge study and
 reviews13 actual images:4 source clays,6 fresh native views and3 previous Cage24 native
 comparisons. All822 approved plants remain exact; original bulky-tree replacement is
