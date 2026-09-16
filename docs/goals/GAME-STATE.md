@@ -22,7 +22,64 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 continuous erosion profiles; V35/c26 remains canonical.**
+**Current continuation / AAA-03 shorter connected bed fronts; V35/c26 remains canonical.**
+Previous goal turn ca469354 is PROGRESS: two source/native trials and twelve matched
+views remove masonry but establish persistent smooth shelves. All 114 scoped files,
+43 LFS paths / 42 objects verified; seven unrelated tracked edits remain untouched.
+Fresh owners/listeners empty. Reinspected compact reference6 and original2. New
+cliff-relief-v009 replaces global shelf exposure with irregular outcrop faces crossing
+several shared beds, each with finite tapered bed exposures and independent face lean.
+Neighbouring values join directly; no recessed polygon borders or detached cladding.
+Stable chart/refinement and exact plant/cap/Z/shore controls remain. Sole Blender12564,
+controller aaa03-cliff-relief-source-8, passed tools/inspection/c26 open/source inspection.
+V9 saved/reopened source b4226e079708700d5faa2fcf6688ec9cdaa1b60b71d26af9ad519a979412f5cf.
+Two closed solids / 199970 triangles; 32129 added vertices, maximum move 2.32523m.
+All 822 plants / 840 poses / 9269 shared controls and cap/Z/low shore exact. Roots,
+finite crossings and UV checks pass; two FBXs and 47 contact rays exported. Maximum
+final sampled edge error 0.059802m is not a global bound or a 2cm pass. Blender12564
+closed normally with a clean source receipt. Fresh owners/listeners empty, then sole
+Unreal1676/controller aaa03-cliff-relief-native-9 launched and its loopback listener
+was observed before LIST/DESCRIBE. INSPECT passes canonical world/home/822plants.
+All six fresh baseline/after images inspected. IMPORT/APPLY/CHECK pass with 47contacts,
+7routes,822plants,jetty/home. V9 terminates shelves but makes conspicuous polygon-like
+outlines around smooth faces, including at lagoon distance. Reject independent region
+offsets; no cost/motion qualification. Complete world/map restored exactly. Unreal1676
+closed normally; clean receipt/LogExit and fresh empty owners/listeners verified.
+New V10 compares shorter continuous bed fronts against V7 without 2D region boundaries.
+Shared bed heights, warp, broad masses and primary amplitude stay fixed; shorter irregular
+front support and small bed-correlated erosion change where adjacent fronts cross.
+Paired 23-bed/65m field diagnostic reduces longest sampled strong jump run 27.60 to
+11.85m, with comparable strong-sample coverage. This precedes fades/composition and is
+not rendered coverage or an art pass. Blender17344/controller aaa03-cliff-relief-source-9
+saved/reopened V10 source459ed1376ad867bc48c6962f2cc22dd2cb5651e19b5ce7e1590f2f58fa556dc9.
+Two closed solids / 212322 triangles,38305 added vertices; maximum move2.29819m and
+final sampled edge error0.052698m. All822plants/840poses/9269shared controls/cap/Z/shore
+exact. Root/finite crossing/UV checks pass; twoFBXs/47contacts exported. Guarded normal
+source closed normally; fresh owners/listeners empty. Unreal14072/controller
+aaa03-cliff-relief-native-10 completed discovery/INSPECT/IMPORT/APPLY/CHECK. All six
+fresh images inspected: V10 breaks up the long shelves without V9's large polygon
+outlines, a useful improvement over V7/V9 and canonical triangular shards. Broad
+smooth areas, a pitted/banded read and unchanged perimeter strips remain unfinished;
+this is a candidate for qualification, not full AAA acceptance or a saved rollout.
+Finite six-stage paired mesh-cost diagnostics PASS at flank and wide views. Added
+GPU medians are +0.0871/+0.12745/+0.4309ms flank and +0.1935/+0.1595/+0.15415ms wide.
+Only two mesh bindings change; materials/lighting/world stay fixed. Both mesh sets
+remain loaded, so unchanged memory counters do not prove zero extra resident memory.
+The 26m camera path PASS captures53 sparse native images; frames000/026/052 actually
+viewed. Shorter pockets survive perspective changes; broad smooth faces, bands and
+boundary fragments still need work. This is mono D3D11 SM5 editor evidence, not stereo,
+continuous-motion, played arrival or native90 acceptance. Diagnostics restore camera,
+CVars, dirty set, world and all package bytes. RESTORE aaa03-relief10-restore-1 PASS;
+Unreal14072 closed normally. Clean receipt/LogExit and empty owners/listeners verified
+at2026-09-16T06:14:06Z. Close transport disconnect expected; no retry or active callback.
+Decision PRESERVE_V10_QUALIFIED_PILOT_FOR_CONNECTED_WALL_INTEGRATION: useful method,
+not a saved partial-map rollout or finished AAA art. Twelve matched stills, selected
+motion samples and paired measurements are in the fracture-exposures audit. Production
+V35/c26 remains canonical. Next checkpoint these studies, then build/verify a current
+review package of the accepted compact island/canopy/shore. Public launcher still
+selects old lagoon-ripples1-1; no new build launched yet. Seven unrelated edits preserved.
+
+**Previous continuation / AAA-03 continuous erosion profiles; V35/c26 remains canonical.**
 Previous goal turn46446c57 is PROGRESS: conforming refinement removes most sawteeth,
 but twelve matched V5/V6 views establish persistent masonry from the rectangular-cell
 field.102scoped files/42LFSobjects verified. Fresh owners/listeners empty; seven unrelated
@@ -214,21 +271,18 @@ was reused after readiness, with fresh LIST/DESCRIBE. Close disconnects were exp
 and independently verified. A status filename collision stopped before any MCP call.
 Source, saved assets, measured cost, motion samples and reopened comparisons are retained
 in the [shoreline audit](../audits/new-island/2026-09-16-shoreline-retained/README.md).
-**Next:** continue AAA-03 from canonical V35/c26 with the proven stable chart and
-conforming adaptive refinement. V7/V8 remove masonry but retain broad smooth shelves;
-replace globally continuous bed exposure with fracture-bounded outcrop regions.
-Author several larger tilted faces spanning beds, terminating/tapering individual
-ledges at fractures with irregular partial exposures between them. Preserve connected
-rock; do not return to rectangular recessed cell borders or repeat random cut/noise
-increases. The V8 field diagnostic establishes that two-thirds of strong V7transition
-samples remain nearly unchanged despite180cuts; first change that exposure hierarchy.
-Judge detail/flank/wide against compactref6/original2 before broader rollout. Keep
-exact cap perimeters/plants/lowshore for the pilot; verify closed winding,UVcontinuity,
-finite crossings,roots and exact source/native contacts. Native section-count checks
-now derive from declared exported role counts; preserve that exact correspondence.
-Only after a visually useful surface is established, measure added geometry cost and
-inspect motion. Then solve curved shared closures/remove boundary fades before seamless
-whole-wall propagation. Moving/gameplay/package checks remain required for final delivery.
+**Next:** deliver a verified review package of canonical V35/c26 with the accepted tree
+replacement and shoreline, while full AAA remains active. Preserve the old archive and
+change public selectors only after the new package/source/cook/startup checks pass.
+Continue AAA-03 from the useful V10 connected pilot and its stable chart/refinement;
+do not repeat V9 independent region offsets (polygon outlines). Solve curved shared
+closures and matched adjacent boundary refinement before removing fades and integrating
+the whole wall. Then improve broad faces, fracture hierarchy and material variation.
+Keep plants/top/Z/shore/gameplay controls; do not rebuild already accepted vegetation.
+Judge actual detail/flank/wide and camera-path views. V10 cost/motion evidence is a
+bounded two-sector pilot, not a full-wall, stereo or performance acceptance. Native
+section-count checks derive from exported roles; preserve exact correspondence.
+Moving/gameplay/package checks remain required for final delivery.
 Pale crests, outer-coast streaks, lighting/reflections, jetty/camp detail, broader performance,
 current playable package and final user review remain open. Public launcher still
 lagoon-ripples1-1; no new package. Seven unrelated dirty files untouched. Full NI-AAA active.

@@ -2,6 +2,10 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
+    if mode.startswith('RELIEF10_'):
+        sub='cliff-relief-v010';mode=mode.removeprefix('RELIEF10_')
+    if mode.startswith('RELIEF9_'):
+        sub='cliff-relief-v009';mode=mode.removeprefix('RELIEF9_')
     if mode.startswith('RELIEF8_'):
         sub='cliff-relief-v008';mode=mode.removeprefix('RELIEF8_')
     if mode.startswith('RELIEF7_'):
