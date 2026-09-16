@@ -1664,5 +1664,21 @@ artifacts/islands/island_02/shoreline-cove-v002/**/source-readback.json filter=l
 docs/audits/new-island/2026-09-16-shoreline-retained/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-16-shoreline-retained/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-16-shoreline-retained/*.zip filter=lfs diff=lfs merge=lfs -text
+# Reference-led cliff relief trials, including the rejected source.
+artifacts/islands/island_02/cliff-relief-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/cliff-relief-v001/**/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v001/**/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v001/**/source-before.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v001/**/source-readback.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v002/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/cliff-relief-v002/**/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v002/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v002/**/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v002/**/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v002/**/source-before.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v002/**/source-readback.json filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-cliff-relief/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-16-cliff-relief/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-16-cliff-relief/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

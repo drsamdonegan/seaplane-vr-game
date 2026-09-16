@@ -22,8 +22,36 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / compact beach and connected shore saved as V35/c26.**
-PROGRESS from af5285c3. The qualified shoreline-cove-v001 geometry, matching depth and
+**Current continuation / AAA-03 cliff relief study; V35/c26 remains canonical.**
+Previous goal turn abf8d5bb is PROGRESS: compact shore saved/reopened and all160 committed
+files/91 LFS objects verified. This continuation inspected compactref6/original2 and six
+fresh lit/neutral Unreal views. The thin shards remain under neutral material, confirming
+geometry contributes to the defect. The white diagnostic clips some sunlit detail;
+it is not a colour/lighting assessment. Neutral17rockslot preview restored exactly,
+Unreal14984 closed normally and all canonical package bytes stayed exact.
+Blender23168 inspected the current840-object c26 source. Trial cliff-relief-v001
+retains plants/roots but has three finite triangle crossings in sector05; rejected
+before export/import. V2 uses the pre-composition angular chart and preserves every
+cap perimeter for this two-section pilot. Saved/reopened sourceb8b1276298b34b7f9983d0b8c06995860e21a4875124b7530f910a3a57f17c00;
+two closed meshes,31,407 moved vertices,max1.82959m, no detected finite crossings,
+all822plants/840poses and9,269 sharedpositions exact. Other16 terrain meshes, arch,
+shoreline below3m, Z and roots unchanged. TwoFBXs/48sourcecontactrays exported.
+Blender23168 closed normally. Unreal14272/controller aaa03-cliff-relief-native-2 completed
+fresh INSPECT, two-mesh IMPORT/APPLY and CHECK: exact source/native geometry,48contacts
+(maxerror0.000678cm),7route sweeps,822roots,jetty,529homeactors/1697protectedpackages.
+Full observed world differs only by the two mesh references. Six new trial packages.
+Ten actual stills reviewed (three lit baseline,three neutral,baseline detail,three V2).
+The candidate removes shards but rounds/softens the stone too far; broad planar beds
+and overhang shadows are weak. REVISE_NOT_RETAIN_TOO_ROUNDED. Do not promote V2 on
+technical passes. Narrow unchanged join bands and transition to other sections also
+remain. V1 crossing evidence and both source revisions preserved; no native V1 import.
+V2 restored the full canonical world/map exactly. Unreal14272 closed normally; clean
+receipt and LogExit verified, fresh owners/listeners empty. No pending preview/callback.
+No moving/performance/gameplay/AAA acceptance or new playable package.
+[Matched views and diagnosis](../audits/new-island/2026-09-16-cliff-relief/README.md).
+
+**Canonical baseline / compact beach and connected shore saved as V35/c26.**
+The qualified shoreline-cove-v001 geometry, matching depth and
 ShorelineCoveTransition_V2 are now saved/reopened in the canonical production scene.
 Map SHA cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1.
 Terrain massing-v035/source7dc7f3866de96e08e4d38410fba739c40ab0351b2010b4fc85f78585b8957d99;
@@ -61,10 +89,15 @@ was reused after readiness, with fresh LIST/DESCRIBE. Close disconnects were exp
 and independently verified. A status filename collision stopped before any MCP call.
 Source, saved assets, measured cost, motion samples and reopened comparisons are retained
 in the [shoreline audit](../audits/new-island/2026-09-16-shoreline-retained/README.md).
-**Next:** resume AAA-03: diagnose the thin triangular inner
-cliff fragments and regular strata from current V35 using neutral/lit native views and
-source inspection (sunlit flank, especially sectors03/04). Improve connected limestone
-forms toward compact reference6/original2 without undoing the cosy shore or approved trees.
+**Next:** continue AAA-03 from the original V35/c26 source using the stable pre-composition
+chart proven in cliff-relief-v002. Prototype stronger projecting beds with flatter
+fracture faces, irregular thickness and overhang shadows, toward compactref6/original2.
+Diagnose vertex-normal interpolation/selective crease handling in the same detail view;
+do not simply restore all obsolete sharp flags or retain V2's rounded wall. Keep exact
+cap perimeters for the local pilot, then solve curved shared closure tessellation before
+continuous whole-wall propagation. Preserve the cosy shore and all approved vegetation.
+Match the current detail/flank/wide cameras before retention; moving/performance and
+broader gameplay/package checks remain required for the final environment.
 Pale crests, outer-coast streaks, lighting/reflections, jetty/camp detail, broader performance,
 current playable package and final user review remain open. Public launcher still
 lagoon-ripples1-1; no new package. Seven unrelated dirty files untouched. Full NI-AAA active.
