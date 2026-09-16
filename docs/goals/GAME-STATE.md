@@ -22,55 +22,61 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 bed/fracture source studies preserved; no native rollout.**
-Previous turn990ca3b4 is PROGRESS:110scopedpaths/36LFSpaths/34objects verified; it completed
-Cage7 source/native comparisons and exact production restoration. This turn produced five
-source prototypes and twelve fresh actual clay views. All822 approved plants, canonical
-V35/c26 and mapcc4247d... remain intact. Do not restart completed bulky-tree replacement.
-[Current study, failures and next action](../audits/new-island/2026-09-16-bed-fracture-source/README.md).
+**Current continuation / AAA-03 connected rock cells saved; fitted full-source trial next.**
+Previous77ec3410 is PROGRESS:97scopedpaths/24LFSpaths24objects verified. Its five source
+studies/twelve actual views diagnosed endless sheets and isolated pits. This turn changes
+the primary layout through Cage13..16 and eight fresh actual matched detail/wide clays.
+All822 approved plants and canonical V35/c26/map remain intact. The original bulky-tree
+replacement is complete; do not restart it. No new Unreal session or production rollout.
+[Current studies, failure, repair and next action](../audits/new-island/2026-09-16-connected-rock-cells/README.md).
 
-Fresh owners/listeners empty at start; sole Blender22040/controller
-`gates/mcp/aaa03-cliff-cage-source-5` passed tools, empty inspection and canonicalc26 open.
-Compactreference6 and Cage7 clay re-viewed. Cage8 irregular shared bed edges built31360tris;
-coarse detail/wide reveal old-mesh sampling ridges, direct detail/wide reveal diagonal fronts.
-Its first crossing-interface failure was corrected by bounding wander with adjacent bed
-thickness, preserving the guard. Cage9 constructs5180planar front quads(maxplaneerror7.05e-15m)
-and removes main diagonal facets in both actual views, but layered sheets persist. Narrow
-connector diagonal max121.675degrees is not a whole-surface planarity/geometry pass.
-Cage10's first NumPy batched-solve API failure was repaired; its59705tri explicit-cut trial
-then shows severe far-field overcutting in both actual images. Rejected, all evidence retained.
-Cage11 uses original-surface-relative side/depth envelopes:65841tris, maxerosion0.670175m,
-zero observed outside-support change. Both actual views fix overcutting but show repeated
-rectangular recesses. Cage12 uses158irregular multi-scale joints/chips/dihedral breaks:
-70069tris, maxerosion0.428428m, zero observed outside-support change. Its two actual views
-reduce the box pattern but still show long flat sheets with sparse isolated cuts. No rollout.
+Sole Blender16780/controller `gates/mcp/aaa03-cliff-cage-source-6` passed fresh tools,
+inspection and exact canonicalc26 open. Compactreference6 and Cage12 detail re-viewed.
+Cage13:830 finite staggered cells/48beds/30387tris, planar fronts/shared event boundaries;
+both actual views terminate ledges but look like rectangular stacked blocks. Cage14:
+anisotropic Voronoi primary cells/correlated bed depth/14556tris; both actual views reduce
+bricks but resemble flat tiles. Cage15:shared weathered edge polylines (max0.08994m) plus
+two actual intersected front planes per cell/43873tris; both actual views have more broken
+edges and relief but remain stylized. Independent reload catches FIVE inverted projected
+front triangles. Diagnosis finds identical failures in double/float32: chart-only ears
+cross the physical polygon at macro Y-map breakpoints. Failure and all five faces retained.
 
-All five saved open control objects were independently loaded through Blender MCP and
-match float32 positions/indices exactly. Readback diagnoses: Cage8/9 nofaces<1e-10m2;
-Cage10/11 each2positivefaces<1e-10m2; Cage12 has2zero-area faces after serialization.
-Cage12 also reports8.91e-16m2 discarded chart area. These must be conditioned with existing
-area/winding/shared-edge guards before integration; exact serialization is not geometry
-acceptance. Cage12 savedobjectSHA88a7c8385c9dd7d27f1ac8c4443b1df9e9bcb6f249eeead991e1e0b3e4d93d2e.
-The direct previews are unfitted open rectangles with both old sections hidden, not full
-closed island sources. Coarse previews omit temporary internal caps. Shore/top/end fit,
-full roots/routes/closure/native/motion/cost checks remain unrun for these candidates.
+Cage16 keeps every vertex/chart coordinate and face count; ears must be internal/positive
+in BOTH chart and physical projected space. Its43873tris/22149verts form an oriented open
+disk with423boundaryedges, nozero or <1e-10m2 faces, minimum savedarea6.19341e-6m2. All
+projected faces orient correctly; maximum saved front-plane residual5.63530e-6m. Independent
+saved readback exact. Cage13/14 readbacks also pass; Cage15 remains rejected. No face drop,
+vertex shift or tolerance weakening was used for the repair. Both fresh Cage16 images
+were viewed: finite adjoining masses/broken outlines improve on sheets/bricks, but the
+wide view still reads as stylized slab-like rock. This is a control foundation, notAAA.
 
-Every preview reopened canonicalc26 clean; final readback did likewise. Blender22040 closed
-normally via MCP and fresh final owners/listeners are empty. No live job, pending callback,
-render or unsaved preview remains. No Unreal/native asset/C++/BP/material mutation ran.
-Seven unrelated tracked edits, canonicalmap/c26 and both launcher selectors remain byte-exact.
-The preceding strict current-package PASS remains latest; no repeated archive check was
-needed without runtime-input changes. Foreground-startup readiness remains unanswered;
-automatic continuation is not readiness and launchers remain on lagoon-ripples1-1.
+Latest open object `artifacts/islands/island_02/cliff-cage-v016/IrregularBedControl.blend`
+SHA8d93adbf11b01ba00f2025143c2195b63b63421ea00d90afa7ef4d5ae7885bbf;
+face-cageSHAe16fa8bd1916e5348e59616ff67a1d7bd3621d4d91df03eae0b2d039ef082782.
+All direct previews hide two old sectors and show an UNFITTED OPEN rectangle; they are
+not full island solids, fitted shore/top/ends, root/route, native, motion or cost proof.
+Do not import the rectangle as a finished cliff. Every preview/readback reopened clean
+canonicalc26. Blender16780 closed normally via MCP; immediate inventory saw shutdown in
+progress, later `owners-final-2.json` confirms no engines/listeners. No live/pending job.
+Seven unrelated tracked edits, canonicalmap/c26 and both selectors remain byte-exact.
+Previous strict current-package PASS remains latest; no redundant archive check needed.
+Foreground readiness remains unanswered; automatic continuation is not readiness. Both
+launchers stay on lagoon-ripples1-1 until the current package has verified foreground boot.
 
-Next independent art action: change the PRIMARY bed layout so exposed ledges terminate at
-staggered fracture boundaries, forming irregular adjoining rock masses. Build a small
-explicit connected network with those actual endpoints, then inspect the same detail/wide
-clays. Keep planar fronts and bounded cuts; do not repeat isolated pit count/depth tuning
-on continuous sheets or use fine texture to conceal incorrect main forms. Full integration
-still requires fitted exact shore/top/external controls, all roots/routes, shared closure,
-conditioned float32 faces and fresh native visual/motion/cost checks. FullNI-AAA, played
-arrival, current verified startup/promotion and user visual review remain open.
+NEXT: create a fresh full-source trial from exact canonicalc26 using Cage16 controls and
+Cage7's intersection/conditioning/shared-closure pipeline. Inspect before editing and
+bind accurate cage/fragment provenance (old field.py expects cage-build.json and
+fragment-layout.json). Verify complete control coverage through blend margins, fit the
+shore/top/ends, preserve originalZ/lowshore/external controls/all822plants/840poses, and
+check closure/roots/routes plus float32 faces under existing guards. Retain the200-collapse
+cap and1e-10m2 minimum; do not loosen them. Inspect full-source close/wide clays before a
+matched native lit/plain trial. Preserve/restore production unless actual comparisons
+support retention. Remaining stylized slab repetition, material/weathering/perimeter,
+motion/performance, played arrival, current startup/promotion and user review remain open.
+
+Earlier Cage8..12 studies and failures remain in the
+[bed/fracture audit](../audits/new-island/2026-09-16-bed-fracture-source/README.md).
+Cage12 has two serialized zero-area faces; do not use it as a qualified control mesh.
 
 **Previous continuation / AAA-03 connected cage tested; further shape refinement required.**
 Cage7 is a preserved geometry/normal foundation, NOT retained production art. Previous

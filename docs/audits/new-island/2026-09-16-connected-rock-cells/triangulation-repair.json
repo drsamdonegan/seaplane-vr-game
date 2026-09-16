@@ -1,0 +1,12 @@
+{
+  "result": "TRIANGULATION_ONLY_REPAIR",
+  "all_vertices_and_chart_coordinates_exact": true,
+  "faces_before": 43873,
+  "faces_after": 43873,
+  "changed_triangle_rows": 10,
+  "zero_faces_dropped": true,
+  "failure": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 1, in <module>\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:/Users/User/Desktop/seaplane-vr-game/gates/mcp/aaa03-cliff-cage-source-6/verify-saved15.py\", line 21, in <module>\n    assert np.all(cross[:,0]<0),dict(version=version,inverted_yz_faces=int((cross[:,0]>=0).sum()))\n           ~~~~~~^^^^^^^^^^^^^^\nAssertionError: {'version': 15, 'inverted_yz_faces': 5}\n"
+  }
+}

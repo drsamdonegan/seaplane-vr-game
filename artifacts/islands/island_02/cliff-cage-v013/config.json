@@ -1,0 +1,27 @@
+{
+  "source": "artifacts/islands/island_02/canopy-v026/DriftwoodCove_Canopy.blend",
+  "source_sha256": "6237d61d8cbe5f59bfa28ce8123664a39bc24e86b4dbf812ab35218fbe54159a",
+  "base_cage": "artifacts/islands/island_02/cliff-cage-v007/base-cage.npz",
+  "base_cage_sha256": "301d88ae464a4ab2c3a1dbe01d2c84d48ef0974ec354ac83695ec0d428a63d12",
+  "intent": "Connected primary rock masses with staggered finite ledges. Shared chart boundaries and planar faces; source-only open control mesh, not fitted terrain.",
+  "cage_spatial_bin_m": 1,
+  "network": {
+    "u_range_m": [-23,29],
+    "z_range_m": [-3,52],
+    "bed_height_m": [0.45,1.3],
+    "large_bed_probability": 0.12,
+    "large_bed_height_m": [1.5,2.6],
+    "cell_width_m": [1.1,4.5],
+    "long_cell_probability": 0.15,
+    "long_cell_multiplier": 1.65,
+    "joint_slant_fraction": 0.12,
+    "edge_sample_spacing_m": 1.1,
+    "edge_wander_fraction": 0.045,
+    "cell_depth_range_m": [-0.5,0.5],
+    "inset_fraction": [0.018,0.055],
+    "seam_recess_m": [0.002,0.028],
+    "lean_variation": 0.10,
+    "yaw_variation": 0.13,
+    "seed": 1313
+  }
+}
