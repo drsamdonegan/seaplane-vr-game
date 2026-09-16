@@ -1,0 +1,311 @@
+{
+  "decision": "REJECT_CONTINUOUS_STRIPED_BEDDING",
+  "retained": false,
+  "reviewed_all_images": true,
+  "summary": "V14 verifies physical relief depth after the island composition warp, but the native wall reads as continuous striped slabs. Preserve the corrected authoring method, reject this visible field, and keep canonical V35/c26.",
+  "findings": [
+    "All four fresh matched before/after pairs were inspected: detail, flank, whole lagoon and shared join. Compact reference 6 and V12 detail were also re-inspected.",
+    "Ledges are clearly deeper than V12. However, nearly every bed creates a long narrow black recess separating a broad smooth face. The pattern dominates even the whole-lagoon view and does not resemble the irregular fractured ledges in the reference.",
+    "The joined section has no obvious open crack in the inspected view. Jagged unchanged low geometry and the abrupt visual boundary to untouched neighbouring walls remain unfinished.",
+    "Code diagnosis: the same toe/lip cross-section is repeated at every bed, and its exposure is clamped above zero everywhere. Correcting the metric depth makes that uninterrupted repeated pattern visible. This is not evidence that physical depth should be reduced back to V12.",
+    "The approved 822 plants and 21 prototypes remain unchanged. The failed cliff field must not replace the canonical meshes or trigger another tree rebuild."
+  ],
+  "motion_frames_viewed": [
+    0,
+    26,
+    52
+  ],
+  "motion_review": "Frames 000, 026 and 052 from 53 sparse native viewport captures were inspected along the finite 26 m camera path. They confirm repeated dark bed lines and the unresolved low wall transition. These selected frames do not establish flicker-free continuous video, gameplay or stereo performance.",
+  "performance": "New paired GPU benchmarks were not run because the actual art comparison already fails. V11 timings do not apply to V14. The 422,342-triangle pilot has no performance acceptance.",
+  "next_action": "Retain the post-composition metric solver and identical shared caps. Replace the everywhere-active repeated bed profile with fracture-controlled exposed ledges: finite ledge ends and groups of beds that merge into broad broken faces, with exposure allowed to reach zero. Keep all zones continuous in one shared field; do not reintroduce independent polygon offsets, additive slit noise or a rectangular block grid. Before another native trial, compare final-metre cross-sections AND a two-dimensional exposure/relief map to confirm that ledge shadows can actually terminate. Then judge the same four Unreal views. No full-wall rollout until the pilot reads as irregular limestone at both close and lagoon distance.",
+  "source_sha256": "b8fe9c610963109afa32a980b73ad13d322603b7745213cc54bf6f164fdc55be",
+  "images": [
+    {
+      "phase": "before",
+      "view": "detail",
+      "path": "before-detail.png",
+      "sha256": "d859c9a4152b6bcba71d20e01587b66a6a84ce6d097c38dcaaa3cbb8ab5ea1f3",
+      "viewed": true,
+      "camera": {
+        "position": [
+          30,
+          174,
+          10
+        ],
+        "target": [
+          55,
+          189,
+          21
+        ]
+      }
+    },
+    {
+      "phase": "before",
+      "view": "flank",
+      "path": "before-flank.png",
+      "sha256": "098439de3ae62aac52dd65f64a3e933908a28e6d0d60ee1a711f2ad1049098ef",
+      "viewed": true,
+      "camera": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      }
+    },
+    {
+      "phase": "before",
+      "view": "wide",
+      "path": "before-wide.png",
+      "sha256": "dca6d380830d2b4484ac2010f65a4946e9dd298bbfdebdad9faf956d2ef042af",
+      "viewed": true,
+      "camera": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      }
+    },
+    {
+      "phase": "before",
+      "view": "join",
+      "path": "before-join.png",
+      "sha256": "b694808f7e8ba33f36a88a2442f8c119129bacc0bd1c4af2fa3cf1c80204b196",
+      "viewed": true,
+      "camera": {
+        "position": [
+          35.38384863180133,
+          183.03919981567202,
+          19.12417221069336
+        ],
+        "target": [
+          48.14187240600586,
+          190.927978515625,
+          20.12417221069336
+        ]
+      }
+    },
+    {
+      "phase": "after",
+      "view": "detail",
+      "path": "after-detail.png",
+      "sha256": "16b4176296c46c1aa9021f06f912266574ec69beefa3c92fa6ffece5e3fe7237",
+      "viewed": true,
+      "camera": {
+        "position": [
+          30,
+          174,
+          10
+        ],
+        "target": [
+          55,
+          189,
+          21
+        ]
+      }
+    },
+    {
+      "phase": "after",
+      "view": "flank",
+      "path": "after-flank.png",
+      "sha256": "a1a000b4e2c5019fbd8c0bdc126497cd5ea880a81b9e7beab9d3a79198dc815d",
+      "viewed": true,
+      "camera": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      }
+    },
+    {
+      "phase": "after",
+      "view": "wide",
+      "path": "after-wide.png",
+      "sha256": "38d998ad37df4a791c0f764d02e434db19cf60ea6c78a87981a88eee771eb86b",
+      "viewed": true,
+      "camera": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      }
+    },
+    {
+      "phase": "after",
+      "view": "join",
+      "path": "after-join.png",
+      "sha256": "c5f82a84f027dea77d6a88d1e154cd27d61f3162acf000a49f675cb4e6878b67",
+      "viewed": true,
+      "camera": {
+        "position": [
+          35.38384863180133,
+          183.03919981567202,
+          19.12417221069336
+        ],
+        "target": [
+          48.14187240600586,
+          190.927978515625,
+          20.12417221069336
+        ]
+      }
+    }
+  ],
+  "native_checks": {
+    "shore_contacts": 43,
+    "maximum_shore_contact_error_cm": 0.0008794575298389022,
+    "route_sweeps": 7,
+    "plant_changes": 0,
+    "preservation": {
+      "home_actors": 529,
+      "unchanged_home_packages": 1697,
+      "destination_actors": 41
+    }
+  },
+  "jetty_scope": "Static contacts and exact scene preservation only; editor water_valid=false is not a dynamic water/bobbing acceptance pass.",
+  "motion": {
+    "captured": 53,
+    "viewed": [
+      {
+        "frame": 0,
+        "sha256": "0c3eba7f0f7d03ae362c69c977cd6bbbb67a49779155dfb520c707e2cf1bd629",
+        "viewed": true,
+        "metadata": {
+          "image": {
+            "mimeType": "image/png"
+          },
+          "cameraLocation": {
+            "x": 245944.5419065716,
+            "y": 324926.0558754288,
+            "z": 200
+          },
+          "cameraRotation": {
+            "pitch": 6.091989994049069,
+            "yaw": -46.091590881347656,
+            "roll": 3.998272434957955e-16
+          },
+          "cameraFOV": 90,
+          "grid": {
+            "spacingCm": 0,
+            "extentCm": 0,
+            "height": 0
+          },
+          "labeledActors": []
+        }
+      },
+      {
+        "frame": 26,
+        "sha256": "8ea07df61a42cca26f8175071b2b7a1f754659e7a4fdac0d4a427ecdc5bf82ec",
+        "viewed": true,
+        "metadata": {
+          "image": {
+            "mimeType": "image/png"
+          },
+          "cameraLocation": {
+            "x": 246746.0392247145,
+            "y": 325994.718966286,
+            "z": 200
+          },
+          "cameraRotation": {
+            "pitch": 6.228670120239255,
+            "yaw": -47.97407150268555,
+            "roll": 0
+          },
+          "cameraFOV": 90,
+          "grid": {
+            "spacingCm": 0,
+            "extentCm": 0,
+            "height": 0
+          },
+          "labeledActors": []
+        }
+      },
+      {
+        "frame": 52,
+        "sha256": "91e18e4d2e2e90ad5161687f2c274b4b0af59ffe20ebad1b7d04ff3860fb9fa2",
+        "viewed": true,
+        "metadata": {
+          "image": {
+            "mimeType": "image/png"
+          },
+          "cameraLocation": {
+            "x": 247500,
+            "y": 327000,
+            "z": 200
+          },
+          "cameraRotation": {
+            "pitch": 6.357243061065671,
+            "yaw": -49.74489974975586,
+            "roll": -4.0002918421627607e-16
+          },
+          "cameraFOV": 90,
+          "grid": {
+            "spacingCm": 0,
+            "extentCm": 0,
+            "height": 0
+          },
+          "labeledActors": []
+        }
+      }
+    ],
+    "scope": "Monoscopic D3D11 SM5 editor; no play, physics, stereo or native90 acceptance",
+    "elapsed_seconds": 43.13471159999608,
+    "restoration": "Camera, CVars, world, dirty set and packages exactly restored"
+  },
+  "restoration": {
+    "result": "TRIAL_ARCHIVED_COMPLETE_PACKAGE_SET_RESTORED",
+    "pid": 7524,
+    "archived_packages": {
+      "SeaplaneVR/Islands/Island02/CliffRelief_V14/Island02_ground.uasset": {
+        "sha256": "78d58f4fcd06bd7eff0b28746ce468d66a387fbe6c634bff0602b49d1245d6e9",
+        "archive": "Island02_ground.uasset"
+      },
+      "SeaplaneVR/Islands/Island02/CliffRelief_V14/Island02_rock.uasset": {
+        "sha256": "4351a8ec3893b7868d7f08d1291e48cbb173a2eeee0f992476c1e9f57e170b16",
+        "archive": "Island02_rock.uasset"
+      },
+      "SeaplaneVR/Islands/Island02/CliffRelief_V14/Island02_sand.uasset": {
+        "sha256": "fdfef07af8ac0bdd4b92f99f0b050b6fc4def9388b6db5acef6be9834ea3d62d",
+        "archive": "Island02_sand.uasset"
+      },
+      "SeaplaneVR/Islands/Island02/CliffRelief_V14/Island02_seabed.uasset": {
+        "sha256": "c00be3260bb0176d37ed84b69f8dde9148c2018b06511ff8ff6a7c9bd6a86c1c",
+        "archive": "Island02_seabed.uasset"
+      },
+      "SeaplaneVR/Islands/Island02/CliffRelief_V14/SM_Island02_CliffReliefV14_Sector_04.uasset": {
+        "sha256": "4f4496135fc78e6ce15af3002c9e79d53ee4f33657c152cf3bc7ef467275698f",
+        "archive": "SM_Island02_CliffReliefV14_Sector_04.uasset"
+      },
+      "SeaplaneVR/Islands/Island02/CliffRelief_V14/SM_Island02_CliffReliefV14_Sector_05.uasset": {
+        "sha256": "618bdf019cb019b3228174a2442d6cbcc227f284aa0ac4d6ac08c2458cbd6060",
+        "archive": "SM_Island02_CliffReliefV14_Sector_05.uasset"
+      }
+    },
+    "external_references_absent": true,
+    "all_previous_packages_exact": 2778,
+    "world_exact": true,
+    "map_sha256": "cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1"
+  }
+}
