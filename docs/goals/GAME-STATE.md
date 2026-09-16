@@ -22,7 +22,50 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 deeper beds and selective creases; V35/c26 remains canonical.**
+**Current continuation / AAA-03 adaptive edges and weathered beds; V35/c26 remains canonical.**
+Previous goal turn2cf14a0b is PROGRESS: V3/V4 native normal comparison and numerical
+sampling evidence changed the next action;96scoped files/35LFS objects verified.
+Fresh owners/listeners empty; seven unrelated tracked edits preserved. Reinspected
+compactref6 and V3 close view. New cliff-relief-v005 keeps V3 depth/42degree creases
+and refines only under-resolved inner edges, with conforming triangle splits and
+face-local UV interpolation. Original trial vertices and cap perimeters stay fixed.
+Blender19660/controller aaa03-cliff-relief-source-4 completed fresh tools/inspection,
+canonical c26 open and V5 source author/save/reopen. SHA
+e92c0eaf6a6de58299c7cd8a243ca78a6011902a8650989fd9868ac8d7599741. Two solids add61,799
+vertices/123,598triangles; every original V3 vertex stays exact. Sampling error maximum
+falls0.62841to0.08397m (quarter/mid/three-quarter edge samples, not a global bound).
+Original cap perimeters/9269sharedpositions/822plants/840poses/shore exact. Winding,
+closed positive-volume solids, UV continuity and finite crossing/root checks pass.
+Existing UV seams subdivide into more edges; no new seam locations. TwoFBXs/47contacts
+exported. Blender19660 closed normally with fresh empty owners/listeners.
+Unreal14840/controller aaa03-cliff-relief-native-5 passed INSPECT/IMPORT/APPLY/CHECK;
+47contacts, routes,822roots,jetty and protected home pass. Six actual matched views
+show fewer triangular teeth, but long rectangular beds now look like regular masonry.
+V5 is a useful refinement method, not an accepted surface. Complete world/map restored;
+normal close receipt and LogExit verified; fresh owners/listeners empty before V6.
+V6 keeps adaptive refinement but bends bedding at three scales, varies bed thickness
+and fragment length, leans/wanders joints and chips edges. Sole Blender15568/controller
+aaa03-cliff-relief-source-5 saved/reopened source4053538515e49ac7503ef98246d8c5dc181e8bd7efca7038bc867820edc8b848.
+Both solids remain closed; all822plants/840poses/9269sharedpositions/cap perimeters
+and low shore exact. Source finite crossing/root checks pass; twoFBXs/47contacts
+exported. Added110412vertices/220824triangles (356536total). Final sampled edge error
+max0.088946m, not a global bound or2cm pass. Blender15568 cleanly closed normally.
+Unreal10420/controller aaa03-cliff-relief-native-6 passed discovery/INSPECT/IMPORT/APPLY/
+CHECK. Native/source geometry and roles exact;47contacts(max0.001205cm),7routes,
+822roots,jetty,529homeactors/1697protectedpackages pass. Six actual matched native
+V6 views show less ruler-straight bedding, but the block grid persists: bent stacked
+courses dominate close and wide. V5/V6 both REVISE_RECTANGULAR_CELL_FIELD; do not
+promote either or continue a noise/smoothing parameter loop. Conforming refinement
+works as a method, but the rectangular-cell field model needs replacing.
+V6 preview restored the entire canonical world/map exactly. Unreal10420 closed normally;
+clean close receipt/LogExit and empty fresh owners/listeners verified. V5 also restored
+and closed normally. Expected HTTP disconnects on close verified, not retried.
+No pending tool/callback/preview. Twelve new saved unbound trial packages, all previous
+package bytes unchanged. No motion/performance/gameplay/package/user-visual acceptance.
+All822approved replacement plants remain exact and complete; fullNI-AAA stays active.
+[Twelve matched views and next geological approach](../audits/new-island/2026-09-16-weathered-bedding/README.md).
+
+**Previous continuation / AAA-03 deeper beds and selective creases; V35/c26 remains canonical.**
 Previous goal turn7ed42190 is PROGRESS: diagnosed geometric shards, rejected rounded
 V2 with matched native evidence, restored all production bytes and committed the study.
 Fresh owners/listeners were empty. Reinspected compactref6 and V2 detail. New source
@@ -125,17 +168,17 @@ was reused after readiness, with fresh LIST/DESCRIBE. Close disconnects were exp
 and independently verified. A status filename collision stopped before any MCP call.
 Source, saved assets, measured cost, motion samples and reopened comparisons are retained
 in the [shoreline audit](../audits/new-island/2026-09-16-shoreline-retained/README.md).
-**Next:** continue AAA-03 from original V35/c26 with V3 bedding as a depth study and
-the stable pre-composition chart. Prototype conforming adaptive edge refinement or
-bedding-aligned tessellation on the same two sections, using cliff-relief-v004/
-sampling-diagnosis.py/json. Preserve finite ledge thickness and planar fracture faces.
-Do not repeat the V2/V3/V4 normal-smoothing parameter loop or restore obsolete flags.
-Keep exact cap perimeters/plants/shore for this pilot; verify manifoldness,winding,
-UV continuity,finite intersections and source/native contacts after topology changes.
-Existing candidate-native.py assumes unchanged section triangle counts: update that
-comparison to actual declared exported role counts if topology changes; retain exact
-source/native geometry and role verification. Match detail/flank/wide views and measure
-the cost of any retained refinement. Then solve curved shared closures before seamless
+**Next:** continue AAA-03 from canonical V35/c26 with the proven stable chart and
+conforming adaptive refinement in cliff-relief-v005/v006. Replace the minimum-of-
+rectangular-slabs field, rather than tuning its noise or smoothing normals again.
+Prototype larger fractured rock masses with discontinuous bedding and selective
+joints; leave connected rock between ledges instead of full-width gaps at every course.
+Judge detail/flank/wide against compactref6/original2 before broader rollout. Keep
+exact cap perimeters/plants/lowshore for the pilot; verify closed winding,UVcontinuity,
+finite crossings,roots and exact source/native contacts. Native section-count checks
+now derive from declared exported role counts; preserve that exact correspondence.
+Only after a visually useful surface is established, measure added geometry cost and
+inspect motion. Then solve curved shared closures/remove boundary fades before seamless
 whole-wall propagation. Moving/gameplay/package checks remain required for final delivery.
 Pale crests, outer-coast streaks, lighting/reflections, jetty/camp detail, broader performance,
 current playable package and final user review remain open. Public launcher still
