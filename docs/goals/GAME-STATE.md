@@ -22,7 +22,65 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 ridge-aligned outcrop.**
+**Current checkpoint / AAA-03 varied ridge-aligned group.**
+Continues verified checkpoint702d64bb. Original bulky-tree replacement is COMPLETE:
+589 originals replaced and233 improved plants retained; all822 plants remain exact.
+[Audit, actual comparisons and failure history](../audits/new-island/2026-09-17-varied-outcrop-group/README.md).
+
+Cage29 is saved/reopened from exact immediate parent28. Three more outcrops (1,2,5)
+have ridge-aligned edges, varied plane slopes and oblique ends. Existing28ledge3 stays.
+Source artifacts/islands/island_02/cliff-cage-v029/DriftwoodCove_CliffCage.blend
+SHA8adc6fa0e3af5aeecf290cad8b2a5cdb540584055b980d7711534c762860d82b.
+Immediate parent28 SHA9c30cf3616ed4c9e400b8947397abdfdd45936e30b5aedba7d8a8971be5512cc.
+04 has184300vertices/368082triangles (+12070/+24140);05 exact28 at312348triangles.
+Maximum extra displacement of original28 vertices0.454281m. All839 other objects and
+840 poses exact28;838 other objects exact canonical. Original28ledge3 vertices exact.
+
+Author1 caught7 original UV corners changed by BMesh interpolation (max5.72205e-6).
+Exact original parent-corner transfer fixed construction. Attempt2 saved/rendered, then
+join failed: external cap303faces instead of232, although cap vertices had not moved.
+Failed source/code/results/two viewed clays retained under attempt-2 (SHA8bbc7418...).
+Author3 explicitly excludes cap faces and their incident vertex ring from cuts and
+asserts cap preservation before saving. No guard was relaxed. Final822 roots, both
+232-face external caps,7853 shared faces/605 edges, exterior/UV and saved normals PASS.
+Minimum areas7.09958e-10/3.64670e-10m2; max source normal error0.070404degree.
+Finite intersection screen passes but tests0 nonadjacent candidate pairs and excludes
+adjacent/coplanar cases; no global nonintersection claim. Thin triangles need optimization.
+
+Nonmutating FBX conversion PASS. Native coordinates exact;552223 explicit flat faces/
+1656669 corners match saved normals, max0.383916degree under unchanged1degree guard.
+68 contacts (47distributed+21focused), maxerror0.00170185cm;7routes clear;822 plants/
+ground controls, jetty static contacts,529 home actors/1697 home packages PASS. These
+are editor checks, not moving jetty, played-arrival or headset-performance evidence.
+
+VISUAL DECISION: KEEP29 AS LOCAL CONSTRUCTION BASE, NOT production-ready cliff art.
+15 actual images reviewed: two failed-attempt clays,two final source clays,eight fresh
+native views and three separate previous28 views. Fresh native before is canonical
+V35/canopy26, not sourceparent28. Focus29 uses a new ledge2 camera; do not pair it with
+old focus28. New ledges have cleaner varied planes/ends, but several still form long
+dark slots against broad smooth faces. Whole lagoon remains visibly unfinished. Four
+outcrops now use the ridge method;15 original fragments remain. No unchanged rollout.
+
+Unsaved native trial restored exactly; six trial packages archived/removed; all2778
+original Content packages exact. Blender16040/source15 closed clean from canonical
+canopy26. Unreal1096/native8 closed normally; close-client ReadError paired with engine
+Exiting and empty final owner/listener inventory. No pending operation or engine owner.
+Canonical map/V35/canopy26,seven unrelated edits and both old launch selectors exact.
+Bulk source/audit/native content remains onD junctions; C space remains constrained.
+Prior strict package PASS stands; foreground startup readiness remains unanswered.
+No boot retry, launcher switch or final visual approval. Full NI-AAA ACTIVE.
+
+NEXT: start from29 and build one connected fractured rock group spanning ledge2 and
+faces immediately above/below it. Use a few asymmetric intersecting planes and broken
+recessed contacts to interrupt broad flat fields and continuous underside shadows.
+Retain ridge-aligned topology and explicit cap exclusion. Compare the same focus/detail/
+wide Unreal cameras early. Do not simply apply this profile to the other15 fragments,
+repeat smoothing-only experiments, or reset to a broad cage redesign. Preserve822 roots,
+shared/external closures,UVs,shore and navigation; optimize thin/redundant triangles before
+wider rollout. Whole environment coherence,water/shore/jetty finish,motion/performance,
+played arrival,current startup and user review remain open.
+
+**Previous checkpoint / AAA-03 ridge-aligned outcrop.**
 Previous db2c05c8 is verified PROGRESS. This pass diagnoses shading versus topology,
 saves qualified Cage28, and reviews15 actual images: five diagnostic clays, one saved
 clay, eight fresh native views and one separate previous26 detail. All822 approved
