@@ -1,0 +1,15 @@
+{
+  "result": "OUTER_WALL_CLIP_SCOPE_DEFECT_IDENTIFIED",
+  "bad_edges": 37,
+  "incidences": 4,
+  "example_inner_parents": [
+    8879,
+    9340
+  ],
+  "example_outer_parents": [
+    9129,
+    9590
+  ],
+  "cause": "Inner and outer walls share angular/z chart values. Eligibility used chart weight alone and therefore clipped unchanged outer faces toward the inner cage.",
+  "fix": "Require every clipped face vertex to be actually changed by the inner-wall deformation, in addition to full chart weight and cap exclusion. Use the same restriction for flat shading."
+}

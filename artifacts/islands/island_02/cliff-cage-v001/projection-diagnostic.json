@@ -1,0 +1,36 @@
+{
+  "result": "PHYSICAL_YZ_PROJECTION_NOT_INJECTIVE",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "original_wall_faces": 37072,
+      "stable_chart_signed_area_range": [
+        -4.551704023058943e-05,
+        0.09147964045249043
+      ],
+      "physical_yz_signed_area_range": [
+        -0.29331162571907043,
+        1.9758601188659668
+      ],
+      "changed_faces_tested": 31071,
+      "physical_projection_sign_reversals": 329,
+      "minimum_absolute_physical_double_area_m2": 6.953254342079163e-06
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "original_wall_faces": 37088,
+      "stable_chart_signed_area_range": [
+        -6.560603686819495e-05,
+        0.04922145515485921
+      ],
+      "physical_yz_signed_area_range": [
+        -1.9758601188659668,
+        5.15211296081543
+      ],
+      "changed_faces_tested": 31367,
+      "physical_projection_sign_reversals": 1112,
+      "minimum_absolute_physical_double_area_m2": 4.34432877227664e-06
+    }
+  ],
+  "decision": "Do not import. Evaluate shared 3D cage through monotone original angular/z chart and interpolate both final X and Y; do not preserve folded final Y projections. Preserve final original Z and untouched boundaries."
+}

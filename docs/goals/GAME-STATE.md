@@ -22,7 +22,37 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 finite ledge trial rejected; V35/c26 canonical.**
+**Current continuation / AAA-03 connected cage source; V35/c26 remains canonical.**
+Previous goal turn96822d0f is PROGRESS:74scoped files/27LFS objects verified. This turn
+uses sole Blender10436/controller aaa03-cliff-cage-source-1, now normally closed;
+fresh owner/listener inventory is empty. No Unreal session or scene mutation this turn.
+Read compact reference6 and actual canonical native detail. Cage1's final-Y/Z projection
+folds; Cage2's monotone original-column chart fixes visible slivers but leaves one corner
+crossing. Cage3 cuts the wall along explicit shared final-space cage edges. Fixed actual
+cap parameterization, cap reference coordinates, duplicate float32 points and accidental
+outer-wall cutter eligibility; failed receipts/cache remain archived, not hidden passes.
+Cage3 saved/reopened source6be245fcad931e1f3e1b00ac4976fa4026f05542dff1f2b3d4e29c097d1cf1cf.
+Two closed positive solids/165750triangles;7485 exact opposite cap faces/243 boundaryedges.
+External caps, originalZ, below3m,822plants,840poses and838otherobjects exact. Roots pass.
+Finite crossing screen has zero candidate nonadjacent pairs after exclusions; no global
+intersection theorem. Untouched35850/35559faces preserve geometry/UV/roles/smoothing.
+Parent UV interpolation error max0.000003391; full clipped-edge UV seam test is unrun.
+All six source clay images actually viewed. Cage3 removes folds and sawtooth edges but
+still shows a coarse triangular lattice and unfinished pilot transitions. Source foundation
+only, NOT final/reference-matching art.27exterior triangles below1e-7m² and actual shading
+normal outliers remain. No FBX export/native import/captures/motion/cost/gameplay claims.
+Next: condition near-coincident inserted crease points in a fresh revision, using recorded
+tiny-face/short-edge evidence and topology-aware local collapse/snap. Preserve original
+positions/protected shore/caps/roots; recheck manifoldness/winding, planes/normals, UVs,
+shared closure and persistence. Keep monotone chart and exact creases. Plain native base
+comparison follows conditioning; then develop fractured masses and unequal connected
+bedding, replacing conspicuous triangular facets. Do not resume rejected shelf masks.
+Canonical mapcc4247d.../V35/c26, both public selectors and seven unrelated edits unchanged.
+Strict current review-package verification PASS; foreground startup readiness still pending.
+Automatic goal continuation is not readiness. FullNI-AAA and played delivery remain open.
+[Connected cage evidence and next action](../audits/new-island/2026-09-16-connected-cliff-cage/README.md).
+
+**Previous continuation / AAA-03 finite ledge trial rejected; V35/c26 canonical.**
 Previous goal turn dbe19fe2 is PROGRESS: 107 scoped files / 37 LFS paths / 36 objects verified.
 All 822 approved plants / 21 prototypes remain unchanged. Do not restart tree replacement.
 Canonical V35/c26 map remains cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1.

@@ -1,0 +1,64 @@
+{
+  "result": "SOURCE_EXTERIOR_AND_UV_PROVENANCE_REVIEW",
+  "source_sha256": "6be245fcad931e1f3e1b00ac4976fa4026f05542dff1f2b3d4e29c097d1cf1cf",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "untouched_face_geometry_uv_roles_smoothing_exact": 35850,
+      "uv_parent_interpolation_max_error": 3.3901548590620223e-06,
+      "uv_parent_interpolation_error_percentiles": [
+        0.0,
+        1.272785445927127e-07,
+        9.711320628724822e-07,
+        3.3901548590620223e-06
+      ],
+      "faces_below1e7_square_metres": 15,
+      "tiny_faces": [
+        4337,
+        6329,
+        6332,
+        9525,
+        11874,
+        11877,
+        24095,
+        33125,
+        33128,
+        49631,
+        50173,
+        50176,
+        51180,
+        51183,
+        51189
+      ],
+      "minimum_area_m2": 4.008427009498243e-10
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "untouched_face_geometry_uv_roles_smoothing_exact": 35559,
+      "uv_parent_interpolation_max_error": 3.17458406584592e-06,
+      "uv_parent_interpolation_error_percentiles": [
+        0.0,
+        1.1194512383738697e-07,
+        8.96149565221549e-07,
+        3.17458406584592e-06
+      ],
+      "faces_below1e7_square_metres": 12,
+      "tiny_faces": [
+        6258,
+        39446,
+        39449,
+        45932,
+        46433,
+        51455,
+        59139,
+        59164,
+        60598,
+        61069,
+        61570,
+        61573
+      ],
+      "minimum_area_m2": 2.5031558309173144e-08
+    }
+  ],
+  "scope": "Untouched outer/top/low faces are exact. UV error includes float32 reference-position quantization; common reconstructed caps are excluded. Tiny faces and normal outliers still require conditioning before native import."
+}
