@@ -1,0 +1,107 @@
+{
+  "result": "NATIVE_FOUNDATION_VERIFIED_TRIANGULAR_DESIGN_REJECTED_FOR_GAME",
+  "source_sha256": "5c2c4dd518b4420b04c19b322a5de4ad671a8b72553c7b6403d3bb9b55e6dba1",
+  "native_source_geometry_exact": true,
+  "selected_flat_normals": [
+    {
+      "result": "EXPORTED_FLAT_NORMALS_NATIVE_PASS",
+      "matched_triangles": 31193,
+      "matched_corners": 93579,
+      "maximum_angle_degrees": 0.33218025649461946,
+      "threshold_degrees": 1.0,
+      "above_half_degree": [],
+      "scope": "Every explicitly corrected source face corner against native LOD0 imported normal; no claim about other faces or final visual quality."
+    },
+    {
+      "result": "EXPORTED_FLAT_NORMALS_NATIVE_PASS",
+      "matched_triangles": 30399,
+      "matched_corners": 91197,
+      "maximum_angle_degrees": 0.35435466410568217,
+      "threshold_degrees": 1.0,
+      "above_half_degree": [],
+      "scope": "Every explicitly corrected source face corner against native LOD0 imported normal; no claim about other faces or final visual quality."
+    }
+  ],
+  "contacts": 48,
+  "maximum_contact_error_cm": 0.0018136641884125403,
+  "routes": 7,
+  "images": [
+    {
+      "phase": "before-lit",
+      "view": "detail",
+      "file": "before-lit-detail.png",
+      "sha256": "e4cb71af2750a4afcaeba29fdbcb29069f31558d3a3caccfe5070f27c3f99d77",
+      "actually_viewed": true
+    },
+    {
+      "phase": "before-lit",
+      "view": "wide",
+      "file": "before-lit-wide.png",
+      "sha256": "8a8fd0041e3930058bc1a08a4009f788000f23734bbbe72630bae185270686fd",
+      "actually_viewed": true
+    },
+    {
+      "phase": "after-lit",
+      "view": "detail",
+      "file": "after-lit-detail.png",
+      "sha256": "faf2c6104e42664c2d9fb18d7799ff3dd01084958c1152e673ccd90c491f67f3",
+      "actually_viewed": true
+    },
+    {
+      "phase": "after-lit",
+      "view": "wide",
+      "file": "after-lit-wide.png",
+      "sha256": "a41612ba25fe134cfa4a253cc8b4c420086abfe0c639bcef8992fa74140268e6",
+      "actually_viewed": true
+    },
+    {
+      "phase": "after-lit",
+      "view": "join",
+      "file": "after-lit-join.png",
+      "sha256": "d6ca47293b64295f42d590194f1fb1065c7b975a3bd320b7ded36dc80c1cf945",
+      "actually_viewed": true
+    },
+    {
+      "phase": "before-plain",
+      "view": "detail",
+      "file": "before-plain-detail.png",
+      "sha256": "2b8c8cb18be0473a5b9775f647a8342f921a91c05c38cc2ebd14818a5e188b16",
+      "actually_viewed": true
+    },
+    {
+      "phase": "before-plain",
+      "view": "wide",
+      "file": "before-plain-wide.png",
+      "sha256": "8e12d2cc9e16be144acac320a974933ed3799ad676ac6491266a90591e4e8272",
+      "actually_viewed": true
+    },
+    {
+      "phase": "after-plain",
+      "view": "detail",
+      "file": "after-plain-detail.png",
+      "sha256": "593db93a1814842599612cb6153995e773010967fde535087473dee25784410e",
+      "actually_viewed": true
+    },
+    {
+      "phase": "after-plain",
+      "view": "wide",
+      "file": "after-plain-wide.png",
+      "sha256": "74a8455f2738733b20b7c536a21d67f0444cefdf675bd5785e4f5a28ad3b2431",
+      "actually_viewed": true
+    }
+  ],
+  "retained_in_game": false,
+  "motion_run": false,
+  "cost_run": false,
+  "played_arrival_run": false,
+  "full_AAA_complete": false,
+  "observations": [
+    "Matched lit detail removes small cubic steps but exposes very large triangular planes and a diagonal lattice.",
+    "Matched whole-lagoon view still shows the changed patch as a distinct under-detailed zone. Untouched margins remain conspicuous.",
+    "Close shared-join image shows no obvious open crack at this view. One still does not establish motion or all-angle continuity.",
+    "The plain white material is bright and masks fine tonal differences; it still clearly exposes the triangular layout. It also replaces shoreline masking, so the white lower fringe is not a retained water result.",
+    "All 38 actually used paired control cells have a designed diagonal crease above one degree (median14.995/max43.506degrees). This is geometry, not incorrect imported normals.",
+    "Reference compact photo6 requires geological panels, unequal connected bedding, fractured masses and weathering; the current triangular control layout is only a technical foundation."
+  ],
+  "next_action": "Replace independent vertex jitter/depth noise with deliberately connected polygonal rock panels. Triangulate coplanarly within each intended broad panel, retaining creases only along planned geological boundaries. Inspect a cheap source clay proof before full refinement/export; then add unequal connected bedding and broken joints. Preserve the fixed chart, crease clipping, conditioning, explicit normals, source/native matching and gameplay guards. Do not repeat the rejected shelf-mask tuning."
+}

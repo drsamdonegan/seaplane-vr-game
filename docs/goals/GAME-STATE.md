@@ -22,35 +22,46 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 connected cage source; V35/c26 remains canonical.**
-Previous goal turn96822d0f is PROGRESS:74scoped files/27LFS objects verified. This turn
-uses sole Blender10436/controller aaa03-cliff-cage-source-1, now normally closed;
-fresh owner/listener inventory is empty. No Unreal session or scene mutation this turn.
-Read compact reference6 and actual canonical native detail. Cage1's final-Y/Z projection
-folds; Cage2's monotone original-column chart fixes visible slivers but leaves one corner
-crossing. Cage3 cuts the wall along explicit shared final-space cage edges. Fixed actual
-cap parameterization, cap reference coordinates, duplicate float32 points and accidental
-outer-wall cutter eligibility; failed receipts/cache remain archived, not hidden passes.
-Cage3 saved/reopened source6be245fcad931e1f3e1b00ac4976fa4026f05542dff1f2b3d4e29c097d1cf1cf.
-Two closed positive solids/165750triangles;7485 exact opposite cap faces/243 boundaryedges.
-External caps, originalZ, below3m,822plants,840poses and838otherobjects exact. Roots pass.
-Finite crossing screen has zero candidate nonadjacent pairs after exclusions; no global
-intersection theorem. Untouched35850/35559faces preserve geometry/UV/roles/smoothing.
-Parent UV interpolation error max0.000003391; full clipped-edge UV seam test is unrun.
-All six source clay images actually viewed. Cage3 removes folds and sawtooth edges but
-still shows a coarse triangular lattice and unfinished pilot transitions. Source foundation
-only, NOT final/reference-matching art.27exterior triangles below1e-7m² and actual shading
-normal outliers remain. No FBX export/native import/captures/motion/cost/gameplay claims.
-Next: condition near-coincident inserted crease points in a fresh revision, using recorded
-tiny-face/short-edge evidence and topology-aware local collapse/snap. Preserve original
-positions/protected shore/caps/roots; recheck manifoldness/winding, planes/normals, UVs,
-shared closure and persistence. Keep monotone chart and exact creases. Plain native base
-comparison follows conditioning; then develop fractured masses and unequal connected
-bedding, replacing conspicuous triangular facets. Do not resume rejected shelf masks.
-Canonical mapcc4247d.../V35/c26, both public selectors and seven unrelated edits unchanged.
-Strict current review-package verification PASS; foreground startup readiness still pending.
-Automatic goal continuation is not readiness. FullNI-AAA and played delivery remain open.
-[Connected cage evidence and next action](../audits/new-island/2026-09-16-connected-cliff-cage/README.md).
+**Current continuation / AAA-03 conditioned cage source/native foundation; V35/c26 canonical.**
+Previous goal turn 8927c390 is PROGRESS: 127 scoped files, 33 LFS paths/24 objects verified.
+All 822 approved plants/21 prototypes remain replaced and exact. Do not restart tree work.
+Cage 4 performs 27 eligible inserted-edge collapses under 0.5 mm, removes 54 triangles, preserves
+all vertex positions and the existing UV seam sets. Six tiny protected exterior faces remain,
+minimum 4.33e-8 m²; no zero-area triangles. Cage 5 preserves that geometry and assigns explicit
+double-precision geometric normals only to changed flat inner faces; all other normals and
+sharp flags exact. Source saved/reopened 5c2c4dd518b4420b04c19b322a5de4ad671a8b72553c7b6403d3bb9b55e6dba1.
+165696 triangles, 7485 identical opposite cap faces, 243 paired boundary edges. External caps,
+original Z/below 3 m, 822 plants, 840 poses and 838 others exact; roots and join pass. Finite screening
+finds zero candidate crossings after exclusions, not a global theorem. Max parent UV error
+0.000193287 records collapsed coordinates; the conditioning seam test compares Cage 3 to 4,
+not a newly run full original-to-clipped seam proof. Two FBX and 48 contact rays exported.
+Blender 23324/controller aaa03-cliff-cage-source-2 closed cleanly before Unreal 17460/controller
+aaa03-cliff-cage-native-1. Fresh discovery, INSPECT, IMPORT, APPLY, CHECK pass. Exact native
+positions/full triangle fingerprints; all 184776 selected corners match exported normals
+within 0.355 degrees. 48 contact rays max 0.001813664 cm; seven routes,
+static jetty, 529 home actors/1697 protected packages pass. Editor water_valid=false is not
+dynamic water acceptance. No C++/Blueprint changes. Existing Engine CustomDepthWorldUnits
+D3D11 SM5 X8000 debug-material compile failure recurs; no successful-compile claim.
+All nine actual Unreal images viewed: eight matched lit/plain detail/lagoon images plus
+one close shared join. Source defects are repaired, but large triangular facets and unfinished
+margins remain conspicuous. Plain white material limits fine tones and changes shore masking.
+No obvious open join in inspected still; no motion/all-angle acceptance. All 38 actually used
+control-cell pairs have designed diagonal creases above 1 degree (median 14.995/max 43.506).
+This is authored shape, not import-normal loss. NATIVE_FOUNDATION_ONLY; no art rollout.
+Next: replace independently jittered triangular control vertices with connected polygonal
+geological panels. Internal panel triangulation must be coplanar; only intended mass/bed/
+fracture boundaries form major creases. Inspect a cheap source clay proof before full
+refinement/native import, then unequal connected bedding and broken joints. Keep corrected
+chart/clipping/conditioning/normals and all plant/shore/cap/gameplay guards. Do not repeat
+rejected shelf masks or relabel the coarse triangular base as final reference-matching art.
+Both plain previews and full world restored exactly. Six new trial packages hash-archived
+outside Content and removed through Unreal MCP after referencer checks. All 2778 original
+packages exact; canonical map cc4247d.../V35/c26 unchanged. Both owners closed normally;
+close HTTP ReadError resolved by clean receipt/LogExit; fresh owners/listeners empty.
+Seven unrelated tracked edits and both selectors exact. Strict complete current review
+package source/cooked/staged/archive check PASS. Startup readiness still pending; automatic
+continuation is not readiness. No new motion/cost/gameplay/AAA approval; full NI-AAA active.
+[Conditioned cage native comparison and next action](../audits/new-island/2026-09-16-conditioned-cage-native/README.md).
 
 **Previous continuation / AAA-03 finite ledge trial rejected; V35/c26 canonical.**
 Previous goal turn dbe19fe2 is PROGRESS: 107 scoped files / 37 LFS paths / 36 objects verified.
