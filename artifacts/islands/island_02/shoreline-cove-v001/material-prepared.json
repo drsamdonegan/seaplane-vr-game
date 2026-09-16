@@ -1,0 +1,31 @@
+{
+  "proofs": {
+    "Limestone": {
+      "old_graph": "b37e01a7a87c3663940c9ef3e0d9c08f03e594510df3b30dc6095c8396f77a2b",
+      "new_graph": "284dea335086b68a665f7c8dd1251e21fe791d14124782fda05e88219d5a2b80",
+      "changed_custom_nodes": 1,
+      "all_other_graph_fields_exact": true,
+      "compile_errors": [],
+      "pixel_instructions": 2087,
+      "samplers": 11
+    },
+    "Sediment": {
+      "old_graph": "50b590ed5191a8633ddfbc94298daee855adef7c7becb40f847daf4fbc693129",
+      "new_graph": "f84df4255368de529ae565effe538c0b66da7d0e7f06bb1dab86ebb9102873a6",
+      "changed_custom_nodes": 1,
+      "all_other_graph_fields_exact": true,
+      "compile_errors": [],
+      "pixel_instructions": 1997,
+      "samplers": 16
+    }
+  },
+  "packages": {
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/MI_Limestone.uasset": "25054371003888e85fb48baa08d21c7db0d045d205800ce97865b7a040154b39",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/MI_Sediment.uasset": "c7482ad442f9a86d6349e3a2834a733eec09d7635d3c5a11ad590bb2d88341f9",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/M_Limestone.uasset": "1ef499c07c317afe18e8c6d45cdde86c17bd8a708b5eee0ec08f1b045d75eda2",
+    "SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V1/M_Sediment.uasset": "78a6873b22f9ec19363eaf5c9fb50d115ab8333eaf1bdc4018c879ae3ec0a0dc"
+  },
+  "old_field": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat2 w=P.xy-float2(234000,312000);\nfloat2 local=float2(.8*w.x-.6*w.y,.6*w.x+.8*w.y);\nfloat2 delta=local-float2(0,16116);\nfloat angle=atan2(delta.y,delta.x)*57.2957795131;\nfloat area=smoothstep(-7.5,-3,angle)*(1-smoothstep(25.5,29.5,angle))*(1-smoothstep(7000,8000,length(delta)));\nfloat noise=field.n(local/245)*.7+field.n(local/71)*.3;\nfloat d=-P.z;\nfloat upper=smoothstep(25+noise*30,105+noise*25,d);\nfloat lower=1-smoothstep(260+noise*50,480+noise*80,d);\nreturn area*upper*lower;\n",
+  "new_field": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat2 w=P.xy-float2(234000,312000);\nfloat2 local=float2(.8*w.x-.6*w.y,.6*w.x+.8*w.y);\nfloat2 delta=local-float2(0,16116);\nfloat angle=atan2(delta.y,delta.x)*57.2957795131;\nfloat area=(1-smoothstep(9000,11000,length(delta)))*smoothstep(11000,12500,local.y);\nfloat noise=field.n(local/245)*.7+field.n(local/71)*.3;\nfloat d=-P.z;\nfloat upper=smoothstep(5+noise*3,25+noise*10,d);\nfloat lower=1-smoothstep(800+noise*50,1100+noise*80,d);\nreturn area*upper*lower;\n",
+  "retained": false
+}

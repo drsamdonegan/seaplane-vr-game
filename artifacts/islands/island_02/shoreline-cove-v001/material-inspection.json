@@ -1,0 +1,492 @@
+{
+  "facts": {
+    "Limestone": {
+      "instance": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Limestone.MI_Limestone",
+      "parent": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/M_Limestone.M_Limestone",
+      "signature": "b37e01a7a87c3663940c9ef3e0d9c08f03e594510df3b30dc6095c8396f77a2b",
+      "field_node": "MaterialExpressionCustom_91",
+      "parameters": {
+        "scalar": {},
+        "vector": {},
+        "texture": {}
+      }
+    },
+    "Sediment": {
+      "instance": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Sediment.MI_Sediment",
+      "parent": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/M_Sediment.M_Sediment",
+      "signature": "50b590ed5191a8633ddfbc94298daee855adef7c7becb40f847daf4fbc693129",
+      "field_node": "MaterialExpressionCustom_14",
+      "parameters": {
+        "scalar": {
+          "SandWorldScale": 0.004999999888241291,
+          "SandOne": 1.0,
+          "SandBrightness": 2.799999952316284,
+          "SandCavityAmount": 0.8500000238418579,
+          "SandCavityCurve": 1.600000023841858,
+          "SandZSSandAbsorbDepth": -1.0,
+          "SandAbsorbDepth": 160.0,
+          "SandZSSandDeepDepth": -1.0,
+          "SandDeepDepth": 850.0,
+          "SandDeepCurve": 1.2999999523162842,
+          "SandNormalStrength": 1.0,
+          "SandRoughScale": 0.8999999761581421,
+          "SandSpecular": 0.15000000596046448,
+          "CoastWetTop": 80.0,
+          "CoastWetFade": 70.0,
+          "CoastWetBrightness": 0.550000011920929,
+          "CoastDryRoughness": 0.9200000166893005,
+          "CoastWetRoughness": 0.47999998927116394,
+          "CoastNormalStrength": 0.5,
+          "CoastRootRadius": 700.0,
+          "CoastRootFade": 500.0,
+          "CoastRootCover": 1.0,
+          "SandDesaturation": 0.75
+        },
+        "vector": {
+          "SandTint": [
+            1.0399999618530273,
+            1.0199999809265137,
+            0.9599999785423279,
+            1.0
+          ],
+          "SandAbsorbColor": [
+            0.014999999664723873,
+            0.47999998927116394,
+            0.3400000035762787,
+            1.0
+          ],
+          "SandDeepColor": [
+            0.0020000000949949026,
+            0.017999999225139618,
+            0.03400000184774399,
+            1.0
+          ]
+        },
+        "texture": {
+          "SandBase": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/T_ShoreSand_Base.T_ShoreSand_Base",
+          "SandNrm": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/T_ShoreSand_Normal.T_ShoreSand_Normal"
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_362",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_362.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_362",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_362.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_362",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_362.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_363",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_363.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_363",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_363.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_363",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_363.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_364",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_364.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_364",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_364.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_364",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_364.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_365",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_365.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Limestone.MI_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_365",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_365.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Sediment.MI_Sediment"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_365",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_365.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Sediment.MI_Sediment"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_366",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_366.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Limestone.MI_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_366",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_366.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Sediment.MI_Sediment"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_366",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_366.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreTransition_V1/MI_Sediment.MI_Sediment"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_367",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_367.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_367",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_367.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_367",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_367.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_368",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_368.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_368",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_368.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_368",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_368.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_369",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_369.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_369",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_369.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_369",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_369.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_370",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_370.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_370",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_370.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_370",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_370.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_371",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_371.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_371",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_371.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_371",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_371.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_372",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_372.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_372",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_372.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_372",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_372.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_373",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_373.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_373",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_373.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_373",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_373.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_374",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_374.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_374",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_374.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_374",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_374.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_375",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_375.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_375",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_375.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_375",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_375.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_376",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_376.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_376",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_376.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_376",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_376.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_377",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_377.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_377",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_377.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_377",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_377.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_378",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_378.StaticMeshComponent0",
+      "slot": 0,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_379",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_379.StaticMeshComponent0",
+      "slot": 0,
+      "role": "rock",
+      "kind": "Limestone",
+      "old": "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_Limestone.MI_Island02_Limestone"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_379",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_379.StaticMeshComponent0",
+      "slot": 1,
+      "role": "sand",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_379",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_379.StaticMeshComponent0",
+      "slot": 3,
+      "role": "seabed",
+      "kind": "Sediment",
+      "old": "/Game/SeaplaneVR/Islands/Island02/ShoreDetail_V1/MI_ShoreSand.MI_ShoreSand"
+    }
+  ],
+  "old_field": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat2 w=P.xy-float2(234000,312000);\nfloat2 local=float2(.8*w.x-.6*w.y,.6*w.x+.8*w.y);\nfloat2 delta=local-float2(0,16116);\nfloat angle=atan2(delta.y,delta.x)*57.2957795131;\nfloat area=smoothstep(-7.5,-3,angle)*(1-smoothstep(25.5,29.5,angle))*(1-smoothstep(7000,8000,length(delta)));\nfloat noise=field.n(local/245)*.7+field.n(local/71)*.3;\nfloat d=-P.z;\nfloat upper=smoothstep(25+noise*30,105+noise*25,d);\nfloat lower=1-smoothstep(260+noise*50,480+noise*80,d);\nreturn area*upper*lower;\n",
+  "new_field": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat2 w=P.xy-float2(234000,312000);\nfloat2 local=float2(.8*w.x-.6*w.y,.6*w.x+.8*w.y);\nfloat2 delta=local-float2(0,16116);\nfloat angle=atan2(delta.y,delta.x)*57.2957795131;\nfloat area=(1-smoothstep(9000,11000,length(delta)))*smoothstep(11000,12500,local.y);\nfloat noise=field.n(local/245)*.7+field.n(local/71)*.3;\nfloat d=-P.z;\nfloat upper=smoothstep(5+noise*3,25+noise*10,d);\nfloat lower=1-smoothstep(800+noise*50,1100+noise*80,d);\nreturn area*upper*lower;\n"
+}

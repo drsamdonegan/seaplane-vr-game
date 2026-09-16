@@ -22,7 +22,52 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / wooded ground retained as SurfaceV9.**
+**Current continuation / compact beach and connected low shore visually qualified.**
+PROGRESS from1869ce24: qualified shoreline-cove-v001 geometry + matching depth +
+ShorelineCoveTransition_V2 in18actual native views. Canonical scene restored exactly.
+Do not restart the completed bulky-tree replacement: all822approved plants/21prototypes
+and840source poses remain exact. No new species or tree material edits.
+Complete source shoreline-cove-v001/DriftwoodCove_ShorelineCove.blend SHA
+ a936cbff06ae3ea2e8a3a94e293503f91f2f1c62b5101efd159b9d1ebdfd35ce
+saved/reopened.16meshes change only below10m; XY,arch,protected asymmetric beach and
+jetty attachment unchanged.18closed solids,9269sharedpositions,finite-crossing review,
+822rootchecks PASS.16FBXs and361first-hit contacts exported; native coordinates exact,
+contacts max0.00179932cm,7route sweeps clear,jetty/529homeactors/1697homepackages intact.
+Complete18mesh/1981118triangle depth PNG11e2166d5a7db2daff71453e431d652f3ab965446f50d58729d2f117064271be,
+arraysd1a7a24102d86ac5c88d29323431935c3e21d33e5d4e3ad0c445a1385e3de21a.
+Private water ShorelineCoveDepth_V1 graphcdbcb316...,parameters/settings unchanged.
+Geometry-only view improves beach extent but exposes angular underwater material joins.
+Hidden-water diagnostic confirms substrate boundary. The first broad blend removes it
+but exposes repeated mineral texture in the basin centre; do NOT retain Transition_V1.
+Qualified Transition_V2 follows actual toe with degree5 radial fit (2305guides,max1.707m
+error),full blend6m inward andzero20m inward. It removes the angular patches without
+covering the deep centre.52rock/sand/seabed bindings only;one custom field differs per
+copied material,all other graph fields/parameters exact,dry output unchanged aboveZ0.
+V2graph limestone6c5c331d.../2131PS/11samplers;sediment4e14d458.../2039PS/16samplers;
+zero compile errors. Statistics are not frame timings. Native CHECKs preserve geometry,
+all822plants,jetty,water andhome after declared binding normalization.
+First source proposal stopped before mutation on obsolete radial cap selection; fixed
+using verified historical cap identities. JSON tuple/list scope comparison corrected,
+not a tolerance change. All attempts retained in DECISIONS and raw audit evidence.
+MaterialV2 restored FIRST,then matching depth,then terrain; full canonical world/map
+44979cc7a4d89646e0f89ff453a65d1c0e23273641f5a79d31f1cadd6477ce50 exact. Canonical
+terrainV34/source0b9b3437...,c25/source2c8366d3...,SurfaceV9 remain unchanged.
+Blender2128 and Unreal6020 closed normally. Native close receipt precedes expected HTTP
+ReadError; fresh owners/8000/9876 listeners empty. No pending calls/previews/callbacks.
+Controllers aaa04-shore-cove-source-1 and aaa04-shore-cove-native-1,all large data onD.
+[18views and decision](../audits/new-island/2026-09-16-shoreline-cove/README.md).
+**Next:** reapply this exact qualified geometry/depth/Transition_V2 for finite movement
+and paired material-cost review, then integrate into the next available canonical
+terrain/canopy revisions and save/reopen/verify. Preserve SurfaceV9 ground coverage;
+all upper terrain/XY/plant roots are exact, so this does not require another ground-atlas
+redesign. Do not reauthor trees,repeat the rejected unconfined blend,or discard the
+shore improvement because other cliff defects remain. Existing thin/regular strata,
+pale exposed crest forms,outer-coast vertical streaks,lighting/reflections,jetty/camp,
+performance and final delivery remain open. Local reflection capture not rebuilt here.
+No motion/headset/frame-time/current-package/finalAAA approval claim. Publiclauncher
+still lagoon-ripples1-1. Seven unrelated dirty files untouched. FullAAA stays active.
+
+**Previous continuation / wooded ground retained as SurfaceV9.**
 Previous goal turn4215e75 is PROGRESS: canonicalV34/c25/map7dc203c... saved/reopened,
 152scoped files/89LFS objects verified. Fresh state confirms seven unrelated dirty files
 only and no owners/listeners. Relevant compactrefs4/6 and retained aerial reinspected.
