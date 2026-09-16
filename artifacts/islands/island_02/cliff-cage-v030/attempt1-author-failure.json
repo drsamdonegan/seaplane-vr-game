@@ -1,0 +1,4 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v030\\author.py\", line 22, in run\n    d,smooth,report=runpy.run_path(str(H/'ridge-build.py'))['build']();name='SM_Island02_Sector_04';o=bpy.data.objects[name];old=o.data\n                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v030\\ridge-build.py\", line 69, in build\n    assert len(welds)<=200 and all(x['render_distance_m']<=2e-5 and x['reference_distance_m']<=6e-5 for x in welds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "records": []
+}

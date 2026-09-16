@@ -22,7 +22,69 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 varied ridge-aligned group.**
+**Current checkpoint / AAA-03 connected fracture group REJECTED visually.**
+Continues verified552a4f2b. Original bulky-tree replacement remains COMPLETE:
+589 originals replaced and233 improved plants retained; all822 plants remain exact.
+[Audit,13 actual comparisons and construction failures](../audits/new-island/2026-09-17-connected-fracture-group/README.md).
+
+VISUAL DECISION: REJECT30 as an art replacement. Actual Unreal focus/detail show
+box-like extrusions, triangular dark pockets and an oversized underside shadow.
+Wide lagoon shows the new dark cavity; old etched seams still cross the new shapes.
+This is technically qualified diagnostic evidence, not a new visual baseline.
+KEEP29 as the local art base; keep30's active-segment cutter as a construction tool.
+Production remains canonical V35/canopy26. No rollout or visual approval of30.
+
+Archived source30 saved/reopened SHA
+869dfcf3ed2c7a5ffbdb75cf4bac2b37c4ef3bd9b89db40080553cfd1b0354f7.
+Exact immediate parent29 SHA
+8adc6fa0e3af5aeecf290cad8b2a5cdb540584055b980d7711534c762860d82b.
+Three overlapping positive planar fields and one oblique recess replace old ledge2.
+Only04 changes relative29:189495vertices/378472triangles (+5195/+10390);05 exact29.
+Other839objects/840poses exact29;838otherobjects exact canonical. Original28ledge3
+retained. Maximum extra original29 vertex displacement1.150231m. Final78 inserted
+near-corner welds stay within20um rendered/60um reference and200 operations.
+
+Four failed author attempts preserved. Attempt1 stops at bounded-weld assertion,
+without diagnostics distinguishing count/distance. Attempt2 uses active intersection
+segments and passes geometry but one inserted triangle has0.193244degree normal error.
+Attempt3 isolated-normal encoding does not help. Attempt4 finds no valid diagonal
+rotation. Attempt5 moves the right upper fracture boundary21.00→20.95m, removes that
+intersection layout and passes original normal construction. Zero diagonal rotations;
+no rejected normal isolation in final source; no normal/area/weld guard relaxed.
+Source30 normal max0.070404degree; minareas7.09958e-10/3.64670e-10m2.822roots,shared
+7853faces/605edges,both232-face external caps,shore,exterior/UV and normals PASS.
+Finite intersection screen tests0 nonadjacent pairs and excludes adjacency/coplanar
+cases; no global nonintersection proof. Thin/redundant triangles remain unoptimized.
+
+Nonmutating export PASS. Native coordinates exact;561291flatfaces/1683873corners match
+source normals, max0.383916degree under1degree guard.74contacts (48distributed+26focused)
+pass, maxerror0.00170185cm. Two recess contacts use5cm total segments because longer
+normal segments hit opposite faces first; all attempted lengths/hits retained.
+7route sweeps,822plants/ground controls,jetty static contacts,529homeactors/1697home
+packages PASS. These editor checks are not played-arrival,moving-jetty or headset evidence.
+13 actual images: two source clays,eight fresh native pairs and three previous29 native
+views. Native cameras exact29; fresh before is canonical V35/canopy26,not source29.
+
+Native trial restored exactly; six temporary packages archived/removed; all2778 original
+Content packages exact. Blender19960/source16 closed clean from canonical canopy26.
+Unreal18420/native9 closed normally; close-client ReadError paired with engine Exiting
+and empty final owners/listeners. No pending operation. Canonical map/V35/canopy26,
+seven unrelated edits and both old launch selectors exact. Bulk files onD junctions;
+C has about43MB free. Prior strict package PASS stands. Startup readiness unanswered;
+no boot retry or launcher switch. Full NI-AAA ACTIVE.
+
+NEXT: start from29, NOT30. In the same bounded ledge2 area, replace the final wall
+surface with intersecting reference-led bedding planes, rather than adding positive
+envelopes on top of the old etched field. Sample the parent boundary for exact joins;
+remove the old ledge2 and stamped seams inside that local replacement. Use irregular
+broken ends and restrained recess depth, with30's active-segment cutter. Review the
+same native focus/detail/wide cameras early. Reject extruded boxes,triangular black
+pockets or continuous slots. Preserve822roots,caps,UV provenance,shore and navigation.
+Do not roll30 across the lagoon or return to smoothing-only experiments. Optimize
+redundant interior triangles before wider rollout. Whole environment,water/shore/jetty,
+lighting,motion/performance,current startup and user review remain open.
+
+**Previous checkpoint / AAA-03 varied ridge-aligned group.**
 Continues verified checkpoint702d64bb. Original bulky-tree replacement is COMPLETE:
 589 originals replaced and233 improved plants retained; all822 plants remain exact.
 [Audit, actual comparisons and failure history](../audits/new-island/2026-09-17-varied-outcrop-group/README.md).
