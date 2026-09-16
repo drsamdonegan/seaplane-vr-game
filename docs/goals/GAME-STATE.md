@@ -22,7 +22,53 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 adaptive edges and weathered beds; V35/c26 remains canonical.**
+**Current continuation / AAA-03 continuous erosion profiles; V35/c26 remains canonical.**
+Previous goal turn46446c57 is PROGRESS: conforming refinement removes most sawteeth,
+but twelve matched V5/V6 views establish persistent masonry from the rectangular-cell
+field.102scoped files/42LFSobjects verified. Fresh owners/listeners empty; seven unrelated
+tracked edits preserved. Reinspected compactref6 and V6detail. Newcliff-relief-v007
+replaces slab-cell union with continuous radial bed profiles, shared transition surfaces,
+broad fracture slopes and sparse finite joints/scars. No perimeter recess around every
+fragment. Stablechart/refinement/cap/plants/lowshore controls remain. Sole Blender16768/
+aaa03-cliff-relief-source-6 completed discovery/inspection/c26 open and V7author.
+Saved/reopened source2a7dd782f95990b2e946f46f4b35a90ed43434855be5452757c0abf0d41f813f.
+Added36291vertices/72582triangles;208294total across the two solids. Source/root/finite
+crossing checks and twoFBX/48contact exports pass. All822plants/840poses/9269shared
+positions and cap/lowshore exact. Blender16768 closed normally. Initial Unreal launch
+guard correctly stopped while Blender was exiting; fresh readback confirmed no owners/
+listeners and no editor launch, then controller aaa03-cliff-relief-native-7 launched.
+Unreal11216/controller aaa03-cliff-relief-native-7 passed INSPECT/IMPORT/APPLY/CHECK,
+48contacts/routes/822roots/jetty/home. Six actual matched native views show the masonry
+grid removed, but broad faces are too smooth and several long shelf-like ledges remain.
+V7 is a connected base study, not a retained final surface. Full world/map restored;
+normal close receipt/LogExit and empty owners/listeners verified before source handoff.
+Read the existing scan-suitability audit: low scans stretched upright and overlapping
+sheets already failed; do not repeat them. New V8 adds finite irregular convex fracture
+planes directly into V7's connected strata, breaking ledges across several beds without
+detached cladding. Blender18860/controller aaa03-cliff-relief-source-7 saved/reopened
+source4ce1ce1cbee449f6f53c195a5484ba429635f752620f18303e6e4d70cd6cc45c.
+Added43215vertices/86430triangles;222142total across two closed solids. Source roots/
+finite crossings/UV/shared controls pass; twoFBXs/48contacts exported. All822plants/
+840poses/capperimeters/lowshore exact.180finite cuts affect23.18%of field samples
+over2cm (before source fades/composition, not pixel coverage). Blender closed normally.
+Unreal16484/controller aaa03-cliff-relief-native-8 completed discovery/INSPECT/IMPORT/
+APPLY/CHECK and six fresh matched views. Exact source/native correspondence,48contacts
+(maximum0.000721cm),7routes,822plants/roots,jetty and protected home pass. Actual V8
+detail/flank/wide show some shorter angled cuts, but broad smooth faces and long shelf
+edges remain dominant. Neither V7 nor V8 is retained: REVISE_CONTINUOUS_BED_EXPOSURE.
+Paired field diagnostic samples23bed transitions over65m: longest strong relief-jump
+run decreases27.60to17.05m, but66.62%of V7strong transition samples remain unchanged
+within2cm. This is pre-composition/fade field evidence, not visible lengths or art
+acceptance. Sparse cuts do not change the dominant full-chart bedding exposure model.
+Both trials restored the entire canonical world/map exactly; both editors closed
+normally with clean receipts/LogExit. Fresh owners/listeners empty. Expected close
+transport disconnect independently verified, not retried. No preview/callback/tool
+remains. Twelve new saved unbound trial packages; existing package bytes preserved.
+All822approved replacement plants remain complete and exact. No new motion/performance/
+gameplay/package/user-visual acceptance. Full NI-AAA active.
+[Twelve matched views and fracture/exposure diagnosis](../audits/new-island/2026-09-16-continuous-strata/README.md).
+
+**Previous continuation / AAA-03 adaptive edges and weathered beds; V35/c26 remains canonical.**
 Previous goal turn2cf14a0b is PROGRESS: V3/V4 native normal comparison and numerical
 sampling evidence changed the next action;96scoped files/35LFS objects verified.
 Fresh owners/listeners empty; seven unrelated tracked edits preserved. Reinspected
@@ -169,10 +215,13 @@ and independently verified. A status filename collision stopped before any MCP c
 Source, saved assets, measured cost, motion samples and reopened comparisons are retained
 in the [shoreline audit](../audits/new-island/2026-09-16-shoreline-retained/README.md).
 **Next:** continue AAA-03 from canonical V35/c26 with the proven stable chart and
-conforming adaptive refinement in cliff-relief-v005/v006. Replace the minimum-of-
-rectangular-slabs field, rather than tuning its noise or smoothing normals again.
-Prototype larger fractured rock masses with discontinuous bedding and selective
-joints; leave connected rock between ledges instead of full-width gaps at every course.
+conforming adaptive refinement. V7/V8 remove masonry but retain broad smooth shelves;
+replace globally continuous bed exposure with fracture-bounded outcrop regions.
+Author several larger tilted faces spanning beds, terminating/tapering individual
+ledges at fractures with irregular partial exposures between them. Preserve connected
+rock; do not return to rectangular recessed cell borders or repeat random cut/noise
+increases. The V8 field diagnostic establishes that two-thirds of strong V7transition
+samples remain nearly unchanged despite180cuts; first change that exposure hierarchy.
 Judge detail/flank/wide against compactref6/original2 before broader rollout. Keep
 exact cap perimeters/plants/lowshore for the pilot; verify closed winding,UVcontinuity,
 finite crossings,roots and exact source/native contacts. Native section-count checks

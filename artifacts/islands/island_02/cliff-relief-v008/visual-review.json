@@ -1,0 +1,529 @@
+{
+  "reviewed_all_images": true,
+  "retained": false,
+  "full_AAA_complete": false,
+  "decision": "REVISE_CONTINUOUS_BED_EXPOSURE",
+  "summary": "V7 removes the rectangular masonry pattern and most triangular teeth, but creates broad smooth faces with long shelf edges. V8's finite fracture cuts interrupt some of those edges; in the actual matched views they remain small accents on the same dominant smooth shelves. Neither pilot is ready for production. Canonical V35/c26 remains saved and intact.",
+  "findings": [
+    "Twelve fresh native images were inspected: detail, water-height flank and whole lagoon, before and after each trial. Lighting, materials and camera definitions match; animated water differs.",
+    "V7's connected radial strata improve the former block-grid defect. The close view nevertheless shows extensive smooth sloping areas and dark, long horizontal gaps; the water-height and wide views still read as continuous shelves.",
+    "V8 adds some visible short angled cuts and interrupts several ledges compared with V7. The change is modest at lagoon distance and does not establish the irregular, fractured limestone masses and varied exposures in compact reference6 and original2.",
+    "Unmodified perimeter strips and the transition to untouched neighbouring sectors remain conspicuous. Exact cap preservation is a pilot constraint; it is not a finished whole-wall join.",
+    "The paired source-field diagnostic samples 23 bed transitions along a65m interval. V8 reduces the longest sampled relief-jump run from27.60m to17.05m, but66.62%of V7's strong transition samples remain unchanged within2cm. These are field measurements before composition/fades, not visible ledge lengths or an art score.",
+    "The new cuts therefore have a measurable effect, but sparse clipping of a full-chart bed model leaves the dominant exposure pattern intact. Another increase in random cut count or surface noise would not address how beds terminate and fracture into larger masses.",
+    "Source and native checks pass for both pilots: two closed solids, unchanged822approved plants,48contacts,7routes, jetty and home preservation. These checks do not override the visible defects. Both temporary worlds were restored exactly and both editors closed normally."
+  ],
+  "limits": "No production geometry was promoted. The twelve saved trial packages are unbound. Maximum sampled edge error is approximately6.025cm, not a global bound or a2cm pass. No new motion, performance, gameplay, package, headset or user visual acceptance is claimed. Earlier tree replacement remains complete; the full NI-AAA environment goal remains active.",
+  "next_action": "Continue AAA-03 from canonical V35/c26. Keep the stable pre-composition chart and conforming refinement, but replace globally continuous exposure of every bed with a hierarchy of fracture-bounded outcrop regions. Author a few larger, tilted faces spanning several beds; terminate or taper individual ledges at those fractures, with irregular partial bedding exposures between them. Preserve connected rock rather than recessed borders around a rectangular cell grid; do not simply enlarge smooth hexagonal cuts or add noise. First compare a two-sector pilot at the existing detail/flank/wide cameras against compactref6/original2. Preserve plants, Z, low shore and cap perimeters for that pilot, then verify source/native contacts and closed winding. Only after visual improvement, qualify cost/motion and solve curved shared closures and boundary fades for seamless full-wall propagation.",
+  "sources": {
+    "7": {
+      "sha256": "2a7dd782f95990b2e946f46f4b35a90ed43434855be5452757c0abf0d41f813f",
+      "triangles": 208294,
+      "added_vertices": 36291,
+      "maximum_displacement_m": 2.7128984928131104,
+      "final_maximum_sample_error_m": 0.06024930997564837
+    },
+    "8": {
+      "sha256": "4ce1ce1cbee449f6f53c195a5484ba429635f752620f18303e6e4d70cd6cc45c",
+      "triangles": 222142,
+      "added_vertices": 43215,
+      "maximum_displacement_m": 2.843254566192627,
+      "final_maximum_sample_error_m": 0.06024930997564837
+    }
+  },
+  "checks": {
+    "7": {
+      "shore_contacts": 48,
+      "maximum_shore_contact_error_cm": 0.001113497268349414,
+      "route_sweeps": 7,
+      "plant_changes": 0,
+      "preservation": {
+        "home_actors": 529,
+        "unchanged_home_packages": 1697,
+        "destination_actors": 41
+      }
+    },
+    "8": {
+      "shore_contacts": 48,
+      "maximum_shore_contact_error_cm": 0.000720834818648556,
+      "route_sweeps": 7,
+      "plant_changes": 0,
+      "preservation": {
+        "home_actors": 529,
+        "unchanged_home_packages": 1697,
+        "destination_actors": 41
+      }
+    }
+  },
+  "images": [
+    {
+      "label": "v7-before-detail",
+      "run": "aaa03-relief7-before-detail-1",
+      "sha256": "5366e21389bf3277dfb61b3c59266a4771b03e765b29933c56093f6aa939f1ae",
+      "camera": {
+        "position": [
+          30,
+          174,
+          10
+        ],
+        "target": [
+          55,
+          189,
+          21
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v7-before-flank",
+      "run": "aaa03-relief7-before-flank-1",
+      "sha256": "069da90d23e66b31f0af7329071361ede04850b9a561ff2f0b4d8d8c470c5e4e",
+      "camera": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v7-before-wide",
+      "run": "aaa03-relief7-before-wide-1",
+      "sha256": "49ff41f6cbdf9973ab9eb98b87382362b40bc1e689c3080ec486dc220de3105f",
+      "camera": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v7-after-detail",
+      "run": "aaa03-relief7-after-detail-1",
+      "sha256": "2d4e14d3ac8810c7250dd7b85967f0f17c31ec8a184fb32e0177e56a1fcca204",
+      "camera": {
+        "position": [
+          30,
+          174,
+          10
+        ],
+        "target": [
+          55,
+          189,
+          21
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v7-after-flank",
+      "run": "aaa03-relief7-after-flank-1",
+      "sha256": "30a8ee2ffa19dee0b4b8c703170e0a5ef22538f43366202a83b5181da1435ef4",
+      "camera": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v7-after-wide",
+      "run": "aaa03-relief7-after-wide-1",
+      "sha256": "ec08a563572a001f2e00f7035a0d4a2224587c055d891268447051e7ad204794",
+      "camera": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v8-before-detail",
+      "run": "aaa03-relief8-before-detail-1",
+      "sha256": "a3234b41c6b7a6196b362d8630cb17625e49b5752826c5d398571b24a994c8c3",
+      "camera": {
+        "position": [
+          30,
+          174,
+          10
+        ],
+        "target": [
+          55,
+          189,
+          21
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v8-before-flank",
+      "run": "aaa03-relief8-before-flank-1",
+      "sha256": "1c29f476fce4be0f5fe308aff5633030198e12f7c560d77a536ee0c5e31491df",
+      "camera": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v8-before-wide",
+      "run": "aaa03-relief8-before-wide-1",
+      "sha256": "4ff159639f8965c4988a09951b908c3a33fb9ec88714f351a4433f66a20e42db",
+      "camera": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v8-after-detail",
+      "run": "aaa03-relief8-after-detail-1",
+      "sha256": "99399d054a1934170c3ad5bd1f3ff5cf0a431fe53777574d87a300e24874c5e9",
+      "camera": {
+        "position": [
+          30,
+          174,
+          10
+        ],
+        "target": [
+          55,
+          189,
+          21
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v8-after-flank",
+      "run": "aaa03-relief8-after-flank-1",
+      "sha256": "cc13765e74ff217d13864f025770bfd52937d9daeb5f65e3184ce6706a99852b",
+      "camera": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      },
+      "viewed": true
+    },
+    {
+      "label": "v8-after-wide",
+      "run": "aaa03-relief8-after-wide-1",
+      "sha256": "899037d3b4c7399d69bac0dc065643441a09cc022ff3cc5dfe90a3100fe8ab87",
+      "camera": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      },
+      "viewed": true
+    }
+  ],
+  "field_diagnosis": {
+    "result": "FINITE_FRACTURE_FIELD_DIFFERENCE_MEASURED",
+    "source_sha256": "4ce1ce1cbee449f6f53c195a5484ba429635f752620f18303e6e4d70cd6cc45c",
+    "cuts": 180,
+    "identical_base_chart_and_filtered_surface": true,
+    "sampled_field_size": [
+      363,
+      401
+    ],
+    "nonnegative_recess": true,
+    "maximum_additional_recess_m": 1.8982260244899019,
+    "coverage_over2cm_fraction": 0.23184463084712462,
+    "coverage_over20cm_fraction": 0.1785000309144494,
+    "scope": "Radial field samples before canonical source fades/composition; not rendered coverage, a physical-contact bound or an art pass."
+  },
+  "ledge_diagnosis": {
+    "result": "BED_TRANSITION_PERSISTENCE_MEASURED",
+    "sampling": {
+      "u_range_m": [
+        -30,
+        35
+      ],
+      "u_step_m": 0.05,
+      "bed_boundary_z_range_m": [
+        8,
+        38
+      ],
+      "samples_per_bed": 1301,
+      "beds": 23,
+      "strong_jump_m": 0.3,
+      "unchanged_tolerance_m": 0.02
+    },
+    "V7_strong_fraction": 0.6192560906326238,
+    "V8_strong_fraction": 0.5459679844935335,
+    "strong_V7_unchanged_fraction": 0.6661629789530491,
+    "V7_longest_strong_run_m": 27.6,
+    "V8_longest_strong_run_m": 17.05,
+    "rows": [
+      {
+        "bed": 8,
+        "chart_boundary_z_m": 8.57455312105667,
+        "V7_strong_fraction": 0.7109915449654112,
+        "V8_strong_fraction": 0.638739431206764,
+        "V7_longest_strong_run_m": 17.05,
+        "V8_longest_strong_run_m": 17.05,
+        "strong_V7_unchanged_fraction": 0.6475675675675676
+      },
+      {
+        "bed": 9,
+        "chart_boundary_z_m": 10.09580442903025,
+        "V7_strong_fraction": 0.6410453497309762,
+        "V8_strong_fraction": 0.5303612605687933,
+        "V7_longest_strong_run_m": 27.6,
+        "V8_longest_strong_run_m": 9.9,
+        "strong_V7_unchanged_fraction": 0.5203836930455635
+      },
+      {
+        "bed": 10,
+        "chart_boundary_z_m": 10.563571600434807,
+        "V7_strong_fraction": 0.6894696387394312,
+        "V8_strong_fraction": 0.6233666410453498,
+        "V7_longest_strong_run_m": 18.05,
+        "V8_longest_strong_run_m": 11.700000000000001,
+        "strong_V7_unchanged_fraction": 0.6064659977703456
+      },
+      {
+        "bed": 11,
+        "chart_boundary_z_m": 11.184238465124508,
+        "V7_strong_fraction": 0.528055342044581,
+        "V8_strong_fraction": 0.5257494235203689,
+        "V7_longest_strong_run_m": 10.600000000000001,
+        "V8_longest_strong_run_m": 7.6000000000000005,
+        "strong_V7_unchanged_fraction": 0.8326055312954876
+      },
+      {
+        "bed": 12,
+        "chart_boundary_z_m": 13.454083172805259,
+        "V7_strong_fraction": 0.49269792467332824,
+        "V8_strong_fraction": 0.5257494235203689,
+        "V7_longest_strong_run_m": 12.8,
+        "V8_longest_strong_run_m": 12.8,
+        "strong_V7_unchanged_fraction": 0.7987519500780031
+      },
+      {
+        "bed": 13,
+        "chart_boundary_z_m": 14.799930436443447,
+        "V7_strong_fraction": 0.5103766333589547,
+        "V8_strong_fraction": 0.5126825518831668,
+        "V7_longest_strong_run_m": 10.05,
+        "V8_longest_strong_run_m": 10.05,
+        "strong_V7_unchanged_fraction": 0.9503012048192772
+      },
+      {
+        "bed": 14,
+        "chart_boundary_z_m": 17.031491903254846,
+        "V7_strong_fraction": 0.7317448116833205,
+        "V8_strong_fraction": 0.5910837817063798,
+        "V7_longest_strong_run_m": 15.450000000000001,
+        "V8_longest_strong_run_m": 10.350000000000001,
+        "strong_V7_unchanged_fraction": 0.6859243697478992
+      },
+      {
+        "bed": 15,
+        "chart_boundary_z_m": 18.567806239255788,
+        "V7_strong_fraction": 0.6249039200614912,
+        "V8_strong_fraction": 0.2905457340507302,
+        "V7_longest_strong_run_m": 9.9,
+        "V8_longest_strong_run_m": 6.5,
+        "strong_V7_unchanged_fraction": 0.26814268142681424
+      },
+      {
+        "bed": 16,
+        "chart_boundary_z_m": 20.06603577359192,
+        "V7_strong_fraction": 0.4796310530361261,
+        "V8_strong_fraction": 0.4957724827056111,
+        "V7_longest_strong_run_m": 9.75,
+        "V8_longest_strong_run_m": 9.75,
+        "strong_V7_unchanged_fraction": 0.7355769230769231
+      },
+      {
+        "bed": 17,
+        "chart_boundary_z_m": 20.906854800604833,
+        "V7_strong_fraction": 0.8224442736356649,
+        "V8_strong_fraction": 0.7770945426594927,
+        "V7_longest_strong_run_m": 16.900000000000002,
+        "V8_longest_strong_run_m": 16.900000000000002,
+        "strong_V7_unchanged_fraction": 0.7532710280373832
+      },
+      {
+        "bed": 18,
+        "chart_boundary_z_m": 22.460679226466073,
+        "V7_strong_fraction": 0.5749423520368947,
+        "V8_strong_fraction": 0.5011529592621061,
+        "V7_longest_strong_run_m": 11.100000000000001,
+        "V8_longest_strong_run_m": 8.05,
+        "strong_V7_unchanged_fraction": 0.6564171122994652
+      },
+      {
+        "bed": 19,
+        "chart_boundary_z_m": 23.98154152493944,
+        "V7_strong_fraction": 0.6302843966179862,
+        "V8_strong_fraction": 0.5080707148347425,
+        "V7_longest_strong_run_m": 11.950000000000001,
+        "V8_longest_strong_run_m": 13.05,
+        "strong_V7_unchanged_fraction": 0.5060975609756098
+      },
+      {
+        "bed": 20,
+        "chart_boundary_z_m": 25.627223657457126,
+        "V7_strong_fraction": 0.6894696387394312,
+        "V8_strong_fraction": 0.5864719446579554,
+        "V7_longest_strong_run_m": 19.25,
+        "V8_longest_strong_run_m": 13.15,
+        "strong_V7_unchanged_fraction": 0.7369007803790413
+      },
+      {
+        "bed": 21,
+        "chart_boundary_z_m": 26.46266567089324,
+        "V7_strong_fraction": 0.5465026902382782,
+        "V8_strong_fraction": 0.4665641813989239,
+        "V7_longest_strong_run_m": 11.9,
+        "V8_longest_strong_run_m": 11.9,
+        "strong_V7_unchanged_fraction": 0.7383966244725738
+      },
+      {
+        "bed": 22,
+        "chart_boundary_z_m": 26.967229064378536,
+        "V7_strong_fraction": 0.40737893927747887,
+        "V8_strong_fraction": 0.39123750960799386,
+        "V7_longest_strong_run_m": 7.7,
+        "V8_longest_strong_run_m": 5.95,
+        "strong_V7_unchanged_fraction": 0.7358490566037735
+      },
+      {
+        "bed": 23,
+        "chart_boundary_z_m": 28.31990287084982,
+        "V7_strong_fraction": 0.6418139892390469,
+        "V8_strong_fraction": 0.5972328977709455,
+        "V7_longest_strong_run_m": 10.950000000000001,
+        "V8_longest_strong_run_m": 9.4,
+        "strong_V7_unchanged_fraction": 0.8203592814371258
+      },
+      {
+        "bed": 24,
+        "chart_boundary_z_m": 29.896341214098356,
+        "V7_strong_fraction": 0.7463489623366641,
+        "V8_strong_fraction": 0.6041506533435819,
+        "V7_longest_strong_run_m": 21.8,
+        "V8_longest_strong_run_m": 11.55,
+        "strong_V7_unchanged_fraction": 0.6498455200823893
+      },
+      {
+        "bed": 25,
+        "chart_boundary_z_m": 31.174445425412706,
+        "V7_strong_fraction": 0.6272098385857033,
+        "V8_strong_fraction": 0.49116064565718676,
+        "V7_longest_strong_run_m": 17.95,
+        "V8_longest_strong_run_m": 16.35,
+        "strong_V7_unchanged_fraction": 0.6764705882352942
+      },
+      {
+        "bed": 26,
+        "chart_boundary_z_m": 31.650903694361478,
+        "V7_strong_fraction": 0.633358954650269,
+        "V8_strong_fraction": 0.584934665641814,
+        "V7_longest_strong_run_m": 24.05,
+        "V8_longest_strong_run_m": 16.0,
+        "strong_V7_unchanged_fraction": 0.7949029126213593
+      },
+      {
+        "bed": 27,
+        "chart_boundary_z_m": 33.0009585692671,
+        "V7_strong_fraction": 0.4019984627209839,
+        "V8_strong_fraction": 0.45349730976172176,
+        "V7_longest_strong_run_m": 12.950000000000001,
+        "V8_longest_strong_run_m": 11.15,
+        "strong_V7_unchanged_fraction": 0.8221797323135756
+      },
+      {
+        "bed": 28,
+        "chart_boundary_z_m": 34.041355529140134,
+        "V7_strong_fraction": 0.6372021521906226,
+        "V8_strong_fraction": 0.6218293620292084,
+        "V7_longest_strong_run_m": 12.350000000000001,
+        "V8_longest_strong_run_m": 12.3,
+        "strong_V7_unchanged_fraction": 0.6924004825090471
+      },
+      {
+        "bed": 29,
+        "chart_boundary_z_m": 34.81035748898358,
+        "V7_strong_fraction": 0.7248270561106841,
+        "V8_strong_fraction": 0.5503458877786318,
+        "V7_longest_strong_run_m": 25.950000000000003,
+        "V8_longest_strong_run_m": 7.050000000000001,
+        "strong_V7_unchanged_fraction": 0.3944856839872747
+      },
+      {
+        "bed": 30,
+        "chart_boundary_z_m": 36.161257356552966,
+        "V7_strong_fraction": 0.7501921598770177,
+        "V8_strong_fraction": 0.6894696387394312,
+        "V7_longest_strong_run_m": 16.25,
+        "V8_longest_strong_run_m": 7.45,
+        "strong_V7_unchanged_fraction": 0.548155737704918
+      }
+    ],
+    "scope": "Paired field values outside bed transition bevels, before source fades, radial composition or renderer. A run is a sampled relief jump, not a measured visible ledge. No art or collision acceptance implied.",
+    "inputs": {
+      "config.json": "4d1e0fed8c6946990e1c5ff475506adfc620fba3cefcabbd90a0947fbac3d470",
+      "strata-field.py": "5a5fa24ae43f3ddd41ebc5a61c45f72a73728c932b7c6916129ce5333e842c56",
+      "spalled-field.py": "c96568d48280c8f25ca0e197d4c3ec373e613528b25a50eb09fdee2f7dfc86c6"
+    }
+  }
+}
