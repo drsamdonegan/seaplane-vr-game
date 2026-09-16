@@ -2,6 +2,8 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
+    if mode.startswith('GROUND_SHAPE_'):
+        sub='ground-feather-v003';mode=mode.removeprefix('GROUND_SHAPE_')
     if mode.startswith('INTEGRATE34_'):
         sub='massing-v034';mode=mode.removeprefix('INTEGRATE34_')
     if mode.startswith('SHAPE_DEPTH_'):

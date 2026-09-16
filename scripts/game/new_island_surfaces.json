@@ -1,8 +1,8 @@
 {
   "feature_id": "island_02",
-  "revision": 8,
-  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V8",
-  "inspection_receipt": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-v30-surface-inspect-1\\existing-limestone.json",
+  "revision": 9,
+  "native_directory": "/Game/SeaplaneVR/Islands/Island02/Surface_V9",
+  "inspection_receipt": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\ground-feather-v003\\existing-limestone.json",
   "materials": {
     "rock": {
       "source": "/Game/SeaplaneVR/Islands/Island02/Surface_V6/MI_Island02_Limestone.MI_Island02_Limestone",
@@ -14,17 +14,19 @@
       "source_parent_signature": "7cf165e339ff2a2a24f1e2fb4578b5b13e33c43b31979bcfdefff5d8d0432dc8"
     },
     "ground": {
-      "source": "/Game/SeaplaneVR/Islands/Island02/GroundFeather_V2/MI_RockyRidge.MI_RockyRidge",
+      "source": "/Game/SeaplaneVR/Islands/Island02/GroundCoverage_V1/MI_RockyRidge.MI_RockyRidge",
       "name": "MI_Island02_RockyRidge",
       "source_packages": {
-        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundFeather_V2/MI_RockyRidge.uasset": "39aa49fcf34c9ff77cf0c076b82c7a3300cd116758fdd7b0bbc2ecdc67fcd670",
-        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundFeather_V2/M_RockyRidge.uasset": "0cc96907cfe4b77d86a477917657229026fb15d1b31e3236c7d268ab5a1097b9",
-        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundFeather_V2/T_GroundBoundaryDistance.uasset": "b3d29d35578d26665f08516aacb1a644747be13355a6c6e074a36294e90b1d07"
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundFeather_V3/MI_RockyRidge.uasset": "a8effe3f9dc0f29926646047bcea79bf0722ef517fc487cb824e2003fa89ed20",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundFeather_V3/M_RockyRidge.uasset": "f106a93d29320794d4f94953fc8d3dc225e025d7a0b9a04f4d72c160fb53251e",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundFeather_V3/T_GroundBoundaryDistance.uasset": "887893280873ca3a746b2006088b190bbc1a3605b935953c96c769af4f1d4fb1",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundCoverage_V1/MI_RockyRidge.uasset": "7bafdffd0a271b46c953eb35d4cc82a1964fd72366f7860502ff752c04dcfb56",
+        "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/GroundCoverage_V1/M_RockyRidge.uasset": "b3c68d033a9cdbb7f0328eaf1e0f5f513e39d9982e162dad7c2aaf566ae6ba65"
       },
-      "source_parent_signature": "880971b60a3e8a7eb63d1996b82ed10b13aa35a743219507ff7d6d89fb9d7838"
+      "source_parent_signature": "6ccec4e867b87a7bcc303684b4e7dc0dd58969187ba9af0338435072abf26eed"
     }
   },
   "parent_code_edits": {},
-  "intent": "Qualified V24 outer shoulder ground footprints with GroundFeatherV2, unchanged V6 limestone. Canonical source/native V30; no shader or parameter edits.",
+  "intent": "Current V34 ground boundary and wooded-slope soil coverage, qualified GroundCoverageV1. Limestone unchanged. Terrain and all822approvedplants preserved.",
   "local_shore_transition_config": "scripts/game/new_island_shore_transition.json"
 }

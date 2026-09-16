@@ -22,7 +22,47 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / qualified island shape, fuller canopy and matching depth retained.**
+**Current continuation / wooded ground retained as SurfaceV9.**
+Previous goal turn4215e75 is PROGRESS: canonicalV34/c25/map7dc203c... saved/reopened,
+152scoped files/89LFS objects verified. Fresh state confirms seven unrelated dirty files
+only and no owners/listeners. Relevant compactrefs4/6 and retained aerial reinspected.
+GroundFeather_V2 still derives from older rimV24/groundV25 footprints; connectedV34 XY
+deformation has not regenerated that mask. Its existing litter shader also attenuates
+soil at normalZ.86..97. Inspect actual current ground footprints and slope capacity first.
+Blender16052/controller aaa05-ground-shape-source-1 authored all17current footprints
+(96962groundtriangles) into ground-feather-v003 onD. Exact EDT/grid/readback and packed
+texture-only source save/reopen pass. Source7e2bf185...,PNG57adbee0...,proof5fec706c...;
+65595coveragepixels and179665encodedpixels differ. Estimated soil mask capacity after
+the existing slope cutoff grows6847to7244m2; not pixel coverage or final visual approval.
+Blender cleanly closed. Sole Unreal15356/controller aaa05-ground-shape-native-1 now
+owns editor; fresh tools/describe/INSPECT pass, all17SurfaceV8groundslots and graph
+880971b6... confirmed against full canonical retained world. GroundFeatherV3(textureonly)
+and GroundCoverageV1(normalZ.62..90;edge.65..3m) compared in seven actual native views.
+Coverage improves wooded soil while preserving steep rock. Both CHECKs preserve full
+world after material-path normalization,all822plants/home. Preview restored cleanly.
+Six-stage cost PASS: pairedGPUdelta+.0032,+.0334,-.06725ms; same2106PS/354VS/13samplers.
+52native motion captures/25.38m path;frames0/17/34/51viewed,no conspicuoussoil swim in
+these sparse samples. Runtime restored cleanly; not full-speed/VR qualification.
+qualification.json retains bounded improvement. SurfaceV9 APPLY pass: twoMIcopies,
+only correspondingrock/groundpaths change; exact822plants/terrain/water/jetty/home.
+SAVE/reopen/AUDIT PASS; settingsSurfaceV9 now active. MapSHA
+44979cc7a4d89646e0f89ff453a65d1c0e23273641f5a79d31f1cadd6477ce50.
+All822approvedplants,18terrainmeshes,water/jetty/home exact after material-path
+normalization;105contacts/19depths/7routes,jetty,canopy/water,529homeactors and1697home
+packages pass. Reopened aerial/close viewed and preserve qualifiedappearance.
+Unreal15356 closed normally; authoritative close receipt precedes expected HTTP
+disconnect. Fresh owners/listeners empty. No pendingpreview/callback/toolcall.
+Blender source unchangedc25; boundaryderivative7e2bf185... retained; GroundCoverageV1
+graph6ccec4e8... usesPNG57adbee0.... Sevennewnativepackages only plusmap. No C++/BP edits.
+[Nine views,52motionframes and limitedcost](../audits/new-island/2026-09-16-wooded-ground/README.md).
+Next prioritize bright near-continuous pale lagoon shoreline band against compactrefs1/6
+and original1/3/6: inspect actual role/material/depth at waterline, then make a bounded
+reference-led wet stone/beach contact improvement with matched flank/wide views.
+Retain SurfaceV9 and all approvedtrees. Existing outer-coast streaks,thin/regularcliff
+layers,exposedcrestshapes,lighting/reflections,jetty/camp and delivery remain open.
+Publiclauncher still lagoon-ripples1-1; newislandpackage notdelivered. FullAAA staysactive.
+
+**Retained baseline / qualified island shape, fuller canopy and matching depth.**
 PROGRESS: previous18384024 qualified the composition; this continuation integrates it
 as canonical terrainV34/canopyc25 after ten matching-depth and seven retention views.
 Do not restart the already completed bulky-tree replacement. All822approved plant
