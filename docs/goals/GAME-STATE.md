@@ -22,50 +22,52 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / compact beach and connected low shore visually qualified.**
-PROGRESS from1869ce24: qualified shoreline-cove-v001 geometry + matching depth +
-ShorelineCoveTransition_V2 in18actual native views. Canonical scene restored exactly.
-Do not restart the completed bulky-tree replacement: all822approved plants/21prototypes
-and840source poses remain exact. No new species or tree material edits.
-Complete source shoreline-cove-v001/DriftwoodCove_ShorelineCove.blend SHA
- a936cbff06ae3ea2e8a3a94e293503f91f2f1c62b5101efd159b9d1ebdfd35ce
-saved/reopened.16meshes change only below10m; XY,arch,protected asymmetric beach and
-jetty attachment unchanged.18closed solids,9269sharedpositions,finite-crossing review,
-822rootchecks PASS.16FBXs and361first-hit contacts exported; native coordinates exact,
-contacts max0.00179932cm,7route sweeps clear,jetty/529homeactors/1697homepackages intact.
-Complete18mesh/1981118triangle depth PNG11e2166d5a7db2daff71453e431d652f3ab965446f50d58729d2f117064271be,
-arraysd1a7a24102d86ac5c88d29323431935c3e21d33e5d4e3ad0c445a1385e3de21a.
-Private water ShorelineCoveDepth_V1 graphcdbcb316...,parameters/settings unchanged.
-Geometry-only view improves beach extent but exposes angular underwater material joins.
-Hidden-water diagnostic confirms substrate boundary. The first broad blend removes it
-but exposes repeated mineral texture in the basin centre; do NOT retain Transition_V1.
-Qualified Transition_V2 follows actual toe with degree5 radial fit (2305guides,max1.707m
-error),full blend6m inward andzero20m inward. It removes the angular patches without
-covering the deep centre.52rock/sand/seabed bindings only;one custom field differs per
-copied material,all other graph fields/parameters exact,dry output unchanged aboveZ0.
-V2graph limestone6c5c331d.../2131PS/11samplers;sediment4e14d458.../2039PS/16samplers;
-zero compile errors. Statistics are not frame timings. Native CHECKs preserve geometry,
-all822plants,jetty,water andhome after declared binding normalization.
-First source proposal stopped before mutation on obsolete radial cap selection; fixed
-using verified historical cap identities. JSON tuple/list scope comparison corrected,
-not a tolerance change. All attempts retained in DECISIONS and raw audit evidence.
-MaterialV2 restored FIRST,then matching depth,then terrain; full canonical world/map
-44979cc7a4d89646e0f89ff453a65d1c0e23273641f5a79d31f1cadd6477ce50 exact. Canonical
-terrainV34/source0b9b3437...,c25/source2c8366d3...,SurfaceV9 remain unchanged.
-Blender2128 and Unreal6020 closed normally. Native close receipt precedes expected HTTP
-ReadError; fresh owners/8000/9876 listeners empty. No pending calls/previews/callbacks.
-Controllers aaa04-shore-cove-source-1 and aaa04-shore-cove-native-1,all large data onD.
-[18views and decision](../audits/new-island/2026-09-16-shoreline-cove/README.md).
-**Next:** reapply this exact qualified geometry/depth/Transition_V2 for finite movement
-and paired material-cost review, then integrate into the next available canonical
-terrain/canopy revisions and save/reopen/verify. Preserve SurfaceV9 ground coverage;
-all upper terrain/XY/plant roots are exact, so this does not require another ground-atlas
-redesign. Do not reauthor trees,repeat the rejected unconfined blend,or discard the
-shore improvement because other cliff defects remain. Existing thin/regular strata,
-pale exposed crest forms,outer-coast vertical streaks,lighting/reflections,jetty/camp,
-performance and final delivery remain open. Local reflection capture not rebuilt here.
-No motion/headset/frame-time/current-package/finalAAA approval claim. Publiclauncher
-still lagoon-ripples1-1. Seven unrelated dirty files untouched. FullAAA stays active.
+**Current continuation / compact beach and connected shore saved as V35/c26.**
+PROGRESS from af5285c3. The qualified shoreline-cove-v001 geometry, matching depth and
+ShorelineCoveTransition_V2 are now saved/reopened in the canonical production scene.
+Map SHA cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1.
+Terrain massing-v035/source7dc7f3866de96e08e4d38410fba739c40ab0351b2010b4fc85f78585b8957d99;
+complete canopy-v026/source6237d61d8cbe5f59bfa28ce8123664a39bc24e86b4dbf812ab35218fbe54159a.
+All 822 approved plants/21 prototypes/840 source poses remain exact, with zero moves.
+Do not restart the completed bulky-tree replacement or the accepted crown-overlap debate.
+V35 retains 18 closed solids/1,981,118 triangles, 9,269 matching shared positions;
+15 source passage rays, 9 arch contacts, 19 depths and jetty attachment pass.
+16 native changed meshes have bit-exact qualified positions/normals/UV/tangents/handedness;
+other 2 are exact V34 exports. All native coordinates/topology match. 22 new canonical
+packages imported; private studies and prior source versions remain unchanged.
+Matching optical PNG11e2166d.../arraysd1a7a241... carried byte-for-byte from complete
+qualified inputs. Shared water uses ShorelineCoveDepth_V1, graphcdbcb316..., unchanged
+parameters. Exactly 52 shore roles now bind qualified Transition_V2 (limestone6c5c331d...,
+sediment4e14d458...). SurfaceV9 ground coverage is preserved. New recipe scope derives
+all52 expected roles from the actual18 native meshes; historic six-role recipes remain supported.
+Fresh native CHECK passes geometry/collision, all822 roots/poses, routes, jetty, water,
+529home actors/1697protected packages and complete qualified-world equivalence.
+shoreline-cove-v002/qualification.json records six paired cost stages per view: close
+GPU deltas +0.17655/+0.0347/+0.06955ms; wide +0.2374/+0.3077/+0.3323ms. This local cost
+is accepted for the visible correction, not a final VR frame-budget pass. 53 actual mono
+frames span26m; samples0/9/18/27/36/45/52 and fresh wide viewed. No conspicuous angular
+substrate patch or obvious texture swimming in those samples. Narrow wet-line/reflection
+streaks and triangular cliff fragments remain visibly unfinished. Initial unconfined V1
+mineral blend stays rejected. No frame-time/headset/full-speed/finalAAA approval claim.
+Blender9080 source controller aaa04-cove-retention-source-1 closed normally. Earlier
+Unreal5760/controller aaa04-shore-cove-native-2 restored the full baseline and closed.
+Unreal7432/controller aaa04-cove-retention-native-1 completed save/reopen and
+AUDIT aaa04-cove-retain-audit-1 PASS. Final reopened wide/aerial were visually reviewed;
+both preserve the qualified compact shore and all approved vegetation. Unreal7432
+closed normally, with its clean receipt and LogExit independently verified. Fresh
+closed-readback has no owners or listeners. No preview, callback or tool call remains.
+Initial read-only LIST failed before this editor's listener appeared; same live process
+was reused after readiness, with fresh LIST/DESCRIBE. Close disconnects were expected
+and independently verified. A status filename collision stopped before any MCP call.
+Source, saved assets, measured cost, motion samples and reopened comparisons are retained
+in the [shoreline audit](../audits/new-island/2026-09-16-shoreline-retained/README.md).
+**Next:** resume AAA-03: diagnose the thin triangular inner
+cliff fragments and regular strata from current V35 using neutral/lit native views and
+source inspection (sunlit flank, especially sectors03/04). Improve connected limestone
+forms toward compact reference6/original2 without undoing the cosy shore or approved trees.
+Pale crests, outer-coast streaks, lighting/reflections, jetty/camp detail, broader performance,
+current playable package and final user review remain open. Public launcher still
+lagoon-ripples1-1; no new package. Seven unrelated dirty files untouched. Full NI-AAA active.
 
 **Previous continuation / wooded ground retained as SurfaceV9.**
 Previous goal turn4215e75 is PROGRESS: canonicalV34/c25/map7dc203c... saved/reopened,

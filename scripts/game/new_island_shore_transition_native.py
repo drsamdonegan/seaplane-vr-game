@@ -1,4 +1,4 @@
-"""Six explicit material overrides shared by limestone and lagoon surface verification."""
+"""Explicit qualified material overrides shared by limestone and lagoon verification."""
 from pathlib import Path
 import json
 ROOT=Path(__file__).resolve().parents[2]
@@ -25,10 +25,20 @@ def targets(N,terrain,settings):
         materials[kind]=mi
     result={}
     expected={(f'SM_Island02_Sector_{i:02d}',role) for i in (3,4) for role in ('rock','sand','seabed')}
+    if p.get('scope')=='all_qualified_shore_roles':
+        expected=set()
+        for row in source['meshes']:
+            mesh=U.load_asset(terrain['native_directory']+'/'+row['name'])
+            if not isinstance(mesh,U.StaticMesh):raise RuntimeError('Qualified shore mesh missing')
+            for slot in mesh.get_editor_property('static_materials'):
+                role=str(slot.material_slot_name).removeprefix('Island02_')
+                if role in ('rock','sand','seabed'):expected.add((row['name'],role))
+        if len(expected)!=52:raise RuntimeError('Complete qualified shore role inventory differs')
+    elif p.get('scope') is not None:raise RuntimeError('Unknown shore material scope')
     for row in p['bindings']:
         key=(row['mesh'],row['role'])
         if key in result:raise RuntimeError('Duplicate local shore material override')
         if row['kind']!=('Limestone' if row['role']=='rock' else 'Sediment'):raise RuntimeError('Local shore material role differs')
         result[key]=materials[row['kind']]
-    if set(result)!=expected:raise RuntimeError('Exactly six qualified local shore material roles required')
+    if set(result)!=expected:raise RuntimeError('Exact qualified local shore material roles required')
     return result

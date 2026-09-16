@@ -2,6 +2,10 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
+    if mode.startswith('INTEGRATE35_'):
+        sub='massing-v035';mode=mode.removeprefix('INTEGRATE35_')
+    if mode.startswith('SHORE_COVE2_'):
+        sub='shoreline-cove-v002';mode=mode.removeprefix('SHORE_COVE2_')
     if mode.startswith('SHORE_COVE_'):
         sub='shoreline-cove-v001';mode=mode.removeprefix('SHORE_COVE_')
     if mode.startswith('GROUND_SHAPE_'):

@@ -1,0 +1,37 @@
+{
+  "feature_id": "island_02",
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000,
+      -8000
+    ],
+    [
+      25000,
+      42000
+    ]
+  ],
+  "maximum_depth_cm": 5000,
+  "uncovered_depth_cm": 4500,
+  "filter_sigma_pixels": 0.75,
+  "border_blend_uv": 0.02,
+  "minimum_ray_cosine": 0.12,
+  "stage": "QUALIFIED_LAGOON_SHAPE_RETENTION_SOURCE",
+  "terrain_config": "artifacts/islands/island_02/massing-v034/runtime-config.json",
+  "source_directory": "artifacts/islands/island_02/massing-v034/depth-optics",
+  "native_expectations_sha256": "431fae6a679ac3c2f1b5889b701b4266e1f3691e46d4d0df316b94f763f82d87",
+  "input_parent": "/Game/SeaplaneVR/Islands/Island02/Water_V5/M_Island02_Water.M_Island02_Water",
+  "input_material": "/Game/SeaplaneVR/Islands/Island02/Water_V5/MI_Island02_Water.MI_Island02_Water",
+  "candidate_parent": "/Game/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/M_Island02_Water.M_Island02_Water",
+  "candidate_material": "/Game/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/MI_Island02_Water.MI_Island02_Water",
+  "old_texture": "/Game/SeaplaneVR/Islands/Island02/Water_V5/T_Island02_Bathymetry.T_Island02_Bathymetry",
+  "texture": "/Game/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/T_Island02_Bathymetry.T_Island02_Bathymetry",
+  "source_graph_signature": "03357dd0028b5abd3a899f0e15abfa0cb9f04c7470a9f3958d068f144e26915b",
+  "graph_signature": "544aceff07fdf580b800476e25942ab1bc9a75b21482aea8ede960d1e8587ea5",
+  "packages": {
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/M_Island02_Water.uasset": "42f2182a9aaa27773533b2c7471f8a33cbe5d209898c31f2cc39258ae1a59987",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/MI_Island02_Water.uasset": "9d4f966a12980fe2b9b2fcd2cc1aab5ca5343f5e0e2336a90f58ff28a07d8165",
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/LagoonShapeDepth_V1/T_Island02_Bathymetry.uasset": "99fe970fcedab09190be5f99587ea12bcbd69a1590ec88d8028885f6d9acdbde"
+  },
+  "image_sha256": "86786dc34d18abb57d0562a1c0d13db69dbe620f723263b77e86032316d8a670"
+}
