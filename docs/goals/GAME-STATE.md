@@ -22,42 +22,61 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / tree replacement confirmed complete; AAA-03 explicit cage prepared.**
-The latest request to replace all original bulky trees is fulfilled in the saved new island.
-Fresh read-only Blender verification confirms all822 approved plants exactly match c26
-geometry/materials/normals/UVs/poses:589 SmallPlants_V1 and233 previously improved plants.
-Zero original bulky trees remain in this population. Do not restart replacement.
-Canonical V35/c26/mapcc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1
-remains unchanged. Strict complete current review-package correspondence passed again;
-all21 canopy prototypes are included. Existing retained aerial and close images re-viewed.
-Public selectors remain lagoon-ripples1-1. New build foreground-startup readiness is still
-unanswered; automatic continuation is not readiness. No startup or final AAA pass claimed.
-[Tree verification and source checkpoint](../audits/new-island/2026-09-16-planar-cliff-source/README.md).
+**Current continuation / AAA-03 connected cage tested; further shape refinement required.**
+Cage7 is a preserved geometry/normal foundation, NOT retained production art. Previous
+checkpoint9eee00ea prepared its control intersections; this turn completed source authoring,
+source checks and nine actual native comparison images. All822 approved plants remain exact;
+the original bulky-tree replacement is complete. Do not restart that work.
+[Current comparison, repairs and next action](../audits/new-island/2026-09-16-explicit-cage-native/README.md).
 
-Previous verified commit559dadd2 preserved Cage5's native foundation but rejected its
-visible diagonal creases. Cage6 now has63 connected coplanar quadrilateral macro faces,
-with maximum internal diagonal angle0.000001208degrees. Five source clay views were
-inspected. Initial bedding repeats slots; graded inherited bed depths reduce repetition.
-Coarse uncut mesh edges remain jagged, and old shared caps create slivers. Six zero-area
-old cap faces were diagnosed, not qualified or hidden as a repair. No native import.
-Cage7 freezes that graded layout and explicitly partitions macro panels by bed/fracture
-planes:2663 control vertices/5006 triangles/2583 geological faces. No discarded chart area;
-max face plane error3.72e-14m. Independent55471-sample analytic comparison has no missing
-owners and max error8.80e-14m. These are control-surface checks, not final wall/art passes.
-face-cage SHA f2bfa2c7424fdc33786cab25ce7f141ecb2bf69f99946bbccc1bfba876f3b3d6.
-Prepared author integrates indexed crease clipping, conditioning, shared cap reconstruction
-and explicit geometric normals while retaining all preservation guards. Full v7-author is
-UNRUN: no candidate blend, source root/topology qualification, export or native assets yet.
-Both previously pending bedded-detail and v7-source-inspect finished successfully. No
-operation remains pending. Blender15424/controller aaa03-cliff-cage-source-3 closed normally
-from clean canonical c26; fresh host inventory found no owners or9876/8000 listeners.
-No Unreal session ran in this source study. Both selectors and seven unrelated files exact.
-Next: launch official Blender MCP, inspect/open canonical c26 and invoke v7-author from
-that controller. Preserve failures and diagnose without relaxing guards. After successful
-save/reopen run join/geometry/roots/planarity/normals/exterior, inspect actual detail/wide
-clay, then export/native comparison only if justified. Preserve V35/c26 unless improved.
-Source README files in cliff-cage-v006/v007 and the linked audit hold exact status/evidence.
-Full NI-AAA, moving/performance review, packaged arrival and final user approval remain open.
+Source `artifacts/islands/island_02/cliff-cage-v007/DriftwoodCove_CliffCage.blend` saved/reopened
+SHA00100c8e2270803fbc474fac8eba1d20c65766eaa8f504edb5ec985e12926196. Two closed positive
+solids/289708triangles;7584opposite shared cap faces/328matched edges. All822plants/840poses,
+838otherobjects, external caps, originalZ and below3m exact. Six failed author attempts and
+their diagnoses are preserved; attempt7 passes. Exact clipping coordinates retain microscopic
+positive intersections; conforming splits close Tjunctions; conditioning retains protected
+endpoints and exact seam sets. No tolerance relaxed. ParentUV residual max0.000269403 is not
+an exact parent-UV claim.24exteriorfaces below1e-7m2, nonezero. Selected actual shading vs
+geometric normals max0.036degrees; finite geometry screen is not a global crossing theorem.
+All four actual source clay images were inspected; both FBX and48first-hit rays exported.
+
+Unreal3700/controller `gates/mcp/aaa03-cliff-cage-native-2` passed fresh LIST/DESCRIBE/INSPECT,
+IMPORT/APPLY/CHECK, nine captures, exact plain-OFF, RESTORE and ARCHIVE_REMOVE. Both meshes
+match source positions exactly; all549549corrected normal corners within0.367992degrees.
+All48contacts pass(max0.000614353cm), seven route sweeps clear;822plants, staticjetty,
+529homeactors and1697protectedpackages pass. Editorwater_valid=false is not dynamic acceptance.
+The actual matched lit/plain detail/lagoon views and litjoin show removed jagged spikes but
+large angular/quarry-like panels, long straight beds and unfinished perimeter blends. The
+plain engine material is bright and replaces shore masking: its white underwater rectangle
+is a diagnostic-material limitation. No gross join hole in the inspected view is not a
+global visibility proof. No motion/cost study or final art/gameplay/stereo approval claimed.
+
+Canonical V35/c26 was restored exactly; trial never saved to map. Six owned packages archived
+in Cage7/native-packages, checked for external references and removed via serial Unreal MCP.
+All2778originalpackages and full observed world remain exact. CanonicalmapSHA
+cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1.
+Blender17944/sourcecontroller4 and Unreal3700 both closed normally. Native close transport
+ReadError is resolved by clean receipt, LogExit and empty fresh owner/listener inventory.
+No active owner, pending render/author/MCP operation or unsaved preview remains. No C++/BP
+changed. Existing SM5 debug-shader X8000 failure is recorded, not a successful compile.
+Strict complete source/cooked/staged/archive review-package check PASS after trial removal;
+seven unrelated tracked edits and both launcher selectors remain byte-exact.
+
+Next independent art action: develop a cheap source control-surface prototype from this
+connected foundation before another full clipping/native cycle. Break tall broad panels
+into adjoining irregular fractured masses, interrupt straight ledge runs with explicit
+irregular bed-edge polylines/chipped corners/recessed joints, and design the fixed low/top/
+pilot-end blends in that same connected surface. Preserve external controls, roots/routes
+and shared closure. Inspect actual detail and lagoon-distance clay views; only a visible
+improvement proceeds through the existing full source/native and motion/cost gates.
+Do not repeat unchanged blurred/exposure shelf tuning, detached scan strips, independent
+vertex noise or triangulation-diagonal patterns. Read current comparison and earlier failures.
+
+New package `new-island-v35-c26-review-1` is current, but foreground-startup readiness remains
+unanswered. Reserved startup `new-island-v35-c26-review-2` requires actual readiness;
+automatic continuation is not readiness. Both launchers remain on lagoon-ripples1-1. Inspect
+the actual startup capture and obtain startup PASS before promotion. FullNI-AAA, played
+arrival, motion/performance, user visual review and final delivery remain open.
 
 **Previous continuation / AAA-03 finite ledge trial rejected; V35/c26 canonical.**
 Previous goal turn dbe19fe2 is PROGRESS: 107 scoped files / 37 LFS paths / 36 objects verified.

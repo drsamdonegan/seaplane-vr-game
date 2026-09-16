@@ -11,7 +11,7 @@ def run(d,q,evaluate,cap_mask):
     spatial=runpy.run_path(str(H/'evaluator.py'))['compiled'](q)
     changed=np.any(n!=ref,axis=1)
     eligible=np.all(diagnostic['weight'][f]>.999999,axis=1)&np.all(changed[f],axis=1)&~cap_mask[parent]
-    new_chart=list(chart);new_ref=list(ref);new_top=list(top);new_n=list(n);needs=[];cache={};cuts={};outputs={}
+    new_chart=list(chart);new_ref=list(ref);new_top=list(top);new_n=list(n);new_coords=list(coords);needs=[];cache={};cuts={};outputs={}
     def cross(a,b):return a[0]*b[1]-a[1]*b[0]
     def clean(poly):
         out=[]
@@ -39,7 +39,7 @@ def run(d,q,evaluate,cap_mask):
         index=len(new_ref);cache[key]=index;point=bary@chart[tri];r=np.linalg.norm(point[:2]*[1,-1]-q['centre_xy_m']);angle=p[0]/q['chart_radius_m']+math.radians(q['chart_angle_deg'])
         point[:2]=(q['centre_xy_m']+r*np.array([math.cos(angle),math.sin(angle)]))*[1,-1]
         source=bary@ref[tri];source[2]=p[1];point[2]=p[1]
-        new_chart.append(point);new_ref.append(source);new_top.append(float(bary@top[tri]));new_n.append(bary@n[tri]);needs.append(index)
+        new_chart.append(point);new_ref.append(source);new_top.append(float(bary@top[tri]));new_n.append(bary@n[tri]);new_coords.append(p.copy());needs.append(index)
         if edge is not None:cuts.setdefault(edge[:2],[]).append((edge[2],index))
         return index
     for face in np.flatnonzero(eligible):
@@ -55,7 +55,7 @@ def run(d,q,evaluate,cap_mask):
             if len(poly)<3:continue
             for j in range(1,len(poly)-1):
                 part=[poly[0],poly[j],poly[j+1]];area=cross(part[1][0]-part[0][0],part[2][0]-part[0][0])
-                if abs(area)<1e-10:continue
+                if area==0:continue
                 ids=[vertex(int(face),a,b) for a,b in part]
                 if len(set(ids))<3:continue
                 parts.append((ids,np.array([b@uv[face] for a,b in part])))
@@ -64,7 +64,7 @@ def run(d,q,evaluate,cap_mask):
     new_n[needs]=evaluate(new_chart[needs],new_ref[needs],new_top[needs])
     # Split neighbouring uncut faces along every new edge point, including cap faces.
     final_f=[];final_uv=[];final_parent=[]
-    vertices=list(new_n);references=list(new_ref);charts=list(new_chart);tops=list(new_top)
+    vertices=list(new_n);references=list(new_ref);charts=list(new_chart);tops=list(new_top);coordinates=list(new_coords)
     for face,tri in enumerate(f):
         if face in outputs:parts=outputs[face]
         else:
@@ -76,10 +76,11 @@ def run(d,q,evaluate,cap_mask):
             if not has_cut:parts=[(tri,uv[face])]
             else:
                 centre=len(vertices);position=new_n[tri].mean(0);reference=new_ref[tri].mean(0)
-                vertices.append(position);references.append(reference);charts.append(new_chart[tri].mean(0));tops.append(float(new_top[tri].mean()));texture=uv[face].mean(0)
+                vertices.append(position);references.append(reference);charts.append(new_chart[tri].mean(0));tops.append(float(new_top[tri].mean()));coordinates.append(np.asarray(new_coords)[tri].mean(0));texture=uv[face].mean(0)
                 parts=[([perimeter[k],perimeter[(k+1)%len(perimeter)],centre],[tex[k],tex[(k+1)%len(tex)],texture]) for k in range(len(perimeter))]
         for ids,t in parts:final_f.append(ids);final_uv.append(t);final_parent.append(parent[face])
     result=dict(d);result.update(vertices=np.asarray(vertices,np.float32),reference_vertices=np.asarray(references,np.float32),chart=np.asarray(charts),top=np.asarray(tops),triangles=np.asarray(final_f,np.int32),uv=np.asarray(final_uv,np.float32),parents=np.asarray(final_parent,np.int32),crease_vertices=len(vertices)-len(n),crease_clipped_faces=int(eligible.sum()))
+    result['crease_coordinates']=np.asarray(coordinates)
     # Distinct exact intersections can round to the same serialized float32 vertex.
     # Weld only added points, retaining every existing vertex and its displacement.
     seen={p.tobytes():i for i,p in reversed(list(enumerate(result['vertices'][:len(n)])))};remap=np.arange(len(vertices));welded=0
@@ -89,9 +90,15 @@ def run(d,q,evaluate,cap_mask):
         else:seen[key]=i
     ff=remap[result['triangles']];keep=(ff[:,0]!=ff[:,1])&(ff[:,1]!=ff[:,2])&(ff[:,2]!=ff[:,0]);ff=ff[keep]
     used=np.unique(np.r_[np.arange(len(n)),ff.ravel()]);indices=np.full(len(vertices),-1,np.int32);indices[used]=np.arange(len(used))
-    for key in ('vertices','reference_vertices','chart','top'):result[key]=result[key][used]
+    for key in ('vertices','reference_vertices','chart','top','crease_coordinates'):result[key]=result[key][used]
     result['triangles']=indices[ff];result['uv']=result['uv'][keep];result['parents']=result['parents'][keep];result['crease_vertices']=len(used)-len(n);result['serialized_duplicate_points_welded']=welded
     assert np.array_equal(result['vertices'][:len(n)],n)
+    # Adjacent clipped pieces can retain an extra collinear cage vertex. Split the
+    # opposite long edge at that existing vertex, preserving positions and UV provenance.
+    try:result=runpy.run_path(str(H/'conform-junctions.py'))['run'](result,q)
+    except Exception:
+        np.savez_compressed(H/'junction-failure.npz',**{k:v for k,v in result.items() if isinstance(v,np.ndarray)},metadata_json=np.array(json.dumps({k:v for k,v in result.items() if not isinstance(v,np.ndarray)})),unwelded_vertices=np.asarray(vertices,np.float32),unwelded_triangles=np.asarray(final_f,np.int32),weld_remap=remap,used=used)
+        raise
     # Every edge must still have exactly two incident triangles before cap replacement.
     ff=result['triangles'];edges=np.sort(np.concatenate([ff[:,[0,1]],ff[:,[1,2]],ff[:,[2,0]]]),axis=1);ee,counts=np.unique(edges,axis=0,return_counts=True)
     if not np.all(counts==2):

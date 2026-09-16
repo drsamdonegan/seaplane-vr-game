@@ -42,10 +42,15 @@ def run():
             raw=runpy.run_path(str(H/'stable-chart.py'))['make'](name,q);top=np.zeros(len(v));ids=np.arange(33640);top[:33640]=v[(ids//232)*232+131,2]
             d=refine['run'](v,n,f,uv,raw,top,q,evaluate,caps[0]|caps[1])
             d=runpy.run_path(str(H/'clip-creases.py'))['run'](d,q,evaluate,caps[0]|caps[1])
+            write(H/(name+'-junctions.json'),d['junction_conformance'])
             d=runpy.run_path(str(H/'condition.py'))['run'](d,q,caps[0]|caps[1],name)
             ref=d['reference_vertices'];nf=d['triangles'];parents=d['parents']
             cross=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);child=np.cross(ref[nf[:,1]]-ref[nf[:,0]],ref[nf[:,2]]-ref[nf[:,0]])
-            winding=np.einsum('ij,ij->i',cross[parents],child);bad=np.flatnonzero(winding<=0)
+            winding=np.einsum('ij,ij->i',cross[parents],child)
+            # Only retained faces need this old-parent winding check. The temporary
+            # shared caps are fully discarded and independently rebuilt below.
+            discarded_cap=internal[parents];bad=np.flatnonzero((winding<=0)&~discarded_cap)
+            write(H/(name+'-parent-winding.json'),dict(retained_bad_faces=len(bad),discarded_internal_cap_nonpositive_faces=int(((winding<=0)&discarded_cap).sum()),all_nonpositive_retained_faces_reported=True))
             if len(bad):write(H/'winding-failure.json',dict(name=name,count=len(bad),faces=bad[:20].tolist(),parents=parents[bad[:20]].tolist(),triangles=nf[bad[:20]].tolist(),positions=ref[nf[bad[:20]]].tolist(),dot=winding[bad[:20]].tolist()))
             assert not len(bad)
             assert np.array_equal(d['vertices'][:len(v),2],v[:,2]) and np.array_equal(d['vertices'][:len(v)][v[:,2]<=3],v[v[:,2]<=3])

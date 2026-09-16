@@ -17,12 +17,13 @@ def run(d,q,cap_mask,name):
     for iteration in range(8):
         ff=f[alive];edges=np.unique(np.sort(np.concatenate([ff[:,[0,1]],ff[:,[1,2]],ff[:,[2,0]]]),axis=1),axis=0);length=np.linalg.norm(v[edges[:,0]]-v[edges[:,1]],axis=1);order=np.flatnonzero(length<p['maximum_edge_m']);order=order[np.argsort(length[order],kind='stable')];count=0
         for index in order:
+            if len(collapsed)>=p['maximum_collapses_per_mesh']:break
             a,b=map(int,edges[index]);reason=None
             if a in removed or b in removed:continue
-            if a in protected or b in protected:reason='protected_boundary_or_uv_vertex'
+            if a in protected and b in protected:reason='both_protected_boundary_or_uv_vertices'
             elif a<original and b<original:reason='both_original_vertices'
             else:
-                keep,drop=(a,b) if a<b else (b,a)
+                keep,drop=(a,b) if a in protected else (b,a) if b in protected else ((a,b) if a<b else (b,a))
                 if drop<original:reason='original_drop'
                 else:
                     edge_faces=incident[a]&incident[b]
@@ -34,7 +35,12 @@ def run(d,q,cap_mask,name):
                         rn=np.cross(ref[new[:,1]]-ref[new[:,0]],ref[new[:,2]]-ref[new[:,0]]);ro=np.cross(ref[old[:,1]]-ref[old[:,0]],ref[old[:,2]]-ref[old[:,0]])
                         if np.any(np.einsum('ij,ij->i',nc,oc)<=0) or np.any(np.einsum('ij,ij->i',rn,ro)<=0) or np.any(np.linalg.norm(nc,axis=1)*.5<=p['minimum_area_m2']):reason='orientation_or_area'
                         else:
-                            keep_values=np.array([uv[i,k] for i in incident[keep] for k,n in enumerate(f[i]) if n==keep]);assert np.max(np.ptp(keep_values,axis=0))<=p['uv_continuity_tolerance']
+                            # Only the removable endpoint must be off seams/caps. A
+                            # protected endpoint can remain exactly where it is.
+                            # Use this nonseam edge's UV side, not the other side of
+                            # an unrelated seam incident to the retained endpoint.
+                            assert drop not in protected
+                            keep_values=np.array([uv[i,k] for i in edge_faces for k,n in enumerate(f[i]) if n==keep]);assert np.max(np.ptp(keep_values,axis=0))<=p['uv_continuity_tolerance']
                             keep_uv=keep_values[0]
                             for face in sorted(incident[drop]):
                                 old_tri=f[face].copy()
@@ -45,11 +51,12 @@ def run(d,q,cap_mask,name):
                             removed.add(drop);collapsed.append(dict(keep=keep,drop=drop,length_m=float(length[index]),removed_faces=sorted(edge_faces),affected_faces=len(affected)));count+=1
                             assert len(collapsed)<=p['maximum_collapses_per_mesh']
             if reason:rejected[reason]=rejected.get(reason,0)+1
-        if not count:break
+        if not count or len(collapsed)>=p['maximum_collapses_per_mesh']:break
     result=dict(d);result['triangles']=f[alive];result['uv']=uv[alive];result['parents']=parents[alive]
     after_seams=seam_fn(result['triangles'],result['uv']);assert after_seams==old_seams,'Conditioning changed UV seam set'
     assert np.array_equal(result['vertices'],d['vertices']) and np.array_equal(result['reference_vertices'],d['reference_vertices'])
     ff=result['triangles'];area=np.linalg.norm(np.cross(v[ff[:,1]]-v[ff[:,0]],v[ff[:,2]]-v[ff[:,0]]),axis=1)*.5
     report=dict(result='INSERTED_CREASE_EDGE_CONDITIONING',collapses=len(collapsed),triangles_removed=int((~alive).sum()),maximum_edge_m=max([r['length_m'] for r in collapsed],default=0),maximum_uv_change=float(uv_shift),all_existing_positions_exact=True,original_vertices_removed=0,protected_cap_vertices_unchanged=True,uv_seam_set_exact=True,uv_seams_before=len(old_seams),uv_seams_after=len(after_seams),minimum_area_m2=float(area.min()),faces_below1e7_square_metres=int((area<1e-7).sum()),rejected=rejected,operations=collapsed)
+    report['collapse_budget_reached']=len(collapsed)==p['maximum_collapses_per_mesh']
     (H/(name+'-conditioning.json')).write_text(json.dumps(report,indent=2)+'\n');result['conditioning']={k:x for k,x in report.items() if k!='operations'}
     return result

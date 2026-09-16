@@ -1,8 +1,9 @@
-# Explicit geological face cage — authoring prepared, not run
+# Explicit geological face cage — tested foundation, no production rollout
 
-This source-only candidate freezes the preceding coplanar macro cage and graded
+This candidate freezes the preceding coplanar macro cage and graded
 bedding layout, then constructs their actual piecewise planar intersections.
-It is not a saved island, closed wall, collision pass or visual acceptance.
+The completed wall and native trial are preserved here. The production island
+remains unchanged; the trial does not meet the visual target.
 
 `build-cage.py` produced 2,663 control vertices, 5,006 triangles and 2,583 intended
 geological faces. Partition area error is at most 1.14e-13 square metres; no small
@@ -18,13 +19,34 @@ author integrates that clipping, local mesh conditioning, reconstructed shared c
 and explicit geometric normals for altered flat faces. Unchanged normals, source
 heights, low shore, external boundaries and all plants retain their existing guards.
 
-At this checkpoint `author.py` has **not run**. No candidate `.blend`, export,
-Unreal asset, gameplay result or before/after native comparison exists.
-Fresh canonical c26 source inspection passed, then Blender closed cleanly.
+Author attempt7 saved and reopened `DriftwoodCove_CliffCage.blend`, SHA256
+`00100c8e2270803fbc474fac8eba1d20c65766eaa8f504edb5ec985e12926196`.
+The two closed positive-volume solids have 289,708 triangles, with 7,584 identical
+opposite shared cap faces and 328 matching boundary edges. All 822 plants, 840 poses,
+838 other objects, original heights, low shore and external caps remain exact.
 
-Next: launch the official Blender MCP with canonical c26, inspect it, then invoke
-`v7-author` through `gates/mcp/aaa03-cliff-cage-source-3/invoke.py`. Preserve any failed
-receipt. After successful save/reopen, run join, geometry, roots, planarity, normals
-and exterior checks; inspect actual detail/wide clay views before native import.
-Only judge improvements from actual views. Preserve canonical V35/c26 unless the
-candidate earns retention. GAME-STATE remains the authority for live ownership.
+Independent saved join, roots/scope, selected face planes and finite geometry checks
+pass. The intersection screen found no nonadjacent candidate pairs; it is not a global
+intersection proof. All four actual matched detail/wide clay images were inspected.
+Jagged spikes are removed, but straight bands, large planar blocks and unfinished
+perimeter blends remain. This is a source foundation gain, not finished limestone art.
+
+Two FBXs and 48 first-hit contact rays are exported. Native import matches all
+source positions exactly. All 549,549 corrected normal corners match within
+0.367992 degrees. All 48 contacts, seven route sweeps, static jetty, 822 plants
+and protected home state pass. These checks do not establish dynamic water,
+motion, performance or final art quality.
+
+Nine actual native images were inspected. Jagged spikes are removed, but the
+replacement reads as large angular panels with long straight bands. Perimeter
+blends are unfinished. Preserve this connected geometry/normal foundation for
+further shaping; do not roll it out unchanged. See the
+[native comparison and next art action](../../../../docs/audits/new-island/2026-09-16-explicit-cage-native/README.md).
+
+Serial MCP restored the full canonical world, archived the six owned trial
+packages in `native-packages`, checked external references and removed them
+from Content. All 2,778 prior packages remain exact. Blender17944 and Unreal3700
+closed normally. Canonical V35/c26 remains the production scene.
+
+See [source repairs and limits](SOURCE-REVIEW.md) before changing the clipping or
+conditioning code. Preserve the failed attempts; do not repeat the diagnosed errors.
