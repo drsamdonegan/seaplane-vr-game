@@ -22,49 +22,52 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 joined cliff native review complete; V35/c26 canonical.**
-Previous goal turn4c55e728 is PROGRESS:35scoped files/10LFS objects verified. Fresh
-owners/listeners empty; compactref6 and V10 native detail re-viewed. The self-imposed
-dependency on the pending package startup was removed safely: native V11 review used
-six new saved packages in a temporary namespace, followed by full world restoration,
-verified archival outside Content, removal of only those new unbound assets through
-Unreal MCP, and strict revalidation of the original build. The user-readiness question
-remains pending; no new response, blind startup retry or package-selection change.
-Unreal20276/controller aaa03-cliff-relief-native-11 completed loopback discovery,
-INSPECT/IMPORT/APPLY/CHECK and eight fresh matched detail/flank/wide/join captures.
-All eight actually viewed. Native/source geometry matches;48contacts (see audit for
-maximum error),7route sweeps,822plants/roots,static jetty contacts,529homeactors and
-1697protected packages pass. Editor jetty water_valid=false is not a dynamic-water pass.
-V11 source894ca10cdeaa90217132bf5f5e092668bd30e2d2ed22dca5589819d2979d0405 is unchanged.
-It has228458triangles across two closed solids,280matching shared boundary edges and
-8228matched opposite cap faces. All822plants/840poses and both external pilot caps exact.
-The inspected middle-height join loses the old untouched strip with no obvious open
-crack. Triangular breakup is reduced, but broad smooth faces, repeated dark slits,
-perimeter fragments and soft/pitted geology remain visibly unlike the references.
-Decision PRESERVE_JOINED_TOPOLOGY_REVISE_GEOLOGICAL_FACE_STRUCTURE; no canonical rollout.
-Paired six-stage desktop GPU deltas are -0.0545/+0.0454/+0.05885ms flank and
-+0.11115/+0.16795/+0.2129ms wide. Candidate GPU medians10.9781/11.008/10.94475ms flank,
-10.56655/10.6158/10.629ms wide. Both mesh sets loaded: near-zero memory-counter changes
-do not establish zero added resident memory.54sparse native frames captured on26m path;
-000/027/053 viewed. Smooth faces/dark pockets persist with perspective; no obvious opening
-in the viewed area. Not continuous video, stereo, played arrival or native90 evidence.
-Diagnostics restore camera/CVars/world/dirty set/package bytes. Full canonical world
-restored; six trial packages archived at cliff-relief-v011/native-packages then removed
-after verifying no external package references. All2778prior packages exactly restored.
-Unreal20276 closed normally. Clean close receipt,LogExit and fresh empty owners/listeners
-verified. Expected MCP close ReadError independently verified; no retry or active callback.
-Strict complete source/cooked/staged/archive verification of review build1 passes again.
-Both public selectors stilloldlagoon-ripples1-1. Seven unrelated tracked edits byte-exact.
-Next art step: retain V11's joined boundary/cap/refinement method, replace the exposed-face
-field with shared angular fracture planes and correlated bedding defining larger stone
-faces, then subordinate weathering to those forms. Avoid another independent short-front
-noise tweak or outlined masonry cells. Judge the same native views and moving samples
-before full-wall propagation. The scoped review/archive/restore workflow allows further
-native trials without invalidating the existing package; no user/device input is needed
-for this independent art work. When the user is ready, use reserved startup ID
-new-island-v35-c26-review-2 on the existing package, inspect its actual screenshot, and
-switch/archive launchers only on PASS. Full NI-AAA, final user review and delivery remain open.
-[Eight matched views, motion samples and evidence](../audits/new-island/2026-09-16-joined-cliff-review/README.md).
+**Current continuation / AAA-03 angular plane trial reviewed and rejected; V35/c26 canonical.**
+Previous goal turnf56a6243 is PROGRESS:52scoped files/18LFSobjects verified. Fresh
+owners/listeners empty; compactref6 and V11 detail/join re-viewed. V12 preserves the
+joined topology method but replaces independent bed-front jitter with continuous shared
+fracture planes spanning several correlated beds, without cell offsets or additive pits.
+Source: cliff-relief-v012/DriftwoodCove_CliffRelief.blend SHA
+19c5560dade4d8890e8f92116aba55fa9740e8671f7d0f8f78dce4ae0fcf64bd.
+Blender11892/controller aaa03-cliff-relief-source-12 saved/reopened exact, then closed
+cleanly. Two closed consistently wound positive-volume solids,170736triangles total,
+262exact shared perimeter edges and8202identical opposite-wound cap faces. All822plants,
+840poses,838other objects, external caps, originalZ and below3m remain exact. Maximum
+displacement2.145291m. Finite edge errors0.032949/0.033016m are not global or2cm passes.
+BVH screen zero nonadjacent candidates after neighbour exclusions, zero narrow-phase
+tests; not a global intersection theorem. BothFBX exported with47visible source rays.
+Unreal15640/controller aaa03-cliff-relief-native-12 completed fresh discovery,
+INSPECT/IMPORT/APPLY/CHECK. Native/source geometry matches exactly.47contacts pass
+(max0.001843cm),7routes,822plants/roots,static jetty contacts,529homeactors and
+1697protected packages pass. Editor water_valid=false is not dynamic-water acceptance.
+All eight fresh matched detail/flank/wide/join captures actually viewed. V12 removes
+most repeated slits but becomes too smooth/homogeneous; bedding reads mainly as texture,
+macro face orientation/relief too weak. No visible open crack at inspected shared join.
+Unchanged low band/external ends remain jagged. Decision REJECT_SHALLOW_FACE_MODEL;
+no rollout.53sparse motion frames along26m path;000/026/052 viewed and confirm weak
+relief. Not continuous video, gameplay, stereo or90Hz evidence. New paired GPU tests
+deferred because the art comparison already fails; V11 timings do not apply toV12.
+Motion callback completed and restored camera/CVars/world/dirty set/package bytes.
+Canonical world then exactly restored; six new saved trial packages archived outside
+Content, checked for no external references, removed through Unreal MCP. All2778prior
+Content packages byte-exact. Unreal15640 closed normally; clean receipt,LogExit and
+empty fresh owner/listener readback verified. MCP close ReadError independently
+resolved by those receipts; do not retry close. Strict current review package source,
+cooked/staged/archive verification PASS again. Both public selectors remain old
+lagoon-ripples1-1; seven unrelated tracked edits byte-exact.
+Next art step: retain shared joins/caps but author visibly projecting ledges and distinct
+face orientations. V12bed projection0.24–0.55m is further weakened by exposure/transition;
+increase effective relief and steepen the face/ledge cross-section, with coherent beds
+and varied terminations. Inspect actual geometry cross-sections and face angles before
+the next native pilot; do not merely add noise or repeat independent front offsets.
+Recompare these cameras before any full-wall propagation. Native trials may use the
+proved archive/remove workflow without invalidating the existing package. No user or
+device input is needed for this independent art work. The separate foreground-startup
+readiness question remains unanswered: reuse reserved new-island-v35-c26-review-2 only
+when ready, inspect actual screenshot and select/archive launchers only on PASS.
+Full NI-AAA, user review, played arrival and final delivery remain open.
+[Eight matched views, motion samples and next action](../audits/new-island/2026-09-16-angular-cliff-review/README.md).
+V11 findings remain in [the joined review](../audits/new-island/2026-09-16-joined-cliff-review/README.md).
 
 **Previous continuation / AAA-03 matched internal closure; V35/c26 remains canonical.**
 Previous turn fe6f94ce is PROGRESS: current review package builds successfully, but its
