@@ -1,0 +1,13 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"status\": \"error\",\n  \"message\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\.runtime_logs\\\\blender-mcp-user\\\\extensions\\\\user_default\\\\mcp\\\\mcp_to_blender_server.py\\\", line 230, in _execute_code\\n    exec(code, namespace)\\n    ~~~~^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 1, in <module>\\n  File \\\"C:\\\\Users\\\\User\\\\Desktop\\\\seaplane-vr-game\\\\artifacts\\\\islands\\\\island_02\\\\cliff-cage-v023\\\\build-prototype.py\\\", line 111, in build\\n    assert np.all(cr[:,0]<0) and area.min()>1e-10,diagnostic\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: {'vertices': 64842, 'triangles': 129083, 'maximum_incident_position_error_m': 3.197442310920451e-13, 'minimum_area_m2': 1.3047366403355625e-10, 'inverted_float32_faces': [12819], 'bad_face_details': [{'face': 12819, 'local_parent': 6832, 'macro_parent': 1, 'indices': [6554, 6570, 6589], 'positions': [[46.78671785210632, -167.60904213127304, 3.4653083807837017], [46.78352448185922, -168.14821829760496, 3.2189901778757655], [46.78512120433928, -167.87863298541922, 3.3421489847867956]]}], 'tiny_faces': [], 'maximum_edge_valence': 2, 'euler_characteristic': 1, 'unexpected_boundary_edges': [], 'duplicate_directed_edges': 0}\\n\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "status": "error",
+    "message": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\.runtime_logs\\blender-mcp-user\\extensions\\user_default\\mcp\\mcp_to_blender_server.py\", line 230, in _execute_code\n    exec(code, namespace)\n    ~~~~^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 1, in <module>\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v023\\build-prototype.py\", line 111, in build\n    assert np.all(cr[:,0]<0) and area.min()>1e-10,diagnostic\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'vertices': 64842, 'triangles': 129083, 'maximum_incident_position_error_m': 3.197442310920451e-13, 'minimum_area_m2': 1.3047366403355625e-10, 'inverted_float32_faces': [12819], 'bad_face_details': [{'face': 12819, 'local_parent': 6832, 'macro_parent': 1, 'indices': [6554, 6570, 6589], 'positions': [[46.78671785210632, -167.60904213127304, 3.4653083807837017], [46.78352448185922, -168.14821829760496, 3.2189901778757655], [46.78512120433928, -167.87863298541922, 3.3421489847867956]]}], 'tiny_faces': [], 'maximum_edge_valence': 2, 'euler_characteristic': 1, 'unexpected_boundary_edges': [], 'duplicate_directed_edges': 0}\n"
+  },
+  "isError": false
+}

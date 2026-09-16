@@ -22,7 +22,67 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 transition crossings repaired in saved Cage19.**
+**Current continuation / AAA-03 coherent bedding and corrected macro composition.**
+Previous f7fe422e is PROGRESS: Cage19 repaired the six remaining detected crossings,
+with 181 scoped paths / 25 LFS paths / 22 objects and eight actual views verified.
+This checkpoint saves four control studies and eight new actual close/wide images.
+The completed tree replacement and all 822 approved plants remain unchanged.
+[Studies, failures and exact evidence](../audits/new-island/2026-09-17-coherent-bedding/README.md).
+
+Cage20 uses coherent formation planes, thinner varied beds and shallow intermittent
+joints: 1,087 cells / 57 beds / 65,645 triangles. Both images reduce deep outlines but
+still show clean slabs. Cage21 adds a shared continuous stratified erosion field. Four
+float32 projected inversions were diagnosed; refinement now protects precision-sensitive
+edges globally without moving old vertices or relaxing checks. Saved 973,220 triangles
+pass readback, but 1,401 protected long edges mean spacing is not a universal maximum.
+Both images add texture without resolving the broad facets. Do not adopt this dense
+open control as a runtime mesh on source triangle counts alone.
+
+Cage22 composes common macro depth at each vertex; its two actual views expose diagonal
+ridges where unsplit triangles cross macro breakpoints. Geometry readback passes, but
+do not fit this visually rejected composition unchanged. Cage23 partitions local and
+macro triangles together with canonical feature-identity intersections. Centre-fan
+triangulation failed one float32 face; an internal-diagonal retry could not repair it.
+Both failures are archived. Boundary-only ears valid in chart AND stored projection
+remove the unrepresentable centre point without moving shared boundary vertices.
+
+Latest saved open control: cliff-cage-v023/IrregularBedControl.blend
+SHA a064af25dc65ba77ff6ae6e25264d8ba1c71e39c17f50161e897347a59fa0e89.
+Control NPZ SHA 9c581a5a8bcf62230125e2465bda6575c1e2b8a7e8139f5405ac11e416da13b1.
+49,248 vertices / 97,895 triangles; oriented disk Euler1, no interior holes, no zero or
+inverted faces, minimum stored area1.30474e-10m2. Independent readback is exact; maximum
+stored triangle-plane residual1.21176e-5m. Cage21/22 have larger reported residuals and
+are not exact-plane passes. All four saved control sources independently reload.
+Both actual Cage23 views remove the diagonal ridges but retain regular broad macro faces
+and some long seams. This is a repaired art foundation, not AAA or native acceptance.
+All previews are open rectangles with unfitted shore/top/ends; do not import them as terrain.
+
+Fresh canonical inspection and Cage23 phased-blend coverage pass: 111,553/111,585 finite
+samples, zero missing owners, maximum displacement2.22296/3.27634m, shore weights zero.
+fit-config.json / fit-evaluator.py / stable-chart.py record the intended [4,1] depth/side
+fade, 5m boundary and lower end9m. Coverage is finite and does not qualify fitted topology.
+
+Sole Blender18156/controller gates/mcp/aaa03-cliff-cage-source-9 closed normally from clean
+canonical c26. Immediate inventory caught shutdown; owners-final-2 proves no owners or
+listeners remain. No pending build/render/MCP, preview or unsaved scene. No Unreal session.
+Canonical map, V35/c26, seven unrelated edits and both old selectors remain byte-exact.
+Runtime inputs unchanged; prior strict package PASS stands. Foreground readiness remains
+unanswered, so no blind boot retry or launcher promotion. Full NI-AAA remains active.
+
+NEXT: fit a fresh source revision from exact canonical c26 using Cage23 controls and the
+Cage18/Cage19 refinement, clipping and shared-closure foundation. Supply truthful new
+cage-build/fragment-layout provenance; C23 local_parent refers to its preserved local field.
+Rebuild caches for the new control hash. Do not blindly copy C18/C19 vertex-specific fixes.
+Check original Z/shore/external controls, all822 plants/840 poses, closure, roots, planes,
+float32 normals and finite crossings under unchanged 200-collapse/1e-10m2/0.1deg guards.
+Review fitted close/wide clays, then a matched serial native limestone-material pilot if
+qualified. Evaluate real materials/light before another broad procedural cell redesign.
+Use the existing guarded source/native workflow and preserve/restore production unless
+comparisons support retention. Resolve visible broad-face regularity, perimeter, material
+weathering and cost there; do not mistake the source study or coverage for final quality.
+Motion/performance, played arrival/current startup and final user visual review remain open.
+
+**Previous checkpoint / AAA-03 transition crossings repaired in saved Cage19.**
 The original bulky-tree replacement is complete:589 remaining originals replaced,
 233 improved plants retained. All822plants remain exact. Do not restart tree replacement.
 Previous82f39f1d was verified PROGRESS. This checkpoint preserves Cage18+Cage19 and
