@@ -22,7 +22,57 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 fitted Cage24 and corrected native normal export.**
+**Current continuation / AAA-03 bounded Cage25 ledge pilot.**
+Previous426a9277 is verified PROGRESS. This checkpoint saves a checked ledge study and
+reviews13 actual images:4 source clays,6 fresh native views and3 previous Cage24 native
+comparisons. All822 approved plants remain exact; original bulky-tree replacement is
+complete. Do not restart it. [Audit and comparisons](../audits/new-island/2026-09-17-broken-ledge-native/README.md).
+
+Final cliff-cage-v025/DriftwoodCove_CliffCage.blend
+SHA367403c9d2b2275f62b3b99d08dd4815bc2630fe3a0ac2871c77395b4b4f4d5c.
+Immediate parent is qualified Cage24, not a regenerated control fit. Six X-only ledge
+windows and a bounded perimeter return preserve337698/312348triangles, all UV/Y/Z,
+original shore, external caps and every approved plant/pose. Max extra relief0.758824m.
+
+Failure history retained: attempt1 harmonic cap changed submerged/shore interior vertices;
+attempt2 fixed shoreline constraints but8 root supports shifted because the angular field
+included exterior ground; attempt3 restricted the inner-wall domain and passed roots but
+found36 wall/cap crossings. Author4 terminates ledges with a2–4m chart-distance fade from
+the shared join and preserves the entire Cage24 closure. No vertex-specific repair or
+guard relaxation. Failed saved sources live in attempt-2/3; top-level failure JSONs retain
+their failing source hashes. Only current manifest and matching reviews qualify author4.
+
+Saved roots(822),poses(840),838otherobjects,7853pairedcapfaces/605edges,exterior/UV and
+geometric normals PASS.13158shared positions match, zero detected proper crossings;
+finite screen excludes adjacency/coplanar containment and is not a global theorem.
+Minimum areas1.10998e-9/3.64670e-10m2; max source geometric-normal error0.045554deg.
+Corrected nonmutating FBX conversion retained. Native saved-source normal check matches
+523840faces/1571520corners, max0.378524deg.48contacts maxerror0.001189cm,7clear routes,
+822plants/roots,jetty,529homeactors/1697homepackages PASS.
+
+Actual Unreal views show stronger depth but long uniform shelves with dark jagged
+undersides. Broad smooth slabs/thin etched joints and obvious trial perimeter remain.
+VISUALLY REJECT this unchanged for production; no finalAAA approval. Source clays compare
+Cage24→25; native before images show canonical V35, with separate parent24 views for
+direct comparison. Do not mislabel the baselines.
+
+Trial unsaved, exact world restored, all6new assets archived and removed;2778original
+Content packages byte-exact. No retained runtime change or need to rerun the prior strict
+package PASS. Blender10740/source12 closed clean from c26; Unreal2572/native5 closed
+normally. Initial tool-list connect failed before readiness, then discovery succeeded;
+close client ReadError is paired with normal engine Exiting and empty final inventory.
+No engine/listener/pending operation remains. Canonicalmap/V35/c26, seven unrelated edits
+and both old launch selectors exact. Startup readiness unanswered; no blind boot retry.
+
+NEXT: start a bounded shorter-outcrop pass from qualified Cage24, using Cage25's
+inner-wall domain and unchanged shared-cap guard. Replace long shelves with staggered
+shorter outcrops, varied thickness/depth/ends and smoother profile transitions to reduce
+triangular undersides. Do not stack continuous rails on25. Compare actual native close/
+join/wide early; avoid another broad source-only cell redesign. Preserve roots/shore/
+routes. Material/weathering follows visible form. Moving/performance, played arrival,
+current startup and final user review remain open. Full NI-AAA ACTIVE.
+
+**Previous checkpoint / AAA-03 fitted Cage24 and corrected native normal export.**
 Previous e6babe9a is verified PROGRESS. This checkpoint qualifies a fitted source,
 corrects the metre-to-centimetre export, and reviews ten actual images (four source
 clays, six native limestone views). All822 approved plants remain exact; the original
