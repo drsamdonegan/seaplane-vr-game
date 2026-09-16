@@ -22,55 +22,59 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 physical-depth trial reviewed; V35/c26 canonical.**
-Previous goal turn ea8ed6e5 is PROGRESS: 67 scoped files / 27 LFS objects verified.
-All 822 approved plants / 21 prototypes remain exact; do not restart tree replacement.
-Canonical V35/c26 and map cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1
-are preserved. Seven unrelated tracked edits and both public selectors remain exact.
-V13 source-only diagnosis (no native import) showed that the retained island composition
-compresses authored radial relief: finite median normal transfer 0.314609 / 0.698445
-metres per chart metre in sectors04/05. Its source is cb7a617f03575b812b1bd59b6dbea97a9c4c75bd5d397f1bf800ccf8c531b196.
-V14 corrects this by solving the stable radial chart for post-composition normal depth.
-Blender23272/controller aaa03-cliff-relief-source-13 saved/reopened V14 source
-b8fe9c610963109afa32a980b73ad13d322603b7745213cc54bf6f164fdc55be, then closed cleanly.
-Two closed positive-volume solids, 422342 triangles, 402 matching perimeter edges and
-8384 identical opposite-wound cap faces. All plants, 840 poses, 838 other objects,
-external caps, originalZ and geometry below3m exact. Independent saved original-vertex
-depth error max0.000006031m. Finite edge errors0.123326/0.132510m are NOT global or2cm
-passes. Source joins, root checks and finite geometry screen pass; no global crossing
-proof. Two FBX and43 first-hit rays exported. V13/V14 cross-section chart actually viewed.
-Fresh Unreal7524/controller aaa03-cliff-relief-native-14 discovery and INSPECT preceded
-IMPORT/APPLY/CHECK. Both native meshes match source exactly.43contacts pass (maximum
-error0.000879458cm),7route sweeps,822plants,static jetty,529homeactors/1697protected
-packages pass. Editor water_valid=false is not dynamic-water/bobbing acceptance.
-All eight matched detail/flank/wide/join stills actually viewed, plus frames000/026/052
-from53 sparse native captures along26m. Compactref6 and V12 detail re-inspected.
-V14 makes physical depth visible, but every bed becomes a long black recess separating
-smooth slab faces; striping dominates even at lagoon distance. No obvious open shared
-join crack in the inspected view. Untouched low geometry/external transitions unfinished.
-Decision REJECT_CONTINUOUS_STRIPED_BEDDING; no rollout or new GPU benchmark. V11 timings
-do not apply. Motion samples do not establish continuous video, gameplay or stereo.
-Diagnosis: identical toe/lip profiles and an everywhere-positive exposure clamp prevent
-bed lines from terminating. Keep the metric solver; change this visible field model.
-World restored exactly. Six new saved packages archived outside Content, external
-referencers checked absent, then removed through Unreal MCP. All2778 preexisting Content
-packages byte-exact. Unreal7524 normal close confirmed by clean receipt, LogExit and
-empty fresh owners/listeners. Close transport ReadError resolved by independent proof.
-Strict full current review package source/cooked/staged/archive correspondence PASS.
-Both public launchers still select lagoon-ripples1-1. No source/native owner remains.
-Next independent art action: fracture-controlled finite ledge ends and groups of beds
-merging into broad broken faces, with exposure able to reach zero. One continuous shared
-field; no independent polygon offsets, additive slit noise or rectangular block grid.
-Inspect both final-metre profiles AND a2D exposure/relief map before another native trial,
-then the same four Unreal views before any full-wall rollout. Do not just increase depth
-again or undo the metric correction. No user/device input is required for this art work.
-Separate package startup foreground-readiness question is still unanswered; automatic
-goal continuation is not readiness. Reuse reserved new-island-v35-c26-review-2 only when
-ready; inspect actual startup capture and select public launchers only after PASS.
-Full NI-AAA, user visual review, played arrival and final delivery remain open.
-[Physical-depth comparison and next action](../audits/new-island/2026-09-16-physical-cliff-review/README.md).
-[V13 diagnosis](../../artifacts/islands/island_02/cliff-relief-v013/README.md).
-[V12 comparison](../audits/new-island/2026-09-16-angular-cliff-review/README.md).
+**Current continuation / AAA-03 finite ledge trial rejected; V35/c26 canonical.**
+Previous goal turn dbe19fe2 is PROGRESS: 107 scoped files / 37 LFS paths / 36 objects verified.
+All 822 approved plants / 21 prototypes remain unchanged. Do not restart tree replacement.
+Canonical V35/c26 map remains cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1.
+V15 keeps the V14 post-composition metric solver, permits exposure to reach zero in
+continuous fracture zones, and varies bed-face slopes. The raw field comparison and
+final saved cross-section plots were actually viewed. Raw exposure is zero in 35.0%
+of samples; strong horizontal run median 4.4 m/max 16.5 m versus V14 45.3/45.3 m.
+These are chart diagnostics before blur/fades/composition, not rendered shadow bounds.
+Blender9748/controller aaa03-cliff-relief-source-15 saved/reopened source
+73116db15add3530715ce6483f298b79cc03d16afce26e86bbebdecc68847c06, then closed cleanly.
+Two closed positive-volume solids / 262188 triangles, 283 matching perimeter edges,
+8195 opposite-wound identical cap faces; all plants, 840 poses, 838 other objects,
+external caps, originalZ and below3m exact. Independent original-vertex depth error
+max 0.000006128 m. Finite edge errors 0.041783/0.051369 m are NOT 2cm or global passes.
+Join, roots and finite geometry screen pass; no global crossing theorem. Two FBX and
+48 first-hit rays exported. No geometry below the fixed shore band changed.
+Unreal22496/controller aaa03-cliff-relief-native-15: fresh discovery/INSPECT, import,
+apply and check passed. Both native meshes match source positions exactly. All48contacts
+pass (max0.001863896cm), seven routes, 822 plants, static jetty, 529homeactors and
+1697protected packages pass. Editor water_valid=false is not dynamic-water acceptance.
+All eight fresh matched detail/flank/wide/join stills were actually inspected. V15 ends
+the long bands but keeps obvious dark shelf stacks on a smooth/melted backdrop. This
+remains conspicuous at lagoon distance. No obvious open join in the inspected view;
+low wall/external transitions remain unfinished. REJECT_MASKED_SHELF_MODEL; no rollout.
+Motion and GPU studies were not run because the four still comparisons reject the shape.
+Previous revision motion/timings do not apply. No gameplay/stereo or final art approval.
+Read the prior scan studies: 2026-09-14 inner-cliff, 2026-09-10 bedding/cleanup and
+2026-09-11 eastern-scan/opposite-cliff. They already cover stretched projections and
+attached full scans; do not restart those unchanged methods or alter the home island.
+Six saved trial packages were archived outside Content, checked for external references
+and removed via Unreal MCP after exact world restoration. All2778 original packages
+are byte-exact. Both source/native owners closed normally; fresh owners/listeners empty.
+Unreal close transport ReadError resolved by clean receipt and LogExit. Process-only
+cache used existing D review-build cache; no global cache/config setting changed.
+Existing CustomDepthWorldUnits/FDebugViewModePS SM5 X8000 compile failure appears here
+and in V14. It is not a successful compile; no new island material/BP/C++ was changed.
+Strict complete source/cooked/staged/archive current package check PASS. Seven unrelated
+tracked files and both public launcher selectors remain byte-exact, old lagoon-ripples1-1.
+Next independent art step: replace the additive bed-field model with an explicit connected
+3D rock-face cage in this same two-section window. Shared control vertices and planar
+faces establish several adjoining fractured masses in final island coordinates, rather
+than modifying a smooth wall with repeated per-layer profiles. Preserve heights,
+external boundaries, shared caps, low shore, all plants and route envelopes. Check actual
+saved face planarity and shading normals, then a plain-material source/native comparison
+before adding secondary bedding. Do not spend another cycle on exposure/depth tuning.
+The source/native and final full AAA gates remain unchanged; this is not an easier goal.
+Separate foreground-startup question remains unanswered. Reserved new-island-v35-c26-review-2
+requires actual user readiness; automatic continuation is not readiness. Select the new
+public package only after startup PASS and actual capture inspection. Art work can continue
+independently. Full NI-AAA, played arrival, user visual review and final delivery remain open.
+[V15 comparison and next action](../audits/new-island/2026-09-16-finite-ledge-review/README.md).
+[V14 metric diagnosis](../audits/new-island/2026-09-16-physical-cliff-review/README.md).
 
 **Previous continuation / AAA-03 matched internal closure; V35/c26 remains canonical.**
 Previous turn fe6f94ce is PROGRESS: current review package builds successfully, but its

@@ -1,0 +1,219 @@
+{
+  "decision": "REJECT_MASKED_SHELF_MODEL",
+  "retained": false,
+  "reviewed_all_images": true,
+  "summary": "V15 terminates the continuous V14 bands but still reads as smooth wall areas carrying stacked dark shelf-like slots. Reject this field and preserve canonical V35/c26. The next geometry model must establish connected three-dimensional fractured faces before subordinate bedding.",
+  "findings": [
+    "All eight fresh matched detail, flank, whole-lagoon and shared-join images were viewed. The field diagnostic and actual source cross-sections were also viewed, including the final plot with limits covering all samples.",
+    "Ledge ends now appear, confirming that allowing exposure to reach zero solves the uninterrupted-band problem. However, the repeated cross-section remains obvious in separate stacks; smooth gaps between them look eroded or melted rather than fractured limestone.",
+    "The defect remains conspicuous from across the lagoon. The shared join shows no obvious open crack in the inspected still, but the low wall and external pilot transitions are unfinished.",
+    "48 first-hit contacts, seven route sweeps, 822 approved plants, static jetty and protected home checks pass. Geometry correctness does not establish art acceptance.",
+    "V15's 262188 triangles are fewer than V14's 422342. No GPU, memory, stereo or motion benefit has been established.",
+    "Historical scan studies were inspected: new-island 2026-09-14 inner-cliff, 2026-09-10 bedding and cleanup, and 2026-09-11 eastern scan refinement/opposite cliff. They already cover stretched scan projections and full-scan overlays. Reopening those unchanged methods is not the next action.",
+    "The engine's existing PCD3D_SM5 CustomDepthWorldUnits/FDebugViewModePS X8000 compile failure occurs in this and the V14 logs. This is a debug-view material failure, not a successful compile. Normal lit images were inspected; no new island material, Blueprint or C++ change was made."
+  ],
+  "motion": "Not run for V15 because all four still comparisons already reject the visible shape model. V14 motion samples are not V15 evidence.",
+  "performance": "Paired GPU benchmarking was not run for this rejected candidate. Earlier revision timings do not apply to V15.",
+  "next_action": "Author a bounded connected rock-face cage in the same two-section window. Use explicit shared control vertices and planar three-dimensional faces for several adjoining fractured masses; interpolate their final island-space positions rather than adding a per-bed radial profile to a smooth wall. Retain original heights, both external boundaries, the low shore, shared cap closure and all plants. Check actual face planarity and shading-normal continuity in the saved source, then inspect a plain-material source/native comparison before adding small bedding or texture detail. This addresses the dominant smooth backdrop plus repeated shelves; do not spend the next cycle tuning another exposure mask, depth multiplier or per-layer zero-return profile. Keep full AAA scope and route/collision/package requirements open.",
+  "source_sha256": "73116db15add3530715ce6483f298b79cc03d16afce26e86bbebdecc68847c06",
+  "images": [
+    {
+      "phase": "before",
+      "view": "detail",
+      "path": "before-detail.png",
+      "sha256": "d859c9a4152b6bcba71d20e01587b66a6a84ce6d097c38dcaaa3cbb8ab5ea1f3",
+      "viewed": true,
+      "camera": {
+        "position": [
+          30,
+          174,
+          10
+        ],
+        "target": [
+          55,
+          189,
+          21
+        ]
+      }
+    },
+    {
+      "phase": "before",
+      "view": "flank",
+      "path": "before-flank.png",
+      "sha256": "a31e3c5e9b817509eb9be97220cdf04906f29ac62c72ed2e90de84f9e8c08339",
+      "viewed": true,
+      "camera": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      }
+    },
+    {
+      "phase": "before",
+      "view": "wide",
+      "path": "before-wide.png",
+      "sha256": "c4defb7745fa5f49791ba4f87f897c1507647275190b8125402a986f2c29e91a",
+      "viewed": true,
+      "camera": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      }
+    },
+    {
+      "phase": "before",
+      "view": "join",
+      "path": "before-join.png",
+      "sha256": "c425b1d0ca24e4317fb154c358a8ebe8b839ab7894b88318e42c72ef7ba252cb",
+      "viewed": true,
+      "camera": {
+        "position": [
+          35.38384863180133,
+          183.03919981567202,
+          19.12417221069336
+        ],
+        "target": [
+          48.14187240600586,
+          190.927978515625,
+          20.12417221069336
+        ]
+      }
+    },
+    {
+      "phase": "after",
+      "view": "detail",
+      "path": "after-detail.png",
+      "sha256": "142845aad24fda05094b4674574f694af36347ea913bbd631300ee124eee0f04",
+      "viewed": true,
+      "camera": {
+        "position": [
+          30,
+          174,
+          10
+        ],
+        "target": [
+          55,
+          189,
+          21
+        ]
+      }
+    },
+    {
+      "phase": "after",
+      "view": "flank",
+      "path": "after-flank.png",
+      "sha256": "e49d6eb07e4efaccb9e8003e475c69d1fa131298e6410fbc502e5688cb0acc3a",
+      "viewed": true,
+      "camera": {
+        "position": [
+          18,
+          175,
+          2
+        ],
+        "target": [
+          55,
+          169,
+          6
+        ]
+      }
+    },
+    {
+      "phase": "after",
+      "view": "wide",
+      "path": "after-wide.png",
+      "sha256": "4c8b4ed310330ff5824fc5afecaaf12ede713ee364ac168bb93430e9f2e5b094",
+      "viewed": true,
+      "camera": {
+        "position": [
+          0,
+          113,
+          3.2
+        ],
+        "target": [
+          0,
+          232,
+          27
+        ]
+      }
+    },
+    {
+      "phase": "after",
+      "view": "join",
+      "path": "after-join.png",
+      "sha256": "d967e4d28f7464e00665bdc43994ef8e00aace85e91a23a5ff9ea56dcf240cc9",
+      "viewed": true,
+      "camera": {
+        "position": [
+          35.38384863180133,
+          183.03919981567202,
+          19.12417221069336
+        ],
+        "target": [
+          48.14187240600586,
+          190.927978515625,
+          20.12417221069336
+        ]
+      }
+    }
+  ],
+  "native_checks": {
+    "shore_contacts": 48,
+    "maximum_shore_contact_error_cm": 0.0018638953300346285,
+    "route_sweeps": 7,
+    "plant_changes": 0,
+    "preservation": {
+      "home_actors": 529,
+      "unchanged_home_packages": 1697,
+      "destination_actors": 41
+    }
+  },
+  "jetty_scope": "Static contacts and scene preservation; editor water_valid=false is not dynamic water/bobbing acceptance.",
+  "restoration": {
+    "result": "TRIAL_ARCHIVED_COMPLETE_PACKAGE_SET_RESTORED",
+    "pid": 22496,
+    "archived_packages": {
+      "SeaplaneVR/Islands/Island02/CliffRelief_V15/Island02_ground.uasset": {
+        "sha256": "62f55223e94ef2c7a2ca22302d2e4f066e47b588048d53b9425eac8dcec31fd1",
+        "archive": "Island02_ground.uasset"
+      },
+      "SeaplaneVR/Islands/Island02/CliffRelief_V15/Island02_rock.uasset": {
+        "sha256": "a2b7b877acdecba9a7ee50c2f8b3663687e08d954f7322fb3904945f26e34b18",
+        "archive": "Island02_rock.uasset"
+      },
+      "SeaplaneVR/Islands/Island02/CliffRelief_V15/Island02_sand.uasset": {
+        "sha256": "32c2fa5c18a32454fddfce782aca9d0c737ddcf1f868b6b4f44b4c48e70e22e9",
+        "archive": "Island02_sand.uasset"
+      },
+      "SeaplaneVR/Islands/Island02/CliffRelief_V15/Island02_seabed.uasset": {
+        "sha256": "2a08472ea22d74e11903106618cc5c7389f92e34af4f2862cc82129e8886956a",
+        "archive": "Island02_seabed.uasset"
+      },
+      "SeaplaneVR/Islands/Island02/CliffRelief_V15/SM_Island02_CliffReliefV15_Sector_04.uasset": {
+        "sha256": "46a8e6685b42769375bda35f4cbdfa4c008c5993599027dd2405efb1e68b37ba",
+        "archive": "SM_Island02_CliffReliefV15_Sector_04.uasset"
+      },
+      "SeaplaneVR/Islands/Island02/CliffRelief_V15/SM_Island02_CliffReliefV15_Sector_05.uasset": {
+        "sha256": "6fa3b6f4afb081800afeec6346c476a68dd7167df6895e95b125d1aca2d995c7",
+        "archive": "SM_Island02_CliffReliefV15_Sector_05.uasset"
+      }
+    },
+    "external_references_absent": true,
+    "all_previous_packages_exact": 2778,
+    "world_exact": true,
+    "map_sha256": "cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1"
+  }
+}

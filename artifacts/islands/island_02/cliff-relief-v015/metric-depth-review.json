@@ -1,0 +1,45 @@
+{
+  "result": "SAVED_METRIC_RELIEF_DEPTH_PASS",
+  "source_sha256": "73116db15add3530715ce6483f298b79cc03d16afce26e86bbebdecc68847c06",
+  "records": [
+    {
+      "sector": 4,
+      "original_wall_vertices": 18705,
+      "maximum_saved_depth_error_m": 2.769554802883878e-06,
+      "requested_depth_percentiles_m": [
+        -1.8360387077980842,
+        -0.8154877310112729,
+        -0.07061020374838073,
+        0.366439844112617,
+        1.1892098740716492
+      ],
+      "observed_depth_percentiles_m": [
+        -1.8360378704056617,
+        -0.8154863132486794,
+        -0.0706117576131721,
+        0.3664397019243006,
+        1.1892091966760816
+      ]
+    },
+    {
+      "sector": 5,
+      "original_wall_vertices": 18705,
+      "maximum_saved_depth_error_m": 6.127851922194116e-06,
+      "requested_depth_percentiles_m": [
+        -1.8590957487638031,
+        -0.7894797519372354,
+        -0.04124512673911931,
+        0.35114414446062453,
+        1.2568622719222233
+      ],
+      "observed_depth_percentiles_m": [
+        -1.8590973949303382,
+        -0.7894800327077482,
+        -0.04124468334713045,
+        0.35114300416924743,
+        1.2568634546231212
+      ]
+    }
+  ],
+  "scope": "Saved original wall vertices; independent finite-difference tangent step0.004m versus solver0.001m. Does not prove interpolated edge error, shading normals, global injection or final art quality."
+}
