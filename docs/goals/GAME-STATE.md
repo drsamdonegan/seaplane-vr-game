@@ -22,7 +22,34 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 shorter connected bed fronts; V35/c26 remains canonical.**
+**Current continuation / AAA-03 matched internal closure; V35/c26 remains canonical.**
+Previous turn fe6f94ce is PROGRESS: current review package builds successfully, but its
+first owned startup fails the foreground requirement. User readiness is still pending;
+do not retry blindly or change Source/Config/Content before the package check finishes.
+Independent source-only work remains available. New cliff-closure-v001 diagnoses the
+curved shared04/05 cap:234 identical boundary vertices but different old triangulations.
+Pure composition projection failed before mutation because existing long perimeter
+chords cannot follow the nonlinear warp; the failed attempt and clean c26 readback remain.
+Constrained harmonic fill preserves those exact chords and gives both solids the same
+8190 cap triangles with opposite winding,3979 interior vertices each. Source saved and
+reopened SHA f12e30bfcfef339c7c3a9c215fb97a86467f6538d69d01576d023356269fdda0.
+Both solids closed/manifold/positive volume; all old vertices, exterior faces/UV/roles,
+822 plants,840 poses and838 other objects exact. BVH screening found zero nonadjacent
+candidate overlaps involving the new caps, hence zero narrow-phase crossings tested;
+this is not a global intersection proof. The6.647m difference from the unconstrained
+warp is explicitly reported, not treated as a curvature-bound pass. This is internal
+source preparation only: no exterior deformation, native import or visible art acceptance.
+Blender14788/controller aaa03-cliff-closure-source-1 closed normally; fresh owners and
+listeners empty. Source README/evidence ZIP preserve the method and failed first attempt.
+Next: V11 source joins V10 relief across04/05. Remove only the shared-boundary fade,
+split shared perimeter edges identically, exclude cap diagonals from wall refinement,
+then rebuild identical constrained caps in the revised stable chart. Verify joints,
+winding/UVs, roots/routes/finite crossings and save/reopen/export before native review.
+Preserve both external pilot ends and all approved plants. Canonical runtime unchanged.
+Native comparison follows the pending package startup so the package remains current.
+[Source proof and exact integration queue](../../artifacts/islands/island_02/cliff-closure-v001/README.md).
+
+**Previous continuation / AAA-03 shorter connected bed fronts; V35/c26 remains canonical.**
 Previous goal turn ca469354 is PROGRESS: two source/native trials and twelve matched
 views remove masonry but establish persistent smooth shelves. All 114 scoped files,
 43 LFS paths / 42 objects verified; seven unrelated tracked edits remain untouched.
