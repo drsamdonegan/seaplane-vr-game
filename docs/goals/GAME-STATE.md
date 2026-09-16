@@ -22,43 +22,79 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 fixed-field triangulation reviewed.**
-Continues verified52dea2e7 (83paths,63source files,14actual images). Tree replacement
-COMPLETE:589 bulky originals replaced,233 improved retained,822plants exact.
-[Source34, actual comparisons and limitations](../audits/new-island/2026-09-17-bedding-triangulation/README.md).
-[Prior33 sampling diagnosis](../audits/new-island/2026-09-17-broken-bedding/README.md).
+**Current checkpoint / AAA-03 connected stepped limestone reviewed.**
+Continues verified70f9390 (100paths,81source files,13actual images).
+Tree replacement COMPLETE:589 bulky originals replaced,233 improved retained,822plants exact.
+[Source35 and actual comparisons](../audits/new-island/2026-09-17-stepped-limestone/README.md).
+[Previous34 sampling improvement](../audits/new-island/2026-09-17-bedding-triangulation/README.md).
 
-Source34 saved/reopened SHAfc9642ccbf72e3490e0907a6a15caba73f72f990fa4fddb322455c0b049a9960.
-Immediate art/asset parent29 SHA8adc6fa0e3af5aeecf290cad8b2a5cdb540584055b980d7711534c762860d82b.
-Continuous field byte-identical33; all184300 old04 positions exact33. Rebuilt2001
-parent patches and5 adaptive rounds; +28992vertices/+53392triangles.04 now213292/
-421474;05 exact29/33 at156433/312348.31mixed/unsuitable groups skipped. Refinement
-NOT converged: next1866vertices exceed30000cap. Existing source surface/provenance,
-caps/shore/arch, retained28ledge,333084outside faces/UVs/roles,839otherobjects and
-840poses preserved. All822plants exact. Used-vertex shared positions pass;2553unused
-04 bookkeeping vertices excluded after zero used/used conflict diagnosis.
+Source35 SHA256: 9b114bdc9e475f873e9c1dcb03a33a0fad7939b5365660a79c4e8633a429e1d5
+Immediate34 SHA256: fc9642ccbf72e3490e0907a6a15caba73f72f990fa4fddb322455c0b049a9960
 
-Sampling p95centroid error15.257mm ->1.716mm; p95tangent20.949 ->8.541degrees;
->30degree corearea9.036% ->3.962%. Max centroid still115.527mm; max tangent WORSENS
-110.874 ->137.547degrees. Cost rises; not optimized or fully resolved. Two diagnosed
-cyclic corner rotations fix numerical normals only. Source normal max0.070403deg
-<0.1, both232external caps, shared7853faces/605edges, roots/exterior pass. Finite
-intersection screen tests0nonadjacent pairs and excludes adjacent/coplanar cases.
-Centimetre-float32 preflight passes with no collapsed faces.
+Source35 replaces34 smooth repeated ribs with a connected stepped profile. Eight irregularly
+varied columns each contain17 height/depth controls, with broad faces between unequal short
+transitions. The irregular quintic patch boundary is identical to34. Only local Y168.8–179.2 /
+Z13.5–21.3 m changes; 48,726 vertices move along X, maximum0.468613 m. Sector04 remains213,292
+vertices /421,474 triangles;05 remains exactly34 at156,433 /312,348. No new geometry. The
+previous34 triangle cost remains unqualified for performance.
 
-Native triangle/position correspondence exact. 593,049 flat faces / 1,779,147 corners; maximum normal error 0.383916 degrees under the unchanged 1 degree guard. 127 contacts (47 distributed + 80 focused), maximum error 0.0017954711 cm.
-7routes,822plants/groundcontrols,jettySTATICcontacts,529homeactors/1697packages pass.
-No played/moving/headset/performance proof. Retain34 as a bounded source WORKING revision for improved mesh sampling, not approved final limestone or production retention. Actual Unreal views confirm most33 saw-tooth edges are removed. The unchanged field still makes smooth repetitive slots; reject that layer design for final art. Continue from34 to revise the field without redoing the accepted tree replacement. Canonical V35/canopy26 remains the production scene.
+Initial source save failed two tiny flat-face normal checks (maximum0.226337 degrees).
+Cyclic-order tests resolved one; neither automatic-zero normals nor local sharp-edge bases fixed
+the other. All probes were read-only and reopened34. A fresh float32 probe identified one X step
+on vertex52817:46.69251251220703 to46.692508697509766 m (3.814697 micrometres). Face162788 and
+its UV corners use cyclic rotation1. No face connectivity/winding or sharp flags change. The
+complete saved mesh then passes the unchanged0.1 degree guard, maximum0.070403 degrees. No
+threshold was relaxed.
 
-VISUAL: Thirteen actual comparisons (2 matched clays,8 fresh native views,3 previous33 native views) plus compact-reference6. Focus/detail confirm cleaner edges, but smooth regular dark slots and isolated sharp remnants remain. Parallel bands read at lagoon distance. No obvious shared-join gap; surrounding broad planar fields/etched seams are unfinished.
+All oriented topology, UVs, roles and other provenance arrays remain exact34. Y/Z and positions
+outside the patch are exact. Shared7,853 cap faces/605 edges and both232-face exterior caps
+pass. Sector05 arrays are byte-identical to34. All839 other objects and840 poses are exact to34,
+all822 plants retained;838 other objects exact canonical26. Minimum source
+areas04/05:4.691159e-10 /3.646700e-10 m2. Centimetre-float32 minimum areas:1.018525e-6
+/2.503395e-6 cm2, no collapsed or repeated-corner triangles. The finite intersection screen has0
+nonadjacent pairs and excludes adjacent/coplanar cases; it does not establish global absence of
+self-intersection.
 
-World restored exactly;6trialpackages archived/hash-verified/referencer-checked/removed;
-all2778original Content packages exact. Blender12496/source20 closed fromcanonical26;
-Unreal22016/native13 closed normally; final owners/listeners empty. Canonical map/V35/
-canopy26,7unrelated edits and both old selectors exact. BulkfilesD-backed. Strict package
-PASS stands; foregroundreadiness unanswered,no bootretry/selectorchange. NI-AAA ACTIVE.
+Native triangle/position correspondence is exact. 593,049 flat faces / 1,779,147 corners pass,
+with maximum normal error 0.383916 degrees under the unchanged 1 degree guard. All 128 contacts
+pass (47 distributed + 80 focused + 1 obstruction), maximum error 0.0017018493 cm.
+Seven routes,822 plants/ground controls,16 jetty STATIC contacts and home529/1697 pass.
+No played, moving-jetty, runtime water, headset or performance approval.
 
-NEXT: Create35 from saved34 as the working source, preserving29 as rollback. Replace the smooth repeated bump/slot field in the same bounded Y168.8..179.2,Z13.5..21.3m patch with a connected stepped limestone profile: unequal broad fractured faces, short asymmetric recesses, chipped ledge ends and restrained nonperiodic variation. Keep the current triangulation initially to isolate shape; do not add another global refinement round or repeat completed tree work. Inspect clay and actual Unreal focus/detail/wide before expanding the treatment. Residual-diagnostic.json identifies remaining sampling trouble (unrebuilt parent11184 has115.5mm centroid error; refined parent10732 has137.5degree tangent error). Address any visible remnants locally while preserving materials/UV provenance and boundary/caps; do not claim convergence or lower guards. The +53392triangle cost still needs reduction or measured performance justification before production. Preserve822plants,home,arch,shore,jetty and flight/taxi envelopes. Broader island art, water, beach/jetty/light, motion/performance and final user review remain open. Foreground startup readiness is unanswered; no blind boot retry or selector change.
+VISUAL: Thirteen actual comparisons (2 clays,8 fresh native views,3 prior34 views), plus
+compact-reference6.35 replaces the comb-like ribs with broader faces and fewer stronger ledges.
+It is closer in local structure, but still forms an isolated treated patch against smooth walls
+and etched seams. Jagged lip remnants remain. No obvious shared-join gap; broader island,
+water/shore and lighting are unfinished.
+
+DECISION: Retain35 as the next source WORKING revision. Actual Unreal focus/detail show broader rock faces
+and fewer thin ribs, a useful local improvement toward the limestone references without more
+polygons. Heavy ledge shadow bands, jagged lip fragments and an isolated patch appearance
+remain; this is not final art or production approval. Continue from35 to integrate neighbouring
+wall structure. Canonical V35/canopy26 remains the production scene.
+
+The preview world was restored exactly. Six trial packages were archived, hash-verified, checked
+for external referencers and removed; all2,778 original Content packages exact. Blender19236
+closed from canonical26. Unreal6120 exited normally; final owners/listeners empty. Seven
+unrelated edits, canonical map/V35/canopy26 and both old launcher selectors remain exact. No C++
+or Blueprint changes. Prior strict package PASS stands. Foreground startup readiness is
+unanswered; no blind boot retry or selector change. Bulk files remain on D-backed workspace
+junctions. Full NI-AAA remains active.
+
+NEXT: Create36 from35 and broaden the useful connected stepped-face treatment into the neighbouring
+inner Sector04 wall, so it reads as one geological surface instead of a small inserted patch.
+Survey saved canonical/stable-chart coordinates first and fit the underlying curved wall shape;
+do not extend the small35 planar fit blindly. Replace surrounding etched seam/slot geometry
+within the new bounded region, blend into the retained35 form, vary ledge lengths and faces, and
+add a few short oblique breaks where they improve the large structure. Preserve caps,
+shoreline,822 plants, home, arch and jetty/flight/taxi envelopes; keep the existing mesh
+initially and avoid another global refinement round. Judge matched focus/detail and whole-lagoon
+Unreal views before adding fine detail. Address visible jagged remnants locally and keep source
+normal/area and native correspondence guards. The inherited34 triangle cost remains unqualified
+and needs reduction or performance evidence before production. Broader cliff art, water,
+beach/jetty, light, motion/performance, verified startup and user review remain open. Do not
+repeat completed tree replacement or retry startup without the outstanding foreground-readiness
+answer.
 
 **Previous checkpoint / AAA-03 direct bedding surface; native import FAILED.**
 Continues verifiedf974f49c (104paths,85source files,13actual images). Tree replacement
