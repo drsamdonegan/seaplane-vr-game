@@ -22,59 +22,63 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 native precision FIXED; bedding layout REJECTED.**
-Continues verified712ddaa8 (84paths,69sourcefiles,9viewed images). Tree replacement
-remains COMPLETE:589 bulky originals replaced,233 improved retained,822plants exact.
-[Source32,13 actual comparisons and native verification](../audits/new-island/2026-09-17-bedding-native-precision/README.md).
+**Current checkpoint / AAA-03 narrower beds REJECTED; mesh sampling diagnosed.**
+Continues verified dfc1980d (76 paths, 57 source files, 13 viewed images). Tree replacement
+remains COMPLETE: 589 bulky originals replaced, 233 improved retained, all 822 plants exact.
+[Source33,14 actual comparisons and diagnosis](../audits/new-island/2026-09-17-broken-bedding/README.md).
+[Prior32 numeric import fix and rejected wide bands](../audits/new-island/2026-09-17-bedding-native-precision/README.md).
 
-Source32 saved/reopened SHA38451cd912711c177c787c604550fba5ac5f6bb47c9fb8ebde0a4dd035694065.
-Immediate numeric parent31 SHA5af91b866e7927c02617f02af43d6e03561b92735968ee31635a139b2808c29f.
-Only vertex176206 X changes46.90081787109375→46.900814056396484m (3.814697um).
-No recut/weld; topology,UVs,allY/Z,other positions,face89371 ordering and31art layout
-remain.04 stays193483vertices/386448triangles,05 exact31 at156433/312348. Other839
-objects/840poses exact31;838others exact canonical26. Geometric normals rebuilt;
-saved maximum0.077558degree under unchanged0.1degree. Source roots822,shared7853cap
-faces/605edges,both232-face external caps,shore,exterior/UV and geometry pass.
-Source minimum areas3.855571e-10/3.646700e-10m2. Crossing screen excludes adjacent/
-coplanar cases and tests0nonadjacent pairs; no global intersection proof.
+Source33 saved/reopened SHA0e577d885e663c5d6c3a270405b5bf720d727fae7a16b078301a4936a8b17420.
+Art parent29 SHA8adc6fa0e3af5aeecf290cad8b2a5cdb540584055b980d7711534c762860d82b.
+Eleven narrow,unequal,staggered bed fragments plus irregular quintic boundary replace
+the old ledge/seams within localY168.8..179.2,Z13.5..21.3m. Existing topology is used
+instead of adding more cut triangles.04 remains184300vertices/368082triangles;
+05 exact29 at156433/312348.19,796vertices changeX only,max1.073189m. No new vertices,
+triangles,welds or precision nudges. All UVs/topology/provenance,outside-patch positions,
+retained28 ledge,839otherobjects/840poses exact29;838others exactcanonical26.
 
-New native-preflight.py checks every triangle in exact centimetre-float32 export
-basis before FBX; zero collapsed triangles/repeated corners. Min native areas
-3.984271e-6/2.503395e-6cm2. Nonmutating export preserves saved source. Unreal import
-now matches ALL triangles/positions exactly, including prior two lost faces.
-566642flat faces/1699926corners match source normals, max0.383916degree<1degree.
-83contacts (46distributed+37focused), maxerror0.0017018493cm; all focused source
-segments80cm against18meshes. Seven routes,822plants/ground controls,jetty static
-contacts,529homeactors/1697homepackages PASS. No played/moving-jetty/headset evidence.
+Source geometric normals max0.070403degree<0.1;areas7.099583e-10/3.646700e-10m2.
+822roots,shared7853cap faces/605edges,both232external caps,shore,exterior/UV pass.
+Finite crossing screen tests0nonadjacent pairs; adjacent/coplanar cases excluded.
+Centimetre-float32 preflight PASS without conditioning; zero collapsed triangles.
+Native triangle/position correspondence is exact: 552,223 flat faces / 1,656,669 corners,
+maximum normal error 0.383916 degree < 1 degree. All 128 contacts (48 distributed +
+80 focused) pass, with maximum error 0.0017018493cm. Seven routes, 822 plants/ground
+controls, jetty STATIC contacts, 529 home actors / 1697 packages pass.
+No played, moving-jetty or headset proof.
 
-VISUAL: reject31/32 bedding layout. Actual native focus/detail show broad manufactured
-bands, triangular dark recesses and an abrupt vertical patch edge. Additional dark
-lines read on the left wall even in the lagoon-wide view. No obvious open shared-join
-gap in inspected join view; surrounding etched seams/smooth fields remain unfinished.
-13actual images:2matched source clays,8fresh canonical/native pairs,3previous29 native
-comparisons. Native cameras exact29. Source after32 RGB pixels equal31 after-clay
-(PNG file hashes differ); precision fix has no visible art effect in that comparison.
-KEEP29 as local art base; retain32 numeric/preflight method, NOT its layout. Production
-remains canonical V35/canopy26. Whole AAA environment remains incomplete.
+VISUAL: reject33 implementation. Actual focus/detail show a comb of dark slits and
+triangular saw-tooth edges; smaller layers avoid32broad panels but remain artificial.
+Additional parallel marks visible at lagoon distance. No obvious open join gap;
+surrounding broad smooth fields/etched seams remain unfinished.14actual images:
+2matchedclays,8freshnative pairs,3previous29views,1previous32focus;reference6reinspected.
+KEEP29 as work base;33continuous field retained only as diagnostic target,not art approval.
 
-Native scene restored exactly. Six trial packages archived/hash-verified/referencer-
-checked/removed; all2778original Content packages exact. Blender2572/source18 closed
-clean from canonical26. Unreal14328/native11 exited normally; close-client ReadError
-paired with logExiting and empty owners/listeners. No pending operation. Canonical
-map/V35/canopy26,7unrelated edits,both old selectors exact; bulk files onD junctions.
-Prior strict package PASS stands. Startup foreground readiness remains unanswered;
-no boot retry or launcher switch. Full NI-AAA ACTIVE; no final visual/performance approval.
+Sampling diagnosis isolates an actionable defect:22,700changed full-weight corefaces;
+628 exceed30degrees from continuous target tangent,9.0357percent testedcorearea.
+95thpercentile20.949degrees;projectedaspect max24,375.5;longestedges0.397m.
+Affectedtriangle centroidfield error max12.372cm,p951.519cm,median0.0249cm.
+This is approximation of curvature by inherited thin triangles,not bad saved/imported
+geometric normals. Numerical/import guard relaxation would not repair the visual issue.
 
-NEXT: create33 from ART base29. Rework the same bounded bedding area using more varied,
-narrower layers with staggered broken ends and an irregular perimeter following rock
-forms. Keep direct final-surface replacement and remove old ledge2/etched seams inside;
-avoid broad rails,deep triangular pockets,rectangular sidewalls and additive boxes.
-Reuse31 active-segment cutter but reduce redundant interior geometry before rollout.
-Carry32 centimetre-float32 preflight; derive any necessary precision conditioning from
-the fresh mesh instead of blindly reusing vertex176206. Keep normal/area/preservation
-gates. Review same native focus/detail/wide cameras early, then affected contacts/routes.
-Preserve822plants,caps,UV provenance,shore,arch,home,navigation. Broader island art,
-water/shore/jetty/light,motion/performance,verified startup and user review remain open.
+World restored exactly.6trialpackages archived/hash-verified/referencer-checked/removed;
+all2778original Content packages exact. Blender5900/source19 closed fromcanonical26;
+Unreal12644/native12 exited normally. Close-client ReadError is paired with log Exiting
+and empty final owners/listeners. Canonical map/V35/canopy26,
+7unrelated edits and both old selectors exact. Bulkfiles remain onD-backedjunctions.
+Strict package PASS stands; foregroundreadiness unanswered,no bootretry/selectorchange.
+FullNI-AAA ACTIVE. No finalvisual/performance approval.
+
+NEXT: create34 from29; initially HOLD33 continuous field fixed to isolate triangle
+sampling. Rebuild or condition the bounded interior triangulation using parent-face
+and stable-chart provenance, removing redundant thin cut faces. Preserve the exact
+boundary, caps, UV provenance, other poses and closures. Measure the same centroid
+and tangent errors; review matched clay/native views before further layer changes.
+If clean sampling still looks repetitive, then revise the field. Keep source geometric
+normal/area guards, centimetre-float32 preflight and native correspondence checks.
+Preserve all 822 plants, shore, arch, home, jetty and flight/taxi envelopes. Broader
+island art, water, shore/jetty/light, motion/performance, verified startup and user
+review remain open.
 
 **Previous checkpoint / AAA-03 direct bedding surface; native import FAILED.**
 Continues verifiedf974f49c (104paths,85source files,13actual images). Tree replacement
