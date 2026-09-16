@@ -22,7 +22,43 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 cliff relief study; V35/c26 remains canonical.**
+**Current continuation / AAA-03 deeper beds and selective creases; V35/c26 remains canonical.**
+Previous goal turn7ed42190 is PROGRESS: diagnosed geometric shards, rejected rounded
+V2 with matched native evidence, restored all production bytes and committed the study.
+Fresh owners/listeners were empty. Reinspected compactref6 and V2 detail. New source
+cliff-relief-v003 authored via sole Blender19980, using the stable pre-composition chart,
+deeper irregular beds and42degree geometry-derived creases. Complete840-object source
+saved/reopened: e4069d292d0e990ae075c8959ff4f6c2cfb302fe3db66249a15efaa3730a2c69.
+All822plants/840poses/9269sharedpositions exact; two meshes closed, no detected finite
+crossings, maxmove2.53550m; allZ and shoreline below3m exact. Root checks, twoFBX exports
+and48sourcecontact rays pass. Blender19980 cleanly closed with empty owners/listeners.
+Unreal13064/controller aaa03-cliff-relief-native-3 completed fresh discovery/INSPECT,
+IMPORT/APPLY/CHECK and six actual matched views. Source/native geometry,48contacts,
+7routes,822roots,jetty and home checks pass; only2mesh references differ. V3 has stronger
+bedding than V2 but serrated ledge edges remain. It was restored exactly and the editor
+closed normally (clean receipt,LogExit,empty owners/listeners); six trial assets unbound.
+For an isolated normal comparison, Blender5860 authored cliff-relief-v004 from the same
+canonical parent and identical deformation, clearing revised interior creases only.
+Source26ebca7b31309536155bd963114f0f3fb5870c8441528c7f49e7f3528a6e80c2 saved/reopened;
+explicit V3 position/topology/role equality, all822plants/840poses, roots and finite
+geometry checks pass. TwoFBXs/48contacts exported; Blender closed cleanly. Unreal9760/
+aaa03-cliff-relief-native-4 completed fresh discovery/INSPECT,IMPORT/APPLY/CHECK and
+COMPARE_NORMALS. Exact native V3/V4 oriented positions/UVs;27,299 changed corner normals
+in rock only. Nine actual native stills reviewed across baseline,V3,V4. Smooth V4
+reduces hard triangular shading but rounds ledges and retains uneven/scalloped edges.
+Neither policy is retained: REVISE_TO_RESOLVE_LEDGE_TESSELLATION. Source sampling
+diagnostic reproduces all31,409 changed vertices within7.85micrometres; of93,209 inner
+edges,4,569 exceed10cm and488 exceed25cm midpoint error, maximum0.62841m against the
+prescribed field. This supports better local tessellation, not another smoothing loop.
+It is not a global error bound or proof that geometry explains every visible defect.
+Both previews restored the complete canonical world/map exactly; both Unreal owners
+closed normally with clean receipts/LogExit and empty fresh owners/listeners. Expected
+HTTP disconnects on close were verified, not retried. No pending callback/tool/preview.
+Twelve new unbound trial packages; production V35/c26/mapcc4247d... remain unchanged.
+No motion/performance/gameplay/package/user-visual/AAA acceptance. ActiveNI-AAA.
+[Nine matched views, normal control and sampling evidence](../audits/new-island/2026-09-16-cliff-beds/README.md).
+
+**Previous continuation / AAA-03 cliff relief study; V35/c26 remains canonical.**
 Previous goal turn abf8d5bb is PROGRESS: compact shore saved/reopened and all160 committed
 files/91 LFS objects verified. This continuation inspected compactref6/original2 and six
 fresh lit/neutral Unreal views. The thin shards remain under neutral material, confirming
@@ -89,15 +125,18 @@ was reused after readiness, with fresh LIST/DESCRIBE. Close disconnects were exp
 and independently verified. A status filename collision stopped before any MCP call.
 Source, saved assets, measured cost, motion samples and reopened comparisons are retained
 in the [shoreline audit](../audits/new-island/2026-09-16-shoreline-retained/README.md).
-**Next:** continue AAA-03 from the original V35/c26 source using the stable pre-composition
-chart proven in cliff-relief-v002. Prototype stronger projecting beds with flatter
-fracture faces, irregular thickness and overhang shadows, toward compactref6/original2.
-Diagnose vertex-normal interpolation/selective crease handling in the same detail view;
-do not simply restore all obsolete sharp flags or retain V2's rounded wall. Keep exact
-cap perimeters for the local pilot, then solve curved shared closure tessellation before
-continuous whole-wall propagation. Preserve the cosy shore and all approved vegetation.
-Match the current detail/flank/wide cameras before retention; moving/performance and
-broader gameplay/package checks remain required for the final environment.
+**Next:** continue AAA-03 from original V35/c26 with V3 bedding as a depth study and
+the stable pre-composition chart. Prototype conforming adaptive edge refinement or
+bedding-aligned tessellation on the same two sections, using cliff-relief-v004/
+sampling-diagnosis.py/json. Preserve finite ledge thickness and planar fracture faces.
+Do not repeat the V2/V3/V4 normal-smoothing parameter loop or restore obsolete flags.
+Keep exact cap perimeters/plants/shore for this pilot; verify manifoldness,winding,
+UV continuity,finite intersections and source/native contacts after topology changes.
+Existing candidate-native.py assumes unchanged section triangle counts: update that
+comparison to actual declared exported role counts if topology changes; retain exact
+source/native geometry and role verification. Match detail/flank/wide views and measure
+the cost of any retained refinement. Then solve curved shared closures before seamless
+whole-wall propagation. Moving/gameplay/package checks remain required for final delivery.
 Pale crests, outer-coast streaks, lighting/reflections, jetty/camp detail, broader performance,
 current playable package and final user review remain open. Public launcher still
 lagoon-ripples1-1; no new package. Seven unrelated dirty files untouched. Full NI-AAA active.

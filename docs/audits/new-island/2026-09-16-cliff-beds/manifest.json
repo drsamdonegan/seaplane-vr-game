@@ -1,0 +1,968 @@
+{
+  "result": "CLIFF_RELIEF_STUDY_CHECKPOINT",
+  "review": {
+    "decision": "REVISE_TO_RESOLVE_LEDGE_TESSELLATION",
+    "retained": false,
+    "full_AAA_complete": false,
+    "v3_source_sha256": "e4069d292d0e990ae075c8959ff4f6c2cfb302fe3db66249a15efaa3730a2c69",
+    "v4_source_sha256": "26ebca7b31309536155bd963114f0f3fb5870c8441528c7f49e7f3528a6e80c2",
+    "images": [
+      {
+        "label": "baseline-detail",
+        "run": "aaa03-relief3-before-detail-1",
+        "sha256": "69e728b1def5d3f94b400f9bd33725803fdbba8361368140516536e0d678fee4",
+        "camera": {
+          "position": [
+            30,
+            174,
+            10
+          ],
+          "target": [
+            55,
+            189,
+            21
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "baseline-flank",
+        "run": "aaa03-relief3-before-flank-1",
+        "sha256": "114b3a91f57ae00da523da12b49d522d1edf1dde3404705e3e125d573f38e414",
+        "camera": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "baseline-wide",
+        "run": "aaa03-relief3-before-wide-1",
+        "sha256": "7dc820a537baf4e52fe55fa3ab69fec9c678f6606493c0041a4346ab3dd4b05f",
+        "camera": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "creased-detail",
+        "run": "aaa03-relief3-after-detail-1",
+        "sha256": "d969a3d65759666d64d6140a6c460cb9a492b7ccfed9d1791501cdb01b735bbd",
+        "camera": {
+          "position": [
+            30,
+            174,
+            10
+          ],
+          "target": [
+            55,
+            189,
+            21
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "creased-flank",
+        "run": "aaa03-relief3-after-flank-1",
+        "sha256": "73441c46da85fd2d559bf50da25ededd92abbe29a7bb28a1b606fca33f7ebedc",
+        "camera": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "creased-wide",
+        "run": "aaa03-relief3-after-wide-1",
+        "sha256": "e800a72a59687f02cec26d53bee4621d6f65693d682eb3f09e6fe094a0795142",
+        "camera": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "smooth-detail",
+        "run": "aaa03-relief4-after-detail-1",
+        "sha256": "b4bf9c9a21a37979e93690b8bd1faf0c79af63133fc2b7690df54ede3b66c69d",
+        "camera": {
+          "position": [
+            30,
+            174,
+            10
+          ],
+          "target": [
+            55,
+            189,
+            21
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "smooth-flank",
+        "run": "aaa03-relief4-after-flank-1",
+        "sha256": "b06a4e324182f813c58e283ac372c42259429a059405bdbaa17b6f63caae3c2f",
+        "camera": {
+          "position": [
+            18,
+            175,
+            2
+          ],
+          "target": [
+            55,
+            169,
+            6
+          ]
+        },
+        "viewed": true
+      },
+      {
+        "label": "smooth-wide",
+        "run": "aaa03-relief4-after-wide-1",
+        "sha256": "4a8ae81b16b7af3c71205be8ac578586f339228e17e69f3aee84703c9b268604",
+        "camera": {
+          "position": [
+            0,
+            113,
+            3.2
+          ],
+          "target": [
+            0,
+            232,
+            27
+          ]
+        },
+        "viewed": true
+      }
+    ],
+    "findings": [
+      "V3 creates stronger horizontal ledges and deeper shadow bands than V2, visible in the whole lagoon. This is a better depth direction but remains a two-section study.",
+      "The creased V3 close view has serrated triangular marks below ledges, broad rectangular faces and unresolved section/low-wall transition bands.",
+      "V4 retains bit-exact V3 native oriented geometry and UVs, changing 27299 corner normals in rock sections only. The softer image therefore isolates interpolation effects.",
+      "V4 reduces hard triangular shading, but rounds the ledges and retains uneven scalloped edges. Neither normal policy alone yields the reference fractured limestone.",
+      "The current triangulation under-resolves parts of the prescribed relief. 488 inspected edges deviate over 25 cm at the midpoint; maximum 0.62841 m. The numerical evaluator reproduces all31409 changed vertices within7.85 micrometres.",
+      "All approved vegetation, shore, arch, jetty and home remain unchanged. No wider-wall propagation or production retention is justified yet."
+    ],
+    "normal_control": {
+      "result": "NATIVE_NORMAL_CONTROL_VERIFIED",
+      "mode": "COMPARE_NORMALS",
+      "pid": 9760,
+      "author_sha256": "16fcd558ff0fa1662bd81cd42a58217aaa47e5e6274920302b897fa09ebc1a8a",
+      "meshes": [
+        {
+          "sector": 4,
+          "oriented_geometry_and_uv_exact": true,
+          "corners": 203568,
+          "changed_corner_normals": 8963,
+          "maximum_angle_degrees": 117.52338003764922,
+          "mean_changed_angle_degrees": 25.347374971891767,
+          "sections": [
+            {
+              "section": 0,
+              "triangles": 66157,
+              "changed_corner_normals": 8963
+            },
+            {
+              "section": 1,
+              "triangles": 320,
+              "changed_corner_normals": 0
+            },
+            {
+              "section": 2,
+              "triangles": 1091,
+              "changed_corner_normals": 0
+            },
+            {
+              "section": 3,
+              "triangles": 288,
+              "changed_corner_normals": 0
+            }
+          ]
+        },
+        {
+          "sector": 5,
+          "oriented_geometry_and_uv_exact": true,
+          "corners": 203568,
+          "changed_corner_normals": 18336,
+          "maximum_angle_degrees": 143.9184511098585,
+          "mean_changed_angle_degrees": 30.769580853025836,
+          "sections": [
+            {
+              "section": 0,
+              "triangles": 65862,
+              "changed_corner_normals": 18336
+            },
+            {
+              "section": 1,
+              "triangles": 576,
+              "changed_corner_normals": 0
+            },
+            {
+              "section": 2,
+              "triangles": 1130,
+              "changed_corner_normals": 0
+            },
+            {
+              "section": 3,
+              "triangles": 288,
+              "changed_corner_normals": 0
+            }
+          ]
+        }
+      ],
+      "scope": "V3/V4 native positions, winding and material UVs identical; imported normals differ. Same lighting/materials/cameras are required for visual interpretation."
+    },
+    "sampling": {
+      "result": "RELIEF_LINEAR_SAMPLING_DIAGNOSIS",
+      "source_sha256": "26ebca7b31309536155bd963114f0f3fb5870c8441528c7f49e7f3528a6e80c2",
+      "field_sha256": "ed322f440ba37ca1bb81a0fe121b4b9cd0f69940691182d0f4358f19f42a8e60",
+      "records": [
+        {
+          "name": "SM_Island02_Sector_04",
+          "edges": 46379,
+          "control_vertices": 15630,
+          "maximum_control_error_m": 7.849979783634747e-06,
+          "midpoint_error_m_percentiles": [
+            4.0970008824788325e-08,
+            0.0008718167305388706,
+            0.04071060454902978,
+            0.0678286456156687,
+            0.14039589630052088,
+            0.31134320837262086
+          ],
+          "edges_above_10cm": 1097,
+          "edges_above_25cm": 18,
+          "original_edge_length_m_percentiles": [
+            0.12836715579032898,
+            0.29682374000549316,
+            0.4675288856029511,
+            0.7684416222572331,
+            1.765052318572998
+          ],
+          "worst": [
+            {
+              "vertices": [
+                31662,
+                31893
+              ],
+              "midpoint_m": [
+                49.82741737365723,
+                -191.1286849975586,
+                34.20077323913574
+              ],
+              "error_m": 0.31134320837262086,
+              "edge_length_m": 0.48073890805244446
+            },
+            {
+              "vertices": [
+                25084,
+                25085
+              ],
+              "midpoint_m": [
+                46.92494773864746,
+                -184.14781188964844,
+                10.882165908813477
+              ],
+              "error_m": 0.3033676333543511,
+              "edge_length_m": 0.4090096950531006
+            },
+            {
+              "vertices": [
+                30965,
+                31196
+              ],
+              "midpoint_m": [
+                49.69636344909668,
+                -190.50154876708984,
+                34.16918754577637
+              ],
+              "error_m": 0.2994483121971457,
+              "edge_length_m": 0.4018380343914032
+            },
+            {
+              "vertices": [
+                24853,
+                25084
+              ],
+              "midpoint_m": [
+                46.8887882232666,
+                -184.0479507446289,
+                10.900529384613037
+              ],
+              "error_m": 0.2989927721969392,
+              "edge_length_m": 0.4821987748146057
+            },
+            {
+              "vertices": [
+                31196,
+                31197
+              ],
+              "midpoint_m": [
+                49.824148178100586,
+                -190.69893646240234,
+                34.13493728637695
+              ],
+              "error_m": 0.27748784303088664,
+              "edge_length_m": 0.2830759584903717
+            },
+            {
+              "vertices": [
+                30879,
+                31110
+              ],
+              "midpoint_m": [
+                46.99575424194336,
+                -188.27025604248047,
+                8.130762815475464
+              ],
+              "error_m": 0.2769526933230523,
+              "edge_length_m": 0.49641138315200806
+            },
+            {
+              "vertices": [
+                30246,
+                30477
+              ],
+              "midpoint_m": [
+                48.96090507507324,
+                -189.35589599609375,
+                27.96510124206543
+              ],
+              "error_m": 0.27006961749495717,
+              "edge_length_m": 0.40003371238708496
+            },
+            {
+              "vertices": [
+                30878,
+                30879
+              ],
+              "midpoint_m": [
+                46.976524353027344,
+                -188.17327880859375,
+                8.138017177581787
+              ],
+              "error_m": 0.26814761722752917,
+              "edge_length_m": 0.4574160873889923
+            },
+            {
+              "vertices": [
+                30415,
+                30646
+              ],
+              "midpoint_m": [
+                46.94796371459961,
+                -187.90882873535156,
+                8.158950567245483
+              ],
+              "error_m": 0.2657229081647962,
+              "edge_length_m": 0.4952682852745056
+            },
+            {
+              "vertices": [
+                25084,
+                25317
+              ],
+              "midpoint_m": [
+                46.961708068847656,
+                -184.2499008178711,
+                10.866331100463867
+              ],
+              "error_m": 0.2656462603932502,
+              "edge_length_m": 0.3946222960948944
+            },
+            {
+              "vertices": [
+                30646,
+                30647
+              ],
+              "midpoint_m": [
+                46.95267105102539,
+                -187.991943359375,
+                8.152135610580444
+              ],
+              "error_m": 0.2625986464092825,
+              "edge_length_m": 0.4599025845527649
+            },
+            {
+              "vertices": [
+                21165,
+                21398
+              ],
+              "midpoint_m": [
+                47.37428855895996,
+                -181.8285369873047,
+                19.75294589996338
+              ],
+              "error_m": 0.25984490662711685,
+              "edge_length_m": 0.39447033405303955
+            }
+          ]
+        },
+        {
+          "name": "SM_Island02_Sector_05",
+          "edges": 46830,
+          "control_vertices": 15779,
+          "maximum_control_error_m": 7.847525207798067e-06,
+          "midpoint_error_m_percentiles": [
+            1.7800364626751333e-07,
+            0.001304263653199253,
+            0.07832473451451726,
+            0.13150549154265054,
+            0.25054560523050384,
+            0.6284061404110082
+          ],
+          "edges_above_10cm": 3472,
+          "edges_above_25cm": 470,
+          "original_edge_length_m_percentiles": [
+            0.12832202017307281,
+            0.3037930727005005,
+            0.48880435228347774,
+            1.4475855278968806,
+            2.654167413711548
+          ],
+          "worst": [
+            {
+              "vertices": [
+                29021,
+                29252
+              ],
+              "midpoint_m": [
+                44.514373779296875,
+                -211.27953338623047,
+                6.757018566131592
+              ],
+              "error_m": 0.6284061404110082,
+              "edge_length_m": 0.47060737013816833
+            },
+            {
+              "vertices": [
+                29252,
+                29253
+              ],
+              "midpoint_m": [
+                44.497785568237305,
+                -211.37541961669922,
+                6.745378494262695
+              ],
+              "error_m": 0.6276433010557102,
+              "edge_length_m": 0.4506953954696655
+            },
+            {
+              "vertices": [
+                29485,
+                29716
+              ],
+              "midpoint_m": [
+                44.370378494262695,
+                -211.5699005126953,
+                6.729810476303101
+              ],
+              "error_m": 0.6013826846702304,
+              "edge_length_m": 0.44141122698783875
+            },
+            {
+              "vertices": [
+                29484,
+                29485
+              ],
+              "midpoint_m": [
+                44.42122840881348,
+                -211.5151824951172,
+                6.734220266342163
+              ],
+              "error_m": 0.597933400614218,
+              "edge_length_m": 0.4202611744403839
+            },
+            {
+              "vertices": [
+                29252,
+                29485
+              ],
+              "midpoint_m": [
+                44.47332763671875,
+                -211.46202850341797,
+                6.73967432975769
+              ],
+              "error_m": 0.5926868763412504,
+              "edge_length_m": 0.48181435465812683
+            },
+            {
+              "vertices": [
+                29716,
+                29717
+              ],
+              "midpoint_m": [
+                44.34500694274902,
+                -211.6556625366211,
+                6.725209951400757
+              ],
+              "error_m": 0.5644740513476262,
+              "edge_length_m": 0.42929068207740784
+            },
+            {
+              "vertices": [
+                31572,
+                31573
+              ],
+              "midpoint_m": [
+                44.21183395385742,
+                -213.40182495117188,
+                6.6725523471832275
+              ],
+              "error_m": 0.5360392508322688,
+              "edge_length_m": 0.41122403740882874
+            },
+            {
+              "vertices": [
+                29949,
+                30180
+              ],
+              "midpoint_m": [
+                44.22125816345215,
+                -211.8553695678711,
+                6.7154645919799805
+              ],
+              "error_m": 0.5345139141954008,
+              "edge_length_m": 0.4375207722187042
+            },
+            {
+              "vertices": [
+                29948,
+                29949
+              ],
+              "midpoint_m": [
+                44.2687873840332,
+                -211.79647064208984,
+                6.718082427978516
+              ],
+              "error_m": 0.5331972610560494,
+              "edge_length_m": 0.42471393942832947
+            },
+            {
+              "vertices": [
+                29716,
+                29949
+              ],
+              "midpoint_m": [
+                44.318077087402344,
+                -211.73978424072266,
+                6.721583604812622
+              ],
+              "error_m": 0.5310876004010269,
+              "edge_length_m": 0.4821244776248932
+            },
+            {
+              "vertices": [
+                29020,
+                29021
+              ],
+              "midpoint_m": [
+                44.57880783081055,
+                -211.24134826660156,
+                6.768056392669678
+              ],
+              "error_m": 0.5232419255025673,
+              "edge_length_m": 0.4188823699951172
+            },
+            {
+              "vertices": [
+                31805,
+                32036
+              ],
+              "midpoint_m": [
+                44.07018852233887,
+                -213.59095764160156,
+                6.659256219863892
+              ],
+              "error_m": 0.5179847031073148,
+              "edge_length_m": 0.45469239354133606
+            }
+          ]
+        }
+      ],
+      "scope": "Midpoints of revised inner edges compared with the same analytic deformation, using interpolated retained coordinates/top heights. This is numerical sampling evidence, not a global error bound, a visual approval, or a source mutation."
+    },
+    "next_action": "Continue AAA-03 from original V35/c26 with V3 bedding as a depth study. Prototype conforming adaptive edge refinement or bedding-aligned tessellation on the same two sections, driven by the saved midpoint-error diagnostics; retain finite ledge thickness and planar fracture faces. Keep all unchanged cap perimeters and original plants/shore exact. Verify manifoldness, winding, UV continuity, finite intersections and source/native contacts after topology changes, then compare the same detail/flank/wide views and measure any retained cost. Do not repeat the V2/V3/V4 smoothing-parameter loop. Solve curved shared closures before seamless whole-wall propagation.",
+    "limits": "Nine matched native stills viewed. Numerical midpoint diagnostic is not a complete error bound. Finite crossing checks exclude shared-neighbour and coplanar containment cases. No moving, performance, gameplay, package or user visual acceptance."
+  },
+  "files": {
+    "artifacts/islands/island_02/cliff-relief-v004/author.py": {
+      "sha256": "d5cdb66f348e809a9ce51a69ecf26a8aa71e6d3ad7b02adf9f6c132abfae1cb2",
+      "bytes": 6046
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/candidate-native.py": {
+      "sha256": "16fcd558ff0fa1662bd81cd42a58217aaa47e5e6274920302b897fa09ebc1a8a",
+      "bytes": 12142
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/checkpoint.py": {
+      "sha256": "799a2fa3e66fbc499d290b87d41622ca6fdd8a8eb302fec306a24da707e05d07",
+      "bytes": 5535
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/closure.py": {
+      "sha256": "300ca21506e2f530716983b5082a3bf592704b2beb65270e4593ac9f9c323aae",
+      "bytes": 3897
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/config.json": {
+      "sha256": "162d7a4a3145bd5c4647ea5515b3fb1325f0bd869b615e10bd4a8b3dab7a2ab4",
+      "bytes": 1814
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/contact-rays.py": {
+      "sha256": "d22cf6d078752e0f4ce4e8ed48aed20f39b212a1a24dec2c4f771ad873e3a799",
+      "bytes": 2777
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/DECISIONS.md": {
+      "sha256": "c75f34fb5b00c7639502776fdbaa55b8d628671e0c5ddc4a833f08c7847feabf",
+      "bytes": 829
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/DriftwoodCove_CliffRelief.blend": {
+      "sha256": "26ebca7b31309536155bd963114f0f3fb5870c8441528c7f49e7f3528a6e80c2",
+      "bytes": 312853428
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/export-manifest.json": {
+      "sha256": "18e40294116bd23a82477738a9488c17f7b249f5ec27401c24e10ce4042a5c4c",
+      "bytes": 1784
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/export.py": {
+      "sha256": "8f36e49414e50e2022cf91f7b59eb0d1e766bf2d6b247bd09b6b24cfe87b2479",
+      "bytes": 3543
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/field.py": {
+      "sha256": "c02afc1242ed2146d589f9a02db70e1d2c6dbbe5069bf142e142cf93334c0026",
+      "bytes": 4492
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/fragment-layout.json": {
+      "sha256": "b86a68372e01093264add77006106c0b4a1c40fa8968bd0571c66df0365239d2",
+      "bytes": 112650
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/geometry-review.json": {
+      "sha256": "8c114264f8bfd4fe8bf9152438230d74b95b08973ecb8c971844f23daf65fbea",
+      "bytes": 905
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/geometry-review.py": {
+      "sha256": "76229f6267035bec882e7e5e7e362d71a9b565cc8f5ee2c4a4b99ebab7cceb54",
+      "bytes": 3092
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/inspect-source.py": {
+      "sha256": "7b0074cae260c5bcb520ae82a85afef1ab5d1cde7cf02fa89cdcae68d713269d",
+      "bytes": 2503
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/manifest.json": {
+      "sha256": "8c3d014cc7caf7450d68501a18637ee95e73420d824958d07d43932a790b90b3",
+      "bytes": 3146
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/native-config.json": {
+      "sha256": "3734b015169cc089c0c49a0ff3b2c0582ca3738bbb54453701ec24826a30726e",
+      "bytes": 948
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/native-expectations.json": {
+      "sha256": "8045a77e371d803c571b345df1b8ad2b17d37d8f17dcc1cb044d63175687817a",
+      "bytes": 3396570
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/native-pilot.py": {
+      "sha256": "f6b0d7e50f569b550886dc4f89c33f944bd846dc0cf19e9d8badf90dfc366977",
+      "bytes": 162
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/normal-control.py": {
+      "sha256": "b8f6743a1a5ee9ffd0f72add8075d9d40690e7786f3e8c189edc3c9f700f8fa5",
+      "bytes": 2430
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/prepare-checkpoint.py": {
+      "sha256": "d6124c2a488397a58f128b465b6730e8aeedfdba9d62d58e87acc1d4cad1999d",
+      "bytes": 2168
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/prepare.py": {
+      "sha256": "b8e0b100a854a96ac4cf54f3408cfff8114546a6d29ba4f1a865d4a0cb02ed9c",
+      "bytes": 2916
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/record-review.py": {
+      "sha256": "9bdbd8c02b46f53eff0b06e953e9979cf8234790156b2f4deaa89d8a3ec8af00",
+      "bytes": 7489
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/sampling-diagnosis.json": {
+      "sha256": "215d363d41bca7a090374c6c1fd7005a4bb7c59a4f92d52429812df32b7db039",
+      "bytes": 9776
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/sampling-diagnosis.py": {
+      "sha256": "0966f398f7f54ad97b3ab685a7fda8591a6b746919460b61e0bb085cea4dd577",
+      "bytes": 4464
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/scope-roots.py": {
+      "sha256": "42f0b7452981254ebe58aa5b8a94f49a77fc34dd92fa458a98907610deb7d035",
+      "bytes": 3042
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/SM_Island02_Sector_04.fbx": {
+      "sha256": "9397d86af30ae234e8550ac75058535a028451f0c53ff664c74dbf76be2b4564",
+      "bytes": 5110460
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/SM_Island02_Sector_04.npz": {
+      "sha256": "f7e1696b48f65af8cdbcae95af0ca46ab3cab4ef83e5921a1205ef571e5bf22a",
+      "bytes": 1188207
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/SM_Island02_Sector_05.fbx": {
+      "sha256": "e4be3840ec87de06c02eb3b54c140feb96f3b023421ff81e5c3233a8498e53d2",
+      "bytes": 5123212
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/SM_Island02_Sector_05.npz": {
+      "sha256": "a27885a94c9108690cc5ec66eb8cd80789f9325a5e780888800b4c2cbe8b350c",
+      "bytes": 1204629
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/source-before.json": {
+      "sha256": "9064d534ba9f240caad040d0f2d94d302b6d8c453677ff2fc6c43a666190433f",
+      "bytes": 1406669
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/source-contact-rays.json": {
+      "sha256": "ae042d804358022715044f518be0fe6ab0c751c88e1092452069e38f6370b129",
+      "bytes": 24350
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/source-inspection.json": {
+      "sha256": "b6902c6924bd0cb615ec298f0a129d4e4d962e3ba44ab5297d38b946dcd571bf",
+      "bytes": 3278
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/source-readback.json": {
+      "sha256": "53b47161020f01a5a7dd7ba6e151fe94d3a880ed0d820cac8e0870bbf7abd866",
+      "bytes": 1406669
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/source-scope-root-review.json": {
+      "sha256": "be309924aa0018ca7bfad267d5d0bd3c6f54af3ff3eca39ffd59cd3f0dcac07c",
+      "bytes": 177264
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/visual-review.json": {
+      "sha256": "a0f7ef1a3e63d791761dfe637127648768a07acc108489b5a782696c4eb2daf7",
+      "bytes": 18390
+    },
+    "artifacts/islands/island_02/cliff-relief-v004/wall-field.npz": {
+      "sha256": "ed322f440ba37ca1bb81a0fe121b4b9cd0f69940691182d0f4358f19f42a8e60",
+      "bytes": 2929198
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/author.py": {
+      "sha256": "c46572914f026fa647a268f9c072a0e4f18d8d6f2261a79fedbd4b3c4a939e37",
+      "bytes": 5757
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/candidate-native.py": {
+      "sha256": "bfb4ae09b4f025ddc0afccfe3fc523266ee46926f38f72bca0c9b7fab93f8c6b",
+      "bytes": 11803
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/closure.py": {
+      "sha256": "300ca21506e2f530716983b5082a3bf592704b2beb65270e4593ac9f9c323aae",
+      "bytes": 3897
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/config.json": {
+      "sha256": "884dc606147e3e6d02019a36a090ace93128b81f078cc4a82e09da46bd6c52ba",
+      "bytes": 1786
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/contact-rays.py": {
+      "sha256": "d22cf6d078752e0f4ce4e8ed48aed20f39b212a1a24dec2c4f771ad873e3a799",
+      "bytes": 2777
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/DECISIONS.md": {
+      "sha256": "b71658cf21d808b9e389c45ff182c7d6ff3d4986a9b9ec3b3580db1e536e2913",
+      "bytes": 1594
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/DriftwoodCove_CliffRelief.blend": {
+      "sha256": "e4069d292d0e990ae075c8959ff4f6c2cfb302fe3db66249a15efaa3730a2c69",
+      "bytes": 312861555
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/export-manifest.json": {
+      "sha256": "80a77b31a9daace5f2adcf147d50aa43b1a4b193f194bffac6a90e1fcf9f9c28",
+      "bytes": 1784
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/export.py": {
+      "sha256": "ba43ea7c1d975ae0aa04599e924944d0630f3c21c7d48e2d4f2f4d4f824fc1ef",
+      "bytes": 3543
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/field.py": {
+      "sha256": "c02afc1242ed2146d589f9a02db70e1d2c6dbbe5069bf142e142cf93334c0026",
+      "bytes": 4492
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/fragment-layout.json": {
+      "sha256": "b86a68372e01093264add77006106c0b4a1c40fa8968bd0571c66df0365239d2",
+      "bytes": 112650
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/geometry-review.json": {
+      "sha256": "4e6edcd4ceb978de92ccabb9595586311e9b8aff43bf0b5760a147a9120c6506",
+      "bytes": 905
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/geometry-review.py": {
+      "sha256": "76229f6267035bec882e7e5e7e362d71a9b565cc8f5ee2c4a4b99ebab7cceb54",
+      "bytes": 3092
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/inspect-source.py": {
+      "sha256": "7b0074cae260c5bcb520ae82a85afef1ab5d1cde7cf02fa89cdcae68d713269d",
+      "bytes": 2503
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/manifest.json": {
+      "sha256": "9160763876ded09f886ee6c8aaddae91051543c129f17f65cfe4495379ddfe12",
+      "bytes": 3115
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/native-config.json": {
+      "sha256": "30608f65d71aa8d66f90e5c2c1f5b9ff28958421618ba3b6b5b07e49bfaf46b0",
+      "bytes": 948
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/native-expectations.json": {
+      "sha256": "8045a77e371d803c571b345df1b8ad2b17d37d8f17dcc1cb044d63175687817a",
+      "bytes": 3396570
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/native-pilot.py": {
+      "sha256": "f6b0d7e50f569b550886dc4f89c33f944bd846dc0cf19e9d8badf90dfc366977",
+      "bytes": 162
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/prepare.py": {
+      "sha256": "e0f73269c8beafe171e21eb86ff7e4a3fc3ca1a20175fc2b2019eeb4e8a52fc7",
+      "bytes": 4064
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/scope-roots.py": {
+      "sha256": "42f0b7452981254ebe58aa5b8a94f49a77fc34dd92fa458a98907610deb7d035",
+      "bytes": 3042
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/SM_Island02_Sector_04.fbx": {
+      "sha256": "52813561efecd8e531703666cf3782b31e8226b2bd3fb48dea00403f5794b092",
+      "bytes": 5181292
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/SM_Island02_Sector_04.npz": {
+      "sha256": "f7e1696b48f65af8cdbcae95af0ca46ab3cab4ef83e5921a1205ef571e5bf22a",
+      "bytes": 1188207
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/SM_Island02_Sector_05.fbx": {
+      "sha256": "9775a30eafe39d732483f92bf3366c986c95a9df1330e05411503a31e8aca3f1",
+      "bytes": 5267260
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/SM_Island02_Sector_05.npz": {
+      "sha256": "a27885a94c9108690cc5ec66eb8cd80789f9325a5e780888800b4c2cbe8b350c",
+      "bytes": 1204629
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/source-before.json": {
+      "sha256": "9064d534ba9f240caad040d0f2d94d302b6d8c453677ff2fc6c43a666190433f",
+      "bytes": 1406669
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/source-contact-rays.json": {
+      "sha256": "db5c1f194cb80bc09fcce8fbd59a9a5456348cdb2d7233d305c44bdb082f37e5",
+      "bytes": 24350
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/source-inspection.json": {
+      "sha256": "bdf2710f7f3bf57cbda7de665fdff423fd145a29bb2355c589db648f79428364",
+      "bytes": 3279
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/source-readback.json": {
+      "sha256": "93d19fef22bb52dbc1d1ce2f8e185c6b241f52a91a113f872a9e62b2fec6f81e",
+      "bytes": 1406669
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/source-scope-root-review.json": {
+      "sha256": "c5749ff6acad94e69f68b3f4afa3fa80800a3f6096d0cf1dd9143ae7a372133d",
+      "bytes": 177264
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/visual-review.json": {
+      "sha256": "a0f7ef1a3e63d791761dfe637127648768a07acc108489b5a782696c4eb2daf7",
+      "bytes": 18390
+    },
+    "artifacts/islands/island_02/cliff-relief-v003/wall-field.npz": {
+      "sha256": "ed322f440ba37ca1bb81a0fe121b4b9cd0f69940691182d0f4358f19f42a8e60",
+      "bytes": 2929198
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V3/Island02_ground.uasset": {
+      "sha256": "82af6f09b3564a82087cbc90e7ad40352cfe71ded52e00381c5d652662657a13",
+      "bytes": 63554
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V3/Island02_rock.uasset": {
+      "sha256": "db1bd77d60e69014efab387a26a46f0bf2d03ab2ad04ad5239a278accf003af9",
+      "bytes": 63520
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V3/Island02_sand.uasset": {
+      "sha256": "29b1aa96861548c6eca35d6644db936995c1c90ed143e7ce78f75835ea426de5",
+      "bytes": 63520
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V3/Island02_seabed.uasset": {
+      "sha256": "cf3e822d01ab2502cf1383743a8f21ecbbefe8267ee2bdf0cdb764b310cf47c8",
+      "bytes": 63554
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V3/SM_Island02_CliffReliefV3_Sector_04.uasset": {
+      "sha256": "0f1c0df01ea6068008593bc1550345730f8e96390f1b4dfa8f0c84c482a2db30",
+      "bytes": 2972634
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V3/SM_Island02_CliffReliefV3_Sector_05.uasset": {
+      "sha256": "f40dfd28ec9a87eb940ed24aafa7b066cd0feecfa1cb49907e150bcb0a42545b",
+      "bytes": 3006628
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V4/Island02_ground.uasset": {
+      "sha256": "032921f6861b30891274f980bdaf699709654d320e6dd74e6d4b1ae690c3ab4c",
+      "bytes": 63559
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V4/Island02_rock.uasset": {
+      "sha256": "c853d875814e3f7f1ba1b834fcb1786aa11a20e49c1043a2218036cd79192a7c",
+      "bytes": 63525
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V4/Island02_sand.uasset": {
+      "sha256": "1a82baf67c23b4367fe677cedffe858c5e3b43ad4f48356d10dd9d1fd5668d9c",
+      "bytes": 63525
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V4/Island02_seabed.uasset": {
+      "sha256": "fb22a0d4622158757a384398d4aff8d432cd1bb9ac784b20ea9a4290aee70dc0",
+      "bytes": 63559
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V4/SM_Island02_CliffReliefV4_Sector_04.uasset": {
+      "sha256": "d696b489292b01c27cf0668daab8c6be2a743f83052d19e292266a812f28cad4",
+      "bytes": 2937828
+    },
+    "unreal/SeaplaneVR/Content/SeaplaneVR/Islands/Island02/CliffRelief_V4/SM_Island02_CliffReliefV4_Sector_05.uasset": {
+      "sha256": "3d84f0d4b383b1d69c7591bcb97859be21613716834ca433603dd46cf0730416",
+      "bytes": 2934984
+    }
+  },
+  "raw": {
+    "files": 255,
+    "sha256": "e6a104f311430cd5aa94f17c14342b10c7f4b1b687e6f7b6786a76fb94c6f366"
+  },
+  "all_previous_packages_exact": 2730,
+  "new_unbound_packages": {
+    "SeaplaneVR/Islands/Island02/CliffRelief_V3/Island02_ground.uasset": "82af6f09b3564a82087cbc90e7ad40352cfe71ded52e00381c5d652662657a13",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V3/Island02_rock.uasset": "db1bd77d60e69014efab387a26a46f0bf2d03ab2ad04ad5239a278accf003af9",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V3/Island02_sand.uasset": "29b1aa96861548c6eca35d6644db936995c1c90ed143e7ce78f75835ea426de5",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V3/Island02_seabed.uasset": "cf3e822d01ab2502cf1383743a8f21ecbbefe8267ee2bdf0cdb764b310cf47c8",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V3/SM_Island02_CliffReliefV3_Sector_04.uasset": "0f1c0df01ea6068008593bc1550345730f8e96390f1b4dfa8f0c84c482a2db30",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V3/SM_Island02_CliffReliefV3_Sector_05.uasset": "f40dfd28ec9a87eb940ed24aafa7b066cd0feecfa1cb49907e150bcb0a42545b",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V4/Island02_ground.uasset": "032921f6861b30891274f980bdaf699709654d320e6dd74e6d4b1ae690c3ab4c",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V4/Island02_rock.uasset": "c853d875814e3f7f1ba1b834fcb1786aa11a20e49c1043a2218036cd79192a7c",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V4/Island02_sand.uasset": "1a82baf67c23b4367fe677cedffe858c5e3b43ad4f48356d10dd9d1fd5668d9c",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V4/Island02_seabed.uasset": "fb22a0d4622158757a384398d4aff8d432cd1bb9ac784b20ea9a4290aee70dc0",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V4/SM_Island02_CliffReliefV4_Sector_04.uasset": "d696b489292b01c27cf0668daab8c6be2a743f83052d19e292266a812f28cad4",
+    "SeaplaneVR/Islands/Island02/CliffRelief_V4/SM_Island02_CliffReliefV4_Sector_05.uasset": "3d84f0d4b383b1d69c7591bcb97859be21613716834ca433603dd46cf0730416"
+  },
+  "all822_approved_plants_exact": true,
+  "full_AAA_complete": false,
+  "canonical_retained": false,
+  "new_playable_package": false
+}
