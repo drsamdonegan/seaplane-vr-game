@@ -75,9 +75,33 @@ at2026-09-16T06:14:06Z. Close transport disconnect expected; no retry or active 
 Decision PRESERVE_V10_QUALIFIED_PILOT_FOR_CONNECTED_WALL_INTEGRATION: useful method,
 not a saved partial-map rollout or finished AAA art. Twelve matched stills, selected
 motion samples and paired measurements are in the fracture-exposures audit. Production
-V35/c26 remains canonical. Next checkpoint these studies, then build/verify a current
-review package of the accepted compact island/canopy/shore. Public launcher still
-selects old lagoon-ripples1-1; no new build launched yet. Seven unrelated edits preserved.
+V35/c26 remains canonical. Checkpoint105a04d1 verified133scopedfiles/46LFSpaths/45objects.
+New review package new-island-v35-c26-review-1 BUILD/COOK/STAGE/ARCHIVE PASS, native0,
+1187.54s. Build receipt/logs gates/journey-package/build-new-island-v35-c26-review-1;
+archive D:/SeaplaneVR-Builds/new-island-v35-c26-review-1/archive/Windows. Strict complete
+source/cook/staged/archive correspondence PASS:51files/2810266792bytes/1703packages,
+9maps/27inputpackages. Island-specific cooked and IoStore presence PASS for18V35meshes
+and all21approved canopy prototypes; prior native count822. Sourcehead105a04d1.
+TEMP/TMP/DDC process overrides used D:; existing Binaries/Intermediate/Saved Djunctions.
+Reuse that D:cache for later builds where appropriate instead of another cold cache.
+Seven unrelated files preserved byte-exact; two cook-generated FileOpenOrder logs archived
+then restored from verified backups. Owned build9612 and first boot13012 closed; sessions
+57188/43781 terminal. Fresh readback2026-09-16T06:44:51Z has no owners/listeners.
+First owned startup boot-new-island-v35-c26-review-1 FAILED its native30s deadline:
+1280x720 viewport had focus but foreground=false; native_desktop_prompt and sustained
+physics observation false. Map/mode, aircraft, inputs and support/neutral checks pass.
+Normal nativeexit0 is not a boot pass; no screenshot was requested. Original failure
+retained. Computer-use skill loaded; node_repl @oai/sky initialization failed before
+import with 'failed to write kernel assets: The system cannot find the path specified.
+(os error3)'; same failure after JS reset. No Windows UI action occurred. Do not substitute
+a blind repeated launch or weaken checks. Async user-readiness question pending for
+foregrounding one new owned startup run. If ready, use boot ID new-island-v35-c26-review-2
+with the existing package receipt, inspect actual screenshot on PASS, then run controller
+select-package.ps1 and archive-review.py. They require a successful package-matched boot.
+Keep source/config/content unchanged until strict current-package verification finishes.
+Both public selectors still choose old lagoon-ripples1-1. Audit:
+docs/audits/new-island/2026-09-16-current-review-package/README.md. Build successful;
+public delivery/startup/played arrival/headset acceptance remain unclaimed. NI-AAA active.
 
 **Previous continuation / AAA-03 continuous erosion profiles; V35/c26 remains canonical.**
 Previous goal turn46446c57 is PROGRESS: conforming refinement removes most sawteeth,
@@ -271,9 +295,10 @@ was reused after readiness, with fresh LIST/DESCRIBE. Close disconnects were exp
 and independently verified. A status filename collision stopped before any MCP call.
 Source, saved assets, measured cost, motion samples and reopened comparisons are retained
 in the [shoreline audit](../audits/new-island/2026-09-16-shoreline-retained/README.md).
-**Next:** deliver a verified review package of canonical V35/c26 with the accepted tree
-replacement and shoreline, while full AAA remains active. Preserve the old archive and
-change public selectors only after the new package/source/cook/startup checks pass.
+**Next:** finish the prepared review-package startup with a genuinely foreground game
+window when user readiness arrives (see current block); source/cook/archive already PASS.
+No rebuild or blind retry. Preserve old archive; change public selectors only after
+startup passes and its actual image is reviewed. Full AAA remains active.
 Continue AAA-03 from the useful V10 connected pilot and its stable chart/refinement;
 do not repeat V9 independent region offsets (polygon outlines). Solve curved shared
 closures and matched adjacent boundary refinement before removing fades and integrating
@@ -284,8 +309,9 @@ bounded two-sector pilot, not a full-wall, stereo or performance acceptance. Nat
 section-count checks derive from exported roles; preserve exact correspondence.
 Moving/gameplay/package checks remain required for final delivery.
 Pale crests, outer-coast streaks, lighting/reflections, jetty/camp detail, broader performance,
-current playable package and final user review remain open. Public launcher still
-lagoon-ripples1-1; no new package. Seven unrelated dirty files untouched. Full NI-AAA active.
+public playable delivery and final user review remain open. Public launcher still
+lagoon-ripples1-1; new review archive built, foreground startup pending. Seven unrelated
+dirty files untouched. Full NI-AAA active.
 
 **Previous continuation / wooded ground retained as SurfaceV9.**
 Previous goal turn4215e75 is PROGRESS: canonicalV34/c25/map7dc203c... saved/reopened,
