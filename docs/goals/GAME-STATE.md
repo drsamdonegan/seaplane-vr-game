@@ -22,7 +22,69 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 connected fracture group REJECTED visually.**
+**Current checkpoint / AAA-03 direct bedding surface; native import FAILED.**
+Continues verifiedf974f49c (104paths,85source files,13actual images). Tree replacement
+remains COMPLETE:589 bulky originals replaced,233 improved retained,822 plants exact.
+[Source31,9 viewed images and import diagnosis](../audits/new-island/2026-09-17-bedding-surface/README.md).
+
+Saved/reopened31 SHA5af91b866e7927c02617f02af43d6e03561b92735968ee31635a139b2808c29f.
+Immediate art parent29 SHA8adc6fa0e3af5aeecf290cad8b2a5cdb540584055b980d7711534c762860d82b.
+Final X(Y,Z) uses64 irregular bedding triangles/45controls over localY168.8..179.2,
+Z13.5..21.3m, with parent-exact boundary fade. Removes old ledge2/etched field inside
+the core; no additive volumes. Only04 changes:193483vertices/386448triangles
+(+9183/+18366 versus29),05 exact29 at156433/312348. Other839objects/840poses exact29;
+838others exact canonical26.26 inserted welds stay20um rendered/60um reference,
+no original welded. Ten original UV corners restored. Original29 maxdisplacement1.048519m.
+
+Author1 fails one source corner-normal guard at0.125498degree. Read-only cyclic-order
+probe finds rotation2 gives0.001608degree. Author2 rotates face89371 and corresponding
+UV corners; positions/connectivity/winding unchanged. Saved maxnormal0.077558degree;
+0.1degree guard unchanged. Roots822,joins7853faces/605edges,external232-face caps,
+shore,exterior/UVs and source geometry pass. Minareas3.855571e-10/3.646700e-10m2.
+Intersection screen excludes adjacent/coplanar cases and tests0nonadjacent pairs;
+no global nonintersection proof. High triangle cost/tiny triangles remain.
+
+Native IMPORT fails exact triangle correspondence before any APPLY:386446 triangles
+versus386448source. Read-only complete native section comparison proves only faces
+38501/38502 missing, no unexpected triangles. Source vertices176205/176206 round to
+the same centimetre float32 position; two triangles become zero-area and are removed.
+Sector05 import not reached. No31native normal/route/contact/jetty pass, after images
+or visual retention.46distributed+37focused source contacts are prepared, NOT native
+verified. All37focused use80cm total normal segments against18source meshes.
+
+UNAPPLIED CORRECTION: import-loss-analysis.json proves one float32 X step at vertex176206,
+46.90081787109375→46.900814056396484m (3.814697um), makes all04native areas positive
+(minimum3.984271e-6cm2). Six incident faces keep winding; allY/Z,indices,UVs,other
+positions and shared caps exact. This offline proposal is not an authored/native pass.
+
+Actually viewed2matched source clays,4fresh canonical native baselines and3previous29
+native comparisons, plus laterreference6. Source31 removes the old slot in its core,
+but broad stripes/abrupt vertical boundary are concerns. No native31 visual verdict.
+Keep29 as local ART base;31 may seed32 solely for this numeric correction before
+native review. Do not roll31's unreviewed layout across the island.
+
+Five failed unbound packages archived/hash-verified/referencer-checked/removed viaMCP;
+full world stayed exact and all2778 original packages exact. Blender14984/source17
+closed from clean canonical26; Unreal18064/native10 exited normally. Close-client
+ReadError pairs with logExiting and empty owners/listeners. No pending operation.
+Canonical map/V35/canopy26,7unrelated edits and both old launch selectors exact.
+Two old flat audit folders/107files were hash-verified and redirected toD, recovering
+349MB onC; source17/storage-redirect.json journals. Bulk source/audit/controller onD.
+Prior strict package PASS stands; foreground startup readiness remains unanswered.
+No boot retry/selector switch. Full NI-AAA ACTIVE; no visual/gameplay/performance approval.
+
+NEXT: create fresh32 from exact31 through Blender MCP, apply only the analyzed3.814697um
+vertex176206 X correction; preserve face89371 ordering, every other position/UV/index,
+822plants/caps/shore and31art layout. Rebuild geometric flat normals; save/reopen and
+repeat affected original normal/area/preservation checks. Add centimetre-float32
+triangle-area/duplicate-point preflight BEFORE export. Do not recut or weaken gates.
+Then serial native exact triangle/normal import, early same focus/detail/wide cameras,
+and affected contact/routes. If broad stripes/vertical border remain artificial,
+reject layout and use staggered layer ends/irregular widths instead of a rectangular
+patch, extra boxes or smoothing. Preserve31failed evidence. Complete broader art,
+water/shore/jetty/light,motion/performance,verified startup and user review afterward.
+
+**Previous checkpoint / AAA-03 connected fracture group REJECTED visually.**
 Continues verified552a4f2b. Original bulky-tree replacement remains COMPLETE:
 589 originals replaced and233 improved plants retained; all822 plants remain exact.
 [Audit,13 actual comparisons and construction failures](../audits/new-island/2026-09-17-connected-fracture-group/README.md).
