@@ -1,0 +1,1323 @@
+{
+  "result": "BEDDING_NATIVE_PRECISION_CHECKPOINT",
+  "decision": "Native precision fix PASS; bedding layout31/32 REJECTED visually. Exact triangle/normal import now succeeds, including the two previously collapsed faces, without moving the visible design. Actual focus/detail show broad manufactured-looking bands, triangular dark recesses and an abrupt vertical patch edge. Keep29 as local art base. Retain32 numeric/export-preflight methods; do not roll the rejected layout across the island. Production remains canonical V35/canopy26.",
+  "raw_sha256": "e9e579ba23aca4323bcf06483880dcb948aa4a352fc0f65343b0227b8c10fed5",
+  "raw_files": [
+    {
+      "path": "aaa03-cliff-cage-source-18/after-detail-client.log",
+      "bytes": 2155,
+      "sha256": "7356f40861e0500e97ab17b2ee3f0336cfd7987cbdedd1512d238ac23d1a51de"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/after-detail-input.json",
+      "bytes": 264,
+      "sha256": "0fa26955abe793eecf627d4d0fc1a208c492a24349378218da0dd170105d2042"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/after-detail-request.json",
+      "bytes": 264,
+      "sha256": "0fa26955abe793eecf627d4d0fc1a208c492a24349378218da0dd170105d2042"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/after-detail-result.json",
+      "bytes": 1379,
+      "sha256": "40521e711b03a285e8f1cee08d70e95065f141f3901efee880d7d2ca9eba5ba8"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/author-client.log",
+      "bytes": 6878,
+      "sha256": "b894a7986e38f3d605381037961831109965226c2117fe5b49a9091b654c5048"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/author-input.json",
+      "bytes": 247,
+      "sha256": "25420826ffd049055b7e9958fe68e3b9d35a4a79cfff59fa9fade3c626b5bc7f"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/author-request.json",
+      "bytes": 247,
+      "sha256": "25420826ffd049055b7e9958fe68e3b9d35a4a79cfff59fa9fade3c626b5bc7f"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/author-result.json",
+      "bytes": 6102,
+      "sha256": "e94181eeb1ad539ddbfce04a03446f6d20049eedec4058ebb66884ed3f6f16e3"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/before-detail-client.log",
+      "bytes": 2159,
+      "sha256": "503a13ded01973081fcf7d1e71540cb273f49bafe4ff17bd28452407ee44c476"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/before-detail-input.json",
+      "bytes": 265,
+      "sha256": "957a29c551dd32e6d6875abc15f357a92f90cff1330442eed6d6f0e445847d72"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/before-detail-request.json",
+      "bytes": 265,
+      "sha256": "957a29c551dd32e6d6875abc15f357a92f90cff1330442eed6d6f0e445847d72"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/before-detail-result.json",
+      "bytes": 1383,
+      "sha256": "8d562cdc2f49f4137bf00399594b1ce89203cb58dea3aa1eecd23b1a0342a66e"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/blender-mcp-process.json",
+      "bytes": 198,
+      "sha256": "fe6652be37afd331f773732d892ebc7e5e429d8e2c614096c76e9f44b27fd1f6"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/blender-mcp.pid",
+      "bytes": 6,
+      "sha256": "21c54c694656b23a14262446ab731b01698b09b47814268f013f0b010944240f"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/blender-mcp.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/blender-mcp.stdout.log",
+      "bytes": 481,
+      "sha256": "521a8e91b55a28ab17c2403823e672ffe63de0dfc6496f295e026d2682ae2387"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/canonical-client.log",
+      "bytes": 1381,
+      "sha256": "a938f9db7a7b708fbcce1b434ea749df08775d005cd8daa941524e9d3ebf85be"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/canonical-input.json",
+      "bytes": 437,
+      "sha256": "e82f2c34452c0780e88eb70edcb0d2658fbfe8efab6f1605d66190a7ef8983b8"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/canonical-request.json",
+      "bytes": 437,
+      "sha256": "e82f2c34452c0780e88eb70edcb0d2658fbfe8efab6f1605d66190a7ef8983b8"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/canonical-result.json",
+      "bytes": 605,
+      "sha256": "de4a95e544274a42187daf42a6290a774bd97f21e94cfdfe329781e0490f6666"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/classification.json",
+      "bytes": 854,
+      "sha256": "fd147fdd0f1b29db0b92977c1ee4c5185a090b27aebd7c030a6fc96368b70f76"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/close-client.log",
+      "bytes": 1519,
+      "sha256": "0701c67a01649014286ad86faa0c919406a3a4ce0d2bdaa44792b3e9de091e7a"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/close-input.json",
+      "bytes": 720,
+      "sha256": "1b9ddd1510a2a5bbe00ab86b1562307f2dfcc4b0f0f6a1a8c4ff82a9aefcdfc1"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/close-request.json",
+      "bytes": 720,
+      "sha256": "1b9ddd1510a2a5bbe00ab86b1562307f2dfcc4b0f0f6a1a8c4ff82a9aefcdfc1"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/close-result.json",
+      "bytes": 743,
+      "sha256": "dffca57af2281f6a47037caed370c9e4bb517a0e38f59083d1c554d7b2eb2fc9"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/export-client.log",
+      "bytes": 2271,
+      "sha256": "e6e79223f60c617832d398f2198f9897cb64e0e467ccca2b46cc4b6a26774260"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/export-input.json",
+      "bytes": 247,
+      "sha256": "3eeedb5cc093fb250566ffbbe8f27509bcb67a1e927866a7b1704b07e8459cda"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/export-request.json",
+      "bytes": 247,
+      "sha256": "3eeedb5cc093fb250566ffbbe8f27509bcb67a1e927866a7b1704b07e8459cda"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/export-result.json",
+      "bytes": 1495,
+      "sha256": "354cb763585dcecadc7b677117c806689cfea28e9691444984df19f41fd3ccba"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/exterior-client.log",
+      "bytes": 53591,
+      "sha256": "3d8255e885463ab4c3b842af97ead20bcff078bc86dc043da0aca8ca352ffd09"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/exterior-input.json",
+      "bytes": 256,
+      "sha256": "5cb22a3de0322d5e20217ebfa2d8974b44b520b329b9fe5cca7f78de503c62da"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/exterior-request.json",
+      "bytes": 256,
+      "sha256": "5cb22a3de0322d5e20217ebfa2d8974b44b520b329b9fe5cca7f78de503c62da"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/exterior-result.json",
+      "bytes": 52815,
+      "sha256": "d8047a3696f70dc26cbe1fb3f635fe9fa6e780efec87cdeec335ee79f219eaea"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/geometry-client.log",
+      "bytes": 1503,
+      "sha256": "4c54b5d267fe90913327d21c84b297955da4be5b795bfcf133cd896096373033"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/geometry-input.json",
+      "bytes": 256,
+      "sha256": "d6b8f074604e9ef55622c42e8f7f8ef2eeedc555d6e504fd1456f6e7f50dfa0e"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/geometry-request.json",
+      "bytes": 256,
+      "sha256": "d6b8f074604e9ef55622c42e8f7f8ef2eeedc555d6e504fd1456f6e7f50dfa0e"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/geometry-result.json",
+      "bytes": 727,
+      "sha256": "268c41e44441cd4c876c92e4c2d083e184ccc4d2bb0d247038694e6e6b85a642"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/inspect-client.log",
+      "bytes": 2511,
+      "sha256": "13b654a1e2e7a703573f5567607834e35e60b5a5f9d7d5cf3862b273eccc0993"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/inspect-input.json",
+      "bytes": 255,
+      "sha256": "ca7c9a4757de57956b949c08704ee01d5f30339f1135796e136b6189c039e183"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/inspect-request.json",
+      "bytes": 255,
+      "sha256": "ca7c9a4757de57956b949c08704ee01d5f30339f1135796e136b6189c039e183"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/inspect-result.json",
+      "bytes": 1735,
+      "sha256": "6c6d2cc3207e3a58c8e0b9257da14b09bcd974f0eece39803db23893ef19bac7"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/invoke.py",
+      "bytes": 1274,
+      "sha256": "0367744561e5e6a47817406137c485f22b0ed56b639485254bbfad7fc60fd543"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/join-client.log",
+      "bytes": 3301,
+      "sha256": "64ca594f2dbd6fe1f3cf0275337f95fdcfd5455a53401e2a6a1c86745d5d0c2b"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/join-input.json",
+      "bytes": 252,
+      "sha256": "0bd9b046c7d0341765c672c3decc133dc3f120285c6cfb2861f63e72f3cc6b89"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/join-request.json",
+      "bytes": 252,
+      "sha256": "0bd9b046c7d0341765c672c3decc133dc3f120285c6cfb2861f63e72f3cc6b89"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/join-result.json",
+      "bytes": 2525,
+      "sha256": "7865e41f1136d6a9a49db53e61207bc438b292cc0908b4199bf756b6519a8aea"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/launch.ps1",
+      "bytes": 2035,
+      "sha256": "c17554793fce1ddb72e087616d1a288de52138d0edf684f917dfdba1e0260366"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/normals-client.log",
+      "bytes": 2393,
+      "sha256": "efa696da95144d82e7fd9c6368aa249c466e9be02aaf871de88c8df55295e96e"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/normals-input.json",
+      "bytes": 254,
+      "sha256": "871de132d50cd4fd70eb7abe3ea686c70e8cf1c38c8f6b22051e8b6f9da7147b"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/normals-request.json",
+      "bytes": 254,
+      "sha256": "871de132d50cd4fd70eb7abe3ea686c70e8cf1c38c8f6b22051e8b6f9da7147b"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/normals-result.json",
+      "bytes": 1617,
+      "sha256": "b9fbf305b6c0b909effa5cca32c498787340964617574a27259a3a21117d22b2"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/open-client.log",
+      "bytes": 1395,
+      "sha256": "2546b659aef9be68ded22cc234e0c4dcbaa5a9af40bbdc1f67a0cc015e852d29"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/open-input.json",
+      "bytes": 586,
+      "sha256": "01c38401b00d7741a9b3ddb6c6c1b5b21004883c233c77ea686b1ec8d799d87c"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/open-request.json",
+      "bytes": 586,
+      "sha256": "01c38401b00d7741a9b3ddb6c6c1b5b21004883c233c77ea686b1ec8d799d87c"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/open-result.json",
+      "bytes": 619,
+      "sha256": "b23a174ef6c7f16b7cc874395277e3e9cfc729747f002a07a5d4919a4e0db329"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/preflight-client.log",
+      "bytes": 2697,
+      "sha256": "01a3da0d0968af10a6f1a56358844007a2d8adb33c42d2864bde1252ba790a4c"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/preflight-input.json",
+      "bytes": 257,
+      "sha256": "d2f54cce8e94dd1022afe02f55b93ae627258a286ed2c112dc1197a0101ac8e8"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/preflight-request.json",
+      "bytes": 257,
+      "sha256": "d2f54cce8e94dd1022afe02f55b93ae627258a286ed2c112dc1197a0101ac8e8"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/preflight-result.json",
+      "bytes": 1921,
+      "sha256": "7a916671252df690dad5413807cb7c014f32adcb2ae3c9633287ac6d10a1d099"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/prepare.py",
+      "bytes": 4641,
+      "sha256": "923bb64acdec652859e51cd05b40448b3de6671dd31089bca5bb8ef99a0829ea"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/rays-client.log",
+      "bytes": 1741,
+      "sha256": "04b2153011c84b32f274140506e1c4f990c7b912e0c3b5f3f63cb94d4744c693"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/rays-input.json",
+      "bytes": 253,
+      "sha256": "4071cb1436c43b213328892f8b382ebe10b19a537eebcaf499ae2ecc53392cb5"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/rays-request.json",
+      "bytes": 253,
+      "sha256": "4071cb1436c43b213328892f8b382ebe10b19a537eebcaf499ae2ecc53392cb5"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/rays-result.json",
+      "bytes": 965,
+      "sha256": "43ddb9f5ed57bd82c59e555fc3d49e591c8028d402c839cf6a9a16a8e9dd742b"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/review-batch.py",
+      "bytes": 304,
+      "sha256": "7764d925b68e002f0e41308f0d3ebadbf241de0d998dab0e5dd6beab65707629"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/roots-client.log",
+      "bytes": 1835,
+      "sha256": "55d8edc85bf3ae76bc16b05655bcdd1a703be33d0377347ce64567cb1d1cc10d"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/roots-input.json",
+      "bytes": 252,
+      "sha256": "f7fc01a517bbf8344655969cb882a74de7d3a8aba44e7985bddc7a85ad08ca19"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/roots-request.json",
+      "bytes": 252,
+      "sha256": "f7fc01a517bbf8344655969cb882a74de7d3a8aba44e7985bddc7a85ad08ca19"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/roots-result.json",
+      "bytes": 1059,
+      "sha256": "ebabe1af95c1bab8b6714df7bd127c6bde993ce19a4c8f29d37275bff9ccdef3"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/tools-client.log",
+      "bytes": 27954,
+      "sha256": "a720cfe7449f21796584c427a01b17e600dcebc634259061a0ec959659982082"
+    },
+    {
+      "path": "aaa03-cliff-cage-source-18/tools-result.json",
+      "bytes": 27340,
+      "sha256": "fc940be5b9bf55386020fe906d7733c09d2518b15af93ad6677ab19e0c0634c3"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-detail-1-client.log",
+      "bytes": 930,
+      "sha256": "ad9ec3d9197f95cfe66e019fa48e85aa7d9cb17d3c0d381d77dca6914cd37c8d"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-detail-1-request.json",
+      "bytes": 279,
+      "sha256": "92e107b2ccc2892fac2426a813db76f130bc51353820194c4211a54ebc2543ff"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-detail-1-result.json",
+      "bytes": 897,
+      "sha256": "421f704c16d579efd6e828b2bf7d8a7c533c27475c7e84abf86bcc1337252199"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-focus-1-client.log",
+      "bytes": 1043,
+      "sha256": "d886377d13afa2c7beaf86525eca8ade0fbfc0acf635143ded77ae80662efe5d"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-focus-1-request.json",
+      "bytes": 277,
+      "sha256": "86e52976e7f704fb705a0815cc07b97c6ead58b32c04a6f4d96d5729693f7688"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-focus-1-result.json",
+      "bytes": 1010,
+      "sha256": "b521833ac8d2a8ef2b2700e4393a3ce817c1ad6fb01244c1c54845a752ea90bc"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-join-1-client.log",
+      "bytes": 1043,
+      "sha256": "366042ce635fdfae33db7813b9f0aca517e7848bbaeae4c553ba347780994da3"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-join-1-request.json",
+      "bytes": 275,
+      "sha256": "d6491b5ad006a79108a7f65e59651d5ca20b3575f7b3219b7fa61edb6cfa63b9"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-join-1-result.json",
+      "bytes": 1010,
+      "sha256": "a1a574656856594b217b14b163f3a3b521d28992d2f81f5def6dad99ee9de91c"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-wide-1-client.log",
+      "bytes": 924,
+      "sha256": "a6aaee9664431430b846047371f2a1ab1836b842b30395d7e8313467fc06a116"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-wide-1-request.json",
+      "bytes": 275,
+      "sha256": "621086a9c8b6542a2e41c14cab7286d2cc731a754354a3c85571918c848394a9"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-after-lit-wide-1-result.json",
+      "bytes": 891,
+      "sha256": "a347db5ff76a4700b344617600f0a431e63fe2a95d6200eb954c1e56ee0182ca"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-apply-1-client.log",
+      "bytes": 2010,
+      "sha256": "f23074f511020cad572bc91e87e5ed47790eaf2d032b7df127689da3fd912827"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-apply-1-request.json",
+      "bytes": 262,
+      "sha256": "99479dc6f148fe715b1ba97ef0a6c107b74da553cdea8dc21974b0e3e7459f33"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-apply-1-result.json",
+      "bytes": 1977,
+      "sha256": "a14829eacad75f53482f28386c9d08d4c0888bc3a009102bcaefdbe79922ab37"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-archive-remove-1-client.log",
+      "bytes": 1841,
+      "sha256": "e836d0e6b2715eee1b9fb6974f8342488d0d7491580ce18eb46fa6b572d0355f"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-archive-remove-1-request.json",
+      "bytes": 280,
+      "sha256": "51574e1d655dbf5811b616ca41c12d5e9581bab76115320a94d22aa1723be440"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-archive-remove-1-result.json",
+      "bytes": 1808,
+      "sha256": "be03109ec2fd17e079dd85308f24318aad94e8889654ad54a9f0af863b6f3597"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-detail-1-client.log",
+      "bytes": 931,
+      "sha256": "1c19fbb6ebe62733e1587c51b33d113903ff631568f5cd854328cb23658a28d8"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-detail-1-request.json",
+      "bytes": 280,
+      "sha256": "2b24c3a7d75b4bc2bb82b4bf0abec4ac9a2080356b2b0bb97fb1e79e5c61a873"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-detail-1-result.json",
+      "bytes": 898,
+      "sha256": "8d6a7f8eeafd02367c3c7eeb9a78ab67d252602ac27d55decd22359b6a22dc02"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-focus-1-client.log",
+      "bytes": 1044,
+      "sha256": "9e3d020d7fd463418cea0d50de4a8a9779fcdeb4be78215a13bcb82803f90ee9"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-focus-1-request.json",
+      "bytes": 278,
+      "sha256": "23a4da6b0278d04d0020cd30ab62746ba64ae503f05b2f22cd770f05ddebe537"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-focus-1-result.json",
+      "bytes": 1011,
+      "sha256": "b30335422d2d4397804b62df7b45bb80806a08d2ef44e7b21f13369369b5a471"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-join-1-client.log",
+      "bytes": 1044,
+      "sha256": "cc7a1eb0d73573b4801761b393885e34c61d628ba976b38a408c9d7bfdc8d39c"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-join-1-request.json",
+      "bytes": 276,
+      "sha256": "b761e16543dc138371082270e7a7eb0a19ac6d7adcace2330853ae9a311e5712"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-join-1-result.json",
+      "bytes": 1011,
+      "sha256": "55a4f984cf886ce0d0f00a771128762964daf8d54a2179fb8fbd9e98cd3e5ef5"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-wide-1-client.log",
+      "bytes": 925,
+      "sha256": "e4d32c259a3805241b443920a743f5aed9220dbe9302b6d3a6d8465ef29bf864"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-wide-1-request.json",
+      "bytes": 276,
+      "sha256": "a71f8588b5430cc73b35694c077b3724d97594f152313a37755586a5bba33cdd"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-before-lit-wide-1-result.json",
+      "bytes": 892,
+      "sha256": "f91d99e6d332740e25535304b68d1a71a46f731b535671aa544dc261af1f2269"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-check-1-client.log",
+      "bytes": 2820,
+      "sha256": "6e3ae66f9c6f302786ff52d86e55500a3ad1d1e9201444d9f69c19d2869efe67"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-check-1-request.json",
+      "bytes": 262,
+      "sha256": "f22485c7319c26b06d9664d2b145b7d027382c5cda7a1ea589287e7a4fbb48e3"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-check-1-result.json",
+      "bytes": 2787,
+      "sha256": "780945a70970afeb8d0ad00eb2fd82ccf87d5e29ab15f5e279d2a00ee0aef0ee"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-close-1-client.log",
+      "bytes": 8289,
+      "sha256": "c927292511e262b8077bbf42f1ef0a80516176f32a3164817fd0fbc14df31609"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-close-1-request.json",
+      "bytes": 240,
+      "sha256": "680f593c670faf28cbbc2152756fd2ec30a6084364fd4da4bde0b9616be62cc5"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-import-1-client.log",
+      "bytes": 2424,
+      "sha256": "468b5cd48a13a4820ca8268835d2486a996df361501534cd12708bd6ff2cc0ca"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-import-1-request.json",
+      "bytes": 264,
+      "sha256": "d981c133653d4b8b39bd2c4fb0ec0682f4dc2ed65abb8e3f6844a2080d5895a1"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-import-1-result.json",
+      "bytes": 2391,
+      "sha256": "8d2e6cee1c3b80bf7eafd0f4d5de2b0829ac01cd9c0a9e4bee792a31b62ef7d4"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-inspect-1-client.log",
+      "bytes": 5403,
+      "sha256": "5cd5157dc02254e0de2e47af4e0d66046a2068874f6f8710052dfc88d8dd964e"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-inspect-1-request.json",
+      "bytes": 266,
+      "sha256": "9380498d02e2fee76c40ffa5171a12c76a9301797586c064d45120d7eb25f682"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-inspect-1-result.json",
+      "bytes": 5370,
+      "sha256": "6bc93c424436481c2d4b1de8631dcea06eb399f53e7dcd6013198a53e54b1fa5"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-restore-1-client.log",
+      "bytes": 917,
+      "sha256": "cd68862e86eee327a92fdb7142993f59d19cd826bda948ac4b7d63d92406487f"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-restore-1-request.json",
+      "bytes": 266,
+      "sha256": "a85720a9c47ea2f76d5b68f2a6d04b819483be0b223c067b255172665dd534ad"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/aaa03-cage32-restore-1-result.json",
+      "bytes": 884,
+      "sha256": "3ff91c2f47022285e9a5be12273a52c27d66823ac395e4558b7edc76412c6377"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/capture-stills.py",
+      "bytes": 1210,
+      "sha256": "f70308a1d3cfcb021967da05c90a2f10256d63d5d9bbb1f6ae1c50f73d2f5cbd"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/describe-client.log",
+      "bytes": 751,
+      "sha256": "c61e74090621b7a985129cfd1337365aa716efe4a295bdc24415b4484acc0221"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/describe-request.json",
+      "bytes": 126,
+      "sha256": "1dbd50d67fd3b3516f68b3b3f765c0a0ebb60e4ed690e22f85171aa0b115d788"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/describe-result.json",
+      "bytes": 718,
+      "sha256": "587003ead45ae6464d1532f49370e69ba15629255854217a9bbc903770b02d47"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/document-checkpoint.py",
+      "bytes": 5575,
+      "sha256": "0205c8a602b61ca857295296cc3b54954f04a7d63df3b79e8472989be2b5e772"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/editor-process.json",
+      "bytes": 864,
+      "sha256": "f78c81c9f753b038e38a80c6465a00d634ddb08b1d12612d52da444d26689fd5"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/editor.log",
+      "bytes": 432433,
+      "sha256": "e944490d42c2a4228564e40ac2b575c6ae62f473d0ca61e1931226e27316f4ce"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/finish-checkpoint.py",
+      "bytes": 4044,
+      "sha256": "2fe09cb4b3c967910c14c15df43836b77f63f24b73edb33fa4bace4044c23aef"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/fresh-inventory.json",
+      "bytes": 164,
+      "sha256": "fba9ef277a65162d22951b89e959521ac29e47d1c9b82b9e344188cd880d6974"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/invoke.py",
+      "bytes": 2082,
+      "sha256": "04eafc82b5723a968a533f1f6121dd29cf5b4e10cc0b296a6ab260e38228c251"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/launch.ps1",
+      "bytes": 2172,
+      "sha256": "d330ad7c217bc5732d0d63c38d76d046e31606403250086d57c43607c5cebcff"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/owners-final.json",
+      "bytes": 96,
+      "sha256": "516271e7357de052cb79e9ee69fd4ad563476c75dc474c1a91d3b29642ede7db"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/record-review.py",
+      "bytes": 4352,
+      "sha256": "929fca614a3bc3646fa132f0d443653a8cb1e10e63565390f21230f75fb9dbef"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/tools-client.log",
+      "bytes": 13447,
+      "sha256": "031d290524d764e30ae60e546e83b305384fa38c18eb66be1bafb8c12ca6b818"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/tools-request.json",
+      "bytes": 53,
+      "sha256": "6856a0dd131950a3913e7599327bd9473eb2b5a4cd6bb6c60b6ea2e195cb6ae8"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/tools-result.json",
+      "bytes": 13414,
+      "sha256": "2b804c8a1db63977cc6900d92cd49e66dbb68c1a1dd7ed3634d047485e21369f"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/verify-checkpoint.py",
+      "bytes": 2905,
+      "sha256": "0c954264b254d792b42a33a14961fb6504098d1a469730ce58aa34cdb703eb70"
+    },
+    {
+      "path": "aaa03-cliff-cage-native-11/visual-review.json",
+      "bytes": 7318,
+      "sha256": "e7389d6fcad4be97a80d5af7e9a3aed28bd9ae6953703706eb35ef2a2b051951"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-detail-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-detail-1/relief_detail.png",
+      "bytes": 2086488,
+      "sha256": "3f138a2e3143e234a751181ce118ce48c4984e19d87cfb27d17d57ebccec5946"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-detail-1/result.json",
+      "bytes": 780,
+      "sha256": "9db199f1f8187179934798cce0d238c96088224eb931270e47ff5b81474bc7ce"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-focus-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-focus-1/result.json",
+      "bytes": 893,
+      "sha256": "eaffe6308fd7e4c46c88ab33dfccb255a0e2ff71215b36c61cdc117647cae8e3"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-focus-1/shore_flank.png",
+      "bytes": 2013607,
+      "sha256": "eaee15dd6c3c5c37bec09b969e50f08e8488f0c29bdb1e186c2fccbff52fbc92"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-join-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-join-1/result.json",
+      "bytes": 893,
+      "sha256": "a330e3ca108ce939929c898f58668f4ffcd1dd2fe03ed94820772f3015a6c49c"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-join-1/shared_join.png",
+      "bytes": 2086711,
+      "sha256": "d2d294b3ff3a93f77667555677aa8cbc953333006910639ea03a65bdc3343260"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-wide-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-wide-1/result.json",
+      "bytes": 774,
+      "sha256": "7459034f97bb0d49dec813c499d29141b024adb2db5f9aa552bbc53236b9f8fe"
+    },
+    {
+      "path": "aaa03-cage32-after-lit-wide-1/whole_lagoon.png",
+      "bytes": 1611670,
+      "sha256": "42d0dbfd2c38205f0ef2bd751f468a15afbb9f16def60be3dbc79a40f8179564"
+    },
+    {
+      "path": "aaa03-cage32-apply-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-apply-1/packages-before.json",
+      "bytes": 390103,
+      "sha256": "717211b6d65ef80997d2cb8e100de450497ce6a1d251706af7db02ee1c8de536"
+    },
+    {
+      "path": "aaa03-cage32-apply-1/result.json",
+      "bytes": 2152,
+      "sha256": "09959fd73156c30c480207ffa34662f8957e395359794f5a85c2e65294f2c587"
+    },
+    {
+      "path": "aaa03-cage32-apply-1/world-before.json.gz",
+      "bytes": 2029770,
+      "sha256": "b34a89bf61e6817fe80e381c6421bd8332f403e0ec81fc8ddc4f2fba3552cc50"
+    },
+    {
+      "path": "aaa03-cage32-apply-1/world-preview.json.gz",
+      "bytes": 2029790,
+      "sha256": "0436885d87e59f49f47dc20a7f3d141f15039effcff3c9190a815624b03f6851"
+    },
+    {
+      "path": "aaa03-cage32-archive-remove-1/result.json",
+      "bytes": 1636,
+      "sha256": "08c4773f847f9f3a452b5793bebd2356f32f851d3d74782b9d11a2e9dd661a6d"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-detail-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-detail-1/relief_detail.png",
+      "bytes": 2098470,
+      "sha256": "e4cb71af2750a4afcaeba29fdbcb29069f31558d3a3caccfe5070f27c3f99d77"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-detail-1/result.json",
+      "bytes": 781,
+      "sha256": "39c3be09f7385b1d123c67e1d62a7c4a3dbd4514e8319001289fdc7afa41a545"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-focus-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-focus-1/result.json",
+      "bytes": 894,
+      "sha256": "fa606e345726b2c71787f2e99d5bc083904748bd25c2b8b1c255c42975e43db9"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-focus-1/shore_flank.png",
+      "bytes": 2055502,
+      "sha256": "5e3f5358481192472314166db07bb0d1e58e4ae8d30b96f95ded52ce8a82df24"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-join-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-join-1/result.json",
+      "bytes": 894,
+      "sha256": "92d8252701c6e42da7b743bb73b89af24f09478feed75f2554f9677d88d356c3"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-join-1/shared_join.png",
+      "bytes": 2117635,
+      "sha256": "c425b1d0ca24e4317fb154c358a8ebe8b839ab7894b88318e42c72ef7ba252cb"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-wide-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-wide-1/result.json",
+      "bytes": 775,
+      "sha256": "a178d22b8d8b6872dc140fee2cc48de9bc9f5f805f12e4fbac52aeb077bd3ba0"
+    },
+    {
+      "path": "aaa03-cage32-before-lit-wide-1/whole_lagoon.png",
+      "bytes": 1619041,
+      "sha256": "5f25ca6f5acdea588ab25b36a368a69cafd009d3f15d49e0407a037b3ff514f8"
+    },
+    {
+      "path": "aaa03-cage32-check-1/canopy-verification.json",
+      "bytes": 373399,
+      "sha256": "77a2eaf80f058d0531dceded0460dd4c9e442611c5ed3fd4f7bce19b32a26df9"
+    },
+    {
+      "path": "aaa03-cage32-check-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-check-1/jetty-verification.json",
+      "bytes": 49466,
+      "sha256": "dd67faa26e44e32d96cc4e26e4fbee94ad20f5f2b85cd8e3185ee2d11284fafd"
+    },
+    {
+      "path": "aaa03-cage32-check-1/result.json",
+      "bytes": 3478,
+      "sha256": "032fe641a7d992e61410cb96e828028d05fbfb70751a5483898c5ae5c0b64979"
+    },
+    {
+      "path": "aaa03-cage32-check-1/routes.json",
+      "bytes": 1706,
+      "sha256": "79d409a3d02e88bd393529c175a6383a7703571384af14ac1a96093deecb86fb"
+    },
+    {
+      "path": "aaa03-cage32-check-1/shore-contacts.json",
+      "bytes": 207177,
+      "sha256": "eb26d910a7a3390e1facaadc06b757349bf307ff6370bececaf96a83c99b7002"
+    },
+    {
+      "path": "aaa03-cage32-import-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-import-1/result.json",
+      "bytes": 2571,
+      "sha256": "372a45dbfd7437a242913028d296e56bf1be442c5260f0963c52ef107d1baeee"
+    },
+    {
+      "path": "aaa03-cage32-inspect-1/canopy-verification.json",
+      "bytes": 373399,
+      "sha256": "77a2eaf80f058d0531dceded0460dd4c9e442611c5ed3fd4f7bce19b32a26df9"
+    },
+    {
+      "path": "aaa03-cage32-inspect-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-inspect-1/packages-before.json",
+      "bytes": 389235,
+      "sha256": "f782da9c9161494a1943fbcde3ac85a92917cd4264d2d2d4b8401e0122a27968"
+    },
+    {
+      "path": "aaa03-cage32-inspect-1/result.json",
+      "bytes": 7436,
+      "sha256": "9acf36315e9678490c0ac7312bdde77158948f8984aed790bc904dea3348fda1"
+    },
+    {
+      "path": "aaa03-cage32-inspect-1/world-before.json.gz",
+      "bytes": 2029770,
+      "sha256": "e74d8e321ba2520f2fe299bf1c57f7f57bc7591b443b0cee033203c3ba78a9b0"
+    },
+    {
+      "path": "aaa03-cage32-restore-1/canopy-verification.json",
+      "bytes": 373399,
+      "sha256": "77a2eaf80f058d0531dceded0460dd4c9e442611c5ed3fd4f7bce19b32a26df9"
+    },
+    {
+      "path": "aaa03-cage32-restore-1/executed-helper.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "aaa03-cage32-restore-1/result.json",
+      "bytes": 702,
+      "sha256": "5ce55e672d1752f13f29c77534bf2ab4a0b07f40741cf3a5906ef59944040f63"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/.gitattributes",
+      "bytes": 332,
+      "sha256": "efbcc889c49cf635d9ace63291a92011443db693a7b9fc869c5d6383a81af249"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/after-detail-clay.json",
+      "bytes": 530,
+      "sha256": "3008f2fee78d1b2871383ec4b9b22a89fd0fa72f40c1975d71eb25f6c09ef3ad"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/after-detail-clay.png",
+      "bytes": 1029923,
+      "sha256": "f0673fab4e19f5fc3c14b986c6b3c08a66fb82a2150d3b1d2d1add0300db17bc"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/author.py",
+      "bytes": 5667,
+      "sha256": "f3ea3467a074942a91657e146cae4a81a1b5fc86c1abbbba1af2fa32dd591cf8"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/before-detail-clay.json",
+      "bytes": 532,
+      "sha256": "9f8b112ba26590f4a8d3e902e0c0e3e76cc5525b2e0d69266a0bb1249edb6e27"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/before-detail-clay.png",
+      "bytes": 1033849,
+      "sha256": "1b57656789300609382041fdcdce9b67fe15d114bd6c83a6cdec0bfddb281fff"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/candidate-native.py",
+      "bytes": 12173,
+      "sha256": "88bdbd499ed11833dbf1d311e33072efbf9bfbb24879b18871cfdb861ed2efe5"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/candidate-status.json",
+      "bytes": 821,
+      "sha256": "123d98a525683475c0fcf095878012df393b251f0f601baf97f41d4b4f3e3356"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/config.json",
+      "bytes": 11589,
+      "sha256": "998694a4aa6faa32e734992696c02b56acb4161633073f1d6b142d9c3a78f251"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/contact-rays.py",
+      "bytes": 2775,
+      "sha256": "97af9e06b33f2577d63c81839bc4f7e0dabb10de99640c7b850d2037136deae6"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/DriftwoodCove_CliffCage.blend",
+      "bytes": 333964938,
+      "sha256": "38451cd912711c177c787c604550fba5ac5f6bb47c9fb8ebde0a4dd035694065"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/export-manifest.json",
+      "bytes": 2002,
+      "sha256": "ef39b073312dc9fa1c296678cd8425f25d4c581797d5948edb2316be59865366"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/export.py",
+      "bytes": 4871,
+      "sha256": "b7d0effbbbc901803ce247e79895658a25a578bc12d9baaccbdb6d4056319744"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/exterior-review.json",
+      "bytes": 22396,
+      "sha256": "40aef8163bf0533519b867fa9c261042f7269010069027357e9f1ada9f8d7be4"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/exterior-review.py",
+      "bytes": 3247,
+      "sha256": "d46bd6e649bc1058cfdbe92bddb500c497ef536fef9b9e6c248c7b0a342c9a58"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/focus-contact-proof.json",
+      "bytes": 41633,
+      "sha256": "a4990c5e3bf74166db8b1d60f372e14accdb979f3879e68f6c87ccffc4cda390"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/focus-contacts.py",
+      "bytes": 4971,
+      "sha256": "4a4defc8496323453fa59f8e699641a1dc229b1dc95560fc0c77ef5c46caf194"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/geometry-review.json",
+      "bytes": 912,
+      "sha256": "b402cc4579d56b85774fd1877af7f55ba5645256131c36096a048705dc37b7a4"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/geometry-review.py",
+      "bytes": 3198,
+      "sha256": "50c3d315a6ccb0c5448c1a4c3a9ca9cb02053ac168e845cadb55fbd090774cf4"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/import-loss-analysis.json",
+      "bytes": 3465,
+      "sha256": "14cdd316ef5af071fc3706fa2e4c02aa90540fd6561c4264717970bea2846515"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/inspect-source.py",
+      "bytes": 1882,
+      "sha256": "ac74a82fb792b838fb79ee90a4d9298c106bcc9ec8814f433360612e7b207ef5"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/join-review.py",
+      "bytes": 2759,
+      "sha256": "45daf18c2a43f26cb8cc50d446d590be99e83f889006afe228a1332f53a622cd"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/manifest.json",
+      "bytes": 2667,
+      "sha256": "0717c8b99126153b80ef1e85bcef9235747af687758cd6e1b995c76d2d5f880d"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-config.json",
+      "bytes": 1292,
+      "sha256": "8cd0e53acbd545dec475c694148393b8ef8bf4134247729cc3230452b5011edb"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-expectations.json",
+      "bytes": 17497986,
+      "sha256": "99082bd7167da75130915c61a357c122b42fbf21814ebfeab336dde89449234c"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-normal-expectations.json.gz",
+      "bytes": 36543606,
+      "sha256": "432ff10bfbb5eaceda55b2e7d24e99d727b41f9e4b8809d168fbec38d1563d35"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-packages/Island02_ground.uasset",
+      "bytes": 63545,
+      "sha256": "515a41ef37b082777475928a3cab1ec6ad3229bc1a6650922838c27d9e4ecc39"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-packages/Island02_rock.uasset",
+      "bytes": 63511,
+      "sha256": "af059838c5ef96a8b7aac04d33e4672b31afc200bd82b6d6b79f8b63eeb9e051"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-packages/Island02_sand.uasset",
+      "bytes": 63511,
+      "sha256": "a412678fb343ac693852dbac176cf47e05cc859733a2259f8d84169dfc7a32e6"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-packages/Island02_seabed.uasset",
+      "bytes": 63545,
+      "sha256": "30723b03d903cdb77d524b9271ac2c7b0c18d202c0151d9a1be792363c65b3f8"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-packages/manifest.json",
+      "bytes": 2010,
+      "sha256": "83524a0272c87753142966a736db9dce6a977234bb1e85ea82c6ff5d5035699c"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-packages/SM_Island02_CliffCageV32_Sector_04.uasset",
+      "bytes": 18951347,
+      "sha256": "5786fc545e0abc5b61dbf1f6fed5b73f465acab95fd5e12088478706798832ea"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-packages/SM_Island02_CliffCageV32_Sector_05.uasset",
+      "bytes": 15168444,
+      "sha256": "7a5c1acecd1b776af7c1270730c8dd908ddb27dbb6c6975238d6fbd510d0d544"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-pilot.py",
+      "bytes": 3244,
+      "sha256": "d08f5725e5e55aaa05d8135e5757379ee7bd59aa53b5f2271d6d5cbc9f4ca793"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-preflight.json",
+      "bytes": 777,
+      "sha256": "4e4d4448936f9dc37116d4ffd269145b362ea81f63d51742826662da10cefb1b"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/native-preflight.py",
+      "bytes": 1600,
+      "sha256": "f1fd6bf09b540f5716c78834389224921f782be3fcf189257b33cbc49749382c"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/normal-diagnostic.json",
+      "bytes": 76,
+      "sha256": "d36f3b818be18f96dc4d85e9e2aefab1038d5ac512159521a5d128459b67b323"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/normal-native.py",
+      "bytes": 2045,
+      "sha256": "060fffd10157c19c81295cb0fd82d025e3a9c85b4c162a178504c92454e1d500"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/normal-review.py",
+      "bytes": 1683,
+      "sha256": "49ec2de02526d7791d12b10cdea9049fa4e28e0168983c852bc149b915ebac76"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/plain-native.py",
+      "bytes": 3328,
+      "sha256": "ca89375e1fa9e43f55e6922705de0e147490385742361497bbe600e0700e0886"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/precision-clay-comparison.json",
+      "bytes": 508,
+      "sha256": "b479e3a28b05ef8a60f320c7683d339c23d0554a52c28929abd197819d69984a"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/precision-correction.json",
+      "bytes": 1095,
+      "sha256": "a95b6bffaec419bca7516a1ed1f73c5ce74de70cf525fdf525c80fb14ccf6b57"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/preview.py",
+      "bytes": 3215,
+      "sha256": "1c888b11532077b097a66a17f2679afca30add5f93b0d4db1db3fa0e89d2ce60"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/scope-roots.py",
+      "bytes": 3197,
+      "sha256": "3b0d6c8020e0a5bfd0134e114f67cd433528ede1350c78468d04f3d2951a848f"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/shared-closure.py",
+      "bytes": 6225,
+      "sha256": "b0c3d405abfc103756d7b8f7611c42a8afeca74330065a4e0fc03d0e167c851e"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/SM_Island02_Sector_04.fbx",
+      "bytes": 33880316,
+      "sha256": "ec8a19b875ee531086eef403a0068f5b30942bf52a48318ded64676d56a6cba5"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/SM_Island02_Sector_04.npz",
+      "bytes": 20763893,
+      "sha256": "a9532555a715d219981957293721b29b25e00a41fcf2da36f3bc70d6ddbda2f2"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/SM_Island02_Sector_05.fbx",
+      "bytes": 27259036,
+      "sha256": "9209b19af81ffad942569416def203b028912b021ccd33d73fc319c35b50c4a3"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/SM_Island02_Sector_05.npz",
+      "bytes": 17261568,
+      "sha256": "a410222cf6fd4a0afbf3becc7776cafc5cc4bfc7eb35eac6927c6bbcff2a52f4"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/source-before.json",
+      "bytes": 1406669,
+      "sha256": "9064d534ba9f240caad040d0f2d94d302b6d8c453677ff2fc6c43a666190433f"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/source-contact-rays.json",
+      "bytes": 64965,
+      "sha256": "ab0c3600cf2e15bdd53949488d7f34471c94f981335da08133e88ee1692c750c"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/source-inspection.json",
+      "bytes": 666,
+      "sha256": "38d00b15962792acb847d41eb1da214d7fab4228d104d12af90f510e177d17a3"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/source-join-review.json",
+      "bytes": 1038,
+      "sha256": "acd0fb80b3aef51232e6ebe4f69dd9272284621f32a0eca541e7fdb4965f82c2"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/source-normal-review.json",
+      "bytes": 633,
+      "sha256": "ff7ba6187ec501dba612ecbe12e841bf78c4dcbd49c811196ed50bc6804c0c10"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/source-readback.json",
+      "bytes": 1406841,
+      "sha256": "60ed22aec31e96384d97053ea38653dfe1ea6c57bfdd066ce34aa0411f1779d5"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/source-scope-root-review.json",
+      "bytes": 177264,
+      "sha256": "e3b306ee13efafe845d1e285d33f9dd2529259a396d02fa0b75962f9a9d8c7bb"
+    },
+    {
+      "path": "artifacts/islands/island_02/cliff-cage-v032/surface-controls.json",
+      "bytes": 12712,
+      "sha256": "e22618f16d14404d34949575ad7ae86ca5b293758bd9d1fdc97b3b7519f39843"
+    }
+  ],
+  "images": [
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/before-source-detail.png",
+      "name": "before-source-detail.png",
+      "sha256": "1b57656789300609382041fdcdce9b67fe15d114bd6c83a6cdec0bfddb281fff",
+      "observation": "Actually viewed art parent29 in matched clay settings; etched seams, smooth panels and long slots remain."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/after-source-detail.png",
+      "name": "after-source-detail.png",
+      "sha256": "f0673fab4e19f5fc3c14b986c6b3c08a66fb82a2150d3b1d2d1add0300db17bc",
+      "observation": "Actually viewed corrected32. Old seams are removed in the core; broad bands and abrupt vertical boundary remain. RGB pixels exactly equal31 after-clay, confirming the precision step has no visible effect in this comparison."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/before-native-focus.png",
+      "name": "before-native-focus.png",
+      "sha256": "5e3f5358481192472314166db07bb0d1e58e4ae8d30b96f95ded52ce8a82df24",
+      "observation": "Actually viewed fresh canonical V35/canopy26 baseline in the matching camera; not immediate31 or art parent29."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/before-native-detail.png",
+      "name": "before-native-detail.png",
+      "sha256": "e4cb71af2750a4afcaeba29fdbcb29069f31558d3a3caccfe5070f27c3f99d77",
+      "observation": "Actually viewed fresh canonical V35/canopy26 baseline in the matching camera; not immediate31 or art parent29."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/before-native-wide.png",
+      "name": "before-native-wide.png",
+      "sha256": "5f25ca6f5acdea588ab25b36a368a69cafd009d3f15d49e0407a037b3ff514f8",
+      "observation": "Actually viewed fresh canonical V35/canopy26 baseline in the matching camera; not immediate31 or art parent29."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/before-native-join.png",
+      "name": "before-native-join.png",
+      "sha256": "c425b1d0ca24e4317fb154c358a8ebe8b839ab7894b88318e42c72ef7ba252cb",
+      "observation": "Actually viewed fresh canonical V35/canopy26 baseline in the matching camera; not immediate31 or art parent29."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/after-native-focus.png",
+      "name": "after-native-focus.png",
+      "sha256": "eaee15dd6c3c5c37bec09b969e50f08e8488f0c29bdb1e186c2fccbff52fbc92",
+      "observation": "Three broad horizontal bands form dark triangular recesses. Smooth faces lack fractured layer detail and terminate at a conspicuous vertical edge. Reject the layout despite successful import."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/after-native-detail.png",
+      "name": "after-native-detail.png",
+      "sha256": "3f138a2e3143e234a751181ce118ce48c4984e19d87cfb27d17d57ebccec5946",
+      "observation": "The replaced area appears as a rectangular set of layered panels at left; old etched fields and long slots remain around it. The perimeter and coarse layer rhythm are artificial."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/after-native-wide.png",
+      "name": "after-native-wide.png",
+      "sha256": "42d0dbfd2c38205f0ef2bd751f468a15afbb9f16def60be3dbc79a40f8179564",
+      "observation": "Additional dark horizontal marks remain visible on the left pilot at lagoon distance. Overall walls, water/shore and lighting remain unfinished."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/after-native-join.png",
+      "name": "after-native-join.png",
+      "sha256": "d2d294b3ff3a93f77667555677aa8cbc953333006910639ea03a65bdc3343260",
+      "observation": "No obvious open shared-join gap in this actual view. Broad smooth fields and etched seams persist; this view does not rescue the rejected patch design."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/previous29-native-focus.png",
+      "name": "previous29-native-focus.png",
+      "sha256": "81cf96bad6a8fa68bd2beb117b326105f23ccc16045f37b0ae7fb10a70c82bd8",
+      "observation": "Actually viewed prior29 in the same camera for local art comparison;29 remains a work base, not final AAA acceptance."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/previous29-native-detail.png",
+      "name": "previous29-native-detail.png",
+      "sha256": "9ae35f74378f9d4b5d70fa03c259eed59fe0fc85dca82dc38bd731cb6e0ab6d5",
+      "observation": "Actually viewed prior29 in the same camera for local art comparison;29 remains a work base, not final AAA acceptance."
+    },
+    {
+      "path": "docs/audits/new-island/2026-09-17-bedding-native-precision/previous29-native-wide.png",
+      "name": "previous29-native-wide.png",
+      "sha256": "a0e5ec1dfa9eb009571d3a3bcaca8d77a9b188aabadb807b6d83682c296c372f",
+      "observation": "Actually viewed prior29 in the same camera for local art comparison;29 remains a work base, not final AAA acceptance."
+    }
+  ],
+  "preservation": {
+    "result": "PRODUCTION_RESTORED",
+    "map_sha256": "cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1",
+    "canonical_c26_sha256": "6237d61d8cbe5f59bfa28ce8123664a39bc24e86b4dbf812ab35218fbe54159a",
+    "unrelated_exact": [
+      {
+        "sha256": "1807bf37b5abbf99c2198246b2e5327789f1e8bd9dd5405822438f65ba151b33",
+        "path": "scripts/game/continuous_cliff_native.json"
+      },
+      {
+        "sha256": "86f3bf254920f9fcb0f701b26ddf1bde4cbca992945dcb424700af3aaeee17e2",
+        "path": "scripts/game/lagoon_flight_review.py"
+      },
+      {
+        "sha256": "88affd3379a838e0317f1e9dbd4988b3cbdd2f34df3752fca004f6b6d4d9d6e1",
+        "path": "scripts/game/new_island_flight_review.py"
+      },
+      {
+        "sha256": "1042bf0b7b6b463eeb3abb73e344a88f7be83ae9d76e35081e37ec70d4d02565",
+        "path": "scripts/game/summarize_new_island_flight.py"
+      },
+      {
+        "sha256": "e589895e80d75c4a50821d87c46574a8c0a30bd7cfbeb6e899f997c0fad368ef",
+        "path": "scripts/game/verify_eastern_cliff_native.py"
+      },
+      {
+        "sha256": "21255ef55f1e42ce00dc38e55228e9ea2af73332a00863be913f12ffac94fdca",
+        "path": "unreal/SeaplaneVR/Build/Windows/FileOpenOrder/CookerOpenOrder.log"
+      },
+      {
+        "sha256": "5dfa6a393c784c978fec5257e878448481907f53bbefe06327a04bd6d96d8a4c",
+        "path": "unreal/SeaplaneVR/Build/Windows/FileOpenOrder/EditorOpenOrder.log"
+      }
+    ],
+    "selectors_exact": [
+      {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\tools\\psvr2\\.local\\machine.json",
+        "sha256": "1c9be4328d1857899acc49ae47199bcfbbad729d1d2e15f32d766b6034fa6513"
+      },
+      {
+        "path": "C:\\Users\\User\\Desktop\\seaplane-vr-playtest\\tools\\psvr2\\.local\\machine.json",
+        "sha256": "1c9be4328d1857899acc49ae47199bcfbbad729d1d2e15f32d766b6034fa6513"
+      }
+    ],
+    "original_packages": 2778,
+    "package_check": "Prior strict PASS stands: all original runtime packages restored byte-exact",
+    "startup_pass": false
+  },
+  "owner": {
+    "owners": [],
+    "observedAt": "2026-09-17T07:55:52.4291178+10:00",
+    "listeners": []
+  },
+  "whole_game_acceptance": false
+}
