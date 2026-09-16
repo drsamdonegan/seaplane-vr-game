@@ -22,35 +22,49 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 joined cliff source ready for native comparison.**
-Previous checkpoint43bef1a0 is PROGRESS:19scoped files/6LFSobjects verified; matched
-internal-closure proof archived. Newcliff-relief-v011 joins the qualified V10 field
-across04/05, removing only the internal fade. External pilot ends remain exact.
-Sole Blender22340/controller aaa03-cliff-relief-source-10 completed fresh discovery,
-inspection, author/save/reopen, independent join/geometry/822root checks and twoFBX/
-48contact exports. Source SHA894ca10cdeaa90217132bf5f5e092668bd30e2d2ed22dca5589819d2979d0405.
-Two closed positive-volume solids,228458triangles;39423wall-refinement vertices plus
-7950internal-cap vertices.110shared coarse points moved identically; all9269original
-shared comparisons agree.46common midpoint additions produce280exact boundary edges.
-Both caps share8228identical opposite-wound faces. All822plants/840poses/838other
-objects, both232-face external caps, originalZ and below3m geometry remain exact.
-Maximum wall displacement2.298182m; final sampled edge errors0.036866/0.052698m are
-finite evidence, not global bounds or2cm passes. BVH screen has zero nonadjacent overlap
-candidates after neighbour exclusions, hence zero narrow-phase tests; no global theorem.
-Source scope/root checks pass.48source first-hit rays await native testing. No native
-import, new screenshots, visual/motion/performance/route acceptance or canonical rollout.
-Blender22340 closed normally, clean840-object receipt; fresh owners/listeners empty.
-Strict existing package/source/cook/staged/archive check rerun and PASS: source-only
-work leaves current review build exact. Public selectors stilloldlagoon-ripples1-1.
-The user-readiness question for one foreground startup remains pending; no new response.
-Next: resolve that startup using the existing package and reserved boot ID
-new-island-v35-c26-review-2, inspect actual capture, then select/archive only on PASS.
-Then reviewV11 in Unreal with matched V10 detail/flank/wide and shared-join cameras,
-48contacts/routes/roots/home checks and moving samples before any full-wall rollout.
-Do not create another relief variant from source measurements alone: generated-normal
-continuity and V10's remaining broad faces/pitted bands require actual native judgment.
-Keep NI-AAA active; user visual approval, played arrival and final performance remain open.
-[Joined source, evidence and review queue](../../artifacts/islands/island_02/cliff-relief-v011/README.md).
+**Current continuation / AAA-03 joined cliff native review complete; V35/c26 canonical.**
+Previous goal turn4c55e728 is PROGRESS:35scoped files/10LFS objects verified. Fresh
+owners/listeners empty; compactref6 and V10 native detail re-viewed. The self-imposed
+dependency on the pending package startup was removed safely: native V11 review used
+six new saved packages in a temporary namespace, followed by full world restoration,
+verified archival outside Content, removal of only those new unbound assets through
+Unreal MCP, and strict revalidation of the original build. The user-readiness question
+remains pending; no new response, blind startup retry or package-selection change.
+Unreal20276/controller aaa03-cliff-relief-native-11 completed loopback discovery,
+INSPECT/IMPORT/APPLY/CHECK and eight fresh matched detail/flank/wide/join captures.
+All eight actually viewed. Native/source geometry matches;48contacts (see audit for
+maximum error),7route sweeps,822plants/roots,static jetty contacts,529homeactors and
+1697protected packages pass. Editor jetty water_valid=false is not a dynamic-water pass.
+V11 source894ca10cdeaa90217132bf5f5e092668bd30e2d2ed22dca5589819d2979d0405 is unchanged.
+It has228458triangles across two closed solids,280matching shared boundary edges and
+8228matched opposite cap faces. All822plants/840poses and both external pilot caps exact.
+The inspected middle-height join loses the old untouched strip with no obvious open
+crack. Triangular breakup is reduced, but broad smooth faces, repeated dark slits,
+perimeter fragments and soft/pitted geology remain visibly unlike the references.
+Decision PRESERVE_JOINED_TOPOLOGY_REVISE_GEOLOGICAL_FACE_STRUCTURE; no canonical rollout.
+Paired six-stage desktop GPU deltas are -0.0545/+0.0454/+0.05885ms flank and
++0.11115/+0.16795/+0.2129ms wide. Candidate GPU medians10.9781/11.008/10.94475ms flank,
+10.56655/10.6158/10.629ms wide. Both mesh sets loaded: near-zero memory-counter changes
+do not establish zero added resident memory.54sparse native frames captured on26m path;
+000/027/053 viewed. Smooth faces/dark pockets persist with perspective; no obvious opening
+in the viewed area. Not continuous video, stereo, played arrival or native90 evidence.
+Diagnostics restore camera/CVars/world/dirty set/package bytes. Full canonical world
+restored; six trial packages archived at cliff-relief-v011/native-packages then removed
+after verifying no external package references. All2778prior packages exactly restored.
+Unreal20276 closed normally. Clean close receipt,LogExit and fresh empty owners/listeners
+verified. Expected MCP close ReadError independently verified; no retry or active callback.
+Strict complete source/cooked/staged/archive verification of review build1 passes again.
+Both public selectors stilloldlagoon-ripples1-1. Seven unrelated tracked edits byte-exact.
+Next art step: retain V11's joined boundary/cap/refinement method, replace the exposed-face
+field with shared angular fracture planes and correlated bedding defining larger stone
+faces, then subordinate weathering to those forms. Avoid another independent short-front
+noise tweak or outlined masonry cells. Judge the same native views and moving samples
+before full-wall propagation. The scoped review/archive/restore workflow allows further
+native trials without invalidating the existing package; no user/device input is needed
+for this independent art work. When the user is ready, use reserved startup ID
+new-island-v35-c26-review-2 on the existing package, inspect its actual screenshot, and
+switch/archive launchers only on PASS. Full NI-AAA, final user review and delivery remain open.
+[Eight matched views, motion samples and evidence](../audits/new-island/2026-09-16-joined-cliff-review/README.md).
 
 **Previous continuation / AAA-03 matched internal closure; V35/c26 remains canonical.**
 Previous turn fe6f94ce is PROGRESS: current review package builds successfully, but its

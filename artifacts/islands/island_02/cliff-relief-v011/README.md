@@ -36,21 +36,23 @@ candidate; canonical V35/c26, Unreal Content and the current review package are 
 - TwoFBXs export and the source is reopened after each.48 distributed first-hit contact
   rays are prepared for native checks; those are source rays, not completed Unreal tests.
 
-## Review still required
+## Native review completed; art remains unfinished
 
-No native import, visual judgment, performance, route traversal or package inclusion of
-V11 has occurred. The approved tree replacement is already canonical and must remain so.
-The V10 broad smooth faces and pitted/banded appearance are not claimed fixed by joining
-its two sections. Generated normals at the join also need an actual native comparison.
+The native trial inspected eight matched detail/flank/wide/join views and three selected
+frames from a54-frame sparse camera path. Native geometry,48contacts,seven routes,
+822plants and home preservation pass. The old internal strip is substantially removed,
+but broad smooth faces and repeated dark slits remain unlike the reference limestone.
+Keep the joined topology method and revise the exposed-face model before full-wall work.
+The complete findings, cost evidence and limitations are in
+`docs/audits/new-island/2026-09-16-joined-cliff-review/README.md`.
 
-After the pending packaged startup check, import this candidate into a new V11 namespace
-and use the V10 detail/flank/wide cameras. Inspect the shared join closely, then moving
-samples. Verify48 contacts, native/source correspondence, plant roots, routes, jetty and
-home preservation. Restore the canonical world if visual quality is not improved. Do
-not propagate across the whole wall until the joined pilot is visibly qualified; full
-propagation needs a common field and consistent boundaries across all adjacent sections.
+All six trial packages were saved, archived under native-packages, then removed through
+Unreal MCP after exact canonical-world restoration and external-reference checks. All
+2778 previous packages are byte-exact; the existing review build passes its complete
+source/cook/staged/archive correspondence check again. This permits independent native
+art reviews while its separate foreground startup check awaits user readiness. Neither
+the canonical island nor either public launcher has been switched to this candidate.
 
-Package `new-island-v35-c26-review-1` is built. Its first startup failed foreground focus;
-the Windows computer-use helper failed to initialize. Await the user's readiness for
-`new-island-v35-c26-review-2`, then inspect its actual screenshot before switching public
-launchers. No readiness response or startup pass is implied by this source checkpoint.
+The full NI-AAA goal remains active. No final visual, played-arrival, headset or startup
+acceptance is claimed. The next source must emphasize angular connected rock faces and
+correlated bedding, with small weathering subordinate to those forms.
