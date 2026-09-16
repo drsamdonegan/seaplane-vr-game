@@ -1,7 +1,7 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — AAA environment queue
 
-Updated2026-09-16. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
+Updated 2026-09-17. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -22,7 +22,58 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 connected rock cells saved; fitted full-source trial next.**
+**Current continuation / AAA-03 Cage17 full source saved; transition folds reject native import.**
+Previous1710fe76 is PROGRESS:63 scoped paths,17 LFS paths/objects,eight actual source images.
+This checkpoint fits byte-exact Cage16 controls to canonical V35/c26. Full saved source:
+`artifacts/islands/island_02/cliff-cage-v017/DriftwoodCove_CliffCage.blend`,
+SHA992f7b72449731453179fff860a1ed102de4f71b2547f276a7147c4a7e381102.
+All822 approved plants,838 untouched object signatures and840 poses are exact. The original
+bulky-tree replacement remains complete. No Unreal session, export or production rollout.
+[Exact failures, repairs, comparisons and next action](../audits/new-island/2026-09-17-fitted-rock-cells/README.md).
+
+Sole Blender19152/controller`gates/mcp/aaa03-cliff-cage-source-7` passed fresh tools and
+inspection. Coverage samples111553/111585 have no missing active owner. Author1..8 failed
+guards and are preserved. Repairs: defer fully weighted refinement to exact cage clipping;
+retain double reference coordinates; prioritize invalid-area collapses within SAME200 cap;
+coherently snap pre-subdivision intersections within10µm reference/20µm evaluated bounds;
+use serialized-edge area after independent local-origin BMesh diagnosis; and two guarded
+same-parent diagonal flips preserving every vertex/UV value/seam. No acceptance threshold
+was loosened. Author6 onward uses SHA-bound author5 precondition caches; these are NOT
+valid for changed config/preprocessor inputs. Root author-failure.json is historical8.
+
+Author9 SUCCEEDED and saved/reopened840 objects. Sectors04/05 have318242/306322triangles,
+closed positive volumes, min areas2.277735e-10/2.999954e-10m2 and explicit-normal maxima
+0.04077/0.04040deg. Saved join7787 matched cap faces/541boundaryedges; external caps,
+originalZ/below3m, scope/822roots/840poses, plane/shading and exterior/UV checks pass.
+Full finite intersection screen FAILS:04 zero,05 SEVEN HUNDRED crossings. Independent
+double ray recheck confirms all700:696surface/surface,4shared-cap. Native export is barred.
+Tiny face/control-normal outliers remain reported; no global intersection theorem claimed.
+
+All FOUR matched before/after detail/wide clays were actually viewed; source evidence only.
+Layered connected masses replace the old jagged/melted relief, but still read as stylized
+slabs with a rectangular patch and abrupt right/bottom edges. Plants hidden only in preview.
+Read-only transition screen has byte-exact saved baseline; surface crossings696 at1.3m/7m
+fall to39 at8m/9m (boundary width/lower fade end). Every tested option STILL FAILS. It
+excludes caps and requires fresh evaluator/refinement/closure; not a qualified source.
+First uncalibrated screen had0.44m baseline mismatch and is explicitly rejected/archived.
+
+Blender19152 reopened clean canonicalc26 and closed normally through MCP. Final owners
+and ports9876/8000 are empty; NO live job. Seven unrelated tracked edits, canonicalmap,
+V35/c26 and both old selectors remain byte-exact. No runtime input changes, so prior strict
+current-package PASS stands. Foreground readiness remains unanswered; automatic continuation
+is not readiness. Both launchers remain on lagoon-ripples1-1 pending a verified foreground boot.
+
+NEXT: inspect a fresh source revision and repair the transition's displacement derivatives,
+including side/lower fades AND shared cap. Do not merely widen a fade, drop crossing faces,
+exclude the diagnosed pairs or import this failed trial. Preserve originalZ/lowshore/external
+controls/all822plants/840poses and the200-collapse/1e-10m2/0.1deg guards. Rebuild fresh
+subdivision when config changes; C17's two explicit sliver recipes are vertex-specific and
+must not be copied blindly. Recheck closure, roots, planes, full finite intersections and
+four matched clays. Remove rectangular perimeter/slab regularity before matched native
+lit/plain evaluation. AAA-03, native/motion/performance, packaged arrival/startup and user
+visual review remain open. Active goal is PROGRESS, not complete or blocked.
+
+**Previous source progression / connected rock cells saved.**
 Previous77ec3410 is PROGRESS:97scopedpaths/24LFSpaths24objects verified. Its five source
 studies/twelve actual views diagnosed endless sheets and isolated pits. This turn changes
 the primary layout through Cage13..16 and eight fresh actual matched detail/wide clays.

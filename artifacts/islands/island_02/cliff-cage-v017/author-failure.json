@@ -1,0 +1,150 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v017\\author.py\", line 102, in run\n    normal=runpy.run_path(str(H/'apply-flat-normals.py'))['run'](mesh,nv,nf,ns,final['reference_vertices'],capcount);o.data=mesh\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v017\\apply-flat-normals.py\", line 17, in run\n    assert not len(bad)\n           ^^^^^^^^^^^^\nAssertionError\n",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "changed": true,
+      "vertices": 159381,
+      "triangles": 318242,
+      "original_vertices": 33930,
+      "adaptive_added_vertices": 16161,
+      "crease_vertices": 105666,
+      "crease_edges_conformed": true,
+      "conditioning": {
+        "result": "INSERTED_CREASE_EDGE_CONDITIONING",
+        "collapses": 200,
+        "triangles_removed": 400,
+        "maximum_edge_m": 0.00010412097216763444,
+        "maximum_uv_change": 5.53131103515625e-05,
+        "all_existing_positions_exact": true,
+        "original_vertices_removed": 0,
+        "protected_cap_vertices_unchanged": true,
+        "uv_seam_set_exact": true,
+        "uv_seams_before": 34732,
+        "uv_seams_after": 34732,
+        "minimum_area_m2": 1.3460521586239338e-10,
+        "faces_below1e7_square_metres": 277,
+        "rejected": {
+          "both_protected_boundary_or_uv_vertices": 41,
+          "orientation_or_area": 15
+        },
+        "collapse_budget_reached": true
+      },
+      "normal_correction": {
+        "explicit_flat_faces": 234403,
+        "maximum_geometric_normal_error_degrees": 0.04076889125643088,
+        "unedited_corner_normals_exact": true,
+        "sharp_flags_exact": true
+      },
+      "cap_added_vertices": 3624,
+      "changed_vertices": 137570,
+      "maximum_displacement_m": 2.016691756612772,
+      "closed": true,
+      "volume_m3": 96897.3505045584,
+      "minimum_triangle_area_m2": 2.277735015740986e-10,
+      "refinement": [
+        {
+          "round": 0,
+          "vertices": 33930,
+          "triangles": 67856,
+          "eligible_edges": 11436,
+          "marked_edges": 2347,
+          "maximum_sample_error_m": 0.7256093519785907,
+          "error_m_percentiles": [
+            0.0033974546752940493,
+            0.07349415082352273,
+            0.13279810214719145,
+            0.24526820030453964,
+            0.7256093519785907
+          ],
+          "edges_above25cm": 107
+        },
+        {
+          "round": 1,
+          "vertices": 36277,
+          "triangles": 72550,
+          "eligible_edges": 18065,
+          "marked_edges": 3357,
+          "maximum_sample_error_m": 0.6347265923526081,
+          "error_m_percentiles": [
+            0.0025315086111985133,
+            0.06361705345220493,
+            0.1176311748721815,
+            0.2473544704519034,
+            0.6347265923526081
+          ],
+          "edges_above25cm": 174
+        },
+        {
+          "round": 2,
+          "vertices": 39634,
+          "triangles": 79264,
+          "eligible_edges": 27915,
+          "marked_edges": 4953,
+          "maximum_sample_error_m": 0.5798594178979279,
+          "error_m_percentiles": [
+            0.001932964565922842,
+            0.05582373407250325,
+            0.10758354582105198,
+            0.21526100888053443,
+            0.5798594178979279
+          ],
+          "edges_above25cm": 159
+        },
+        {
+          "round": 3,
+          "vertices": 44587,
+          "triangles": 89170,
+          "eligible_edges": 42519,
+          "marked_edges": 4315,
+          "maximum_sample_error_m": 0.5128817604017961,
+          "error_m_percentiles": [
+            0.0015187170374589235,
+            0.043063466784577446,
+            0.08129499817804803,
+            0.1593078012497945,
+            0.5128817604017961
+          ],
+          "edges_above25cm": 150
+        },
+        {
+          "round": 4,
+          "vertices": 48902,
+          "triangles": 97800,
+          "eligible_edges": 55381,
+          "marked_edges": 1189,
+          "maximum_sample_error_m": 0.47578136098272344,
+          "error_m_percentiles": [
+            0.0013616446438300095,
+            0.03563603028056885,
+            0.06050131891376348,
+            0.13604608682892078,
+            0.47578136098272344
+          ],
+          "edges_above25cm": 147
+        },
+        {
+          "round": 5,
+          "vertices": 50091,
+          "triangles": 100178,
+          "eligible_edges": 58934,
+          "marked_edges": 412,
+          "maximum_sample_error_m": 0.47578136098272344,
+          "error_m_percentiles": [
+            0.0013478650250937753,
+            0.03351539222817513,
+            0.057848564612480155,
+            0.1329450166988591,
+            0.47578136098272344
+          ],
+          "edges_above25cm": 143
+        }
+      ],
+      "wall_refinement_no_new_uv_seams": true,
+      "external_cap_exact": true,
+      "original_z_exact": true,
+      "below3m_exact": true,
+      "common_cap_triangles": 7787
+    }
+  ]
+}

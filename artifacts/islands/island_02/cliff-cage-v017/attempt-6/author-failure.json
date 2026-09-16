@@ -1,0 +1,4 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v017\\author.py\", line 101, in run\n    normal=runpy.run_path(str(H/'apply-flat-normals.py'))['run'](mesh,nv,nf,ns,final['reference_vertices'],capcount);o.data=mesh\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v017\\apply-flat-normals.py\", line 10, in run\n    cn=actual[ids].astype(float);cn/=np.linalg.norm(cn,axis=2)[:,:,None];error=np.degrees(np.arccos(np.clip(np.einsum('ijk,ik->ij',cn,n),-1,1)));assert error.max()<.1\n                                                                                                                                                        ^^^^^^^^^^^^^^\nAssertionError\n",
+  "records": []
+}
