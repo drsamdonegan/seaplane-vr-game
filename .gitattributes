@@ -1757,5 +1757,13 @@ artifacts/islands/island_02/cliff-closure-v001/**/*.npz filter=lfs diff=lfs merg
 artifacts/islands/island_02/cliff-closure-v001/**/*.zip filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-closure-v001/**/source-before.json filter=lfs diff=lfs merge=lfs -text
 artifacts/islands/island_02/cliff-closure-v001/**/source-readback.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v011/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/cliff-relief-v011/**/*.blend filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v011/**/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v011/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v011/**/*.zip filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v011/**/native-expectations.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v011/**/source-before.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/cliff-relief-v011/**/source-readback.json filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

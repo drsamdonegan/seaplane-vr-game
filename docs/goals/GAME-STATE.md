@@ -22,7 +22,37 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 matched internal closure; V35/c26 remains canonical.**
+**Current continuation / AAA-03 joined cliff source ready for native comparison.**
+Previous checkpoint43bef1a0 is PROGRESS:19scoped files/6LFSobjects verified; matched
+internal-closure proof archived. Newcliff-relief-v011 joins the qualified V10 field
+across04/05, removing only the internal fade. External pilot ends remain exact.
+Sole Blender22340/controller aaa03-cliff-relief-source-10 completed fresh discovery,
+inspection, author/save/reopen, independent join/geometry/822root checks and twoFBX/
+48contact exports. Source SHA894ca10cdeaa90217132bf5f5e092668bd30e2d2ed22dca5589819d2979d0405.
+Two closed positive-volume solids,228458triangles;39423wall-refinement vertices plus
+7950internal-cap vertices.110shared coarse points moved identically; all9269original
+shared comparisons agree.46common midpoint additions produce280exact boundary edges.
+Both caps share8228identical opposite-wound faces. All822plants/840poses/838other
+objects, both232-face external caps, originalZ and below3m geometry remain exact.
+Maximum wall displacement2.298182m; final sampled edge errors0.036866/0.052698m are
+finite evidence, not global bounds or2cm passes. BVH screen has zero nonadjacent overlap
+candidates after neighbour exclusions, hence zero narrow-phase tests; no global theorem.
+Source scope/root checks pass.48source first-hit rays await native testing. No native
+import, new screenshots, visual/motion/performance/route acceptance or canonical rollout.
+Blender22340 closed normally, clean840-object receipt; fresh owners/listeners empty.
+Strict existing package/source/cook/staged/archive check rerun and PASS: source-only
+work leaves current review build exact. Public selectors stilloldlagoon-ripples1-1.
+The user-readiness question for one foreground startup remains pending; no new response.
+Next: resolve that startup using the existing package and reserved boot ID
+new-island-v35-c26-review-2, inspect actual capture, then select/archive only on PASS.
+Then reviewV11 in Unreal with matched V10 detail/flank/wide and shared-join cameras,
+48contacts/routes/roots/home checks and moving samples before any full-wall rollout.
+Do not create another relief variant from source measurements alone: generated-normal
+continuity and V10's remaining broad faces/pitted bands require actual native judgment.
+Keep NI-AAA active; user visual approval, played arrival and final performance remain open.
+[Joined source, evidence and review queue](../../artifacts/islands/island_02/cliff-relief-v011/README.md).
+
+**Previous continuation / AAA-03 matched internal closure; V35/c26 remains canonical.**
 Previous turn fe6f94ce is PROGRESS: current review package builds successfully, but its
 first owned startup fails the foreground requirement. User readiness is still pending;
 do not retry blindly or change Source/Config/Content before the package check finishes.
