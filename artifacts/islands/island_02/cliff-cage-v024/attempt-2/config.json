@@ -1,0 +1,129 @@
+{
+  "source": "artifacts/islands/island_02/canopy-v026/DriftwoodCove_Canopy.blend",
+  "source_sha256": "6237d61d8cbe5f59bfa28ce8123664a39bc24e86b4dbf812ab35218fbe54159a",
+  "candidate": "DriftwoodCove_CliffCage.blend",
+  "sectors": [
+    4,
+    5
+  ],
+  "centre_xy_m": [
+    0,
+    161.16
+  ],
+  "chart_angle_deg": 28,
+  "chart_radius_m": 65,
+  "field_spacing_m": 0.125,
+  "z_range_m": [
+    -2,
+    48
+  ],
+  "smoothing_sigma_z_m": 1.45,
+  "smoothing_sigma_u_m": 1.8,
+  "old_relief_fraction": 0.015,
+  "lower_fade_m": [
+    3,
+    9
+  ],
+  "top_fade_below_m": [
+    6,
+    2.5
+  ],
+  "boundary_fade_m": 5,
+  "maximum_displacement_m": 4.5,
+  "defer_full_weight_refinement_to_exact_clipping": true,
+  "intersection_snap_reference_m": 6e-05,
+  "intersection_snap_render_m": 2e-05,
+  "intent": "Fit Cage23 exact macro/local partition for a matched native limestone-material pilot. Still requires fresh refinement, closure, roots and geometry/normal verification.",
+  "relief_blur_sigma_m": 0.06,
+  "crease_angle_degrees": 4,
+  "adaptive": {
+    "edge_error_m": 0.02,
+    "max_rounds": 5,
+    "minimum_edge_m": 0.045,
+    "maximum_added_vertices_per_mesh": 100000,
+    "sample_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "closure": {
+    "interior_spacing_m": 1.0,
+    "harmonic_residual_limit_m": 1e-08
+  },
+  "cage": {
+    "z_knots_m": [
+      -5,
+      3,
+      10,
+      18.5,
+      26,
+      36.5,
+      46,
+      56
+    ],
+    "y_jitter_m": 1.15,
+    "z_jitter_m": 1.1,
+    "depth_m": 1.45,
+    "base_smooth_y_m": 3.5,
+    "base_smooth_z_m": 2.5,
+    "crease_angle_deg": 4,
+    "u_knots_m": [
+      -23,
+      -19,
+      -12.5,
+      -6,
+      1,
+      7,
+      12.5,
+      19,
+      24.5,
+      29
+    ],
+    "stable_angle_range_deg": [
+      11.0,
+      50.5
+    ],
+    "reference_z_m": 25.0,
+    "bed_dip": 0.035,
+    "joint_offsets_m": [
+      0,
+      0.15,
+      -0.35,
+      0.7,
+      -0.6,
+      0.25,
+      -0.45,
+      0.45,
+      0.1,
+      0
+    ],
+    "joint_shear_limit": 0.06,
+    "broad_lean_offsets_m": [
+      -0.1,
+      -0.1,
+      0.2,
+      -0.35,
+      0.45,
+      0.1,
+      -0.35,
+      -0.35
+    ],
+    "model": "exact_macro_and_local_bedding_partition"
+  },
+  "conditioning": {
+    "maximum_edge_m": 0.0005,
+    "maximum_collapses_per_mesh": 200,
+    "minimum_area_m2": 1e-10,
+    "uv_continuity_tolerance": 2e-06
+  },
+  "cage_spatial_bin_m": 1.0,
+  "control_source": {
+    "path": "artifacts/islands/island_02/cliff-cage-v023/face-cage.npz",
+    "sha256": "9c581a5a8bcf62230125e2465bda6575c1e2b8a7e8139f5405ac11e416da13b1"
+  },
+  "axis_fade_powers": [
+    4,
+    1
+  ]
+}

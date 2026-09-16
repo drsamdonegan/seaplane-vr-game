@@ -22,7 +22,68 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 coherent bedding and corrected macro composition.**
+**Current continuation / AAA-03 fitted Cage24 and corrected native normal export.**
+Previous e6babe9a is verified PROGRESS. This checkpoint qualifies a fitted source,
+corrects the metre-to-centimetre export, and reviews ten actual images (four source
+clays, six native limestone views). All822 approved plants remain exact; the original
+bulky-tree replacement is complete. Do not restart it.
+[Full audit, failures, comparisons and next action](../audits/new-island/2026-09-17-fitted-bedding-native/README.md).
+
+Saved cliff-cage-v024/DriftwoodCove_CliffCage.blend
+SHA6b4459ca3cb058f07fe10e1d85d32454469410d985ff9ac2a2d2571bec04d6c5.
+Exact Cage23 controls9c581a5a8bcf62230125e2465bda6575c1e2b8a7e8139f5405ac11e416da13b1
+fit from canonical c26 using fresh Cage18 refinement/clipping/closure and phased[4,1]
+fade. No older control caches or vertex recipes were copied. Author1 exposed three
+retained slivers. Author2 canonicalized near-corner intersections at60micrometres in
+reference space, keeping the20micrometre render limit. One remaining face required a
+fresh position-bound same-parent diagonal flip. Failed attempts/unused plan archived.
+Author3 reused only SHA-bound author2 caches. All positions/reference/UV values in the
+diagonal repair are exact;200-collapse/1e-10m2/0.1deg guards remain unchanged.
+
+Saved337698/312348triangles are closed, minareas1.13021e-9/3.64670e-10m2, maxcorrected
+normal0.04556deg. All822plants/840poses/838otherobjects exact. Join7853oppositecapfaces/
+605edges, roots, planes/shading, exterior/UV and finite crossings PASS;13158sharedpositions
+match and no detected proper crossings. Finite screen excludes adjacency/coplanar
+containment; tiny-face plane-normal outliers remain reported. Not a global theorem.
+
+First native import failed before application: manual100x Blender mesh-data scaling
+changed encoded custom normals, including two zero corners at05face276194. Diagnosis
+found4415/3629selectedfaces above1degree source/export drift. OldFBXs/exporter archived
+under export-v001; six failed native assets archived under failed-native-import.
+Do not confuse the old exported-normal expectation with saved-source-normal verification.
+Corrected export.py bakes the100x matrix INSIDE FBX without editing Blender mesh data,
+asserting every saved source corner normal exact beforehand. Source SHA unchanged.
+Native retry verifies all523840selectedfaces/1571520corners; maxdifference0.376806deg.
+Keep this corrected exporter for subsequent revisions; do not revert to the Cage18 export.
+
+Native trial CHECK passes48contacts(maxerror0.000581cm),7clear route sweeps,822plant
+instances/roots, jetty and529homeactors/1697homepackages. Actual close/join/wide before/
+after views show clearer bedding and fewer jagged spikes, BUT broad rock reads too smooth
+with thin dark etched-looking joints and a conspicuous trial perimeter. Not finalAAA;
+do not promote this unchanged. Trial was unsaved, fully restored and all6trialpackages
+archived/removed. All2778originalContentpackages and full observed world restored exact.
+Archival retry explicitly validates the known D trial junction; initial path guard failed
+before any copy/removal. All failure receipts and helpers are preserved.
+
+Controllers source10(PID19220),native3(18052),source11(15652),native4(1456) all closed.
+Both Blender sessions closed clean from canonical c26. Unreal close clients reported
+ReadError during shutdown; engine logs confirm normal Exiting and final owner/listener
+inventory is empty. No pending MCP, render, unsaved preview or live engine owner.
+Canonicalmap/V35/c26, seven unrelated edits and both old launch selectors remain exact.
+No retained runtime changes; prior strict package PASS stands without redundant rebuild.
+Foreground readiness remains unanswered; no blind startup retry or launcher promotion.
+
+NEXT: use Cage24's qualified fit and corrected export as the foundation for a bounded
+ledge/undercut and perimeter art pass. Add selective deeper broken bedding ledges and
+irregular outcrops to break broad smooth slabs; integrate the patch edge into surrounding
+rock. Review early with matched actual native close/join/wide views and the compact arch
+references. Preserve original Z/shore/caps,822plants and measured routes. Rebuild caches
+when control geometry changes; do not reuse vertex-specific fixes blindly. Avoid another
+long source-only cell redesign loop. Material contrast/weathering follows visible form;
+moving/performance, played arrival/current startup and final user visual review remain open.
+Full NI-AAA remains ACTIVE. This source/native foundation is progress, not goal completion.
+
+**Previous checkpoint / AAA-03 coherent bedding and corrected macro composition.**
 Previous f7fe422e is PROGRESS: Cage19 repaired the six remaining detected crossings,
 with 181 scoped paths / 25 LFS paths / 22 objects and eight actual views verified.
 This checkpoint saves four control studies and eight new actual close/wide images.
