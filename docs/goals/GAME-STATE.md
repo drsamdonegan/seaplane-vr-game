@@ -22,7 +22,67 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current continuation / AAA-03 Cage26 shorter outcrops; Cage27 shading failure.**
+**Current checkpoint / AAA-03 ridge-aligned outcrop.**
+Previous db2c05c8 is verified PROGRESS. This pass diagnoses shading versus topology,
+saves qualified Cage28, and reviews15 actual images: five diagnostic clays, one saved
+clay, eight fresh native views and one separate previous26 detail. All822 approved
+plants remain exact. Original bulky-tree replacement is COMPLETE; do not restart it.
+[Audit, comparisons and failure history](../audits/new-island/2026-09-17-ridge-aligned-outcrop/README.md).
+
+Saved cliff-cage-v028/DriftwoodCove_CliffCage.blend
+SHA9c30cf3616ed4c9e400b8947397abdfdd45936e30b5aedba7d8a8971be5512cc.
+Immediate parent is exact Cage26, SHA39f9894e0bce9c7092899cc31441bdfa5ed5644b036bcc9af09479b6bb525ce5.
+ONE outcrop (ledge3) now uses14 affine profile-ridge cuts and insertion-only bounded
+near-corner welding.04 has172230verts/343942tris (+3122/+6244);05 exact26 at312348tris.
+All839otherobjects/840poses exact immediate parent;838otherobjects exact canonical.
+Original shore/exterior and shared7853capfaces/605edges retained. Root822, join, finite
+geometry, exterior/UV and saved flat geometric normals PASS. Minareas1.033397e-9/
+3.6466995e-10m2. The intersection screen excludes adjacent/coplanar cases and tested0
+nonadjacent candidates: no global nonintersection claim. Initial root-scope failure
+caught metadata mixing immediate/canonical baselines; corrected from exact readbacks,
+not by modifying source or guards. Actual saved focus clay matches the selected method.
+
+Nonmutating FBX conversion retained. Native coordinates exact;530084flatfaces/
+1590252corners match saved normals, max0.383916deg under existing1deg native guard.
+Source geometric-normal guard remains0.1deg.54contacts (47distributed+7focused on
+front/top/underside) pass, maxerror0.001702cm;7routes clear,822plants/roots,jetty static
+contacts and529homeactors/1697homepackages PASS. These are editor checks, not movement
+or final performance/played-arrival evidence.
+
+VISUAL DECISION: KEEP28 AS LOCAL AUTHORING FOUNDATION, not production-ready. Actual
+Unreal focus/detail show clean selected ledge planes without the earlier sawteeth or
+rounded underside. Other18fragments, broad smooth faces, thin etched joints and obvious
+trial perimeter remain. Fresh native before is canonical V35/canopy26, not source26;
+previous26 native detail is separately labelled. Whole lagoon is still unfinished.
+
+The unsaved cliff-shading-study-v001 isolates the failure: automatic/weighted normals
+smooth triangles but leave an oval bulge; angular shape on old triangles makes sawteeth;
+topology aligned to ridges removes them. Original27 encoding reproduced0.404995deg
+curved/0.676204deg all,37changed sharp flags. Local packed-normal clearing PLUS isolated
+fan boundaries reduces max encoding0.038520deg; two factors changed, no single-factor
+causal claim. Weighted modifier changes outside normals50.457deg, so not scoped.
+Default merge_customdata=True first altered UVs; False preserved them. Initial ridge-cut
+zero-area corners resolved by bounded insertion-only welding. All failure files retained.
+Historical changed_edge_flags10782 actually counts considered edges; helper now corrected.
+
+Native trial unsaved; exact world restored; all six trial packages archived/removed;
+all2778original Content packages exact. Blender9148/source14 closed clean from canonical
+canopy-v026. Unreal15592/native7 closed normally; close-client ReadError paired with
+engine Exiting and empty final owners/listeners. No pending operation or engine owner.
+Canonical map/V35/canopy26,seven unrelated edits and both old launch selectors exact.
+C has only about135MB free; keep new bulk source/audits/native trials onD junctions.
+Prior strict package PASS stands. Startup readiness unanswered; no blind boot retry.
+
+NEXT: extend the successful28 ridge-aligned method to a small varied group of the
+remaining outcrops, then compare actual native focus/detail/wide early. Give ledges
+different broken ends and plane directions; reduce broad smooth fields without regular
+masonry, continuous rails or another broad cell redesign. Preserve shared closure,
+822roots,shore,UVs and routes. Keep existing normal/area guards and targeted contacts
+on new planes. Do not repeat shading-only experiments as the next art step. Whole
+environment coherence,water/shore/jetty finish,motion/performance,played arrival,current
+startup and user review remain open. Full NI-AAA ACTIVE.
+
+**Previous checkpoint / AAA-03 Cage26 shorter outcrops; Cage27 shading failure.**
 Previous fe97af69 is verified PROGRESS. Eleven actual images reviewed: two source26
 clays, six fresh native views, three previous25 native comparisons. All 822 approved
 plants remain exact; replacement of the original bulky trees is COMPLETE. Do not
@@ -66,7 +126,8 @@ known D source storage with verified byte-exact copies and same workspace juncti
 paths (receipt in raw). No content change. C regained about305MB.
 Prior strict package PASS stands; startup readiness unanswered; no blind boot retry.
 
-NEXT: isolate shading visually on ONE existing Cage26 outcrop before more shape work.
+Historical next action (completed/superseded by Cage28 above): isolate shading visually
+on ONE existing Cage26 outcrop before more shape work.
 Make an explicitly unsaved flat-versus-crease-preserving automatic-normal diagnostic
 render, unchanged geometry and clean rollback; inspect worst custom-encoded corners
 to identify fan/encoding cause. This diagnostic is not a qualified saved candidate.
