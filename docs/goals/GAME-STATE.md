@@ -22,58 +22,67 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 source40 clay study rejected before native.**
-Continues verified3a419ed2(87paths,69source files,12actual images).
+**Current checkpoint / AAA-03 coherent strata41 working direction retained.**
+Continues verified f5626d16 (39paths,31source files,3actual images).
 Tree replacement COMPLETE:589 bulky originals replaced,233 improved retained,822 exact.
-[Source40 studies and findings](../audits/new-island/2026-09-17-irregular-rock-outcrops/README.md).
-[Previous39 technical study, art rejected](../audits/new-island/2026-09-17-fractured-rock-masses/README.md).
+[Source41 studies and diagnosis](../audits/new-island/2026-09-17-coherent-strata-study/README.md).
+[Rejected40](../audits/new-island/2026-09-17-irregular-rock-outcrops/README.md).
+[Technical cap method39](../audits/new-island/2026-09-17-fractured-rock-masses/README.md).
 [Saved local art base38](../audits/new-island/2026-09-17-broken-limestone-ledges/README.md).
 
-No40 blend, FBX or native candidate exists. Source38 remains the saved art base:
+No41 blend, FBX or native candidate exists. Saved38 remains
 SHAc630102e4b180698cc21b704315a722ae594d039f4bd4c7280fe8f5e1c38f143.
-40 temporarily tested five irregular polyhedral outcrops, four oblique fracture cuts and
-eight short tapered ledges across04/05. Three actual matched clay images and compact
-reference6 were viewed. Maximum study displacement04/05=1.323411m/1.236001m. Large blank
-bevelled faces, inherited horizontal slots and the abrupt etched05 transition remain
-unconvincing. DECISION: reject40 at clay review; do not spend native qualification on it
-or promote its geometry. There is no final AAA visual acceptance.
+41 replaces inherited local relief with a common cubic backing fitted from6,689 spatially
+balanced samples,49 unequal depositional beds and58 finite fracture joints. Config/field
+SHA8d107f122d5aff4e535bad47f2d4f8e8a89e14811e90dc96bfaa96d477ebbeb6 /
+7167e6cce7d9c7ebcd1de5bcad30f6766d8e45f900fb55bb27f5e0d469cfaafb.
 
-The diagonal edges exposed stair steps in the old bedding-aligned triangulation. A
-read-only04 retopology adds128 fracture constraints. Attempt1 produced24 zero-area
-failures; attempt2 consolidates collinear segments and allows only interior input merges
-within20micrometres, forbidding protected boundary merges. Successful backing cache:
-SHA18fbbc2f6d20f6359730b513bf3c6d0d92e5bbad930c7ccbb113d0f06d63515e.
-It replaces10,913 faces with14,151, adds6,493 vertices, preserves all218,166 old positions,
-1,167 boundary vertices/edges and95,151 outside faces. Totals224,659 vertices/109,302
-triangles. No open/nonmanifold or wrong-winding edges; minimum backing areas1.180500299e-9m2
-and1.153946539e-5cm2. Aligned clay visibly removes stepping, but this is a representation
-improvement, not accepted geology. Deformed caps, normals, export/native correspondence,
-roots/routes and performance were deliberately not qualified. Keep this experiment as
-technical evidence only. Inherited39 author/build scaffolds in40 are disabled and are
-not integrated with the40 cache. The corrected preparation recipe reproduces the saved
-retopology script without rewriting it.
+Ten actual clay images and original-reference2/compact-reference6 were viewed. The paired
+surface substantially reduces38's blank-panel/etched-wall mismatch. Retain weathered2 as
+a working sculpt recipe, not a qualified source or final art acceptance. Bands remain too
+continuous in places, small facets and sawtooth ledge/joint edges are conspicuous, and
+transitions to untreated rock/top/base need integration. Trees are hidden only for clay
+review. Initial40mm wide under-framed the patch; before2/weathered2 add matched oblique
+context and24mm lagoon views. Native appearance remains unreviewed.
 
-After every study,38 was reopened unchanged; final inspection matched all840 objects,
-including822 plants. Blender8204 reopened clean canonical26 and closed; final engine
-owners and8000/9876 listeners empty. No Unreal session or native mutation. Canonical
-map/V35/canopy26/source38, seven unrelated edits and both old selectors exact. Production
-restoration from39 remains the latest native check; this source-only study did not rerun
-package scans or gameplay. Strict package PASS remains; foreground-startup readiness is
-unanswered, with no boot retry or selector switch. Whole NI-AAA remains active.
+Study-v1 wrongly affected internal cap vertices, with9.742641m maximum movement; reject
+that implementation. Corrected study.py refines/restricts to inner-wall ancestry and
+omits internal caps for a temporary union view. Maximum wall movement04/05 is1.430620m /
+1.962789m. Temporary meshes281,444/209,188 vertices and230,352/418,340 faces. Five edge
+refinement rounds are not proof of a global0.22m edge bound. No closed-sector, source
+normal/export, collision, route/root, native or performance acceptance for this study.
 
-NEXT: Create41 as a clay-first study from saved38. Stop adding polygonal protrusions over
-38's existing long slots. Replace the inherited local bedding with one coherent geological
-surface across04/05: variable-thickness strata, clustered nonparallel joints, recessed
-interbeds and eroded shoulders, with limited rather than per-course undercuts. Include
-the shared transition and both detail/whole-lagoon clay views at the outset; reject broad
-blank slabs, brick/shelf rhythms and rectangular patch boundaries before saving a candidate.
-40 fracture-constrained topology can represent chosen breaks, while39's verified
-actual-perimeter cap reconstruction is available when the seam moves. Neither technical
-method establishes acceptable art. Keep current world-projected materials,822 plants,
-arch/shore/aircraft envelopes and home island. If source forms succeed, save/reopen and
-qualify affected geometry/caps/roots, then compare native focus/detail/wide/join views.
-Only propagate visually successful geology before water/shore, beach/jetty, integrated
-lighting, motion/performance and playable delivery. No blind foreground-startup retry.
+Read-only layer-aligned physical-Y/Z remeshing failed. Largest connected selection has
+323,234 faces and814 boundary edges; six tiny components were excluded (12,6,2,1,1,1faces).
+54,036 grid points/107,484 constraints led to812 CDT boundary edges instead of814.
+Diagnosis: five proper crossings in projected perimeter and87 reversed projected source
+faces. These are projection defects, not proof of3D source intersections. No cache saved;
+resample.py now stops before CDT on crossed boundaries. Stored stable_chart has a simple
+boundary but20,630 reversed projected triangles; it is not proved injective either.
+Do not retry the same flat projection or relax exact boundary checks. Failed scripts and
+results remain in raw evidence. Source topology-preserving refinement is still available.
+
+All studies reopen38 unchanged. Final inspection matches all840 objects and822 plants.
+Blender11500 reopened clean canonical26 and closed; final engine owners and8000/9876
+listeners empty. No Unreal session/mutation. Canonical map/V35/canopy26/source38, seven
+unrelated edits and both selectors exact. Prior39 native restoration remains latest native
+evidence; source-only work did not rerun package scans or gameplay. Strict package PASS
+remains, foreground-startup readiness unanswered, no retry or selector switch. NI-AAA active.
+
+NEXT: Build closed candidate42 from38 using41 weathered2's wall-only replacement recipe
+as a provisional improvement. Preserve old vertex identities; interpolate reference/UV/
+parent data during bounded edge refinement. Protect external-cap vertices/edges and keep
+those caps exact; carry the same field across the common wall boundary. Rebuild the shared
+cap with39's actual-perimeter method, extending its collar height support to the changed41
+range. Save/reopen; qualify actual geometry, normals, shared positions and roots. Then use
+existing native import/correspondence/contact/route workflow and matched before/after
+focus/detail/context/lagoon views with the real material. Do not wait for a perfect sculpt
+before every native comparison; judge and retain improvements at their proved scope.
+Sawtooth and overly continuous-layer defects remain open. Any remesh must first establish
+a valid parameterization or use controlled local topology, not assume physical Y/Z or
+stored stable_chart is a valid disk. Preserve822 plants, arch/shore/aircraft/jetty envelopes
+and home island. Propagate only visually successful geology, then continue water/shore,
+beach/jetty, integrated lighting, motion/performance and playable delivery. No blind boot retry.
 
 **Previous checkpoint / AAA-03 direct bedding surface; native import FAILED.**
 Continues verifiedf974f49c (104paths,85source files,13actual images). Tree replacement
