@@ -22,7 +22,70 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03: source61 qualified in native27; working base.**
+**Current checkpoint / AAA-03: source63 qualified for native28; source41 complete.**
+Previous goal turn PROGRESS at359e201c8fb5b60ab5e66ff58ee5991f7be407fe/native27.
+Source41 inspected qualified61, tested continuous relief interpolation as study62,
+saved/reopened63, independently qualified geometry/normals/roots and exported fresh
+native expectations. All operations terminal. Canonical26 reopened clean; Blender24180
+closed through official MCP server.stop. Final engine/game owners and8000/9876 listeners
+empty. Unreal never opened this session. No live command or editor to poll.
+[Actual comparisons, rejected study and source63 qualification](../audits/new-island/2026-09-18-continuous-lower-relief-source/README.md).
+Full NI-AAA remains active. Tree replacement COMPLETE:589 replaced +233 retained =822.
+
+Source63 SHA183cb536e5a6e0ba64c95412c33634199f2631ceb375aaa8f0fd3c85ccc1a829.
+Parent61 SHA fdf32a561ac2ee5667ab65b4111edbd88e9c4ec5334c635c4b96cf83fdd0762a exact.
+63 is SOURCE-QUALIFIED FOR NATIVE TRIAL, not yet the working base or production.
+61 remains working base; production remains V35/C26.63/candidate-status.json owns
+qualification;62/decision63.json owns the source-clay choice. No native28 claim.
+
+Study62 found quarter-metre grid-edge angle discontinuities in lower relief. Bicubic
+interpolation of the same field reduces the regular facets without adding triangles.
+Unguarded cubic failed84 proper crossings in five folded areas. Diagnosis measured full
+crossing-triangle YZ bounds; selected cubic-collars retains their accepted geometry
+with0.3m margin and0.75m fade, plus the prior waterline collar/perimeter protections.
+Selected geometry passes the complete unchanged finite screen:0 crossings. It changes
+103316/116017 used vertexX values in04/05,max0.105922699/0.114700317m from61. AllYZ,
+unused bookkeeping vertices,external joins,topology,UVs,roles and historical metadata
+exact. Immediate61 lineage is identity by vertex/face/corner; interpolated63_reference_
+vertices owns immediate61 positions. refined61_*/broad59_*/conforming57_* stay historical.
+
+Same1005188 triangles,502596 welded used vertices,1050 shared edges; closed/wound with
+no source/native-centimetre collapsed faces.877504 declared smooth faces pass unchanged
+14degree deviation and encoding checks. Actual arrays/normals saved/reopened exact;
+all840 poses,838 other objects and822 plants exact; all822 root support controls pass.
+Finite screen excludes shared-vertex neighbours and coplanar containment; no global proof.
+Core grid-edge median angles04:6.654->3.312deg;05:7.242->3.632deg. Other edges can gain
+curvature; this diagnoses cell artifacts rather than measuring whole-scene quality.
+
+All12 actual clays inspected:baseline61/unguarded cubic/guarded cubic xfoot/context/right/
+wide, plus reference6 and native61 foot/wide. Guarded lower wall has fewer regular cells
+and larger ledges remain, but some small contours softer. Native light/material views
+must judge erosion versus excess rounding. Vertical slits,blank planes,upper/left/right
+mismatch,scan repetition,waterline streaks and unfinished beach remain. Wide gain local.
+Do not claim final AAA from this source-only improvement or rerun unguarded cubic unchanged.
+
+TwoFBX and actual position/normal/shared-edge expectations exported.545 fresh source
+first-hit probes:189distributed+128focused,24refined_lower,12waterline_repair,
+24new_broad_wall,24waterline,24lower,12right,48shared_boundary,60fold_transition.
+All545 have unique declared source owners; no61 tie/precision allowance copied. Native
+owner discrepancies require fresh current-source/native proof, not blanket exceptions
+or changed2cm tolerance. Native normals retain1degree correspondence requirement.
+
+Canonical map/V35/C26,parent61,both old launch selectors and seven unrelated tracked
+edits exact. Sources62/63 and control41 D-backed; source audit manifest/raw and scoped
+Git/LFS proof preserve the checkpoint. No C++/Blueprint change, Unreal run, motion,
+performance,played arrival,current package,foreground-readiness retry or final approval.
+
+NEXT: fresh native28. Inspect canonical state; import63 and verify actual1005188 triangles,
+877504 declared normal faces,1050 shared edges,545 contacts including60 fold transitions,
+822roots and affected route/jetty/home checks. Compare actual context/foot/right/detail/
+wide against matched native61 and reference6. Explicitly select or reject63 as next
+working base, including the softer-contour tradeoff. Archive/remove owned trial assets
+and restore canonical scene before closure. Do not rerun unchanged61 qualification or
+tree replacement. Continue whole-cliff/shore/water/beach/jetty/light/motion/performance/
+package scope; no shipped update or native63 acceptance inferred from source checks.
+
+**Previous completed checkpoint / AAA-03: source61 qualified in native27; working base.**
 Native27 continued verified e28c51742c5c72677bd51f7d7a24109369087859/source40.
 All operations are terminal. Unreal8436 inspected canonical V35/C26, imported and previewed
 61, passed corrected CHECK, captured ten matched native views, restored the full canonical
@@ -77,7 +140,7 @@ Canonical map/V35/C26,parent59, both launch selectors and seven unrelated tracke
 exact. Native27 audit manifest/raw and scoped Git/LFS verification persist the checkpoint.
 No C++/Blueprint change, no package/foreground-readiness retry or final approval claim.
 
-NEXT: source41 study62 from saved qualified61. Diagnose sample-cell interpolation versus
+Prior native27 next action (source41 completed above): study62 from qualified61. Diagnose sample-cell interpolation versus
 normal fans; test continuous relief interpolation on the existing finer mesh before
 adding triangles. This is a hypothesis, not a proved remedy. Inspect context/foot/right
 clays against reference6 early. Preserve sharp geological bedding and reject melted rock.
