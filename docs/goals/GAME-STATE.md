@@ -22,7 +22,67 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 bounded lower blend51 qualified; art incomplete.**
+**Current checkpoint / AAA-03 paired exterior53 saved; native qualification NEXT.**
+Continues verified ce660c90. Tree replacement COMPLETE:589 originals replaced,
+233 improved retained,822 exact. [52 studies and saved53 source](../audits/new-island/2026-09-17-adaptive-lower-wall/README.md).
+
+Saved/reopened53 SHA36a695424b952b235c9c9bc3baed8fa811418121e869f1fd68dc4bb3823f1757;
+immediate51 SHA548c851efea8941319ba48d943e438893f168da6071cab86363d0d3465a68249.
+53 is a SOURCE-QUALIFIED CANDIDATE awaiting native review;51 remains the last native-
+qualified base. No production promotion or final AAA acceptance. Source53 contains
+223854/340970 triangles,564824 total, and473369/406645 bookkeeping vertices.
+
+Reference-led deformation now reaches above waterline(.02..0.7m fade); the old arbitrary
+below3m freeze is superseded for this candidate. Maximum additional/reference X movement
+3.348564148m; allYZ and submerged vertex positions unchanged by deformation. Per-corner
+UV/material lineage retained; maximum source-face reconstruction error0.000028684736m.
+Both232-face external caps exact. All840 poses,822 plants and838 other objects exact;
+822 actual root/footprint checks pass after save/reopen.
+
+Crucial representation change: duplicate internal caps removed(346032 hidden faces).
+Both chunks retain an exact906-edge common boundary. Their exactly welded exterior is
+closed and consistently wound; individual chunks are OPEN along that shared boundary.
+Do not apply earlier per-chunk closed-cap checks or use faces[-cap_count:] with cap_count0.
+Fresh combined within/across-chunk float64 screen:0 nonadjacent candidate pairs after
+exclusions /0 proper crossings; shared-vertex/coplanar exclusions remain, not global proof.
+Saved FLOAT_VECTOR/CORNER normals exact; max encoding0.000002562 degrees; intended face
+deviation<25 degrees. Source and exact centimetre-float32 triangles nondegenerate.
+
+Ten actual archived images viewed:3 initial adaptive52 clays,3 selected exterior52 clays,
+fresh matched51 foot baseline,2 prior51 clays and prior51 actual native foot. Selected
+exterior52 geometry/normals match saved53 exactly; these are source studies, not new
+Unreal53 captures. The large lower blockout shelf is substantially integrated. Broad
+smooth panels, soft noise, long dark grooves, straight fractures and coarse right
+transition remain. Full island AAA work remains active.
+
+Failures preserved: initial paired diagonal mismatch fixed;64 edge masks/repeats pass.
+Adaptive-v2 collapsed2 faces; float64 diagnosis0/81 crossings versus float32 reports93/105.
+Adaptive-v3 avoids collapse;5 collision-driven rounds resolve81 crossings. First adaptive
+study passes822 roots but leaves foot blocks. Stronger foot initially causes3481 crossings
+after overrefinement(3472 within face54); orientation veto removes all child YZ flips.
+Foot-v2 then retains1/920 crossings, ALL involving internal caps. Removing those caps
+and independently testing the paired exterior resolves the geometry defect without
+freezing the visible lower wall. Raw studies and reports retained.
+
+Foot-v2 MCP client timed out after completed outputs; a first read-only completion call
+had a string syntax error. Corrected fresh receipt confirms completion and clean51;
+no mutation rerun. Source34/Blender14588 subsequently saved/reopened53 and passed scope,
+paired-source, normals and centimetre preflight. Canonical26 restored and Blender closed.
+Final owners/listeners8000/9876 empty; NO Unreal session or native53 assets/exports yet.
+Canonical map/V35/C26, source51, seven unrelated edits and both selectors exact.
+Package readiness still unanswered; no boot retry or selector switch.
+
+NEXT: use fresh source35/native24 controls. Inspect saved53; prepare53 export/expectation
+and contact helpers from51 with the new paired-exterior semantics. Export untouched
+full-precision normals with the proven FBX metre/cm settings. Add focused lower-wall and
+shared-boundary rays; native import must verify564824 triangles, normals, the906-edge
+join, first-hit collision and complete aircraft/taxi envelopes. Inspect actual Unreal
+focus/detail/context/wide/join/foot views with matched cameras. Keep51 rollback and the
+canonical world until qualification. Then continue cliff defects and the remaining
+water/shore, beach/jetty, lighting, motion/performance and playable delivery stages.
+Source53 has no FBX, native config/helper or export manifest yet. No need to redo52 trials.
+
+**Previous checkpoint / AAA-03 bounded lower blend51 qualified; art incomplete.**
 Continues verified f052c70c. Tree replacement COMPLETE: 589 originals replaced,
 233 improved retained, 822 exact. [50 studies and51 Unreal review](../audits/new-island/2026-09-17-bounded-lower-cliff-blend/README.md).
 
@@ -61,13 +121,7 @@ Final owners / 8000 / 9876 listeners empty. Source33 / native23 complete; use fr
 Canonical map / V35 / C26, parent49, seven unrelated edits and both selectors exact.
 Package foreground readiness unanswered; no boot retry or selector switch.
 
-NEXT: Continue saved 51 and its actual foot/context views. Develop geometry-aware local
-refinement with a compatible paired closure for the folded lower wall before expanding
-deformation; verify roots/caps/nonintersection. The rejected planar/rotated/angular
-charts and uncollared field are unusable. Preserve 51 rollback. Break long courses into
-varied short ledges/fractured masses and integrate the coarse foot/right transition.
-Then continue water/shore, beach/jetty, lighting, motion/performance and playable delivery.
-Full NI-AAA active. Prior49 evidence: [integratedborder](../audits/new-island/2026-09-17-integrated-cliff-border/README.md).
+The former51 next step is superseded by the saved53/native queue above. Prior49 evidence: [integrated border](../audits/new-island/2026-09-17-integrated-cliff-border/README.md).
 
 **Previous checkpoint / AAA-03 continuous fractured47 qualified; art incomplete.**
 Continues verified3446c1c4. Tree replacement COMPLETE:589 originals replaced,
