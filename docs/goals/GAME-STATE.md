@@ -22,7 +22,70 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03: source43 studies65/66 rejected;63 remains the working base.**
+**Current checkpoint / AAA-03: source44 saved continuous limestone candidate67.**
+Continued verified cc2a80277238ce507e3a69dee3a8291d9aac64f8/source43 (PROGRESS).
+The stronger broad bedding improves back/right wall coherence and reduces blank forms.
+All 16 source clays were actually viewed, including seven from the saved/reopened source.
+67 is selected for further qualification, NOT native acceptance or production promotion.
+Source63 remains the native-qualified rollback; production remains V35/C26.
+Full NI-AAA ACTIVE. Tree replacement COMPLETE: 589 replaced +233 retained =822 plants.
+[Candidate, reviewed views and defects](../audits/new-island/2026-09-18-continuous-limestone-candidate/README.md).
+
+Candidate artifacts/islands/island_02/cliff-cage-v067/DriftwoodCove_ContinuousStudy.blend
+SHA139a5c915838d5a1ac79f8f903125bbf9dc5d564f1ed58cd8f125ffb25535068, 576501361bytes.
+Saved/reopened signatures exact: 823objects =one continuous terrain +822 plants.
+Terrain4514124vertices/9028204triangles, four existing material slots with new 8m box UVs.
+All plant meshes/materials/originalXY/yaws/scales preserved; 811 root heights adjusted,
+maximum0.214050293m. Existing centre/four0.3m-foot support criteria and protected prisms
+pass for all822. These five probes DO NOT establish full scaled trunk-base contact:
+root638 looks perched in its saved clay (N67-V3); inspect its actual footprint next.
+
+Construction: raw0.25m voxel remesh with volume preservation/adaptivity/pole fixing OFF.
+Initial raw9054656triangles had32precision failures/30native collapses; collapse17short
+edges removes34faces, maxmovement3.788841468e-6m. Clean9054622triangles passed topology,
+precision/native-collapse and finite proper-crossing screens. Broader scanned/jointed
+radial sculpture changed425404vertices, max5.642838m, Zexact. Final raw remesh9028240faces;
+removed36zero-area faces with ZEROcoordinate movement. Old lower04/05 patch was not frozen.
+Final terrain closed/wound, zero proper crossings/precision/native collapse failures in
+the source screen; minarea4.354660632e-9m2 /native4.376471043e-5cm2. Not native verification.
+
+Root relocation proposals V2/V3/V4 support816/818/820 respectively, never applied.
+Read-only spacing-disabled diagnosis supports821 but adds7spacing pairs, never accepted.
+Instead scoped local bedrock footholds preserve all establishedXY: 4426vertices change
+max0.673878m, then258vertices around638 max1.231152m. Final rooted2 geometry passes the
+same screens and all822 original five-probe criteria without relaxing thresholds.
+Material roles transferred from actual63nearest faces (maxdistance2.955525m); UVs are
+regenerated, not identical old UVs. Prototype14degree-clamped angle-weighted normals
+still require edge-connected fan/export/native fidelity review. Native29 NOT started.
+
+Remaining visual defects: N67-V1 softened fine ledges; N67-V2 comparatively plain upper/
+exterior surfaces and arch underside; N67-V3 actual638 trunk footprint contact; N67-V4
+unreviewed material/UV seams, native appearance and9million-triangle cost. Source clays
+show no final water/shore/jetty/light/motion/performance/package/user approval.
+Root proposal V1 failed numpy-int64 JSON serialization. Saved-preview V1 failed tuple/
+JSON-list signature comparison before images; V2 normalizes representation, verifies
+exact signatures and renders all seven saved-source views. Both failures retained.
+One inline state helper failed cp1252 decoding and was fixed using UTF8; no duplicate MCP.
+
+All operations terminal. Official Blender MCP was serial with sole PID21232/9876.
+Source63 restored clean after studies; canonical C26 reopened clean,840objects, then
+Blender closed through MCP. Final owners and8000/9876listeners empty; Unreal never opened.
+No live handle to poll. Canonical map/source, launchers and seven unrelated tracked edits
+exact. Source63SHA183cb536e5a6e0ba64c95412c33634199f2631ceb375aaa8f0fd3c85ccc1a829 exact.
+Source44/67/audit are D-backed. Checkpoint includes final blend, rooted2/material-UV data,
+scripts/configs/reports and16images. Six regenerable intermediate NPZ caches remain onD,
+hash-listed separately and excluded fromGit. Source44/checkpoint-head-verified.json owns
+the exact Git/LFS handoff after commit. No new current playable package has been delivered.
+
+NEXT source45: inspect actual scaled trunk-base support, especially638, on saved67 before
+claiming visual root completion. Keep all822 improved models and establishedXY/yaw/scale.
+Then qualify67 export/normals/materials and fresh arch/route/shore contacts for native29.
+The prior two-sector importer cannot be run unchanged against this one-mesh candidate.
+Do not promote on topology alone: assess actual Unreal views and measured cost, resolve
+the listed art defects, and continue water/shore/beach/jetty/light/motion/package work.
+Preserve63rollback andV35/C26. Do not repeat rejected65/66methods or tree replacement.
+
+**Previous checkpoint / AAA-03: source43 studies65/66 rejected;63 remains the working base.**
 Continued verified57435261a82bd800848844f764f90a259369d6c1/source42 (PROGRESS).
 This continuation established a causal remeshing fault and reviewed21 actual clays;
 neither study qualifies as improved art or a new saved source. Production remainsV35/C26.
