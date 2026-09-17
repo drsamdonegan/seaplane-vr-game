@@ -1,0 +1,85 @@
+{
+  "decision": "retain_working_revision",
+  "source_sha256": "52dcf230ea41d9a282dc79985481d00f112eb45181210bc54a37ed038506d726",
+  "whole_goal_accepted": false,
+  "production_promoted": false,
+  "views": [
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-after-foot-1\\cliff_foot.png",
+      "sha256": "b2fb24097a8f0fa8cbd170da9e48780c2a509746482c71a6af5b098274b89bdd",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-after-inner-1\\shore_inner.png",
+      "sha256": "a18e7d3a1c21ac7537158b41834b181ad92a0106e1f15dbdf058b122dbb92d87",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-after-outer-1\\shore_outer.png",
+      "sha256": "09e1f31784b1e0303a430efd3fb580069c8195a392bf35b1931a5c30e176ae20",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-water-foot-1\\cliff_foot.png",
+      "sha256": "306a1245bd9dfa67acab4835e0b6789bf79905067568fcaf483b7c461c03e7b2",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-water-inner-1\\shore_inner.png",
+      "sha256": "283b35e723b3fd8d8a50781234b1d1c46e3b0deed5598f3569a961659ca8c199",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-water-outer-1\\shore_outer.png",
+      "sha256": "6de7e556f5778f61567a7ec7499aa9b541261d70058f1c5f97cf35845a8884e4",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-before-water-overhead-1\\lagoon_overhead.png",
+      "sha256": "674864b98349908feb0aa252d98ea2c2a8749127b2172918a51be785088b8b50",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-before-water-home-1\\home_water.png",
+      "sha256": "56ecaaf5ac1a8e2e86e6a74a5e926ed511d4fa77644d8caa3071fbacb681853c",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-water-overhead-1\\lagoon_overhead.png",
+      "sha256": "d61e5d37d7bf58cbeb0834fbee0d39e37bf279fac3e9229d42b4640a7a8060f7",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-water-home-1\\home_water.png",
+      "sha256": "003cd5e8936009c62e15a85b0ff485a8e7515c56d3183a5e64b236d62a0d7b12",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore2-water-arch-1\\arch_passage.png",
+      "sha256": "8ae5d918b27ec51a07b4b69fa417a919a4220f6d661d9f14dec26ff51a6ab7ac",
+      "actually_viewed": true
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa03-continuous69-after-entrance-1\\arch_passage.png",
+      "sha256": "77b0cb61598c3c2198cb01a1cabf313ed1428ebc6f72f1a26fe8092b4599adf9",
+      "actually_viewed": true
+    }
+  ],
+  "rationale": "Retain a coherent source/native submerged-shelf revision with a geometry-matched optical atlas. It removes rejected source1 exposed facets and passes fixed contact/routes. The visual gain over saved70 is modest; this is a working revision, not reference-quality approval.",
+  "findings": [
+    "Exposed waterline triangles from source1 are absent in corrected foot/inner views. Above-water source70 cliff appearance preserved.",
+    "Close foot/inner water still reads as a smooth underwater strip; matching atlas differences are subtle.",
+    "Outer shelf remains submerged but uniform dark band and plain exterior wall remain. Source clay angularity is still an open defect, not accepted merely through water occlusion.",
+    "Overhead retains compact enclosed wooded bowl; pale beach and jetty and patchy bare rim remain unfinished.",
+    "Arch view compared with retained saved70 camera: navigable opening and deep shadow retained; foreground cliff/water caustic streaks and long repetitive beds remain.",
+    "Home before/after water retains colour, shoreline and wave character with no evident remote-atlas spill. Images are not pixel-identical: aircraft and near branch material detail changed between captures, consistent with resource readiness; package and whole-world preservation are separately exact."
+  ],
+  "open_defects": [
+    "N70-V1 repeated long cliff beds/coarse lips",
+    "N70-V2 plain upper/exterior/arch and bare rim",
+    "N70-V3 233 local root-footprint defects",
+    "N70-V4 smooth underwater curtain, angular deeper shelf, missing varied shallow stone/sand detail",
+    "N70-V5 unfinished beach/jetty/camp/light/motion/performance"
+  ],
+  "next_action": "Author a small source2-based shallow shoreline detail pilot, judged in the existing inner/outer cameras, to break the uniform curtain with believable limestone feet and stone/sand transitions while protecting arch/taxi/turning clearances. Avoid a new wholesale exposed notch, bulk tree replacement or unchanged import/atlas repetitions."
+}

@@ -22,62 +22,68 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-04: shore1 rejected in Unreal; corrected shore2 source ready.**
-Continued a8767fe26876fdff513c35ef0550b48688b0e443 (PROGRESS). Tree replacement COMPLETE:
-589 replaced +233 retained =822 improved plants. Full NI-AAA ACTIVE.
-[Actual comparisons, failures, source checks and next steps](../audits/new-island/2026-09-18-shore-foot/README.md).
+**Retained checkpoint / AAA-04: shore2 native and matching depth saved.**
+Continued cf6d39d2575f01b9b4cec9d08d710b3b1bfeec29; classification PROGRESS. Tree replacement
+COMPLETE:589 bulky originals replaced +233 retained =822 improved plants. NI-AAA ACTIVE.
+[Actual native review and persistence evidence](../audits/new-island/2026-09-18-shore-foot-native2/README.md).
 
-**Next art action:** import/review `artifacts/islands/island_02/shore-foot-v002` in a new
-scoped native destination on exact saved70. Use one fresh Unreal owner and serial official
-MCP. Adapt the owned shore-foot-v001 helper; include the existing five unassigned shore1
-packages in addition to retained70 packages. Do not call old art70 helpers with their
-pre-shore1 inventory or repeat shore1's import/comparison. Source2 verifier is prepared
-for run `aaa04-shore2-dump-1`; no source2 native helper/destination/map has been created.
-After correspondence, compare three actual native views to the retained saved70 baseline.
-The deeper outer shelf remains faceted in source clays; judge natural rock forms at play
-distance, not acceptance merely because water may hide them. Then affected contacts/routes
-and a versioned atlas-only water update, actual views, explicit separate map save/reopen.
-Continue local roots, beach/barreljetty/camp, light and measured optimization afterwards.
+**Next art action:** resume source `artifacts/islands/island_02/shore-foot-v002` and saved
+`/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V2Trial/L_Island02ShoreFoot02`. Author a SMALL
+shoreline-detail pilot: break the smooth submerged strip into believable limestone feet
+and stone/sand transitions. Compare existing inner/outer cameras to original photo1 and
+compact photo6 before extending. Protect upper-metre geometry, all822 plants, real arch,
+aircraft depth/turning/taxi envelopes. Do not repeat import, atlas preparation, wholesale
+exposed notch or bulk tree replacement. Continue local roots, beach/barreljetty/camp,
+lighting and measured optimization after this detail pass.
 
-Shore1 native was REJECTED: its exposed wave-worn notch creates new triangular facets in
-foot/inner views. Six native before/after images viewed. All1625076triangle positions and
-material roles exact, UVs exact after V inversion, maxnormalerror0.386294deg. Technical
-correspondence did not establish art quality. RESTORE loaded exact saved70; CLOSE restored
-canonical world. No new map or water binding saved. Native CONTACTS/ROUTES and prepared
-water helper deliberately unrun after visual rejection. Five imported packages retained
-unassigned at ShoreFoot_V1Trial; native-packages.json owns hashes. Interchange used mesh
-datablock Island02_ShoreFoot01 instead of expected SM_ object name; inspected/recovered
-that existing import, no reimport. Source2 exports matching object/mesh names.
+**Current native state:** all authoring CLOSED, no Unreal/Blender/game or8000/9876 owners.
+Unreal24964 was the sole owner. SAVE_STUDY saved/reloaded the whole ShoreFoot02 scene,
+restored70; preview CLOSE restored canonical. Fresh STUDY_OPEN whole-world comparison,
+overhead/foot captures and STUDY_CLOSE passed; actual reopened images inspected. Main
+CLOSE terminal receipt and empty ownership/listener inventory confirm shutdown. No live
+preview handles to reuse. Controls:gates/mcp/aaa04-shore-native-2.
 
-Source2 `DriftwoodCove_ShoreFoot.blend`329381255bytes, SHA
-52dcf230ea41d9a282dc79985481d00f112eb45181210bc54a37ed038506d726. SAVED/REOPENED exact.
-812560vertices/1625076triangles;43705vertices moved horizontally(max2.6792m),34042faces
-retriangulated,93524affected. All822plant signatures, elevations, beach/seabed vertices,
-and every face touching top1m(vertex positions/topology/UV/normals) exact. Deformation
-and retopology stay below-1.4m;3m distance fade to protected geometry. First hard boundary
-failed one face1612167; controlled fade removes it, final source checks pass. No face
-reversals relative to retriangulated baseline; not exhaustive self-intersection proof.
-Source1's prior54-fold and stale-BMesh-reference failures retained; don't repeat unchanged.
+Map SHA `ff27d7520c46444222496d16022a5f5d06906717db1a7af620aa7f1ab6b8dcda`.
+Nine new native packages retained, recorded in source2/study-manifest.json and
+native-packages.json. Only terrain mesh and declared sea material bindings changed in
+the saved working map. Source70/saved70 six packages, source1 five unassigned packages,
+canonical C26/V35/map, seven unrelated tracked edits and public selectors exact.
+To inspect this saved map use SHORE_FOOT2_STUDY_ helpers on a fresh sole Unreal owner,
+after official tool discovery. They include all current packages; old art70 helpers do
+not. Do not call the preview OPEN/IMPORT sequence to review an already saved map.
 
-Two source2 clays viewed against reused70 baseline: exposed shore smooth; deeper outer
-shelf still angular. FBX151825804bytes/SHA
-6dcc7adcc12673188a841385cb3ea113855d00f069d997189b7eb1021e1d8e05;
-expectations SHA6ffbeaa955746425517f6686cc2c5a9c9756ee51e7169a4ca607cc70bc39a44e.
-32 source contact rays ready(29hit/3clear), NOT native passes. Source2 atlas1024px,
-48.828125cm spacing, inherited extent/filter/encoding; image SHA
-82d21fbcee12bb3b23e2fdf80f334f346732c9d70c1b0beba534bf689a0ead57, UNASSIGNED.
-Inherited35→source2 differs26535R8pixels;12007nearshore pixels differ>10cm. Saved70 atlas
-baseline reused by hash. `shore-foot-v001/water-native.py` is an unexecuted template;
-adapt/inspect it for source2 rather than running it on rejected source1.
+Source2 blend SHA52dcf230ea41d9a282dc79985481d00f112eb45181210bc54a37ed038506d726;
+329381255bytes,812560vertices/1625076triangles,43705vertices moved max2.6792m,
+34042faces retriangulated. Source unchanged this turn. All faces touching top-1m retain
+positions/topology/UV/corner normals; deformation below-1.4m,3m protection fade. Every
+plant signature/elevation/beach/seabed vertex preserved. FBX SHA
+6dcc7adcc12673188a841385cb3ea113855d00f069d997189b7eb1021e1d8e05.
+Native all1625076triangle positions/materials exact;4875228corner UVs exact after Vflip,
+maxnormalerror0.386294deg.32nativecontacts pass(29hit/3clear),maxerror0.000475cm;
+19depthsamples/7route sweeps clear. Sampled static checks, not played flight or exhaustive
+self-intersection proof.
 
-All authoring closed: Unreal20168 clean canonical exit(transport ReadError at shutdown
-with terminal CLOSE receipt); Blender25576 then25344 restored clean C26 before closing.
-Final Unreal/Blender/game and8000/9876 inventories EMPTY; no live handles. Source70 and
-its saved map/six packages, canonical C26/V35/map, seven unrelated edits and public
-selectors exact. Controls:aaa04-shore-source-1,aaa04-shore-native-1,aaa04-shore-source-2.
-Audit raw.zip retains executed helpers, native arrays/receipts and failures; final
-protected/head proof in source2 controls. No C++/BP changes. Public package remains
-lagoon-ripples1-1; no current package/gameplay/headset or final AAA approval.
+Water:1024R8 atlas500m square,48.828125cm spacing, PNG SHA
+82d21fbcee12bb3b23e2fdf80f334f346732c9d70c1b0beba534bf689a0ead57. Copied graph differs
+only by atlas sample; parameters/waves/settings/home branch exact. Three new water assets
+saved, explicit project-material compile errors empty. Engine CustomDepthWorldUnits
+debug-view shader reports D3D11 X8000 separately; logged, not a project-water compile pass.
+
+Actual geometry-only3 and updated-water6 views inspected; matching old arch reused.
+Rejected source1 exposed facets are gone. Source2 visual gain is modest, atlas differences
+subtle. Retained as coherent WORKING revision, not final AAA acceptance. Home water has no
+evident atlas spill; images not identical because aircraft/branch material readiness
+differs. Package/world preservation separately exact. N70-V1 long repeated beds/coarse
+lips, V2 plain exterior/arch/bare rim, V3 local233root-footprint defects, V4 smooth
+underwater strip/deeper angular shelf/missing stones, V5 beach/jetty/camp/light/motion/cost
+remain open. Water occlusion does not resolve source shelf angularity.
+
+Prior source1/native rejection and source2 boundary-fade correction are preserved in
+[previous audit](../audits/new-island/2026-09-18-shore-foot/README.md). Do not repeat the
+54facefold study, failed hard protection edge, stale BMesh adapter or mesh-name recovery.
+No C++/Blueprint changes. Public launch remains lagoon-ripples1-1; no new current playable
+package, played/headset result or final user visual approval. Original source manifests
+record historical native_accepted:false; study-manifest owns this later working retention.
 
 **Retained checkpoint / AAA-04: art70 runtime review1 complete.**
 Continued05836c61a0213846d67487c0e0ad24bfbb64b7df (PROGRESS). No source or native asset
