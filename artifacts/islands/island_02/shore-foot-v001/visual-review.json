@@ -1,0 +1,57 @@
+{
+  "result": "SHORE_FOOT01_REJECTED_EXPOSED_TRIANGULAR_FACETS",
+  "images": [
+    {
+      "phase": "before",
+      "view": "foot",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore-before-foot-1\\cliff_foot.png",
+      "sha256": "9cc6d20d91a32c06616da94ed8bd2061736132a67e5d3a9324731220a35df77a",
+      "actually_viewed": true
+    },
+    {
+      "phase": "before",
+      "view": "inner",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore-before-inner-1\\shore_inner.png",
+      "sha256": "5a3cb81d0e0cdef0db96e22cd25643bcb5fee46f160e984d3252b0055978d880",
+      "actually_viewed": true
+    },
+    {
+      "phase": "before",
+      "view": "outer",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore-before-outer-1\\shore_outer.png",
+      "sha256": "6b8f1ac6ce2421863542dd0c57327966cc8c4168af8fb16e26d6258dad9bf393",
+      "actually_viewed": true
+    },
+    {
+      "phase": "after",
+      "view": "foot",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore-after-foot-1\\cliff_foot.png",
+      "sha256": "97926281f617b26e21464b1192d047bb3636133d3c1037395bc4f5083201b954",
+      "actually_viewed": true
+    },
+    {
+      "phase": "after",
+      "view": "inner",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore-after-inner-1\\shore_inner.png",
+      "sha256": "936e5a95512d94a84e21e0e29b43ce9a3c8af5c0a9e61bd4d69a10616423050a",
+      "actually_viewed": true
+    },
+    {
+      "phase": "after",
+      "view": "outer",
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-shore-after-outer-1\\shore_outer.png",
+      "sha256": "26d8d342f91feb95c13da24c9e1e1a36d9689ae0804963615d2eca83a36fd931",
+      "actually_viewed": true
+    }
+  ],
+  "findings": [
+    "New angular triangular shading/shape facets on exposed low inner wall, clearest in foot and inner views.",
+    "The underwater curtain is still conspicuous through inherited water.",
+    "Outer silhouette difference subtle; does not outweigh exposed-shore regression."
+  ],
+  "decision": "Restore exact saved70. Preserve imported five packages unassigned as evidence. Do not save a map or update water for this rejected geometry.",
+  "native_correspondence_pass": true,
+  "contacts_routes_not_run_after_visual_rejection": true,
+  "water_helper_prepared_not_run": true,
+  "whole_goal_accepted": false
+}

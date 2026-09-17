@@ -1,0 +1,69 @@
+{
+  "result": "SHORE_FOOT_BATHYMETRY_COMPARISON_READY",
+  "sources": {
+    "source70": {
+      "source_sha256": "40a57e8c81c0e40d7c5e0848d77ce57439497ea0a470bcd6b5246d4aa6e3329b",
+      "expectations_sha256": "4b2e4e549139d21bafb477c95be04116712ffeb37df7c132a7df1fe865629e2f",
+      "arrays_sha256": "d265bdf2b2a3665748194c79c77b258d49b8a262cff48c5868a0a208e8122247",
+      "image_sha256": "c124282953da08f48a244ea6f49c1f4eaeebe4e3b0b1d9b5956c246313a86cec",
+      "submerged_triangles": 391144,
+      "coverage_fraction": 0.20798587799072266,
+      "reused_baseline": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\shore-foot-v001\\depth-optics"
+    },
+    "shorefoot": {
+      "source_sha256": "52dcf230ea41d9a282dc79985481d00f112eb45181210bc54a37ed038506d726",
+      "expectations_sha256": "6ffbeaa955746425517f6686cc2c5a9c9756ee51e7169a4ca607cc70bc39a44e",
+      "arrays_sha256": "cfa9d6c04bb8073553f1fe3a4861f3af056226db461aac7446678372907fbf4c",
+      "image_sha256": "82d21fbcee12bb3b23e2fdf80f334f346732c9d70c1b0beba534bf689a0ead57",
+      "submerged_triangles": 391144,
+      "coverage_fraction": 0.20798587799072266
+    }
+  },
+  "comparisons": {
+    "inherited35-to-source70": {
+      "changed_R8_pixels": 16357,
+      "depth_change_over10cm": 13123,
+      "maximum_depth_difference_cm": 4307.251978059363,
+      "nearshore_pixels": 63947,
+      "nearshore_median_difference_cm": 0.03388993459407175,
+      "nearshore_p95_difference_cm": 218.80594207678544,
+      "nearshore_over10cm": 3757
+    },
+    "inherited35-to-shorefoot": {
+      "changed_R8_pixels": 26535,
+      "depth_change_over10cm": 24787,
+      "maximum_depth_difference_cm": 4307.251798998436,
+      "nearshore_pixels": 66331,
+      "nearshore_median_difference_cm": 0.03707249759156639,
+      "nearshore_p95_difference_cm": 734.6475260264849,
+      "nearshore_over10cm": 12007
+    },
+    "source70-to-shorefoot": {
+      "changed_R8_pixels": 12089,
+      "depth_change_over10cm": 12052,
+      "maximum_depth_difference_cm": 1133.1239502200797,
+      "nearshore_pixels": 63164,
+      "nearshore_median_difference_cm": 0.0,
+      "nearshore_p95_difference_cm": 429.5034796616732,
+      "nearshore_over10cm": 8579
+    }
+  },
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000.0,
+      -8000.0
+    ],
+    [
+      25000.0,
+      42000.0
+    ]
+  ],
+  "encoding": "linear R8 sqrt(depth_cm/5000)",
+  "pixel_size_cm": [
+    48.828125,
+    48.828125
+  ],
+  "elapsed": 17.15700000000652,
+  "scope": "Source optical depth rasterization, not a native material update. Highest triangle at/below Z0; inherited algorithm/filter/extent preserved. Full candidate texture remains unassigned."
+}

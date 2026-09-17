@@ -1,0 +1,68 @@
+{
+  "result": "SHORE_FOOT_BATHYMETRY_COMPARISON_READY",
+  "sources": {
+    "source70": {
+      "source_sha256": "40a57e8c81c0e40d7c5e0848d77ce57439497ea0a470bcd6b5246d4aa6e3329b",
+      "expectations_sha256": "4b2e4e549139d21bafb477c95be04116712ffeb37df7c132a7df1fe865629e2f",
+      "arrays_sha256": "d265bdf2b2a3665748194c79c77b258d49b8a262cff48c5868a0a208e8122247",
+      "image_sha256": "c124282953da08f48a244ea6f49c1f4eaeebe4e3b0b1d9b5956c246313a86cec",
+      "submerged_triangles": 391144,
+      "coverage_fraction": 0.20798587799072266
+    },
+    "shorefoot": {
+      "source_sha256": "a52ba60fb550e4913533b0c2283daaeac250a1d692f8ae99733ff3726c683059",
+      "expectations_sha256": "e1ab8a81687c563cd5379a69b3e3b3a57f8f026b165b71c3cf15d48f5b113096",
+      "arrays_sha256": "2d86fb15c1589d1fc15bcaf17f57e7d92a175fc8c02526ba4a50dcdf7d9594e8",
+      "image_sha256": "313757aac8c9e41c6a5c44f1d9abbe844e336d4471f11e002e65d417288a0bb5",
+      "submerged_triangles": 390900,
+      "coverage_fraction": 0.20798587799072266
+    }
+  },
+  "comparisons": {
+    "inherited35-to-source70": {
+      "changed_R8_pixels": 16357,
+      "depth_change_over10cm": 13123,
+      "maximum_depth_difference_cm": 4307.251978059363,
+      "nearshore_pixels": 63947,
+      "nearshore_median_difference_cm": 0.03388993459407175,
+      "nearshore_p95_difference_cm": 218.80594207678544,
+      "nearshore_over10cm": 3757
+    },
+    "inherited35-to-shorefoot": {
+      "changed_R8_pixels": 29719,
+      "depth_change_over10cm": 28264,
+      "maximum_depth_difference_cm": 4306.026979034206,
+      "nearshore_pixels": 67006,
+      "nearshore_median_difference_cm": 0.037960445573901325,
+      "nearshore_p95_difference_cm": 815.8745978793919,
+      "nearshore_over10cm": 12895
+    },
+    "source70-to-shorefoot": {
+      "changed_R8_pixels": 16094,
+      "depth_change_over10cm": 16371,
+      "maximum_depth_difference_cm": 2458.2943623273527,
+      "nearshore_pixels": 63900,
+      "nearshore_median_difference_cm": 0.0,
+      "nearshore_p95_difference_cm": 515.8275670436109,
+      "nearshore_over10cm": 9585
+    }
+  },
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000.0,
+      -8000.0
+    ],
+    [
+      25000.0,
+      42000.0
+    ]
+  ],
+  "encoding": "linear R8 sqrt(depth_cm/5000)",
+  "pixel_size_cm": [
+    48.828125,
+    48.828125
+  ],
+  "elapsed": 31.812000000005355,
+  "scope": "Source optical depth rasterization, not a native material update. Highest triangle at/below Z0; inherited algorithm/filter/extent preserved. Full candidate texture remains unassigned."
+}
