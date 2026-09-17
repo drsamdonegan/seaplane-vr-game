@@ -1,0 +1,72 @@
+{
+  "result": "EXPANDED_PAIRED_FIELD_DELTA_PASS",
+  "source_sha256": "0e375de0cff75f33ad87d5aa7ab2f5c18895907e80c10a3bc5787fdc5877767e",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "moved_vertices": 189489,
+      "changed_bounds_blender_m": [
+        [
+          46.028316497802734,
+          -203.55740356445312,
+          5.0031914710998535
+        ],
+        [
+          63.35895919799805,
+          -169.81002807617188,
+          34.98888397216797
+        ]
+      ],
+      "exact_arrays": [
+        "before_vertices:all_existing_vertices",
+        "triangles:all_exterior_faces",
+        "before_triangles",
+        "roles:all_exterior_faces",
+        "parent_faces:all_exterior_faces",
+        "stable_chart:all_existing_vertices",
+        "top_values:all_existing_vertices",
+        "original_vertex_count",
+        "uv:all_exterior_faces",
+        "cap_boundary_count",
+        "parent29_surface_vertices:all_existing_vertices",
+        "retopology_faces",
+        "retopology_boundary_vertices",
+        "retopology_vertex_source_faces",
+        "retopology_vertex_source_barycentric"
+      ],
+      "yz_exact": true,
+      "source_field_exact": true
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "moved_vertices": 97664,
+      "changed_bounds_blender_m": [
+        [
+          46.18317413330078,
+          -206.9967498779297,
+          5.196341514587402
+        ],
+        [
+          63.35895919799805,
+          -190.1521759033203,
+          34.9948616027832
+        ]
+      ],
+      "exact_arrays": [
+        "before_vertices:all_existing_vertices",
+        "triangles:all_exterior_faces",
+        "before_triangles",
+        "roles:all_exterior_faces",
+        "parent_faces:all_exterior_faces",
+        "stable_chart:all_existing_vertices",
+        "top_values:all_existing_vertices",
+        "original_vertex_count",
+        "uv:all_exterior_faces",
+        "cap_boundary_count"
+      ],
+      "yz_exact": true,
+      "source_field_exact": true
+    }
+  ],
+  "note": "Both sectors change across the old treatment boundary. Explicit moved-vertex lists preserve provenance. Exterior topology and UVs remain exact38; only the internal shared cap is retriangulated, with exact matching faces proved separately."
+}

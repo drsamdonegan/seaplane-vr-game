@@ -1,0 +1,98 @@
+{
+  "result": "PAIRED_FRACTURED_MASSES_BUILT",
+  "source_parent_sha256": "c630102e4b180698cc21b704315a722ae594d039f4bd4c7280fe8f5e1c38f143",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "vertices": 221049,
+      "triangles": 104580,
+      "closed": true,
+      "volume_m3": 97635.79571306855,
+      "minimum_triangle_area_m2": 1.3444780582069313e-09,
+      "minimum_native_area_cm2": 1.3141168384094877e-05,
+      "added_vertices": 2883,
+      "added_triangles": -1484,
+      "moved_vertices": 189489,
+      "moved_used_vertices": 25471,
+      "maximum_additional_displacement_m": 1.9238739013671875,
+      "changed_old_treatment_boundary_vertices": 1054,
+      "external_cap_vertices_exact": 234,
+      "shared_cap_moved_vertices": 1039,
+      "faces_rotated_over90_degrees": 235,
+      "projected_winding_exact": true,
+      "existing_yz_and_exterior_topology_uv_exact38": true,
+      "shared_cap_retriangulated": true
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "vertices": 159316,
+      "triangles": 310864,
+      "closed": true,
+      "volume_m3": 113212.37694446964,
+      "minimum_triangle_area_m2": 3.531651192901073e-10,
+      "minimum_native_area_cm2": 2.384185791015625e-06,
+      "added_vertices": 2883,
+      "added_triangles": -1484,
+      "moved_vertices": 97664,
+      "moved_used_vertices": 97447,
+      "maximum_additional_displacement_m": 1.9779167175292969,
+      "changed_old_treatment_boundary_vertices": 0,
+      "external_cap_vertices_exact": 234,
+      "shared_cap_moved_vertices": 1039,
+      "faces_rotated_over90_degrees": 1290,
+      "projected_winding_exact": true,
+      "existing_yz_and_exterior_topology_uv_exact38": true,
+      "shared_cap_retriangulated": true
+    }
+  ],
+  "shared_cap_exact": true,
+  "cap_rebuilt": {
+    "result": "SHARED_CAP_RETRIANGULATED_IN_CHANGED_PROJECTION",
+    "records": [
+      {
+        "name": "SM_Island02_Sector_04",
+        "old_cap_faces": 7853,
+        "new_cap_faces": 6369,
+        "boundary_vertices": 605,
+        "new_interior_vertices": 2883,
+        "actual_xz_projection": true
+      },
+      {
+        "name": "SM_Island02_Sector_05",
+        "old_cap_faces": 7853,
+        "new_cap_faces": 6369,
+        "boundary_vertices": 605,
+        "new_interior_vertices": 2883,
+        "actual_xz_projection": true
+      }
+    ],
+    "solver": [
+      {
+        "axis": 0,
+        "iterations": 0,
+        "residual": 7.275957614183426e-12
+      },
+      {
+        "axis": 1,
+        "iterations": 208,
+        "residual": 9.397882649864187e-08
+      },
+      {
+        "axis": 2,
+        "iterations": 0,
+        "residual": 2.0463630789890885e-12
+      }
+    ],
+    "inner_collar_width_m": 1.5,
+    "collar_ease_m": 3.5,
+    "collar_height_support_m": [
+      5,
+      35
+    ],
+    "collar_height_fade_m": 3,
+    "exact_matching_faces": 6369,
+    "boundary_exact": true,
+    "note": "The prior cap triangulation crossed a newly concave perimeter after deformation. Re-triangulate actual changed outline and extend its local sector plane into a short collar before harmonic interior fill. Collar is confined to the changed height range, preserving the unmodified base/top cap shape. Exact X/Z projection retained. All wall faces remain unchanged."
+  },
+  "geometry_scope": "Continuous physical X displacement across04/05. Former rectangular treatment boundary deliberately moves. All existing Y/Z and exterior topology unchanged; shared internal cap retriangulated in actual changed projection, external caps and shore exact."
+}

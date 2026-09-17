@@ -22,86 +22,77 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 broken limestone ledges reviewed.**
-Continues verifiedc915f03c(87paths,68source files,13actual images).
+**Current checkpoint / AAA-03 paired fractured rock masses reviewed.**
+Continues verified ee73d31c(81paths,62source files,13actual images).
 Tree replacement COMPLETE:589 originals replaced,233 improved retained,822 exact.
-[Source38 and comparisons](../audits/new-island/2026-09-17-broken-limestone-ledges/README.md).
-[Previous37](../audits/new-island/2026-09-17-ledge-retopology/README.md).
+[Source39 and comparisons](../audits/new-island/2026-09-17-fractured-rock-masses/README.md).
+[Previous38](../audits/new-island/2026-09-17-broken-limestone-ledges/README.md).
 
-Source38 SHAc630102e4b180698cc21b704315a722ae594d039f4bd4c7280fe8f5e1c38f143; parent37 SHAc3dc8070a69801d15d0cccc4aeec1615f252ee4a5fac3a2373c23ad0699b8653.
+Source39 SHA0e375de0cff75f33ad87d5aa7ab2f5c18895907e80c10a3bc5787fdc5877767e; parent38 SHAc630102e4b180698cc21b704315a722ae594d039f4bd4c7280fe8f5e1c38f143.
 
-Source38 modifies only the4,874 vertices inserted into the37 retopology patch. Maximum
-additional X displacement0.2767868042m. All213,292 pre-existing vertices,1,167 boundary vertices
-and95,151 outside faces remain exact37. AllY/Z, indices, UV coordinates, roles and provenance
-arrays remain exact. Sector04 stays218,166 stored vertices /106,064 triangles; Sector05 stays
-byte-exact37 at156,433 /312,348. No new polygons. The165,132 unused Sector04 vertices remain
-source bookkeeping.
+Source39 moves both04/05 with one deterministic X displacement field: four broad inclined masses
+and14 unequal beds with staggered fractures, up to1.923874m/1.977917m additional projection. The
+field deliberately crosses the old rectangular treatment boundary:1,054 old boundary vertices
+move. Exterior topology and UVs and all existing Y/Z remain exact38; materials unchanged. Stored
+mesh counts04=221,049 vertices/104,580 triangles;05=159,316/310,864.
 
-Nineteen bedding-knot pairs receive unequal staggered surviving stretches, with0.85m lateral
-ramps and retained relief fraction0.10..0.78. Three short diagonal fracture groups and shallow
-asymmetric planar projections cross different bed heights. The change blends over1.1m to the
-exact original boundary. This is a connected-surface deformation, with no additive boxes or
-global subdivision. The saved mesh has no orientation reversal relative37; minimum
-source/native-float32 triangle areas remain1.1805003e-9m2 /1.1539465e-5cm2. Source04 flat-normal
-maximum error0.037077degrees passes the unchanged0.1degree guard without conditioning.
+Stronger deformation exposed cap/wall crossings. Attempt1 had329 flagged pairs; retriangulating
+the actual changed X/Z outline reduced them to18 in attempt2. An unrestricted inner collar
+resolved those but introduced64 elsewhere in attempt3. Final collar is restricted to Z5..35m
+with3m fades, extends1.5m inward and eases over3.5m. Final shared cap has6,369 identical
+opposite faces and605 matched boundary edges; external232-face caps remain exact. Each mesh
+adds2,883 interior cap vertices and removes1,484 triangles overall. Rejected complete sources
+remain locally archived under D:/SeaplaneVR-Authoring/new-island/rejected/cliff-cage-v039; hash
+inventories and failed geometry reports are in raw evidence.
 
-All839 other objects and840 poses remain exact37; all822 plants and root controls pass. Shared
-closure7,853 faces /605 edges, both232-face exterior caps and shore vertices are exact. The37
-continuous8m UV projection is retained, with all coordinates unchanged. Historical UV
-interpolation is checked only outside rebuilt faces; local-delta verifies all UVs against37
-directly. The finite intersection screen excludes adjacent/coplanar cases and tests no
-nonadjacent pairs here; it does not prove global nonintersection.
+Final source is saved/reopened exact. Closed oriented topology has no open/nonmanifold or
+wrong-winding edges. Minimum source areas04/05 are1.3444780582e-9/3.5316511929e-10m2;
+centimetre-float32 minima1.3141168384e-5/2.3841857910e-6cm2. Flat source normals pass the
+unchanged0.1degree guard at0.040602/0.055980degrees. Finite intersection screen reports0
+crossings and0 nonadjacent broad-phase pairs after excluding adjacent/coplanar cases; this is
+not a global nonintersection theorem. There are12,359 exact shared-position comparisons. New
+internal cap references record their constructed positions; original exterior provenance remains
+unchanged. All838 other objects,840 poses and822 plants remain exact; all822 root controls pass.
+Unused bookkeeping vertices remain in source but are absent from rendered triangles.
 
-Native triangle/position correspondence is exact. 301,606 flat faces /904,818 corners pass,
-maximum normal error 0.388101 degrees under the unchanged1 degree guard. All111 contacts pass
-(47 distributed +64 focused +0 retained obstructions), maximum error0.0017018493 cm.
+Native positions/triangles are exact. 301,606 flat faces/904,818 corners pass, maximum normal
+error0.385068degrees under1degree. All171 contacts pass(43 distributed,64 focused on04,64
+focused on05), maximum error0.0007704684cm. Seven routes,822 plant controls,16 jetty STATIC
+contacts and home preservation(529actors/1,697packages) pass. These editor queries do not
+establish played arrival, floating-jetty motion, runtime water, headset performance or final art
+quality.
 
-Seven route probes,822 plant ground controls,16 jetty STATIC contacts and home preservation(529
-actors /1,697 packages) pass. These editor queries do not establish played arrival, moving
-jetty, runtime water, headset performance or final visual quality.
+Twelve actual images reviewed, plus compact-reference6.39 adds substantial depth and carries
+larger forms across the old patch boundary, but repeated projecting shelves, dark horizontal
+gaps and broad bevelled faces look manufactured. The distant lagoon view shows a conspicuous
+striped treatment rectangle. This is not a successful match to the reference limestone; the
+clean seam and native correspondence are technical results, not visual acceptance.
 
-Read-only native inspection confirms the current ShorelineCoveTransition_V2 limestone uses
-position-driven physical rock projections (200cm scale), world-facing limestone blending,
-world-space normals, and a separate800cm soffit mapping. No TextureCoordinate nodes are present.
-No material was changed. Source UV coordinates therefore do not drive these inspected projection
-branches; the visible patch transition still needs geometry/shading work, not another UV
-rewrite. The observer records graph connections/custom code, with its documented repeated-source
-output ambiguity; it is not a proof of every shader semantic.
+DECISION: Reject39 shelf layout as an art direction. Do not promote it or propagate its14-course pattern.
+Keep38 as the local art base and retain39 solely as a verified
+paired-deformation/cap-reconstruction study and rollback evidence. No final visual or production
+approval.
 
-Thirteen actual images reviewed, plus compact-reference6. The shorter ledge stretches do reduce
-the long dark stripes in focus/detail and at lagoon distance. They do not supply enough
-geological structure: the main panel is still too smooth, with grooves and ledges sitting on a
-broad continuous slab. The transition to the old etched wall remains the strongest close-view
-inconsistency. Native graph inspection confirms position-driven texture mapping, so another UV
-rewrite is not the remedy.
+Production restored exactly; six trial packages archived/hash-verified/referencer-checked and
+removed. All2,778 original packages exact. Blender4912 closed from clean canonical26;
+Unreal11164 exited normally; final owners/listeners empty. Canonical map/V35/canopy26, seven
+unrelated edits and both old selectors exact. No C++/Blueprint change. Strict package PASS
+remains; foreground-startup readiness is unanswered, with no boot retry or selector switch. Full
+NI-AAA remains active.
 
-DECISION: Retain38 as a WORKING base for its cleaner topology and shorter, less continuous ledges. Native
-views confirm reduced striping, but broad smooth slab-like faces, shallow incised grooves and
-the pronounced neighbouring-wall transition remain unacceptable as final limestone. No final art
-or production promotion.
-
-Production restored exactly; six trial packages archived, hash-verified, checked for external
-referencers and removed. All2,778 prior packages exact. Blender4244 closed from canonical26;
-Unreal15396 exited normally; final owners/listeners empty. Canonical map/V35/canopy26, seven
-unrelated edits and both old selectors exact. No C++ or Blueprint changes. Prior strict package
-PASS stands, but foreground-startup readiness remains unanswered; no boot retry or selector
-switch. Full NI-AAA remains active.
-
-NEXT: Create39 from saved38, retaining37 as a clean topology rollback. Build a coherent fractured
-limestone panel that addresses the visible right-hand transition as well as the broad smooth
-interior. Establish several irregular primary rock masses with meaningful projection/recession
-and thicker broken beds, then secondary fracture/chipped-edge groups; use the shorter38 ledges
-as supporting structure. Do not spend another pass merely reducing slot depth or adding fine
-noise. Where the old rectangular treatment boundary prevents coherent geology, deliberately
-extend the selected surface into the adjoining etched strip, recording the new
-boundary/provenance and verifying continuous matched joins instead of treating an artificial art
-boundary as permanent. Preserve actual arch/shore/aircraft envelopes, canonical production,
-all822 plants and the home island; requalify affected caps/roots/contact/routes. Keep
-world-projected material mapping unchanged until the geometry reads correctly. Judge native
-focus/detail/wide/join, then expand the successful geological language across remaining visible
-cliff sectors before water/shore, beach/jetty, lighting, motion/performance and verified
-playable delivery. Outstanding startup foreground-readiness remains unanswered; no blind boot
-retry.
+NEXT: Create40 from saved38, retaining37 as clean-topology rollback and reusing39 paired-sector
+deformation plus actual-perimeter cap reconstruction when the common seam moves. Replace the
+full-height row generator with selectively placed irregular primary outcrops: varied nonparallel
+fracture planes, oblique breaks, uneven shoulders and short eroded ledges that die into larger
+rock masses. Vary local bed thickness and depth, avoid a dark undercut on every course, and
+break the rectangular outer treatment silhouette. Do not merely lower39 amplitudes, re-randomize
+its block lengths, add fine noise or rewrite UVs. Judge the sculpt in clay before native review,
+rejecting any repeated brick/shelf pattern early; then compare the same focus/detail/wide/join
+views. Keep the existing world-projected materials. Preserve all822 plants, arch/shore/aircraft
+envelopes and home island; requalify affected caps, roots and routes. Expand only visually
+successful geology across the remaining cliffs before water/shore, beach/jetty, integrated
+lighting, motion/performance and playable delivery. Outstanding foreground-startup readiness is
+unanswered; no blind boot retry.
 
 **Previous checkpoint / AAA-03 direct bedding surface; native import FAILED.**
 Continues verifiedf974f49c (104paths,85source files,13actual images). Tree replacement
