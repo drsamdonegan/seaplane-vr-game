@@ -22,62 +22,72 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03: source45/native29 reviewed saved67 in Unreal.**
-Previous goal turn PROGRESS at3a4e378539dceb198cd9a17fc07187e7522b3d98/source44.
-Full NI-AAA ACTIVE. Source67 retained as a high-detail construction study, NOT production
-ready or native-qualified for gameplay. Source63 remains native-qualified rollback;
-productionV35/C26 unchanged.68 is diagnostics/export, NOT a new saved source blend.
-[Full correspondence, native comparisons and defects](../audits/new-island/2026-09-18-continuous-limestone-native-study/README.md).
-Tree replacement remains complete (589replaced+233retained=822); placement/contact art is
-not complete. Do not conflate those claims or restart replacement.
+**Current checkpoint / AAA-04: arch water diagnosis corrects the seam attribution.**
+Previous goal turn was NO PROGRESS: it restated the completed tree replacement. This turn
+made PROGRESS by testing the suspected arch-water seam against nine fresh native views;
+the result changes the next action. Full NI-AAA remains ACTIVE and incomplete.
+[Controls, actual images and preservation](../audits/new-island/2026-09-18-arch-water-diagnosis/README.md).
 
-Source67 inspected exact,823objects/822plants. Actual trunk-footprint diagnosis sampled
-338601points (near-base cross sections and lower vertices) across all822.233have exposed
-points >0.02m, maximum5.329866m. Tree638 is embedded (maxgap-0.041669m); a fresh close view
-shows the earlier suspect shadow was misleading. Three other actual clays329/194/131
-confirm flat base skirts overhanging ground. Old centre/four0.3m probes remain PASS but
-do not cover whole trunks. Read-only relocation search128928candidates preserves original
-height/slope/relief/sink/prisms/spacing, seats only19, leaves214. NEVER APPLIED. No waiver
-or reduced planting count. Do not repeat this unchanged search; plan actual base seating.
+Sole Unreal 23328 inspected the exact canonical V35/C26 world (570 actors) and the live
+water/terrain graphs. Nine images actually viewed: baseline arch, refraction disabled,
+water hidden, older optics, hidden-water aerial, baseline aerial, shadows disabled,
+reflection CVar disabled and opaque plain water. All are matched 1280x900 editor views;
+water animation phase is not locked. The sixth compact-arch reference was reinspected.
 
-Unchanged67 exported to68/SM_Island02_Continuous67.fbx,484019724bytes,
-SHAf8d3c80a442acb62cac7c6a62c0f7e63f748281016dc164b2ada6bdcec4a6587.
-Independent native correspondence PASS for all9028204triangles and27084612corners:
-every position and fourmaterial-role counts exact; V-flipped UVs exact; maximum normal
-error0.388198deg. Savedsource normals allfinite/nonzero, within14.000003deg of face normals.
-All822 native poses matched source67 with zero translation error;811heightupdates.
-This proves import fidelity, not art quality, full root support, collision or performance.
-Nav/collision export logged9028202faces vs9028204render faces; fresh physics/routes remain
-unqualified. Import/build reported13.78GB memoryestimate andmemorypressure. No runtime
-FPS/memory/headset performance acceptance or current package inferred.
+N67-V5 attribution CORRECTED: the opaque plain sea preserves the sharp side outlines,
+which follow the near cliff silhouette/sea intersection. Removing shadows eliminates
+the broad dark band across the lagoon: it is the arch shadow. Older optics preserves
+the side outlines; hidden-water views expose abrupt submerged cliff/bed geometry.
+Refraction/reflection CVar controls had no useful visible effect; this does not prove
+absence of forward reflections. These views do NOT establish a separate water-material
+seam. Do not spatially blend away these physical outlines based on the old still.
+Submerged cliff profiles still look abrupt/stretched, shadow shapes are conspicuous,
+and water/shore/light integration and moving review remain unfinished.
 
-Actual11Unreal views reviewed: BEFOREwide/context/aerial/entrance andAFTERsamefour plus
-right/foot/beach. Four source close clays also viewed. Comparison shows more consistent
-whole-wall bedding but conspicuously rounded/swollen grooves andpockets, unlike reference
-fractured slabs (N67-V1). The exact import proof makes this an authored-form issue.
-N67-V2 plainupper/exterior/arch transitions;N67-V3 exposed233bases;N67-V4 geometrycost;
-N67-V5 hard lagoon/outer-water edge visible atarch bothbefore/after;N67-V6 barebeach,
-palejetty andrim transitions;N67-V7 collision-cook countdifference.67 NOTpromoted.
+No retained art change, new assets, map save, C++ or Blueprint change. Each of the nine
+controls restored the complete observed world, all saved package hashes, material and
+visibility/CVar settings, and camera. The configured connector failed during startup;
+the existing official client then listed/described tools and ran all MCP operations
+serially. CLOSE disconnected during intentional shutdown; authoritative close receipt,
+LogExit and final empty process/8000/9876 inventory confirm clean closure. No live handle
+or callback remains. All seven unrelated tracked edits and public launchers are exact.
+Audit/source water-arch-v001/control aaa04-arch-water-native-1 are D-backed. The control
+folder's checkpoint-head-verified.json owns exact scoped Git/LFS handoff after commit.
 
-All operations terminal. Official serial Blender19232 inspected/exported67, restored
-canonicalC26 clean840objects, then closed. Official serial Unreal11632 inspectedexactV35,
-importedfivefreshD-backed packages, dumpedallnativearrays, previewedonecontinuousmesh
-and822poses, then restoredfullcanonicalworldexact. Fivepackages archived under68/native-
-packages, referencerschecked, removed throughEditorAssetLibrary; entirepriorpackage set
-andworld restored. CLOSEtransport disconnected during shutdown; authoritative close
-receipt andLogExit confirm cleanexit, finalengineowners/8000/9876listeners empty.
-Source63/67, canonicalmap/sources, publiclaunchers andsevenunrelatedtrackededits exact.
-No livehandle remains. Source45/native29/68/auditD-backed. Checkpoint includes source/export
-scripts,finalFBX/expectations/nativepackages,15viewedimages andrawserialMCP evidence.
-Native29/checkpoint-head-verified.json owns exactGit/LFS handoff aftercommit.
+Retained canonical map SHA cc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1.
+Production V35/C26 unchanged; C26 SHA6237d61d8cbe5f59bfa28ce8123664a39bc24e86b4dbf812ab35218fbe54159a.
+V35 SHA7dc7f3866de96e08e4d38410fba739c40ab0351b2010b4fc85f78585b8957d99.
+All 589 bulky originals replaced +233 improved retained =822 plants: replacement COMPLETE.
+Tree placement/contact art remains incomplete; do not conflate those claims.
 
-NEXT source46/source69: compare a reduced, deliberately angular bedding treatment against
-actualnative67views before anothercostlyimport. Use67 as retainedhighdetail construction,
-63 asrollback. Do not simply amplify the same scan, repeat numericalsliverrepairs or the
-failed unchangedroot search. Planactualrootseating/base treatment andfreshcollision/routes.
-The hardwaterboundary is independent AAA-04 work with directbefore/afterevidence; diagnose
-andblend it while preservinghomewater. Continue coherentcliffs,shore/water,beach/jetty,
-lighting,motion,measuredcost andverifiedplayabledelivery. Fullgoal is incomplete.
+Prior source45/native29 evidence remains authoritative for the limestone studies:
+[Continuous limestone native study](../audits/new-island/2026-09-18-continuous-limestone-native-study/README.md).
+Saved source67 SHA139a5c915838d5a1ac79f8f903125bbf9dc5d564f1ed58cd8f125ffb25535068 is a
+high-detail construction study, NOT production-ready or gameplay-qualified. Source63
+SHA183cb536e5a6e0ba64c95412c33634199f2631ceb375aaa8f0fd3c85ccc1a829 remains native-qualified
+rollback. Directory68 owns diagnostics/export only, with no saved source68 blend.
+All 9,028,204 render triangles and 27,084,612 corners passed independent native position,
+material-role, UV and normal correspondence (max normal error0.388198deg), with all822
+poses matching exactly. Actual Unreal views confirm swollen/melted bedding (N67-V1),
+plain upper/exterior/arch transitions (V2), high geometry cost (V4), unfinished beach/jetty
+and rim transitions (V6). Collision/nav cook logged9,028,202faces, two fewer than render
+(V7); fresh gameplay/routes and performance remain unqualified. Import/build estimated
+13.78GB memory. Candidate67 was restored/archived, never promoted.
+
+Root-footprint diagnosis sampled338,601points:233 plants expose base points >2cm, worst
+5.329866m (N67-V3). Tree638 is embedded, maxgap-0.041669m; earlier shadow inference was
+wrong. Three close clays329/194/131 confirm overhanging root skirts. Original centre/four
+0.3m probes pass but do not cover scaled bases. A read-only128,928-candidate placement
+search seats only19 and leaves214. It was NEVER APPLIED; do not repeat it unchanged.
+
+NEXT source46/source69: compare reduced, deliberately angular limestone against actual
+native67 views before another costly import. Use67 as construction study and63 as rollback.
+Improve abrupt submerged profiles/contact as part of the actual cliff work, rather than
+adding a blend for the now-corrected N67-V5 attribution. Do not amplify the same scan,
+repeat numerical sliver repairs, repeat these unchanged water controls, or redo trees.
+Plan full root-base seating and fresh collision/routes. Continue coherent water/shore,
+beach/jetty, lighting, motion, measured cost and verified playable delivery. Public launchers
+still select lagoon-ripples1-1; no current island package or full AAA acceptance exists.
 
 **Previous checkpoint / AAA-03: source44 saved continuous limestone candidate67.**
 Continued verified cc2a80277238ce507e3a69dee3a8291d9aac64f8/source43 (PROGRESS).

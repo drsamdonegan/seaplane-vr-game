@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('CONTINUOUS67_'):
+    if mode.startswith('WATER_ARCH_'):
+        sub='water-arch-v001';mode=mode.removeprefix('WATER_ARCH_')
+    elif mode.startswith('CONTINUOUS67_'):
         sub='cliff-cage-v068';mode=mode.removeprefix('CONTINUOUS67_')
     elif mode.startswith('CAGE63_'):
         sub='cliff-cage-v063';mode=mode.removeprefix('CAGE63_')
