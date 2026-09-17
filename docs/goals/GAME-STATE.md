@@ -22,7 +22,64 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03: source44 saved continuous limestone candidate67.**
+**Current checkpoint / AAA-03: source45/native29 reviewed saved67 in Unreal.**
+Previous goal turn PROGRESS at3a4e378539dceb198cd9a17fc07187e7522b3d98/source44.
+Full NI-AAA ACTIVE. Source67 retained as a high-detail construction study, NOT production
+ready or native-qualified for gameplay. Source63 remains native-qualified rollback;
+productionV35/C26 unchanged.68 is diagnostics/export, NOT a new saved source blend.
+[Full correspondence, native comparisons and defects](../audits/new-island/2026-09-18-continuous-limestone-native-study/README.md).
+Tree replacement remains complete (589replaced+233retained=822); placement/contact art is
+not complete. Do not conflate those claims or restart replacement.
+
+Source67 inspected exact,823objects/822plants. Actual trunk-footprint diagnosis sampled
+338601points (near-base cross sections and lower vertices) across all822.233have exposed
+points >0.02m, maximum5.329866m. Tree638 is embedded (maxgap-0.041669m); a fresh close view
+shows the earlier suspect shadow was misleading. Three other actual clays329/194/131
+confirm flat base skirts overhanging ground. Old centre/four0.3m probes remain PASS but
+do not cover whole trunks. Read-only relocation search128928candidates preserves original
+height/slope/relief/sink/prisms/spacing, seats only19, leaves214. NEVER APPLIED. No waiver
+or reduced planting count. Do not repeat this unchanged search; plan actual base seating.
+
+Unchanged67 exported to68/SM_Island02_Continuous67.fbx,484019724bytes,
+SHAf8d3c80a442acb62cac7c6a62c0f7e63f748281016dc164b2ada6bdcec4a6587.
+Independent native correspondence PASS for all9028204triangles and27084612corners:
+every position and fourmaterial-role counts exact; V-flipped UVs exact; maximum normal
+error0.388198deg. Savedsource normals allfinite/nonzero, within14.000003deg of face normals.
+All822 native poses matched source67 with zero translation error;811heightupdates.
+This proves import fidelity, not art quality, full root support, collision or performance.
+Nav/collision export logged9028202faces vs9028204render faces; fresh physics/routes remain
+unqualified. Import/build reported13.78GB memoryestimate andmemorypressure. No runtime
+FPS/memory/headset performance acceptance or current package inferred.
+
+Actual11Unreal views reviewed: BEFOREwide/context/aerial/entrance andAFTERsamefour plus
+right/foot/beach. Four source close clays also viewed. Comparison shows more consistent
+whole-wall bedding but conspicuously rounded/swollen grooves andpockets, unlike reference
+fractured slabs (N67-V1). The exact import proof makes this an authored-form issue.
+N67-V2 plainupper/exterior/arch transitions;N67-V3 exposed233bases;N67-V4 geometrycost;
+N67-V5 hard lagoon/outer-water edge visible atarch bothbefore/after;N67-V6 barebeach,
+palejetty andrim transitions;N67-V7 collision-cook countdifference.67 NOTpromoted.
+
+All operations terminal. Official serial Blender19232 inspected/exported67, restored
+canonicalC26 clean840objects, then closed. Official serial Unreal11632 inspectedexactV35,
+importedfivefreshD-backed packages, dumpedallnativearrays, previewedonecontinuousmesh
+and822poses, then restoredfullcanonicalworldexact. Fivepackages archived under68/native-
+packages, referencerschecked, removed throughEditorAssetLibrary; entirepriorpackage set
+andworld restored. CLOSEtransport disconnected during shutdown; authoritative close
+receipt andLogExit confirm cleanexit, finalengineowners/8000/9876listeners empty.
+Source63/67, canonicalmap/sources, publiclaunchers andsevenunrelatedtrackededits exact.
+No livehandle remains. Source45/native29/68/auditD-backed. Checkpoint includes source/export
+scripts,finalFBX/expectations/nativepackages,15viewedimages andrawserialMCP evidence.
+Native29/checkpoint-head-verified.json owns exactGit/LFS handoff aftercommit.
+
+NEXT source46/source69: compare a reduced, deliberately angular bedding treatment against
+actualnative67views before anothercostlyimport. Use67 as retainedhighdetail construction,
+63 asrollback. Do not simply amplify the same scan, repeat numericalsliverrepairs or the
+failed unchangedroot search. Planactualrootseating/base treatment andfreshcollision/routes.
+The hardwaterboundary is independent AAA-04 work with directbefore/afterevidence; diagnose
+andblend it while preservinghomewater. Continue coherentcliffs,shore/water,beach/jetty,
+lighting,motion,measuredcost andverifiedplayabledelivery. Fullgoal is incomplete.
+
+**Previous checkpoint / AAA-03: source44 saved continuous limestone candidate67.**
 Continued verified cc2a80277238ce507e3a69dee3a8291d9aac64f8/source43 (PROGRESS).
 The stronger broad bedding improves back/right wall coherence and reduces blank forms.
 All 16 source clays were actually viewed, including seven from the saved/reopened source.
