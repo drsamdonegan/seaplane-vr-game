@@ -22,7 +22,52 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03: source63 qualified in native28; next working base.**
+**Current checkpoint / AAA-03: source42 study64 rejected;63 remains working base.**
+Continued verified8aa6fe674a9de7ad7225eafef811e5e5539eb7dc/native28 (PROGRESS).
+Whole-wall studies tested broader03..13 arc, not another lower04/05 micro-pass.
+Twelve actual clays reviewed:baseline63,beds-a,fractured,scan-beds xcontext/wide/right.
+Analytic beds rejected for artificial continuous ribbons. Scanned relief improved
+coherence but failed3262 proper crossings and74 root controls; no candidate saved,
+exported or imported. Source63 remains native-qualified working base; productionV35/C26.
+[Actual studies and failed geometry diagnosis](../audits/new-island/2026-09-18-whole-wall-coherence-study/README.md).
+Full NI-AAA ACTIVE. Tree replacement COMPLETE:589 replaced +233 retained =822 plants.
+
+Broader unchanged63 baseline passes same10-unit screen over11sectors:zero crossings,
+zero precision/collapsed faces,closed/wound,all822 roots pass. Thus failures are caused
+by study64 shaping. Screen is within-unit:04/05 paired exterior plus nine independent
+sections; shared-vertex neighbours/coplanar containment excluded. No whole-world proof.
+All candidate shared used vertices exact andallZ/unused coordinates exact are necessary
+but insufficient. Camera attribution:context04/05/06,wide06..10. Survey40mm/clay24mm;
+attribution is not native image evidence. All source clays use matched prototype normals,
+not final edge-connected fan/native proof. ExistingCC0 cliff_side scan reused with provenance.
+
+Four analysis-only connected-exterior attempts FAIL topology. Opposite duplicate removal:
+96wrong-incidence edges. Common-vertex face classifier:394;historical cap attempt:10533;
+mixed exact/lineage attempt:2105. None was saved to a scene; no connected screen ran.
+Do not use these arrays as repaired meshes. Different refinement histories invalidate
+coordinate-only cap classification and the guess that07/08's last918 faces are caps.
+Current-source tree-support reconstruction records4110 centre/foot probes and5111
+unique vertices on complete top-hit triangles. Future guards must protect whole support
+faces with a smooth fade and recheck actual first-hit heights/normals/relief.
+
+All operations terminal. Every prototype reopened63 clean. CanonicalC26 reopened clean;
+Blender14496 closed through official MCP. Final engine/game owners and8000/9876 listeners
+empty. Unreal never opened; no live handle to poll. Source42/study64/audit D-backed.
+63SHA183cb536e5a6e0ba64c95412c33634199f2631ceb375aaa8f0fd3c85ccc1a829 exact.
+Canonical source/map,old launchers andseven unrelated tracked edits exact. No playable
+package,flight,water/jetty motion,performance,headset or final visual approval inferred.
+
+NEXT: source43 whole-wall study from63. Design deformation/refinement that preserves
+closed section surfaces and joins using actual current topology and verified cap lineage;
+do not repeat failed cap guesses or unchanged64 shaping. Use64/root-support-faces.json
+androot-support-points.npz to protect complete tree support. Prove source geometry before
+saving/exporting,then review context/wide/right against compact reference6 andlatest
+native63. Source42/checkpoint-head-verified.json will own exact scopedGit/LFS handoff.
+Only a qualified new source proceeds to fresh native29; no native29 started. Continue
+whole-cliff/shore/water/beach/jetty/light/motion/performance/package scope. Do not restart
+the completed tree replacement or unchanged63 qualification.
+
+**Previous completed checkpoint / AAA-03: source63 qualified in native28; next working base.**
 Native28 continued verified6eeeb917804bf5fb31afeefaff3288095d7d3c27/source41 (PROGRESS).
 Unreal11888 inspected canonical V35/C26, imported/previewed63, passed corrected CHECK,
 captured ten matched views, restored the entire canonical world, archived/removed six
