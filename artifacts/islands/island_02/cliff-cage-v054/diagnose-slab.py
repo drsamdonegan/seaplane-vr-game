@@ -1,0 +1,6 @@
+from pathlib import Path
+import numpy as np,json
+H=Path(__file__).parent;S=H.with_name('cliff-cage-v053');r=json.loads((H/'slab-geometry.json').read_text());pairs=np.array(r['proper_intersections']);rows=[];off=0
+for name in ['SM_Island02_Sector_04','SM_Island02_Sector_05']:
+ d=np.load(H/('slab-'+name+'.npz'));old=np.load(S/(name+'.npz'));v=d['vertices'];f=d['triangles'];ids=np.unique(pairs[(pairs>=off)&(pairs<off+len(f))])-off;points=v[f[ids]].reshape(-1,3);row=dict(name=name,affected_faces=len(ids),bounds=[points.min(0).tolist(),points.max(0).tolist()] if len(points) else [],ancestors=np.unique(old['parent_faces'][ids],return_counts=True));row['ancestors']=[a.tolist() for a in row['ancestors']];rows.append(row);off+=len(f)
+out=dict(result='INITIAL54_DISCONTINUOUS_JOINT_REJECTED',proper_intersections=len(pairs),records=rows,diagnosis='The initial local joint runout blended toward each slab own front plane. Opposite sides of a shared longitudinal knot therefore approached different depths, violating continuity. V2 uses the average of both adjacent planes as the common runout target. Original failed arrays/code are retained.');(H/'slab-diagnosis.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out))

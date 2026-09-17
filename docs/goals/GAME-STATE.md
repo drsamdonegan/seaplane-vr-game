@@ -22,7 +22,20 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 paired exterior53 native-qualified; art incomplete.**
+**Current checkpoint / AAA-03 study54 rejected; source53 remains working base.**
+Continues verified d82b4a54. Source36 completed, canonical26 reopened clean and
+Blender17656 closed. No engine/game owner or8000/9876 listener remains; native25 was
+not launched. [54 studies, actual six-view comparison and rejection](../audits/new-island/2026-09-17-staggered-limestone-study/README.md).
+Three staggered-slab fields and one refinement fail the finite crossing screen:
+6854 /6821 /1120 /1424 proper intersections. V3 and baseline53 were each actually
+viewed in detail/context/foot clay views. V3 is sharper but reads as stacked masonry,
+with serrated ledges and box-like recesses; reject on visual and technical grounds.
+No54 .blend candidate was saved or promoted. Each temporary preview passed822 actual
+root checks and restored53 clean. All840 objects/822 plants remain exact. Baseline53
+raw preview receipt inherits1120 from candidate input; this is NOT a measured53
+crossing count. Its geometry was unchanged; previous53 qualification still stands.
+The one midpoint refinement increased crossings; do not repeat it unchanged.
+
 Continues verified c5627a26. Tree replacement COMPLETE: 589 originals replaced,
 233 improved retained, all 822 plants exact. [Actual53 Unreal qualification and comparisons](../audits/new-island/2026-09-17-paired-exterior-native/README.md).
 
@@ -83,16 +96,19 @@ paired diagonal mismatch fixed;64 subdivision masks pass; collapse/orientation v
 collision-driven refinement; internal cap removal resolved the remaining1/920 crossings.
 Do not repeat those trials or reintroduce duplicate internal closures.
 
-NEXT: start fresh source36 controls and inspect saved53. Use a new54 source study to
-fix NI-AAA03-SOFT-PANELS and NI-AAA03-LONG-GROOVES: stronger angular geological masses,
-irregular broken bedding and locally terminating fractures, avoiding rounded noise or
-full-width uniform cuts. Judge close/detail/context/waterline against53 and the actual
-reference before choosing a saved55 candidate or propagating broadly. Keep the exact
-paired exterior, root/UV/material lineage, centimetre precision and navigable envelopes.
-Then resolve the coarse right transition and continue the remaining water/shore,
-beach/jetty, lighting, motion/performance and current playable delivery work.
-Do not redo53 export/native qualification. Reserve fresh native25 controls for the
-next selected candidate; inspect owners/files before startup or any operation retry.
+NEXT: use fresh source37 controls; inspect unchanged53 before a new55 study.
+First address the deformation representation on one bounded representative lower-wall
+patch: targeted mesh conditioning or a shared piecewise-affine displacement with
+conforming splits at field breaklines. Retain paired exterior agreement, roots,
+barycentric UV/material/normal lineage and centimetre precision. Establish safe
+geometry before broadening. Do not keep54 slab rows: art needs varied large geological
+masses, merging/discontinuous weathered ledges and occasional oblique fractures,
+not masonry or rounded noise. Judge actual reference6 and matched53 detail/context/
+foot before choosing any saved candidate. Keep source53 immutable and do not redo its
+export/native qualification. Native25 is reserved for the next selected candidate.
+Then fix the coarse right transition and remaining water/shore, beach/jetty, lighting,
+motion/performance and current playable delivery. Package foreground readiness remains
+unanswered; no boot retry or selector switch. This does not block independent art.
 
 **Previous checkpoint / AAA-03 bounded lower blend51 qualified; art incomplete.**
 Continues verified f052c70c. Tree replacement COMPLETE: 589 originals replaced,

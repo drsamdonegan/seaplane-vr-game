@@ -1,0 +1,34 @@
+{
+  "result": "REJECTED54_GEOMETRY_AND_ART_DIRECTION",
+  "working_base": "cliff-cage-v053",
+  "source53_sha256": "36a695424b952b235c9c9bc3baed8fa811418121e869f1fd68dc4bb3823f1757",
+  "source_candidate_saved": false,
+  "native_session_started": false,
+  "production_retained": false,
+  "full_AAA_complete": false,
+  "tested_proper_intersections": {
+    "slab": 6854,
+    "slab_v2": 6821,
+    "slab_v3": 1120,
+    "refine1": 1424
+  },
+  "actual_images_viewed": [
+    "baseline53-detail.png",
+    "baseline53-context.png",
+    "baseline53-foot.png",
+    "slab-v3-detail.png",
+    "slab-v3-context.png",
+    "slab-v3-foot.png"
+  ],
+  "findings": [
+    "Baseline53 has broad soft panels, long horizontal slit grooves and straight joints.",
+    "V3 replaces much of the soft relief with legible angular beds, but resembles stacked masonry rather than natural limestone.",
+    "V3 has visibly serrated ledge and fracture borders in detail and foot views; severe enough to reject independently of the crossing screen.",
+    "V3 repeats similar horizontal slabs and box-like recesses across context; right-side transition remains abrupt.",
+    "The desired direction is varied geological masses, discontinuous weathered ledges, occasional diagonal fractures and naturally merging beds, guided by actual reference6.",
+    "The rejected v3 and saved53 baseline previews each pass the actual 822-root screen; no tree or other scene-object edits were retained."
+  ],
+  "raw_receipt_caveat": "baseline53-preview-review.json reports proper_intersection_count=1120 inherited from the v3 validation input. No v3 geometry was applied for baseline=True. It is not a measured baseline53 crossing result; source53 remains independently qualified in its previous native audit.",
+  "hypothesis": "An additive continuous X warp preserves separation at fixed YZ in its full support, but vertex-sampled nonlinear or kinked deformation need not preserve triangle interiors. The 1120 v3 pairs span different immediate parent faces. One local conforming midpoint refinement increased crossings to1424. This is evidence against repeating that strategy unchanged, not a proved unique cause.",
+  "next_action": "Fresh55 study from unchanged53: first condition one bounded representative lower-wall patch or test a shared piecewise-affine field with conforming splits at its breaklines. Preserve paired boundaries, barycentric UV/normal provenance, roots and centimetre precision. Establish safe geometry before a broader art pass; then vary natural masses and merging ledges instead of preserving54 slab rows. Judge matched clay/detail/context/foot and reference before saving or importing. Do not rerun54 refinement blindly."
+}
