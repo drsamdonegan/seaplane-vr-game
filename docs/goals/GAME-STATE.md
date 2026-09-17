@@ -22,87 +22,85 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 source57 qualified/exported; Unreal review pending.**
-Continues verified84ceaa23. Source37 completed; Blender304 reopened canonical26 clean
-then closed. Independent final inspection: no engine/game owner or8000/9876 listener.
-Native25 was not launched. [55 studies, rejected56 and checked57](../audits/new-island/2026-09-17-conforming-limestone-source/README.md).
+**Current checkpoint / AAA-03 source57 native-qualified and selected as working base.**
+Continues verified ce035f6d. Source38 / native25 complete. Blender19980 reopened
+canonical C26 and closed before Unreal19024 started. Unreal restored the full world,
+archived/removed the six trial packages, then exited normally. No engine/game owner
+or8000/9876 listener remains. Close-client ReadError coincided with normal LogExit;
+do not retry. [Actual57 native comparison and qualification](../audits/new-island/2026-09-17-conforming-limestone-native/README.md).
+
 Tree replacement COMPLETE:589 originals replaced,233 improved retained,822 exact.
-Canonical production remainsV35/C26. Source53 remains the NEXT WORKING BASE until
-actual native review selects57; source-only qualification is not promotion or AAA acceptance.
+Source57 is now the NEXT WORKING BASE, superseding53 for new art work. Canonical
+production remains V35/C26. This is not final AAA acceptance or production promotion.
+57/native-decision.json owns this selection; its older candidate-status.json records
+the historical source-only state. Full AAA-03 and the remaining stages stay open.
 
-Saved/reopened57 SHA9c5be963590b3e14ea8b8943a01066e7a68c67cc16fb7b919de22aa0b32b4016.
+Saved57 SHA9c5be963590b3e14ea8b8943a01066e7a68c67cc16fb7b919de22aa0b32b4016 unchanged.
 Parent53 SHA36a695424b952b235c9c9bc3baed8fa811418121e869f1fd68dc4bb3823f1757 unchanged.
-57 uses a shared conforming piecewise-affine field on the bounded lower-wall patch,
-sampled from existing CC0 PolyHaven cliff_side displacement. No user-reference texture.
-Front-only support preserves back joins.366526/434660 triangles=801186;400595 welded
-used vertices;980 exact shared-boundary edges. Pair closed/wound; chunks open only
-on the shared join; no duplicate internal caps.0 finite-screen proper crossings and
-0 degenerate triangles in saved source and centimetre-float32 coordinates. Finite
-screen excludes shared-vertex neighbors/coplanar containment; not a global theorem.
+57 contains366526/434660 triangles=801186;400595 welded used vertices. All imported
+LOD0 triangles/positions exact. The pair has980 matching opposite-wound shared edges,
+no unmatched boundaries, closed/wound exterior and no duplicate internal caps.
+673502 declared smooth faces /2020506 corners match native normals, max0.383020464deg.
 
-Both external-cap added deformations0m. Topology was subdivided; original cap
-triangles are NOT bit-identical. Conditioning reconstruction error<=0.0005m,
-observed maximum0.000499022256m; external04/05 errors0.000492215/0.000012443m.
-UV/material face-barycentric interpolation exact. Actual saved roots822 PASS,
-all840 poses/838 other objects exact. Submerged geometry unchanged by deformation.
-Saved FLOAT_VECTOR/CORNER normals exact:673502 declared smooth faces, encoding
-error<=0.000002562deg, intended fan deviation<14deg. Maximum addedX0.932632/0.970348m.
-Historical53 bookkeeping vertices retained unused as prefix; use new
-conforming57_source_faces/source_barycentric and conforming57_newvertex_parent_*
-arrays for new topology. Old midpoint-parent/adaptive53 arrays are not57 lineage.
+Source geometry has zero finite-screen crossings/degenerate triangles in source and
+centimetre-float32; this screen excludes shared-vertex neighbors/coplanar containment,
+not a global theorem. External-cap added deformations0m, conditioning reconstruction
+error<=0.0005m (actual max0.000499022256m). Cap topology is subdivided, not bit-identical.
+All840 poses/838 other objects and822 plants exact; UV/material barycentric lineage exact.
+Unused historical53 vertices remain a prefix; use conforming57_source_faces,
+conforming57_source_barycentric and conforming57_newvertex_parent_* for new lineage.
+Do not use older midpoint-parent/adaptive53 arrays as57 topology provenance.
 
-Two57 FBX exports complete; source SHA unchanged. Export/native position/normal
-expectation hashes verified. native-expectations.json and native-normal-expectations.json.gz
-exist. Actual57 contact rays and980-edge native boundary expectations still need
-generation; do NOT reuse53's314 contacts/906-edge boundary without regeneration.
-57/candidate-status.json owns source-qualified/exported, native-accepted=false.
+Source38 generated450 actual57 contacts and980-edge native expectations. Native CHECK
+passes all450 contacts, max point error0.001817674cm. Coverage:24 new patch,24 waterline,
+24 lower-wall,12 right-transition,48 shared-seam and318 distributed/focused probes.
+449 require unique correct actors. One exact external05/06 coincident cap triangle
+has two legitimate owners: independent float64 intersections prove identical vertex
+sets, parameters and hit points. Initial CHECK picked06 where BVH had picked05;
+complete diagnosis found only that discrepancy. Corrected expectation explicitly
+permits the two proved actors for that one query. No ray, point, geometry or distance
+threshold changed. Failed CHECK, initial expectations and independent proof retained
+in57/contact-interface-* and native25 receipts. Do not hide or rerun this as a new defect.
+Initial source inspection also stopped on obsolete config.sectors; manifest-based
+inspection passed with no scene mutation. Both executions retained.
 
-Failure history preserved under55: first cut had904 unmatched edges (missing neighbor
-cuts); corrected grid had27 finite crossings/96 precision-bad faces; unscoped endpoint
-conditioning introduced2 crossings outside patch. Scope cleanup to newly inserted
-vertices fixed that. Procedural55 passed later but was visually too regular.
-Scan56 saved/reopened then FAILED independent external04 join:0.861328125m back-cap
-movement.56 SHA c26394e4f85ae61243d7bac9613af1fab5b93b2b3b67b731bfa07ebaa41f4668;
-explicitly rejected, no export/import. Never import56. Front-only support restored
-33516 moving back vertices, with25.292404m separation and no triangle spanning moving
-front/back regions; subsequent57 saved external joins pass. Do not repeat failed trials.
+All822 native root controls,7 static landing/taxi/arch/turning sweeps and16 static
+jetty contacts pass. Home529 actors/1697 packages and destination41 actors preserved.
+water_valid=false in editor; no dynamic-water/jetty or played-arrival claim.
 
-Twelve actual Blender clays viewed:baseline53, procedural-conditioned, scan-conditioned,
-front-conditioned, each patch/context/foot. Latest reference6, prior53 native wide/context
-and three scan source/material images also inspected. Scan relief has more varied
-angular masses/recesses; correction preserves visible improvement. Broad grooves,
-straight fractures, coarse facets, soft upper panels and abrupt right transition remain.
-These are source-supporting images; no Unreal57 visual or performance acceptance yet.
+Seventeen native images actually inspected:14 fresh before/after views, plus prior53
+context/foot/wide; latest reference6 also rechecked. Fresh before is canonicalV35/C26,
+not53. Seven before/after camera positions/targets match; six match prior53; FOV not
+independently measured. Lower scan relief has more varied overlapping planes/recesses,
+but the wide-view improvement is localized and modest. Flat facets, long dark slit
+grooves, straight fractures, soft upper panels and abrupt coarse right transition remain.
+Waterline streaks and unfinished broader cliff/shore composition remain visible.
+Triangle count increased236362 (~42%) over53; no moving/performance qualification yet.
 
-Previous54 rejection remains in [its audit](../audits/new-island/2026-09-17-staggered-limestone-study/README.md):
-three slab fields/refinement6854/6821/1120/1424 proper crossings; six actual clays
-read as stacked masonry/sawtooth ledges. No54 saved candidate. Do not repeat the
-midpoint refinement or treat baseline53's inherited1120 receipt as a53 crossing count.
+RESTORE matched the full canonical world. All six native57 trial packages archived
+under57/native-packages then removed through Unreal after outside-reference checks.
+All2778 prior packages exact. Map/V35/C26, source53, both launch selectors and seven
+unrelated tracked edits exact. Package foreground readiness remains unanswered;
+no boot retry/selector switch, headset result or final user visual approval claimed.
 
-Working base53 has [actual native24 qualification](../audits/new-island/2026-09-17-paired-exterior-native/README.md):
-564824 actualLOD0 triangles/positions exact;503254 declared normal faces max0.37598deg;
-paired exterior906 exact edges,314 actual first-hit contacts max0.001843cm;
-7 static route sweeps/16 static jetty contacts/822 plants pass. Home529 actors/1697
-packages and destination41 actors preserved; all2778 previous packages restored.
-Six native53 trial packages archived in53/native-packages then removed via Unreal.
-53/native-decision.json owns working-base selection; original candidate-status is historical.
-Source51 SHA548c851efea8941319ba48d943e438893f168da6071cab86363d0d3465a68249 remains exact.
+[55/56 source failure history](../audits/new-island/2026-09-17-conforming-limestone-source/README.md)
+remains authoritative: neighbor-cut T-junctions, precision slivers, unscoped endpoint
+collapses and56 external04 cap motion0.861328125m were corrected before57.56 stays
+rejected; never import it. [54 slab studies](../audits/new-island/2026-09-17-staggered-limestone-study/README.md)
+were rejected for crossings and masonry/sawtooth appearance; do not repeat those methods.
+[Prior53 native qualification](../audits/new-island/2026-09-17-paired-exterior-native/README.md)
+is rollback history, not a request to re-export/requalify53.
 
-Production map/V35/C26, source51/53, seven unrelated edits and both launch selectors
-exact. Package foreground readiness remains unanswered; no boot retry/selector switch.
-No dynamic water/jetty, played arrival, moving/performance/headset or final approval
-claim. Full AAA-03 and the remaining art/delivery stages remain open.
-
-NEXT: fresh source38 controls: inspect saved57, verify its source/export hashes, generate
-first-hit contact rays and980-edge boundary expectations from actual57. Reopen canonical26
-and close Blender before native25. Then serial Unreal MCP LIST/DESCRIBE/INSPECT/IMPORT/
-APPLY/CHECK: actualLOD0 positions/normals, paired980-edge closure, external joins,
-roots/contacts/routes and matched lit patch/context/foot plus wide views. Compare
-actual pixels with reference6 and53 before choosing57 as working base; no automatic
-promotion. Explicitly restore the complete native world and archive trial packages.
-Do not re-export53, import56 or rerun55 failed methods. After this review, address the
-coarse right transition and remaining water/shore, beach/jetty, lighting, motion/cost
-and current playable delivery. Pending foreground readiness does not block independent art.
+NEXT: fresh source39, inspect saved57 then author candidate58. Address connected
+geological masses across the visible lagoon-facing wall, especially the coarse right
+transition and lower-to-upper blend. Remove inherited long slit grooves/flat grid facets;
+do not spend another pass merely adding fine noise to the bounded57 patch. Reuse the
+proved conforming representation and external support separation; preserve the real
+plant/arch/jetty/flight envelopes and parent interpolation. Judge reference6 and matched
+context/foot/wide views before selecting broader changes. Fresh native26 is reserved
+for the next selected candidate. Do not repeat57 import/check/restoration or55/56 failures.
+Then continue water/shore, beach/jetty, lighting, motion/cost and current playable delivery.
+Pending package foreground readiness does not block independent art.
 
 **Previous checkpoint / AAA-03 bounded lower blend51 qualified; art incomplete.**
 Continues verified f052c70c. Tree replacement COMPLETE: 589 originals replaced,
