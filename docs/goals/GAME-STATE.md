@@ -22,14 +22,63 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03: source47/native30 retain saved native art70.**
+**Current checkpoint / AAA-04: art70 runtime review1 complete; art work continues.**
+Continued05836c61a0213846d67487c0e0ad24bfbb64b7df (PROGRESS). No source or native asset
+change. Saved70 world and all six packages remain exact. Tree replacement COMPLETE:
+589 replaced +233 retained =822 improved plants. NI-AAA remains ACTIVE.
+[Moving cameras, measurements, defects and limits](../audits/new-island/2026-09-18-native-art70-runtime-review/README.md).
+
+**Next art action:** version a local submerged cliff-foot/shore revision from source70
+through Blender MCP. Inspect actual source sections at the viewed curtain/shelf; make
+irregular coherent rock/sediment profiles instead of the abrupt vertical underwater
+transition. Preserve the arch, central taxi/depth/turning envelopes and approved canopy.
+Check the inherited V35 bathymetry atlas against changed nearshore geometry and regenerate
+from source if needed. Keep current material/lighting for the first geometry comparison.
+Continue local root bases, beach/barreljetty/camp, light and measured optimization next.
+Do not repeat unchanged cost, moving captures, import/correspondence or nine prior water
+controls; the current baseline is sufficient to proceed with art. Smooth motion/LOD and
+current package/gameplay still need later acceptance evidence.
+
+Eight warmed desktop CSV visits,300 raw frames each, all2400 retained; no shots during
+timing. GPU median ranges: aerial9.45-9.46ms, arch10.50-10.52, jetty8.12-8.23,
+innerwall12.04-12.92. Inner p95 up to14.04ms/max21.20. D3D11/SM5 forward MSAA4,
+RTX3070/driver560.94, UE5.8.2. Source70 reduction is not by itself runtime qualification.
+Inner basepass~3.48ms, shadowdepth~2.76, prepass1.61-1.77; water translucency~0.03ms.
+Do not assume water is the main cost. RenderThreadTime near0.0003ms is anomalous;
+retain raw values but do not claim render CPU pass. Not90Hz, packaged or headset proof.
+
+Actual moving images: taxi85frames~2.93fps; wide orbit118frames~4.09fps. MP4s retain
+observed request intervals without interpolation, full decode passed. Direct viewport
+2038x788/FOV90; CSV systemresolution1920x1080 is not viewport-size proof. Selected12
+native frames across taxi/close/wide orbit actually viewed; not all playback judged.
+N70-V1..V5 remain: repeated beds/coarse lips, plain walls, roots/bare rim, abrupt submerged
+profile, unfinished beach/jetty/camp/light. Sparse captures do not qualify shimmer/LODs.
+Initial highres taxi stalled and yielded4frames; first direct capture omitted required
+captureTransform and was cancelled/restored; fixed client passes observed transform.
+Initial orbit cropped coast; revised300m radius/265m altitude includes whole silhouette.
+Targeted window capture included an old firewall prompt and was not used for scene
+evidence; no permission changed. Do not repeat these failed capture methods.
+
+Controls:gates/mcp/aaa04-art70-runtime-1; retained helper:
+artifacts/islands/island_02/native-art70-review-v001. Owned ART70_REVIEW_ dispatcher
+supports INSPECT/COST/MOTION_TAXI_STREAM/MOTION_ORBIT_STREAM/STATUS/CANCEL. Study OPEN
+required. Exact world/packages pinned; version and adapt scope for intended new art.
+All callbacks terminal/restored; STUDY_CLOSE restored canonical world. Official editor
+CLOSE receipt and clean exit confirmed despite transport ReadError during server exit.
+Final Unreal/Blender process and8000/9876 listener inventory EMPTY. No live handle.
+Source70, six saved70packages, canonical sources/map, public selectors and seven unrelated
+tracked edits exact. NoC++/BP changed. protected-final.json owns checks;
+checkpoint-head-verified.json owns scoped Git/LFS proof. Public package remains
+lagoon-ripples1-1. Full AAA environment and playable delivery are unfinished.
+
+**Retained checkpoint / AAA-03: source47/native30 retain saved native art70.**
 Continued afa4aecd2e4d0b57127630f3b1f60851ef09f36b (PROGRESS). Source70 corrects
 normal storage in69, and the reduced terrain has now been imported, reviewed, checked
 against source, and saved in a separate native art map. This is retained art progress;
 NI-AAA remains ACTIVE. Tree replacement COMPLETE:589 replaced +233 retained =822plants.
 [Actual views, defects, checks and resume operations](../audits/new-island/2026-09-18-angular-limestone-native-revision/README.md).
 
-**Next action:** continue from the saved70 native map rather than repeating IMPORT/APPLY
+**Prior next action (runtime review now completed above):** continue from the saved70 native map rather than repeating IMPORT/APPLY
 or correspondence on unchanged terrain. Read70/study-runtime.py and study-manifest.json.
 Use a fresh sole Unreal owner/serial official MCP to OPEN the study, inspect moving
 lagoon/arch views and measure its actual cost. Then prioritize coherent water/shore,

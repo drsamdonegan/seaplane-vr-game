@@ -1,0 +1,46 @@
+{
+  "map": "/Game/SeaplaneVR/Islands/Island02/CliffContinuous_V69Trial/L_Island02Art70",
+  "map_sha256": "fba19a3e2b012f94d080521977f322de4d4ebd06be746e385e1df88ef14a80a0",
+  "cost_views": [
+    "whole_island",
+    "arch_passage",
+    "jetty_float_height",
+    "inner_wall",
+    "inner_wall",
+    "jetty_float_height",
+    "arch_passage",
+    "whole_island"
+  ],
+  "warmup_seconds": 4,
+  "capture_frames": 300,
+  "cost_watchdog_seconds": 240,
+  "motion_warmup_seconds": 4,
+  "motion_travel_seconds": 28,
+  "motion_end_hold_seconds": 2,
+  "motion_capture_interval_seconds": 0.2,
+  "motion_dimensions": [
+    1280,
+    900
+  ],
+  "taxi_start_local_m": [
+    0,
+    8,
+    2.6
+  ],
+  "taxi_end_local_m": [
+    0,
+    191,
+    2.6
+  ],
+  "taxi_pitch_deg": 3,
+  "orbit_center_local_m": [
+    0,
+    163,
+    20
+  ],
+  "orbit_radius_m": 300,
+  "orbit_height_m": 265,
+  "orbit_start_deg": -110,
+  "scope": "Monoscopic editor-camera moving visual diagnosis and separate warmed CSV held-view measurements. No pilot input, played physics, package or headset acceptance. No screenshots during cost sampling.",
+  "orbit_framing_reason": "Wide orbit keeps exterior cliff feet and canopy silhouette in the observed 2038x788 viewport; initial radius190/height165 close orbit cropped the coast."
+}

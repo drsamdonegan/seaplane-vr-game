@@ -1,0 +1,2260 @@
+{
+  "result": "ART70_RUNTIME_REVIEW_RETAINED",
+  "previous_head": "05836c61a0213846d67487c0e0ad24bfbb64b7df",
+  "map_sha256": "fba19a3e2b012f94d080521977f322de4d4ebd06be746e385e1df88ef14a80a0",
+  "media": [
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-taxi-3\\viewport-0000.png",
+      "copy": {
+        "path": "docs/audits/new-island/2026-09-18-native-art70-runtime-review/taxi-entrance.png",
+        "bytes": 2403429,
+        "sha256": "1789545872dc9375d9ca77407b6cb779fbcaf0b76f9150a56a299237ff26050a"
+      },
+      "frame_index": 0,
+      "actually_viewed": true
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-taxi-3\\viewport-0042.png",
+      "copy": {
+        "path": "docs/audits/new-island/2026-09-18-native-art70-runtime-review/taxi-lagoon.png",
+        "bytes": 2371819,
+        "sha256": "471e702582c943aedc8564e5a1f8d6030a79ad543b9498f6da92bff72b6b2c29"
+      },
+      "frame_index": 42,
+      "actually_viewed": true
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-taxi-3\\viewport-0084.png",
+      "copy": {
+        "path": "docs/audits/new-island/2026-09-18-native-art70-runtime-review/taxi-jetty.png",
+        "bytes": 2279561,
+        "sha256": "7fd1d800db6e9bc9c9b8f5761bfcd7e55347eb4d1a65d40dcf26b9d9e89fceaa"
+      },
+      "frame_index": 84,
+      "actually_viewed": true
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-taxi-3\\review.mp4",
+      "copy": {
+        "path": "docs/audits/new-island/2026-09-18-native-art70-runtime-review/taxi.mp4",
+        "bytes": 17243795,
+        "sha256": "1d9db8cb00e68687e6236c8fafb8e0f53bd7a5ee21069a81a425e5f7c9097586"
+      },
+      "encoding": {
+        "result": "ACTUAL_FRAME_REVIEW_ENCODED",
+        "source_frames": 85,
+        "resolution": [
+          2038,
+          788
+        ],
+        "request_span_seconds": 28.662041700008558,
+        "average_unique_frames_per_second": 2.9307053865592176,
+        "interval_range_seconds": [
+          0.3183300999808125,
+          0.3793657000060193
+        ],
+        "sha256": "1d9db8cb00e68687e6236c8fafb8e0f53bd7a5ee21069a81a425e5f7c9097586",
+        "bytes": 17243795,
+        "args": [
+          "D:\\SeaplaneVR-Authoring\\new-island\\media-tools\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-f",
+          "concat",
+          "-safe",
+          "0",
+          "-i",
+          "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-taxi-3\\review.ffconcat",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-an",
+          "-movflags",
+          "+faststart",
+          "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-taxi-3\\review.mp4"
+        ],
+        "scope": "Camera movement, sparse actual native images (~3 fps). VFR playback follows request intervals with encoder timebase rounding; final image held once. No generated/interpolated frames, smooth-motion/LOD/90Hz/headset/played-flight acceptance or performance measurement."
+      },
+      "decode_verified": true,
+      "all_playback_visually_judged": false
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-orbit-2\\viewport-0000.png",
+      "copy": {
+        "path": "docs/audits/new-island/2026-09-18-native-art70-runtime-review/orbit-front.png",
+        "bytes": 1513007,
+        "sha256": "5fc0bc41251d092541b932aae17d8bf77eb3de22e378b55104454f73c389b95a"
+      },
+      "frame_index": 0,
+      "actually_viewed": true
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-orbit-2\\viewport-0090.png",
+      "copy": {
+        "path": "docs/audits/new-island/2026-09-18-native-art70-runtime-review/orbit-back.png",
+        "bytes": 1447038,
+        "sha256": "f455a69c05ea56e9516a958c600c3b643a6e55365f09516c28f2132d0fc0dd3b"
+      },
+      "frame_index": 90,
+      "actually_viewed": true
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-orbit-2\\viewport-0060.png",
+      "copy": {
+        "path": "docs/audits/new-island/2026-09-18-native-art70-runtime-review/orbit-arch.png",
+        "bytes": 1405962,
+        "sha256": "b3aec18a65e7965ea0f72f0d159fca54b0461186646d5bfbc46106958a607db3"
+      },
+      "frame_index": 60,
+      "actually_viewed": true
+    },
+    {
+      "source": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-orbit-2\\review.mp4",
+      "copy": {
+        "path": "docs/audits/new-island/2026-09-18-native-art70-runtime-review/orbit.mp4",
+        "bytes": 13684770,
+        "sha256": "2a55383f2b2d6f1707b9aa7af6e08c3ddc2bcb6f9cd9c367b0059f3d103b2377"
+      },
+      "encoding": {
+        "result": "ACTUAL_FRAME_REVIEW_ENCODED",
+        "source_frames": 118,
+        "resolution": [
+          2038,
+          788
+        ],
+        "request_span_seconds": 28.638043400016613,
+        "average_unique_frames_per_second": 4.0854746382545155,
+        "interval_range_seconds": [
+          0.22121870002592914,
+          0.2882245999935549
+        ],
+        "sha256": "2a55383f2b2d6f1707b9aa7af6e08c3ddc2bcb6f9cd9c367b0059f3d103b2377",
+        "bytes": 13684770,
+        "args": [
+          "D:\\SeaplaneVR-Authoring\\new-island\\media-tools\\ffmpeg-win-x86_64-v7.1.exe",
+          "-hide_banner",
+          "-f",
+          "concat",
+          "-safe",
+          "0",
+          "-i",
+          "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-orbit-2\\review.ffconcat",
+          "-fps_mode",
+          "vfr",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "fast",
+          "-crf",
+          "18",
+          "-pix_fmt",
+          "yuv420p",
+          "-an",
+          "-movflags",
+          "+faststart",
+          "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa04-art70-motion-orbit-2\\review.mp4"
+        ],
+        "scope": "Camera movement, sparse actual native images (~3 fps). VFR playback follows request intervals with encoder timebase rounding; final image held once. No generated/interpolated frames, smooth-motion/LOD/90Hz/headset/played-flight acceptance or performance measurement."
+      },
+      "decode_verified": true,
+      "all_playback_visually_judged": false
+    }
+  ],
+  "raw": {
+    "path": "docs/audits/new-island/2026-09-18-native-art70-runtime-review/raw.zip",
+    "bytes": 623981559,
+    "sha256": "f08eb6f0418d6c407166ea8ebfddb8c6cb4ed25a79827292f9935703fa14a24b"
+  },
+  "raw_members": [
+    {
+      "name": "native/aaa04-art70-cost-1/aaa04-art70-cost-1-0.csv",
+      "bytes": 452031,
+      "sha256": "5ee256e521baf92150ebdeb3f193fe70bc36b9a35ab4d90fe8326f2bad5c3d7b"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/aaa04-art70-cost-1-1.csv",
+      "bytes": 452639,
+      "sha256": "7fe4d77e76ce4e4a77665086b5ed72c1b981cf81096b3c51c4ec87f2f67a319d"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/aaa04-art70-cost-1-2.csv",
+      "bytes": 456178,
+      "sha256": "858608134f4453d5714e30fb785b5bf8c56b1fde8e796569e9447e398d722656"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/aaa04-art70-cost-1-3.csv",
+      "bytes": 452282,
+      "sha256": "8ecc6ad1095cacf9bf1d1e58538bc6536118768ecc2786567b14bfb8dd936ede"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/aaa04-art70-cost-1-4.csv",
+      "bytes": 450763,
+      "sha256": "996cf3887b0368e8d353628347cddd8f26863fcefdb00c4b1dd05474190ffcca"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/aaa04-art70-cost-1-5.csv",
+      "bytes": 455158,
+      "sha256": "5706530784cacde9b34e8799bbe830a9a61839022fc9d95e550a094b8ce012a4"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/aaa04-art70-cost-1-6.csv",
+      "bytes": 452762,
+      "sha256": "1222fdd60c083080cb3b00eb051f6c121e15b8dddd04b73647570cfc0d65d175"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/aaa04-art70-cost-1-7.csv",
+      "bytes": 452468,
+      "sha256": "90f0a222448623aa41b037203328197077c218d2580c3af6cfc043ba2defd570"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/config.json",
+      "bytes": 1145,
+      "sha256": "0e55bf23e3c8ee5dba5608f568d84fa714d8489f6855296a047acf2d7316ebca"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/executed-helper.py",
+      "bytes": 10595,
+      "sha256": "7f74f6a4ec3f142c6d40ebac1fa130cc885cc78b020d533a5c4f49e0bdad0110"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/progress.json",
+      "bytes": 126,
+      "sha256": "808f2ff3c79dca3d636e39bbacc1c07aa3b5a97bc0bc00198ec6cc0ad3b76fc3"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/result.json",
+      "bytes": 2162333,
+      "sha256": "9cb07a8b1401a5e99c2d34147d95d2d76e2f94c9e12cb6fcab82ce09f500ada7"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/world-after.json.gz",
+      "bytes": 2030802,
+      "sha256": "77d0aff0741fcbffea1a23f48a7c7827d20074e231799a6c7e95d5c64846ff0c"
+    },
+    {
+      "name": "native/aaa04-art70-cost-1/world-before.json.gz",
+      "bytes": 2030802,
+      "sha256": "2b2bce3f3ef5d4041444eb2e382a75ff0a6c793e0dcbc61a38f2d4b9ebf23563"
+    },
+    {
+      "name": "native/aaa04-art70-inspect-1/config.json",
+      "bytes": 1145,
+      "sha256": "0e55bf23e3c8ee5dba5608f568d84fa714d8489f6855296a047acf2d7316ebca"
+    },
+    {
+      "name": "native/aaa04-art70-inspect-1/executed-helper.py",
+      "bytes": 10595,
+      "sha256": "7f74f6a4ec3f142c6d40ebac1fa130cc885cc78b020d533a5c4f49e0bdad0110"
+    },
+    {
+      "name": "native/aaa04-art70-inspect-1/result.json",
+      "bytes": 1897,
+      "sha256": "9116718b8ac5738939bfff558fa2b4b4f6c6815819396f07bd3f508264b1a39a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/capture-request.json",
+      "bytes": 349,
+      "sha256": "95b17d89174eea1497f0a134398d69f501c58ee163e429acd733244f32a7c833"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/config.json",
+      "bytes": 1145,
+      "sha256": "0e55bf23e3c8ee5dba5608f568d84fa714d8489f6855296a047acf2d7316ebca"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/executed-helper.py",
+      "bytes": 10696,
+      "sha256": "e956e2a9074ceea08be569a8d17548b592332bd52d13c9ab11ed5a8790625603"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/progress.json",
+      "bytes": 128,
+      "sha256": "3807a82a30adfc241d184333467b9307ece5ba1381a50b88a3883079bd5bbd69"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/result.json",
+      "bytes": 617584,
+      "sha256": "be62bc7a9176b895fbfd5267eb8cbcbf81611bfdecee25d9f457d541e89314f7"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0000.png",
+      "bytes": 2364258,
+      "sha256": "27612625bedcab787722c62d89a10e06bcab7567bbdf0db69c638f8fb83a15a9"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0001.png",
+      "bytes": 2364144,
+      "sha256": "6803b7df24b9a09f096a39a7ffd4f8a105f76c024ce917c2bdd8d5c338cb432e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0002.png",
+      "bytes": 2359547,
+      "sha256": "82ffa72aaeb96975995cbf2411c2073972b2ccee0680a01bc0a1b0480942e35c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0003.png",
+      "bytes": 2352280,
+      "sha256": "5637b5d48aa98b70b2b1d7255eed970b0212e006b88a7ae198042fb7f1478eed"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0004.png",
+      "bytes": 2354676,
+      "sha256": "9d430a7400825dbd9d4c6312f3a0488a0d22d144727c441cc22aec89cc083154"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0005.png",
+      "bytes": 2359979,
+      "sha256": "f5925859cceb75f54e20e5ef2d66bcb033c669c4d76ba9eb5a82a34ba5c9414e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0006.png",
+      "bytes": 2367195,
+      "sha256": "96d6f8380082707424bafcaaf582e6e99b65e5c59521586b176698a34fd44247"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0007.png",
+      "bytes": 2382353,
+      "sha256": "9bbca4b69ad4ba70a3cf6cfeff56cb801d9f2454d75fca6ec52b2430361342e8"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0008.png",
+      "bytes": 2400952,
+      "sha256": "7f872a0615193bb0fc5fe210cb99ce7a67fe2bae44e11e08bb9568bcc5644280"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0009.png",
+      "bytes": 2413649,
+      "sha256": "fb70ec67439dca61d63c547506e06a23a045b0ac562eafa7f6090524c4972d27"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0010.png",
+      "bytes": 2429582,
+      "sha256": "b5e4f5180173695be7cbed2f811b0e420e7857b8912749c7d211e048b976316e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0011.png",
+      "bytes": 2446229,
+      "sha256": "95c8214e130c4793784a0fd165fe679554af6ae39daa412f5507d28f83045ce6"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0012.png",
+      "bytes": 2455167,
+      "sha256": "56f532abb55de349770c6d148c8fcb663d718cabf7f85b914dabba9f907860bc"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0013.png",
+      "bytes": 2457839,
+      "sha256": "c8b7806fd8bdff8e49c8e1bad662f65dbb90a665eea7fb322e1212338839dcd0"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0014.png",
+      "bytes": 2451778,
+      "sha256": "dd404afd98ac9edb7c859508f5d6cc0b8fea1b9c34ba5f328cfe7c7b5a38bf85"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0015.png",
+      "bytes": 2447750,
+      "sha256": "cf97dc15640a6b80e9f4ca78133d81aff6802d471ca7a0e1281480173ddbd448"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0016.png",
+      "bytes": 2420072,
+      "sha256": "f4be710ff7efe19d251f90e0bb5397dc9c73ed83a8c892b73ea086a852326df2"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0017.png",
+      "bytes": 2374988,
+      "sha256": "c172136238f89608b025feaba2876e4a32520cc767c85a4aabebf3961e73a0cb"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0018.png",
+      "bytes": 2335514,
+      "sha256": "9d6ec54a690475a45352f8377913665cb6c1983129dc90f5142a3aa40597f863"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0019.png",
+      "bytes": 2309487,
+      "sha256": "dbfcdfa1d5c93aecbd06fffea0e4d50655050b7105130d5768cbd4534954219d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0020.png",
+      "bytes": 2298226,
+      "sha256": "348a5d8c80fec5190b27562460dd52368b56404ac20d1c9bc07a7009db8788ec"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0021.png",
+      "bytes": 2302026,
+      "sha256": "532c18283890c4befeb3afcf597ed51f26994b464171b03baae57ade42abe697"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0022.png",
+      "bytes": 2298844,
+      "sha256": "be0625809f9b10107cefc991f1f14f2011d1e6bdb3fec3277719e2d659ab9b06"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0023.png",
+      "bytes": 2294750,
+      "sha256": "f25fd4bae9b5f9a819d082f32220506ccf4e9f2a44b675f9a377d8e13ed41bdd"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0024.png",
+      "bytes": 2288632,
+      "sha256": "ef6d3153c3981d5736cecebdf702fc72f3c22c88eb9ea2292c21488564662fbe"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0025.png",
+      "bytes": 2280900,
+      "sha256": "cd6c7567c3663ba6203c67b9c1fea4c24b04446ac1241b02d8bbe5b2a0da43bc"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0026.png",
+      "bytes": 2279939,
+      "sha256": "aeec049095bcc43c80e1da9c0a5b2f0e6369f46915a0b25dfb7a88e48ee75876"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0027.png",
+      "bytes": 2279552,
+      "sha256": "c6fa740488be274208a5e6753d0e66327358637c2d56a948bfaf94d70dcbebc3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0028.png",
+      "bytes": 2281167,
+      "sha256": "4c64b2fc089e3c7a103f4f25b16a56f2f9e7c39c3f9c4db7d071bf1cf4b95c6b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0029.png",
+      "bytes": 2292358,
+      "sha256": "5fd45205e273dee2ec03a76ff0c5cfc6a3a3d8dee2cec9f6333faaed0f147980"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0030.png",
+      "bytes": 2304781,
+      "sha256": "b6749688d887323a953d861bffcb1a333da96a586ee73ab94062065aa00f858d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0031.png",
+      "bytes": 2328865,
+      "sha256": "fa287bb2c9e0239cc8d80b08becb3ddeb6eab70e02fa55ce9f6f94697c48e4f4"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0032.png",
+      "bytes": 2359970,
+      "sha256": "3a825a5d1d9d1e3cdae8ad387af92df3a41072b32fb42331ca9ddaec57f64705"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0033.png",
+      "bytes": 2395392,
+      "sha256": "29a63a704654e1811993c86482d13d6d783c69ad128d93bc459ec14597251b58"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0034.png",
+      "bytes": 2422802,
+      "sha256": "82220f0a41f925100966c35a37e7661aee6143220431bb95c2cf9a7524431ad8"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0035.png",
+      "bytes": 2444696,
+      "sha256": "6af95091d51930d4156eeeac7d3b3cdec41066b19726e165270920fc6a0c68ec"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0036.png",
+      "bytes": 2450531,
+      "sha256": "51113bfcedaf6a5e662ff128e430396f54f5d1c23d8673c380b0903f7e5f0734"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0037.png",
+      "bytes": 2457915,
+      "sha256": "a516979426c94c2c4149bd9017d95aaab41ab4508d9f4b1bf9468654417d1bc7"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0038.png",
+      "bytes": 2440222,
+      "sha256": "322899f9a185ad8a696a8eab6fa52a27471f3432d3a8cfb8dc43c6a78f7311f8"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0039.png",
+      "bytes": 2407749,
+      "sha256": "263dfcc2b695c4ca3c6609e29014bf550fd2d8ab874b851c6391d76266fa228c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0040.png",
+      "bytes": 2371095,
+      "sha256": "b82b2cbddc8c717bb5f9b820368e4abec753cc6479c4ea33350f5f73a5bff00e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0041.png",
+      "bytes": 2339252,
+      "sha256": "9f7d5e05483db6fb01b33e7a80b75d8402c4fc3c28fb26ec4cd840add3401d40"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0042.png",
+      "bytes": 2312615,
+      "sha256": "49ea159f48efd119c4e5113628168caf7aa2e666b81e820fe1988eec89f053da"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0043.png",
+      "bytes": 2297232,
+      "sha256": "bef778456cfa53e71185184f1492a192a1f697cb056a1e916d34b97e9d0bf285"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0044.png",
+      "bytes": 2281841,
+      "sha256": "7141372cce2836649f73384ffb06b24cfec93ddb4d23b92d791d641037723ddb"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0045.png",
+      "bytes": 2262651,
+      "sha256": "c4dadfa2e4272602c50cc08b035d3d4f1e1c7bd2977bd0120bccb9613fd03dfb"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0046.png",
+      "bytes": 2252864,
+      "sha256": "1a1c095667f55bdeaa4d50e76dd27705243a7cad73c84fbfb8160942ab0d1ae7"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0047.png",
+      "bytes": 2247326,
+      "sha256": "c671eb2c7ba32210498dd89f961f2fc8ea5e9bfdd4c85d361161c5d63f4994a6"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0048.png",
+      "bytes": 2235303,
+      "sha256": "ad39fdf70d9cd66458effc4d3375cbcf7836a28bebd6968cd3cbc22d034b3cfa"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0049.png",
+      "bytes": 2227707,
+      "sha256": "7ef55adc651d9297936b384ca31a509d3930bcc8b88123ea8a20058b0a9d651b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0050.png",
+      "bytes": 2218742,
+      "sha256": "99498f04acc0a024250749d9d6fb0867b21f893c1871425894eb6d498a5a90f5"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0051.png",
+      "bytes": 2215421,
+      "sha256": "0063020a47fe133416711b70414129d70d1543080854eca6ad619e0e33f5898a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0052.png",
+      "bytes": 2211297,
+      "sha256": "d0d1cccd1426256b69c2996ec2e706a652f52d51ecf42d33e27723f15dc02b01"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0053.png",
+      "bytes": 2215817,
+      "sha256": "952e65ac40ae6a637f8b83c0efc855289f32e5a431331665585afb66797d328e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0054.png",
+      "bytes": 2222190,
+      "sha256": "2648c0642e5fbd331c68648fac0671561d7ec1303438f14a3350bdb8c26ca27b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0055.png",
+      "bytes": 2239054,
+      "sha256": "bb79d407583d9a05b83544ab329c00c8857e6e9cacc06105c694324edf975502"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0056.png",
+      "bytes": 2247420,
+      "sha256": "a3cd5bcdd0b25360a2a380ce8e6f0fc0e2a14d81c1058e3af8326a8df286bf96"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0057.png",
+      "bytes": 2256328,
+      "sha256": "12e1b26d6594f297e52a894274ed6cb2be1c16755f0edc5cbb0734f7093bea0d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0058.png",
+      "bytes": 2270493,
+      "sha256": "c04585c778bc4184a4d9c94dc5bc6f9af5b45107c6eabae7c3bc033334eb99b3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0059.png",
+      "bytes": 2279031,
+      "sha256": "73ccfe226f725f564e8983422f5e50a3f28754150a0fea10baa598d194a5c508"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0060.png",
+      "bytes": 2289552,
+      "sha256": "62fadc5c3256f6a55ddad577606c085f21f8cbf4c0354985cacaf4af245f8cee"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0061.png",
+      "bytes": 2298166,
+      "sha256": "ef0907dbec07a5c624b198adffc0ec4ae0503ec7575e584efc37e4982ed8c6b5"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0062.png",
+      "bytes": 2307707,
+      "sha256": "7ee121f2ede30d6f7ab9c405559397000d408d268f5707bf7a0e532158c3e42c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0063.png",
+      "bytes": 2316777,
+      "sha256": "8d4f08c6b9bd2537a8215a41ed7604a7fb3f34d0ea4459d2c28d859d9ea25dae"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0064.png",
+      "bytes": 2329940,
+      "sha256": "01614b85c7b8a1bde27263d678ec911fd518c209ea46e2a32c7c07d00b603d5f"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0065.png",
+      "bytes": 2353118,
+      "sha256": "c1795f8240f21eb9dbdeef7b19c4428a051bdc40b69417ca98068dffdeae85bd"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0066.png",
+      "bytes": 2375590,
+      "sha256": "37c397b3e2924f47348ce3212d00ffebede71d6b0744fb9dee2178baaf0318bd"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0067.png",
+      "bytes": 2400155,
+      "sha256": "c2fe7c0946380c72991a0a6f7cf5f25ce0387df422020d58cc5049bfedc3c509"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0068.png",
+      "bytes": 2407393,
+      "sha256": "8f1541365a8dc9008c9ffbd9ae4d856842fab0a089bf6e1821e5a49ae5cdda9a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0069.png",
+      "bytes": 2421611,
+      "sha256": "0e5d17c023d3dbaa18e38fed0e4b92fe8846283ef368d8474f1cbae119fa4810"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0070.png",
+      "bytes": 2416497,
+      "sha256": "fe8319ed7b6596758301d4262538c3bbe1bbefb41c3c98db670f549a8e951293"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0071.png",
+      "bytes": 2411561,
+      "sha256": "a5fbf6e6db521a1bae55340a9f5c822078d6fe2d900c460b2c612ae49dedea95"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0072.png",
+      "bytes": 2417594,
+      "sha256": "f1af2758b176a37d0abc0f23d62ade8243a048db13c969ded579df9eb06c69bf"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0073.png",
+      "bytes": 2423699,
+      "sha256": "b47649b5acede392922b792e64ba95be5c5572fe61380e964b818e2f5c70e600"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0074.png",
+      "bytes": 2429659,
+      "sha256": "6fe33c1f79842a0e3b96d4c2944448b31921d9380b67bf82a485e6f5f6d0928c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0075.png",
+      "bytes": 2429609,
+      "sha256": "170db1f12e12968fd917b22d98cca81a663ab6a472c78bada9d163641690e018"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0076.png",
+      "bytes": 2424087,
+      "sha256": "e8ff4d0e84fa585bb7598a8fc1b2ed04278e4c092faf46225f355d42eb4103b3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0077.png",
+      "bytes": 2419745,
+      "sha256": "05604b09343009471cb415723c2a84ed8e902b2846f95a8f9b98888930d2c30e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0078.png",
+      "bytes": 2416167,
+      "sha256": "a3152a25b8f0df4356882b685a22c27147be7a6117708764aaa3639a04178849"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0079.png",
+      "bytes": 2403400,
+      "sha256": "1e3d42cadc1b1c2594fb858756bd3aa0d286360e1a960455d05df20b7b47a4cb"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0080.png",
+      "bytes": 2384023,
+      "sha256": "5bbd8990ca3a1cbca992f4f01033e998d909a0fa923e9efd610a3206fc41d695"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0081.png",
+      "bytes": 2361989,
+      "sha256": "3cadb859c8c93caf0c98894c2426bb92546aa149b8692158e55fd159f66d84fe"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0082.png",
+      "bytes": 2335847,
+      "sha256": "e073478a03dd3c0f7257b2464e9793035e4751e96ebd3449f912ee8aa4dfc357"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0083.png",
+      "bytes": 2325161,
+      "sha256": "8536dc9811b1a706db83ffc9ae7b6e4a3b343e58beb68cefcbf46785d56b1398"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0084.png",
+      "bytes": 2327891,
+      "sha256": "d960c397fb8e355228c0aa3e2034f63b2e290ec1b084c46aa144b08ce9dad78d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0085.png",
+      "bytes": 2335111,
+      "sha256": "e1ef3a6d81e56f3e7d6aa85fa15680bb2be95b83799cd45b4757ab6b53ef7639"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0086.png",
+      "bytes": 2348548,
+      "sha256": "cf9d8c0e2e4b34e616b7eb3fdef2713e3ed1214c3576c06684110f0eddda11ea"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0087.png",
+      "bytes": 2355877,
+      "sha256": "38746f8932601831dd4063e319f58395c5a3d830955c098050cfd717e8df0fa3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0088.png",
+      "bytes": 2362633,
+      "sha256": "4fbc9ada7498f1f5a58a93bba63868d1696295d78b8c51c5b2249bf92cb114ae"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0089.png",
+      "bytes": 2362990,
+      "sha256": "a4f735aaa72d971e5242a8bc6e671d9354ec0b417d56e5ea2d1257072c95e70c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-0090.png",
+      "bytes": 2363795,
+      "sha256": "525470e10a56a28f646f4aeed81bc96711e1bec839cdc09a745a25a45169e634"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/viewport-frames.json",
+      "bytes": 69149,
+      "sha256": "2a617bc060fa0b2a1026829e50b443755def32e0ded7343215e4f901a0f5ceec"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/world-after.json.gz",
+      "bytes": 2030802,
+      "sha256": "a350ed7e50500f3dd2e6eb86674b695c2a3ad244e730dbc74dfc1b90d1d765fa"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-1/world-before.json.gz",
+      "bytes": 2030802,
+      "sha256": "9b5361dec45ec611c18a2f47bc64e66629043ed8cf84349d4270dd203102b0fb"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/capture-request.json",
+      "bytes": 349,
+      "sha256": "95b17d89174eea1497f0a134398d69f501c58ee163e429acd733244f32a7c833"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/config.json",
+      "bytes": 1328,
+      "sha256": "6a1bb745c9947af24de5750a977c7739982ca51868d9262460ecb1602c6e720c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/decode.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/encode.log",
+      "bytes": 3863,
+      "sha256": "bacd76f1f5d1b743adaec3e1612c14872993aea403d7c9d2a3622c91a053c64e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/encoding.json",
+      "bytes": 1276,
+      "sha256": "993d5f7252849c58ec86b865e64459c187812571e4e3c581dc81ddc236705f72"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/executed-helper.py",
+      "bytes": 10696,
+      "sha256": "e956e2a9074ceea08be569a8d17548b592332bd52d13c9ab11ed5a8790625603"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/progress.json",
+      "bytes": 129,
+      "sha256": "9175f8706315ba62902842c9ce3fe17d8e8890113f1c91fc525625050a8af2eb"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/result.json",
+      "bytes": 778772,
+      "sha256": "8c060c3c4e55cf34760da6e6e93113963831d2d3e0db0a58711f4f83200e4f51"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/review.ffconcat",
+      "bytes": 6601,
+      "sha256": "40bb34daea4fda9e1a3767dcc45cf6b364b8a95a1cfd04d41ab805a5bb82bc7f"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0000.png",
+      "bytes": 1513007,
+      "sha256": "5fc0bc41251d092541b932aae17d8bf77eb3de22e378b55104454f73c389b95a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0001.png",
+      "bytes": 1517015,
+      "sha256": "12eabbcd83651eadf8e9ebca5bd3b17d0fff228e85fc5a6f95c0668baebabdd7"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0002.png",
+      "bytes": 1516976,
+      "sha256": "dad007519bfd0fa6d7a88742861efa4569ca81a7857dcc7a6ebbf4ff965d2b99"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0003.png",
+      "bytes": 1514503,
+      "sha256": "dee6057f91b2713c864937a4216936703202482cad9f8e72d27fbae1413d3ad9"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0004.png",
+      "bytes": 1515299,
+      "sha256": "34d6f61c95a41b1538c0bf91b257c155a525ba67b634b535872dc6afe201fed0"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0005.png",
+      "bytes": 1516622,
+      "sha256": "3dc1e99bb16af5580c5bc151a8ccb527356dd9f02419cfc0e51d178a8950c193"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0006.png",
+      "bytes": 1523449,
+      "sha256": "6d952acd755a2c05e76bea67dd16161f18743807bae65b33c04cb62722ca7cf5"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0007.png",
+      "bytes": 1531167,
+      "sha256": "1153ed2f7beb74d8c8408de30ec0efcb698754c58638b8a238a3509276071b4e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0008.png",
+      "bytes": 1541340,
+      "sha256": "eb5ed14c8263eed0ca83962faf74eb439e0cead1b7e608de48120822e4cbbe5f"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0009.png",
+      "bytes": 1557734,
+      "sha256": "b44592307ae2e43e9be66efabb92694fb9b3c52a2a51e166a2bf773f3fa632c6"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0010.png",
+      "bytes": 1582081,
+      "sha256": "0c0749c52d2fa7ab35fb7e0de92beba94083c000de4b78550c33474e464c5481"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0011.png",
+      "bytes": 1608427,
+      "sha256": "acb6d9a3d5128b3254bdf6dd7937ac7322189f5c030022b7a287e3abee8ab4f4"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0012.png",
+      "bytes": 1633286,
+      "sha256": "a6ae676be96cb4eeede89375abbcb54c5c0d6a0a0475292bf72a8309651cd2a3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0013.png",
+      "bytes": 1665338,
+      "sha256": "7a261eb2988f99ef8371d68d5bcf0f2aea78c41d4805789f712271c4ab515764"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0014.png",
+      "bytes": 1698515,
+      "sha256": "d096b8909ee0513fe5a764ff80fcf03224d4c622137acb9c9b0a6010172d3c1c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0015.png",
+      "bytes": 1724903,
+      "sha256": "cce281e91ca030641eff8fb0182dd6203010bcd7e4bbe555c3b2a44f26f541ce"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0016.png",
+      "bytes": 1740918,
+      "sha256": "0b2bde8f7c4cfd15c8b05c1b97f757d460171608aa8dcfc3fc090ed1371077d5"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0017.png",
+      "bytes": 1756750,
+      "sha256": "ca98f2b926fd08652f836f8d80cd7270ae7e17f6de2db4dd2349fb37a2f608c1"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0018.png",
+      "bytes": 1761364,
+      "sha256": "512bb07caa0cee8b755c767e4f7edf04d3480d517f56d4ec51c0e22a52c7fd27"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0019.png",
+      "bytes": 1755203,
+      "sha256": "0fc787d504ccdb10ed577b0ac74a3593665af287a29ec89df4f0a81491008855"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0020.png",
+      "bytes": 1743508,
+      "sha256": "2acd2850c41536d5e93b818e83483c103f9c370953a208a3792afaf3d457e225"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0021.png",
+      "bytes": 1721817,
+      "sha256": "2fbdfbb3d633979f2b41ca8500179ab09d9c6c47c0c75678dfdd30c9f56da17c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0022.png",
+      "bytes": 1686392,
+      "sha256": "8f6f5524ba40b2cd6c3ec412c4102f109def43b9fb8ce05970209a14c3f4a852"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0023.png",
+      "bytes": 1659077,
+      "sha256": "544ce4b28aeabd51fe4da189c405ffebcfa81fd5738dc40fa32ffb97ea9dc153"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0024.png",
+      "bytes": 1615539,
+      "sha256": "185cb2ae21576a30d12a77b4f71d8dae13a3a7c5b38fee4575f9c46c18434516"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0025.png",
+      "bytes": 1587167,
+      "sha256": "9447a3d3562eb31bdd27d80cae35e8509597a96df8dc57233b890397b73a1b33"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0026.png",
+      "bytes": 1554114,
+      "sha256": "5c858eb24680c30cc214a2428b7cbb5d1e5dcc3ff44b61476d72dea7696939c5"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0027.png",
+      "bytes": 1522109,
+      "sha256": "d2469afabaf1c2de42f4f6bb424e8204131bb3e837928a36fe870fe71f8e1bad"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0028.png",
+      "bytes": 1502158,
+      "sha256": "b7f7bd5b7cffed8f8f913b949cd96e6066997ce79e1b7d20c91d33d529bc66bd"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0029.png",
+      "bytes": 1489335,
+      "sha256": "e37beff5c15bafd0dba9e150ca0bbd6f9dfb25a3ad1418b66078290d1c04b5c6"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0030.png",
+      "bytes": 1485083,
+      "sha256": "1f247192c7f072373852f16a53e0bce8621acd3c0e635cd05256c4eb77fc101b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0031.png",
+      "bytes": 1481629,
+      "sha256": "f13857425a6d7cdcf213d9482f23701b677fe2ff59ddf7de1140396dd48955fb"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0032.png",
+      "bytes": 1479405,
+      "sha256": "a7cde94b9059e215a66a52033e713e1f3be3e301a997d872eba4c82677fe9b43"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0033.png",
+      "bytes": 1488388,
+      "sha256": "cae6b45d922532fac4dcdfe2841e60da029a3100d3f139d33ab05360e33f6667"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0034.png",
+      "bytes": 1502158,
+      "sha256": "bfe1d0fd9931d7ad60975ead05a8aeffa943bd03cd22793a9acd8726f82af0e3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0035.png",
+      "bytes": 1513054,
+      "sha256": "25f4deb8a1c6ea59f5ddd64ea81eb0d25a334e455c588ca107dbd31b6b1482ee"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0036.png",
+      "bytes": 1531050,
+      "sha256": "4b872e68407676d06266b722b8f1eb3021aac0c1241df6f56e803140a19b8b9d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0037.png",
+      "bytes": 1555340,
+      "sha256": "471a1e3181f8c34fb45343db33d9c42e94be4f61d4b59701791e5a515cda777e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0038.png",
+      "bytes": 1582779,
+      "sha256": "1ff216beccb40ddc82ac39d24a781a5c40ca5c313060a9d95b42c26f7dc1a877"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0039.png",
+      "bytes": 1608546,
+      "sha256": "bb2d77fd6b69f0604805de0f0454b9fa09e01c7b22342bb218a6c5b47a51a09c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0040.png",
+      "bytes": 1641265,
+      "sha256": "7fd72c50b63ba090bb820ff7b33e11a20f13ad5d80d455c7ab9857b1adaaaa42"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0041.png",
+      "bytes": 1667235,
+      "sha256": "9c7fad261f8364d03277f10eb9ab5eee60a2b463da23f9d6490fed58f8644e95"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0042.png",
+      "bytes": 1686803,
+      "sha256": "e7ac824b3d1978133756dd374aebd28bf9a39e41a0e0b11fa708bc11de400127"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0043.png",
+      "bytes": 1701100,
+      "sha256": "eda4f126a3b89c3be1f29e523f667ab6e84b9048361d50941f70f0a3cebd1e91"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0044.png",
+      "bytes": 1701556,
+      "sha256": "d0b1b82fdceb0545eeefeda1874e2e3839dd9dabe8948bca905bafa2b58e7a02"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0045.png",
+      "bytes": 1687793,
+      "sha256": "5f1ab823edd2152aafb94aa46d7b01b3e2bf11c6c77886e55d3173ec17997ea9"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0046.png",
+      "bytes": 1673779,
+      "sha256": "4d9b111c5bbd481da1b1d257d9e70c6059ad38a6e1d1d4b6db5526977ea9e59d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0047.png",
+      "bytes": 1654325,
+      "sha256": "8e03d5c9f77e100389486e937c19d2522c4ce12bbf7d9ba3130387f96fe509f1"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0048.png",
+      "bytes": 1621710,
+      "sha256": "36d436cd73c9d85318fc81d62bf2a4010f36bd57cab14b6a0259f635b163da61"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0049.png",
+      "bytes": 1584480,
+      "sha256": "73b8e43bc75457dfb00220af359f2c99e37a2b5964a20f4cec9ed8579c37aa36"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0050.png",
+      "bytes": 1547538,
+      "sha256": "0494cc72652dee3bc9ef2db7e8fe5ce81accdc93fb16879ea41ca7fed9b5671b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0051.png",
+      "bytes": 1512738,
+      "sha256": "15314b35537b9b426ce604b4af9639665677a1fe135f9e153599a75ed865964a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0052.png",
+      "bytes": 1484180,
+      "sha256": "5220490c460348485bdedc3bc469376b14ff699dba8cdb6caff86581e377ec09"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0053.png",
+      "bytes": 1454159,
+      "sha256": "943cd4ce7d536787ba695168d27f6ec2675cc65f82f99ef87b1f027d4877584e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0054.png",
+      "bytes": 1437393,
+      "sha256": "d1ad59bb51df2c69acaa25d8fab918d75de61c0dea6c8aa671578acc8703769f"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0055.png",
+      "bytes": 1421175,
+      "sha256": "13fe4a43fafeb0c1723a0b1af23accb02226128087bc0a3c8bf5fb4015591752"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0056.png",
+      "bytes": 1416733,
+      "sha256": "2021887e93fe4f41a625e9a28fa8f8b492d3f3417f12656ac55525730bf60bba"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0057.png",
+      "bytes": 1408530,
+      "sha256": "d55ed58be726f485acaa7ae17cc7c097bf952aae2d100edb1f705d1bd1efe259"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0058.png",
+      "bytes": 1406156,
+      "sha256": "dd724d6d704787988e00a09e94836ff7d2436bc8e59ceb496cd3d09517f24df1"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0059.png",
+      "bytes": 1405791,
+      "sha256": "c20bbe25b4d72b5dc134423d8d79b259a49c7b1eff795b965ca77fa8b8e5e3f9"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0060.png",
+      "bytes": 1405962,
+      "sha256": "b3aec18a65e7965ea0f72f0d159fca54b0461186646d5bfbc46106958a607db3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0061.png",
+      "bytes": 1405098,
+      "sha256": "abaac8edb3148da588f93ef6731cb7250436568d46360cdf957426a3e1edcd0c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0062.png",
+      "bytes": 1400960,
+      "sha256": "29d2651ccc19d5b6590f116ea1cf62da1b526752086814766beead77efe49a5f"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0063.png",
+      "bytes": 1401826,
+      "sha256": "6535a993fef273e694ed5b45eacf6afa9c499ee8d1c8186bab069245a5116a40"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0064.png",
+      "bytes": 1402255,
+      "sha256": "e80a97dd6709d08207d7479f61941c5b433a16993806f955f3e00ab847f8d180"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0065.png",
+      "bytes": 1404429,
+      "sha256": "2a066cfb5667ae29da2cbe9cbadf8fbddf3d5c2fbabc032c3183aba753bdb7cd"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0066.png",
+      "bytes": 1406883,
+      "sha256": "40ab0f01986c47d55950d1026addc728f3e05ea07d750bbd7d0828cc6d00b739"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0067.png",
+      "bytes": 1412056,
+      "sha256": "62e54cbee6ccc65b1f7d3049f43792c2c1642c9b9bc3c05e5427a66039d08e12"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0068.png",
+      "bytes": 1421882,
+      "sha256": "f223ff6c6bf886a1320e51d229ffbedbe82779bdc8563c8003f034a0432615b7"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0069.png",
+      "bytes": 1427556,
+      "sha256": "f3c01fd26494a772f85161d972cc7a4b134c9339fbdf9e448d596f2ca9581dd4"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0070.png",
+      "bytes": 1431574,
+      "sha256": "759ca2341f097875bf9090f0205a3547eb287442279f9800ca7bb517c3d009c6"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0071.png",
+      "bytes": 1436594,
+      "sha256": "f032c1d0e3f721bb56d197cba57dfdff4ffbb14825626eefaf9a04bb9b869143"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0072.png",
+      "bytes": 1436402,
+      "sha256": "3815fcf0d7fa070da403029581602b40cd5094a38c0f82cafa150043fb0ad206"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0073.png",
+      "bytes": 1434603,
+      "sha256": "e14f325d79da1c2ad349f97829eff6483d3806f822ab7ee57fb100b8b8a4d174"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0074.png",
+      "bytes": 1432460,
+      "sha256": "ef528674b102e2895d3d119eddc2ba14db86ee9baa6cb0fcf7e259443beb5245"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0075.png",
+      "bytes": 1434073,
+      "sha256": "2c0d3693c9606d045abacc8d91089d958b8de6700d69e0e80928abc017a9d7f9"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0076.png",
+      "bytes": 1431010,
+      "sha256": "69845df97a22898903661a88fe3efd3870554142643a4ff1a16b5e464f7e187a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0077.png",
+      "bytes": 1430539,
+      "sha256": "831bfc4cb7414f9d73e2e682fd14092f62a4ad6d0d931d954c90a54ec327adfc"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0078.png",
+      "bytes": 1434628,
+      "sha256": "330c3e7b5c4a7bc9aa2c41dc24a4b918c349b9d5c3afbd9fbb1f95018333db82"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0079.png",
+      "bytes": 1436140,
+      "sha256": "c7ac42cc65e841d2cd4009f4e2417303fbb2fa7af2f7f5243751f092004d706c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0080.png",
+      "bytes": 1433907,
+      "sha256": "d98d13e9a4ec0ecff54b04d864328ca3b225ac32f80e7d36c36f79207735fc58"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0081.png",
+      "bytes": 1430592,
+      "sha256": "aaa2477bafbd1a5dee0484044c2e057079fe14a98bf260dae127e07c7d1797de"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0082.png",
+      "bytes": 1435172,
+      "sha256": "7ecdfcf09e9e078c1124ad3b5403e80108b3dadc377f930688ef65645e14cf71"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0083.png",
+      "bytes": 1439330,
+      "sha256": "288a1c1add55483a6c1a2fa60aa7506ba7bef3557a855a608c5992e65d53ea45"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0084.png",
+      "bytes": 1446499,
+      "sha256": "69aecf4ab2c750db47a34428c675aaffff6459b5f87fb870ac898deb40d06621"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0085.png",
+      "bytes": 1449312,
+      "sha256": "d594780d4d24ba91b9f25d8389703aa19feb202ad391a1cf74ca82f0ae7db6c5"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0086.png",
+      "bytes": 1446118,
+      "sha256": "28eff7e189017cd20b8fe418bc7e56065592777202c2bfc32bf563f21636555c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0087.png",
+      "bytes": 1445622,
+      "sha256": "0257a5e0f9967fcae431ac7260d42ea8e43b6a6fa8f17990f2973387fbe1764e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0088.png",
+      "bytes": 1446406,
+      "sha256": "cd20696cff12bbd6d0aa6a0de99af5a09bf17e648692cd678571105a0bde168f"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0089.png",
+      "bytes": 1447308,
+      "sha256": "a2ff0acea7c4eb5197d6e578da72a80143365514a6f3a227487d453435eb0429"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0090.png",
+      "bytes": 1447038,
+      "sha256": "f455a69c05ea56e9516a958c600c3b643a6e55365f09516c28f2132d0fc0dd3b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0091.png",
+      "bytes": 1445174,
+      "sha256": "23f0f37bc8587df2dda9541ea2ba8bf0252ceac397b43faae9a78b951f5a5ab7"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0092.png",
+      "bytes": 1446371,
+      "sha256": "e1b4ea337506d548e78d59f0c7785ac31ea03a3800dcdd7dc10542b47e33971e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0093.png",
+      "bytes": 1452582,
+      "sha256": "c7cf1c5c326705698969bbcb118ce332dc06ee31d48765024c07ce7e2fce97e1"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0094.png",
+      "bytes": 1457348,
+      "sha256": "b00aa33f5a7fec9086975ad4d54dfa54d7f3acf7680d13b7dbcaaa97701555be"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0095.png",
+      "bytes": 1465950,
+      "sha256": "256b77b84c2cc9e3c255bed94b4a820706e2e67ecd4011c4cf6afe70fc79fdc9"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0096.png",
+      "bytes": 1466648,
+      "sha256": "f5ac37a186a409b46168d8f887c7a3fb24478876166e2eb76a59ac85abd98efc"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0097.png",
+      "bytes": 1473698,
+      "sha256": "02c41dd86cac609268d66729c4ffcc4bf3ddd77cc18e0525730255d0353b4f7e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0098.png",
+      "bytes": 1479168,
+      "sha256": "e3dc5e012c7c111742c5bebac5a7d8bfe79cdbbb6fd4b1862f132a3411291494"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0099.png",
+      "bytes": 1483820,
+      "sha256": "5c0cd176afb0fca63b2617acc5e417689cd16b2b2cb4ac8177e272e8167580c2"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0100.png",
+      "bytes": 1490626,
+      "sha256": "358c34e802bad77aed00b01740662dab14613eb7137ab3b4da57b48b4f734cc3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0101.png",
+      "bytes": 1491698,
+      "sha256": "d1532f7862723957153e73e7f9fd7c1ad397ec8c42603e15f68ff5d5a7c49794"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0102.png",
+      "bytes": 1493125,
+      "sha256": "89857a222ed6280e05343d0d74b5b2e96c7015717f66312dd93ff26dce6455ac"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0103.png",
+      "bytes": 1492337,
+      "sha256": "e2d0d0fce71a0377d6b3b53f5c70a71caa026a332f7a604e697bba454c36f677"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0104.png",
+      "bytes": 1495221,
+      "sha256": "9be7a11086ca727fe9387b7e08a447870c92e2920f299a2e8a2293e0d2180616"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0105.png",
+      "bytes": 1496721,
+      "sha256": "31c8fcfac3ca21f5997d22105a616ec0898720c5aaa72f70067d29fe4c1a78a3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0106.png",
+      "bytes": 1492923,
+      "sha256": "3586df6c2ed09cec379f51d345e30f2afc1cff571349fdfdb0cdec6bc15f2a3b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0107.png",
+      "bytes": 1491796,
+      "sha256": "45bd990192d4a753b4d2249ee63d3bd585158a4dd9015dc5febc4e9748c9894a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0108.png",
+      "bytes": 1494358,
+      "sha256": "9969f62a9117ae5ddca2185d99a7010e1904f2f2a43417b8c02a21a1f2ba6e0f"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0109.png",
+      "bytes": 1491550,
+      "sha256": "45c100cf98b76e52ca88a8089990a7ed0addd7623b7243bd04f93c8e173ea836"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0110.png",
+      "bytes": 1490715,
+      "sha256": "6654cecfcb1d58c3c4a96f9a0d505d70e46b087f5a3425c535a53d3409025705"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0111.png",
+      "bytes": 1493891,
+      "sha256": "6a8deeaedd37ce1de633d2ba4e99b5f5e4189a7389acc5def47a25d22db4cb77"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0112.png",
+      "bytes": 1497393,
+      "sha256": "d9e49f0325a10df5aad35d36aeb7aee2115b21054fac43603a1c85e2a59c3aba"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0113.png",
+      "bytes": 1505066,
+      "sha256": "d154dee25a51f46ce14f0497304365c309f8d886f61f936f62435146760e8693"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0114.png",
+      "bytes": 1507830,
+      "sha256": "d86bae3f75b34f39f88cf9517cce7c111813ece2bda26e9e8a3997969077f142"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0115.png",
+      "bytes": 1511284,
+      "sha256": "72c83f24e56d0e3d1edddfee86ca582df00fa4e5b2c53b7574e8e13ecd62d69d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0116.png",
+      "bytes": 1511453,
+      "sha256": "efa4a5ce2e3f1a95f7fdc47a88925ecb4f9664078cd1b8c8a38c8ea690a2e2aa"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-0117.png",
+      "bytes": 1510529,
+      "sha256": "8cf06e5ce5df96fc614fd0bf8f33eec4dd357671ee17d1c63a4df3ffb9771f31"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/viewport-frames.json",
+      "bytes": 89402,
+      "sha256": "66c843834f1332bde48f3a3df19ec01c9de3d735cb56321ee8bd4812fa56334a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/world-after.json.gz",
+      "bytes": 2030802,
+      "sha256": "8295e3e5908e304f8bb3ff5b10c3414c6df00ffb66f91439a2c799a1c24d8a7a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-orbit-2/world-before.json.gz",
+      "bytes": 2030802,
+      "sha256": "8563cf08c45602268a779e0fb3b01dc64c59500bc1aef909812f17927e5f7476"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-1/config.json",
+      "bytes": 1145,
+      "sha256": "0e55bf23e3c8ee5dba5608f568d84fa714d8489f6855296a047acf2d7316ebca"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-1/executed-helper.py",
+      "bytes": 10595,
+      "sha256": "7f74f6a4ec3f142c6d40ebac1fa130cc885cc78b020d533a5c4f49e0bdad0110"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-1/frame-0000.png",
+      "bytes": 1650177,
+      "sha256": "431da8afb01fad87ab24b5473ebc23ff7a373e62e72616826f604f4e4dc7f0dc"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-1/frame-0001.png",
+      "bytes": 1661196,
+      "sha256": "7ede5a2f59c61c57c532732d4b3dd4eb4a8ae5e3259b4523a9e8b7a2758016ff"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-1/frame-0002.png",
+      "bytes": 1675316,
+      "sha256": "8ba8f1240482da5c8e48e5b0f47d247b7d843af704628ed76d5fcfbb27690bd8"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-1/frame-0003.png",
+      "bytes": 1665844,
+      "sha256": "7008a66256fb3c86df4f141575cca522ae69d513ef623d1644db38a96de1c7d3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-1/progress.json",
+      "bytes": 128,
+      "sha256": "cdf7ba50043298ef1c04b4b9d4e2e2c8da391aa309354b4844aa4ee489cfc7fc"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-1/result.json",
+      "bytes": 109328,
+      "sha256": "e020042846fc9f906638340a87e9f9fe2c3450670aa735fdfd928ac76aa72343"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-1/world-after.json.gz",
+      "bytes": 2030802,
+      "sha256": "d6fdfb266ddd2125cc377bd5288303528c3085a3c559cf70b0dc876b41ed0c49"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-1/world-before.json.gz",
+      "bytes": 2030802,
+      "sha256": "f68c160d24c01e063b44e707aae59e1044c958459c019a88e49fe55cf1812b19"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-2/capture-failure.json",
+      "bytes": 274,
+      "sha256": "b6f483e442384c5ec047a279f5fa5da0ea7f8d39c50e19b26aa3a268783761fa"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-2/capture-request.json",
+      "bytes": 349,
+      "sha256": "95b17d89174eea1497f0a134398d69f501c58ee163e429acd733244f32a7c833"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-2/config.json",
+      "bytes": 1145,
+      "sha256": "0e55bf23e3c8ee5dba5608f568d84fa714d8489f6855296a047acf2d7316ebca"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-2/executed-helper.py",
+      "bytes": 10696,
+      "sha256": "e956e2a9074ceea08be569a8d17548b592332bd52d13c9ab11ed5a8790625603"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-2/progress.json",
+      "bytes": 128,
+      "sha256": "0213773bd5503d82d62350a411c967c874ae762447f67e76d695f9517644bfb1"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-2/result.json",
+      "bytes": 111483,
+      "sha256": "3a162bc612c0747f876910ba43392e3d77469a771e806056c4160f64d23fc760"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-2/world-after.json.gz",
+      "bytes": 2030802,
+      "sha256": "c22811b5baa4d603855ba2850d723d5b7ab402764203fe268c57803f9e11f1f2"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-2/world-before.json.gz",
+      "bytes": 2030802,
+      "sha256": "f93d8533acf1b11e51bc0b98f5d1ec26ad6b553bc0b66fd42eb44f7fac369c86"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/capture-request.json",
+      "bytes": 349,
+      "sha256": "95b17d89174eea1497f0a134398d69f501c58ee163e429acd733244f32a7c833"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/config.json",
+      "bytes": 1145,
+      "sha256": "0e55bf23e3c8ee5dba5608f568d84fa714d8489f6855296a047acf2d7316ebca"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/decode.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/encode.log",
+      "bytes": 3941,
+      "sha256": "6cc76b854a7fe70293cbadf6475403fde94bf5343359fd472a5ce1a9c09d676b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/encoding.json",
+      "bytes": 1272,
+      "sha256": "05848bc55c85dd4f3b2c293e61db217564ffc8630bb371f6257842581c144075"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/executed-helper.py",
+      "bytes": 10696,
+      "sha256": "e956e2a9074ceea08be569a8d17548b592332bd52d13c9ab11ed5a8790625603"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/progress.json",
+      "bytes": 128,
+      "sha256": "562372750595c2e0b99388b5ad1b1eb910976c450abb9b12656e76bc287c4136"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/result.json",
+      "bytes": 539271,
+      "sha256": "384dc376f92eab57c36db45ec5eb29599c59e6f7cec079b03d543c9e74b0d9b4"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/review.ffconcat",
+      "bytes": 4757,
+      "sha256": "51f4713a176974d013eab30a15ab1d4efcb8fc5b266b353181abe0412a67ba91"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0000.png",
+      "bytes": 2403429,
+      "sha256": "1789545872dc9375d9ca77407b6cb779fbcaf0b76f9150a56a299237ff26050a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0001.png",
+      "bytes": 2386032,
+      "sha256": "cad0e4b1706c445d09dd692af176ec4343a5b1c8659ae24a42702da6a6b2a355"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0002.png",
+      "bytes": 2367061,
+      "sha256": "0e22d49e354bc316e57ca6deba980ee79353e846641d5c26db491a05e4824fd1"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0003.png",
+      "bytes": 2336923,
+      "sha256": "2ff07dd5096ea09d51542d1ea751d899e330dac89eb17f2a637d7a2a6ea46859"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0004.png",
+      "bytes": 2316467,
+      "sha256": "a3ef8faa46870156805bbe0abdb26367a0d99aa9d2ff218d6982f00cd18196c0"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0005.png",
+      "bytes": 2293481,
+      "sha256": "acd8e9f16f419fe5cfae983b342c931335a9be6173404638b52a13aab48ae899"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0006.png",
+      "bytes": 2274922,
+      "sha256": "f0d2f594ac99755e8890b6020cf1109c2f71d0d31c90410fec627016c4c8f15f"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0007.png",
+      "bytes": 2257156,
+      "sha256": "ed3d606c0335f30022a87416b4eb8c0ca10012a071511f52bdd0a9e9c142de1c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0008.png",
+      "bytes": 2254990,
+      "sha256": "300dd66caadd35cca7b1ab60fb4702a04146e084cee77a76c0320d9a156d4545"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0009.png",
+      "bytes": 2258186,
+      "sha256": "c4952cba8abcca13cb997cce92b99da361d9284f546f0ae5124b553d1d452a3d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0010.png",
+      "bytes": 2266359,
+      "sha256": "84f423497546c21fcdf5365b8165e6224f1da598530fbd53790f50ef12788bcb"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0011.png",
+      "bytes": 2264852,
+      "sha256": "102da46890dfa499cb17048a7140c97c00b4ad7532428e1ecb50a9cb77bb1eda"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0012.png",
+      "bytes": 2271108,
+      "sha256": "44e3d9462ea7c4a671866a13d3f6d4d36cc2cbbb3e7e7a61a832557f91d3ddbd"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0013.png",
+      "bytes": 2267418,
+      "sha256": "bf57205d9ef0bb3503da0cf582e7520ed5efa006bd7ea4835ffd14bef97eb01d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0014.png",
+      "bytes": 2259681,
+      "sha256": "d50b58a26fc86d8b89210b3873794ce71f90a43fb6c288984d0514c845b1fd65"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0015.png",
+      "bytes": 2255573,
+      "sha256": "204592f38e39b41bc8c1e1d99006da5ebc9d1cf1ab9fe9b329f050342fce2ded"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0016.png",
+      "bytes": 2261613,
+      "sha256": "fa11f1fe893123525c14ada4ce3c1fa5b8b6f0373a51cada798f0cf074358a16"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0017.png",
+      "bytes": 2270788,
+      "sha256": "92ad501ad349cae89805cc5b43358fbab506ef4bb74f6a3052547c070b05c834"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0018.png",
+      "bytes": 2278102,
+      "sha256": "8d36818734411f3aef201a6d9970e9e39dc05a50f4015dbe4228b00d5a11f2eb"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0019.png",
+      "bytes": 2283671,
+      "sha256": "da7737de843d100007fb06497cd6357cf009cb4a84ac9c3e093adb7e30d41e7f"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0020.png",
+      "bytes": 2294235,
+      "sha256": "db4afce79b5f44e2c751ec8f3fa482969d86aa5c68954129d907a0cba70ed482"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0021.png",
+      "bytes": 2313682,
+      "sha256": "055d259f360f7ead0f985d3717d4e503f8786154dd90b1256c186aaae0fabdfc"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0022.png",
+      "bytes": 2340337,
+      "sha256": "5c38b9c5c592c12efbff840967630c8a9ec1176580e388f898779370a2ad198b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0023.png",
+      "bytes": 2374238,
+      "sha256": "d2cff376a8dcbe127743a5e58e6698e1ef9eea8b9f98c7e84f112c8e7fcfcd1c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0024.png",
+      "bytes": 2416207,
+      "sha256": "0009ac0b65543d28476c443dd1e2fdd90a4979559548e65232a9f4cabe8daf0d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0025.png",
+      "bytes": 2453474,
+      "sha256": "b1624927941f4ce6fde9a77b4f244c4ae65a800175e89399ce32b690c2d0e74e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0026.png",
+      "bytes": 2486968,
+      "sha256": "c6af446f00dfc2b38bc6a996ea66e3ea8595ec96d47bf99aae46e5f3d340916c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0027.png",
+      "bytes": 2513107,
+      "sha256": "ed504ca7bc72d702247f2b176de282e122faffbdc2a4d9a0c10ef0af01fa85fc"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0028.png",
+      "bytes": 2500820,
+      "sha256": "fcc776c9d9395b85d567f98a2df9f95404c0c7b2755360fe991cdb0bcefac892"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0029.png",
+      "bytes": 2487131,
+      "sha256": "5bb3357d0099ce13f46ec1e1d4ed83243172c9e0e6f2cbb29b674323076dc9b5"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0030.png",
+      "bytes": 2457983,
+      "sha256": "c142dfbcf92eaa9bd045f704fba89b66993d55a79c834121de931a783a2d7162"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0031.png",
+      "bytes": 2408706,
+      "sha256": "dbc7c86a4451eb8fa7f5e46f12a789d8e81c5c14093a7eaa1b8ec08777c8c5d4"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0032.png",
+      "bytes": 2392479,
+      "sha256": "803663c6cafe16b4a70137baf22ff014999c91c07ea4e323fdaf173e7a24739e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0033.png",
+      "bytes": 2395435,
+      "sha256": "dc0580196328b4a0922bf06396543bc66ea3494ade88f632ffed9023e602b94f"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0034.png",
+      "bytes": 2393480,
+      "sha256": "d79791ff9bee169018d1274af16ed94e2cd0ceb53b671d1d926e1fb0d0458fab"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0035.png",
+      "bytes": 2384735,
+      "sha256": "30a3cf2e8879c439df4a0e1f60affc8278369672e331a3ee3ab1659f91191a21"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0036.png",
+      "bytes": 2372324,
+      "sha256": "39ab85b6f10e14ec9f15d47ddada2e87b7d74cfc31b5cb8a28928d85e8e7915b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0037.png",
+      "bytes": 2364464,
+      "sha256": "67c28077811374878dc83d350e809c51da8ba1b00f92b86919a4fc1821fef46e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0038.png",
+      "bytes": 2366025,
+      "sha256": "4fc30cf25e39032b8a6517f7bbb336848265fa3408dbacd81d0434092ace6ba5"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0039.png",
+      "bytes": 2367995,
+      "sha256": "30924c3064e48a96b9a80f1e5290d3b5d6812dca4f5b193cf1c8f1209f7e20c3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0040.png",
+      "bytes": 2367283,
+      "sha256": "67dc158cb35ba6540f1e16734e81e932f2e7cf7e25d72895fdef6204f1ef6f87"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0041.png",
+      "bytes": 2369211,
+      "sha256": "1fcc8321541f69d146a642d0367b117158bef2e512834b1fc38f7a6a9ba877a2"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0042.png",
+      "bytes": 2371819,
+      "sha256": "471e702582c943aedc8564e5a1f8d6030a79ad543b9498f6da92bff72b6b2c29"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0043.png",
+      "bytes": 2383270,
+      "sha256": "bd39be71fd67b0125708da000a4229d0dcf37b9d010b1fb5d2a49f57a2688724"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0044.png",
+      "bytes": 2388257,
+      "sha256": "28010caa564f68c1715365b4f971e5d18ce7b4a55ef1bc9637e9bc38e49cfbde"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0045.png",
+      "bytes": 2395420,
+      "sha256": "a545bfdedc6e146abc64f54aa496a7e2146379b3140215138d1b4c6c448c9b08"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0046.png",
+      "bytes": 2397881,
+      "sha256": "74eded154caff03900b44996d0388289d54a6bb258f30c225d518759cc269b91"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0047.png",
+      "bytes": 2396777,
+      "sha256": "0690d3f6d3e00cee19f386dba0e34a94d2c5ec6c47544b6ef1a9d1db88f7d54c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0048.png",
+      "bytes": 2398575,
+      "sha256": "234f58b66ace4f9e8d7b97d8e4b18eb31788d2d7b6444a74d1a714d4dab26ded"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0049.png",
+      "bytes": 2400806,
+      "sha256": "7118d85cf4d2fa161b029eee0282ccbaa8286cec83eb218d988a4b531e270740"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0050.png",
+      "bytes": 2392573,
+      "sha256": "d090a67cc279acf0279a5cffde37659759bf50021cba0d4b4c6b80d4d7ef9ddd"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0051.png",
+      "bytes": 2384555,
+      "sha256": "4cd00a5f18f23b9af0cd9bc66332938aa0f0788f9274363d1a39200bdb58292d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0052.png",
+      "bytes": 2382219,
+      "sha256": "d0f83d4d29ed272259776ef8dab681f8146fd76e0d48b427245b7e95127e78db"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0053.png",
+      "bytes": 2385987,
+      "sha256": "c491dd78dae755b4f8aaf4ae1a8a710b5280b24a114295ebdb381e4430d5848a"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0054.png",
+      "bytes": 2381816,
+      "sha256": "c80152f4ed7fa60b3a624a70bf72ed85c4740c2d13ecf185314eec386f8837f8"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0055.png",
+      "bytes": 2375360,
+      "sha256": "11bd19cee0a2366d95f3201636f67132baafb1129586696e5148b0cb92416503"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0056.png",
+      "bytes": 2368274,
+      "sha256": "3d31934b5228cf436f17361c2400d2726b7dbdda0cd12f4f1618f8dbd5de4ccc"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0057.png",
+      "bytes": 2361483,
+      "sha256": "76c4162631d6ded0b7fb4653e5b8d2b302741a7645b83bc4b03db1c6ffc092a8"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0058.png",
+      "bytes": 2357618,
+      "sha256": "755954a7bba6b9ed985814481b3ec9c7513df5b1bd52588da6892309ba8665b6"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0059.png",
+      "bytes": 2350411,
+      "sha256": "25230f967b4ae233318229f326a1e312f1824f4ef5e28a66b37051766195d57d"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0060.png",
+      "bytes": 2340651,
+      "sha256": "093266224189ce32aec8f91aca8196b0d82621e3b7ff677f6f090622c9152f76"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0061.png",
+      "bytes": 2337978,
+      "sha256": "a01ea0748d16a72a98b3a0a3b327c3159d6d4bd12382bc0f4ee1f07f7ef54888"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0062.png",
+      "bytes": 2333275,
+      "sha256": "22158bc5ca1681cf8dea87ff40dabbdbde71de756cd3071a9a853861d43d48ca"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0063.png",
+      "bytes": 2331564,
+      "sha256": "e76e21aa8f098b1371e9bd5b75cf3d29498ab17837084e1b050e18caa1037d2c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0064.png",
+      "bytes": 2329127,
+      "sha256": "f34440266fe4814f67a24f5c6861c6b3bb186ce116628c6f686641cddf3d0c8e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0065.png",
+      "bytes": 2328382,
+      "sha256": "3d197affccbd9c64603ed2e94ae5bbf305e6e2364a0e8f3e790143b2c9448efc"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0066.png",
+      "bytes": 2323157,
+      "sha256": "8bd2dbd8a73d143aae6c1564d187a11574fc874f172783e04d751022b35d53f1"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0067.png",
+      "bytes": 2319502,
+      "sha256": "761dc728f1bb0960347d00972792e10959ecd47b6a5e6120adf2c5541651832b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0068.png",
+      "bytes": 2310942,
+      "sha256": "2441503b4cc3b9a01fc8e61e6745730399cf121d4bf04a78377f79b5c8b402d6"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0069.png",
+      "bytes": 2302804,
+      "sha256": "5d9225bfcb6b0fb5d40e989ff4f7e4a336af3be7a3359b4e597bc4d2271740d3"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0070.png",
+      "bytes": 2288263,
+      "sha256": "cfd8199a171f9b7c46c2c1500f30afcb3865409ff12539f26c5b824fa8be8667"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0071.png",
+      "bytes": 2278860,
+      "sha256": "a3c68228f98df1f687740b558d906fb0c2e4c2c5ff82a75241849a105ebfcebe"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0072.png",
+      "bytes": 2276592,
+      "sha256": "bfb67ef60cd9283cde1faf4ef3d25a652cfffcbb5cf00e20b943b4560c04b1fb"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0073.png",
+      "bytes": 2271695,
+      "sha256": "462d9deac9baaf8144081ed6736a7b7e14868fef6d35158607c8a7db52d5d81e"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0074.png",
+      "bytes": 2273810,
+      "sha256": "2e21ffa75ce37d317ddff4bc8e15111f8a8bc5f4f7e8079bec14bc07724f4141"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0075.png",
+      "bytes": 2277158,
+      "sha256": "27c62b100943e942f077d46c35354fde97ed94466739528acb02cb9372b8c8d7"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0076.png",
+      "bytes": 2281529,
+      "sha256": "6e82e62df05cc866eaf4080fd02f922efd6359969d9458d14ec80d1aed867fed"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0077.png",
+      "bytes": 2280145,
+      "sha256": "6346f951d2d135a0c1b5fe5895808be3855b97874c500fb1dc79e2e9bc6a0b14"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0078.png",
+      "bytes": 2277361,
+      "sha256": "716bce150a3d6cf694fd32d1c31d870abda4e8b82ec3662ea5aa3a0bce96fa0b"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0079.png",
+      "bytes": 2278769,
+      "sha256": "8c7b10f7123615eba785968418dae86cf9de9d50a177258bf2c777842f522679"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0080.png",
+      "bytes": 2274626,
+      "sha256": "0c8a5793fb9f72375a5c314f0d018f7c18ad6eb77251d2ba537d0befa25681e6"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0081.png",
+      "bytes": 2274072,
+      "sha256": "3af1439b78c0919493798846f90fb8908a909c80a41c8b5d9f7325844c0af022"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0082.png",
+      "bytes": 2279910,
+      "sha256": "e8ae70620821f7ac4f90083758985cb7eeab67136aead124d44c394b000807f4"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0083.png",
+      "bytes": 2280146,
+      "sha256": "06d3739f846fb5bdc491db11027e822fe6ad491ca4c547be77031fab31a48fe9"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-0084.png",
+      "bytes": 2279561,
+      "sha256": "7fd1d800db6e9bc9c9b8f5761bfcd7e55347eb4d1a65d40dcf26b9d9e89fceaa"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/viewport-frames.json",
+      "bytes": 63147,
+      "sha256": "23ed0530de5d4f6a2f2aa2002374a4ca6cba1891c836b4f9394de490bf2ee5df"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/world-after.json.gz",
+      "bytes": 2030802,
+      "sha256": "51641637bfaf588523d6e6d0869f37d175c55e89e2c6547ff20d12c70ef1428c"
+    },
+    {
+      "name": "native/aaa04-art70-motion-taxi-3/world-before.json.gz",
+      "bytes": 2030802,
+      "sha256": "9075703f9ae218010c4f622418d6ce3fbf9534d10377dd8dd69d28eba74eb3a7"
+    },
+    {
+      "name": "native/aaa04-art70-open-1/executed-helper.py",
+      "bytes": 3626,
+      "sha256": "f83749dc744ad2f5d53f399429265f85e89480ef5b6c978c0ba85e7b6cadf474"
+    },
+    {
+      "name": "native/aaa04-art70-open-1/result.json",
+      "bytes": 389,
+      "sha256": "a7752229a833bfd44a87370bd64121d9317d50ad23e75ac8b5fac02adbcdff2a"
+    },
+    {
+      "name": "native/aaa04-art70-study-close-1/executed-helper.py",
+      "bytes": 3626,
+      "sha256": "f83749dc744ad2f5d53f399429265f85e89480ef5b6c978c0ba85e7b6cadf474"
+    },
+    {
+      "name": "native/aaa04-art70-study-close-1/result.json",
+      "bytes": 253,
+      "sha256": "a6617b0537edf38943db384b27b8eed2701883766efc74947ef631c2f42884c1"
+    },
+    {
+      "name": "native/editor-close/result.json",
+      "bytes": 229,
+      "sha256": "b57927e47cc82531d57c7f6095c2f1ae2cb348fb73df3ba16713987ae3c0ae46"
+    },
+    {
+      "name": "control/aaa04-art70-cost-1-client.log",
+      "bytes": 371,
+      "sha256": "cd734ae1af03430fe7bd797cce3223c45424873eefaebcf8771a1edea908eaec"
+    },
+    {
+      "name": "control/aaa04-art70-cost-1-request.json",
+      "bytes": 265,
+      "sha256": "92f75449b290f126f7c02be2b089e7301a9c9516bc0548690192e4cb27cbd396"
+    },
+    {
+      "name": "control/aaa04-art70-cost-1-result.json",
+      "bytes": 338,
+      "sha256": "c0fd084e6a120b7ba7905ba0504ac6aafdacbc720afc976e6e1c2b0debb613d3"
+    },
+    {
+      "name": "control/aaa04-art70-editor-close-1-client.log",
+      "bytes": 8289,
+      "sha256": "c927292511e262b8077bbf42f1ef0a80516176f32a3164817fd0fbc14df31609"
+    },
+    {
+      "name": "control/aaa04-art70-editor-close-1-request.json",
+      "bytes": 246,
+      "sha256": "2f4bbb029a907e532213990aac83f051db76dee32ffee968d711ff76645f0b7b"
+    },
+    {
+      "name": "control/aaa04-art70-inspect-1-client.log",
+      "bytes": 2264,
+      "sha256": "2c5072655bc0159b87d89609ebc3ac28dfefa39069c26edb9d5845136d4050d0"
+    },
+    {
+      "name": "control/aaa04-art70-inspect-1-request.json",
+      "bytes": 271,
+      "sha256": "ba4f51195a0e8591f625d14b3ab856839512d4f5dec6a55055fd8a07d075a47d"
+    },
+    {
+      "name": "control/aaa04-art70-inspect-1-result.json",
+      "bytes": 2231,
+      "sha256": "d38fbb068b2f3422d28b78bfa70e7f63f7c218b27783de27bc0a33d6fbf89f1d"
+    },
+    {
+      "name": "control/aaa04-art70-motion-orbit-1-MOTION_ORBIT_STREAM-response.json",
+      "bytes": 344,
+      "sha256": "a6bcb624d2139f406f0ac11623c96e09fbf2072d3bc18a1319a7824139780347"
+    },
+    {
+      "name": "control/aaa04-art70-motion-orbit-1-STATUS-response.json",
+      "bytes": 367,
+      "sha256": "f00c337445d6ce5a348ea12e11dbf29c37ade61cb970fee9cb7b3acace7befc9"
+    },
+    {
+      "name": "control/aaa04-art70-motion-orbit-2-MOTION_ORBIT_STREAM-response.json",
+      "bytes": 344,
+      "sha256": "59b4da4d00c4d02474030e4bf0a64ccf3ce1ee56208ab64787054359e1b5eb19"
+    },
+    {
+      "name": "control/aaa04-art70-motion-orbit-2-STATUS-response.json",
+      "bytes": 367,
+      "sha256": "5d91f94c3a20e9918f7096c12fd1aaf21d2d87963f30fb74d9ea75da53d7f100"
+    },
+    {
+      "name": "control/aaa04-art70-motion-taxi-1-client.log",
+      "bytes": 378,
+      "sha256": "5dce46fd58c6d889fc7d6138d36bbc6f988fb40559e57a7d346061c404bbd462"
+    },
+    {
+      "name": "control/aaa04-art70-motion-taxi-1-request.json",
+      "bytes": 279,
+      "sha256": "9a1eb740eb6f9223c164b29d461e0b321753ffca77744fc6dbef4dce13f36ba8"
+    },
+    {
+      "name": "control/aaa04-art70-motion-taxi-1-result.json",
+      "bytes": 345,
+      "sha256": "d1c33724e07383f7ef9a7ad2cab7a9ce7be7b8b04a7df9ff366ca26be62a5f03"
+    },
+    {
+      "name": "control/aaa04-art70-motion-taxi-2-CANCEL-response.json",
+      "bytes": 341,
+      "sha256": "625134a939d263c3c8e475a4d57d1e4896e9a11e119c507eb9335fd04accd367"
+    },
+    {
+      "name": "control/aaa04-art70-motion-taxi-2-MOTION_TAXI_STREAM-response.json",
+      "bytes": 343,
+      "sha256": "ea2f15e25d46acc8705d603ab9b8581496804fbe5861173126af45283ac18221"
+    },
+    {
+      "name": "control/aaa04-art70-motion-taxi-2-STATUS-response.json",
+      "bytes": 343,
+      "sha256": "c8fa069bf0974f7345d3ab578a20c4b70c042ab9fff8dc66f5f2be8359a91133"
+    },
+    {
+      "name": "control/aaa04-art70-motion-taxi-3-MOTION_TAXI_STREAM-response.json",
+      "bytes": 343,
+      "sha256": "fe3ff6b3bce7c202067c3b6daf845120ed6f6d064a0f1ff682266238ccaf0385"
+    },
+    {
+      "name": "control/aaa04-art70-motion-taxi-3-STATUS-response.json",
+      "bytes": 366,
+      "sha256": "329dca28a8c9ac187d9522a58eef7f5a697c3791cd90c6d72a5eceb5c86352ab"
+    },
+    {
+      "name": "control/aaa04-art70-open-1-client.log",
+      "bytes": 593,
+      "sha256": "6daf127a19b81a8543cb466d65b4359463d697e32a50c64cae0a645e0ea58cbd"
+    },
+    {
+      "name": "control/aaa04-art70-open-1-request.json",
+      "bytes": 271,
+      "sha256": "a4aa9b4e8fb40efcc6bf904107a006bebc6ee8facae744263fe7e125ac5c3cb6"
+    },
+    {
+      "name": "control/aaa04-art70-open-1-result.json",
+      "bytes": 560,
+      "sha256": "5253646833f675ccd105f8c00d4218dfcfbd7a78864f3c6b4355c980e1759189"
+    },
+    {
+      "name": "control/aaa04-art70-study-close-1-client.log",
+      "bytes": 442,
+      "sha256": "9577a55367243a43e84db6b15ef4cfb9f997589513f478626923a0bca1adf288"
+    },
+    {
+      "name": "control/aaa04-art70-study-close-1-request.json",
+      "bytes": 279,
+      "sha256": "42ed90522e5f670eeb239a8fe40115015002a4988b4b11d2035a01e5f41b404a"
+    },
+    {
+      "name": "control/aaa04-art70-study-close-1-result.json",
+      "bytes": 409,
+      "sha256": "3c1a79a6dd48f9925ae1d956c42727eb1e89fc3025501318ee9e478e4bee5cdc"
+    },
+    {
+      "name": "control/capture-stream-omitted-transform.py",
+      "bytes": 3772,
+      "sha256": "c96fe054040f50b9084f600d27ca05fb0644b75814e782fa6edd8971b10e22d4"
+    },
+    {
+      "name": "control/capture-stream.py",
+      "bytes": 4208,
+      "sha256": "eb2acdaed1232a7e93ec50a2a6317802cba008e74bbc41a7dca0a1fdc316d120"
+    },
+    {
+      "name": "control/dispatcher-before.bin",
+      "bytes": 7681,
+      "sha256": "30fc86470ade62616a247e6863d113acc9b35d9ed36e957ac60426ff3729e4de"
+    },
+    {
+      "name": "control/editor-process.json",
+      "bytes": 859,
+      "sha256": "f2897366936b8c2bd80fe0ce8c48aab31c40a284e618ff419741ddf7a64bb89e"
+    },
+    {
+      "name": "control/editor.log",
+      "bytes": 510538,
+      "sha256": "32118ed50c3788ed27118c3482a4f56c06098bd82d111f1227021b026d6543b5"
+    },
+    {
+      "name": "control/finalize-review.py",
+      "bytes": 8134,
+      "sha256": "5680811e644a7091dd0ea99b11f0fc6672cc6b57ba71d9bb2c3645b92c7c7250"
+    },
+    {
+      "name": "control/fresh-inventory.json",
+      "bytes": 196,
+      "sha256": "ba91265b700bf3a56452e3c9147e06701c8152395625da54a372a0238f022582"
+    },
+    {
+      "name": "control/invoke.py",
+      "bytes": 2084,
+      "sha256": "4df2faca0a39ec5dcd93a39cd0f3b8133682513a2df837b034b8ad0b0cc08032"
+    },
+    {
+      "name": "control/launch.ps1",
+      "bytes": 2201,
+      "sha256": "e2922003fc758c9bf2eb90d34d37f7f347995ebd5accfea8b2e3e205abee25e7"
+    },
+    {
+      "name": "control/owners-final.json",
+      "bytes": 243,
+      "sha256": "1414eed4f58da703ab92bcbd97698c19f5f5fdaea8479ceb691cc49c80fe9875"
+    },
+    {
+      "name": "control/protected-before.json",
+      "bytes": 4549,
+      "sha256": "2b954cf8bb69bce84c5b81c318b6bfe5a2ee3f7f7c75044782a75f14ff427f68"
+    },
+    {
+      "name": "control/protected-final.json",
+      "bytes": 5516,
+      "sha256": "99cdaf57d1a643cc1ee4931d57f6a74871f26fe86249c1229bcf4c78c8ae0714"
+    },
+    {
+      "name": "control/verify-protected.py",
+      "bytes": 1056,
+      "sha256": "14caa25e2800c83dc0b2ee081c98372afcb7301d6d6bcb462ffa3d7bb5419ab2"
+    },
+    {
+      "name": "helper/.gitattributes",
+      "bytes": 29,
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d"
+    },
+    {
+      "name": "helper/analyze-cost.py",
+      "bytes": 2782,
+      "sha256": "bcb7f39556f092840fdc2ddd0c5ae7604ad299401a32b59a1ac62ba8a078a064"
+    },
+    {
+      "name": "helper/capture-stream.py",
+      "bytes": 4327,
+      "sha256": "623b1f8fe5d49c3dc9dee187df938d38498b3d1912222cb1065b762987d61d0b"
+    },
+    {
+      "name": "helper/config.json",
+      "bytes": 1328,
+      "sha256": "6a1bb745c9947af24de5750a977c7739982ca51868d9262460ecb1602c6e720c"
+    },
+    {
+      "name": "helper/encode-review.py",
+      "bytes": 2501,
+      "sha256": "20a2009f3f2aef86c57e13fa5ec1380cf246f9012bd8678529808008761fdd77"
+    },
+    {
+      "name": "helper/native-pilot.py",
+      "bytes": 10696,
+      "sha256": "e956e2a9074ceea08be569a8d17548b592332bd52d13c9ab11ed5a8790625603"
+    },
+    {
+      "name": "helper/performance.json",
+      "bytes": 51588,
+      "sha256": "54a8be0efef8ee5c8e0097d2e7fe943f063928b29ae7336acbf9f19e3c8e85ed"
+    },
+    {
+      "name": "helper/README.md",
+      "bytes": 2281,
+      "sha256": "627745031a1d0e6280d1a2bb4a0d0c44e71efdbd9b10c4544e8e0831179055ef"
+    },
+    {
+      "name": "encoder/encoder.json",
+      "bytes": 445,
+      "sha256": "96b1a40c2482dada7b251dfc379f7e14a55fad09cc128edd824acc7db370fbde"
+    },
+    {
+      "name": "encoder/ffmpeg-version.txt",
+      "bytes": 1479,
+      "sha256": "f0d11220d4773bb6a4338eaee8c3defd2d09dea7f841066656186ae96ec39f7c"
+    },
+    {
+      "name": "owned-dispatcher.py",
+      "bytes": 7802,
+      "sha256": "9513332915624be68a7fb459b750cf1f1d0c71ad3521245fd87fdddf332d6335"
+    }
+  ],
+  "asset_changes": false,
+  "source_changes": false,
+  "owners_closed": true,
+  "whole_goal_complete": false
+}
