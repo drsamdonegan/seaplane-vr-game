@@ -1,0 +1,10 @@
+"""Separate unchanged geometric-flat normals from deliberate bounded smoothing."""
+from pathlib import Path
+import bpy,numpy as np,json,hashlib
+H=Path(__file__).parent
+def run():
+ m=json.loads((H/'manifest.json').read_text());source=H/'DriftwoodCove_CliffCage.blend';assert not bpy.data.is_dirty and Path(bpy.data.filepath).resolve()==source.resolve() and hashlib.sha256(source.read_bytes()).hexdigest()==m['source_sha256'];records=[]
+ for row in m['records']:
+  name=row['name'];d=np.load(H/(name+'.npz'));mesh=bpy.data.objects[name].data;v=np.array([tuple(x.co) for x in mesh.vertices],np.float32);f=np.array([tuple(x.vertices) for x in mesh.polygons]);cn=np.array([tuple(x.vector) for x in mesh.corner_normals],np.float32).reshape(-1,3,3);assert np.array_equal(v,d['blender_vertices_m']) and np.array_equal(f,d['triangles']) and np.array_equal(cn,d['corner_normals_blender']);actual=cn.astype(float);actual/=np.linalg.norm(actual,axis=2)[:,:,None];xyz=v[f].astype(float);gn=np.cross(xyz[:,1]-xyz[:,0],xyz[:,2]-xyz[:,0]);gn/=np.linalg.norm(gn,axis=1)[:,None];flat=d['explicit_flat_normal_faces'];smooth=d['deliberately_smooth_normal_faces'];assert not np.intersect1d(flat,smooth).size;wanted=d['intended_smooth_corner_normals'].astype(float);wanted/=np.linalg.norm(wanted,axis=2)[:,:,None];fe=np.degrees(np.arccos(np.clip(np.einsum('ijk,ik->ij',actual[flat],gn[flat]),-1,1)));se=np.degrees(np.arccos(np.clip(np.einsum('ijk,ijk->ij',actual[smooth],wanted),-1,1)));deviation=np.degrees(np.arccos(np.clip(np.einsum('ijk,ik->ij',wanted,gn[smooth]),-1,1)));assert fe.max()<.1 and se.max()<.1 and deviation.max()<25.0001
+  records.append(dict(name=name,flat_faces=len(flat),smooth_faces=len(smooth),maximum_flat_error_degrees=float(fe.max()),maximum_intended_smooth_error_degrees=float(se.max()),maximum_intended_face_deviation_degrees=float(deviation.max()),all_saved_normals_exact=True))
+ result=dict(result='SAVED47_FLAT_AND_BOUNDED_SMOOTH_NORMALS_PASS',source_sha256=m['source_sha256'],records=records);(H/'source-normal-review.json').write_text(json.dumps(result,indent=2)+'\n');return result

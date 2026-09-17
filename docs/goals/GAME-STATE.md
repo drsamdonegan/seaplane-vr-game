@@ -22,7 +22,61 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 layer-aligned45 technically qualified; art incomplete.**
+**Current checkpoint / AAA-03 continuous fractured47 qualified; art incomplete.**
+Continues verified3446c1c4. Tree replacement COMPLETE:589 originals replaced,
+233 improved retained,822 exact. [46 studies and47 actual Unreal comparisons](../audits/new-island/2026-09-17-continuous-fractured-beds/README.md).
+
+Saved/reopened47 SHA f741542402e94356b694761280c7d5ede184ffa5523d89acdec233413a3417a0;
+parent45 SHA d587dd009a6a2d453e521ef4e5f1ecce6db52f0bb1e79489814165c3d323eb7a.
+47 is the next technical/art WORKING BASE, not final AAA acceptance or production
+promotion.46 is temporary studies only. Six46 clays, three saved47 clays, parent45
+detail clay/two native views and ten fresh native images were actually inspected.
+
+Diagnosis:45 Gaussian erosion has nonzero bed endpoints.2700finite edge samples found
+jumps up to0.137422m; shallower46 still0.061840m; continuous runouts0.000000519m across
+a0.0000002m Z interval. This sampling is not a global theorem. Chosen fractured46 adds
+continuous piecewise-planar ledge variation.47 retains45 topology/UV/roles/provenance,
+allYZ, old vertices, caps,840poses,822plants and838otherobjects. Only33013/26059 new45
+vertexX values change, maximum0.639347/0.544994m.441552triangles unchanged.
+
+Saved-source scope/roots822, geometry, joins, normals, localdelta, closed topology and
+centimetreprecision PASS. Finite crossing screen0nonadjacenttestedpairs after exclusions,
+not global nonintersection proof. Flat04/05 normals0.033742/0.053582degrees; smooth
+intended0.069462/0.065931; final fan deviation<25. Encoder fallback unused (iteration0).
+Topology helper wrote its full PASS proof, then MCP rejected its None return. Explicit
+return fixed; no geometry/guard change or invented clean initial call. Unchosen46
+shallow/runout normal errors exceed0.1; those are unqualified study evidence.
+
+Native21/Unreal19316 LIST/DESCRIBE/INSPECT/IMPORT/APPLY/CHECK passed.441552triangles
+exact;218316declaredfaces/654948corners,max0.380965degree<1.0.208first-hitcontacts,
+max0.000851cm;7routesclear;16staticjettycontacts pass. Home529actors/1697packages,
+destination41,822plants exact. water_valid=false: no dynamicwater/jetty, playedarrival,
+motion/performance/headset pass or final user visual approval inferred.
+
+Actual Unreal views show shorter/quieter dark bedding bands and better interior
+variation than45. Still defective: triangular serrations in inherited coarse boundary
+strips, identifiable rectangular worked perimeter, some continuous grooves, inconsistent
+adjoining cliffs. Keep47 as working source; do not propagate unchanged as final art.
+
+Blender18616 reopened canonical26 clean then closed. Unreal19316 restored full world;
+six trialpackages archived47/native-packages then referencercheckedremoved. All2778
+productionpackages exact. Unrealclosed; final owners/8000/9876listeners empty. Parent45,
+canonicalmap/V35/canopy26/parent38, seven unrelated edits and both selectors hash-exact.
+Source31/native21 complete; use fresh controls/owner for the next trial. No packageboot
+retry or launcher switch. Archive manifest owns exact hashes, images and raw results.
+
+NEXT: From saved47 and its actual Unreal focus/context images, prioritize the inherited
+boundary geometry and organic integration into neighbouring rock. Do not spend another
+pass only changing interior amplitude. Inspect actual domains and use conforming local
+topology;42's failed broad support/projection remains unqualified. A larger treatment
+requires newly proved geometry/support, not copying that failed extension. Preserve
+accepted tree quality; any deliberately necessary support adjustment must be explicit,
+not a falsified exact-preservation pass. Recheck normals, roots, joins, first-hitcontacts,
+routes and matched actual views before propagation. Continue water/shore, beach/jetty,
+lighting, motion/performance and playable delivery afterward. NI-AAA remains active;
+foreground startup readiness unanswered, so no blind packageboot retry.
+
+**Previous checkpoint / AAA-03 layer-aligned45 technically qualified; art incomplete.**
 Continues verified4863dd91. Tree replacement COMPLETE:589 bulky originals replaced,
 233 improved retained,822 exact. All822 saved-source roots pass; native canopy preserved.
 [44 studies and45 actual native review](../audits/new-island/2026-09-17-layer-aligned-strata/README.md).
