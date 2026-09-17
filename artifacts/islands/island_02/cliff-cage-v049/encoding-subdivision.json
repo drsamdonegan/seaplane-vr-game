@@ -1,0 +1,28 @@
+{
+  "result": "NORMAL_BASIS_SUBDIVISION_PREPARED",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "input_sha256": "0b6516d0b541405a0fdca4de212934a5982a8e137e6786819bb2ef167afe7cdc",
+      "output": "prepared-remesh-SM_Island02_Sector_04.npz",
+      "output_sha256": "0db9a0a019563dabacb20f2e33b532d4f3db2ff682e886dde816b7a74deff9c9",
+      "subdivided_study_faces": [
+        476,
+        95938
+      ],
+      "added_vertices": 2,
+      "triangle_delta": 4,
+      "reason": "Centroid subdivision changes the normal basis at two isolated encoding failures while preserving the represented triangle surface, intended boundary corner normals and topology. No normal target or tolerance relaxation."
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "input_sha256": "f5ee9e0b3ee400602439c48d4c2e4d003d60b9736668d066e4a828e071d323dd",
+      "output": "prepared-remesh-SM_Island02_Sector_05.npz",
+      "output_sha256": "2613fcdf712b071b07a12faab3a9b9a36ab4cf5a2e47cc34c688e6c5f79fbba1",
+      "subdivided_study_faces": [],
+      "added_vertices": 0,
+      "triangle_delta": 0,
+      "reason": "Centroid subdivision changes the normal basis at two isolated encoding failures while preserving the represented triangle surface, intended boundary corner normals and topology. No normal target or tolerance relaxation."
+    }
+  ]
+}

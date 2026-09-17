@@ -22,7 +22,51 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 continuous fractured47 qualified; art incomplete.**
+**Current checkpoint / AAA-03 integrated border49 qualified; art incomplete.**
+Continues verifiedebafc856. Tree replacement COMPLETE:589 originals replaced,
+233 improved retained,822 exact. [48 studies and49 native comparison](../audits/new-island/2026-09-17-integrated-cliff-border/README.md).
+
+Saved/reopened49 SHA 2b7304de60338668106941869f886e57781156d4bd5c0e712e0edf77bce35716;
+parent47 SHA f741542402e94356b694761280c7d5ede184ffa5523d89acdec233413a3417a0.
+49 is the next technical/art WORKING BASE, not final AAA acceptance or production
+promotion. Six48 studies, three saved49 clays, three prior47 Unreal views and ten fresh
+native views actually inspected. Expanded positive disksY168.25..208,Z7..38,X<64
+remove inherited left-border serrations. All47 vertices, unselected faces/UV/roles,
+822plants,840poses and838otherobjects preserved.408680triangles,32872fewer than47.
+
+Initial compact normal encoding failed two corners; cyclic rotation, calibration and
+centroid subdivision failed. All rejected receipts retained; subdivision absent in49.
+Blender5.2.1 FLOAT_VECTOR custom_normal/CORNER preserves fixed targets at<0.000003degree,
+unchanged0.1degree guard and<25degree fan bound. Independent saved normals exact.
+Initial49 selection removed one original04 end-cap face; failed source838716012d61b028
+and checks preserved under49/rejected-cap-selection. Corrected explicit end-cap exclusion
+passes both232-face external caps, shared6333faces/605edges and all822roots. Closed
+oriented topology, provenance, centimetre precision and geometry screen pass;0nonadjacent
+pairs after exclusions is not a global nonintersection proof.04 declares0flat faces;
+checker records null flat maximum rather than reducing an empty array.
+
+Native22/Unreal1372 LIST/DESCRIBE/INSPECT/IMPORT/APPLY/CHECK passed.408680triangles exact;
+225457declaredfaces/676371corners, max0.377839degree.208first-hitcontacts,
+max0.001162235cm;7routesclear;staticjetty checks pass.
+Home529actors/1697packages, destination41,822plants exact. No dynamicwater/jetty,
+playedarrival, motion/performance/headset pass or final user approval inferred.
+
+Actual Unreal focus and detail views confirm that49 removes the left-border sawtooth strip seen in47 and continues the bedding through that region. The coarse lower apron and neighbouring cliff still expose the worked area; several grooves remain too continuous, vertical joints too straight and panels too even. Keep49 as a better working source, with further geological breakup and integration required before propagation or final art acceptance.
+
+Blender18012 reopened canonical26 clean and closed. Unreal1372 restored full world;
+six trialpackages archived49/native-packages then referencercheckedremoved. All2778
+productionpackages exact. Final owners/8000/9876 listeners empty. Canonicalmap/V35/C26,
+parent47, seven unrelated edits and both selectors exact. Source32/native22 complete;
+use fresh controls/owner. No packageboot retry or launcher switch.
+Storage: C: was nearly full; old build-cliff-eastern14-1 archive relocated to
+D:/SeaplaneVR-Authoring/package-archives with original-path junction; all58files/2.301GB
+hash-exact, about2.3GB C: space recovered. Source32/raw archive holds relocation receipts.
+
+NEXT: Continue from saved49 and its actual focus/context views. Address the coarse lower apron and right-hand transition, then break the remaining long grooves and broad even panels into varied reference-led limestone masses. Use explicit end-cap exclusion and full-precision corner normals. Prove any new chart/domain before expanding: the rejected wide projection and42 support extension are still invalid. Preserve accepted822 trees and gameplay envelopes; repeat only affected source/native checks and actual views. Do not spend the next pass on normal-encoding retries already resolved here.
+Continue water/shore, beach/jetty, lighting, motion/performance and playable delivery
+following AAA stages. Full NI-AAA remains active; foreground startup readiness unanswered.
+
+**Previous checkpoint / AAA-03 continuous fractured47 qualified; art incomplete.**
 Continues verified3446c1c4. Tree replacement COMPLETE:589 originals replaced,
 233 improved retained,822 exact. [46 studies and47 actual Unreal comparisons](../audits/new-island/2026-09-17-continuous-fractured-beds/README.md).
 
