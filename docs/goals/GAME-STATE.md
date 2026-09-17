@@ -22,67 +22,75 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 coherent strata41 working direction retained.**
-Continues verified f5626d16 (39paths,31source files,3actual images).
-Tree replacement COMPLETE:589 bulky originals replaced,233 improved retained,822 exact.
-[Source41 studies and diagnosis](../audits/new-island/2026-09-17-coherent-strata-study/README.md).
-[Rejected40](../audits/new-island/2026-09-17-irregular-rock-outcrops/README.md).
-[Technical cap method39](../audits/new-island/2026-09-17-fractured-rock-masses/README.md).
-[Saved local art base38](../audits/new-island/2026-09-17-broken-limestone-ledges/README.md).
+**Current checkpoint / AAA-03 coherent strata43 technically qualified; art incomplete.**
+Continues verified6b1663cd. Tree replacement COMPLETE:589 bulky originals replaced,
+233 improved retained,822 exact. All822 saved-source roots pass, native canopy preserved.
+[42 diagnosis and43 actual native review](../audits/new-island/2026-09-17-coherent-strata-native/README.md).
+[41 working direction](../audits/new-island/2026-09-17-coherent-strata-study/README.md).
+[Previous local base38](../audits/new-island/2026-09-17-broken-limestone-ledges/README.md).
 
-No41 blend, FBX or native candidate exists. Saved38 remains
-SHAc630102e4b180698cc21b704315a722ae594d039f4bd4c7280fe8f5e1c38f143.
-41 replaces inherited local relief with a common cubic backing fitted from6,689 spatially
-balanced samples,49 unequal depositional beds and58 finite fracture joints. Config/field
-SHA8d107f122d5aff4e535bad47f2d4f8e8a89e14811e90dc96bfaa96d477ebbeb6 /
-7167e6cce7d9c7ebcd1de5bcad30f6766d8e45f900fb55bb27f5e0d469cfaafb.
+Saved/reopened43 SHAb62edd9051fdf3b68a15ebedb0caf1fb0841a586820dac3e44a273ccb2886812.
+Immediate parent38 SHAc630102e4b180698cc21b704315a722ae594d039f4bd4c7280fe8f5e1c38f143.
+Source42 SHAfa7f06228d6cfda0e04f959e32af12e98f575049fb323b555e1a18fd6913548c is rejected
+technical evidence, not a base to import. Source43 is retained as a technical working
+basis for refinement, NOT final visual acceptance or a production-map promotion.
 
-Ten actual clay images and original-reference2/compact-reference6 were viewed. The paired
-surface substantially reduces38's blank-panel/etched-wall mismatch. Retain weathered2 as
-a working sculpt recipe, not a qualified source or final art acceptance. Bands remain too
-continuous in places, small facets and sawtooth ledge/joint edges are conspicuous, and
-transitions to untreated rock/top/base need integration. Trees are hidden only for clay
-review. Initial40mm wide under-framed the patch; before2/weathered2 add matched oblique
-context and24mm lagoon views. Native appearance remains unreviewed.
+42 replaced41's unqualified BMesh subdivision with explicit conforming midpoint splits.
+The rejected BMesh method retained original IDs but produced43 four-face edges. New
+refinement keeps all old vertices/reference attributes and interpolates UVs/provenance;
+57585/47139 new vertices on04/05. Five rounds do not prove a global0.22m edge bound.
+External caps stay exact. Actual-perimeter common-cap reconstruction uses two convex
+interior diagonal flips to remove tiny boundary ears without moving positions. Diagnosed
+cyclic corner/UV rotations resolve source normal precision; no tolerance was loosened.
 
-Study-v1 wrongly affected internal cap vertices, with9.742641m maximum movement; reject
-that implementation. Corrected study.py refines/restricts to inner-wall ancestry and
-omits internal caps for a temporary union view. Maximum wall movement04/05 is1.430620m /
-1.962789m. Temporary meshes281,444/209,188 vertices and230,352/418,340 faces. Five edge
-refinement rounds are not proof of a global0.22m edge bound. No closed-sector, source
-normal/export, collision, route/root, native or performance acceptance for this study.
+42 saved successfully but failed5root supports (IDs186,334,442,604,607;3–20mm changes)
+and1448finite intersection pairs (04:11,05:1437;4wall-cap,1444wall-wall). C28 repair-study
+narrows field upperY to209m, Zsupport9..34m and cap collar5..35m. Saved43 uses these
+bounds;41's underlying weathered field is unchanged. Three43 and three42clay images,
+one38comparison and original-reference2/compact-reference6 were viewed.
 
-Read-only layer-aligned physical-Y/Z remeshing failed. Largest connected selection has
-323,234 faces and814 boundary edges; six tiny components were excluded (12,6,2,1,1,1faces).
-54,036 grid points/107,484 constraints led to812 CDT boundary edges instead of814.
-Diagnosis: five proper crossings in projected perimeter and87 reversed projected source
-faces. These are projection defects, not proof of3D source intersections. No cache saved;
-resample.py now stops before CDT on crossed boundaries. Stored stable_chart has a simple
-boundary but20,630 reversed projected triangles; it is not proved injective either.
-Do not retry the same flat projection or relax exact boundary checks. Failed scripts and
-results remain in raw evidence. Source topology-preserving refinement is still available.
+43 source delta/reference/UV, roots822, joins, exterior, normals, topology and centimetre
+precision PASS. Counts04:278616vertices/219714triangles;05:206437/405106. Used vertices
+109859/202555; remainder is preserved historical bookkeeping. Paired caps6333faces,
+605boundary edges,232external faces each. Geometry screen reports0nonadjacent tested
+pairs after neighbour/coplanar exclusions; not a complete global intersection proof.
+Source normal max04/05:0.045635/0.068104degrees, under0.1. Cyclic rotations:04face98159
+and05face184879, both1. Source43 retains historical refinement42_* provenance key names.
 
-All studies reopen38 unchanged. Final inspection matches all840 objects and822 plants.
-Blender11500 reopened clean canonical26 and closed; final engine owners and8000/9876
-listeners empty. No Unreal session/mutation. Canonical map/V35/canopy26/source38, seven
-unrelated edits and both selectors exact. Prior39 native restoration remains latest native
-evidence; source-only work did not rerun package scans or gameplay. Strict package PASS
-remains, foreground-startup readiness unanswered, no retry or selector switch. NI-AAA active.
+Unreal8180/native19 serial LIST/DESCRIBE/INSPECT/IMPORT/APPLY/CHECK completed. Two meshes
+match624820triangles.399921flat faces/1199763corners match source normals, maximum
+0.381968degrees under1.0.207first-hit contacts PASS, max0.001700cm. Seven route sweeps
+clear;16static jetty contacts pass. All822plants and home529actors/1697packages preserved.
+Static editor results do not prove flight/taxi, dynamic water/jetty, performance or VR.
 
-NEXT: Build closed candidate42 from38 using41 weathered2's wall-only replacement recipe
-as a provisional improvement. Preserve old vertex identities; interpolate reference/UV/
-parent data during bounded edge refinement. Protect external-cap vertices/edges and keep
-those caps exact; carry the same field across the common wall boundary. Rebuild the shared
-cap with39's actual-perimeter method, extending its collar height support to the changed41
-range. Save/reopen; qualify actual geometry, normals, shared positions and roots. Then use
-existing native import/correspondence/contact/route workflow and matched before/after
-focus/detail/context/lagoon views with the real material. Do not wait for a perfect sculpt
-before every native comparison; judge and retain improvements at their proved scope.
-Sawtooth and overly continuous-layer defects remain open. Any remesh must first establish
-a valid parameterization or use controlled local topology, not assume physical Y/Z or
-stored stable_chart is a valid disk. Preserve822 plants, arch/shore/aircraft/jetty envelopes
-and home island. Propagate only visually successful geology, then continue water/shore,
-beach/jetty, integrated lighting, motion/performance and playable delivery. No blind boot retry.
+Ten matched native images were actually viewed (focus/detail/context/lagoon/join).43
+adds coherent layers but close views show flat triangle facets, serrated ledge/joint
+edges and over-deep continuous black grooves. The safe support boundary reads as a
+rectangular patch in lagoon views. Do not propagate this unrefined surface or claimAAA.
+Keep43 as a technically validated follow-on source; production was restored exactly.
+Six trial packages archived under43/native-packages after referencer checks, then removed
+from active Content. All2778production packages/world restored. No saved map change.
+
+Blender14972 reopened clean canonical26 and closed. Unreal8180 closed normally; CLOSE
+client got httpx.ReadError during exit, confirmed LogExit: Exiting and empty final process/
+8000/9876listener inventories. C28/C29/native19 controls and raw results are archived.
+Canonical map/V35/canopy26/parent38, seven unrelated edits and both selectors hash-exact.
+Dispatcher adds only two CAGE43 routing lines. No package boot retry or launcher switch.
+Prior strict package PASS stands; foreground-startup readiness is still unanswered.
+
+NEXT: Resume from saved43 and actual native images. First separate interior triangulation
+faceting from silhouette defects with a controlled split-normal study, preserving real
+bedding/fracture creases. Keep explicit geometric-flat faces separate from deliberately
+smooth shading, and verify intended source/native normals; never relabel failed normals
+as passes. Correct serrated geometry with controlled local topology or a proved valid
+surface parameterization;41 physical-Y/Z and stable_chart projections remain unqualified.
+Break/soften continuous dark slots and integrate organic transitions within43's proven
+safe domain. Do not widen back into42's failing roots/crossings. Compare matched clay
+and native real-material focus/detail/context/lagoon/join views before propagation.
+Then continue water/shore, beach/jetty, integrated lighting, motion/performance and playable
+delivery. Preserve822plants, arch/shore/aircraft/jetty envelopes and home island. NI-AAA
+active; no blind boot retry. Native19 is complete and closed; use a fresh owner/control
+directory for the next native trial, not repeated completed operation IDs.
 
 **Previous checkpoint / AAA-03 direct bedding surface; native import FAILED.**
 Continues verifiedf974f49c (104paths,85source files,13actual images). Tree replacement

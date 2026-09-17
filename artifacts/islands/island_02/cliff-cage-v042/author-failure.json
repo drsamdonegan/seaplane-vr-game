@@ -1,0 +1,72 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v042\\author.py\", line 31, in run\n    assert err.max()<.1,(name,float(err.max()))\n           ^^^^^^^^^^^^\nAssertionError: ('SM_Island02_Sector_05', 0.1688347272513376)\n",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "vertices": 278618,
+      "triangles": 219718,
+      "closed": true,
+      "refinement_added_vertices": 57585,
+      "refinement_added_triangles": 115170,
+      "refinement_rounds": [
+        {
+          "iteration": 0,
+          "candidates": 28017,
+          "refined_edges": 27829,
+          "protected_or_slender_edges": 188
+        },
+        {
+          "iteration": 1,
+          "candidates": 29427,
+          "refined_edges": 29237,
+          "protected_or_slender_edges": 190
+        },
+        {
+          "iteration": 2,
+          "candidates": 626,
+          "refined_edges": 436,
+          "protected_or_slender_edges": 190
+        },
+        {
+          "iteration": 3,
+          "candidates": 234,
+          "refined_edges": 43,
+          "protected_or_slender_edges": 191
+        },
+        {
+          "iteration": 4,
+          "candidates": 231,
+          "refined_edges": 40,
+          "protected_or_slender_edges": 191
+        }
+      ],
+      "maximum_backing_interpolation_residual_m": 1.4337829029502e-05,
+      "moved_vertices": 82425,
+      "moved_used_vertices": 82425,
+      "maximum_additional_displacement_m": 1.4306182861328125,
+      "external_cap_vertices_exact": 234,
+      "original_yz_exact38": true,
+      "unrefined_faces_uv_exact38": 81508,
+      "all_preexisting_vertices_preserved": true,
+      "existing_yz_exact38": true,
+      "external_caps_exact38": true,
+      "shared_cap_retriangulated": true,
+      "added_vertices": 2867,
+      "added_triangles": -1516,
+      "volume_m3": 97064.85815113719,
+      "minimum_triangle_area_m2": 1.0881875115353566e-09,
+      "minimum_native_area_cm2": 1.0434048014704673e-05,
+      "nonmanifold_edges": 0,
+      "bad_winding_edges": 0,
+      "changed": true,
+      "changed_from_immediate_parent": true,
+      "maximum_displacement_m": 2.0417134627888123,
+      "normal_correction": {
+        "explicit_flat_faces": 126152,
+        "maximum_geometric_normal_error_degrees": 0.036823519927784515,
+        "scope": "Rebuilt geometric flat normals with unchanged0.1degree guard"
+      },
+      "common_cap_triangles": 6337
+    }
+  ]
+}

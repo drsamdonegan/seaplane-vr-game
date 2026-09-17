@@ -1,0 +1,220 @@
+{
+  "result": "CLOSED_COHERENT_STRATA_BUILT",
+  "source_parent_sha256": "c630102e4b180698cc21b704315a722ae594d039f4bd4c7280fe8f5e1c38f143",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "vertices": 278618,
+      "triangles": 219718,
+      "closed": true,
+      "refinement_added_vertices": 57585,
+      "refinement_added_triangles": 115170,
+      "refinement_rounds": [
+        {
+          "iteration": 0,
+          "candidates": 28017,
+          "refined_edges": 27829,
+          "protected_or_slender_edges": 188
+        },
+        {
+          "iteration": 1,
+          "candidates": 29427,
+          "refined_edges": 29237,
+          "protected_or_slender_edges": 190
+        },
+        {
+          "iteration": 2,
+          "candidates": 626,
+          "refined_edges": 436,
+          "protected_or_slender_edges": 190
+        },
+        {
+          "iteration": 3,
+          "candidates": 234,
+          "refined_edges": 43,
+          "protected_or_slender_edges": 191
+        },
+        {
+          "iteration": 4,
+          "candidates": 231,
+          "refined_edges": 40,
+          "protected_or_slender_edges": 191
+        }
+      ],
+      "maximum_backing_interpolation_residual_m": 1.4337829029502e-05,
+      "moved_vertices": 82425,
+      "moved_used_vertices": 82425,
+      "maximum_additional_displacement_m": 1.4306182861328125,
+      "external_cap_vertices_exact": 234,
+      "original_yz_exact38": true,
+      "unrefined_faces_uv_exact38": 81508,
+      "all_preexisting_vertices_preserved": true,
+      "existing_yz_exact38": true,
+      "external_caps_exact38": true,
+      "shared_cap_retriangulated": true,
+      "added_vertices": 2867,
+      "added_triangles": -1516,
+      "volume_m3": 97064.85815113719,
+      "minimum_triangle_area_m2": 1.0881875115353566e-09,
+      "minimum_native_area_cm2": 1.0434048014704673e-05,
+      "nonmanifold_edges": 0,
+      "bad_winding_edges": 0
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "vertices": 206439,
+      "triangles": 405110,
+      "closed": true,
+      "refinement_added_vertices": 47139,
+      "refinement_added_triangles": 94278,
+      "refinement_rounds": [
+        {
+          "iteration": 0,
+          "candidates": 30142,
+          "refined_edges": 29955,
+          "protected_or_slender_edges": 187
+        },
+        {
+          "iteration": 1,
+          "candidates": 13403,
+          "refined_edges": 13217,
+          "protected_or_slender_edges": 186
+        },
+        {
+          "iteration": 2,
+          "candidates": 2597,
+          "refined_edges": 2411,
+          "protected_or_slender_edges": 186
+        },
+        {
+          "iteration": 3,
+          "candidates": 1507,
+          "refined_edges": 1321,
+          "protected_or_slender_edges": 186
+        },
+        {
+          "iteration": 4,
+          "candidates": 421,
+          "refined_edges": 235,
+          "protected_or_slender_edges": 186
+        }
+      ],
+      "maximum_backing_interpolation_residual_m": 1.4579800620921977e-05,
+      "moved_vertices": 176140,
+      "moved_used_vertices": 176140,
+      "maximum_additional_displacement_m": 1.9627876281738281,
+      "external_cap_vertices_exact": 234,
+      "original_yz_exact38": true,
+      "unrefined_faces_uv_exact38": 278589,
+      "all_preexisting_vertices_preserved": true,
+      "existing_yz_exact38": true,
+      "external_caps_exact38": true,
+      "shared_cap_retriangulated": true,
+      "added_vertices": 2867,
+      "added_triangles": -1516,
+      "volume_m3": 113296.41257635663,
+      "minimum_triangle_area_m2": 4.43833414465189e-10,
+      "minimum_native_area_cm2": 3.724217260316207e-06,
+      "nonmanifold_edges": 0,
+      "bad_winding_edges": 0
+    }
+  ],
+  "cap_rebuilt": {
+    "result": "SHARED_CAP_RETRIANGULATED_IN_CHANGED_PROJECTION",
+    "records": [
+      {
+        "name": "SM_Island02_Sector_04",
+        "old_cap_faces": 7853,
+        "new_cap_faces": 6337,
+        "boundary_vertices": 605,
+        "new_interior_vertices": 2867,
+        "actual_xz_projection": true,
+        "cap_interior_diagonal_flips": [
+          {
+            "faces": [
+              173,
+              270
+            ],
+            "old_diagonal": [
+              380,
+              382
+            ],
+            "new_min_area_m2": 3.271155583206564e-05
+          },
+          {
+            "faces": [
+              450,
+              467
+            ],
+            "old_diagonal": [
+              208,
+              210
+            ],
+            "new_min_area_m2": 1.0731964721344411e-06
+          }
+        ]
+      },
+      {
+        "name": "SM_Island02_Sector_05",
+        "old_cap_faces": 7853,
+        "new_cap_faces": 6337,
+        "boundary_vertices": 605,
+        "new_interior_vertices": 2867,
+        "actual_xz_projection": true,
+        "cap_interior_diagonal_flips": [
+          {
+            "faces": [
+              173,
+              270
+            ],
+            "old_diagonal": [
+              380,
+              382
+            ],
+            "new_min_area_m2": 3.271155583206564e-05
+          },
+          {
+            "faces": [
+              450,
+              467
+            ],
+            "old_diagonal": [
+              208,
+              210
+            ],
+            "new_min_area_m2": 1.0731964721344411e-06
+          }
+        ]
+      }
+    ],
+    "solver": [
+      {
+        "axis": 0,
+        "iterations": 0,
+        "residual": 7.275957614183426e-12
+      },
+      {
+        "axis": 1,
+        "iterations": 207,
+        "residual": 7.894158216004143e-08
+      },
+      {
+        "axis": 2,
+        "iterations": 0,
+        "residual": 2.0463630789890885e-12
+      }
+    ],
+    "inner_collar_width_m": 1.5,
+    "collar_ease_m": 3.5,
+    "collar_height_support_m": [
+      4,
+      40
+    ],
+    "collar_height_fade_m": 3,
+    "exact_matching_faces": 6337,
+    "boundary_exact": true,
+    "note": "The prior cap triangulation crossed a newly concave perimeter after deformation. Re-triangulate actual changed outline and extend its local sector plane into a short collar before harmonic interior fill. Collar is confined to the changed height range, preserving the unmodified base/top cap shape. Exact X/Z projection retained. Wall faces are unchanged by this cap operation; earlier42 edge refinement is recorded separately."
+  },
+  "shared_cap_exact": true,
+  "geometry_scope": "41 replacement field on inner-wall vertices only; bounded deterministic refinement; exact external caps; actual-perimeter shared cap reconstruction; original vertex Y/Z exact; new provenance interpolated from immediate38 triangles."
+}

@@ -1,0 +1,31 @@
+{
+  "result": "COHERENT_STRATA_DELTA_PROVENANCE_PASS",
+  "source_sha256": "fa7f06228d6cfda0e04f959e32af12e98f575049fb323b555e1a18fd6913548c",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "source38_vertices_preserved": 218166,
+      "new_wall_vertices": 57585,
+      "wall_faces_refined": 139726,
+      "unrefined_exterior_faces_uv_exact": 73655,
+      "maximum_backing_residual_m": 1.4337829029502e-05,
+      "maximum_refined_uv_error": 9.5367431640625e-07,
+      "existing_yz_exact38": true,
+      "prescribed_wall_only_field_exact": true,
+      "all_existing_reference_attributes_exact38": true
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "source38_vertices_preserved": 156433,
+      "new_wall_vertices": 47139,
+      "wall_faces_refined": 128037,
+      "unrefined_exterior_faces_uv_exact": 270736,
+      "maximum_backing_residual_m": 1.4579800620921977e-05,
+      "maximum_refined_uv_error": 9.5367431640625e-07,
+      "existing_yz_exact38": true,
+      "prescribed_wall_only_field_exact": true,
+      "all_existing_reference_attributes_exact38": true
+    }
+  ],
+  "note": "Both wall fields and bounded refinement checked against saved38. External caps/shared closure and actual intersections are checked separately; no native or whole-game acceptance implied."
+}
