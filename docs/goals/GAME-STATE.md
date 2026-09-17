@@ -22,7 +22,65 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03: source42 study64 rejected;63 remains working base.**
+**Current checkpoint / AAA-03: source43 studies65/66 rejected;63 remains the working base.**
+Continued verified57435261a82bd800848844f764f90a259369d6c1/source42 (PROGRESS).
+This continuation established a causal remeshing fault and reviewed21 actual clays;
+neither study qualifies as improved art or a new saved source. Production remainsV35/C26.
+FullNI-AAA ACTIVE. Tree replacement COMPLETE:589 replaced +233 retained =822 plants.
+[Reviewed studies, decisions and exact manifest](../audits/new-island/2026-09-18-continuous-exterior-studies/README.md).
+
+Study65 used a shared4x24x3m Freudenthal Y-volume map, with complete root-support
+faces protected. Independent88704tetrahedra:positive Jacobians0.928226471..1.059313456.
+Conform completed687.9s despite the300s client observation timeout; recovery confirmed
+the same operation and clean63. No duplicate call. 2850594->5205246triangles.
+New-vertex conditioning removed4364slivers within0.5mm, preserved all original vertices,
+and left5200882triangles:all11units closed/wound, zero precision/native collapse failures,
+all822roots pass, but25proper crossings remain. Six matched clays show negligible visual
+gain for the added triangles.65 NOTSELECTED;do not continue precision micro-repairs.
+Corrected residual diagnosisV2 reproduces25float32-only crossings;none infloat64,
+reference or original parents. V1 firstnine paired04/05attributions were wrong due to
+face ordering. V2 is authoritative;no tolerances/exclusions were relaxed.
+
+Study66 made a continuous exterior from all18actual63terrain meshes using Blender
+voxel remeshing. All15clays reviewed:coarse baseline/scanned,fine baseline/scanned,
+and fine unprojected baseline xcontext/wide/right. Coarse0.35m rounds ledges away;
+fine0.175m/adaptivity0.25 shows faceting and spikes. Broad blank faces and different
+wall treatments persist. Scan relief does not resolve the whole-wall art mismatch.
+Fine baseline FAIL:14764proper crossings,2precision failures,2native collapsed faces.
+Fine scanned FAIL:15068crossings,same2degenerates. Both closed/wound.
+At the same0.175m/adaptivity0.25, disabling ONLY volume preservation reduces crossings
+to76;4source precision failures and2native collapsed faces remain. Thus most baseline
+faults predate sculpting and arise from volume-preservation reprojection. This is a
+useful construction finding,not accepted geometry. No version of66 selected.
+Fine preserved-volume supports792/822sameXYroots;805needZchange,max0.201542m.
+Unprojected supports788/822;816needZchange,max0.216537m. These are proposed-ground
+diagnoses;no trees moved. Coarse geometry and unprojected-scanned geometry/previews
+UNRUN. No UV/material transfer,arch/routes/shore contacts or native trial for66.
+
+All operations terminal. Every prototype restored63 clean;canonicalC26 reopened clean.
+Blender23096 closed through official MCP;final engine/game owners and8000/9876listeners
+empty. Unreal never opened. No live handle to poll. Source43/studies65/66/audit D-backed.
+63SHA183cb536e5a6e0ba64c95412c33634199f2631ceb375aaa8f0fd3c85ccc1a829 exact.
+Canonical source/map,old launchers andseven unrelated tracked edits exact. No new
+playable package,flight,moving water/jetty,performance,headset or final approval inferred.
+The scoped checkpoint includes scripts/configs/geometry diagnostics/per-sector payloads
+and21images. Two large derived65union caches remain local onD,hash-listed separately
+in the audit manifest,deliberately excluded fromGit;not needed by the next study.
+Source43/checkpoint-head-verified.json owns the exact Git/LFS handoff after commit.
+
+NEXT source44: isolate raw remeshing before adaptive simplification. Inspect63 and the
+recorded66results;test a fresh0.25m voxel exterior with volume preservation,adaptivity
+and pole fixing disabled. Check geometry and matched views before further work. If
+usable as a construction surface,apply deliberate broad reference-led limestone forms
+before final remeshing instead of warping simplified triangles. Passing topology alone
+does not justify rounded or incoherent art. Require a clear whole-wall visual gain.
+Any changed exterior needs fresh roots,arch/routes/shore,normals,material/UV and native
+fidelity checks before promotion. Native29 has NOTstarted. Preserve63rollback andV35/C26.
+Do not repeat guessed cap removal,weak65precision repair or completed tree replacement.
+Continue toward coherent cliffs,shore/water,beach/jetty,light,motion,performance and a
+verified playable package;the full goal is incomplete.
+
+**Previous checkpoint / AAA-03: source42 study64 rejected;63 remains working base.**
 Continued verified8aa6fe674a9de7ad7225eafef811e5e5539eb7dc/native28 (PROGRESS).
 Whole-wall studies tested broader03..13 arc, not another lower04/05 micro-pass.
 Twelve actual clays reviewed:baseline63,beds-a,fractured,scan-beds xcontext/wide/right.
