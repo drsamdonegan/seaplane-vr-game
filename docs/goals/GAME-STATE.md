@@ -22,49 +22,52 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 integrated border49 qualified; art incomplete.**
-Continues verifiedebafc856. Tree replacement COMPLETE:589 originals replaced,
-233 improved retained,822 exact. [48 studies and49 native comparison](../audits/new-island/2026-09-17-integrated-cliff-border/README.md).
+**Current checkpoint / AAA-03 bounded lower blend51 qualified; art incomplete.**
+Continues verified f052c70c. Tree replacement COMPLETE: 589 originals replaced,
+233 improved retained, 822 exact. [50 studies and51 Unreal review](../audits/new-island/2026-09-17-bounded-lower-cliff-blend/README.md).
 
-Saved/reopened49 SHA 2b7304de60338668106941869f886e57781156d4bd5c0e712e0edf77bce35716;
-parent47 SHA f741542402e94356b694761280c7d5ede184ffa5523d89acdec233413a3417a0.
-49 is the next technical/art WORKING BASE, not final AAA acceptance or production
-promotion. Six48 studies, three saved49 clays, three prior47 Unreal views and ten fresh
-native views actually inspected. Expanded positive disksY168.25..208,Z7..38,X<64
-remove inherited left-border serrations. All47 vertices, unselected faces/UV/roles,
-822plants,840poses and838otherobjects preserved.408680triangles,32872fewer than47.
+Saved/reopened 51 SHA 548c851efea8941319ba48d943e438893f168da6071cab86363d0d3465a68249; immediate49 SHA
+2b7304de60338668106941869f886e57781156d4bd5c0e712e0edf77bce35716.
+51 is the next WORKING BASE, not production promotion or final AAA acceptance.
+Same 408680 triangles;12976/58756 vertex X changes max 0.593269/0.729336 m. All YZ,
+UVs, roles, provenance, paired 6333-face closure,232-face external caps and below 3 m exact.
+Shared closure 3 m physical freeze / 5.5 m fade; projected roots 2 m freeze / 4 m fade.
+All 822 plants,840 poses and 838 other objects exact. Source scope/roots, geometry, joins,
+normals, local delta, closed topology and centimetre precision PASS. Full-precision
+FLOAT_VECTOR/CORNER normals; max intended deviation<25 degrees, encoding<0.000003 degrees.
 
-Initial compact normal encoding failed two corners; cyclic rotation, calibration and
-centroid subdivision failed. All rejected receipts retained; subdivision absent in49.
-Blender5.2.1 FLOAT_VECTOR custom_normal/CORNER preserves fixed targets at<0.000003degree,
-unchanged0.1degree guard and<25degree fan bound. Independent saved normals exact.
-Initial49 selection removed one original04 end-cap face; failed source838716012d61b028
-and checks preserved under49/rejected-cap-selection. Corrected explicit end-cap exclusion
-passes both232-face external caps, shared6333faces/605edges and all822roots. Closed
-oriented topology, provenance, centimetre precision and geometry screen pass;0nonadjacent
-pairs after exclusions is not a global nonintersection proof.04 declares0flat faces;
-checker records null flat maximum rather than reducing an empty array.
+50 failures retained: lower/wider planar and angular charts fold;05 lower boundary
+7 crossings. Floor-safe warp 8.30127 m movement rejected. Bounded50 passed 822 roots but
+failed 23 crossings (20 shared-cap, 3 nearby wall). Collared50 passes 822 roots and 0 candidate
+nonadjacent pairs / 0 crossings after exclusions; not a global nonintersection theorem.
+Nine 50 clays, matched 49 foot baseline, two saved 51 clays, two prior 49 native images
+and 12 fresh native views actually inspected. Fresh before=canonicalV35/C26, not49.
+Actual 51 context/foot shows modest softer lower/right blend. Coarse protected foot,
+long dark grooves, straight joints and even panels remain. No broad propagation yet.
 
-Native22/Unreal1372 LIST/DESCRIBE/INSPECT/IMPORT/APPLY/CHECK passed.408680triangles exact;
-225457declaredfaces/676371corners, max0.377839degree.208first-hitcontacts,
-max0.001162235cm;7routesclear;staticjetty checks pass.
-Home529actors/1697packages, destination41,822plants exact. No dynamicwater/jetty,
-playedarrival, motion/performance/headset pass or final user approval inferred.
+Native23/Unreal 14072 INSPECT2/IMPORT/APPLY/CHECK passed.408680 triangles exact;
+294121 declared faces / 882363 corners max 0.378437 degrees.244 first-hit contacts,
+max0.001356093cm;7 routes clear;16 static jetty contacts pass. Home 529 actors /
+1697 packages, destination 41 actors, 822 plants exact. water_valid=false; no dynamic water /
+jetty, played arrival, motion/performance/headset, new package boot or final approval claim.
 
-Actual Unreal focus and detail views confirm that49 removes the left-border sawtooth strip seen in47 and continues the bedding through that region. The coarse lower apron and neighbouring cliff still expose the worked area; several grooves remain too continuous, vertical joints too straight and panels too even. Keep49 as a better working source, with further geological breakup and integration required before propagation or final art acceptance.
+Focus helper initially wrote 144 contacts then MCP rejected None; fresh read-only proof
+verified completion, no rerun; copied helpers return fixed. Native LIST1 ConnectError
+before startup; LIST2 passed after listener ready. INSPECT1 missed material-inspect.py,
+no mutation; helper copied and fresh INSPECT2 passed. Preserve raw failures.
+Blender 1948 reopened canonical 26 and closed. Unreal 14072 restored full world; 6 trial packages
+archived 51/native-packages then referencer-checked removed; all 2778 prior packages exact.
+Final owners / 8000 / 9876 listeners empty. Source33 / native23 complete; use fresh controls / owner.
+Canonical map / V35 / C26, parent49, seven unrelated edits and both selectors exact.
+Package foreground readiness unanswered; no boot retry or selector switch.
 
-Blender18012 reopened canonical26 clean and closed. Unreal1372 restored full world;
-six trialpackages archived49/native-packages then referencercheckedremoved. All2778
-productionpackages exact. Final owners/8000/9876 listeners empty. Canonicalmap/V35/C26,
-parent47, seven unrelated edits and both selectors exact. Source32/native22 complete;
-use fresh controls/owner. No packageboot retry or launcher switch.
-Storage: C: was nearly full; old build-cliff-eastern14-1 archive relocated to
-D:/SeaplaneVR-Authoring/package-archives with original-path junction; all58files/2.301GB
-hash-exact, about2.3GB C: space recovered. Source32/raw archive holds relocation receipts.
-
-NEXT: Continue from saved49 and its actual focus/context views. Address the coarse lower apron and right-hand transition, then break the remaining long grooves and broad even panels into varied reference-led limestone masses. Use explicit end-cap exclusion and full-precision corner normals. Prove any new chart/domain before expanding: the rejected wide projection and42 support extension are still invalid. Preserve accepted822 trees and gameplay envelopes; repeat only affected source/native checks and actual views. Do not spend the next pass on normal-encoding retries already resolved here.
-Continue water/shore, beach/jetty, lighting, motion/performance and playable delivery
-following AAA stages. Full NI-AAA remains active; foreground startup readiness unanswered.
+NEXT: Continue saved 51 and its actual foot/context views. Develop geometry-aware local
+refinement with a compatible paired closure for the folded lower wall before expanding
+deformation; verify roots/caps/nonintersection. The rejected planar/rotated/angular
+charts and uncollared field are unusable. Preserve 51 rollback. Break long courses into
+varied short ledges/fractured masses and integrate the coarse foot/right transition.
+Then continue water/shore, beach/jetty, lighting, motion/performance and playable delivery.
+Full NI-AAA active. Prior49 evidence: [integratedborder](../audits/new-island/2026-09-17-integrated-cliff-border/README.md).
 
 **Previous checkpoint / AAA-03 continuous fractured47 qualified; art incomplete.**
 Continues verified3446c1c4. Tree replacement COMPLETE:589 originals replaced,
