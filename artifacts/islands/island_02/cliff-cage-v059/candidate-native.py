@@ -5,7 +5,7 @@ import gc,gzip,json,os,re,traceback,math,runpy
 STATE='_island02_cliff_cage_v59'
 
 def main(N,mode,run_id):
-    assert mode in ('INSPECT','IMPORT','APPLY','CHECK','RESTORE','VIEW_INNER','VIEW_FLANK','VIEW_AERIAL','VIEW_ENTRANCE','VIEW_BEACH','VIEW_WIDE','VIEW_DETAIL','VIEW_JOIN','VIEW_CONTEXT','VIEW_FOOT','VIEW_PATCH')
+    assert mode in ('INSPECT','IMPORT','APPLY','CHECK','RESTORE','VIEW_INNER','VIEW_FLANK','VIEW_AERIAL','VIEW_ENTRANCE','VIEW_BEACH','VIEW_WIDE','VIEW_DETAIL','VIEW_JOIN','VIEW_CONTEXT','VIEW_FOOT','VIEW_PATCH','VIEW_RIGHT')
     assert re.fullmatch('[a-z0-9-]{1,70}',run_id)
     U=N.U;directory=Path(__file__).parent
     q=json.loads((directory/'native-config.json').read_text())
@@ -57,7 +57,7 @@ def main(N,mode,run_id):
             N.clean_world(False)
             views=json.loads((N.ROOT/'scripts/game/new_island_art_views.json').read_text())['views']
             views.update(q['camera_overrides'])
-            name={'VIEW_INNER':'inner_wall','VIEW_FLANK':'shore_flank','VIEW_AERIAL':'whole_island','VIEW_ENTRANCE':'arch_passage','VIEW_BEACH':'beach_to_water','VIEW_WIDE':'whole_lagoon','VIEW_DETAIL':'relief_detail','VIEW_JOIN':'shared_join','VIEW_CONTEXT':'oblique_context','VIEW_FOOT':'cliff_foot','VIEW_PATCH':'relief_patch'}[mode]
+            name={'VIEW_INNER':'inner_wall','VIEW_FLANK':'shore_flank','VIEW_AERIAL':'whole_island','VIEW_ENTRANCE':'arch_passage','VIEW_BEACH':'beach_to_water','VIEW_WIDE':'whole_lagoon','VIEW_DETAIL':'relief_detail','VIEW_JOIN':'shared_join','VIEW_CONTEXT':'oblique_context','VIEW_FOOT':'cliff_foot','VIEW_PATCH':'relief_patch','VIEW_RIGHT':'right_transition'}[mode]
             p['review_cameras_local_m']=views;r.update(N.capture_view(p,out,name));r['view_definition']=views[name]
         elif mode in ('CHECK','RESTORE'):
             s=getattr(U,STATE,None);assert s and s['pid']==os.getpid() and N.packages()==s['packages']
@@ -77,11 +77,39 @@ def main(N,mode,run_id):
                 assert not any(x['hit']['blocking_hit'] for x in routes)
                 H=N.module('probe_journey_spawn');contacts=[];rays=json.loads((directory/'source-contact-rays.json').read_text())
                 assert rays['source_sha256']==export['source_sha256'] and N.sha(directory/'source-contact-rays.json')==export['contacts_sha256']
+                # One external cap has different triangulations on its two sides.
+                # Source-derived float32 cm intersections predict a unique owner
+                # opposite to metre precision; retain the original query/point.
+                precision_path=directory/'contact-precision-proof.json'
+                assert N.sha(precision_path)==q['contact_precision_proof_sha256']
+                precision=json.loads(precision_path.read_text())
+                assert precision['source_rays_sha256']==export['contacts_sha256']
+                assert N.sha(directory/'contact-interface03-proof.json')==precision['metre_proof_sha256']
+                assert precision['ray'] in rays['rays'] and len(precision['sources'])==18
+                for source_row in precision['sources']:assert N.sha(Path(source_row['path']))==source_row['sha256']
+                first,second=precision['intersections']
+                assert first['parameter']<second['parameter'] and precision['expected_native_mesh']==first['mesh']
+                native_triangles=[]
+                for record in (first,second):
+                    mesh=target(dict(name=record['mesh'])).static_mesh_component.static_mesh
+                    expected=sorted(tuple(v) for v in record['triangle_native_cm']);found=False
+                    for section in range(mesh.get_num_sections(0)):
+                        data=U.ProceduralMeshLibrary.get_section_from_static_mesh(mesh,0,section)
+                        points=[tuple(N.xyz(v)) for v in data[0]]
+                        if not all(point in set(points) for point in expected):continue
+                        found=any(sorted(points[int(i)] for i in data[1][j:j+3])==expected for j in range(0,len(data[1]),3))
+                        if found:break
+                    assert found,'Precision proof triangle absent from actual native mesh: '+record['mesh']
+                    native_triangles.append(record['mesh'])
+                r['contact_precision_proof']=dict(sha256=q['contact_precision_proof_sha256'],label=precision['ray']['label'],expected_native_mesh=first['mesh'],exact_native_triangle_meshes=native_triangles,native_first_hit_separation_cm=precision['native_first_hit_separation_cm'])
                 for ray in rays['rays']:
                     hit=H.hit_record(U,U.SystemLibrary.line_trace_single_by_profile(world,N.local_world(p,ray['start_m']),N.local_world(p,ray['end_m']),U.Name('PhysicsActor'),True,[],U.DrawDebugTrace.NONE,False))
                     error=math.dist(hit['impact_point_cm'],N.xyz(N.local_world(p,ray['hit_m']))) if hit['blocking_hit'] else None
                     contacts.append(dict(label=ray['label'],hit=hit,error_cm=error));assert error is not None and error<2
                     allowed=[ray['mesh']]
+                    if ray['label']==precision['ray']['label']:
+                        assert ray==precision['ray']
+                        allowed=[precision['expected_native_mesh']]
                     if 'coincident_first_hit_meshes' in ray:
                         proof_path=directory/'contact-interface-proof.json'
                         assert N.sha(proof_path)==rays['coincident_interface_proof_sha256']
@@ -90,6 +118,7 @@ def main(N,mode,run_id):
                         assert sorted(first['triangle_blender_m'])==sorted(second['triangle_blender_m'])
                         allowed=sorted([first['mesh'],second['mesh']]);assert allowed==ray['coincident_first_hit_meshes']
                         for source_row in proof['sources']:assert N.sha(Path(source_row['path']))==source_row['sha256']
+                    contacts[-1]['expected_native_meshes']=allowed
                     assert s['after']['actors'][hit['actor']]['label'] in ['Island02_'+name for name in allowed],ray['label']
                 N.write(out/'shore-contacts.json',contacts);r['shore_contacts']=len(contacts);r['maximum_shore_contact_error_cm']=max(x['error_cm'] for x in contacts)
                 r['jetty']=N.module('new_island_jetty_native').verify_optional(world,out)

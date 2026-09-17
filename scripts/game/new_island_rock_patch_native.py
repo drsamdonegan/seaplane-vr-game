@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('CAGE57_'):
+    if mode.startswith('CAGE59_'):
+        sub='cliff-cage-v059';mode=mode.removeprefix('CAGE59_')
+    elif mode.startswith('CAGE57_'):
         sub='cliff-cage-v057';mode=mode.removeprefix('CAGE57_')
     elif mode.startswith('CAGE53_'):
         sub='cliff-cage-v053';mode=mode.removeprefix('CAGE53_')
