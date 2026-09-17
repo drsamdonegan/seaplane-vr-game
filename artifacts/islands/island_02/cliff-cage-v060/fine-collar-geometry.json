@@ -1,0 +1,60 @@
+{
+  "result": "FINE_COLLAR60_GEOMETRY_PASS",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "vertices": 231551,
+      "triangles": 462050,
+      "minimum_area_m2": 3.5620475815119307e-09,
+      "minimum_cm_area": 2.7931629452371554e-05,
+      "bad_source_faces": [],
+      "collapsed_native_faces": [],
+      "shared_boundary": 1050,
+      "maximum_delta_xyz_m": [
+        1.56402587890625,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_Island02_Sector_05",
+      "vertices": 272095,
+      "triangles": 543138,
+      "minimum_area_m2": 2.513695936896519e-10,
+      "minimum_cm_area": 3.5762786865234375e-06,
+      "bad_source_faces": [],
+      "collapsed_native_faces": [],
+      "shared_boundary": 1050,
+      "maximum_delta_xyz_m": [
+        2.3330841064453125,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "topology": {
+    "edges": 1507782,
+    "not_two": 0,
+    "bad_winding": 0
+  },
+  "proper_intersections": [],
+  "nonadjacent_pairs_tested": 0,
+  "paired_boundary_edges": 1050,
+  "maximum_parent_reconstruction_error_m": 0.0004989146444813741,
+  "conditioning_distance_limit_m": 0.0005,
+  "changed_from_fine_vertices": 6500,
+  "max_additional_x_m": 0.047878265380859375,
+  "collar_center_yz": [
+    200.025,
+    2.03
+  ],
+  "collar_inner_outer_radius_m": [
+    0.35,
+    1.5
+  ],
+  "source59_clean": true,
+  "source_saved": false,
+  "native_accepted": false,
+  "elapsed": 12.095134200004395,
+  "scope": "Only one1.5m radius waterline neighbourhood blends from fine field to barycentrically interpolated coarse field; all other positions exact to fine-alternate. Topology/YZ/lineage unchanged. Complete finite screen and degeneracy thresholds unchanged; roots/visual pending."
+}

@@ -22,7 +22,65 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 source59 qualified in native26; next working base.**
+**Current checkpoint / AAA-03 source61 qualified for native27; source40 complete.**
+Continues verified79c33ee3f2db0008397b2f873def81543f0c2fb6/source59. Source40 inspected59,
+authored study60, saved/reopened61 and independently qualified/exported it through MCP.
+[Source comparisons, selected candidate and rejected studies](../audits/new-island/2026-09-17-refined-lower-wall-source/README.md).
+61 SHA fdf32a561ac2ee5667ab65b4111edbd88e9c4ec5334c635c4b96cf83fdd0762a.
+Parent59 SHA eb6f0024130da0eb5326f9ad65365e8770a1aabdc308fd5462b406bf40b81965 exact.
+61 is a source-qualified NATIVE TRIAL, not yet the working base or production.59 remains
+qualified working base; production remains V35/C26. Native27 has not started. Full NI-AAA
+active. Tree replacement complete:589 replaced,233 retained=822; do not resume that task.
+
+Study60 fine-collar selected for61 after24 actual source clays:baseline59/unfold/shear/
+compressed/fine-alternate/fine-collar xcontext/foot/right/wide. Lower beds continue through
+the previous8..13m shelf, but regular close facets persist. Wide gain local; right neighbour,
+unworked upper/left panels, vertical cuts, scan repetition, waterline/beach remain unfinished.
+Source clays hide plants/use neutral material; no native61 appearance/performance claim.
+
+Finer0.25m lower field:04=462050triangles/231551used vertices,05=543138/272095;
+1005188triangles total (+25.5% vs59),502596 welded vertices,1050paired boundary edges.
+Closed/wound,zero source/native-centimetre collapsed faces,zero finite screened crossings.
+Max additionalX from59=1.564026/2.333084m. YZ unchanged; external faces have zero deformation
+and zero lineage error. New refined61_* face/barycentric provenance owns current59 lineage;
+max reconstruction error0.498915mm. Historical conforming57_*/broad59_* preserved; old
+bookkeeping vertices retained unused. All840 poses/838 other objects/822plants exact;
+all822roots pass.877504 declared smooth faces pass unchanged14degree deviation/encoding
+checks. Full actual arrays/UV/roles/normals saved/reopened exact. Finite screen excludes
+shared-vertex neighbours and coplanar containment; no global theorem claimed.
+
+Rejected unfold movedYZ around fixed precision slivers:848crossings/spikes. Shear/compressed
+passed geometry but exposed coarse0.5m facets. Fine0.25m had precision slivers;33006faces
+removed by link-safe new-endpoint collapses, testing both directions only when both new.
+Fine-alternate left3crossings near one waterline fold.1.5m local collar to screened coarse
+field fixed them,max4.7879cm additionalX on6500vertices; no acceptance threshold relaxed.
+Do not repeat rejected methods unchanged. Unused same-topology60 save-candidate61.py and
+review-saved61.py target rejected compressed; DO NOT RUN. Used60/save-refined61.py and
+61/paired-source-review.py for actual refined topology.
+
+Two FBX/actual position+normal+1050boundary expectations exported.485fresh source first-hit
+probes:189distributed+128focused+120lower/transition (incl24refined_lower and12waterline
+repair)+48shared-boundary. All source expectations ready; native checks still pending.
+No59 contact-owner exceptions copied. Any61 discrepancy needs fresh source/native precision
+proof, not blanket neighbour allowance or weakened2cm contact threshold.
+
+Canonical26 reopened clean before closing Blender15180 through official MCP server.stop.
+Initial timer-based close did not fire: official background execute_blocking loop does not
+run bpy.app.timers; diagnosis archived, then correct server stop used. Final engine/game
+owners and8000/9876 listeners empty. Unreal never opened. Canonical map/V35/C26, parent59,
+both old launch selectors and7 unrelated tracked edits exact. Sources60/61 and control40
+are D-backed; archival manifest/raw and scoped Git/LFS proof capture the checkpoint.
+
+NEXT: fresh native27, inspect canonical state, import61 and verify exact triangles,
+877504 declared normal faces and1050shared edges, then fresh485contact/822root/7route/
+16jetty/home scope checks. Compare actual context/foot/wide/right/detail against prior59
+matched native views and reference6, then explicitly decide61's working-base suitability.
+Native cost increased; do not promote merely because numerical checks pass. Preserve all
+failed evidence, archive/remove trial packages and restore canonical state before closure.
+Do not rerun unchanged59 qualification. Continue whole-cliff/shore/water/beach/jetty/light/
+motion/performance/package work; no current package or final visual approval fabricated.
+
+**Previous native checkpoint / AAA-03 source59 qualified in native26; working base.**
 Continues verified559dd22ec5eb63bec20e04aecd8d9dcead267115. Native26 complete: Unreal8416
 inspected canonicalV35/C26, imported/previewed59, passed corrected CHECK, captured ten
 matched native views, restored full canonical world, archived/removed six trial packages
@@ -81,7 +139,7 @@ ReadError occurred as server exited; not retried. Canonical map/V35/C26,parent57
 launch selectors and7 unrelated tracked edits exact. Source39/native26 complete, no
 live engine ownership. Native26 manifest/raw holds exact helpers/results/failures.
 
-NEXT: fresh source40, candidate60 from saved59. Address visibly faceted lower8m and
+Prior59 next action (source40 now completed above): candidate60 from saved59 addressed lower8m and
 pronounced8..13m shelf with coherent overlapping limestone planes that continue into
 the middle wall. Inspect full context/foot/right against reference6 early. Preserve
 external supports,actual paired topology,822 roots,arch/jetty/route envelopes. Avoid
