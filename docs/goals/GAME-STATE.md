@@ -22,26 +22,54 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
+**Current AAA-04 checkpoint / shoreline scan layout REJECTED.** Continued
+ab93cc2f147288f1c859e8f58a8d73282080669c; classification PROGRESS through an evaluated
+trial, with no retained visual improvement. Tree replacement COMPLETE:589 bulky
+originals replaced +233 retained =822 improved plants. NI-AAA remains ACTIVE.
+[Source/native review and restoration](../audits/new-island/2026-09-18-shore-blocks/README.md).
+Thirty small scanned rocks in ten groups are too sparse: pale isolated specks in the
+actual inner view, barely visible outside, no useful overhead improvement. Smooth
+backing and angular shelf remain. All three actual native views and two source clays
+were inspected against original photo1/compact photo6. Do not repeat this placement.
+No new native package/map saved; complete saved02 world restored, then canonical.
+
+Rejected source shore-blocks-v001/DriftwoodCove_ShoreBlocks.blend SHA
+1355529e5b77c86d6f36370f089252890ecc78e16a27332d542bad2af17c5969 saved/reopened with
+853objects; original823objects/all822plants/terrain exact. Existing guarded scanned
+ledge/boulder assets reused, fourLODs each; no new asset download. Source sampled
+base distances<=-0.0507m, axis>=39.64m and turning-square guard>=43.38m. Native placement
+transforms and all original actors exact. Contact/route/cost tests not run for rejected
+layout; no physical/AAA acceptance inferred. Author client timed out300s but terminal
+receipt confirms completion; no retry. Cache shared mesh signatures on next source
+checks instead of rehashing geometry for each linked plant instance. Existing older
+shore-detail-v001 untouched. Empty D-backed ShoreBlocks_V1Trial has no retained asset.
+
 **Retained checkpoint / AAA-04: shore2 native and matching depth saved.**
 Continued cf6d39d2575f01b9b4cec9d08d710b3b1bfeec29; classification PROGRESS. Tree replacement
 COMPLETE:589 bulky originals replaced +233 retained =822 improved plants. NI-AAA ACTIVE.
 [Actual native review and persistence evidence](../audits/new-island/2026-09-18-shore-foot-native2/README.md).
 
 **Next art action:** resume source `artifacts/islands/island_02/shore-foot-v002` and saved
-`/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V2Trial/L_Island02ShoreFoot02`. Author a SMALL
-shoreline-detail pilot: break the smooth submerged strip into believable limestone feet
-and stone/sand transitions. Compare existing inner/outer cameras to original photo1 and
-compact photo6 before extending. Protect upper-metre geometry, all822 plants, real arch,
-aircraft depth/turning/taxi envelopes. Do not repeat import, atlas preparation, wholesale
-exposed notch or bulk tree replacement. Continue local roots, beach/barreljetty/camp,
-lighting and measured optimization after this detail pass.
+`/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V2Trial/L_Island02ShoreFoot02`, NOT rejected
+shore-blocks-v001. Author a few connected limestone feet on the same viewed strips:
+larger partly emergent masses with smaller stones grouped at their bases, rather than
+ten isolated three-piece groups. Survey actual shelf contacts, preserve all822 plants,
+original terrain, real arch and aircraft depth/turning/taxi envelopes. Compare matched
+clays and actual inner/outer views to original photo1/compact photo6 before extending;
+qualify contacts/routes/cost only for a visually useful candidate. If backing still
+dominates, correct that local form instead of scattering more tiny deep props. Do not
+repeat import/atlas preparation, wholesale exposed notch or bulk tree replacement.
+Continue local roots, beach/barreljetty/camp, lighting and measured optimization.
 
 **Current native state:** all authoring CLOSED, no Unreal/Blender/game or8000/9876 owners.
-Unreal24964 was the sole owner. SAVE_STUDY saved/reloaded the whole ShoreFoot02 scene,
-restored70; preview CLOSE restored canonical. Fresh STUDY_OPEN whole-world comparison,
-overhead/foot captures and STUDY_CLOSE passed; actual reopened images inspected. Main
-CLOSE terminal receipt and empty ownership/listener inventory confirm shutdown. No live
-preview handles to reuse. Controls:gates/mcp/aaa04-shore-native-2.
+Blender14668 restored canonical C26 and closed before Unreal18816 became sole owner.
+Serial official MCP OPEN inspected exact saved02 and existing rock assets; APPLY added
+30preview actors. RESTORE verified complete saved02, CLOSE verified canonical/package
+pins. Main CLOSE receipt plus terminal exit/empty inventory confirm shutdown despite
+shutdown httpx.ReadError; no retry. No live preview handle remains. Latest controls:
+gates/mcp/aaa04-shore-blocks-source-1 and aaa04-shore-blocks-native-1. Prior retained
+source2 controls:gates/mcp/aaa04-shore-native-2. Seven unrelated edits, original source
+baselines, source1five/saved70six/source2nine packages and public selectors exact.
 
 Map SHA `ff27d7520c46444222496d16022a5f5d06906717db1a7af620aa7f1ab6b8dcda`.
 Nine new native packages retained, recorded in source2/study-manifest.json and
