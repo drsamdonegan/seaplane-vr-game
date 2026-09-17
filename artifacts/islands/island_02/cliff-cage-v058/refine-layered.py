@@ -1,0 +1,27 @@
+"""Conform shared source edges to the nonlinear field where coarse faces cross.
+
+Both chunks are refined as a single welded exterior. New vertices and corners keep
+explicit immediate-parent face/barycentric provenance. Failed trials are retained.
+"""
+from pathlib import Path
+import bpy,numpy as np,json,runpy,hashlib,os,time
+H=Path(__file__).parent;S=H.with_name('cliff-cage-v057')
+def write(n,d):(H/n).write_text(json.dumps(d,indent=2)+'\n')
+def run():
+    q=json.loads((H/'config.json').read_text());source=S/'DriftwoodCove_CliffCage.blend';assert not bpy.data.is_dirty and Path(bpy.data.filepath).resolve()==source.resolve() and hashlib.sha256(source.read_bytes()).hexdigest()==q['source_sha256'];assert not (H/'refined-geometry.json').exists();started=time.monotonic();lib=runpy.run_path(str(H.with_name('cliff-cage-v052')/'conforming-refine.py'));screen=runpy.run_path(str(H.with_name('cliff-cage-v052')/'collision-refine.py'))['screen'];closure=runpy.run_path(str(H.with_name('cliff-cage-v053')/'shared-closure.py'));evaluate=runpy.run_path(str(H/'layered-field.py'))['evaluator']();d=np.load(H/'layered-union.npz');ref=d['reference_vertices'];f=d['triangles'];names=['SM_Island02_Sector_04','SM_Island02_Sector_05'];counts=[];external=[]
+    for si,name in enumerate(names):
+        p=np.load(S/(name+'.npz'));counts.append(len(p['triangles']));external.append(closure['masks'](name,p['before_triangles'])[si][p['parent_faces']])
+    row=dict(reference=ref,faces=f,bary=d['source_barycentric'],source_faces=d['source_faces'],source_cap_start=len(f)+1,weight=np.ones(len(ref)),vertex_edges=np.full((len(ref),2),-1,np.int32),external_faces=np.concatenate(external));initial=evaluate(ref);assert np.array_equal(initial,d['vertices']),'Numerical evaluator must reproduce the visual trial exactly';history=[];last_veto=[]
+    for iteration in range(9):
+        v=evaluate(row['reference']);hits,tested=screen(v,row['faces']);entry=dict(iteration=iteration,triangles=len(row['faces']),crossings=len(hits),pairs=hits,nonadjacent_pairs_tested=tested,elapsed=time.monotonic()-started);history.append(entry);write('refined-progress.json',dict(pid=os.getpid(),stage='screen',history=history))
+        if not hits or iteration==8:break
+        edges,inv=lib['edge_table'](row['faces']);length=np.linalg.norm(row['reference'][edges[:,0]].astype(float)-row['reference'][edges[:,1]],axis=1);protected=np.zeros(len(edges),bool);protected[inv[row['external_faces'][row['source_faces']]].ravel()]=True;safe=(length>2e-4)&~protected;marked=np.zeros(len(edges),bool);marked[inv[np.unique(hits)].ravel()]=True;marked&=safe;sel=[edges,inv,marked,safe];veto=lib['precision_veto'](row,sel,evaluate);entry['precision_veto_edges']=veto;entry['split_edges']=int(sel[2].sum());write('refined-progress.json',dict(pid=os.getpid(),stage='split',history=history))
+        if not sel[2].any():entry['stopped']='No precision-safe split remains';break
+        row=lib['split'](row,edges,inv,sel[2])
+    ref=row['reference'];f=row['faces'];parents=row['source_faces'];bary=row['bary'];assert np.array_equal(v[:,1:],ref[:,1:]) and np.array_equal(v[v[:,2]<=0],ref[v[:,2]<=0]);extids=np.unique(f[row['external_faces'][parents]]);assert np.array_equal(v[extids],ref[extids]);np.savez_compressed(H/'refined-union.npz',vertices=v,reference_vertices=ref,triangles=f,source_faces=parents,source_barycentric=bary);topo=runpy.run_path(str(H.with_name('cliff-cage-v055')/'grid-study-v2.py'))['topology'](f);assert not topo['not_two'] and not topo['bad_winding'];records=[];boundaries=[];start=0
+    for name,count in zip(names,counts):
+        selected=(parents>=start)&(parents<start+count);sf=f[selected];u,ii=np.unique(sf,return_inverse=True);sv=v[u];sr=ref[u];sf=ii.reshape(-1,3);ring=closure['ring'](sf);boundaries.append({tuple(sorted((sv[a].tobytes(),sv[b].tobytes()))) for a,b in zip(ring,np.roll(ring,-1))});areas=[]
+        for coords in [sv,sv*np.array([100,-100,100],np.float32)]:
+            p=coords[sf].astype(float);areas.append(np.linalg.norm(np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]),axis=1)*.5)
+        np.savez_compressed(H/('refined-'+name+'.npz'),vertices=sv,reference_vertices=sr,triangles=sf,source_faces=parents[selected]-start,source_barycentric=bary[selected],shared_boundary_vertex_ids=ring);records.append(dict(name=name,vertices=len(sv),triangles=len(sf),minimum_area_m2=float(areas[0].min()),minimum_cm_area=float(areas[1].min()),bad_source_faces=np.flatnonzero(areas[0]<=1e-10).tolist(),collapsed_native_faces=np.flatnonzero(areas[1]<=0).tolist(),shared_boundary=len(ring),maximum_displacement_m=float(abs(sv-sr).max())));start+=count
+    assert boundaries[0]==boundaries[1];good=not hits and all(not r['bad_source_faces'] and not r['collapsed_native_faces'] for r in records);result=dict(result='REFINED58_GEOMETRY_PASS' if good else 'REFINED58_GEOMETRY_REJECTED',records=records,proper_intersections=hits,nonadjacent_pairs_tested=tested,topology=topo,paired_boundary_edges=len(boundaries[0]),history=history,source57_clean=not bpy.data.is_dirty,external_cap_vertices_unchanged=True,source_saved=False,native_accepted=False,elapsed=time.monotonic()-started,scope='Shared-edge midpoint refinement with actual-parent barycentric provenance and precision veto. Complete union proper crossing screen excludes shared-vertex neighbors and coplanar containment; not a global theorem.');write('refined-geometry.json',result);return {k:v for k,v in result.items() if k not in ['history','proper_intersections']}|dict(proper_intersection_count=len(hits))
