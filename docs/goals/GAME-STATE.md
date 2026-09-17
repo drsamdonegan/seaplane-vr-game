@@ -22,77 +22,100 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03: source46 saved angular, reduced source69.**
-This goal turn made PROGRESS: interrupted angular beds improve on source67's swollen
-forms, with an82% terrain-triangle reduction and a checked/saved/reopened source. This
-is authoring progress, NOT production, native performance/gameplay or full AAA acceptance.
+**Current checkpoint / AAA-03: source47/native30 retain saved native art70.**
+Continued afa4aecd2e4d0b57127630f3b1f60851ef09f36b (PROGRESS). Source70 corrects
+normal storage in69, and the reduced terrain has now been imported, reviewed, checked
+against source, and saved in a separate native art map. This is retained art progress;
 NI-AAA remains ACTIVE. Tree replacement COMPLETE:589 replaced +233 retained =822plants.
-[Actual comparisons, construction and preservation](../audits/new-island/2026-09-18-angular-limestone-reduction/README.md).
+[Actual views, defects, checks and resume operations](../audits/new-island/2026-09-18-angular-limestone-native-revision/README.md).
 
-Saved artifacts/islands/island_02/cliff-cage-v069/DriftwoodCove_AngularStudy.blend:
-SHAaeb06fc2679261f14c2744c216cfa299296546b1c8ddca3f775bf2effc6132ae,310444720bytes.
-823objects =one continuous terrain +822plants. Terrain812560vertices/1625076triangles,
-down from9028204. All822 improved meshes/materials/poses are exact after save/reopen.
-Four material roles, new8m box UVs and8degree-clamped prototype corner normals saved.
-Source69 is selected for further art/native review; production remains canonical V35/C26.
+**Next action:** continue from the saved70 native map rather than repeating IMPORT/APPLY
+or correspondence on unchanged terrain. Read70/study-runtime.py and study-manifest.json.
+Use a fresh sole Unreal owner/serial official MCP to OPEN the study, inspect moving
+lagoon/arch views and measure its actual cost. Then prioritize coherent water/shore,
+submerged cliff-foot profiles and local tree-base integration, with the remaining rock
+defects below guiding further source work. Continue beach/barreljetty/camp, lighting,
+motion, measured optimization and a current playable delivery. All are still in scope.
 
-All18 new clays actually viewed: V1/V2/V3 four each, four saved69views and two root565
-comparisons, plus four matched saved67clays, native67right and compact-arch reference6.
-V1 REJECTED: continuous grooves/vertical joints looked manufactured. V2 introduced broken
-ledges/faceted relief; V3 fixes a shoulder-width discontinuity. V3 reduction REJECTED two
-proper intersections, including one below all sculpture. V4 protects3m neighborhoods of
-the two measured folds before reduction. All1417 protected vertices retained exactly.
-No post-sculpt voxel rounding, rejected-triangle edits or numerical sliver repair loop.
+Persistent map: /Game/SeaplaneVR/Islands/Island02/CliffContinuous_V69Trial/L_Island02Art70.
+SHAfba19a3e2b012f94d080521977f322de4d4ebd06be746e385e1df88ef14a80a0.
+Six new packages retained in that D-backed folder: one mesh, four unused importer
+materials, and the map. Actual mesh slots reuse existing rock/ground/sediment materials.
+70/study-manifest.json pins all six hashes;70/study-world.json.gz pins the full saved scene.
+Save As/reopen matched the complete world graph after map-name normalization. A fresh
+STUDY_OPEN and actual reopened aerial also passed; STUDY_CLOSE restored canonical world.
+The owned two-line CONTINUOUS69_ dispatcher route is deliberately RETAINED for reopening
+this persistent revision; the earlier temporary-branch restoration plan is superseded.
+Geometry/tool alias69 identifies actual source70 by export path/hash, not its numeric name.
 
-Protected-v4 whole mesh: closed/wound, zero finite proper crossings, zero source precision
-failures/native float32 collapsed faces. Minimumarea1.2528015535e-7m2/native0.00125827198cm2.
-The screen excludes shared-vertex/coplanar containment; it is not exhaustive native or
-route qualification. 351725vertices sculpted,max5.703282m; Zexact BEFORE reduction only.
-Source69 saved/reopened signatures exact. Native30 has NOT started.
+Official modes (fresh run_id; list_toolsets/describe_toolset first):
+ART_ROCK_PATCH_CONTINUOUS69_STUDY_OPEN from a clean canonical map;
+ART_ROCK_PATCH_CONTINUOUS69_STUDY_VIEW_AERIAL / VIEW_WIDE / VIEW_RIGHT / VIEW_ENTRANCE /
+VIEW_BEACH / VIEW_OFFSHORE; ART_ROCK_PATCH_CONTINUOUS69_STUDY_CLOSE before editor close.
+Review helper enforces exact retained packages/world. Version intended later edits and
+adapt the scoped helper; do not relax preservation checks or call old ARCHIVE_REMOVE.
 
-N69-V1: coarse close edges, broad smooth areas and some long parallel ledges remain.
-N69-V2: plain upper/exterior/arch transitions and abrupt submerged profiles remain.
-N69-V3: existing exposed root skirts. N69-V4: materials/UV/custom-normal appearance,
-native render/collision correspondence, movement, routes and performance unreviewed.
+Source70: artifacts/islands/island_02/cliff-cage-v070/DriftwoodCove_AngularStudy.blend,
+327760967bytes,SHA40a57e8c81c0e40d7c5e0848d77ce57439497ea0a470bcd6b5246d4aa6e3329b.
+823objects: terrain812560vertices/1625076triangles plus822 improved plants.
+Geometry/UV/roles and every plant signature exact to69. Source67 had9028204triangles;
+the82% reduction is relative to that study, not a measured runtime improvement.
+FBX146068572bytes,SHA10dbc512ac8d1bd8b29b9eb2769a225ee389988f5f81694b0e47aa2591aa3e84.
+ExpectationsSHA4b2e4e549139d21bafb477c95be04116712ffeb37df7c132a7df1fe865629e2f.
 
-Full retained-base diagnostic338601points/822plants: all rays hit; same233 exposed >2cm,
-no newly exposed/embedded plants; worst5.329193m. This does NOT prove full contact.
-Tree565's largest negative-gap change4.328574m is an overhead ledge, not support movement:
-vertical hits now41.353874/40.622860m above the local support37.023354m (previous37.025299m).
-The actual local support differs about2mm. Matched clays still show its pre-existing
-flared root skirt hanging from the slope. Highest-hit-only tests can be misleading under
-overhangs; use local surface/inside-volume checks plus actual views for root qualification.
-Do not repeat the unchanged prior128928-candidate search (only19/233 seated).
+Saved69 export initially FAILED before FBX:INT16_2D custom_normal storage had113142corners
+over the unchanged8.01deg limit,max9.226224deg. Controlled FLOAT_VECTOR corner storage
+reduced intended-normal error1.244551deg to1.2e-6deg. New70 saves/reopens explicit float
+normals exact;maxface8.000002693deg,zeroover8.01. All failures/control evidence retained;
+the gate was not weakened. Two saved70 clays actually viewed. Source69 stays unchanged.
 
-Sole official serial Blender MCP PID23792 restored67 after operations, then reopened
-canonicalC26 clean (840objects) and closed. All operations terminal; no live handle or
-callback. Final process/8000/9876inventory empty; Unreal never opened. Source46/69/audit
-are D-backed. protected-final.json confirms all protected sources/map/selectors and seven
-unrelated tracked edits exact. Control source46/checkpoint-head-verified.json owns scoped
-Git/LFS handoff after commit. No current playable package or launch-selector change.
+Native render correspondence: all1625076triangles/4875228corners positions and material
+roles exact;UVs exact after V inversion;maxnormalerror0.386295deg,zero invalid normals.
+All822 plants at exact saved70positions (811 differ from canonical);unrelated actors exact.
+120 fixed native complex-contact queries PASS:119 first hits and one clear segment,
+maxcontacterror0.000474241cm. Distributed material/spatial controls plus nine arch rays,
+independent first-hit source intersections against all triangles. Sampled physics only.
+All19depthqueries meet6m and seven landing/taxi/arch/return/60mturning sweeps are clear.
+No played flight/taxi or full root support claimed. No C++/Blueprint changes.
+Collision/navigation export reports1625076faces with a high-triangle warning; counts
+alone do not prove complete collision identity. Build-memory estimate2489.2MB vs prior67
+13.78GB is not measured runtime/VRAM/headset performance. Native dump warns cooked CPU
+conversion lacks Allow CPU Access (game does not use that conversion). Baseline debug
+shader X8000 warning retained; actual captures render, not all debug shaders claimed good.
 
-Canonical map SHAcc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1;
+All14 new native images actually viewed:four canonical before,nine after,one saved aerial.
+N70-V1: clearer horizontal beds, but long repeated ledges and coarse/serrated close lips.
+N70-V2: plain upper/exterior/arch transitions and broad bare rim surfaces.
+N70-V3: pre-existing exposed root skirts remain unqualified.
+N70-V4: abrupt submerged profiles and unfinished water/shore integration.
+N70-V5: pale regular beach/jetty, absent finished camp, lighting/motion/performance pending.
+These are working images, not user-approved final AAA quality.
+
+Root context: same233 full-footprint defects were diagnosed on69; unchanged five-probe
+tests do not establish full contact. Tree565's4.328574m highest-ray difference was an
+overhead ledge, not support movement: actual local support changed about2mm. Preserve
+approved canopy appearance while fixing bases with local/inside-volume/overhang-aware
+checks and actual views. Do not repeat the unchanged128928-candidate placement search
+(only19of233 seated), sliver-repair loops, manufacturedV1 or unrestrictedV3 decimation.
+
+Canonical production V35/C26 remains unchanged;source63 is the native-qualified rollback,
+source67 the construction comparison. CanonicalmapSHAcc4247d59d88dc66250384b1c9ede7dadb7f3549a4b2ee64668ca9acf9df6ae1;
 C26SHA6237d61d8cbe5f59bfa28ce8123664a39bc24e86b4dbf812ab35218fbe54159a;
 V35SHA7dc7f3866de96e08e4d38410fba739c40ab0351b2010b4fc85f78585b8957d99.
-Parent67SHA139a5c915838d5a1ac79f8f903125bbf9dc5d564f1ed58cd8f125ffb25535068 remains a
-construction comparison. Source63SHA183cb536e5a6e0ba64c95412c33634199f2631ceb375aaa8f0fd3c85ccc1a829
-remains native-qualified rollback. Keep all approved canopy appearance while fixing bases.
+Public launchers still select lagoon-ripples1-1. No new package or final user review.
+Prior arch-water audit still applies: side outlines follow physical cliff/sea silhouettes;
+the broad dark band is arch shadow. Do not repeat those unchanged nine controls or
+introduce a spatial shader blend based on the earlier mistaken seam inference.
 
-Prior [native67 evidence](../audits/new-island/2026-09-18-continuous-limestone-native-study/README.md):
-render/corner correspondence passed,9028202collision/nav faces two fewer than render;
-fresh routes/performance unqualified. Prior [arch water diagnosis](../audits/new-island/2026-09-18-arch-water-diagnosis/README.md)
-corrects N67-V5: side outlines follow physical near-cliff/sea silhouette; the broad dark
-band is arch shadow. Do not introduce a water spatial blend from the old still or repeat
-those unchanged nine controls. Water/shore/light/motion integration remains unfinished.
-
-NEXT source47/native30: inspect saved69 and prepare independent export/render/collision,
-UV and normal correspondence at1625076triangles. Review actual Unreal material appearance
-before another cliff-shape iteration; native29's9million-triangle assumptions cannot be
-reused unchanged. Resolve full tree-base contact with local/overhang-aware evidence and
-actual clays, retaining approved canopy. Continue upper/exterior/arch/submerged art,
-coherent water/shore, beach/barreljetty/camp, lighting, motion, measured cost and packaged
-delivery. Public launchers still select lagoon-ripples1-1. Do not redo tree replacement,
-V1, unrestrictedV3 reduction, failed sliver loops or unchanged root-placement search.
+Ownership: Blender24920 restored canonicalC26 clean and closed before Unreal21472 opened.
+All Unreal operations terminal, study saved/closed, canonical map restored clean. Official
+CLOSE wrote its receipt and editor logged clean exit; HTTP client ReadError occurred as
+the server exited. Do not repeat it. Final editor/process/8000/9876inventory EMPTY.
+No live handle or callback. Source47/native30/70/audit and retained native packages are
+D-backed. source47/protected-final.json verifies protected sources, map, selectors and
+all seven unrelated tracked edits exact. source47/checkpoint-head-verified.json owns the
+scoped Git/LFS checkpoint proof. Prior detailed source69 authoring evidence is retained
+in [angular reduction audit](../audits/new-island/2026-09-18-angular-limestone-reduction/README.md).
 
 **Previous checkpoint / AAA-03: source44 saved continuous limestone candidate67.**
 Continued verified cc2a80277238ce507e3a69dee3a8291d9aac64f8/source43 (PROGRESS).

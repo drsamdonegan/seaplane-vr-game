@@ -1,0 +1,87 @@
+{
+  "result": "SAVED69_ACTUAL_CORNER_NORMAL_DIAGNOSIS",
+  "pid": 24920,
+  "finite": true,
+  "length_range": [
+    0.9999997615814209,
+    1.000000238418579
+  ],
+  "angle_quantiles": [
+    3.5139813171432734e-05,
+    3.8530360674831456,
+    7.998431846650499,
+    8.210968907972818,
+    8.499690993326833,
+    9.22622430732965
+  ],
+  "corners_over_8_01": 113142,
+  "worst_indices": [
+    [
+      88395,
+      2
+    ]
+  ],
+  "attributes": [
+    {
+      "name": ".select_vert",
+      "type": "BOOLEAN",
+      "domain": "POINT"
+    },
+    {
+      "name": "position",
+      "type": "FLOAT_VECTOR",
+      "domain": "POINT"
+    },
+    {
+      "name": ".corner_vert",
+      "type": "INT",
+      "domain": "CORNER"
+    },
+    {
+      "name": ".corner_edge",
+      "type": "INT",
+      "domain": "CORNER"
+    },
+    {
+      "name": ".select_poly",
+      "type": "BOOLEAN",
+      "domain": "FACE"
+    },
+    {
+      "name": "material_index",
+      "type": "INT",
+      "domain": "FACE"
+    },
+    {
+      "name": ".edge_verts",
+      "type": "INT32_2D",
+      "domain": "EDGE"
+    },
+    {
+      "name": ".select_edge",
+      "type": "BOOLEAN",
+      "domain": "EDGE"
+    },
+    {
+      "name": "sharp_face",
+      "type": "BOOLEAN",
+      "domain": "FACE"
+    },
+    {
+      "name": "custom_normal",
+      "type": "INT16_2D",
+      "domain": "CORNER"
+    },
+    {
+      "name": "sharp_edge",
+      "type": "BOOLEAN",
+      "domain": "EDGE"
+    },
+    {
+      "name": "UVMap",
+      "type": "FLOAT2",
+      "domain": "CORNER"
+    }
+  ],
+  "source_unchanged": true
+}

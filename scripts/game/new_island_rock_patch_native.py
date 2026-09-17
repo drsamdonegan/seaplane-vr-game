@@ -4,6 +4,8 @@ def main(N,mode,run_id):
     sub='rock-patch-v007'
     if mode.startswith('WATER_ARCH_'):
         sub='water-arch-v001';mode=mode.removeprefix('WATER_ARCH_')
+    elif mode.startswith('CONTINUOUS69_'):
+        sub='cliff-cage-v070';mode=mode.removeprefix('CONTINUOUS69_')
     elif mode.startswith('CONTINUOUS67_'):
         sub='cliff-cage-v068';mode=mode.removeprefix('CONTINUOUS67_')
     elif mode.startswith('CAGE63_'):
