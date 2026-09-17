@@ -1,0 +1,18 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v045\\author.py\", line 27, in run\n    prior=old[key];vals=prior[of[parents]];interp=np.einsum('ij,ijk->ik',w,vals) if prior.ndim==2 else np.einsum('ij,ij->i',w,vals);d[key]=np.concatenate([prior,interp])\n          ~~~^^^^^\n  File \"C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\python\\Lib\\site-packages\\numpy\\lib\\_npyio_impl.py\", line 243, in __getitem__\n    raise KeyError(f\"{key} is not a file in the archive\") from None\nKeyError: 'parent29_surface_vertices is not a file in the archive'\n",
+  "records": [
+    {
+      "name": "SM_Island02_Sector_04",
+      "changed": true,
+      "vertices": 311629,
+      "triangles": 194234,
+      "removed_faces": 92615,
+      "new_faces": 67135,
+      "new_vertices": 33013,
+      "new_uv_projection": "physical(-BlenderY,Z),1UVunit=1metre; retained original corners exact",
+      "maximum_displacement_m": 2.0417134627888123,
+      "flat_normal_error_degrees": 0.03374158022356638,
+      "smooth_intended_normal_error_degrees": 0.0353242603290863
+    }
+  ]
+}

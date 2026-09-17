@@ -22,7 +22,73 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 coherent strata43 technically qualified; art incomplete.**
+**Current checkpoint / AAA-03 layer-aligned45 technically qualified; art incomplete.**
+Continues verified4863dd91. Tree replacement COMPLETE:589 bulky originals replaced,
+233 improved retained,822 exact. All822 saved-source roots pass; native canopy preserved.
+[44 studies and45 actual native review](../audits/new-island/2026-09-17-layer-aligned-strata/README.md).
+
+Saved/reopened45 SHAd587dd009a6a2d453e521ef4e5f1ecce6db52f0bb1e79489814165c3d323eb7a.
+Immediate parent43 SHAb62edd9051fdf3b68a15ebedb0caf1fb0841a586820dac3e44a273ccb2886812.
+45 is the validated topology/provenance and bounded-normal WORKING BASE, not final art
+or a production-map promotion.44 is temporary studies only, with no saved blend/native.
+
+Ten44 studyimages actually viewed:35/75degree normals, layer-remesh, quieter relief and
+bounded normals, each detail/context. Pure smoothing leaves sawteeth;75degree pairwise
+fans can swing140degrees from a face and are rejected. Breakthrough: actual43 local
+wall disksY170.5..208,Z10..33,X<60 have positive physical(-Y,Z) projection and simple
+inclusive boundaries. This does not validate41's failed broad projections. Bed-shoulder
+aligned CDT preserves every old boundary edge. Quieter relief uses35percent erosion,
+0.045/0.010m medium/fine noise and0.7m boundary blend. Bounded normal fans enforce final
+25degree face deviation with35degree edge adjacency, avoiding transitive oversmoothing.
+
+45 keeps every43 vertex, unselected face/corner UV, common/external cap and838otherobjects
+exact.840poses/822plants exact. New vertices interpolate43 reference attributes with
+explicit remesh45 provenance. Initial vertex-UV collapse failed on real48.05unit seams;
+new triangles instead use a coherent physical(-Y,Z) metre chart. Retained originalUVs
+exact; production limestone remains world-projected. Failed0.2604degree smooth encoding
+was fan merging. Cyclic rotations did not fix it; explicit intended fan edges do. No
+rotations in successful45. Sourceflat04/05 errors0.033742/0.053582degrees; smoothintent
+0.035324/0.084890, allunder0.1. Intended face deviation<25degrees. No guard weakened.
+
+Source scope/roots822, joins, normals, localprovenance, closed oriented topology and
+centimetreprecision PASS.04:311629vertices/194234triangles (97119usedvertices),
+05:232496/247318 (123661used). Total441552triangles versus43's624820,29.33percent fewer.
+Historical unused bookkeeping retained. Shared6333capfaces/605edges and232external
+capfaces each exact. Source finitecrossing screen0nonadjacenttestedpairs afterexclusions;
+not a complete globalintersectionproof. Three saved45clays plus43detail actually viewed.
+
+Unreal15476/native20 serial LIST/DESCRIBE/INSPECT/IMPORT/APPLY/CHECK passed. InitialLIST
+ConnectError was startup timing; secondLIST succeeded.441552native triangles exact;
+218316declaredflat/smoothfaces654948corners matchsource,max0.375707degree<1.0.
+208first-hitcontacts(80distributed+64focus04+64focus05),max0.000935cm.7routesclear;
+16staticjettycontacts pass. Editor water_valid=false; no dynamicwater/jetty, playedarrival,
+performance or VR pass implied. Home529actors/1697packages,destination41,canopy822 exact.
+
+Ten fresh matchednative images actually viewed:before/after focus/detail/context/lagoon/
+join. Before=canonicalV35,after=temporary45; materials/light/cameras matched. Interior
+faceting and ledge aliasing improve. Majorremaining defects: excessivelycontinuous dark
+bands, long shelf/plank profiles, stepped joints/boundary strips, rectangular treatment
+perimeter and inconsistent adjoining cliffs. Do NOT propagate this relief unchanged.
+
+Blender13892 reopened canonical26 clean andclosed. Unreal15476 RESTORE passed; sixtrial
+packages archived45/native-packages thenreferencercheckedremoved. All2778production
+packages/world restoredexact. Unrealclosed normally; checknative20owners/finalcontext
+receipts for exit/transport detail. Finalengine/listener inventories empty. Source43,
+canonicalmap/V35/canopy26/parent38, sevenunrelatededits andbothselectors hash-exact.
+Dispatcher addsCAGE45 routing. No packagebootretry or launcher switch. C30/native20 are
+finished controls; use fresh IDs/owner/control directory for the next trial.
+
+NEXT: Resume saved45 with the actual native images and references. Hold material/light
+fixed while reducing long unbroken shelves through shallower varied bed relief and
+finite runouts. Keep valid aligned topology; constrain narrow fracture edges instead of
+hiding aliasing with more smoothing. Integrate organic transitions within the proven
+domain; do not widen into42's failed roots/crossings. Recheck source/native normals,
+roots/joins, contacts/routes and matched real-material views before propagation. Then
+continue water/shore, beach/jetty, integrated lighting, motion/performance and playable
+delivery. NI-AAA active, no final visual approval. Foreground startup readiness remains
+unanswered; no blind packageboot retry. Strict package and old selectors unchanged.
+
+**Previous checkpoint / AAA-03 coherent strata43 technically qualified; art incomplete.**
 Continues verified6b1663cd. Tree replacement COMPLETE:589 bulky originals replaced,
 233 improved retained,822 exact. All822 saved-source roots pass, native canopy preserved.
 [42 diagnosis and43 actual native review](../audits/new-island/2026-09-17-coherent-strata-native/README.md).

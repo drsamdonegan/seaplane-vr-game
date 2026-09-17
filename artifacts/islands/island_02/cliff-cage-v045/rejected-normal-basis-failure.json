@@ -1,0 +1,4 @@
+{
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\cliff-cage-v045\\author.py\", line 43, in run\n    write(name+'-normal-diagnostic.json',dict(flat_maximum_degrees=float(fe.max()),smooth_intended_maximum_degrees=float(se.max()),failed_flat_faces=flat[fe.max(1)>=.1].tolist(),failed_smooth_faces=newids[se.max(1)>=.1].tolist()));assert fe.max()<.1 and se.max()<.1,(name,float(fe.max()),float(se.max()))\n                                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('SM_Island02_Sector_04', 0.03374158022356638, 0.26042450381519683)\n",
+  "records": []
+}
