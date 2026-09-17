@@ -22,83 +22,86 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 limestone ledge retopology reviewed.**
-Continues verified602e6776(111paths,92source files,13actual images).
+**Current checkpoint / AAA-03 broken limestone ledges reviewed.**
+Continues verifiedc915f03c(87paths,68source files,13actual images).
 Tree replacement COMPLETE:589 originals replaced,233 improved retained,822 exact.
-[Source37 and comparisons](../audits/new-island/2026-09-17-ledge-retopology/README.md).
-[Previous36](../audits/new-island/2026-09-17-expanded-limestone/README.md).
+[Source38 and comparisons](../audits/new-island/2026-09-17-broken-limestone-ledges/README.md).
+[Previous37](../audits/new-island/2026-09-17-ledge-retopology/README.md).
 
-Source37 SHAc3dc8070a69801d15d0cccc4aeec1615f252ee4a5fac3a2373c23ad0699b8653; parent36 SHAa4a9be4eeda51ab397f17693f024093177eb62c0913e82744611aa654a87cb23.
+Source38 SHAc630102e4b180698cc21b704315a722ae594d039f4bd4c7280fe8f5e1c38f143; parent37 SHAc3dc8070a69801d15d0cccc4aeec1615f252ee4a5fac3a2373c23ad0699b8653.
 
-Source37 replaces the inherited cut/sliver topology inside a connected Sector04 inner-wall
-patch. A constrained triangulation follows dipping bedding knots and keeps the exact 1,167-edge
-boundary. It replaces 326,323 faces with 10,913 faces, reducing Sector04 from 421,474 to 106,064
-triangles. All 213,292 pre-existing vertex positions and 95,151 outside faces remain exact36;
-4,874 new vertices bring the stored count to 218,166. Maximum additional displacement against
-the sampled36 surface is 0.613057 m. The 165,132 unreferenced Sector04 vertices remain source
-bookkeeping, not rendered triangles. Sector05 stays byte-exact36 at 156,433 vertices /312,348
-triangles. No performance approval is inferred from the triangle reduction.
+Source38 modifies only the4,874 vertices inserted into the37 retopology patch. Maximum
+additional X displacement0.2767868042m. All213,292 pre-existing vertices,1,167 boundary vertices
+and95,151 outside faces remain exact37. AllY/Z, indices, UV coordinates, roles and provenance
+arrays remain exact. Sector04 stays218,166 stored vertices /106,064 triangles; Sector05 stays
+byte-exact37 at156,433 /312,348. No new polygons. The165,132 unused Sector04 vertices remain
+source bookkeeping.
 
-The clean patch retains the36 cubic macro fit. Bedding knot heights and offsets now interpolate
-between profile columns before the vertical field evaluation, with dipping beds, unequal lateral
-extents and a 1.1 m blend to the old boundary. All mesh edge incidences are two, winding checks
-pass, and source volume is positive. New faces cross old parent boundaries: each new vertex
-retains its source36 face and barycentric provenance, while new face parent IDs identify their
-centroid sample only. Do not claim one canonical parent triangle per rebuilt face.
+Nineteen bedding-knot pairs receive unequal staggered surviving stretches, with0.85m lateral
+ramps and retained relief fraction0.10..0.78. Three short diagonal fracture groups and shallow
+asymmetric planar projections cross different bed heights. The change blends over1.1m to the
+exact original boundary. This is a connected-surface deformation, with no additive boxes or
+global subdivision. The saved mesh has no orientation reversal relative37; minimum
+source/native-float32 triangle areas remain1.1805003e-9m2 /1.1539465e-5cm2. Source04 flat-normal
+maximum error0.037077degrees passes the unchanged0.1degree guard without conditioning.
 
-The first proposal failed its one-UV-per-vertex assumption before authoring. A separate survey
-found 28,073 vertices with UV spread above0.01, including123 on the boundary; maximum
-spread31.396533 UV units. Source37 deliberately uses continuous Y/Z coordinates at8 m per tile
-on rebuilt faces only, close to the measured median old density0.127114 UV units/m. All95,151
-outside face UVs remain exact36. The historical single-parent UV check excludes precisely the
-rebuilt faces; an independent local-delta check verifies the new projection with zero error and
-validates new-vertex provenance. This does not claim UV continuity across old chart boundaries.
+All839 other objects and840 poses remain exact37; all822 plants and root controls pass. Shared
+closure7,853 faces /605 edges, both232-face exterior caps and shore vertices are exact. The37
+continuous8m UV projection is retained, with all coordinates unchanged. Historical UV
+interpolation is checked only outside rebuilt faces; local-delta verifies all UVs against37
+directly. The finite intersection screen excludes adjacent/coplanar cases and tests no
+nonadjacent pairs here; it does not prove global nonintersection.
 
-All839 other objects and840 poses remain exact36; all822 plants and roots pass. Shared
-closure7,853 faces /605 edges and both232-face original end caps stay exact. Minimum source
-areas04/05 are1.1805003e-9 /3.6466995e-10 m2; centimetre-float32 minimum areas are1.1539465e-5
-/2.5033951e-6 cm2, with no collapsed triangles. Source flat-normal error04 is0.037077 degrees
-under the unchanged0.1 degree guard, with no numeric conditioning needed. The finite
-intersection screen excludes adjacent/coplanar pairs and tests no nonadjacent pairs here; it is
-not a global nonintersection proof.
+Native triangle/position correspondence is exact. 301,606 flat faces /904,818 corners pass,
+maximum normal error 0.388101 degrees under the unchanged1 degree guard. All111 contacts pass
+(47 distributed +64 focused +0 retained obstructions), maximum error0.0017018493 cm.
 
-Native triangle/position correspondence is exact. 301,606 flat faces / 904,818 corners pass,
-maximum normal error 0.388101 degrees under the unchanged 1 degree guard. All 112 contacts pass
-(48 distributed + 64 focused + 0 retained obstructions), maximum error 0.0017018493 cm.
 Seven route probes,822 plant ground controls,16 jetty STATIC contacts and home preservation(529
 actors /1,697 packages) pass. These editor queries do not establish played arrival, moving
 jetty, runtime water, headset performance or final visual quality.
 
-VISUAL: Thirteen actual images reviewed, plus compact-reference6. The rebuilt surface materially reduces
-triangulation teeth at close range. It also makes the unresolved overly straight, continuous
-ledges clearer. Focus/detail show long black slits and broad smooth faces; the wide view retains
-visible horizontal stripes. Join view shows a pronounced vertical change to the old etched
-surface. These defects require geological form and transition work; they are not solved by a
-successful import or lower triangle count.
-DECISION: Retain37 as a WORKING lower-triangle topology base only. The actual Unreal images confirm
-removal of most sawtooth ledge edges, but long straight slots, smooth slab-like bands and the
-abrupt neighbouring-wall transition remain unacceptable as final limestone. No production or
-final art approval.
+Read-only native inspection confirms the current ShorelineCoveTransition_V2 limestone uses
+position-driven physical rock projections (200cm scale), world-facing limestone blending,
+world-space normals, and a separate800cm soffit mapping. No TextureCoordinate nodes are present.
+No material was changed. Source UV coordinates therefore do not drive these inspected projection
+branches; the visible patch transition still needs geometry/shading work, not another UV
+rewrite. The observer records graph connections/custom code, with its documented repeated-source
+output ambiguity; it is not a proof of every shader semantic.
+
+Thirteen actual images reviewed, plus compact-reference6. The shorter ledge stretches do reduce
+the long dark stripes in focus/detail and at lagoon distance. They do not supply enough
+geological structure: the main panel is still too smooth, with grooves and ledges sitting on a
+broad continuous slab. The transition to the old etched wall remains the strongest close-view
+inconsistency. Native graph inspection confirms position-driven texture mapping, so another UV
+rewrite is not the remedy.
+
+DECISION: Retain38 as a WORKING base for its cleaner topology and shorter, less continuous ledges. Native
+views confirm reduced striping, but broad smooth slab-like faces, shallow incised grooves and
+the pronounced neighbouring-wall transition remain unacceptable as final limestone. No final art
+or production promotion.
 
 Production restored exactly; six trial packages archived, hash-verified, checked for external
-referencers and removed. All2,778 prior packages are exact. Blender15228 closed from
-canonical26; Unreal20220 exited normally; final owners/listeners empty. Canonical
-map/V35/canopy26, seven unrelated edits and both old selectors remain exact. No C++ or Blueprint
-changes. Strict package PASS stands, but foreground-startup readiness remains unanswered; no
-blind boot retry or selector switch. Full NI-AAA remains active.
+referencers and removed. All2,778 prior packages exact. Blender4244 closed from canonical26;
+Unreal15396 exited normally; final owners/listeners empty. Canonical map/V35/canopy26, seven
+unrelated edits and both old selectors exact. No C++ or Blueprint changes. Prior strict package
+PASS stands, but foreground-startup readiness remains unanswered; no boot retry or selector
+switch. Full NI-AAA remains active.
 
-NEXT: Create38 from saved37 as a clean mesh working base, keeping36 as visual rollback. Work only the
-rebuilt Sector04 interior first: vary bed thickness and ledge projection, interrupt the long
-shadow slots with staggered shorter terminations, and add a small number of angular
-fracture/chipped-edge groups that follow the bedding. Use the existing aligned topology where it
-supports the form; do not restart global refinement, additive boxes or fine noise over the same
-continuous slots. Inspect the current native material mapping before changing texture
-coordinates again. Address the visible transition to the neighbouring etched surface through
-coherent local shapes and material continuity while keeping the exact protected interface.
-Preserve boundary/caps/shore, all822 plants, routes and canonical production. Judge matched
-native focus/detail/wide/join before further rollout. Continue remaining cliffs, water/shore,
-beach/jetty, lighting, motion/performance and verified playable delivery afterward. Outstanding
-foreground-startup readiness is unanswered: no blind boot retry.
+NEXT: Create39 from saved38, retaining37 as a clean topology rollback. Build a coherent fractured
+limestone panel that addresses the visible right-hand transition as well as the broad smooth
+interior. Establish several irregular primary rock masses with meaningful projection/recession
+and thicker broken beds, then secondary fracture/chipped-edge groups; use the shorter38 ledges
+as supporting structure. Do not spend another pass merely reducing slot depth or adding fine
+noise. Where the old rectangular treatment boundary prevents coherent geology, deliberately
+extend the selected surface into the adjoining etched strip, recording the new
+boundary/provenance and verifying continuous matched joins instead of treating an artificial art
+boundary as permanent. Preserve actual arch/shore/aircraft envelopes, canonical production,
+all822 plants and the home island; requalify affected caps/roots/contact/routes. Keep
+world-projected material mapping unchanged until the geometry reads correctly. Judge native
+focus/detail/wide/join, then expand the successful geological language across remaining visible
+cliff sectors before water/shore, beach/jetty, lighting, motion/performance and verified
+playable delivery. Outstanding startup foreground-readiness remains unanswered; no blind boot
+retry.
 
 **Previous checkpoint / AAA-03 direct bedding surface; native import FAILED.**
 Continues verifiedf974f49c (104paths,85source files,13actual images). Tree replacement
