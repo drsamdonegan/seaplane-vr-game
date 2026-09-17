@@ -22,65 +22,77 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current checkpoint / AAA-03 paired exterior53 saved; native qualification NEXT.**
-Continues verified ce660c90. Tree replacement COMPLETE:589 originals replaced,
-233 improved retained,822 exact. [52 studies and saved53 source](../audits/new-island/2026-09-17-adaptive-lower-wall/README.md).
+**Current checkpoint / AAA-03 paired exterior53 native-qualified; art incomplete.**
+Continues verified c5627a26. Tree replacement COMPLETE: 589 originals replaced,
+233 improved retained, all 822 plants exact. [Actual53 Unreal qualification and comparisons](../audits/new-island/2026-09-17-paired-exterior-native/README.md).
 
 Saved/reopened53 SHA36a695424b952b235c9c9bc3baed8fa811418121e869f1fd68dc4bb3823f1757;
-immediate51 SHA548c851efea8941319ba48d943e438893f168da6071cab86363d0d3465a68249.
-53 is a SOURCE-QUALIFIED CANDIDATE awaiting native review;51 remains the last native-
-qualified base. No production promotion or final AAA acceptance. Source53 contains
-223854/340970 triangles,564824 total, and473369/406645 bookkeeping vertices.
+parent51 SHA548c851efea8941319ba48d943e438893f168da6071cab86363d0d3465a68249.
+53 is now the NEXT WORKING BASE, superseding51 for new cliff studies. This is not
+production promotion or final AAA acceptance. The immutable original candidate-status
+records source-only qualification; new53/native-decision.json owns current selection.
+Canonical production remains V35/C26, and source/native53 assets are versioned rollback.
 
-Reference-led deformation now reaches above waterline(.02..0.7m fade); the old arbitrary
-below3m freeze is superseded for this candidate. Maximum additional/reference X movement
-3.348564148m; allYZ and submerged vertex positions unchanged by deformation. Per-corner
-UV/material lineage retained; maximum source-face reconstruction error0.000028684736m.
-Both232-face external caps exact. All840 poses,822 plants and838 other objects exact;
-822 actual root/footprint checks pass after save/reopen.
+Source53 contains 223854/340970 triangles, 564824 total; 473369/406645 bookkeeping
+vertices. Its reference-led X deformation reaches above waterline (.02..0.7m fade),
+superseding the old arbitrary below3m freeze. Maximum additional X movement3.348564148m;
+allYZ and submerged vertex positions unchanged by deformation. Immediate-parent UV,
+roles and lineage exact; reconstruction error<=0.000028685m; 232 external cap faces per
+section exact. All840 poses,822 plants and838 other objects exact; actual roots pass.
 
-Crucial representation change: duplicate internal caps removed(346032 hidden faces).
-Both chunks retain an exact906-edge common boundary. Their exactly welded exterior is
-closed and consistently wound; individual chunks are OPEN along that shared boundary.
-Do not apply earlier per-chunk closed-cap checks or use faces[-cap_count:] with cap_count0.
-Fresh combined within/across-chunk float64 screen:0 nonadjacent candidate pairs after
-exclusions /0 proper crossings; shared-vertex/coplanar exclusions remain, not global proof.
-Saved FLOAT_VECTOR/CORNER normals exact; max encoding0.000002562 degrees; intended face
-deviation<25 degrees. Source and exact centimetre-float32 triangles nondegenerate.
+The duplicate internal caps were removed (346032 hidden faces). Each chunk is open
+only along its exact906-edge shared boundary; the welded exterior pair is closed
+and consistently wound. Do NOT apply earlier per-chunk closed-cap checks or index
+faces[-cap_count:] when cap_count is0. Source finite crossing screen excludes shared-
+vertex neighbours/coplanar containment;0 proper crossings is not a global theorem.
+Saved FLOAT_VECTOR/CORNER normals exact, max encoding0.000002562deg, intended face
+deviation<25deg. Source and centimetre-float32 geometry remain nondegenerate.
 
-Ten actual archived images viewed:3 initial adaptive52 clays,3 selected exterior52 clays,
-fresh matched51 foot baseline,2 prior51 clays and prior51 actual native foot. Selected
-exterior52 geometry/normals match saved53 exactly; these are source studies, not new
-Unreal53 captures. The large lower blockout shelf is substantially integrated. Broad
-smooth panels, soft noise, long dark grooves, straight fractures and coarse right
-transition remain. Full island AAA work remains active.
+Fresh source35/Blender14068 inspected saved53 exact, exported FBX without modifying
+its coordinates/normals, generated314 first-hit contacts and906-edge native expectations,
+reopened canonical26 and closed. Native24/Unreal8640 LIST/DESCRIBE/INSPECT/IMPORT/APPLY/
+CHECK passed. All564824 native triangles/positions exact;503254 declared normal faces /
+1509762 corners max0.375979648deg. Independent actualLOD0 recovery confirms the closed
+paired exterior,906 exact opposite-wound shared edges and no unmatched boundary edges.
 
-Failures preserved: initial paired diagonal mismatch fixed;64 edge masks/repeats pass.
-Adaptive-v2 collapsed2 faces; float64 diagnosis0/81 crossings versus float32 reports93/105.
-Adaptive-v3 avoids collapse;5 collision-driven rounds resolve81 crossings. First adaptive
-study passes822 roots but leaves foot blocks. Stronger foot initially causes3481 crossings
-after overrefinement(3472 within face54); orientation veto removes all child YZ flips.
-Foot-v2 then retains1/920 crossings, ALL involving internal caps. Removing those caps
-and independently testing the paired exterior resolves the geometry defect without
-freezing the visible lower wall. Raw studies and reports retained.
+All314 first-hit contacts pass, max0.001843129cm; every hit actor matches source.
+Includes24 waterline,24 lower-wall,12 right-transition and48 near the actual seam.
+All7 static landing/taxi/arch/turning sweeps clear;16 static jetty contacts pass.
+All822 plants/native roots exact; home529 actors/1697 packages, destination41 actors
+preserved. water_valid=false in editor; no dynamic water/jetty, played arrival,
+moving/performance/headset, package-boot or final user-approval claim.
 
-Foot-v2 MCP client timed out after completed outputs; a first read-only completion call
-had a string syntax error. Corrected fresh receipt confirms completion and clean51;
-no mutation rerun. Source34/Blender14588 subsequently saved/reopened53 and passed scope,
-paired-source, normals and centimetre preflight. Canonical26 restored and Blender closed.
-Final owners/listeners8000/9876 empty; NO Unreal session or native53 assets/exports yet.
-Canonical map/V35/C26, source51, seven unrelated edits and both selectors exact.
-Package readiness still unanswered; no boot retry or selector switch.
+Fifteen archived images actually inspected:12 fresh before/after native views, prior51
+foot/context and the prior source52 exterior foot whose geometry/normals match53.
+All6 camera positions/targets match before/after and51; FOV not independently measured.
+Fresh before is canonicalV35/C26, NOT51. Actual53 waterline/context shows a substantial
+reduction of the coarse lower ledge and bedding reaching closer to water. Broad soft
+panels, long slit-like black grooves, straight fractures and the abrupt coarse right
+transition remain. Waterline streaks also remain. Full-island AAA remains incomplete.
 
-NEXT: use fresh source35/native24 controls. Inspect saved53; prepare53 export/expectation
-and contact helpers from51 with the new paired-exterior semantics. Export untouched
-full-precision normals with the proven FBX metre/cm settings. Add focused lower-wall and
-shared-boundary rays; native import must verify564824 triangles, normals, the906-edge
-join, first-hit collision and complete aircraft/taxi envelopes. Inspect actual Unreal
-focus/detail/context/wide/join/foot views with matched cameras. Keep51 rollback and the
-canonical world until qualification. Then continue cliff defects and the remaining
-water/shore, beach/jetty, lighting, motion/performance and playable delivery stages.
-Source53 has no FBX, native config/helper or export manifest yet. No need to redo52 trials.
+RESTORE returned the complete world exactly. Six native53 trial packages SHA-archived
+to53/native-packages, external-reference checked, then removed through Unreal. All2778
+previous packages exact. Unreal8640 exited normally; close-client ReadError occurred
+during shutdown, actual LogExit and empty final owners prove completion. No retry.
+Source35/native24 finished; no8000/9876 listener or Blender/Unreal/game owner remains.
+Canonical map/V35/C26, source51/53, seven unrelated edits and both selectors exact.
+Package foreground readiness remains unanswered; no boot retry or selector switch.
+
+Prior52 failure history is preserved in the [source audit](../audits/new-island/2026-09-17-adaptive-lower-wall/README.md):
+paired diagonal mismatch fixed;64 subdivision masks pass; collapse/orientation vetoes;
+collision-driven refinement; internal cap removal resolved the remaining1/920 crossings.
+Do not repeat those trials or reintroduce duplicate internal closures.
+
+NEXT: start fresh source36 controls and inspect saved53. Use a new54 source study to
+fix NI-AAA03-SOFT-PANELS and NI-AAA03-LONG-GROOVES: stronger angular geological masses,
+irregular broken bedding and locally terminating fractures, avoiding rounded noise or
+full-width uniform cuts. Judge close/detail/context/waterline against53 and the actual
+reference before choosing a saved55 candidate or propagating broadly. Keep the exact
+paired exterior, root/UV/material lineage, centimetre precision and navigable envelopes.
+Then resolve the coarse right transition and continue the remaining water/shore,
+beach/jetty, lighting, motion/performance and current playable delivery work.
+Do not redo53 export/native qualification. Reserve fresh native25 controls for the
+next selected candidate; inspect owners/files before startup or any operation retry.
 
 **Previous checkpoint / AAA-03 bounded lower blend51 qualified; art incomplete.**
 Continues verified f052c70c. Tree replacement COMPLETE: 589 originals replaced,
