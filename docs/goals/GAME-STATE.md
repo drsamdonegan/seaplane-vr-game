@@ -22,7 +22,45 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Latest AAA-04 checkpoint / lagoon-water01, continuing verified82bc9bf3.**
+**Latest AAA-04 checkpoint / lagoon-shore01, continuing verified addc0f6d.**
+Classification: PROGRESS. NI-AAA remains ACTIVE. All589 bulky trees already replaced;
+all822plants remain unchanged. [Comparisons and moving captures](../audits/new-island/2026-09-18-lagoon-shore/README.md).
+
+**Resume map:** `/Game/SeaplaneVR/Islands/Island02/LagoonShore_V1Trial/L_Island02LagoonShore01`,571actors.
+Map SHA `37f1b374d3916f95dfe9269e16f5b45a7e7784778a7f23beee394ff781fff494`. Source/mesh remain topology011 unchanged.
+Study `artifacts/islands/island_02/lagoon-shore-v001`; three new native packages (parent,
+instance and working map). LagoonWater01 is the unchanged immediate rollback.
+
+Cloned terrain rock material limits the submerged sediment mask by vertex normalZ .35–.80,
+exposing the existing limestone on steep faces. No added graph nodes or texture reads;
+zero compile errors. All other observed graph data and source material remain exact.
+Only terrain rock-slot0 override changed; full observed world and separate corrected
+sunlight binding checks passed. Water, geometry/collision, all822plants and jetty exact.
+
+Five before/after views and two saved/reopened views inspected. Two native editor-camera
+wall passes captured41/42 frames; frames15/30/40 visually inspected in each. Lossless exports
+preserve all83 frames and their captured timing. Stretching is reduced; a sharper, locally
+angular rock-to-sediment edge remains. No smooth-video, gameplay, stereo or cost approval.
+
+Save/reopen exact in PID20876. Saved close and jetty views reviewed. LagoonWater01 then
+canonical restored; editor clean exit and empty owners/listeners verified. Close RPC
+disconnected on exit; native receipt confirmed completion, no retry. Controls
+`gates/mcp/aaa04-lagoon-shore-native-1`. Protected priors, public selectors and seven
+unrelated tracked edits exact. No C++/Blueprint change or pending callbacks.
+
+**Next: AAA-06 beach/jetty/camp**, starting from this saved map. Inspect actual jetty
+material bindings and close wood/barrel/shore-link views; refine wood grain/weathering,
+paint wear/rust and lashings, then add a restrained camp and grounded beach detail.
+See lagoon-shore-v001/next-stage.md for source facts and concrete workflow. Preserve
+floating assembly/hinge contacts; verify affected geometry/motion when changed. Then
+integrated lighting and AAA-08 performance/package/played arrival/user review. Do not
+rebuild trees or repeat tiny water/tint studies before this broader scene progression.
+Hard shadows, wet strip, angular sediment edge, repeated/melted rock forms,233 exposed
+roots and unfinished beach/jetty remain. Synchronize the saved caustic slope if sun rotates.
+Public launchers still select lagoon-ripples1-1; no new package or played arrival.
+
+**Previous AAA-04 checkpoint / lagoon-water01, continuing verified82bc9bf3.**
+Historical checkpoint; next action superseded by lagoon-shore01 above.
 Classification: PROGRESS. NI-AAA remains ACTIVE. All589 bulky trees already replaced;
 all822plants remain unchanged. [Comparisons and moving captures](../audits/new-island/2026-09-18-lagoon-water/README.md).
 
