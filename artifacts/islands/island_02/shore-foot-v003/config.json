@@ -1,0 +1,22 @@
+{
+  "parent_source": "shore-foot-v002/DriftwoodCove_ShoreFoot.blend",
+  "parent_sha256": "52dcf230ea41d9a282dc79985481d00f112eb45181210bc54a37ed038506d726",
+  "object": "SM_Island02_Continuous69",
+  "source_name": "DriftwoodCove_ShoreFoot.blend",
+  "normal_clamp_degrees": 8,
+  "height_profile_m": [-9, -6, -4, -1.5, 0.5, 2, 4.5, 7],
+  "height_projection_weight": [0, 0.35, 0.6, 1, 0.9, 0.65, 0.2, 0],
+  "lateral_knots": [-1, -0.65, -0.2, 0.3, 0.7, 1],
+  "lateral_weights": [0, 0.55, 1, 0.83, 0.66, 0],
+  "height_lateral_lean": 0.11,
+  "maximum_projection_m": 3.0,
+  "axis_guard_m": 35,
+  "turn_center_native_m": [0, 161],
+  "turn_square_guard_m": 34,
+  "material_boundary_fade_m": 3,
+  "patches": [
+    {"name":"inner", "x_fade_m":[34,42,59,68], "y_fade_m":[148,155,204,211], "direction":-1, "centres_y_m":[161.5,181.5,197], "widths_m":[5,3.2,5.7], "projection_m":[2.7,1.6,2.9]},
+    {"name":"outer", "x_fade_m":[84,92,116,126], "y_fade_m":[139,146,198,205], "direction":1, "centres_y_m":[151,173,190], "widths_m":[6.2,4.3,5.1], "projection_m":[2.4,2.8,1.8]}
+  ],
+  "intent":"Locally reshape the smooth continuous waterline backing, after two rejected prop layouts. Six irregular connected feet on two viewed strips, no extra props. Keep vertex/triangle counts, topology, UVs, material roles, all elevations, all plants and the rest of the island exact. This deliberately changes a bounded exposed foot up to7m: the former whole-island upper-metre freeze was a source2 correction, not a user requirement. No repetition of source1 wholesale notch. Actual clays/native views and collision/optics required before retention."
+}

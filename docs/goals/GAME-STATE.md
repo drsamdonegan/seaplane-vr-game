@@ -22,7 +22,64 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current AAA-04 checkpoint / shoreline scan layout REJECTED.** Continued
+**Current AAA-04 checkpoint / connected limestone feet retained as a WORKING revision.**
+Continued d483023aeb295dbcec4fdc6c324846df6258a5f3; classification PROGRESS. Tree replacement
+COMPLETE:589 bulky originals replaced +233 retained =822 improved plants. NI-AAA ACTIVE.
+[Source3/native review, rejected groups and persistence](../audits/new-island/2026-09-18-local-shore-foot/README.md).
+
+**Next art action:** resume `artifacts/islands/island_02/shore-foot-v003` and saved
+`/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V3Trial/L_Island02ShoreFoot03`. Refine SF3-V1 triangular facets
+on the six connected feet in the same two viewed strips. Inspect the most rotated faces,
+adjust local surface/tessellation while preserving useful silhouette, all822plants and
+arch/depth/turn/taxi envelopes; compare matched clays and actual inner/outer/foot views.
+Do not repeat rejected blocks1/2 scatter, reimport already saved assets, freeze crude
+geometry or weaken8degree normal gate to pass. SF3-V2 plain exterior/deeper angular shelf,
+N70-V1 long beds/coarse lips, N70-V3 local233root-footprints and N70-V5 beach/jetty/camp,
+lighting/motion/cost/current package remain open. This is not final AAA acceptance.
+
+**Current native state:** all authoring CLOSED, no Unreal/Blender/game or8000/9876 owner.
+Blender18680->Unreal17672 rejected blocks2; Blender5948->Unreal5796 retained source3.
+All source handoffs restored canonical C26; exact saved02/canonical worlds restored.
+Latest controls:gates/mcp/aaa04-shore-foot-source-3 and aaa04-shore-native-3; rejected
+groups:aaa04-shore-blocks-source-2/native-2. Main close receipts and empty inventories
+resolve expected shutdown transport errors. No preview/study handle remains.
+To review saved03 use ART_ROCK_PATCH_SHORE_FOOT3_STUDY_ helpers on a sole Unreal owner,
+after official discovery, not preview OPEN/IMPORT. These helpers include current packages.
+
+Source SHAfe170b9b81e88054bbe2e5c2ef81e037b2f4bfcedb9fd75ce1f54d95524b5df7,
+329595174bytes; map SHAf392cf67b87520ca228ed90056957bc11973484f48c9943008ded10037660190.
+Nine native packages retained; exact list in source3/study-manifest.json. Save/reopen and
+fresh saved-map helper whole-world match passed; actual reopened overhead/foot inspected
+in the same editor process, not cold restart. Only terrain and declared sea bindings
+change. Source70/saved70, source1five/source2nine, C26/V35/canonical, seven unrelated
+tracked edits and public selectors exact. Public package remains lagoon-ripples1-1.
+
+Source3:7240vertices moved,15384affected faces,max2.779835m lateral projection; all
+elevations/topology/UV/material roles/822plants exact. Local support-9..+7m. Positions
+above7m exact;452crossing faces can have changed normals. Author manifest shorthand
+'upper_cliffs_above7m_exact' is vertex-only. Normals retain8degree face deviation; no
+gate weakened. Medianface rotation9.43deg,max85.398deg,336faces>45,2>70; no reversed tested
+face. Minimum changed area0.0015902m2, area ratios0.540..2.700; full intersection proof unrun.
+Native all1625076triangles/materials and4875228cornerUVs match,maxnormalerror0.386294deg.
+All30contacts pass(27hit/3clear),max0.000378599cm;19depthsamples/7route sweeps clear.
+Static controls only, not played flight. Four actual geometry views/two source clays
+show connected inner feet improve form; triangular facets remain, outer gain smaller.
+
+Matching1024R8 atlas SHA1ad94c0e33ce147f2b5755cfa545e8f6d0c00fc603e7953ef6590c288a31ac7c;
+1087changed pixels within two patches+3mfilter margin. Largest42.6109m filtered transition
+is at projected rock with above-water top/negative-facing bottom, not new usable water
+depth; read source-ray diagnostic. Copied graph only changes atlas; parameters/waves/home
+branch exact, project-material compile errors empty. Five updated views+before-home
+control inspected: no evident new optical regression; aircraft/branch readiness differs,
+so no home pixel-identity claim. Existing engine debug shader X8000 recorded separately.
+
+Blocks2 is REJECTED:28pieces/4formations/14emergent still read as attached tips, not a
+coherent shore.56native contacts pass,max0.001296cm error, ruling out transform mismatch.
+Source SHA369c0f6286e12371600f4634ef7ec9f86a4b6997a605d15bb8e6c3747f77e6c1,
+original823objects/822plants/terrain exact; no native asset/map saved. Per-mesh signature
+cache reduces source authoring to34.9s. Read audit rather than repeat either scatter.
+
+**Previous checkpoint / sparse shoreline scan layout REJECTED.** Continued
 ab93cc2f147288f1c859e8f58a8d73282080669c; classification PROGRESS through an evaluated
 trial, with no retained visual improvement. Tree replacement COMPLETE:589 bulky
 originals replaced +233 retained =822 improved plants. NI-AAA remains ACTIVE.
@@ -49,7 +106,7 @@ Continued cf6d39d2575f01b9b4cec9d08d710b3b1bfeec29; classification PROGRESS. Tre
 COMPLETE:589 bulky originals replaced +233 retained =822 improved plants. NI-AAA ACTIVE.
 [Actual native review and persistence evidence](../audits/new-island/2026-09-18-shore-foot-native2/README.md).
 
-**Next art action:** resume source `artifacts/islands/island_02/shore-foot-v002` and saved
+**Previous art action (superseded by source3 above):** resume source `artifacts/islands/island_02/shore-foot-v002` and saved
 `/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V2Trial/L_Island02ShoreFoot02`, NOT rejected
 shore-blocks-v001. Author a few connected limestone feet on the same viewed strips:
 larger partly emergent masses with smaller stones grouped at their bases, rather than
@@ -61,7 +118,7 @@ dominates, correct that local form instead of scattering more tiny deep props. D
 repeat import/atlas preparation, wholesale exposed notch or bulk tree replacement.
 Continue local roots, beach/barreljetty/camp, lighting and measured optimization.
 
-**Current native state:** all authoring CLOSED, no Unreal/Blender/game or8000/9876 owners.
+**Previous owner checkpoint:** all authoring CLOSED, no Unreal/Blender/game or8000/9876 owners.
 Blender14668 restored canonical C26 and closed before Unreal18816 became sole owner.
 Serial official MCP OPEN inspected exact saved02 and existing rock assets; APPLY added
 30preview actors. RESTORE verified complete saved02, CLOSE verified canonical/package

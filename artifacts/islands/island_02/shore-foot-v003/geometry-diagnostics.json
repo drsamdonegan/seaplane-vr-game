@@ -1,0 +1,129 @@
+{
+  "result": "SHORE3_INDEPENDENT_LOCAL_SCOPE_DIAGNOSTICS",
+  "affected_faces": 15384,
+  "rotation_quantiles_deg": [
+    4.323164444804989e-05,
+    9.430545470018512,
+    26.710456129856613,
+    51.22046585741196,
+    85.39803637751581
+  ],
+  "over45": 336,
+  "over70": 2,
+  "boundary_crossing7m_faces": 452,
+  "all_vertices_at_or_above7m_exact": true,
+  "all_topology_uv_roles_exact": true,
+  "all_elevations_exact": true,
+  "unaffected_corner_normals_exact": true,
+  "worst": [
+    {
+      "face": 867963,
+      "centre_native_m": [
+        47.001661936442055,
+        197.6791737874349,
+        -0.5884671409924825
+      ],
+      "rotation_deg": 85.39803637751581
+    },
+    {
+      "face": 706245,
+      "centre_native_m": [
+        108.87703450520833,
+        169.32832845052084,
+        -0.881277839342753
+      ],
+      "rotation_deg": 70.61651554032507
+    },
+    {
+      "face": 706315,
+      "centre_native_m": [
+        105.91515350341797,
+        171.90072631835938,
+        2.304548660914103
+      ],
+      "rotation_deg": 69.07375527594597
+    },
+    {
+      "face": 706249,
+      "centre_native_m": [
+        108.93968709309895,
+        169.39965311686197,
+        -1.3625591198603313
+      ],
+      "rotation_deg": 68.95698183029396
+    },
+    {
+      "face": 706251,
+      "centre_native_m": [
+        109.02017466227214,
+        169.25203450520834,
+        -1.155863602956136
+      ],
+      "rotation_deg": 68.56782909700412
+    },
+    {
+      "face": 706243,
+      "centre_native_m": [
+        108.83745574951172,
+        169.50778198242188,
+        -1.3254188299179077
+      ],
+      "rotation_deg": 68.16488959842648
+    },
+    {
+      "face": 705712,
+      "centre_native_m": [
+        108.22408548990886,
+        169.6528523763021,
+        0.5992439488569895
+      ],
+      "rotation_deg": 67.62236821163911
+    },
+    {
+      "face": 745274,
+      "centre_native_m": [
+        109.07704416910808,
+        169.34654744466147,
+        -1.6279096206029255
+      ],
+      "rotation_deg": 67.5978296286395
+    },
+    {
+      "face": 706019,
+      "centre_native_m": [
+        108.67378489176433,
+        169.5187225341797,
+        -0.746016283830007
+      ],
+      "rotation_deg": 67.5427494775746
+    },
+    {
+      "face": 706020,
+      "centre_native_m": [
+        108.69032287597656,
+        169.5630849202474,
+        -0.9489913781483968
+      ],
+      "rotation_deg": 67.48053249324899
+    },
+    {
+      "face": 706241,
+      "centre_native_m": [
+        108.56979115804036,
+        169.55198669433594,
+        -0.4288761764764786
+      ],
+      "rotation_deg": 67.41381646854316
+    },
+    {
+      "face": 705711,
+      "centre_native_m": [
+        108.42220815022786,
+        169.60289510091147,
+        0.015325563649336496
+      ],
+      "rotation_deg": 67.21510969551912
+    }
+  ],
+  "scope": "Boundary-crossing face normals may change above7m; manifest upper_cliffs_above7m_exact refers to vertex positions only. No global self-intersection proof or visual acceptance."
+}
