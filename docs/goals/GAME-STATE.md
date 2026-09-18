@@ -22,7 +22,51 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Latest AAA-03 checkpoint / ledge support integrated, continuing d544bc9b.**
+**Latest AAA-03 checkpoint / close ledge edges refined, continuing 9aded4b0.**
+Classification: PROGRESS. NI-AAA remains ACTIVE. All589 original bulky trees were already
+replaced; all822 plants remain exact. [Actual comparisons and limitations](../audits/new-island/2026-09-18-cliff-edges/README.md).
+Actual ten matched source clays and fourteen native images reviewed. Local angular ledge
+lips now read more continuously. This is a modest close-detail improvement; broad soft
+faces, smooth crest caps, coarse edges elsewhere and repeated scan motifs remain.
+
+**Resume source:** `artifacts/islands/island_02/cliff-topology-v009/DriftwoodCove_CliffTopology.blend`.
+Source SHA `7721d3209215ee053102ea277ae5ce39f27988ef564a79479f2a13ab36c18628`, 385,038,111 bytes.
+FBX SHA `764fa2da93357669625cdccc6328213611c133793ab05fba3243aecc26cdd37a`, 287,132,092 bytes.
+Map `/Game/SeaplaneVR/Islands/Island02/CliffTopology_V9Trial/L_Island02CliffTopology09`, SHA `69f34c28a435f7d78b5df5ec4dfa8f6e2cf2d72b4df6eedebeee285ada2b2174`, 571 actors.
+Topology008 remains unchanged rollback. Terrain object is SM_Island02_Continuous69;
+identify revision by manifests. Six new packages; only terrain mesh binding changes.
+
+Fresh source008 inspection diagnosed0.12m chart steps spanning up to0.934347m over ledges
+in198..216degrees/24..38m. Two conforming adaptive passes add19,387measured surface points.
+All1,398,143original vertices remain bit-exact. Replace15,190faces with53,964;2,781,052outside
+faces positions/UV/normals exact. Total1,417,530vertices/2,835,016triangles (+38,774/about1.39%).
+Same source008 field, amplitude, mapping and finite root-clearance guard; no smoothing or
+normal relaxation. Sampler reproduces1980existing points within0.000008472m. Regional maximum
+surface edge0.331096m after; >0.30m edgecount1216to7 (different edge populations).
+4,252,524closed/wound edges; zero proper crossings in finite screen excluding shared,
+coplanar and unchanged-only pairs. All338,601actual base samples exactly unchanged;233inherited
+exposed bases remain. Export maximum normal deviation8.000003degrees. Seam metadata corrected
+to parent008 IDs with all geometry arrays unchanged before save. No new materials/water.
+Read-only `next-crest-survey.json` locates upper rock/root regions for the next inspection;
+it includes receding sheets and is not an approved edit domain. Inspect the actual visible
+crest sheet and rim/material boundary through Blender MCP before authoring.
+
+All 2,835,016 native triangles and corner positions/UVs match the source.
+All 44 sampled contacts pass (41 hit/3 clear), maximum error 0.000382280 cm.
+All 19 depth samples/7 static route sweeps pass.
+These are sampled static checks, not played arrival, exhaustive collision or measured runtime cost.
+Full world saved/reopened; fresh saved detail/overhead actually reviewed in same process.
+Blender6136 restored C26/closed before Unreal15156; all handles closed, canonical restored,
+editor closed and empty owner/listener inventory verified. Controls:
+`gates/mcp/aaa03-cliff-edge-source-1`, `aaa03-cliff-topology-native-9`.
+Protected prior files, public selectors and seven unrelated edits exact. No storage move.
+Engine CustomDepthWorldUnits buffer/debug visualization shader still fails compilation before and after import (PCD3D_SM5/FDebugViewModePS X8000). Actual textured views inspected; clean packaged shader validation remains open. Heavy collision-export warnings also remain; no runtime budget claim.
+
+**Next:** Resume topology009/CliffTopology09. Address T8-V1 smooth crest caps and shoulders visible in detail/context and overhead against original photo2 and compact photo6. Inspect the actual crest topology and root support, then author a coherent broken-rock transition into the retained fractured wall. Preserve the refined ledges, root support, shore feet, compact lagoon/arch, jetty and all822 plants. Do not weaken the8degree normal gate or apply blanket smoothing/noisy displacement. Broad faces, other coarse edges, inherited roots and the full art/motion/performance/package queue remain open.
+Public launchers select `lagoon-ripples1-1`. No cold restart/performance/played arrival/package claim.
+
+**Previous AAA-03 checkpoint / ledge support integrated, continuing d544bc9b.**
+Historical checkpoint; next action superseded by topology009 above.
 Classification: PROGRESS. NI-AAA remains ACTIVE. All 589 bulky trees were already replaced;
 all 822 plants are preserved. [Actual comparisons and limitations](../audits/new-island/2026-09-18-cliff-support/README.md).
 All ten actual source clays and fourteen matched native images inspected. Upper strip now

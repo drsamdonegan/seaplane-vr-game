@@ -1,0 +1,36 @@
+{
+  "result": "ADAPTIVE_CLEAN_CHART_CANDIDATE",
+  "source_saved": false,
+  "native_accepted": false,
+  "source8_vertices_bit_exact": 1398143,
+  "outside_faces_positions_uv_normals_exact": 2781052,
+  "removed_faces": 15190,
+  "new_faces": 53964,
+  "new_vertices": 19387,
+  "vertices": 1417530,
+  "triangles": 2835016,
+  "triangle_increase": 38774,
+  "sampler_maximum_reproduction_error_m": 8.471799240082712e-06,
+  "sampler_test_vertices": 1980,
+  "minimum_projected_area_m2": 0.00044997768418397754,
+  "rounds": [
+    {
+      "iteration": 1,
+      "eligible_edges": 54557,
+      "split_edges": 13317,
+      "maximum_sampled_midpoint_error_m": 0.20330368917950692,
+      "over_midpoint_error": 12245,
+      "over_surface_limit": 3108
+    },
+    {
+      "iteration": 2,
+      "eligible_edges": 94404,
+      "split_edges": 6070,
+      "maximum_sampled_midpoint_error_m": 0.07903711359844737,
+      "over_midpoint_error": 5753,
+      "over_surface_limit": 781
+    }
+  ],
+  "method": "Conforming selective edge splits with new positions evaluated on the unchanged original source008 rock field. No vertex smoothing, no relief-amplitude change, no normal-gate relaxation, and all original008vertices stay exact.",
+  "elapsed": 23.412712599965744
+}
