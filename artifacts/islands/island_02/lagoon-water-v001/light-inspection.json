@@ -1,0 +1,194 @@
+{
+  "lights": [
+    {
+      "actor": "/Game/SeaplaneVR/Islands/Island02/Limestone_V1Trial/L_Island02Limestone01.L_Island02Limestone01:PersistentLevel.DirectionalLight_0",
+      "label": "Sun",
+      "component": "/Game/SeaplaneVR/Islands/Island02/Limestone_V1Trial/L_Island02Limestone01.L_Island02Limestone01:PersistentLevel.DirectionalLight_0.LightComponent0",
+      "direction": [
+        0.4731467892558151,
+        -0.4731467892558146,
+        -0.743144825477394
+      ],
+      "material": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics",
+      "scale": [
+        1024.0,
+        1024.0,
+        1024.0
+      ],
+      "disabled_brightness": 1.0,
+      "fade_distance": 100000.0,
+      "signature": "4f74165b7f18e1875ab62135ce610bf59d3e4e5210a234b70678405b1fe49668",
+      "graph": {
+        "material": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics",
+        "settings": {
+          "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+          "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+          "two_sided": false,
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+          "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+          "refraction_method": "<RefractionMode.RM_NONE: 3>",
+          "tangent_space_normal": true,
+          "disable_depth_test": false,
+          "output_translucent_velocity": false,
+          "use_material_attributes": false
+        },
+        "outputs": {
+          "MP_BASE_COLOR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_NORMAL": {
+            "node": null,
+            "output": ""
+          },
+          "MP_OPACITY": {
+            "node": null,
+            "output": ""
+          },
+          "MP_ROUGHNESS": {
+            "node": null,
+            "output": ""
+          },
+          "MP_SPECULAR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_WORLD_POSITION_OFFSET": {
+            "node": null,
+            "output": ""
+          },
+          "MP_EMISSIVE_COLOR": {
+            "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionCustom_0",
+            "output": ""
+          },
+          "MP_REFRACTION": {
+            "node": null,
+            "output": ""
+          }
+        },
+        "nodes": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionCameraPositionWS_0",
+            "class": "MaterialExpressionCameraPositionWS",
+            "properties": {},
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionCustom_0",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Refracted shallow light; neutral above water and at distance",
+              "code": "\nfloat depth=max(-P.z,0);\nfloat coverage=smoothstep(8,45,depth)*(1-smoothstep(400,1500,depth));\ncoverage*=1-smoothstep(6000,14000,length(P-Camera));\nfloat2 q=P.xy/240.0;\nfloat2 dx=ddx(q)*240.0,dy=ddy(q)*240.0;\nfloat footprint=max(length(dx),length(dy));coverage*=1-smoothstep(4,10,footprint);\ndx*=min(1,8/max(length(dx),0.0001));dy*=min(1,8/max(length(dy),0.0001));\ndx/=2048.0;dy/=2048.0;\nfloat phase=frac(Time/10.0)*64.0;\nfloat f0=floor(phase),f1=fmod(f0+1,64.0);\nfloat2 local=8.0+frac(q)*240.0;\nfloat2 uv0=(float2(fmod(f0,8.0),floor(f0/8.0))*256.0+local)/2048.0;\nfloat2 uv1=(float2(fmod(f1,8.0),floor(f1/8.0))*256.0+local)/2048.0;\nfloat density=lerp(Texture2DSampleGrad(T,TSampler,uv0,dx,dy).r,Texture2DSampleGrad(T,TSampler,uv1,dx,dy).r,frac(phase));\nreturn 1-saturate(Strength)*coverage*(1-density);\n"
+            },
+            "input_pin_names": [
+              "T",
+              "P",
+              "Camera",
+              "Time",
+              "Strength"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionTextureObject_0",
+              "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionWorldPosition_0",
+              "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionCameraPositionWS_0",
+              "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionTime_0",
+              "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionScalarParameter_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionTextureObject_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionWorldPosition_0",
+                "output": "XYZ",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionCameraPositionWS_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionTime_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionScalarParameter_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionScalarParameter_0",
+            "class": "MaterialExpressionScalarParameter",
+            "properties": {
+              "parameter_name": "CausticStrength",
+              "default_value": 0.3799999952316284,
+              "use_custom_primitive_data": false
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionTextureObject_0",
+            "class": "MaterialExpressionTextureObject",
+            "properties": {},
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionTime_0",
+            "class": "MaterialExpressionTime",
+            "properties": {
+              "ignore_pause": false,
+              "override_period": false,
+              "period": 0.0
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/ShallowCaustics_V1/M_ShallowCaustics.M_ShallowCaustics:MaterialExpressionWorldPosition_0",
+            "class": "MaterialExpressionWorldPosition",
+            "properties": {
+              "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+            },
+            "input_pin_names": [],
+            "output_names": [
+              "XYZ",
+              "XY",
+              "Z"
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          }
+        ],
+        "exact_all_graph_semantics_verified": false
+      }
+    }
+  ]
+}

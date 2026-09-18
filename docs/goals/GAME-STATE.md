@@ -22,7 +22,48 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Latest AAA-03 checkpoint / limestone01, continuing verified b9c2c80e.**
+**Latest AAA-04 checkpoint / lagoon-water01, continuing verified82bc9bf3.**
+Classification: PROGRESS. NI-AAA remains ACTIVE. All589 bulky trees already replaced;
+all822plants remain unchanged. [Comparisons and moving captures](../audits/new-island/2026-09-18-lagoon-water/README.md).
+
+**Resume map:** `/Game/SeaplaneVR/Islands/Island02/LagoonWater_V1Trial/L_Island02LagoonWater01`,571actors.
+Map SHA `ed7b73e600772c121419414f16bead15046318c070ef06b66c2ee3c464d2122b`. Source/mesh remain topology011 unchanged.
+Study `artifacts/islands/island_02/lagoon-water-v001`; two new native packages (light
+function and working map). Limestone01 is the unchanged immediate rollback.
+
+Near arch-foot bright vertical streaks were caused by the inherited sunlight caustic
+function's XY-only projection. Current no-water, unlit and caustic-disabled controls
+isolated the cause. Cloned M_LagoonCaustics01 now uses the refracted sun ray's water-entry
+point within a local260–330m mask. Outside330m the home formula is unchanged. No added
+texture reads; zero material compile errors. Source graph and all other observed graph
+nodes/settings/outputs exact. Explicit light binding/direction/scale/fade checks supplement
+the generic world observer, which does not record the light-function material.
+
+Five before/after views, three diagnostic controls and two reopened views inspected.
+Two101-frame native editor-camera passages captured; selected frames inspected, both
+restore callbacks passed. Lossless animated exports retain every frame and actual capture
+intervals (about3fps); no smooth-video, played-flight, stereo or performance approval.
+Home shore shows no obvious water regression; animation phase/texture-streaming differences
+prevent pixel-identity claims. Sun intensity/direction, water shader/height, all geometry,
+collision, jetty, warm limestone, sediment, soil and plants are unchanged.
+
+Save/reopen exact including the separate sun binding. Same-process saved arch/jetty
+captures reviewed. Limestone01 then canonical restored; PID5992 clean exit and empty
+owners/listeners verified. Global close RPC disconnected on exit; native receipt confirms
+completion, no retry. Controls `gates/mcp/aaa04-lagoon-water-native-1`. Protected priors,
+public selectors and seven unrelated tracked edits exact. No C++/Blueprint change.
+
+**Next:** Resume LagoonWater01. Fix the separate far submerged cliff-foot texture stretch
+(visible even unlit without water) with a bounded slope-aware/triplanar sediment study.
+Preserve the corrected sunlight, warm dry rock, all822plants and taxi envelopes. Then
+progress beach/jetty/camp detail and integrated lighting; do not repeat small tint loops.
+See lagoon-water-v001/next-stage.md. Far sediment streaks, hard shadows/wet strip, repeated
+rock motifs,233 exposed roots and unfinished jetty remain. If rotating sunlight, update
+the saved caustic projection slope. Public launchers still select lagoon-ripples1-1;
+no new package or played arrival. No pending callbacks or active owners.
+
+**Previous AAA-03 checkpoint / limestone01, continuing verified b9c2c80e.**
+Historical checkpoint; next action superseded by lagoon-water01 above.
 Classification: PROGRESS. NI-AAA remains ACTIVE. All589 original bulky trees were already
 replaced; all822plants remain unchanged. [Actual comparisons and limitations](../audits/new-island/2026-09-18-limestone/README.md).
 

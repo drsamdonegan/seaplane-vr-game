@@ -1,0 +1,43 @@
+{
+  "decision": "retain_working_revision",
+  "whole_goal_accepted": false,
+  "material_signature": "ec66abf83a6e8d577ba3f00534ae7219ad4db19b6ca1a68ff5f1288dd7e4afcc",
+  "actual_views_reviewed": [
+    "before/after arch, jetty, beach, overhead, home shore",
+    "no-water, unlit-no-water, no-caustics controls"
+  ],
+  "motion": {
+    "baseline_run": "aaa04-lagoonwater1-motion-baseline-2",
+    "after_run": "aaa04-lagoonwater1-motion-after-1",
+    "baseline_frames": 101,
+    "after_frames": 101,
+    "baseline_viewed_indices": [
+      0,
+      20,
+      35,
+      50,
+      70,
+      100
+    ],
+    "after_viewed_indices": [
+      20,
+      35,
+      50,
+      70,
+      100
+    ],
+    "scope": "Finite actual native editor-camera captures with timestamps, same route. Selected frames inspected; not a continuous smooth-video, flight, stereo, headset or performance approval."
+  },
+  "findings": [
+    "Long bright vertical caustic stripes at near arch foot disappear under the corrected sun-ray projection; broken local light pattern remains on stone.",
+    "No obvious home water regression in matched shore views; animation phases differ and baseline home texture streaming was less settled. Outside the radius330m mask, sampling formula stays original.",
+    "Jetty, beach and overhead appearance remain coherent with the previous working study.",
+    "Far foot streaks persist even in unlit/no-water control: separate XY sediment projection issue, not fixed here.",
+    "Broad dark arch band is still the cliff shadow; overall shadow contrast, repeated rock motifs, unfinished jetty wear and233 exposed roots remain."
+  ],
+  "scope": "Only a cloned directional-light function binding in a new map. Sun direction/intensity, material textures/strength, water shader, water level, mesh, collision and all822 plants unchanged.",
+  "limitations": [
+    "Caustic slope derived from current fixed sunlight. If sunlight rotates later, synchronize slope.",
+    "No current playable package or played arrival; no frame-time claim."
+  ]
+}
