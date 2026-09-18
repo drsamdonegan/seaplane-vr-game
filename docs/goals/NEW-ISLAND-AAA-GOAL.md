@@ -30,6 +30,12 @@ Deliver reproducible Blender source, verified Unreal assets, a current playable 
 and visual/performance evidence. Iterate on the user's review until this brief is met.
 A plan, asset import, shader swap or attractive still alone does not complete the goal.
 
+**Latest user direction, NI-D09 (2026-09-18):** “The cliffs look great, please move onto
+making the trees, the beach and the water look beautiful too.” Preserve the accepted
+cliffs at LagoonShore01. Prioritize a coherent trees/beach/water art pass, then supporting
+jetty/camp and integrated scene work. This is cliff visual acceptance, not acceptance of
+the remaining environment or final playable/performance delivery.
+
 ## Accepted foundation and scope change
 
 The user states: “I am satisfied the island and jetty are in tact.” The construction phase

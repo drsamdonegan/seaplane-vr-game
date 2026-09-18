@@ -22,7 +22,55 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Latest AAA-04 checkpoint / lagoon-shore01, continuing verified addc0f6d.**
+**Latest user direction / NI-D09, 2026-09-18:** “The cliffs look great, please move onto
+making the trees, the beach and the water look beautiful too.” Preserve accepted cliffs.
+This supersedes the next-action ordering below: progress trees, beach and water together,
+then supporting jetty/camp. Cliff approval does not complete NI-AAA.
+
+**Latest AAA-04/05/06 checkpoint / LagoonBeauty01, continuing verified46c69cab.**
+Classification: PROGRESS. NI-AAA ACTIVE. NI-D09 preserves the accepted cliffs and prioritizes
+trees, beach and water. All589 bulky trees were already replaced; all822plants remain.
+[Actual comparisons and motion](../audits/new-island/2026-09-18-lagoon-beauty/README.md).
+
+**Resume map:** `/Game/SeaplaneVR/Islands/Island02/LagoonBeauty_V1Trial/L_Island02LagoonBeauty01`,571actors.
+Map SHA `b835cc49c0497479335ebc12f511efa69f3227b5596ebf34935355c742efb480`. Immediate rollback LagoonShore01 remains exact.
+Study `artifacts/islands/island_02/lagoon-beauty-v001`;15 new packages:12 parent materials,
+two instances and map. Topology011 source, mesh, accepted cliff geometry/material unchanged.
+
+Richer green foliage, two-sided transmission and deterministic instance variation across
+10 existing leaf materials; masks, all21groups/822transforms and tree geometry preserved.
+Warmer sand, a narrower wet band, broad variation and restrained dry gravel patches reuse
+existing samples. First gravel trial too bright/broad; refined and recaptured. Water adds
+local turquoise clarity, calmer normal ripples and shallow scattering; home region and
+physical water/WPO unchanged. No new texture samples. Zero material compile errors.
+41bindings on23components are the only observed scene changes. Jetty and explicit corrected
+caustic sunlight binding exact; no C++/Blueprint changes or callbacks remain.
+
+23 native stills reviewed:7 before,7 first material pass,3 rejected broad-gravel trial,
+3 final gravel and3 saved/reopened. Three native editor-camera sequences43/44/42frames;
+frames20/40 from each inspected. Final sequence includes retained gravel. All129frames
+exported losslessly at their captured intervals. About3fps sparse monoscopic art evidence,
+not smooth-video, gameplay, stereo or performance approval. Home-before streaming unsettled;
+no pixel-identical home claim. Distant beach patching in first reopened canopy view needs
+a settled repeat to distinguish streaming from material variation.
+
+Saved/reopened exact in PID14836. LagoonShore01 then canonical restored; clean editor exit,
+empty owner/listener inventory confirmed. Close RPC disconnected on exit; native receipt
+proves completion, no retry. Controls `gates/mcp/aaa05-lagoon-beauty-native-1`.
+Protected priors, public launchers and seven unrelated tracked edits exact.
+
+**Next: finish the most visible trees/beach/water integration issues under NI-D09.**
+Start from LagoonBeauty01, preserve accepted cliffs. Diagnose the hard water shadow/reflection
+edge with isolated lighting/reflection evidence, then correct it in a versioned local water
+material; do not repeat broad tint-only passes. Resolve233 inherited exposed roots and bare
+canopy-ground transitions using current terrain contacts and a versioned planting manifest.
+Refine grounded upper-shore detail, then supporting jetty/camp. See lagoon-beauty-v001/next-stage.md.
+The beach is mostly shaded and needs integrated review. Synchronize saved caustic sun slope
+if later lighting rotates. Then measured performance, current package, played arrival and
+user review. Public launchers still select lagoon-ripples1-1; no new packaged arrival.
+
+**Previous AAA-04 checkpoint / lagoon-shore01, continuing verified addc0f6d.**
+Historical checkpoint; its next-action order is superseded by NI-D09 and LagoonBeauty01.
 Classification: PROGRESS. NI-AAA remains ACTIVE. All589 bulky trees already replaced;
 all822plants remain unchanged. [Comparisons and moving captures](../audits/new-island/2026-09-18-lagoon-shore/README.md).
 

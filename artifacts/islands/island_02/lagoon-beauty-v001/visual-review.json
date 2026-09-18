@@ -1,0 +1,77 @@
+{
+  "decision": "retain_working_revision",
+  "signatures": {
+    "/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V4Trial/MI_ShoreFoot_Water.MI_ShoreFoot_Water": "b8e2204bb79da9d66155c2ec743e10260880f62f2066f63eb5d395dc2dc8f820",
+    "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_IndividualLeaves.M_Island02_IndividualLeaves": "ab477358a91591212fe9ce7d7a4c222f9a3edc62f5a0f33f7592a5981b19e268",
+    "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_IndividualLeaves.M_Island02_IndividualLeaves": "0fb77c3990c781bd22b615431a4ffd0c59b0b60f44e18b97a18eb51b252c0988",
+    "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V6/M_Island02_LeafClusters.M_Island02_LeafClusters": "c3c2dc33c18210beb2e682204df572f68b5aa8e99cf3ea16b775aa8a4216f1b2",
+    "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_IndividualLeaves.M_Island02_IndividualLeaves": "0fb77c3990c781bd22b615431a4ffd0c59b0b60f44e18b97a18eb51b252c0988",
+    "/Game/SeaplaneVR/Islands/Island02/BoughFamily_V1/M_Island02_LeafClusters.M_Island02_LeafClusters": "c3c2dc33c18210beb2e682204df572f68b5aa8e99cf3ea16b775aa8a4216f1b2",
+    "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_IndividualLeaves.M_Island02_IndividualLeaves": "0fb77c3990c781bd22b615431a4ffd0c59b0b60f44e18b97a18eb51b252c0988",
+    "/Game/SeaplaneVR/Islands/Island02/BoughBroad_V2/M_Island02_LeafClusters.M_Island02_LeafClusters": "c3c2dc33c18210beb2e682204df572f68b5aa8e99cf3ea16b775aa8a4216f1b2",
+    "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_IndividualLeaves.M_Island02_IndividualLeaves": "0fb77c3990c781bd22b615431a4ffd0c59b0b60f44e18b97a18eb51b252c0988",
+    "/Game/SeaplaneVR/Islands/Island02/BoughRim_V1/M_Island02_LeafClusters.M_Island02_LeafClusters": "c3c2dc33c18210beb2e682204df572f68b5aa8e99cf3ea16b775aa8a4216f1b2",
+    "/Game/SeaplaneVR/Islands/Island02/SmallPlants_V1/M_Island02_LeafClusters.M_Island02_LeafClusters": "288ee28057d41f767d35187882658d62ded63e792eacf5273d4cb9a677a236e7",
+    "/Game/SeaplaneVR/Islands/Island02/ShorelineCoveTransition_V2/MI_Sediment.MI_Sediment": "6ddd533469a906518becfd023bcfa1d139c09ac14d5ab6a267b3834f0d012862"
+  },
+  "cliffs_accepted_by_user": true,
+  "cliff_geometry_and_material_preserved": true,
+  "reviewed_stills": {
+    "before": [
+      "canopy",
+      "sand",
+      "beach",
+      "overhead",
+      "arch",
+      "home",
+      "whole"
+    ],
+    "after": [
+      "canopy",
+      "sand",
+      "beach",
+      "overhead",
+      "arch",
+      "home",
+      "whole"
+    ],
+    "detail": [
+      "sand",
+      "beach",
+      "overhead"
+    ],
+    "final": [
+      "sand",
+      "beach",
+      "overhead"
+    ]
+  },
+  "reviewed_motion_frames": {
+    "before": [
+      20,
+      40
+    ],
+    "after": [
+      20,
+      40
+    ],
+    "final": [
+      20,
+      40
+    ]
+  },
+  "findings": [
+    "Richer green foliage, less dull leaf colour and per-instance variation. All822 plants retain geometry and transforms.",
+    "Local turquoise water clearer, calmer highlights; dark hard shadow/reflection edge remains.",
+    "Beach warmer and less blue. First gravel pass was too bright/broad; final reduces height band, patch coverage and colour contrast. Dry detail is blended texture/normal, not new pebble geometry.",
+    "Arch, jetty, whole island and home views preserve scene structure. Before-home texture streaming was unsettled, so pixel identity is not claimed."
+  ],
+  "remaining": [
+    "233 inherited exposed roots and canopy/ground transitions.",
+    "Hard water shadow/reflection edge and locally sharp water/shore contact.",
+    "Beach mostly in shadow; close shore dressing and small camp remain.",
+    "Final measured performance, package and played arrival not done."
+  ],
+  "scope": "Progress across trees, beach and water under NI-D09. Monoscopic editor camera review, not gameplay or performance validation. User accepted cliffs; whole NI-AAA remains active.",
+  "whole_goal_accepted": false
+}

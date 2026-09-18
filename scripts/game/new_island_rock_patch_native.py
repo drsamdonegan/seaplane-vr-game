@@ -8,6 +8,8 @@ def main(N,mode,run_id):
         sub='lagoon-water-v001';mode=mode.removeprefix('LAGOON_WATER1_')
     elif mode.startswith('LAGOON_SHORE1_'):
         sub='lagoon-shore-v001';mode=mode.removeprefix('LAGOON_SHORE1_')
+    elif mode.startswith('LAGOON_BEAUTY1_'):
+        sub='lagoon-beauty-v001';mode=mode.removeprefix('LAGOON_BEAUTY1_')
     elif mode.startswith('LIMESTONE1_'):
         sub='limestone-v001';mode=mode.removeprefix('LIMESTONE1_')
     elif mode.startswith('SHORE_BLOCKS2_'):
