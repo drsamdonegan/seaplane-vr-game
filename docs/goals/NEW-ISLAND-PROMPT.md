@@ -24,11 +24,20 @@ beach and water beautiful too. Preserve the accepted cliff geometry AND material
 the current saved map in GAME-STATE; do not restart cliff work or the completed bulky-tree
 replacement. Use the latest map/source in GAME-STATE. Tree replacement, root integration and the
 coastal-ground dressing and restrained camp/weathered jetty are saved working passes.
-CoveIntegration01 adds the fuller wooded rim and warm local beach/lagoon light. Resume its
-exact saved scene for current playable delivery: verified production-map promotion, a new
-immutable package, actual arrival review and measured optimization. Aerial editor GPU cost
-is13.8322ms (+2.6247ms over its parent), so90Hz remains unproven. Do not start another
-cliff, tree replacement/root repair or isolated prop loop before delivery.
+CoveIntegration01 adds the fuller wooded rim and warm local beach/lagoon light. Its exact
+584-actor scene is now the production Journey map, with verified package
+new-island-cove-reflections-1 and both existing PSVR2 launcher selectors updated. Prior
+archives remain intact. Missing reflection data DEL-01 was built/saved/fresh-reopened and
+verified in eight actual packaged views: warning gone, far lagoon now deeper turquoise.
+Current reflection-manifest.json owns the map/BuiltData hashes. Do not rebuild this repair.
+Eight600-frame CSVs and normal startup passed; no flown arrival or headset acceptance.
+Three desktop views still exceed11.1ms GPU time. Resume the water/performance queue:
+one destination-only trial for the hard water shadow boundary, sea/lagoon join at the arch
+and patterned ripples, then compare matched views and moving water. Measure base/shadow
+costs before reducing approved trees/global quality. Preserve accepted cliffs, home and
+every gameplay actor; then review normal flight, offshore landing, arch taxi and jetty.
+Read playable-delivery-v001/AUTHORING.md and the live GAME-STATE for exact receipts/failures.
+Do not restart cliff, tree replacement/root repair or isolated prop work.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve

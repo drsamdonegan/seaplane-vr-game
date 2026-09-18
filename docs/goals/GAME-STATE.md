@@ -27,7 +27,75 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Latest AAA-07 checkpoint / CoveIntegration01, from verified 8346c419.**
+**Current AAA-08 playable delivery, from verified f11684b5 — 2026-09-19.**
+Classification PROGRESS. NI-AAA ACTIVE. [Current packaged review](../audits/new-island/2026-09-19-playable-delivery/README.md).
+The complete584-actor CoveIntegration01 scene is the production Journey map,
+`/Game/SeaplaneVR/Maps/L_IslandJourney_V1`, with1,162 plants. Promotion and fresh editor
+reopen matched every authored actor/component plus light/caustic/beach and canopy root,
+custom-data, LOD and velocity fields. No C++ or Blueprint changes. Source remains
+cove-integration-v001/DriftwoodCove_CoveIntegration.blend, SHA
+`b750560d41cbcd5cb5bcc47c9210744603e073801ac02af389102cd914566b7d`.
+
+**Current native authority:** playable-delivery-v001/reflection-manifest.json.
+Map SHA `bd49d0d86c0bfba43d16bb74433b0c79d0951189af368c38e21bd3fac45bd57f`;
+L_IslandJourney_V1_BuiltData SHA
+`148e438ff455bf0e38e27abe7cba44cdf4364ba0e2d22675b210fd6b03b11589`.
+production-manifest.json retains pre-reflection promotion evidence (map c64d08ea...);
+production-world.json.gz is the matching authored scene. All three rollbacks are retained:
+JourneyBeforeCoveIntegration.umap.rollback (cc4247d5...), CoveBeforeReflection.umap.rollback
+(c64d08ea...), JourneyOldReflection.uasset.rollback (cfecb31c..., verified original LFS).
+
+**Current verified archive and both existing PSVR2 launcher selections:**
+**D:/SeaplaneVR-Builds/new-island-cove-reflections-1/archive/Windows**.
+Build run new-island-cove-reflections-1, native exit0; package receipt SHA
+`1dbc1cc4bb433a37ee21856b5f36d86686d2ebe18316da12b8f2c921bff31825`.
+Complete source/cook/stage/archive recheck passed after runtime review; direct current
+island dependencies and reflection BuiltData are cooked. Normal startup has one possessed
+explorer, one aircraft and boarding ramp state0; no stale berth-binding fault. This is
+startup/rendering proof, not normal-control/flight/taxi/headset acceptance. Prior archives
+new-island-cove-integrated-1 and lagoon-ripples1-1 remain intact. Launcher changes/dry-runs
+retained in playable-delivery-v001; only the two machine-config package paths changed.
+
+**DEL-01 resolved:** native Build Reflection Captures (no full light build) produced and
+saved the lagoon capture data. All eight current packaged images inspected: unbuilt
+warning absent without screen-warning suppression; far water now deeper turquoise instead
+of the pale band. This is an actual rendering change, not just warning removal. Existing
+capture actor/settings and all authored scene values stayed exact. Missing BuiltData was
+also a tracked deletion before repair; do not invent its unproven cause.
+
+First editor23852 saved both assets, then crashed on LoadMap because Python retained a
+UPackage via FPyReferenceCollector. Helper now saves/returns; independent editor19048
+reopened and verified current hashes/full authored scene and then closed. Engine debug
+CustomDepthWorldUnits shader reported D3D11 compiler error/fallback during capture build;
+retain that log, do not claim every shader passed. New package build/log checks passed.
+Read playable-delivery-v001/AUTHORING.md and reflection-build-action.json for recovery.
+
+runtime-cove-reflection-review-1 PASS: eight paired native cameras, eight complete600-frame
+CSVs, poses/resolution checked, native exit0. Only DebugCameraController spectator moved.
+Monoscopic1600x900 D3D11/SM5 RTX3070 GPU medians7.2714–11.4381ms; overhead11.2845,
+beach11.4381, canopy11.1821 exceed11.1ms. Beach basepass6.0723ms; overhead shadow3.4151ms.
+Matched prior run shows small GPU median differences (-0.0773 to+0.1143ms), not a statistical
+speedup or90Hz pass. Previous editor13.8322ms was another workload/resolution.
+
+Controls aaa08-cove-delivery-native-1, aaa08-cove-reflection-native-1/reopen-1/package-1.
+All owners closed; no engine/game/Blender process, callbacks or8000/9876 listeners remain.
+Seven unrelated tracked edits restored byte-exact after both builds. Protected verification
+is261 unchanged files PLUS2 authorized launcher selectors, not all263 unchanged. Canonical
+map and BuiltData are intentional changes. Current evidence and prior failure records are
+retained byte-exact in the two audit ZIPs. Do not rerun completed promotion/reflection builds.
+
+**Exact next action:** continue the saved current scene with water appearance and measured
+rendering costs. Inspect serial MCP state, then make one versioned destination-only water
+trial addressing the hard shadow boundary, sea/lagoon join visible at the arch and patterned
+ripples at normal water/beach viewing angles. Keep accepted cliff geometry/material, home,
+sky/sun, canopy and gameplay exact; compare actual matched pixels and moving water. Profile
+basepass/shadow work before dropping approved trees or global quality. Then review actual
+normal-control flight, offshore landing, arch taxi and close jetty arrival and obtain user
+visual review. Prior v35 shore observer failed foreground state; do not repeat unchanged
+offscreen and claim interactive proof. Stylized leaf cards and barrel INT-03 remain.
+NI-AAA is not complete; this packaged art revision has not received user visual acceptance.
+
+**Latest committed AAA-07 checkpoint / CoveIntegration01, f11684b5 from 8346c419.**
 Classification PROGRESS; NI-AAA ACTIVE. [Saved canopy, beach and moving review](../audits/new-island/2026-09-19-cove-integration/README.md).
 Resume map: `/Game/SeaplaneVR/Islands/Island02/CoveIntegration_V1Trial/L_Island02CoveIntegration01`,584 actors.
 Map SHA `effd2d23784668e01e3710d4b8a536e4542e381d2edb61e5551799324204a6b6`. Two new packages: map and MI_CoveBeach01.
@@ -64,15 +132,8 @@ Parent/canonical restored; Blender23692 and Unreal8536 closed, no active callbac
 RPC disconnected during exit; receipt/log/empty process inventory prove shutdown. Controls
 aaa07-cove-integration-source-1/native-1. Public launchers still select lagoon-ripples1-1.
 
-**Next: AAA-08 current playable delivery and measured optimization.**
-Resume CoveIntegration01; do not restart tree replacement/root repair, cliffs or another
-isolated prop pass. Preserve this versioned map and rollback. Through serial MCP promote
-its exact whole scene to the production Journey map, verify only the intended map bytes/
-path normalization changes, then cook/package/launch a new immutable archive. Keep prior
-package/launchers until the replacement is verified. Review actual landing outside, taxi
-through the arch, lagoon/jetty arrival and beach views. Measure the fuller canopy/local fill
-in the current runtime and optimize the largest observed costs without losing approved
-appearance. Full AAA/reference match,90Hz/headset evidence and user visual review remain.
+The former promotion/package queue is completed above. Resume the current production scene
+and the water/performance queue, not another cliff, tree replacement/root repair or isolated prop loop.
 
 **Parent AAA-06 / ArrivalCamp01, verified8346c419.**
 Map `/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/L_Island02ArrivalCamp01`,583 actors,

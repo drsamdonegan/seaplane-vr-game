@@ -1,0 +1,20 @@
+{
+  "toolset": "SlateInspectorToolset.SlateInspectorToolset",
+  "action": "Build Reflection Captures",
+  "editor_pid": 23852,
+  "observed_window": "w7",
+  "observed_widget": "g36",
+  "click_returned": true,
+  "source_function": "FLevelEditorActionCallbacks::BuildReflectionCapturesOnly_Execute",
+  "engine_source": "UE_5.8/Engine/Source/Editor/LevelEditor/Private/LevelEditorActions.cpp:1040",
+  "save_scope": [
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1",
+    "/Game/SeaplaneVR/Maps/L_IslandJourney_V1_BuiltData"
+  ],
+  "full_lighting_build_run": false,
+  "warning_suppression_used": false,
+  "save_reload_failure": "The two packages saved before LoadMap failed with World Memory Leaks; editor log identifies FPyReferenceCollector holding the previous UPackage. The helper now saves and returns, and verification runs in a fresh editor.",
+  "fresh_reopen_pid": 19048,
+  "fresh_reopen_result": "COVE_REFLECTION_FRESH_EDITOR_REOPEN_VERIFIED",
+  "compile_warning": "During reflection build, Engine/BufferVisualization/CustomDepthWorldUnits debug-view permutation reported a D3D11 compiler error and fallback. No authored game material or Blueprint was changed. Preserve the original editor log; packaged rendering still requires independent verification."
+}
