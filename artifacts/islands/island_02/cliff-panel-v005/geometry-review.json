@@ -1,0 +1,22 @@
+{
+  "moved_vertices": 184100,
+  "affected_faces": 369536,
+  "maximum_shift_m": 2.816903591156006,
+  "minimum_area_m2": 4.254044963014511e-05,
+  "minimum_area_ratio": 0.08313501133521199,
+  "rotations_over90": 7769,
+  "max_normal_rotation_deg": 177.53300149161822,
+  "root_slices_guarded": 173,
+  "z_exact": true,
+  "below3m_exact": true,
+  "roles_exact": true,
+  "topology_exact": true,
+  "radial_derivative_bound": 0.7272727272727273,
+  "result": "PANEL_CONTINUOUS_TEMPORARY_CANDIDATE",
+  "source_saved": false,
+  "native_accepted": false,
+  "parent_variant": "cliff-panel-v002",
+  "vertices": 968442,
+  "triangles": 1936840,
+  "change": "Replace discontinuous nearest-two plane blending by a normalized sum over every seed plane. Preserve the refined parent mesh and all other field parameters."
+}

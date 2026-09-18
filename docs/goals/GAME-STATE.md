@@ -22,25 +22,67 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Current AAA-04 checkpoint / inner shoreline faceting reduced; source4 retained.**
+**AAA-03 checkpoint / inner cliff panel REJECTED, continuing 2f21de19.** Classification:
+PROGRESS through an evaluated trial, no retained visual improvement.
+[Actual native comparison, failures and restoration](../audits/new-island/2026-09-18-fractured-panel/README.md).
+Blender PID 3784 restored C26 and closed before sole Unreal PID 25076. Unsaved preview
+discarded; saved04 fully restored, then canonical restored and editor closed. Terminal
+receipt plus empty owner/listener inventory resolve the shutdown transport ReadError.
+No live handles or authoring owners; ports 8000/9876 unowned at this checkpoint.
+Controls: `gates/mcp/aaa03-cliff-panel-source-1` and `aaa03-cliff-panel-native-6`.
+Clean retained parent is saved shoreline source 4 below. Panel variants 001–005 are
+temporary array prototypes. Panel006 is saved/reopened as an experimental Blender source.
+Actual matched panel/detail/context clays show shorter, varied faces, but v001/v002 are
+too spiky. V003's bounded relaxation became rounded and is rejected visually. V002 has
+20 proper crossing pairs; adaptive v004 has 43 and is rejected. The nearest-two plane
+blend was discontinuous at neighbour exchanges; v005 replaces it with continuous
+normalized weights over all planes, using v002's refined parent, without the rejected
+rounding. It still had 16 crossings at two small inherited folded features. V006 transports
+those measured features coherently: zero proper crossings in the changed-vs-full screen,
+closed consistent topology, and all 338,601 actual tree-base support samples exactly match
+fresh parent4. All 822 plant signatures exact; 233 inherited exposed bases remain.
+V006 matched clays warranted native review. Ten actual matched Unreal before/after views
+now inspected: shorter ledges, but dense triangular teeth, diagonal slivers and ragged
+thin shelves in the close view. REJECT as a working revision. Do not extend this treatment.
+Source `cliff-panel-v006/DriftwoodCove_CliffPanel.blend` SHA
+`8c93e7bb2b209b51a1ef70c2505a30982ba2c19c58ce793b2f717e84e81e066b`, 346,026,076 bytes.
+Export SHA `72ff4fbabd21c2b346648c031e435ce2415c23ed07a54f0b52d646c70f6a0c7b`;
+968,442 vertices / 1,936,840 triangles, maximum measured corner deviation 8.000003 degrees.
+Native import matches all 1,936,840 triangles/material roles and 5,810,520 corner UVs;
+maximum normal correspondence error 0.386294 degrees. Five saved unassigned diagnostic
+packages retained; no candidate map. 54 source contact rays were prepared. Native contacts/
+routes, SaveAs/reopen, played flight, performance and package are unrun after rejection.
+All file pins, retained maps/sources, public selectors and seven unrelated edits exact.
+Full raw source/native controls and rejected variant evidence archived with the review.
+Next: resume source4/saved04. Diagnose source triangle directions against the failed
+native detail view, then rebuild one small coherent patch with topology aligned to a
+few authored bedding breaks and terminating fracture faces. Preserve patch boundary,
+roots and shore. Judge at the matched source detail camera before larger changes/import.
+Do not repeat noisy radial displacement, blanket smoothing or more subdivision of the
+same field; these have failed. Do not rerun panel6 OPEN/IMPORT or extend it around the ring.
+All terrain below 3 m and all 822 plant poses remain protected. Source4/map04 are still
+the retained working revision; full NI-AAA and current packaged delivery remain open.
+
+**Retained AAA-04 checkpoint / inner shoreline faceting reduced; source4 retained.**
 Continued c6a42b31a796e741466acbae1824d32672a22937; classification PROGRESS. Tree replacement
 COMPLETE: 589 bulky originals replaced + 233 retained = 822 plants. NI-AAA ACTIVE.
 [Actual matched native/clay comparison and persistence](../audits/new-island/2026-09-18-shore-fairing/README.md).
 
-**Next art action:** resume `artifacts/islands/island_02/shore-foot-v004` and
+**Retained source and underlying art priority:** resume `artifacts/islands/island_02/shore-foot-v004` and
 `/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V4Trial/L_Island02ShoreFoot04`. Address N70-V1, the
 larger visible reference mismatch: long repeated cliff beds, rounded oversized lips and
 insufficient fracture hierarchy. Inspect one representative inner-wall panel against
 original photos 2/3 and compact photo 6. Author varied fracture faces and broken ledge ends
-in the continuous terrain; judge medium-scale geological forms in clay and actual native
-views before extending. Preserve improved shore feet, all 822 plants, real arch and route
+in the continuous terrain; use the panel6 failure above to change the topology approach.
+Judge close and medium-scale forms in clay and actual native views before extending.
+Preserve improved shore feet, all 822 plants, real arch and route
 envelopes. Do not spend the next pass merely smoothing another small submerged strip,
 repeat either rejected prop scatter, freeze crude geometry or weaken the 8-degree normal gate.
 SF3-V1 locally reduced, not whole-cliff solved; SF3-V2 outer plainness/deeper angular
 shelf, N70-V3 local root footprints among the 233 retained plants, N70-V5 beach/jetty/camp/light/motion/cost/current
 package remain open. Working retention is not final AAA acceptance.
 
-**Current native state:** all authoring CLOSED, no Unreal/Blender/game or listener on ports 8000/9876.
+**Previous closed native checkpoint:** no Unreal/Blender/game or listener on ports 8000/9876 at that checkpoint.
 Blender PID 15100 restored canonical C26 and closed before sole Unreal PID 8956. Native saved map 03 opened
 exactly (571 actors), source 4 imported/previewed, matching water copied, map 04 saved/reopened.
 Fresh saved-map handle whole-world check plus actual overhead/foot images inspected in

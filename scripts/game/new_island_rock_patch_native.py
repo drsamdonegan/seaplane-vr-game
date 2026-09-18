@@ -8,6 +8,8 @@ def main(N,mode,run_id):
         sub='shore-blocks-v002';mode=mode.removeprefix('SHORE_BLOCKS2_')
     elif mode.startswith('SHORE_BLOCKS_'):
         sub='shore-blocks-v001';mode=mode.removeprefix('SHORE_BLOCKS_')
+    elif mode.startswith('CLIFF_PANEL6_'):
+        sub='cliff-panel-v006';mode=mode.removeprefix('CLIFF_PANEL6_')
     elif mode.startswith('SHORE_FOOT4_'):
         sub='shore-foot-v004';mode=mode.removeprefix('SHORE_FOOT4_')
     elif mode.startswith('SHORE_FOOT3_'):
