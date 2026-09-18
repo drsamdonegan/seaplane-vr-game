@@ -18,6 +18,8 @@ def main(N,mode,run_id):
         sub='ground-dressing-v001';mode=mode.removeprefix('GROUND_DRESSING1_')
     elif mode.startswith('ARRIVAL_CAMP1_'):
         sub='arrival-camp-v001';mode=mode.removeprefix('ARRIVAL_CAMP1_')
+    elif mode.startswith('COVE_INTEGRATION1_'):
+        sub='cove-integration-v001';mode=mode.removeprefix('COVE_INTEGRATION1_')
     elif mode.startswith('LIMESTONE1_'):
         sub='limestone-v001';mode=mode.removeprefix('LIMESTONE1_')
     elif mode.startswith('SHORE_BLOCKS2_'):

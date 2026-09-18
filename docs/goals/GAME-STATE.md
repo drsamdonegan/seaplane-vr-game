@@ -27,44 +27,62 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Latest AAA-06 checkpoint / ArrivalCamp01, from verified 049a5bbd.**
-Classification PROGRESS; NI-AAA ACTIVE. [Saved arrival scene and motion](../audits/new-island/2026-09-19-arrival-camp/README.md).
-Resume map: `/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/L_Island02ArrivalCamp01`, 583 actors.
-Map SHA `9a9ff3699195e109b72e150cca797697ad01afffb0540857f57bf5163ed4edd5`. Seventeen new packages: map, three camp meshes, thirteen local materials.
-Full source `arrival-camp-v001/DriftwoodCove_ArrivalCamp.blend`, 6,108 objects,
-SHA `535900c6c29a5cce029244041680804ebbb1628fa9afd9376eb7b7dd699a2ae7`. Read arrival-camp-v001/AUTHORING.md.
+**Latest AAA-07 checkpoint / CoveIntegration01, from verified 8346c419.**
+Classification PROGRESS; NI-AAA ACTIVE. [Saved canopy, beach and moving review](../audits/new-island/2026-09-19-cove-integration/README.md).
+Resume map: `/Game/SeaplaneVR/Islands/Island02/CoveIntegration_V1Trial/L_Island02CoveIntegration01`,584 actors.
+Map SHA `effd2d23784668e01e3710d4b8a536e4542e381d2edb61e5551799324204a6b6`. Two new packages: map and MI_CoveBeach01.
+Full source `cove-integration-v001/DriftwoodCove_CoveIntegration.blend`,6,448 objects,
+SHA `b750560d41cbcd5cb5bcc47c9210744603e073801ac02af389102cd914566b7d`. Read cove-integration-v001/AUTHORING.md.
 
-Small terrain-seated canvas tent with hems/seams, poles, guy ropes and pegs, plus one crate
-and bedroll. Anchor [14,234,1.5694351196289062] m; central |X|<=7m shore route remains clear.
-Native camp vertices exactly match the source. Unreal drops24 zero-area gable apex triangles;
-18,732 meaningful triangles remain. First raw triangle-count check failed; binary FBX/native
-analysis established the cause before import recovery. All materials compile successfully.
+Added340 terrain-seated instances of18 approved mature tree variants into canopy gaps.
+Existing822 plants retained; now573 mature trees plus589 small plants,1,162 total. Original
+6,108 source geometries/poses exact;245,105 base samples support the added roots with35mm
+minimum burial. No new tree assets/modifiers/root deformation; original native custom root
+parameters, LOD scale, velocity settings, meshes and every original pose remain exact.
 
-Jetty wood/barrels/ropes/fenders use destination-only weathered materials. Source geometry,
-native mesh assets, transforms, collision, motion settings, shore-link endpoints and16 contact
-traces remain exact. All580 parent actors preserved except the seven declared jetty material
-bindings; all6,105 inherited source geometries/poses exact. Approved cliffs AND material,
-trees, beach and water unchanged. No C++ or Blueprint changes. Source/native saved/reopened.
+One local100m warm diffuse fill at[0,192,32]m, intensity3/falloff2, lifts the shaded beach,
+wood and lagoon. Stronger intensity8 trial rejected for flattened shadows. Sun/sky/caustic
+settings and approved cliff geometry AND material unchanged. Destination-only beach instance
+changes four wet-sand values on slots1/3; visible change is subtle. Original water shader,
+geometry/physics, camp, jetty, aircraft/home retained. No C++ or Blueprint changes.
 
-Initial larger rust coverage reduced; cloth warmed and given soft irregular normals/filtered
-weave. Five final stills and42 actual moving-editor frames captured, decoded pixels/timing
-verified, frames20/40 inspected. A/B arrival-camera median GPU9.53035/9.5588ms (+.02845ms),
-1006/1003 measured frames; draws585/613. These are editor observations, not played flight,
-packaged or VR acceptance. No user approval of this camp or whole scene is implied.
+Source/native saved and reopened. Initial source pose check was tighter than float32 spacing;
+exact float32 readback proves all authored poses (maximum rounding0.0000145068m). Initial
+material-setter return check failed because UE5.8 returns false unconditionally after setting
+the value; local Engine source confirmed it, native values checked before recovery. No
+original asset was altered. Full saved-world comparison, fill and beach readback passed.
 
-Parent/canonical restored; native PID3528 and Blender PID24164 closed. Empty owners/listeners
-verified;243 protected files and seven unrelated edits exact. Final close RPC disconnected
-while editor exited; receipt/log/process inventory confirm shutdown. Controls aaa06-arrival-
-camp-source-1/native-1. No pending callback. Public launchers remain lagoon-ripples1-1.
+Matched saved aerial/arrival/beach views and45 actual moving aerial editor frames captured;
+lossless decoded pixels/timing verified, frames20/40 inspected. Aerial saved-map A/B median
+GPU11.2075/13.8322ms (+2.6247),1,026/831 measured frames,draws720/724. This is an unresolved
+performance cost and exceeds90Hz even in this desktop observation; no packaged/VR acceptance.
+Trees retain stylized leaf-card character; water shadow/refraction/shore contact needs played
+review; close barrel facets INT-03 remain. No user approval of this revision is implied.
 
-**Next: AAA-07 integrated trees/beach/water presentation, then current playable delivery.**
-Continue from ArrivalCamp01. Reinspect the saved whole-island and arrival views beside the
-references: aerial canopy reads thin in places with abrupt soil/rock patches (INT-01); shaded
-beach/water reads too cool/dark and the wet shore transition is abrupt (INT-02). Resolve the
-largest scene-wide gaps while preserving approved cliff geometry/materials and access. The
-existing close barrel facets (INT-03) remain, but avoid another narrow prop/material proof loop
-before that integrated pass. Do not restart tree replacement or root repair. Then package,
-launch and review the current full arrival scene. Whole-goal visual/performance review remains.
+Parent/canonical restored; Blender23692 and Unreal8536 closed, no active callbacks/owners or
+8000/9876 listeners.261 protected files and seven unrelated tracked edits exact. Final close
+RPC disconnected during exit; receipt/log/empty process inventory prove shutdown. Controls
+aaa07-cove-integration-source-1/native-1. Public launchers still select lagoon-ripples1-1.
+
+**Next: AAA-08 current playable delivery and measured optimization.**
+Resume CoveIntegration01; do not restart tree replacement/root repair, cliffs or another
+isolated prop pass. Preserve this versioned map and rollback. Through serial MCP promote
+its exact whole scene to the production Journey map, verify only the intended map bytes/
+path normalization changes, then cook/package/launch a new immutable archive. Keep prior
+package/launchers until the replacement is verified. Review actual landing outside, taxi
+through the arch, lagoon/jetty arrival and beach views. Measure the fuller canopy/local fill
+in the current runtime and optimize the largest observed costs without losing approved
+appearance. Full AAA/reference match,90Hz/headset evidence and user visual review remain.
+
+**Parent AAA-06 / ArrivalCamp01, verified8346c419.**
+Map `/Game/SeaplaneVR/Islands/Island02/ArrivalCamp_V1Trial/L_Island02ArrivalCamp01`,583 actors,
+SHA `9a9ff3699195e109b72e150cca797697ad01afffb0540857f57bf5163ed4edd5`.
+Source arrival-camp-v001/DriftwoodCove_ArrivalCamp.blend,6,108 objects,
+SHA `535900c6c29a5cce029244041680804ebbb1628fa9afd9376eb7b7dd699a2ae7`.
+Small terrain-seated canvas tent/crate/bedroll and13 local camp/jetty materials; original
+geometry/collision/jetty motion/shore contacts preserved. [Arrival checkpoint](../audits/new-island/2026-09-19-arrival-camp/README.md)
+owns detailed source/native verification,42 motion frames and the earlier arrival-camera
+9.53035/9.5588ms comparison. Its former integrated-art queue is superseded above.
 
 **Parent AAA-05 checkpoint / GroundDressing01, verified 049a5bbd.**
 Map `/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01`,580 actors,
@@ -105,7 +123,7 @@ LagoonLight01 then canonical restored; clean editor close and empty owners/liste
 Controls aaa05-root-contact-native-1;204 protected rows/seven unrelated edits exact. No pending
 callback or owner. Public launchers remain lagoon-ripples1-1; no new package yet.
 
-Ground/beach and camp supporting passes are saved above; resume ArrivalCamp01 for integrated presentation and delivery.
+Ground/beach and camp supporting passes are saved above; resume CoveIntegration01 for current playable delivery and measured optimization.
 
 **Previous AAA-05 source checkpoint / RootContact01, from verified d49f5ebc.**
 Native integration completed above; this section retains source evidence.

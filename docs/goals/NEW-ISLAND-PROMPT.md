@@ -24,8 +24,11 @@ beach and water beautiful too. Preserve the accepted cliff geometry AND material
 the current saved map in GAME-STATE; do not restart cliff work or the completed bulky-tree
 replacement. Use the latest map/source in GAME-STATE. Tree replacement, root integration and the
 coastal-ground dressing and restrained camp/weathered jetty are saved working passes.
-Prioritize integrated canopy/ground coverage and beach/water light balance from the saved
-whole-island/arrival views, then current playable delivery. This supersedes the earlier cliff-first order.
+CoveIntegration01 adds the fuller wooded rim and warm local beach/lagoon light. Resume its
+exact saved scene for current playable delivery: verified production-map promotion, a new
+immutable package, actual arrival review and measured optimization. Aerial editor GPU cost
+is13.8322ms (+2.6247ms over its parent), so90Hz remains unproven. Do not start another
+cliff, tree replacement/root repair or isolated prop loop before delivery.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve

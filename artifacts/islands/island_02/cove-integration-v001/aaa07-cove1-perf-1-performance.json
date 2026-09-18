@@ -1,0 +1,109 @@
+{
+  "result": "BOUNDED_EDITOR_AB_RECORDED",
+  "scope": "Fixed whole-island aerial camera, same running monoscopic editor. Twelve seconds per saved map after warmup; exclude first30 and final4 frames. No screenshots during profiling. Not a statistical equivalence study or packaged/VR acceptance.",
+  "phases": {
+    "baseline": {
+      "raw_frames": 1060,
+      "measured_frames": 1026,
+      "metrics": {
+        "FrameTime": {
+          "median": 11.243549999999999,
+          "p95": 11.757975
+        },
+        "GPUTime": {
+          "median": 11.2075,
+          "p95": 13.527249999999999
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0006
+        },
+        "GameThreadTime": {
+          "median": 4.7982499999999995,
+          "p95": 5.8180250000000004
+        },
+        "GPU/Basepass": {
+          "median": 4.1687,
+          "p95": 4.2015
+        },
+        "GPU/ShadowDepths": {
+          "median": 1.7879,
+          "p95": 1.7992
+        },
+        "GPU/RenderVelocities": {
+          "median": 0.0,
+          "p95": 0.0011
+        },
+        "DrawCall/RenderVelocities": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "RHI/DrawCalls": {
+          "median": 720.0,
+          "p95": 721.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 15149642.0,
+          "p95": 15149666.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1307.9336,
+          "p95": 1307.9336
+        }
+      },
+      "sha256": "966bbbca50c6cf8a8fe7e75582655e5ab017007f3fa40e8759d5d50f745812dc"
+    },
+    "cove": {
+      "raw_frames": 865,
+      "measured_frames": 831,
+      "metrics": {
+        "FrameTime": {
+          "median": 13.8722,
+          "p95": 14.1655
+        },
+        "GPUTime": {
+          "median": 13.8322,
+          "p95": 14.5613
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005
+        },
+        "GameThreadTime": {
+          "median": 4.7167,
+          "p95": 5.26105
+        },
+        "GPU/Basepass": {
+          "median": 5.3954,
+          "p95": 5.4415
+        },
+        "GPU/ShadowDepths": {
+          "median": 2.4392,
+          "p95": 2.4556
+        },
+        "GPU/RenderVelocities": {
+          "median": 0.0,
+          "p95": 0.0011
+        },
+        "DrawCall/RenderVelocities": {
+          "median": 0.0,
+          "p95": 0.0
+        },
+        "RHI/DrawCalls": {
+          "median": 724.0,
+          "p95": 725.5
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 15149676.0,
+          "p95": 15149712.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1307.9336,
+          "p95": 1307.9336
+        }
+      },
+      "sha256": "d41e95caf6451576fb2509305438cd457d94293abaf01cf69f827c52c09af7d5"
+    }
+  },
+  "median_gpu_delta_ms": 2.6247000000000007
+}

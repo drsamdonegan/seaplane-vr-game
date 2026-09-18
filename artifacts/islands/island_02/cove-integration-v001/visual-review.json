@@ -1,0 +1,42 @@
+{
+  "decision": "retain_working_revision",
+  "reviewer": "Codex, actual native images; user acceptance not inferred",
+  "references": [
+    "docs/reference/new-island-2026-09-13/photo-4.jpg",
+    "docs/reference/new-island-compact-arch-2026-09-13/photo-6.jpg"
+  ],
+  "reviewed_runs": [
+    "aaa07-cove1-before-whole",
+    "aaa07-cove1-before-arrival",
+    "aaa07-cove1-candidate1-whole",
+    "aaa07-cove1-candidate1-canopy",
+    "aaa07-cove1-candidate2-arrival",
+    "aaa07-cove1-candidate3-arrival",
+    "aaa07-cove1-candidate3-overhead",
+    "aaa07-cove1-candidate3-arch",
+    "aaa07-cove1-final-arrival",
+    "aaa07-cove1-saved-whole",
+    "aaa07-cove1-saved-arrival",
+    "aaa07-cove1-saved-beach",
+    "aaa07-cove1-motion-1 frames020 and040"
+  ],
+  "changes": [
+    "340 additional approved mature crowns create overlapping wooded masses, with irregular heights and remaining rock openings.",
+    "Local warm diffuse fill lifts cool shaded sand, wood and lagoon without changing the original sun, sky or accepted cliff material.",
+    "Wet-sand brightness/height fade adjusted in an island-only material instance; the visible shoreline change is subtle."
+  ],
+  "trials": {
+    "1": "1.2 intensity with falloff 8 made little visible difference.",
+    "2": "8 intensity with falloff 2 over-lit the shaded wall and flattened the cove.",
+    "3_retained": "3 intensity with falloff 2 restores shadow contrast while making the beach and water easier to read."
+  },
+  "remaining": [
+    "Final full-scene moving, packaged and performance review remains.",
+    "Trees still have a stylized leaf-card character relative to photographic references; no final AAA quality or user approval claimed.",
+    "Water shadow boundary and broad refraction/shore contact need assessment during playable movement.",
+    "Close barrel facets remain INT-03; defer another prop-only loop before playable delivery."
+  ],
+  "whole_goal_accepted": false,
+  "motion_review": "45 native frames show a short moving aerial arc, 2038x788. Frames20 and40 visually inspected. Dense crowns remain present in these views; low sampling rate cannot prove absence of temporal shimmer or VR LOD transitions.",
+  "performance": "Same saved-map aerial camera: GPU median11.2075ms parent,13.8322ms integrated (+2.6247ms). This does not meet90Hz, even as a desktop observation; preserve as an optimization task. Four additional draw calls, no added geometry assets."
+}
