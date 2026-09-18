@@ -1,0 +1,56 @@
+{
+  "result": "LIMESTONE1_SAME_PROCESS_AND_COLD_SAVED_REVIEW_PASS",
+  "map": "/Game/SeaplaneVR/Islands/Island02/Limestone_V1Trial/L_Island02Limestone01",
+  "map_sha256": "fabcf4cff57b4d8254bdda8142e76e2ccb31e2e0412f5e34670da483461aa18b",
+  "all_saved_world_exact": true,
+  "saved_pid": 4836,
+  "cold_pid": 3720,
+  "cold_images": [
+    {
+      "phase": "cold",
+      "view": "context",
+      "image": "cold-context.png",
+      "sha256": "3caec7ba6b354eb4ac2b7986b1c868905df040530fd509b3929a33095cfaeec7",
+      "pid": 3720,
+      "actually_viewed": true
+    },
+    {
+      "phase": "cold",
+      "view": "sunlit",
+      "image": "cold-sunlit.png",
+      "sha256": "a3524c73422448e60077ac346a5cb5b580f5ba10a98d58c53d23c39ea0f7a8d6",
+      "pid": 3720,
+      "actually_viewed": true
+    }
+  ],
+  "saved_images": [
+    {
+      "phase": "saved",
+      "view": "context",
+      "image": "saved-context.png",
+      "sha256": "4da7766b5f02f617692084d8d2b2cf1b26e1816c199dab397bdadfddb22e1585",
+      "pid": 4836,
+      "actually_viewed": true
+    },
+    {
+      "phase": "saved",
+      "view": "sunlit",
+      "image": "saved-sunlit.png",
+      "sha256": "99f1673078ea7f3ef0855d63db5d5e8870718e176ce7c1dfc0852be0c66816ef",
+      "pid": 4836,
+      "actually_viewed": true
+    },
+    {
+      "phase": "saved",
+      "view": "overhead",
+      "image": "saved-overhead.png",
+      "sha256": "99636ae419d97deee7f56a946d2e7729c4c448e497a1233234049767b6c504d2",
+      "pid": 4836,
+      "actually_viewed": true
+    }
+  ],
+  "restored_canonical": true,
+  "owners_closed": true,
+  "whole_goal_accepted": false,
+  "incident": "PID4836 crashed during RESTORE: FPyReferenceCollector held the component loaded from inactive topology11. No saved assets changed. Helper corrected to load components only in PREPARE/APPLY. Fresh PID3720 reopened exact saved world; corrected RESTORE and CLOSE passed, then editor exited cleanly. The first CLOSE attempt after the crash could not connect and performed no operation."
+}

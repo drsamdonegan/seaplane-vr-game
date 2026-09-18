@@ -22,7 +22,48 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Latest AAA-03 checkpoint / upper cliff and shoulder011, continuing b71d3e9d.**
+**Latest AAA-03 checkpoint / limestone01, continuing verified b9c2c80e.**
+Classification: PROGRESS. NI-AAA remains ACTIVE. All589 original bulky trees were already
+replaced; all822plants remain unchanged. [Actual comparisons and limitations](../audits/new-island/2026-09-18-limestone/README.md).
+
+**Resume map:** `/Game/SeaplaneVR/Islands/Island02/Limestone_V1Trial/L_Island02Limestone01`,571actors.
+Map SHA `fabcf4cff57b4d8254bdda8142e76e2ccb31e2e0412f5e34670da483461aa18b`.
+Material study: `artifacts/islands/island_02/limestone-v001`; three native packages.
+Geometry/source remain topology011 below, unchanged; no source re-export or collision edit.
+`CliffTopology11` remains the unchanged immediate rollback. Source010 stays rejected.
+
+Cloned rock parent+instance, four added nodes, only terrain rock-slot0 overridden.
+RGB multiplier1.16/1.07/0.90, gain1, albedo cap0.85; dry fade20–600cm leaves submerged
+colour unchanged. Original20–140cm fade was rejected for a more distinct cool foot band.
+Both material compiles returned zero errors. Inherited observable graph nodes/settings
+and other outputs exact; API ambiguities documented. Soil, sediment, water, lighting,
+exposure, mesh, collision and all other observed world fields remain exact.
+Actual viewport getter confirms Lit; six before, six initial, six revised, three saved
+and two cold-process images reviewed. Small warmer-stone improvement retained; dark
+shadows, the inherited wet-foot strip, broader forms, scan motifs and233 exposed roots
+remain. Full AAA appearance/motion/performance/packaged delivery are not accepted.
+
+Save/reopen exact. First owner4836 crashed during restoration because the helper held a
+component from an inactive map; saved packages stayed intact. Fixed component lifetime;
+fresh owner3720 reopened the exact saved world, native shade/sun views inspected, repaired
+RESTORE and canonical CLOSE passed. Global editor clean exit and empty owners/listeners
+verified. Controls: `gates/mcp/aaa03-limestone-native-1`; see saved-review.json.
+Protected priors/public selectors/seven unrelated tracked edits exact. C filled during
+this run; one old generated build archive was SHA-verified and redirected to D through
+its original path (51files,2,288,926,435bytes). Receipt archived; no build was deleted.
+Existing CustomDepthWorldUnits buffer/debug shader and heavy collision warnings remain;
+the new material's successful compile is not a current packaged shader/performance pass.
+
+**Next:** Resume Limestone01 on topology011. AAA-04 integrated water/shore review: inspect
+actual arch-to-lagoon motion and float-height shore/jetty views against original photos1–3
+and compact6. Diagnose visible water/arch interface, vertical patterns and shore contact
+before changing water/material/geometry. Fix the largest confirmed defect in a bounded
+island-only revision; preserve the warm stone, soil, plants, actual water height and taxi
+envelopes. Shared water/light changes need home comparison. Follow limestone-v001/next-stage.md.
+Public launchers still select `lagoon-ripples1-1`; no new package or played-arrival claim.
+
+**Previous AAA-03 checkpoint / upper cliff and shoulder011, continuing b71d3e9d.**
+Historical checkpoint; next action superseded by limestone01 above.
 Classification: PROGRESS. NI-AAA remains ACTIVE. All589 bulky trees were already replaced;
 all822plants remain exact. [Actual comparison and limitations](../audits/new-island/2026-09-18-cliff-crest/README.md).
 
