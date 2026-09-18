@@ -22,7 +22,45 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
-**Latest AAA-03 checkpoint / close ledge edges refined, continuing 9aded4b0.**
+**Latest AAA-03 checkpoint / upper cliff and shoulder011, continuing b71d3e9d.**
+Classification: PROGRESS. NI-AAA remains ACTIVE. All589 bulky trees were already replaced;
+all822plants remain exact. [Actual comparison and limitations](../audits/new-island/2026-09-18-cliff-crest/README.md).
+
+**Resume source:** `artifacts/islands/island_02/cliff-topology-v011/DriftwoodCove_CliffTopology.blend`.
+Source SHA `3d2e601022b6a5a6f51bdda3bc17a20c5edcad9ab08773092144c0cb16f642e7`, 391,543,196bytes.
+FBX SHA `d111b06984c61ff87c118eb8dd2607665522687d94ecb7fcba880470d7950427`, 298,230,284bytes.
+Map `/Game/SeaplaneVR/Islands/Island02/CliffTopology_V11Trial/L_Island02CliffTopology11`, SHA `c979450ced5d7b0e653f09838fc7a2cba3e1531f917a941cd5d6b87e6a3e8f5b`,571actors.
+Topology009 is unchanged rollback. Source010 is a rejected material experiment with five
+unused native packages and NO saved map010. Terrain object SM_Island02_Continuous69;
+identify source by manifests. Six011packages; only terrain mesh binding changes.
+
+Rock-only attempt left ground shoulder smooth. Crossed radial charts were rejected.
+Conforming3Dshoulder refinement preserves support/seams and measured relief. Native010
+rock-role shoulder made polygon soil islands; whole-ground limestone override made the rim
+uniformly pale; both rejected. Source011 keeps identical010geometry/normals and preserves
+ground role2 with original per-face UV interpolation. Fourteen actual011before/after views
+reviewed. Ten source010clays/root/geometry checks inherited explicitly through bit-exact
+shape proof; source011 separately saved/reopened/exported. No blanket smoothing or normal
+relaxation. Total1492609vertices/2985174triangles (+150158/about5.30% from009).
+All2816983outside faces and822plants exact;338601root contacts unchanged;233inherited exposed.
+Broad rounded forms, repeated rock motifs, roots and material/light integration remain open.
+
+All 2,985,174 native triangles and corner positions/materials/UVs match source11.
+All 44 sampled contacts pass (41hit/3clear), maximum error 0.000382280cm.
+All 19 depth samples/7 static route sweeps pass.
+These are sampled static checks, not played arrival or measured runtime cost.
+Fullworld saved/reopened, fresh saved detail/overhead actually viewed, same editor process.
+Serial Blender7536/Unreal428 then Blender5820/Unreal15732 restored canonical and closed;
+empty owners/listeners verified. Controls: `aaa03-cliff-crest-source-1`,
+`aaa03-cliff-topology-native-10`, `aaa03-cliff-material-source-1`, `aaa03-cliff-topology-native-11`.
+Protected prior files/public selectors/seven unrelated edits exact; no storage move.
+Engine CustomDepthWorldUnits buffer/debug visualization shader still fails compilation before and after import (PCD3D_SM5/FDebugViewModePS X8000). Actual textured views inspected; clean packaged shader validation remains open. Heavy collision warnings remain; no runtime budget claim.
+
+**Next:** Resume topology011/CliffTopology11. Address T11-V1: compare actual material bindings/graphs, sunlit and shadow faces, lighting, exposure and viewport mode against original photo2 and compact photo6. Run a bounded island-only limestone material integration study with geometry/plants fixed before another microgeometry cycle. Preserve soil blending, home island, compact lagoon/arch, jetty and all822plants; any shared light change needs home comparisons. See next-material-inspection.md. Larger caps, scan motifs, inherited roots and the full art/motion/performance/package queue remain open.
+Public launchers select `lagoon-ripples1-1`. No current package/played arrival/performance claim.
+
+**Previous AAA-03 checkpoint / close ledge edges refined, continuing 9aded4b0.**
+Historical checkpoint; next action superseded by topology011 above.
 Classification: PROGRESS. NI-AAA remains ACTIVE. All589 original bulky trees were already
 replaced; all822 plants remain exact. [Actual comparisons and limitations](../audits/new-island/2026-09-18-cliff-edges/README.md).
 Actual ten matched source clays and fourteen native images reviewed. Local angular ledge
