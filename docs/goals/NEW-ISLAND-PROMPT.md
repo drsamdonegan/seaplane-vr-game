@@ -25,21 +25,20 @@ the current saved map in GAME-STATE; do not restart cliff work or the completed 
 replacement. Use the latest map/source in GAME-STATE. Tree replacement, root integration and the
 coastal-ground dressing and restrained camp/weathered jetty are saved working passes.
 CoveIntegration01 adds the fuller wooded rim and warm local beach/lagoon light. Its exact
-584-actor scene is the production Journey map. Current BeachProfile02 adds a gentler
-submerged shelf and matching destination depth atlas, retaining WaterPolish02 logic
-and accepted cliff geometry/materials. Read beach-profile-v002/AUTHORING.md and
-saved-manifest.json. Blender source: DriftwoodCove_BeachProfile02.blend. All old
-sources/builds remain. Both launchers select new-island-beach-profile-2 after fresh
-save/reopen, full source/cook/archive verification and seven packaged camera pairs/CSVs.
-No final visual/headset/played-route approval is implied.
+584-actor scene is the production Journey map. Current ShoreFinish01 source corrects two
+stray rock-material beach faces without changing geometry or normals. ShoreFinish03
+material refines wet sand and removes the scalloped beach-slope band. It retains the
+BeachProfile02 submerged shelf/depth atlas, WaterPolish02 logic, all plants and accepted
+cliffs. Read shore-finish-v001/AUTHORING.md and saved-manifest.json. Blender source:
+DriftwoodCove_ShoreFinish01.blend. Both launchers select new-island-shore-finish-1
+after fresh reopen, full source/cook/archive verification and five packaged camera
+pairs/CSVs. Previous sources/builds remain. No final visual/headset/played approval.
 
-Next inspect the isolated pale dry-sand triangle in actual shore_detail view and
-identify its source-normal/material/shadow cause before editing. Then develop
-natural wet-shore/underwater detail and WP-01 distant arch reflection. WP-03 leaf
-cards/measured cost and INT-03 barrel facets remain. Preserve current shelf/atlas
-coherence, plants/camp/jetty and routes. Fixed dry/deep vertices do not mean exact
-mixed-boundary surfaces; use retained measured survey and native-contact evidence.
-Do not repeat the completed beach-normal/shelf study or restart cliff work.
+Next develop WP-01 distant water/arch reflection and WP-03 foliage appearance/cost;
+INT-03 close barrel facets remains. Preserve the current shore, atlas and contacts.
+Do not repeat the resolved pale-triangle, scalloped-band, beach-normal or shelf studies.
+The old water-arch-v001 close-boundary diagnostics do not establish the cause of the
+current distant reflection. Inspect fresh views of the current world before editing.
 Then demonstrate ordinary flight, offshore landing, arch taxi and jetty arrival.
 Do not repeat the foreground-failed v35 observer unchanged offscreen. Keep NI-AAA active.
 

@@ -27,7 +27,32 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-11 / BeachProfile02 — from verified7811d106.** NI-AAA ACTIVE; PROGRESS.
+**Current AAA-12 / ShoreFinish01 source + ShoreFinish03 material — from c5640a4b.**
+NI-AAA ACTIVE; PROGRESS. [Current shore/package review](../audits/new-island/2026-09-19-shore-finish/README.md).
+Two stray rock-material beach faces708149/708150 (0.061681m²) corrected to sand.
+All source/native positions, normals, UVs/topology and6,447 other source objects exact.
+The material's four wet-edge parameters and sand-slope blend remove the scalloped
+shaded-sand band. Actual camp/detail/shore/wide and fresh-reopen views inspected.
+Diagnostic flat/normal/cavity materials NOT selected. Accepted cliff material/geometry,
+all1,162 plants, lighting, water/atlas, camp, jetty motion and controls preserved.
+
+Source shore-finish-v001/DriftwoodCove_ShoreFinish01.blend SHA
+90f27c6cd901ce309cb46ff909b2a3337c49d741dcc56409474f16a3dfb2f63d. Read AUTHORING.md and saved-manifest.json.
+Native mesh SM_Island02_ShoreFinish01, MI_ShoreFinish03/M_ShoreFinish03 in ShoreFinish_V1Trial.
+Map SHA2635ee822201cf83c6f85a9fb4611b921a3b38f9984325a8de76b52f435bd4c8; BuiltData148e438f... unchanged.
+Saved PID15116/fresh PID4508 full584-actor/extras verification passed. Seven native
+route sweeps clear; six patch contact positions exact. All authoring/build/game owners closed.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-shore-finish-1/archive/Windows**.
+Package receipt SHA29cddebacb80ea32d1835c79ee43f8ef4d11b65203cb3402e67f902641207424; full source/cook/archive reverified
+after five packaged camera pairs/600-frame CSVs and normal initial spawn/ramp proof.
+GPU medians: camp_arrival 7.20 ms; beach_detail 6.17 ms; shore_detail 6.72 ms; beach_to_water 11.33 ms; lagoon_overhead 11.40 ms. Mono1600x900 D3D11/SM5 RTX3070 only;
+not played flight/taxi/stereo/native90Hz acceptance. Shore-detail frame p95 33.95 ms,
+max161.03 ms remains a diagnostic pacing limitation. 280 protected files and seven unrelated
+edits exact; authorized map/two selectors changed. Prior sources/maps/builds retained.
+Controls aaa12-shore-finish-native-1/source-1/native-2/reopen-1/package-1. Raw executed
+helpers, diagnostics, native arrays, build/runtime evidence retained and byte-verified.
+
+**Parent AAA-11 / BeachProfile02 — from verified7811d106.** NI-AAA ACTIVE; PROGRESS.
 [Current shelf/package review](../audits/new-island/2026-09-19-beach-profile/README.md).
 Gentler submerged sand shelf and coherent local water-depth atlas retained after
 three matched native pairs, fresh reopen and seven packaged camera pairs/CSVs.
@@ -72,15 +97,15 @@ was replaced with explicit measurements. A duplicate status filename was rejecte
 locally before MCP. Clean editor exits disconnected transport; no retry was needed.
 Legacy beach-profile-v001 material-role study remains untouched and unretained.
 
-**Exact next action:** inspect the isolated pale dry-sand triangle in fresh actual
-Unreal shore_detail view and identify whether its source normals/material/shadow
-cause it; do not regrade or replace the accepted cliffs. Then develop natural wet
-sand/underwater shore detail and WP-01 distant arch reflection. WP-03 foliage cards
-and measured cost, INT-03 close barrel facets remain. Do not repeat the completed
-beach-normal/shelf comparisons. Preserve current source/atlas coherence, plant/camp/
-jetty contacts and routes. Demonstrate normal flight, offshore landing, arch taxi
-and jetty arrival later in the current package; no repeated offscreen v35 observer.
-Full NI-AAA and user/stereo acceptance remain open.
+**Exact next action:** advance WP-01 distant water/arch reflection and WP-03 foliage
+appearance/cost from current ShoreFinish source/map/package. Preserve accepted cliffs,
+the clean sand transition, water-depth atlas, plants/camp/jetty contacts and routes.
+Do not repeat the resolved pale-triangle, scalloped-band, beach-normal or shelf studies.
+Historical water-arch-v001 studied a different close arch boundary; its result does not
+prove the cause of the current distant reflection. Inspect fresh current views first.
+INT-03 close barrel facets and natural shore detail remain secondary. Then demonstrate
+normal flight, offshore landing, arch taxi and jetty arrival in the current package;
+no repeated offscreen v35 observer. Full NI-AAA and user/stereo acceptance remain open.
 
 **Parent AAA-10 / BeachPolish01 — verified7811d106.** Retained normal smoothing,
 map1398ed52..., source3d910242..., original water treatment. The earlier archive
