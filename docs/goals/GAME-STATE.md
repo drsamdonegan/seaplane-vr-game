@@ -27,7 +27,39 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Latest AAA-04/06 checkpoint / LagoonLight01, continuing verified c3e3308a.**
+**Latest AAA-05 source checkpoint / RootContact01, from verified d49f5ebc.**
+Classification PROGRESS; NI-AAA ACTIVE. [Source comparisons](../audits/new-island/2026-09-18-root-contact/README.md).
+Saved source `artifacts/islands/island_02/root-contact-v001/DriftwoodCove_RootContacts.blend`,
+SHA `9263c3ec44b0d84fd0141f2d94a9965f4cc3dd9c1b3fb962c53d7bf52b766119`.
+All original 822 plant meshes/poses and accepted terrain remain exact; shared procedural
+modifiers repair 231 root bases. Upper plants above local 0.65 m stay unchanged.
+591 plants are unchanged. The old 233 highest-ray failures overstate local support gaps;
+do not repeat that search or sink entire trees. Rejected nearest/radial projection folded
+roots. Retained smooth taper/depth has no new collapsed root triangles and all 137,528
+changed base samples pass actual terrain-volume checks. Unchanged plants retain the
+existing 2 cm tolerance; four sparse exterior points there are below that tolerance.
+
+Three actual matched clay comparisons improve floating feet. Saved procedural source
+render also inspected. Five modifier examples match positions within 6e-8 m and normal
+vectors within 1.37e-7; upper positions exact. Reopen verifies all 231 parameters.
+Render modifiers enabled; authoring viewport modifiers default off to preserve shared
+mesh memory. Enable one isolated plant for viewport review. Do not apply all destructively.
+Blender 5.2 modifier inputs use properties.inputs.<socket>.value; receipts retain the
+diagnosed old-API and serialization errors. Source parent restored and PID 5960 closed;
+empty process/listener inventory confirmed. No pending callback or Unreal session.
+
+**Next: integrate these roots in Unreal, then ground/beach dressing.** Read root-contact-v001/
+AUTHORING.md. native-instance-map.json matches all 822 current HISM instances across 21
+groups, exact positions and <= 1.03e-6 basis error. Inspect live materials/custom data first.
+Prefer equivalent per-instance analytic deformation preserving shared geometry/LODs;
+verify normal handling, shadow/culling bounds, collision policy and all material sections.
+Review close roots plus canopy/water-level views and motion, measure cost, save/reopen.
+This source work is NOT native integration or final contact/AAA approval. Current native
+map remains LagoonLight01 below; all its assets, water/beach work and accepted cliffs are
+unchanged. Public package remains lagoon-ripples1-1. Controls aaa05-root-contact-source-1;
+165 protected rows and seven unrelated edits retained. No C++/Blueprint changes.
+
+**Current native checkpoint / LagoonLight01, continuing verified c3e3308a.**
 Classification PROGRESS; NI-AAA ACTIVE. Accepted cliffs preserved under NI-D09.
 [Actual water/beach comparisons](../audits/new-island/2026-09-18-lagoon-light/README.md).
 **Resume map:** `/Game/SeaplaneVR/Islands/Island02/LagoonLight_V1Trial/L_Island02LagoonLight01`,571 actors.
@@ -54,16 +86,10 @@ and empty owners/listeners verified. Close RPC disconnected on exit; no repeated
 Controls `gates/mcp/aaa04-lagoon-light-native-1` ; 160 protected prior/selector/unrelated rows
 exact. No C++/Blueprint change or pending callback. Public launchers remain lagoon-ripples1-1.
 
-**Next: trees — repair exposed bases and natural ground transitions.** Preserve accepted
-cliff geometry/material and the replacement canopy. root-handoff.json locates 233 inherited
-exposed bases / 338,601 samples by plant ID/prototype. These existing highest-ray measurements
-can hit overhangs; use local/inside-volume support checks before editing plant bases. The
-old 128,928-candidate placement search seated only 19/233: do not repeat it. Inspect actual
-root meshes, adapt plant bases to current terrain in versioned Blender source and check
-real close/aerial views. Preserve crowns, routes and collision; verify affected contacts.
-Then grounded beach/jetty/camp detail and integrated measured playable delivery. Do not
-repeat shadow isolation or another tiny water tint pass; retained shadow contrast is an
-improvement, not final water acceptance. Full NI-AAA and current package remain incomplete.
+**Source contact work supersedes the earlier root queue.** See RootContact01 above.
+Keep LagoonLight01 as the native baseline until that repair is integrated and reviewed.
+Preserve accepted cliffs, water/beach corrections, routes and the replacement canopy.
+Continue natural ground transitions and beach/jetty/camp after root integration.
 
 **Previous AAA-04/05/06 checkpoint / LagoonBeauty01, continuing verified46c69cab.**
 Historical checkpoint; resume LagoonLight01 and its next action above.
