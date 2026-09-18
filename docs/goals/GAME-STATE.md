@@ -27,7 +27,64 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-08 playable delivery, from verified f11684b5 — 2026-09-19.**
+**Current AAA-09 / WaterPolish02 — from verified36688116.** NI-AAA ACTIVE; PROGRESS.
+[Current water and packaged review](../audits/new-island/2026-09-19-water-polish/README.md).
+Resume canonical map`/Game/SeaplaneVR/Maps/L_IslandJourney_V1`,584 actors/1,162 plants.
+WaterPolish02 reduces the harsh water-colour shadow boundary and regular ripple bands;
+one GEN_Sea material binding changed. All other actors/components and accepted
+light/caustic/beach/HISM custom-data/LOD/velocity settings are exact. Physical water,
+depth/refraction/foam, home, controls, cliffs and jetty behaviour are preserved.
+No C++/Blueprint/Blender geometry changes. Current source remains cove-integration-v001/DriftwoodCove_CoveIntegration.blend.
+
+Native authority: water-polish-v001/saved-manifest.json. Map SHA
+349adbd489f377358d7f6e8b499e6d2ec996080ceb68f69cb67d53f54cfc6677;
+BuiltData unchanged148e438ff455bf0e38e27abe7cba44cdf4364ba0e2d22675b210fd6b03b11589.
+Same-path save, fresh editor25032 reopen and complete surface readback passed.
+Before-map rollback JourneyBeforeWaterPolish.umap.rollback, SHA bd49d0d8... .
+Four new versioned material assets saved/compiled; original parents remain intact.
+Read water-polish-v001/AUTHORING.md for exact graph, native save and failure history.
+
+Current verified archive and BOTH existing PSVR2 launcher selections:
+**D:/SeaplaneVR-Builds/new-island-water-polish-1/archive/Windows**.
+Package SHA`5d0ba2a34565781e8247eb14be55c77f949b69536081d5cf8e324c04e0e4286f`. Native build exit0; complete current source/cook/IoStore/stage/archive
+verification repeated after runtime review. runtime-water-polish-review-1: eight paired
+native camera views/eight600-frame CSVs, verified poses/resolution, native exit0 and
+normal startup contract PASS. Monoscopic1600x900 D3D11/SM5 RTX3070 median GPU range
+7.2192–11.4124ms; see audit for all values. No flown route/stereo/90Hz claim.
+Prior reflections-1/integrated-1/lagoon-ripples1-1 archives retained. Selector prior bytes
+and dry-runs retained; only packaged_build changed in both local configs.
+
+Six candidate views, warm home pair and44 actual moving-editor frames reviewed. Motion
+lossless pixel/timing proof retained; sparse monoscopic art review, not interactive taxi.
+Initial high-resolution motion stalled at2 frames; lightweight capture corrected it.
+Four alternating600-frame editor captures: baseline14.765/14.770ms, candidate14.776/14.746ms.
+Paired+0.011/-0.025ms changes are not a speedup/equivalence or stereo acceptance.
+First parser wrongly expected editor View/Pos CSV fields; second run adds native camera
+readback at each start/end. Do not repeat that failed assumption. Existing engine debug
+CustomDepthWorldUnits compiler warning retained; new water materials compiled with[]errors.
+OPEN_SAVED's raw output inherited SAVE pid/mode, but fresh_pid25032 and subsequent native
+surfaces receipt prove the actual fresh session. Manifest clarified; helper corrected.
+
+All editors/build/game owners closed; no active callbacks or8000/9876 listeners.
+Controls aaa09-water-polish-native-1/reopen-1/package-1; native evidence aaa09-water1-*.
+261 protected files and seven unrelated tracked edits exact; two authorized local
+launcher selectors changed. Raw evidence and hashes retained in the current audit ZIP.
+
+**Exact next action:** review the current packaged result with the user, then address
+WP-01 flat distant arch reflection/sea-to-lagoon transition and WP-02 the faceted shore lip and wet-shore/
+underwater detail. Preserve accepted cliff geometry AND material. WP-03 leaf-card
+appearance/basepass-shadow cost and INT-03 barrel facets remain. Measure affected costs
+before lowering tree density or global quality. Then demonstrate normal flight, offshore
+landing, arch taxi and close jetty arrival. The former v35 observer failed foreground
+state; do not repeat unchanged offscreen and claim interactive proof. Do not restart
+completed tree replacement/root work, reflection build or water-shadow isolation.
+Read-only ownership: shoreline is beach slots1/3 of the shared CliffTopology11 mesh,
+Island02_Continuous69_Diagnostic. Inspect source topology before changing it; preserve
+accepted cliff vertices/material0, grounding and route collision. Do not replace the
+whole cliff to repair the beach.
+The full NI-AAA goal and final user visual/stereo/played-route acceptance remain open.
+
+**Parent AAA-08 playable delivery, from verified f11684b5 — 2026-09-19.**
 Classification PROGRESS. NI-AAA ACTIVE. [Current packaged review](../audits/new-island/2026-09-19-playable-delivery/README.md).
 The complete584-actor CoveIntegration01 scene is the production Journey map,
 `/Game/SeaplaneVR/Maps/L_IslandJourney_V1`, with1,162 plants. Promotion and fresh editor
@@ -36,7 +93,7 @@ custom-data, LOD and velocity fields. No C++ or Blueprint changes. Source remain
 cove-integration-v001/DriftwoodCove_CoveIntegration.blend, SHA
 `b750560d41cbcd5cb5bcc47c9210744603e073801ac02af389102cd914566b7d`.
 
-**Current native authority:** playable-delivery-v001/reflection-manifest.json.
+**Parent native authority:** playable-delivery-v001/reflection-manifest.json.
 Map SHA `bd49d0d86c0bfba43d16bb74433b0c79d0951189af368c38e21bd3fac45bd57f`;
 L_IslandJourney_V1_BuiltData SHA
 `148e438ff455bf0e38e27abe7cba44cdf4364ba0e2d22675b210fd6b03b11589`.
@@ -45,7 +102,7 @@ production-world.json.gz is the matching authored scene. All three rollbacks are
 JourneyBeforeCoveIntegration.umap.rollback (cc4247d5...), CoveBeforeReflection.umap.rollback
 (c64d08ea...), JourneyOldReflection.uasset.rollback (cfecb31c..., verified original LFS).
 
-**Current verified archive and both existing PSVR2 launcher selections:**
+**Previous verified archive and former launcher selections:**
 **D:/SeaplaneVR-Builds/new-island-cove-reflections-1/archive/Windows**.
 Build run new-island-cove-reflections-1, native exit0; package receipt SHA
 `1dbc1cc4bb433a37ee21856b5f36d86686d2ebe18316da12b8f2c921bff31825`.
@@ -84,16 +141,7 @@ is261 unchanged files PLUS2 authorized launcher selectors, not all263 unchanged.
 map and BuiltData are intentional changes. Current evidence and prior failure records are
 retained byte-exact in the two audit ZIPs. Do not rerun completed promotion/reflection builds.
 
-**Exact next action:** continue the saved current scene with water appearance and measured
-rendering costs. Inspect serial MCP state, then make one versioned destination-only water
-trial addressing the hard shadow boundary, sea/lagoon join visible at the arch and patterned
-ripples at normal water/beach viewing angles. Keep accepted cliff geometry/material, home,
-sky/sun, canopy and gameplay exact; compare actual matched pixels and moving water. Profile
-basepass/shadow work before dropping approved trees or global quality. Then review actual
-normal-control flight, offshore landing, arch taxi and close jetty arrival and obtain user
-visual review. Prior v35 shore observer failed foreground state; do not repeat unchanged
-offscreen and claim interactive proof. Stylized leaf cards and barrel INT-03 remain.
-NI-AAA is not complete; this packaged art revision has not received user visual acceptance.
+The former water-trial queue was progressed by AAA-09 above. Follow its exact next action.
 
 **Latest committed AAA-07 checkpoint / CoveIntegration01, f11684b5 from 8346c419.**
 Classification PROGRESS; NI-AAA ACTIVE. [Saved canopy, beach and moving review](../audits/new-island/2026-09-19-cove-integration/README.md).
