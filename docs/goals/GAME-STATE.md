@@ -22,6 +22,64 @@ and takes priority over canopy placement. Land offshore, taxi beneath the arch t
 Keep actual aircraft/jetty dimensions. Native aircraft envelope is8.24m length x10.5m span
 x3.68m height (native/island02-survey-1/aircraft.json), not inferred from reference pixels.
 
+**Latest AAA-03 checkpoint / connected inner-wall patch retained, continuing 46670385.**
+Classification: PROGRESS. Tree replacement COMPLETE: 589 bulky originals replaced + 233 retained
+= 822 plants. NI-AAA remains ACTIVE. [Actual source/native comparisons, saved review and limitations](../audits/new-island/2026-09-18-cliff-topology/README.md).
+Sole Blender PID 15820 restored C26 and closed before sole Unreal PID 19316. New map saved/
+reopened, preview closed, fresh saved-map handle opened and actual detail/overhead inspected
+in the same editor process. All handles closed, exact canonical world restored and editor
+closed. Terminal close receipt plus empty owner/listener inventory resolve the shutdown
+transport ReadError. No authoring/game process or listeners on 8000/9876 remain.
+Controls: `gates/mcp/aaa03-cliff-topology-source-1` and `aaa03-cliff-topology-native-4`.
+
+**Resume this working revision:** `artifacts/islands/island_02/cliff-topology-v004/DriftwoodCove_CliffTopology.blend`
+SHA `0c5fd091dd624eb4d62650d20f3b4f80e112d76c5360765e533cab677b7093da`, 336,881,928 bytes.
+Map `/Game/SeaplaneVR/Islands/Island02/CliffTopology_V4Trial/L_Island02CliffTopology04`
+SHA `ccf9aa5503adac6603ef822e703c1aa059ce288e30cd9add1ecb0f406313c849`, 571 actors.
+Source4/ShoreFoot04 below are unchanged rollback, superseded as the next working baseline.
+Saved topology004 terrain object remains `SM_Island02_Continuous69`; use manifests, not
+the retained object name, to identify the revision. Six new packages: mesh, four unused
+importer materials and working map. No water/material change; only terrain mesh binding.
+
+**Visual decision:** all ten actual matched panel/detail/context/overhead/arch images
+inspected. Shorter shelves, coherent fractured faces and vertical breaks improve the local
+wall substantially over source4 and rejected panel6. Retain as a working improvement only.
+T4-V1: the rectangular patch transition is obvious, with repeated long beds around it.
+T4-V2: close stepped protrusions and some soft faces remain; periodic scan reuse/wider
+integration need attention. Whole-cliff N70-V1 remains open. Same-process saved detail/
+overhead agree; no cold-restart, moving, performance, played arrival or package claim.
+
+Original photo 2 and compact photo 6 reinspected. The rebuilt inner chart replaces 54,105
+faces including 30 reversed projected triangles; 927 boundary vertices/edges exact. Excluded
+an unintended outer-wall component and repaired one forked selection by 3 faces first.
+Topology001's 85 polygon facets read as masonry; 002's 227 smaller facets still read tiled;
+003's blended scan becomes porous/soft. All rejected in source clays, no saved source/native.
+004 directly maps archived CC0 cliff_side displacement at 18.3 m square, 4 m relief, 0.12 m
+grid, 0.035 m filter, 3 m seam blend. No stochastic face averaging or colour/material substitution.
+Keep failure history; do not resume Voronoi outline tuning or the panel6 tooth treatment.
+Total 897,814 vertices / 1,795,584 triangles, +125,266 triangles (~7.5%) above parent4. 179,371 new
+patch faces; 1,616,213 outside faces positions/UVs/normals exact. Maximum radial change 2.6035 m.
+Finite screen: 2,693,376 closed consistently wound edges, zero detected proper crossings;
+shared-vertex/coplanar/unchanged-only pairs excluded, not exhaustive proof. All 822 plant
+signatures and 338,601 base samples exact; 233 inherited exposed bases remain, zero new.
+All terrain below 3 m and arch/shore/route envelopes protected. Normal gate remains 8 degrees,
+max 8.000003. FBX SHA `6b0def241d94e93635bbbc54675e03221c83ffa570e9116bc88b5950929142dd`.
+Every native triangle/corner position and UV matches, max normal error 0.386294 degrees.
+54 contacts pass (51 hit/3 clear), max error 0.000418394 cm; 19 depth samples/7 static route sweeps clear.
+Full-world SaveAs/reopen and separate saved-map review pass. Protected sources/maps,
+prior native packages, public selectors and seven unrelated edits remain exact.
+
+**Next:** resume topology004/CliffTopology04. Integrate adjoining inner-wall sectors with
+irregular boundaries and coherent fractured faces to remove T4-V1; refine close stepped
+edges without losing the new structure. Inspect reference photo 2/compact 6 and matched
+detail/context before broader extension. Preserve roots, improved shore feet, arch and
+all 822 plants. Do not stretch this one scan uniformly around the full ring or repeat noisy
+displacement, blanket smoothing or subdivision of the old folded field. Review source
+clays and actual native views, then affected contacts/routes and versioned save/reopen.
+Outer-cliff plainness/deeper shelf, inherited roots, beach/jetty/camp, lighting, moving
+review, measured cost and verified current package remain open. Public launchers still
+select `lagoon-ripples1-1`. This local retention does not complete NI-AAA.
+
 **AAA-03 checkpoint / inner cliff panel REJECTED, continuing 2f21de19.** Classification:
 PROGRESS through an evaluated trial, no retained visual improvement.
 [Actual native comparison, failures and restoration](../audits/new-island/2026-09-18-fractured-panel/README.md).

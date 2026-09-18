@@ -1,0 +1,27 @@
+from pathlib import Path
+import bpy,numpy as np,json,os,runpy,hashlib
+from mathutils import geometry
+H=Path(__file__).parent;R=Path('C:/Users/User/Desktop/seaplane-vr-game');C=R/'gates/mcp/aaa03-cliff-topology-source-1'
+def run():
+    q=json.loads((H/'config.json').read_text());S=H.parent/q['parent_source'];assert os.getpid()==json.loads((C/'blender-mcp-process.json').read_text(encoding='utf-8-sig'))['pid'];assert not bpy.data.is_dirty
+    with S.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==q['parent_sha256']
+    initial=dict(filepath=bpy.data.filepath,objects=len(bpy.data.objects),dirty=bpy.data.is_dirty)
+    bpy.ops.wm.open_mainfile(filepath=str(S),use_scripts=False,load_ui=False)
+    G=runpy.run_path(str(H.with_name('massing-v035')/'author-qualified-source.py'));arr=G['array'];sig=G['signature'];obj=bpy.data.objects[q['object']];m=obj.data;expected=json.loads((S.parent/'source-readback.json').read_text())
+    assert json.loads(json.dumps(sig(obj)))==expected['terrain_signature'];assert runpy.run_path(str(H.with_name('cliff-cage-v067')/'save-study.py'))['plant_snapshot'](sig)==expected['plant_signatures']
+    v=arr(m.vertices,'co',3,np.float32);f=arr(m.loops,'vertex_index',1,np.int32).reshape(-1,3);roles=arr(m.polygons,'material_index',1,np.int32);uv=arr(m.uv_layers.active.data,'uv',2,np.float32).reshape(-1,3,2);nn=arr(m.corner_normals,'vector',3,np.float32).reshape(-1,3,3)
+    xy=v[:,:2].astype(float)*[1,-1]-q['center_native_m'];angle=np.degrees(np.arctan2(xy[:,1],xy[:,0]));radius=np.linalg.norm(xy,axis=1);chart=np.c_[np.radians(angle)*66,v[:,2]];mid=chart[f].mean(1);rc=radius[f].mean(1)
+    selected=(mid[:,0]>np.radians(q['angle_degrees'][0])*66)&(mid[:,0]<np.radians(q['angle_degrees'][1])*66)&(mid[:,1]>q['height_m'][0])&(mid[:,1]<q['height_m'][1])&(rc<100)&(roles==0)
+    initial_selected=int(selected.sum());boundary_repairs=[]
+    for attempt in range(12):
+        sf=f[selected];edges=np.concatenate([sf[:,[0,1]],sf[:,[1,2]],sf[:,[2,0]]]);es=np.sort(edges,axis=1);un,ix,count=np.unique(es,axis=0,return_index=True,return_counts=True);border=edges[ix[count==1]]
+        ids,degree=np.unique(border,return_counts=True);bad=ids[degree!=2]
+        if not len(bad):break
+        extra=np.any(np.isin(f,bad),axis=1)&~selected;assert np.all(roles[extra]==0)
+        boundary_repairs.append(dict(forked_vertices=len(bad),extra_faces=int(extra.sum())));selected|=extra
+    assert not len(bad),'Boundary selection requires a different region'
+    rings=runpy.run_path(str(R/'scripts/game/author_new_island_rock_patch.py'))['rings'];loops=rings(border.tolist());area=np.cross(chart[sf[:,1]]-chart[sf[:,0]],chart[sf[:,2]]-chart[sf[:,0]]);t=v[sf].astype(float);actual=np.linalg.norm(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]),axis=1)/2
+    roots=np.array([o.location[:] for o in bpy.data.objects if o.name.startswith('Island02_Tree_')]);rx=roots[:,:2]*[1,-1]-q['center_native_m'];ra=np.degrees(np.arctan2(rx[:,1],rx[:,0]));near=(ra>q['angle_degrees'][0]-6)&(ra<q['angle_degrees'][1]+6)&(roots[:,2]>q['height_m'][0]-3)&(roots[:,2]<q['height_m'][1]+3)
+    np.savez_compressed(H/'inspection.npz',vertices=v,triangles=f,material_indices=roles,corner_uv=uv,normals=nn,chart=chart,radius=radius,selected=selected,boundary=border,roots=roots)
+    report=dict(result='TOPOLOGY_PARENT4_INSPECTED',pid=os.getpid(),initial=initial,objects=len(bpy.data.objects),all822plants_exact=True,initial_selected_faces=initial_selected,selection_boundary_repairs=boundary_repairs,selected_faces=int(selected.sum()),boundary_loops=[dict(vertices=len(l),chart_bounds=[chart[l].min(0).tolist(),chart[l].max(0).tolist()],radial_bounds=[float(radius[l].min()),float(radius[l].max())]) for l in loops],projection_signs=dict(positive=int((area>0).sum()),negative=int((area<0).sum()),degenerate=int((area==0).sum())),projection_area_quantiles=np.quantile(abs(area)/2,[0,.01,.5,.99,1]).tolist(),actual_area_quantiles=np.quantile(actual,[0,.01,.5,.99,1]).tolist(),near_roots=roots[near].tolist(),cdt_doc=geometry.delaunay_2d_cdt.__doc__)
+    (H/'inspection.json').write_text(json.dumps(report,indent=2)+'\n');return report

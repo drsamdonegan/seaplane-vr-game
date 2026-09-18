@@ -1,0 +1,107 @@
+{
+  "result": "TOPOLOGY_PARENT4_INSPECTED",
+  "pid": 15820,
+  "initial": {
+    "filepath": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\shore-foot-v004\\DriftwoodCove_ShoreFoot.blend",
+    "objects": 823,
+    "dirty": false
+  },
+  "objects": 823,
+  "all822plants_exact": true,
+  "initial_selected_faces": 73169,
+  "selection_boundary_repairs": [
+    {
+      "forked_vertices": 1,
+      "extra_faces": 3
+    }
+  ],
+  "selected_faces": 73172,
+  "boundary_loops": [
+    {
+      "vertices": 499,
+      "chart_bounds": [
+        [
+          13.506132215405515,
+          4.648015975952148
+        ],
+        [
+          40.300200162416004,
+          30.35270118713379
+        ]
+      ],
+      "radial_bounds": [
+        90.40435838271773,
+        100.37364248845252
+      ]
+    },
+    {
+      "vertices": 927,
+      "chart_bounds": [
+        [
+          13.435550831498809,
+          4.782354831695557
+        ],
+        [
+          65.90291523948935,
+          30.342296600341797
+        ]
+      ],
+      "radial_bounds": [
+        45.29696189773346,
+        77.83032496865833
+      ]
+    }
+  ],
+  "projection_signs": {
+    "positive": 54076,
+    "negative": 19096,
+    "degenerate": 0
+  },
+  "projection_area_quantiles": [
+    5.071709152572974e-06,
+    0.0026315466548907846,
+    0.022037458584316064,
+    0.09271735612451931,
+    0.27083835919178245
+  ],
+  "actual_area_quantiles": [
+    0.0004241327530899293,
+    0.004252526439695945,
+    0.03205852167582918,
+    0.17494013429722846,
+    0.591733356208659
+  ],
+  "near_roots": [
+    [
+      84.72012329101562,
+      -177.36090087890625,
+      32.46269607543945
+    ],
+    [
+      57.24515914916992,
+      -266.3647155761719,
+      30.854379653930664
+    ],
+    [
+      85.27838134765625,
+      -188.10682678222656,
+      32.60493850708008
+    ],
+    [
+      73.38057708740234,
+      -256.5225524902344,
+      32.362178802490234
+    ],
+    [
+      70.65386962890625,
+      -255.96072387695312,
+      32.68649673461914
+    ],
+    [
+      88.18026733398438,
+      -182.80287170410156,
+      31.672609329223633
+    ]
+  ],
+  "cdt_doc": ".. function:: delaunay_2d_cdt(vert_coords, edges, faces, output_type, epsilon, need_ids=True, /)\n\n   Computes the Constrained Delaunay Triangulation of a set of vertices,\n   with edges and faces that must appear in the triangulation.\n   Some triangles may be eaten away, or combined with other triangles,\n   according to output type.\n   The returned verts may be in a different order from input verts, may be moved\n   slightly, and may be merged with other nearby verts.\n   The three returned orig lists give, for each of verts, edges, and faces, the list of\n   input element indices corresponding to the positionally same output element.\n   For edges, the orig indices start with the input edges and then continue\n   with the edges implied by each of the faces (n of them for an n-gon).\n   If the need_ids argument is supplied, and False, then the code skips the preparation\n   of the orig arrays, which may save some time.\n\n   :param vert_coords: Vertex coordinates (2d)\n   :type vert_coords: Sequence[:class:`mathutils.Vector`]\n   :param edges: Edges, as pairs of indices in ``vert_coords``\n   :type edges: Sequence[tuple[int, int]]\n   :param faces: Faces, each sublist is a face, as indices in ``vert_coords`` (CCW oriented).\n   :type faces: Sequence[Sequence[int]]\n   :param output_type: What output looks like. 0 => triangles with convex hull. 1 => triangles inside constraints. 2 => the input constraints, intersected. 3 => like 2 but detect holes and omit them from output. 4 => like 2 but with extra edges to make valid BMesh faces. 5 => like 4 but detect holes and omit them from output.\n   :type output_type: int\n   :param epsilon: For nearness tests; should not be zero\n   :type epsilon: float\n   :param need_ids: are the orig output arrays needed?\n   :type need_ids: bool\n   :return: Output tuple, (vert_coords, edges, faces, orig_verts, orig_edges, orig_faces)\n   :rtype: tuple[list[:class:`mathutils.Vector`], list[tuple[int, int]], list[list[int]], list[list[int]], list[list[int]], list[list[int]]]\n"
+}
