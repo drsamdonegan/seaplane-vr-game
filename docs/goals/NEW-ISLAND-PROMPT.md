@@ -25,24 +25,24 @@ the current saved map in GAME-STATE; do not restart cliff work or the completed 
 replacement. Use the latest map/source in GAME-STATE. Tree replacement, root integration and the
 coastal-ground dressing and restrained camp/weathered jetty are saved working passes.
 CoveIntegration01 adds the fuller wooded rim and warm local beach/lagoon light. Its exact
-584-actor scene is the production Journey map. Current saved WaterPolish02 changes only
-one water binding: softer teal shading and less regular ripples. Both existing PSVR2
-launchers select new-island-water-polish-1 after fresh editor/native surface checks,
-verified build/cook/archive, eight packaged views/600-frame CSVs and normal startup.
-Prior archives remain intact. Current water-polish-v001/saved-manifest.json owns the map
-and unchanged BuiltData hashes. Reflection repair, tree replacement/root integration and
-the local water trial are completed working passes; do not restart them.44 actual native
-moving-camera frames and a warm home comparison are retained. Read water-polish-v001/
-AUTHORING.md and the single live GAME-STATE for receipts, failure history and limitations.
+584-actor scene is the production Journey map. WaterPolish02 retains softer teal
+shading and less regular ripples. Current BeachPolish01 removes the inherited faceted
+sand shading. Every terrain vertex/triangle/UV and accepted native cliff/ground normal
+is exact. Read beach-polish-v001/AUTHORING.md and saved-manifest.json. The current
+Blender source is DriftwoodCove_BeachPolish.blend; CoveIntegration is the preserved parent.
+Both local PSVR2 launchers select new-island-beach-polish-1 after save/fresh reopen,
+full package/source/cook verification, seven packaged views/600-frame CSVs and normal
+startup. Prior archives remain. No final visual/headset/played-route approval is implied.
 
-Next review the current packaged visuals with the user. Address WP-01 flat arch/distant
-water reflection and sea-to-lagoon transition, WP-02 the steep faceted shore lip and wet-shore/underwater detail, WP-03
-leaf-card appearance and measured basepass/shadow cost, and INT-03 close barrel facets.
-Preserve accepted cliff geometry AND material, home and every gameplay actor. Then
-demonstrate the normal flight, offshore landing, arch taxi and jetty arrival. Sparse
-editor motion and diagnostic packaged cameras are not played-route or stereo acceptance.
-No final AAA approval has been given. Do not repeat the foreground-failed v35 shore
-observer unchanged offscreen or lower global quality/tree density without measurement.
+Next review the current packaged result with the user. Address WP-02 physical shore
+slope, isolated pale sand triangle and wet-shore/underwater detail using the retained
+3,135-cast survey; do not repeat the normal study. Preserve cliff/ground vertices,
+shading, plant/camp/jetty contacts and route depths. WP-01 flat distant arch reflection,
+WP-03 leaf-card appearance and measured basepass/shadow cost, INT-03 barrel facets remain.
+Then demonstrate normal flight, offshore landing, arch taxi and jetty arrival. Sparse
+editor motion and diagnostic cameras are not played-route or stereo acceptance.
+Do not repeat the foreground-failed v35 observer unchanged offscreen or reduce global
+quality/tree density without measurement. Keep the full NI-AAA goal active.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve
