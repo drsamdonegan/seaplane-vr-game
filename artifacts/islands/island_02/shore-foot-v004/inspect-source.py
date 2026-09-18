@@ -1,0 +1,14 @@
+from pathlib import Path
+import bpy,numpy as np,json,os,runpy,hashlib
+H=Path(__file__).parent;R=Path('C:/Users/User/Desktop/seaplane-vr-game');C=R/'gates/mcp/aaa04-shore-foot-source-4';q=json.loads((H/'config.json').read_text());S=H.parent/q['parent_source']
+def run():
+    assert os.getpid()==json.loads((C/'blender-mcp-process.json').read_text(encoding='utf-8-sig'))['pid'] and not bpy.data.is_dirty and not bpy.data.filepath
+    with S.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==q['parent_sha256']
+    bpy.ops.wm.open_mainfile(filepath=str(S),use_scripts=False,load_ui=False);G=runpy.run_path(str(H.with_name('massing-v035')/'author-qualified-source.py'));arr=G['array'];o=bpy.data.objects[q['object']];m=o.data;expected=json.loads((S.parent/'source-readback.json').read_text());assert json.loads(json.dumps(G['signature'](o)))==expected['terrain_signature'];assert runpy.run_path(str(H.with_name('cliff-cage-v067')/'save-study.py'))['plant_snapshot'](G['signature'])==expected['plant_signatures']
+    v=arr(m.vertices,'co',3,np.float32);f=arr(m.loops,'vertex_index',1,np.int32).reshape(-1,3);selected=np.load(S.parent/'candidate.npz')['affected_faces'];sf=f[selected];roles=arr(m.polygons,'material_index',1,np.int32);assert np.all(roles[selected]==0)
+    edges=np.sort(np.concatenate([sf[:,[0,1]],sf[:,[1,2]],sf[:,[2,0]]]),axis=1);keys=edges[:,0].astype(np.int64)*len(v)+edges[:,1];uniq,inv,counts=np.unique(keys,return_inverse=True,return_counts=True);assert counts.max()==2
+    full_counts=np.bincount(f.ravel(),minlength=len(v));local_counts=np.bincount(sf.ravel(),minlength=len(v));interior=(local_counts>0)&(local_counts==full_counts)
+    n=np.cross(v[sf[:,1]]-v[sf[:,0]],v[sf[:,2]]-v[sf[:,0]]);length=np.linalg.norm(n,axis=1);n/=length[:,None];order=np.argsort(inv,kind='stable');start=np.r_[0,np.cumsum(counts)[:-1]];two=np.flatnonzero(counts==2);face_ids=np.tile(np.arange(len(sf)),3);a=face_ids[order[start[two]]];b=face_ids[order[start[two]+1]];angle=np.degrees(np.arccos(np.clip((n[a]*n[b]).sum(1),-1,1)))
+    original_edges=arr(m.edges,'vertices',2,np.int32);original_edges.sort(axis=1);sharp=arr(m.attributes['sharp_edge'].data,'value',1,bool).ravel();sharpkeys=original_edges[sharp,0].astype(np.int64)*len(v)+original_edges[sharp,1]
+    result=dict(result='SHORE4_PARENT_PATCHES_INSPECTED',pid=os.getpid(),parent_sha256=q['parent_sha256'],objects=len(bpy.data.objects),all822_plants_exact=True,terrain_exact=True,selected_faces=int(selected.sum()),interior_vertices=int(interior.sum()),subdivision_edges=len(two),local_sharp_flags=int(np.isin(uniq[two],sharpkeys).sum()),dihedral_quantiles_degrees=np.quantile(angle,[0,.5,.9,.99,1]).tolist(),creases_over70=int((angle>70).sum()),edge_lengths_m=np.quantile(np.linalg.norm(v[edges[:,0]]-v[edges[:,1]],axis=1),[0,.5,.9,.99,1]).tolist(),maximum_added_triangles=int(2*len(two)))
+    (H/'source-inspection.json').write_text(json.dumps(result,indent=2)+'\n');return result
