@@ -1,0 +1,168 @@
+{
+  "result": "WATER_REFLECTION1_GEOMETRY_INSPECTED",
+  "mode": "INSPECT_GEOMETRY",
+  "pid": 7312,
+  "whole_goal_accepted": false,
+  "components": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_48",
+      "label": "A_Island_Ocean",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_48.StaticMeshComponent0",
+      "mesh": "/Game/Generated/Island/Geometry/SM_Island_Ocean.SM_Island_Ocean",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/Materials/MI_Water_Island.MI_Water_Island"
+      ],
+      "pose": {
+        "location_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          12000.0,
+          12000.0,
+          1.0
+        ]
+      },
+      "bounds": [
+        [
+          -50.0,
+          -50.0,
+          -8.040613564774899e-15
+        ],
+        [
+          50.0,
+          50.0,
+          8.040613564774899e-15
+        ]
+      ],
+      "visible": false
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_50",
+      "label": "A_Island_DeepPlane",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_50.StaticMeshComponent0",
+      "mesh": "/Game/Generated/Island/Geometry/SM_Island_Ocean.SM_Island_Ocean",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean"
+      ],
+      "pose": {
+        "location_cm": [
+          0.0,
+          0.0,
+          -4500.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          12000.0,
+          12000.0,
+          1.0
+        ]
+      },
+      "bounds": [
+        [
+          -50.0,
+          -50.0,
+          -8.040613564774899e-15
+        ],
+        [
+          50.0,
+          50.0,
+          8.040613564774899e-15
+        ]
+      ],
+      "visible": false
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146",
+      "label": "GEN_Sea",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146.StaticMeshComponent0",
+      "mesh": "/Engine/BasicShapes/Plane.Plane",
+      "materials": [
+        "/Game/SeaplaneVR/Islands/Island02/WaterReflection_V1Trial/MI_WaterReflection02.MI_WaterReflection02"
+      ],
+      "pose": {
+        "location_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          20000.0,
+          20000.0,
+          1.0
+        ]
+      },
+      "bounds": [
+        [
+          -50.0,
+          -50.0,
+          -8.040613564774899e-15
+        ],
+        [
+          50.0,
+          50.0,
+          8.040613564774899e-15
+        ]
+      ],
+      "visible": true
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_147",
+      "label": "GEN_DeepOcean",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_147.StaticMeshComponent0",
+      "mesh": "/Engine/BasicShapes/Plane.Plane",
+      "materials": [
+        "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean"
+      ],
+      "pose": {
+        "location_cm": [
+          0.0,
+          0.0,
+          -4500.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          20000.0,
+          20000.0,
+          1.0
+        ]
+      },
+      "bounds": [
+        [
+          -50.0,
+          -50.0,
+          -8.040613564774899e-15
+        ],
+        [
+          50.0,
+          50.0,
+          8.040613564774899e-15
+        ]
+      ],
+      "visible": true
+    }
+  ]
+}

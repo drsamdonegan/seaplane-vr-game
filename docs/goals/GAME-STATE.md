@@ -27,7 +27,29 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-12 / ShoreFinish01 source + ShoreFinish03 material — from c5640a4b.**
+**Current AAA-13 / water reflection controls, from verified0b5bfc1b.**
+NI-AAA ACTIVE; PROGRESS through new diagnostic evidence, **no production art change retained**.
+[Actual controls and fresh restoration](../audits/new-island/2026-09-19-water-reflection/README.md).
+Two material trials (broad low-slope ripples; filtered-variance roughness) rejected:
+neither resolves the flat arch band; the second darkens it and adds a smooth patch.
+No-refraction, black full-opacity lit water, sea exclusion from reflection capture,
+lowered20cm capture, capture brightness0 and sun specular0 controls leave the band visible.
+Cause remains UNPROVEN. The black lit control still includes direct specular; do not
+misreport it as captured-reflection isolation. No pixel-exact animated-water comparison.
+Two native reflection builds were unsaved; original capture/sea/light values restored.
+Eight diagnostic packages saved unassigned under WaterReflection_V1Trial. No source,
+geometry, atlas, cliff, beach, tree, jetty, control or renderer-setting change retained.
+
+Fresh editor23640 reverified584actors, all1,162plants, light/beach/canopy extra fields,
+original water graph/parameters/capture and ShoreFinish assets. Saved map2635ee82... and
+BuiltData148e438f... EXACT; source90f27c6c... exact. Both launchers still ShoreFinish1.
+No package, performance, motion, played arrival or headset test run this diagnostic turn.
+Fresh canopy baseline and21-group/22-material inspection retained for WP-03. Editors7312
+and23640 closed normally; final owners and8000/9876listeners empty. Control namespaces
+aaa13-water-reflection-native-1/reopen-1; authoring water-reflection-v001/AUTHORING.md.
+Previous goal turn AAA-12 was PROGRESS. These negative trials are evidence, not an art pass.
+
+**Retained AAA-12 / ShoreFinish01 source + ShoreFinish03 material — from c5640a4b.**
 NI-AAA ACTIVE; PROGRESS. [Current shore/package review](../audits/new-island/2026-09-19-shore-finish/README.md).
 Two stray rock-material beach faces708149/708150 (0.061681m²) corrected to sand.
 All source/native positions, normals, UVs/topology and6,447 other source objects exact.
@@ -97,9 +119,14 @@ was replaced with explicit measurements. A duplicate status filename was rejecte
 locally before MCP. Clean editor exits disconnected transport; no retry was needed.
 Legacy beach-profile-v001 material-role study remains untouched and unretained.
 
-**Exact next action:** advance WP-01 distant water/arch reflection and WP-03 foliage
-appearance/cost from current ShoreFinish source/map/package. Preserve accepted cliffs,
-the clean sand transition, water-depth atlas, plants/camp/jetty contacts and routes.
+**Exact next action:** advance WP-03 foliage appearance/cost from the fresh aaa13 canopy
+view and material inspection, using current ShoreFinish source/map/package. Inspect leaf
+texture filtering/alpha coverage and measured LOD/shadow cost before choosing a change;
+preserve the approved replacement trees, varied wooded rim and root contacts. WP-01
+remains open: inspect actual rendered normal/depth fields and verify capture contribution
+before another water parameter trial. Do not repeat the two rejected material trials or
+the capture-height/exclusion controls; they do not prove the band cause. Preserve accepted
+cliffs, the clean sand transition, water-depth atlas, plants/camp/jetty contacts and routes.
 Do not repeat the resolved pale-triangle, scalloped-band, beach-normal or shelf studies.
 Historical water-arch-v001 studied a different close arch boundary; its result does not
 prove the cause of the current distant reflection. Inspect fresh current views first.

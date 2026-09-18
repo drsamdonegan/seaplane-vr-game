@@ -34,8 +34,19 @@ DriftwoodCove_ShoreFinish01.blend. Both launchers select new-island-shore-finish
 after fresh reopen, full source/cook/archive verification and five packaged camera
 pairs/CSVs. Previous sources/builds remain. No final visual/headset/played approval.
 
-Next develop WP-01 distant water/arch reflection and WP-03 foliage appearance/cost;
-INT-03 close barrel facets remains. Preserve the current shore, atlas and contacts.
+AAA-13 tested and rejected broad-ripple and filtered-variance roughness materials; no
+production art change retained. Additional refraction/capture controls did not resolve
+the flat arch band. Its cause remains unproven; do not describe the black lit control as
+capture-only isolation. The original584-actor scene,1,162plants, water/capture/light values,
+source/map/BuiltData and launcher selections were verified intact in fresh editor23640.
+Both editors closed. Read water-reflection-v001/AUTHORING.md and restoration.json.
+
+Next develop WP-03 foliage appearance/cost from the fresh aaa13 canopy image and21-group,
+22-material inspection. Inspect texture filtering/alpha coverage and LOD/shadow cost before
+choosing a change; preserve the approved replacement trees and root contacts. WP-01 remains
+open: verify rendered normal/depth fields and actual capture contribution before another
+water parameter trial. Do not repeat the rejected ripple/roughness or capture-height/
+exclusion controls. INT-03 close barrel facets remains. Preserve shore, atlas and contacts.
 Do not repeat the resolved pale-triangle, scalloped-band, beach-normal or shelf studies.
 The old water-arch-v001 close-boundary diagnostics do not establish the cause of the
 current distant reflection. Inspect fresh views of the current world before editing.
