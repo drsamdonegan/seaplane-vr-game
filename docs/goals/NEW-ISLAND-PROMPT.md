@@ -23,8 +23,9 @@ Latest NI-D09 (2026-09-18): the user says the cliffs look great and asks to make
 beach and water beautiful too. Preserve the accepted cliff geometry AND material. Resume
 the current saved map in GAME-STATE; do not restart cliff work or the completed bulky-tree
 replacement. Use the latest map/source in GAME-STATE. Tree replacement, root integration and the
-first coastal-ground dressing are saved working passes. Prioritize weathered jetty/camp
-composition and integrated water/beach presentation, then current playable delivery. This supersedes the earlier cliff-first order.
+coastal-ground dressing and restrained camp/weathered jetty are saved working passes.
+Prioritize integrated canopy/ground coverage and beach/water light balance from the saved
+whole-island/arrival views, then current playable delivery. This supersedes the earlier cliff-first order.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve

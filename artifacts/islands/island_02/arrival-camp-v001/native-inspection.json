@@ -1,0 +1,1288 @@
+{
+  "assets": [
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/Island02Jetty_blue_barrel.Island02Jetty_blue_barrel",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/Island02Jetty_pale_barrel.Island02Jetty_pale_barrel",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/Island02Jetty_rope.Island02Jetty_rope",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/Island02Jetty_rubber.Island02Jetty_rubber",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/Island02Jetty_rust.Island02Jetty_rust",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/Island02Jetty_wood.Island02Jetty_wood",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_blue_barrel.M_Island02Jetty_blue_barrel",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_pale_barrel.M_Island02Jetty_pale_barrel",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_rope.M_Island02Jetty_rope",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_rubber.M_Island02Jetty_rubber",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_rust.M_Island02Jetty_rust",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/MI_Island02Jetty_wood.MI_Island02Jetty_wood",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/SM_Island02_FloatingJetty.SM_Island02_FloatingJetty",
+    "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/SM_Island02_ShoreLink.SM_Island02_ShoreLink"
+  ],
+  "actors": [
+    {
+      "path": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+      "cls": "/Script/SeaplaneVR.SeaplaneFloatingJetty",
+      "pose": {
+        "location_cm": [
+          246780.0,
+          329040.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          -0.0,
+          0.0,
+          -0.31622775185354723,
+          0.9486833027716106
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "path": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck",
+          "mesh": "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/SM_Island02_FloatingJetty.SM_Island02_FloatingJetty",
+          "transform": {
+            "location_cm": [
+              246780.0,
+              329040.0,
+              0.0
+            ],
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              -0.31622775185354723,
+              0.9486833027716106
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "centre_cm": [
+            246780.0,
+            329040.0,
+            6.42500114440918
+          ],
+          "extent_cm": [
+            888.7999713832888,
+            1121.6000200412518,
+            41.47500038146973
+          ],
+          "mesh_bounds_cm": [
+            [
+              -136.0,
+              -1300.0,
+              -35.04999923706055
+            ],
+            [
+              136.0,
+              1300.0,
+              47.900001525878906
+            ]
+          ],
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "profile": "BlockAll",
+          "materials": [
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/MI_Island02Jetty_wood.MI_Island02Jetty_wood",
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_pale_barrel.M_Island02Jetty_pale_barrel",
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_rust.M_Island02Jetty_rust",
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_rope.M_Island02Jetty_rope",
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_blue_barrel.M_Island02Jetty_blue_barrel",
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_rubber.M_Island02Jetty_rubber"
+          ]
+        },
+        {
+          "path": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink",
+          "mesh": "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/SM_Island02_ShoreLink.SM_Island02_ShoreLink",
+          "transform": {
+            "location_cm": [
+              248219.99994267104,
+              330960.0000429967,
+              102.0
+            ],
+            "quaternion_xyzw": [
+              0.02455481511936526,
+              -0.008184937965800502,
+              -0.316121808537223,
+              0.9483654728068212
+            ],
+            "scale": [
+              1.0,
+              1.0013416619550917,
+              1.0
+            ]
+          },
+          "centre_cm": [
+            247890.21730070375,
+            330520.2898263544,
+            66.50937906252443
+          ],
+          "extent_cm": [
+            431.5189389702005,
+            518.891004227009,
+            35.87925732582079
+          ],
+          "mesh_bounds_cm": [
+            [
+              -121.00200653076172,
+              -1107.5,
+              -14.0
+            ],
+            [
+              121.00200653076172,
+              7.500000476837158,
+              0.0
+            ]
+          ],
+          "collision": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "profile": "BlockAll",
+          "materials": [
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/MI_Island02Jetty_wood.MI_Island02Jetty_wood"
+          ]
+        }
+      ]
+    }
+  ],
+  "wood_parent": "/Game/SeaplaneVR/Materials/DockWood_V1/M_DockWood_V1.M_DockWood_V1",
+  "native_class": "/Script/SeaplaneVR.SeaplaneFloatingJetty",
+  "dirty_packages": [],
+  "physical": {
+    "properties": {
+      "shore_hinge_local_cm": [
+        0.0,
+        2400.0,
+        102.0
+      ],
+      "deck_contact_local_cm": [
+        0.0,
+        1300.0,
+        45.0
+      ],
+      "shore_link_length_cm": 1100.0,
+      "bob_amplitude_cm": 2.5,
+      "bob_period_seconds": 5.7,
+      "roll_amplitude_degrees": 0.12,
+      "roll_period_seconds": 7.3,
+      "max_surface_tilt_degrees": 3.0
+    },
+    "pose": {
+      "anchor": {
+        "location_cm": [
+          246780.0,
+          329040.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          -0.0,
+          0.0,
+          -0.31622775185354723,
+          0.9486833027716106
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "deck": {
+        "location_cm": [
+          246780.0,
+          329040.0,
+          0.0
+        ],
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          -0.31622775185354723,
+          0.9486833027716106
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "shore_link": {
+        "location_cm": [
+          248219.99994267104,
+          330960.0000429967,
+          102.0
+        ],
+        "quaternion_xyzw": [
+          0.02455481511936526,
+          -0.008184937965800502,
+          -0.316121808537223,
+          0.9483654728068212
+        ],
+        "scale": [
+          1.0,
+          1.0013416619550917,
+          1.0
+        ]
+      },
+      "contact_cm": [
+        247559.9999689468,
+        330080.0000232899,
+        45.0
+      ],
+      "hinge_cm": [
+        248219.99994267104,
+        330960.0000429967,
+        102.0
+      ],
+      "endpoint_error_cm": 1.3926637620897964e-12,
+      "water_valid": false,
+      "water_height_cm": 0.0
+    },
+    "contacts": [
+      {
+        "component": "floating_deck",
+        "expected_cm": [
+          245976.97406971312,
+          328035.28661746136,
+          45.064971923828125
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.5,
+          "distance_cm": 20.0,
+          "location_cm": [
+            245976.97406971312,
+            328035.28661746136,
+            45.064971923828125
+          ],
+          "impact_point_cm": [
+            245976.9740558682,
+            328035.28660013917,
+            45.064971923828125
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "impact_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 2,
+          "trace_start_cm": [
+            245976.97406971312,
+            328035.28661746136,
+            65.06497192382812
+          ],
+          "trace_end_cm": [
+            245976.97406971312,
+            328035.28661746136,
+            25.064971923828125
+          ],
+          "serialized_hit_result": "(FaceIndex=2,Time=0.500000,Distance=20.000000,Location=(X=245976.974070,Y=328035.286617,Z=45.064972),ImpactPoint=(X=245976.974056,Y=328035.286600,Z=45.064972),Normal=(X=0.000000,Y=0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=1.000000),TraceStart=(X=245976.974070,Y=328035.286617,Z=65.064972),TraceEnd=(X=245976.974070,Y=328035.286617,Z=25.064972),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 2.2175218113919396e-05
+      },
+      {
+        "component": "floating_deck",
+        "expected_cm": [
+          246251.07018089519,
+          328269.1198257188,
+          45.16872024536133
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.5,
+          "distance_cm": 20.0,
+          "location_cm": [
+            246251.07018089519,
+            328269.1198257188,
+            45.16872024536133
+          ],
+          "impact_point_cm": [
+            246251.07017177594,
+            328269.11981242814,
+            45.16872024536133
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "impact_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 195,
+          "trace_start_cm": [
+            246251.07018089519,
+            328269.1198257188,
+            65.16872024536133
+          ],
+          "trace_end_cm": [
+            246251.07018089519,
+            328269.1198257188,
+            25.168720245361328
+          ],
+          "serialized_hit_result": "(FaceIndex=195,Time=0.500000,Distance=20.000000,Location=(X=246251.070181,Y=328269.119826,Z=45.168720),ImpactPoint=(X=246251.070172,Y=328269.119812,Z=45.168720),Normal=(X=0.000000,Y=0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=1.000000),TraceStart=(X=246251.070181,Y=328269.119826,Z=65.168720),TraceEnd=(X=246251.070181,Y=328269.119826,Z=25.168720),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 1.611839475781348e-05
+      },
+      {
+        "component": "floating_deck",
+        "expected_cm": [
+          246420.3350566654,
+          328627.61941827694,
+          45.000389099121094
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.5,
+          "distance_cm": 20.0,
+          "location_cm": [
+            246420.3350566654,
+            328627.61941827694,
+            45.000389099121094
+          ],
+          "impact_point_cm": [
+            246420.33505046446,
+            328627.6194111671,
+            45.000389099121094
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "impact_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 398,
+          "trace_start_cm": [
+            246420.3350566654,
+            328627.61941827694,
+            65.0003890991211
+          ],
+          "trace_end_cm": [
+            246420.3350566654,
+            328627.61941827694,
+            25.000389099121094
+          ],
+          "serialized_hit_result": "(FaceIndex=398,Time=0.500000,Distance=20.000000,Location=(X=246420.335057,Y=328627.619418,Z=45.000389),ImpactPoint=(X=246420.335050,Y=328627.619411,Z=45.000389),Normal=(X=0.000000,Y=0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=1.000000),TraceStart=(X=246420.335057,Y=328627.619418,Z=65.000389),TraceEnd=(X=246420.335057,Y=328627.619418,Z=25.000389),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 9.434060546344492e-06
+      },
+      {
+        "component": "floating_deck",
+        "expected_cm": [
+          246695.92072171386,
+          328860.335314974,
+          45.04954147338867
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.5,
+          "distance_cm": 20.0,
+          "location_cm": [
+            246695.92072171386,
+            328860.335314974,
+            45.04954147338867
+          ],
+          "impact_point_cm": [
+            246695.92072026426,
+            328860.33531187644,
+            45.04954147338867
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "impact_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 591,
+          "trace_start_cm": [
+            246695.92072171386,
+            328860.335314974,
+            65.04954147338867
+          ],
+          "trace_end_cm": [
+            246695.92072171386,
+            328860.335314974,
+            25.049541473388672
+          ],
+          "serialized_hit_result": "(FaceIndex=591,Time=0.500000,Distance=20.000000,Location=(X=246695.920722,Y=328860.335315,Z=45.049541),ImpactPoint=(X=246695.920720,Y=328860.335312,Z=45.049541),Normal=(X=0.000000,Y=0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=1.000000),TraceStart=(X=246695.920722,Y=328860.335315,Z=65.049541),TraceEnd=(X=246695.920722,Y=328860.335315,Z=25.049541),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 3.4199920318676826e-06
+      },
+      {
+        "component": "floating_deck",
+        "expected_cm": [
+          246864.6185279727,
+          329219.26024778624,
+          44.71711730957031
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.5,
+          "distance_cm": 20.0,
+          "location_cm": [
+            246864.6185279727,
+            329219.26024778624,
+            44.71711730957031
+          ],
+          "impact_point_cm": [
+            246864.6185294316,
+            329219.26025087683,
+            44.71711730957031
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "impact_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 794,
+          "trace_start_cm": [
+            246864.6185279727,
+            329219.26024778624,
+            64.71711730957031
+          ],
+          "trace_end_cm": [
+            246864.6185279727,
+            329219.26024778624,
+            24.717117309570312
+          ],
+          "serialized_hit_result": "(FaceIndex=794,Time=0.500000,Distance=20.000000,Location=(X=246864.618528,Y=329219.260248,Z=44.717117),ImpactPoint=(X=246864.618529,Y=329219.260251,Z=44.717117),Normal=(X=0.000000,Y=0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=1.000000),TraceStart=(X=246864.618528,Y=329219.260248,Z=64.717117),TraceEnd=(X=246864.618528,Y=329219.260248,Z=24.717117),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 3.417632121382484e-06
+      },
+      {
+        "component": "floating_deck",
+        "expected_cm": [
+          247140.5425047963,
+          329451.72241066775,
+          45.192604064941406
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.5,
+          "distance_cm": 20.0,
+          "location_cm": [
+            247140.5425047963,
+            329451.72241066775,
+            45.192604064941406
+          ],
+          "impact_point_cm": [
+            247140.54251101238,
+            329451.7224177662,
+            45.192604064941406
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "impact_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 987,
+          "trace_start_cm": [
+            247140.5425047963,
+            329451.72241066775,
+            65.1926040649414
+          ],
+          "trace_end_cm": [
+            247140.5425047963,
+            329451.72241066775,
+            25.192604064941406
+          ],
+          "serialized_hit_result": "(FaceIndex=987,Time=0.500000,Distance=20.000000,Location=(X=247140.542505,Y=329451.722411,Z=45.192604),ImpactPoint=(X=247140.542511,Y=329451.722418,Z=45.192604),Normal=(X=0.000000,Y=0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=1.000000),TraceStart=(X=247140.542505,Y=329451.722411,Z=65.192604),TraceEnd=(X=247140.542505,Y=329451.722411,Z=25.192604),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 9.435472763398923e-06
+      },
+      {
+        "component": "floating_deck",
+        "expected_cm": [
+          247309.016244888,
+          329810.8153549478,
+          44.89227294921875
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.5,
+          "distance_cm": 20.0,
+          "location_cm": [
+            247309.016244888,
+            329810.8153549478,
+            44.89227294921875
+          ],
+          "impact_point_cm": [
+            247309.01625400872,
+            329810.8153682374,
+            44.89227294921875
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "impact_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 1190,
+          "trace_start_cm": [
+            247309.016244888,
+            329810.8153549478,
+            64.89227294921875
+          ],
+          "trace_end_cm": [
+            247309.016244888,
+            329810.8153549478,
+            24.89227294921875
+          ],
+          "serialized_hit_result": "(FaceIndex=1190,Time=0.500000,Distance=20.000000,Location=(X=247309.016245,Y=329810.815355,Z=44.892273),ImpactPoint=(X=247309.016254,Y=329810.815368,Z=44.892273),Normal=(X=0.000000,Y=0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=1.000000),TraceStart=(X=247309.016245,Y=329810.815355,Z=64.892273),TraceEnd=(X=247309.016245,Y=329810.815355,Z=24.892273),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 1.611832270409848e-05
+      },
+      {
+        "component": "floating_deck",
+        "expected_cm": [
+          247582.9046452907,
+          330044.8043462801,
+          45.0964241027832
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.5,
+          "distance_cm": 20.0,
+          "location_cm": [
+            247582.9046452907,
+            330044.8043462801,
+            45.0964241027832
+          ],
+          "impact_point_cm": [
+            247582.90465913352,
+            330044.8043636039,
+            45.0964241027832
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "impact_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 1383,
+          "trace_start_cm": [
+            247582.9046452907,
+            330044.8043462801,
+            65.0964241027832
+          ],
+          "trace_end_cm": [
+            247582.9046452907,
+            330044.8043462801,
+            25.096424102783203
+          ],
+          "serialized_hit_result": "(FaceIndex=1383,Time=0.500000,Distance=20.000000,Location=(X=247582.904645,Y=330044.804346,Z=45.096424),ImpactPoint=(X=247582.904659,Y=330044.804364,Z=45.096424),Normal=(X=0.000000,Y=0.000000,Z=1.000000),ImpactNormal=(X=0.000000,Y=0.000000,Z=1.000000),TraceStart=(X=247582.904645,Y=330044.804346,Z=65.096424),TraceEnd=(X=247582.904645,Y=330044.804346,Z=25.096424),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 2.217513763661815e-05
+      },
+      {
+        "component": "shore_link",
+        "expected_cm": [
+          248183.32070791928,
+          330977.98905892717,
+          101.60533578748051
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.5,
+          "distance_cm": 20.0,
+          "location_cm": [
+            248183.32070791928,
+            330977.98905892717,
+            101.60533578748051
+          ],
+          "impact_point_cm": [
+            248183.32070702928,
+            330977.9890594342,
+            101.60533581906341
+          ],
+          "normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "impact_normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 2,
+          "trace_start_cm": [
+            248183.32070791928,
+            330977.98905892717,
+            121.60533578748051
+          ],
+          "trace_end_cm": [
+            248183.32070791928,
+            330977.98905892717,
+            81.60533578748051
+          ],
+          "serialized_hit_result": "(FaceIndex=2,Time=0.500000,Distance=20.000000,Location=(X=248183.320708,Y=330977.989059,Z=101.605336),ImpactPoint=(X=248183.320707,Y=330977.989059,Z=101.605336),Normal=(X=-0.031049,Y=-0.041399,Z=0.998660),ImpactNormal=(X=-0.031049,Y=-0.041399,Z=0.998660),TraceStart=(X=248183.320708,Y=330977.989059,Z=121.605336),TraceEnd=(X=248183.320708,Y=330977.989059,Z=81.605336),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 1.024785545389301e-06
+      },
+      {
+        "component": "shore_link",
+        "expected_cm": [
+          248162.5041197345,
+          330816.21374926745,
+          94.25180708451686
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.4999999403953552,
+          "distance_cm": 19.999998092651367,
+          "location_cm": [
+            248162.5041197345,
+            330816.21374926745,
+            94.25180946870265
+          ],
+          "impact_point_cm": [
+            248162.50412222455,
+            330816.21375057456,
+            94.25180728472655
+          ],
+          "normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "impact_normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 75,
+          "trace_start_cm": [
+            248162.5041197345,
+            330816.21374926745,
+            114.25180708451686
+          ],
+          "trace_end_cm": [
+            248162.5041197345,
+            330816.21374926745,
+            74.25180708451686
+          ],
+          "serialized_hit_result": "(FaceIndex=75,Time=0.500000,Distance=19.999998,Location=(X=248162.504120,Y=330816.213749,Z=94.251809),ImpactPoint=(X=248162.504122,Y=330816.213751,Z=94.251807),Normal=(X=-0.031049,Y=-0.041399,Z=0.998660),ImpactNormal=(X=-0.031049,Y=-0.041399,Z=0.998660),TraceStart=(X=248162.504120,Y=330816.213749,Z=114.251807),TraceEnd=(X=248162.504120,Y=330816.213749,Z=74.251807),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 2.819380266040822e-06
+      },
+      {
+        "component": "shore_link",
+        "expected_cm": [
+          248067.76570795072,
+          330690.83899210516,
+          86.10895016756886
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.4999999403953552,
+          "distance_cm": 19.999998092651367,
+          "location_cm": [
+            248067.76570795072,
+            330690.83899210516,
+            86.10895255175465
+          ],
+          "impact_point_cm": [
+            248067.76570230114,
+            330690.83898435056,
+            86.1089498464798
+          ],
+          "normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "impact_normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 159,
+          "trace_start_cm": [
+            248067.76570795072,
+            330690.83899210516,
+            106.10895016756886
+          ],
+          "trace_end_cm": [
+            248067.76570795072,
+            330690.83899210516,
+            66.10895016756886
+          ],
+          "serialized_hit_result": "(FaceIndex=159,Time=0.500000,Distance=19.999998,Location=(X=248067.765708,Y=330690.838992,Z=86.108953),ImpactPoint=(X=248067.765702,Y=330690.838984,Z=86.108950),Normal=(X=-0.031049,Y=-0.041399,Z=0.998660),ImpactNormal=(X=-0.031049,Y=-0.041399,Z=0.998660),TraceStart=(X=248067.765708,Y=330690.838992,Z=106.108950),TraceEnd=(X=248067.765708,Y=330690.838992,Z=66.108950),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 9.599720383655336e-06
+      },
+      {
+        "component": "shore_link",
+        "expected_cm": [
+          247973.67139611623,
+          330564.9811600109,
+          77.96609325062086
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.4999999403953552,
+          "distance_cm": 19.999998092651367,
+          "location_cm": [
+            247973.67139611623,
+            330564.9811600109,
+            77.96609563480665
+          ],
+          "impact_point_cm": [
+            247973.67140162206,
+            330564.98116681236,
+            77.96609398653146
+          ],
+          "normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "impact_normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 243,
+          "trace_start_cm": [
+            247973.67139611623,
+            330564.9811600109,
+            97.96609325062086
+          ],
+          "trace_end_cm": [
+            247973.67139611623,
+            330564.9811600109,
+            57.96609325062086
+          ],
+          "serialized_hit_result": "(FaceIndex=243,Time=0.500000,Distance=19.999998,Location=(X=247973.671396,Y=330564.981160,Z=77.966096),ImpactPoint=(X=247973.671402,Y=330564.981167,Z=77.966094),Normal=(X=-0.031049,Y=-0.041399,Z=0.998660),ImpactNormal=(X=-0.031049,Y=-0.041399,Z=0.998660),TraceStart=(X=247973.671396,Y=330564.981160,Z=97.966093),TraceEnd=(X=247973.671396,Y=330564.981160,Z=57.966093),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 8.781541588818776e-06
+      },
+      {
+        "component": "shore_link",
+        "expected_cm": [
+          247879.6206593153,
+          330439.0906084966,
+          69.82323475230746
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.4999999403953552,
+          "distance_cm": 19.999998092651367,
+          "location_cm": [
+            247879.6206593153,
+            330439.0906084966,
+            69.82323713649325
+          ],
+          "impact_point_cm": [
+            247879.620673966,
+            330439.09063141263,
+            69.82323654727239
+          ],
+          "normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "impact_normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 327,
+          "trace_start_cm": [
+            247879.6206593153,
+            330439.0906084966,
+            89.82323475230746
+          ],
+          "trace_end_cm": [
+            247879.6206593153,
+            330439.0906084966,
+            49.82323475230746
+          ],
+          "serialized_hit_result": "(FaceIndex=327,Time=0.500000,Distance=19.999998,Location=(X=247879.620659,Y=330439.090608,Z=69.823237),ImpactPoint=(X=247879.620674,Y=330439.090631,Z=69.823237),Normal=(X=-0.031049,Y=-0.041399,Z=0.998660),ImpactNormal=(X=-0.031049,Y=-0.041399,Z=0.998660),TraceStart=(X=247879.620659,Y=330439.090608,Z=89.823235),TraceEnd=(X=247879.620659,Y=330439.090608,Z=49.823235),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 2.7258190437059475e-05
+      },
+      {
+        "component": "shore_link",
+        "expected_cm": [
+          247785.01705181508,
+          330313.6147862749,
+          61.68037941672486
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.4999999403953552,
+          "distance_cm": 19.999998092651367,
+          "location_cm": [
+            247785.01705181508,
+            330313.6147862749,
+            61.68038180091065
+          ],
+          "impact_point_cm": [
+            247785.0170776032,
+            330313.6148237148,
+            61.68038226732036
+          ],
+          "normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "impact_normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 411,
+          "trace_start_cm": [
+            247785.01705181508,
+            330313.6147862749,
+            81.68037941672486
+          ],
+          "trace_end_cm": [
+            247785.01705181508,
+            330313.6147862749,
+            41.68037941672486
+          ],
+          "serialized_hit_result": "(FaceIndex=411,Time=0.500000,Distance=19.999998,Location=(X=247785.017052,Y=330313.614786,Z=61.680382),ImpactPoint=(X=247785.017078,Y=330313.614824,Z=61.680382),Normal=(X=-0.031049,Y=-0.041399,Z=0.998660),ImpactNormal=(X=-0.031049,Y=-0.041399,Z=0.998660),TraceStart=(X=247785.017052,Y=330313.614786,Z=81.680379),TraceEnd=(X=247785.017052,Y=330313.614786,Z=41.680379),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 4.555103191954293e-05
+      },
+      {
+        "component": "shore_link",
+        "expected_cm": [
+          247690.7370567896,
+          330187.89625471225,
+          53.53752408114228
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.4999999403953552,
+          "distance_cm": 19.999998092651367,
+          "location_cm": [
+            247690.7370567896,
+            330187.89625471225,
+            53.53752646532807
+          ],
+          "impact_point_cm": [
+            247690.73705917347,
+            330187.896256387,
+            53.53752482839882
+          ],
+          "normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "impact_normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 495,
+          "trace_start_cm": [
+            247690.7370567896,
+            330187.89625471225,
+            73.53752408114228
+          ],
+          "trace_end_cm": [
+            247690.7370567896,
+            330187.89625471225,
+            33.53752408114228
+          ],
+          "serialized_hit_result": "(FaceIndex=495,Time=0.500000,Distance=19.999998,Location=(X=247690.737057,Y=330187.896255,Z=53.537526),ImpactPoint=(X=247690.737059,Y=330187.896256,Z=53.537525),Normal=(X=-0.031049,Y=-0.041399,Z=0.998660),ImpactNormal=(X=-0.031049,Y=-0.041399,Z=0.998660),TraceStart=(X=247690.737057,Y=330187.896255,Z=73.537524),TraceEnd=(X=247690.737057,Y=330187.896255,Z=33.537524),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 3.007656576339278e-06
+      },
+      {
+        "component": "shore_link",
+        "expected_cm": [
+          247596.37007038848,
+          330062.242864952,
+          45.39466452858526
+        ],
+        "hit": {
+          "blocking_hit": true,
+          "initial_overlap": false,
+          "time": 0.4999999403953552,
+          "distance_cm": 19.999998092651367,
+          "location_cm": [
+            247596.37007038848,
+            330062.242864952,
+            45.394666912771044
+          ],
+          "impact_point_cm": [
+            247596.37002301874,
+            330062.2427999664,
+            45.394661072619
+          ],
+          "normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "impact_normal": [
+            -0.031049249904967175,
+            -0.04139900183603213,
+            0.9986601357455493
+          ],
+          "physical_material": "/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial",
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "component": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink",
+          "hit_bone_name": "None",
+          "bone_name": "None",
+          "item": -1,
+          "element_index": 0,
+          "face_index": 579,
+          "trace_start_cm": [
+            247596.37007038848,
+            330062.242864952,
+            65.39466452858525
+          ],
+          "trace_end_cm": [
+            247596.37007038848,
+            330062.242864952,
+            25.39466452858526
+          ],
+          "serialized_hit_result": "(FaceIndex=579,Time=0.500000,Distance=19.999998,Location=(X=247596.370070,Y=330062.242865,Z=45.394667),ImpactPoint=(X=247596.370023,Y=330062.242800,Z=45.394661),Normal=(X=-0.031049,Y=-0.041399,Z=0.998660),ImpactNormal=(X=-0.031049,Y=-0.041399,Z=0.998660),TraceStart=(X=247596.370070,Y=330062.242865,Z=65.394665),TraceEnd=(X=247596.370070,Y=330062.242865,Z=25.394665),PenetrationDepth=0.000000,MyItem=-1,Item=-1,ElementIndex=0,bBlockingHit=True,bStartPenetrating=False,PhysMaterial=\"/Script/PhysicsCore.PhysicalMaterial'/Engine/EngineMaterials/DefaultPhysicalMaterial.DefaultPhysicalMaterial'\",HitObjectHandle=(ReferenceObject=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\"),Component=\"/Script/Engine.StaticMeshComponent'/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink'\",BoneName=\"\",MyBoneName=\"\")"
+        },
+        "error_cm": 8.049201028538143e-05
+      }
+    ]
+  },
+  "source": {
+    "result": "ARRIVAL_CAMP_SOURCE_SAVED_REOPENED",
+    "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\arrival-camp-v001\\DriftwoodCove_ArrivalCamp.blend",
+    "sha256": "535900c6c29a5cce029244041680804ebbb1628fa9afd9376eb7b7dd699a2ae7",
+    "parent_sha256": "439c064f792729e44ba875cabf1b34bcc9e25e3d89ca9ae6e348ce1648e0cb84",
+    "original_6105_meshes_poses_exact": true,
+    "objects": 6108,
+    "exports": {
+      "SM_CoveCamp_Tent01.fbx": "9ba59247a986ae193423170c0c7e537d02144fe7e46aa66a6f3951a2621187cb",
+      "SM_CoveCamp_Crate01.fbx": "2a8004747b0eb767d538f6a006c5a703babe101eee141fcc9994122e1c982521",
+      "SM_CoveCamp_Bedroll01.fbx": "4d70830d2ce5d7bc6b514294ac5cbf5fbc0dd7c935916cf6f5eb6971605949b5"
+    },
+    "placements_sha256": "eb30b1ba45c82084b1a0662e4c8239eb5e89a77e383a1e0663137d337ff02ab6",
+    "mesh_triangles": {
+      "SM_CoveCamp_Tent01": 14324,
+      "SM_CoveCamp_Crate01": 2924,
+      "SM_CoveCamp_Bedroll01": 1508
+    },
+    "provenance": "New original procedural geometry; existing protected terrain used for seating. No image-derived textures.",
+    "whole_goal_accepted": false,
+    "supply_seating": "Rigid alignment to local sand normal; 2cm base burial"
+  },
+  "jetty_observation": {
+    "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0": {
+      "label": "Island02_BarrelJetty",
+      "class": "/Script/SeaplaneVR.SeaplaneFloatingJetty",
+      "tags": [
+        "island_02",
+        "island_02:jetty_v1"
+      ],
+      "hidden": false,
+      "editable": true,
+      "transform": [
+        246780.0,
+        329040.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.31622775185354723,
+        0.9486833027716106,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "components": {
+        "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.AnchorRoot": {
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "class": "/Script/Engine.SceneComponent",
+          "tags": [],
+          "relative_transform": [
+            246780.0,
+            329040.0,
+            0.0,
+            -0.0,
+            0.0,
+            -0.31622775185354723,
+            0.9486833027716106,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_transform": [
+            246780.0,
+            329040.0,
+            0.0,
+            -0.0,
+            0.0,
+            -0.31622775185354723,
+            0.9486833027716106,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "attach_parent": null,
+          "attach_socket": "None",
+          "mobility": "<ComponentMobility.STATIC: 0>",
+          "visible": true,
+          "hidden_in_game": false
+        },
+        "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.FloatingDeck": {
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "class": "/Script/Engine.StaticMeshComponent",
+          "tags": [],
+          "relative_transform": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_transform": [
+            246780.0,
+            329040.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.31622775185354723,
+            0.9486833027716106,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "attach_parent": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.AnchorRoot",
+          "attach_socket": "None",
+          "mobility": "<ComponentMobility.MOVABLE: 2>",
+          "visible": true,
+          "hidden_in_game": false,
+          "render_in_main_pass": true,
+          "cast_shadow": true,
+          "simulating_physics": false,
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "collision_profile": "BlockAll",
+          "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+          "registered": null,
+          "collision_responses": "(ResponseArray=)",
+          "materials": [
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/MI_Island02Jetty_wood.MI_Island02Jetty_wood",
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_pale_barrel.M_Island02Jetty_pale_barrel",
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_rust.M_Island02Jetty_rust",
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_rope.M_Island02Jetty_rope",
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_blue_barrel.M_Island02Jetty_blue_barrel",
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/M_Island02Jetty_rubber.M_Island02Jetty_rubber"
+          ],
+          "observable_render_eligible": true,
+          "mesh": "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/SM_Island02_FloatingJetty.SM_Island02_FloatingJetty",
+          "override_materials": []
+        },
+        "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.ShoreLink": {
+          "actor": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0",
+          "class": "/Script/Engine.StaticMeshComponent",
+          "tags": [],
+          "relative_transform": [
+            0.0,
+            2400.0,
+            102.0,
+            0.025883047638371553,
+            0.0,
+            0.0,
+            0.9996649778025386,
+            1.0,
+            1.0013416619550917,
+            1.0
+          ],
+          "world_transform": [
+            248219.99994267104,
+            330960.0000429967,
+            102.0,
+            0.02455481511936526,
+            -0.008184937965800502,
+            -0.316121808537223,
+            0.9483654728068212,
+            1.0,
+            1.0013416619550917,
+            1.0
+          ],
+          "attach_parent": "/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01.L_Island02GroundDressing01:PersistentLevel.SeaplaneFloatingJetty_0.AnchorRoot",
+          "attach_socket": "None",
+          "mobility": "<ComponentMobility.MOVABLE: 2>",
+          "visible": true,
+          "hidden_in_game": false,
+          "render_in_main_pass": true,
+          "cast_shadow": true,
+          "simulating_physics": false,
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "collision_profile": "BlockAll",
+          "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+          "registered": null,
+          "collision_responses": "(ResponseArray=)",
+          "materials": [
+            "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/MI_Island02Jetty_wood.MI_Island02Jetty_wood"
+          ],
+          "observable_render_eligible": true,
+          "mesh": "/Game/SeaplaneVR/Islands/Island02/Jetty_V1/SM_Island02_ShoreLink.SM_Island02_ShoreLink",
+          "override_materials": []
+        }
+      }
+    }
+  }
+}
