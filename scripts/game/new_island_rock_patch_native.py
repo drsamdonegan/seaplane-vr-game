@@ -12,6 +12,8 @@ def main(N,mode,run_id):
         sub='cliff-panel-v006';mode=mode.removeprefix('CLIFF_PANEL6_')
     elif mode.startswith('CLIFF_TOPOLOGY4_'):
         sub='cliff-topology-v004';mode=mode.removeprefix('CLIFF_TOPOLOGY4_')
+    elif mode.startswith('CLIFF_TOPOLOGY5_'):
+        sub='cliff-topology-v005';mode=mode.removeprefix('CLIFF_TOPOLOGY5_')
     elif mode.startswith('SHORE_FOOT4_'):
         sub='shore-foot-v004';mode=mode.removeprefix('SHORE_FOOT4_')
     elif mode.startswith('SHORE_FOOT3_'):
