@@ -27,7 +27,43 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Latest AAA-05 native checkpoint / RootContact01, from verified a203d0d4.**
+**Latest AAA-05 checkpoint / GroundDressing01, from verified 2d7d6aa8.**
+Classification PROGRESS; NI-AAA ACTIVE. [Actual saved beach/ground review](../audits/new-island/2026-09-19-ground-dressing/README.md).
+Resume map: `/Game/SeaplaneVR/Islands/Island02/GroundDressing_V1Trial/L_Island02GroundDressing01`,580 actors.
+Map SHA `f042c05145c77bce9bd893a9c5981faae5c69d56f8d22e8adb7cdfae25514740`. Seven new packages: map, four pebble meshes, two local materials.
+Full source `ground-dressing-v001/DriftwoodCove_GroundDressing.blend`,6,105 objects,
+SHA `439c064f792729e44ba875cabf1b34bcc9e25e3d89ca9ae6e348ce1648e0cb84`. Read ground-dressing-v001/AUTHORING.md.
+
+Nine added HISM groups hold4,606 canopy grass,283 back-beach grass and393 pebbles.
+The five grass meshes/four LODs reuse existing source/native assets; original shared
+materials remain exact. Reviewed grass scales are2.4x canopy/3x beach relative to initial
+scatter, synced back into Blender and reopened. All original823 source meshes/poses,
+231 root parameters and571 native actors remain exact. Cliffs, water, beach materials,
+jetty, aircraft and collision are preserved. New decoration has NoCollision; dry-sand
+placement leaves the central |X|<=7m shore approach clear. No C++/Blueprint edits.
+
+First source-scale grass was too small and white/dark stone trials were superseded.
+Retained surfaces are a working detail pass, not final reference/AAA approval. Native
+save/reopen changes only nine new inert editor billboard name suffixes; runtime data
+and every original actor compare exactly. Source final sync verifies all5,282 scales.
+Canopy editor A/B median GPU14.095/14.267ms (+.172ms;671/662 measured frames),draws683/705.
+44 actual beach-motion captures at~3fps;43 lossless encoded frames after one identical
+hold-frame coalescence, decoded pixels/durations exact. Frames20/43 inspected. These
+are monoscopic editor observations, not packaged, played-flight or headset acceptance.
+
+Parent/canonical restored; native PID2000 and source PIDs24300/11668 closed. Empty owners/
+listeners verified;221 protected files/seven unrelated edits exact. Controls aaa05-ground-
+dressing-source-1, native-1 and sync-1. Public launchers remain lagoon-ripples1-1.
+
+**Next: finish the arrival scene — weathered jetty and a restrained beach camp.**
+Continue from GroundDressing01, preserving NI-D09 cliffs and retained trees/water. Work on
+wood/barrel/rope wear and reference-led tent/camp composition using real dimensions and
+clear access, then review the complete approach/taxi/shore experience and deliver a current
+playable build. Remaining abrupt ground transitions and plain close pebbles are known,
+but do not repeat generic root repairs, tree replacement or another isolated grass proof
+loop. Overall water/beach/light cohesion and final user visual review remain open.
+
+**Previous AAA-05 native checkpoint / RootContact01, from verified a203d0d4.**
 Classification PROGRESS; NI-AAA ACTIVE. [Actual root/canopy comparison](../audits/new-island/2026-09-19-root-native/README.md).
 **Resume map:** `/Game/SeaplaneVR/Islands/Island02/RootContact_V1Trial/L_Island02RootContact01`,571 actors.
 Map SHA `72e292afba681edf77f101a50c04c23635f1f625e4a9008a9da59a1fdd3edf4b`. Seven new packages: six bark materials and map.
@@ -57,14 +93,7 @@ LagoonLight01 then canonical restored; clean editor close and empty owners/liste
 Controls aaa05-root-contact-native-1;204 protected rows/seven unrelated edits exact. No pending
 callback or owner. Public launchers remain lagoon-ripples1-1; no new package yet.
 
-**Next: natural ground transitions, then beach/jetty/camp detail.** Continue from RootContact01.
-The bulky-tree replacement and source/native root integration are done as working art passes;
-do not repeat old233-ray placement search, source repair or another generic root proof loop.
-Improve bare/abrupt ground under the canopy with believable sparse plants, soil/pebble transitions
-and grounded details at play distances. Then finish pale crescent beach and weathered jetty/camp,
-keeping navigable water/landing/taxi/berth envelopes and accepted cliffs intact. Use existing
-source/native assets first, integrated views and measured cost; proceed to current playable
-delivery. The complete NI-AAA reference match and user visual approval are still outstanding.
+Ground/beach supporting detail now continues in GroundDressing01 above; the current next action is jetty/camp and integrated delivery.
 
 **Previous AAA-05 source checkpoint / RootContact01, from verified d49f5ebc.**
 Native integration completed above; this section retains source evidence.

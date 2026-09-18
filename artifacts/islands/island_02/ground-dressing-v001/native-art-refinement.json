@@ -1,0 +1,10 @@
+{
+  "grass_clip": 0.28,
+  "grass_value": 0.75,
+  "grass_lod_distance_scale": 0.4,
+  "grass_beach_scale_multiplier": 3,
+  "grass_canopy_scale_multiplier": 2.4,
+  "stone_colour_noise": "struct N { float h(float3 p) {return frac(sin(dot(p,float3(127.1,311.7,74.7)))*43758.5453);} float n(float3 p){float3 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(lerp(h(i),h(i+float3(1,0,0)),f.x),lerp(h(i+float3(0,1,0)),h(i+float3(1,1,0)),f.x),f.y),lerp(lerp(h(i+float3(0,0,1)),h(i+float3(1,0,1)),f.x),lerp(h(i+float3(0,1,1)),h(i+1),f.x),f.y),f.z);}};N v;float a=v.n(P/5);float b=v.n(P/0.5);return float3(.40,.36,.28)*(.70+.3*a+.1*b);",
+  "requires_source_scale_sync": false,
+  "source_sync_proof": "sync-source-proof.json"
+}
