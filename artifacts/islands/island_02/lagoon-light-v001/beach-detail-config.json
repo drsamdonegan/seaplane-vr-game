@@ -1,0 +1,8 @@
+{
+  "reason": "The distant grid persists when broad sand variation is disabled, but is absent in the prior pre-gravel captures. Preserve the broad sand variation, replace the gravel mask's cell lattice with smooth irregular waves and match gravel's mean colour to surrounding sand.",
+  "mask_code": "float2 q=(P.xy-float2(234000,312000))*.01;float shift=18*sin(q.x*.43+sin(q.y*.29));float z=P.z+shift;float band=smoothstep(55,90,z)*(1-smoothstep(135,185,z));float field=.5+.20*sin(q.x*.65+sin(q.y*.31)*1.8)+.18*sin(q.y*.91+q.x*.27)+.12*sin(q.x*1.43-q.y*.57);float patches=smoothstep(.48,.77,field);return saturate(M*band*patches*.52);",
+  "colour_code": "float3 relative=B/float3(.2422812,.2086369,.1499598);float3 gravel=saturate(A*lerp(float3(1,1,1),relative,.65));return lerp(A,gravel,M);",
+  "source_gravel_linear_median": [0.2422811985,0.2086368948,0.1499598175],
+  "median_evidence": "artifacts/environment/beach-detail-v1/manifest.json",
+  "scope": "Colour and coverage only. Existing gravel normal, fine sand, wet transition and terrain geometry preserved. No added texture samples."
+}

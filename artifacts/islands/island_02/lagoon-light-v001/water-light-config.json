@@ -1,0 +1,6 @@
+{
+  "scope": "Redistribute local lagoon water-volume illumination between shadowed direct diffuse and approximate sky-fed in-scattering. Retain direct shadows, specular highlights, refraction, foam, physical WPO, opacity and all home-water formulas outside the local mask.",
+  "base_code": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float water=region*(1-saturate(F));return C*lerp(1,.60,water);",
+  "emission_code": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float volume=smoothstep(10,110,D.x)*(1-exp(-max(D.y,0)/2000));return E+C*.65*volume*region*(1-saturate(F));",
+  "retention": "Must be compared in actual sunlit and shaded waterline, arch, overhead and home views before saving a working map. Approximate art lighting, not a calibrated physical scattering solution."
+}

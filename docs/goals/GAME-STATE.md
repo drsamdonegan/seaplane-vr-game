@@ -27,7 +27,46 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Latest AAA-04/05/06 checkpoint / LagoonBeauty01, continuing verified46c69cab.**
+**Latest AAA-04/06 checkpoint / LagoonLight01, continuing verified c3e3308a.**
+Classification PROGRESS; NI-AAA ACTIVE. Accepted cliffs preserved under NI-D09.
+[Actual water/beach comparisons](../audits/new-island/2026-09-18-lagoon-light/README.md).
+**Resume map:** `/Game/SeaplaneVR/Islands/Island02/LagoonLight_V1Trial/L_Island02LagoonLight01`,571 actors.
+Map SHA `c2a918c0c40603bc2bedf8a2c478528424493ea896a413173c34938ec4d198a9`. Rollback LagoonBeauty01 exact.
+Study `artifacts/islands/island_02/lagoon-light-v001`;five new packages: water/beach parents,
+instances and working map. Topology011, all 822 plants and accepted rock slot 0 unchanged.
+
+One NO_SHADOWS control confirms direct shadows create the dark water boundary; baseline
+lighting restored. Retained local water illumination reduces contrast while retaining
+shadows, sun, specular, refraction, opacity, WPO/physical water and home formulas. Two added
+nodes, no texture samples. This is approximate art scattering, not calibrated light transport.
+Fresh canopy confirmed persistent beach grid. Disabling broad sand variation did not fix
+it; earlier pre-gravel views are clean. Retained beach restores macro variation and replaces
+the gravel mask lattice and mismatched average colour. Grid absent in refined/reopened
+canopy view, fine detail retained. No added samples. All materials compile without errors.
+Only three material bindings on sea/terrain sand change; full world and separate sun/light
+function/shadow property checks pass. No accepted cliff, tree placement or jetty edits.
+
+15 actual stills reviewed including 3 reopened views; saved camera passage 43 frames, 20/40
+visually inspected, all 43 exported losslessly with captured intervals. Sparse (~3fps)
+monoscopic art review, not smooth-video, played flight, stereo or performance acceptance.
+Save/reopen exact in PID13064; LagoonBeauty01 then canonical restored. Clean editor exit
+and empty owners/listeners verified. Close RPC disconnected on exit; no repeated close.
+Controls `gates/mcp/aaa04-lagoon-light-native-1` ; 160 protected prior/selector/unrelated rows
+exact. No C++/Blueprint change or pending callback. Public launchers remain lagoon-ripples1-1.
+
+**Next: trees — repair exposed bases and natural ground transitions.** Preserve accepted
+cliff geometry/material and the replacement canopy. root-handoff.json locates 233 inherited
+exposed bases / 338,601 samples by plant ID/prototype. These existing highest-ray measurements
+can hit overhangs; use local/inside-volume support checks before editing plant bases. The
+old 128,928-candidate placement search seated only 19/233: do not repeat it. Inspect actual
+root meshes, adapt plant bases to current terrain in versioned Blender source and check
+real close/aerial views. Preserve crowns, routes and collision; verify affected contacts.
+Then grounded beach/jetty/camp detail and integrated measured playable delivery. Do not
+repeat shadow isolation or another tiny water tint pass; retained shadow contrast is an
+improvement, not final water acceptance. Full NI-AAA and current package remain incomplete.
+
+**Previous AAA-04/05/06 checkpoint / LagoonBeauty01, continuing verified46c69cab.**
+Historical checkpoint; resume LagoonLight01 and its next action above.
 Classification: PROGRESS. NI-AAA ACTIVE. NI-D09 preserves the accepted cliffs and prioritizes
 trees, beach and water. All589 bulky trees were already replaced; all822plants remain.
 [Actual comparisons and motion](../audits/new-island/2026-09-18-lagoon-beauty/README.md).
