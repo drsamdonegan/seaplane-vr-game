@@ -27,7 +27,41 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-13 / water reflection controls, from verified0b5bfc1b.**
+**Current AAA-14 / LeafPolish01, from verifiedd0ca32f0.**
+NI-AAA ACTIVE; PROGRESS. [Current foliage/package review](../audits/new-island/2026-09-19-leaf-polish/README.md).
+Three island-specific texture copies preserve leaf mip coverage at .6665; ten copied
+material graphs change only texture references, no added samples/nodes.38leafbindings
+across21groups/all1,162plants updated. The .333 control thinned small plants and is rejected.
+Fuller shrub/crown coverage is retained; leaf-card lighting/noise and LOD cost remain open.
+Original foliage assets match HEAD. All tree meshes/placement/root/custom-data/LOD/shadows,
+accepted cliff geometry/material, ShoreFinish beach, water/atlas, lighting, jetty/home/
+controls preserved. Native584-actor comparison permits only the38leafbindings.
+
+Source remains shore-finish-v001/DriftwoodCove_ShoreFinish01.blend SHA90f27c6c....
+Mapbc3fa4f3cbf23c18de33a6372148931d16045e70f0880231c2f8e5dde6897cad saved25460,
+verified after fresh reopen17916 with all extra fields and13newpackages.
+BuiltData148e438f... exact. Read leaf-polish-v001/AUTHORING.md and saved-manifest.json.
+Both launchers now select **D:/SeaplaneVR-Builds/new-island-leaf-polish-2/archive/Windows**.
+Package receipt SHA2cd3a2997cef8f14f0f1bbb517635e2cfb27f68bb180882dd0e6a74a1ce48011;
+full source/cook/archive reverified. Build exit0,247.34sec; four packaged camera pairs/
+600-frame CSVs and normal startup contract pass. GPU medianscanopy11.2404/overhead11.3245/
+beach11.3285/shore6.6826ms. Mono1600x900D3D11SM5RTX3070 only; no flight/taxi/stereo90Hz pass.
+Shore diagnostic FrameTimep9533.609/max277.6231ms remains a pacing limitation.
+Four600-frame native-editor ABAB runs show pairedGPUdelta-.00475/+.03720ms, same822draws;
+21.72–21.84ms editor total is not a native90Hz pass. Two40-frame native camera sequences
+retained at captured timings, lossless pixel/duration verification; sampled motion review.
+
+Initial prepare API error recovered before scene edits. High-resolution motion hit50s
+watchdog and restored scene; lightweight nativeCaptureViewport runs succeeded. Queued
+fresh screenshot was lost on close; fresh verification passed, no screenshot claimed.
+Build1 preflight refused an exiting editor before launching a child; build2 succeeded.
+Transient generated-log lock cleared on bounded retry.280protectedfiles/sevenunrelated
+edits exact; onlymap/twoselectors authorized. Previous ShoreFinish source/map/archive kept.
+All editor/build/game owners and8000/9876listeners closed. Controlsaaa14-leaf-polish-
+native-1/reopen-1/package-1/package-2. Raw executed helpers, controls, native frames,
+package/runtime/CSV evidence retained and hash-verified. No final user visual approval.
+
+**Previous AAA-13 / water reflection controls, from verified0b5bfc1b.**
 NI-AAA ACTIVE; PROGRESS through new diagnostic evidence, **no production art change retained**.
 [Actual controls and fresh restoration](../audits/new-island/2026-09-19-water-reflection/README.md).
 Two material trials (broad low-slope ripples; filtered-variance roughness) rejected:
@@ -119,20 +153,21 @@ was replaced with explicit measurements. A duplicate status filename was rejecte
 locally before MCP. Clean editor exits disconnected transport; no retry was needed.
 Legacy beach-profile-v001 material-role study remains untouched and unretained.
 
-**Exact next action:** advance WP-03 foliage appearance/cost from the fresh aaa13 canopy
-view and material inspection, using current ShoreFinish source/map/package. Inspect leaf
-texture filtering/alpha coverage and measured LOD/shadow cost before choosing a change;
-preserve the approved replacement trees, varied wooded rim and root contacts. WP-01
-remains open: inspect actual rendered normal/depth fields and verify capture contribution
-before another water parameter trial. Do not repeat the two rejected material trials or
-the capture-height/exclusion controls; they do not prove the band cause. Preserve accepted
-cliffs, the clean sand transition, water-depth atlas, plants/camp/jetty contacts and routes.
-Do not repeat the resolved pale-triangle, scalloped-band, beach-normal or shelf studies.
-Historical water-arch-v001 studied a different close arch boundary; its result does not
-prove the cause of the current distant reflection. Inspect fresh current views first.
-INT-03 close barrel facets and natural shore detail remain secondary. Then demonstrate
-normal flight, offshore landing, arch taxi and jetty arrival in the current package;
-no repeated offscreen v35 observer. Full NI-AAA and user/stereo acceptance remain open.
+**Exact next action:** advance WP-03 canopy shading/LOD cost. Start from the retained LeafPolish map/materials.
+The first31-tree Crown_A group has LOD1/2/3 triangles130013/67088/29328 versus neighboring
+accepted cluster variants10122/8347/8347. Measure that group's contribution and author a
+bounded destination-specific far-LOD correction if it improves cost while preserving
+its accepted near tree, crown silhouette and root data. Compare close, aerial and moving
+transitions; do not globally lower foliage quality, remove trees or change root bounds.
+Leaf-card lighting/noise still needs a separate appearance pass. Alpha coverage is now
+retained at .6665; do not repeat the rejected .333 filtering control.
+WP-01 remains open: inspect actual rendered normal/depth fields and verify capture
+contribution before another water parameter trial. Do not repeat rejected ripple/roughness
+or capture-height/exclusion controls. Preserve accepted cliffs, ShoreFinish sand,
+water-depth atlas, plant/camp/jetty contacts and routes. INT-03 close barrel facets and
+natural shore detail remain secondary. Then demonstrate normal flight, offshore landing,
+arch taxi and jetty arrival in the current package; no repeated offscreen v35 observer.
+Full NI-AAA and user/stereo acceptance remain open.
 
 **Parent AAA-10 / BeachPolish01 — verified7811d106.** Retained normal smoothing,
 map1398ed52..., source3d910242..., original water treatment. The earlier archive

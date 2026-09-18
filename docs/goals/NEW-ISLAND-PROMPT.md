@@ -30,7 +30,7 @@ stray rock-material beach faces without changing geometry or normals. ShoreFinis
 material refines wet sand and removes the scalloped beach-slope band. It retains the
 BeachProfile02 submerged shelf/depth atlas, WaterPolish02 logic, all plants and accepted
 cliffs. Read shore-finish-v001/AUTHORING.md and saved-manifest.json. Blender source:
-DriftwoodCove_ShoreFinish01.blend. Both launchers select new-island-shore-finish-1
+DriftwoodCove_ShoreFinish01.blend. The preceding ShoreFinish package was verified
 after fresh reopen, full source/cook/archive verification and five packaged camera
 pairs/CSVs. Previous sources/builds remain. No final visual/headset/played approval.
 
@@ -41,15 +41,25 @@ capture-only isolation. The original584-actor scene,1,162plants, water/capture/l
 source/map/BuiltData and launcher selections were verified intact in fresh editor23640.
 Both editors closed. Read water-reflection-v001/AUTHORING.md and restoration.json.
 
-Next develop WP-03 foliage appearance/cost from the fresh aaa13 canopy image and21-group,
-22-material inspection. Inspect texture filtering/alpha coverage and LOD/shadow cost before
-choosing a change; preserve the approved replacement trees and root contacts. WP-01 remains
-open: verify rendered normal/depth fields and actual capture contribution before another
-water parameter trial. Do not repeat the rejected ripple/roughness or capture-height/
-exclusion controls. INT-03 close barrel facets remains. Preserve shore, atlas and contacts.
-Do not repeat the resolved pale-triangle, scalloped-band, beach-normal or shelf studies.
-The old water-arch-v001 close-boundary diagnostics do not establish the cause of the
-current distant reflection. Inspect fresh views of the current world before editing.
+AAA-14 retains LeafPolish01: three island-specific mask textures preserve mip coverage
+at .6665; ten copied materials and38leaf bindings across all21groups/1,162plants.
+Original tree geometry, colours/normals, LODs/shadows, roots, cliff, shore, water and lights
+remain exact. Read leaf-polish-v001/AUTHORING.md and saved-manifest.json. Current map
+bc3fa4f3..., BuiltData148e438f...; source still ShoreFinish01. Fresh editor17916 verifies
+all584actors, extra fields, assets and leaf graphs. Both launchers select new-island-leaf-polish-2 after full source/cook/archive,
+four packaged views/CSVs and normal startup verification; prior ShoreFinish archive remains. Close/overhead/beach views and40-frame
+baseline/candidate native camera sequences retained. Filtering improves coverage, not
+final foliage quality. The .333 control thinned small plants and is rejected.
+
+Next advance WP-03 canopy shading/LOD cost from LeafPolish. The first31-tree Crown_A group
+has much heavier far LODs than neighboring accepted cluster variants. Measure its cost,
+then make a bounded destination-specific far-LOD correction if worthwhile, preserving
+accepted near geometry, silhouette and root data. Inspect close/aerial/moving transitions.
+Do not remove trees, globally lower quality or reintroduce oversized root bounds.
+Leaf-card lighting/noise remains. WP-01 remains: verify rendered normal/depth fields and
+actual capture contribution before new water parameters. Do not repeat rejected ripple/
+roughness or capture-height/exclusion controls. INT-03 close barrel facets remains.
+Do not repeat resolved pale-triangle, scalloped-band, beach-normal or shelf studies.
 Then demonstrate ordinary flight, offshore landing, arch taxi and jetty arrival.
 Do not repeat the foreground-failed v35 observer unchanged offscreen. Keep NI-AAA active.
 
