@@ -1,0 +1,93 @@
+{
+  "result": "BOUNDED_EDITOR_AB_RECORDED",
+  "scope": "Fixed canopy camera, same running monoscopic editor. Ten seconds per phase after warmup; exclude first30 and final4 frames. No screenshots during profiling. Not a statistical equivalence study or packaged/VR acceptance.",
+  "phases": {
+    "baseline": {
+      "raw_frames": 705,
+      "measured_frames": 671,
+      "metrics": {
+        "FrameTime": {
+          "median": 14.0964,
+          "p95": 14.368300000000001
+        },
+        "GPUTime": {
+          "median": 14.0871,
+          "p95": 16.219450000000002
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0006
+        },
+        "GameThreadTime": {
+          "median": 4.5544,
+          "p95": 4.9109
+        },
+        "GPU/Basepass": {
+          "median": 4.9981,
+          "p95": 5.05905
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.0577,
+          "p95": 3.0925
+        },
+        "RHI/DrawCalls": {
+          "median": 673.0,
+          "p95": 673.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12166054.0,
+          "p95": 12166054.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1200.6602,
+          "p95": 1200.6602
+        }
+      },
+      "sha256": "cbf60730721cd9ab3dbc68f02255c7958be9e5c36879db719f97e7093bf8fd0f"
+    },
+    "root": {
+      "raw_frames": 632,
+      "measured_frames": 598,
+      "metrics": {
+        "FrameTime": {
+          "median": 15.792300000000001,
+          "p95": 16.057815
+        },
+        "GPUTime": {
+          "median": 15.772549999999999,
+          "p95": 17.913035
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005
+        },
+        "GameThreadTime": {
+          "median": 4.5769,
+          "p95": 5.01058
+        },
+        "GPU/Basepass": {
+          "median": 5.03395,
+          "p95": 5.08535
+        },
+        "GPU/ShadowDepths": {
+          "median": 3.09755,
+          "p95": 3.117
+        },
+        "RHI/DrawCalls": {
+          "median": 784.0,
+          "p95": 784.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12166054.0,
+          "p95": 12166054.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 1213.2227,
+          "p95": 1213.2227
+        }
+      },
+      "sha256": "8d5bc62129e4670138d939c7e5d945336d97e06e01efcba2e2a48f7b3fe75ebc"
+    }
+  },
+  "median_gpu_delta_ms": 1.6854499999999994
+}

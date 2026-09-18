@@ -12,6 +12,8 @@ def main(N,mode,run_id):
         sub='lagoon-beauty-v001';mode=mode.removeprefix('LAGOON_BEAUTY1_')
     elif mode.startswith('LAGOON_LIGHT1_'):
         sub='lagoon-light-v001';mode=mode.removeprefix('LAGOON_LIGHT1_')
+    elif mode.startswith('ROOT_CONTACT1_'):
+        sub='root-native-v001';mode=mode.removeprefix('ROOT_CONTACT1_')
     elif mode.startswith('LIMESTONE1_'):
         sub='limestone-v001';mode=mode.removeprefix('LIMESTONE1_')
     elif mode.startswith('SHORE_BLOCKS2_'):

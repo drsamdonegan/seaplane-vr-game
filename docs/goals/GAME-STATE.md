@@ -1,7 +1,7 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — AAA environment queue
 
-Updated 2026-09-18. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
+Updated 2026-09-19. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -27,7 +27,47 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Latest AAA-05 source checkpoint / RootContact01, from verified d49f5ebc.**
+**Latest AAA-05 native checkpoint / RootContact01, from verified a203d0d4.**
+Classification PROGRESS; NI-AAA ACTIVE. [Actual root/canopy comparison](../audits/new-island/2026-09-19-root-native/README.md).
+**Resume map:** `/Game/SeaplaneVR/Islands/Island02/RootContact_V1Trial/L_Island02RootContact01`,571 actors.
+Map SHA `72e292afba681edf77f101a50c04c23635f1f625e4a9008a9da59a1fdd3edf4b`. Seven new packages: six bark materials and map.
+Source root-contact-v001 unchanged; read root-native-v001/AUTHORING.md for exact integration.
+231 roots use the saved smooth source formula through two per-instance floats. All822 poses,
+21 original shared meshes and upper positions remain exact. Native readback covers all four
+LODs/all sections; leaves and branches are above the65cm cutoff and retain original materials.
+Cliffs accepted in NI-D09, current water/beach materials, jetty, aircraft and collision remain.
+
+Initial600cm WPO bounds changed HISM LOD selection and removed canopy; rejected. Final bounds
+derive from native vertices/instance scales (maximum displacement norm182.234cm), include2cm
+margin and compensate LOD distance. Only six bark shaders remain. Static WPO velocity writes
+disabled on these21 groups; re-enable if animated wind is later added. DEFAULT editor-property
+notification reconstructed BP components in a failed attempt; exact saved map restored, then
+NEVER notification plus render refresh retained. No Blueprint/C++ changes or component churn.
+
+Same-camera editor A/B: median GPU13.992ms baseline /14.107ms retained (+0.115ms;678/673 measured
+frames). Initial+1.685ms mostly came from99 unnecessary velocity draws, now zero. Final detailed
+GPU pass counters were unavailable/zero; global GPUTime/draw counts populated. This short
+desktop comparison is not packaged/VR/90Hz acceptance. Full goal performance remains open.
+
+Clear roots131/329, canopy and beach reviewed; root0 native camera is foliage-obstructed, not
+contact acceptance.40 actual moving canopy frames exported losslessly,20/39 inspected (~3fps,
+monoscopic art only). Motion predates only static-velocity optimization; final stills follow it.
+Final save/reopen in PID16684 verifies full world, custom data, LOD scales and velocity flags.
+LagoonLight01 then canonical restored; clean editor close and empty owners/listeners verified.
+Controls aaa05-root-contact-native-1;204 protected rows/seven unrelated edits exact. No pending
+callback or owner. Public launchers remain lagoon-ripples1-1; no new package yet.
+
+**Next: natural ground transitions, then beach/jetty/camp detail.** Continue from RootContact01.
+The bulky-tree replacement and source/native root integration are done as working art passes;
+do not repeat old233-ray placement search, source repair or another generic root proof loop.
+Improve bare/abrupt ground under the canopy with believable sparse plants, soil/pebble transitions
+and grounded details at play distances. Then finish pale crescent beach and weathered jetty/camp,
+keeping navigable water/landing/taxi/berth envelopes and accepted cliffs intact. Use existing
+source/native assets first, integrated views and measured cost; proceed to current playable
+delivery. The complete NI-AAA reference match and user visual approval are still outstanding.
+
+**Previous AAA-05 source checkpoint / RootContact01, from verified d49f5ebc.**
+Native integration completed above; this section retains source evidence.
 Classification PROGRESS; NI-AAA ACTIVE. [Source comparisons](../audits/new-island/2026-09-18-root-contact/README.md).
 Saved source `artifacts/islands/island_02/root-contact-v001/DriftwoodCove_RootContacts.blend`,
 SHA `9263c3ec44b0d84fd0141f2d94a9965f4cc3dd9c1b3fb962c53d7bf52b766119`.
@@ -48,18 +88,9 @@ Blender 5.2 modifier inputs use properties.inputs.<socket>.value; receipts retai
 diagnosed old-API and serialization errors. Source parent restored and PID 5960 closed;
 empty process/listener inventory confirmed. No pending callback or Unreal session.
 
-**Next: integrate these roots in Unreal, then ground/beach dressing.** Read root-contact-v001/
-AUTHORING.md. native-instance-map.json matches all 822 current HISM instances across 21
-groups, exact positions and <= 1.03e-6 basis error. Inspect live materials/custom data first.
-Prefer equivalent per-instance analytic deformation preserving shared geometry/LODs;
-verify normal handling, shadow/culling bounds, collision policy and all material sections.
-Review close roots plus canopy/water-level views and motion, measure cost, save/reopen.
-This source work is NOT native integration or final contact/AAA approval. Current native
-map remains LagoonLight01 below; all its assets, water/beach work and accepted cliffs are
-unchanged. Public package remains lagoon-ripples1-1. Controls aaa05-root-contact-source-1;
-165 protected rows and seven unrelated edits retained. No C++/Blueprint changes.
+**Native source handoff completed in RootContact01 above.** Source contact data remains authoritative.
 
-**Current native checkpoint / LagoonLight01, continuing verified c3e3308a.**
+**Previous native checkpoint / LagoonLight01, continuing verified c3e3308a.**
 Classification PROGRESS; NI-AAA ACTIVE. Accepted cliffs preserved under NI-D09.
 [Actual water/beach comparisons](../audits/new-island/2026-09-18-lagoon-light/README.md).
 **Resume map:** `/Game/SeaplaneVR/Islands/Island02/LagoonLight_V1Trial/L_Island02LagoonLight01`,571 actors.
