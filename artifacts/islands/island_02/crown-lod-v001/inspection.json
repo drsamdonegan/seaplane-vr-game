@@ -1,0 +1,30 @@
+{
+  "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_92",
+  "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.BP_VegHISM_C_92.HISM",
+  "mesh": "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/SM_Island02_Crown_A.SM_Island02_Crown_A",
+  "count": 31,
+  "triangles": [
+    258676,
+    130013,
+    67088,
+    29328
+  ],
+  "screens": [
+    1.0,
+    0.30000001192092896,
+    0.10000000149011612,
+    0.02500000037252903
+  ],
+  "materials": [
+    "/Game/SeaplaneVR/Islands/Island02/RootContact_V1Trial/M_Root01.M_Root01",
+    "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/M_Leaves01.M_Leaves01",
+    "/Game/SeaplaneVR/Islands/Island02/CrownPrototype_V2/M_Island02_ClusterBranches.M_Island02_ClusterBranches"
+  ],
+  "visible": true,
+  "api": {
+    "import_lod": "x.import_lod(base_static_mesh, lod_index, source_filename) -> int32\r\nImport or re-import a LOD into the specified base mesh. If the LOD do not exist it will import it and add it to the base static mesh. If the LOD already exist it will re-import the specified LOD.\r\n\r\nArgs:\r\n    base_static_mesh (StaticMesh): \r\n    lod_index (int32): \r\n    source_filename (str): \r\n\r\nReturns:\r\n    int32: the index of the LOD that was imported or re-imported. Will return INDEX_NONE if anything goes bad.",
+    "set_lod_from_static_mesh": "x.set_lod_from_static_mesh(destination_static_mesh, destination_lod_index, source_static_mesh, source_lod_index, reuse_existing_material_slots) -> int32\r\nAdds or create a LOD at DestinationLodIndex using the geometry from SourceStaticMesh SourceLodIndex\r\n\r\nArgs:\r\n    destination_static_mesh (StaticMesh): The static mesh to set the LOD in.\r\n    destination_lod_index (int32): The index of the LOD to set.\r\n    source_static_mesh (StaticMesh): The static mesh to get the LOD from.\r\n    source_lod_index (int32): The index of the LOD to get.\r\n    reuse_existing_material_slots (bool): If true, sections from SourceStaticMesh will be remapped to match the material slots of DestinationStaticMesh when they have the same material assigned. If false, all material slots of SourceStaticMesh will be appended in DestinationStaticMesh.\r\n\r\nReturns:\r\n    int32: The index of the LOD that was set. It can be different than DestinationLodIndex if it wasn't a valid index. A negative value indicates that the LOD was not set. See log for explanation.",
+    "set_lod_screen_sizes": "x.set_lod_screen_sizes(static_mesh, screen_sizes) -> bool\r\nSet LOD screen sizes.\r\n\r\nArgs:\r\n    static_mesh (StaticMesh): Mesh to process.\r\n    screen_sizes (Array[float]): Array of LOD screen sizes to set.\r\n\r\nReturns:\r\n    bool: A boolean indicating if setting the screen sizes was successful."
+  },
+  "bounds": "<Struct 'BoxSphereBounds' (0x00000289F31ECEE0) {origin: {x: 124.337409, y: -4.875730, z: 300.423553}, box_extent: {x: 272.423718, y: 259.548256, z: 301.813092}, sphere_radius: 482.359951}>"
+}

@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('LEAF_POLISH1_'):
+    if mode.startswith('CROWN_LOD1_'):
+        sub='crown-lod-v001';mode=mode.removeprefix('CROWN_LOD1_')
+    elif mode.startswith('LEAF_POLISH1_'):
         sub='leaf-polish-v001';mode=mode.removeprefix('LEAF_POLISH1_')
     elif mode.startswith('WATER_REFLECTION1_'):
         sub='water-reflection-v001';mode=mode.removeprefix('WATER_REFLECTION1_')

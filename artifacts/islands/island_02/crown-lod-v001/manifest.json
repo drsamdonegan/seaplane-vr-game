@@ -1,0 +1,116 @@
+{
+  "result": "CROWN_LOD1_SOURCE_SAVED_REOPENED",
+  "blend_sha256": "70cb1024bca40021aa288dd995951d727f253d9a8c15a03eb317b27814dc0181",
+  "source_sha256": "a93791d8b7a27574cb23a03e37a370948981e4ad23c1decf8d72640b1a210c71",
+  "author_sha256": "a0d595623e1d4ef81fdbb2d5b3e9616d0ef2576537b81977467128b09c80505d",
+  "atlas_plan_sha256": "4a535904c36d0dd7ce8c35dc1cdbec46a9988b1fba4dc8e996889ebe9b68376f",
+  "lods": [
+    {
+      "name": "SM_Island02_CrownLOD01",
+      "replaces": "SM_Veg_broadleaf_a_00",
+      "lod": 0,
+      "triangles": 258676,
+      "materials": [
+        "island_tree_02.001",
+        "IndividualLeaves",
+        "ClusterBranches",
+        "LeafClusters"
+      ],
+      "bounds_unreal_cm": [
+        [
+          -148.03630113601685,
+          -264.3739938735962,
+          -1.3395586982369423
+        ],
+        [
+          389.27173614501953,
+          252.53758430480957,
+          599.0859508514404
+        ]
+      ],
+      "wood_source_lod": 0,
+      "bough_cards": 0
+    },
+    {
+      "name": "SM_Island02_CrownLOD01_LOD1",
+      "replaces": "SM_Veg_broadleaf_a_00",
+      "lod": 1,
+      "triangles": 10122,
+      "materials": [
+        "island_tree_02.001",
+        "IndividualLeaves",
+        "ClusterBranches",
+        "LeafClusters"
+      ],
+      "bounds_unreal_cm": [
+        [
+          -141.84679985046387,
+          -266.6738271713257,
+          -1.3395586982369423
+        ],
+        [
+          389.41261768341064,
+          253.73108386993408,
+          599.0207195281982
+        ]
+      ],
+      "wood_source_lod": 2,
+      "bough_cards": 192
+    },
+    {
+      "name": "SM_Island02_CrownLOD01_LOD2",
+      "replaces": "SM_Veg_broadleaf_a_00",
+      "lod": 2,
+      "triangles": 8347,
+      "materials": [
+        "island_tree_02.001",
+        "IndividualLeaves",
+        "ClusterBranches",
+        "LeafClusters"
+      ],
+      "bounds_unreal_cm": [
+        [
+          -141.84679985046387,
+          -266.6738271713257,
+          -1.333858072757721
+        ],
+        [
+          389.41261768341064,
+          253.73108386993408,
+          599.0207195281982
+        ]
+      ],
+      "wood_source_lod": 3,
+      "bough_cards": 192
+    },
+    {
+      "name": "SM_Island02_CrownLOD01_LOD3",
+      "replaces": "SM_Veg_broadleaf_a_00",
+      "lod": 3,
+      "triangles": 8347,
+      "materials": [
+        "island_tree_02.001",
+        "IndividualLeaves",
+        "ClusterBranches",
+        "LeafClusters"
+      ],
+      "bounds_unreal_cm": [
+        [
+          -141.84679985046387,
+          -266.6738271713257,
+          -1.333858072757721
+        ],
+        [
+          389.41261768341064,
+          253.73108386993408,
+          599.0207195281982
+        ]
+      ],
+      "wood_source_lod": 3,
+      "bough_cards": 192
+    }
+  ],
+  "near_arrays_exact": true,
+  "whole_goal_accepted": false,
+  "scope": "Near mesh exact. Far wood comes from original source LOD2/3. Existing 192 projected bough cards inverse-fitted to original crown coordinates; same UV atlas, inverse-transpose normals. Tangent normal atlas is reused and requires native visual review. No scene placement or source master change."
+}

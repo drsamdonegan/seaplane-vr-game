@@ -41,27 +41,42 @@ capture-only isolation. The original584-actor scene,1,162plants, water/capture/l
 source/map/BuiltData and launcher selections were verified intact in fresh editor23640.
 Both editors closed. Read water-reflection-v001/AUTHORING.md and restoration.json.
 
-AAA-14 retains LeafPolish01: three island-specific mask textures preserve mip coverage
+AAA-14 retained LeafPolish01: three island-specific mask textures preserve mip coverage
 at .6665; ten copied materials and38leaf bindings across all21groups/1,162plants.
 Original tree geometry, colours/normals, LODs/shadows, roots, cliff, shore, water and lights
-remain exact. Read leaf-polish-v001/AUTHORING.md and saved-manifest.json. Current map
+remain exact. Read leaf-polish-v001/AUTHORING.md and saved-manifest.json. Previous map
 bc3fa4f3..., BuiltData148e438f...; source still ShoreFinish01. Fresh editor17916 verifies
-all584actors, extra fields, assets and leaf graphs. Both launchers select new-island-leaf-polish-2 after full source/cook/archive,
+all584actors, extra fields, assets and leaf graphs. At that checkpoint both launchers selected new-island-leaf-polish-2 after full source/cook/archive,
 four packaged views/CSVs and normal startup verification; prior ShoreFinish archive remains. Close/overhead/beach views and40-frame
 baseline/candidate native camera sequences retained. Filtering improves coverage, not
 final foliage quality. The .333 control thinned small plants and is rejected.
 
-Next advance WP-03 canopy shading/LOD cost from LeafPolish. The first31-tree Crown_A group
-has much heavier far LODs than neighboring accepted cluster variants. Measure its cost,
-then make a bounded destination-specific far-LOD correction if worthwhile, preserving
-accepted near geometry, silhouette and root data. Inspect close/aerial/moving transitions.
-Do not remove trees, globally lower quality or reintroduce oversized root bounds.
-Leaf-card lighting/noise remains. WP-01 remains: verify rendered normal/depth fields and
-actual capture contribution before new water parameters. Do not repeat rejected ripple/
-roughness or capture-height/exclusion controls. INT-03 close barrel facets remains.
-Do not repeat resolved pale-triangle, scalloped-band, beach-normal or shelf studies.
-Then demonstrate ordinary flight, offshore landing, arch taxi and jetty arrival.
-Do not repeat the foreground-failed v35 observer unchanged offscreen. Keep NI-AAA active.
+AAA-15 retains CrownLOD01 for the remaining31-tree Crown_A group. Near258676-triangle
+geometry/render attributes are exact; far LODs10122/8347/8347 use the existing source-derived
+bough method. All1,162placement hashes/root data and accepted world features are exact.
+Read crown-lod-v001/AUTHORING.md and saved-manifest.json. Current map1b549b61...,
+tree source70cb1024..., masterShoreFinish01 still90f27c6c..., BuiltData148e438f....
+Save14496/fresh21984 verified. Both launchers select new-island-crown-lod-1 after full
+source/cook/archive, three packaged views/CSVs and initial startup checks. Prior archive
+retained. Editor ABAB paired GPU savings.5213/.6879ms; no headset90Hz/played acceptance.
+Two40-frame native motion sequences retained. Preview refresh roundoff and first profiler
+cleanup error were discarded; final exact transform hashes and second cleanup passed.
+
+Next: progress WP-01 water appearance from the retained CrownLOD/LeafPolish
+world. Diagnose the unresolved flat arch band using actual rendered normal/depth fields
+and a verified capture-contribution isolation before another parameter trial. AAA-13
+already rejected broad ripples, variance roughness, no-refraction, black lit water,
+capture exclusion/height/brightness and sun-specular controls; do not repeat them.
+Then WP-03 leaf-card lighting/noise: compare the accepted near leaves with far bough
+shading at matched close/aerial/moving views. The first31-tree geometry/cost outlier is
+now resolved; do not redo its construction or remove trees. Preserve .6665 alpha coverage,
+all root data and accepted near geometry; no oversized root bounds/global quality cuts.
+Preserve approved cliffs, ShoreFinish sand, water-depth atlas, contacts and routes.
+INT-03 close barrel facets and natural shore detail remain secondary. Then demonstrate
+ordinary flight, offshore landing, arch taxi and jetty arrival in the current package.
+Do not repeat the foreground-failed v35 observer unchanged offscreen. NI-AAA and final
+user/stereo acceptance remain open. Do not repeat resolved pale-triangle, scalloped-band,
+beach-normal, shelf or alpha-filtering studies.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve

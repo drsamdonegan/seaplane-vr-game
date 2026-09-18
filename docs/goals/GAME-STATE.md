@@ -27,7 +27,42 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-14 / LeafPolish01, from verifiedd0ca32f0.**
+**Current AAA-15 / CrownLOD01, from verified4299b57f.**
+NI-AAA ACTIVE; PROGRESS. [Current crown/package review](../audits/new-island/2026-09-19-crown-lod/README.md).
+First31-tree Crown_A group now uses source-derived bough LODs10122/8347/8347 triangles
+instead of130013/67088/29328, preserving its258676-triangle near mesh exactly.
+Native near positions/normals/UV/material membership/collision arrays are byte-identical;
+far source/FBX/native correspondence passes (zero position error,<.367deg normal error).
+One group mesh binding plus one far-leaf material slot changed. All1,162plant placement
+hashes/custom root data, existing materials/LOD scales/shadows, accepted cliffs,
+ShoreFinish beach, water/atlas, lighting, jetty/home/controls remain exact.
+Sourcecrown-lod-v001/DriftwoodCove_CrownLOD01.blend SHA70cb1024... augments unchanged
+masterShoreFinish01 SHA90f27c6c.... NewmeshCrownLOD_V1Trial/SM_Island02_CrownLOD01
+SHA60837e7b.... Read crown-lod-v001/AUTHORING.md and saved-manifest.json.
+Map1b549b6180ace51e4c092e59b2d796035808ea9ab34bcea5e8f302a36d69c503 savedPID14496,
+fresh verified21984; BuiltData148e438f... exact. Native fresh image inspected.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-crown-lod-1/archive/Windows**.
+Package receipt SHAfe48686b0872f342c7dc6d05bc2a95bb13d5703111b712f1421a2b7b5a9401a4;
+source/cook/archive reverified. Three packaged camera pairs/600-frame CSVs and normal
+startup contract pass. GPU mediansms: canopy10.2805,
+overhead9.8601,whole9.0014.
+Mono1600x900D3D11SM5RTX3070 only; not flight/taxi/stereo/native90Hz acceptance.
+Four600-frame native-editor ABAB captures show pairedGPUdelta-.5213/-.6879ms,822draws.
+Two40-frame native camera sequences retained at captured timings with exact lossless
+pixels/durations; sampled motion review. Leaf-card lighting/noise remains unresolved.
+
+Initial restricted collector rejected unknown prototype before edits. Initial same-pose
+HISM refresh changed only1.3e-15 numeric roundtrip; preview discarded. First profiling
+cleanup failed on same-mesh returnFalse; corrected and preview discarded. Fresh14496
+baseline verified exact; final binding rewrites no transforms. Second ABAB restored all
+scene/camera/settings. Source inspection polygon label corrected; executed source kept.
+294protectedfiles/sevenunrelatededits exact; onlymap/twoselectors authorized.
+Previous LeafPolish source/map/archive retained. All editor/build/game owners and8000/
+9876listeners closed. Controlsaaa15-crown-lod-native-1/source-1/native-2/native-3/
+reopen-1/package-1; raw source/native/perf/build/runtime evidence retained and hash-verified.
+No final user visual approval. Original CrownPrototype and LeafPolish assets match parent.
+
+**Previous AAA-14 / LeafPolish01, from verifiedd0ca32f0.**
 NI-AAA ACTIVE; PROGRESS. [Current foliage/package review](../audits/new-island/2026-09-19-leaf-polish/README.md).
 Three island-specific texture copies preserve leaf mip coverage at .6665; ten copied
 material graphs change only texture references, no added samples/nodes.38leafbindings
@@ -153,21 +188,21 @@ was replaced with explicit measurements. A duplicate status filename was rejecte
 locally before MCP. Clean editor exits disconnected transport; no retry was needed.
 Legacy beach-profile-v001 material-role study remains untouched and unretained.
 
-**Exact next action:** advance WP-03 canopy shading/LOD cost. Start from the retained LeafPolish map/materials.
-The first31-tree Crown_A group has LOD1/2/3 triangles130013/67088/29328 versus neighboring
-accepted cluster variants10122/8347/8347. Measure that group's contribution and author a
-bounded destination-specific far-LOD correction if it improves cost while preserving
-its accepted near tree, crown silhouette and root data. Compare close, aerial and moving
-transitions; do not globally lower foliage quality, remove trees or change root bounds.
-Leaf-card lighting/noise still needs a separate appearance pass. Alpha coverage is now
-retained at .6665; do not repeat the rejected .333 filtering control.
-WP-01 remains open: inspect actual rendered normal/depth fields and verify capture
-contribution before another water parameter trial. Do not repeat rejected ripple/roughness
-or capture-height/exclusion controls. Preserve accepted cliffs, ShoreFinish sand,
-water-depth atlas, plant/camp/jetty contacts and routes. INT-03 close barrel facets and
-natural shore detail remain secondary. Then demonstrate normal flight, offshore landing,
-arch taxi and jetty arrival in the current package; no repeated offscreen v35 observer.
-Full NI-AAA and user/stereo acceptance remain open.
+**Exact next action:** progress WP-01 water appearance from the retained CrownLOD/LeafPolish
+world. Diagnose the unresolved flat arch band using actual rendered normal/depth fields
+and a verified capture-contribution isolation before another parameter trial. AAA-13
+already rejected broad ripples, variance roughness, no-refraction, black lit water,
+capture exclusion/height/brightness and sun-specular controls; do not repeat them.
+Then WP-03 leaf-card lighting/noise: compare the accepted near leaves with far bough
+shading at matched close/aerial/moving views. The first31-tree geometry/cost outlier is
+now resolved; do not redo its construction or remove trees. Preserve .6665 alpha coverage,
+all root data and accepted near geometry; no oversized root bounds/global quality cuts.
+Preserve approved cliffs, ShoreFinish sand, water-depth atlas, contacts and routes.
+INT-03 close barrel facets and natural shore detail remain secondary. Then demonstrate
+ordinary flight, offshore landing, arch taxi and jetty arrival in the current package.
+Do not repeat the foreground-failed v35 observer unchanged offscreen. NI-AAA and final
+user/stereo acceptance remain open. Do not repeat resolved pale-triangle, scalloped-band,
+beach-normal, shelf or alpha-filtering studies.
 
 **Parent AAA-10 / BeachPolish01 — verified7811d106.** Retained normal smoothing,
 map1398ed52..., source3d910242..., original water treatment. The earlier archive
