@@ -1,0 +1,53 @@
+{
+  "result": "BEACH_PROFILE2_OPTICAL_ATLAS_PREPARED",
+  "source_sha256": "a09a9a7b1c93ed268773eb9e866c6c9b38aae1bd1b7076e76ed8a061da601078",
+  "prior_atlas_image_sha256": "db185f9a711f17d3905b366f5f3c724fa8cf6e1f8adf4bbf95a0547c8dad988d",
+  "prior_atlas_arrays_sha256": "87c9b534a1b3cd1ca424a28911cf12e9e82bd51b07022f242de913601334db15",
+  "image_sha256": "df2bdece5d991009ff790fbe7d6dfa517a7cc02b64a678e29d6553b2acd6e084",
+  "arrays_sha256": "a8def01c02d020cbd98d51c59f2fe1a47292031587f31ad6f37a4e55401955d7",
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000.0,
+      -8000.0
+    ],
+    [
+      25000.0,
+      42000.0
+    ]
+  ],
+  "encoding": "linear R8 sqrt(depth_cm/5000)",
+  "filter_sigma_pixels": 0.75,
+  "raster": [
+    {
+      "name": "before",
+      "rasterized_triangles": 41506
+    },
+    {
+      "name": "after",
+      "rasterized_triangles": 41506
+    }
+  ],
+  "changed_geometry_pixels": 3818,
+  "changed_encoded_pixels": 3517,
+  "changed_encoded_bounds_local_m": [
+    [
+      -47.119140625,
+      195.634765625
+    ],
+    [
+      45.166015625,
+      235.673828125
+    ]
+  ],
+  "newly_dry_samples": 59,
+  "old_atlas_vs_current_bed_error_cm_quantiles": [
+    6.6781637997337384e-09,
+    0.0001480918223393246,
+    0.0004605288597076651,
+    1531.4436144168963,
+    1810.601955540894
+  ],
+  "elapsed": 5.187999999965541,
+  "scope": "Only actual regrade pixels replaced in retained local atlas, then inherited finite filter. Surface cast ceiling Z5 excludes cliff roofs; newly dry shore encodes zero depth. All other raw atlas pixels exact. Home atlas, waves and physics untouched; native binding/review remain."
+}

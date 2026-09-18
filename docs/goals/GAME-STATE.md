@@ -27,60 +27,65 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-10 / BeachPolish01 — from verified37df165d.** NI-AAA ACTIVE; PROGRESS.
-[Current beach/package review](../audits/new-island/2026-09-19-beach-polish/README.md).
-Beach-only normal smoothing removes the angular shading beside the jetty. Every
-vertex/triangle/material/UV is preserved; native rock/ground normals are exact.
-The physical steep shore bank and isolated pale sand triangle remain open.
-All1,162 plants, water, lights, camp, jetty and other actor/component fields are exact.
-No C++/Blueprint/control changes. Static routes/depth probes PASS, not played arrival.
+**Current AAA-11 / BeachProfile02 — from verified7811d106.** NI-AAA ACTIVE; PROGRESS.
+[Current shelf/package review](../audits/new-island/2026-09-19-beach-profile/README.md).
+Gentler submerged sand shelf and coherent local water-depth atlas retained after
+three matched native pairs, fresh reopen and seven packaged camera pairs/CSVs.
+Accepted cliffs/materials, all 1,162 plants, lighting, camp, jetty motion, home and
+controls preserved. Pale sand triangle, natural wet-shore detail, distant arch
+reflection, leaf-card appearance/cost and close barrel facets remain open.
 
-Current source: beach-polish-v001/DriftwoodCove_BeachPolish.blend,
-SHA3d910242afd728a59340abe3aabd75f9feb82004a210b8c53d6b94a3ce87c6f8,
-saved/reopened6,448 objects. Original CoveIntegration source retained unchanged.
-Sand/seabed normals previously inherited an8-degree cliff clamp;29,299 eligible
-faces considered,13,778 corners change>0.1degree, max35-degree normal/face deviation.
-All2,985,174 native triangle positions/UVs exact; source normal quantization<0.390degree.
-3,135 shore casts/11sections retained. Read AUTHORING.md before reshaping the beach.
+Packaged shaded sand also shows a faint scalloped band; diagnose with the dry-sand
+triangle instead of claiming finished natural shore detail.
 
-Native authority: beach-polish-v001/saved-manifest.json; canonical Journey map
-1398ed52c13075b857f70f06cbb7751453a4333ab4ad1dc64df4d120c15c08fe.
-BuiltData remains148e438ff455bf0e38e27abe7cba44cdf4364ba0e2d22675b210fd6b03b11589.
-Native mesh BeachPolish_V1Trial/SM_Island02_BeachPolish01 SHA13eff376...;
-four original accepted slot materials. Only one terrain binding changed.
-Same-path save21244 and fresh20752 reopen verified the full584-actor scene and
-light/beach/HISM custom-data/LOD/velocity fields. Five new versioned assets saved.
-Prior map rollback JourneyBeforeBeachPolish.umap.rollback SHA349adbd4... retained.
+Source beach-profile-v002/DriftwoodCove_BeachProfile02.blend SHA
+a09a9a7b1c93ed268773eb9e866c6c9b38aae1bd1b7076e76ed8a061da601078. Saved/reopened6,448 objects; original BeachPolish source retained.
+2,016 submerged vertices raised<=1.065m,4,498 faces affected,5,656 beach normal faces.
+Dry/deep/rock/ground vertices, other normals, topology/UV/materials and6,447 other
+objects exact. Do NOT claim all boundary surfaces exact: actual near-dry lift
+<=0.1121m/deep boundary<=0.2425m; waterline edge-point-cloud bound0.659m.
+26,145 paired BVH samples/3,135 section rays, no source prop overlap at changed dry edge.
+Main route and berth through Y220 exact/minimum 6.543m; widerX+-8/Y195..226 depth
+>=3.902m, maxbedlift0.1573m; deck-width footprint depth>=5.815m. Jetty unchanged.
+Read AUTHORING.md and survey/atlas manifests before further geometry work.
+Local atlas replaces 3,818 actual deformation pixels;3,517 encoded texels differ after
+filter,59 newly dry samples encode0. Only this texture changes in copied WaterPolish02.
 
-Both existing local PSVR2 launchers select:
-**D:/SeaplaneVR-Builds/new-island-beach-polish-1/archive/Windows**.
-Package receipt SHA`83c2f4548658f83ecc1ffe6c31cd44a50c14d9cb6869ed5597d55c90fe00db1c`. Native build exit0; current source/cook/IoStore/
-stage/archive reverified after runtime review. runtime-beach-polish-review-1:
-seven camera pairs/seven600-frame CSVs, poses/resolution verified, native exit0;
-normal initial explorer/aircraft/ramp-state contract PASS. Monoscopic1600x900
-D3D11/SM5 RTX3070 GPU median range6.1522–11.3982ms.
-Four matched editor pairs and fresh-reopened camp reviewed. ABAB editor camp GPU
-11.6561/11.74325/11.6664/11.6854ms; paired+0.08715/+0.019ms,661median draws.
-No statistical-equivalence, played-flight, stereo or native90Hz claim.
+Native authority: beach-profile-v002/saved-manifest.json. Map SHA
+e893439dc5d8a76d42daf7e80b24752a3a3614e640686e535880e7807e75203c; BuiltData148e438f... unchanged.8 versioned BeachProfile_V2Trial assets,
+only terrain and destination optical-water bindings changed. Native2,985,174triangles
+match source exactly; protected native rock/ground positions/normals/UVs exact.
+1,325 complex collision casts maxerror0.000061m; static full-world routes/depths PASS.
+Saved by process 24908 and fresh process 21700 full 584 actor scene/extras PASS, then clean close.
+Four alternating600-frame editor GPU 11.6208/11.69075/11.6204/11.65415 ms,664 draws.
 
-All owners/callbacks closed; no8000/9876 listeners. Controls
-aaa10-beach-polish-source-1/native-1/reopen-1/package-1; raw evidence aaa10-beach1-*.
-265 protected files and seven unrelated tracked edits exact; two authorized local
-launcher paths changed. The close HTTP disconnects followed successful native exit;
-an early reopen list request preceded server readiness, then fresh list/describe passed.
-Prior water-polish/reflections/integrated archives retained. Raw bytes verified in audit ZIP.
+Both local PSVR2 launchers select **D:/SeaplaneVR-Builds/new-island-beach-profile-2/archive/Windows**.
+Package receipt SHA`4106bce0fd0078ec3150e828c3d8c24292db6b7fa5d567fbd61c8c2e8f060d72`. Native build/runtime exit0; source/cook/IoStore/archive
+reverified after seven paired camera views/600-frame CSVs. Native poses/resolution
+verified; initial explorer/aircraft/ramp contract PASS. GPU medians6.1506–11.4053 ms,
+1600x900monoD3D11/SM5RTX3070. Not played flight/taxi, stereo or native90Hz acceptance.
+271 protected inputs and seven unrelated edits exact; authorized map/two selectors
+changed. Prior map/source/builds retained. All owners/callbacks/listeners closed.
+Controls aaa11-beach-profile-source-1/native-1/reopen-1/package-1; aaa11-beach2-* raw
+evidence archived and hash-verified. Initial boundary-surface assertion failed and
+was replaced with explicit measurements. A duplicate status filename was rejected
+locally before MCP. Clean editor exits disconnected transport; no retry was needed.
+Legacy beach-profile-v001 material-role study remains untouched and unretained.
 
-**Exact next action:** review the current packaged visuals with the user. WP-02 now means
-the physical steep sand bank, isolated pale triangle and natural wet-shore/underwater
-detail; the inherited faceted-normal defect is addressed. Inspect measured shore sections
-before changing geometry. Beach slots1/3 belong to BeachPolish01 in source object
-SM_Island02_Continuous69 / native Island02_Continuous69_Diagnostic. Preserve all accepted
-cliff/ground vertices and normals, plant/camp/jetty contacts and route depths. Do not
-replace the cliff to repair the beach or repeat the completed normal study.
-WP-01 flat distant arch reflection/sea-to-lagoon transition, WP-03 leaf-card appearance
-and measured basepass/shadow cost, INT-03 close barrel facets remain. Then demonstrate
-normal flight, offshore landing, arch taxi and jetty arrival. Do not repeat the failed
-offscreen v35 foreground observer unchanged. Full NI-AAA and user/stereo acceptance open.
+**Exact next action:** inspect the isolated pale dry-sand triangle in fresh actual
+Unreal shore_detail view and identify whether its source normals/material/shadow
+cause it; do not regrade or replace the accepted cliffs. Then develop natural wet
+sand/underwater shore detail and WP-01 distant arch reflection. WP-03 foliage cards
+and measured cost, INT-03 close barrel facets remain. Do not repeat the completed
+beach-normal/shelf comparisons. Preserve current source/atlas coherence, plant/camp/
+jetty contacts and routes. Demonstrate normal flight, offshore landing, arch taxi
+and jetty arrival later in the current package; no repeated offscreen v35 observer.
+Full NI-AAA and user/stereo acceptance remain open.
+
+**Parent AAA-10 / BeachPolish01 — verified7811d106.** Retained normal smoothing,
+map1398ed52..., source3d910242..., original water treatment. The earlier archive
+new-island-beach-polish-1 and full receipts remain in the
+[beach-polish audit](../audits/new-island/2026-09-19-beach-polish/README.md).
 
 **Parent AAA-09 / WaterPolish02 — verified37df165d.** Saved local water treatment,
 fresh native reopen, eight packaged views/CSVs and both former launcher updates passed.

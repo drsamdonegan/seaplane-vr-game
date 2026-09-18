@@ -1,0 +1,110 @@
+{
+  "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146",
+  "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146.StaticMeshComponent0",
+  "component_record": {
+    "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_146",
+    "class": "/Script/Engine.StaticMeshComponent",
+    "tags": [],
+    "relative_transform": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      20000.0,
+      20000.0,
+      1.0
+    ],
+    "world_transform": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      20000.0,
+      20000.0,
+      1.0
+    ],
+    "attach_parent": null,
+    "attach_socket": "None",
+    "mobility": "<ComponentMobility.MOVABLE: 2>",
+    "visible": true,
+    "hidden_in_game": false,
+    "render_in_main_pass": true,
+    "cast_shadow": false,
+    "simulating_physics": false,
+    "collision_enabled": "<CollisionEnabled.NO_COLLISION: 0>",
+    "collision_profile": "NoCollision",
+    "collision_object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+    "registered": null,
+    "collision_responses": "(ResponseArray=((Channel=\"Visibility\",Response=ECR_Ignore),(Channel=\"Camera\",Response=ECR_Ignore)))",
+    "materials": [
+      "/Game/SeaplaneVR/Islands/Island02/WaterPolish_V1Trial/MI_WaterPolish02.MI_WaterPolish02"
+    ],
+    "observable_render_eligible": true,
+    "mesh": "/Engine/BasicShapes/Plane.Plane",
+    "override_materials": [
+      "/Game/SeaplaneVR/Islands/Island02/WaterPolish_V1Trial/MI_WaterPolish02.MI_WaterPolish02"
+    ]
+  },
+  "parent": "/Game/SeaplaneVR/Islands/Island02/WaterPolish_V1Trial/M_WaterPolish02.M_WaterPolish02",
+  "material": "/Game/SeaplaneVR/Islands/Island02/WaterPolish_V1Trial/MI_WaterPolish02.MI_WaterPolish02",
+  "texture": "/Game/SeaplaneVR/Islands/Island02/ShoreFoot_V4Trial/T_ShoreFoot_Bathymetry.T_ShoreFoot_Bathymetry",
+  "graph_signature": "405c28500212b4db0698e4f34d38e1164c049eae3883fe1dd3f4b9215f5ca003",
+  "parameters": {
+    "scalar": {
+      "OpacityFlat": 0.4399999976158142,
+      "OpacityEdge": 0.9399999976158142,
+      "WaveATiling": 880.0,
+      "WaveBTiling": 3300.0,
+      "WaveCTiling": 14000.0,
+      "SparkleAmount": 0.550000011920929,
+      "WaveStrength": 1.25,
+      "WaterRough": 0.07500000298023224,
+      "WaterSpec": 0.2199999988079071
+    },
+    "vector": {
+      "WaterColor": [
+        0.003000000026077032,
+        0.01600000075995922,
+        0.041999999433755875,
+        1.0
+      ],
+      "ShallowColour": [
+        0.004000000189989805,
+        0.08500000089406967,
+        0.06499999761581421,
+        1.0
+      ],
+      "DeepColour": [
+        0.001500000013038516,
+        0.012000000104308128,
+        0.03500000014901161,
+        1.0
+      ]
+    },
+    "texture": {
+      "WaveA": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveB": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveC": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal"
+    }
+  },
+  "texture_settings": {
+    "srgb": false,
+    "compression_settings": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+    "address_x": "<TextureAddress.TA_CLAMP: 1>",
+    "address_y": "<TextureAddress.TA_CLAMP: 1>",
+    "virtual_texture_streaming": false,
+    "filter": "<TextureFilter.TF_DEFAULT: 3>",
+    "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+    "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>"
+  },
+  "size": [
+    1024,
+    1024
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "result": "BEACH_PROFILE2_READ_ONLY_PROPOSAL",
+  "source_sha256": "3d910242afd728a59340abe3aabd75f9feb82004a210b8c53d6b94a3ce87c6f8",
+  "configuration": {
+    "intent": "Create a gently shelving upper sand beach by regrading only submerged sand/seabed at the rear cove. Keep dry ground and depths at or below five metres exact; retain accepted rock/ground vertices and normals, UVs, plants, camp, jetty and route envelopes.",
+    "source_sha256": "3d910242afd728a59340abe3aabd75f9feb82004a210b8c53d6b94a3ce87c6f8",
+    "material_slots": [
+      1,
+      3
+    ],
+    "near_surface_slope_ratio": 0.22,
+    "deep_fixed_m": 5.0,
+    "full_x_m": 42.0,
+    "outer_x_m": 62.0,
+    "full_y_m": 208.0,
+    "outer_y_m": 195.0,
+    "maximum_y_m": 260.0,
+    "protected_vertex_distance_m": [
+      1.5,
+      5.0
+    ],
+    "normal_cap_degrees": 35.0,
+    "target_mesh": "SM_Island02_BeachProfile02",
+    "target_blend": "DriftwoodCove_BeachProfile02.blend"
+  },
+  "changed_vertices": 2016,
+  "affected_faces": 4498,
+  "maximum_lift_m": 1.0648252964019775,
+  "mean_lift_m": 0.4738709628582001,
+  "changed_bounds_blender_m": [
+    [
+      -48.26748275756836,
+      -234.34994506835938,
+      -4.99882173538208
+    ],
+    [
+      45.76478958129883,
+      -195.1248321533203,
+      -0.0019129179418087006
+    ]
+  ],
+  "all_xy_exact": true,
+  "all_dry_vertices_exact": true,
+  "all_deep_vertices_exact": true,
+  "all_rock_ground_vertices_exact": true,
+  "all_affected_faces_keep_orientation": true,
+  "waterline_vertex_cloud_bidirectional_max_distance_m": 0.6589645038268078,
+  "shore_points_before": 1426,
+  "shore_points_after": 1426,
+  "proposal_sha256": "e332bce5b58b5fa1bdc15732b4423b7fc10ad9cf470f97ca4a31fdd1f46ef27a",
+  "native_accepted": false,
+  "scope": "Numerical proposal only; Blender author/save/reopen, dense surface/profile and contact checks, native fidelity and actual art review remain."
+}
