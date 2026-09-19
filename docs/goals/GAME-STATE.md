@@ -27,7 +27,42 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-35 / water continuity investigation, from verified52ea87e7.**
+**Current AAA-36 / WeatheredStones01, from verified d058ca06.**
+AAA-35 classified diagnostic PROGRESS; this pass retained art PROGRESS. NI-AAA ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-20-weathered-stones/README.md).
+599 submerged stones retain exact placements, materials and NoCollision; only four
+mesh bindings differ across all 593 actors. Four local smoothing passes and smooth normals
+remove harsh layered edges, retaining 572 triangles per prototype. All 1,162 plants exact.
+Source WeatheredStones01 saved/reopened by Blender 17688, SHA baee5031a31f98707f97eb21abb4110718678dcce4764d78992bf5973d67bf68.
+7,910 other source objects exact; 172,512 stone vertices contact/submergence checked.
+Native source positions/topology exact; maximum packed-normal error 0.35412 degrees.
+Six matched close/shelf/beach images and 3/21/40 of 43 motion frames inspected; whole motion
+sequence not certified. Uniform gravel, some dark stone contrast and arch band remain.
+
+Author 412 and fresh 16276 verify/save/reopen/close. Map 13388cacba97b75a54e1e15251e90eec79f0b7633e3c9e9ce13e2db7a06b87ee.
+BuiltData 148e438f... exact; previous sources, tree derivatives and native assets retained.
+Stage weathered-stones-v001; native WeatheredStones_V1Trial; read AUTHORING.md.
+BuildCookRun 253.97 s succeeds. Complete source/cook/archive and startup checks pass;
+both launchers select **D:/SeaplaneVR-Builds/new-island-weathered-stones-2/archive/Windows**.
+Package SHAcff2d41f29f9565ee9c3f6b75ac14c24a29d10b643a2cccdd8e4ebc3985d1544. TwigContinuity archive retained.
+Packaged 600-frame mono GPU medians: stone_close 5.2449 ms,
+reef_close 5.6474 ms, beach_to_water 10.8759 ms.
+Three package images actually viewed. No controlled timing comparison, played or stereo
+approval. Prior close foliage 12.1262 ms remains an open performance issue.
+153 protected hashes and seven unrelated edits exact; no live GPU owners/listeners.
+Evidence 185 raw entries, 12 actually viewed images. Source/failed launches/restoration
+receipts retained. First package 1 caught editor shutdown; its retry rejected the existing
+failed run. Build 2 is independent. Scoped commit verification follows in
+gates/mcp/aaa36-weathered-stones-checkpoint/checkpoint-head-verified.json.
+
+**Next:** improve uniform gravel/sediment transitions around the now-weathered stones.
+Inspect current Pattern03 branches (shore-pattern-v001/config3.json) against reference
+shallows; compare one bounded sediment treatment in close/shelf/beach views. Preserve
+current WeatheredStones source/meshes, ShelfFairing terrain, TwigContinuity foliage,
+accepted cliffs/jetty, original water and home. Do not repeat stone rounding or rejected
+AAA-35 water controls. Fine foliage/LOD, arch reflection and integrated user review remain.
+
+**Previous AAA-35 / water continuity investigation, from verified52ea87e7.**
 Previous AAA-34 PROGRESS. This pass: diagnostic PROGRESS, **no production art change**.
 NI-AAA remains ACTIVE. Read water-continuity-v001/AUTHORING.md and
 [native comparisons/restoration](../audits/new-island/2026-09-20-water-continuity/README.md).

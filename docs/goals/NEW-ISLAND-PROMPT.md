@@ -2,23 +2,19 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Latest completed investigation: **AAA-35 water continuity**, with no production art change.
-Read water-continuity-v001/AUTHORING.md and the current GAME-STATE block. All trials
-were rejected after native/fixed-time comparisons; original editor9896 and fresh24532
-verify exact restoration and close. Diagnostic fog/transmission evidence does NOT resolve
-the production arch reflection. Do not repeat these controls. Next: angular shoreline
-stones/uniform gravel; inspect the latest source/native state, author one bounded
-rounded/weathered stone prototype, and compare close/beach views before rollout.
+Current delivered checkpoint: **AAA-36 WeatheredStones01**, layered over TwigContinuity01,
+ShelfFairing01, StoneDepth01 and FoliageNormals01. Read GAME-STATE and
+`artifacts/islands/island_02/weathered-stones-v001/AUTHORING.md`. The four shared reef
+meshes now have rounded edges and smooth shading; all599placements remain exact.
+Saved/reopened source/native map13388cac... and new-island-weathered-stones-2 package
+are verified. Both launchers select that archive; previous versions remain available.
 
-Current delivered checkpoint remains **AAA-34 TwigContinuity01**, over ShelfFairing01,
-StoneDepth01 and FoliageNormals01. Read the first GAME-STATE block and
-`artifacts/islands/island_02/twig-continuity-v001/AUTHORING.md`. All18 mature prototypes
-now remove only isolated leaf-free twig fragments, preserving canopy coverage and all
-plant positions. Map391f9adf... saved/fresh-reopened; current package
-new-island-twig-continuity-1 verified and selected in both launchers. Prior package/source
-remain. Preserve accepted cliffs and the latest tree/beach/shelf/water passes.
-Do not recreate existing destinations or repeat unchanged historical controls. Goal ACTIVE;
-remaining foliage/shoreline defects and final played/headset/user review are in GAME-STATE.
+Next: improve the uniform gravel/sediment transitions using current Pattern03 material
+branches. Preserve accepted cliffs, all current tree replacements, WeatheredStones and
+ShelfFairing shore geometry, water, jetty and home island. Do not redo completed stone
+rounding or tree replacement. AAA-35 water controls were rejected and exactly restored;
+its diagnostic fog/transmission evidence is not a production arch-reflection fix.
+Goal ACTIVE. Current limitations, evidence, ownership and exact queue are in GAME-STATE.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND
