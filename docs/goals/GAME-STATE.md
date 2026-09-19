@@ -27,7 +27,43 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-30 / ReefClusters01, from verified 1e6e7ef2.**
+**Current AAA-31 / FoliageNormals01, from verified c5700abc.**
+Previous AAA-30 classified PROGRESS; NI-AAA remains ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-19-foliage-normals/README.md).
+Ten copied leaf materials blend crown ellipsoid normals with the original leaf normals.
+Coherent crown relief improves aerial and close canopy views; fine twigs/leaf edges remain open.
+Only39leaf bindings across21groups/1,162plants and1dependent sea binding change in593actors.
+All geometry/LODs/placements/roots, accepted cliffs, ShorePattern03,599reef stones,1,855pebbles,
+4,889grass, jetty, home and controls intact. No C++/Blueprint/source-geometry changes.
+Offline Reflection10 updated; temporary capture removed; water graph/parameters otherwise exact.
+
+H=foliage-normals-v001; native FoliageNormals_V1Trial; read AUTHORING.md.
+Source still ReefClusters01 SHA5a7d46a7...; tree CrownLOD01 SHA70cb1024...;
+BuiltData148e438f... unchanged. Save23712/fresh19748 plus output-audit24936 verified and closed.
+Map 4c5f6026685922ef4c3b761a0cbe7ff952650af598483ee4b729a093bdb8bca9.
+Prepared graph signatures and coordinate settings verified after fresh reopen. Initial invalid
+Transform pin was inspected and the unreferenced partial recovered; final10copies compile.
+Distinct crown field hypothesis, not repetition of the five rejected backface-only trials.
+Matched aerial/leaf/canopy/bowl views and43frame before/after native motion retained;
+only3/21/40 samples inspected per sequence. Lossless candidate export 13.125s.
+Same-camera600frame editor ABAB GPU21.55365/22.21110/21.85560/22.27855ms
+(before/new/before/new),825draws; mean cost+0.5402ms/+2.49percent. Retained for visual improvement;
+optimization OPEN, not90Hz or headset acceptance. Packaged1600x900/600frame GPU: leaf_close 12.1385 ms, canopy_detail 10.6814 ms, whole_island 9.2795 ms, bowl_waterline 8.8479 ms.
+No flown arrival/headset/final AAA acceptance; sparse camera samples only inspected.
+
+Both launchers select **D:/SeaplaneVR-Builds/new-island-foliage-normals-1/archive/Windows**.
+Prior ReefClusters archive preserved; full source/cook/archive/startup/dry-run checks pass.
+Package SHA 8793405a8ffacfacd1382f42b14f612b7e9106111ba851923707cdbb46ee16bb.
+116 protected hashes and seven unrelated edits exact.
+No live GPU owners/listeners. Evidence 325raw entries /105images /
+24actually inspected. Scope commit to be verified separately.
+Next: shore integration, diagnose the visible shelf transition and overly bright stone tops
+from waterline/jetty/moving views before a bounded copied source/material change. Preserve
+taxi/turn depth and accepted dry beach/cliffs. Then diagnose twig/LOD continuity from source
+and projected size; avoid tiny pigment cycles or rejected arch-water controls. Arch band
+cause remains unproven. Integrated played/headset/user review remains for final acceptance.
+
+**Previous AAA-30 / ReefClusters01, from verified 1e6e7ef2.**
 Previous AAA-29 classified PROGRESS; NI-AAA remains ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-19-reef-clusters/README.md).
 599 fractured submerged limestone pieces in 20 irregular clusters replace 124 rounded proxies:

@@ -2089,5 +2089,13 @@ artifacts/islands/island_02/reef-clusters-v001/*.rollback filter=lfs diff=lfs me
 docs/audits/new-island/2026-09-19-reef-clusters/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-reef-clusters/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-reef-clusters/*.zip filter=lfs diff=lfs merge=lfs -text
+# Crown ellipsoid normals and native/package review.
+artifacts/islands/island_02/foliage-normals-v001/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-19-foliage-normals/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/foliage-normals-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/foliage-normals-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-19-foliage-normals/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-19-foliage-normals/*.webp filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-19-foliage-normals/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

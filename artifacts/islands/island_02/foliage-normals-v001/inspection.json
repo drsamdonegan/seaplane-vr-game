@@ -1,0 +1,26 @@
+{
+  "pid": 23712,
+  "actors": 593,
+  "groups": 21,
+  "materials": 10,
+  "api": {
+    "transform": "Material Expression Transform\r\n\r\n**C++ Source:**\r\n\r\n- **Module**: Engine\r\n- **File**: MaterialExpressionTransform.h\r\n\r\n**Editor Properties:** (see get_editor_property/set_editor_property)\r\n\r\n- ``desc`` (str):  [Read-Write] A description that level designers can add (shows in the material editor UI).\r\n- ``material_expression_editor_x`` (int32):  [Read-Write]\r\n- ``material_expression_editor_y`` (int32):  [Read-Write]\r\n- ``transform_source_type`` (MaterialVectorCoordTransformSource):  [Read-Write] Source coordinate space of the FVector\r\n- ``transform_type`` (MaterialVectorCoordTransform):  [Read-Write] Destination coordinate space of the FVector",
+    "source_enum": [
+      "TRANSFORMSOURCE_CAMERA",
+      "TRANSFORMSOURCE_INSTANCE",
+      "TRANSFORMSOURCE_LOCAL",
+      "TRANSFORMSOURCE_TANGENT",
+      "TRANSFORMSOURCE_VIEW",
+      "TRANSFORMSOURCE_WORLD"
+    ],
+    "dest_enum": [
+      "TRANSFORM_CAMERA",
+      "TRANSFORM_INSTANCE",
+      "TRANSFORM_LOCAL",
+      "TRANSFORM_TANGENT",
+      "TRANSFORM_VIEW",
+      "TRANSFORM_WORLD"
+    ],
+    "preskinned": "Material Expression Pre Skinned Position\r\n\r\n**C++ Source:**\r\n\r\n- **Module**: Engine\r\n- **File**: MaterialExpressionPreSkinnedPosition.h\r\n\r\n**Editor Properties:** (see get_editor_property/set_editor_property)\r\n\r\n- ``desc`` (str):  [Read-Write] A description that level designers can add (shows in the material editor UI).\r\n- ``material_expression_editor_x`` (int32):  [Read-Write]\r\n- ``material_expression_editor_y`` (int32):  [Read-Write]"
+  }
+}

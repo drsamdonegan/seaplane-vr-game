@@ -1,0 +1,27 @@
+{
+  "priority": "Reference-led shore integration",
+  "reason": "Crown lighting improved; the remaining shelf transition and overly bright submerged stone tops distract in lagoon/jetty views.",
+  "first_actions": [
+    "Read GAME-STATE, NEW-ISLAND-AAA-GOAL and current AUTHORING; verify last scoped commit.",
+    "Inspect actual latest packaged bowl/shore images beside supplied references at waterline scale.",
+    "Open exact saved scene and inspect current shelf material/depth/stone bounds before edits.",
+    "Use a bounded copied material or copied source prototype only after identifying the visual discontinuity.",
+    "Judge matched waterline, elevated jetty and moving views; preserve the best result and reject regressions."
+  ],
+  "protected": [
+    "Accepted cliff geometry/materials",
+    "FoliageNormals01 + original geometry/LODs/placements",
+    "ShorePattern03 dry beach silhouette",
+    "Taxi half-strip19m and turn ellipse34x31m",
+    "599submerged stones; no new underwater obstacle",
+    "Home/flight/physical water/jetty controls"
+  ],
+  "secondary": "Twig and per-LOD branch continuity needs source/projected-size diagnosis; do not treat normal blend as geometry fix.",
+  "not_authorized_claims": [
+    "Final AAA quality",
+    "Headset90Hz pass",
+    "Played arrival",
+    "Arch-band root cause"
+  ],
+  "whole_goal_accepted": false
+}
