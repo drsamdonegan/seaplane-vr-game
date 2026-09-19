@@ -2158,5 +2158,12 @@ artifacts/islands/island_02/foliage-transition-v001/*.gz filter=lfs diff=lfs mer
 docs/audits/new-island/2026-09-20-foliage-transition/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-foliage-transition/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-foliage-transition/*.zip filter=lfs diff=lfs merge=lfs -text
+# Destination tree breeze source helpers, rollback and visual evidence.
+artifacts/islands/island_02/tree-breeze-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/tree-breeze-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/tree-breeze-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-tree-breeze/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-20-tree-breeze/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-tree-breeze/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

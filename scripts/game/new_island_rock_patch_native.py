@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('FOLIAGE_TRANSITION1_'):
+    if mode.startswith('TREE_BREEZE1_'):
+        sub='tree-breeze-v001';mode=mode.removeprefix('TREE_BREEZE1_')
+    elif mode.startswith('FOLIAGE_TRANSITION1_'):
         sub='foliage-transition-v001';mode=mode.removeprefix('FOLIAGE_TRANSITION1_')
     elif mode.startswith('SEDIMENT_MOSAIC1_'):
         sub='sediment-mosaic-v001';mode=mode.removeprefix('SEDIMENT_MOSAIC1_')

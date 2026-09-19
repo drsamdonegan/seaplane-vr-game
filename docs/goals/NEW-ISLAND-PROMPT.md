@@ -2,26 +2,21 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current delivered checkpoint: **AAA-37 Sediment03**, over WeatheredStones01,
-TwigContinuity01, ShelfFairing01, StoneDepth01 and FoliageNormals01. Read GAME-STATE and
-`artifacts/islands/island_02/sediment-mosaic-v001/AUTHORING.md`. Two copied material nodes
-create smaller gravel deposits and fine sand gaps. Three terrain overrides only;
-all geometry, current trees, water and accepted cliffs/jetty remain exact.
-Saved/reopened map b13c0371... and new-island-sediment-mosaic-1 package are verified.
-Both launchers select that archive; previous versions remain available.
+Current delivered checkpoint: **AAA-39 TreeBreeze02**, over Sediment03,
+WeatheredStones01, TwigContinuity01, ShelfFairing01 and FoliageNormals01.
+Read GAME-STATE and artifacts/islands/island_02/tree-breeze-v001/AUTHORING.md.
+All1162destination plants now have subtle coherent root-anchored motion.22 copied
+materials/81overrides only; full leaves, root contact, placement and collision exact.
+Saved/reopened map0b8773cb... and new-island-tree-breeze-1 package verified.
+Both launchers select it; prior versions remain available. All owners closed.
 
-Latest diagnostic checkpoint: **AAA-38 foliage pilots**. Read
-`artifacts/islands/island_02/foliage-transition-v001/AUTHORING.md`.
-Four saved meshes remain UNASSIGNED. Extra LODs did not earn their cost; direct leaf
-reduction worsened close outlines. Keep the current full-detail trees. Original world,
-source, assets and selectors verified in fresh editor24756; all owners closed.
-
-Next: inspect current tree materials and root data for a bounded destination-only,
-root-anchored branch-and-leaf wind prototype. No wind has been authored yet. Preserve
-current canopy/shore/water/cliffs and measure native motion and cost before rollout.
-Do not repeat leaf-collapse/extraLOD tests, bulky-tree replacement, twig pruning, stone
-rounding or rejected AAA-35 water controls. Shore join, arch reflection and integrated
-review remain open. Goal ACTIVE; exact evidence and queue are in GAME-STATE.
+Next: fresh beach/shore/arch comparison and a bounded contact-dressing or material
+transition trial for the jagged sand/rock-base join. Preserve accepted cliff geometry
+AND materials, current trees/wind, Sediment03, water depth and navigation envelopes.
+Arch reflection remains open; require a distinct supported cause before further edits.
+Do not repeat AAA35water controls, bulky-tree replacement, twig pruning or AAA38leaf
+collapse/extraLOD pilots. Close canopy GPU cost and integrated user/played review remain.
+NI-AAA ACTIVE; exact latest evidence and queue are in GAME-STATE.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND
