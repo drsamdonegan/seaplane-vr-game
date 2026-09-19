@@ -25,7 +25,7 @@ the current saved map in GAME-STATE; do not restart cliff work or the completed 
 replacement. Use the latest map/source in GAME-STATE. Tree replacement, root integration and the
 coastal-ground dressing and restrained camp/weathered jetty are saved working passes.
 CoveIntegration01 adds the fuller wooded rim and warm local beach/lagoon light. Its exact
-584-actor scene became the production Journey map; current LookIntegration01 has589 actors. Earlier ShoreFinish01 source corrects two
+584-actor scene became the production Journey map; current ReefShelf01 has593 actors. Earlier ShoreFinish01 source corrects two
 stray rock-material beach faces without changing geometry or normals. ShoreFinish03
 material refines wet sand and removes the scalloped beach-slope band. It retains the
 BeachProfile02 submerged shelf/depth atlas, WaterPolish02 logic, all plants and accepted
@@ -62,7 +62,37 @@ retained. Editor ABAB paired GPU savings.5213/.6879ms; no headset90Hz/played acc
 Two40-frame native motion sequences retained. Preview refresh roundoff and first profiler
 cleanup error were discarded; final exact transform hashes and second cleanup passed.
 
-**Current AAA-25 / LookIntegration01, from verified 4afd340c.**
+**Current AAA-26 / ReefShelf01, from verified 4cedcc40.**
+Previous AAA-25 turn classified PROGRESS; NI-AAA remains ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-19-reef-shelf/README.md).
+
+124 partly buried limestone stones add visible detail beneath peripheral shallows.
+Four new HISM groups reuse four168-triangle meshes; dedicated cool M_ReefStone01
+replaces the rejected bright beach material on these groups. Existing589 actors exact,
+593 now. All1,162 plants,4,889 grass clumps,1,855 beach pebbles, cliff, beach, jetty,
+camp, home, physical water/depth and controls retained. Reflection08 remains unchanged;
+no above-water subjects added, so no new reflection capture was needed.
+
+Blender24476 saved/reopened ReefShelf01, SHA f3b42177d2a6aa40c965cae978ef3e64729201fc6a3b54f589255308747ff065.
+All7,910 original source object observations exact. Separate CrownLOD source unchanged.
+Highest stone vertex-0.6877m, maximum exposed height0.2775m;38m central strip and
+expanded34x31m turning ellipse clear. New stones are non-colliding peripheral dressing.
+Read reef-shelf-v001/AUTHORING.md and source/native-placement proofs.
+Map SHA 430f879d874ef2b815b032fb2e68e11733f32121108db8675cec990bf79136be; save21952/fresh24236 verified and closed.
+BuiltData148e438f... unchanged; new material saved, shaders compiled, no C++/BP changes.
+Matched close, broad, bowl views and3/21/40 of42 moving frames inspected. Lossless
+13.407s animation retains native pixels/timings. Sparse rounded shelf remains a working
+pass; reflection band and foliage card edges remain OPEN. No user/final AAA approval.
+
+Both launchers select **D:\SeaplaneVR-Builds\new-island-reef-shelf-1\archive\Windows**, prior LookIntegration archive preserved.
+Full source/cook/archive verification and normal packaged startup pass. Three camera
+pairs/600-frame CSVs: reef_close 5.4630ms, reef_broad 8.0420ms, bowl_waterline 8.6539ms.1600x900 D3D11/SM5 RTX3070 mono;
+no comparative timing, played arrival or90Hz headset claim.
+64 prior asset/config/source hashes and seven unrelated edits exact.
+All GPU owners/listeners closed. Evidence:175 raw entries,54 images,
+14 actually inspected. Full goal stays ACTIVE.
+
+**Previous AAA-25 / LookIntegration01, from verified 4afd340c.**
 Previous goal turn AAA-24 classified PROGRESS; NI-AAA remains ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-19-look-integration/README.md).
 
@@ -92,7 +122,7 @@ BuiltData148e438f... unchanged; all18 new packages verified. Native shaders comp
 no C++ or Blueprint changes.42 actual moving waterline frames retained;3/21/40 inspected,
 lossless13.293s animation pixels/timings verified. This is editor camera motion, not flying.
 
-Both launchers select **D:\SeaplaneVR-Builds\new-island-look-integration-1\archive\Windows**, previous GrassCoverage archive preserved.
+Former AAA-25 launcher selection: **D:\SeaplaneVR-Builds\new-island-look-integration-1\archive\Windows**, previous GrassCoverage archive preserved.
 Full current source/cook/archive verification and normal packaged startup pass.
 Three packaged camera pairs/600-frame CSVs: canopy_detail 10.3296ms, shelf_detail 6.3908ms, bowl_waterline 8.6200ms.
 1600x900 D3D11/SM5 RTX3070 mono; no comparative timing or90Hz headset claim.
@@ -402,21 +432,19 @@ all four diagnostic material compiles returned empty error arrays.
 No source/C++/Blueprint/control/collision/build/launcher changes. Public playable build
 remains new-island-crown-lod-1; no new performance/motion/played/stereo evidence this turn.
 
-**Exact next action:** continue the integrated trees/beach/water art pass from LookIntegration01.
-Start with the packaged canopy, shelf and bowl-waterline pictures in the current review,
-then the exact references. Largest unresolved water issue is the flat reflection band
-under the arch. Prior extent, broad-noise, no-parallax, global recapture and live-planar
-trials did not provide an acceptable fix; read their authoring notes before a new method.
-Canopy still shows leaf-card shading/high-frequency edges and occasional sparse branch
-tips up close. Preserve approved tree shapes and placement; do not return to bulky trees.
-Further useful art work is coherent underwater stone/sand detail and shore transitions,
-judged together with trees from actual waterline/motion views. Avoid another loop of tiny
-pigment or grass gains; make a clear reference-driven improvement and inspect its pixels.
-Preserve accepted cliffs, compact arch/taxi depth, sparse beach grass and its five group
-mapping, home and controls. Refresh offline reflection only after retained scene changes.
-Then demonstrate ordinary takeoff, approximately one-minute flight, offshore landing,
-arch taxi and jetty arrival in the current package, with headset timing and user visual
-review. No final AAA completion claim until the full goal's acceptance is satisfied.
+**Exact next action:** continue the integrated trees/beach/water art pass from ReefShelf01.
+Start with the current packaged broad lagoon and bowl-waterline views, the prior canopy
+view and the exact references. Keep the124 submerged stones as a first shelf layer;
+do not call it a finished rocky seabed. The larger visual gaps are the water reflection
+band, unnaturally uniform shelf texture and leaf-card shading at normal play distances.
+Choose a substantial, reference-led improvement with matched native and moving views.
+Preserve approved cliffs, tree shapes/placements, beach grass mapping, compact arch,
+taxi depth, open central water, home and controls. Read failed water trials before
+trying a new diagnosis; extent/noise/no-parallax/global recapture/live-planar failed.
+Do not return to bulky original trees or repeat tiny pigment/grass-gain cycles.
+Follow retained art with fresh save/reopen and package checks. Final acceptance still
+requires ordinary takeoff, approximately one-minute flight, offshore landing, arch taxi
+and jetty arrival in the current package, suitable headset timing and user visual review.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve
