@@ -25,7 +25,7 @@ the current saved map in GAME-STATE; do not restart cliff work or the completed 
 replacement. Use the latest map/source in GAME-STATE. Tree replacement, root integration and the
 coastal-ground dressing and restrained camp/weathered jetty are saved working passes.
 CoveIntegration01 adds the fuller wooded rim and warm local beach/lagoon light. Its exact
-584-actor scene is the production Journey map. Earlier ShoreFinish01 source corrects two
+584-actor scene became the production Journey map; current GrassCoverage01 has589 actors. Earlier ShoreFinish01 source corrects two
 stray rock-material beach faces without changing geometry or normals. ShoreFinish03
 material refines wet sand and removes the scalloped beach-slope band. It retains the
 BeachProfile02 submerged shelf/depth atlas, WaterPolish02 logic, all plants and accepted
@@ -62,7 +62,44 @@ retained. Editor ABAB paired GPU savings.5213/.6879ms; no headset90Hz/played acc
 Two40-frame native motion sequences retained. Preview refresh roundoff and first profiler
 cleanup error were discarded; final exact transform hashes and second cleanup passed.
 
-**Current AAA-23 / BeachGrass01, from verified ca81a725.**
+**Current AAA-24 / GrassCoverage01, from verified d03813ba.**
+Previous goal turn AAA-23 classified PROGRESS; NI-AAA remains ACTIVE.
+[Native and packaged review](docs/audits/new-island/2026-09-19-grass-coverage/README.md).
+
+283 beach clumps have cleaner leaf colour and more continuous mask coverage. Versioned
+material divides base RGB by floored raw alpha, preserves alpha mip coverage at red .64,
+and adds 1.65 mask gain. Matched original/edge/coverage/soft stills inspected; soft retained.
+Fine narrow-tip aliasing remains; this is a working improvement, not final AAA approval.
+Five beach-only HISM groups were split from original groups; 589 actors now. All 4,606
+canopy grass transforms exact as a multiset, 1,162 canopy plants and 1,855 pebbles retained.
+All 283 beach transforms, original meshes/UVs/LODs, accepted cliffs/contact mask, camp,
+jetty, physical water, controls and home observations preserved. No new collision.
+Read grass-coverage-v001/AUTHORING.md and split-proof.json. Old beach indices are obsolete;
+use the new five components and recorded source-name mapping in future placement tools.
+
+Unchanged source beach-grass-v001/DriftwoodCove_BeachGrass01.blend, SHA a492731461a0c40343563a5bdf8b3dbd8ee412a4f188572b3115b0678846e80d.
+Map SHA 9bd3348106c13c6d3856614455ecbd4f57ff4505f24ce8e20f6b31bb5e60f70b; saved by 8796, fresh-verified by 24432.
+BuiltData 148e438f... unchanged. Static reflection07 is 1024px/face; no live capture remains.
+Only cube pointer changes in copied water graph; all MI parameters exact. Source material
+graph and original grass assets retained. Two comparison materials remain unassigned.
+Fresh check first caught five new editor-only billboards renamed _6 to _1; inspected their
+complete inert primitive properties and allowed only their names. Every runtime field
+retained; no scene repair. Saturate pin preparation failure also recovered explicitly.
+
+Four 600-frame material ABAB captures, 331 draws each: GPU +.3983/+.16385ms noisy;
+basepass +.0225/-.0062ms. Both phases use the split groups, so this is not a measurement
+of grouping overhead. 43 actual motion frames exported losslessly; 3/21/40 inspected.
+No shader/C++/Blueprint implementation changes beyond the versioned material graphs.
+
+Both launchers select **D:\SeaplaneVR-Builds\new-island-grass-coverage-1\archive\Windows**; previous BeachGrass archive retained.
+Full source/cook/archive checks pass after runtime review. Package receipt SHA
+18743414c00ba7709a314977f3549f437f63e1cdc58e9a1b4859fa34315b3c28. Three packaged camera pairs/600-frame CSVs plus normal startup
+pass. GPU medians: contact_close 3.8103ms, pebble_close 3.5656ms, beach_to_water 10.7013ms.1600x900 D3D11/SM5 RTX3070 mono; no played arrival/stereo acceptance.
+37 focused asset/config/source hashes and seven unrelated edits exact.
+All owners/listeners closed. Evidence: 207 raw entries, 59 images,
+15 actually inspected. Final environment/user acceptance stays open.
+
+**Previous AAA-23 / BeachGrass01, from verified ca81a725.**
 Previous goal turn AAA-22 classified PROGRESS; NI-AAA remains ACTIVE.
 [Native and packaged review](docs/audits/new-island/2026-09-19-beach-grass/README.md).
 
@@ -88,7 +125,7 @@ measured floating point decomposition errors; run2 permits <1e-12 only on283 own
 transforms (actual maximum1.56e-15), positions/all other fields exact. No performance gain
 or headset-budget claim. Source saved/reopened; no C++/Blueprint changes.
 
-Both launchers select **D:\SeaplaneVR-Builds\new-island-beach-grass-1\archive\Windows**; previous BeachFoot build retained.
+Former AAA-23 launcher selection: **D:\SeaplaneVR-Builds\new-island-beach-grass-1\archive\Windows**; previous BeachFoot build retained.
 Full source/cook/archive checks pass after runtime review. Package receipt SHA
 2391646742136b556bad3d2f83a3c71f39bba1922a575fcb5e3a801e8bb971d7. Three packaged camera pairs/600-frame CSVs and normal startup
 pass. GPU medians: contact_close 3.8492ms, pebble_close 3.5768ms, beach_to_water 10.7223ms.1600x900 D3D11/SM5 RTX3070 mono; no played arrival/stereo acceptance.
@@ -327,20 +364,18 @@ all four diagnostic material compiles returned empty error arrays.
 No source/C++/Blueprint/control/collision/build/launcher changes. Public playable build
 remains new-island-crown-lod-1; no new performance/motion/played/stereo evidence this turn.
 
-**Exact next action:** continue BEACH-GRASS-01 with source-aware blade-edge/coverage
-refinement. The proportion pass is retained; do not enlarge clumps again. Read
-beach-grass-v001/next-coverage-study.json. Inspect native texture filtering/mips/alpha and
-source UV/blade/LOD correspondence, then compare one isolated beach-only candidate in
-matched close/mid views and motion. Black source diffuse padding is a hypothesis for dark
-edges, not an established cause. Preserve original shared assets and exact4,606 canopy
-grass; split the283 beach subset into its own groups only if a local material/mesh needs it.
-Keep central path/camp/pebbles, BeachFoot02 contact mask, accepted cliffs, canopy AO/LODs,
-water/jetty physics and controls intact. Do not repeat passing proportions or old contact/
-stray-face/wet-scallop repairs. Refresh offline reflection only after retained scene changes.
-Then integrate remaining canopy/water art and demonstrate ordinary takeoff, flight,
-offshore landing, arch taxi and jetty arrival in the current package with headset timing.
-The smooth arch-water strip and static-reflection limitations remain; respect failed water
-studies. Final visual/user review required; NI-AAA remains active.
+**Exact next action:** broader canopy/water/light integration after retained GrassCoverage01.
+Start with current whole-island aerial, canopy close view, waterline/arch and moving
+beach-to-water review against the exact references. Rank the largest remaining visual
+gap and make one coherent art revision. Do not loop on tiny grass changes or rerun passing
+proportions, source, contact, stray-face or wet-scallop checks without a relevant change.
+Keep the sparse beach proportions and new five beach groups/source-name mapping. Preserve
+accepted cliff geometry/material, canopy/root placements, BeachFoot02 contact, central
+path/camp, water/jetty physics, home and controls. Read prior water studies before touching
+the smooth arch-water strip; static reflections still have moving-object/parallax limits.
+Refresh offline reflection only after retained changes. Then demonstrate ordinary takeoff,
+approximately one-minute flight, offshore landing, arch taxi and jetty arrival in the
+current package, with headset timing and user visual review. NI-AAA remains active.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve
