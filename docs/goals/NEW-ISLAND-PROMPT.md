@@ -62,11 +62,39 @@ retained. Editor ABAB paired GPU savings.5213/.6879ms; no headset90Hz/played acc
 Two40-frame native motion sequences retained. Preview refresh roundoff and first profiler
 cleanup error were discarded; final exact transform hashes and second cleanup passed.
 
-Next: progress WP-01 water appearance from the retained CrownLOD/LeafPolish
-world. Diagnose the unresolved flat arch band using actual rendered normal/depth fields
-and a verified capture-contribution isolation before another parameter trial. AAA-13
-already rejected broad ripples, variance roughness, no-refraction, black lit water,
-capture exclusion/height/brightness and sun-specular controls; do not repeat them.
+**Current AAA-16 / water-field attribution, from verifiedde2c8214.**
+NI-AAA ACTIVE; PROGRESS, no production art change retained.
+[Native water diagnostic review](docs/audits/new-island/2026-09-19-water-fields/README.md).
+Actual final-normal/effective-and-raw-depth fields rendered through unlit diagnostic
+materials. Normal detail fades near the horizon; depth differs under the opening.
+Positive show-flag controls establish capture/sky compositing contributes the arch patch;
+the complete flat-band cause remains unresolved. No-parallax material does not fix it.
+Temporarily Stationary Sun + native Build Reflection Captures + restored Movable Sun
+brightens limestone reflections, but leaves the strip and changes home shading in a
+direct fresh before/rebuild comparison. Two unsaved builds discarded. Initial home
+comparison used globally disabled reflections and could not prove recapture regression;
+that attribution was corrected before the direct fresh comparison. Do not repeat it.
+Eight saved WaterFields_V1Trial diagnostic packages remain UNASSIGNED. All308protected
+files exact, including seven unrelated edits, map1b549b61..., BuiltData148e438f...,
+original materials/source and both launcher selections. All584actors/1,162plants/root
+data/light-beach-HISM extras/original water graph and flags pass final fresh editor11584.
+Editors17588/7696 discarded trials;11584 closed cleanly, final owners/listeners empty.
+Controlsaaa16-water-fields-native-1/reopen-1/reopen-2; executed helpers, all viewed native
+captures and logs archived with entry hashes. Read water-fields-v001/AUTHORING.md and
+restoration.json. The pre-existing CustomDepthWorldUnits debug shader fallback remains;
+all four diagnostic material compiles returned empty error arrays.
+No source/C++/Blueprint/control/collision/build/launcher changes. Public playable build
+remains new-island-crown-lod-1; no new performance/motion/played/stereo evidence this turn.
+
+Next: progress WP-01 with a distinct bounded local planar-reflection
+pilot from the retained CrownLOD/LeafPolish world. Inspect the required clip-plane shader
+permutation and stereo/forward path first, then use versioned preview assets/config with
+rollback, normal-rendering home controls and measured cost. Scope the reflection to the
+destination water. Preserve the existing public build until a useful candidate passes
+save/reopen/package. If cost/locality fails, use a water-only baked-reflection alternative.
+AAA-16 completed normal/depth and positive capture/sky isolation; do not repeat it or
+promote the rejected no-parallax/shared Stationary capture rebuild. AAA-13 negative
+controls remain rejected. The smooth distant arch strip is unresolved.
 Then WP-03 leaf-card lighting/noise: compare the accepted near leaves with far bough
 shading at matched close/aerial/moving views. The first31-tree geometry/cost outlier is
 now resolved; do not redo its construction or remove trees. Preserve .6665 alpha coverage,
