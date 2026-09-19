@@ -35,13 +35,18 @@ artifacts/islands/island_02/water-radiance-v001/AUTHORING.md before resuming.
 Host helper parses; four proposed fixed-time controls are unexecuted. Empty native
 namespace only. No fresh render, asset save, package or visual acceptance claimed.
 
-**External ownership:** combat task01a0bbe0-c163-7303-a9e5-5366389fe04c owns Unreal18380
-and is editing C++ in this same checkout. Its log is gates/combat/baseline/editor.log.
-Do not close/borrow that editor, overlap MCP, or race its build. Our attempted initial
-INSPECT failed before the new route was registered; old fallback rejects mode before
-scene access. Our launch then refused existing ownership; no AAA42 editor was launched.
-First consecutive goal turn encountering this external-owner condition, not yet a
-strict blocked-goal status. Prepared files/route remain; accepted production is AAA41.
+**External ownership revalidated, continuation2:** combat task01a0bbe0-c163-7303-a9e5-5366389fe04c
+is still active in this checkout. Its editor18380 CLOSED cleanly at09:08:29; current
+GPU owners/listeners are empty. Do not wait on that dead PID or claim it is still live.
+The task is relocating generated files after a failed disk-full write, then building
+its current C++ edits. C: had53,743,616bytes free. A bounded45-second task wait observed
+revision1->3 and a new completed tool marker; task/turn still active/inProgress.
+Do not race its shared project/build or overwrite its edits. No AAA42 editor launched.
+Initial INSPECT failed before route registration/scene access; later launch guard refused
+ownership. Previous turn is NO PROGRESS toward rendered art (unexecuted preparation);
+this turn also retains no art and only revalidates the external dependency. Second
+consecutive goal turn with this same condition; goal ACTIVE, blocked threshold not met.
+Prepared controls at9b2fac3f remain unexecuted. Accepted production is still AAA41.
 
 **Next:** once the combat task releases editor/build ownership, re-read its changes and
 current GAME-STATE, reconcile any changed HEAD/map without reverting its work, and launch

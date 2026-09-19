@@ -4,12 +4,12 @@ Say: **Continue the new island AAA goal from GAME-STATE.**
 
 Current work: **AAA-42 water-radiance controls prepared, NOT EXECUTED**. Combat task
 01a0bbe0-c163-7303-a9e5-5366389fe04c owns the shared Unreal editor/build workflow;
-last observed editor18380, gates/combat/baseline/editor.log. Do not borrow/close its
+editor18380 now closed; task still preparing shared build after disk-full writes. Do not borrow/close its
 editor or race a build. Read water-radiance-v001/AUTHORING.md and GAME-STATE first.
 After it releases ownership, reconcile its current HEAD/map changes and launch the
 prepared aaa42-water-radiance-native-1; fresh inspection run aaa42-inspect-2. The
 native helper requires its own editor PID. No new visual or package result yet.
-First consecutive external-owner delay; goal remains ACTIVE.
+Second consecutive external-owner delay; goal remains ACTIVE. Do not wait on the dead editor PID.
 
 Current delivered checkpoint: **AAA-41 BeachContactAO01**, over BeachStones01,
 TreeBreeze02, Sediment03 and the accepted compact island.

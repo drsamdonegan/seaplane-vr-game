@@ -11,9 +11,10 @@ from the horizontal surface discontinuity. No prior black-lit control isolated t
 Use fixed42-second material time for comparisons; original shader and all scene
 objects stay protected, candidate material assignment only. No broad renderer fix.
 
-Current owner: NOT LAUNCHED. Combat task01a0bbe0-c163-7303-a9e5-5366389fe04c
-owns Unreal18380, command log gates/combat/baseline/editor.log. Do not close, mutate,
-or borrow that editor; do not launch another GPU owner or race its C++ build.
+AAA42 owner: NOT LAUNCHED. Initial conflict was combat editor18380; it has since
+closed cleanly at09:08:29. Combat task01a0bbe0-c163-7303-a9e5-5366389fe04c remains
+active on this checkout, fixing disk space before building. Do not wait on the dead
+PID, borrow another editor, launch during its shared build or overwrite its edits.
 Native host route ART_ROCK_PATCH_WATER_RADIANCE1_*.
 Full source, trees, accepted cliffs, beach and home remain the AAA41 revisions.
 
@@ -58,3 +59,10 @@ This is a prepared diagnostic checkpoint awaiting an external editor release,
 not retained visual progress. First consecutive goal turn encountering that owner
 condition; NI-AAA remains ACTIVE. No fresh render, save/reopen, cook, performance,
 gameplay or headset result is claimed. The previously delivered AAA41 build remains.
+
+Continuation2 revalidated this same project-ownership dependency. No GPU process or
+8000/9876 listener now exists, but the bounded45-second task wait advances revision1->3
+and reports active/inProgress with a new completed tool marker. Current C: free53.7MB.
+See dependency-check-2.json. Previous turn is NO PROGRESS toward rendered art; these
+unexecuted controls are not visual progress. Second consecutive dependency turn,
+goal ACTIVE; the strict three-turn blocked threshold has not yet been reached.
