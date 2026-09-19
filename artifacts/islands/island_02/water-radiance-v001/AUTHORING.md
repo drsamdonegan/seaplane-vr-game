@@ -1,6 +1,6 @@
 # AAA-42 water radiance investigation
 
-Parent5baa6111; previous AAA41 is retained art PROGRESS. NI-AAA ACTIVE.
+Parent5baa6111; previous AAA41 is retained art PROGRESS. NI-AAA BLOCKED as of continuation3.
 Current production remains BeachContactAO01. This stage has no retained art yet.
 
 References: later compact photos5/6 actually inspected; AAA41 beach-to-water viewed.
@@ -66,3 +66,13 @@ and reports active/inProgress with a new completed tool marker. Current C: free5
 See dependency-check-2.json. Previous turn is NO PROGRESS toward rendered art; these
 unexecuted controls are not visual progress. Second consecutive dependency turn,
 goal ACTIVE; the strict three-turn blocked threshold has not yet been reached.
+
+Continuation3: the same task is still active/inProgress, handle revision4, with
+new completed marker exec-c82fe961-5913-45a5-81ac-7b4c968baeb5. Current worktree adds
+an external init_unreal.py edit alongside combat C++/config changes. No GPU/build
+process was observed at this instant; this is active shared-checkout contention,
+not a claim that dead editor18380 still runs. C: free53,473,280bytes. Previous goal
+turn classified NO PROGRESS. Third consecutive recurrence meets the strict blocked
+audit; update_goal(status='blocked') succeeded. No controls executed, art unchanged.
+Resume only after the external task releases the shared workflow, then reconcile
+its HEAD/map/source changes. The full NI-AAA objective remains unmet and unchanged.

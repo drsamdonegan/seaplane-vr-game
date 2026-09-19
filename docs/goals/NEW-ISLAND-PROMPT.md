@@ -9,7 +9,8 @@ editor or race a build. Read water-radiance-v001/AUTHORING.md and GAME-STATE fir
 After it releases ownership, reconcile its current HEAD/map changes and launch the
 prepared aaa42-water-radiance-native-1; fresh inspection run aaa42-inspect-2. The
 native helper requires its own editor PID. No new visual or package result yet.
-Second consecutive external-owner delay; goal remains ACTIVE. Do not wait on the dead editor PID.
+Third consecutive shared-project dependency; goal marked BLOCKED, not complete.
+Resume once the combat task releases the checkout/editor/build. Do not wait on the dead editor PID.
 
 Current delivered checkpoint: **AAA-41 BeachContactAO01**, over BeachStones01,
 TreeBreeze02, Sediment03 and the accepted compact island.

@@ -1,7 +1,7 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — AAA environment queue
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; execution BLOCKED by shared-project combat work.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -29,23 +29,27 @@ then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
 **Current AAA-42 / water-radiance preparation, from verified 5baa6111.**
 Previous AAA41 retained art PROGRESS. This turn prepares a distinct reflection-radiance
-isolation; **no production art change**, NI-AAA ACTIVE. Read
+isolation; **no production art change**, NI-AAA BLOCKED (not complete). Read
 artifacts/islands/island_02/water-radiance-v001/AUTHORING.md before resuming.
 205 protected files, current map/BuiltData, full master and18tree derivatives verified.
 Host helper parses; four proposed fixed-time controls are unexecuted. Empty native
 namespace only. No fresh render, asset save, package or visual acceptance claimed.
 
-**External ownership revalidated, continuation2:** combat task01a0bbe0-c163-7303-a9e5-5366389fe04c
+**External ownership revalidated, continuation3:** combat task01a0bbe0-c163-7303-a9e5-5366389fe04c
 is still active in this checkout. Its editor18380 CLOSED cleanly at09:08:29; current
 GPU owners/listeners are empty. Do not wait on that dead PID or claim it is still live.
 The task is relocating generated files after a failed disk-full write, then building
-its current C++ edits. C: had53,743,616bytes free. A bounded45-second task wait observed
-revision1->3 and a new completed tool marker; task/turn still active/inProgress.
+its current C++ edits. C: now53,473,280bytes free. Task handle revision4 confirms
+active/inProgress with a new completed tool marker; init_unreal.py has also changed
+since the previous check. No running GPU/build process was observed at this instant;
+the live shared-checkout work, not a stale editor PID, prevents a stable art session.
 Do not race its shared project/build or overwrite its edits. No AAA42 editor launched.
 Initial INSPECT failed before route registration/scene access; later launch guard refused
 ownership. Previous turn is NO PROGRESS toward rendered art (unexecuted preparation);
-this turn also retains no art and only revalidates the external dependency. Second
-consecutive goal turn with this same condition; goal ACTIVE, blocked threshold not met.
+the preceding continuation is also NO PROGRESS (status revalidation only). Third
+consecutive goal turn with this same condition; update_goal(BLOCKED) succeeded.
+No meaningful independent art action remains before that external work releases the
+shared project. Stop automatic retries; resume after release and reconcile its changes.
 Prepared controls at9b2fac3f remain unexecuted. Accepted production is still AAA41.
 
 **Next:** once the combat task releases editor/build ownership, re-read its changes and
