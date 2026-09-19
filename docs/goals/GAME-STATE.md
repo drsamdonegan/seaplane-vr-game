@@ -27,7 +27,37 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-39 / TreeBreeze02, from verified b8096a8a.**
+**Current AAA-40 / BeachStones01, from verified ac48489c.**
+Previous AAA39 and this pass classified retained art PROGRESS; NI-AAA ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-20-beach-stones/README.md).
+Four dry pebble prototypes gain softly abraded outlines,168->672triangles each.
+All1855placements exact;626990source vertices checked and every stone intersects sand.
+Other6654source objects,599submerged stones, current18tree derivatives/wind exact.
+Only four native mesh bindings change across593actors. All materials/collision,1162plants,
+accepted cliffs AND materials, jetty/home, water and gameplay fields remain exact.
+Native source positions/topology exact; max normal error0.36705degrees.
+Read shore-contact-v002/AUTHORING.md and saved-manifest.json before resuming.
+MasterBeachStones01 SHA2669dafe3f29a142d5e083f8cc3bcefc30dbbfb0df9559f5debd1d47a5155192.
+Save8836/fresh5676 verify map91eea4049266c9e4bd4eb7a987c876600c2ab3bfbe109935a8d7161a96c6d3cf.
+BuiltData148e438f... exact.195protectedfiles and7unrelated edits exact; all owners closed.
+42motionframes retained; only3/21/40 viewed. Three packaged600frame mono GPU views:
+contact_close 4.1196ms; beach_detail 6.402ms; bowl_waterline 8.8545ms. No A/B, played, headset or final AAA acceptance.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-beach-stones-2/archive/Windows**.
+Package SHA795201aaefe36b815c80e6176f369513caa76ba01a18dc555e40cc42eb2191e8; previous TreeBreeze02 archive retained.
+Source/cook/archive/startup checks pass. 200raw entries and14viewed images retained.
+Attempt1 failed before cook due to WindowsPowerShell5; attempt2 used hostPS7 successfully.
+Scoped commit proof: gates/mcp/aaa40-beach-stones-checkpoint/checkpoint-head-verified.json.
+
+**Next:** integrated beach/lagoon/wooded-rim comparison against the references. Close pebble
+ground shading remains weak despite verified geometry contact(NI-V40-01), and beachgrass
+looks thin(NI-V40-02). Inspect current destination-only materials/lighting and make one
+bounded correction supported by actual views. Preserve accepted cliffs AND materials,
+current trees/wind, Sediment03, rounded dry/submerged stones, water depth and navigation.
+Arch reflection, close foliage cost and integrated user/played review remain open.
+Do not repeat bulky trees, twig pruning, leaf-collapse/extraLOD pilots, wind setup,
+dry-stone subdivision or rejected AAA35water controls. No structural seam fix claimed.
+
+**Delivered AAA-39 / TreeBreeze02, from verified b8096a8a.**
 Retained art PROGRESS; NI-AAA ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-20-tree-breeze/README.md).
 Gentle coherent motion now covers all21 destination canopy groups/1162plants.

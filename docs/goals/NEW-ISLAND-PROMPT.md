@@ -2,21 +2,20 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current delivered checkpoint: **AAA-39 TreeBreeze02**, over Sediment03,
-WeatheredStones01, TwigContinuity01, ShelfFairing01 and FoliageNormals01.
-Read GAME-STATE and artifacts/islands/island_02/tree-breeze-v001/AUTHORING.md.
-All1162destination plants now have subtle coherent root-anchored motion.22 copied
-materials/81overrides only; full leaves, root contact, placement and collision exact.
-Saved/reopened map0b8773cb... and new-island-tree-breeze-1 package verified.
-Both launchers select it; prior versions remain available. All owners closed.
+Current delivered checkpoint: **AAA-40 BeachStones01**, over TreeBreeze02,
+Sediment03, WeatheredStones01, TwigContinuity01, ShelfFairing01 and FoliageNormals01.
+Read GAME-STATE and artifacts/islands/island_02/shore-contact-v002/AUTHORING.md.
+All1855dry pebble placements remain; four prototypes have softer abraded outlines.
+Only four mesh bindings change. Current trees/wind, cliffs AND materials, jetty,
+water, collision and home exact. Source/map/fresh reopen/package verified.
+Both launchers select new-island-beach-stones-2; all owners closed.
 
-Next: fresh beach/shore/arch comparison and a bounded contact-dressing or material
-transition trial for the jagged sand/rock-base join. Preserve accepted cliff geometry
-AND materials, current trees/wind, Sediment03, water depth and navigation envelopes.
-Arch reflection remains open; require a distinct supported cause before further edits.
-Do not repeat AAA35water controls, bulky-tree replacement, twig pruning or AAA38leaf
-collapse/extraLOD pilots. Close canopy GPU cost and integrated user/played review remain.
-NI-AAA ACTIVE; exact latest evidence and queue are in GAME-STATE.
+Next: integrated beach/lagoon/wooded-rim reference comparison. Investigate weak
+pebble-ground shading and thin beachgrass with one bounded destination-only change.
+Arch reflection, close foliage cost and integrated user/played review remain open.
+Preserve accepted cliffs, current full trees/wind, Sediment03 and all route clearances.
+Do not repeat bulky trees, twig pruning, rejected leaf-collapse/extraLOD controls,
+wind setup, dry-stone subdivision or AAA35water controls. NI-AAA ACTIVE.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND
