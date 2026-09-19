@@ -500,17 +500,29 @@ ReefShelf01f3b42177... and CrownLOD70cb1024... remain the authoritative Blender 
 Fixed-camera600frameABAB GPU8.18025/8.22375/8.22820/8.21480ms, similar in this mono
 beach view, not headset performance. No above-water changes; Reflection09 unchanged.
 
-**Exact next action:** finish any AAA-29 delivery steps in GAME-STATE, then improve the
-remaining beach/underwater composition or fine foliage readability against the references.
-The124submerged stones remain sparse isolated shapes; their grouping and integration
-need an authored improvement. The horizontal shelf band, water arch reflection band and
-fine leaf-card noise remain open. Do not repeat rejected water controls or tiny pigment
-cycles. Choose a substantial reference-led improvement with matched native/moving views.
-Preserve approved cliffs, tree shapes/placements, compact arch, taxi depth, open central
-water, home and controls. Do not return to bulky original trees. Follow retained art with
-fresh save/reopen and package checks. Final acceptance still requires ordinary takeoff,
-approximately one-minute flight, offshore landing, arch taxi and jetty arrival in the
-current package, suitable headset timing and user visual review.
+AAA-30 retains ReefClusters01:599 fractured submerged limestone pieces in20clusters replace
+124 rounded proxies. Blender master5a7d46a7... preserves7,910other sourceobjects; runtime tree
+sourceCrownLOD70cb1024... remains authoritative. Four new572-triangle meshes, exact native
+source positions/topology; only4existingHISM mesh/populations change. Map23f95e35...;
+BuiltData/Reflection09,trees/cliffs/shore/jetty/home/controls exact. Save8540/fresh11376 verified.
+Read reef-clusters-v001/AUTHORING.md, visual-review.json, scope-proof.json and GAME-STATE for
+delivery/owner status. Native motion40before/42candidate frames; three named samples each
+inspected, not full-rate gameplay. Allactualverticesoutside19m-halfroute/turnellipse; highest
+-.682304m. Noncolliding visual dressing. First293-stone unsavedattempt discarded. Unexpected
+Interchange asset name recovered by geometry proof then rename; no source geometry failure.
+
+**Exact next action:** complete pending AAA-30 delivery in GAME-STATE, then inspect current
+foliage from aerial/rim/waterline views against references4/5/7 and later1/4. Address the
+remaining leaf-card lighting/edge noise with a distinct source/material hypothesis and
+matched native/moving evidence; retain accepted silhouettes/roots/placements. Read AAA30
+next-foliage-review.json: inspect card normals/tangents and per-LOD twig continuity before
+testing a copied prototype. The cause is unproven. Do not restart
+bulk tree replacement. Bright stone tops and the horizontal shelf transition still need
+integration, and the arch water band remains open. Avoid repeated rejected water controls
+or tiny pigment cycles. Preserve approved cliffs, compact arch, taxi depth, open central
+water, home and controls. Final acceptance still requires ordinary takeoff, approximately
+one-minute flight, offshore landing, arch taxi and jetty arrival in the current package,
+suitable headset timing and user visual review.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve

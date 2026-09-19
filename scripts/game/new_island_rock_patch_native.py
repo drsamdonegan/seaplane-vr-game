@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('SHORE_PATTERN1_'):
+    if mode.startswith('REEF_CLUSTERS1_'):
+        sub='reef-clusters-v001';mode=mode.removeprefix('REEF_CLUSTERS1_')
+    elif mode.startswith('SHORE_PATTERN1_'):
         sub='shore-pattern-v001';mode=mode.removeprefix('SHORE_PATTERN1_')
     elif mode.startswith('CANOPY_VOLUME1_'):
         sub='canopy-volume-v001';mode=mode.removeprefix('CANOPY_VOLUME1_')
