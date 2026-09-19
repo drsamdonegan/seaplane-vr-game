@@ -2,19 +2,19 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current delivered checkpoint: **AAA-36 WeatheredStones01**, layered over TwigContinuity01,
-ShelfFairing01, StoneDepth01 and FoliageNormals01. Read GAME-STATE and
-`artifacts/islands/island_02/weathered-stones-v001/AUTHORING.md`. The four shared reef
-meshes now have rounded edges and smooth shading; all599placements remain exact.
-Saved/reopened source/native map13388cac... and new-island-weathered-stones-2 package
-are verified. Both launchers select that archive; previous versions remain available.
+Current delivered checkpoint: **AAA-37 Sediment03**, over WeatheredStones01,
+TwigContinuity01, ShelfFairing01, StoneDepth01 and FoliageNormals01. Read GAME-STATE and
+`artifacts/islands/island_02/sediment-mosaic-v001/AUTHORING.md`. Two copied material nodes
+create smaller gravel deposits and fine sand gaps. Three terrain overrides only;
+all geometry, current trees, water and accepted cliffs/jetty remain exact.
+Saved/reopened map b13c0371... and new-island-sediment-mosaic-1 package are verified.
+Both launchers select that archive; previous versions remain available.
 
-Next: improve the uniform gravel/sediment transitions using current Pattern03 material
-branches. Preserve accepted cliffs, all current tree replacements, WeatheredStones and
-ShelfFairing shore geometry, water, jetty and home island. Do not redo completed stone
-rounding or tree replacement. AAA-35 water controls were rejected and exactly restored;
-its diagnostic fog/transmission evidence is not a production arch-reflection fix.
-Goal ACTIVE. Current limitations, evidence, ownership and exact queue are in GAME-STATE.
+Next: diagnose fine foliage readability/LOD and close cost from current native moving
+views, then one bounded correction. Preserve current coverage and sediment/shore work.
+Do not redo bulky-tree replacement, completed twig removal, stone rounding or rejected
+AAA-35 water controls. Jagged low rock-base join, arch reflection and integrated review
+remain open. Goal ACTIVE; exact ownership, evidence and queue are in GAME-STATE.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND

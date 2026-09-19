@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('WEATHERED_STONES1_'):
+    if mode.startswith('SEDIMENT_MOSAIC1_'):
+        sub='sediment-mosaic-v001';mode=mode.removeprefix('SEDIMENT_MOSAIC1_')
+    elif mode.startswith('WEATHERED_STONES1_'):
         sub='weathered-stones-v001';mode=mode.removeprefix('WEATHERED_STONES1_')
     elif mode.startswith('WATER_CONTINUITY1_'):
         sub='water-continuity-v001';mode=mode.removeprefix('WATER_CONTINUITY1_')

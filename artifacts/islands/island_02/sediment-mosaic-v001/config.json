@@ -1,0 +1,28 @@
+{
+  "name": "Sediment03",
+  "purpose": "Broken sediment deposits with the established shallow-water fade restored to soften contrast against the rocky shoreline boundary.",
+  "materials": {
+    "/Game/SeaplaneVR/Islands/Island02/ShorePattern_V1Trial/MI_ShoreFinish03_Pattern03.MI_ShoreFinish03_Pattern03": {
+      "parent": "/Game/SeaplaneVR/Islands/Island02/ShorePattern_V1Trial/M_ShoreFinish03_Pattern03.M_ShoreFinish03_Pattern03",
+      "signature": "bd343046a31e5f8400d299ee0dbde4e850b7a0eb3b89e8d8c0c85734c093ac6a",
+      "nodes": [
+        {
+          "node": "MaterialExpressionCustom_25",
+          "before": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\n\n// Irregular sediment pockets at three spatial scales, in destination-local centimetres.\nfloat2 bedW=P.xy-float2(234000,312000);\nfloat2 bedLocal=float2(.8*bedW.x-.6*bedW.y,.6*bedW.x+.8*bedW.y);\nfloat2 bedWarp=float2(field.n(bedLocal/1500+float2(17,3)),field.n(bedLocal/1100+float2(5,41)))-.5;\nfloat2 bedQ=bedLocal+bedWarp*560;\nfloat bedField=.62*field.n(bedQ/780)+.28*field.n(bedQ/245)+.10*field.n(bedQ/80);\nfloat exposed=smoothstep(.40,.62,bedField);\nfloat influence=smoothstep(.62,.88,N.z)*smoothstep(35,110,-P.z)*(1-smoothstep(700,1050,-P.z));\nfloat rockWeight=lerp(1,lerp(.04,1,exposed),influence);\nreturn rockWeight;",
+          "after": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat2 bedW=P.xy-float2(234000,312000);\nfloat2 bedLocal=float2(.8*bedW.x-.6*bedW.y,.6*bedW.x+.8*bedW.y);\nfloat2 bedWarp=float2(field.n(bedLocal/1500+float2(17,3)),field.n(bedLocal/1100+float2(5,41)))-.5;\nfloat2 bedQ=bedLocal+bedWarp*560;\n// Broad deposits contain a finer broken mosaic of gravel, with washed sand between.\nfloat deposit=.58*field.n(bedQ/1100)+.28*field.n(bedQ/320)+.14*field.n(bedQ/65);\nfloat gravel=smoothstep(.34,.60,deposit);\nfloat fragments=smoothstep(.24,.70,.7*field.n(bedQ/95)+.3*field.n(bedQ/27));\nfloat mixWeight=.035+.96*gravel*(.40+.60*fragments);\n// Preserve dry and steep surfaces and the established deep-water return.\nfloat influence=smoothstep(.62,.88,N.z)*smoothstep(35,110,-P.z)*(1-smoothstep(700,1050,-P.z));\nreturn lerp(1,mixWeight,influence);\n"
+        }
+      ]
+    },
+    "/Game/SeaplaneVR/Islands/Island02/ShorePattern_V1Trial/MI_BeachContactBlend01_Pattern03.MI_BeachContactBlend01_Pattern03": {
+      "parent": "/Game/SeaplaneVR/Islands/Island02/ShorePattern_V1Trial/M_BeachContactBlend01_Pattern03.M_BeachContactBlend01_Pattern03",
+      "signature": "8bbbc66cd52fcb79b1a023a38cbc4a2c387f292e9c99c5bfbcab770182f0b549",
+      "nodes": [
+        {
+          "node": "MaterialExpressionCustom_99",
+          "before": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\n\n// Irregular sediment pockets at three spatial scales, in destination-local centimetres.\nfloat2 bedW=P.xy-float2(234000,312000);\nfloat2 bedLocal=float2(.8*bedW.x-.6*bedW.y,.6*bedW.x+.8*bedW.y);\nfloat2 bedWarp=float2(field.n(bedLocal/1500+float2(17,3)),field.n(bedLocal/1100+float2(5,41)))-.5;\nfloat2 bedQ=bedLocal+bedWarp*560;\nfloat bedField=.62*field.n(bedQ/780)+.28*field.n(bedQ/245)+.10*field.n(bedQ/80);\nfloat exposed=smoothstep(.40,.62,bedField);\nfloat influence=smoothstep(.62,.88,N.z)*smoothstep(35,110,-P.z)*(1-smoothstep(700,1050,-P.z));\nfloat rockWeight=lerp(1,lerp(.04,1,exposed),influence);\nreturn rockWeight;",
+          "after": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat2 bedW=P.xy-float2(234000,312000);\nfloat2 bedLocal=float2(.8*bedW.x-.6*bedW.y,.6*bedW.x+.8*bedW.y);\nfloat2 bedWarp=float2(field.n(bedLocal/1500+float2(17,3)),field.n(bedLocal/1100+float2(5,41)))-.5;\nfloat2 bedQ=bedLocal+bedWarp*560;\n// Broad deposits contain a finer broken mosaic of gravel, with washed sand between.\nfloat deposit=.58*field.n(bedQ/1100)+.28*field.n(bedQ/320)+.14*field.n(bedQ/65);\nfloat gravel=smoothstep(.34,.60,deposit);\nfloat fragments=smoothstep(.24,.70,.7*field.n(bedQ/95)+.3*field.n(bedQ/27));\nfloat mixWeight=.035+.96*gravel*(.40+.60*fragments);\n// Preserve dry and steep surfaces and the established deep-water return.\nfloat influence=smoothstep(.62,.88,N.z)*smoothstep(35,110,-P.z)*(1-smoothstep(700,1050,-P.z));\nreturn lerp(1,mixWeight,influence);\n"
+        }
+      ]
+    }
+  }
+}

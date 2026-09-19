@@ -27,7 +27,41 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-36 / WeatheredStones01, from verified d058ca06.**
+**Current AAA-37 / Sediment03, from verified c3efb8eb.**
+AAA-36 PROGRESS; this pass retained art PROGRESS. NI-AAA ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-20-sediment-mosaic/README.md).
+Smaller irregular gravel deposits and fine sand replace the coarse uniform seabed mix.
+Sediment01 rejected as too sandy; Sediment02 superseded to restore original shallow fade in Sediment03.
+Only two copied weight nodes and three terrain material overrides change across 593 actors.
+All 1,162 plants, 599 stones, geometry/collision, water, cliff/jetty/home and gameplay exact.
+Six matched original/final close/beach/broad images inspected. Motion3 has 43 frames;
+only 3/21/40 viewed. Jagged rock-base join remains; no seam fix or whole-motion approval.
+
+Stage sediment-mosaic-v001; native SedimentMosaic_V1Trial; read AUTHORING.md.
+Author 16804 / fresh 24624 verify/save/reopen/close. Map b13c0371df625bd852914286cfeab3ef57939c4d1d14781b1e9574cc8dbb1824.
+BuiltData 148e438f... and WeatheredStones source/tree derivatives exact. Twelve copied
+assets retained; only four Sediment03 assets bound. Originals and rejected trials preserved.
+Internal Pattern03 selection key means NEW Sediment03 mapping in prepared3.json.
+Current source/cook/archive/startup checks pass; both launchers select
+**D:/SeaplaneVR-Builds/new-island-sediment-mosaic-1/archive/Windows**.
+Package SHA a3a6da82346d6d8ee7d86a005d9f0ac47d29a9043bd5600199f7b396247d8f93; previous WeatheredStones archive retained.
+Packaged 600-frame mono GPU medians: stone_close 5.2643 ms,
+reef_broad 8.2366 ms, beach_detail 6.1661 ms.
+Three packaged images inspected. No controlled A/B timing, played or stereo approval.
+Prior close-foliage 12.1262 ms remains unresolved; desktop timings are not 90 Hz headset proof.
+157 protected file hashes and seven unrelated edits exact. No live GPU owners/listeners.
+276 raw evidence files and 21 actually inspected images retained.
+Scoped checkpoint verification: gates/mcp/aaa37-sediment-mosaic-checkpoint/checkpoint-head-verified.json.
+
+**Next:** return to current foliage readability and cost. Fresh close/canopy/waterline
+views plus finite native camera motion should identify whether remaining fine twig/leaf
+artifacts come from alpha coverage, LOD switching or geometry; make one bounded correction
+from evidence and measure it. Preserve accepted canopy coverage and current Sediment03,
+WeatheredStones, ShelfFairing, cliffs, jetty, original water and home. Do not redo bulky-tree
+replacement or twig cleanup, or repeat AAA-35 water controls. Low shore join, arch reflection,
+close foliage cost and integrated played/user visual review remain open. NI-AAA not complete.
+
+**Previous AAA-36 / WeatheredStones01, from verified d058ca06.**
 AAA-35 classified diagnostic PROGRESS; this pass retained art PROGRESS. NI-AAA ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-20-weathered-stones/README.md).
 599 submerged stones retain exact placements, materials and NoCollision; only four
@@ -6809,7 +6843,7 @@ native default movement only before the initial unpossessed MOVE_None snapshot;
 G50c7df7 records the four unchanged ClientBoarding predicates separately. This is
 source-supported correction, not a measured/re-run Client3 result; campaign3/3
 remains parked. G696eecc extends only the dedicated foliage collector to42 fixed
-mesh paths and21 read-only HISM bounds checks; independent installed-API review found
+mesh paths and 21 read-only HISM bounds checks; independent installed-API review found
 no blocker. Existing107 navigation helper unchanged. Build and native execution pending.
 
 Material helper G59ee7ce corrects the hidden enum check with explicit fixed-construction
@@ -6837,7 +6871,7 @@ triangles). Original LOD0 preserved; lower oriented corners/normals/colors/mater
 membership match. Saved derivative SHA d7fd195aee6a172a9d521d8e862b80196c154d8eb0f48714dee61b363ffecf8f.
 G0cad57e retains the actual asset and 56 raw/source payloads. This proves one mesh,
 not HISM placement, forest appearance, culling, performance or a playable result.
-A prepares remaining20 prototypes and21 batches; B prepares aircraft surface operation.
+A prepares remaining20 prototypes and 21 batches; B prepares aircraft surface operation.
 
 **21:15 checkpoint:** Build10 PASS6actions/441.07s, compiled inputs unchanged.
 Rendered Client3 PID17272 verifies initial public F release and0.75s stable pose;
