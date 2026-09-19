@@ -1,0 +1,4 @@
+{
+  "purpose": "Soften the uniformly bright card mass using an instance-local crown interior pigment/transmission gradient; preserve alpha, normals, shape and placement.",
+  "code": "float3 q=(P-Lo)/max(Hi-Lo,float3(1,1,1));\nfloat3 c=(q-float3(.5,.5,.72))/float3(.5,.5,.36);\nfloat edge=smoothstep(.25,1.0,length(c));\nfloat upper=smoothstep(.66,.94,q.z);\nreturn lerp(.62,1.0,max(edge,upper));"
+}

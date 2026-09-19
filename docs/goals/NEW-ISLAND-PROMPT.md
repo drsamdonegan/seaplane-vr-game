@@ -479,11 +479,23 @@ all four diagnostic material compiles returned empty error arrays.
 No source/C++/Blueprint/control/collision/build/launcher changes. Public playable build
 remains new-island-crown-lod-1; no new performance/motion/played/stereo evidence this turn.
 
-**Exact next action:** continue the integrated trees/beach/water art pass from ReefShelf01.
-Start with the current packaged broad lagoon and bowl-waterline views, the prior canopy
-view and the exact references. Keep the124 submerged stones as a first shelf layer;
-do not call it a finished rocky seabed. The larger visual gaps are the water reflection
-band, unnaturally uniform shelf texture and leaf-card shading at normal play distances.
+AAA-28 adds CanopyVolume01 over CrestWaves:10copied leaf materials provide a smooth
+instance-local crown interior pigment/transmission gradient.39leaf bindings across
+21groups/1,162plants; geometry/alpha/normals/placements retained. Reflection09 refreshes
+the cached water environment; no live capture remains. Map0c8f6b31..., BuiltData148e438f...,
+masterReefShelf01/treeCrownLOD unchanged. Read canopy-volume-v001/AUTHORING.md and
+GAME-STATE for current package/owner status. Matched stills and3/22/42of44motion frames
+reviewed per variant. Fine card noise remains; this is modest crown depth, not final AAA.
+ABAB600frames in dense mono editor view adds approximately0.32msGPU/1.5%,839draws unchanged.
+First failed unassigned material was removed after inspecting the correct VS interpolator
+input; final ten materials compile. Do not repeat the preparation pin-name failure.
+
+**Exact next action:** finish any AAA-28 delivery steps in GAME-STATE, then revisit beach
+and shallow-water composition against the later1/6 references. Inspect fresh packaged
+beach/shore views before changing it: pursue visible natural sand/pebble/underwater
+variation and a warm intimate shoreline, retaining the accepted layout and contacts.
+Keep the124 submerged stones as a first shelf layer; do not call it a finished rocky
+seabed. Other gaps remain the water reflection band and fine leaf-card noise.
 Choose a substantial, reference-led improvement with matched native and moving views.
 Preserve approved cliffs, tree shapes/placements, beach grass mapping, compact arch,
 taxi depth, open central water, home and controls. Read failed water trials before

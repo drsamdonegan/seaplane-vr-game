@@ -27,7 +27,35 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-27 / CrestWaves, from verified f39400ec.**
+**Current AAA-28 / CanopyVolume01, from verified d7b9ee1e.**
+Previous AAA-27 classified PROGRESS; full NI-AAA remains ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-19-canopy-volume/README.md).
+Ten copied leaf materials add vertex-evaluated instance-local crown interior shading to
+base/subsurface colour. All original leaf nodes/alpha/normals remain.39leaf bindings
+on21groups/1,162plants plus1sea binding change; all593actor placements/geometry exact.
+Reflection09 refreshed offline; capture actor removed. This is artistic crown shading,
+not physical AO or corrected normals. Fine card noise and arch water band remain OPEN.
+Matched3still pairs and3/22/42of44motion frames per variant inspected. ABAB600frames
+original21.0872/21.18945ms vs candidate21.43335/21.47790ms GPU,839draws both;
+approx0.32ms/1.5% higher average in dense mono editor view, not a VR performance pass.
+
+H=canopy-volume-v001; native CanopyVolume_V1Trial; read AUTHORING.md.
+Saved9176/fresh22340 verified and closed. Map0c8f6b31a7688db52dd747f19999260e61c70fd16210842c585a2b92bf453ba3.
+BuiltData148e438f..., masterReefShelf01f3b42177... and treeCrownLOD70cb1024... exact.
+First prepare pin-name error cleaned; VS input used. Early screenshots delayed, no crash.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-canopy-volume-1/archive/Windows**.
+Previous CrestWaves archive preserved. Full source/cook/archive and packaged startup
+checks pass; three packaged camera pairs/600frameCSVs visually inspected at1600x900
+D3D11SM5RTX3070mono. No flown arrival, headset or final user visual acceptance.
+Package SHAc3195a192c18070ee7cbcd58caf0fe699def8c9fc060d93c95e9d1a4fc8994f6.
+86protected file hashes and seven unrelated edits exact. No GPU owners/listeners.
+Evidence: 299raw entries,102images,
+19actually inspected;13.305s lossless native camera animation.
+Next: fresh beach/shore composition against later1/6references; pursue substantial
+natural sand/pebble/underwater variation while preserving cliffs/layout/taxi room.
+Do not repeat tiny pigment cycles or rejected water reflection controls.
+
+**Previous AAA-27 / CrestWaves, from verified f39400ec.**
 Previous AAA-26 turn classified PROGRESS; NI-AAA remains ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-19-crest-waves/README.md).
 
