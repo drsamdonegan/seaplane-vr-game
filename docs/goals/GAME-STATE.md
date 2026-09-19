@@ -27,7 +27,44 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-19 / LeafShade01 revision 02, from verified 26570859.**
+**Current AAA-20 / JettyFinish01, from verified 56c14197.**
+NI-AAA ACTIVE; PROGRESS: curved barrel, rope and fender surfaces now shade smoothly.
+[Native and packaged review](../audits/new-island/2026-09-19-jetty-finish/README.md).
+
+The current floating jetty uses one new mesh in JettyFinish_V1Trial. Its 53,832 triangles
+have identical positions and UVs to the original. Source positions, indices, UVs, roles
+and object transforms are exact. Flat wood normals and planar end caps are retained;
+imported curved normals match source within 0.31 degrees of packing precision. All six
+material graphs and overrides are unchanged. Only the FloatingDeck mesh binding differs
+in the 584-actor world observation; all 1,162 canopy instances and other recorded state
+are preserved. Source: DriftwoodCove_JettyFinish.blend, SHA 764324acfa31ddee5ce3cb53745c26a45152023b6963fde1edb0832b2130c29c.
+
+Map SHA b7d537a03a097ba331dbeff92d091891ae7b2df8c25c71872801e0925cad8662; saved by PID 3120, fresh-verified by PID
+14028. BuiltData 148e438f... unchanged. Read jetty-finish-v001/AUTHORING.md,
+saved-manifest.json, import-analysis.json and contact-resolution.json. Sixteen static
+contacts and jetty pose/motion properties are preserved. Same-session original/candidate
+physical probes match exactly. The initial None physical-material getter later resolved
+to Engine DefaultPhysicalMaterial; only that proven alias is canonicalized, including
+its serialized hit field. Save attempt 2 stopped before save because SetStaticMesh did
+not dirty the map; explicit modification of the owned actor/component fixed this.
+
+Six native stills and samples 3 / 24 / 43 from 46 moving-camera frames were inspected.
+Camera/world restoration passed. The lossless animation retains original pixels and
+timings. This is sparse mono evidence, not full-rate motion or physical bobbing proof.
+Existing LeafShade foliage, beach and static lagoon reflection remain; no new cube bake.
+
+Both launchers select **D:\SeaplaneVR-Builds\new-island-jetty-finish-1\archive\Windows**; the previous LeafShade archive is preserved.
+Full source, cook and archive verification passes after the runtime review. Package SHA:
+13de240769c5cd63623eda0ab8ee740932f2adb193c0449e9b2c9190582efb9b. Three packaged camera pairs with 600-frame CSVs and normal
+explorer / aircraft / lowered-ramp startup pass. GPU medians: jetty_close 4.5916ms, jetty_deck 4.6822ms, beach_to_water 10.6281ms.
+Measured at 1600 × 900, D3D11/SM5, RTX 3070, mono only; no headset claim.
+337 prior protected files exact; three declared changes are the map and
+two launcher selectors. Seven unrelated edits preserved. All authoring/game owners and
+listeners closed. Evidence retains 214 raw entries, 58
+native/package images, of which 15 were actually inspected. No C++ or Blueprint changes.
+Played arrival, full-rate motion, headset and final user visual acceptance remain open.
+
+**Previous AAA-19 / LeafShade01 revision 02, from verified 26570859.**
 NI-AAA ACTIVE; PROGRESS: source-derived foliage shading and refreshed lagoon reflection.
 [Native and packaged review](../audits/new-island/2026-09-19-leaf-shade/README.md).
 
@@ -54,7 +91,7 @@ no meaningful added cost measured. The correction changes texture samples only,
 preserving the shader graph. Motion and stills are diagnostic mono evidence; see the
 manifest for the exact inspected samples.
 
-Both launchers select **D:\SeaplaneVR-Builds\new-island-leaf-shade-2\archive\Windows**; previous WaterBake archive retained.
+Former AAA-19 launcher selection: **D:\SeaplaneVR-Builds\new-island-leaf-shade-2\archive\Windows**; previous WaterBake archive retained.
 Full source, cook and archive reverified; package SHA: 4a5731fe474277dea773e69b59d44938e040c2c02ca40c8ab976f20d6ab833c1.
 Four packaged camera pairs with 600-frame CSVs and normal explorer / plane / lowered-ramp
 startup pass. GPU medians: canopy_detail 10.2452ms, lagoon_overhead 9.8652ms, beach_to_water 10.6880ms, water_detail 9.1464ms. This is 1600 × 900 D3D11/SM5 on RTX 3070, mono only.
@@ -306,20 +343,19 @@ was replaced with explicit measurements. A duplicate status filename was rejecte
 locally before MCP. Clean editor exits disconnected transport; no retry was needed.
 Legacy beach-profile-v001 material-role study remains untouched and unretained.
 
-**Exact next action:** INT-03 natural beach/jetty contact detail, particularly visibly
-faceted barrel ends and readable weathered wood at arrival distance. Inspect current
-Blender source normals and native close views before a scoped source-driven improvement.
-next-art-notes.md records the 24-sided source's flat-shading lead. Preserve
-the jetty footprint, buoyancy/motion, docking clearance and island/aircraft dimensions.
-Keep accepted cliffs, ShoreFinish sand/depth profile, current foliage placement/roots,
-near geometry, 0.6665 coverage, CrownLOD and the corrected source AO. Do not repeat the
-backface trial or the 0.12-radius atlas. The latter exceeded the 0.09 tile gap; final radius 0.075.
-Compare final beach/jetty/water views to the references and keep gameplay spaces clear.
-Refresh a new static lagoon cube if a retained scene appearance change requires it.
-The smooth arch-water strip, canopy card/readability limits and full-rate motion still
-need careful iteration. Do not restart rejected live-planar/global-normal studies.
-Then demonstrate ordinary takeoff/flight/offshore landing/arch taxi/jetty arrival in the
-current package; headset performance and user visual acceptance remain open.
+**Exact next action:** refine the beach's sand-to-pebble transition. Current native
+views show isolated grey pebble clusters against uniform sand. Read jetty-finish-v001/
+next-art-notes.md, inspect current ground-dressing HISM positions/materials and the current
+ShoreFinish Blender source, then compare a source-authored revision with warmer limestone
+variation, varied pebble sizes and less obvious patch boundaries. The historical scatter
+recipe used older terrain; do not blindly rerun it. Keep the central walking route,
+camp area, taxi space, beach grading, accepted cliffs and jetty dimensions/motion clear.
+Preserve LeafShade source AO, canopy placements / roots, near geometry and CrownLOD.
+The jetty flat-panel defect is resolved; do not repeat a general normal pass. Fine barrel
+paint relief, canopy readability and the smooth arch-water strip remain later concerns.
+Refresh the static lagoon cube after a substantive retained beach/scene appearance change.
+Then demonstrate ordinary takeoff, flight, offshore landing, arch taxi and jetty arrival
+in the current package. Final headset performance and user visual acceptance remain open.
 
 **Parent AAA-10 / BeachPolish01 — verified7811d106.** Retained normal smoothing,
 map1398ed52..., source3d910242..., original water treatment. The earlier archive

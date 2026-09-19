@@ -1,0 +1,28 @@
+{
+  "decision": "retain",
+  "change": "Rounded lighting across the drum sides, bands, ropes and fenders; flat wood and planar end caps retained.",
+  "native_views_inspected": [
+    "aaa20-jetty-baseline-close-1/jetty_close.png",
+    "aaa20-jetty-baseline-deck-1/jetty_deck.png",
+    "aaa20-jetty-baseline-sand-1/beach_detail.png",
+    "aaa20-jetty-candidate-close-1/jetty_close.png",
+    "aaa20-jetty-candidate-deck-1/jetty_deck.png"
+  ],
+  "motion": {
+    "run": "aaa20-jetty-candidate-motion-1",
+    "frames_retained": 46,
+    "frames_inspected": [3, 24, 43],
+    "restoration": "JETTY_FINISH1_MOTION_RESTORED",
+    "client_teardown": "Client printed Session termination failed: 202 after successful completion; no replay required.",
+    "scope": "Sparse native camera movement, not full-rate shimmer or physical bobbing proof. No obvious surface pop in the inspected samples."
+  },
+  "preservation": "Every native triangle corner and UV equals baseline, wood normals exact, all jetty contacts and pose properties exact.",
+  "remaining": "Beach scatter reads as separate small grey clusters; weathered barrel paint remains flat in relief. Existing static lagoon cube is retained until the next substantive scene refresh. Full played arrival and headset validation remain.",
+  "packaged_views_inspected": [
+    "jetty_close.png", "jetty_close-camera-proof.png",
+    "jetty_deck.png", "jetty_deck-camera-proof.png",
+    "beach_to_water.png", "beach_to_water-camera-proof.png"
+  ],
+  "packaged_review": "All six 1600x900 images inspected. Rounded drum shading persists in the runtime, and the existing deck/beach composition is coherent. Startup and three 600-frame CSVs pass. No played arrival or stereo acceptance.",
+  "whole_goal_accepted": false
+}
