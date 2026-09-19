@@ -1,7 +1,7 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — AAA environment queue
 
-Updated 2026-09-19. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Active priority: NI-AAA.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -27,7 +27,46 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-32 / StoneDepth01, from verified 835ee84e.**
+**Current AAA-33 / ShelfFairing01, from verified 32ff79ab.**
+Previous AAA-32 PROGRESS; NI-AAA remains ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-20-shelf-transition/README.md).
+The prominent central shelf stripe was traced to a ridge/depression in source geometry.
+Section boundaries/normals and a rejected slope-mask control did not explain it.
+Bounded source fairing changes 239 vertices / 572 faces, at most -32.37/+34.02 cm;
+702 adjacent normal faces updated, all other normals/XY/topology/UV/contact colors exact.
+71 of 599 stones reanchored vertically; every stone vertex checked, same maximum exposure.
+Dependent optical depth atlas updates 468 raw / 392 encoded pixels; other water logic exact.
+Accepted cliff/dry beach and complete protected route faces fixed; 7,909 other source objects exact.
+
+H=shelf-transition-v001; native ShelfTransition_V1Trial; read AUTHORING.md.
+Source ShelfFairing01 SHA 31411975..., FBX 4c2b6852..., separate CrownLOD01 tree source unchanged.
+Save editor 924 / fresh 18012 verified and closed. Map 41c2c58d2b3ff536b5ca648e531b34a34a781c5c410f66d41fc1048fb63b010e.
+BuiltData 148e438f... exact. All 2,985,174 native triangles match source, normals<0.390degree,
+UV exact, contact colors pass. 36 paired route/berth/dry-beach collision controls exact;
+100 source shelf rays agree within 0.000821cm. Full 593actor scope proof passes.
+Reef rotation/scale decomposition roundoff max 2.78e-16 documented; source orientation exact.
+Failed idempotent mesh-return assertion corrected; exact reload resolved restore-roundoff check.
+Initial lifecycle guards caught editor startup/shutdown races; no overlapping GPU owners.
+
+Close/wide comparisons and sampled native motion show a smoother central shelf transition.
+42 before / 43 after camera frames retained, only 3 samples per sequence inspected;
+candidate animation 13.417s has exact pixels/timing.
+Packaged 600-frame GPU: reef_close 5.6556 ms, reef_broad 8.2125 ms, beach_detail 6.23 ms. No controlled editor ABAB timings this pass;
+mono stationary captures do not establish 90Hz/headset/flown-arrival acceptance.
+
+Both launchers select **D:/SeaplaneVR-Builds/new-island-shelf-transition-1/archive/Windows**.
+Prior ShoreIntegration archive preserved. Source/cook/archive/startup/launcher dry runs pass.
+Package SHA d82672aebab6a79b50e48f28f4d03048378c43bb35420ae4442c63fa8239e05f.
+131 protected hashes and 7unrelated edits exact.
+Evidence 373 raw entries /100 images /
+18 actually inspected. No live GPU owners/listeners.
+Scoped commit verification separate; do not mark the whole goal complete.
+Next: source-based foliage twig/LOD continuity, preserving accepted canopy coverage and
+current shelf. Reinspect current close/aerial foliage and separate CrownLOD01 source first.
+Faint shelf variation outside the corrected patch, angular stones/gravel uniformity and
+known arch water band remain open; integrated played/headset/user review still required.
+
+**Previous AAA-32 / StoneDepth01, from verified 835ee84e.**
 Previous AAA-31 PROGRESS; NI-AAA remains ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-19-shore-integration/README.md).
 One copied 18-node material gives 599 submerged stones the surrounding seabed's depth

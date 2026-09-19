@@ -1,0 +1,16 @@
+{
+  "name": "SlopeTest01",
+  "purpose": "Diagnostic: remove only the submerged sediment slope gate to isolate its contribution to the narrow shelf line. Not a retained production choice.",
+  "materials": {
+    "/Game/SeaplaneVR/Islands/Island02/ShorePattern_V1Trial/MI_ShoreFinish03_Pattern03.MI_ShoreFinish03_Pattern03": {
+      "patches": [
+        {
+          "node": "MaterialExpressionCustom_25",
+          "property": "code",
+          "before": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\n\n// Irregular sediment pockets at three spatial scales, in destination-local centimetres.\nfloat2 bedW=P.xy-float2(234000,312000);\nfloat2 bedLocal=float2(.8*bedW.x-.6*bedW.y,.6*bedW.x+.8*bedW.y);\nfloat2 bedWarp=float2(field.n(bedLocal/1500+float2(17,3)),field.n(bedLocal/1100+float2(5,41)))-.5;\nfloat2 bedQ=bedLocal+bedWarp*560;\nfloat bedField=.62*field.n(bedQ/780)+.28*field.n(bedQ/245)+.10*field.n(bedQ/80);\nfloat exposed=smoothstep(.40,.62,bedField);\nfloat influence=smoothstep(.62,.88,N.z)*smoothstep(35,110,-P.z)*(1-smoothstep(700,1050,-P.z));\nfloat rockWeight=lerp(1,lerp(.04,1,exposed),influence);\nreturn rockWeight;",
+          "after": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\n\n// Irregular sediment pockets at three spatial scales, in destination-local centimetres.\nfloat2 bedW=P.xy-float2(234000,312000);\nfloat2 bedLocal=float2(.8*bedW.x-.6*bedW.y,.6*bedW.x+.8*bedW.y);\nfloat2 bedWarp=float2(field.n(bedLocal/1500+float2(17,3)),field.n(bedLocal/1100+float2(5,41)))-.5;\nfloat2 bedQ=bedLocal+bedWarp*560;\nfloat bedField=.62*field.n(bedQ/780)+.28*field.n(bedQ/245)+.10*field.n(bedQ/80);\nfloat exposed=smoothstep(.40,.62,bedField);\nfloat influence=smoothstep(35,110,-P.z)*(1-smoothstep(700,1050,-P.z));\nfloat rockWeight=lerp(1,lerp(.04,1,exposed),influence);\nreturn rockWeight;"
+        }
+      ]
+    }
+  }
+}

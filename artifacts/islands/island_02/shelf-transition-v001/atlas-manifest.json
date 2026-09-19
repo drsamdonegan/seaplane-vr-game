@@ -1,0 +1,53 @@
+{
+  "result": "SHELF_FAIRING1_OPTICAL_ATLAS_PREPARED",
+  "source_sha256": "31411975b12797bfb8b3aa32ea05444a63795a31696a862db3e240a5d3bd0833",
+  "prior_atlas_image_sha256": "df2bdece5d991009ff790fbe7d6dfa517a7cc02b64a678e29d6553b2acd6e084",
+  "prior_atlas_arrays_sha256": "a8def01c02d020cbd98d51c59f2fe1a47292031587f31ad6f37a4e55401955d7",
+  "image_sha256": "b4776e8ef31c7ac2a0a6291a18d31ab3704debc1ec21f8381bed3831afba8303",
+  "arrays_sha256": "43610dbeac231dbd721dd6f913c984f21f144cae262c9a2b36c036b94a209d54",
+  "size": 1024,
+  "bounds_local_cm": [
+    [
+      -25000.0,
+      -8000.0
+    ],
+    [
+      25000.0,
+      42000.0
+    ]
+  ],
+  "encoding": "linear R8 sqrt(depth_cm/5000)",
+  "filter_sigma_pixels": 0.75,
+  "raster": [
+    {
+      "name": "before",
+      "rasterized_triangles": 6406
+    },
+    {
+      "name": "after",
+      "rasterized_triangles": 6406
+    }
+  ],
+  "changed_geometry_pixels": 468,
+  "changed_encoded_pixels": 392,
+  "changed_encoded_bounds_local_m": [
+    [
+      26.611328125,
+      210.771484375
+    ],
+    [
+      40.771484375,
+      224.443359375
+    ]
+  ],
+  "newly_dry_samples": 0,
+  "old_atlas_vs_current_bed_error_cm_quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    9.099669062017298e-05,
+    0.0003459293645562411
+  ],
+  "elapsed": 3.0790000000270084,
+  "scope": "Only actual regrade pixels replaced in retained local atlas, then inherited finite filter. Surface cast ceiling Z5 excludes cliff roofs; newly dry shore encodes zero depth. All other raw atlas pixels exact. Home atlas, waves and physics untouched; native binding/review remain."
+}

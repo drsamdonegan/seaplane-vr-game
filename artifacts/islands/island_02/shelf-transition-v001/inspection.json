@@ -1,0 +1,55 @@
+{
+  "result": "SHELF_TRANSITION_INSPECTED",
+  "mode": "INSPECT",
+  "pid": 924,
+  "whole_goal_accepted": false,
+  "group": {
+    "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380",
+    "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_380.StaticMeshComponent0",
+    "label": "Island02_Continuous69_Diagnostic",
+    "mesh": "/Game/SeaplaneVR/Islands/Island02/BeachFoot_V1Trial/SM_Island02_BeachFoot02.SM_Island02_BeachFoot02",
+    "count": 0,
+    "materials": [
+      "/Game/SeaplaneVR/Islands/Island02/LagoonShore_V1Trial/MI_LagoonShore01.MI_LagoonShore01",
+      "/Game/SeaplaneVR/Islands/Island02/ShorePattern_V1Trial/MI_ShoreFinish03_Pattern03.MI_ShoreFinish03_Pattern03",
+      "/Game/SeaplaneVR/Islands/Island02/Surface_V9/MI_Island02_RockyRidge.MI_Island02_RockyRidge",
+      "/Game/SeaplaneVR/Islands/Island02/ShorePattern_V1Trial/MI_ShoreFinish03_Pattern03.MI_ShoreFinish03_Pattern03",
+      "/Game/SeaplaneVR/Islands/Island02/ShorePattern_V1Trial/MI_BeachContactBlend01_Pattern03.MI_BeachContactBlend01_Pattern03"
+    ]
+  },
+  "sections": [
+    {
+      "index": 0,
+      "role": "Island02_rock"
+    },
+    {
+      "index": 1,
+      "role": "Island02_sand"
+    },
+    {
+      "index": 2,
+      "role": "Island02_ground"
+    },
+    {
+      "index": 3,
+      "role": "Island02_seabed"
+    },
+    {
+      "index": 4,
+      "role": "Island02_beach_contact"
+    }
+  ],
+  "transform": "<Struct 'Transform' (0x0000022B935F3D20) {rotation: {x: -0.000000, y: 0.000000, z: -0.316228, w: 0.948683}, translation: {x: 234000.000000, y: 312000.000000, z: 0.000000}, scale3d: {x: 1.000000, y: 1.000000, z: 1.000000}}>",
+  "view_mode": "<ViewModeIndex.VMI_LIT: 3>",
+  "api": {
+    "get_editor_active_viewport_view_mode": "X.get_editor_active_viewport_view_mode() -> ViewModeIndex\r\nGet the ViewMode (Lit/Unlit/etc.) of the active viewport. Returns VMI_Unknown if fails to get the active viewport view mode index. *\r\n\r\nReturns:\r\n    ViewModeIndex:",
+    "get_editor_active_viewport_wireframe_opacity": "X.get_editor_active_viewport_wireframe_opacity() -> float\r\nRetrieves the opacity for wireframe viewport view modes of the active viewport. *\r\n\r\nReturns:\r\n    float:",
+    "set_editor_active_viewport_view_mode": "X.set_editor_active_viewport_view_mode(index) -> None\r\nSets ViewMode (Lit/Unlit/etc.) of the first active viewport found *\r\n\r\nArgs:\r\n    index (ViewModeIndex):",
+    "set_editor_active_viewport_wireframe_opacity": "X.set_editor_active_viewport_wireframe_opacity(opacity) -> None\r\nSets the opacity for wireframe viewport view modes of the active viewport. *\r\n\r\nArgs:\r\n    opacity (float):",
+    "set_editor_viewport_view_mode": "X.set_editor_viewport_view_mode(index) -> None\r\nSets all viewports of the first found level editor to have the given ViewMode (Lit/Unlit/etc.) *\r\n\r\nArgs:\r\n    index (ViewModeIndex):",
+    "set_editor_viewport_visualize_buffer": "X.set_editor_viewport_visualize_buffer(buffer_name) -> None\r\nSets all viewports of the first found level editor to have the VisualizeBuffer ViewMode and also display a given buffer (BaseColor/Metallic/Roughness/etc.) *\r\n\r\nArgs:\r\n    buffer_name (Name):"
+  },
+  "debug_api": "X.draw_debug_line(world_context_object, line_start, line_end, line_color, duration=0.000000, thickness=0.000000, depth_priority=DrawDebugSceneDepthPriorityGroup.WORLD) -> None\r\nDraw a debug line\r\n\r\nArgs:\r\n    world_context_object (Object): \r\n    line_start (Vector): \r\n    line_end (Vector): \r\n    line_color (LinearColor): \r\n    duration (float): \r\n    thickness (float): \r\n    depth_priority (DrawDebugSceneDepthPriorityGroup):",
+  "mesh_lod0_total_triangles": 2985174,
+  "section_counts_note": "Sections list material roles only; actual per-section counts are in aaa33-fairing-candidate-dump-1/result.json."
+}

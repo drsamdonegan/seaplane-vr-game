@@ -1,0 +1,24 @@
+{
+  "result": "NATIVE_DIAGNOSIS_ADVANCED_TO_SOURCE_PROFILE",
+  "previous_goal_turn": "PROGRESS",
+  "source_head": "32ff79ab056419d7df6fe4fab60e84e35aa42e71",
+  "observations": [
+    "68 shared sand/seabed section edges have matching endpoint normals (maximum angular difference approximately0.0000012degrees). The overlay does not coincide with the prominent thin strip.",
+    "155 strong geometric/shading edges in the local submerged study region were drawn transiently; several green geometric creases coincide with the visible strip.",
+    "Unlit view substantially reduces the prominence of the strip, showing lighting contributes to it.",
+    "SlopeTest01 bypassed only the sediment material slope gate; the thin strip remains. Reject as a fix. Original slots restored, map reloaded and exact593actor world verified.",
+    "A localized shelf fold is the leading hypothesis. Source profiles and a bounded geometry prototype are next; do not claim the complete root cause or a fix before visual validation."
+  ],
+  "viewed": [
+    "aaa33-before-reef-1/reef_close.png",
+    "aaa33-boundary-reef-1/reef_close.png",
+    "aaa33-crease-reef-1/reef_close.png",
+    "aaa33-unlit-reef-1/reef_close.png",
+    "aaa33-slope-test-reef-2/reef_close.png"
+  ],
+  "recovery": "Preview selector made inherited slot2 explicit. Native observer caught it; recovery verified it was the sole difference, restored the null override and reverified. Selector now preserves the raw override array. No map save.",
+  "restored": {"view_mode": "LIT", "material": "Original", "debug_lines": "cleared", "editor_pid":16012, "editor_closed":true},
+  "diagnostic_assets": "Two unreferenced SlopeTest01 material copies in ShelfTransition_V1Trial; preserve as rejected evidence, not production.",
+  "map_unchanged": "4ef6a5f552699c44461997704b1f2cff1d43c14e11dc4649715c9043b7a8184e",
+  "whole_goal_accepted": false
+}

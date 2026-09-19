@@ -1,0 +1,19 @@
+"""Carry the inspected shelf revision into established delivery tools."""
+from pathlib import Path
+import json
+R=Path('C:/Users/User/Desktop/seaplane-vr-game');H=Path(__file__).parent;P=H.with_name('shore-integration-v001');A=R/'docs/audits/new-island/2026-09-20-shelf-transition';A.mkdir(exist_ok=True)
+viewed=['aaa33-before-reef-1/reef_close.png','aaa33-boundary-reef-1/reef_close.png','aaa33-crease-reef-1/reef_close.png','aaa33-unlit-reef-1/reef_close.png','aaa33-slope-test-reef-2/reef_close.png','aaa33-fairing-before-reef-1/reef_close.png','aaa33-fairing-after-reef-1/reef_close.png','aaa33-fairing-before-broad-1/reef_broad.png','aaa33-fairing-after-broad-1/reef_broad.png']
+viewed += ['aaa33-fairing-motion-1/native-'+i+'.png' for i in ['003','021','040']]+['aaa33-original-motion-1/native-'+i+'.png' for i in ['003','021','039']]
+review=dict(decision='retain_working_revision',revision='ShelfFairing01',viewed=viewed,observations=['Geometric crease overlay identifies the central shelf ridge. Shared section boundary normals agree and the boundary does not coincide with the strip.','SlopeTest01 material control did not remove it and was restored; only the bounded source geometry correction reduces the central ridge stripe.','The source profile is smoother across the regraded patch. Close and sampled moving native comparisons retain more continuous sediment illumination and depth.','Broader lagoon composition and accepted cliffs/beach are preserved.'],limits=['Only3samples from each42/43frame native camera sequence inspected; not full-rate gameplay/stereo evidence.','Faint shelf variation continues outside the local corrected patch; do not claim every line removed.','Angular stone outlines, shallow gravel uniformity, foliage twigs/LOD continuity and known arch water band remain open.','No editor ABAB performance measurement in this revision; packaged mono timing pending.'],whole_goal_accepted=False)
+(H/'visual-review.json').write_text(json.dumps(review,indent=2)+'\n')
+names=['prepare-runtime.py','capture-runtime.ps1','summarize-runtime.py','verify-runtime-startup.py','reverify-package.py','verify-cook.py','restore-build-logs.py','retain-evidence.py','retain-motion.py']
+for name in names:
+ t=(P/name).read_text().replace('shore-integration','shelf-transition').replace('aaa32','aaa33').replace('SHORE_INTEGRATION','SHELF_TRANSITION').replace('2026-09-19-shelf-transition','2026-09-20-shelf-transition')
+ if name=='verify-cook.py':
+  t=t.replace("water=read(H.with_name('beach-profile-v002')/'water-manifest.json');include(water['texture']);include('/Game/SeaplaneVR/Islands/Island02/FoliageNormals_V1Trial/M_WaterFoliageNormals01')", "water=read(H/'water-manifest.json');include(water['texture']);include(water['parent'])")
+ if name=='retain-motion.py':t=t.replace('aaa33-stone-motion-1','aaa33-fairing-motion-1').replace('shore-motion.webp','shelf-motion.webp').replace('[3,20,39]','[3,21,40]')
+ (H/name).write_text(t)
+t=(P/'select-build.py').read_text().replace('new-island-shore-integration-1','new-island-shelf-transition-1').replace('runtime-shore-integration-review-1','runtime-shelf-transition-review-1').replace('new-island-foliage-normals-1','new-island-shore-integration-1').replace('submerged stone shading','local shelf transition');(H/'select-build.py').write_text(t)
+C=R/'gates/mcp/aaa33-shelf-transition-package-1';C.mkdir(exist_ok=False);(C/'build.ps1').write_text((R/'gates/mcp/aaa32-shore-integration-package-1/build.ps1').read_text().replace('shore-integration','shelf-transition'))
+F=R/'gates/mcp/aaa33-shelf-transition-reopen-1';F.mkdir(exist_ok=False);(F/'launch.ps1').write_text((R/'gates/mcp/aaa33-shelf-fairing-native-1/launch.ps1').read_text().replace('aaa33-shelf-fairing-native-1','aaa33-shelf-transition-reopen-1'))
+print('Review receipt and isolated delivery scripts prepared')

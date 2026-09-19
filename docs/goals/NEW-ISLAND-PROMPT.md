@@ -2,15 +2,15 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current continuation checkpoint: **AAA-32 StoneDepth01**, layered over FoliageNormals01,
-ReefClusters01, ShorePattern03 and CrestWaves. Read the first GAME-STATE block and
-`artifacts/islands/island_02/shore-integration-v001/AUTHORING.md` before historical notes.
-599 submerged stones share surrounding seabed attenuation/wet specular, reducing chalky tops.
-Only 4 material bindings change; geometry, water, foliage, beach, cliffs and jetty unchanged.
-Map 4ef6a5f5... saved/reopened, package new-island-shore-integration-1 verified/selected in both
-launchers. Prior package retained. Shelf-line cause remains unproven; visibility/refraction
-controls restored. Next inspect actual triangles/material boundaries before a bounded fix,
-then source-based twig/LOD continuity. Goal ACTIVE; no final AAA,90 Hz or played acceptance.
+Current continuation checkpoint: **AAA-33 ShelfFairing01**, layered over StoneDepth01,
+FoliageNormals01 and the accepted cliffs. Read the first GAME-STATE block and
+`artifacts/islands/island_02/shelf-transition-v001/AUTHORING.md` before historical notes.
+Source geometry removes a narrow central ridge/depression; 71 reef stones and the local
+optical-depth atlas follow it. Cliff/dry-beach/route geometry and separate tree source fixed.
+Map41c2c58d... saved/reopened; package new-island-shelf-transition-1 verified and selected
+in both launchers. Prior package preserved. Next source-based foliage twig/LOD continuity;
+use CrownLOD01, not historical master-source tree proxies. Goal ACTIVE; no final AAA,
+90 Hz/headset/flown-arrival acceptance. Known remaining defects are in GAME-STATE.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND
