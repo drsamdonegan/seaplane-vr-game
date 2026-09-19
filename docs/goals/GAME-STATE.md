@@ -27,7 +27,43 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-33 / ShelfFairing01, from verified 32ff79ab.**
+**Current AAA-34 / TwigContinuity01, from verified a34a9500.**
+Previous AAA-33 PROGRESS; NI-AAA remains ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-20-twig-continuity/README.md).
+77 isolated leaf-free twig fragments removed from all18 mature source prototypes:
+249near/231far triangles each.573 trees use the new copies; every leaf/bark face and
+remaining source attribute retained. New LOD counts258427/9891/8116/8116.
+Prominent upper-left floating twig is absent in matched close pixels; upper-right thin
+twig and fine leaf/LOD artifacts remain. Broad canopy/aerial coverage preserved.
+
+H=twig-continuity-v001; native TwigContinuity_V1Trial; read AUTHORING.md.
+18 derivatives saved/reopened/exported via Blender MCP.15,365,700 native triangle corners
+verified, positions0cm/UV<0.000000052/normal<0.389degree. Original bound shrink caught and
+restored; screens/build/default materials/body/collision exact.22material graphs unchanged.
+Only18mesh bindings differ across593actors; all1162placements/customroots/shore/water/
+Reflection10/accepted cliffs/jetty/home/controls exact.135protectedhashes/7unrelated edits exact.
+Initial pilot restored before full rollout; matcher-summary/bounds recovery documented.
+
+Save8372/fresh8044 verified and closed. Map391f9adf4249be0184aef6c4939fb8c3e8bf66385a0f96d649558710252ffc00.
+BuiltData148e438f... exact; all prior source files retained. Separate source derivatives
+and new packages pinned in saved-manifest.json.42before/44after native motion frames;
+only3samples per sequence inspected.13.413s candidate animation preserves pixels/timing.
+Packaged600-frame GPU: leaf_close 12.1262 ms, canopy_detail 10.6383 ms, whole_island 9.2037 ms, bowl_waterline 8.7951 ms.
+Close foliage exceeds11.11ms in mono; optimization remains open. No controlled ABAB this
+pass; these observations do not establish90Hz/headset/flight approval.
+
+Both launchers select **D:/SeaplaneVR-Builds/new-island-twig-continuity-1/archive/Windows**.
+Prior ShelfFairing archive retained. Current source/cook/archive/startup/launcher checks pass.
+Package SHA6b265ddd5de1b73d9ebf84bb5299d95482402f793464f01a4ae3c7e0d9019943.
+Evidence1457raw entries/102images/17actually inspected.
+No live GPU owners/listeners. Scoped checkpoint verification separate; NI-AAA stays active.
+Next: fresh packaged entrance/waterline reference review, then diagnose the known arch-water
+band against actual geometry/depth/reflection; make a bounded correction only from a proven
+cause. Preserve cliffs and latest foliage/shelf. Do not repeat unchanged historical water
+controls or recreate this cleanup. Fine leaf/branch/LOD continuity, angular stones/gravel
+uniformity, faint shelf variation and integrated played/headset/user review remain open.
+
+**Previous AAA-33 / ShelfFairing01, from verified 32ff79ab.**
 Previous AAA-32 PROGRESS; NI-AAA remains ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-20-shelf-transition/README.md).
 The prominent central shelf stripe was traced to a ridge/depression in source geometry.

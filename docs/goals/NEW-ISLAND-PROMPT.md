@@ -2,15 +2,16 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current continuation checkpoint: **AAA-33 ShelfFairing01**, layered over StoneDepth01,
-FoliageNormals01 and the accepted cliffs. Read the first GAME-STATE block and
-`artifacts/islands/island_02/shelf-transition-v001/AUTHORING.md` before historical notes.
-Source geometry removes a narrow central ridge/depression; 71 reef stones and the local
-optical-depth atlas follow it. Cliff/dry-beach/route geometry and separate tree source fixed.
-Map41c2c58d... saved/reopened; package new-island-shelf-transition-1 verified and selected
-in both launchers. Prior package preserved. Next source-based foliage twig/LOD continuity;
-use CrownLOD01, not historical master-source tree proxies. Goal ACTIVE; no final AAA,
-90 Hz/headset/flown-arrival acceptance. Known remaining defects are in GAME-STATE.
+Current delivered checkpoint: **AAA-34 TwigContinuity01**, over ShelfFairing01,
+StoneDepth01 and FoliageNormals01. Read the first GAME-STATE block and
+`artifacts/islands/island_02/twig-continuity-v001/AUTHORING.md`. All18 mature prototypes
+now remove only isolated leaf-free twig fragments, preserving canopy coverage and all
+plant positions. Map391f9adf... saved/fresh-reopened; current package
+new-island-twig-continuity-1 verified and selected in both launchers. Prior package/source
+remain. Next inspect entrance/waterline and diagnose the known arch-water band from actual
+geometry/depth/reflection. Preserve accepted cliffs and the latest tree/beach/shelf passes.
+Do not recreate existing destinations or repeat unchanged historical controls. Goal ACTIVE;
+remaining foliage/shoreline defects and final played/headset/user review are in GAME-STATE.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND
