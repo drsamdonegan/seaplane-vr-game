@@ -1,0 +1,1806 @@
+{
+  "result": "LEAF_SHADE1_OCCLUSION_PREPARED",
+  "materials": {
+    "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/M_Leaves03.M_Leaves03": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01",
+    "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/M_Leaves05.M_Leaves05": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01",
+    "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/M_Leaves07.M_Leaves07": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01",
+    "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/M_Leaves09.M_Leaves09": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01"
+  },
+  "proof": {
+    "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01": {
+      "signature": "bc7e61505dd729fc4889497a1745660eb1a32c87ee2cb4acd54aa38d3ea1310a",
+      "graph": {
+        "material": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01",
+        "settings": {
+          "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+          "shading_model": "<MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE: 6>",
+          "two_sided": true,
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+          "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+          "refraction_method": "<RefractionMode.RM_NONE: 3>",
+          "tangent_space_normal": true,
+          "disable_depth_test": false,
+          "output_translucent_velocity": false,
+          "use_material_attributes": false
+        },
+        "outputs": {
+          "MP_BASE_COLOR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_0",
+            "output": ""
+          },
+          "MP_NORMAL": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionTextureSample_3",
+            "output": "RGB"
+          },
+          "MP_OPACITY": {
+            "node": null,
+            "output": ""
+          },
+          "MP_ROUGHNESS": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionConstant_1",
+            "output": ""
+          },
+          "MP_SPECULAR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionConstant_2",
+            "output": ""
+          },
+          "MP_WORLD_POSITION_OFFSET": {
+            "node": null,
+            "output": ""
+          },
+          "MP_EMISSIVE_COLOR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_REFRACTION": {
+            "node": null,
+            "output": ""
+          }
+        },
+        "nodes": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionConstant3Vector_1",
+            "class": "MaterialExpressionConstant3Vector",
+            "properties": {
+              "constant": [
+                0.20499999821186066,
+                0.24799999594688416,
+                0.20499999821186066,
+                1.0
+              ]
+            },
+            "input_pin_names": [],
+            "output_names": [
+              "",
+              "R",
+              "G",
+              "B"
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionConstant_1",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.7599999904632568
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionConstant_2",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.20000000298023224
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionCustom_0",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Custom",
+              "code": "return C*lerp(float3(.88,.94,.88),float3(1.08,1.12,1.0),R);"
+            },
+            "input_pin_names": [
+              "C",
+              "R"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_2",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionPerInstanceRandom_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_2",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionPerInstanceRandom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionLinearInterpolate_0",
+            "class": "MaterialExpressionLinearInterpolate",
+            "properties": {
+              "const_a": 0.3499999940395355,
+              "const_b": 1.0,
+              "const_alpha": 0.5
+            },
+            "input_pin_names": [
+              "A",
+              "B",
+              "Alpha"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionTextureSample_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionTextureSample_0",
+                "output": "R",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_0",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionCustom_0",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionLinearInterpolate_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionCustom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionLinearInterpolate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_1",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_3",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionLinearInterpolate_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_3",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionLinearInterpolate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_2",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionTextureSample_2",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionConstant3Vector_1"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionTextureSample_2",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionConstant3Vector_1",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_3",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 0.46000000834465027
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_2",
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionMultiply_2",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionPerInstanceRandom_0",
+            "class": "MaterialExpressionPerInstanceRandom",
+            "properties": {},
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionTextureSample_0",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/T_BoughOcclusion01.T_BoughOcclusion01",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionTextureSample_2",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/T_LeafMask02.T_LeafMask02",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves03_Occlusion01.M_Leaves03_Occlusion01:MaterialExpressionTextureSample_3",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V5/T_Island02_LeafCluster_Normal.T_Island02_LeafCluster_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          }
+        ],
+        "exact_all_graph_semantics_verified": false
+      },
+      "compile_errors": [],
+      "source": "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/M_Leaves03.M_Leaves03",
+      "added_nodes": [
+        "MaterialExpressionTextureSample_0",
+        "MaterialExpressionLinearInterpolate_0",
+        "MaterialExpressionMultiply_0",
+        "MaterialExpressionMultiply_1"
+      ]
+    },
+    "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01": {
+      "signature": "bc7e61505dd729fc4889497a1745660eb1a32c87ee2cb4acd54aa38d3ea1310a",
+      "graph": {
+        "material": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01",
+        "settings": {
+          "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+          "shading_model": "<MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE: 6>",
+          "two_sided": true,
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+          "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+          "refraction_method": "<RefractionMode.RM_NONE: 3>",
+          "tangent_space_normal": true,
+          "disable_depth_test": false,
+          "output_translucent_velocity": false,
+          "use_material_attributes": false
+        },
+        "outputs": {
+          "MP_BASE_COLOR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_0",
+            "output": ""
+          },
+          "MP_NORMAL": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionTextureSample_3",
+            "output": "RGB"
+          },
+          "MP_OPACITY": {
+            "node": null,
+            "output": ""
+          },
+          "MP_ROUGHNESS": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionConstant_1",
+            "output": ""
+          },
+          "MP_SPECULAR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionConstant_2",
+            "output": ""
+          },
+          "MP_WORLD_POSITION_OFFSET": {
+            "node": null,
+            "output": ""
+          },
+          "MP_EMISSIVE_COLOR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_REFRACTION": {
+            "node": null,
+            "output": ""
+          }
+        },
+        "nodes": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionConstant3Vector_1",
+            "class": "MaterialExpressionConstant3Vector",
+            "properties": {
+              "constant": [
+                0.20499999821186066,
+                0.24799999594688416,
+                0.20499999821186066,
+                1.0
+              ]
+            },
+            "input_pin_names": [],
+            "output_names": [
+              "",
+              "R",
+              "G",
+              "B"
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionConstant_1",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.7599999904632568
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionConstant_2",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.20000000298023224
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionCustom_0",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Custom",
+              "code": "return C*lerp(float3(.88,.94,.88),float3(1.08,1.12,1.0),R);"
+            },
+            "input_pin_names": [
+              "C",
+              "R"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_2",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionPerInstanceRandom_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_2",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionPerInstanceRandom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionLinearInterpolate_0",
+            "class": "MaterialExpressionLinearInterpolate",
+            "properties": {
+              "const_a": 0.3499999940395355,
+              "const_b": 1.0,
+              "const_alpha": 0.5
+            },
+            "input_pin_names": [
+              "A",
+              "B",
+              "Alpha"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionTextureSample_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionTextureSample_0",
+                "output": "R",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_0",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionCustom_0",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionLinearInterpolate_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionCustom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionLinearInterpolate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_1",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_3",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionLinearInterpolate_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_3",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionLinearInterpolate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_2",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionTextureSample_2",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionConstant3Vector_1"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionTextureSample_2",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionConstant3Vector_1",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_3",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 0.46000000834465027
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_2",
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionMultiply_2",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionPerInstanceRandom_0",
+            "class": "MaterialExpressionPerInstanceRandom",
+            "properties": {},
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionTextureSample_0",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/T_BoughOcclusion01.T_BoughOcclusion01",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionTextureSample_2",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/T_LeafMask02.T_LeafMask02",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves05_Occlusion01.M_Leaves05_Occlusion01:MaterialExpressionTextureSample_3",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V5/T_Island02_LeafCluster_Normal.T_Island02_LeafCluster_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          }
+        ],
+        "exact_all_graph_semantics_verified": false
+      },
+      "compile_errors": [],
+      "source": "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/M_Leaves05.M_Leaves05",
+      "added_nodes": [
+        "MaterialExpressionTextureSample_0",
+        "MaterialExpressionLinearInterpolate_0",
+        "MaterialExpressionMultiply_0",
+        "MaterialExpressionMultiply_1"
+      ]
+    },
+    "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01": {
+      "signature": "bc7e61505dd729fc4889497a1745660eb1a32c87ee2cb4acd54aa38d3ea1310a",
+      "graph": {
+        "material": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01",
+        "settings": {
+          "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+          "shading_model": "<MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE: 6>",
+          "two_sided": true,
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+          "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+          "refraction_method": "<RefractionMode.RM_NONE: 3>",
+          "tangent_space_normal": true,
+          "disable_depth_test": false,
+          "output_translucent_velocity": false,
+          "use_material_attributes": false
+        },
+        "outputs": {
+          "MP_BASE_COLOR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_0",
+            "output": ""
+          },
+          "MP_NORMAL": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionTextureSample_3",
+            "output": "RGB"
+          },
+          "MP_OPACITY": {
+            "node": null,
+            "output": ""
+          },
+          "MP_ROUGHNESS": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionConstant_1",
+            "output": ""
+          },
+          "MP_SPECULAR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionConstant_2",
+            "output": ""
+          },
+          "MP_WORLD_POSITION_OFFSET": {
+            "node": null,
+            "output": ""
+          },
+          "MP_EMISSIVE_COLOR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_REFRACTION": {
+            "node": null,
+            "output": ""
+          }
+        },
+        "nodes": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionConstant3Vector_1",
+            "class": "MaterialExpressionConstant3Vector",
+            "properties": {
+              "constant": [
+                0.20499999821186066,
+                0.24799999594688416,
+                0.20499999821186066,
+                1.0
+              ]
+            },
+            "input_pin_names": [],
+            "output_names": [
+              "",
+              "R",
+              "G",
+              "B"
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionConstant_1",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.7599999904632568
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionConstant_2",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.20000000298023224
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionCustom_0",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Custom",
+              "code": "return C*lerp(float3(.88,.94,.88),float3(1.08,1.12,1.0),R);"
+            },
+            "input_pin_names": [
+              "C",
+              "R"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_2",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionPerInstanceRandom_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_2",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionPerInstanceRandom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionLinearInterpolate_0",
+            "class": "MaterialExpressionLinearInterpolate",
+            "properties": {
+              "const_a": 0.3499999940395355,
+              "const_b": 1.0,
+              "const_alpha": 0.5
+            },
+            "input_pin_names": [
+              "A",
+              "B",
+              "Alpha"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionTextureSample_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionTextureSample_0",
+                "output": "R",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_0",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionCustom_0",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionLinearInterpolate_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionCustom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionLinearInterpolate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_1",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_3",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionLinearInterpolate_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_3",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionLinearInterpolate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_2",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionTextureSample_2",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionConstant3Vector_1"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionTextureSample_2",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionConstant3Vector_1",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_3",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 0.46000000834465027
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_2",
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionMultiply_2",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionPerInstanceRandom_0",
+            "class": "MaterialExpressionPerInstanceRandom",
+            "properties": {},
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionTextureSample_0",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/T_BoughOcclusion01.T_BoughOcclusion01",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionTextureSample_2",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/T_LeafMask02.T_LeafMask02",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves07_Occlusion01.M_Leaves07_Occlusion01:MaterialExpressionTextureSample_3",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V5/T_Island02_LeafCluster_Normal.T_Island02_LeafCluster_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          }
+        ],
+        "exact_all_graph_semantics_verified": false
+      },
+      "compile_errors": [],
+      "source": "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/M_Leaves07.M_Leaves07",
+      "added_nodes": [
+        "MaterialExpressionTextureSample_0",
+        "MaterialExpressionLinearInterpolate_0",
+        "MaterialExpressionMultiply_0",
+        "MaterialExpressionMultiply_1"
+      ]
+    },
+    "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01": {
+      "signature": "bc7e61505dd729fc4889497a1745660eb1a32c87ee2cb4acd54aa38d3ea1310a",
+      "graph": {
+        "material": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01",
+        "settings": {
+          "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+          "shading_model": "<MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE: 6>",
+          "two_sided": true,
+          "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+          "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+          "refraction_method": "<RefractionMode.RM_NONE: 3>",
+          "tangent_space_normal": true,
+          "disable_depth_test": false,
+          "output_translucent_velocity": false,
+          "use_material_attributes": false
+        },
+        "outputs": {
+          "MP_BASE_COLOR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_0",
+            "output": ""
+          },
+          "MP_NORMAL": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionTextureSample_3",
+            "output": "RGB"
+          },
+          "MP_OPACITY": {
+            "node": null,
+            "output": ""
+          },
+          "MP_ROUGHNESS": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionConstant_1",
+            "output": ""
+          },
+          "MP_SPECULAR": {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionConstant_2",
+            "output": ""
+          },
+          "MP_WORLD_POSITION_OFFSET": {
+            "node": null,
+            "output": ""
+          },
+          "MP_EMISSIVE_COLOR": {
+            "node": null,
+            "output": ""
+          },
+          "MP_REFRACTION": {
+            "node": null,
+            "output": ""
+          }
+        },
+        "nodes": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionConstant3Vector_1",
+            "class": "MaterialExpressionConstant3Vector",
+            "properties": {
+              "constant": [
+                0.20499999821186066,
+                0.24799999594688416,
+                0.20499999821186066,
+                1.0
+              ]
+            },
+            "input_pin_names": [],
+            "output_names": [
+              "",
+              "R",
+              "G",
+              "B"
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionConstant_1",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.7599999904632568
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionConstant_2",
+            "class": "MaterialExpressionConstant",
+            "properties": {
+              "r": 0.20000000298023224
+            },
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionCustom_0",
+            "class": "MaterialExpressionCustom",
+            "properties": {
+              "description": "Custom",
+              "code": "return C*lerp(float3(.88,.94,.88),float3(1.08,1.12,1.0),R);"
+            },
+            "input_pin_names": [
+              "C",
+              "R"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_2",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionPerInstanceRandom_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_2",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionPerInstanceRandom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionLinearInterpolate_0",
+            "class": "MaterialExpressionLinearInterpolate",
+            "properties": {
+              "const_a": 0.3499999940395355,
+              "const_b": 1.0,
+              "const_alpha": 0.5
+            },
+            "input_pin_names": [
+              "A",
+              "B",
+              "Alpha"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionTextureSample_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionTextureSample_0",
+                "output": "R",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_0",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionCustom_0",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionLinearInterpolate_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionCustom_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionLinearInterpolate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_1",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_3",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionLinearInterpolate_0"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_3",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionLinearInterpolate_0",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_2",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 1.0
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionTextureSample_2",
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionConstant3Vector_1"
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionTextureSample_2",
+                "output": "RGB",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionConstant3Vector_1",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_3",
+            "class": "MaterialExpressionMultiply",
+            "properties": {
+              "const_a": 0.0,
+              "const_b": 0.46000000834465027
+            },
+            "input_pin_names": [
+              "A",
+              "B"
+            ],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [
+              "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_2",
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionMultiply_2",
+                "output": "",
+                "status": "NATIVE_HELPER_RETURN"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionPerInstanceRandom_0",
+            "class": "MaterialExpressionPerInstanceRandom",
+            "properties": {},
+            "input_pin_names": [],
+            "output_names": [
+              ""
+            ],
+            "input_nodes_in_native_order": [],
+            "input_source_outputs": []
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionTextureSample_0",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/T_BoughOcclusion01.T_BoughOcclusion01",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionTextureSample_2",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/T_LeafMask02.T_LeafMask02",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/M_Leaves09_Occlusion01.M_Leaves09_Occlusion01:MaterialExpressionTextureSample_3",
+            "class": "MaterialExpressionTextureSample",
+            "properties": {
+              "texture": "/Game/SeaplaneVR/Islands/Island02/BoughCrown_V5/T_Island02_LeafCluster_Normal.T_Island02_LeafCluster_Normal",
+              "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+              "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+            },
+            "input_pin_names": [
+              "UVs",
+              "Tex",
+              "Apply View MipBias"
+            ],
+            "output_names": [
+              "RGB",
+              "R",
+              "G",
+              "B",
+              "A",
+              "RGBA"
+            ],
+            "input_nodes_in_native_order": [
+              null,
+              null,
+              null
+            ],
+            "input_source_outputs": [
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              },
+              {
+                "node": null,
+                "output": null,
+                "status": "UNCONNECTED"
+              }
+            ]
+          }
+        ],
+        "exact_all_graph_semantics_verified": false
+      },
+      "compile_errors": [],
+      "source": "/Game/SeaplaneVR/Islands/Island02/LeafPolish_V1Trial/M_Leaves09.M_Leaves09",
+      "added_nodes": [
+        "MaterialExpressionTextureSample_0",
+        "MaterialExpressionLinearInterpolate_0",
+        "MaterialExpressionMultiply_0",
+        "MaterialExpressionMultiply_1"
+      ]
+    }
+  },
+  "texture": "/Game/SeaplaneVR/Islands/Island02/LeafShade_V1Trial/T_BoughOcclusion01.T_BoughOcclusion01",
+  "source_sha256": "c3d9575e153f3762a51813e31b21b513b882b136a65ec66743e0f6c4e726ce94",
+  "strength": 0.65,
+  "scope": "Four mature-tree far-bough materials with matching 16x16 UV atlas only. Source AO scales base and subsurface; near geometry, small plants, normal, roughness and original alpha untouched.",
+  "source_radius": 0.075,
+  "minimum_tile_gap": 0.09,
+  "revision": "02"
+}

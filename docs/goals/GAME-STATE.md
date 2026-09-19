@@ -27,7 +27,44 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-18 / WaterBake01, from verified39d21ab1.**
+**Current AAA-19 / LeafShade01 revision 02, from verified 26570859.**
+NI-AAA ACTIVE; PROGRESS: source-derived foliage shading and refreshed lagoon reflection.
+[Native and packaged review](../audits/new-island/2026-09-19-leaf-shade/README.md).
+
+Four mature-tree far-bough materials use one linear 2048px source AO atlas, scaling base
+and subsurface colour by 0.35 + 0.65 * AO. Eighteen slots changed. The nine original nodes
+per material, alpha / 0.6665 mip coverage, normals, roughness, near geometry, small plants,
+all 21 groups / 1,162 instances and roots are exact. The final source radius of 0.075 is
+below the original 0.09 atlas gap. The first 0.12-radius bake and first build are intermediate
+evidence. Five backface-normal trials remain UNASSIGNED and rejected. Original source
+geometry, UVs and normals verified; final AO source and recipe are in source-ao-02.
+
+The local 1024px × 6 lagoon reflection was refreshed from the corrected foliage.
+Current cube is LeafShade_V1Trial/T_LagoonReflection03, water MI_WaterLeafShade01.
+Copied water graph and parameters are exact; only the cube reference differs. The generic
+graph reader omits TextureObject texture pointers, so the scope proof reads that pointer
+explicitly. Map SHA: 1904d1f1a8f4b62a222ca8add45a84a26cb35fe0d2b7dfe0851032c7ad058825. Save PID 448 and fresh editor PID
+6840 verified. BuiltData 148e438f... exact. All 584 actors and protected light,
+beach and root fields verified. Read leaf-shade-v001/AUTHORING.md, saved-manifest.json
+and scope-proof.json. Original ShoreFinish / CrownLOD geometry and accepted cliffs
+retained; rollback preserved.
+
+Initial source AO: 600-frame ABAB paired GPU deltas of -0.01135 / +0.00495ms at 824 draws;
+no meaningful added cost measured. The correction changes texture samples only,
+preserving the shader graph. Motion and stills are diagnostic mono evidence; see the
+manifest for the exact inspected samples.
+
+Both launchers select **D:\SeaplaneVR-Builds\new-island-leaf-shade-2\archive\Windows**; previous WaterBake archive retained.
+Full source, cook and archive reverified; package SHA: 4a5731fe474277dea773e69b59d44938e040c2c02ca40c8ab976f20d6ab833c1.
+Four packaged camera pairs with 600-frame CSVs and normal explorer / plane / lowered-ramp
+startup pass. GPU medians: canopy_detail 10.2452ms, lagoon_overhead 9.8652ms, beach_to_water 10.6880ms, water_detail 9.1464ms. This is 1600 × 900 D3D11/SM5 on RTX 3070, mono only.
+320 protected files exact. Three declared changes: map and two launcher
+selectors. Seven unrelated edits exact. All owners and listeners closed. 494
+raw evidence entries and 31 inspected native/package images retained. No C++, Blueprint,
+control or collision changes. Played flight/taxi, headset 90Hz, final user visual review
+and whole-goal acceptance remain open.
+
+**Previous AAA-18 / WaterBake01, from verified39d21ab1.**
 NI-AAA ACTIVE; PROGRESS, local water reflection retained and playable archive delivered.
 [Native and packaged water review](../audits/new-island/2026-09-19-water-bake/README.md).
 One offline HDR cubemap (six1024px faces) of the current destination, with sea hidden, supplies
@@ -39,7 +76,7 @@ One GEN_Sea material binding changed;584actors/1,162plants and all root/light/be
 verified. Accepted cliffs and ShoreFinish/CrownLOD sources exact. BuiltData148e438f... exact.
 Mapa447734bbef468992cacd903a331ac0ae4dc6e7b76113c03f7017e23102e2c2a, save23960/fresh21716 verified.
 Read water-bake-v001/AUTHORING.md, scope-proof.json and saved-manifest.json.
-New WaterBake_V1Trial/M_WaterBake01, MI_WaterBake01 and T_LagoonReflection01 are current;
+At AAA-18, WaterBake_V1Trial/M_WaterBake01, MI_WaterBake01 and T_LagoonReflection01 were current;
 RT_LagoonBake01 is an unassigned authoring target. Previous map rollback retained.
 Native paired600-frame GPU changes-.08095/+.03320ms,885draws throughout: no meaningful
 added cost measured at that camera. This is editor mono evidence, not90Hz/stereo proof.
@@ -47,7 +84,7 @@ Settled home cliff/beach/aircraft static regions differ about.11–.12RGB levels
 consistent. Initial camera-jump detail differs and is not a valid isolated comparison.
 Motion retains45baseline/41candidate native frames, about3fps; only6named samples
 visually inspected, no obvious parallax jump in those samples. Not full-rate flicker proof.
-Both launchers now select **D:/SeaplaneVR-Builds/new-island-water-bake-1/archive/Windows**.
+Former AAA-18 launcher selection: **D:/SeaplaneVR-Builds/new-island-water-bake-1/archive/Windows**.
 Package SHA763d122fe844e36a51336efae2e5d43693ddf1b4187ffde2c695696006970285; full source/cook/archive reverified.
 Four packaged camera pairs/600-frame CSVs and normal explorer/plane/lowered-ramp startup
 pass. GPU medians: water_detail 9.1776ms, arch_passage 9.3583ms, beach_to_water 10.6957ms, lagoon_overhead 9.9103ms. Mono1600x900 D3D11/SM5 RTX3070 only.
@@ -269,22 +306,20 @@ was replaced with explicit measurements. A duplicate status filename was rejecte
 locally before MCP. Clean editor exits disconnected transport; no retry was needed.
 Legacy beach-profile-v001 material-role study remains untouched and unretained.
 
-**Exact next action:** WP-03 foliage card lighting/noise on the retained WaterBake01
-scene. Inspect current near leaves and far bough materials/normals at matched close,
-overhead and moving views before one scoped candidate. Compare warm sunlit and shaded
-canopy readability to the references; preserve approved near geometry, all1,162 roots/
-placements, .6665 mip coverage,21groups and CrownLOD01's resolved31-tree LOD/cost fix.
-No oversized root bounds, whole-canopy reconstruction, tree removal or global quality cut.
-Preserve accepted cliffs, ShoreFinish sand, depth atlas, contacts and routes. Re-bake a
-new version of the local water cube if the retained foliage/light appearance changes.
-INT-03 close barrel facets and natural beach/shore detail follow. Then demonstrate
-ordinary flight, offshore landing, arch taxi and jetty arrival in the current package.
-Do not repeat the foreground-failed v35 observer unchanged offscreen. NI-AAA and final
-user/stereo acceptance remain open. Do not rerun resolved beach/normal/shelf/alpha studies.
-WaterBake01 is implemented/saved/reopened/packaged; do not start its construction again.
-AAA-17 live planar remains rejected for+4.46–5.01ms; AAA-16 no-parallax/shared recapture
-and AAA-13 broad-normal trials remain rejected. Distant smooth arch strip is still open;
-return only with a new specific hypothesis. Hold home cameras until detail settles.
+**Exact next action:** INT-03 natural beach/jetty contact detail, particularly visibly
+faceted barrel ends and readable weathered wood at arrival distance. Inspect current
+Blender source normals and native close views before a scoped source-driven improvement.
+next-art-notes.md records the 24-sided source's flat-shading lead. Preserve
+the jetty footprint, buoyancy/motion, docking clearance and island/aircraft dimensions.
+Keep accepted cliffs, ShoreFinish sand/depth profile, current foliage placement/roots,
+near geometry, 0.6665 coverage, CrownLOD and the corrected source AO. Do not repeat the
+backface trial or the 0.12-radius atlas. The latter exceeded the 0.09 tile gap; final radius 0.075.
+Compare final beach/jetty/water views to the references and keep gameplay spaces clear.
+Refresh a new static lagoon cube if a retained scene appearance change requires it.
+The smooth arch-water strip, canopy card/readability limits and full-rate motion still
+need careful iteration. Do not restart rejected live-planar/global-normal studies.
+Then demonstrate ordinary takeoff/flight/offshore landing/arch taxi/jetty arrival in the
+current package; headset performance and user visual acceptance remain open.
 
 **Parent AAA-10 / BeachPolish01 — verified7811d106.** Retained normal smoothing,
 map1398ed52..., source3d910242..., original water treatment. The earlier archive
