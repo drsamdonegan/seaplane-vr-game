@@ -27,7 +27,36 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-40 / BeachStones01, from verified ac48489c.**
+**Current AAA-41 / BeachContactAO01, from verified 109ef903.**
+Retained art PROGRESS; NI-AAA ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-20-beach-occlusion/README.md).
+1,855 dry stones gain source-derived sand contact AO plus restrained lower-face shading.
+Seven material overrides only (3 terrain / 4 stone), 6 saved packages; 593 actors otherwise exact.
+Original master / 18 tree derivatives,1,162 plants / current wind,599 submerged stones, accepted
+cliffs AND materials, jetty/home, water/depth and navigation exact.199 protected files
+and7 unrelated edits verified. Full master remains BeachStones01 SHA2669dafe3f29a142d5e083f8cc3bcefc30dbbfb0df9559f5debd1d47a5155192.
+Supplementary CUDA02bake is isolated; read beach-occlusion-v001/AUTHORING and saved-manifest.
+Save 8032 / fresh 14960 mapcf71ff6d4459a3053715541c26547661c98558dc4fc1b4615400c055d12b2980; BuiltData148e438f... exact.
+Native 44 motion frames retained; only 3/23/41 viewed. ABAB 600 frames per phase GPU
+8.2714/8.23395/8.27165/8.27550ms,496 draws each; no meaningful measured cost increase.
+Packaged 600-frame mono views: contact_close 3.8164ms; beach_detail 6.4072ms; bowl_waterline 8.8105ms. No played/headset/final AAA acceptance.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-beach-occlusion-1/archive/Windows**.
+Package SHA2d8d98676fc7579c142f11a262ca38f9aa56010ec647458a4fd523de59c70aff; prior BeachStones01 archive retained.
+Source/cook/archive/startup and fresh render pass. All owners/listeners closed.
+239 raw entries / 16 actually viewed images retained.
+OptiX01 and sampler-limit native preview explicitly rejected, never promoted; successful
+CUDA02/shared-sampler retry retained. Source-registration all 1,855 centres passes.
+Relocated 31 completed build / 5 runtime receipt directories to D:; hashes / original paths exact.
+Scoped commit proof: gates/mcp/aaa41-beach-occlusion-checkpoint/checkpoint-head-verified.json.
+
+**Next:** prioritize arch-water reflection in a fresh integrated reference comparison.
+Inspect actual reflection path and previous AAA13/AAA35 failure history before a different
+destination-only correction. Thin beachgrass and close foliage cost remain open.
+Preserve current beach grounding, accepted cliffs AND materials, full trees/wind,
+Sediment03, rounded stones and all navigation. No further stone subdivision/contact-bake
+loop or repeated failed water controls. Integrated user/played review still required.
+
+**Delivered AAA-40 / BeachStones01, from verified ac48489c.**
 Previous AAA39 and this pass classified retained art PROGRESS; NI-AAA ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-20-beach-stones/README.md).
 Four dry pebble prototypes gain softly abraded outlines,168->672triangles each.

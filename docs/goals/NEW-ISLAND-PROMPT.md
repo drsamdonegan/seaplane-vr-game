@@ -2,20 +2,19 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current delivered checkpoint: **AAA-40 BeachStones01**, over TreeBreeze02,
-Sediment03, WeatheredStones01, TwigContinuity01, ShelfFairing01 and FoliageNormals01.
-Read GAME-STATE and artifacts/islands/island_02/shore-contact-v002/AUTHORING.md.
-All1855dry pebble placements remain; four prototypes have softer abraded outlines.
-Only four mesh bindings change. Current trees/wind, cliffs AND materials, jetty,
-water, collision and home exact. Source/map/fresh reopen/package verified.
-Both launchers select new-island-beach-stones-2; all owners closed.
+Current delivered checkpoint: **AAA-41 BeachContactAO01**, over BeachStones01,
+TreeBreeze02, Sediment03 and the accepted compact island.
+Read GAME-STATE and artifacts/islands/island_02/beach-occlusion-v001/AUTHORING.md.
+Seven destination material overrides improve dry-stone grounding. Full master remains
+BeachStones01; CUDA02 contact-bake scene is supplementary. Current trees, accepted
+cliffs AND materials, jetty, water, collision and home exact. Saved/reopened/packaged.
+Both launchers select new-island-beach-occlusion-1; all GPU owners closed.
 
-Next: integrated beach/lagoon/wooded-rim reference comparison. Investigate weak
-pebble-ground shading and thin beachgrass with one bounded destination-only change.
-Arch reflection, close foliage cost and integrated user/played review remain open.
-Preserve accepted cliffs, current full trees/wind, Sediment03 and all route clearances.
-Do not repeat bulky trees, twig pruning, rejected leaf-collapse/extraLOD controls,
-wind setup, dry-stone subdivision or AAA35water controls. NI-AAA ACTIVE.
+Next: prioritize the arch-water reflection artifact after reading AAA13/AAA35 failure
+history. Use a different diagnosis/correction; do not repeat rejected depth/mip/normal/
+specular/fog controls. Thin beachgrass and close foliage cost remain open.
+Preserve current complete trees/wind, beach grounding and navigation. No further stone
+subdivision/contact bake or repeated foliage/wind setup. NI-AAA remains ACTIVE.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND
