@@ -62,7 +62,39 @@ retained. Editor ABAB paired GPU savings.5213/.6879ms; no headset90Hz/played acc
 Two40-frame native motion sequences retained. Preview refresh roundoff and first profiler
 cleanup error were discarded; final exact transform hashes and second cleanup passed.
 
-**Current AAA-17 / bounded planar reflection, from verifiede601f392.**
+**Current AAA-18 / WaterBake01, from verified39d21ab1.**
+NI-AAA ACTIVE; PROGRESS, local water reflection retained and playable archive delivered.
+[Native and packaged water review](docs/audits/new-island/2026-09-19-water-bake/README.md).
+One offline HDR cubemap (six1024px faces) of the current destination, with sea hidden, supplies
+warm cliff/foliage reflections through a water-only local mask and approximate parallax.
+No per-frame capture or global clip-plane override; capture actor removed before save.
+110 old water nodes' enumerated fields and six outputs exact; only specular/emissive
+wrapped by5new nodes. Scalar/vector/texture values, depth/refraction/normals/foam remain.
+One GEN_Sea material binding changed;584actors/1,162plants and all root/light/beach extras
+verified. Accepted cliffs and ShoreFinish/CrownLOD sources exact. BuiltData148e438f... exact.
+Mapa447734bbef468992cacd903a331ac0ae4dc6e7b76113c03f7017e23102e2c2a, save23960/fresh21716 verified.
+Read water-bake-v001/AUTHORING.md, scope-proof.json and saved-manifest.json.
+New WaterBake_V1Trial/M_WaterBake01, MI_WaterBake01 and T_LagoonReflection01 are current;
+RT_LagoonBake01 is an unassigned authoring target. Previous map rollback retained.
+Native paired600-frame GPU changes-.08095/+.03320ms,885draws throughout: no meaningful
+added cost measured at that camera. This is editor mono evidence, not90Hz/stereo proof.
+Settled home cliff/beach/aircraft static regions differ about.11–.12RGB levels; visually
+consistent. Initial camera-jump detail differs and is not a valid isolated comparison.
+Motion retains45baseline/41candidate native frames, about3fps; only6named samples
+visually inspected, no obvious parallax jump in those samples. Not full-rate flicker proof.
+Both launchers now select **D:/SeaplaneVR-Builds/new-island-water-bake-1/archive/Windows**.
+Package SHA763d122fe844e36a51336efae2e5d43693ddf1b4187ffde2c695696006970285; full source/cook/archive reverified.
+Four packaged camera pairs/600-frame CSVs and normal explorer/plane/lowered-ramp startup
+pass. GPU medians: water_detail 9.1776ms, arch_passage 9.3583ms, beach_to_water 10.6957ms, lagoon_overhead 9.9103ms. Mono1600x900 D3D11/SM5 RTX3070 only.
+316protected files exact;3declared changes are map+2archive selectors.
+Seven unrelated edits byte-exact; prior CrownLOD archive retained. All owners and8000/9876
+listeners closed. 302raw evidence entries and25viewed native/package images
+retained with hashes; sampled motion exports preserve all original RGB pixels/timings.
+Limitations: static environment reflection misses moving actors; approximate parallax;
+smooth distant arch strip partly persists. Re-bake after substantial tree/light changes.
+No C++/Blueprint/control/collision changes; no new played flight/taxi/headset/final acceptance.
+
+**Previous AAA-17 / bounded planar reflection, from verifiede601f392.**
 NI-AAA ACTIVE; PROGRESS, no production art change retained.
 [Native reflection/cost review](docs/audits/new-island/2026-09-19-water-planar/README.md).
 Horizontal local planar reflection improves warm rippled limestone reflections but only
@@ -111,29 +143,22 @@ all four diagnostic material compiles returned empty error arrays.
 No source/C++/Blueprint/control/collision/build/launcher changes. Public playable build
 remains new-island-crown-lod-1; no new performance/motion/played/stereo evidence this turn.
 
-Next: implement a water-only baked local reflection from the retained
-CrownLOD/LeafPolish world. Inspect SceneCaptureCube/TextureRenderTargetCube and the native
-RenderingLibrary static-cube conversion API. Capture the destination with current Movable
-lighting once, excluding the sea; save a versioned cubemap and use it only inside the
-existing destination-water mask, with local parallax/Fresnel and unchanged depth/refraction/
-shore behaviour. No per-frame scene capture or shared reflection rebuild. Compare held,
-settled home views and native close/beach/overhead/motion, measure cost, then save/reopen/
-package only if useful. The bake is not yet implemented. Keep the current public archive.
-AAA-17 rejects live planar at50%and25%for+4.46–5.01ms editor cost; do not repeat it.
-AAA-16 field/positive capture/sky controls are complete. No-parallax/shared recapture and
-AAA-13 broad-normal controls remain rejected. Smooth distant arch strip remains unresolved.
-Home camera-jump comparisons can contain texture-detail changes; hold the camera and
-verify loaded detail before attributing any home difference to a new reflection method.
-Then WP-03 leaf-card lighting/noise: compare the accepted near leaves with far bough
-shading at matched close/aerial/moving views. The first31-tree geometry/cost outlier is
-now resolved; do not redo its construction or remove trees. Preserve .6665 alpha coverage,
-all root data and accepted near geometry; no oversized root bounds/global quality cuts.
-Preserve approved cliffs, ShoreFinish sand, water-depth atlas, contacts and routes.
-INT-03 close barrel facets and natural shore detail remain secondary. Then demonstrate
+**Exact next action:** WP-03 foliage card lighting/noise on the retained WaterBake01
+scene. Inspect current near leaves and far bough materials/normals at matched close,
+overhead and moving views before one scoped candidate. Compare warm sunlit and shaded
+canopy readability to the references; preserve approved near geometry, all1,162 roots/
+placements, .6665 mip coverage,21groups and CrownLOD01's resolved31-tree LOD/cost fix.
+No oversized root bounds, whole-canopy reconstruction, tree removal or global quality cut.
+Preserve accepted cliffs, ShoreFinish sand, depth atlas, contacts and routes. Re-bake a
+new version of the local water cube if the retained foliage/light appearance changes.
+INT-03 close barrel facets and natural beach/shore detail follow. Then demonstrate
 ordinary flight, offshore landing, arch taxi and jetty arrival in the current package.
 Do not repeat the foreground-failed v35 observer unchanged offscreen. NI-AAA and final
-user/stereo acceptance remain open. Do not repeat resolved pale-triangle, scalloped-band,
-beach-normal, shelf or alpha-filtering studies.
+user/stereo acceptance remain open. Do not rerun resolved beach/normal/shelf/alpha studies.
+WaterBake01 is implemented/saved/reopened/packaged; do not start its construction again.
+AAA-17 live planar remains rejected for+4.46–5.01ms; AAA-16 no-parallax/shared recapture
+and AAA-13 broad-normal trials remain rejected. Distant smooth arch strip is still open;
+return only with a new specific hypothesis. Hold home cameras until detail settles.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve
