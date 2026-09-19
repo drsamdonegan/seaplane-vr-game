@@ -2,16 +2,15 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current continuation checkpoint: **AAA-31 FoliageNormals01**, layered over ReefClusters01,
-ShorePattern03 and CrestWaves. Read the first GAME-STATE block and
-`artifacts/islands/island_02/foliage-normals-v001/AUTHORING.md` before historical notes below.
-Ten copied leaf materials improve coherent canopy lighting; Reflection10 is refreshed.
-All593actors exact except39leaf and1sea material bindings; geometry and1,162plants unchanged.
-Map4c5f6026... saved/reopened, package new-island-foliage-normals-1 verified/selected in both
-launchers. Prior package retained. Editor ABAB cost+0.5402ms; optimization remains open.
-Next shore shelf/stone integration, then source-based twig/LOD diagnosis. Never treat this
-as final AAA,90Hz, headset or played-flight acceptance. Goal remains ACTIVE.
-
+Current continuation checkpoint: **AAA-32 StoneDepth01**, layered over FoliageNormals01,
+ReefClusters01, ShorePattern03 and CrestWaves. Read the first GAME-STATE block and
+`artifacts/islands/island_02/shore-integration-v001/AUTHORING.md` before historical notes.
+599 submerged stones share surrounding seabed attenuation/wet specular, reducing chalky tops.
+Only 4 material bindings change; geometry, water, foliage, beach, cliffs and jetty unchanged.
+Map 4ef6a5f5... saved/reopened, package new-island-shore-integration-1 verified/selected in both
+launchers. Prior package retained. Shelf-line cause remains unproven; visibility/refraction
+controls restored. Next inspect actual triangles/material boundaries before a bounded fix,
+then source-based twig/LOD continuity. Goal ACTIVE; no final AAA,90 Hz or played acceptance.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND

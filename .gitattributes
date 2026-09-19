@@ -2097,5 +2097,13 @@ artifacts/islands/island_02/foliage-normals-v001/*.rollback filter=lfs diff=lfs 
 docs/audits/new-island/2026-09-19-foliage-normals/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-foliage-normals/*.webp filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-19-foliage-normals/*.zip filter=lfs diff=lfs merge=lfs -text
+# Submerged stone depth treatment and native/package review.
+artifacts/islands/island_02/shore-integration-v001/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-19-shore-integration/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/shore-integration-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/shore-integration-v001/*.rollback filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-19-shore-integration/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-19-shore-integration/*.webp filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-19-shore-integration/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

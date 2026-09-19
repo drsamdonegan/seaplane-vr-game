@@ -27,7 +27,38 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-31 / FoliageNormals01, from verified c5700abc.**
+**Current AAA-32 / StoneDepth01, from verified 835ee84e.**
+Previous AAA-31 PROGRESS; NI-AAA remains ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-19-shore-integration/README.md).
+One copied 18-node material gives 599 submerged stones the surrounding seabed's depth
+attenuation and wet specular reduction. Close/broad/moving samples show fewer chalky,
+disconnected stone tops. Only 4 reef HISM material bindings change across 593 actor records.
+All geometry/collision/placements, trees, water/Reflection10, accepted cliffs/beach, jetty,
+home and controls exact. No source geometry, C++ or Blueprint changes.
+
+H=shore-integration-v001; native ShoreIntegration_V1Trial; read AUTHORING.md.
+Save 25336 / fresh 25060 verified and closed. Map 4ef6a5f552699c44461997704b1f2cff1d43c14e11dc4649715c9043b7a8184e.
+BuiltData 148e438f..., source ReefClusters01 SHA 5a7d46a7..., tree CrownLOD01 SHA 70cb1024... unchanged.
+Original material and every unpatched node/setting/output exact; saved copy compiles.
+42 native frames before/42 after; only samples 3/20/39 samples inspected per sequence; candidate export
+13.192s preserves pixels/timing. Packaged 600-frame GPU: reef_close 5.6356 ms, reef_broad 8.2176 ms, beach_detail 6.23 ms.
+No editor ABAB timing this revision; packaged mono observations are not 90 Hz/headset acceptance.
+Water-hidden/refraction 0 diagnostics did not establish the shelf line cause. Restored
+water visible / refraction 2 before save. Shelf line/angular stone outlines, twig/LOD continuity
+and known arch water band remain OPEN. Do not claim those fixed or repeat unchanged controls.
+
+Both launchers select **D:/SeaplaneVR-Builds/new-island-shore-integration-1/archive/Windows**.
+Prior FoliageNormals archive preserved. Full source/cook/archive/startup/dry-run checks pass.
+Package SHA 5ec875cff45ad016bd8fdcf8b5a4f7e6f6918b71d75c7977e2961b9ea378cb33.
+130 protected hashes and 7 unrelated edits exact.
+No live GPU owners/listeners. Evidence 269raw entries /96images /
+15actually inspected. Scoped commit verification separate.
+Next: locate the shelf line against actual triangles/material boundaries in a bounded native
+diagnostic, compare current terrain source, then change geometry/material only with a proven
+cause. Preserve taxi/turn depth and accepted dry shore/cliffs. Then source-based twig/LOD
+continuity. Integrated played/headset/user review remains for final acceptance.
+
+**Previous AAA-31 / FoliageNormals01, from verified c5700abc.**
 Previous AAA-30 classified PROGRESS; NI-AAA remains ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-19-foliage-normals/README.md).
 Ten copied leaf materials blend crown ellipsoid normals with the original leaf normals.
