@@ -27,7 +27,32 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-41 / BeachContactAO01, from verified 109ef903.**
+**Current AAA-42 / water-radiance preparation, from verified 5baa6111.**
+Previous AAA41 retained art PROGRESS. This turn prepares a distinct reflection-radiance
+isolation; **no production art change**, NI-AAA ACTIVE. Read
+artifacts/islands/island_02/water-radiance-v001/AUTHORING.md before resuming.
+205 protected files, current map/BuiltData, full master and18tree derivatives verified.
+Host helper parses; four proposed fixed-time controls are unexecuted. Empty native
+namespace only. No fresh render, asset save, package or visual acceptance claimed.
+
+**External ownership:** combat task01a0bbe0-c163-7303-a9e5-5366389fe04c owns Unreal18380
+and is editing C++ in this same checkout. Its log is gates/combat/baseline/editor.log.
+Do not close/borrow that editor, overlap MCP, or race its build. Our attempted initial
+INSPECT failed before the new route was registered; old fallback rejects mode before
+scene access. Our launch then refused existing ownership; no AAA42 editor was launched.
+First consecutive goal turn encountering this external-owner condition, not yet a
+strict blocked-goal status. Prepared files/route remain; accepted production is AAA41.
+
+**Next:** once the combat task releases editor/build ownership, re-read its changes and
+current GAME-STATE, reconcile any changed HEAD/map without reverting its work, and launch
+the prepared aaa42-water-radiance-native-1 control. Use fresh INSPECT run aaa42-inspect-2;
+helper enforces its own recorded editor PID. Then compare fixed-time full shader with
+the truly isolated manual reflection term before designing a local water correction.
+See AUTHORING for proposed opaque/full and surface-fog controls and previous failures.
+Do not rerun prepare-stage.py or claim these controls tested. Current launcher remains
+new-island-beach-occlusion-1; accepted cliffs, complete trees/wind and beach grounding stay.
+
+**Delivered AAA-41 / BeachContactAO01, from verified 109ef903.**
 Retained art PROGRESS; NI-AAA ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-20-beach-occlusion/README.md).
 1,855 dry stones gain source-derived sand contact AO plus restrained lower-face shading.

@@ -2,13 +2,23 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
+Current work: **AAA-42 water-radiance controls prepared, NOT EXECUTED**. Combat task
+01a0bbe0-c163-7303-a9e5-5366389fe04c owns the shared Unreal editor/build workflow;
+last observed editor18380, gates/combat/baseline/editor.log. Do not borrow/close its
+editor or race a build. Read water-radiance-v001/AUTHORING.md and GAME-STATE first.
+After it releases ownership, reconcile its current HEAD/map changes and launch the
+prepared aaa42-water-radiance-native-1; fresh inspection run aaa42-inspect-2. The
+native helper requires its own editor PID. No new visual or package result yet.
+First consecutive external-owner delay; goal remains ACTIVE.
+
 Current delivered checkpoint: **AAA-41 BeachContactAO01**, over BeachStones01,
 TreeBreeze02, Sediment03 and the accepted compact island.
 Read GAME-STATE and artifacts/islands/island_02/beach-occlusion-v001/AUTHORING.md.
 Seven destination material overrides improve dry-stone grounding. Full master remains
 BeachStones01; CUDA02 contact-bake scene is supplementary. Current trees, accepted
 cliffs AND materials, jetty, water, collision and home exact. Saved/reopened/packaged.
-Both launchers select new-island-beach-occlusion-1; all GPU owners closed.
+Both launchers select new-island-beach-occlusion-1. AAA41 owners closed at delivery;
+the separate combat task subsequently opened its own editor as recorded above.
 
 Next: prioritize the arch-water reflection artifact after reading AAA13/AAA35 failure
 history. Use a different diagnosis/correction; do not repeat rejected depth/mip/normal/
