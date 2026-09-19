@@ -27,7 +27,45 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-24 / GrassCoverage01, from verified d03813ba.**
+**Current AAA-25 / LookIntegration01, from verified 4afd340c.**
+Previous goal turn AAA-24 classified PROGRESS; NI-AAA remains ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-19-look-integration/README.md).
+
+Ten copied leaf materials use pigment multipliers[.70,.87,1.10], reducing the brassy
+cast across39 leaf slots/21 groups/1,162 plants. Original.46 transmission, near/far
+relative values, AO, normals, alpha, roughness, LODs and all placements retained.
+Local water absorption length19m->32m, initial opacity.075->.045; fades to original
+response from240m to320m around the destination. The existing sand shelf reads more
+gently through water. No new seabed detail, physical depth or ripple changes.
+Static cube08 refreshed for actual canopy;1024px/face, no live capture remains.
+589 actors exact except declared material bindings. All beach grass,1,855 pebbles,
+accepted cliff geometry/material, sand contact, camp/jetty, home and controls preserved.
+Read look-integration-v001/AUTHORING.md, scope-proof.json and visual-review.json.
+
+Rejected reflection ellipse105m->190m (flat arch band remains), and.16 transmission
+(darkens foliage without solving cast). Trial assets retained unassigned. The ten
+Response01 copies contain retained pigment with original transmission, not that trial.
+Graph observer omits TextureObject pointers; first scope check caught this; dedicated
+live pointer comparison added. Scope2 and fresh verification pass, no scene repair.
+Initial home capture had incomplete texture residency; settled retained capture inspected.
+Do not claim animated-water pixel identity or final canopy/reflection quality.
+
+Source beach-grass-v001/DriftwoodCove_BeachGrass01.blend unchanged, SHA a492731461a0c40343563a5bdf8b3dbd8ee412a4f188572b3115b0678846e80d.
+Separate authoritative CrownLOD source70cb1024... remains; no geometry source fork needed.
+Map SHA efba3a480df9d23c0cb9071ea10d4c711e188d37a9ebd350531d446281d34a79; saved by24204, fresh verified by16376.
+BuiltData148e438f... unchanged; all18 new packages verified. Native shaders compiled;
+no C++ or Blueprint changes.42 actual moving waterline frames retained;3/21/40 inspected,
+lossless13.293s animation pixels/timings verified. This is editor camera motion, not flying.
+
+Both launchers select **D:\SeaplaneVR-Builds\new-island-look-integration-1\archive\Windows**, previous GrassCoverage archive preserved.
+Full current source/cook/archive verification and normal packaged startup pass.
+Three packaged camera pairs/600-frame CSVs: canopy_detail 10.3296ms, shelf_detail 6.3908ms, bowl_waterline 8.6200ms.
+1600x900 D3D11/SM5 RTX3070 mono; no comparative timing or90Hz headset claim.
+45 focused prior asset/config/source hashes and seven unrelated edits exact.
+All GPU owners/listeners closed. Evidence:241 raw entries,69 images,
+27 actually inspected. Whole goal/user acceptance remains open.
+
+**Previous AAA-24 / GrassCoverage01, from verified d03813ba.**
 Previous goal turn AAA-23 classified PROGRESS; NI-AAA remains ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-19-grass-coverage/README.md).
 
@@ -56,7 +94,7 @@ basepass +.0225/-.0062ms. Both phases use the split groups, so this is not a mea
 of grouping overhead. 43 actual motion frames exported losslessly; 3/21/40 inspected.
 No shader/C++/Blueprint implementation changes beyond the versioned material graphs.
 
-Both launchers select **D:\SeaplaneVR-Builds\new-island-grass-coverage-1\archive\Windows**; previous BeachGrass archive retained.
+Former AAA-24 launcher selection: **D:\SeaplaneVR-Builds\new-island-grass-coverage-1\archive\Windows**; previous BeachGrass archive retained.
 Full source/cook/archive checks pass after runtime review. Package receipt SHA
 18743414c00ba7709a314977f3549f437f63e1cdc58e9a1b4859fa34315b3c28. Three packaged camera pairs/600-frame CSVs plus normal startup
 pass. GPU medians: contact_close 3.8103ms, pebble_close 3.5656ms, beach_to_water 10.7013ms.1600x900 D3D11/SM5 RTX3070 mono; no played arrival/stereo acceptance.
@@ -490,18 +528,21 @@ was replaced with explicit measurements. A duplicate status filename was rejecte
 locally before MCP. Clean editor exits disconnected transport; no retry was needed.
 Legacy beach-profile-v001 material-role study remains untouched and unretained.
 
-**Exact next action:** broader canopy/water/light integration after retained GrassCoverage01.
-Start with current whole-island aerial, canopy close view, waterline/arch and moving
-beach-to-water review against the exact references. Rank the largest remaining visual
-gap and make one coherent art revision. Do not loop on tiny grass changes or rerun passing
-proportions, source, contact, stray-face or wet-scallop checks without a relevant change.
-Keep the sparse beach proportions and new five beach groups/source-name mapping. Preserve
-accepted cliff geometry/material, canopy/root placements, BeachFoot02 contact, central
-path/camp, water/jetty physics, home and controls. Read prior water studies before touching
-the smooth arch-water strip; static reflections still have moving-object/parallax limits.
-Refresh offline reflection only after retained changes. Then demonstrate ordinary takeoff,
-approximately one-minute flight, offshore landing, arch taxi and jetty arrival in the
-current package, with headset timing and user visual review. NI-AAA remains active.
+**Exact next action:** continue the integrated trees/beach/water art pass from LookIntegration01.
+Start with the packaged canopy, shelf and bowl-waterline pictures in the current review,
+then the exact references. Largest unresolved water issue is the flat reflection band
+under the arch. Prior extent, broad-noise, no-parallax, global recapture and live-planar
+trials did not provide an acceptable fix; read their authoring notes before a new method.
+Canopy still shows leaf-card shading/high-frequency edges and occasional sparse branch
+tips up close. Preserve approved tree shapes and placement; do not return to bulky trees.
+Further useful art work is coherent underwater stone/sand detail and shore transitions,
+judged together with trees from actual waterline/motion views. Avoid another loop of tiny
+pigment or grass gains; make a clear reference-driven improvement and inspect its pixels.
+Preserve accepted cliffs, compact arch/taxi depth, sparse beach grass and its five group
+mapping, home and controls. Refresh offline reflection only after retained scene changes.
+Then demonstrate ordinary takeoff, approximately one-minute flight, offshore landing,
+arch taxi and jetty arrival in the current package, with headset timing and user visual
+review. No final AAA completion claim until the full goal's acceptance is satisfied.
 
 **Parent AAA-10 / BeachPolish01 — verified7811d106.** Retained normal smoothing,
 map1398ed52..., source3d910242..., original water treatment. The earlier archive
