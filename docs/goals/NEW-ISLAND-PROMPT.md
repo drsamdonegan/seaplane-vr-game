@@ -10,11 +10,18 @@ all geometry, current trees, water and accepted cliffs/jetty remain exact.
 Saved/reopened map b13c0371... and new-island-sediment-mosaic-1 package are verified.
 Both launchers select that archive; previous versions remain available.
 
-Next: diagnose fine foliage readability/LOD and close cost from current native moving
-views, then one bounded correction. Preserve current coverage and sediment/shore work.
-Do not redo bulky-tree replacement, completed twig removal, stone rounding or rejected
-AAA-35 water controls. Jagged low rock-base join, arch reflection and integrated review
-remain open. Goal ACTIVE; exact ownership, evidence and queue are in GAME-STATE.
+Latest diagnostic checkpoint: **AAA-38 foliage pilots**. Read
+`artifacts/islands/island_02/foliage-transition-v001/AUTHORING.md`.
+Four saved meshes remain UNASSIGNED. Extra LODs did not earn their cost; direct leaf
+reduction worsened close outlines. Keep the current full-detail trees. Original world,
+source, assets and selectors verified in fresh editor24756; all owners closed.
+
+Next: inspect current tree materials and root data for a bounded destination-only,
+root-anchored branch-and-leaf wind prototype. No wind has been authored yet. Preserve
+current canopy/shore/water/cliffs and measure native motion and cost before rollout.
+Do not repeat leaf-collapse/extraLOD tests, bulky-tree replacement, twig pruning, stone
+rounding or rejected AAA-35 water controls. Shore join, arch reflection and integrated
+review remain open. Goal ACTIVE; exact evidence and queue are in GAME-STATE.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND

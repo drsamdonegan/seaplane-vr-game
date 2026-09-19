@@ -1,0 +1,129 @@
+{
+  "result": "FOLIAGE_TRANSITION_SAVED_REOPENED",
+  "blend_sha256": "23715f1967adeba7938cd0ad235ea577b1bbb5639e32ba048bdae84c55c45a95",
+  "parent_source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\twig-continuity-v001\\SM_Island02_Crown_A01\\DriftwoodCove_TwigContinuity01.blend",
+  "parent_source_sha256": "bd9522a68071fb1dfaacc2fd91f4420a85219fce14c1e6905b06f94d305d0475",
+  "lods": [
+    {
+      "name": "SM_Island02_Transition01_Crown_A01",
+      "lod": 0,
+      "replaces": "SM_Island02_Twig01_Crown_A01",
+      "triangles": 258427,
+      "bounds_unreal_cm": [
+        [
+          -315.85564613342285,
+          -338.4713649749756,
+          -4.340881481766701
+        ],
+        [
+          327.84264087677,
+          327.6139736175537,
+          599.1169452667236
+        ]
+      ],
+      "original_lod": 0,
+      "original_exact": true
+    },
+    {
+      "name": "SM_Island02_Transition01_Crown_A01_LOD1",
+      "lod": 1,
+      "replaces": "SM_Island02_Twig01_Crown_A01",
+      "triangles": 122976,
+      "bounds_unreal_cm": [
+        [
+          -313.7565851211548,
+          -338.0443811416626,
+          -4.340881481766701
+        ],
+        [
+          327.84264087677,
+          327.6139736175537,
+          599.1169452667236
+        ]
+      ],
+      "original_lod": null,
+      "original_exact": false
+    },
+    {
+      "name": "SM_Island02_Transition01_Crown_A01_LOD2",
+      "lod": 2,
+      "replaces": "SM_Island02_Twig01_Crown_A01",
+      "triangles": 9891,
+      "bounds_unreal_cm": [
+        [
+          -312.540078163147,
+          -342.47403144836426,
+          -4.340881481766701
+        ],
+        [
+          328.48567962646484,
+          327.8813600540161,
+          599.0516662597656
+        ]
+      ],
+      "original_lod": 1,
+      "original_exact": true
+    },
+    {
+      "name": "SM_Island02_Transition01_Crown_A01_LOD3",
+      "lod": 3,
+      "replaces": "SM_Island02_Twig01_Crown_A01",
+      "triangles": 8116,
+      "bounds_unreal_cm": [
+        [
+          -312.540078163147,
+          -342.47403144836426,
+          -4.322408512234688
+        ],
+        [
+          328.48567962646484,
+          327.8813600540161,
+          599.0516662597656
+        ]
+      ],
+      "original_lod": 2,
+      "original_exact": true
+    },
+    {
+      "name": "SM_Island02_Transition01_Crown_A01_LOD4",
+      "lod": 4,
+      "replaces": "SM_Island02_Twig01_Crown_A01",
+      "triangles": 8116,
+      "bounds_unreal_cm": [
+        [
+          -312.540078163147,
+          -342.47403144836426,
+          -4.322408512234688
+        ],
+        [
+          328.48567962646484,
+          327.8813600540161,
+          599.0516662597656
+        ]
+      ],
+      "original_lod": 3,
+      "original_exact": true
+    }
+  ],
+  "author_sha256": "99a849b7f6a276432ff15d4eb68641f88e1bebbc12f575a1c31eb71913fc395c",
+  "simplification": {
+    "result": "LEAF_BOUNDARY_COLLAPSE_PILOT",
+    "source_sha256": "bd9522a68071fb1dfaacc2fd91f4420a85219fce14c1e6905b06f94d305d0475",
+    "components": 35885,
+    "components_changed": 28945,
+    "components_retained": 35885,
+    "original_triangles": 258427,
+    "intermediate_triangles": 122976,
+    "removed_triangles": 135451,
+    "maximum_source_vertex_displacement_m": 0.039999037981033325,
+    "limits": {
+      "vertex_m": 0.04,
+      "uv_distance": 0.25,
+      "normal_degrees": 30
+    },
+    "wood_position_uv_normal_exact": true,
+    "uv_vertex_spread": 0.0,
+    "normal_vertex_spread": 0.0,
+    "scope": "One A01 prototype. All leaves retained; only short boundary edges collapse onto existing same-leaf vertices. Intermediate source only; original near and three far models unchanged."
+  }
+}
