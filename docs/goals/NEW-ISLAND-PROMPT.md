@@ -62,7 +62,46 @@ retained. Editor ABAB paired GPU savings.5213/.6879ms; no headset90Hz/played acc
 Two40-frame native motion sequences retained. Preview refresh roundoff and first profiler
 cleanup error were discarded; final exact transform hashes and second cleanup passed.
 
-**Current AAA-20 / JettyFinish01, from verified 56c14197.**
+**Current AAA-21 / BeachScatter01, from verified f8c55c42.**
+NI-AAA ACTIVE; PROGRESS: graded, size-varied limestone pebbles and refreshed lagoon reflection.
+[Native and packaged review](docs/audits/new-island/2026-09-19-beach-scatter/README.md).
+
+393 isolated grey pebbles replaced by 1,855 source-authored placements on the current
+ShoreFinish sand. Four original meshes reused; all four HISM groups remain NoCollision.
+Warm/chalk/grey scanned stone grain, material03, is retained. Trial01 was too white;
+02 too cool; both unassigned. The central 14 m walking strip and 6 m camp radius remain clear.
+Each stone intersects the actual sand surface. The other 6,055 source objects and terrain
+mesh/UV/normal/pose signatures are exact. Fresh Blender 15276 verifies every pebble
+pose; maximum scale roundtrip error 1.13e-7. Source SHA 49d1bc07826a5efceec8efdb3533ed35173f89105d635710bf9dbd72f3458e13.
+
+Map SHA c1040de0b26006a6a8bb6b97f00790bd78791a7692773c809e45ef9113cc1bcb; saved by 4988, fresh-verified by 23056.
+BuiltData 148e438f... unchanged. Full world comparison permits only four pebble groups'
+poses/counts/materials and one water material binding. All 584 actors and 1,162 canopy
+instances, accepted cliffs, grading, grass, camp, jetty and home observations preserved.
+Read beach-scatter-v001/AUTHORING.md, scope-proof.json and source-reopened.json.
+Expected pose-digest omission in first APPLY was repaired from verified poses without
+mutating the scene. No broader normalization. HISM profiler roundtrip precision checked.
+
+Offline 1024px-per-face reflection04 includes the current beach; copied water graph/parameters
+are exact except the explicit cube pointer. No live capture actor or global renderer change.
+Ten native stills and samples 3/13/23/33/41 from 43 moving-camera frames were inspected.
+Lossless motion pixels/timings verified; sparse mono evidence, not full-rate gameplay.
+ABAB run2 records original 393 and candidate 1855 counts/materials/poses per phase,
+four 600-frame captures and 304 draws. Basepass median increases .023/.025ms; whole GPU
+totals are noisy and do not establish a speed improvement. Run1's bindings=0 metadata
+bug is superseded by run2. No stereo 90Hz claim. Engine debug-view fallback is pre-existing.
+
+Both launchers select **D:\SeaplaneVR-Builds\new-island-beach-scatter-1\archive\Windows**; prior JettyFinish archive retained.
+Full source/cook/archive verification passes after runtime review. Package receipt SHA
+c8c8d2b23c1adf2c67e84c97dfbdc0c5b52bb1f78de894e602d4b020983a0e25. Three packaged camera pairs, three 600-frame CSVs and normal
+explorer/aircraft/lowered-ramp startup pass. GPU medians: pebble_close 3.4632ms, beach_detail 6.0426ms, beach_to_water 10.6547ms.
+1600x900 D3D11/SM5 RTX3070 mono; no played arrival or headset acceptance.
+340 prior protected files exact; only map and two selectors changed.
+Seven unrelated edits exact. All authoring/game owners/listeners closed. Evidence retains
+253 raw entries and 59 images; 21 images actually inspected.
+No C++/Blueprint changes. Final user/environment/playable/headset acceptance remains open.
+
+**Previous AAA-20 / JettyFinish01, from verified 56c14197.**
 NI-AAA ACTIVE; PROGRESS: curved barrel, rope and fender surfaces now shade smoothly.
 [Native and packaged review](docs/audits/new-island/2026-09-19-jetty-finish/README.md).
 
@@ -88,7 +127,7 @@ Camera/world restoration passed. The lossless animation retains original pixels 
 timings. This is sparse mono evidence, not full-rate motion or physical bobbing proof.
 Existing LeafShade foliage, beach and static lagoon reflection remain; no new cube bake.
 
-Both launchers select **D:\SeaplaneVR-Builds\new-island-jetty-finish-1\archive\Windows**; the previous LeafShade archive is preserved.
+Former AAA-20 launcher selection: **D:\SeaplaneVR-Builds\new-island-jetty-finish-1\archive\Windows**; the previous LeafShade archive is preserved.
 Full source, cook and archive verification passes after the runtime review. Package SHA:
 13de240769c5cd63623eda0ab8ee740932f2adb193c0449e9b2c9190582efb9b. Three packaged camera pairs with 600-frame CSVs and normal
 explorer / aircraft / lowered-ramp startup pass. GPU medians: jetty_close 4.5916ms, jetty_deck 4.6822ms, beach_to_water 10.6281ms.
@@ -217,19 +256,20 @@ all four diagnostic material compiles returned empty error arrays.
 No source/C++/Blueprint/control/collision/build/launcher changes. Public playable build
 remains new-island-crown-lod-1; no new performance/motion/played/stereo evidence this turn.
 
-**Exact next action:** refine the beach's sand-to-pebble transition. Current native
-views show isolated grey pebble clusters against uniform sand. Read jetty-finish-v001/
-next-art-notes.md, inspect current ground-dressing HISM positions/materials and the current
-ShoreFinish Blender source, then compare a source-authored revision with warmer limestone
-variation, varied pebble sizes and less obvious patch boundaries. The historical scatter
-recipe used older terrain; do not blindly rerun it. Keep the central walking route,
-camp area, taxi space, beach grading, accepted cliffs and jetty dimensions/motion clear.
-Preserve LeafShade source AO, canopy placements / roots, near geometry and CrownLOD.
-The jetty flat-panel defect is resolved; do not repeat a general normal pass. Fine barrel
-paint relief, canopy readability and the smooth arch-water strip remain later concerns.
-Refresh the static lagoon cube after a substantive retained beach/scene appearance change.
-Then demonstrate ordinary takeoff, flight, offshore landing, arch taxi and jetty arrival
-in the current package. Final headset performance and user visual acceptance remain open.
+**Exact next action:** diagnose and refine BEACH-FOOT-01, the existing jagged/stretched
+beach-to-cliff contact strip visible behind the new pebbles. Read beach-scatter-v001/
+AUTHORING.md, visual-review.json and next-contact-survey.json; inspect the actual current
+source/native transition before editing. Source region x[-36,-12],y[226,241],z[.7,4]m
+contains 605 steep sand triangles (~13.95m2), but this is orientation, not proven attribution
+to every listed face. Preserve accepted upper cliff geometry/material and beach grading;
+prefer a local beach contact/material correction if the native diagnosis supports it.
+Keep the 1,855 current stone placements, camp/central route, canopy AO/roots/LOD, physical
+water and jetty geometry/motion intact. Do not repeat old whole-beach normal, two-stray-face
+or scalloped wet-slope fixes. Beach grass close readability and smooth arch-water strip
+remain open; respect the recorded failed water studies. Refresh the local static cube
+after substantive retained scene changes. Then demonstrate ordinary takeoff, flight,
+offshore landing, arch taxi and jetty arrival in the current package, and measure headset
+performance. Final environment and user visual review remain required.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve

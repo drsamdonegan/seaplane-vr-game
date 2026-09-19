@@ -1,0 +1,72 @@
+{
+  "result": "BEACH_SCATTER1_SCOPE_VERIFIED",
+  "actors": 584,
+  "pebbles": 1855,
+  "pose_errors": {
+    "Island02_Dressing_pebble_0": {
+      "position_cm": 0.0,
+      "quaternion_component": 7.771561172376096e-16,
+      "scale": 1.5543122344752192e-15
+    },
+    "Island02_Dressing_pebble_1": {
+      "position_cm": 0.0,
+      "quaternion_component": 9.992007221626409e-16,
+      "scale": 1.4432899320127035e-15
+    },
+    "Island02_Dressing_pebble_2": {
+      "position_cm": 0.0,
+      "quaternion_component": 8.881784197001252e-16,
+      "scale": 2.220446049250313e-15
+    },
+    "Island02_Dressing_pebble_3": {
+      "position_cm": 0.0,
+      "quaternion_component": 7.771561172376096e-16,
+      "scale": 1.9984014443252818e-15
+    }
+  },
+  "water": {
+    "original_graph": "758b6d02ec500f4b32096962f861871d73a092d63568eb867a4ac359f1da2ed0",
+    "candidate_graph": "758b6d02ec500f4b32096962f861871d73a092d63568eb867a4ac359f1da2ed0",
+    "cube_only": true,
+    "parameters": {
+      "scalar": {
+        "OpacityFlat": 0.4399999976158142,
+        "OpacityEdge": 0.9399999976158142,
+        "WaveATiling": 880.0,
+        "WaveBTiling": 3300.0,
+        "WaveCTiling": 14000.0,
+        "SparkleAmount": 0.550000011920929,
+        "WaveStrength": 1.25,
+        "WaterRough": 0.07500000298023224,
+        "WaterSpec": 0.2199999988079071
+      },
+      "vector": {
+        "WaterColor": [
+          0.003000000026077032,
+          0.01600000075995922,
+          0.041999999433755875,
+          1.0
+        ],
+        "ShallowColour": [
+          0.004000000189989805,
+          0.08500000089406967,
+          0.06499999761581421,
+          1.0
+        ],
+        "DeepColour": [
+          0.001500000013038516,
+          0.012000000104308128,
+          0.03500000014901161,
+          1.0
+        ]
+      },
+      "texture": {
+        "WaveA": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+        "WaveB": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+        "WaveC": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal"
+      }
+    }
+  },
+  "original_materials_exact": true,
+  "scope": "Source/native poses within float HISM precision; no collision. Enumerated water graph fields plus explicit TextureObject pointer and parameter readback, not exhaustive hidden properties. Other observed world data exact."
+}
