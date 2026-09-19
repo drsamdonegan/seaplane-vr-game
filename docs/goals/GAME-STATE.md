@@ -27,7 +27,41 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-22 / BeachFoot02, from verified 1a7d66aa.**
+**Current AAA-23 / BeachGrass01, from verified ca81a725.**
+Previous goal turn AAA-22 classified PROGRESS; NI-AAA remains ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-19-beach-grass/README.md).
+
+283 beach clumps now use .55/.55/.40 of their previously tripled scale: approximately
+12–65cm high, with roots25mm below current sand. Existing X/Y, headings, variants and
+all mesh/material data retained; all4,606 canopy grass and7,627 other source poses exact.
+Source beach-grass-v001/DriftwoodCove_BeachGrass01.blend, SHA a492731461a0c40343563a5bdf8b3dbd8ee412a4f188572b3115b0678846e80d.
+All584 native actors,1,162 canopy plants,1,855 pebbles, accepted cliffs/contact mask,
+camp, jetty, water physics, controls and home observations retained. Only283 grass scale/Z
+fields and a cube-only water material binding change. No new grass actors or collision.
+
+Map SHA d3643f519082f80302afe415cca65095eb2aaa7cfcc78dc643d704ab1ed0b542; saved by15344, fresh-verified by24600.
+BuiltData148e438f... unchanged. Reflection06 is1024px/face; no live capture remains.
+Read beach-grass-v001/AUTHORING.md and receipts. Four candidate stills and3 of43 actual
+motion frames inspected; lossless animation preserves pixels/timings. Proportions improved;
+fine segmented blade edges and weak intermediate-distance coverage remain OPEN.
+Source diffuse/alpha images inspected: black diffuse padding is present, but its causal
+contribution is only a hypothesis until a controlled native comparison.
+
+Four600-frame ABAB captures:318draws unchanged; GPU-.155/-.762ms noisy, basepass+.021/+.076ms.
+First run stopped before capture on over-strict transform digests. Read-only recovery
+measured floating point decomposition errors; run2 permits <1e-12 only on283 owned
+transforms (actual maximum1.56e-15), positions/all other fields exact. No performance gain
+or headset-budget claim. Source saved/reopened; no C++/Blueprint changes.
+
+Both launchers select **D:\SeaplaneVR-Builds\new-island-beach-grass-1\archive\Windows**; previous BeachFoot build retained.
+Full source/cook/archive checks pass after runtime review. Package receipt SHA
+2391646742136b556bad3d2f83a3c71f39bba1922a575fcb5e3a801e8bb971d7. Three packaged camera pairs/600-frame CSVs and normal startup
+pass. GPU medians: contact_close 3.8492ms, pebble_close 3.5768ms, beach_to_water 10.7223ms.1600x900 D3D11/SM5 RTX3070 mono; no played arrival/stereo acceptance.
+32 focused original asset/config/source hashes and seven unrelated edits exact.
+All owners/listeners closed. Evidence:191 raw entries,54 images,
+11 actually inspected. Final whole-environment/user acceptance remains open.
+
+**Previous AAA-22 / BeachFoot02, from verified 1a7d66aa.**
 NI-AAA ACTIVE; PROGRESS: softened beach-to-cliff contact and refreshed lagoon reflection.
 [Native and packaged review](../audits/new-island/2026-09-19-beach-foot/README.md).
 
@@ -54,7 +88,7 @@ Static reflection05 is1024px per face; cube pointer is the only water graph chan
 Resolved shader preparation and inherited-null override expectation issues are documented;
 original assets/world preserved. New trial assets moved byte-exact to D with project junction.
 
-Both launchers select **D:\SeaplaneVR-Builds\new-island-beach-foot-1\archive\Windows**; prior BeachScatter archive retained.
+Former AAA-22 launcher selection: **D:\SeaplaneVR-Builds\new-island-beach-foot-1\archive\Windows**; prior BeachScatter archive retained.
 Full source/cook/archive checks pass after runtime review. Package receipt SHA
 faa26c44153a89d85b64093b7a84764c8067e1d8bfa32c7bfd7149ccc2aae66a. Three packaged camera pairs and 600-frame CSVs plus normal
 explorer/aircraft/lowered-ramp startup pass. GPU medians: contact_close 3.7816ms, pebble_close 3.6147ms, beach_to_water 10.7198ms.
@@ -419,20 +453,20 @@ was replaced with explicit measurements. A duplicate status filename was rejecte
 locally before MCP. Clean editor exits disconnected transport; no retry was needed.
 Legacy beach-profile-v001 material-role study remains untouched and unretained.
 
-**Exact next action:** improve BEACH-GRASS-01, the thin/wiry beach grass visible in
-the current close and moving review. Inspect the existing 283 beach grass instances,
-their actual source prototypes/material coverage and native close/mid views before editing.
-Aim for natural small beach clumps with fuller readable blades, varied height/colour and
-grounded roots; preserve the central walking route, camp and 1,855 pebbles. Keep the new
-BeachFoot02 contact mask, accepted upper cliffs, canopy AO/roots/LODs, physical water and
-jetty geometry/motion intact. Version the source/material changes and judge actual moving
-Unreal views with measured renderer cost, not a generated reference or static-only approval.
-Do not repeat solved whole-beach normal, old stray-face or scalloped wet-slope repairs.
-The smooth arch-water strip and static-reflection limitations remain; respect previous
-failed water studies. Refresh the static cube after substantive retained scene changes.
+**Exact next action:** continue BEACH-GRASS-01 with source-aware blade-edge/coverage
+refinement. The proportion pass is retained; do not enlarge clumps again. Read
+beach-grass-v001/next-coverage-study.json. Inspect native texture filtering/mips/alpha and
+source UV/blade/LOD correspondence, then compare one isolated beach-only candidate in
+matched close/mid views and motion. Black source diffuse padding is a hypothesis for dark
+edges, not an established cause. Preserve original shared assets and exact4,606 canopy
+grass; split the283 beach subset into its own groups only if a local material/mesh needs it.
+Keep central path/camp/pebbles, BeachFoot02 contact mask, accepted cliffs, canopy AO/LODs,
+water/jetty physics and controls intact. Do not repeat passing proportions or old contact/
+stray-face/wet-scallop repairs. Refresh offline reflection only after retained scene changes.
 Then integrate remaining canopy/water art and demonstrate ordinary takeoff, flight,
-offshore landing, arch taxi and jetty arrival in the current package, with headset timing.
-Final environment and user visual review remain required; NI-AAA stays active.
+offshore landing, arch taxi and jetty arrival in the current package with headset timing.
+The smooth arch-water strip and static-reflection limitations remain; respect failed water
+studies. Final visual/user review required; NI-AAA remains active.
 
 **Parent AAA-10 / BeachPolish01 — verified7811d106.** Retained normal smoothing,
 map1398ed52..., source3d910242..., original water treatment. The earlier archive
