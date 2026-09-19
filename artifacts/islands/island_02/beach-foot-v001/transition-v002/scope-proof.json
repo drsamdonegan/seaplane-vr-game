@@ -1,0 +1,67 @@
+{
+  "result": "BEACH_FOOT2_SCOPE_VERIFIED",
+  "actors": 584,
+  "contact_graph": "eae50daa1e57865b68bdaa643c6e08eeac72c4b8c3d7a4e9a29112e906e5d178",
+  "original_materials": [
+    {
+      "parent": "/Game/SeaplaneVR/Islands/Island02/LagoonShore_V1Trial/M_LagoonShore01.M_LagoonShore01",
+      "signature": "7e31f115a5bdce3b73713abdde5c49576c5111e0eb7ebd2e22703659366d4b3a",
+      "nodes": 169,
+      "enumerated_node_properties_and_links_exact": true,
+      "texture_pointers_exact": true,
+      "sampler_exception": "Shared wrap on copied TextureSample nodes only"
+    },
+    {
+      "parent": "/Game/SeaplaneVR/Islands/Island02/ShoreFinish_V1Trial/M_ShoreFinish03.M_ShoreFinish03",
+      "signature": "f81f4a9897fcdce4a8f8ea899dd698f1b369aff79b3c66f00b507d2b2171780e",
+      "nodes": 156,
+      "enumerated_node_properties_and_links_exact": true,
+      "texture_pointers_exact": true,
+      "sampler_exception": "Shared wrap on copied TextureSample nodes only"
+    }
+  ],
+  "water": {
+    "original_graph": "758b6d02ec500f4b32096962f861871d73a092d63568eb867a4ac359f1da2ed0",
+    "candidate_graph": "758b6d02ec500f4b32096962f861871d73a092d63568eb867a4ac359f1da2ed0",
+    "cube_only": true,
+    "parameters": {
+      "scalar": {
+        "OpacityFlat": 0.4399999976158142,
+        "OpacityEdge": 0.9399999976158142,
+        "WaveATiling": 880.0,
+        "WaveBTiling": 3300.0,
+        "WaveCTiling": 14000.0,
+        "SparkleAmount": 0.550000011920929,
+        "WaveStrength": 1.25,
+        "WaterRough": 0.07500000298023224,
+        "WaterSpec": 0.2199999988079071
+      },
+      "vector": {
+        "WaterColor": [
+          0.003000000026077032,
+          0.01600000075995922,
+          0.041999999433755875,
+          1.0
+        ],
+        "ShallowColour": [
+          0.004000000189989805,
+          0.08500000089406967,
+          0.06499999761581421,
+          1.0
+        ],
+        "DeepColour": [
+          0.001500000013038516,
+          0.012000000104308128,
+          0.03500000014901161,
+          1.0
+        ]
+      },
+      "texture": {
+        "WaveA": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+        "WaveB": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+        "WaveC": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal"
+      }
+    }
+  },
+  "scope": "All enumerated world fields preserved except owned terrain mesh/fifth contact slot and optional water cube material. Graph proof enumerates known properties; explicit texture pointers and MI parameter readback supplement it. No claim of exhaustive hidden properties."
+}

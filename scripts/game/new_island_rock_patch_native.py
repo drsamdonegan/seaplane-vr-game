@@ -2,7 +2,11 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('BEACH_SCATTER1_'):
+    if mode.startswith('BEACH_FOOT2_'):
+        sub='beach-foot-v001/transition-v002';mode=mode.removeprefix('BEACH_FOOT2_')
+    elif mode.startswith('BEACH_FOOT1_'):
+        sub='beach-foot-v001';mode=mode.removeprefix('BEACH_FOOT1_')
+    elif mode.startswith('BEACH_SCATTER1_'):
         sub='beach-scatter-v001';mode=mode.removeprefix('BEACH_SCATTER1_')
     elif mode.startswith('JETTY_FINISH1_'):
         sub='jetty-finish-v001';mode=mode.removeprefix('JETTY_FINISH1_')

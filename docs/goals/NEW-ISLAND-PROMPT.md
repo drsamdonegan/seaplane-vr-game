@@ -62,7 +62,44 @@ retained. Editor ABAB paired GPU savings.5213/.6879ms; no headset90Hz/played acc
 Two40-frame native motion sequences retained. Preview refresh roundoff and first profiler
 cleanup error were discarded; final exact transform hashes and second cleanup passed.
 
-**Current AAA-21 / BeachScatter01, from verified f8c55c42.**
+**Current AAA-22 / BeachFoot02, from verified 1a7d66aa.**
+NI-AAA ACTIVE; PROGRESS: softened beach-to-cliff contact and refreshed lagoon reflection.
+[Native and packaged review](docs/audits/new-island/2026-09-19-beach-foot/README.md).
+
+BEACH-FOOT-01 resolved in inspected views: first 1,356 steep dry-sand faces were reassigned
+to limestone; then these and 1,342 adjacent sand faces moved into a feathered contact section.
+A 1.25 m surface-distance RED mask blends original sand/limestone output, preserving white GBA.
+Source SHA f36117a100c74fbffff72f744cafa1fa42ffb70fd7434d53a127b670629d6932. All 7,909 other objects and terrain positions/topology/
+normals/UVs exact. Every native triangle corner position/normal/UV matches the prior native
+terrain after section reassignment. All 4,891,176 render vertex colors agree within 1/255
+packing; G/B/A exact. 37 paired static contact/beach/berth/route probes exact.
+
+Only one terrain mesh/fifth material slot and one cube-water binding change in the 584-actor
+world. All 1,162 canopy instances, 1,855 pebbles, accepted cliffs, camp, jetty, controls and
+home observations preserved. Original material graphs are exact. Contact copies 169 rock
+and 156 sand nodes, with shared-wrap sampling on copied TextureSample nodes to fit SM5;
+that sampler/filter change is explicit. Graph links/properties, texture pointers and MI
+parameters verified. 11 samplers, 2,862 pixel instructions. Four alternating 600-frame editor
+captures: GPU +.28215/+.219ms, basepass +.3532/+.3169ms; draws316 to320. No VR budget claim.
+
+Map SHA c40b6543082a08ae17f71c6068aa1c98bbd50ae03ea0d1c8e619792c0739ae14; saved by13756, fresh-verified by24756.
+BuiltData148e438f... unchanged. Read beach-foot-v001/transition-v002/AUTHORING.md and receipts.
+Five revision2 stills and motion3/20/39 of41 frames inspected; lossless animation verified.
+Static reflection05 is1024px per face; cube pointer is the only water graph change, no live capture.
+Resolved shader preparation and inherited-null override expectation issues are documented;
+original assets/world preserved. New trial assets moved byte-exact to D with project junction.
+
+Both launchers select **D:\SeaplaneVR-Builds\new-island-beach-foot-1\archive\Windows**; prior BeachScatter archive retained.
+Full source/cook/archive checks pass after runtime review. Package receipt SHA
+faa26c44153a89d85b64093b7a84764c8067e1d8bfa32c7bfd7149ccc2aae66a. Three packaged camera pairs and 600-frame CSVs plus normal
+explorer/aircraft/lowered-ramp startup pass. GPU medians: contact_close 3.7816ms, pebble_close 3.6147ms, beach_to_water 10.7198ms.
+1600x900 D3D11/SM5 RTX3070 mono only; no played arrival or headset acceptance.
+349 prior protected files exact; only map and two selectors changed.
+Seven unrelated edits exact. All authoring/game owners/listeners closed. Evidence retains
+313 raw entries and 57 images; 19 actually inspected.
+No C++/Blueprint changes. Final user/environment/playable/headset acceptance remains open.
+
+**Previous AAA-21 / BeachScatter01, from verified f8c55c42.**
 NI-AAA ACTIVE; PROGRESS: graded, size-varied limestone pebbles and refreshed lagoon reflection.
 [Native and packaged review](docs/audits/new-island/2026-09-19-beach-scatter/README.md).
 
@@ -91,7 +128,7 @@ four 600-frame captures and 304 draws. Basepass median increases .023/.025ms; wh
 totals are noisy and do not establish a speed improvement. Run1's bindings=0 metadata
 bug is superseded by run2. No stereo 90Hz claim. Engine debug-view fallback is pre-existing.
 
-Both launchers select **D:\SeaplaneVR-Builds\new-island-beach-scatter-1\archive\Windows**; prior JettyFinish archive retained.
+Former AAA-21 launcher selection: **D:\SeaplaneVR-Builds\new-island-beach-scatter-1\archive\Windows**; prior JettyFinish archive retained.
 Full source/cook/archive verification passes after runtime review. Package receipt SHA
 c8c8d2b23c1adf2c67e84c97dfbdc0c5b52bb1f78de894e602d4b020983a0e25. Three packaged camera pairs, three 600-frame CSVs and normal
 explorer/aircraft/lowered-ramp startup pass. GPU medians: pebble_close 3.4632ms, beach_detail 6.0426ms, beach_to_water 10.6547ms.
@@ -256,20 +293,20 @@ all four diagnostic material compiles returned empty error arrays.
 No source/C++/Blueprint/control/collision/build/launcher changes. Public playable build
 remains new-island-crown-lod-1; no new performance/motion/played/stereo evidence this turn.
 
-**Exact next action:** diagnose and refine BEACH-FOOT-01, the existing jagged/stretched
-beach-to-cliff contact strip visible behind the new pebbles. Read beach-scatter-v001/
-AUTHORING.md, visual-review.json and next-contact-survey.json; inspect the actual current
-source/native transition before editing. Source region x[-36,-12],y[226,241],z[.7,4]m
-contains 605 steep sand triangles (~13.95m2), but this is orientation, not proven attribution
-to every listed face. Preserve accepted upper cliff geometry/material and beach grading;
-prefer a local beach contact/material correction if the native diagnosis supports it.
-Keep the 1,855 current stone placements, camp/central route, canopy AO/roots/LOD, physical
-water and jetty geometry/motion intact. Do not repeat old whole-beach normal, two-stray-face
-or scalloped wet-slope fixes. Beach grass close readability and smooth arch-water strip
-remain open; respect the recorded failed water studies. Refresh the local static cube
-after substantive retained scene changes. Then demonstrate ordinary takeoff, flight,
-offshore landing, arch taxi and jetty arrival in the current package, and measure headset
-performance. Final environment and user visual review remain required.
+**Exact next action:** improve BEACH-GRASS-01, the thin/wiry beach grass visible in
+the current close and moving review. Inspect the existing 283 beach grass instances,
+their actual source prototypes/material coverage and native close/mid views before editing.
+Aim for natural small beach clumps with fuller readable blades, varied height/colour and
+grounded roots; preserve the central walking route, camp and 1,855 pebbles. Keep the new
+BeachFoot02 contact mask, accepted upper cliffs, canopy AO/roots/LODs, physical water and
+jetty geometry/motion intact. Version the source/material changes and judge actual moving
+Unreal views with measured renderer cost, not a generated reference or static-only approval.
+Do not repeat solved whole-beach normal, old stray-face or scalloped wet-slope repairs.
+The smooth arch-water strip and static-reflection limitations remain; respect previous
+failed water studies. Refresh the static cube after substantive retained scene changes.
+Then integrate remaining canopy/water art and demonstrate ordinary takeoff, flight,
+offshore landing, arch taxi and jetty arrival in the current package, with headset timing.
+Final environment and user visual review remain required; NI-AAA stays active.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve
