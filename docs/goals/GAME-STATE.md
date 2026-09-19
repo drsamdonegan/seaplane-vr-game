@@ -27,7 +27,34 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-28 / CanopyVolume01, from verified d7b9ee1e.**
+**Current AAA-29 / ShorePattern03, from verified03270e3d.**
+Previous AAA-28 classified PROGRESS; NI-AAA remains ACTIVE.
+[Native and packaged review](../audits/new-island/2026-09-19-shore-pattern/README.md).
+Irregular pale fine-sand pockets interrupt the gravel shelf with matching smooth normals.
+Three material slots onactor380 change; all 593 actors/geometry/placements otherwise exact.
+Pattern01 green absorption and Pattern02 dull sand rejected/unassigned. Cliffs/dry shore,
+water/Reflection09,1,162plants,1,855pebbles,124stones,jetty/home/controls retained.
+This is a working shore refinement. Horizontal shelf band, isolated stones, foliage card
+noise and arch water band remain OPEN. No new Blender geometry or texture assets.
+
+H=shore-pattern-v001; nativeShorePattern_V1Trial; readAUTHORING.md.
+Save11548/fresh21944 verified/closed. Map69db2bfabd3dfcf88117a1ddd9a81a975efcf336e7b33070afcf37775a386341.
+BuiltData148e438f..., masterReefShelf01f3b42177... and treeCrownLOD70cb1024... exact.
+42native motion frames each variant;3/21/40inspected each.13.271s lossless export.
+600frameABAB GPU8.18025/8.22375/8.22820/8.21480ms: similar in this mono beach view.
+Three packaged views/600frameCSVs checked: reef_close 5.6412ms, reef_broad 8.1536ms, beach_detail 6.1716ms.
+No flown arrival, headset or final AAA acceptance; sparse motion samples only inspected.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-shore-pattern-1/archive/Windows**.
+Prior CanopyVolume archive preserved; fullsource/cook/archive/startup checks pass.
+Package SHAb697bda5db399183d223ba3e9aeee194d3933b852dc2dcc5751f38130ea6660a.
+100protected hashes and seven unrelated edits exact.
+No live GPU owners/listeners. Evidence293raw entries,
+100images,22actually inspected.
+20completed runtime evidence folders moved to D with hash-exact junctions; no deletion.
+Next: authored stone grouping/integration or foliage readability against references.
+Do not repeat tiny pigment cycles/rejected water controls; fullgoal remains active.
+
+**Previous AAA-28 / CanopyVolume01, from verified d7b9ee1e.**
 Previous AAA-27 classified PROGRESS; full NI-AAA remains ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-19-canopy-volume/README.md).
 Ten copied leaf materials add vertex-evaluated instance-local crown interior shading to

@@ -490,20 +490,27 @@ ABAB600frames in dense mono editor view adds approximately0.32msGPU/1.5%,839draw
 First failed unassigned material was removed after inspecting the correct VS interpolator
 input; final ten materials compile. Do not repeat the preparation pin-name failure.
 
-**Exact next action:** finish any AAA-28 delivery steps in GAME-STATE, then revisit beach
-and shallow-water composition against the later1/6 references. Inspect fresh packaged
-beach/shore views before changing it: pursue visible natural sand/pebble/underwater
-variation and a warm intimate shoreline, retaining the accepted layout and contacts.
-Keep the124 submerged stones as a first shelf layer; do not call it a finished rocky
-seabed. Other gaps remain the water reflection band and fine leaf-card noise.
-Choose a substantial, reference-led improvement with matched native and moving views.
-Preserve approved cliffs, tree shapes/placements, beach grass mapping, compact arch,
-taxi depth, open central water, home and controls. Read failed water trials before
-trying a new diagnosis; extent/noise/no-parallax/global recapture/live-planar failed.
-Do not return to bulky original trees or repeat tiny pigment/grass-gain cycles.
-Follow retained art with fresh save/reopen and package checks. Final acceptance still
-requires ordinary takeoff, approximately one-minute flight, offshore landing, arch taxi
-and jetty arrival in the current package, suitable headset timing and user visual review.
+AAA-29 retains ShorePattern03: irregular pale fine-sand pockets interrupt the uniform
+submerged gravel shelf, with matching smooth normals. Three material slots onactor380
+change; all593actors/placements/geometry and accepted cliff/dry shore/water stay exact.
+Pattern01's green legacy absorption and Pattern02's dull sand are rejected/unassigned.
+Read shore-pattern-v001/AUTHORING.md and saved-manifest.json. Map69db2bfa...;
+ReefShelf01f3b42177... and CrownLOD70cb1024... remain the authoritative Blender sources.
+42native motion frames per variant, samples3/21/40inspected;13.271s lossless animation.
+Fixed-camera600frameABAB GPU8.18025/8.22375/8.22820/8.21480ms, similar in this mono
+beach view, not headset performance. No above-water changes; Reflection09 unchanged.
+
+**Exact next action:** finish any AAA-29 delivery steps in GAME-STATE, then improve the
+remaining beach/underwater composition or fine foliage readability against the references.
+The124submerged stones remain sparse isolated shapes; their grouping and integration
+need an authored improvement. The horizontal shelf band, water arch reflection band and
+fine leaf-card noise remain open. Do not repeat rejected water controls or tiny pigment
+cycles. Choose a substantial reference-led improvement with matched native/moving views.
+Preserve approved cliffs, tree shapes/placements, compact arch, taxi depth, open central
+water, home and controls. Do not return to bulky original trees. Follow retained art with
+fresh save/reopen and package checks. Final acceptance still requires ordinary takeoff,
+approximately one-minute flight, offshore landing, arch taxi and jetty arrival in the
+current package, suitable headset timing and user visual review.
 
 Follow AAA-01..AAA-08 from the saved current stage. Do not restart construction or
 make unfinished historical flight-test repetitions a prerequisite for art. Preserve

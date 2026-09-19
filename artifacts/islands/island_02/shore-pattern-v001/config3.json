@@ -1,0 +1,103 @@
+{
+  "name": "Pattern03",
+  "purpose": "Use accepted fine-sand brightness 2.45 with pale mineral attenuation, on shared irregular albedo/normal pockets.",
+  "weight_code": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\n\n// Irregular sediment pockets at three spatial scales, in destination-local centimetres.\nfloat2 bedW=P.xy-float2(234000,312000);\nfloat2 bedLocal=float2(.8*bedW.x-.6*bedW.y,.6*bedW.x+.8*bedW.y);\nfloat2 bedWarp=float2(field.n(bedLocal/1500+float2(17,3)),field.n(bedLocal/1100+float2(5,41)))-.5;\nfloat2 bedQ=bedLocal+bedWarp*560;\nfloat bedField=.62*field.n(bedQ/780)+.28*field.n(bedQ/245)+.10*field.n(bedQ/80);\nfloat exposed=smoothstep(.40,.62,bedField);\nfloat influence=smoothstep(.62,.88,N.z)*smoothstep(35,110,-P.z)*(1-smoothstep(700,1050,-P.z));\nfloat rockWeight=lerp(1,lerp(.04,1,exposed),influence);\nreturn rockWeight;",
+  "materials": {
+    "/Game/SeaplaneVR/Islands/Island02/ShoreFinish_V1Trial/MI_ShoreFinish03.MI_ShoreFinish03": {
+      "parent": "/Game/SeaplaneVR/Islands/Island02/ShoreFinish_V1Trial/M_ShoreFinish03.M_ShoreFinish03",
+      "signature": "f81f4a9897fcdce4a8f8ea899dd698f1b369aff79b3c66f00b507d2b2171780e",
+      "position": "MaterialExpressionWorldPosition_3",
+      "nodes": [
+        {
+          "node": "MaterialExpressionCustom_0",
+          "before": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat d=max(-P.z,0);\nfloat2 q=float2(P.x*.83-P.y*.557,P.x*.557+P.y*.83);q+=float2(field.n(P.xy/780+float2(17,31)),field.n(P.xy/970+float2(73,11)))*490;float patch=field.n(q/370)*.58+field.n(q/93)*.27+field.n(q/31)*.15;\nfloat wet=smoothstep(8,65,d)*(1-smoothstep(650,1500,d));\nreturn float2(smoothstep(.15,.85,patch)*wet*0.55,smoothstep(.2,.8,field.n(P.xy/530)));",
+          "after": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat d=max(-P.z,0);\nfloat2 q=float2(P.x*.83-P.y*.557,P.x*.557+P.y*.83);q+=float2(field.n(P.xy/780+float2(17,31)),field.n(P.xy/970+float2(73,11)))*490;float patch=field.n(q/370)*.58+field.n(q/93)*.27+field.n(q/31)*.15;\nfloat wet=smoothstep(8,65,d)*(1-smoothstep(650,1500,d));\nreturn float2(smoothstep(.15,.85,patch)*wet*0.55*W,smoothstep(.2,.8,field.n(P.xy/530)));",
+          "inputs": [
+            {
+              "name": "W",
+              "source": "weight",
+              "output": ""
+            }
+          ]
+        },
+        {
+          "node": "MaterialExpressionCustom_18",
+          "before": "return C*.38*exp(-max(-P.z,0)/float3(280,850,1250));",
+          "after": "return lerp(Fine*2.45*float3(1.16,1.065,.89),C,W)*.38*exp(-max(-P.z,0)/float3(280,850,1250));",
+          "inputs": [
+            {
+              "name": "Fine",
+              "source": "MaterialExpressionTextureSampleParameter2D_0",
+              "output": "RGB"
+            },
+            {
+              "name": "W",
+              "source": "weight",
+              "output": ""
+            }
+          ]
+        },
+        {
+          "node": "MaterialExpressionCustom_20",
+          "before": "if(M<=0) return A; return normalize(lerp(A,B,M));",
+          "after": "float weight=M*W; if(weight<=0) return A; return normalize(lerp(A,B,weight));",
+          "inputs": [
+            {
+              "name": "W",
+              "source": "weight",
+              "output": ""
+            }
+          ]
+        }
+      ]
+    },
+    "/Game/SeaplaneVR/Islands/Island02/BeachFoot_V1Trial/MI_BeachContactBlend01.MI_BeachContactBlend01": {
+      "parent": "/Game/SeaplaneVR/Islands/Island02/BeachFoot_V1Trial/M_BeachContactBlend01.M_BeachContactBlend01",
+      "signature": "eae50daa1e57865b68bdaa643c6e08eeac72c4b8c3d7a4e9a29112e906e5d178",
+      "position": "MaterialExpressionWorldPosition_30",
+      "nodes": [
+        {
+          "node": "MaterialExpressionCustom_373",
+          "before": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat d=max(-P.z,0);\nfloat2 q=float2(P.x*.83-P.y*.557,P.x*.557+P.y*.83);q+=float2(field.n(P.xy/780+float2(17,31)),field.n(P.xy/970+float2(73,11)))*490;float patch=field.n(q/370)*.58+field.n(q/93)*.27+field.n(q/31)*.15;\nfloat wet=smoothstep(8,65,d)*(1-smoothstep(650,1500,d));\nreturn float2(smoothstep(.15,.85,patch)*wet*0.55,smoothstep(.2,.8,field.n(P.xy/530)));",
+          "after": "struct Field {\nfloat h(float2 p){return frac(sin(dot(p,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat d=max(-P.z,0);\nfloat2 q=float2(P.x*.83-P.y*.557,P.x*.557+P.y*.83);q+=float2(field.n(P.xy/780+float2(17,31)),field.n(P.xy/970+float2(73,11)))*490;float patch=field.n(q/370)*.58+field.n(q/93)*.27+field.n(q/31)*.15;\nfloat wet=smoothstep(8,65,d)*(1-smoothstep(650,1500,d));\nreturn float2(smoothstep(.15,.85,patch)*wet*0.55*W,smoothstep(.2,.8,field.n(P.xy/530)));",
+          "inputs": [
+            {
+              "name": "W",
+              "source": "weight",
+              "output": ""
+            }
+          ]
+        },
+        {
+          "node": "MaterialExpressionCustom_383",
+          "before": "return C*.38*exp(-max(-P.z,0)/float3(280,850,1250));",
+          "after": "return lerp(Fine*2.45*float3(1.16,1.065,.89),C,W)*.38*exp(-max(-P.z,0)/float3(280,850,1250));",
+          "inputs": [
+            {
+              "name": "Fine",
+              "source": "MaterialExpressionTextureSampleParameter2D_0",
+              "output": "RGB"
+            },
+            {
+              "name": "W",
+              "source": "weight",
+              "output": ""
+            }
+          ]
+        },
+        {
+          "node": "MaterialExpressionCustom_386",
+          "before": "if(M<=0) return A; return normalize(lerp(A,B,M));",
+          "after": "float weight=M*W; if(weight<=0) return A; return normalize(lerp(A,B,weight));",
+          "inputs": [
+            {
+              "name": "W",
+              "source": "weight",
+              "output": ""
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
