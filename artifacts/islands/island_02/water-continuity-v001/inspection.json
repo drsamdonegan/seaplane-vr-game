@@ -1,0 +1,3292 @@
+{
+  "material": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/MI_ShelfFairing01_Water.MI_ShelfFairing01_Water",
+  "parent": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water",
+  "signature": "2be9b397d6853bdc3ef87cbca4bd287be78b1a01aad4ec438fe7bb8d211fb5b1",
+  "graph": {
+    "material": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water",
+    "settings": {
+      "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+      "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+      "two_sided": true,
+      "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING: 5>",
+      "translucency_pass": "<MaterialTranslucencyPass.MTP_BEFORE_DOF: 0>",
+      "refraction_method": "<RefractionMode.RM_PIXEL_NORMAL_OFFSET: 1>",
+      "tangent_space_normal": true,
+      "disable_depth_test": false,
+      "output_translucent_velocity": false,
+      "use_material_attributes": false
+    },
+    "outputs": {
+      "MP_BASE_COLOR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_23",
+        "output": ""
+      },
+      "MP_NORMAL": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_17",
+        "output": ""
+      },
+      "MP_OPACITY": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_7",
+        "output": ""
+      },
+      "MP_ROUGHNESS": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_9",
+        "output": ""
+      },
+      "MP_SPECULAR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_26",
+        "output": ""
+      },
+      "MP_WORLD_POSITION_OFFSET": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_7",
+        "output": ""
+      },
+      "MP_EMISSIVE_COLOR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_27",
+        "output": ""
+      },
+      "MP_REFRACTION": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_10",
+        "output": ""
+      }
+    },
+    "nodes": [
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionAdd_0",
+        "class": "MaterialExpressionAdd",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSampleParameter2D_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSampleParameter2D_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSampleParameter2D_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSampleParameter2D_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionAdd_1",
+        "class": "MaterialExpressionAdd",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionAdd_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionAdd_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionAdd_2",
+        "class": "MaterialExpressionAdd",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDotProduct_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDotProduct_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_0",
+        "class": "MaterialExpressionCameraPositionWS",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_1",
+        "class": "MaterialExpressionCameraPositionWS",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_2",
+        "class": "MaterialExpressionCameraPositionWS",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_0",
+        "class": "MaterialExpressionCollectionParameter",
+        "properties": {
+          "collection": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "parameter_name": "WaveDir"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_1",
+        "class": "MaterialExpressionCollectionParameter",
+        "properties": {
+          "collection": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "parameter_name": "WaveSpeed"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_2",
+        "class": "MaterialExpressionCollectionParameter",
+        "properties": {
+          "collection": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "parameter_name": "Time"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_3",
+        "class": "MaterialExpressionCollectionParameter",
+        "properties": {
+          "collection": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "parameter_name": "WaveLength"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_4",
+        "class": "MaterialExpressionCollectionParameter",
+        "properties": {
+          "collection": "/Game/SeaplaneVR/Water/MPC_Water.MPC_Water",
+          "parameter_name": "WaveAmplitude"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionComponentMask_0",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": true,
+          "g": true,
+          "b": false,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionComponentMask_1",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": true,
+          "g": true,
+          "b": false,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_0",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_1",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.014000000432133675,
+            0.11999999731779099,
+            0.09000000357627869,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_2",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.004000000189989805,
+            0.10499999672174454,
+            0.0949999988079071,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_3",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.001500000013038516,
+            0.017000000923871994,
+            0.054999999701976776,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_4",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.014000000432133675,
+            0.11999999731779099,
+            0.09000000357627869,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_5",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.004000000189989805,
+            0.10499999672174454,
+            0.0949999988079071,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_6",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.001500000013038516,
+            0.017000000923871994,
+            0.054999999701976776,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_7",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            0.4300000071525574,
+            0.4699999988079071,
+            0.4399999976158142,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant_0",
+        "class": "MaterialExpressionConstant",
+        "properties": {
+          "r": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_0",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Vertical depth and underwater ray length",
+          "code": "float delta=max(Scene-Pixel,0);float ray=delta*distance(Eye,P)/max(Pixel,1);float vertical=delta*abs(Eye.z-P.z)/max(Pixel,1);return float2(clamp(vertical,0,100000),clamp(ray,0,100000));"
+        },
+        "input_pin_names": [
+          "Scene",
+          "Pixel",
+          "Eye",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionSceneDepth_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPixelDepth_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionSceneDepth_0",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPixelDepth_0",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_1",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_1",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Depth colour with underwater path absorption",
+          "code": "float shore=smoothstep(25,260,D.x);float deep=smoothstep(300,1000,D.x);float path=1-exp(-D.y/1600);float3 local=lerp(lerp(float3(0.012,0.19,0.13),float3(0.003,0.16,0.14),shore),float3(0.0015,0.015,0.055),deep);return lerp(local,float3(0.0015,0.015,0.055),path);"
+        },
+        "input_pin_names": [
+          "D",
+          "Clear",
+          "Teal",
+          "Deep"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_10",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Restrained ripple refraction",
+          "code": "return 1+0.018*(1-F)*smoothstep(8,100,D.x);"
+        },
+        "input_pin_names": [
+          "F",
+          "D"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_11",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Coverage-weighted water and foam colour",
+          "code": "float a=saturate(A),f=saturate(F);float combined=a+f*(1-a);return (Water*a*(1-f)+Foam*f)/max(combined,0.0001);"
+        },
+        "input_pin_names": [
+          "Water",
+          "Foam",
+          "A",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_20",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_7",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_22",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_20",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_7",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_22",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_12",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Sheltered ripple patches",
+          "code": "struct Field {\nfloat h(float2 q){return frac(sin(dot(q,float2(127.1,311.7)))*43758.5453);}\nfloat n(float2 q){float2 i=floor(q),f=frac(q);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat2 q=P.xy/1200.0+float2(T*0.012,T*0.012*.37);\nfloat shelter=smoothstep(.20,.76,field.n(q)*.72+field.n(q*2.31+float2(17.3,9.1))*.28);\nfloat strength=lerp(0.35,1.0,shelter);\nreturn normalize(float3(N.xy*strength,N.z));"
+        },
+        "input_pin_names": [
+          "N",
+          "P",
+          "T"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_8",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_3",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_8",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_3",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_13",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Shallow ambient optical scattering",
+          "code": "float depth=smoothstep(30,160,D.x)*(1-smoothstep(600,1600,D.x));float path=(1-exp(-D.y/900))*exp(-D.y/1800);float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));return lerp(float3(0.01,0.17,0.14)*0.55,float3(0.012,0.19,0.18)*1.1,region)*depth*path*(1-saturate(F));"
+        },
+        "input_pin_names": [
+          "D",
+          "F",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_14",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Crossing sheltered wavelets",
+          "code": "struct Waves {\nfloat h(float2 p){float3 q=frac(float3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}\nfloat3 noise(float2 p){\n float2 i=floor(p),f=frac(p),u=f*f*(3-2*f),du=6*f*(1-f);\n float a=h(i),b=h(i+float2(1,0)),c=h(i+float2(0,1)),d=h(i+1);\n return float3(lerp(lerp(a,b,u.x),lerp(c,d,u.x),u.y),du.x*lerp(b-a,d-c,u.y),du.y*lerp(c-a,d-b,u.x));\n}\nfloat2 gradient(float2 P,float T,float2 d,float wavelength,float slope,float speed,float offset){\n float k=6.28318530718/wavelength;\n float3 warp=noise(P/(wavelength*1.25)+float2(offset*3.7,offset*8.1)+T*.008);\n float phase=dot(P,d)*k-T*speed*k+3.2*(warp.x-.5)+offset;\n float packet=.25+.75*noise(P/(wavelength*3.6)+float2(offset*8.9,offset*5.1)+T*.011).x;\n float footprint=length(float2(ddx(phase),ddy(phase)));\n float filter=1-smoothstep(.8,2.8,footprint);\n return (d+warp.yz*(3.2/(6.28318530718*1.25)))*cos(phase)*slope*packet*filter;\n}\n};Waves waves;\nfloat region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));\nfloat3 localN=float3(0,0,1);\n[branch] if(region>0) {\n float2 q=P.xy-float2(243669.6,324892.8);\n float2 g=float2(0,0);\n g+=waves.gradient(q,T,float2(.8,-.6),190,.075,38,1.3);\n g+=waves.gradient(q,T,float2(.342,.9397),137,.060,32,4.7);\n g+=waves.gradient(q,T,float2(.9397,.342),91,.055,26,2.1);\n g+=waves.gradient(q,T,float2(-.7071,.7071),64,.045,22,5.8);\n g+=waves.gradient(q,T,float2(.2588,.9659),43,.035,18,3.4);\n g+=waves.gradient(q,T,float2(.7071,-.7071),29,.025,15,7.2);\n localN=normalize(float3(N.xy/max(N.z,.1)*.08+g*1.5*smoothstep(12,90,D.x)*(1-saturate(F)),1));\n [branch] if(region>=1) return localN;\n}\nfloat2 gradient=float2(0,0);\ngradient+=waves.gradient(P.xy,T,float2(0.9396926207859084,0.3420201433256687),88,0.085,39.36,0);\ngradient+=waves.gradient(P.xy,T,float2(0.25881904510252074,0.9659258262890683),67,0.075,31.98,1.7);\ngradient+=waves.gradient(P.xy,T,float2(-0.7071067811865475,0.7071067811865476),51,0.06,25.42,4.1);\ngradient+=waves.gradient(P.xy,T,float2(0.7071067811865476,-0.7071067811865476),39,0.045,22.96,2.3);\ngradient+=waves.gradient(P.xy,T,float2(0.984807753012208,0.17364817766693033),27,0.032,19.68,5.7);\ngradient+=waves.gradient(P.xy,T,float2(-0.1736481776669303,0.984807753012208),21,0.022,15.58,7.9);\nfloat shallow=smoothstep(12,90,D.x);\nfloat3 originalN=normalize(float3(N.xy/max(N.z,.1)*0.55+gradient*shallow*(1-saturate(F)),1));\n[branch] if(region<=0) return originalN;\nreturn normalize(lerp(originalN,localN,region));"
+        },
+        "input_pin_names": [
+          "N",
+          "P",
+          "T",
+          "D",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_12",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_4",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_3",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_12",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_4",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_15",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Native bed atlas world coordinates",
+          "code": "return (P.xy-float2(-30000.0,-39250.0))/float2(60000.0,57000.0);"
+        },
+        "input_pin_names": [
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_16",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Native column depth and bounded optical path",
+          "code": "float depth=max(B.r*B.r*5000,0);\nfloat cosine=max(abs(normalize(Eye-P).z),.12);\nfloat2 stable=float2(min(D.x,depth),min(D.y,depth/cosine));\nfloat edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));\nreturn lerp(D,stable,smoothstep(0,.02,edge));"
+        },
+        "input_pin_names": [
+          "B",
+          "D",
+          "Eye",
+          "P",
+          "UV"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSample_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_15"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSample_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_15",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_17",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Gentle waves arriving at the shore",
+          "code": "float phase=D.x/65.0+T/6.5+0.13*sin(P.x/230+sin(P.y/310));\nfloat shore=smoothstep(0,3,D.x)*(1-smoothstep(25,100,D.x));\n\n// Reconstruct the local shore direction from screen derivatives of world position.\nfloat2 x=ddx(P.xy),y=ddy(P.xy);float det=x.x*y.y-x.y*y.x;\nfloat safeDet=abs(det)>1e-7?det:(det<0?-1e-7:1e-7);\nfloat2 slope=float2(ddx(D.x)*y.y-ddy(D.x)*x.y,ddy(D.x)*x.x-ddx(D.x)*y.x)/safeDet;\nfloat2 direction=slope/max(length(slope),.0001);\nfloat filter=1-smoothstep(.15,.45,length(float2(ddx(phase),ddy(phase))));\nfloat rolling=sin(phase*6.28318530718)*0.075*shore*filter;\nfloat region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));return normalize(float3((N.xy/max(N.z,.1)+direction*rolling*(1-saturate(F)))*lerp(1,.72,region),1));\n"
+        },
+        "input_pin_names": [
+          "N",
+          "P",
+          "T",
+          "D",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_14",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_6",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_4",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_14",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_6",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Island02 optical atlas world coordinates",
+          "code": "float2 d=P.xy-float2(234000,312000);float2 local=float2(d.x*0.80000000000000004+d.y*-0.59999999999999998,-d.x*-0.59999999999999998+d.y*0.80000000000000004);return (local-float2(-25000,-8000))/float2(50000,50000);"
+        },
+        "input_pin_names": [
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Island02 local column depth",
+          "code": "float depth=max(B.r*B.r*5000,0);\nfloat cosine=max(abs(normalize(Eye-P).z),0.12);\nfloat2 stable=float2(min(Old.x,depth),Old.y);\nfloat edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));\nreturn lerp(Old,stable,smoothstep(0,0.02,edge));"
+        },
+        "input_pin_names": [
+          "B",
+          "Old",
+          "Eye",
+          "P",
+          "UV"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSample_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_16",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSample_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_16",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_2",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Clear shallow transmission with restrained grazing opacity",
+          "code": "float absorption=1-exp(-D.y/1900);float opacity=0.075+0.875*absorption;opacity=lerp(opacity,min(opacity+0.12,0.98),F);return saturate(opacity)*smoothstep(0,12,D.x);"
+        },
+        "input_pin_names": [
+          "D",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_20",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Island02 clear teal colour",
+          "code": "float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));float region=smoothstep(0,0.12,edge)*(1-smoothstep(1800,3200,D.x));\nfloat2 lagoonLocal=UV*float2(50000,50000)+float2(-25000,-8000);float lagoonRadius=length((lagoonLocal-float2(0,16116))/float2(9500,10500));region*=1-smoothstep(0.7,1.15,lagoonRadius);\nfloat shore=smoothstep(25,260,D.x);\nfloat deep=smoothstep(800,2400,D.x);\nfloat path=1-exp(-D.y/6500);\nfloat3 local=lerp(lerp(float3(0.018,0.255,0.21),float3(0.004,0.225,0.215),shore),float3(0.002,0.035,0.085),deep);\nreturn lerp(Old,lerp(local,float3(0.002,0.035,0.085),path),region*0.85);"
+        },
+        "input_pin_names": [
+          "Old",
+          "D",
+          "UV"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_4",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_21",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Island02 clear lagoon transmission",
+          "code": "float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));float region=smoothstep(0,0.12,edge)*(1-smoothstep(1800,3200,D.x));\nfloat2 lagoonLocal=UV*float2(50000,50000)+float2(-25000,-8000);float lagoonRadius=length((lagoonLocal-float2(0,16116))/float2(9500,10500));region*=1-smoothstep(0.7,1.15,lagoonRadius);\nfloat absorption=1-exp(-D.y/6000);\nfloat opacity=0.055+0.88*absorption;\nopacity=lerp(opacity,min(opacity+0.12,0.98),F);\nopacity=lerp(opacity,1,smoothstep(1800,3200,D.x));\nreturn lerp(Old,saturate(opacity)*smoothstep(0,12,D.x),region);"
+        },
+        "input_pin_names": [
+          "Old",
+          "D",
+          "UV",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_5",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_22",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Island02 deep ray extinction",
+          "code": "float edge=min(min(UV.x,UV.y),min(1-UV.x,1-UV.y));return lerp(A,1,smoothstep(1800,3200,Raw.x)*smoothstep(0,0.02,edge));"
+        },
+        "input_pin_names": [
+          "A",
+          "Raw",
+          "UV"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_21",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_21",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_23",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Custom",
+          "code": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float water=region*(1-saturate(F));return C*lerp(1,.18,water);"
+        },
+        "input_pin_names": [
+          "C",
+          "P",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_11",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_11",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_24",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Custom",
+          "code": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float volume=smoothstep(10,110,D.x)*(1-exp(-max(D.y,0)/2000));return E+C*.85*volume*region*(1-saturate(F));"
+        },
+        "input_pin_names": [
+          "E",
+          "C",
+          "D",
+          "P",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_13",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_20",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_13",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_20",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_25",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Baked reflection limited to the destination lagoon",
+          "code": "float2 d=P.xy-float2(243669.6,324892.8);float2 q=float2(.8*d.x-.6*d.y,.6*d.x+.8*d.y);float radius=length(q/float2(9500,10500));return (1-smoothstep(.7,1.15,radius))*(1-saturate(F))*smoothstep(0,12,D.x);"
+        },
+        "input_pin_names": [
+          "P",
+          "F",
+          "D"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_26",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Fade built-in specular only inside the baked lagoon",
+          "code": "return S*(1-M);"
+        },
+        "input_pin_names": [
+          "S",
+          "M"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_8",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_25"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_8",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_25",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_27",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Offline lit lagoon reflection with local parallax and engine BRDF fit",
+          "code": "[branch] if(M<=0) return E;\nfloat3 V=normalize(Eye-P),n=normalize(N),R=reflect(-V,n);\nfloat3 centre=float3(243669.6,324892.8,100);\nfloat3 d=P-centre;\nfloat3 localP=float3(.8*d.x-.6*d.y,.6*d.x+.8*d.y,d.z);\nfloat3 localR=float3(.8*R.x-.6*R.y,.6*R.x+.8*R.y,R.z);\nfloat3 radii=float3(7500,9500,8000);\nfloat3 q=localP/radii,v=localR/radii;\nfloat a=dot(v,v),b=dot(q,v),c=dot(q,q)-1;\nfloat t=(-b+sqrt(max(b*b-a*c,0)))/max(a,1e-10);\nfloat3 hit=localP+localR*max(t,0);\nfloat3 direction=normalize(float3(.8*hit.x+.6*hit.y,-.6*hit.x+.8*hit.y,hit.z));\ndirection=normalize(lerp(R,direction,1-smoothstep(.95,1.25,length(q.xy))));\nfloat rough=clamp(Rough,0,1),NoV=saturate(dot(n,V));\nfloat4 fit=rough*float4(-1,-.0275,-.572,.022)+float4(1,.0425,1.04,-.04);\nfloat a004=min(fit.x*fit.x,exp2(-9.28*NoV))*fit.x+fit.y;\nfloat2 AB=float2(-1.04,1.04)*a004+fit.zw;\nfloat f0=S*.08;\nfloat brdf=max(f0*AB.x+saturate(50*f0)*AB.y,0);\nfloat3 reflected=TextureCubeSampleLevel(Cube,CubeSampler,direction,rough*7).rgb;\nreturn E+reflected*brdf*M;"
+        },
+        "input_pin_names": [
+          "E",
+          "P",
+          "Eye",
+          "N",
+          "M",
+          "Rough",
+          "S",
+          "Cube"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_24",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTransform_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_25",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_9",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_8",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureObject_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_24",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTransform_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_25",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_9",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_8",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureObject_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Vertical depth and underwater ray length",
+          "code": "float delta=max(Scene-Pixel,0);float ray=delta*distance(Eye,P)/max(Pixel,1);float vertical=delta*abs(Eye.z-P.z)/max(Pixel,1);return float2(clamp(vertical,0,100000),clamp(ray,0,100000));"
+        },
+        "input_pin_names": [
+          "Scene",
+          "Pixel",
+          "Eye",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionSceneDepth_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPixelDepth_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionSceneDepth_1",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPixelDepth_1",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCameraPositionWS_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_2",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_4",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Depth colour with underwater path absorption",
+          "code": "float shore=smoothstep(25,260,D.x);float deep=smoothstep(300,1000,D.x);float path=1-exp(-D.y/1600);float3 local=lerp(lerp(float3(0.012,0.19,0.13),float3(0.003,0.16,0.14),shore),float3(0.0015,0.015,0.055),deep);return lerp(local,float3(0.0015,0.015,0.055),path);"
+        },
+        "input_pin_names": [
+          "D",
+          "Clear",
+          "Teal",
+          "Deep"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_4",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_5",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_5",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Clear shallow transmission with restrained grazing opacity",
+          "code": "float region=1-smoothstep(24000,32000,length(P.xy-float2(243669.6,324892.8)));float absorption=1-exp(-D.y/lerp(1900,3200,region));float opacity=lerp(0.075,0.045,region)+lerp(0.875,0.905,region)*absorption;opacity=lerp(opacity,min(opacity+0.12,0.98),F);opacity=lerp(opacity,1,smoothstep(1800,3200,D.x));return saturate(opacity)*smoothstep(0,12,D.x);"
+        },
+        "input_pin_names": [
+          "D",
+          "F",
+          "P"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_19",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Broken shallow shoreline froth",
+          "code": "struct Field {\nfloat h(float2 p){float3 q=frac(float3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}\nfloat n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}\n};Field field;\nfloat phase=D.x/65.0+T/6.5+0.13*sin(P.x/230+sin(P.y/310));\nfloat shore=smoothstep(0,3,D.x)*(1-smoothstep(25,100,D.x));\n\n// Increasing time carries each crest towards decreasing depth, into the beach.\nfloat d=abs(frac(phase+.5)-.5);\nfloat aa=min(fwidth(phase),.12);\nfloat crest=1-smoothstep(0.022,0.075+aa,d);\nfloat trail=(1-smoothstep(.10,.30,frac(phase)))*.16;\nfloat film=(1-smoothstep(4,16,D.x))*(.35+.65*crest)*0.025;\nfloat2 uv=P.xy/128.0+float2(T*.003,T*.0018);\nfloat2 dx=ddx(uv),dy=ddy(uv);float e=.2/128;\nfloat centre=Texture2DSampleGrad(Froth,FrothSampler,uv,dx,dy).r;\nfloat nearHole=min(min(Texture2DSampleGrad(Froth,FrothSampler,uv+float2(e,0),dx,dy).r,Texture2DSampleGrad(Froth,FrothSampler,uv-float2(e,0),dx,dy).r),min(Texture2DSampleGrad(Froth,FrothSampler,uv+float2(0,e),dx,dy).r,Texture2DSampleGrad(Froth,FrothSampler,uv-float2(0,e),dx,dy).r));\nfloat bubbles=centre*(1-nearHole);\nbubbles=lerp(bubbles,.12,smoothstep(1.5,4,max(length(dx),length(dy))*1024));\nfloat breaks=smoothstep(0.4,0.72,field.n(P.xy/145+float2(T*.018,T*.009)));\nfloat lace=.30+.70*field.n(P.xy/14+float2(T*.032,T*.017));\nreturn saturate(shore*((crest+trail)*breaks*lace*(.32+bubbles*.68)*0.65+film));\n"
+        },
+        "input_pin_names": [
+          "P",
+          "D",
+          "T",
+          "Froth"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureObject_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_2",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureObject_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_7",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Surface foam coverage",
+          "code": "return saturate(A)+saturate(F)*(1-saturate(A));"
+        },
+        "input_pin_names": [
+          "A",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_22",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_22",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_8",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Sheltered small surface ripples",
+          "code": "return normalize(float3(N.xy*0.62*(1-.7*F),N.z));"
+        },
+        "input_pin_names": [
+          "N",
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_4",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_9",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Water and foam roughness",
+          "code": "return lerp(0.13,.65,F);"
+        },
+        "input_pin_names": [
+          "F"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDepthFade_0",
+        "class": "MaterialExpressionDepthFade",
+        "properties": {},
+        "input_pin_names": [
+          "Opacity",
+          "FadeDistance"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDepthFade_1",
+        "class": "MaterialExpressionDepthFade",
+        "properties": {},
+        "input_pin_names": [
+          "Opacity",
+          "FadeDistance"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDivide_0",
+        "class": "MaterialExpressionDivide",
+        "properties": {
+          "const_a": 1.0,
+          "const_b": 2.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionAdd_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMax_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionAdd_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMax_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDotProduct_0",
+        "class": "MaterialExpressionDotProduct",
+        "properties": {},
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionComponentMask_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionComponentMask_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionComponentMask_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionComponentMask_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_0",
+        "class": "MaterialExpressionFresnel",
+        "properties": {
+          "exponent": 4.0,
+          "base_reflect_fraction": 0.03999999910593033
+        },
+        "input_pin_names": [
+          "ExponentIn",
+          "BaseReflectFractionIn",
+          "Normal"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_1",
+        "class": "MaterialExpressionFresnel",
+        "properties": {
+          "exponent": 5.0,
+          "base_reflect_fraction": 0.020400000736117363
+        },
+        "input_pin_names": [
+          "ExponentIn",
+          "BaseReflectFractionIn",
+          "Normal"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_2",
+        "class": "MaterialExpressionFresnel",
+        "properties": {
+          "exponent": 5.0,
+          "base_reflect_fraction": 0.020400000736117363
+        },
+        "input_pin_names": [
+          "ExponentIn",
+          "BaseReflectFractionIn",
+          "Normal"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionLinearInterpolate_0",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionLinearInterpolate_1",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionVectorParameter_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionVectorParameter_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDepthFade_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionVectorParameter_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionVectorParameter_2",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDepthFade_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionLinearInterpolate_2",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.3799999952316284,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          null,
+          null,
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDepthFade_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDepthFade_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionLinearInterpolate_3",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionLinearInterpolate_2",
+          null,
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionLinearInterpolate_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionFresnel_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionLinearInterpolate_4",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_4",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_7",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_7",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMax_0",
+        "class": "MaterialExpressionMax",
+        "properties": {},
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_3",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_0",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureCoordinate_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureCoordinate_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_1",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureCoordinate_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureCoordinate_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_2",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureCoordinate_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_4"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureCoordinate_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_3",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSampleParameter2D_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSampleParameter2D_2",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_4",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionAdd_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionAdd_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_5",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_6",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionSine_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_4"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionSine_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCollectionParameter_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_7",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionConstant3Vector_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_8",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionLinearInterpolate_3",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDepthFade_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionLinearInterpolate_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDepthFade_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPanner_0",
+        "class": "MaterialExpressionPanner",
+        "properties": {
+          "speed_x": 0.009999999776482582,
+          "speed_y": 0.006000000052154064,
+          "const_coordinate": 0,
+          "fractional_part": false
+        },
+        "input_pin_names": [
+          "Coordinate",
+          "Time",
+          "Speed"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_0",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_0",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPanner_1",
+        "class": "MaterialExpressionPanner",
+        "properties": {
+          "speed_x": -0.017000000923871994,
+          "speed_y": 0.012000000104308128,
+          "const_coordinate": 0,
+          "fractional_part": false
+        },
+        "input_pin_names": [
+          "Coordinate",
+          "Time",
+          "Speed"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_1",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_0",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPanner_2",
+        "class": "MaterialExpressionPanner",
+        "properties": {
+          "speed_x": 0.029999999329447746,
+          "speed_y": -0.02199999988079071,
+          "const_coordinate": 0,
+          "fractional_part": false
+        },
+        "input_pin_names": [
+          "Coordinate",
+          "Time",
+          "Speed"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_2",
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_0",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionMultiply_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPixelDepth_0",
+        "class": "MaterialExpressionPixelDepth",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          "R"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPixelDepth_1",
+        "class": "MaterialExpressionPixelDepth",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          "R"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_0",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "OpacityFlat",
+          "default_value": 0.3799999952316284,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_1",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "OpacityEdge",
+          "default_value": 0.8500000238418579,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_2",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaveATiling",
+          "default_value": 3000.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_3",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaveBTiling",
+          "default_value": 9000.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_4",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaveCTiling",
+          "default_value": 26000.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_5",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SparkleAmount",
+          "default_value": 0.550000011920929,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_6",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaveStrength",
+          "default_value": 0.550000011920929,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_7",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaterRough",
+          "default_value": 0.04500000178813934,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionScalarParameter_8",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "WaterSpec",
+          "default_value": 0.30000001192092896,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionSceneDepth_0",
+        "class": "MaterialExpressionSceneDepth",
+        "properties": {},
+        "input_pin_names": [
+          "UVs"
+        ],
+        "output_names": [
+          "R"
+        ],
+        "input_nodes_in_native_order": [
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionSceneDepth_1",
+        "class": "MaterialExpressionSceneDepth",
+        "properties": {},
+        "input_pin_names": [
+          "UVs"
+        ],
+        "output_names": [
+          "R"
+        ],
+        "input_nodes_in_native_order": [
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionSine_0",
+        "class": "MaterialExpressionSine",
+        "properties": {
+          "period": 1.0
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDivide_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionDivide_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureCoordinate_0",
+        "class": "MaterialExpressionTextureCoordinate",
+        "properties": {
+          "coordinate_index": 0,
+          "u_tiling": 1.0,
+          "v_tiling": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureCoordinate_1",
+        "class": "MaterialExpressionTextureCoordinate",
+        "properties": {
+          "coordinate_index": 0,
+          "u_tiling": 1.0,
+          "v_tiling": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureCoordinate_2",
+        "class": "MaterialExpressionTextureCoordinate",
+        "properties": {
+          "coordinate_index": 0,
+          "u_tiling": 1.0,
+          "v_tiling": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureObject_0",
+        "class": "MaterialExpressionTextureObject",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureObject_1",
+        "class": "MaterialExpressionTextureObject",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSampleParameter2D_0",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "WaveA",
+          "texture": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPanner_0",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPanner_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSampleParameter2D_1",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "WaveB",
+          "texture": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPanner_1",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPanner_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSampleParameter2D_2",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "WaveC",
+          "texture": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPanner_2",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionPanner_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSample_0",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Environment/LagoonDepthWater_V1/T_LagoonBathymetry.T_LagoonBathymetry",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_15",
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_15",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTextureSample_1",
+        "class": "MaterialExpressionTextureSample",
+        "properties": {
+          "texture": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/T_ShelfFairing01_Bathymetry.T_ShelfFairing01_Bathymetry",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE: 7>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Tex",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18",
+          null,
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_18",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_0",
+        "class": "MaterialExpressionTime",
+        "properties": {
+          "ignore_pause": false,
+          "override_period": false,
+          "period": 0.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_1",
+        "class": "MaterialExpressionTime",
+        "properties": {
+          "ignore_pause": false,
+          "override_period": false,
+          "period": 0.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_2",
+        "class": "MaterialExpressionTime",
+        "properties": {
+          "ignore_pause": false,
+          "override_period": false,
+          "period": 0.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_3",
+        "class": "MaterialExpressionTime",
+        "properties": {
+          "ignore_pause": false,
+          "override_period": false,
+          "period": 0.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTime_4",
+        "class": "MaterialExpressionTime",
+        "properties": {
+          "ignore_pause": false,
+          "override_period": false,
+          "period": 0.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionTransform_0",
+        "class": "MaterialExpressionTransform",
+        "properties": {},
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_17"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionCustom_17",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionVectorParameter_0",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "WaterColor",
+          "default_value": [
+            0.009999999776482582,
+            0.054999999701976776,
+            0.06199999898672104,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionVectorParameter_1",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "ShallowColour",
+          "default_value": [
+            0.006000000052154064,
+            0.1899999976158142,
+            0.14499999582767487,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionVectorParameter_2",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "DeepColour",
+          "default_value": [
+            0.0020000000949949026,
+            0.024000000208616257,
+            0.06199999898672104,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_0",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_1",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_2",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_3",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_4",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_5",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/ShelfTransition_V1Trial/M_ShelfFairing01_Water.M_ShelfFairing01_Water:MaterialExpressionWorldPosition_6",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      }
+    ],
+    "exact_all_graph_semantics_verified": false
+  },
+  "parameters": {
+    "scalar": {
+      "OpacityFlat": 0.4399999976158142,
+      "OpacityEdge": 0.9399999976158142,
+      "WaveATiling": 880.0,
+      "WaveBTiling": 3300.0,
+      "WaveCTiling": 14000.0,
+      "SparkleAmount": 0.550000011920929,
+      "WaveStrength": 1.25,
+      "WaterRough": 0.07500000298023224,
+      "WaterSpec": 0.2199999988079071
+    },
+    "vector": {
+      "WaterColor": [
+        0.003000000026077032,
+        0.01600000075995922,
+        0.041999999433755875,
+        1.0
+      ],
+      "ShallowColour": [
+        0.004000000189989805,
+        0.08500000089406967,
+        0.06499999761581421,
+        1.0
+      ],
+      "DeepColour": [
+        0.001500000013038516,
+        0.012000000104308128,
+        0.03500000014901161,
+        1.0
+      ]
+    },
+    "texture": {
+      "WaveA": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveB": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal",
+      "WaveC": "/Game/SeaplaneVR/Environment/Textures/T_Water_Normal.T_Water_Normal"
+    }
+  },
+  "properties": {
+    "use_hq_forward_reflections": true,
+    "use_planar_forward_reflections": false,
+    "screen_space_reflections": false,
+    "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING: 5>",
+    "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+    "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+    "translucency_directional_lighting_intensity": 1.0
+  }
+}

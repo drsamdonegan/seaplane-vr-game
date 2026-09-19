@@ -1,0 +1,1241 @@
+{
+  "result": "BACKING_CANDIDATE_PREPARED_UNASSIGNED",
+  "mode": "PREPARE_BACKING_Matte",
+  "pid": 9896,
+  "whole_goal_accepted": false,
+  "material": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/MI_BackingMatte01.MI_BackingMatte01",
+  "signature": "6bc07484b9c7a2c78ef01d3743ec7c6fb1eb651ef8095420972361452025166e",
+  "compile_errors": [],
+  "graph": {
+    "material": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01",
+    "settings": {
+      "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+      "two_sided": false,
+      "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+      "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+      "refraction_method": "<RefractionMode.RM_NONE: 3>",
+      "tangent_space_normal": true,
+      "disable_depth_test": false,
+      "output_translucent_velocity": false,
+      "use_material_attributes": false
+    },
+    "outputs": {
+      "MP_BASE_COLOR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionLinearInterpolate_2",
+        "output": ""
+      },
+      "MP_NORMAL": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_8",
+        "output": ""
+      },
+      "MP_OPACITY": {
+        "node": null,
+        "output": ""
+      },
+      "MP_ROUGHNESS": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_9",
+        "output": ""
+      },
+      "MP_SPECULAR": {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionCustom_0",
+        "output": ""
+      },
+      "MP_WORLD_POSITION_OFFSET": {
+        "node": null,
+        "output": ""
+      },
+      "MP_EMISSIVE_COLOR": {
+        "node": null,
+        "output": ""
+      },
+      "MP_REFRACTION": {
+        "node": null,
+        "output": ""
+      }
+    },
+    "nodes": [
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionCameraPositionWS_0",
+        "class": "MaterialExpressionCameraPositionWS",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_0",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": true,
+          "g": false,
+          "b": true,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_1",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": false,
+          "g": true,
+          "b": true,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_2",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": true,
+          "g": true,
+          "b": false,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_3",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": false,
+          "g": false,
+          "b": true,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionWorldPosition_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_4",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": false,
+          "g": false,
+          "b": true,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionWorldPosition_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionConstant3Vector_0",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionConstant_0",
+        "class": "MaterialExpressionConstant",
+        "properties": {
+          "r": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionCustom_0",
+        "class": "MaterialExpressionCustom",
+        "properties": {
+          "description": "Custom",
+          "code": "float t=saturate(Eye.z/max(Eye.z-P.z,.001));float2 surface=lerp(Eye.xy,P.xy,t);float region=(1-smoothstep(24000,32000,length(surface-float2(243669.6,324892.8))))*step(.001,Eye.z);return Old*(1-region);"
+        },
+        "input_pin_names": [
+          "Old",
+          "P",
+          "Eye"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_12",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionWorldPosition_0",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionCameraPositionWS_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_12",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionCameraPositionWS_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionDivide_0",
+        "class": "MaterialExpressionDivide",
+        "properties": {
+          "const_a": 1.0,
+          "const_b": 2.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_5",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionDivide_1",
+        "class": "MaterialExpressionDivide",
+        "properties": {
+          "const_a": 1.0,
+          "const_b": 2.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_7",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_8"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_7",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_8",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionLinearInterpolate_0",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionConstant_0",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVertexColor_0",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionConstant_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVertexColor_0",
+            "output": "A",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionLinearInterpolate_1",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionConstant3Vector_0",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVectorParameter_1",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionSaturate_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionConstant3Vector_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVectorParameter_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionSaturate_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionLinearInterpolate_2",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_6",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVectorParameter_2",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionPower_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVectorParameter_2",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionPower_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_0",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionWorldPosition_0",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_1",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionTextureSampleParameter2D_0",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionTextureSampleParameter2D_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_2",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_1",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVectorParameter_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVectorParameter_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_3",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_2",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_4",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_3",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionPower_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionPower_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_5",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_3",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_6",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_4",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionLinearInterpolate_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionLinearInterpolate_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_7",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_4",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_7"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_7",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_8",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionTextureSampleParameter2D_1",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_10"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionTextureSampleParameter2D_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_10",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionMultiply_9",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionTextureSampleParameter2D_0",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_11"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionTextureSampleParameter2D_0",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_11",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionPower_0",
+        "class": "MaterialExpressionPower",
+        "properties": {
+          "const_exponent": 2.0
+        },
+        "input_pin_names": [
+          "Base",
+          "Exp"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionLinearInterpolate_0",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_4"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionLinearInterpolate_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionPower_1",
+        "class": "MaterialExpressionPower",
+        "properties": {
+          "const_exponent": 2.0
+        },
+        "input_pin_names": [
+          "Base",
+          "Exp"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionSaturate_1",
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_9"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionSaturate_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_9",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionSaturate_0",
+        "class": "MaterialExpressionSaturate",
+        "properties": {},
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionDivide_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionDivide_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionSaturate_1",
+        "class": "MaterialExpressionSaturate",
+        "properties": {},
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionDivide_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionDivide_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_0",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandWorldScale",
+          "default_value": 0.0011111111380159855,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_1",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandOne",
+          "default_value": 1.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_10",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandNormalStrength",
+          "default_value": 1.399999976158142,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_11",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandRoughScale",
+          "default_value": 0.8999999761581421,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_12",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandSpecular",
+          "default_value": 0.30000001192092896,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_2",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandBrightness",
+          "default_value": 0.9200000166893005,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_3",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandCavityAmount",
+          "default_value": 0.8500000238418579,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_4",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandCavityCurve",
+          "default_value": 1.600000023841858,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_5",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandZSSandAbsorbDepth",
+          "default_value": -1.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_6",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandAbsorbDepth",
+          "default_value": 700.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_7",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandZSSandDeepDepth",
+          "default_value": -1.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_8",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandDeepDepth",
+          "default_value": 2800.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionScalarParameter_9",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandDeepCurve",
+          "default_value": 1.899999976158142,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionTextureSampleParameter2D_0",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "SandBase",
+          "texture": "/Game/Generated/Island/Materials/Textures/T_SandSeabed_BaseColor.T_SandSeabed_BaseColor",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_2",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionTextureSampleParameter2D_1",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "SandNrm",
+          "texture": "/Game/Generated/Island/Materials/Textures/T_SandSeabed_Normal.T_SandSeabed_Normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_2",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionComponentMask_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVectorParameter_0",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "SandTint",
+          "default_value": [
+            1.0800000429153442,
+            1.0299999713897705,
+            0.9200000166893005,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVectorParameter_1",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "SandAbsorbColor",
+          "default_value": [
+            0.30000001192092896,
+            0.9200000166893005,
+            0.8999999761581421,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVectorParameter_2",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "SandDeepColor",
+          "default_value": [
+            0.010999999940395355,
+            0.052000001072883606,
+            0.057999998331069946,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionVertexColor_0",
+        "class": "MaterialExpressionVertexColor",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Islands/Island02/WaterContinuity_V1Trial/M_BackingMatte01.M_BackingMatte01:MaterialExpressionWorldPosition_0",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      }
+    ],
+    "exact_all_graph_semantics_verified": false
+  }
+}

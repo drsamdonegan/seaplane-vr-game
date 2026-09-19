@@ -2,14 +2,21 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current delivered checkpoint: **AAA-34 TwigContinuity01**, over ShelfFairing01,
+Latest completed investigation: **AAA-35 water continuity**, with no production art change.
+Read water-continuity-v001/AUTHORING.md and the current GAME-STATE block. All trials
+were rejected after native/fixed-time comparisons; original editor9896 and fresh24532
+verify exact restoration and close. Diagnostic fog/transmission evidence does NOT resolve
+the production arch reflection. Do not repeat these controls. Next: angular shoreline
+stones/uniform gravel; inspect the latest source/native state, author one bounded
+rounded/weathered stone prototype, and compare close/beach views before rollout.
+
+Current delivered checkpoint remains **AAA-34 TwigContinuity01**, over ShelfFairing01,
 StoneDepth01 and FoliageNormals01. Read the first GAME-STATE block and
 `artifacts/islands/island_02/twig-continuity-v001/AUTHORING.md`. All18 mature prototypes
 now remove only isolated leaf-free twig fragments, preserving canopy coverage and all
 plant positions. Map391f9adf... saved/fresh-reopened; current package
 new-island-twig-continuity-1 verified and selected in both launchers. Prior package/source
-remain. Next inspect entrance/waterline and diagnose the known arch-water band from actual
-geometry/depth/reflection. Preserve accepted cliffs and the latest tree/beach/shelf passes.
+remain. Preserve accepted cliffs and the latest tree/beach/shelf/water passes.
 Do not recreate existing destinations or repeat unchanged historical controls. Goal ACTIVE;
 remaining foliage/shoreline defects and final played/headset/user review are in GAME-STATE.
 

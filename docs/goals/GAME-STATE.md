@@ -27,7 +27,39 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-34 / TwigContinuity01, from verified a34a9500.**
+**Current AAA-35 / water continuity investigation, from verified52ea87e7.**
+Previous AAA-34 PROGRESS. This pass: diagnostic PROGRESS, **no production art change**.
+NI-AAA remains ACTIVE. Read water-continuity-v001/AUTHORING.md and
+[native comparisons/restoration](../audits/new-island/2026-09-20-water-continuity/README.md).
+Eighteen copied parent/instance pairs plus one backing marker are saved but UNASSIGNED.
+All appearance trials rejected. Fixed42-second comparisons do not show a sufficient
+improvement from LagoonOptics02 or LongCrests01; earlier provisional commentary is
+superseded. Broad depth reroutes also risk home changes and unwanted outer-coast foam.
+
+Flat coverage proves continuous sea geometry. Separate transmission controls show fog
+on the distant backing contributes to their bright rectangle, but disabling fog on the
+ORIGINAL full water still leaves its reflection. This is NOT a single-root-cause fix.
+Do not repeat unchanged depth, mip, long-wave, normal/specular or fog controls.
+31current native PNGs actually inspected;219raw entries in51,089,158byte archive.
+First screenshot superseded/missing and baseline-file verifier failure retained honestly.
+
+Original editor9896 and fresh24532 verify all593actors/1,162plants and original surface/
+backing graphs, then close. Map391f9adf... / BuiltData148e438f... remain byte-identical;
+135protected files, latest native/source derivatives and seven unrelated edits exact.
+Fog restored2/SkyAtmosphere0; no renderer/config/geometry/physical-water changes.
+Both launchers retain new-island-twig-continuity-1. No new package, timing, motion,
+played or headset claim. No authoring owners/listeners remain. Commit verification is
+recorded in gates/mcp/aaa35-water-continuity-checkpoint/checkpoint-head-verified.json.
+
+**Next:** inspect angular shoreline stones/uniform gravel in current shelf/beach views
+against references3/6, then author one bounded rounded/weathered stone prototype in
+the latest ShelfFairing source through Blender MCP. Preserve contacts/placements, shelf,
+route depth, accepted cliffs, all current trees, jetty, original water and home. Compare
+native close and beach views before rollout. Arch reflection remains OPEN; any future
+solution must distinguish real reflected geometry from transmitted background and use
+fixed-time comparisons. Do not restart bulky-tree replacement or repeat this investigation.
+
+**Previous AAA-34 / TwigContinuity01, from verified a34a9500.**
 Previous AAA-33 PROGRESS; NI-AAA remains ACTIVE.
 [Native and packaged review](../audits/new-island/2026-09-20-twig-continuity/README.md).
 77 isolated leaf-free twig fragments removed from all18 mature source prototypes:

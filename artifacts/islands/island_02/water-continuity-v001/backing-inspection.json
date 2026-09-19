@@ -1,0 +1,1234 @@
+{
+  "result": "DEEP_BACKING_INSPECTED",
+  "mode": "INSPECT_BACKING",
+  "pid": 9896,
+  "whole_goal_accepted": false,
+  "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.StaticMeshActor_147.StaticMeshComponent0",
+  "material": "/Game/SeaplaneVR/Environment/Materials/MI_DeepOcean.MI_DeepOcean",
+  "parent": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island",
+  "signature": "b14117889a7b40163e8f50a95712e91cfd54f89ecaa0cdd8451a878eb4ed4ead",
+  "parameters": {
+    "scalar": {
+      "SandWorldScale": 0.0011111111380159855,
+      "SandOne": 1.0,
+      "SandBrightness": 0.04500000178813934,
+      "SandCavityAmount": 0.8500000238418579,
+      "SandCavityCurve": 1.600000023841858,
+      "SandZSSandAbsorbDepth": -1.0,
+      "SandAbsorbDepth": 700.0,
+      "SandZSSandDeepDepth": -1.0,
+      "SandDeepDepth": 2800.0,
+      "SandDeepCurve": 1.899999976158142,
+      "SandNormalStrength": 0.0,
+      "SandRoughScale": 0.8999999761581421,
+      "SandSpecular": 0.30000001192092896
+    },
+    "vector": {
+      "SandTint": [
+        0.30000001192092896,
+        0.41999998688697815,
+        0.6000000238418579,
+        1.0
+      ],
+      "SandAbsorbColor": [
+        0.30000001192092896,
+        0.9200000166893005,
+        0.8999999761581421,
+        1.0
+      ],
+      "SandDeepColor": [
+        0.010999999940395355,
+        0.052000001072883606,
+        0.057999998331069946,
+        1.0
+      ]
+    },
+    "texture": {
+      "SandBase": "/Game/Generated/Island/Materials/Textures/T_SandSeabed_BaseColor.T_SandSeabed_BaseColor",
+      "SandNrm": "/Game/Generated/Island/Materials/Textures/T_SandSeabed_Normal.T_SandSeabed_Normal"
+    }
+  },
+  "graph": {
+    "material": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island",
+    "settings": {
+      "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "shading_model": "<MaterialShadingModel.MSM_DEFAULT_LIT: 1>",
+      "two_sided": false,
+      "translucency_lighting_mode": "<TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL: 0>",
+      "translucency_pass": "<MaterialTranslucencyPass.MTP_AFTER_DOF: 1>",
+      "refraction_method": "<RefractionMode.RM_NONE: 3>",
+      "tangent_space_normal": true,
+      "disable_depth_test": false,
+      "output_translucent_velocity": false,
+      "use_material_attributes": false
+    },
+    "outputs": {
+      "MP_BASE_COLOR": {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionLinearInterpolate_2",
+        "output": ""
+      },
+      "MP_NORMAL": {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_8",
+        "output": ""
+      },
+      "MP_OPACITY": {
+        "node": null,
+        "output": ""
+      },
+      "MP_ROUGHNESS": {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_9",
+        "output": ""
+      },
+      "MP_SPECULAR": {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_12",
+        "output": ""
+      },
+      "MP_WORLD_POSITION_OFFSET": {
+        "node": null,
+        "output": ""
+      },
+      "MP_EMISSIVE_COLOR": {
+        "node": null,
+        "output": ""
+      },
+      "MP_REFRACTION": {
+        "node": null,
+        "output": ""
+      }
+    },
+    "nodes": [
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_0",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": true,
+          "g": false,
+          "b": true,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_1",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": false,
+          "g": true,
+          "b": true,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_2",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": true,
+          "g": true,
+          "b": false,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_3",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": false,
+          "g": false,
+          "b": true,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionWorldPosition_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_4",
+        "class": "MaterialExpressionComponentMask",
+        "properties": {
+          "r": false,
+          "g": false,
+          "b": true,
+          "a": false
+        },
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionWorldPosition_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionConstant3Vector_0",
+        "class": "MaterialExpressionConstant3Vector",
+        "properties": {
+          "constant": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionConstant_0",
+        "class": "MaterialExpressionConstant",
+        "properties": {
+          "r": 1.0
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionDivide_0",
+        "class": "MaterialExpressionDivide",
+        "properties": {
+          "const_a": 1.0,
+          "const_b": 2.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_5",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_6"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionDivide_1",
+        "class": "MaterialExpressionDivide",
+        "properties": {
+          "const_a": 1.0,
+          "const_b": 2.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_7",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_8"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_7",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_8",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionLinearInterpolate_0",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionConstant_0",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVertexColor_0",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_3"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionConstant_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVertexColor_0",
+            "output": "A",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionLinearInterpolate_1",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionConstant3Vector_0",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVectorParameter_1",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionSaturate_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionConstant3Vector_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVectorParameter_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionSaturate_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionLinearInterpolate_2",
+        "class": "MaterialExpressionLinearInterpolate",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0,
+          "const_alpha": 0.5
+        },
+        "input_pin_names": [
+          "A",
+          "B",
+          "Alpha"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_6",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVectorParameter_2",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionPower_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_6",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVectorParameter_2",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionPower_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_0",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionWorldPosition_0",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionWorldPosition_0",
+            "output": "XYZ",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_1",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionTextureSampleParameter2D_0",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionTextureSampleParameter2D_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_2",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_1",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVectorParameter_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVectorParameter_0",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_3",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_2",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_2"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_4",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_3",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionPower_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionPower_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_5",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_3",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_5"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_3",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_5",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_6",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_4",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionLinearInterpolate_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionLinearInterpolate_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_7",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_4",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_7"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_7",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_8",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionTextureSampleParameter2D_1",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_10"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionTextureSampleParameter2D_1",
+            "output": "RGB",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_10",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionMultiply_9",
+        "class": "MaterialExpressionMultiply",
+        "properties": {
+          "const_a": 0.0,
+          "const_b": 1.0
+        },
+        "input_pin_names": [
+          "A",
+          "B"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionTextureSampleParameter2D_0",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_11"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionTextureSampleParameter2D_0",
+            "output": "R",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_11",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionPower_0",
+        "class": "MaterialExpressionPower",
+        "properties": {
+          "const_exponent": 2.0
+        },
+        "input_pin_names": [
+          "Base",
+          "Exp"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionLinearInterpolate_0",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_4"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionLinearInterpolate_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_4",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionPower_1",
+        "class": "MaterialExpressionPower",
+        "properties": {
+          "const_exponent": 2.0
+        },
+        "input_pin_names": [
+          "Base",
+          "Exp"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionSaturate_1",
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_9"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionSaturate_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_9",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionSaturate_0",
+        "class": "MaterialExpressionSaturate",
+        "properties": {},
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionDivide_0"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionDivide_0",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionSaturate_1",
+        "class": "MaterialExpressionSaturate",
+        "properties": {},
+        "input_pin_names": [
+          "None"
+        ],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionDivide_1"
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionDivide_1",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_0",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandWorldScale",
+          "default_value": 0.0011111111380159855,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_1",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandOne",
+          "default_value": 1.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_10",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandNormalStrength",
+          "default_value": 1.399999976158142,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_11",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandRoughScale",
+          "default_value": 0.8999999761581421,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_12",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandSpecular",
+          "default_value": 0.30000001192092896,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_2",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandBrightness",
+          "default_value": 0.9200000166893005,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_3",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandCavityAmount",
+          "default_value": 0.8500000238418579,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_4",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandCavityCurve",
+          "default_value": 1.600000023841858,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_5",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandZSSandAbsorbDepth",
+          "default_value": -1.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_6",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandAbsorbDepth",
+          "default_value": 700.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_7",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandZSSandDeepDepth",
+          "default_value": -1.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_8",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandDeepDepth",
+          "default_value": 2800.0,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionScalarParameter_9",
+        "class": "MaterialExpressionScalarParameter",
+        "properties": {
+          "parameter_name": "SandDeepCurve",
+          "default_value": 1.899999976158142,
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          ""
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionTextureSampleParameter2D_0",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "SandBase",
+          "texture": "/Game/Generated/Island/Materials/Textures/T_SandSeabed_BaseColor.T_SandSeabed_BaseColor",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_COLOR: 0>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_2",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionTextureSampleParameter2D_1",
+        "class": "MaterialExpressionTextureSampleParameter2D",
+        "properties": {
+          "parameter_name": "SandNrm",
+          "texture": "/Game/Generated/Island/Materials/Textures/T_SandSeabed_Normal.T_SandSeabed_Normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "sampler_source": "<SamplerSourceMode.SSM_FROM_TEXTURE_ASSET: 0>"
+        },
+        "input_pin_names": [
+          "UVs",
+          "Apply View MipBias"
+        ],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [
+          "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_2",
+          null
+        ],
+        "input_source_outputs": [
+          {
+            "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionComponentMask_2",
+            "output": "",
+            "status": "NATIVE_HELPER_RETURN"
+          },
+          {
+            "node": null,
+            "output": null,
+            "status": "UNCONNECTED"
+          }
+        ]
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVectorParameter_0",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "SandTint",
+          "default_value": [
+            1.0800000429153442,
+            1.0299999713897705,
+            0.9200000166893005,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVectorParameter_1",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "SandAbsorbColor",
+          "default_value": [
+            0.30000001192092896,
+            0.9200000166893005,
+            0.8999999761581421,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVectorParameter_2",
+        "class": "MaterialExpressionVectorParameter",
+        "properties": {
+          "parameter_name": "SandDeepColor",
+          "default_value": [
+            0.010999999940395355,
+            0.052000001072883606,
+            0.057999998331069946,
+            1.0
+          ],
+          "use_custom_primitive_data": false
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "RGB",
+          "R",
+          "G",
+          "B",
+          "A",
+          "RGBA"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionVertexColor_0",
+        "class": "MaterialExpressionVertexColor",
+        "properties": {},
+        "input_pin_names": [],
+        "output_names": [
+          "",
+          "R",
+          "G",
+          "B",
+          "A"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      },
+      {
+        "node": "/Game/SeaplaneVR/Environment/Materials/M_Sand_Island.M_Sand_Island:MaterialExpressionWorldPosition_0",
+        "class": "MaterialExpressionWorldPosition",
+        "properties": {
+          "world_position_shader_offset": "<WorldPositionIncludedOffsets.WPT_DEFAULT: 0>"
+        },
+        "input_pin_names": [],
+        "output_names": [
+          "XYZ",
+          "XY",
+          "Z"
+        ],
+        "input_nodes_in_native_order": [],
+        "input_source_outputs": []
+      }
+    ],
+    "exact_all_graph_semantics_verified": false
+  }
+}
