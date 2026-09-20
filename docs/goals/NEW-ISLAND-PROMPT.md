@@ -1,6 +1,32 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and the single top NEW-ISLAND block in GAME-STATE.
 
+Latest AAA62 checkpoint supersedes the next action below: read
+artifacts/islands/island_02/water-mouth-v001/AUTHORING.md, visual-review.json,
+timing-summary.json and docs/audits/new-island/2026-09-21-water-mouth/README.md.
+MouthBlend02 is retained for scoped delivery WITH actual EntranceApron01. Four new saved
+parent/instance pairs remain unassigned. Fresh8136 verified all graphs/package hashes;
+19static views and8of128motion frames inspected. Settled shore/shallows/overhead/home
+comparisons retain observed depth/home appearance. Sampled approach/exit transition
+improves. Initial shore1/home1 unsettled, superseded by2. Existing overhead shelf edge
+remains in baseline and candidate; connected seabed detail is still unfinished.
+600frame exit ABAB GPU14.3191/14.25895/14.30425/14.35035ms,905median draws; not headset
+or90Hz acceptance. Raw stats preserve first baseline168.7ms frame outlier.
+Owners544/8136 restored exact593actor world and closed;361protected/31external/2selectors
+exact. AAA58 remains delivered; AAA54 already satisfies the half-length rickety jetty.
+Do not halve it again. NI-AAA remains active.
+
+Next: separate scoped delivery stage. Apply existing apron and MouthBlend02, prove only
+those changes, retain map rollback, explicitly save, fresh reopen, package and inspect
+actual runtime/performance and affected route. Adapt water-delivery-v001 harness with
+actor count594 and include new mesh/material/bathymetry dependencies. Preserve working
+package until replacement verified. Do not defeat trial helper's unchanged-map guard.
+Then continue canopy coverage/seabed and full played/performance/user-review criteria.
+Trial tool prefix ART_ROCK_PATCH_WATER_MOUTH1_; fresh list_toolsets/describe first.
+INSPECT/APPLY/WATER_MouthBlend02/VERIFY_ASSETS/VIEW_*/TIMING_START/MOTION_STATUS/
+RESTORE/CLOSE supported. Inherited IMPORT/PREPARE_WATER/REFINE_WATER/COLLISION are not.
+Older AAA61 context follows, including its superseded pending steps.
+
 AAA61 is PROGRESS: a separate actual submerged entrance grade and four saved water
 variants, all UNASSIGNED. Read bed-apron-v001/AUTHORING.md and
 docs/audits/new-island/2026-09-21-bed-apron/README.md. No editor/Blender owner remains.

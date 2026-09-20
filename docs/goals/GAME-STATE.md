@@ -10,9 +10,28 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA61 seabed/grazing-water trial; AAA58 remains delivered.**
+Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA62 entrance blend retained for delivery; AAA58 remains delivered.**
 
-**AAA61 trial checkpoint — PROGRESS:** source/native-export comparison confirmed a real
+**AAA62 checkpoint — PROGRESS (supersedes AAA61 next action):** MouthBlend02 smooths the
+exterior reflection ray-validity cutoff and removes view-angle depth fades. Retained for
+scoped delivery with the actual AAA61 EntranceApron01. Four new parent/instance pairs
+(eight packages) remain UNASSIGNED. Fresh8136 verified exact saved544 hashes, graphs and
+parents.19static captures plus8of128motion frames inspected; warmed shore/home repeats
+preserve observed depth/home appearance, sampled approach/exit transition is improved.
+Initial shore1/home1 frames were unsettled and are superseded, not discarded.
+600frame exit ABAB GPU medians14.3191/14.25895/14.30425/14.35035ms;905median draws.
+No headset/90Hz/incremental-memory or speedup claim; baseline first phase had168.7ms outlier.
+Both owners544/8136 restored exact593actor delivered scene and closed.361protected,
+31external,2selectors preserved; production map/package still AAA58. Read
+artifacts/islands/island_02/water-mouth-v001/AUTHORING.md and
+[review/evidence](../audits/new-island/2026-09-21-water-mouth/README.md).
+**Next:** scoped map save of MouthBlend02 plus EntranceApron01, fresh reopen, cook/package,
+packaged comparisons/performance and relevant route checks. Preserve AAA58 rollback.
+Then wooded-rim coverage and connected seabed detail: overhead shelf edge remains in both
+baseline and candidate. Whole-goal played/performance/user-review requirements remain open.
+AAA54 jetty already delivered (18.5m,82split/uneven boards); do not shorten again.
+
+**Historical AAA61 trial checkpoint — superseded by AAA62 above:** source/native-export comparison confirmed a real
 floor boundary at the entrance (Y50–58m no source hit; Y60m/Z-11.0828m bed).
 EntranceApron01 now provides a separate submerged grade to Z-46m. Saved/reopened Blender
 source e8b63497be29fb6d48ed5fbb99f3dbf04c0ecdbc8bcfb74b685e2970020a55d4;
