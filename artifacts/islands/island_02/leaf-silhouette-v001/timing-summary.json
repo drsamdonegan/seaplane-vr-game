@@ -1,0 +1,170 @@
+{
+  "result": "LEAF_EDGE_ABAB_METRICS_VERIFIED",
+  "phases": [
+    {
+      "variant": "Baseline",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 21.5819,
+          "p95": 22.215425,
+          "maximum": 52.5599
+        },
+        "GPUTime": {
+          "median": 21.528100000000002,
+          "p95": 22.171364999999998,
+          "maximum": 31.1982
+        },
+        "GPU/ShadowDepths": {
+          "median": 5.8092,
+          "p95": 5.8972,
+          "maximum": 5.9597
+        },
+        "GPU/Basepass": {
+          "median": 7.8725,
+          "p95": 8.002555,
+          "maximum": 8.3825
+        },
+        "RHI/DrawCalls": {
+          "median": 501.0,
+          "p95": 501.0,
+          "maximum": 501.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12444644.0,
+          "p95": 12444644.0,
+          "maximum": 12444644.0
+        }
+      },
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa74-edge-timing-1-0.csv",
+      "sha256": "e7f9f7580fabc4745b2143563f62af19b64cf5455078c9dadc04f6c5dd5eef83"
+    },
+    {
+      "variant": "Candidate",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 21.6351,
+          "p95": 22.128919999999997,
+          "maximum": 25.7605
+        },
+        "GPUTime": {
+          "median": 21.53165,
+          "p95": 22.007835,
+          "maximum": 23.4626
+        },
+        "GPU/ShadowDepths": {
+          "median": 5.8552,
+          "p95": 5.98335,
+          "maximum": 6.0344
+        },
+        "GPU/Basepass": {
+          "median": 7.9585,
+          "p95": 8.10605,
+          "maximum": 8.364
+        },
+        "RHI/DrawCalls": {
+          "median": 501.0,
+          "p95": 501.0,
+          "maximum": 501.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12444644.0,
+          "p95": 12444644.0,
+          "maximum": 12444644.0
+        }
+      },
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa74-edge-timing-1-1.csv",
+      "sha256": "dec73d6f99c92e4286734e31bd3cca8cdc8b7d0432c5800240e400f39822cc6f"
+    },
+    {
+      "variant": "Baseline",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 21.78985,
+          "p95": 22.47238,
+          "maximum": 27.9472
+        },
+        "GPUTime": {
+          "median": 21.736449999999998,
+          "p95": 22.467084999999997,
+          "maximum": 29.7012
+        },
+        "GPU/ShadowDepths": {
+          "median": 5.8521,
+          "p95": 5.94761,
+          "maximum": 6.0376
+        },
+        "GPU/Basepass": {
+          "median": 7.93295,
+          "p95": 8.066105,
+          "maximum": 8.408
+        },
+        "RHI/DrawCalls": {
+          "median": 501.0,
+          "p95": 501.0,
+          "maximum": 501.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12444644.0,
+          "p95": 12444644.0,
+          "maximum": 12444644.0
+        }
+      },
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa74-edge-timing-1-2.csv",
+      "sha256": "9b193192c525494886f535db4d56b064107b61124d79d23c0655e76fcb1cf3c5"
+    },
+    {
+      "variant": "Candidate",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 21.75995,
+          "p95": 22.34391,
+          "maximum": 34.9064
+        },
+        "GPUTime": {
+          "median": 21.676,
+          "p95": 22.601519999999994,
+          "maximum": 24.4532
+        },
+        "GPU/ShadowDepths": {
+          "median": 5.8962,
+          "p95": 5.9904,
+          "maximum": 6.0733
+        },
+        "GPU/Basepass": {
+          "median": 7.9923,
+          "p95": 8.129605,
+          "maximum": 8.4388
+        },
+        "RHI/DrawCalls": {
+          "median": 501.0,
+          "p95": 501.0,
+          "maximum": 501.0
+        },
+        "RHI/PrimitivesDrawn": {
+          "median": 12444644.0,
+          "p95": 12444644.0,
+          "maximum": 12444644.0
+        }
+      },
+      "csv": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\unreal\\SeaplaneVR\\Saved\\Profiling\\CSV\\aaa74-edge-timing-1-3.csv",
+      "sha256": "46f39bea1cd8e1fe8da46d2aea548f6d6e2182314c887e112d6ab7bcfecba98d"
+    }
+  ],
+  "scope": "Mono editor fixed-camera CSV,600frames per phase. ABAB compares original leaf masks with CoverageEdge02 on 39 bindings across 1337 plants. All 607 actor poses, meshes, LOD settings, water and lighting remain unchanged. All other groups and appearance settings remain unchanged. Not VR or played acceptance.",
+  "camera": {
+    "position_cm": [
+      236400.61011936187,
+      321732.3575524687,
+      4208.71533203125
+    ],
+    "rotation_deg": [
+      -26.565052032470703,
+      -156.5586395263672,
+      0.0
+    ]
+  }
+}

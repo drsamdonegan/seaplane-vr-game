@@ -1,36 +1,32 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and the single top NEW-ISLAND block in GAME-STATE.
 
-**AAA73 — beach limestone detail saved in the integrated working scene.**
-Previous 8802bfad was PROGRESS. Fresh walking/waterline/canopy views reviewed against
-the compact references. Added 12 retained scanned rocks in three sparse cliff-foot groups;
-original brown scan materials rejected, existing LagoonShore01 used on the new rocks.
-All 595 prior actors remain exact. No cliff/terrain, tree, grass, camp, jetty, water,
-lighting, C++, Blueprint or original mesh/material asset changes. Jetty remains 18.5m
-with 82 uneven split boards; do not halve it again.
-Working map: /Game/SeaplaneVR/Islands/Island02/BeachIntegration_V1Trial/L_Island02BeachIntegration01
-SHA 2cf287eef3c81eb7d9f552e9435892d5bec3adfc292c25b97f7964ef095fa002;607actors.
-12 native collision controls pass. 1,587 open-edge source samples and 81 closed-rock
-support samples seated on native terrain; minimum12cm burial. Conservative bounds stay
-outside the central jetty strip, berth water and tent. This is not a played route proof.
-11 stills viewed;34 moving editor frames retained,005/017/031 viewed. No stereo claim.
-Same-camera ABAB600frames hidden/visible: GPU medians8.159/8.168/8.177/8.120ms;
-p959.691/8.794/9.471/8.745ms; draws448/458. No consistent GPU increase at this view.
-Native14916 saved/reopened;fresh8956 verified all607 actors and the map hash;both closed.
-Existing CustomDepthWorldUnits debug shader compilation failure retained in log audit;
-no new shaders. Motion client cleanup202 followed successful restore; later MCP worked.
-Production and AAA72 rollback maps, protected sources,31external files,19unrelated
-tracked files and both launchers preserved. Playable remainsAAA66 new-island-canopy-1.
-This is modest beach-detail progress, not final AAA/reference parity or a new package.
-**Next:** continue from the607-actor working map. Prioritize the still-visible close
-foliage silhouettes/edge treatment (NI-V56-CANOPY-01) in an integrated moving view;
-inspect current TwigContinuity/MidHold01 sources before changing them. Avoid replacing
-them from an old master. Then resolve the retained ColumnShelf03 coast clarity/skirt
-tradeoff (NI-V56-BED-01), compare ClearShelf04 in this full scene, verify actual
-arrival/taxi/escape and package the coherent result. Do not repeat full-water darkening
-or blindly resculpt the already-probed lit shelf cap. Beach/camp/full NI-AAA remain open.
-Read beach-integration-v001/AUTHORING.md and
-[review/evidence](../audits/new-island/2026-09-21-beach-integration/README.md).
+**AAA74 — leaf edge coverage saved in the integrated working scene.**
+Previous jetty-only response was NO PROGRESS for NI-AAA; resumed verified live21740.
+Native inspection found all10leaf materials had alpha-to-coverage disabled despite
+forward4xMSAA. This corrects the earlier LeafPolish assumption that coverage was active.
+Property-only Coverage01 thins distant crowns and is rejected. CoverageEdge02 centres
+a derivative-width mask transition on the original cutoff, preserving fuller crowns.
+One Custom node/material, no extra texture samples. Original graph nodes/other outputs,
+textures, 607actors/poses/geometry/LODs, water, lighting and18.5m jetty preserved.
+39leaf bindings/1337plants changed;20versioned materials saved,10selected/10rollback.
+Working map: /Game/SeaplaneVR/Islands/Island02/LeafSilhouette_V1Trial/L_Island02LeafSilhouette01
+SHA 3891fd481f7fc48009c2d45f6ed54ec7bb28712a37006c165d89e05567c4140c;607actors.
+Saved/reopened21740;fresh24244 verified complete world and20material hashes/graphs.
+Recompilation dirtied new trial materials; explicit bounded save recovered this, with
+old/new hashes retained. Both owners restored production and closed; no Blender/C++/BP.
+7stills and7sampled motion frames viewed,105motion frames retained. Close repeated leaf
+shapes/near-far density remain; no final canopy/temporal/stereo/reference acceptance.
+ABAB600frames GPU medians21.528/21.532/21.736/21.676ms,draws501allphases.
+No consistent incremental GPU cost; close view remains expensive, not VR90 acceptance.
+Protected sources/maps,31external,19unrelated tracked files and both launchers exact.
+Playable remainsAAA66 new-island-canopy-1; this is a saved working revision only.
+Existing CustomDepthWorldUnits debug shader error and motion cleanup202 retained.
+**Next:** use this complete607actor map. Resolve NI-V56-BED-01 coast clarity/skirt by
+comparing retained ColumnShelf03 and ClearShelf04 in the full scene, then verify actual
+arrival/taxi/escape and package a coherent result. Do not repeat global water darkening,
+blind resculpting of the probed sunlit shelf cap, or further tiny leaf shader trials.
+NI-V56-CANOPY-01 remains open for close shape/transition/cost; retain current geometry.
+Beach/camp/final reference review remain open. Read leaf-silhouette-v001/AUTHORING.md and
+[review/evidence](../audits/new-island/2026-09-21-leaf-silhouette/README.md).
 NI-AAA ACTIVE; PROGRESS; no blocker.
-
-Historical checkpoints and protected delivery details remain in GAME-STATE. The current playable is AAA66; the separate AAA73 map is the art continuation, with provisional AAA72 coastal water.
