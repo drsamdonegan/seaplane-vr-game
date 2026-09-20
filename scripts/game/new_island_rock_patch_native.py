@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('COAST_TRANSITION1_'):
+    if mode.startswith('COAST_FRACTURE1_'):
+        sub='coast-fracture-v001';mode=mode.removeprefix('COAST_FRACTURE1_')
+    elif mode.startswith('COAST_TRANSITION1_'):
         sub='coast-transition-v001';mode=mode.removeprefix('COAST_TRANSITION1_')
     elif mode.startswith('COAST_DEPTH1_'):
         sub='coast-depth-v001';mode=mode.removeprefix('COAST_DEPTH1_')
