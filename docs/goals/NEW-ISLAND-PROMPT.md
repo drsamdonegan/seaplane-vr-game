@@ -1,29 +1,31 @@
 # Resume NI-AAA
 Read CLAUDE.md, NEW-ISLAND-AAA-GOAL.md and the top NEW-ISLAND block in GAME-STATE.
 
-**Delivered AAA54 / NI-D10 — half-length rickety jetty; retained AAA53 surface work included.**
-User requested much more haphazard/broken wooden boards and about half the length.
-Nominal overall37m→18.5m; deck26→13m/link11→5.5m.82jagged split/uneven boards,
-12full-size barrels,8fenders; same fixed world shore hinge. Anchor island-local[0,225,0].
-[Review/evidence](../audits/new-island/2026-09-20-rickety-jetty/README.md).
-Read jetty-shape-v002/AUTHORING.md. Source1/native1,30,736triangles/UVs exact;
-source6cdd6166cd707cb97e63b621221bd9574bbafdbfdab4eb1d8602fd7ef897f8e8.
-Native4844/fresh13644 verified and closed.64static contacts and13.0056s/64sample actual
-PIE floating motion passed;4.99794cm bob range, shore endpoints synchronized.
-264protected/31external exact; only jetty transforms/2mesh references changed fromAAA53.
-AAA53 wood/barrel materials retained, including scanned roughness and corrected normal basis.
-Map9e17b375e9a8bb47fac76df86b4db3fc4cbafb8c570a6a5d74cab9d15c27b583.
-BuiltData148e438f... unchanged. Home/cliffs/trees/beach/water/combat preserved; noC++/BPchange.
-Both launchers select **D:/SeaplaneVR-Builds/new-island-rickety-jetty-2/archive/Windows**.
-Package SHAfc6357eadb67baf8082f660ac3de1e8b1cf886fd4ef69d0099a2d95a6b40a998; source/cook/archive/startup verified.
-Packaged600frame mono views: jetty_overview 5.0903 ms; jetty_deck 4.7422 ms; jetty_shore 9.5161 ms.
-554raw records /29actually viewed images retained, including AAA53 rejected material attempts.
-No played character walk, seaplane berth, headset or final user/AAA approval. NI-AAA ACTIVE.
-Scoped proof: gates/mcp/aaa54-jetty-shape-checkpoint/checkpoint-head-verified.json.
+**Delivered AAA55 — camp canvas finish; NI-AAA remains active.**
+Cloth02 removes the broad padded-looking bump and visible weave interference. Subtle
+directional creases remain. Exactly one camp canvas binding changed across the 593-actor
+world; geometry, collision, other materials, home island and combat are unchanged.
+Cloth01 was rejected as too flat and remains unassigned. Source 0 / native 2 of 3.
+The user's half-length rickety jetty from AAA54 is retained exactly.
+[Review/evidence](../audits/new-island/2026-09-20-camp-cloth/README.md).
+Read camp-finish-v001/AUTHORING.md. Six peg ground checks match source within 0.001106 cm;
+129 tent hem points are buried 1.538–2.054 cm in the current beach. No seating edit needed.
+48 moving native frames retained, three inspected. Same-camera 600-frame ABAB GPU medians
+7.20155 / 7.2245 / 7.34325 / 7.1035 ms, 429 draws each; no overall speedup claim.
+Native 19284 and fresh 21668 saved/reopened and closed. 266 protected / 31 external files exact.
+Map 5be8b5fdfacf5684fd1e4b2f0036ac99f7408f81403c5a47bb60d21ddcf302fd; BuiltData 148e438f… unchanged.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-camp-cloth-2/archive/Windows**.
+Package SHA ab15dfb742a1df9cb211d5fb6b8e87c52774bdadad0b3e1d37e5fa2d0058ad2d; full source/cook/archive and startup verified.
+Packaged 600-frame mono views: camp_close 4.8425 ms; cloth_detail 4.3827 ms; beach_to_water 11.0643 ms.
+202 raw evidence records / 14 actually viewed images retained.
+Raised seams, bedroll ends and overall tent silhouette remain simplified at close range.
+This pass does not establish final AAA quality, played arrival or headset acceptance.
+All owners released. Scoped commit proof: gates/mcp/aaa55-camp-finish-checkpoint/checkpoint-head-verified.json.
 
-**Next:** Retain the user's shorter/rickety jetty. Progress small-camp cloth and ground contact
-from fresh native camp views; inspect existing geometry/materials first and version bounded changes.
-Then continue coherent water/vegetation/shore review and final played/user review. Preserve the
-accepted cliffs, compact arch, current source/native jetty motion and unrelated combat work.
+**Next:** Continue AAA-07/08 with an integrated moving arrival review of the arch, water,
+wooded rim, beach and shortened jetty. Compare the largest remaining visible differences
+against the compact references before choosing another bounded art revision. Preserve
+accepted cliffs and the current jetty. Close camp geometry remains a documented secondary
+defect; avoid another tiny cloth shader iteration without new visual evidence.
 
-Use official Blender MCP/serial Unreal MCP, one GPU owner. Fresh inventory before launch. Preserve unrelated dirty work. Do not mark the full goal complete.
+Use official Blender MCP / serial Unreal MCP, one GPU owner. Inspect current state, preserve unrelated work, and do not mark the full goal complete.

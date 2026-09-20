@@ -2,7 +2,9 @@ import importlib.util as i
 
 def main(N,mode,run_id):
     sub='rock-patch-v007'
-    if mode.startswith('JETTY_SHAPE2_'):
+    if mode.startswith('CAMP_FINISH1_'):
+        sub='camp-finish-v001';mode=mode.removeprefix('CAMP_FINISH1_')
+    elif mode.startswith('JETTY_SHAPE2_'):
         sub='jetty-shape-v002';mode=mode.removeprefix('JETTY_SHAPE2_')
     elif mode.startswith('JETTY_SURFACE1_'):
         sub='jetty-surface-v001';mode=mode.removeprefix('JETTY_SURFACE1_')
