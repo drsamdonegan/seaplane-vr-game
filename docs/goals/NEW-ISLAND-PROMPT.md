@@ -2,17 +2,20 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current checkpoint: **AAA47 ReefBed02 rejected**, source2/3/native3/3seabed study.
-Read GAME-STATE and reef-bed-v002/AUTHORING.md. Fractured20-rock pilot and fill reduction
-both fail integration; all593old actors/599stones restored,219protected/31external files
-exact. Editors/listeners closed. Trial material saved unassigned. Current master/map/
-package/launchers remain deliveredAAA45 with combat. NI-AAA ACTIVE and unfinished.
+Current checkpoint: **AAA48 RegionalSky01 delivered**, overAAA45 and existing combat.
+Read GAME-STATE and sky-composition-v001/AUTHORING.md. Fuller photographic cumulus,
+regional1.1–2.1km blend, original sky at home; one SkyDome binding.220protected/31external
+files and all other593actor fields exact. Saved/reopened/packaged; both launchers select
+new-island-sky-composition-1. All owners released. NI-AAA ACTIVE; no final user/VR approval.
 
-Next inspect the sky/lagoon composition in restored beach/shelf and home views against
-compact reference6. Inspect MI_Sky_Island parent/texture/UV and historical sky audit;
-diagnose pale featureless coverage before any isolated preview. Preserve accepted
-sun/exposure/cliffs/materials and home. Do not repeat or reset failed seabed scattering
-or global water brightness controls. Natural seabed integration remains unresolved.
+Next: Compare the saved sky, water reflections and shoreline together at beach and float
+height against compact references1/6. Inspect the actual water graph, normal and
+reflection inputs before any new preview; diagnose the remaining uniform turquoise
+surface and broad submerged slab shapes. Keep water level, transparency safety and home
+appearance intact. Do not restart rejected rock scattering or global brightness tuning.
+The ReefBed02 study remains parked at source2/3/native3/3. Fine foliage aliasing, close
+canopy cost and reference-like seabed structure remain unresolved. Preserve accepted
+cliffs/materials, current trees/wind, beach/jetty/camp, combat and navigable arch.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND

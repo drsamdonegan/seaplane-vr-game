@@ -5,12 +5,12 @@
 airborne rival that patrols both islands and attacks on sight. The combat task passed
 3 combat / 17 Journey tests, editor build, package integrity and startup checks;
 controls/limits: [COMBAT](../COMBAT.md), evidence gates/combat/verification.json.
-Its original aerial-combat-1 archive remains intact. The current AAA45 archive below
+Its original aerial-combat-1 archive remains intact. The current AAA48 archive below
 includes the same combat source/assets. Combat code is still unrelated uncommitted work,
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA47 pilot rejected/restored; AAA45 delivered.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA48 sky delivered; AAA47 pilot remains rejected.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -36,7 +36,35 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA47 / ReefBed02 REJECTED; AAA45 remains delivered.**
+**Current AAA48 / RegionalSky01 delivered over AAA45 and existing combat.**
+Retained visual PROGRESS; NI-AAA ACTIVE, unfinished. [Review/evidence](../audits/new-island/2026-09-20-sky-composition/README.md).
+Fuller photographic cumulus improves the lagoon/beach composition. Three new assets and
+one SkyDome binding; all other593actor fields exact. Original sky branch remains at home
+and low horizon; regional blend1.1–2.1km, photographed sun aligned to unchanged native sun.
+220protected/31external exact. Accepted cliffs/materials, trees/beach/water, navigation and
+combat preserved. Master/18tree derivatives/BeachTufts02 unchanged. No source geometry edits.
+Save23504/fresh18968 verified/closed. Mape90f0b455fc1c156918356d2b2119aef36505b70a6c53548f2fc766d0653dd70; BuiltData148e438f... unchanged.
+Read sky-composition-v001/AUTHORING.md. Three native pairs, whole-island/fresh bowl viewed;
+84motion frames retained,000/028/056/083viewed. Native ABAB600frame GPU13.8925/14.2463/
+14.0154/13.96525ms,1037draws each. No material measured regression; no stereo claim.
+Four packaged600frame mono views: beach_to_water 11.2578 ms; bowl_waterline 8.9191 ms; offshore_approach 7.6748 ms; home_sky 14.9463 ms.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-sky-composition-1/archive/Windows**.
+Package SHA31b0dadd3dca1ae11768e77f81325fa8b683e20361f31851c30f8980cb584b0f. Complete source/cook/archive, sky dependencies and normal
+player/aircraft/gangway/rival startup verified. PriorAAA45/combat archives preserved.
+All owners/listeners released. 283raw records/16viewed images retained.
+Scoped commit proof: gates/mcp/aaa48-sky-composition-checkpoint/checkpoint-head-verified.json.
+
+**Next:** Compare the saved sky, water reflections and shoreline together at beach and float
+height against compact references1/6. Inspect the actual water graph, normal and
+reflection inputs before any new preview; diagnose the remaining uniform turquoise
+surface and broad submerged slab shapes. Keep water level, transparency safety and home
+appearance intact. Do not restart rejected rock scattering or global brightness tuning.
+The ReefBed02 study remains parked at source2/3/native3/3. Fine foliage aliasing, close
+canopy cost and reference-like seabed structure remain unresolved. Preserve accepted
+cliffs/materials, current trees/wind, beach/jetty/camp, combat and navigable arch.
+Normal-play/user visual review and final performance delivery remain.
+
+**Rejected AAA47 / ReefBed02; AAA45 remains delivered.**
 NI-AAA ACTIVE, unfinished. [Review/evidence](../audits/new-island/2026-09-20-reef-bed-02/README.md).
 Twenty scanned ledges in three patches have better fractured shapes but read as isolated
 bright decorations. Ambient fill 0.5 and 0.1, compared at identical poses, both rejected.

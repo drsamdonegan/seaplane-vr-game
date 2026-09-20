@@ -1,0 +1,13 @@
+{
+  "decision": "retain_working_revision",
+  "whole_goal_accepted": false,
+  "native_visual_cycles": 1,
+  "timing_run": "aaa48-sky-timing-1",
+  "motion_run": "aaa48-sky-motion-1",
+  "pairs_viewed": ["beach_to_water", "bowl_waterline", "home_sky"],
+  "additional_candidate_viewed": ["whole_island"],
+  "motion_frames_viewed": ["native-000", "native-028", "native-056", "native-083"],
+  "finding": "Cumulus forms and deeper blue give the lagoon a more convincing daylight composition. Beach and bowl retain existing exposure and relief. Home comparison appears unchanged. Approach samples show a gradual addition of clouds, with no hard region boundary. Camera-only evidence; not a played flight.",
+  "cost": "600 frames per ABAB phase. GPU medians original13.8925/candidate14.2463/original14.0154/candidate13.96525 ms; basepass5.69245/5.7282/5.7364/5.7426. Draw medians1037 in all four. Small variable total cost, no material measured regression or speedup claim. This does not establish90Hz stereo compliance.",
+  "limitations": "Photographic sky is static. Existing broad underwater slab shapes, distant sea blandness, foliage aliasing and close-canopy cost remain. The sky change preserves actual lighting and reflection captures, so it does not claim new cloud-light or cloud-reflection simulation. Whole NI-AAA remains active."
+}
