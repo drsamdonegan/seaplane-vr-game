@@ -5,12 +5,12 @@
 airborne rival that patrols both islands and attacks on sight. The combat task passed
 3 combat / 17 Journey tests, editor build, package integrity and startup checks;
 controls/limits: [COMBAT](../COMBAT.md), evidence gates/combat/verification.json.
-Its original aerial-combat-1 archive remains intact. The current AAA43 archive below
+Its original aerial-combat-1 archive remains intact. The current AAA44 archive below
 includes the same combat source/assets. Combat code is still unrelated uncommitted work,
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; work resumed after combat release; AAA43 delivered.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; work resumed after combat release; AAA44 delivered.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -36,7 +36,35 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA43 / BeachTufts02 delivered, over AAA41 art and existing aerial combat.**
+**Current AAA44 / ColumnExtinction02 delivered, over AAA43 art and existing combat.**
+Retained water PROGRESS; NI-AAA ACTIVE, unfinished. [Review/evidence](../audits/new-island/2026-09-20-lagoon-readability/README.md).
+Entrance foreground angular opacity boundary removed. Custom22 uses destination
+bathymetry column depth; all other graph fields/settings/parameters and7Time edges exact.
+One GEN_Sea material assignment; all other593actor fields exact including Guns.
+210protected/31external files exact. Trees/wind,283beach/4606upper grass,1855dry/599
+submerged stones, accepted cliffs AND materials, jetty/home and navigation preserved.
+Source master/18tree derivatives/BeachTufts02 unchanged. Read lagoon-readability-v001/
+AUTHORING.md and saved-manifest.json. Save1796/fresh24484 verify map
+b08c97f54cd73c2c059c80e5928e46daca3ec28ca662acf976b03eb267068f1e; BuiltData148e438f... exact.
+Five fixed-time water pairs, live/fresh entrance viewed;41motion frames retained,
+only003/022/039viewed. ABAB600frame GPU19.1478/19.2716/19.28255/19.32335ms,
+water~.202ms and917draws; no attributable water-cost increase or headset acceptance.
+Four packaged600frame mono views: entrance_taxi 10.197 ms; lagoon_overhead 10.2379 ms; shelf_detail 6.9135 ms; home_water 12.714 ms.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-lagoon-readability-1/archive/Windows**.
+Package SHA2563da6b93a35d59d0099a6175fc7c127edc2688774b867618bea715e2c538af40d. Full source/cook/archive and initial player/
+gangway/24-part rival startup verified. Previous43/combat archives intact. No played/VR claim.
+All owners/listeners released. 250raw entries/27viewed images retained.
+First frozen capture transient excluded; diagnostic frozen01 never assigned for production.
+Scoped commit proof: gates/mcp/aaa44-lagoon-readability-checkpoint/checkpoint-head-verified.json.
+
+**Next:** inspect current interior waterline/overhead against compact references1/6;
+distinguish remaining flat/dark water areas from legitimate reflections/shadows before
+a different correction. Preserve this entrance fix, approved cliffs, complete trees/wind,
+beach contact, combat/navigation. Then review canopy/beach/water cohesion. Do not repeat
+AAA35 broad reroutes, AAA42 rejected controls or default to another grass micro-adjustment.
+Fine foliage aliasing, close foliage cost, normal-play/user review and final VR remain.
+
+**Delivered AAA43 / BeachTufts02, over AAA41 art and existing aerial combat.**
 Retained art PROGRESS; NI-AAA unfinished. [Review and evidence](../audits/new-island/2026-09-20-beach-tufts/README.md).
 283 beach tufts gain two shorter rotated scanned clumps. Five mesh bindings only;
 all poses, materials/collision and all other 593-actor fields exact, including Guns.
@@ -69,8 +97,7 @@ the exact references, then fix the largest visible trees/beach/water gap. Do not
 to another grass tweak or rejected water control. Preserve current complete trees/wind,
 beach grounding, accepted cliffs AND materials, combat and all navigation. Arch reflection,
 fine grass aliasing, close foliage cost, integrated user/played and final VR evidence remain.
-User resumed after combat release. Goal API still reports historical blocked and has
-no resume operation; do not replace or complete the unfinished NI-AAA objective.
+User resumed after combat release. Goal API is now ACTIVE; NI-AAA remains unfinished.
 
 **Delivered AAA-41 / BeachContactAO01, from verified 109ef903.**
 Retained art PROGRESS; NI-AAA ACTIVE.

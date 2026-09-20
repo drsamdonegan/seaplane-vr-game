@@ -2,22 +2,19 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current delivered checkpoint: **AAA43 BeachTufts02**, over AAA41 BeachContactAO01,
-BeachStones01, TreeBreeze02, Sediment03, accepted compact island and delivered aerial combat.
-Read GAME-STATE and artifacts/islands/island_02/beach-tufts-v002/AUTHORING.md first.
-283 existing beach tufts have fuller low growth; only five mesh bindings change.
-Full island master remains BeachStones01. BeachTufts02 is a supplementary grass source;
-all 18 current tree derivatives and combat code/assets remain exact. Saved/reopened/packaged.
-Both launchers select new-island-beach-tufts-1; all art/build/runtime owners are closed.
+Current delivered checkpoint: **AAA44 ColumnExtinction02**, over AAA43 BeachTufts02
+and existing aerial combat. Read GAME-STATE and lagoon-readability-v001/AUTHORING.md.
+The entrance foreground opacity boundary is removed using real destination column
+depth. Only one sea material binding changes; normal animation/home formula retained.
+All593other actor fields,210protected/31external files exact. Source master,18tree
+derivatives andBeachTufts02 unchanged. Saved/reopened/packaged and both launchers select
+new-island-lagoon-readability-1. All owners closed. NI-AAA ACTIVE, unfinished.
 
-Next: integrated aerial/entrance/waterline/beach/foliage comparison against the exact
-references, then the largest visible trees/beach/water gap. Preserve accepted cliffs
-AND materials, current complete trees/wind, beach grounding, combat and navigation.
-AAA42 water controls and BeachTufts01 widening were rejected. Do not repeat them.
-Fine grass aliasing, arch-water reflection appearance and close foliage cost remain open.
-No final user/played/headset acceptance. The full NI-AAA goal remains unfinished.
-The user resumed after combat release; the goal API's historical blocked flag cannot
-be resumed with its exposed status-only API. Do not replace the goal or mark it complete.
+Next inspect remaining interior waterline/overhead flat/dark areas against compact
+references1/6, separating actual shader defects from legitimate shadows/reflections.
+Retain approved cliffs/materials, current trees/wind, beach contact, combat/navigation.
+Do not repeat AAA35/AAA42 rejected controls. Fine foliage aliasing, close foliage cost,
+normal-play/user visual review and final stereo performance remain open.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND
