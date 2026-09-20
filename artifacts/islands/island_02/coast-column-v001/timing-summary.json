@@ -1,0 +1,194 @@
+{
+  "result": "COAST_COLUMN_ABAB_METRICS_VERIFIED",
+  "phases": [
+    {
+      "material": "Baseline",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 10.759,
+          "p95": 11.3971,
+          "maximum": 16.9517
+        },
+        "GameThreadTime": {
+          "median": 4.59385,
+          "p95": 5.3098,
+          "maximum": 10.0027
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0005,
+          "maximum": 0.0016
+        },
+        "GPUTime": {
+          "median": 10.70745,
+          "p95": 11.2619,
+          "maximum": 13.4368
+        },
+        "GPU/Translucency": {
+          "median": 0.3277,
+          "p95": 0.3758,
+          "maximum": 0.3994
+        },
+        "RHI/DrawCalls": {
+          "median": 546.0,
+          "p95": 547.0,
+          "maximum": 547.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 969.3828,
+          "p95": 969.3828,
+          "maximum": 969.3828
+        },
+        "PhysicalUsedMB": {
+          "median": 10935.0078,
+          "p95": 10935.0078,
+          "maximum": 10958.9023
+        }
+      },
+      "csv": "aaa72-column-cost-1-0.csv"
+    },
+    {
+      "material": "Candidate",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 10.7327,
+          "p95": 11.5987,
+          "maximum": 14.7606
+        },
+        "GameThreadTime": {
+          "median": 4.46255,
+          "p95": 5.835,
+          "maximum": 8.6483
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0006,
+          "maximum": 0.001
+        },
+        "GPUTime": {
+          "median": 10.71815,
+          "p95": 12.124,
+          "maximum": 13.6471
+        },
+        "GPU/Translucency": {
+          "median": 0.3277,
+          "p95": 0.3359,
+          "maximum": 0.3933
+        },
+        "RHI/DrawCalls": {
+          "median": 546.0,
+          "p95": 547.0,
+          "maximum": 547.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 970.2578,
+          "p95": 970.2578,
+          "maximum": 970.2578
+        },
+        "PhysicalUsedMB": {
+          "median": 10939.4141,
+          "p95": 10939.4141,
+          "maximum": 10949.2695
+        }
+      },
+      "csv": "aaa72-column-cost-1-1.csv"
+    },
+    {
+      "material": "Baseline",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 10.92965,
+          "p95": 11.9649,
+          "maximum": 19.0487
+        },
+        "GameThreadTime": {
+          "median": 4.874499999999999,
+          "p95": 6.0819,
+          "maximum": 13.5334
+        },
+        "RenderThreadTime": {
+          "median": 0.0003,
+          "p95": 0.0005,
+          "maximum": 0.0014
+        },
+        "GPUTime": {
+          "median": 10.868549999999999,
+          "p95": 11.9726,
+          "maximum": 17.5523
+        },
+        "GPU/Translucency": {
+          "median": 0.3277,
+          "p95": 0.3349,
+          "maximum": 0.388
+        },
+        "RHI/DrawCalls": {
+          "median": 546.0,
+          "p95": 547.0,
+          "maximum": 547.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 970.2578,
+          "p95": 970.2578,
+          "maximum": 970.2578
+        },
+        "PhysicalUsedMB": {
+          "median": 10940.3125,
+          "p95": 10940.3125,
+          "maximum": 10940.3125
+        }
+      },
+      "csv": "aaa72-column-cost-1-2.csv"
+    },
+    {
+      "material": "Candidate",
+      "frames": 600,
+      "statistics": {
+        "FrameTime": {
+          "median": 10.6159,
+          "p95": 11.0328,
+          "maximum": 14.1501
+        },
+        "GameThreadTime": {
+          "median": 4.3336500000000004,
+          "p95": 4.937,
+          "maximum": 8.1607
+        },
+        "RenderThreadTime": {
+          "median": 0.0002,
+          "p95": 0.0006,
+          "maximum": 0.001
+        },
+        "GPUTime": {
+          "median": 10.5723,
+          "p95": 10.9527,
+          "maximum": 11.4954
+        },
+        "GPU/Translucency": {
+          "median": 0.3256,
+          "p95": 0.3328,
+          "maximum": 0.3891
+        },
+        "RHI/DrawCalls": {
+          "median": 546.0,
+          "p95": 547.0,
+          "maximum": 547.0
+        },
+        "GPUMem/LocalUsedMB": {
+          "median": 970.2578,
+          "p95": 970.2578,
+          "maximum": 970.2578
+        },
+        "PhysicalUsedMB": {
+          "median": 10943.3984,
+          "p95": 10943.3984,
+          "maximum": 10943.3984
+        }
+      },
+      "csv": "aaa72-column-cost-1-3.csv"
+    }
+  ],
+  "scope": "600 frames per phase at the same coast camera. ClearShelf04/ColumnShelf03/ClearShelf04/ColumnShelf03 on identical visible shelf03 with shadows. Monoscopic editor; no headset or global performance claim."
+}
