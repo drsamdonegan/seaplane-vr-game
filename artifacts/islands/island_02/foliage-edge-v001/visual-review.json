@@ -1,0 +1,64 @@
+{
+  "decision": "retain_separate_trial",
+  "candidate": "MidHold01",
+  "production_promoted": false,
+  "findings": [
+    "Original frozen frame052 is clean, while the moving original shows conspicuous dotted crown patches.",
+    "Global foliage.DitheredLOD=0 diagnostic removes sampled screen-door patches but was restored and is not a retained setting.",
+    "SmallEdge01 disables dither only in three copied small-plant materials; eight sampled orbit frames retain mature-tree dots. Rejected as the fix; restored original materials.",
+    "FarHold01 avoids identical LOD2/3 transition on eighteen copied meshes; seven sampled orbit frames still show dotted crowns. Rejected as complete fix.",
+    "MidHold01 uses screen thresholds [1,.3,0,0] and holds the existing9891-triangle model for farther mature trees. Dotted patches absent in eight sampled moving views. LOD0-to-1 transition unchanged.",
+    "Close canopy, inner-wall and leaf captures inspected. Near leaf shapes remain angular; dense canopy has hard card edges. This is a transition improvement, not final AAA approval.",
+    "Inner-wall capture contains a thin dotted diagonal in the sky; this is not a crown patch and its cause is not established.",
+    "GPU medians14.3179/14.31485/14.2305/14.2381ms in Original/Mid/Original/Mid at exact frame052 pose. No material median change in this view; candidate first-phase maximum24.1209ms retained. Mono editor, not VR or package proof.",
+    "Fresh owner2424 reopened exact saved594actor world, verified40package hashes and18assigned mesh policies; fresh close canopy capture reproduces the retained canopy appearance. Production restored and editor close requested."
+  ],
+  "inspected_frames": {
+    "aaa65-orbit-dither-off-1": [
+      "010",
+      "032",
+      "052",
+      "055",
+      "056",
+      "057"
+    ],
+    "aaa65-orbit-small-edge-1": [
+      "010",
+      "032",
+      "050",
+      "051",
+      "052",
+      "053",
+      "054",
+      "055"
+    ],
+    "aaa65-orbit-far-hold-1": [
+      "010",
+      "032",
+      "044",
+      "045",
+      "046",
+      "047",
+      "052"
+    ],
+    "aaa65-orbit-mid-hold-1": [
+      "010",
+      "032",
+      "049",
+      "050",
+      "051",
+      "052",
+      "053",
+      "054"
+    ]
+  },
+  "inspected_stills": {
+    "aaa65-static-baseline-1": "viewport.png",
+    "aaa65-static-dither-off-1": "viewport.png",
+    "aaa65-mid-canopy-1": "canopy_detail.png",
+    "aaa65-mid-inner-1": "inner_wall.png",
+    "aaa65-mid-leaf-1": "leaf_close.png",
+    "aaa65-fresh-canopy-2": "canopy_detail.png"
+  },
+  "limits": "Only listed frames visually reviewed. Preserve raw sequences. Verify package route and broader performance before delivery. No user/headset acceptance inferred."
+}

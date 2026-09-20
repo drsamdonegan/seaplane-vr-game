@@ -10,9 +10,37 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA64 rooted canopy trial retained; dotted foliage edges next.**
+Updated 2026-09-21. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA65 foliage transition trial retained; scoped delivery next.**
 
-**AAA64 — denser upper woodland, separate saved trial; NOT in the playable build.**
+**AAA65 — foliage transition trial saved and freshly verified; NOT in the playable build.**
+MidHold01 holds the existing 9,891-triangle distant model on 18 copied mature meshes
+([1,.3,0,0] screen thresholds); near model/0.3 transition unchanged. Only 18 bindings
+across 748 mature trees change from AAA64 rooted trial; all other 594-actor fields,
+1,337 plant poses/custom root data, original materials and global MSAA/dither settings exact.
+All four LOD positions/indices/normals/UVs, sections, bounds/build/body flags match originals.
+Global dither-off diagnosis restored; SmallEdge01 and FarHold01 failed to remove all sampled
+mature crown dots and remain UNASSIGNED. Do not repeat these completed trials.
+MidHold01's conspicuous dotted patches are absent in the 8 reviewed frames out of 66;
+close canopy/leaf/inner-wall and fresh canopy views inspected. Hard close leaf edges remain;
+near LOD0→1 moving review still required. Inner-wall shot has an unexplained thin dotted
+sky diagonal, distinct from crown patches. No all-frame, headset or final AAA acceptance.
+600-frame Original/Mid/Original/Mid GPU medians 14.3179/14.31485/14.2305/14.2381 ms at
+exact AAA64 frame052 camera; no material median change there. Candidate max24.1209ms retained.
+Mono editor D3D11 SM5 only; not packaged/stereo/90Hz proof.
+Saved/reopened native18668: FoliageEdge_V1Trial/L_FoliageEdge01 SHA
+f77c58acf605e501c97f824c4a671a0aa3a0702dcf0f51e4696cc9a9cb12d526.
+Fresh2424 verified exact saved world, all40package hashes and18mesh policies. Both owners
+restored production and closed; no owner/listener remains.371protected/31external files,
+2selectors, AAA64 source03/rooted trial and all40newpackages hash-verified exact.
+Read artifacts/islands/island_02/foliage-edge-v001/AUTHORING.md and
+[review/evidence](../audits/new-island/2026-09-21-foliage-edge/README.md).
+**Next:** scoped playable delivery of rooted CanopyFill03 plus MidHold01; preserve AAA63
+rollback, verify fresh saved production, package dependencies, moving close approach and
+current-package performance. Continue connected seabed shelf structure afterwards. Played
+arrival/turning/escape and user visual review remain open. NI-AAA active; PROGRESS, no blocker.
+AAA54 jetty already delivered at18.5m with82uneven split boards; do not halve again.
+
+**Historical AAA64 — rooted upper woodland; now included in AAA65 trial above.**
 Added175 mature trees to6 existing HISM groups; all1162 original plants and594 actor
 records exact except additions.144 new roots fitted; one failed candidate omitted.
 104137 footprint samples,85822 changed samples checked inside terrain; no failures.
@@ -30,7 +58,7 @@ Rooted600-frame ABAB GPU medians13.6842/14.53055/13.66885/14.5786ms, about+.9ms;
 mono D3D11 SM5 editor, not packaged/stereo/90Hz acceptance. Raw176 trial remains rollback.
 Source/control: artifacts/islands/island_02/canopy-fill-v001/AUTHORING.md;
 [review/evidence](../audits/new-island/2026-09-21-canopy-fill/README.md).
-**Next:** investigate frame052's dotted foliage at the actual camera/LOD, preserve rooted
+**AAA64 former next, superseded by AAA65 above:** investigate frame052's dotted foliage at the actual camera/LOD, preserve rooted
 175-tree trial, then scoped playable delivery and current-package comparisons/performance.
 Do not re-run raw placement or halve the jetty. Connected seabed shelf structure,
 played arrival/turning/escape, broader performance and user visual review remain open.
