@@ -1,0 +1,9 @@
+{
+  "revision": "MineralBeach01",
+  "hypothesis": "The current 55..185cm dry deposit stripe leaves most pale beach uniformly soft. Broader sparse, multiscale mineral patches should connect fine sand to physical pebbles without changing wet sand or submerged ground.",
+  "custom_code": {
+    "MaterialExpressionCustom_22": "struct Field {float h(float2 p){float3 q=frac(float3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}float n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}};Field field;float2 w=P.xy-float2(234000,312000);float2 q=float2(.8*w.x-.6*w.y,.6*w.x+.8*w.y);float2 warp=float2(field.n(q/430+17),field.n(q/570+31))-.5;float2 p=q+warp*180;float deposit=.60*field.n(p/550)+.28*field.n(p/140)+.12*field.n(p/35);float patch=smoothstep(.34,.66,deposit);float dry=smoothstep(40,80,P.z)*(1-smoothstep(350,550,P.z));return saturate(M*dry*(.08+.78*patch));",
+    "MaterialExpressionCustom_23": "float3 relative=B/float3(.2422812,.2086369,.1499598);float3 gravel=saturate(A*lerp(float3(1,1,1),relative,.90));return lerp(A,gravel,M);"
+  },
+  "preserve": "All geometry, contact AO, original textures and physical scales, wet fringe below 40cm, submerged sediment, cliff bindings, trees, water, route and jetty. Only sand slots 1 and 3 on destination terrain."
+}

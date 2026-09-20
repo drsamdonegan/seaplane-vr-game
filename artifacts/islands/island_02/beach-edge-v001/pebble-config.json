@@ -1,0 +1,7 @@
+{
+  "revision": "MineralBeach02",
+  "tile_cm": 200,
+  "mask_code": "struct Field {float h(float2 p){float3 q=frac(float3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return frac((q.x+q.y)*q.z);}float n(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h(i),h(i+float2(1,0)),f.x),lerp(h(i+float2(0,1)),h(i+1),f.x),f.y);}};Field field;float2 w=P.xy-float2(234000,312000);float2 q=float2(.8*w.x-.6*w.y,.6*w.x+.8*w.y);float2 warp=float2(field.n(q/430+17),field.n(q/570+31))-.5;float2 p=q+warp*180;float deposit=.60*field.n(p/550)+.28*field.n(p/140)+.12*field.n(p/35);float patch=smoothstep(.34,.66,deposit);float dry=smoothstep(40,80,P.z)*(1-smoothstep(350,550,P.z));return saturate(M*dry*smoothstep(.64-.24*patch,.78-.24*patch,H));",
+  "color_code": "float3 relative=B/float3(.29916353,.24777795,.20781225);float3 gravel=saturate(A*lerp(float3(1,1,1),relative,.85));return lerp(A,gravel,M);",
+  "intent": "Rounded 2m physical scan, individual high pebble tops embedded in fine sand using actual height texture. Coherent diffuse, normal and roughness blend; preserve current contact AO and wet-sand nodes. New deposit begins at40cm; old overlay could begin near37cm, so no exact unchanged-below40cm claim. Submerged sediment is exact. No geometry or water changes."
+}

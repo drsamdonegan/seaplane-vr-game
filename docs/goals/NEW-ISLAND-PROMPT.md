@@ -2,21 +2,24 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current checkpoint: **AAA49 reflection refresh rejected**, AAA48 remains delivered.
-Read GAME-STATE and water-sky-v001/AUTHORING.md. Same-time capture comparison showed
-no useful improvement. Original593actor fields,223protected/31external hashes exact.
-Eight saved unassigned study assets. No map/package/launcher changes; all owners released.
-NI-AAA remains ACTIVE. OriginalReflection10 and newRegionalSky01 remain production.
+Current checkpoint: **AAA50 MineralBeach02 delivered**, over AAA48 and existing combat.
+Read GAME-STATE and beach-edge-v001/AUTHORING.md. Two terrain sand bindings introduce
+rounded grains among fine-sand gaps. 231 protected / 31 external hashes exact, all other
+593 actor fields exact. Saved/reopened/packaged; both launchers select new-island-beach-edge-1.
+All owners released. Native 2/3 trials used, source 0; MineralBeach01 rejected/unassigned.
+NI-AAA remains ACTIVE; shoreline integration and final user/played/stereo review remain.
 
-Next: Inspect the beach-to-water transition at actual beach, close shoreline and float-height
-views against compact references1/6. Read shore-finish-v001, shore-contact-v002,
-beach-occlusion-v001 and beach-tufts-v002 AUTHORING before changes: earlier wet-band,
-stone-contact and thin-grass defects were already addressed. Inspect the current terrain
-material slots/height/slope and sand/gravel scale to identify the largest remaining
-shoreline mismatch, then choose one coherent source or local-material correction.
-Do not resume reflection-refresh, global radiance or disconnected submerged-rock trials.
-Preserve approved cliffs/materials, existing tree prototypes/wind, water and all route/
-turning/depth/jetty envelopes. Broader seabed structure and foliage cost remain open.
+Next: Inspect the hard sand/water intersection and broad smooth submerged bank at the
+current beach, close shoreline and float-height cameras against compact references 1/6.
+Read beach-edge-v001, shore-finish-v001 and shelf-transition-v001 AUTHORING first.
+Inspect the actual shore opacity/foam/depth-atlas inputs and terrain profile to separate
+surface shading from bank geometry before choosing one coherent shoreline correction.
+Retain MineralBeach02 dry detail; do not spend another pass adjusting gravel brightness.
+Preserve approved cliffs/materials, current tree prototypes/wind, water level, home and
+all route/turning/depth/jetty envelopes. Reflection refresh/global radiance and disconnected
+submerged-rock trials remain rejected; ReefBed02 stays parked at source 2/3, native 3/3.
+Foliage aliasing/shadow cost, reference-like seabed, jetty finish and final integrated
+user/played/stereo review remain open.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND

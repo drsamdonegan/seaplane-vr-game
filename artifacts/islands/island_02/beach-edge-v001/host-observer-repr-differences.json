@@ -1,0 +1,19 @@
+{
+  "comparison": "All serialized fields exact; only allocation addresses in light_color may be normalized when RGBA values match. Empty differences means no normalization was needed.",
+  "differences": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.DirectionalLight_0",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.DirectionalLight_0.LightComponent0",
+      "before": "<Struct 'Color' (0x0000016FB49544B8) {b: 255, g: 255, r: 255, a: 255}>",
+      "after": "<Struct 'Color' (0x0000016FB66E4AB8) {b: 255, g: 255, r: 255, a: 255}>",
+      "rgba_exact": true
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0.LightComponent0",
+      "before": "<Struct 'Color' (0x0000016FB5813EB8) {b: 184, g: 227, r: 255, a: 255}>",
+      "after": "<Struct 'Color' (0x00000170C58807B8) {b: 184, g: 227, r: 255, a: 255}>",
+      "rgba_exact": true
+    }
+  ]
+}

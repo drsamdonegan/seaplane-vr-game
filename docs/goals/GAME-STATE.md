@@ -5,12 +5,12 @@
 airborne rival that patrols both islands and attacks on sight. The combat task passed
 3 combat / 17 Journey tests, editor build, package integrity and startup checks;
 controls/limits: [COMBAT](../COMBAT.md), evidence gates/combat/verification.json.
-Its original aerial-combat-1 archive remains intact. The current AAA48 archive below
+Its original aerial-combat-1 archive remains intact. The current AAA50 archive below
 includes the same combat source/assets. Combat code is still unrelated uncommitted work,
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA49 reflection study rejected; AAA48 sky delivered.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA50 rounded beach sediment delivered; NI-AAA active.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -36,7 +36,40 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA49 / reflection refresh rejected; AAA48 remains delivered.**
+**Current AAA50 / MineralBeach02 delivered over AAA48 and existing combat.**
+Retained close-beach PROGRESS; NI-AAA ACTIVE, unfinished.
+[Review/evidence](../audits/new-island/2026-09-20-beach-edge/README.md).
+Rounded scanned grains embedded in dry sand replace coarse shell/crackle fragments.
+Two terrain sand bindings only; all other 593 actor fields exact. Eight assets saved,
+including rejected MineralBeach01 unassigned; source 0 / native 2 of 3 trials used.
+231 protected / 31 external hashes exact. Accepted cliffs/materials, trees/wind,
+wet-sand nodes, submerged sediment, water/sky, geometry and navigation preserved.
+Master / 18 tree derivatives / BeachTufts02 exact. Read beach-edge-v001/AUTHORING.md.
+Save 16756 / fresh 12612 verified and closed. Map 68b704f085a894c628303998f496e4669dfe36bcb1e13f5941af6d20a7671afd.
+BuiltData 148e438f... unchanged. Native close/detail/beach/float pairs plus fresh close
+viewed. 42 motion frames retained; 003/021/040 inspected. ABAB 600-frame GPU
+13.74205/13.8271/13.7132/13.824 ms, 927 draws: +0.08505/+0.1108 ms paired increase.
+Three packaged 600-frame mono views: shore_close 9.8657 ms; shore_float 6.2111 ms; beach_to_water 11.1043 ms.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-beach-edge-1/archive/Windows**.
+Package SHA 63c6b94b447445bce93df95ba87bc09335972f1dfb945eda5983db77dc0cc438. Full source/cook/archive, beach/sky/water
+dependencies and normal player/aircraft/gangway/rival startup verified. Prior archives
+preserved. No final AAA, played arrival, firing or headset-performance acceptance.
+All owners/listeners released. 211 raw records / 18 viewed images retained.
+Scoped commit proof: gates/mcp/aaa50-beach-edge-checkpoint/checkpoint-head-verified.json.
+
+**Next:** Inspect the hard sand/water intersection and broad smooth submerged bank at the
+current beach, close shoreline and float-height cameras against compact references 1/6.
+Read beach-edge-v001, shore-finish-v001 and shelf-transition-v001 AUTHORING first.
+Inspect the actual shore opacity/foam/depth-atlas inputs and terrain profile to separate
+surface shading from bank geometry before choosing one coherent shoreline correction.
+Retain MineralBeach02 dry detail; do not spend another pass adjusting gravel brightness.
+Preserve approved cliffs/materials, current tree prototypes/wind, water level, home and
+all route/turning/depth/jetty envelopes. Reflection refresh/global radiance and disconnected
+submerged-rock trials remain rejected; ReefBed02 stays parked at source 2/3, native 3/3.
+Foliage aliasing/shadow cost, reference-like seabed, jetty finish and final integrated
+user/played/stereo review remain open.
+
+**Previous AAA49 / reflection refresh rejected; AAA48 was retained.**
 Investigative PROGRESS: matched-time evidence redirects work to shoreline integration.
 [Review/evidence](../audits/new-island/2026-09-20-water-sky/README.md). NI-AAA ACTIVE.
 One refresh of six 1024-pixel cube faces tested against Reflection10; same-time pair shows no useful
@@ -46,17 +79,6 @@ closed and all owners/listeners released. Read water-sky-v001/AUTHORING.md.
 TextureObject bindings now verified directly; common graph signature omits those fields.
 53raw records/six viewed images retained. Source and AAA48 map/sky remain exact.
 Proof: gates/mcp/aaa49-water-sky-checkpoint/checkpoint-head-verified.json.
-
-**Next:** Inspect the beach-to-water transition at actual beach, close shoreline and float-height
-views against compact references1/6. Read shore-finish-v001, shore-contact-v002,
-beach-occlusion-v001 and beach-tufts-v002 AUTHORING before changes: earlier wet-band,
-stone-contact and thin-grass defects were already addressed. Inspect the current terrain
-material slots/height/slope and sand/gravel scale to identify the largest remaining
-shoreline mismatch, then choose one coherent source or local-material correction.
-Do not resume reflection-refresh, global radiance or disconnected submerged-rock trials.
-Preserve approved cliffs/materials, existing tree prototypes/wind, water and all route/
-turning/depth/jetty envelopes. Broader seabed structure and foliage cost remain open.
-ReefBed02 remains parked at source2/3/native3/3. Full NI-AAA remains unfinished.
 
 **Delivered AAA48 / RegionalSky01 delivered over AAA45 and existing combat.**
 Retained visual PROGRESS; NI-AAA ACTIVE, unfinished. [Review/evidence](../audits/new-island/2026-09-20-sky-composition/README.md).
@@ -76,7 +98,7 @@ player/aircraft/gangway/rival startup verified. PriorAAA45/combat archives prese
 All owners/listeners released. 283raw records/16viewed images retained.
 Scoped commit proof: gates/mcp/aaa48-sky-composition-checkpoint/checkpoint-head-verified.json.
 
-**Next:** Compare the saved sky, water reflections and shoreline together at beach and float
+**Historical next after AAA48 (superseded above):** Compare the saved sky, water reflections and shoreline together at beach and float
 height against compact references1/6. Inspect the actual water graph, normal and
 reflection inputs before any new preview; diagnose the remaining uniform turquoise
 surface and broad submerged slab shapes. Keep water level, transparency safety and home
