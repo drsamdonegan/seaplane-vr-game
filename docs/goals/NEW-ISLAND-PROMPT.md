@@ -2,30 +2,22 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current work: **AAA-42 water-radiance controls prepared, NOT EXECUTED**. Combat task
-01a0bbe0-c163-7303-a9e5-5366389fe04c owns the shared Unreal editor/build workflow;
-editor18380 now closed; task still preparing shared build after disk-full writes. Do not borrow/close its
-editor or race a build. Read water-radiance-v001/AUTHORING.md and GAME-STATE first.
-After it releases ownership, reconcile its current HEAD/map changes and launch the
-prepared aaa42-water-radiance-native-1; fresh inspection run aaa42-inspect-2. The
-native helper requires its own editor PID. No new visual or package result yet.
-Third consecutive shared-project dependency; goal marked BLOCKED, not complete.
-Resume once the combat task releases the checkout/editor/build. Do not wait on the dead editor PID.
+Current delivered checkpoint: **AAA43 BeachTufts02**, over AAA41 BeachContactAO01,
+BeachStones01, TreeBreeze02, Sediment03, accepted compact island and delivered aerial combat.
+Read GAME-STATE and artifacts/islands/island_02/beach-tufts-v002/AUTHORING.md first.
+283 existing beach tufts have fuller low growth; only five mesh bindings change.
+Full island master remains BeachStones01. BeachTufts02 is a supplementary grass source;
+all 18 current tree derivatives and combat code/assets remain exact. Saved/reopened/packaged.
+Both launchers select new-island-beach-tufts-1; all art/build/runtime owners are closed.
 
-Current delivered checkpoint: **AAA-41 BeachContactAO01**, over BeachStones01,
-TreeBreeze02, Sediment03 and the accepted compact island.
-Read GAME-STATE and artifacts/islands/island_02/beach-occlusion-v001/AUTHORING.md.
-Seven destination material overrides improve dry-stone grounding. Full master remains
-BeachStones01; CUDA02 contact-bake scene is supplementary. Current trees, accepted
-cliffs AND materials, jetty, water, collision and home exact. Saved/reopened/packaged.
-Both launchers select new-island-beach-occlusion-1. AAA41 owners closed at delivery;
-the separate combat task subsequently opened its own editor as recorded above.
-
-Next: prioritize the arch-water reflection artifact after reading AAA13/AAA35 failure
-history. Use a different diagnosis/correction; do not repeat rejected depth/mip/normal/
-specular/fog controls. Thin beachgrass and close foliage cost remain open.
-Preserve current complete trees/wind, beach grounding and navigation. No further stone
-subdivision/contact bake or repeated foliage/wind setup. NI-AAA remains ACTIVE.
+Next: integrated aerial/entrance/waterline/beach/foliage comparison against the exact
+references, then the largest visible trees/beach/water gap. Preserve accepted cliffs
+AND materials, current complete trees/wind, beach grounding, combat and navigation.
+AAA42 water controls and BeachTufts01 widening were rejected. Do not repeat them.
+Fine grass aliasing, arch-water reflection appearance and close foliage cost remain open.
+No final user/played/headset acceptance. The full NI-AAA goal remains unfinished.
+The user resumed after combat release; the goal API's historical blocked flag cannot
+be resumed with its exposed status-only API. Do not replace the goal or mark it complete.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND

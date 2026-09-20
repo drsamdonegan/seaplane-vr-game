@@ -1,7 +1,16 @@
 <!-- NEW-ISLAND-STATE: update this block in place; do not prepend duplicate checkpoints -->
 # NEW-ISLAND — AAA environment queue
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; execution BLOCKED by shared-project combat work.**
+**20 September combat delivered:** twin forward guns on the stick trigger and an
+airborne rival that patrols both islands and attacks on sight. The combat task passed
+3 combat / 17 Journey tests, editor build, package integrity and startup checks;
+controls/limits: [COMBAT](../COMBAT.md), evidence gates/combat/verification.json.
+Its original aerial-combat-1 archive remains intact. The current AAA43 archive below
+includes the same combat source/assets. Combat code is still unrelated uncommitted work,
+preserved by exact hashes; the environment task has not claimed its implementation/tests.
+Headset handling remains for physical playtest. All owners released.
+
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; work resumed after combat release; AAA43 delivered.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -27,39 +36,41 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA-42 / water-radiance preparation, from verified 5baa6111.**
-Previous AAA41 retained art PROGRESS. This turn prepares a distinct reflection-radiance
-isolation; **no production art change**, NI-AAA BLOCKED (not complete). Read
-artifacts/islands/island_02/water-radiance-v001/AUTHORING.md before resuming.
-205 protected files, current map/BuiltData, full master and18tree derivatives verified.
-Host helper parses; four proposed fixed-time controls are unexecuted. Empty native
-namespace only. No fresh render, asset save, package or visual acceptance claimed.
+**Current AAA43 / BeachTufts02 delivered, over AAA41 art and existing aerial combat.**
+Retained art PROGRESS; NI-AAA unfinished. [Review and evidence](../audits/new-island/2026-09-20-beach-tufts/README.md).
+283 beach tufts gain two shorter rotated scanned clumps. Five mesh bindings only;
+all poses, materials/collision and all other 593-actor fields exact, including Guns.
+1,162 plants/current wind, 4,606 upper grass, 1,855 dry/599 submerged stones, accepted
+cliffs AND materials, jetty/home, water/depth/navigation preserved. 205 protected and
+31 external files exact. No combat implementation included in this scoped art commit.
+Source BeachTufts02 SHA256 747b3c14e1c66e60952df0a6b257a00fed815c744f7697daad784057a6d54bc3.
+Full BeachStones01 master and 18 tree derivatives unchanged. Read
+artifacts/islands/island_02/beach-tufts-v002/AUTHORING.md and saved-manifest.json.
+20 LODs pass triangle/UV/normal fidelity; all 31,635 blade roots beneath sand.
+Save 11688 / fresh 2064 verify map SHA256 1d597849a8f1335d3b0940024bf112eef1bc512dce5f855671bd4bc678b32970.
+BuiltData148e438f... exact. All GPU/build owners and MCP listeners released.
+44 native motion frames retained; only 3/23/40 viewed. Close ABAB600-frame GPU medians
+7.3125/7.11815/7.12235/7.07460 ms; no measurable increase or claimed speedup/VR acceptance.
+Packaged 600-frame mono views: contact_close 3.8308 ms; grass_mid 4.1103 ms; bowl_waterline 8.8628 ms. Three actual images inspected.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-beach-tufts-1/archive/Windows**,
+including delivered combat. Previous aerial-combat-1 archive preserved.
+Package SHA256 f287004ab46c9529cefff513a56e4f322d7be29ef5b47305997d858e11c059d1. Full source/cook/archive checks pass after runtime;
+player/gangway startup and 24-part airborne rival initialize. No played/firing/VR claim.
+239 raw entries / 15 actually viewed images retained.
+Scoped commit proof: gates/mcp/aaa43-beach-tufts-checkpoint/checkpoint-head-verified.json.
 
-**External ownership revalidated, continuation3:** combat task01a0bbe0-c163-7303-a9e5-5366389fe04c
-is still active in this checkout. Its editor18380 CLOSED cleanly at09:08:29; current
-GPU owners/listeners are empty. Do not wait on that dead PID or claim it is still live.
-The task is relocating generated files after a failed disk-full write, then building
-its current C++ edits. C: now53,473,280bytes free. Task handle revision4 confirms
-active/inProgress with a new completed tool marker; init_unreal.py has also changed
-since the previous check. No running GPU/build process was observed at this instant;
-the live shared-checkout work, not a stale editor PID, prevents a stable art session.
-Do not race its shared project/build or overwrite its edits. No AAA42 editor launched.
-Initial INSPECT failed before route registration/scene access; later launch guard refused
-ownership. Previous turn is NO PROGRESS toward rendered art (unexecuted preparation);
-the preceding continuation is also NO PROGRESS (status revalidation only). Third
-consecutive goal turn with this same condition; update_goal(BLOCKED) succeeded.
-No meaningful independent art action remains before that external work releases the
-shared project. Stop automatic retries; resume after release and reconcile its changes.
-Prepared controls at9b2fac3f remain unexecuted. Accepted production is still AAA41.
+AAA42's six water controls and BeachTufts01 widening rejected/unassigned. No production
+water change; do not repeat. First broad timing restore failed on no-op SetStaticMesh;
+explicitly repaired and excluded, corrected close ABAB passes. Fine blade aliasing remains.
+[Water investigation](../audits/new-island/2026-09-20-water-radiance/README.md).
 
-**Next:** once the combat task releases editor/build ownership, re-read its changes and
-current GAME-STATE, reconcile any changed HEAD/map without reverting its work, and launch
-the prepared aaa42-water-radiance-native-1 control. Use fresh INSPECT run aaa42-inspect-2;
-helper enforces its own recorded editor PID. Then compare fixed-time full shader with
-the truly isolated manual reflection term before designing a local water correction.
-See AUTHORING for proposed opaque/full and surface-fog controls and previous failures.
-Do not rerun prepare-stage.py or claim these controls tested. Current launcher remains
-new-island-beach-occlusion-1; accepted cliffs, complete trees/wind and beach grounding stay.
+**Next:** fresh integrated aerial/entrance/waterline/beach/foliage comparison against
+the exact references, then fix the largest visible trees/beach/water gap. Do not default
+to another grass tweak or rejected water control. Preserve current complete trees/wind,
+beach grounding, accepted cliffs AND materials, combat and all navigation. Arch reflection,
+fine grass aliasing, close foliage cost, integrated user/played and final VR evidence remain.
+User resumed after combat release. Goal API still reports historical blocked and has
+no resume operation; do not replace or complete the unfinished NI-AAA objective.
 
 **Delivered AAA-41 / BeachContactAO01, from verified 109ef903.**
 Retained art PROGRESS; NI-AAA ACTIVE.

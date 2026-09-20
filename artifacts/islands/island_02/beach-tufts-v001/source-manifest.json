@@ -1,0 +1,70 @@
+{
+  "result": "BEACH_TUFT_SOURCE_SAVED_REOPENED",
+  "pid": 5128,
+  "source": "C:\\Users\\User\\Desktop\\seaplane-vr-game\\artifacts\\islands\\island_02\\beach-tufts-v001\\BeachTufts01.blend",
+  "sha256": "d590fc34cffbf8c95e09c71d2f7c9b0cf78d4f89f65c73d90cba93f375d8f60b",
+  "original_source_sha256": "f8f5fdae1bf61327df60c1c6abc451d23393c91fa16f540c401e0d350938e9b5",
+  "objects": 20,
+  "variants": [
+    {
+      "variant": "A",
+      "blades": 18,
+      "vertices": 645,
+      "triangles": 714,
+      "maximum_vertex_shift_m": 0.04571035937167555,
+      "z_exact": true,
+      "no_flipped_faces": true
+    },
+    {
+      "variant": "B",
+      "blades": 46,
+      "vertices": 1575,
+      "triangles": 1760,
+      "maximum_vertex_shift_m": 0.05901086577152022,
+      "z_exact": true,
+      "no_flipped_faces": true
+    },
+    {
+      "variant": "C",
+      "blades": 27,
+      "vertices": 1072,
+      "triangles": 1215,
+      "maximum_vertex_shift_m": 0.13652296880423162,
+      "z_exact": true,
+      "no_flipped_faces": true
+    },
+    {
+      "variant": "D",
+      "blades": 55,
+      "vertices": 2197,
+      "triangles": 2489,
+      "maximum_vertex_shift_m": 0.1744162063603462,
+      "z_exact": true,
+      "no_flipped_faces": true
+    },
+    {
+      "variant": "E",
+      "blades": 45,
+      "vertices": 1542,
+      "triangles": 1664,
+      "maximum_vertex_shift_m": 0.2240948007166954,
+      "z_exact": true,
+      "no_flipped_faces": true
+    }
+  ],
+  "all_lod_topology_uv_and_z_exact": true,
+  "config": {
+    "revision": "BeachTufts01",
+    "width_gain": 1.85,
+    "root_centre_height_m": 0.008,
+    "method": "Positive definite affine widening along each scanned blade's UV-derived cross direction projected to horizontal. Root centres and every Z coordinate remain exact. Inverse transpose transforms the authored normals.",
+    "lod_screens": [
+      1.0,
+      0.12,
+      0.045,
+      0.018
+    ],
+    "intent": "Give existing low beach tufts fuller blade coverage. Preserve all blade heights, UVs, topology, planting poses and root heights. Separate derivatives leave home and upper-island grass untouched."
+  },
+  "clean": true
+}

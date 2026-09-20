@@ -1,0 +1,19 @@
+{
+  "initial_check": "Failed direct equality because two Color repr allocation addresses changed between editor processes. No RGBA or other scene field changed.",
+  "differences": [
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.DirectionalLight_0",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.DirectionalLight_0.LightComponent0",
+      "before": "<Struct 'Color' (0x000002250956F8B8) {b: 255, g: 255, r: 255, a: 255}>",
+      "after": "<Struct 'Color' (0x0000018E6C6B5CB8) {b: 255, g: 255, r: 255, a: 255}>",
+      "rgba_exact": true
+    },
+    {
+      "actor": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0",
+      "component": "/Game/SeaplaneVR/Maps/L_IslandJourney_V1.L_IslandJourney_V1:PersistentLevel.PointLight_0.LightComponent0",
+      "before": "<Struct 'Color' (0x000002250A438EB8) {b: 184, g: 227, r: 255, a: 255}>",
+      "after": "<Struct 'Color' (0x0000018E6D49D4B8) {b: 184, g: 227, r: 255, a: 255}>",
+      "rgba_exact": true
+    }
+  ]
+}

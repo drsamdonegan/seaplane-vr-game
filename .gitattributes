@@ -2182,5 +2182,20 @@ artifacts/islands/island_02/beach-occlusion-v001/*.png filter=lfs diff=lfs merge
 docs/audits/new-island/2026-09-20-beach-occlusion/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-20-beach-occlusion/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-20-beach-occlusion/*.zip filter=lfs diff=lfs merge=lfs -text
+# Rejected water radiance controls and retained source-derived beach tufts.
+artifacts/islands/island_02/water-radiance-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/water-radiance-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/beach-tufts-v00[12]/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/beach-tufts-v00[12]/*.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/beach-tufts-v00[12]/*.npz filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/beach-tufts-v00[12]/*.rollback filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/beach-tufts-v00[12]/*-expected.json filter=lfs diff=lfs merge=lfs -text
+artifacts/islands/island_02/beach-tufts-v00[12]/native-buffers*.json filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-water-radiance/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-20-water-radiance/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-water-radiance/*.zip filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-beach-tufts/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-20-beach-tufts/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-20-beach-tufts/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text

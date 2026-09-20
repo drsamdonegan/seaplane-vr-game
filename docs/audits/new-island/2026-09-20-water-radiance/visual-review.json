@@ -1,0 +1,97 @@
+{
+  "result": "WATER_RADIANCE_CONTROLS_REJECTED",
+  "production_art_changed": false,
+  "whole_goal_accepted": false,
+  "map_sha256": "cf71ff6d4459a3053715541c26547661c98558dc4fc1b4615400c055d12b2980",
+  "controls": {
+    "FrozenOriginal": {
+      "signature": "d294ac07700b9c0950446294225a0d373350260e05f5ac46fad868923fbe2e45",
+      "material": "/Game/SeaplaneVR/Islands/Island02/WaterRadiance_V1Trial/MI_FrozenOriginal.MI_FrozenOriginal",
+      "decision": "diagnostic_only_unassigned",
+      "observation": "42-second comparison baseline only.",
+      "compile_errors": []
+    },
+    "ManualOnly": {
+      "signature": "4cbff34b0bd965afff37c5112633578d50b61af3551cc2fb7380cb968dc35e7e",
+      "material": "/Game/SeaplaneVR/Islands/Island02/WaterRadiance_V1Trial/MI_ManualOnly.MI_ManualOnly",
+      "decision": "diagnostic_only_unassigned",
+      "observation": "Unlit full-coverage manual cube radiance retains arch-shaped bright reflection. The reflection contributes; this does not prove every horizontal edge is reflection-only.",
+      "compile_errors": []
+    },
+    "OpaqueFull": {
+      "signature": "104ce51aba015cf985510953cdf13c8eadcfb74aafe6c5158b177c6471067cbb",
+      "material": "/Game/SeaplaneVR/Islands/Island02/WaterRadiance_V1Trial/MI_OpaqueFull.MI_OpaqueFull",
+      "decision": "diagnostic_only_unassigned",
+      "observation": "Full shader with opacity/refraction one retains band and harms clear shore appearance; reject.",
+      "compile_errors": []
+    },
+    "NoSurfaceFog": {
+      "signature": "d294ac07700b9c0950446294225a0d373350260e05f5ac46fad868923fbe2e45",
+      "material": "/Game/SeaplaneVR/Islands/Island02/WaterRadiance_V1Trial/MI_NoSurfaceFog.MI_NoSurfaceFog",
+      "decision": "diagnostic_only_unassigned",
+      "observation": "Removing material surface fog does not resolve the band; reject.",
+      "compile_errors": []
+    },
+    "VarianceRays": {
+      "signature": "c290d45306efbcacf0c61592f47832cebabd36098c35b0d0c9e86ec766082b6e",
+      "material": "/Game/SeaplaneVR/Islands/Island02/WaterRadiance_V1Trial/MI_VarianceRays.MI_VarianceRays",
+      "decision": "diagnostic_only_unassigned",
+      "observation": "Five visibility-weighted reflection directions produce little benefit; prominent bright region remains; reject additional sample cost.",
+      "compile_errors": []
+    },
+    "RippleEnergy": {
+      "signature": "23d277a0ab642c3f71e84a75b6e479e90c1b91b7dbdf841913c999414a16bd5c",
+      "material": "/Game/SeaplaneVR/Islands/Island02/WaterRadiance_V1Trial/MI_RippleEnergy.MI_RippleEnergy",
+      "decision": "diagnostic_only_unassigned",
+      "observation": "Existing resolved wave slope 1.5 to 2.4 slightly breaks highlights but broad near-water dark patches look blotchy; reject.",
+      "compile_errors": []
+    }
+  },
+  "actually_viewed": [
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-frozen-back-1\\beach_to_water.png",
+      "sha256": "340a9b8338a633a01f4b7aca7330abacc335547b45fa01c50ade6a41ece995fe"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-manual-back-1\\beach_to_water.png",
+      "sha256": "78b25a0e80415ca68fbe7ab15aab6413e2d528a1e2097cad889a00112f7f88cf"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-opaque-back-1\\beach_to_water.png",
+      "sha256": "3cfc9417eac3ab041d14bf02369305ce1b899d855fb3ced21ac798bd166d500e"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-surfacefog-back-1\\beach_to_water.png",
+      "sha256": "a70ae0d0a39327d05ca965aab0de5af0bcfe2216288c8ba3fadacfdc173152f1"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-surfacefog-water-1\\water_detail.png",
+      "sha256": "858edca85e5d2ded588e2fdedfef8feeac5aca9f162341187b260adfc466ff22"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-manual-water-1\\water_detail.png",
+      "sha256": "24911cf1c82521a7ef1fc3bf91ed2d2dc8d8a50aa9ca849eb3f7205d771d0436"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-variancerays-water-1\\water_detail.png",
+      "sha256": "79e616ffa5824308c23af9d760c89b60ceb174e8515f345f14a7e570a8428766"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-frozen-water-1\\water_detail.png",
+      "sha256": "3959ac9605555d0b67ffce728e8fb84652760beabfde2d641efa1dffb404d446"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-rippleenergy-water-1\\water_detail.png",
+      "sha256": "f9620901e9a4adaa571b530b9e960b4893a0e12c514a176f240a9d2607ba1fa6"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-rippleenergy-back-1\\beach_to_water.png",
+      "sha256": "f3c5ef10c74add52795ae4799d752bee37ab20669f82c6ca1e52e3fabf0596eb"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-current-grass-mid-1\\grass_mid.png",
+      "sha256": "871dc215679555aa521c494a50dfb882582e72a6fee8eb4896de0a0fe96c9890"
+    }
+  ],
+  "limits": "No motion, timings, fresh-editor control reopen, package or user acceptance. Original saved map restored and all controls left unassigned. Legitimate sky-aperture reflection must remain. Thin beach grass is next; do not repeat rejected water variants."
+}

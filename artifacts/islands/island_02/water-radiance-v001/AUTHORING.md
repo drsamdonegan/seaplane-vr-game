@@ -1,3 +1,13 @@
+# AAA42 — completed rejected controls, 20 September
+
+User resumed after combat release. Official editor 17836 ran six material controls,
+restored the original water/map and closed cleanly. No retained production water change.
+All six parent/instance pairs remain saved but unassigned. Read visual-review.json and
+docs/audits/new-island/2026-09-20-water-radiance/README.md for the 11 actual reviewed images.
+The subsequent AAA43 BeachTufts02 checkpoint is current; read GAME-STATE before continuing.
+Do not repeat these controls or hide the legitimate sky-aperture reflection.
+The following preparation/blocked checkpoints are historical, superseded by this resume.
+
 # AAA-42 water radiance investigation
 
 Parent5baa6111; previous AAA41 is retained art PROGRESS. NI-AAA BLOCKED as of continuation3.

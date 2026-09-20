@@ -1,0 +1,65 @@
+{
+  "decision": "retain_working_revision",
+  "revision": "BeachTufts02",
+  "whole_goal_accepted": false,
+  "improvement": "283 existing beach tufts have fuller low growth and clearer clumps at walking distance while retaining the original tallest blades and open beach composition.",
+  "actually_viewed": [
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa43-before-close-1\\contact_close.png",
+      "sha256": "5ae1d9838f9f0b947f9acd450a2bfdb4df0a09da8974356927e8abaf3c5f5c60"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa42-current-grass-mid-1\\grass_mid.png",
+      "sha256": "871dc215679555aa521c494a50dfb882582e72a6fee8eb4896de0a0fe96c9890"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa43-clusters-close-1\\contact_close.png",
+      "sha256": "c9193b29eeef3ae7e0dea4736332466b721c28cfabc30619ded34edb7e97ad3f"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa43-clusters-mid-1\\grass_mid.png",
+      "sha256": "8d0f891d8a59cbba082b5210a8f418c5ffe3421f2154dddb1dc705d7709350bd"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa43-clusters-broad-1\\beach_broad.png",
+      "sha256": "2e40c7b96110e9943224f44541c7c68d850c545afa8455d9e3dde29fc3cfeb9b"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa43-cost-close-1\\contact_close.png",
+      "sha256": "f6c447ba41a68e469de8ca55106ee0f9aab300ee000c1c4aaf00ef7ce7757038"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa43-clusters-motion-1\\native-003.png",
+      "sha256": "91b15a0af9c8832de2f094b3f09d7d0340d81a8d05c3ffffcfcfd67c54723843"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa43-clusters-motion-1\\native-023.png",
+      "sha256": "91f1b09f9c00bf332e7f6da8240684bb754db53e1dbbfbb87ebf07d8c1098170"
+    },
+    {
+      "path": "D:\\SeaplaneVR-Authoring\\new-island\\art-native\\aaa43-clusters-motion-1\\native-040.png",
+      "sha256": "6f56ae2e0e018389b23342b562adb46a141d30cd95682e98bd8bbe8f44ea28c4"
+    }
+  ],
+  "motion_frames_captured": 44,
+  "motion_frames_actually_viewed": [
+    3,
+    23,
+    40
+  ],
+  "native_source_lods_verified": 20,
+  "root_contact": -0.017084895386708654,
+  "gpu_medians_ms": [
+    7.3125,
+    7.11815,
+    7.12235,
+    7.0746
+  ],
+  "gpu_scope": "Four600-frame ABAB phases at fixed close camera. No measurable GPU increase in these desktop-mono samples; no speedup or headset90Hz claim. RHI draw/primitive counters stayed constant and do not establish an actual geometric-work reduction.",
+  "limits": [
+    "Fine seedhead edges still alias; not final AAA vegetation approval.",
+    "No new played arrival or physical headset test.",
+    "Save/reopen and packaged validation still pending at this decision."
+  ],
+  "rejected": "AAA42 water controls and BeachTufts01 affine widening unassigned. First broad timing restore failed on no-op SetStaticMesh and is excluded; explicit recovery followed by corrected close ABAB succeeded."
+}
