@@ -5,12 +5,12 @@
 airborne rival that patrols both islands and attacks on sight. The combat task passed
 3 combat / 17 Journey tests, editor build, package integrity and startup checks;
 controls/limits: [COMBAT](../COMBAT.md), evidence gates/combat/verification.json.
-Its original aerial-combat-1 archive remains intact. The current AAA55 archive below
+Its original aerial-combat-1 archive remains intact. The current AAA58 archive below
 includes the same combat source/assets. Combat code is still unrelated uncommitted work,
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA55 camp canvas delivered; NI-AAA active.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA58 entrance water delivered; NI-AAA active.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -69,7 +69,7 @@ Read camp-finish-v001/AUTHORING.md. Six peg ground checks match source within 0.
 7.20155 / 7.2245 / 7.34325 / 7.1035 ms, 429 draws each; no overall speedup claim.
 Native 19284 and fresh 21668 saved/reopened and closed. 266 protected / 31 external files exact.
 Map 5be8b5fdfacf5684fd1e4b2f0036ac99f7408f81403c5a47bb60d21ddcf302fd; BuiltData 148e438f… unchanged.
-Both launchers select **D:/SeaplaneVR-Builds/new-island-camp-cloth-2/archive/Windows**.
+At the AAA55 checkpoint, both launchers selected **D:/SeaplaneVR-Builds/new-island-camp-cloth-2/archive/Windows**.
 Package SHA ab15dfb742a1df9cb211d5fb6b8e87c52774bdadad0b3e1d37e5fa2d0058ad2d; full source/cook/archive and startup verified.
 Packaged 600-frame mono views: camp_close 4.8425 ms; cloth_detail 4.3827 ms; beach_to_water 11.0643 ms.
 202 raw evidence records / 14 actually viewed images retained.
@@ -95,19 +95,42 @@ reset their history or claim delivery.22trial packages explicitly saved;115origi
 nodes/textures/parameters preserved by enumerated scope proof. Read water-band-v001/AUTHORING.md
 and docs/audits/new-island/2026-09-20-water-band/README.md.259motion frames/32viewed images;
 671raw records retained. Native24824/23968 restored original scene and closed; no owner.
-268protected/31external and both launchers exact. AAA55 map/build remain authoritative.
+268protected/31external and both launchers exact. AAA55 map/build remained authoritative at the AAA57 checkpoint; AAA58 below supersedes it.
 C-space failure recovered with D-backed trial/historical asset storage, byte-exact at the
 same logical paths; storage receipts retain recovery details. NI-V57-EXIT-01: rectangular
 sky-reflection patch through arch is present in original and candidate exit views.
 
-**Next:** Fresh-open Exterior04Live; verify saved shader, compare home water and live aerial/
-oblique/exit views, then bounded ABAB GPU/draw/memory measurements. If retained, save only
-the sea material binding with rollback, reopen, cook/package, verify dependencies/startup
-and packaged arrival before selecting new build. No performance, fresh04 reopen or package
-claim yet. Continue NI-V57-EXIT-01 interior reflection transition, NI-V56-CANOPY-01 upper
-slope/foliage breakup and NI-V56-BED-01 connected seabed after this delivery validation.
-Preserve accepted cliffs and shortened jetty. NI-AAA ACTIVE; full visual/playable/performance/
-user-review criteria remain open.
+**Delivered AAA58 — exterior entrance reflections; NI-AAA active.**
+Validated the existing Exterior04Live prototype without adding another art revision.
+The frontal entrance now reflects cliffs instead of the pale engine-sky strip. The
+sea material binding is the only change across593actors; all geometry/collision,
+home island, accepted cliffs, shorter rickety jetty, foliage and combat are preserved.
+Read water-delivery-v001/AUTHORING.md and [review](../audits/new-island/2026-09-20-water-delivery/README.md).
+Native8984 and fresh21204 verified/saved/reopened and closed.268protected/31external exact.
+Fresh home/arch/aerial/oblique/exit pairs and150motion frames reviewed in selected samples.
+First candidate home frame was shader-not-ready; warmed repeats are the comparison.
+600frame entrance ABAB GPU14.4766/14.39205/14.3964/14.5249ms;830median draws each.
+Translucency0.2336/0.2457/0.2335/0.2468ms. Both materials resident; no incremental-memory,
+speedup or90Hz/headset claim. Full shader history remains source0/controls5/exterior4.
+Map58157ad960fdcead825f272b142d1b39846a27d980a5f27c23448c9664aaf3e5; BuiltData148e438f… unchanged.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-water-exterior-1/archive/Windows**.
+Package SHA8f0c76398f1d8e9e8f63513291c48af19aee240118043def7b175d1b9f2f20b4; full source/cook/archive and startup verified.
+Packaged600frame mono views: home_water 12.672ms; arch 9.0982ms; inner 9.7464ms; exit 8.2453ms.
+424raw records/26actually viewed images retained; all owners released.
+Ten older asset directories relocated byte-exact to D with editors closed; original
+logical paths preserved by junctions. See storage-before/after receipts. No asset edits there.
+NI-V57-EXIT-01 persists: rectangular sky reflection through arch, with a dark candidate
+wedge outside opening. Side-coast shelf bands remain. No final water/AAA/user acceptance.
+Scoped proof: gates/mcp/aaa58-water-delivery-checkpoint/checkpoint-head-verified.json.
+
+**Next:** Diagnose NI-V57-EXIT-01 using the delivered Exterior04Live baseline: inspect
+the interior cube/arch-opening projection and masked joins in paired exit motion before
+one bounded revision. Preserve the exterior improvement and all accepted cliffs/jetty.
+Then tackle NI-V56-CANOPY-01 dotted upper foliage edges/pale slopes by distinguishing
+LOD/temporal coverage from actual placement, and NI-V56-BED-01 connected seabed structure.
+No repeat of failed foam/normal/refraction fixes for the exterior band, no reset of prior
+candidate counts. Full played arrival/turning/escape, performance and user visual criteria
+remain open. NI-AAA ACTIVE.
 
 **Delivered AAA52 / CanopySurface01 saved, reopened and packaged.**
 Retained close-foliage PROGRESS; NI-AAA ACTIVE, unfinished.
