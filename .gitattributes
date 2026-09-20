@@ -2370,5 +2370,11 @@ artifacts/islands/island_02/foliage-edge-v001/*.gz filter=lfs diff=lfs merge=lfs
 docs/audits/new-island/2026-09-21-foliage-edge/** -text whitespace=cr-at-eol
 docs/audits/new-island/2026-09-21-foliage-edge/*.png filter=lfs diff=lfs merge=lfs -text
 docs/audits/new-island/2026-09-21-foliage-edge/*.zip filter=lfs diff=lfs merge=lfs -text
+# AAA66 rooted canopy delivery and packaged comparisons
+artifacts/islands/island_02/canopy-delivery-v001/** -text whitespace=cr-at-eol
+artifacts/islands/island_02/canopy-delivery-v001/*.gz filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-21-canopy-delivery/** -text whitespace=cr-at-eol
+docs/audits/new-island/2026-09-21-canopy-delivery/*.png filter=lfs diff=lfs merge=lfs -text
+docs/audits/new-island/2026-09-21-canopy-delivery/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/**/evidence.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/environment-continuation/2026-09-11-entrance-cliff/*.png filter=lfs diff=lfs merge=lfs -text
