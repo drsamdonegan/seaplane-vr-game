@@ -10,7 +10,7 @@ includes the same combat source/assets. Combat code is still unrelated uncommitt
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA58 entrance water delivered; NI-AAA active.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; AAA59 exit-water diagnosis checkpoint; AAA58 remains delivered.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -123,14 +123,35 @@ NI-V57-EXIT-01 persists: rectangular sky reflection through arch, with a dark ca
 wedge outside opening. Side-coast shelf bands remain. No final water/AAA/user acceptance.
 Scoped proof: gates/mcp/aaa58-water-delivery-checkpoint/checkpoint-head-verified.json.
 
-**Next:** Diagnose NI-V57-EXIT-01 using the delivered Exterior04Live baseline: inspect
-the interior cube/arch-opening projection and masked joins in paired exit motion before
-one bounded revision. Preserve the exterior improvement and all accepted cliffs/jetty.
-Then tackle NI-V56-CANOPY-01 dotted upper foliage edges/pale slopes by distinguishing
-LOD/temporal coverage from actual placement, and NI-V56-BED-01 connected seabed structure.
-No repeat of failed foam/normal/refraction fixes for the exterior band, no reset of prior
-candidate counts. Full played arrival/turning/escape, performance and user visual criteria
-remain open. NI-AAA ACTIVE.
+**AAA59 diagnostic checkpoint — exit-water outline unresolved; NI-AAA active.**
+Parent38c18a43960cf99d32a7e222206c802fbaaf0a24. Previous turn PROGRESS (AAA58 delivery).
+This pass narrows diagnosis but has no acceptable art candidate: source0/art0/controls10.
+Read water-exit-v001/AUTHORING.md and [review](../audits/new-island/2026-09-20-water-exit/README.md).
+InteriorOff, Unprojected, ColumnOptics, EngineOff, RefractionOff, OpaqueOptics,
+DepthConstant, ExteriorOff, RawDepthConstant and EmissionFlat all leave a hard outline.
+Some change its colour or reflection content. None establishes the root cause or a fix.
+20trial packages explicitly saved, compiled without errors and verified unassigned.
+22native static captures,71baseline exit-motion frames;20images actually inspected
+(14scene stills,5motion samples,1native cube thumbnail). 271raw records archived.
+The outline expands as the camera nears the arch; later open-water samples lack it.
+Initial near Original cliff textures were less resolved; compare gross outline only.
+Per-pixel fog True, SSR False; unsupported fog property names recorded, not mutated.
+Native15736 restored original scene/camera/settings and closed; all owners released.
+All593actor records,290protected files,31external files and both launchers exact.
+Map58157ad960fdcead825f272b142d1b39846a27d980a5f27c23448c9664aaf3e5;
+BuiltData148e438f… unchanged. AAA58 playable build remains selected, including the
+AAA54 half-length rickety jetty. No repackaging, played/headset/performance or art acceptance.
+Scoped proof: gates/mcp/aaa59-water-exit-checkpoint/checkpoint-head-verified.json.
+
+**Next:** Continue NI-V57-EXIT-01 with a minimal combined unlit/constant-emission/
+full-opacity diagnostic on a new copy. The flat-emission-only control retained other
+outputs and is not a fully isolated surface. Use a paired view with the arch visible
+to distinguish material-output interaction from renderer/fog/compositing effects.
+Inspect supported properties before changes. Do not repeat the10failed controls or
+blindly refresh the cube. After locating the cause, make one bounded local fix and
+review exit/approach motion plus home/inner views before normal delivery gates.
+Preserve the exterior improvement and accepted cliffs/jetty. Then NI-V56-CANOPY-01
+and NI-V56-BED-01; full played/performance/user visual criteria remain open. NI-AAA ACTIVE.
 
 **Delivered AAA52 / CanopySurface01 saved, reopened and packaged.**
 Retained close-foliage PROGRESS; NI-AAA ACTIVE, unfinished.
