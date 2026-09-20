@@ -2,19 +2,19 @@
 
 Say: **Continue the new island AAA goal from GAME-STATE.**
 
-Current delivered checkpoint: **AAA44 ColumnExtinction02**, over AAA43 BeachTufts02
-and existing aerial combat. Read GAME-STATE and lagoon-readability-v001/AUTHORING.md.
-The entrance foreground opacity boundary is removed using real destination column
-depth. Only one sea material binding changes; normal animation/home formula retained.
-All593other actor fields,210protected/31external files exact. Source master,18tree
-derivatives andBeachTufts02 unchanged. Saved/reopened/packaged and both launchers select
-new-island-lagoon-readability-1. All owners closed. NI-AAA ACTIVE, unfinished.
+Current delivered checkpoint: **AAA45 BedBounce01**, over AAA44 and existing combat.
+Read GAME-STATE and lagoon-volume-v001/AUTHORING.md. Localized textured ambient fill
+makes shaded submerged sand more readable; three ground material bindings only.
+Water and approved cliff materials unchanged; all other593actor fields exact.
+212protected/31external files exact. Source master/18tree derivatives/BeachTufts02
+unchanged. Saved/reopened/packaged; both launchers select new-island-lagoon-volume-1.
+All owners closed. NI-AAA ACTIVE and unfinished; no final played/VR/user acceptance.
 
-Next inspect remaining interior waterline/overhead flat/dark areas against compact
-references1/6, separating actual shader defects from legitimate shadows/reflections.
-Retain approved cliffs/materials, current trees/wind, beach contact, combat/navigation.
-Do not repeat AAA35/AAA42 rejected controls. Fine foliage aliasing, close foliage cost,
-normal-play/user visual review and final stereo performance remain open.
+Next inspect the actual Blender submerged floor/materials and route/depth masks.
+Reference-like limestone clusters and sand channels outside taxi/turning envelopes
+are the next art priority; avoid another global brightness tweak. Direct cliff shadows
+are legitimate. Review canopy/beach/water cohesion while preserving approved cliffs,
+current trees/wind, beach contact, combat and navigation. Fine aliasing/cost remain.
 
 ```text
 Continue NI-AAA in docs/goals/NEW-ISLAND-AAA-GOAL.md, resuming the single NEW-ISLAND

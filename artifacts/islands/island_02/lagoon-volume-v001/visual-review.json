@@ -1,0 +1,57 @@
+{
+  "decision": "retain_working_revision",
+  "candidate": "BedBounce01",
+  "reference_review": [
+    "compact photo1",
+    "compact photo6"
+  ],
+  "scope": "Modest textured ambient fill restricted to submerged destination seabed; no water surface, cliff or dry beach material graph edits.",
+  "pairs_viewed": [
+    "original/bounce overhead",
+    "original/bounce bowl",
+    "original/bounce shelf",
+    "original/bounce oblique"
+  ],
+  "isolation": "Broad dark shapes remain with GEN_Sea hidden. They follow the lit seabed and direct cliff/canopy shadows. Water reflection alone does not explain them.",
+  "observations": [
+    "Shaded shallow sand is more readable; dark shadow outline remains and supplies depth.",
+    "Modest difference from above and at water level. This is not a complete lagoon correction.",
+    "Accepted cliffs and dry sand look consistent; all original shader nodes preserved. No fixed-water-time pixel equality claim.",
+    "Submerged stones remain darker than adjacent sand, with no obvious isolated glow in viewed shelf image."
+  ],
+  "remaining": [
+    "Broad flat lagoon floor and limited seabed variation",
+    "Integrated canopy/beach/water review",
+    "Normal played and headset/user visual acceptance"
+  ],
+  "whole_goal_accepted": false,
+  "motion": {
+    "observation": "Shallows gain detail along approach to jetty and shore; no obvious abrupt change in these sampled frames. No played/headset claim.",
+    "run": "aaa45-bounce-motion-1",
+    "retained_frames": 42,
+    "viewed_frames": [
+      "003",
+      "021",
+      "040"
+    ]
+  },
+  "performance": {
+    "frames_per_phase": 600,
+    "run": "aaa45-bounce-perf-1",
+    "basepass_medians_ms": [
+      3.87125,
+      3.8339,
+      3.8749,
+      3.8564
+    ],
+    "interpretation": "No measurable cost increase; drift in both baseline and candidate phases, no speedup claim. First baseline CPU stall retained. Desktop mono only.",
+    "draws": 743,
+    "GPU_medians_ms": [
+      13.4845,
+      13.12905,
+      13.07335,
+      13.03585
+    ]
+  },
+  "packaged_review": "Four current packaged images inspected; startup and camera metrics pass. 1600x900 mono diagnostic only. Shelf frame-time spikes up to 99.1ms retained; GPU median 6.8352ms is not frame-pacing acceptance."
+}

@@ -5,12 +5,12 @@
 airborne rival that patrols both islands and attacks on sight. The combat task passed
 3 combat / 17 Journey tests, editor build, package integrity and startup checks;
 controls/limits: [COMBAT](../COMBAT.md), evidence gates/combat/verification.json.
-Its original aerial-combat-1 archive remains intact. The current AAA44 archive below
+Its original aerial-combat-1 archive remains intact. The current AAA45 archive below
 includes the same combat source/assets. Combat code is still unrelated uncommitted work,
 preserved by exact hashes; the environment task has not claimed its implementation/tests.
 Headset handling remains for physical playtest. All owners released.
 
-Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; work resumed after combat release; AAA44 delivered.**
+Updated 2026-09-20. **User accepts the island and jetty as intact. Priority: NI-AAA; work resumed after combat release; AAA45 delivered.**
 Canonical goal and stages: [NEW-ISLAND-AAA-GOAL](NEW-ISLAND-AAA-GOAL.md).
 Resume: [NEW-ISLAND-PROMPT](NEW-ISLAND-PROMPT.md).
 Exact seven references: [archive](../reference/new-island-2026-09-13/README.md).
@@ -36,7 +36,32 @@ making the trees, the beach and the water look beautiful too.” Preserve accept
 This supersedes the next-action ordering below: progress trees, beach and water together,
 then supporting jetty/camp. Cliff approval does not complete NI-AAA.
 
-**Current AAA44 / ColumnExtinction02 delivered, over AAA43 art and existing combat.**
+**Current AAA45 / BedBounce01 delivered, over AAA44 and existing combat.**
+Retained lagoon PROGRESS; NI-AAA ACTIVE, unfinished. [Review/evidence](../audits/new-island/2026-09-20-lagoon-volume/README.md).
+Shaded sand more readable through water. Sea-hidden controls show broad dark shapes
+follow actual lit seabed/direct shadows. Two duplicate ground parents gain textured
+underwater ambient fill;3slots1/3/4 only. All original graph nodes/settings/parameters
+exact. Dry emission zero. Water/cliff materials unchanged; full593actor scope exact.
+212protected/31external exact, current trees/wind/grass/stones and all navigation retained.
+Save15660/fresh5752 verified and closed. Map29e95a86cb6ca0404e192e08de6ce24ca6b10094850e40c2ed553a21b9245761; BuiltData148e438f... unchanged.
+Master/18tree derivatives/BeachTufts02 unchanged; read lagoon-volume-v001/AUTHORING.md.
+Four native pairs inspected;42motion frames retained,003/021/040viewed. ABAB600frames
+GPU13.4845/13.12905/13.07335/13.03585ms,743draws; no measured increase/speedup claim.
+Four packaged600frame mono views: interior_oblique 11.5466 ms; bowl_waterline 8.8791 ms; shelf_detail 6.8352 ms; home_water 12.715 ms.
+Both launchers select **D:/SeaplaneVR-Builds/new-island-lagoon-volume-1/archive/Windows**.
+Package SHA2563256e898a56e00991f9ff8526dc11e0b2b9c8e86c71ebf4e7f981e389e182489. Complete source/cook/archive and initial player/
+gangway/24-part rival startup verified. Prior44/combat archives intact. No played/VR claim.
+All owners/listeners released. 209raw entries/20viewed images retained.
+Scoped commit proof: gates/mcp/aaa45-lagoon-volume-checkpoint/checkpoint-head-verified.json.
+
+**Next:** compare broad underwater floor structure with the references. Inspect current
+Blender floor/materials and route/depth masks before a source-led limestone/sand variation
+pass outside taxi/turning envelopes. Do not repeat global brightness controls; direct
+cliff shadows are legitimate. Then judge canopy/beach/water together. Preserve approved
+cliffs/materials, current trees/wind, beach contact, entrance fix, combat and navigation.
+Fine foliage aliasing, close foliage cost, normal-play/user review and final VR remain.
+
+**Delivered AAA44 / ColumnExtinction02, over AAA43 art and existing combat.**
 Retained water PROGRESS; NI-AAA ACTIVE, unfinished. [Review/evidence](../audits/new-island/2026-09-20-lagoon-readability/README.md).
 Entrance foreground angular opacity boundary removed. Custom22 uses destination
 bathymetry column depth; all other graph fields/settings/parameters and7Time edges exact.
